@@ -431,6 +431,12 @@
             pane.className = 'jr-doc-slide' + (idx === 0 ? ' active' : '');
             const content = s.querySelector('.slide-content') || s; // Declara e inicializa variable local
             while (content.firstChild) pane.appendChild(content.firstChild);
+            // Sincroniza el número de DIAPOSITIVA N del kicker con la posición real en el carrusel (1..N)
+            pane.querySelectorAll('.slide-kicker').forEach(k => {
+                if (/DIAPOSITIVA\s+\d+/i.test(k.textContent)) {
+                    k.textContent = k.textContent.replace(/DIAPOSITIVA\s+\d+/i, `DIAPOSITIVA ${idx + 1}`);
+                }
+            });
             slidesBody.appendChild(pane);
         });
 
@@ -615,6 +621,9 @@
         card.className = 'jr-card full-span';
         const content = s.querySelector('.slide-content') || s; // Declara e inicializa variable local
         while (content.firstChild) card.appendChild(content.firstChild);
+        card.querySelectorAll('.slide-kicker').forEach(k => {
+            k.textContent = k.textContent.replace(/^DIAPOSITIVA\s+\d+\s*[·\-–]\s*/i, '');
+        });
         mainGrid.appendChild(card);
     });
 
@@ -672,6 +681,9 @@
         card.className = 'jr-card';
         const content = s.querySelector('.slide-content') || s; // Declara e inicializa variable local
         while (content.firstChild) card.appendChild(content.firstChild);
+        card.querySelectorAll('.slide-kicker').forEach(k => {
+            k.textContent = k.textContent.replace(/^DIAPOSITIVA\s+\d+\s*[·\-–]\s*/i, '');
+        });
         mainGrid.appendChild(card);
     });
 
