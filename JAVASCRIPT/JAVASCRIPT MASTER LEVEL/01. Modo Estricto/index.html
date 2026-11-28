@@ -45,7 +45,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 13</div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -948,7 +948,24 @@ Parámetros duplicados -> SyntaxError</code></pre>
         </section>
     
         <!-- QUIZ INTERACTIVO -->
-        <section class="slide" data-slide="12" data-title="Quiz: 01. Modo Estricto">
+                <section class="slide" data-slide="12" data-title="Módulos ES6: import y export">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 12 · ARQUITECTURA MODULAR</span>
+                <h2 class="slide-title">Módulos ES6: <code>import</code>, <code>export</code> y <code>export default</code></h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:10px;">Al usar <code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code> en el navegador, el código se ejecuta en <strong>modo estricto automático</strong> y puedes dividir tu aplicación en archivos con <code>export</code> e <code>import</code>:</p>
+                <pre class="code-block"><code>// math.js — Exportación nombrada y por defecto
+export const PI = 3.1416;
+export function sumar(a, b) { return a + b; }
+export default function multiplicar(a, b) { return a * b; }
+
+// app.js — Importación en otro archivo
+import multiplicar, { PI, sumar } from './math.js';</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="13" data-title="Quiz: 01. Modo Estricto">
             <div class="slide-header">
                 <span class="slide-kicker">AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido: Modo Estricto</h2>
@@ -967,7 +984,7 @@ Parámetros duplicados -> SyntaxError</code></pre>
             </div>
         </section>
         <!-- LABORATORIO INTERACTIVO -->
-        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: 01. Modo Estricto">
+        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 01. Modo Estricto">
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Modo Estricto</h2>

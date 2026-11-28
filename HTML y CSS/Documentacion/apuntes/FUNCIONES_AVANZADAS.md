@@ -349,3 +349,34 @@ Dominar estas funciones permite construir interfaces modernas, adaptables, acces
 | `env(safe-area-inset-bottom)` | Respeta áreas seguras (notch/gestos) en móviles |
 | `anchor(bottom)` | Posiciona elementos flotantes respecto a un elemento ancla |
 | `clip-path` / `mask-image` | Recorte geométrico vectorial o máscara por transparencia |
+
+
+---
+
+## Variables CSS (Custom Properties): Alcance, Fallback y Modo Oscuro
+
+Las variables CSS se definen con `--nombre` (usualmente en `:root` para alcance global) y se leen con `var(--nombre, fallback)`:
+
+```css
+:root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --color-primary: #3498db;
+}
+
+/* Sobrescritura por tema dinámico */
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --text: #f8fafc;
+}
+
+/* Alcance local y herencia: solo afecta a hijos de .card */
+.card {
+  --color-primary: #10b981;
+}
+
+button {
+  background-color: var(--color-primary);
+  color: var(--btn-text, #ffffff); /* Fallback si --btn-text no existe */
+}
+```

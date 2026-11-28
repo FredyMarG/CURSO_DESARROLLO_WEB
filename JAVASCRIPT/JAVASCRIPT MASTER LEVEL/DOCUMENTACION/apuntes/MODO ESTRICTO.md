@@ -788,3 +788,20 @@ Guarda esta tabla de referencia rápida para recordar qué hace y qué previene 
 > [!TIP]  
 > **Conclusión del Desarrollador Senior:**  
 > El Modo Estricto no fue creado para limitarte, sino para salvarte. Actúa como tu primer filtro de calidad y seguridad, atrapando errores en tiempo de desarrollo mucho antes de que lleguen a los usuarios finales en producción. ¡Dominarlo es un paso fundamental hacia el desarrollo profesional de JavaScript!
+
+
+---
+
+## Módulos ES6 en el Navegador (`import` y `export`)
+
+Todo archivo cargado con `<script type="module">` activa el modo estricto por defecto, tiene su propio alcance (no contamina `window`) y permite compartir código entre archivos:
+
+```js
+// archivo: utilidades.js
+export const VERSION = '1.0';
+export function saludar(nombre) { return `Hola, ${nombre}`; }
+export default function log(msg) { console.log('[APP]', msg); }
+
+// archivo: main.js
+import log, { VERSION, saludar } from './utilidades.js';
+```

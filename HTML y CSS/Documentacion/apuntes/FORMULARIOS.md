@@ -46,6 +46,7 @@ Nunca uses solo `placeholder` como etiqueta: desaparece al escribir y rompe lect
 | `min` / `max` | Rango numérico o de fechas | `min="18" max="99"` |
 | `pattern` | Expresión regular HTML5 | `pattern="[A-Za-z0-9]{4,12}"` |
 | `autocomplete` | Autocompletado seguro del navegador | `autocomplete="email"` |
+| `novalidate` | Desactiva la validación nativa del `<form>` para usar JS propio (`checkValidity()`, `setCustomValidity()`) | `<form novalidate>` |
 
 ---
 

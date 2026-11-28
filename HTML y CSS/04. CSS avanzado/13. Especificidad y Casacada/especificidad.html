@@ -142,15 +142,17 @@ a.activo { color: #38bdf8; }
         </section>
 
         <!-- SLIDE 7 -->
-        <section class="slide" data-slide="7" data-title=":where() vs :is()">
+        <section class="slide" data-slide="7" data-title=":where(), :is(), :not() y :has()">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 7 · CSS MODERNO</span>
-                <h2 class="slide-title">Controlar la especificidad con <code>:where()</code> e <code>:is()</code></h2>
+                <h2 class="slide-title">Especificidad en <code>:where()</code>, <code>:is()</code>, <code>:not()</code> y <code>:has()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:10px;">CSS moderno incluye dos pseudoclases para agrupar selectores controlando su peso:</p>
-                <pre class="code-block"><code>/* :is() toma la especificidad del argumento MÁS pesado (#hero -> 1,0,0) */
+                <p style="line-height:1.65;margin-bottom:10px;">Las pseudoclases funcionales permiten agrupar o negar selectores controlando su peso:</p>
+                <pre class="code-block"><code>/* :is(), :not() y :has() toman el peso del argumento MÁS pesado */
 :is(#hero, .card) p { color: #e2e8f0; }
+button:not(.secundario) { background: #38bdf8; }
+.card:has(img) { grid-template-rows: 180px 1fr; }
 
 /* :where() tiene SIEMPRE especificidad CERO (0,0,0) — fácil de sobrescribir */
 :where(article, section) h2 { margin-bottom: 12px; }</code></pre>

@@ -19,7 +19,7 @@
     <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
     <header class="top-nav">
         <div class="nav-brand"><span class="brand-badge">JS MID · ASINCRONÍA</span><div class="brand-title"><span>🤝</span><span>Promesas (Promise)</span></div></div>
-        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 12</div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 13</div></div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
             <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
@@ -141,12 +141,27 @@ p.then(res => console.log(res)).catch(err => console.error(err));</code></pre></
                 </div>
             </div>
         </section>
-        <section class="slide" data-slide="10" data-title="Quiz: Promesas (Promise)">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 10 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+                <section class="slide" data-slide="10" data-title="Event Loop: Microtasks vs Macrotasks">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · ARQUITECTURA DEL NAVEGADOR</span>
+                <h2 class="slide-title">Event Loop: Call Stack, Microtasks y Macrotasks</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:10px;">Cuando una Promesa se resuelve, su <code>.then()</code> entra a la cola de <strong>Microtasks</strong>, que tiene prioridad sobre la cola de <strong>Macrotasks</strong> (<code>setTimeout</code>):</p>
+                <pre class="code-block"><code>console.log('1. Síncrono inicio');
+setTimeout(() => console.log('4. Macrotask (setTimeout)'), 0);
+Promise.resolve().then(() => console.log('3. Microtask (Promesa)'));
+console.log('2. Síncrono fin');
+// Orden real: 1 → 2 → 3 → 4</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="11" data-title="Quiz: Promesas (Promise)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
             <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok=".catch() maneja cualquier error o reject() de la cadena." data-err=".catch() captura los errores de la promesa."><div class="quiz-q-title">1. ¿Qué método captura el rechazo (error) de una Promesa?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">.catch()</button><button class="quiz-option" data-opt="b">.then()</button><button class="quiz-option" data-opt="c">.resolve()</button></div><div class="quiz-feedback"></div></div></div>
         </section>
-        <section class="slide" data-slide="11" data-lab="true" data-title="Laboratorio: Promesas (Promise)">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
+        <section class="slide" data-slide="12" data-lab="true" data-title="Laboratorio: Promesas (Promise)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:14px&quot;&gt;Cargando promesa...&lt;/div&gt;
 &lt;script&gt;
   new Promise(res =&gt; setTimeout(() =&gt; res(&#x27;✅ Promesa resuelta en 600ms&#x27;), 600))
@@ -160,8 +175,8 @@ p.then(res => console.log(res)).catch(err => console.error(err));</code></pre></
                     <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div>
 </div>
         </section>
-        <section class="slide" data-slide="12" data-title="Prácticas de la Carpeta">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · ARCHIVOS DEL MÓDULO</span><h2 class="slide-title">📂 Prácticas de la Carpeta</h2></div>
+        <section class="slide" data-slide="13" data-title="Prácticas de la Carpeta">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · ARCHIVOS DEL MÓDULO</span><h2 class="slide-title">📂 Prácticas de la Carpeta</h2></div>
             <div class="glass-card"><div class="files-grid">
                 
                 <a class="file-card" href="../DOCUMENTACION/index.html"><span class="file-name">📘 Documentación Completa JS Mid</span><span class="file-path">DOCUMENTACION/index.html</span></a>

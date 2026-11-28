@@ -95,7 +95,11 @@
                 <h2 class="slide-title">Variables CSS y tokens de diseño reutilizables</h2>
             </div>
             <div class="glass-card">
-                <p>Combina <strong>Variables CSS</strong> con variables CSS (<code>var(--espacio-md)</code>) para mantener consistencia visual entre componentes y facilitar temas claro/oscuro.</p>
+                <p style="line-height:1.65;margin-bottom:10px;">Las variables CSS <strong>se heredan</strong> y pueden redefinirse localmente en un componente (<code>.card</code>) o para temas claro/oscuro con atributos como <code>[data-theme="dark"]</code>:</p>
+                <pre class="code-block"><code>:root { --bg: #f8fafc; --text: #0f172a; --color: #2563eb; }
+[data-theme="dark"] { --bg: #0b1120; --text: #f8fafc; }
+.card { --color: #10b981; } /* Alcance local: solo afecta hijos de .card */
+body { background: var(--bg); color: var(--text); }</code></pre>
             </div>
         </section>
 
