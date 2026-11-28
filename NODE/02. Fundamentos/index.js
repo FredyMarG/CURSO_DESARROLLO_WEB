@@ -30,3 +30,24 @@ console.log("Curso:", curso);
 //    - `totalModulos` se asigna al parámetro `cantidad` (2.ª posición)
 //    El texto que retorna la función se imprime directamente en la consola.
 console.log(presentarCurso(curso, totalModulos));
+
+const http = require('node:http');
+const PUERTO = 3000;
+
+const servidor = http.createServer((req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+  if (req.method === 'GET' && url.pathname === '/api/bienvenida') {
+    res.writeHead(200);
+    return res.end(JSON.stringify({
+      mensaje: 'Bienvenido al curso de Node.js',
+      moduloActual: 'Fundamentos de Node.js'
+    }));
+  }
+
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: 'Ruta no encontrada' }));
+});
+
+servidor.listen(PUERTO, () => console.log(`API en http://localhost:${PUERTO}`));

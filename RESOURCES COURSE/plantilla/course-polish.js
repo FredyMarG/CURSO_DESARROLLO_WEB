@@ -27,21 +27,21 @@
 
     // Mapa que vincula cada carpeta de módulo Node.js con su guía Markdown exacta
     const nodeDocMap = {
-        'Introduccion': 'INTRODUCCION.md',
-        'Fundamentos': 'FUNDAMENTOS.md',
-        'Instalacion': 'INSTALACION.md',
-        'JavaScriptModerno': 'JAVASCRIPT MODERNO.md',
-        'Asincronia': 'ARQUITECTURA INTERNA ASINCRONIA.md',
-        'ArchivosNativos': 'ARCHIVOS NATIVOS.md',
-        'EventosStreams': 'EVENTOS Y STREAMS.md',
-        'CryptoSeguridad': 'CRYPTO Y SEGURIDAD.md',
-        'REPL': 'REPL.md',
-        'Modulos': 'MODULOS.md',
-        'NPM': 'NPM.md',
-        'JSON': 'JSON.md',
-        'Process': 'PROCESS.md',
-        'Testing': 'TESTING.md',
-        'HttpApi': 'HTTP Y APIS.md'
+        '01. Introduccion': 'INTRODUCCION.md',
+        '02. Fundamentos': 'FUNDAMENTOS.md',
+        '03. Instalacion': 'INSTALACION.md',
+        '05. JavaScriptModerno': 'JAVASCRIPT MODERNO.md',
+        '09. Asincronia': 'ARQUITECTURA INTERNA ASINCRONIA.md',
+        '10. ArchivosNativos': 'ARCHIVOS NATIVOS.md',
+        '12. EventosStreams': 'EVENTOS Y STREAMS.md',
+        '13. CryptoSeguridad': 'CRYPTO Y SEGURIDAD.md',
+        '04. REPL': 'REPL.md',
+        '06. Modulos': 'MODULOS.md',
+        '07. NPM': 'NPM.md',
+        '08. JSON': 'JSON.md',
+        '11. Process': 'PROCESS.md',
+        '15. Testing': 'TESTING.md',
+        '14. HttpApi': 'HTTP Y APIS.md'
     };
     // Si estamos dentro de NODE/, añadimos ?doc= para abrir directamente el apunte del módulo actual
     const nodeDocQuery = (courseFolder === 'NODE' && nodeDocMap[rawFolder]) ? `?doc=${encodeURIComponent(nodeDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
@@ -168,7 +168,7 @@
     // Banco de retos prácticos específicos por tema
     const CHALLENGES = {
         // Reto práctico específico para el módulo Instalación y Entorno de Node.js
-        'Instalacion': {
+        '03. Instalacion': {
             title: 'Reto Node.js Instalación: Script de Recarga con --watch', // Título del reto
             desc: 'Escribe el bloque "scripts" de package.json incluyendo "start" y "dev" usando node --watch.', // Consigna
             placeholder: '"scripts": {\n  "start": "node index.js",\n  "dev": "node --watch index.js"\n}', // Código guía
@@ -177,7 +177,7 @@
             test: v => /"scripts"\s*:/.test(v) && /node\s+--watch/.test(v) // Validación
         },
         // Reto práctico específico para el módulo Módulos en Node.js
-        'Modulos': {
+        '06. Modulos': {
             title: 'Reto Node.js Módulos: Exportar e Importar', // Título del reto
             desc: 'Exporta una función saludar con module.exports (CommonJS) o export (ESM) e impórtala desde otro archivo.', // Consigna
             placeholder: "// saludo.js\nmodule.exports = { saludar: nombre => `Hola ${nombre}` };\n// app.js\nconst { saludar } = require('./saludo.js');", // Código guía
@@ -186,7 +186,7 @@
             test: v => (/(module\.exports|exports\.)/.test(v) && /require\s*\(/.test(v)) || (/export\s+/.test(v) && /import\s+/.test(v)) // Validación
         },
         // Reto práctico específico para el módulo REPL de Node.js
-        'REPL': {
+        '04. REPL': {
             title: 'Reto Node.js REPL: Función de Avance Segura', // Título del reto
             desc: 'Crea una función flecha calcularAvance(completados, total) que devuelva 0 si total === 0 y el porcentaje en caso contrario.', // Consigna
             placeholder: "const calcularAvance = (completados, total) =>\n  total === 0 ? 0 : (completados / total) * 100;", // Código guía
@@ -195,7 +195,7 @@
             test: v => /=>/.test(v) && /total\s*===\s*0/.test(v) && /100/.test(v) // Validación
         },
         // Reto práctico específico para el módulo Fundamentos de Node.js
-        'Fundamentos': {
+        '02. Fundamentos': {
             title: 'Reto Node.js Fundamentos: Servidor HTTP Básico', // Título del reto
             desc: 'Importa node:http con require y crea un servidor usando http.createServer que responda con res.end().', // Consigna
             placeholder: "const http = require('node:http');\nconst server = http.createServer((req, res) => {\n  res.end('Hola Node.js');\n});", // Código guía
@@ -628,7 +628,7 @@
     });
 
     // Reto Práctico inventado por módulo
-    const ch = CHALLENGES[topicFolder] || {
+    const ch = CHALLENGES[topicFolder] || CHALLENGES[topicFolder.replace(/^\d+\.\s*/, "")] || {
         title: `Reto Práctico: ${topicFolder}`,
         desc: `Escribe un fragmento de código aplicando lo visto en "${topicFolder}" (mínimo 15 caracteres) y verifícalo.`,
         placeholder: `// Escribe aquí tu práctica de ${topicFolder}\n`,
@@ -717,10 +717,10 @@
 
     // 6. Navegación directa entre módulos del mismo nivel (⬅ Anterior / Siguiente ➡)
     const COURSE_MODULES = { // Mapa ordenado de carpetas de módulos por nivel
-        'HTML y CSS': ['HTML BASICO', 'HTML avanzado', 'CSS BASICO', 'CSS avanzado', 'Formularios', 'Flexbox', 'Grid', 'Animaciones', 'Funciones Avanzadas', 'Responsive Design'],
-        'JAVASCRIPT MID LEVEL': ['Window', 'Objetos Barprop', 'Location', 'Screen y Scroll', 'Resize y Move', 'Eventos', 'Switch', 'Try-Catch', 'Temporizadores', 'Callbacks', 'Promesas', 'Async y Await', 'Datos Estructurados (JSON)', 'Expresiones Regulares', 'Peticiones HTTP', 'Ajax', 'Fetch', 'Libreria Axios', 'Codigo Obsoleto', 'Pestañas DevTools'],
-        'JAVASCRIPT MASTER LEVEL': ['Modo Estricto', 'Operador Ternario', 'Funciones Flecha', 'Prototipos', 'Memoization', 'Objeto Date', 'Objeto Screen', 'Navigator', 'Matchmedia', 'Visibility Change', 'Historial', 'Geolocalization', 'Drag & Drop', 'File Reader', 'Canvas', 'Local Storage', 'Cookies', 'IndexedDB', 'Intersection Observer', 'Apis', 'Cache', 'Notifications', 'Web Workers', 'Service Workers'],
-        'NODE': ['Introduccion', 'Fundamentos', 'Instalacion', 'REPL', 'JavaScriptModerno', 'Modulos', 'NPM', 'JSON', 'Asincronia', 'ArchivosNativos', 'Process', 'EventosStreams', 'CryptoSeguridad', 'HttpApi', 'Testing']
+        'HTML y CSS': ['01. HTML BASICO', '02. HTML avanzado', '03. CSS BASICO', '04. CSS avanzado', '05. Formularios', '06. Flexbox', '07. Grid', '08. Animaciones', '09. Funciones Avanzadas', '10. Responsive Design'],
+        'JAVASCRIPT MID LEVEL': ['01. Window', '02. Objetos Barprop', '03. Location', '04. Screen y Scroll', '05. Resize y Move', '06. Eventos', '07. Switch', '08. Try-Catch', '09. Temporizadores', '10. Callbacks', '11. Promesas', '12. Async y Await', '13. Datos Estructurados (JSON)', '14. Expresiones Regulares', '15. Peticiones HTTP', '16. Ajax', '17. Fetch', '18. Libreria Axios', '19. Codigo Obsoleto', '20. Pestañas DevTools'],
+        'JAVASCRIPT MASTER LEVEL': ['01. Modo Estricto', '02. Operador Ternario', '03. Funciones Flecha', '04. Prototipos', '05. Memoization', '06. Objeto Date', '07. Objeto Screen', '08. Navigator', '09. Matchmedia', '10. Visibility Change', '11. Historial', '12. Geolocalization', '13. Drag & Drop', '14. File Reader', '15. Canvas', '16. Local Storage', '17. Cookies', '18. IndexedDB', '19. Intersection Observer', '20. Apis', '21. Cache', '22. Notifications', '23. Web Workers', '24. Service Workers'],
+        'NODE': ['01. Introduccion', '02. Fundamentos', '03. Instalacion', '04. REPL', '05. JavaScriptModerno', '06. Modulos', '07. NPM', '08. JSON', '09. Asincronia', '10. ArchivosNativos', '11. Process', '12. EventosStreams', '13. CryptoSeguridad', '14. HttpApi', '15. Testing']
     };
     const SUBMODULE_GROUPS = { // Listas de submódulos con navegación Anterior/Siguiente propia
         'Eventos': ['Handlers', 'Event Flow', 'Eventos de Mouse', 'Eventos de Teclado', 'Eventos de Interfaz'],
@@ -729,15 +729,15 @@
     };
     // Mapa agrupado de submódulos HTML y CSS: evita repetir el nombre del módulo padre en cada entrada
     const HTML_CSS_GROUPS = {
-        'HTML BASICO': [
-            ['Titulos y Parrafos/Titulos y parrafos.html', 'Títulos y Párrafos'],
+        '01. HTML BASICO': [
+            ['01. Titulos y Parrafos/Titulos y parrafos.html', 'Títulos y Párrafos'],
             ['Listas/listas.html', 'Listas'],
             ['Enlaces/enlaces.html', 'Enlaces'],
             ['Imagenes/img.html', 'Imágenes'],
             ['Formularios/formularios.html', 'Formularios Básicos']
         ],
-        'HTML avanzado': [
-            ['HTML Semantico/HTML semantico.html', 'HTML Semántico'],
+        '02. HTML avanzado': [
+            ['01. HTML Semantico/HTML semantico.html', 'HTML Semántico'],
             ['Accesibilidad/accesibilidad.html', 'Accesibilidad'],
             ['Tablas/tablas.html', 'Tablas'],
             ['audio y video/audio y video.html', 'Audio y Video'],
@@ -751,8 +751,8 @@
             ['Emmet/emmet.html', 'Emmet'],
             ['HTML Obsoleto/HTML obsoleto.html', 'HTML Obsoleto']
         ],
-        'CSS avanzado': [
-            ['selectores/selectores.html', 'Selectores'],
+        '04. CSS avanzado': [
+            ['01. selectores/selectores.html', 'Selectores'],
             ['Herencia/herencia.html', 'Herencia'],
             ['Display/display.html', 'Display'],
             ['Position/position_html/position-relative.html', 'Position Relative'],
@@ -768,8 +768,8 @@
             ['Control_flujo_texto/control_texto.html', 'Control de Texto'],
             ['Transition/transition.html', 'Transition']
         ],
-        'Flexbox': [
-            ['Flex_Direction/direction.html', 'Flex Direction'],
+        '06. Flexbox': [
+            ['01. Flex_Direction/direction.html', 'Flex Direction'],
             ['Alineacion/alineacion.html', 'Alineación Flex'],
             ['Wrap y Flow/wrap_flow.html', 'Wrap y Flow'],
             ['Grow,Shrink y Basis/grow.html', 'Grow, Shrink y Basis'],
@@ -777,8 +777,8 @@
             ['Align Self/align.html', 'Align Self'],
             ['Layout/layout.html', 'Layout Flexbox']
         ],
-        'Grid': [
-            ['Principios/grid.html', 'Principios de Grid'],
+        '07. Grid': [
+            ['01. Principios/grid.html', 'Principios de Grid'],
             ['Auto y FR/auto.html', 'Auto y FR'],
             ['Repeat/repeat.html', 'Repeat'],
             ['Gap/gap.html', 'Gap'],
@@ -790,16 +790,16 @@
             ['Dinamico(Responsive)/dinamico.html', 'Grid Dinámico'],
             ['Subgrid/subgrid.html', 'Subgrid']
         ],
-        'Animaciones': [
-            ['Animaciones/animaciones.html', 'Keyframes Base'],
+        '08. Animaciones': [
+            ['01. Animaciones/animaciones.html', 'Keyframes Base'],
             ['Botones Animados/botones.html', 'Botones Animados'],
             ['Texto/texto.html', 'Texto Animado'],
             ['Transiciones (Repaso)/transiciones.html', 'Transiciones'],
             ['Scroll/Scroll Container/scroll.html', 'Scroll Container'],
             ['Scroll/View/view.html', 'Scroll View']
         ],
-        'Funciones Avanzadas': [
-            ['Variables/variables.html', 'Variables CSS'],
+        '09. Funciones Avanzadas': [
+            ['01. Variables/variables.html', 'Variables CSS'],
             ['Calc/calc.html', 'Calc()'],
             ['Max Min Clamp/max-min.html', 'Max, Min y Clamp'],
             ['Unidades del Viewport/unidades.html', 'Unidades Viewport'],
@@ -810,8 +810,8 @@
             ['Initial Letter/initial.html', 'Initial Letter'],
             ['Scroll/scroll.html', 'Scroll Snap']
         ],
-        'Responsive Design': [
-            ['Mobile Design/mobile.html', 'Mobile-First'],
+        '10. Responsive Design': [
+            ['01. Mobile Design/mobile.html', 'Mobile-First'],
             ['Media Queries/mediaq.html', 'Media Queries'],
             ['Container Queries/container.html', 'Container Queries'],
             ['Feature Queries/features.html', 'Feature Queries'],
@@ -842,13 +842,13 @@
                 const p = HTML_CSS_SUBMODULES[htmlSubIdx - 1]; // Declara e inicializa variable local
                 prevTarget = { href: encodeURI(`${toCourseRoot}${p.path}`), label: p.label };
             } else {
-                prevTarget = { href: encodeURI(`${toCourseRoot}Responsive Design/index.html`), label: 'Responsive Design' };
+                prevTarget = { href: encodeURI(`${toCourseRoot}10. Responsive Design/index.html`), label: 'Responsive Design' };
             }
             if (htmlSubIdx < HTML_CSS_SUBMODULES.length - 1) { // Evalúa condición lógica
                 const n = HTML_CSS_SUBMODULES[htmlSubIdx + 1]; // Declara e inicializa variable local
                 nextTarget = { href: encodeURI(`${toCourseRoot}${n.path}`), label: n.label };
             } else {
-                nextTarget = { href: encodeURI(`${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Variables/index.html`), label: 'JS Junior: Variables' };
+                nextTarget = { href: encodeURI(`${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/01. Variables/index.html`), label: 'JS Junior: Variables' };
             }
         } else {
             const prevMod = modIdx > 0 ? levelList[modIdx - 1] : null; // Módulo anterior si existe
@@ -858,14 +858,14 @@
             const CROSS_COURSE = !subGroupKey ? {
                 'HTML y CSS': { next: { href: `${toCourseRoot}${HTML_CSS_SUBMODULES[0].path}`, label: HTML_CSS_SUBMODULES[0].label } },
                 'JAVASCRIPT MID LEVEL': {
-                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Dom/index.html`, label: 'JS Junior: Dom' },
-                    next: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Modo Estricto/index.html`, label: 'JS Master: Modo Estricto' }
+                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/13. Dom/index.html`, label: 'JS Junior: Dom' },
+                    next: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/01. Modo Estricto/index.html`, label: 'JS Master: Modo Estricto' }
                 },
                 'JAVASCRIPT MASTER LEVEL': {
-                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/Pestañas DevTools/index.html`, label: 'JS Mid: DevTools' },
-                    next: { href: `${toPortalRoot}NODE/Introduccion/index.html`, label: 'Node.js: Introduccion' }
+                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/20. Pestañas DevTools/index.html`, label: 'JS Mid: DevTools' },
+                    next: { href: `${toPortalRoot}NODE/01. Introduccion/index.html`, label: 'Node.js: Introduccion' }
                 },
-                'NODE': { prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Service Workers/index.html`, label: 'JS Master: Service Workers' } }
+                'NODE': { prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/24. Service Workers/index.html`, label: 'JS Master: Service Workers' } }
             }[courseFolder] : null;
 
             prevTarget = prevMod ? { href: encodeURI(`../${prevMod}/index.html`), label: prevMod } : (CROSS_COURSE?.prev ? { href: encodeURI(CROSS_COURSE.prev.href), label: CROSS_COURSE.prev.label } : null);

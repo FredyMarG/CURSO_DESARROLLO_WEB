@@ -3,119 +3,967 @@
 
 // Arreglo maestro que contiene todos los módulos, guías interactivas, ejercicios, proyectos y documentación del curso
 const modules = [
-  // --- SECCIÓN: NODE.JS (Backend, Entorno de Ejecución y APIs) ---
+  // --- SECCIÓN: HTML Y CSS (Guías Dinámicas, Prácticas y Proyectos) ---
+  // 0. Mega-Portal Unificado HTML5 y CSS3
   {
-    cat: "node", // Categoría Node.js
-    title: "01. Introducción a Node.js", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "Qué es Node.js, Frontend vs Backend, diferencias con el navegador, usos reales y primer script CLI.", // Descripción breve
-    href: "NODE/Introduccion/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "01. 🎨 Mega-Portal HTML5 y CSS3 (Ruta Completa)",
+    tag: "Hub Completo",
+    desc: "Mapa completo paso a paso con todos los temas, subtemas, guías de 10 slides, simuladores, proyectos y apuntes.",
+    href: "HTML y CSS/index.html",
+  },
+  // 1. Guías Dinámicas Interactivas (10 Slides con Simulador, Quiz y Laboratorio)
+  {
+    cat: "htmlcss",
+    title: "02. HTML Básico (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Estructura base HTML5, títulos, párrafos, enlaces, imágenes, listas, probador de inputs, quiz y laboratorio.",
+    href: "HTML y CSS/01. HTML BASICO/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "02. Fundamentos de Node.js", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "Ciclo Cliente-Servidor HTTP, npm, package.json, process.argv, node:http y API de bienvenida.", // Descripción breve
-    href: "NODE/Fundamentos/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "03. HTML Avanzado (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "HTML semántico, formularios avanzados, tablas, multimedia, lazy loading, inspector semántico, quiz y lab.",
+    href: "HTML y CSS/02. HTML avanzado/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "03. Instalación y Entorno de Node.js", // Título visible en la tarjeta
-    tag: "13 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "LTS vs Current, .msi vs winget, nvm-windows, PATH, PowerShell, node --watch y --env-file=.env.", // Descripción breve
-    href: "NODE/Instalacion/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "04. CSS Básico (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Selectores, Box Model, simulador border-box, unidades de medida, colores, tipografía, sombras, quiz y lab.",
+    href: "HTML y CSS/03. CSS BASICO/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "04. REPL de Node.js", // Título visible en la tarjeta
-    tag: "13 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "Ciclo Read-Eval-Print-Loop, comandos .help/.save/.load/.editor, await directo y prototipo catálogo.", // Descripción breve
-    href: "NODE/REPL/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "05. CSS Avanzado (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Cascada, especificidad, simulador position/z-index, pseudoclases, pseudoelementos, BEM, quiz y lab.",
+    href: "HTML y CSS/04. CSS avanzado/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "05. JavaScript Moderno para Node.js", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "ES6+: const/let y TDZ, arrow functions, map/filter/reduce, destructuring, ?. y ??, Set/Map y async/await.", // Descripción breve
-    href: "NODE/JavaScriptModerno/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "06. Formularios y Validación (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Etiquetas <form>, <label>, inputs HTML5, validación nativa, :valid/:invalid y FormData.",
+    href: "HTML y CSS/05. Formularios/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "06. Módulos en Node.js", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "CommonJS (require/module.exports), ESM (import/export), resolución de rutas y separación por capas.", // Descripción breve
-    href: "NODE/Modulos/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "07. Flexbox (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Eje principal y cruzado, simulador Flexbox en vivo, grow/shrink/basis, patrones reales, quiz y lab.",
+    href: "HTML y CSS/06. Flexbox/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "07. NPM y Gestión de Paquetes", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "package.json, SemVer (^ vs ~), dependencies vs devDependencies, package-lock.json, npm ci, npx y audit.", // Descripción breve
-    href: "NODE/NPM/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "08. CSS Grid (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Unidades fr, repeat(), minmax(), simulador Grid en vivo, áreas, Subgrid, quiz y laboratorio.",
+    href: "HTML y CSS/07. Grid/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "08. JSON en Node.js", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "Características (RFC 8259), los 6 tipos válidos, JSON.parse/reviver, stringify/replacer/toJSON y NDJSON.", // Descripción breve
-    href: "NODE/JSON/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "09. Animaciones CSS (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Transiciones vs @keyframes, simulador de curvas cubic-bezier, rendimiento GPU 60 FPS, scroll, quiz y lab.",
+    href: "HTML y CSS/08. Animaciones/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "09. Arquitectura Interna y Asincronía", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "V8, Event Loop, Microtasks vs Macrotasks, callbacks, Promesas, async/await y fetch() con timeout.", // Descripción breve
-    href: "NODE/Asincronia/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "10. Funciones CSS Avanzadas (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Variables CSS, simulador clamp() y color-mix(), calc(), dvh, clip-path, backdrop-filter, quiz y lab.",
+    href: "HTML y CSS/09. Funciones Avanzadas/index.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "10. Módulos Nativos y Archivos", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "APIs nativas: node:fs/promises, node:path, node:os, node:console, node:timers/promises y seguridad.", // Descripción breve
-    href: "NODE/ArchivosNativos/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "11. Responsive Design (Guía Interactiva)",
+    tag: "14 Slides",
+    desc: "Mobile First, simulador de breakpoints, Media Queries, Container Queries, srcset/<picture>, quiz y lab.",
+    href: "HTML y CSS/10. Responsive Design/index.html",
+  },
+
+  // 2. Prácticas por Temática — HTML Básico
+  {
+    cat: "htmlcss",
+    title: "12. HTML Básico: Títulos y Párrafos",
+    tag: "HTML Básico",
+    desc: "Jerarquía de encabezados h1–h6 y formato de párrafos.",
+    href: "HTML y CSS/01. HTML BASICO/01. Titulos y Parrafos/Titulos y parrafos.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "11. Control del Proceso (node:process)", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "process.env y .env nativo, process.argv + util.parseArgs(), stdin/stdout/stderr, exitCode y SIGINT/SIGTERM.", // Descripción breve
-    href: "NODE/Process/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "13. HTML Básico: Listas",
+    tag: "HTML Básico",
+    desc: "Listas ordenadas <ol>, desordenadas <ul> y elementos <li>.",
+    href: "HTML y CSS/01. HTML BASICO/02. Listas/listas.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "12. Eventos y Streams en Node.js", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "EventEmitter (on, once, off, 'error'), Readable/Writable/Transform por chunks, backpressure y pipeline().", // Descripción breve
-    href: "NODE/EventosStreams/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "14. HTML Básico: Enlaces",
+    tag: "HTML Básico",
+    desc: "Navegación con etiquetas <a>, rutas relativas y target.",
+    href: "HTML y CSS/01. HTML BASICO/03. Enlaces/enlaces.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "13. Criptografía y Seguridad", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "node:crypto: randomUUID, randomBytes, SHA-256, HMAC, scrypt con sal, AES-256-GCM y timingSafeEqual().", // Descripción breve
-    href: "NODE/CryptoSeguridad/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "15. HTML Básico: Imágenes",
+    tag: "HTML Básico",
+    desc: "Inserción de imágenes con <img>, src y texto alternativo alt.",
+    href: "HTML y CSS/01. HTML BASICO/04. Imagenes/img.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "14. Servidores HTTP y APIs REST", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "node:http, new URL() + URLSearchParams, lectura de body JSON por chunks, códigos HTTP, CORS y fetch().", // Descripción breve
-    href: "NODE/HttpApi/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "16. HTML Básico: Formularios",
+    tag: "HTML Básico",
+    desc: "Campos de entrada <input>, botones y envío básico.",
+    href: "HTML y CSS/01. HTML BASICO/05. Formularios/formularios.html",
+  },
+
+  // 4. Prácticas de HTML Avanzado
+  {
+    cat: "htmlcss",
+    title: "17. HTML Avanzado: HTML Semántico",
+    tag: "HTML Avanzado",
+    desc: "Uso de <header>, <nav>, <main>, <article>, <aside> y <footer>.",
+    href: "HTML y CSS/02. HTML avanzado/01. HTML Semantico/HTML semantico.html",
   },
   {
-    cat: "node", // Categoría Node.js
-    title: "15. Testing Nativo (node:test)", // Título visible en la tarjeta
-    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
-    desc: "node:test, node:assert/strict (equal, deepEqual, throws, rejects), describe/it, mkdtemp() y t.mock.fn().", // Descripción breve
-    href: "NODE/Testing/index.html", // Ruta relativa al módulo interactivo
+    cat: "htmlcss",
+    title: "18. HTML Avanzado: Accesibilidad (ARIA)",
+    tag: "HTML Avanzado",
+    desc: "Buenas prácticas de accesibilidad web y atributos ARIA.",
+    href: "HTML y CSS/02. HTML avanzado/02. Accesibilidad/accesibilidad.html",
   },
-  // Acceso directo a la documentación técnica de Node.js
   {
-    cat: "node", // Categoría Node.js
-    title: "Documentación Completa Node.js", // Título visible en la tarjeta
-    tag: "15 Guías MD", // Etiqueta de guías Markdown
-    desc: "Guías teóricas de los 15 módulos de Node.js, ejercicios y cheatsheets.", // Descripción breve
-    href: "NODE/Documentacion/index.html", // Ruta relativa al lector de documentación
+    cat: "htmlcss",
+    title: "19. HTML Avanzado: Tablas",
+    tag: "HTML Avanzado",
+    desc: "Tablas semánticas con <thead>, <tbody>, <th> y colspan.",
+    href: "HTML y CSS/02. HTML avanzado/03. Tablas/tablas.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "20. HTML Avanzado: Audio y Video",
+    tag: "HTML Avanzado",
+    desc: "Reproducción multimedia nativa con <audio> y <video>.",
+    href: "HTML y CSS/02. HTML avanzado/04. audio y video/audio y video.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "21. HTML Avanzado: Lazy Loading",
+    tag: "HTML Avanzado",
+    desc: "Carga diferida de recursos con loading='lazy'.",
+    href: "HTML y CSS/02. HTML avanzado/05. Lazy load/lazy.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "22. HTML Avanzado: Select, Datalist y Option",
+    tag: "HTML Avanzado",
+    desc: "Listas desplegables y autocompletado nativo en formularios.",
+    href: "HTML y CSS/02. HTML avanzado/06. Select Datalist y Option/selec,datalist y option.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "23. HTML Avanzado: Fieldset y Legend",
+    tag: "HTML Avanzado",
+    desc: "Agrupación semántica de controles de formulario.",
+    href: "HTML y CSS/02. HTML avanzado/07. Fieldset y Legend/fieldset y legend.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "24. HTML Avanzado: Textarea y Labels",
+    tag: "HTML Avanzado",
+    desc: "Áreas de texto multilínea y vinculación accesible con <label>.",
+    href: "HTML y CSS/02. HTML avanzado/08. Textarea y Labels/text-area y labels.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "25. HTML Avanzado: Details y Summary",
+    tag: "HTML Avanzado",
+    desc: "Componentes desplegables nativos sin JavaScript.",
+    href: "HTML y CSS/02. HTML avanzado/09. Details y Summary/details y summary.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "26. HTML Avanzado: Enlaces Avanzados",
+    tag: "HTML Avanzado",
+    desc: "Descargas, anclas internas, tel:, mailto: y seguridad.",
+    href: "HTML y CSS/02. HTML avanzado/10. Enlaces avanzados/enlaces avanzado.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "27. HTML Avanzado: Metatags e Iconos",
+    tag: "HTML Avanzado",
+    desc: "Comentarios, favicons y meta etiquetas SEO/OpenGraph.",
+    href: "HTML y CSS/02. HTML avanzado/11. Comentarios Metatags Iconos/comentarios-metatags-iconos.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "28. HTML Avanzado: Emmet",
+    tag: "HTML Avanzado",
+    desc: "Abreviaturas rápidas para generar estructura HTML.",
+    href: "HTML y CSS/02. HTML avanzado/12. Emmet/emmet.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "29. HTML Avanzado: HTML Obsoleto",
+    tag: "HTML Avanzado",
+    desc: "Etiquetas deprecadas en HTML5 y sus reemplazos modernos.",
+    href: "HTML y CSS/02. HTML avanzado/13. HTML Obsoleto/HTML obsoleto.html",
+  },
+
+  // 5. Prácticas de CSS Básico (integradas en CSS Básico: Guía Interactiva)
+  // 6. Prácticas de CSS Avanzado
+  {
+    cat: "htmlcss",
+    title: "30. CSS Avanzado: Selectores",
+    tag: "CSS Avanzado",
+    desc: "Selectores de atributo, combinadores y jerarquía.",
+    href: "HTML y CSS/04. CSS avanzado/01. selectores/selectores.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "31. CSS Avanzado: Herencia",
+    tag: "CSS Avanzado",
+    desc: "Propiedades heredables, inherit, initial y unset.",
+    href: "HTML y CSS/04. CSS avanzado/02. Herencia/herencia.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "32. CSS Avanzado: Display",
+    tag: "CSS Avanzado",
+    desc: "Comportamiento de cajas block, inline, inline-block y none.",
+    href: "HTML y CSS/04. CSS avanzado/03. Display/display.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "33. CSS Avanzado: Position Relative",
+    tag: "CSS Avanzado",
+    desc: "Desplazamiento relativo y contexto de referencia.",
+    href: "HTML y CSS/04. CSS avanzado/04. Position/position_html/position-relative.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "34. CSS Avanzado: Position Absolute",
+    tag: "CSS Avanzado",
+    desc: "Posicionamiento absoluto respecto al ancestro posicionado.",
+    href: "HTML y CSS/04. CSS avanzado/04. Position/position_html/position-absolute.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "35. CSS Avanzado: Position Fixed",
+    tag: "CSS Avanzado",
+    desc: "Elementos fijos respecto a la ventana del navegador.",
+    href: "HTML y CSS/04. CSS avanzado/04. Position/position_html/position-fixed.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "36. CSS Avanzado: Position Sticky",
+    tag: "CSS Avanzado",
+    desc: "Encabezados pegajosos al hacer scroll.",
+    href: "HTML y CSS/04. CSS avanzado/04. Position/position_html/position-sticky.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "37. CSS Avanzado: Pseudoclases",
+    tag: "CSS Avanzado",
+    desc: "Estados :hover, :focus, :nth-child() y :not().",
+    href: "HTML y CSS/04. CSS avanzado/05. Pseudoclases/pseudoclases.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "38. CSS Avanzado: Pseudoelementos",
+    tag: "CSS Avanzado",
+    desc: "Elementos virtuales ::before, ::after y ::first-letter.",
+    href: "HTML y CSS/04. CSS avanzado/06. Pseudoelementos/pseudoelementos.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "39. CSS Avanzado: Metodología BEM",
+    tag: "CSS Avanzado",
+    desc: "Nomenclatura Block__Element--Modifier para CSS escalable.",
+    href: "HTML y CSS/04. CSS avanzado/07. BEM/bem.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "40. CSS Avanzado: Object Fit & Position",
+    tag: "CSS Avanzado",
+    desc: "Recorte y encuadre de imágenes con cover y contain.",
+    href: "HTML y CSS/04. CSS avanzado/08. Object Fit_Position/fit_position.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "41. CSS Avanzado: Overflow",
+    tag: "CSS Avanzado",
+    desc: "Control de desbordamiento con hidden, scroll y auto.",
+    href: "HTML y CSS/04. CSS avanzado/09. Overflow/overflow.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "42. CSS Avanzado: Outline",
+    tag: "CSS Avanzado",
+    desc: "Contornos externos y foco accesible sin mover el layout.",
+    href: "HTML y CSS/04. CSS avanzado/10. Outline/outline.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "43. CSS Avanzado: Control de Flujo de Texto",
+    tag: "CSS Avanzado",
+    desc: "Ajuste de palabras largas, white-space y text-overflow.",
+    href: "HTML y CSS/04. CSS avanzado/11. Control_flujo_texto/control_texto.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "44. CSS Avanzado: Transition",
+    tag: "CSS Avanzado",
+    desc: "Transiciones suaves entre cambios de estado.",
+    href: "HTML y CSS/04. CSS avanzado/12. Transition/transition.html",
+  },
+
+  // 7. Prácticas de Flexbox
+  {
+    cat: "htmlcss",
+    title: "45. Flexbox: Flex Direction",
+    tag: "Flexbox",
+    desc: "Dirección del eje principal: row, row-reverse, column.",
+    href: "HTML y CSS/06. Flexbox/01. Flex_Direction/direction.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "46. Flexbox: Alineación",
+    tag: "Flexbox",
+    desc: "Distribución con justify-content y align-items.",
+    href: "HTML y CSS/06. Flexbox/02. Alineacion/alineacion.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "47. Flexbox: Wrap y Flow",
+    tag: "Flexbox",
+    desc: "Saltos de línea automáticos con flex-wrap y flex-flow.",
+    href: "HTML y CSS/06. Flexbox/03. Wrap y Flow/wrap_flow.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "48. Flexbox: Grow, Shrink y Basis",
+    tag: "Flexbox",
+    desc: "Crecimiento, encogimiento y tamaño base de ítems flex.",
+    href: "HTML y CSS/06. Flexbox/04. Grow,Shrink y Basis/grow.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "49. Flexbox: Order",
+    tag: "Flexbox",
+    desc: "Reordenamiento visual de elementos flex sin tocar HTML.",
+    href: "HTML y CSS/06. Flexbox/05. Order/order.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "50. Flexbox: Align Self",
+    tag: "Flexbox",
+    desc: "Alineación individual de un hijo en el eje transversal.",
+    href: "HTML y CSS/06. Flexbox/06. Align Self/align.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "51. Flexbox: Layout Completo",
+    tag: "Flexbox",
+    desc: "Maquetación práctica de interfaz usando Flexbox.",
+    href: "HTML y CSS/06. Flexbox/07. Layout/layout.html",
+  },
+
+  // 8. Prácticas de CSS Grid
+  {
+    cat: "htmlcss",
+    title: "52. Grid: Principios",
+    tag: "CSS Grid",
+    desc: "Creación de cuadrículas con display: grid, filas y columnas.",
+    href: "HTML y CSS/07. Grid/01. Principios/grid.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "53. Grid: Auto y FR",
+    tag: "CSS Grid",
+    desc: "Reparto proporcional del espacio libre con la unidad fr.",
+    href: "HTML y CSS/07. Grid/02. Auto y FR/auto.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "54. Grid: Repeat",
+    tag: "CSS Grid",
+    desc: "Definición compacta de pistas repetitivas con repeat().",
+    href: "HTML y CSS/07. Grid/03. Repeat/repeat.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "55. Grid: Gap",
+    tag: "CSS Grid",
+    desc: "Separación entre filas y columnas sin márgenes extras.",
+    href: "HTML y CSS/07. Grid/04. Gap/gap.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "56. Grid: Row y Column",
+    tag: "CSS Grid",
+    desc: "Expansión de celdas con grid-column, grid-row y span.",
+    href: "HTML y CSS/07. Grid/05. Row-Column/row-column.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "57. Grid: Áreas (Template Areas)",
+    tag: "CSS Grid",
+    desc: "Maquetación visual nombrando áreas con grid-template-areas.",
+    href: "HTML y CSS/07. Grid/06. Area/area.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "58. Grid: Alineación",
+    tag: "CSS Grid",
+    desc: "Alineación de ítems y pistas con place-items y place-content.",
+    href: "HTML y CSS/07. Grid/07. Alineacion/alineacion.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "59. Grid: Explícito e Implícito",
+    tag: "CSS Grid",
+    desc: "Control de pistas automáticas con grid-auto-rows y flow.",
+    href: "HTML y CSS/07. Grid/08. Grid Explicito e Implicito/exp-imp.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "60. Grid: Dense",
+    tag: "CSS Grid",
+    desc: "Relleno automático de huecos con grid-auto-flow: dense.",
+    href: "HTML y CSS/07. Grid/09. Dense/dense.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "61. Grid: Dinámico (Responsive)",
+    tag: "CSS Grid",
+    desc: "Grillas adaptables con auto-fit, auto-fill y minmax().",
+    href: "HTML y CSS/07. Grid/10. Dinamico(Responsive)/dinamico.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "62. Grid: Subgrid",
+    tag: "CSS Grid",
+    desc: "Alineación de hijos anidados con la cuadrícula del padre.",
+    href: "HTML y CSS/07. Grid/11. Subgrid/subgrid.html",
+  },
+
+  // 9. Prácticas de Animaciones
+  {
+    cat: "htmlcss",
+    title: "63. Animaciones: Keyframes Base",
+    tag: "Animaciones",
+    desc: "Creación de animaciones declarativas con @keyframes.",
+    href: "HTML y CSS/08. Animaciones/01. Animaciones/animaciones.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "64. Animaciones: Botones Animados",
+    tag: "Animaciones",
+    desc: "Microinteracciones y efectos hover en botones.",
+    href: "HTML y CSS/08. Animaciones/02. Botones Animados/botones.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "65. Animaciones: Texto Animado",
+    tag: "Animaciones",
+    desc: "Efectos de entrada, escritura y degradados en texto.",
+    href: "HTML y CSS/08. Animaciones/03. Texto/texto.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "66. Animaciones: Transiciones (Repaso)",
+    tag: "Animaciones",
+    desc: "Repaso práctico de timing-functions y transiciones.",
+    href: "HTML y CSS/08. Animaciones/04. Transiciones (Repaso)/transiciones.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "67. Animaciones: Scroll Container",
+    tag: "Animaciones",
+    desc: "Animaciones vinculadas al progreso de scroll del contenedor.",
+    href: "HTML y CSS/08. Animaciones/05. Scroll/Scroll Container/scroll.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "68. Animaciones: Scroll View",
+    tag: "Animaciones",
+    desc: "Animaciones activadas al entrar en el viewport con view().",
+    href: "HTML y CSS/08. Animaciones/05. Scroll/View/view.html",
+  },
+
+  // 10. Prácticas de Funciones Avanzadas
+  {
+    cat: "htmlcss",
+    title: "69. Funciones Avanzadas: Variables CSS",
+    tag: "CSS Moderno",
+    desc: "Custom properties (--var) y temas dinámicos.",
+    href: "HTML y CSS/09. Funciones Avanzadas/01. Variables/variables.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "70. Funciones Avanzadas: Calc()",
+    tag: "CSS Moderno",
+    desc: "Operaciones matemáticas mezclando unidades en CSS.",
+    href: "HTML y CSS/09. Funciones Avanzadas/02. Calc/calc.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "71. Funciones Avanzadas: Min, Max y Clamp",
+    tag: "CSS Moderno",
+    desc: "Dimensiones y tipografías fluidas con límites seguros.",
+    href: "HTML y CSS/09. Funciones Avanzadas/03. Max Min Clamp/max-min.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "72. Funciones Avanzadas: Unidades del Viewport",
+    tag: "CSS Moderno",
+    desc: "Uso de vw, vh, dvh, svh y lvh en pantallas modernas.",
+    href: "HTML y CSS/09. Funciones Avanzadas/04. Unidades del Viewport/unidades.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "73. Funciones Avanzadas: Color Mix",
+    tag: "CSS Moderno",
+    desc: "Mezcla nativa de colores en CSS con color-mix().",
+    href: "HTML y CSS/09. Funciones Avanzadas/05. Color MIx/color.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "74. Funciones Avanzadas: Filter y Backdrop",
+    tag: "CSS Moderno",
+    desc: "Efectos blur, desenfoque de fondo y glassmorphism.",
+    href: "HTML y CSS/09. Funciones Avanzadas/06. Filter y Backdrop/filter.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "75. Funciones Avanzadas: Clip Path",
+    tag: "CSS Moderno",
+    desc: "Recortes poligonales, círculos y máscaras geométricas.",
+    href: "HTML y CSS/09. Funciones Avanzadas/07. Clip Path/clip.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "76. Funciones Avanzadas: Transform",
+    tag: "CSS Moderno",
+    desc: "Traslación, rotación, escala e inclinación 2D/3D.",
+    href: "HTML y CSS/09. Funciones Avanzadas/08. Transform/transform.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "77. Funciones Avanzadas: Initial Letter",
+    tag: "CSS Moderno",
+    desc: "Letras capitales estilo editorial con initial-letter.",
+    href: "HTML y CSS/09. Funciones Avanzadas/09. Initial Letter/initial.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "78. Funciones Avanzadas: Scroll",
+    tag: "CSS Moderno",
+    desc: "Comportamiento de scroll suave y scroll-snap.",
+    href: "HTML y CSS/09. Funciones Avanzadas/10. Scroll/scroll.html",
+  },
+
+  // 11. Prácticas de Responsive Design
+  {
+    cat: "htmlcss",
+    title: "79. Responsive: Mobile Design",
+    tag: "Responsive",
+    desc: "Principios de diseño enfocado en dispositivos móviles.",
+    href: "HTML y CSS/10. Responsive Design/01. Mobile Design/mobile.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "80. Responsive: Media Queries",
+    tag: "Responsive",
+    desc: "Puntos de quiebre con @media (min-width / max-width).",
+    href: "HTML y CSS/10. Responsive Design/02. Media Queries/mediaq.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "81. Responsive: Container Queries",
+    tag: "Responsive",
+    desc: "Componentes adaptables al tamaño de su contenedor padre.",
+    href: "HTML y CSS/10. Responsive Design/03. Container Queries/container.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "82. Responsive: Feature Queries",
+    tag: "Responsive",
+    desc: "Detección de soporte CSS moderno con @supports.",
+    href: "HTML y CSS/10. Responsive Design/04. Feature Queries/features.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "83. Responsive: Bloques Flexibles",
+    tag: "Responsive",
+    desc: "Contenedores fluidos que se adaptan al ancho disponible.",
+    href: "HTML y CSS/10. Responsive Design/05. Bloques Flexibles/bloques_flexibles.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "84. Responsive: Multimedia Flexible",
+    tag: "Responsive",
+    desc: "Imágenes y videos fluidos sin desbordar la pantalla.",
+    href: "HTML y CSS/10. Responsive Design/06. Multimedia Flexible/multimedia.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "85. Responsive: Picture, Source y Media",
+    tag: "Responsive",
+    desc: "Dirección de arte y formatos WebP con <picture>.",
+    href: "HTML y CSS/10. Responsive Design/07. Picture,Source,Media/picture.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "86. Responsive: Srcset y Sizes",
+    tag: "Responsive",
+    desc: "Entrega de imágenes óptimas según resolución y tamaño.",
+    href: "HTML y CSS/10. Responsive Design/08. Srcset y Sizes/src-szs.html",
+  },
+  {
+    cat: "htmlcss",
+    title: "87. Documentación Completa HTML y CSS",
+    tag: "9 Guías MD",
+    desc: "Lector interactivo de apuntes: HTML, CSS, Flexbox, Grid, Animaciones, Responsive, Funciones y Hosting.",
+    href: "HTML y CSS/Documentacion/index.html",
+  },
+
+// --- SECCIÓN: JS JUNIOR LEVEL ---
+  // Práctica de variables (var, let, const)
+  {
+    cat: "junior",
+    title: "01. Variables",
+    tag: "Junior Level",
+    desc: "Declaración, alcance y tipos de datos básicos.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/01. Variables/index.html",
+  },
+  // Práctica de operadores aritméticos y lógicos
+  {
+    cat: "junior",
+    title: "02. Operadores",
+    tag: "Junior Level",
+    desc: "Operadores de asignación, comparación y lógicos.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/02. Operadores/index.html",
+  },
+  // Práctica de concatenación y template literals
+  {
+    cat: "junior",
+    title: "03. Concatenación",
+    tag: "Junior Level",
+    desc: "Unión de textos y uso de Template Strings.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/03. Concatenacion/index.html",
+  },
+  // Práctica de estructuras condicionales if/else
+  {
+    cat: "junior",
+    title: "04. Condicionales",
+    tag: "Junior Level",
+    desc: "Toma de decisiones con if, else if y else.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/04. Condicionales/index.html",
+  },
+  // Práctica de arreglos y métodos fundamentales
+  {
+    cat: "junior",
+    title: "05. Arrays y Métodos",
+    tag: "Junior Level",
+    desc: "Estructuras indexadas y métodos fundamentales.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/05. Arrays/index.html",
+  },
+  // Práctica de bucles while y do...while
+  {
+    cat: "junior",
+    title: "06. Bucles (while / do-while)",
+    tag: "Junior Level",
+    desc: "Repetición controlada de instrucciones.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/06. Bucles/index.html",
+  },
+  // Práctica de bucle for, for...in y for...of
+  {
+    cat: "junior",
+    title: "07. Bucle For",
+    tag: "Junior Level",
+    desc: "Iteración clásica y recorridos sobre colecciones.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/07. For/index.html",
+  },
+  // Práctica de funciones declaradas y expresadas
+  {
+    cat: "junior",
+    title: "08. Funciones",
+    tag: "Junior Level",
+    desc: "Parámetros, retorno de valores y reutilización.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/08. Funciones/index.html",
+  },
+  // Práctica de Programación Orientada a Objetos en JS
+  {
+    cat: "junior",
+    title: "09. POO (Programación Orientada a Objetos)",
+    tag: "Junior Level",
+    desc: "Clases, constructores, herencia y encapsulación.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/09. POO/index.html",
+  },
+  // Práctica de métodos de cadenas de texto
+  {
+    cat: "junior",
+    title: "10. Cadenas (Métodos)",
+    tag: "Junior Level",
+    desc: "Transformación, búsqueda y corte de strings.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/10. Cadenas(Metodos)/index.html",
+  },
+  // Práctica de funciones matemáticas con el objeto Math
+  {
+    cat: "junior",
+    title: "11. Objeto Math",
+    tag: "Junior Level",
+    desc: "Redondeos, raíces, aleatorios y constantes.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/11. Math/index.html",
+  },
+  // Práctica de depuración en consola
+  {
+    cat: "junior",
+    title: "12. Console.log y Depuración",
+    tag: "Junior Level",
+    desc: "Métodos de consola para inspeccionar variables y tablas.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/12. Console.log/index.html",
+  },
+  // Práctica de manipulación del árbol DOM
+  {
+    cat: "junior",
+    title: "13. DOM (Document Object Model)",
+    tag: "Junior Level",
+    desc: "Selección, creación y manipulación de nodos HTML.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/13. Dom/index.html",
+  },
+  // Acceso directo a la carpeta de las 14 guías Markdown de Junior Level
+  {
+    cat: "junior",
+    title: "Documentación Completa Junior Level",
+    tag: "14 Guías MD",
+    desc: "Variables, Operadores, Cadenas, Math, Condicionales.",
+    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html",
+  },
+
+  // --- SECCIÓN: JS MID LEVEL ---
+  {
+    cat: "mid",
+    title: "01. Objeto Window",
+    tag: "Mid Level",
+    desc: "Explora el objeto global del navegador: abrir/cerrar ventanas, alertas, dimensiones y propiedades globales.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/01. Window/index.html",
+  },
+  {
+    cat: "mid",
+    title: "02. Objetos Barprop",
+    tag: "Mid Level",
+    desc: "Inspecciona la visibilidad de barras del navegador (locationbar, menubar, scrollbars, toolbar).",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/02. Objetos Barprop/index.html",
+  },
+  {
+    cat: "mid",
+    title: "03. Objeto Location",
+    tag: "Mid Level",
+    desc: "Lee y manipula la URL actual del navegador mediante window.location (href, pathname, search, reload).",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/03. Location/index.html",
+  },
+  {
+    cat: "mid",
+    title: "04. Screen y Scroll",
+    tag: "Mid Level",
+    desc: "Consulta dimensiones físicas del monitor (window.screen) y controla el desplazamiento (scrollTo, scrollY).",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/04. Screen y Scroll/index.html",
+  },
+  {
+    cat: "mid",
+    title: "05. Resize y Move",
+    tag: "Mid Level",
+    desc: "Controla eventos de redimensionamiento (resize) y métodos de tamaño/posición de ventana.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/05. Resize y Move/index.html",
+  },
+  {
+    cat: "mid",
+    title: "06. Eventos del DOM",
+    tag: "Mid Level",
+    desc: "Domina addEventListener(), propagación (Bubbling/Capturing), eventos de mouse, teclado e interfaz.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/06. Eventos/index.html",
+  },
+  {
+    cat: "mid",
+    title: "07. Eventos: Handlers",
+    tag: "Mid Level",
+    desc: "Registro y remoción de escuchadores de eventos.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/06. Eventos/Handlers/index.html",
+  },
+  {
+    cat: "mid",
+    title: "08. Eventos: Event Flow",
+    tag: "Mid Level",
+    desc: "Propagación de eventos (Bubbling y Capturing).",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/06. Eventos/Event Flow/index.html",
+  },
+  {
+    cat: "mid",
+    title: "09. Eventos de Mouse",
+    tag: "Mid Level",
+    desc: "Interacciones de clic, doble clic y movimiento.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/06. Eventos/Eventos de Mouse/index.html",
+  },
+  {
+    cat: "mid",
+    title: "10. Eventos de Teclado",
+    tag: "Mid Level",
+    desc: "Captura de teclas con keydown, keyup y keypress.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/06. Eventos/Eventos de Teclado/index.html",
+  },
+  {
+    cat: "mid",
+    title: "11. Eventos de Interfaz",
+    tag: "Mid Level",
+    desc: "Eventos load, resize, scroll y select.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/06. Eventos/Eventos de Interfaz/index.html",
+  },
+  {
+    cat: "mid",
+    title: "12. Switch",
+    tag: "Mid Level",
+    desc: "Evaluación múltiple de casos con switch y break.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/07. Switch/index.html",
+  },
+  {
+    cat: "mid",
+    title: "13. Try-Catch y Excepciones",
+    tag: "Mid Level",
+    desc: "Manejo robusto de errores en tiempo de ejecución.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/08. Try-Catch/index.html",
+  },
+  {
+    cat: "mid",
+    title: "14. Temporizadores",
+    tag: "Mid Level",
+    desc: "Control del tiempo con setTimeout, setInterval y clear.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/09. Temporizadores/index.html",
+  },
+  {
+    cat: "mid",
+    title: "15. Callbacks",
+    tag: "Mid Level",
+    desc: "Funciones de retorno y flujo asíncrono base.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/10. Callbacks/index.html",
+  },
+  {
+    cat: "mid",
+    title: "16. Promesas",
+    tag: "Mid Level",
+    desc: "Estados pending, fulfilled, rejected y encadenamiento.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/11. Promesas/index.html",
+  },
+  {
+    cat: "mid",
+    title: "17. Async y Await",
+    tag: "Mid Level",
+    desc: "Asincronía moderna legible con try/catch.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/12. Async y Await/index.html",
+  },
+  {
+    cat: "mid",
+    title: "18. Datos Estructurados (JSON)",
+    tag: "Mid Level",
+    desc: "Serialización y parseo de objetos JSON.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/13. Datos Estructurados (JSON)/index.html",
+  },
+  {
+    cat: "mid",
+    title: "19. Expresiones Regulares (RegExp)",
+    tag: "14 Slides",
+    desc: "Patrones RegExp, flags g/i/m/u, anclas ^/$, clases \\d/\\w/\\s, grupos nombrados y test()/match()/replace().",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/14. Expresiones Regulares/index.html",
+  },
+  {
+    cat: "mid",
+    title: "20. Peticiones HTTP",
+    tag: "Mid Level",
+    desc: "Métodos, cabeceras y códigos de estado HTTP.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/15. Peticiones HTTP/index.html",
+  },
+  {
+    cat: "mid",
+    title: "21. AJAX (XMLHttpRequest)",
+    tag: "Mid Level",
+    desc: "Realiza peticiones asíncronas sin recargar la página mediante XMLHttpRequest y maneja respuestas del servidor.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/16. Ajax/index.html",
+  },
+  {
+    cat: "mid",
+    title: "22. AJAX (Editor)",
+    tag: "Mid Level",
+    desc: "Peticiones asíncronas clásicas con XMLHttpRequest.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/16. Ajax/Ajax Editor/index.html",
+  },
+  {
+    cat: "mid",
+    title: "23. AJAX (Htdocs)",
+    tag: "Mid Level",
+    desc: "Práctica de AJAX en entorno de servidor local.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/16. Ajax/Ajax Htdocs/index.html",
+  },
+  {
+    cat: "mid",
+    title: "24. Fetch API",
+    tag: "Mid Level",
+    desc: "Peticiones HTTP modernas en JavaScript.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/17. Fetch/index.html",
+  },
+  {
+    cat: "mid",
+    title: "25. Librería Axios",
+    tag: "Mid Level",
+    desc: "Realiza peticiones HTTP simplificadas con transformación automática a JSON e interceptores usando Axios.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/18. Libreria Axios/index.html",
+  },
+  {
+    cat: "mid",
+    title: "26. Librería Axios (Editor)",
+    tag: "Mid Level",
+    desc: "Cliente HTTP basado en Promesas con Axios.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/18. Libreria Axios/Axios Editor/index.html",
+  },
+  {
+    cat: "mid",
+    title: "27. Axios vs Fetch (Htdocs)",
+    tag: "Mid Level",
+    desc: "Comparativa práctica entre Axios y Fetch.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/18. Libreria Axios/Axios-Fetch-Htdocs/index.html",
+  },
+  {
+    cat: "mid",
+    title: "28. Código Obsoleto",
+    tag: "Mid Level",
+    desc: "Patrones heredados y sus equivalentes actuales.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/19. Codigo Obsoleto/index.html",
+  },
+  {
+    cat: "mid",
+    title: "29. Pestañas de DevTools",
+    tag: "Mid Level",
+    desc: "Domina Elements, Console, Sources, Network, Performance (Timeline) y Application para depurar como un profesional.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/20. Pestañas DevTools/index.html",
+  },
+  {
+    cat: "mid",
+    title: "30. DevTools: Pestaña Application",
+    tag: "Mid Level",
+    desc: "Inspección de almacenamiento y caché en DevTools.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/20. Pestañas DevTools/Application/index.html",
+  },
+  {
+    cat: "mid",
+    title: "Documentación Completa Mid Level",
+    tag: "26 Guías MD",
+    desc: "Eventos, Axios, Window, DevTools, HTTP y más.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html",
   },
 
   // --- SECCIÓN: JS MASTER LEVEL (19 Guías Interactivas de 11-12 diapositivas + Documentación) ---
@@ -124,168 +972,168 @@ const modules = [
     title: "01. Modo Estricto",
     tag: "11 Slides",
     desc: "'use strict', ES Modules, seguridad y optimización.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Modo Estricto/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/01. Modo Estricto/index.html",
   },
   {
     cat: "master",
     title: "02. Operador Ternario",
     tag: "11 Slides",
     desc: "Expresiones condicionales, ?? Nullish Coalescing y legibilidad.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Operador Ternario/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/02. Operador Ternario/index.html",
   },
   {
     cat: "master",
     title: "03. Funciones Flecha",
     tag: "12 Slides",
     desc: "Sintaxis, ámbito léxico de this, closures y recursividad.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Funciones Flecha/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/03. Funciones Flecha/index.html",
   },
   {
     cat: "master",
     title: "04. Prototipos",
     tag: "11 Slides",
     desc: "Prototype Chain, herencia prototípica y equivalencia con class.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Prototipos/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/04. Prototipos/index.html",
   },
   {
     cat: "master",
     title: "05. Memoization",
     tag: "12 Slides",
     desc: "Caché de funciones puras, Closures, Map/WeakMap y optimización O(n).",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Memoization/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/05. Memoization/index.html",
   },
   {
     cat: "master",
     title: "06. Objeto Date",
     tag: "11 Slides",
     desc: "Fechas, horas y formateo moderno con Intl.DateTimeFormat.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Objeto Date/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/06. Objeto Date/index.html",
   },
   {
     cat: "master",
     title: "07. Objeto Screen (window.screen)",
     tag: "11 Slides",
     desc: "Resolución total, availWidth/availHeight, colorDepth, orientation y Lab.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Objeto Screen/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/07. Objeto Screen/index.html",
   },
   {
     cat: "master",
     title: "08. Objeto Navigator",
     tag: "12 Slides",
     desc: "Interfaces BOM, red, hardware, storage y Clipboard API.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Navigator/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/08. Navigator/index.html",
   },
   {
     cat: "master",
     title: "09. window.matchMedia()",
     tag: "12 Slides",
     desc: "Media Queries reactivas en JS y laboratorio de breakpoints.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Matchmedia/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/09. Matchmedia/index.html",
   },
   {
     cat: "master",
     title: "10. Visibility Change",
     tag: "12 Slides",
     desc: "Page Visibility API, ahorro de CPU/red y reproductor inteligente.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Visibility Change/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/10. Visibility Change/index.html",
   },
   {
     cat: "master",
     title: "11. History API",
     tag: "11 Slides",
     desc: "pushState, replaceState, popstate y scrollRestoration.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Historial/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/11. Historial/index.html",
   },
   {
     cat: "master",
     title: "12. Geolocalización",
     tag: "11 Slides",
     desc: "getCurrentPosition(), watchPosition() y manejo de errores.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Geolocalization/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/12. Geolocalization/index.html",
   },
   {
     cat: "master",
     title: "13. Drag & Drop",
     tag: "11 Slides",
     desc: "Eventos de arrastre, dataTransfer y archivos del escritorio.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Drag & Drop/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/13. Drag & Drop/index.html",
   },
   {
     cat: "master",
     title: "14. FileReader API",
     tag: "11 Slides",
     desc: "Lectura de texto, DataURL, ArrayBuffer y barras de carga.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/File Reader/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/14. File Reader/index.html",
   },
   {
     cat: "master",
     title: "15. Canvas (HTML5 Canvas 2D)",
     tag: "11 Slides",
     desc: "Contexto 2D, fillRect/strokeRect, beginPath, arc, requestAnimationFrame y Lab.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Canvas/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/15. Canvas/index.html",
   },
   {
     cat: "master",
     title: "16. Local Storage",
     tag: "11 Slides",
     desc: "Almacenamiento persistente, JSON y sincronización multi-pestaña.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Local Storage/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/16. Local Storage/index.html",
   },
   {
     cat: "master",
     title: "17. Cookies (document.cookie)",
     tag: "11 Slides",
     desc: "Creación, lectura, modificación, eliminación, encodeURIComponent, SameSite y Lab.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Cookies/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/17. Cookies/index.html",
   },
   {
     cat: "master",
     title: "18. IndexedDB",
     tag: "12 Slides",
     desc: "Base NoSQL en el navegador, transacciones, índices y cursores.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/IndexedDB/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/18. IndexedDB/index.html",
   },
   {
     cat: "master",
     title: "19. Intersection Observer",
     tag: "12 Slides",
     desc: "Lazy loading, scroll infinito y laboratorio interactivo real.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Intersection Observer/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/19. Intersection Observer/index.html",
   },
   {
     cat: "master",
     title: "20. APIs y Fetch",
     tag: "11 Slides",
     desc: "Consumo RESTful, fetch(), AbortController y Promise.all.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Apis/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/20. Apis/index.html",
   },
   {
     cat: "master",
     title: "21. Cache API (caches)",
     tag: "12 Slides",
     desc: "CacheStorage, put/match/delete, estrategias PWA y soporte offline.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Cache/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/21. Cache/index.html",
   },
   {
     cat: "master",
     title: "22. Notifications API",
     tag: "12 Slides",
     desc: "Permisos, alertas nativas del SO y Service Workers.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Notifications/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/22. Notifications/index.html",
   },
   {
     cat: "master",
     title: "23. Web Workers",
     tag: "12 Slides",
     desc: "Hilos en segundo plano, postMessage, Transferables y Blobs.",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Web Workers/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/23. Web Workers/index.html",
   },
   {
     cat: "master",
     title: "24. Service Workers",
     tag: "12 Slides",
     desc: "Ciclo de vida, fetch offline, Cache API y postMessage().",
-    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Service Workers/index.html",
+    href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/24. Service Workers/index.html",
   },
   {
     cat: "master",
@@ -293,6 +1141,121 @@ const modules = [
     tag: "23 Guías MD",
     desc: "Todas las guías teóricas, ejercicios y cheatsheets de Master Level (incluyendo Cookies y Objeto Screen).",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/index.html",
+  },
+
+  // --- SECCIÓN: NODE.JS (Backend, Entorno de Ejecución y APIs) ---
+  {
+    cat: "node", // Categoría Node.js
+    title: "01. Introducción a Node.js", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "Qué es Node.js, Frontend vs Backend, diferencias con el navegador, usos reales y primer script CLI.", // Descripción breve
+    href: "NODE/01. Introduccion/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "02. Fundamentos de Node.js", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "Ciclo Cliente-Servidor HTTP, npm, package.json, process.argv, node:http y API de bienvenida.", // Descripción breve
+    href: "NODE/02. Fundamentos/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "03. Instalación y Entorno de Node.js", // Título visible en la tarjeta
+    tag: "13 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "LTS vs Current, .msi vs winget, nvm-windows, PATH, PowerShell, node --watch y --env-file=.env.", // Descripción breve
+    href: "NODE/03. Instalacion/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "04. REPL de Node.js", // Título visible en la tarjeta
+    tag: "13 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "Ciclo Read-Eval-Print-Loop, comandos .help/.save/.load/.editor, await directo y prototipo catálogo.", // Descripción breve
+    href: "NODE/04. REPL/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "05. JavaScript Moderno para Node.js", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "ES6+: const/let y TDZ, arrow functions, map/filter/reduce, destructuring, ?. y ??, Set/Map y async/await.", // Descripción breve
+    href: "NODE/05. JavaScriptModerno/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "06. Módulos en Node.js", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "CommonJS (require/module.exports), ESM (import/export), resolución de rutas y separación por capas.", // Descripción breve
+    href: "NODE/06. Modulos/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "07. NPM y Gestión de Paquetes", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "package.json, SemVer (^ vs ~), dependencies vs devDependencies, package-lock.json, npm ci, npx y audit.", // Descripción breve
+    href: "NODE/07. NPM/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "08. JSON en Node.js", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "Características (RFC 8259), los 6 tipos válidos, JSON.parse/reviver, stringify/replacer/toJSON y NDJSON.", // Descripción breve
+    href: "NODE/08. JSON/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "09. Arquitectura Interna y Asincronía", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "V8, Event Loop, Microtasks vs Macrotasks, callbacks, Promesas, async/await y fetch() con timeout.", // Descripción breve
+    href: "NODE/09. Asincronia/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "10. Módulos Nativos y Archivos", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "APIs nativas: node:fs/promises, node:path, node:os, node:console, node:timers/promises y seguridad.", // Descripción breve
+    href: "NODE/10. ArchivosNativos/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "11. Control del Proceso (node:process)", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "process.env y .env nativo, process.argv + util.parseArgs(), stdin/stdout/stderr, exitCode y SIGINT/SIGTERM.", // Descripción breve
+    href: "NODE/11. Process/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "12. Eventos y Streams en Node.js", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "EventEmitter (on, once, off, 'error'), Readable/Writable/Transform por chunks, backpressure y pipeline().", // Descripción breve
+    href: "NODE/12. EventosStreams/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "13. Criptografía y Seguridad", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "node:crypto: randomUUID, randomBytes, SHA-256, HMAC, scrypt con sal, AES-256-GCM y timingSafeEqual().", // Descripción breve
+    href: "NODE/13. CryptoSeguridad/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "14. Servidores HTTP y APIs REST", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "node:http, new URL() + URLSearchParams, lectura de body JSON por chunks, códigos HTTP, CORS y fetch().", // Descripción breve
+    href: "NODE/14. HttpApi/index.html", // Ruta relativa al módulo interactivo
+  },
+  {
+    cat: "node", // Categoría Node.js
+    title: "15. Testing Nativo (node:test)", // Título visible en la tarjeta
+    tag: "14 Slides", // Etiqueta de cantidad de diapositivas
+    desc: "node:test, node:assert/strict (equal, deepEqual, throws, rejects), describe/it, mkdtemp() y t.mock.fn().", // Descripción breve
+    href: "NODE/15. Testing/index.html", // Ruta relativa al módulo interactivo
+  },
+  // Acceso directo a la documentación técnica de Node.js
+  {
+    cat: "node", // Categoría Node.js
+    title: "Documentación Completa Node.js", // Título visible en la tarjeta
+    tag: "15 Guías MD", // Etiqueta de guías Markdown
+    desc: "Guías teóricas de los 15 módulos de Node.js, ejercicios y cheatsheets.", // Descripción breve
+    href: "NODE/Documentacion/index.html", // Ruta relativa al lector de documentación
   },
 
 // --- SECCIÓN: EJERCICIOS PRÁCTICOS (PROGRESIÓN: JUNIOR → MID LEVEL) ---
@@ -405,6 +1368,105 @@ const modules = [
   },
 
   // --- SECCIÓN: PROYECTOS INTEGRADORES (PROGRESIÓN: HTML/CSS → JUNIOR → MID → MASTER) ---
+  // 01–09: Proyectos HTML y CSS (al inicio de Proyectos)
+  {
+    cat: "proyectos",
+    title: "00. Proyectos HTML y CSS (Exhibición)",
+    tag: "Proyecto",
+    desc: "Exhibición visual de los 11 proyectos prácticos de HTML5 y CSS3.",
+    href: "HTML y CSS/PROYECTOS/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "01. Exhibición de Proyectos JS",
+    tag: "Proyecto",
+    desc: "Exhibición visual de las 16 aplicaciones y proyectos prácticos de JavaScript.",
+    href: "JAVASCRIPT/PROYECTOS/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "02. Exhibición de Proyectos Node.js",
+    tag: "Proyecto Node.js",
+    desc: "Exhibición del proyecto integrador de Node.js nativo: API HTTP, persistencia JSON, NDJSON y testing.",
+    href: "NODE/Proyectos/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "03. Accordion (Summary)",
+    tag: "Proyecto",
+    desc: "Acordeón semántico nativo usando <details> y <summary>.",
+    href: "HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "04. Accordion Menu (Divs)",
+    tag: "Proyecto",
+    desc: "Acordeón interactivo construido con contenedores div.",
+    href: "HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "05. Chatbox",
+    tag: "Proyecto",
+    desc: "Interfaz de mensajería moderna con Flexbox y burbujas.",
+    href: "HTML y CSS/PROYECTOS/CHATBOX/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "06. Flipper Card 3D",
+    tag: "Proyecto",
+    desc: "Efecto de rotación 3D con perspectiva CSS.",
+    href: "HTML y CSS/PROYECTOS/FLIPPER CARD/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "07. Tarjeta de Presentación",
+    tag: "Proyecto",
+    desc: "Maquetación de tarjeta de perfil con Box Model, sombras, border-radius: 50% y variantes de color.",
+    href: "HTML y CSS/03. CSS BASICO/11. Ejercicios/Tarjeta de presentacion/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "08. One View Page",
+    tag: "Proyecto",
+    desc: "Maquetación de pantalla completa con diseño limpio.",
+    href: "HTML y CSS/PROYECTOS/ONE VIEW PAGE/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "09. Sidebar Menu",
+    tag: "Proyecto",
+    desc: "Barra de navegación lateral adaptable con transiciones.",
+    href: "HTML y CSS/PROYECTOS/SIDEBAR MENU/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "10. Web Page",
+    tag: "Proyecto",
+    desc: "Sitio web completo estructurado con Grid y Flexbox.",
+    href: "HTML y CSS/PROYECTOS/WEB PAGE/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "11. Web Page Animations",
+    tag: "Proyecto",
+    desc: "Transiciones y @keyframes aplicados a una landing page.",
+    href: "HTML y CSS/PROYECTOS/WEB PAGE ANIMATIONS/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "12. Ventana Modal (<dialog> + BEM)",
+    tag: "Proyecto",
+    desc: "Construcción de una ventana modal accesible con <dialog>, position y metodología BEM.",
+    href: "HTML y CSS/04. CSS avanzado/14. Ejercicios/Ventana Modal/modal.html",
+  },
+  {
+    cat: "proyectos",
+    title: "13. Holy Grail Layout",
+    tag: "Proyecto",
+    desc: "Estructura clásica de cabecera, 3 columnas fluidas y pie de página con CSS Grid.",
+    href: "HTML y CSS/10. Responsive Design/09. Holi Grail/holigrail.html",
+  },
   // 10: Proyecto Junior Level
   {
     cat: "proyectos",
@@ -521,1068 +1583,6 @@ const modules = [
     href: "JAVASCRIPT/PROYECTOS/Tablero Kanban/index.html",
   },
 
-  // --- SECCIÓN: JS MID LEVEL ---
-  {
-    cat: "mid",
-    title: "01. Objeto Window",
-    tag: "Mid Level",
-    desc: "Explora el objeto global del navegador: abrir/cerrar ventanas, alertas, dimensiones y propiedades globales.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Window/index.html",
-  },
-  {
-    cat: "mid",
-    title: "02. Objetos Barprop",
-    tag: "Mid Level",
-    desc: "Inspecciona la visibilidad de barras del navegador (locationbar, menubar, scrollbars, toolbar).",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Objetos Barprop/index.html",
-  },
-  {
-    cat: "mid",
-    title: "03. Objeto Location",
-    tag: "Mid Level",
-    desc: "Lee y manipula la URL actual del navegador mediante window.location (href, pathname, search, reload).",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Location/index.html",
-  },
-  {
-    cat: "mid",
-    title: "04. Screen y Scroll",
-    tag: "Mid Level",
-    desc: "Consulta dimensiones físicas del monitor (window.screen) y controla el desplazamiento (scrollTo, scrollY).",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Screen y Scroll/index.html",
-  },
-  {
-    cat: "mid",
-    title: "05. Resize y Move",
-    tag: "Mid Level",
-    desc: "Controla eventos de redimensionamiento (resize) y métodos de tamaño/posición de ventana.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Resize y Move/index.html",
-  },
-  {
-    cat: "mid",
-    title: "06. Eventos del DOM",
-    tag: "Mid Level",
-    desc: "Domina addEventListener(), propagación (Bubbling/Capturing), eventos de mouse, teclado e interfaz.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Eventos/index.html",
-  },
-  {
-    cat: "mid",
-    title: "07. Eventos: Handlers",
-    tag: "Mid Level",
-    desc: "Registro y remoción de escuchadores de eventos.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Eventos/Handlers/index.html",
-  },
-  {
-    cat: "mid",
-    title: "08. Eventos: Event Flow",
-    tag: "Mid Level",
-    desc: "Propagación de eventos (Bubbling y Capturing).",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Eventos/Event Flow/index.html",
-  },
-  {
-    cat: "mid",
-    title: "09. Eventos de Mouse",
-    tag: "Mid Level",
-    desc: "Interacciones de clic, doble clic y movimiento.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Eventos/Eventos de Mouse/index.html",
-  },
-  {
-    cat: "mid",
-    title: "10. Eventos de Teclado",
-    tag: "Mid Level",
-    desc: "Captura de teclas con keydown, keyup y keypress.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Eventos/Eventos de Teclado/index.html",
-  },
-  {
-    cat: "mid",
-    title: "11. Eventos de Interfaz",
-    tag: "Mid Level",
-    desc: "Eventos load, resize, scroll y select.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Eventos/Eventos de Interfaz/index.html",
-  },
-  {
-    cat: "mid",
-    title: "12. Switch",
-    tag: "Mid Level",
-    desc: "Evaluación múltiple de casos con switch y break.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Switch/index.html",
-  },
-  {
-    cat: "mid",
-    title: "13. Try-Catch y Excepciones",
-    tag: "Mid Level",
-    desc: "Manejo robusto de errores en tiempo de ejecución.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Try-Catch/index.html",
-  },
-  {
-    cat: "mid",
-    title: "14. Temporizadores",
-    tag: "Mid Level",
-    desc: "Control del tiempo con setTimeout, setInterval y clear.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Temporizadores/index.html",
-  },
-  {
-    cat: "mid",
-    title: "15. Callbacks",
-    tag: "Mid Level",
-    desc: "Funciones de retorno y flujo asíncrono base.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Callbacks/index.html",
-  },
-  {
-    cat: "mid",
-    title: "16. Promesas",
-    tag: "Mid Level",
-    desc: "Estados pending, fulfilled, rejected y encadenamiento.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Promesas/index.html",
-  },
-  {
-    cat: "mid",
-    title: "17. Async y Await",
-    tag: "Mid Level",
-    desc: "Asincronía moderna legible con try/catch.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Async y Await/index.html",
-  },
-  {
-    cat: "mid",
-    title: "18. Datos Estructurados (JSON)",
-    tag: "Mid Level",
-    desc: "Serialización y parseo de objetos JSON.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Datos Estructurados (JSON)/index.html",
-  },
-  {
-    cat: "mid",
-    title: "19. Expresiones Regulares (RegExp)",
-    tag: "14 Slides",
-    desc: "Patrones RegExp, flags g/i/m/u, anclas ^/$, clases \\d/\\w/\\s, grupos nombrados y test()/match()/replace().",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Expresiones Regulares/index.html",
-  },
-  {
-    cat: "mid",
-    title: "20. Peticiones HTTP",
-    tag: "Mid Level",
-    desc: "Métodos, cabeceras y códigos de estado HTTP.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Peticiones HTTP/index.html",
-  },
-  {
-    cat: "mid",
-    title: "21. AJAX (XMLHttpRequest)",
-    tag: "Mid Level",
-    desc: "Realiza peticiones asíncronas sin recargar la página mediante XMLHttpRequest y maneja respuestas del servidor.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ajax/index.html",
-  },
-  {
-    cat: "mid",
-    title: "22. AJAX (Editor)",
-    tag: "Mid Level",
-    desc: "Peticiones asíncronas clásicas con XMLHttpRequest.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ajax/Ajax Editor/index.html",
-  },
-  {
-    cat: "mid",
-    title: "23. AJAX (Htdocs)",
-    tag: "Mid Level",
-    desc: "Práctica de AJAX en entorno de servidor local.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ajax/Ajax Htdocs/index.html",
-  },
-  {
-    cat: "mid",
-    title: "24. Fetch API",
-    tag: "Mid Level",
-    desc: "Peticiones HTTP modernas en JavaScript.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Fetch/index.html",
-  },
-  {
-    cat: "mid",
-    title: "25. Librería Axios",
-    tag: "Mid Level",
-    desc: "Realiza peticiones HTTP simplificadas con transformación automática a JSON e interceptores usando Axios.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Libreria Axios/index.html",
-  },
-  {
-    cat: "mid",
-    title: "26. Librería Axios (Editor)",
-    tag: "Mid Level",
-    desc: "Cliente HTTP basado en Promesas con Axios.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Libreria Axios/Axios Editor/index.html",
-  },
-  {
-    cat: "mid",
-    title: "27. Axios vs Fetch (Htdocs)",
-    tag: "Mid Level",
-    desc: "Comparativa práctica entre Axios y Fetch.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Libreria Axios/Axios-Fetch-Htdocs/index.html",
-  },
-  {
-    cat: "mid",
-    title: "28. Código Obsoleto",
-    tag: "Mid Level",
-    desc: "Patrones heredados y sus equivalentes actuales.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Codigo Obsoleto/index.html",
-  },
-  {
-    cat: "mid",
-    title: "29. Pestañas de DevTools",
-    tag: "Mid Level",
-    desc: "Domina Elements, Console, Sources, Network, Performance (Timeline) y Application para depurar como un profesional.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Pestañas DevTools/index.html",
-  },
-  {
-    cat: "mid",
-    title: "30. DevTools: Pestaña Application",
-    tag: "Mid Level",
-    desc: "Inspección de almacenamiento y caché en DevTools.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/Pestañas DevTools/Application/index.html",
-  },
-  {
-    cat: "mid",
-    title: "Documentación Completa Mid Level",
-    tag: "26 Guías MD",
-    desc: "Eventos, Axios, Window, DevTools, HTTP y más.",
-    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html",
-  },
-
-// --- SECCIÓN: JS JUNIOR LEVEL ---
-  // Práctica de variables (var, let, const)
-  {
-    cat: "junior",
-    title: "01. Variables",
-    tag: "Junior Level",
-    desc: "Declaración, alcance y tipos de datos básicos.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Variables/index.html",
-  },
-  // Práctica de operadores aritméticos y lógicos
-  {
-    cat: "junior",
-    title: "02. Operadores",
-    tag: "Junior Level",
-    desc: "Operadores de asignación, comparación y lógicos.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Operadores/index.html",
-  },
-  // Práctica de concatenación y template literals
-  {
-    cat: "junior",
-    title: "03. Concatenación",
-    tag: "Junior Level",
-    desc: "Unión de textos y uso de Template Strings.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Concatenacion/index.html",
-  },
-  // Práctica de estructuras condicionales if/else
-  {
-    cat: "junior",
-    title: "04. Condicionales",
-    tag: "Junior Level",
-    desc: "Toma de decisiones con if, else if y else.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Condicionales/index.html",
-  },
-  // Práctica de arreglos y métodos fundamentales
-  {
-    cat: "junior",
-    title: "05. Arrays y Métodos",
-    tag: "Junior Level",
-    desc: "Estructuras indexadas y métodos fundamentales.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Arrays/index.html",
-  },
-  // Práctica de bucles while y do...while
-  {
-    cat: "junior",
-    title: "06. Bucles (while / do-while)",
-    tag: "Junior Level",
-    desc: "Repetición controlada de instrucciones.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Bucles/index.html",
-  },
-  // Práctica de bucle for, for...in y for...of
-  {
-    cat: "junior",
-    title: "07. Bucle For",
-    tag: "Junior Level",
-    desc: "Iteración clásica y recorridos sobre colecciones.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/For/index.html",
-  },
-  // Práctica de funciones declaradas y expresadas
-  {
-    cat: "junior",
-    title: "08. Funciones",
-    tag: "Junior Level",
-    desc: "Parámetros, retorno de valores y reutilización.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Funciones/index.html",
-  },
-  // Práctica de Programación Orientada a Objetos en JS
-  {
-    cat: "junior",
-    title: "09. POO (Programación Orientada a Objetos)",
-    tag: "Junior Level",
-    desc: "Clases, constructores, herencia y encapsulación.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/POO/index.html",
-  },
-  // Práctica de métodos de cadenas de texto
-  {
-    cat: "junior",
-    title: "10. Cadenas (Métodos)",
-    tag: "Junior Level",
-    desc: "Transformación, búsqueda y corte de strings.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Cadenas(Metodos)/index.html",
-  },
-  // Práctica de funciones matemáticas con el objeto Math
-  {
-    cat: "junior",
-    title: "11. Objeto Math",
-    tag: "Junior Level",
-    desc: "Redondeos, raíces, aleatorios y constantes.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Math/index.html",
-  },
-  // Práctica de depuración en consola
-  {
-    cat: "junior",
-    title: "12. Console.log y Depuración",
-    tag: "Junior Level",
-    desc: "Métodos de consola para inspeccionar variables y tablas.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Console.log/index.html",
-  },
-  // Práctica de manipulación del árbol DOM
-  {
-    cat: "junior",
-    title: "13. DOM (Document Object Model)",
-    tag: "Junior Level",
-    desc: "Selección, creación y manipulación de nodos HTML.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Dom/index.html",
-  },
-  // Acceso directo a la carpeta de las 14 guías Markdown de Junior Level
-  {
-    cat: "junior",
-    title: "Documentación Completa Junior Level",
-    tag: "14 Guías MD",
-    desc: "Variables, Operadores, Cadenas, Math, Condicionales.",
-    href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html",
-  },
-
-  // --- SECCIÓN: HTML Y CSS (Guías Dinámicas, Prácticas y Proyectos) ---
-  // 0. Mega-Portal Unificado HTML5 y CSS3
-  {
-    cat: "htmlcss",
-    title: "01. 🎨 Mega-Portal HTML5 y CSS3 (Ruta Completa)",
-    tag: "Hub Completo",
-    desc: "Mapa completo paso a paso con todos los temas, subtemas, guías de 10 slides, simuladores, proyectos y apuntes.",
-    href: "HTML y CSS/index.html",
-  },
-  // 1. Guías Dinámicas Interactivas (10 Slides con Simulador, Quiz y Laboratorio)
-  {
-    cat: "htmlcss",
-    title: "02. HTML Básico (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Estructura base HTML5, títulos, párrafos, enlaces, imágenes, listas, probador de inputs, quiz y laboratorio.",
-    href: "HTML y CSS/HTML BASICO/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "03. HTML Avanzado (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "HTML semántico, formularios avanzados, tablas, multimedia, lazy loading, inspector semántico, quiz y lab.",
-    href: "HTML y CSS/HTML avanzado/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "04. CSS Básico (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Selectores, Box Model, simulador border-box, unidades de medida, colores, tipografía, sombras, quiz y lab.",
-    href: "HTML y CSS/CSS BASICO/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "05. CSS Avanzado (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Cascada, especificidad, simulador position/z-index, pseudoclases, pseudoelementos, BEM, quiz y lab.",
-    href: "HTML y CSS/CSS avanzado/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "06. Formularios y Validación (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Etiquetas <form>, <label>, inputs HTML5, validación nativa, :valid/:invalid y FormData.",
-    href: "HTML y CSS/Formularios/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "07. Flexbox (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Eje principal y cruzado, simulador Flexbox en vivo, grow/shrink/basis, patrones reales, quiz y lab.",
-    href: "HTML y CSS/Flexbox/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "08. CSS Grid (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Unidades fr, repeat(), minmax(), simulador Grid en vivo, áreas, Subgrid, quiz y laboratorio.",
-    href: "HTML y CSS/Grid/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "09. Animaciones CSS (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Transiciones vs @keyframes, simulador de curvas cubic-bezier, rendimiento GPU 60 FPS, scroll, quiz y lab.",
-    href: "HTML y CSS/Animaciones/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "10. Funciones CSS Avanzadas (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Variables CSS, simulador clamp() y color-mix(), calc(), dvh, clip-path, backdrop-filter, quiz y lab.",
-    href: "HTML y CSS/Funciones Avanzadas/index.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "11. Responsive Design (Guía Interactiva)",
-    tag: "14 Slides",
-    desc: "Mobile First, simulador de breakpoints, Media Queries, Container Queries, srcset/<picture>, quiz y lab.",
-    href: "HTML y CSS/Responsive Design/index.html",
-  },
-
-  // 2. Prácticas por Temática — HTML Básico
-  {
-    cat: "htmlcss",
-    title: "12. HTML Básico: Títulos y Párrafos",
-    tag: "HTML Básico",
-    desc: "Jerarquía de encabezados h1–h6 y formato de párrafos.",
-    href: "HTML y CSS/HTML BASICO/Titulos y Parrafos/Titulos y parrafos.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "13. HTML Básico: Listas",
-    tag: "HTML Básico",
-    desc: "Listas ordenadas <ol>, desordenadas <ul> y elementos <li>.",
-    href: "HTML y CSS/HTML BASICO/Listas/listas.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "14. HTML Básico: Enlaces",
-    tag: "HTML Básico",
-    desc: "Navegación con etiquetas <a>, rutas relativas y target.",
-    href: "HTML y CSS/HTML BASICO/Enlaces/enlaces.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "15. HTML Básico: Imágenes",
-    tag: "HTML Básico",
-    desc: "Inserción de imágenes con <img>, src y texto alternativo alt.",
-    href: "HTML y CSS/HTML BASICO/Imagenes/img.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "16. HTML Básico: Formularios",
-    tag: "HTML Básico",
-    desc: "Campos de entrada <input>, botones y envío básico.",
-    href: "HTML y CSS/HTML BASICO/Formularios/formularios.html",
-  },
-
-  // 4. Prácticas de HTML Avanzado
-  {
-    cat: "htmlcss",
-    title: "17. HTML Avanzado: HTML Semántico",
-    tag: "HTML Avanzado",
-    desc: "Uso de <header>, <nav>, <main>, <article>, <aside> y <footer>.",
-    href: "HTML y CSS/HTML avanzado/HTML Semantico/HTML semantico.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "18. HTML Avanzado: Accesibilidad (ARIA)",
-    tag: "HTML Avanzado",
-    desc: "Buenas prácticas de accesibilidad web y atributos ARIA.",
-    href: "HTML y CSS/HTML avanzado/Accesibilidad/accesibilidad.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "19. HTML Avanzado: Tablas",
-    tag: "HTML Avanzado",
-    desc: "Tablas semánticas con <thead>, <tbody>, <th> y colspan.",
-    href: "HTML y CSS/HTML avanzado/Tablas/tablas.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "20. HTML Avanzado: Audio y Video",
-    tag: "HTML Avanzado",
-    desc: "Reproducción multimedia nativa con <audio> y <video>.",
-    href: "HTML y CSS/HTML avanzado/audio y video/audio y video.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "21. HTML Avanzado: Lazy Loading",
-    tag: "HTML Avanzado",
-    desc: "Carga diferida de recursos con loading='lazy'.",
-    href: "HTML y CSS/HTML avanzado/Lazy load/lazy.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "22. HTML Avanzado: Select, Datalist y Option",
-    tag: "HTML Avanzado",
-    desc: "Listas desplegables y autocompletado nativo en formularios.",
-    href: "HTML y CSS/HTML avanzado/Select Datalist y Option/selec,datalist y option.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "23. HTML Avanzado: Fieldset y Legend",
-    tag: "HTML Avanzado",
-    desc: "Agrupación semántica de controles de formulario.",
-    href: "HTML y CSS/HTML avanzado/Fieldset y Legend/fieldset y legend.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "24. HTML Avanzado: Textarea y Labels",
-    tag: "HTML Avanzado",
-    desc: "Áreas de texto multilínea y vinculación accesible con <label>.",
-    href: "HTML y CSS/HTML avanzado/Textarea y Labels/text-area y labels.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "25. HTML Avanzado: Details y Summary",
-    tag: "HTML Avanzado",
-    desc: "Componentes desplegables nativos sin JavaScript.",
-    href: "HTML y CSS/HTML avanzado/Details y Summary/details y summary.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "26. HTML Avanzado: Enlaces Avanzados",
-    tag: "HTML Avanzado",
-    desc: "Descargas, anclas internas, tel:, mailto: y seguridad.",
-    href: "HTML y CSS/HTML avanzado/Enlaces avanzados/enlaces avanzado.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "27. HTML Avanzado: Metatags e Iconos",
-    tag: "HTML Avanzado",
-    desc: "Comentarios, favicons y meta etiquetas SEO/OpenGraph.",
-    href: "HTML y CSS/HTML avanzado/Comentarios Metatags Iconos/comentarios-metatags-iconos.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "28. HTML Avanzado: Emmet",
-    tag: "HTML Avanzado",
-    desc: "Abreviaturas rápidas para generar estructura HTML.",
-    href: "HTML y CSS/HTML avanzado/Emmet/emmet.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "29. HTML Avanzado: HTML Obsoleto",
-    tag: "HTML Avanzado",
-    desc: "Etiquetas deprecadas en HTML5 y sus reemplazos modernos.",
-    href: "HTML y CSS/HTML avanzado/HTML Obsoleto/HTML obsoleto.html",
-  },
-
-  // 5. Prácticas de CSS Básico (integradas en CSS Básico: Guía Interactiva)
-  // 6. Prácticas de CSS Avanzado
-  {
-    cat: "htmlcss",
-    title: "30. CSS Avanzado: Selectores",
-    tag: "CSS Avanzado",
-    desc: "Selectores de atributo, combinadores y jerarquía.",
-    href: "HTML y CSS/CSS avanzado/selectores/selectores.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "31. CSS Avanzado: Herencia",
-    tag: "CSS Avanzado",
-    desc: "Propiedades heredables, inherit, initial y unset.",
-    href: "HTML y CSS/CSS avanzado/Herencia/herencia.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "32. CSS Avanzado: Display",
-    tag: "CSS Avanzado",
-    desc: "Comportamiento de cajas block, inline, inline-block y none.",
-    href: "HTML y CSS/CSS avanzado/Display/display.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "33. CSS Avanzado: Position Relative",
-    tag: "CSS Avanzado",
-    desc: "Desplazamiento relativo y contexto de referencia.",
-    href: "HTML y CSS/CSS avanzado/Position/position_html/position-relative.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "34. CSS Avanzado: Position Absolute",
-    tag: "CSS Avanzado",
-    desc: "Posicionamiento absoluto respecto al ancestro posicionado.",
-    href: "HTML y CSS/CSS avanzado/Position/position_html/position-absolute.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "35. CSS Avanzado: Position Fixed",
-    tag: "CSS Avanzado",
-    desc: "Elementos fijos respecto a la ventana del navegador.",
-    href: "HTML y CSS/CSS avanzado/Position/position_html/position-fixed.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "36. CSS Avanzado: Position Sticky",
-    tag: "CSS Avanzado",
-    desc: "Encabezados pegajosos al hacer scroll.",
-    href: "HTML y CSS/CSS avanzado/Position/position_html/position-sticky.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "37. CSS Avanzado: Pseudoclases",
-    tag: "CSS Avanzado",
-    desc: "Estados :hover, :focus, :nth-child() y :not().",
-    href: "HTML y CSS/CSS avanzado/Pseudoclases/pseudoclases.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "38. CSS Avanzado: Pseudoelementos",
-    tag: "CSS Avanzado",
-    desc: "Elementos virtuales ::before, ::after y ::first-letter.",
-    href: "HTML y CSS/CSS avanzado/Pseudoelementos/pseudoelementos.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "39. CSS Avanzado: Metodología BEM",
-    tag: "CSS Avanzado",
-    desc: "Nomenclatura Block__Element--Modifier para CSS escalable.",
-    href: "HTML y CSS/CSS avanzado/BEM/bem.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "40. CSS Avanzado: Object Fit & Position",
-    tag: "CSS Avanzado",
-    desc: "Recorte y encuadre de imágenes con cover y contain.",
-    href: "HTML y CSS/CSS avanzado/Object Fit_Position/fit_position.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "41. CSS Avanzado: Overflow",
-    tag: "CSS Avanzado",
-    desc: "Control de desbordamiento con hidden, scroll y auto.",
-    href: "HTML y CSS/CSS avanzado/Overflow/overflow.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "42. CSS Avanzado: Outline",
-    tag: "CSS Avanzado",
-    desc: "Contornos externos y foco accesible sin mover el layout.",
-    href: "HTML y CSS/CSS avanzado/Outline/outline.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "43. CSS Avanzado: Control de Flujo de Texto",
-    tag: "CSS Avanzado",
-    desc: "Ajuste de palabras largas, white-space y text-overflow.",
-    href: "HTML y CSS/CSS avanzado/Control_flujo_texto/control_texto.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "44. CSS Avanzado: Transition",
-    tag: "CSS Avanzado",
-    desc: "Transiciones suaves entre cambios de estado.",
-    href: "HTML y CSS/CSS avanzado/Transition/transition.html",
-  },
-
-  // 7. Prácticas de Flexbox
-  {
-    cat: "htmlcss",
-    title: "45. Flexbox: Flex Direction",
-    tag: "Flexbox",
-    desc: "Dirección del eje principal: row, row-reverse, column.",
-    href: "HTML y CSS/Flexbox/Flex_Direction/direction.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "46. Flexbox: Alineación",
-    tag: "Flexbox",
-    desc: "Distribución con justify-content y align-items.",
-    href: "HTML y CSS/Flexbox/Alineacion/alineacion.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "47. Flexbox: Wrap y Flow",
-    tag: "Flexbox",
-    desc: "Saltos de línea automáticos con flex-wrap y flex-flow.",
-    href: "HTML y CSS/Flexbox/Wrap y Flow/wrap_flow.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "48. Flexbox: Grow, Shrink y Basis",
-    tag: "Flexbox",
-    desc: "Crecimiento, encogimiento y tamaño base de ítems flex.",
-    href: "HTML y CSS/Flexbox/Grow,Shrink y Basis/grow.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "49. Flexbox: Order",
-    tag: "Flexbox",
-    desc: "Reordenamiento visual de elementos flex sin tocar HTML.",
-    href: "HTML y CSS/Flexbox/Order/order.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "50. Flexbox: Align Self",
-    tag: "Flexbox",
-    desc: "Alineación individual de un hijo en el eje transversal.",
-    href: "HTML y CSS/Flexbox/Align Self/align.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "51. Flexbox: Layout Completo",
-    tag: "Flexbox",
-    desc: "Maquetación práctica de interfaz usando Flexbox.",
-    href: "HTML y CSS/Flexbox/Layout/layout.html",
-  },
-
-  // 8. Prácticas de CSS Grid
-  {
-    cat: "htmlcss",
-    title: "52. Grid: Principios",
-    tag: "CSS Grid",
-    desc: "Creación de cuadrículas con display: grid, filas y columnas.",
-    href: "HTML y CSS/Grid/Principios/grid.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "53. Grid: Auto y FR",
-    tag: "CSS Grid",
-    desc: "Reparto proporcional del espacio libre con la unidad fr.",
-    href: "HTML y CSS/Grid/Auto y FR/auto.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "54. Grid: Repeat",
-    tag: "CSS Grid",
-    desc: "Definición compacta de pistas repetitivas con repeat().",
-    href: "HTML y CSS/Grid/Repeat/repeat.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "55. Grid: Gap",
-    tag: "CSS Grid",
-    desc: "Separación entre filas y columnas sin márgenes extras.",
-    href: "HTML y CSS/Grid/Gap/gap.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "56. Grid: Row y Column",
-    tag: "CSS Grid",
-    desc: "Expansión de celdas con grid-column, grid-row y span.",
-    href: "HTML y CSS/Grid/Row-Column/row-column.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "57. Grid: Áreas (Template Areas)",
-    tag: "CSS Grid",
-    desc: "Maquetación visual nombrando áreas con grid-template-areas.",
-    href: "HTML y CSS/Grid/Area/area.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "58. Grid: Alineación",
-    tag: "CSS Grid",
-    desc: "Alineación de ítems y pistas con place-items y place-content.",
-    href: "HTML y CSS/Grid/Alineacion/alineacion.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "59. Grid: Explícito e Implícito",
-    tag: "CSS Grid",
-    desc: "Control de pistas automáticas con grid-auto-rows y flow.",
-    href: "HTML y CSS/Grid/Grid Explicito e Implicito/exp-imp.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "60. Grid: Dense",
-    tag: "CSS Grid",
-    desc: "Relleno automático de huecos con grid-auto-flow: dense.",
-    href: "HTML y CSS/Grid/Dense/dense.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "61. Grid: Dinámico (Responsive)",
-    tag: "CSS Grid",
-    desc: "Grillas adaptables con auto-fit, auto-fill y minmax().",
-    href: "HTML y CSS/Grid/Dinamico(Responsive)/dinamico.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "62. Grid: Subgrid",
-    tag: "CSS Grid",
-    desc: "Alineación de hijos anidados con la cuadrícula del padre.",
-    href: "HTML y CSS/Grid/Subgrid/subgrid.html",
-  },
-
-  // 9. Prácticas de Animaciones
-  {
-    cat: "htmlcss",
-    title: "63. Animaciones: Keyframes Base",
-    tag: "Animaciones",
-    desc: "Creación de animaciones declarativas con @keyframes.",
-    href: "HTML y CSS/Animaciones/Animaciones/animaciones.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "64. Animaciones: Botones Animados",
-    tag: "Animaciones",
-    desc: "Microinteracciones y efectos hover en botones.",
-    href: "HTML y CSS/Animaciones/Botones Animados/botones.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "65. Animaciones: Texto Animado",
-    tag: "Animaciones",
-    desc: "Efectos de entrada, escritura y degradados en texto.",
-    href: "HTML y CSS/Animaciones/Texto/texto.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "66. Animaciones: Transiciones (Repaso)",
-    tag: "Animaciones",
-    desc: "Repaso práctico de timing-functions y transiciones.",
-    href: "HTML y CSS/Animaciones/Transiciones (Repaso)/transiciones.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "67. Animaciones: Scroll Container",
-    tag: "Animaciones",
-    desc: "Animaciones vinculadas al progreso de scroll del contenedor.",
-    href: "HTML y CSS/Animaciones/Scroll/Scroll Container/scroll.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "68. Animaciones: Scroll View",
-    tag: "Animaciones",
-    desc: "Animaciones activadas al entrar en el viewport con view().",
-    href: "HTML y CSS/Animaciones/Scroll/View/view.html",
-  },
-
-  // 10. Prácticas de Funciones Avanzadas
-  {
-    cat: "htmlcss",
-    title: "69. Funciones Avanzadas: Variables CSS",
-    tag: "CSS Moderno",
-    desc: "Custom properties (--var) y temas dinámicos.",
-    href: "HTML y CSS/Funciones Avanzadas/Variables/variables.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "70. Funciones Avanzadas: Calc()",
-    tag: "CSS Moderno",
-    desc: "Operaciones matemáticas mezclando unidades en CSS.",
-    href: "HTML y CSS/Funciones Avanzadas/Calc/calc.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "71. Funciones Avanzadas: Min, Max y Clamp",
-    tag: "CSS Moderno",
-    desc: "Dimensiones y tipografías fluidas con límites seguros.",
-    href: "HTML y CSS/Funciones Avanzadas/Max Min Clamp/max-min.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "72. Funciones Avanzadas: Unidades del Viewport",
-    tag: "CSS Moderno",
-    desc: "Uso de vw, vh, dvh, svh y lvh en pantallas modernas.",
-    href: "HTML y CSS/Funciones Avanzadas/Unidades del Viewport/unidades.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "73. Funciones Avanzadas: Color Mix",
-    tag: "CSS Moderno",
-    desc: "Mezcla nativa de colores en CSS con color-mix().",
-    href: "HTML y CSS/Funciones Avanzadas/Color MIx/color.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "74. Funciones Avanzadas: Filter y Backdrop",
-    tag: "CSS Moderno",
-    desc: "Efectos blur, desenfoque de fondo y glassmorphism.",
-    href: "HTML y CSS/Funciones Avanzadas/Filter y Backdrop/filter.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "75. Funciones Avanzadas: Clip Path",
-    tag: "CSS Moderno",
-    desc: "Recortes poligonales, círculos y máscaras geométricas.",
-    href: "HTML y CSS/Funciones Avanzadas/Clip Path/clip.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "76. Funciones Avanzadas: Transform",
-    tag: "CSS Moderno",
-    desc: "Traslación, rotación, escala e inclinación 2D/3D.",
-    href: "HTML y CSS/Funciones Avanzadas/Transform/transform.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "77. Funciones Avanzadas: Initial Letter",
-    tag: "CSS Moderno",
-    desc: "Letras capitales estilo editorial con initial-letter.",
-    href: "HTML y CSS/Funciones Avanzadas/Initial Letter/initial.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "78. Funciones Avanzadas: Scroll",
-    tag: "CSS Moderno",
-    desc: "Comportamiento de scroll suave y scroll-snap.",
-    href: "HTML y CSS/Funciones Avanzadas/Scroll/scroll.html",
-  },
-
-  // 11. Prácticas de Responsive Design
-  {
-    cat: "htmlcss",
-    title: "79. Responsive: Mobile Design",
-    tag: "Responsive",
-    desc: "Principios de diseño enfocado en dispositivos móviles.",
-    href: "HTML y CSS/Responsive Design/Mobile Design/mobile.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "80. Responsive: Media Queries",
-    tag: "Responsive",
-    desc: "Puntos de quiebre con @media (min-width / max-width).",
-    href: "HTML y CSS/Responsive Design/Media Queries/mediaq.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "81. Responsive: Container Queries",
-    tag: "Responsive",
-    desc: "Componentes adaptables al tamaño de su contenedor padre.",
-    href: "HTML y CSS/Responsive Design/Container Queries/container.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "82. Responsive: Feature Queries",
-    tag: "Responsive",
-    desc: "Detección de soporte CSS moderno con @supports.",
-    href: "HTML y CSS/Responsive Design/Feature Queries/features.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "83. Responsive: Bloques Flexibles",
-    tag: "Responsive",
-    desc: "Contenedores fluidos que se adaptan al ancho disponible.",
-    href: "HTML y CSS/Responsive Design/Bloques Flexibles/bloques_flexibles.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "85. Responsive: Multimedia Flexible",
-    tag: "Responsive",
-    desc: "Imágenes y videos fluidos sin desbordar la pantalla.",
-    href: "HTML y CSS/Responsive Design/Multimedia Flexible/multimedia.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "86. Responsive: Picture, Source y Media",
-    tag: "Responsive",
-    desc: "Dirección de arte y formatos WebP con <picture>.",
-    href: "HTML y CSS/Responsive Design/Picture,Source,Media/picture.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "87. Responsive: Srcset y Sizes",
-    tag: "Responsive",
-    desc: "Entrega de imágenes óptimas según resolución y tamaño.",
-    href: "HTML y CSS/Responsive Design/Srcset y Sizes/src-szs.html",
-  },
-  {
-    cat: "htmlcss",
-    title: "88. Documentación Completa HTML y CSS",
-    tag: "9 Guías MD",
-    desc: "Lector interactivo de apuntes: HTML, CSS, Flexbox, Grid, Animaciones, Responsive, Funciones y Hosting.",
-    href: "HTML y CSS/Documentacion/index.html",
-  },
-
-  // 01–09: Proyectos HTML y CSS (al inicio de Proyectos)
-  {
-    cat: "proyectos",
-    title: "00. Proyectos HTML y CSS (Exhibición)",
-    tag: "Proyecto",
-    desc: "Exhibición visual de los 11 proyectos prácticos de HTML5 y CSS3.",
-    href: "HTML y CSS/PROYECTOS/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "01. Exhibición de Proyectos JS",
-    tag: "Proyecto",
-    desc: "Exhibición visual de las 16 aplicaciones y proyectos prácticos de JavaScript.",
-    href: "JAVASCRIPT/PROYECTOS/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "02. Exhibición de Proyectos Node.js",
-    tag: "Proyecto Node.js",
-    desc: "Exhibición del proyecto integrador de Node.js nativo: API HTTP, persistencia JSON, NDJSON y testing.",
-    href: "NODE/Proyectos/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "03. Accordion (Summary)",
-    tag: "Proyecto",
-    desc: "Acordeón semántico nativo usando <details> y <summary>.",
-    href: "HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "04. Accordion Menu (Divs)",
-    tag: "Proyecto",
-    desc: "Acordeón interactivo construido con contenedores div.",
-    href: "HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "05. Chatbox",
-    tag: "Proyecto",
-    desc: "Interfaz de mensajería moderna con Flexbox y burbujas.",
-    href: "HTML y CSS/PROYECTOS/CHATBOX/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "06. Flipper Card 3D",
-    tag: "Proyecto",
-    desc: "Efecto de rotación 3D con perspectiva CSS.",
-    href: "HTML y CSS/PROYECTOS/FLIPPER CARD/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "07. Tarjeta de Presentación",
-    tag: "Proyecto",
-    desc: "Maquetación de tarjeta de perfil con Box Model, sombras, border-radius: 50% y variantes de color.",
-    href: "HTML y CSS/CSS BASICO/Ejercicios/Tarjeta de presentacion/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "08. One View Page",
-    tag: "Proyecto",
-    desc: "Maquetación de pantalla completa con diseño limpio.",
-    href: "HTML y CSS/PROYECTOS/ONE VIEW PAGE/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "09. Sidebar Menu",
-    tag: "Proyecto",
-    desc: "Barra de navegación lateral adaptable con transiciones.",
-    href: "HTML y CSS/PROYECTOS/SIDEBAR MENU/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "10. Web Page",
-    tag: "Proyecto",
-    desc: "Sitio web completo estructurado con Grid y Flexbox.",
-    href: "HTML y CSS/PROYECTOS/WEB PAGE/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "11. Web Page Animations",
-    tag: "Proyecto",
-    desc: "Transiciones y @keyframes aplicados a una landing page.",
-    href: "HTML y CSS/PROYECTOS/WEB PAGE ANIMATIONS/index.html",
-  },
-  {
-    cat: "proyectos",
-    title: "12. Ventana Modal (<dialog> + BEM)",
-    tag: "Proyecto",
-    desc: "Construcción de una ventana modal accesible con <dialog>, position y metodología BEM.",
-    href: "HTML y CSS/CSS avanzado/Ejercicios/Ventana Modal/modal.html",
-  },
-  {
-    cat: "proyectos",
-    title: "13. Holy Grail Layout",
-    tag: "Proyecto",
-    desc: "Estructura clásica de cabecera, 3 columnas fluidas y pie de página con CSS Grid.",
-    href: "HTML y CSS/Responsive Design/Holi Grail/holigrail.html",
-  },
   {
     cat: "proyectos",
     title: "30. Gestor de Tareas (Node.js)",

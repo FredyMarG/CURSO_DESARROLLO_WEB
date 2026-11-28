@@ -98,7 +98,7 @@
         prevItem = jsProjIdx > 0 ? JS_PROJECTS[jsProjIdx - 1] : null; // Proyecto JS anterior
         nextItem = jsProjIdx < JS_PROJECTS.length - 1 ? JS_PROJECTS[jsProjIdx + 1] : null; // Siguiente proyecto JS
         // Si no hay filtro de lenguaje activo ('all'), conecta con CSS Holy Grail y Node Gestor de Tareas
-        if (scope === 'all' && jsProjIdx === 0) prevItem = { path: 'HTML y CSS/Responsive Design/Holi Grail/holigrail.html', label: 'CSS: Holy Grail' };
+        if (scope === 'all' && jsProjIdx === 0) prevItem = { path: 'HTML y CSS/10. Responsive Design/Holi Grail/holigrail.html', label: 'CSS: Holy Grail' };
         if (scope === 'all' && jsProjIdx === JS_PROJECTS.length - 1) nextItem = { path: 'NODE/Proyectos/Tareas/public/index.html', label: 'Node: Gestor de Tareas' };
     }
 
