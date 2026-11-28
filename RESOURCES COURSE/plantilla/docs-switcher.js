@@ -270,7 +270,8 @@
         const decorateSidebarNumbers = () => {
             docList.querySelectorAll('.doc-item strong').forEach((el) => {
                 if (el.querySelector('.doc-item-num')) return; // Evalúa condición lógica
-                const m = el.textContent.trim().match(/^(\d{2}\.)\s+([\s\S]+)$/); // Declara e inicializa variable local
+                // Acepta formatos como "01.", "05B.", "20A." o "01–02." para aplicar la misma píldora uniforme
+                const m = el.textContent.trim().match(/^(\d{2}(?:[A-Z]|[-–]\d{2})?\.)\s+([\s\S]+)$/); // Declara e inicializa variable local
                 if (m) el.innerHTML = `<span class="doc-item-num">${m[1]}</span>${m[2]}`; // Evalúa condición lógica
             });
         };

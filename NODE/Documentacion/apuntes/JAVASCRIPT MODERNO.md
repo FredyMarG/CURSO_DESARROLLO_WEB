@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 03: JavaScript moderno para Node.js
+# GUÍA DE ESTUDIO — Módulo 05: JavaScript moderno para Node.js
 
 
 > Esta guía es educativa. El prototipo no implementa autenticación ni base de datos productiva.

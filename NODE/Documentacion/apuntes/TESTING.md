@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 14: Testing Nativo (`node:test` y `node:assert`)
+# GUÍA DE ESTUDIO — Módulo 15: Testing Nativo (`node:test` y `node:assert`)
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  

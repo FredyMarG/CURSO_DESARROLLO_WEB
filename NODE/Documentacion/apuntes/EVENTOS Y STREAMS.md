@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 07: Eventos y Streams en Node.js
+# GUÍA DE ESTUDIO — Módulo 12: Eventos y Streams en Node.js
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Fundamentos / Intermedio  

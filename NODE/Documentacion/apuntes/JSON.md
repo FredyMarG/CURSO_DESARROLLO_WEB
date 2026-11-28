@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 12: JSON en Node.js
+# GUÍA DE ESTUDIO — Módulo 08: JSON en Node.js
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Fundamentos / Intermedio  

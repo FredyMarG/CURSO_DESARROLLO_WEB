@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 08: Criptografía y Seguridad con `node:crypto`
+# GUÍA DE ESTUDIO — Módulo 13: Criptografía y Seguridad con `node:crypto`
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Fundamentos / Intermedio  

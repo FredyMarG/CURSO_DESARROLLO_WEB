@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 04: Arquitectura interna y asincronía
+# GUÍA DE ESTUDIO — Módulo 09: Arquitectura interna y asincronía
 
 **Nivel:** Fundamentos  
 **Plataforma:** CURSO_DESARROLLO_WEB  

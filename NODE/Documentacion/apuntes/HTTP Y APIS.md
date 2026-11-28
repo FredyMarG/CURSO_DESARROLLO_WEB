@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 15: Servidores HTTP y APIs REST (`node:http`)
+# GUÍA DE ESTUDIO — Módulo 14: Servidores HTTP y APIs REST (`node:http`)
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  

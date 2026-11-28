@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 17: Autenticación, Sesiones y JWT en Node.js
+# GUÍA DE ESTUDIO — Módulo 16: Autenticación, Sesiones y JWT en Node.js
 
 > **Nivel:** Backend Seguridad | **Modalidad:** Teoría + Flujo Auth | **Requisitos:** Módulos 13, 14 y 16
 

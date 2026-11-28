@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 05: Módulos nativos y archivos
+# GUÍA DE ESTUDIO — Módulo 10: Módulos nativos y archivos
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Fundamentos  

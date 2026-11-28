@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 13: Control del Proceso (`node:process`)
+# GUÍA DE ESTUDIO — Módulo 11: Control del Proceso (`node:process`)
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Intermedio  

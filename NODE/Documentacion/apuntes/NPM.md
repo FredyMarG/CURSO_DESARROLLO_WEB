@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 11: NPM y Gestión de Paquetes
+# GUÍA DE ESTUDIO — Módulo 07: NPM y Gestión de Paquetes
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Nivel:** Fundamentos / Intermedio  
