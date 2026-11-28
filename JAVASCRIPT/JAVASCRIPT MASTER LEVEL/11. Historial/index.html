@@ -48,7 +48,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 13</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -1043,6 +1043,48 @@ history.replaceState(state, '', url)
 history.back() / forward() / go(n)</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">pushState apila entradas nuevas sin recargar; replaceState actualiza la actual.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="12" data-title="Quiz: 11. Historial">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Historial</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="history.pushState() añade una entrada al historial sin recargar el documento." data-err="Revisa la teoría de Historial e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué método cambia la URL en la barra sin recargar la página?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">history.pushState()</button>
+                        <button class="quiz-option" data-opt="b">history.reload()</button>
+                        <button class="quiz-option" data-opt="c">location.assign()</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: 11. Historial">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Historial</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'Entradas en historial de esta pestaña: ' + history.length;
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'Entradas en historial de esta pestaña: ' + history.length;
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

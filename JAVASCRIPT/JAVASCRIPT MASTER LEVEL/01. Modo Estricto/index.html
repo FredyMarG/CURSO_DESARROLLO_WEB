@@ -45,7 +45,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 13</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -943,6 +943,58 @@ Propiedades read-only -> TypeError
 Parámetros duplicados -> SyntaxError</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Convierte errores silenciosos peligrosos en excepciones visibles.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="12" data-title="Quiz: 01. Modo Estricto">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Modo Estricto</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="En strict mode, asignar a una variable no declarada lanza ReferenceError en lugar de crear una global." data-err="Revisa la teoría de Modo Estricto e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué error lanza asignar una variable sin declarar en modo estricto?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">ReferenceError</button>
+                        <button class="quiz-option" data-opt="b">SyntaxError</button>
+                        <button class="quiz-option" data-opt="c">TypeError</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: 01. Modo Estricto">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Modo Estricto</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  'use strict';
+  try {
+    noDeclarada = 10;
+  } catch (e) {
+    document.getElementById('out').textContent = e.name + ': ' + e.message;
+  }
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  'use strict';
+  try {
+    noDeclarada = 10;
+  } catch (e) {
+    document.getElementById('out').textContent = e.name + ': ' + e.message;
+  }
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

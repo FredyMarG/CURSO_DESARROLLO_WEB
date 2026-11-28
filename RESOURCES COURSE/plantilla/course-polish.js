@@ -41,7 +41,9 @@
         '08. JSON': 'JSON.md',
         '11. Process': 'PROCESS.md',
         '15. Testing': 'TESTING.md',
-        '14. HttpApi': 'HTTP Y APIS.md'
+        '14. HttpApi': 'HTTP Y APIS.md',
+        '16. AutenticacionJWT': 'AUTENTICACION Y JWT.md',
+        '17. DespliegueProduccion': 'DESPLIEGUE Y PRODUCCION.md'
     };
     // Si estamos dentro de NODE/, añadimos ?doc= para abrir directamente el apunte del módulo actual
     const nodeDocQuery = (courseFolder === 'NODE' && nodeDocMap[rawFolder]) ? `?doc=${encodeURIComponent(nodeDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
@@ -720,7 +722,7 @@
         'HTML y CSS': ['01. HTML BASICO', '02. HTML avanzado', '03. CSS BASICO', '04. CSS avanzado', '05. Formularios', '06. Flexbox', '07. Grid', '08. Animaciones', '09. Funciones Avanzadas', '10. Responsive Design'],
         'JAVASCRIPT MID LEVEL': ['01. Window', '02. Objetos Barprop', '03. Location', '04. Screen y Scroll', '05. Resize y Move', '06. Eventos', '07. Switch', '08. Try-Catch', '09. Temporizadores', '10. Callbacks', '11. Promesas', '12. Async y Await', '13. Datos Estructurados (JSON)', '14. Expresiones Regulares', '15. Peticiones HTTP', '16. Ajax', '17. Fetch', '18. Libreria Axios', '19. Codigo Obsoleto', '20. Pestañas DevTools'],
         'JAVASCRIPT MASTER LEVEL': ['01. Modo Estricto', '02. Operador Ternario', '03. Funciones Flecha', '04. Prototipos', '05. Memoization', '06. Objeto Date', '07. Objeto Screen', '08. Navigator', '09. Matchmedia', '10. Visibility Change', '11. Historial', '12. Geolocalization', '13. Drag & Drop', '14. File Reader', '15. Canvas', '16. Local Storage', '17. Cookies', '18. IndexedDB', '19. Intersection Observer', '20. Apis', '21. Cache', '22. Notifications', '23. Web Workers', '24. Service Workers'],
-        'NODE': ['01. Introduccion', '02. Fundamentos', '03. Instalacion', '04. REPL', '05. JavaScriptModerno', '06. Modulos', '07. NPM', '08. JSON', '09. Asincronia', '10. ArchivosNativos', '11. Process', '12. EventosStreams', '13. CryptoSeguridad', '14. HttpApi', '15. Testing']
+        'NODE': ['01. Introduccion', '02. Fundamentos', '03. Instalacion', '04. REPL', '05. JavaScriptModerno', '06. Modulos', '07. NPM', '08. JSON', '09. Asincronia', '10. ArchivosNativos', '11. Process', '12. EventosStreams', '13. CryptoSeguridad', '14. HttpApi', '15. Testing', '16. AutenticacionJWT', '17. DespliegueProduccion']
     };
     const SUBMODULE_GROUPS = { // Listas de submódulos con navegación Anterior/Siguiente propia
         'Eventos': ['Handlers', 'Event Flow', 'Eventos de Mouse', 'Eventos de Teclado', 'Eventos de Interfaz'],
@@ -751,6 +753,18 @@
             ['12. Emmet/emmet.html', 'Emmet'],
             ['13. HTML Obsoleto/HTML obsoleto.html', 'HTML Obsoleto']
         ],
+        '03. CSS BASICO': [
+            ['01. Inicio/index.html', 'Inicio'],
+            ['02. Colores/index.html', 'Colores'],
+            ['03. medidas/index.html', 'Medidas'],
+            ['04. width y heigth/index.html', 'Width y Height'],
+            ['05. padding y margin/index.html', 'Padding y Margin'],
+            ['06. Box Sizing/index.html', 'Box Sizing'],
+            ['07. Bordes/index.html', 'Bordes'],
+            ['08. Fondo y gradiente/index.html', 'Fondos y Gradientes'],
+            ['09. Propiedades de texto/index.html', 'Propiedades de Texto'],
+            ['10. sombras/index.html', 'Sombras']
+        ],
         '04. CSS avanzado': [
             ['01. selectores/selectores.html', 'Selectores'],
             ['02. Herencia/herencia.html', 'Herencia'],
@@ -766,7 +780,8 @@
             ['09. Overflow/overflow.html', 'Overflow'],
             ['10. Outline/outline.html', 'Outline'],
             ['11. Control_flujo_texto/control_texto.html', 'Control de Texto'],
-            ['12. Transition/transition.html', 'Transition']
+            ['12. Transition/transition.html', 'Transition'],
+            ['13. Especificidad y Casacada/especificidad.html', 'Especificidad y Cascada']
         ],
         '06. Flexbox': [
             ['01. Flex_Direction/direction.html', 'Flex Direction'],

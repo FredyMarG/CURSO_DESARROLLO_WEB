@@ -49,7 +49,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 12</div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -586,6 +586,48 @@ worker.terminate() / self.close()
 worker.onerror & messageerror</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Sin acceso a document ni window dentro del hilo secundario.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="13" data-title="Quiz: 23. Web Workers">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Web Workers</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="Un Web Worker corre en otro hilo para cálculos intensivos; se comunica con postMessage()." data-err="Revisa la teoría de Web Workers e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué ventaja principal aporta un Web Worker?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Accede directamente al DOM</button>
+                        <button class="quiz-option" data-opt="b">Ejecuta tareas pesadas en un hilo secundario sin congelar la UI</button>
+                        <button class="quiz-option" data-opt="c">Reemplaza al servidor backend</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 23. Web Workers">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Web Workers</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'Web Workers soportados: ' + (typeof Worker !== 'undefined');
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'Web Workers soportados: ' + (typeof Worker !== 'undefined');
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

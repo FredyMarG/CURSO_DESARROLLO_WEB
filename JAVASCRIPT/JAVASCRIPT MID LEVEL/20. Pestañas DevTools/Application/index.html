@@ -1,45 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8">
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevTools Lab — Pestaña Application (Storage)</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%2338bdf8'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%9B%A0%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pestaña Application — DevTools | JS Mid Level</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
 </head>
-<body>
-    <header class="hero">
-        <div class="container">
-            <span class="badge">Chrome DevTools</span>
-            <h1>Pestaña <code>Application</code>: LocalStorage &amp; SessionStorage</h1>
-            <p class="subtitle">Guarda, lee y elimina claves en tiempo real mientras las inspeccionas en DevTools → Application.</p>
+<body class="mode-presentation">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">JS MID LEVEL · DEVTOOLS</span><div class="brand-title"><span>💾</span><span>Pestaña Application</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../index.html">⬅ <span class="btn-text">DevTools</span></a>
+            <a class="nav-btn" href="../../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button><button class="nav-btn" id="btnFullscreen">⛶</button>
         </div>
     </header>
-
-    <main class="container grid-layout">
-        <section class="card">
-            <h2>1. Editor de <code>localStorage</code> y <code>sessionStorage</code></h2>
-            <div class="controls">
-                <label for="keyInput">Clave:</label>
-                <input id="keyInput" type="text" value="tema_usuario">
-                <label for="valInput">Valor:</label>
-                <input id="valInput" type="text" value="oscuro">
-                <div class="btn-row">
-                    <button type="button" id="btnSaveLocal" class="btn primary">Guardar en localStorage</button>
-                    <button type="button" id="btnSaveSession" class="btn">Guardar en sessionStorage</button>
-                    <button type="button" id="btnClearStorage" class="btn">Limpiar Todo</button>
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Pestaña Application">
+            <div class="hero-slide">
+                <div class="hero-badges"><span class="badge badge-cyan">Chrome DevTools</span><span class="badge badge-emerald">Depuración Profesional</span></div>
+                <h1 class="hero-title">DevTools:<br /><span class="gradient-text">Pestaña Application</span></h1>
+                <p class="hero-subtitle">Inspecciona y edita LocalStorage, SessionStorage, Cookies, IndexedDB, Cache API y Service Workers.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">💾</div><h3>1. Guía Práctica</h3><p>Herramientas clave paso a paso.</p></div>
+                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">🧠</div><h3>2. Quiz</h3><p>Comprueba tu dominio.</p></div>
+                    <div class="hero-card" data-jump="7"><div class="hero-card-icon">🧪</div><h3>3. Laboratorio</h3><p>Prueba y depura en vivo.</p></div>
                 </div>
             </div>
         </section>
-
-        <section class="card">
-            <h2>2. Contenido Actual</h2>
-            <div id="storageView" class="terminal" aria-live="polite"></div>
+        <section class="slide" data-slide="2" data-title="Almacenamiento en el navegador">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · DEVTOOLS</span><h2 class="slide-title">Almacenamiento en el navegador</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Desde <strong>Application → Storage</strong> puedes ver, editar y eliminar claves de <code>localStorage</code>, <code>sessionStorage</code>, <code>Cookies</code> e <code>IndexedDB</code> en tiempo real.</p></div>
+        </section>
+        <section class="slide" data-slide="3" data-title="Inspección de Cookies">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · DEVTOOLS</span><h2 class="slide-title">Inspección de Cookies</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Muestra nombre, valor, dominio, expiración y banderas de seguridad (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>).</p></div>
+        </section>
+        <section class="slide" data-slide="4" data-title="Service Workers y Cache Storage">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · DEVTOOLS</span><h2 class="slide-title">Service Workers y Cache Storage</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Permite ver si hay un Service Worker registrado, forzar <em>Update on reload</em>, simular modo <em>Offline</em> y limpiar cachés.</p></div>
+        </section>
+        <section class="slide" data-slide="5" data-title="Clear Site Data">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 5 · DEVTOOLS</span><h2 class="slide-title">Clear Site Data</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Con un solo clic en <strong>Clear site data</strong> reinicias todo el almacenamiento del origen para probar tu app como usuario nuevo.</p></div>
+        </section>
+        <section class="slide" data-slide="6" data-title="Quiz: Pestaña Application">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 6 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+            <div class="quiz-question" data-answer="a" data-ok="Correcto: la pestaña Application centraliza todo el almacenamiento del navegador." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo."><div class="quiz-q-title">1. ¿Dónde puedes ver y editar manualmente las claves guardadas en `localStorage` y `Cookies`?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">Application → Storage</button><button class="quiz-option" data-opt="b">Elements → Styles</button><button class="quiz-option" data-opt="c">Console → Settings</button></div><div class="quiz-feedback"></div></div></div>
+        </section>
+        <section class="slide" data-slide="7" data-lab="true" data-title="Laboratorio: Pestaña Application">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 7 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
+            <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  localStorage.setItem('demo_devtools', JSON.stringify({ tema: 'oscuro' }));
+  document.getElementById('out').textContent = 'Clave guardada: ' + localStorage.getItem('demo_devtools');
+&lt;/script&gt;">Ejemplo Base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  localStorage.setItem('demo_devtools', JSON.stringify({ tema: 'oscuro' }));
+  document.getElementById('out').textContent = 'Clave guardada: ' + localStorage.getItem('demo_devtools');
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div>
+        </section>
+        <section class="slide" data-slide="8" data-title="Volver a DevTools">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 8 · RECURSOS</span><h2 class="slide-title">📂 Continúa con DevTools</h2></div>
+            <div class="glass-card"><div class="files-grid">
+                <a class="file-card" href="../index.html"><span class="file-name">🔍 Índice DevTools</span><span class="file-path">index.html</span></a>
+                <a class="file-card" href="../../DOCUMENTACION/index.html"><span class="file-name">📘 Documentación JS Mid</span><span class="file-path">DOCUMENTACION/index.html</span></a>
+                <a class="file-card" href="../../../../index.html"><span class="file-name">🏠 Portal Principal</span><span class="file-path">index.html</span></a>
+            </div></div>
         </section>
     </main>
-
-    <script src="application.js"></script>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
 </body>
 </html>

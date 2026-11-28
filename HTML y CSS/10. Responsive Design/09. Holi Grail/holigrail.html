@@ -20,14 +20,18 @@
             display: flex;
             flex-direction: column;
         }
+        /* Contenedor principal del patrón Holy Grail con CSS Grid */
         .holy-grail {
             flex: 1;
             max-width: 1200px;
             width: 100%;
             margin: 0 auto;
             display: grid;
+            /* Columnas laterales fijas (220px) y contenido central elástico (1fr) */
             grid-template-columns: 220px 1fr 220px;
+            /* Cabecera y pie ajustados al contenido; fila central ocupa el alto restante */
             grid-template-rows: auto 1fr auto;
+            /* Mapa visual de áreas nombradas para ubicar cada sección */
             grid-template-areas:
                 "header header header"
                 "nav    main   aside"
@@ -101,6 +105,7 @@
             color: #94a3b8;
             font-size: 0.9rem;
         }
+        /* Breakpoint móvil: apila las 5 áreas en una sola columna bajo 820px */
         @media (max-width: 820px) {
             .holy-grail {
                 grid-template-columns: 1fr;
@@ -112,6 +117,7 @@
                     "aside"
                     "footer";
             }
+            /* Convierte la lista vertical de enlaces en barra horizontal envolvente */
             .hg-nav ul { flex-direction: row; flex-wrap: wrap; }
         }
     </style>

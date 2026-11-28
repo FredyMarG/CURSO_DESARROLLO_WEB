@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Básico: Inicio y Selectores — Guía Interactiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+</head>
+<body class="mode-presentation">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · BÁSICO</span><div class="brand-title"><span>🎨</span><span>Inicio</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../index.html">⬅ <span class="btn-text">CSS Básico</span></a>
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button><button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: CSS Básico: Inicio y Selectores">
+            <div class="hero-slide">
+                <div class="hero-badges"><span class="badge badge-cyan">CSS Básico</span><span class="badge badge-emerald">Guía Interactiva</span></div>
+                <h1 class="hero-title">CSS Básico:<br /><span class="gradient-text">Inicio y Selectores</span></h1>
+                <p class="hero-subtitle">Cómo conectar CSS a HTML y seleccionar elementos por etiqueta, clase o ID.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🎨</div><h3>1. Fundamento</h3><p>Conceptos esenciales paso a paso.</p></div>
+                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">🧠</div><h3>2. Quiz</h3><p>Comprueba lo aprendido.</p></div>
+                    <div class="hero-card" data-jump="7"><div class="hero-card-icon">🧪</div><h3>3. Laboratorio</h3><p>Edita CSS en tiempo real.</p></div>
+                </div>
+            </div>
+        </section>
+        <section class="slide" data-slide="2" data-title="¿Qué es CSS y cómo se conecta?">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · CONCEPTO</span><h2 class="slide-title">¿Qué es CSS y cómo se conecta?</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">CSS (Cascading Style Sheets) da estilo visual al HTML. La forma recomendada es usar un archivo externo con <code>&lt;link rel="stylesheet" href="style.css" /&gt;</code> dentro de <code>&lt;head&gt;</code>.</p></div>
+        </section>
+        <section class="slide" data-slide="3" data-title="Anatomía de una regla CSS">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · CONCEPTO</span><h2 class="slide-title">Anatomía de una regla CSS</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Toda regla tiene un <strong>selector</strong> y un bloque de declaraciones <code>propiedad: valor;</code>:<pre class="code-block"><code>p {
+  color: #38bdf8;
+  font-size: 1.1rem;
+}</code></pre></p></div>
+        </section>
+        <section class="slide" data-slide="4" data-title="Selectores básicos: etiqueta, .clase y #id">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · CONCEPTO</span><h2 class="slide-title">Selectores básicos: etiqueta, .clase y #id</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;"><ul><li><code>p</code>: afecta a todos los párrafos.</li><li><code>.tarjeta</code>: reutilizable en muchos elementos.</li><li><code>#principal</code>: único por página (evita abusar de él).</li></ul></p></div>
+        </section>
+        <section class="slide" data-slide="5" data-title="Buenas prácticas iniciales">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 5 · CONCEPTO</span><h2 class="slide-title">Buenas prácticas iniciales</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Usa clases descriptivas, mantén estilos externos en lugar de <code>style="..."</code> en línea y comenta secciones clave de tu hoja CSS.</p></div>
+        </section>
+        <section class="slide" data-slide="6" data-title="Quiz: 01. Inicio">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 6 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+            <div class="quiz-question" data-answer="a" data-ok="Exacto: una hoja externa permite reutilizar estilos, cachearlos y mantener limpio el HTML." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo."><div class="quiz-q-title">1. ¿Cuál es la forma recomendada de aplicar CSS en proyectos reales?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">Enlace externo con &lt;link rel=&quot;stylesheet&quot;&gt;</button><button class="quiz-option" data-opt="b">Atributo style=&quot;&quot; en cada etiqueta</button><button class="quiz-option" data-opt="c">Etiqueta &lt;font&gt;</button></div><div class="quiz-feedback"></div></div></div>
+        </section>
+        <section class="slide" data-slide="7" data-lab="true" data-title="Laboratorio: 01. Inicio">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 7 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
+            <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;style&gt;
+  body { font-family: system-ui; background: #0f172a; color: #f8fafc; padding: 16px; }
+  .destacado { color: #38bdf8; border-left: 4px solid #38bdf8; padding-left: 10px; }
+&lt;/style&gt;
+&lt;p class='destacado'&gt;Hola desde CSS externo/modular&lt;/p&gt;">Ejemplo Base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;style&gt;
+  body { font-family: system-ui; background: #0f172a; color: #f8fafc; padding: 16px; }
+  .destacado { color: #38bdf8; border-left: 4px solid #38bdf8; padding-left: 10px; }
+&lt;/style&gt;
+&lt;p class='destacado'&gt;Hola desde CSS externo/modular&lt;/p&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div>
+        </section>
+        <section class="slide" data-slide="8" data-title="Volver a CSS Básico">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 8 · RECURSOS</span><h2 class="slide-title">📂 Continúa con CSS Básico</h2></div>
+            <div class="glass-card"><div class="files-grid">
+                <a class="file-card" href="../index.html"><span class="file-name">🎨 Guía CSS Básico</span><span class="file-path">index.html</span></a>
+                <a class="file-card" href="style.css"><span class="file-name">📄 Hoja CSS original</span><span class="file-path">style.css</span></a>
+                <a class="file-card" href="../../../index.html"><span class="file-name">🏠 Portal Principal</span><span class="file-path">index.html</span></a>
+            </div></div>
+        </section>
+    </main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

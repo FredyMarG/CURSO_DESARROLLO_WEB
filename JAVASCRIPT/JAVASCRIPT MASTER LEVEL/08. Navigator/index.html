@@ -49,7 +49,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 12</div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -586,6 +586,48 @@ hardwareConcurrency / storage.estimate()
 mediaDevices.getUserMedia() (HTTPS)</code></pre>
                         <button type="button" class="ctrl-btn ctrl-btn-primary" id="btnTestModernNavigator" style="align-self: flex-start; padding: 0.45rem 0.9rem; font-size: 0.82rem;">🔍 Inspeccionar APIs Modernas</button>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="13" data-title="Quiz: 08. Navigator">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Navigator</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="navigator.onLine devuelve true o false según el estado de conexión reportado por el navegador." data-err="Revisa la teoría de Navigator e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué propiedad de `navigator` indica si el navegador tiene conexión de red?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">navigator.onLine</button>
+                        <button class="quiz-option" data-opt="b">navigator.connected</button>
+                        <button class="quiz-option" data-opt="c">navigator.network</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 08. Navigator">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Navigator</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = `Idioma: ${navigator.language} | Online: ${navigator.onLine}`;
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = `Idioma: ${navigator.language} | Online: ${navigator.onLine}`;
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

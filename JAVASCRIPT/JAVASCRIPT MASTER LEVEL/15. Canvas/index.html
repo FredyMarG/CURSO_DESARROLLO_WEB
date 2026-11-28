@@ -49,7 +49,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 12</div>
         </div>
 
         <div class="nav-actions">
@@ -367,6 +367,37 @@ requestAnimationFrame(animar);</code></pre>
                     <li>Aísla cada figura personalizada con <code>beginPath()</code>, traza con <code>moveTo</code> / <code>lineTo</code> / <code>arc</code> y renderiza con <code>fill()</code> o <code>stroke()</code>.</li>
                     <li>Anima a 60 FPS limpiando el lienzo en cada cuadro de <code>requestAnimationFrame</code>.</li>
                 </ul>
+            </div>
+        </section>
+    
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="12" data-lab="true" data-title="Laboratorio: 15. Canvas">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Canvas</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;canvas id='c' width='260' height='100' style='background:#0f172a;border-radius:8px;'&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  const ctx = document.getElementById('c').getContext('2d');
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(20, 20, 90, 60);
+  ctx.fillStyle = '#10b981';
+  ctx.beginPath(); ctx.arc(180, 50, 30, 0, Math.PI * 2); ctx.fill();
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;canvas id='c' width='260' height='100' style='background:#0f172a;border-radius:8px;'&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  const ctx = document.getElementById('c').getContext('2d');
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(20, 20, 90, 60);
+  ctx.fillStyle = '#10b981';
+  ctx.beginPath(); ctx.arc(180, 50, 30, 0, Math.PI * 2); ctx.fill();
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                </div>
             </div>
         </section>
     </main>

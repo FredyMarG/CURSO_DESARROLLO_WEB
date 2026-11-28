@@ -49,7 +49,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 12</div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -486,6 +486,48 @@
                         <h3>delete()</h3>
                         <p>Elimina entradas obsoletas o almacenes de versiones antiguas.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="13" data-title="Quiz: 21. Cache">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Cache</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="Cache API guarda pares Request/Response para servir recursos offline o más rápido." data-err="Revisa la teoría de Cache e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué pares almacena la Cache API (`caches`)?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Clave string y número</button>
+                        <button class="quiz-option" data-opt="b">Objetos Request y Response HTTP</button>
+                        <button class="quiz-option" data-opt="c">Solo archivos CSS</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 21. Cache">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Cache</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'Cache API disponible (HTTPS/localhost): ' + ('caches' in window);
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'Cache API disponible (HTTPS/localhost): ' + ('caches' in window);
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

@@ -48,7 +48,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 13</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -933,6 +933,48 @@ progress -> e.loaded / e.total</code></pre>
 const buffer = await file.arrayBuffer();
 const url = URL.createObjectURL(file);
 img.onload = () => URL.revokeObjectURL(url);</pre>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="12" data-title="Quiz: 14. File Reader">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: File Reader</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="readAsDataURL() convierte el archivo a una Data URL lista para asignar a img.src." data-err="Revisa la teoría de File Reader e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué método de `FileReader` lee un archivo de imagen como URL base64?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">readAsText()</button>
+                        <button class="quiz-option" data-opt="b">readAsDataURL()</button>
+                        <button class="quiz-option" data-opt="c">readAsJSON()</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: 14. File Reader">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: File Reader</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'FileReader disponible: ' + (typeof FileReader !== 'undefined');
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'FileReader disponible: ' + (typeof FileReader !== 'undefined');
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                </div>
             </div>
         </section>
     </main>

@@ -1,41 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8">
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevTools Lab — Pestaña Performance (Timeline)</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%2338bdf8'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%9B%A0%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pestaña Performance (Timeline) — DevTools | JS Mid Level</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
 </head>
-<body>
-    <header class="hero">
-        <div class="container">
-            <span class="badge">Chrome DevTools</span>
-            <h1>Pestaña <code>Performance</code>: Long Tasks &amp; <code>requestAnimationFrame</code></h1>
-            <p class="subtitle">Graba un perfil en DevTools → Performance para comparar una tarea bloqueante (>50ms) frente a una animación fluida a 60 FPS.</p>
+<body class="mode-presentation">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">JS MID LEVEL · DEVTOOLS</span><div class="brand-title"><span>⚡</span><span>Pestaña Performance (Timeline)</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../index.html">⬅ <span class="btn-text">DevTools</span></a>
+            <a class="nav-btn" href="../../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button><button class="nav-btn" id="btnFullscreen">⛶</button>
         </div>
     </header>
-
-    <main class="container grid-layout">
-        <section class="card">
-            <h2>1. Simulador de Hilo Principal (Main Thread)</h2>
-            <div class="btn-row">
-                <button type="button" id="btnLongTask" class="btn">Simular Long Task (Bloqueo CPU)</button>
-                <button type="button" id="btnAnimate" class="btn primary">Alternar Animación rAF (transform)</button>
-            </div>
-            <div class="stage">
-                <div id="perfBox" class="perf-box">60 FPS</div>
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Pestaña Performance (Timeline)">
+            <div class="hero-slide">
+                <div class="hero-badges"><span class="badge badge-cyan">Chrome DevTools</span><span class="badge badge-emerald">Depuración Profesional</span></div>
+                <h1 class="hero-title">DevTools:<br /><span class="gradient-text">Pestaña Performance (Timeline)</span></h1>
+                <p class="hero-subtitle">Graba el rendimiento de la página, detecta cuellos de botella en JS, Layout Shifts y caídas de FPS.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">⚡</div><h3>1. Guía Práctica</h3><p>Herramientas clave paso a paso.</p></div>
+                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">🧠</div><h3>2. Quiz</h3><p>Comprueba tu dominio.</p></div>
+                    <div class="hero-card" data-jump="7"><div class="hero-card-icon">🧪</div><h3>3. Laboratorio</h3><p>Prueba y depura en vivo.</p></div>
+                </div>
             </div>
         </section>
-
-        <section class="card">
-            <h2>2. Métricas de Ejecución (<code>performance.now()</code>)</h2>
-            <div id="perfOutput" class="terminal" aria-live="polite">Haz clic en un botón para medir el impacto en el hilo principal.</div>
+        <section class="slide" data-slide="2" data-title="¿Para qué sirve Performance?">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · DEVTOOLS</span><h2 class="slide-title">¿Para qué sirve Performance?</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Graba milisegundo a milisegundo qué hace el navegador: ejecución JS (amarillo), cálculo de estilos/layout (morado) y pintado en pantalla (verde).</p></div>
+        </section>
+        <section class="slide" data-slide="3" data-title="Detectar tareas largas (Long Tasks)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · DEVTOOLS</span><h2 class="slide-title">Detectar tareas largas (Long Tasks)</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Cualquier tarea en el hilo principal que supere <strong>50 ms</strong> aparece marcada en rojo: bloquea clics, scroll y animaciones.</p></div>
+        </section>
+        <section class="slide" data-slide="4" data-title="Layout Thrashing y FPS">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · DEVTOOLS</span><h2 class="slide-title">Layout Thrashing y FPS</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Animar <code>width</code> o <code>top</code> dispara recálculos de Layout (morado) en cada frame. Usar <code>transform</code> y <code>opacity</code> mantiene 60/120 FPS estables.</p></div>
+        </section>
+        <section class="slide" data-slide="5" data-title="CPU Throttling">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 5 · DEVTOOLS</span><h2 class="slide-title">CPU Throttling</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;">Activa <em>4x slowdown</em> en el panel para simular teléfonos de gama baja y descubrir problemas de rendimiento reales antes de publicar.</p></div>
+        </section>
+        <section class="slide" data-slide="6" data-title="Quiz: Pestaña Performance (Timeline)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 6 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+            <div class="quiz-question" data-answer="a" data-ok="Correcto: tareas &gt; 50 ms en el hilo principal afectan la fluidez de respuesta al usuario." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo."><div class="quiz-q-title">1. ¿A partir de cuántos milisegundos se considera una &quot;Long Task&quot; que puede congelar la interfaz?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">50 ms</button><button class="quiz-option" data-opt="b">5 ms</button><button class="quiz-option" data-opt="c">2000 ms</button></div><div class="quiz-feedback"></div></div></div>
+        </section>
+        <section class="slide" data-slide="7" data-lab="true" data-title="Laboratorio: Pestaña Performance (Timeline)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 7 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
+            <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  const t0 = performance.now();
+  let s = 0; for (let i = 0; i &lt; 100000; i++) s += i;
+  const ms = (performance.now() - t0).toFixed(2);
+  document.getElementById('out').textContent = `Cálculo completado en ${ms} ms (performance.now())`;
+&lt;/script&gt;">Ejemplo Base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  const t0 = performance.now();
+  let s = 0; for (let i = 0; i &lt; 100000; i++) s += i;
+  const ms = (performance.now() - t0).toFixed(2);
+  document.getElementById('out').textContent = `Cálculo completado en ${ms} ms (performance.now())`;
+&lt;/script&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div>
+        </section>
+        <section class="slide" data-slide="8" data-title="Volver a DevTools">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 8 · RECURSOS</span><h2 class="slide-title">📂 Continúa con DevTools</h2></div>
+            <div class="glass-card"><div class="files-grid">
+                <a class="file-card" href="../index.html"><span class="file-name">🔍 Índice DevTools</span><span class="file-path">index.html</span></a>
+                <a class="file-card" href="../../DOCUMENTACION/index.html"><span class="file-name">📘 Documentación JS Mid</span><span class="file-path">DOCUMENTACION/index.html</span></a>
+                <a class="file-card" href="../../../../index.html"><span class="file-name">🏠 Portal Principal</span><span class="file-path">index.html</span></a>
+            </div></div>
         </section>
     </main>
-
-    <script src="timeline.js"></script>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
 </body>
 </html>

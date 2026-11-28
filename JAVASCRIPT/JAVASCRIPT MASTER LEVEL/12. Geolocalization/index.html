@@ -48,7 +48,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 13</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -1090,6 +1090,50 @@ navigator.geolocation.getCurrentPosition(
 3: TIMEOUT</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Requiere HTTPS o localhost y permiso explícito del usuario.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="12" data-title="Quiz: 12. Geolocalization">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Geolocalization</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="getCurrentPosition() solicita permiso al usuario y entrega las coordenadas en un callback." data-err="Revisa la teoría de Geolocalization e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué método solicita la ubicación actual una sola vez?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">navigator.geolocation.getCurrentPosition()</button>
+                        <button class="quiz-option" data-opt="b">navigator.location.now()</button>
+                        <button class="quiz-option" data-opt="c">window.getGPS()</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: 12. Geolocalization">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Geolocalization</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  const soportado = 'geolocation' in navigator;
+  document.getElementById('out').textContent = 'Geolocalización soportada: ' + soportado;
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  const soportado = 'geolocation' in navigator;
+  document.getElementById('out').textContent = 'Geolocalización soportada: ' + soportado;
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

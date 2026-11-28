@@ -49,7 +49,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 12</div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -614,6 +614,48 @@ document.visibilityState ('visible'|'hidden')
 document.hidden (true | false)</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Registra siempre en document (no window.onblur) para evitar falsos positivos.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="13" data-title="Quiz: 10. Visibility Change">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Visibility Change</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="El evento visibilitychange en document se dispara al cambiar document.visibilityState." data-err="Revisa la teoría de Visibility Change e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué evento detecta cuando el usuario cambia de pestaña?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">visibilitychange</button>
+                        <button class="quiz-option" data-opt="b">tabswitch</button>
+                        <button class="quiz-option" data-opt="c">blurwindow</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 10. Visibility Change">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Visibility Change</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'Estado actual: ' + document.visibilityState;
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById('out').textContent = 'Estado actual: ' + document.visibilityState;
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

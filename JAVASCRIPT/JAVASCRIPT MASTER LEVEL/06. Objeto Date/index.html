@@ -48,7 +48,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 13</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -1040,6 +1040,50 @@ getMonth() -> 0..11 (sumar +1)
 getDay() -> 0..6 (0 = Domingo)</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Usa String(n).padStart(2, '0') para formatear relojes.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="12" data-title="Quiz: 06. Objeto Date">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Objeto Date</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="En JavaScript los meses en Date están indexados desde 0 (0 = enero, 11 = diciembre)." data-err="Revisa la teoría de Objeto Date e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. En `new Date(2026, 0, 15)`, ¿qué mes representa el `0`?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Enero</button>
+                        <button class="quiz-option" data-opt="b">Diciembre</button>
+                        <button class="quiz-option" data-opt="c">Febrero</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: 06. Objeto Date">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Objeto Date</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  const ahora = new Date();
+  document.getElementById('out').textContent = 'ISO: ' + ahora.toISOString();
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  const ahora = new Date();
+  document.getElementById('out').textContent = 'ISO: ' + ahora.toISOString();
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

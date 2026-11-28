@@ -49,7 +49,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 12</div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -733,6 +733,50 @@ mq.addEventListener('change', fn)
 // Evitar addListener() obsoleto</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Ejecuta tu función manejadora una vez al inicio y suscríbela a 'change'.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="13" data-title="Quiz: 09. Matchmedia">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Matchmedia</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="matchMedia devuelve un MediaQueryList cuya propiedad .matches es booleana y soporta evento change." data-err="Revisa la teoría de Matchmedia e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Qué devuelve `window.matchMedia(&quot;(max-width: 600px)&quot;)`?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Un booleano directo</button>
+                        <button class="quiz-option" data-opt="b">Un objeto MediaQueryList con .matches</button>
+                        <button class="quiz-option" data-opt="c">Un arreglo de CSS</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 09. Matchmedia">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Matchmedia</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  document.getElementById('out').textContent = 'Prefiere modo oscuro: ' + mq.matches;
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+&lt;script&gt;
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  document.getElementById('out').textContent = 'Prefiere modo oscuro: ' + mq.matches;
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>

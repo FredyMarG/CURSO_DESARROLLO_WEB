@@ -48,7 +48,7 @@
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 13</div>
         </div>
 
         <!-- Controles de la Aplicación -->
@@ -1093,6 +1093,50 @@ dragover -> e.preventDefault()
 drop -> getData() / files</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Sin e.preventDefault() en dragover, el evento drop jamás se dispara.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- QUIZ INTERACTIVO -->
+        <section class="slide" data-slide="12" data-title="Quiz: 13. Drag & Drop">
+            <div class="slide-header">
+                <span class="slide-kicker">AUTOEVALUACIÓN</span>
+                <h2 class="slide-title">🧠 Quiz Rápido: Drag & Drop</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="b" data-ok="Por defecto los navegadores no permiten soltar elementos; e.preventDefault() en dragover habilita drop." data-err="Revisa la teoría de Drag &amp; Drop e inténtalo de nuevo.">
+                    <div class="quiz-q-title">1. ¿Por qué se llama a `e.preventDefault()` en el evento `dragover`?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Para cancelar el arrastre</button>
+                        <button class="quiz-option" data-opt="b">Para permitir que el elemento acepte soltar (drop)</button>
+                        <button class="quiz-option" data-opt="c">Para borrar el dataTransfer</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <!-- LABORATORIO INTERACTIVO -->
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: 13. Drag & Drop">
+            <div class="slide-header">
+                <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio en Vivo: Drag & Drop</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id='zona' style='padding:16px;border:2px dashed #38bdf8;border-radius:8px;text-align:center;'&gt;Zona Drag &amp;amp; Drop lista&lt;/div&gt;
+&lt;script&gt;
+  const z = document.getElementById('zona');
+  z.addEventListener('dragover', e =&gt; e.preventDefault());
+&lt;/script&gt;">Ejemplo Base</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='zona' style='padding:16px;border:2px dashed #38bdf8;border-radius:8px;text-align:center;'&gt;Zona Drag &amp;amp; Drop lista&lt;/div&gt;
+&lt;script&gt;
+  const z = document.getElementById('zona');
+  z.addEventListener('dragover', e =&gt; e.preventDefault());
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
                 </div>
             </div>
         </section>
