@@ -246,7 +246,7 @@
   },
   {
     "id": "git-ej-01-simulador-terminal-git",
-    "title": "01. Simulador Terminal Git",
+    "title": "03. Simulador Terminal Git",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html",
@@ -263,7 +263,7 @@
   },
   {
     "id": "git-ej-02-resuelve-el-conflicto",
-    "title": "02. Resuelve el Conflicto",
+    "title": "09. Resolución de conflictos",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html",
@@ -280,7 +280,7 @@
   },
   {
     "id": "git-ej-03-rescate-con-stash-y-reset",
-    "title": "03. Rescate con Stash y Reset",
+    "title": "11. Recuperación con stash, reset y reflog",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html",
@@ -297,7 +297,7 @@
   },
   {
     "id": "git-ej-04-rebase-y-pull-request",
-    "title": "04. Rebase y Pull Request",
+    "title": "12. Rebase y preparación de pull requests",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html",
@@ -316,7 +316,7 @@
   },
   {
     "id": "git-ej-05-cherry-pick-y-git-bisect",
-    "title": "05. Cherry-Pick y Git Bisect",
+    "title": "15. Cherry-pick y Git bisect",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html",
@@ -351,7 +351,7 @@
   },
   {
     "id": "git-proj-03-inspector-de-gitignore-y-conventional-commits",
-    "title": "03. Inspector de .gitignore y Conventional Commits",
+    "title": "01. Inspector de .gitignore y Conventional Commits",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html",
@@ -387,7 +387,7 @@
   },
   {
     "id": "git-proj-flujo-github-completo",
-    "title": "Flujo GitHub Completo",
+    "title": "05. Flujo GitHub Completo",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Flujo GitHub Completo/index.html",
@@ -2916,7 +2916,7 @@
   },
   {
     "id": "git-ej-06-diagnostico-e-internos-git",
-    "title": "06. Diagnostico e Internos Git",
+    "title": "19. Diagnóstico de staging, remoto y worktree",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html",
@@ -2966,6 +2966,301 @@
     ],
     "difficulty": "Básico / Intermedio",
     "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-07",
+    "title": "01. Configuración de Git",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/07. Configuración de Git/index.html",
+    "topics": [
+      "git",
+      "diagnosticar configuración efectiva"
+    ],
+    "prerequisites": [
+      "git-doc-introduccion y configuracion"
+    ],
+    "difficulty": "Básico",
+    "duration": "12 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-08",
+    "title": "02. Dominio del staging area",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/08. Dominio del Staging Area/index.html",
+    "topics": [
+      "git",
+      "seleccionar cambios para un commit"
+    ],
+    "prerequisites": [
+      "git-doc-primer repositorio"
+    ],
+    "difficulty": "Básico",
+    "duration": "16 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-09",
+    "title": "04. Archivos ignorados y rastreados",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/09. Archivos Ignorados y Rastreados/index.html",
+    "topics": [
+      "git",
+      "interpretar exclusión y rastreo"
+    ],
+    "prerequisites": [
+      "git-doc-seguridad y buenas practicas"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "15 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-12",
+    "title": "08. Ramas divergentes",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/12. Ramas Divergentes/index.html",
+    "topics": [
+      "git",
+      "interpretar ahead y behind"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "16 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-13",
+    "title": "05. Fetch, pull y push",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/13. Fetch Pull y Push/index.html",
+    "topics": [
+      "git",
+      "distinguir referencias locales y remotas"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "18 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-14",
+    "title": "07. Estrategias de merge",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/14. Estrategias de Merge/index.html",
+    "topics": [
+      "git",
+      "predecir la topología de la integración"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "18 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-18",
+    "title": "14. Investigación con blame y grep",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/18. Investigación con Blame y Grep/index.html",
+    "topics": [
+      "git",
+      "localizar una línea y leer su contexto"
+    ],
+    "prerequisites": [
+      "git-doc-git avanzado"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "14 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-19",
+    "title": "06. Comparación de versiones",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/19. Comparación de Versiones/index.html",
+    "topics": [
+      "git",
+      "elegir los extremos de una comparación"
+    ],
+    "prerequisites": [
+      "git-doc-pull requests"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "14 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-20",
+    "title": "13. Conventional Commits y SemVer",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/20. Conventional Commits y SemVer/index.html",
+    "topics": [
+      "git",
+      "calcular una versión según el contrato"
+    ],
+    "prerequisites": [
+      "git-doc-flujos y versionado"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "16 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-21",
+    "title": "16. Protección de secretos",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/21. Protección de Secretos/index.html",
+    "topics": [
+      "git",
+      "responder a una exposición ficticia"
+    ],
+    "prerequisites": [
+      "git-doc-seguridad y buenas practicas"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-22",
+    "title": "17. Diagnóstico de GitHub Actions",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/22. Diagnóstico de GitHub Actions/index.html",
+    "topics": [
+      "git",
+      "distinguir errores del pipeline"
+    ],
+    "prerequisites": [
+      "git-doc-github actions y ci"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-23",
+    "title": "10. Rechazo de push",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/23. Rechazo de Push/index.html",
+    "topics": [
+      "git",
+      "proteger cambios ajenos durante la integración"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "18 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-24",
+    "title": "18. Objetos internos de Git",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/24. Objetos Internos de Git/index.html",
+    "topics": [
+      "git",
+      "vincular objetos y nombres"
+    ],
+    "prerequisites": [
+      "git-doc-funcionamiento interno"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "18 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-evaluacion-integral",
+    "title": "Evaluación integradora de Git",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/evaluacion-final.html",
+    "topics": [
+      "git",
+      "evaluación"
+    ],
+    "prerequisites": [
+      "git-ej-06-diagnostico-e-internos-git",
+      "git-ej-22",
+      "git-ej-24"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-team-collaboration",
+    "title": "03. GitHub Team Collaboration Studio",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Proyectos/05. GitHub Team Collaboration Studio/index.html",
+    "topics": [
+      "issues",
+      "pull requests",
+      "revisión",
+      "colaboración"
+    ],
+    "prerequisites": [
+      "git-doc-pull requests",
+      "git-doc-github actions y ci"
+    ],
+    "difficulty": "Intermedio / Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-rescue-center",
+    "title": "04. Git Rescue Center",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Proyectos/06. Git Rescue Center/index.html",
+    "topics": [
+      "git",
+      "estado",
+      "recuperación"
+    ],
+    "prerequisites": [
+      "git-ej-06-diagnostico-e-internos-git",
+      "git-doc-deshacer y stash"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "65 min",
     "offline": true,
     "version": "1.0.0"
   }

@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/01. Introduccion y Configuracion/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Inicial · básica.
+- **Prerrequisitos** · Saber abrir una terminal y entrar en una carpeta.
+- **Objetivo y competencia** · Identificar la configuración efectiva de Git y distinguir identidad de autor y autenticación.
+- **Evidencia de aprendizaje** · Usar `git config --show-origin --get user.name` para explicar de dónde viene el nombre de autor. El origen puede ser un archivo global o la configuración del repositorio. La salida no demuestra que tengas acceso a GitHub.
+
 ## 1. ¿Qué es Git y por qué lo necesitas?
 
 **Git** es un **sistema de control de versiones distribuido** creado por Linus Torvalds en 2005. Registra cada cambio que haces en tu código como una fotografía en el tiempo, permitiéndote volver atrás, comparar versiones y trabajar en equipo sin pisarse el código.
@@ -120,3 +127,32 @@ flowchart LR
 - [ ] Ejecuté los comandos en terminal sin errores.
 - [ ] Completé el Quiz y el Laboratorio interactivo del módulo.
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
+
+## Git distribuido
+
+Un historial local vive en una máquina; uno centralizado depende de un servidor para confirmar cambios; en Git cada clon habitual tiene historial y puede confirmar sin red. Un snapshot identifica el contenido completo del proyecto mediante un árbol. Los blobs sin cambios se reutilizan. Imagina fotografías que comparten las piezas idénticas.
+
+### Operaciones y diagnóstico
+
+Instala Git con el instalador oficial en Windows, con el gestor de paquetes de tu distribución en Linux (por ejemplo, apt o dnf) o con las herramientas de línea de comandos de Apple en macOS. PowerShell y Git Bash ejecutan el mismo binario; cambian las variables, las comillas y los comandos de archivos. Diagnostica PATH con `Get-Command git -All` o `command -v git` y confirma con `git --version`.
+
+### Criterio profesional
+
+La configuración pasa de system a global, local y worktree cuando se habilita `extensions.worktreeConfig`. `git config --show-scope --show-origin --list` explica valores inesperados. `user.email` forma parte del commit; puedes usar el correo noreply que muestra GitHub. HTTPS puede usar GCM o un token de alcance mínimo; SSH usa una llave privada protegida con frase de paso. Compara la huella del servidor con la referencia oficial antes de confiar en ella. No guardes tokens en URLs. `.gitattributes` con `* text=auto` y, para scripts Unix, `*.sh text eol=lf`, define la normalización del proyecto; inspecciona `git ls-files --eol`.
+
+### Laboratorio y comprobación
+
+En una carpeta vacía de práctica ejecuta `git init -b main`, configura localmente `user.name` y `user.email`, y comprueba el origen de ambos valores. Configura `core.editor` localmente si quieres probar otro editor. Cierra la terminal y repite la lectura desde esa carpeta.
+
+### Reto
+
+Cambia el mismo nombre solo con `git -c user.name=Temporal config --get user.name`. ¿Qué cambia en el archivo local?
+
+### Solucionario del reto
+
+Solo la lectura en ese proceso; `git config --local --get user.name` conserva el valor guardado.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/git-config)
+- [Referencia complementaria](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)

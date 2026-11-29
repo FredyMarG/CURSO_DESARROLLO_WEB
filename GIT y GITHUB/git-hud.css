@@ -72,3 +72,13 @@
     border-color: #f05032; /* Borde coral */
     color: #ffffff; /* Texto blanco de alto contraste */
 }
+
+/* En pantallas estrechas la navegación sigue el contenido y deja libre el formulario. */
+@media (max-width: 700px) {
+    .ej-hud {
+        position: static; /* Retira la barra del área superpuesta para no tapar las acciones. */
+        margin: 12px 16px 16px; /* Conserva separación a ambos lados y al pie. */
+        border-radius: 18px; /* El marco acompaña varias filas de enlaces. */
+        overflow-wrap: anywhere; /* Los nombres técnicos largos también pueden envolver. */
+    }
+}

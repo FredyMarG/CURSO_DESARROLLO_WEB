@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/03. Repositorios Remotos y GitHub/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Intermedio.
+- **Prerrequisitos** · Crear y revisar commits locales.
+- **Objetivo y competencia** · Distinguir el estado de tu rama local del último estado descargado del remoto.
+- **Evidencia de aprendizaje** · Después de `git fetch origin`, compara `HEAD` con `origin/main` usando `git log --oneline --left-right HEAD...origin/main`. `<` identifica commits exclusivos de `HEAD` y `>` identifica commits exclusivos de `origin/main`.
+
 ## 1. Conectar un repositorio local con GitHub
 
 Cuando ya empezaste un proyecto en tu PC y creas un repositorio vacío en GitHub, los conectas con `git remote add origin`:
@@ -109,3 +116,32 @@ flowchart LR
 - [ ] Ejecuté los comandos en terminal sin errores.
 - [ ] Completé el Quiz y el Laboratorio interactivo del módulo.
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
+
+## Referencias y divergencia
+
+`origin/main` es una referencia local actualizada por fetch; un remoto bare conserva historial y referencias sin árbol de trabajo. Un árbol limpio describe tus archivos e índice, mientras que estar al día exige comparar referencias tras fetch.
+
+### Operaciones y diagnóstico
+
+Crea `origin` con `remote add`; cambia la URL con `remote set-url`, el nombre con `remote rename` y elimina el vínculo con `remote remove`. `push -u` registra el upstream. `pull --ff-only` descarga e integra solo si la rama puede avanzar sin divergencia.
+
+### Criterio profesional
+
+`remote origin already exists` pide inspeccionar `remote -v`; `src refspec does not match any` suele indicar rama inexistente o sin commit; `repository not found` también puede indicar falta de permisos en un repositorio privado; ante fallo de autenticación inspecciona el protocolo y la cuenta. Un fork es una copia en el proveedor; `upstream` es el nombre convencional del remoto original. `--force-with-lease` comprueba la referencia esperada, pero un fetch en segundo plano puede actualizar la expectativa implícita; para historial privado coordinado usa una expectativa explícita y verifica antes.
+
+### Laboratorio y comprobación
+
+Crea `origin.git` con `git init --bare -b main origin.git` y clónalo como `dev-a`. Configura identidad local, confirma un archivo y sube main al remoto local. Clona `dev-b`, confirma otro archivo y haz push. En `dev-a` crea un commit distinto antes de descargar: verifica el rechazo, usa fetch, revisa `git log --left-right HEAD...origin/main` e integra por merge. Verifica ambos archivos después del push local.
+
+### Reto
+
+¿Qué desaparece si borras origin localmente?
+
+### Solucionario del reto
+
+La configuración de esa conexión y sus referencias de seguimiento locales; el repositorio del servidor queda intacto.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/git-remote)
+- [Referencia complementaria](https://git-scm.com/docs/git-push)

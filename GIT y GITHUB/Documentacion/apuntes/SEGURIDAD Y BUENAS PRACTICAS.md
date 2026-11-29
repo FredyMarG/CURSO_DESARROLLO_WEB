@@ -7,6 +7,13 @@
 
 > Practica la auditoría de reglas en `GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html`.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Avanzado.
+- **Prerrequisitos** · Índice, referencias remotas e historial publicado.
+- **Objetivo y competencia** · Distinguir una regla de exclusión, un archivo rastreado y una credencial comprometida.
+- **Evidencia de aprendizaje** · Con un `.env` ficticio, usa `git check-ignore -v --no-index -- .env` para ver la regla aplicable y `git ls-files -- .env` para comprobar por separado si está rastreado. Que exista una regla no implica que el archivo haya salido del historial.
+
 ## 1. Qué nunca debe entrar al historial de Git
 
 | Recurso | Riesgo | Solución correcta |
@@ -72,3 +79,32 @@ flowchart LR
 - [ ] Verifiqué que no existan secretos reales en mis repositorios de práctica.
 - [ ] Probé `git check-ignore -v` y `git rm --cached` en un repositorio temporal.
 - [ ] Añadí `.env.example` sin valores sensibles.
+
+## Prevenir, verificar y responder
+
+Separa las variables reales de `.env.example`. Comprueba `git check-ignore -v --no-index -- .env` y `git ls-files -- .env`. Rastrear y excluir son estados distintos. Protege llaves con permisos y frase de paso; utiliza tokens de alcance mínimo. Verifica firmas y su confianza, además de las protecciones de la rama.
+
+### Operaciones y diagnóstico
+
+Una credencial real publicada exige revocación, rotación y revisión del uso. Eliminar el archivo de la versión actual deja los commits previos. La limpieza de historial con una herramienta especializada, como git-filter-repo, necesita coordinación, respaldo y gestión de clones y referencias antiguas.
+
+### Criterio profesional
+
+Audita hooks, dependencias y acciones antes de ejecutarlos. Aplica revisiones y checks obligatorios, secret scanning cuando esté disponible y permisos mínimos de workflows, especialmente con contribuciones externas. Conserva respaldos recuperables y prueba cómo restaurarlos.
+
+### Laboratorio y comprobación
+
+En un repositorio de práctica escribe un marcador ficticio en `.env` y un ejemplo sin valor sensible. Verifica la exclusión antes de preparar. Si necesitas estudiar un incidente, confirma solo el marcador ficticio en otra rama del laboratorio, comprueba que el historial aún lo contiene tras retirar el archivo, y documenta revocación, investigación y coordinación.
+
+### Reto
+
+¿Cuándo basta ignorar el archivo?
+
+### Solucionario del reto
+
+Antes de que se rastree, y solo para prevenir que se añada por accidente. Un secreto real ya expuesto requiere respuesta aunque desaparezca del último snapshot.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/gitignore)
+- [Referencia complementaria](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning)

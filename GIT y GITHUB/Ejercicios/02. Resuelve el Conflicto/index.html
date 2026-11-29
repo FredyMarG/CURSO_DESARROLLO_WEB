@@ -4,7 +4,7 @@
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ejercicio 02: Resuelve el Conflicto Git | Curso Desarrollo Web</title>
+    <title>Ejercicio 09: Resuelve el Conflicto Git | Curso Desarrollo Web</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -63,7 +63,7 @@
     <div class="glow glow-2"></div>
 
     <div class="wrap">
-        <span class="hero-badge">EJERCICIO 02 · RESOLUCIÓN VISUAL DE MERGE</span>
+        <span class="hero-badge">EJERCICIO 09 · RESOLUCIÓN VISUAL DE MERGE</span>
         <h1>⚔️ Resuelve el Conflicto de Merge</h1>
         <p style="color:var(--muted);margin-top:6px;">Compara ambas ramas, elige o edita la solución final y elimina los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
 
@@ -74,10 +74,13 @@
                     <button type="button" class="btn active" data-case="0">1. config.js</button>
                     <button type="button" class="btn" data-case="1">2. styles.css</button>
                     <button type="button" class="btn" data-case="2">3. app.js</button>
+                    <button type="button" class="btn" data-case="3">4. Add/add</button>
+                    <button type="button" class="btn" data-case="4">5. Modify/delete</button>
                 </div>
             </div>
 
             <div class="diff-grid">
+                <div class="diff-box" id="baseBox"></div>
                 <div class="diff-box diff-head" id="headBox"></div>
                 <div class="diff-box diff-in" id="inBox"></div>
             </div>
@@ -88,12 +91,14 @@
                 <button type="button" class="btn" id="pickBoth">Combinar Ambas</button>
             </div>
 
-            <textarea id="editor" spellcheck="false"></textarea>
+            <p id="caseGoal"></p>
+            <textarea id="editor" aria-label="Resolución del archivo" spellcheck="false"></textarea>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button type="button" class="btn primary" id="verifyBtn">✅ git add + git commit (Verificar)</button>
                 <button type="button" class="btn" id="resetBtn">↺ Restaurar conflicto</button>
+                <button type="button" class="btn" id="abortBtn">Abortar merge simulado</button>
             </div>
-            <div id="fb" class="feedback"></div>
+            <div id="fb" class="feedback" role="status"></div>
         </section>
     </div>
 
@@ -136,6 +141,10 @@
 
         // Referencia o variable de estado local
         let active = 0;
+        CASES.push(
+            {"title":"4. Conflicto add/add en .env.example","base":"(sin ruta)","head":"PORT=3000","incoming":"LOG_LEVEL=info","code":"<<<<<<< HEAD\nPORT=3000\n=======\nLOG_LEVEL=info\n>>>>>>> feature","optHead":"PORT=3000","optIn":"LOG_LEVEL=info","optBoth":"PORT=3000\nLOG_LEVEL=info","answers":["PORT=3000\nLOG_LEVEL=info","LOG_LEVEL=info\nPORT=3000"],"goal":"Conserva las dos variables de ejemplo. El orden es libre."},
+            {"title":"5. Conflicto modify/delete en compat.txt","base":"versión=1","head":"versión=2","incoming":"(archivo eliminado)","code":"versión=2","optHead":"versión=2","optIn":"","optBoth":"versión=2","answers":["versión=2",""],"goal":"Mantén la versión revisada o elimina el archivo. Vaciar el editor representa preparar la eliminación."}
+        );
         // Referencia o variable de estado local
         const editor = document.getElementById("editor");
         // Referencia o variable de estado local
@@ -153,6 +162,14 @@
             // Referencia o variable de estado local
             const c = CASES[idx];
             title.textContent = c.title;
+            const bases = ["const PORT = 5000;", ":root { --primary: #667085; }", "// Operaciones compartidas"];
+            const goals = ["Permite la variable de entorno y conserva 3000 como valor por defecto.",
+                "Conserva el color entrante o combínalo como acento sin sustituir el color actual.",
+                "Conserva ambas funciones sin cambiar su comportamiento."];
+            document.getElementById("baseBox").textContent = "Base:\n" + (c.base ?? bases[idx]);
+            document.getElementById("caseGoal").textContent = c.goal ?? goals[idx];
+            editor.disabled = false;
+            document.getElementById("verifyBtn").disabled = false;
             headBox.textContent = c.head;
             inBox.textContent = c.incoming;
             editor.value = c.code;
@@ -165,6 +182,13 @@
         document.querySelectorAll("[data-case]").forEach(b => b.onclick = () => loadCase(Number(b.dataset.case)));
         // Registra manejador de evento interactivo
         document.getElementById("resetBtn").onclick = () => loadCase(active);
+        document.getElementById("abortBtn").onclick = () => {
+            editor.value = CASES[active].optHead;
+            editor.disabled = true;
+            document.getElementById("verifyBtn").disabled = true;
+            fb.className = "feedback";
+            fb.textContent = "Fusión abortada. Se restauró el contenido de la rama actual.";
+        };
         // Registra manejador de evento interactivo
         document.getElementById("pickHead").onclick = () => { editor.value = CASES[active].optHead; };
         // Registra manejador de evento interactivo
@@ -183,14 +207,17 @@
                 fb.textContent = "❌ Aún quedan marcadores de conflicto (<<<<<<<, ======= o >>>>>>>). Bórralos antes de hacer commit.";
                 return;
             }
-            const missing = CASES[active].mustContain.filter(token => !val.includes(token));
-            if (missing.length) {
+            const c = CASES[active];
+            const compact = text => text.replace(/\s+/g, "");
+            const answers = c.answers || (active === 1 ? [c.optIn, c.optBoth] : [c.optBoth]);
+            if (!answers.some(answer => compact(answer) === compact(val))) {
                 fb.className = "feedback err";
-                fb.textContent = `❌ El archivo quedó incompleto; asegúrate de conservar: ${missing.join(", ")}.`;
+                fb.textContent = "Ajusta la resolución al objetivo del caso y verifica de nuevo.";
                 return;
             }
             fb.className = "feedback ok";
-            fb.textContent = "✅ ¡Conflicto resuelto limpiamente! git add y git commit completados.";
+            fb.textContent = val.trim() ? "Resultado verificado. En Git, prepara la ruta, comprueba las pruebas y continúa."
+                : "Eliminación verificada. En Git, prepara la eliminación y continúa.";
         };
 
         loadCase(0);

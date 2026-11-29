@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/07. Rebase e Historial Limpio/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Intermedio · alta.
+- **Prerrequisitos** · Ramas divergentes, merges y conflictos.
+- **Objetivo y competencia** · Explicar cómo cambian los commits al reproducir una serie sobre otra base.
+- **Evidencia de aprendizaje** · Anota el identificador de `HEAD` antes del rebase de una rama privada de práctica. Al terminar, `git log --graph --oneline --all` debe mostrar la nueva base. Comprueba el contenido final y compara los identificadores cuando Git haya tenido que recrear commits.
+
 ## 1. ¿Qué hace git rebase?
 
 `git rebase main` toma los commits de tu rama actual y los **reaplica uno por uno** encima del último commit de `main`, dejando un historial totalmente lineal.
@@ -38,8 +45,8 @@ Si hiciste 4 commits pequeños ("wip", "fix typo", "casi listo"), puedes unirlos
 git rebase -i HEAD~3
 # En el editor:
 # pick   a1b2c3d feat: crea formulario
-# squash d4e5f6g fix typo
-# squash h7i8j9k ajuste css
+# squash d4e5f60 fix typo
+# squash 071829a ajuste css
 ```
 
 ## 5. Evitar merge commits innecesarios al hacer pull
@@ -94,4 +101,33 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Practica `squash`, `drop` y limpieza de historial en **Ejercicio 19 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html`).
+- Practica `squash`, `drop` y limpieza de historial en **Ejercicio 12 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html`).
+
+## Reproducir una serie de cambios
+
+Un rebase cambia los padres de los commits recreados; cambia por ello su identidad. `git rebase --onto nueva antigua tema` reproduce lo seleccionado tras `antigua` sobre `nueva`. Guarda una rama de respaldo local para comparar y recuperar.
+
+### Operaciones y diagnóstico
+
+En `git rebase -i HEAD~3`, `pick` conserva; `reword` edita el mensaje; `edit` pausa; `squash` combina cambios y permite ajustar mensajes; `fixup` absorbe descartando el mensaje; `drop` quita la entrada. Reordenar puede alterar dependencias. `git commit --fixup <id>` junto a `rebase -i --autosquash` coloca una corrección junto al commit objetivo.
+
+### Criterio profesional
+
+Ante un conflicto, inspecciona los archivos, prepara la resolución y usa `--continue`. `--skip` omite el commit actual y puede perder su cambio; `--abort` vuelve al estado previo. Usa `git range-diff` para revisar series equivalentes y sigue las reglas de coordinación si la rama ya fue compartida.
+
+### Laboratorio y comprobación
+
+En una rama privada de práctica crea tres commits con contenidos diferenciados. Guarda una rama de respaldo y reordena solo dos independientes. Une una corrección con fixup y compara `git diff respaldo HEAD`, el número de commits y los mensajes. Explica cualquier diferencia en el árbol final.
+
+### Reto
+
+¿Por qué un parche equivalente puede tener otro hash?
+
+### Solucionario del reto
+
+Un commit registra padres, árbol y metadatos. Un padre distinto basta para cambiar la identidad.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/git-rebase)
+- [Referencia complementaria](https://git-scm.com/docs/git-range-diff)

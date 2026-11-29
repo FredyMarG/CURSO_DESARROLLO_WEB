@@ -9,6 +9,7 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const BASE = '/curso/';
 const HARNESS = '/__browser_smoke__';
+const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -71,7 +72,7 @@ function capturePageErrors() {
   window.addEventListener('unhandledrejection', event => record(String(event.reason)));
 }
 
-async function visitCourse() {
+async function visitCourse(visitGit) {
   const checks = [];
   const frame = document.querySelector('iframe');
   const page = () => frame.contentDocument;
@@ -188,6 +189,7 @@ async function visitCourse() {
     await navigate(() => browser().location.reload());
     await waitFor('El estado no persistió después de recargar', () => progress()?.value === 'practicando');
     checks.push('Persistencia del progreso tras recargar');
+    if (visitGit) await visitGit({ go, page, browser, frame, check, waitFor, navigate });
     await pending(100);
   } catch (error) {
     failure = error.message;
@@ -202,7 +204,8 @@ async function serve(request, response, failures) {
       response.setHeader('Content-Type', TYPES['.html']);
       response.end('<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">' +
         '<iframe title="Curso" style="border:0;width:1440px;height:800px"></iframe>' +
-        '<pre id="report"></pre><script>(' + visitCourse.toString() + ')()</script>');
+        '<pre id="report"></pre><script>(' + visitCourse.toString() + ')(' +
+        (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ')</script>');
       return;
     }
 
@@ -235,7 +238,7 @@ function runBrowser(browser, profile, url) {
     const child = spawn(browser, [
       '--headless', '--disable-gpu', '--no-first-run', '--disable-background-networking',
       '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-      '--dump-dom', '--virtual-time-budget=25000', '--window-size=1500,900',
+      '--dump-dom', '--virtual-time-budget=' + (gitChecks ? 65000 : 25000), '--window-size=1500,900',
       '--enable-logging=stderr', '--user-data-dir=' + profile, url,
     ], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     let output = '';
@@ -244,7 +247,7 @@ function runBrowser(browser, profile, url) {
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill();
-    }, 45000);
+    }, gitChecks ? 90000 : 45000);
 
     child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk; });
     child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });

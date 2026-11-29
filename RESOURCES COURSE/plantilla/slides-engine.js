@@ -339,8 +339,21 @@
                 SoundFX.beep(520, 620, 0.08);
             });
         });
-        // Renderiza el código inicial al cargar la página
-        updatePreview();
+        // Una vista previa aislada abre su propio documento cuando el estudiante llega al laboratorio.
+        if (labPreview.hasAttribute('sandbox') && 'IntersectionObserver' in window) {
+            // Esperar al primer cruce evita ejecutar el ejemplo de una diapositiva que aún está oculta.
+            const previewObserver = new IntersectionObserver(entries => {
+                // Basta una intersección inicial. Después los controles y el editor actualizan la vista.
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                previewObserver.disconnect();
+                // Si el estudiante ya usó un control, su acción preparó el documento de la vista previa.
+                if (!labPreview.hasAttribute('srcdoc')) updatePreview();
+            });
+            previewObserver.observe(labPreview);
+        } else {
+            // Mantiene la inicialización directa al usar la plantilla sin aislamiento o en un navegador antiguo.
+            updatePreview();
+        }
 
         // Conecta botones "Probar este ejemplo en el Lab" repartidos en las diapositivas
         document.querySelectorAll('.try-lab-btn[data-lab-code]').forEach(btn => {
@@ -456,7 +469,11 @@
                         o.classList.remove('is-correct', 'is-wrong');
                     });
                     const fb = q.querySelector('.quiz-feedback');
-                    if (fb) fb.className = 'quiz-feedback';
+                    if (fb) {
+                        // Retira también el texto anterior para que el lector de pantalla reciba el nuevo intento.
+                        fb.textContent = '';
+                        fb.className = 'quiz-feedback';
+                    }
                 });
                 updateScore();
                 SoundFX.beep(420, 520, 0.1);

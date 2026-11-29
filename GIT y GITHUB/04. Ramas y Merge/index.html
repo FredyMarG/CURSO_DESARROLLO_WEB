@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Ramas y Merge">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Leer un commit y reconocer la rama local y la remota.</p>
+                <p><strong>Nuevo:</strong> Representar ramas como referencias y comparar grafos de merge.</p>
+                <p><strong>Al terminar:</strong> Elegir avance rápido, merge explícito o squash según la entrega.</p>
+                <p><a href="../Ejercicios/14. Estrategias de Merge/index.html">Práctica recomendada</a> · <a href="../Proyectos/02. Simulador de Git Flow/index.html">Aplicación posterior</a>. Esta lección prepara la resolución de conflictos.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 04 · Ramas</span><span class="badge badge-cyan">branch & switch</span><span class="badge badge-purple">Fast-Forward vs 3-Way</span>
@@ -195,7 +203,12 @@ git merge --no-ff feature/carrito</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: git switch -c crea y cambia de rama." data-err="Usa git switch -c nombre (o git checkout -b nombre).">
                     <div class="quiz-q-title">1. ¿Qué comando moderno crea una rama nueva y te cambia a ella en un solo paso?</div>
@@ -204,7 +217,7 @@ git merge --no-ff feature/carrito</code></pre>
                         <button class="quiz-option" data-opt="b">git switch -c nombre</button>
                         <button class="quiz-option" data-opt="c">git merge nombre</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Exacto: Git solo mueve el puntero hacia adelante." data-err="Ocurre cuando no hubo divergencia en la rama destino.">
                     <div class="quiz-q-title">2. ¿Cuándo ocurre un Merge Fast-Forward?</div>
@@ -213,7 +226,7 @@ git merge --no-ff feature/carrito</code></pre>
                         <button class="quiz-option" data-opt="b">Cuando la rama destino no tiene commits nuevos desde que creaste tu rama</button>
                         <button class="quiz-option" data-opt="c">Cuando borras el historial</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: HEAD señala dónde estás trabajando ahora." data-err="HEAD apunta a tu rama o commit activo.">
                     <div class="quiz-q-title">3. ¿Qué es HEAD en Git?</div>
@@ -222,7 +235,7 @@ git merge --no-ff feature/carrito</code></pre>
                         <button class="quiz-option" data-opt="b">El puntero que indica la rama o commit actual</button>
                         <button class="quiz-option" data-opt="c">Un archivo de configuración</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -247,12 +260,12 @@ git merge --no-ff feature/carrito</code></pre>
 &lt;/script&gt;">Detector Fast-Forward vs 3-Way</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const flujo = [&quot;git switch -c feat/navbar&quot;, &quot;git add .&quot;, &quot;git commit -m \&quot;feat: barra de navegación\&quot;&quot;, &quot;git switch main&quot;, &quot;git merge feat/navbar&quot;, &quot;git branch -d feat/navbar&quot;];
   document.getElementById(&quot;out&quot;).innerHTML = flujo.map(c =&gt; `&lt;div&gt;$ ${c}&lt;/div&gt;`).join(&quot;&quot;);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -264,27 +277,13 @@ git merge --no-ff feature/carrito</code></pre>
         <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
     </div>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <script>
-        (function () {
-            
-      let head = 'main', mainC = ['c1'], featC = null;
-      const out = document.getElementById('brOut');
-      const paint = (note = '') => {
-        out.innerHTML = `<div><strong>HEAD -></strong> ${head}</div><div><strong>main:</strong> ${mainC.join(' -> ')}</div><div><strong>feat/ui:</strong> ${featC ? featC.join(' -> ') : '(no creada)'}</div>${note ? `<div style="color:#38bdf8;margin-top:6px;">${note}</div>` : ''}`;
-      };
-      document.getElementById('brCreate').onclick = () => { if (!featC) featC = [...mainC]; head = 'feat/ui'; paint('Rama feat/ui creada.'); };
-      document.getElementById('brCommitFeat').onclick = () => { if (!featC) featC = [...mainC]; head = 'feat/ui'; featC.push('f' + featC.length); paint('Commit añadido en feat/ui.'); };
-      document.getElementById('brCommitMain').onclick = () => { head = 'main'; mainC.push('m' + mainC.length); paint('Commit añadido en main (divergencia).'); };
-      document.getElementById('brMerge').onclick = () => {
-        head = 'main';
-        if (!featC) { paint('Crea feat/ui primero.'); return; }
-        const diverge = mainC.some(c => !featC.includes(c));
-        if (!diverge) { mainC = [...featC]; paint('✅ Fast-Forward Merge completado.'); }
-        else { mainC.push('M(merge feat/ui)'); paint('✅ 3-Way Merge Commit creado.'); }
-      };
-      paint();
-    
-        })();
-    </script>
+    <!-- El modelo calcula el snapshot y la demostración enlaza los controles ya definidos. -->
+    <script src="../git-simulator.js" defer></script>
+    <script src="../git-module-demos.js" defer></script>
+    <section class="git-practice" data-git-lesson="4" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/02. Resuelve el Conflicto/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

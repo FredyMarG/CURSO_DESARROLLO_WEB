@@ -4,7 +4,7 @@
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Proyecto: Flujo GitHub Completo | Curso Desarrollo Web</title>
+    <title>Proyecto 05: Flujo GitHub Completo | Curso Desarrollo Web</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -61,21 +61,19 @@
     <div class="glow glow-2"></div>
 
     <div class="wrap">
-        <span class="hero-badge">PROYECTO 01 · GITHUB WORKFLOW STUDIO</span>
+        <span class="hero-badge">PROYECTO 05 · GITHUB WORKFLOW STUDIO</span>
         <h1>🚀 Flujo GitHub Completo</h1>
         <p style="color:var(--muted);margin-top:6px;">Practica el ciclo profesional de principio a fin con grafo visual de ramas y genera los archivos base listos para tu próximo repositorio en GitHub.</p>
 
         <div class="grid">
             <section class="card">
                 <h2 style="font-size:1.15rem;margin-bottom:10px;">1. Simulador Visual GitHub Flow + SemVer</h2>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                    <button type="button" class="btn" id="stepBranch">1. Crear Rama feat/api</button>
-                    <button type="button" class="btn" id="stepCommit">2. Commit (feat:)</button>
-                    <button type="button" class="btn" id="stepPush">3. Push + Abrir PR</button>
-                    <button type="button" class="btn primary" id="stepMerge">4. Merge PR + Tag SemVer</button>
-                </div>
-                <div class="graph-lane" id="visualGraph"></div>
-                <pre id="flowLog" class="log-box"></pre>
+                <p>Ejecuta todo en un escenario local. Desde Liderazgo crea el repo y el issue. Como autor guarda una edición de app.js con la línea <code>const version = 2;</code>, prepara, confirma, publica y abre PR. Completa revisión, CI y merge antes de etiquetar.</p>
+                <div data-git-workflow="delivery"></div>
+                <details>
+                    <summary>Modos de práctica</summary>
+                    <p>En aprendizaje, sigue la <a href="documentacion/01-GUIA-CONSTRUCCION.md">guía de construcción</a>. En desafío, intenta publicar una corrección y luego restaurar la versión anterior. El formulario es la demostración y permite reiniciar.</p>
+                </details>
             </section>
 
             <section class="card">
@@ -98,66 +96,11 @@
         </div>
     </div>
 
+    <script src="../../git-simulator.js"></script>
+    <script src="../../git-workflow.js" defer></script>
     <script>
         "use strict"; // Activa el modo estricto de JavaScript
 
-        // Estado del flujo GitHub Flow
-        const flow = { main: ["c1 init"], branch: null, feat: [], prOpen: false, minor: 0, logs: [] };
-        // Referencia o variable de estado local
-        const visualGraph = document.getElementById("visualGraph");
-        // Referencia o variable de estado local
-        const logEl = document.getElementById("flowLog");
-
-        // Función auxiliar reutilizable
-        function addLog(msg) {
-            flow.logs.unshift(`[${new Date().toLocaleTimeString()}] ${msg}`);
-            renderFlow();
-        }
-
-        // Dibuja los nodos visuales de main, rama feat y tag SemVer
-        function renderFlow() {
-            // Referencia o variable de estado local
-            const tag = `v1.${flow.minor}.0`;
-            const mainNodes = flow.main.map(c => `<span class="node">${c}</span>`).join(" → ");
-            // Referencia o variable de estado local
-            const featNodes = flow.branch
-                ? `<div style="width:100%;margin-top:6px;">🌿 <strong>${flow.branch}</strong>: ${flow.feat.map(f => `<span class="node feat">${f}</span>`).join(" → ") || '<span class="muted">sin commits</span>'} ${flow.prOpen ? ' · <span class="node tag">PR Abierto</span>' : ''}</div>`
-                : "";
-            visualGraph.innerHTML = `<div style="width:100%;"><span class="node tag">🏷️ ${tag}</span> · <strong>main:</strong> ${mainNodes}</div>${featNodes}`;
-            logEl.textContent = flow.logs.join("\n") || "Pulsa el paso 1 para iniciar el flujo.";
-        }
-
-        // Registra manejador de evento interactivo
-        document.getElementById("stepBranch").onclick = () => {
-            flow.branch = "feat/api";
-            flow.feat = [];
-            addLog("$ git switch -c feat/api");
-        };
-        // Registra manejador de evento interactivo
-        document.getElementById("stepCommit").onclick = () => {
-            if (!flow.branch) { addLog("⚠️ Crea primero la rama en el paso 1."); return; }
-            flow.feat.push("f" + (flow.feat.length + 1));
-            addLog('$ git add . && git commit -m "feat: nueva funcionalidad"');
-        };
-        // Registra manejador de evento interactivo
-        document.getElementById("stepPush").onclick = () => {
-            if (!flow.branch || !flow.feat.length) { addLog("⚠️ Haz al menos un commit en la rama."); return; }
-            flow.prOpen = true;
-            addLog("$ git push -u origin feat/api -> PR abierto en GitHub");
-        };
-        // Registra manejador de evento interactivo
-        document.getElementById("stepMerge").onclick = () => {
-            if (!flow.prOpen) { addLog("⚠️ Abre primero el Pull Request en el paso 3."); return; }
-            flow.minor++;
-            flow.main.push(`PR#${flow.minor}`);
-            flow.branch = null;
-            flow.feat = [];
-            flow.prOpen = false;
-            // Referencia o variable de estado local
-            const tag = `v1.${flow.minor}.0`;
-            addLog(`✅ PR fusionado en main -> $ git tag -a ${tag} -m "Release ${tag}"`);
-        };
-        renderFlow();
 
         // Generador de Kit (.gitignore + README.md + plantilla PR)
         const projName = document.getElementById("projName");
@@ -169,7 +112,7 @@
         // Función auxiliar reutilizable
         function updateKit() {
             // Referencia o variable de estado local
-            const name = (projName.value || "mi-proyecto").trim();
+            const name = projName.value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "mi-proyecto";
             // Referencia o variable de estado local
             const ignore = projStack.value === "node"
                 ? "node_modules/\n.env\n.env.local\ndist/\n*.log"

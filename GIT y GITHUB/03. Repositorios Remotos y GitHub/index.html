@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Repositorios Remotos y GitHub">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Crear commits y leer su historial local.</p>
+                <p><strong>Nuevo:</strong> Separar Git local, remoto y referencias descargadas.</p>
+                <p><strong>Al terminar:</strong> Diagnosticar qué actualiza fetch y por qué un push se rechaza.</p>
+                <p><a href="../Ejercicios/13. Fetch Pull y Push/index.html">Práctica recomendada</a> · <a href="../Proyectos/Flujo GitHub Completo/index.html">Aplicación posterior</a>. Esta lección introduce referencias para entender ramas.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 03 · Nube</span><span class="badge badge-cyan">clone & remote</span><span class="badge badge-purple">push, pull y fetch</span>
@@ -199,7 +207,12 @@ git push origin main</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: git fetch actualiza las referencias remotas sin tocar tu working tree." data-err="git fetch solo descarga la metadata/commits sin hacer merge.">
                     <div class="quiz-q-title">1. ¿Qué comando descarga cambios del remoto sin modificar tus archivos actuales?</div>
@@ -208,7 +221,7 @@ git push origin main</code></pre>
                         <button class="quiz-option" data-opt="b">git fetch</button>
                         <button class="quiz-option" data-opt="c">git push</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Exacto: así en el futuro solo escribes git push o git pull." data-err="-u (--set-upstream) asocia tu rama local con origin/main.">
                     <div class="quiz-q-title">2. ¿Para qué sirve la bandera -u en git push -u origin main?</div>
@@ -217,7 +230,7 @@ git push origin main</code></pre>
                         <button class="quiz-option" data-opt="b">Para vincular la rama local con la remota (upstream)</button>
                         <button class="quiz-option" data-opt="c">Para forzar la subida</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: traes e integras los cambios remotos antes de volver a hacer push." data-err="Debes ejecutar git pull para integrar los cambios de GitHub.">
                     <div class="quiz-q-title">3. Si git push es rechazado porque hay commits nuevos en GitHub, ¿qué debes hacer primero?</div>
@@ -226,7 +239,7 @@ git push origin main</code></pre>
                         <button class="quiz-option" data-opt="b">git init</button>
                         <button class="quiz-option" data-opt="c">git rm -rf .</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -257,7 +270,7 @@ git push origin main</code></pre>
 &lt;/script&gt;">Plantilla README.md</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const pasos = [
     &quot;git init&quot;,
@@ -269,7 +282,7 @@ git push origin main</code></pre>
   ];
   document.getElementById(&quot;out&quot;).innerHTML = pasos.map((p, i) =&gt; `&lt;div&gt;${i + 1}. ${p}&lt;/div&gt;`).join(&quot;&quot;);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -281,30 +294,13 @@ git push origin main</code></pre>
         <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
     </div>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <script>
-        (function () {
-            
-      let local = ['c1 init'], remote = ['c1 init'], msg = 'Sincronizados.';
-      const stage = document.getElementById('remStage');
-      const draw = () => {
-        stage.innerHTML = `<div><strong>Local (main):</strong> [${local.join(', ')}]</div><div><strong>GitHub (origin/main):</strong> [${remote.join(', ')}]</div><div style="color:#38bdf8;margin-top:6px;">${msg}</div>`;
-      };
-      document.getElementById('remLocalCommit').onclick = () => { local.push('L' + local.length); msg = 'Nuevo commit local listo para push.'; draw(); };
-      document.getElementById('remTeamCommit').onclick = () => { remote.push('R' + remote.length); msg = 'Otro dev subió un commit a GitHub.'; draw(); };
-      document.getElementById('remPush').onclick = () => {
-        const missing = remote.some(c => !local.includes(c));
-        if (missing) msg = '❌ Push rechazado (non-fast-forward): haz git pull primero.';
-        else { remote = [...local]; msg = '✅ Push exitoso: origin/main actualizado.'; }
-        draw();
-      };
-      document.getElementById('remPull').onclick = () => {
-        remote.forEach(c => { if (!local.includes(c)) local.push(c); });
-        msg = '✅ Pull completado: cambios remotos integrados en local.';
-        draw();
-      };
-      draw();
-    
-        })();
-    </script>
+    <!-- El modelo calcula el snapshot y la demostración enlaza los controles ya definidos. -->
+    <script src="../git-simulator.js" defer></script>
+    <script src="../git-module-demos.js" defer></script>
+    <section class="git-practice" data-git-lesson="3" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/06. Diagnostico e Internos Git/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

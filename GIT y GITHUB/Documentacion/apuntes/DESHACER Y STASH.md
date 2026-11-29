@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/06. Deshacer Cambios y Stash/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Intermedio · alta.
+- **Prerrequisitos** · Distinguir el árbol de trabajo, el índice y `HEAD`.
+- **Objetivo y competencia** · Elegir un mecanismo de recuperación según dónde esté el cambio y si el historial se comparte.
+- **Evidencia de aprendizaje** · Ante un archivo editado que preparaste por error, ejecuta `git restore --staged -- archivo` en el laboratorio. La diferencia preparada desaparece y la edición sigue visible en `git diff -- archivo`.
+
 ## 1. Guardar trabajo sin terminar con git stash
 
 Si estás a mitad de una tarea y necesitas cambiar urgente a otra rama sin hacer un commit sucio, usa `git stash`:
@@ -22,11 +29,13 @@ git stash apply         # Recupera el último pero lo conserva
 
 ```bash
 # Sacar un archivo del Staging Area (sin perder tus ediciones)
-git restore --staged index.html
+git restore --staged -- index.html
 
 # Descartar cambios locales no guardados (¡cuidado, irreversible!)
-git restore index.html
+git restore --worktree -- index.html
 ```
+
+`--staged` toma el contenido de `HEAD` por defecto y modifica el índice. `--worktree` toma el contenido del índice por defecto y modifica el árbol de trabajo. Si preparaste una versión y luego hiciste más ediciones, restaurar el árbol de trabajo vuelve a esa versión preparada. [Referencia de `git restore`](https://git-scm.com/docs/git-restore)
 
 ## 3. git commit --amend
 
@@ -39,11 +48,11 @@ git commit --amend -m "feat: mensaje corregido"
 
 ## 4. Los 3 modos de git reset
 
-| Comando | Mueve HEAD | Limpia Staging | Borra archivos locales |
+| Comando | Mueve la referencia | Actualiza el índice | Actualiza el árbol de trabajo |
 | --- | --- | --- | --- |
-| git reset --soft HEAD~1 | Sí | No (quedan listos para commit) | No |
-| git reset --mixed HEAD~1 | Sí | Sí (vuelven a Working Tree) | No |
-| git reset --hard HEAD~1 | Sí | Sí | Sí (¡se pierden!) |
+| git reset --soft HEAD~1 | Sí | No | No |
+| git reset --mixed HEAD~1 | Sí | Sí, al commit destino | No |
+| git reset --hard HEAD~1 | Sí | Sí, al commit destino | Ajusta las rutas rastreadas y puede retirar rutas no rastreadas que estorben |
 
 ## 5. git revert: la forma segura en main
 
@@ -98,4 +107,33 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Pon a prueba estas emergencias en **Ejercicio 18 — Rescate con Stash y Reset** (`GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html`).
+- Pon a prueba estas emergencias en **Ejercicio 11 — Rescate con Stash y Reset** (`GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html`).
+
+## Recuperar por tipo de estado
+
+`reset --soft` mueve la rama, `--mixed` también actualiza el índice y `--hard` alinea además los archivos rastreados del árbol de trabajo. `--hard` puede eliminar archivos no rastreados que obstruyan rutas que debe escribir; no equivale a limpiar todo lo no rastreado.
+
+### Operaciones y diagnóstico
+
+`stash push -u -m "interrupción"` incluye archivos no rastreados, salvo los ignorados. `stash show -p 'stash@{0}'` revisa el cambio. `apply` conserva la entrada; `pop` intenta retirarla tras aplicarla con éxito; `drop` la elimina; `stash branch nombre 'stash@{0}'` parte del commit original y aplica ahí. Entrecomilla referencias con llaves en PowerShell.
+
+### Criterio profesional
+
+Un revert agrega otro commit a un historial compartido. `commit --amend` sustituye el commit privado actual. El reflog registra movimientos locales de referencias y puede caducar. Las ediciones nunca registradas en un commit o stash pueden carecer de recuperación.
+
+### Laboratorio y comprobación
+
+En una práctica, confirma base, edita un archivo y crea un archivo nuevo. Guarda ambos con `stash push -u`, inspecciona y aplica sin eliminar la entrada. En otra rama temporal crea un commit, anota su identificador, mueve la rama con `reset --mixed HEAD~1` y localiza el commit en `reflog`. Recupera con `git branch rescate <id>` y verifica usando `git show rescate`.
+
+### Reto
+
+¿Qué usarías al deshacer un commit ya publicado?
+
+### Solucionario del reto
+
+Revert, siempre que el cambio inverso sea el que el equipo quiere y las pruebas validen el resultado.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/git-reset)
+- [Referencia complementaria](https://git-scm.com/docs/git-stash)

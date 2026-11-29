@@ -1,0 +1,284 @@
+/* Dos vistas del mismo ciclo simulado: colaboración y entrega. */
+(function (root) {
+    'use strict';
+    const git = typeof module === 'object' && module.exports ? require('./git-simulator.js') : root.CursoGit;
+    const initial = () => ({
+        repo: git.initial(), issue: null, branch: null, remote: null, tracking: null, pr: null,
+        check: 'pendiente', review: 'pendiente', conversation: null, release: null, tags: {}, log: [],
+        strategy: 'GitHub Flow', issueNumber: 0, issues: [], hotfix: false, tagForIssue: null, releases: []
+    });
+    // La tabla concentra quién puede ejecutar cada transición y también alimenta el selector de la interfaz.
+    const roles = {
+        strategy: 'Líder', init: 'Líder', issue: 'Líder', activate: 'Líder', assign: 'Líder', branch: 'Autor', edit: 'Autor',
+        stage: 'Autor', commit: 'Autor', push: 'Autor', fetch: 'Autor', request: 'Autor',
+        changes: 'Revisor', reply: 'Autor', approve: 'Revisor', ci: 'Líder',
+        merge: 'Líder', tag: 'Responsable de entrega', release: 'Responsable de entrega',
+        rollback: 'Responsable de entrega', hotfix: 'Responsable de entrega'
+    };
+    const titles = {
+        strategy: 'Elegir estrategia de ramas', init: 'Inicializar repositorio', issue: 'Crear issue',
+        activate: 'Activar issue pendiente por número',
+        assign: 'Asignar issue al autor', branch: 'Abrir rama de tarea', edit: 'Editar app.js',
+        stage: 'Preparar app.js', commit: 'Confirmar snapshot', push: 'Publicar rama simulada', fetch: 'Actualizar referencias',
+        request: 'Abrir pull request', changes: 'Solicitar cambios con comentario', reply: 'Responder y cerrar conversación',
+        approve: 'Aprobar revisión', ci: 'Ejecutar verificación simulada', merge: 'Integrar a main',
+        tag: 'Etiquetar revisión comprobada', release: 'Publicar lanzamiento simulado', rollback: 'Volver al artefacto anterior',
+        hotfix: 'Abrir ciclo de hotfix'
+    };
+    /**
+     * Simula una acción y comprueba sus permisos y dependencias antes de publicar el estado nuevo.
+     * @param {object} state Repositorio, cola de issues y datos de revisión.
+     * @param {{role: string, action: string, value?: string}} request Acción y dato del formulario.
+     * @returns {{ok: boolean, state: object, message: string}} Resultado de la transición.
+     */
+    function operate(state, { role, action, value = '' }) {
+        const fail = message => ({ ok: false, state, message });
+        if (roles[action] !== role || !Object.hasOwn(titles, action)) return fail('Selecciona la acción y el rol que tiene autoridad para ella.');
+        if (typeof value !== 'string' || value.length > 500) return fail('La entrada debe tener como máximo 500 caracteres.');
+        // Las operaciones construyen una copia. Si falla un requisito, el llamador conserva el original.
+        const next = structuredClone(state);
+        function startIssue(issue) {
+            Object.assign(next, {
+                issue, branch: null, remote: null, tracking: null, pr: null,
+                check: 'pendiente', review: 'pendiente', conversation: null, tagForIssue: null
+            });
+        }
+        // El modelo Git calcula el efecto. El flujo decide en qué momento y con qué rol permite pedirlo.
+        const gitCommand = command => {
+            const result = git.execute(next.repo, command);
+            if (!result.ok) return result.message;
+            next.repo = result.state;
+            return null;
+        };
+        let error;
+        if (action === 'strategy') {
+            if (next.repo.initialized || !['GitHub Flow', 'Git Flow', 'Trunk-Based'].includes(value)) {
+                return fail('Elige una estrategia antes de iniciar el ejercicio.');
+            }
+            next.strategy = value;
+        } else if (action === 'init') {
+            if (next.repo.initialized) return fail('El repositorio ya existe.');
+            error = gitCommand('git init') || gitCommand('git add .') || gitCommand('git commit -m "chore: base"');
+            next.release = { active: 'v1.0.0', notes: 'Versión base' };
+            next.releases.push(next.release);
+            next.tags['v1.0.0'] = git.head(next.repo);
+        } else if (action === 'issue') {
+            if (!next.repo.initialized || !value.trim()) return fail('Inicia el repositorio y describe el criterio del issue.');
+            next.issueNumber += 1;
+            const issue = { id: next.issueNumber, text: value.trim(), assigned: false, closed: false, base: null };
+            next.issues.push(issue);
+            if (!next.issue) next.issue = issue;
+        } else if (action === 'activate') {
+            const issue = next.issues.find(candidate => String(candidate.id) === value.trim() && !candidate.closed);
+            if (!issue || (next.branch && !next.pr?.merged) || next.repo.branch !== 'main' ||
+                issue.id === next.issue?.id) return fail('Selecciona otro issue pendiente y termina primero cualquier rama activa.');
+            startIssue(issue);
+        } else if (action === 'assign') {
+            if (!next.issue || next.issue.assigned) return fail('No hay issue sin asignar.');
+            next.issue.assigned = true;
+        } else if (action === 'branch') {
+            if (!next.issue?.assigned || next.branch) return fail('Asigna el issue antes de crear su rama.');
+            next.issue.base = git.head(next.repo);
+            const prefix = next.hotfix ? 'hotfix' : next.strategy === 'Git Flow' ? 'feature' : 'feat';
+            next.branch = prefix + '/issue-' + next.issue.id;
+            error = gitCommand('git switch -c ' + next.branch);
+        } else if (action === 'edit') {
+            if (!next.branch || next.repo.branch !== next.branch || !value.trim()) return fail('Edita contenido en la rama de tarea activa.');
+            next.repo = git.edit(next.repo, 'app.js', value);
+        } else if (action === 'stage') {
+            error = next.repo.branch === next.branch && next.branch ? gitCommand('git add app.js') : 'Activa la rama de tarea.';
+        } else if (action === 'commit') {
+            if (!next.branch || next.repo.branch !== next.branch || !/^(feat|fix)(?:\([a-z0-9-]+\))?!?: [^"\r\n]+$/.test(value)) {
+                return fail('Usa un mensaje feat: o fix: de una línea en la rama activa.');
+            }
+            error = gitCommand('git commit -m "' + value + '"');
+        } else if (action === 'push') {
+            if (!next.branch || next.repo.branch !== next.branch || next.pr?.merged || git.head(next.repo) === next.issue.base
+                    || !git.history(next.repo).some(commit => /^(feat|fix)/.test(commit.message)) ||
+                    git.head(next.repo) === next.remote) return fail('Confirma un cambio nuevo antes de publicar.');
+            // Los resultados anteriores ya no corresponden a la revisión publicada.
+            next.remote = git.head(next.repo);
+            next.review = 'pendiente';
+            next.check = 'pendiente';
+            if (next.pr) next.pr.tip = next.remote;
+        } else if (action === 'fetch') {
+            if (!next.remote) return fail('Todavía no hay una referencia publicada.');
+            next.tracking = next.remote;
+        } else if (action === 'request') {
+            if (!next.remote || next.pr) return fail('Publica la rama antes de abrir un PR.');
+            next.pr = { tip: next.remote, merged: false };
+        } else if (action === 'changes') {
+            if (!next.pr || next.pr.merged || !value.trim()) return fail('Comenta un PR abierto y describe el cambio requerido.');
+            next.conversation = { text: value.trim(), tip: next.pr.tip, reply: null };
+            next.review = 'cambios solicitados';
+        } else if (action === 'reply') {
+            if (!next.conversation || next.conversation.reply || next.pr.tip === next.conversation.tip || !value.trim()) {
+                return fail('Publica un commit nuevo y explica cómo atendiste la solicitud.');
+            }
+            next.conversation.reply = value.trim();
+        } else if (action === 'approve') {
+            if (!next.pr || next.pr.merged || (next.conversation && !next.conversation.reply)) return fail('El PR requiere una respuesta y revisión.');
+            next.review = 'aprobado';
+        } else if (action === 'ci') {
+            if (!next.pr || next.pr.merged) return fail('Abre un PR con un snapshot publicado.');
+            // CI lee la revisión publicada del PR y no el texto sin preparar que queda en el editor.
+            const content = git.snapshot(next.repo, next.pr.tip)['app.js'] || '';
+            const required = next.hotfix ? 'const estable = true;' : 'const version = 2;';
+            next.check = /\bTODO\b/.test(content) || !content.includes(required) || !content.includes('const version = 2;')
+                ? 'falló: requiere ' + required + ' sin TODO' : 'correcto';
+        } else if (action === 'merge') {
+            if (!next.pr || next.pr.merged || next.pr.tip !== git.head(next.repo) || next.review !== 'aprobado' ||
+                next.check !== 'correcto' || (next.conversation && !next.conversation.reply)) {
+                return fail('Main está protegida. Verifica el snapshot publicado, la revisión, la conversación y el check.');
+            }
+            error = gitCommand('git switch main') || gitCommand('git merge --no-ff ' + next.branch);
+            next.pr.merged = true;
+            next.issue.closed = true;
+        } else if (action === 'tag') {
+            if (!next.pr?.merged || next.tagForIssue) return fail('Integra el PR antes de etiquetar y añade solo un tag por entrega.');
+            // Sigue la cadena de padres entre el PR y su base para decidir el incremento de versión.
+            const changes = [];
+            for (let id = next.pr.tip; id && id !== next.issue.base; id = next.repo.commits[id].parent) {
+                changes.push(next.repo.commits[id].message);
+            }
+            const [major, minor, patch] = next.releases.at(-1).active.slice(1).split('.').map(Number);
+            const appropriate = changes.some(message => message.includes('!:')) ? 'v' + (major + 1) + '.0.0'
+                : changes.some(message => message.startsWith('feat')) ? 'v' + major + '.' + (minor + 1) + '.0'
+                    : 'v' + major + '.' + minor + '.' + (patch + 1);
+            if (value !== appropriate || next.tags[value]) return fail('La etiqueta esperada según los commits de la tarea es ' + appropriate + '.');
+            next.tags[value] = git.head(next.repo);
+            next.tagForIssue = value;
+        } else if (action === 'release') {
+            const tag = next.tagForIssue;
+            if (!tag || !value.trim() || next.releases.some(release => release.active === tag)) {
+                return fail('Verifica el tag e incluye notas para una entrega nueva.');
+            }
+            next.release = { active: tag, notes: value.trim() };
+            next.releases.push(next.release);
+        } else if (action === 'rollback') {
+            const position = next.releases.findIndex(release => release.active === next.release?.active);
+            if (position <= 0) return fail('Publica primero una nueva versión que puedas revertir.');
+            // Cambia qué artefacto queda activo. Los commits y tags siguen disponibles para auditoría.
+            next.release = { active: next.releases[position - 1].active, notes: 'Artefacto anterior restaurado; historial conservado.' };
+        } else if (action === 'hotfix') {
+            if (!next.tagForIssue || next.releases.at(-1).active !== next.tagForIssue || next.repo.branch !== 'main') {
+                return fail('Completa la entrega anterior antes de abrir un ciclo de corrección.');
+            }
+            startIssue(null);
+            next.hotfix = true;
+        }
+        if (error) return fail(error);
+        const message = titles[action] + (action === 'ci' ? ' · ' + next.check : '');
+        next.log.push(role + ' · ' + message);
+        return { ok: true, state: next, message };
+    }
+
+    /**
+     * Restaura el tablero a partir de acciones que siguen siendo válidas.
+     * @param {string|null} raw Registro JSON recuperado del almacenamiento.
+     * @returns {{state: object, journal: object[]}} Estado reconstruido y acciones aceptadas.
+     */
+    function replay(raw) {
+        let state = initial();
+        const journal = [];
+        try {
+            const saved = JSON.parse(raw);
+            if (Array.isArray(saved) && saved.length <= 100) {
+                for (const command of saved) {
+                    if (!command || typeof command !== 'object') continue;
+                    const { role, action, value } = command;
+                    if (typeof action !== 'string' || typeof role !== 'string') continue;
+                    const entry = { role, action, value };
+                    // Se usan las mismas reglas que en pantalla en lugar de confiar en el estado almacenado.
+                    const result = operate(state, entry);
+                    if (result.ok) { state = result.state; journal.push(entry); }
+                }
+            }
+        } catch { /* Recupera el estado inicial ante JSON corrupto. */ }
+        return { state, journal };
+    }
+
+    if (typeof module === 'object' && module.exports) module.exports = { initial, operate, replay };
+    if (!root.document) return;
+    const host = document.querySelector('[data-git-workflow]');
+    if (!host) return;
+    const collaboration = host.dataset.gitWorkflow === 'team';
+    const key = 'curso_git_workflow_v1_' + host.dataset.gitWorkflow;
+    let stored = null;
+    try { stored = localStorage.getItem(key); } catch {}
+    let { state, journal } = replay(stored);
+    function element(tag, text) {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        return node;
+    }
+    function field(label, control) {
+        const wrapper = element('label', label + ' ');
+        wrapper.append(control);
+        return wrapper;
+    }
+    const form = document.createElement('form');
+    const role = document.createElement('select');
+    const action = document.createElement('select');
+    const value = document.createElement('input');
+    value.maxLength = 500;
+    value.autocomplete = 'off';
+    const status = element('p', '');
+    status.setAttribute('role', 'status');
+    const summary = element('pre', '');
+    summary.setAttribute('aria-label', 'Estado e historial del proyecto');
+    const submit = element('button', 'Aplicar acción');
+    const reset = element('button', 'Reiniciar escenario');
+    reset.type = 'button';
+    for (const author of new Set(Object.values(roles))) role.append(new Option(author, author));
+    const hidden = collaboration ? new Set(['strategy', 'tag', 'release', 'rollback', 'hotfix']) : new Set(['activate']);
+    for (const name of Object.keys(roles)) {
+        if (!hidden.has(name)) action.append(new Option(titles[name], name));
+    }
+    function render() {
+        const history = git.history(state.repo);
+        // Los datos de issues, conversaciones y commits pueden contener texto escrito por el estudiante.
+        summary.textContent = [
+            ...(collaboration ? ['Tablero de issues: ' + (state.issues.map(issue => '#' + issue.id + ' ' + issue.text + ' [' +
+                (issue.closed ? 'cerrado' : issue.id === state.issue?.id ? 'activo' : 'pendiente') + ']').join(' · ') || '(vacío)')] : []),
+            'Issue: ' + (state.issue ? state.issue.text + (state.issue.closed ? ' (cerrado)' : state.issue.assigned ? ' (asignado)' : '') : 'sin crear'),
+            'HEAD: ' + (state.repo.branch || '(detached)') + ' · ' + (git.head(state.repo) || '(sin commit)'),
+            'Índice: ' + Object.keys(state.repo.index).join(', ') + ' · Cambios: ' + (git.status(state.repo).join(', ') || 'ninguno'),
+            'Rama publicada: ' + (state.remote || 'ninguna') + ' · Referencia descargada: ' + (state.tracking || 'ninguna'),
+            'PR: ' + (state.pr ? state.pr.merged ? 'integrado' : 'abierto' : 'sin PR') + ' · Revisión: ' + state.review + ' · CI: ' + state.check,
+            'Conversación: ' + (state.conversation ? state.conversation.text + ' · ' + (state.conversation.reply || 'pendiente') : 'ninguna'),
+            'Historial: ' + history.map(commit => commit.id + ' ' + commit.message +
+                ' [' + [commit.parent, commit.mergeParent].filter(Boolean).join(', ') + ']').join(' → '),
+            ...(!collaboration ? ['Estrategia: ' + state.strategy + ' · Tags: ' + Object.keys(state.tags).join(', '),
+                'Entrega activa: ' + (state.release ? state.release.active + ' · ' + state.release.notes : 'pendiente'),
+                'Ciclo: ' + (state.hotfix ? 'hotfix. CI exige const estable = true;' : 'entrega. CI exige const version = 2;')] : []),
+            'Actividad:', ...state.log.slice(-12)
+        ].join('\n');
+    }
+    function save() {
+        try { localStorage.setItem(key, JSON.stringify(journal)); } catch { status.textContent += ' El progreso solo quedó en esta sesión.'; }
+    }
+    form.append(field('Rol', role), field('Acción', action), field('Dato opcional', value), submit, reset);
+    host.append(form, summary, status);
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (journal.length >= 100) { status.textContent = 'Escenario lleno. Reinicia para repetir la práctica.'; return; }
+        const entry = { role: role.value, action: action.value, value: value.value };
+        const result = operate(state, entry);
+        status.textContent = result.message;
+        if (!result.ok) return;
+        state = result.state;
+        journal.push(entry);
+        value.value = '';
+        save();
+        render();
+    });
+    reset.addEventListener('click', () => {
+        state = initial();
+        journal.length = 0;
+        status.textContent = 'Escenario reiniciado.';
+        save();
+        render();
+    });
+    render();
+})(globalThis);

@@ -19,7 +19,7 @@
     <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
     <style>
         /* ==================================================================
-           ESTILOS DEL LECTOR DE DOCUMENTACIÓN DE NODE.JS (3 COLUMNAS)
+           ESTILOS DEL LECTOR DE DOCUMENTACIÓN DE GIT Y GITHUB (3 COLUMNAS)
            Comentado línea por línea en español
            ================================================================== */
 
@@ -28,7 +28,7 @@
             --bg: #070a13; /* Fondo oscuro principal */
             --card: rgba(16, 24, 42, 0.85); /* Fondo translúcido para paneles */
             --border: rgba(255, 255, 255, 0.1); /* Borde fino semitransparente */
-            --primary: #f05032; /* Verde esmeralda distintivo de Node.js */
+            --primary: #f05032; /* Naranja de Git para resaltar navegación y encabezados. */
             --cyan: #38bdf8; /* Azul cian para acentos y subtítulos */
             --text: #f1f5f9; /* Color de texto principal claro */
             --muted: #94a3b8; /* Color de texto secundario */
@@ -117,7 +117,7 @@
             width: 100%; /* Ocupa todo el ancho disponible */
             margin: 0 auto; /* Centrado horizontal */
             display: grid; /* Activa CSS Grid */
-            grid-template-columns: 270px 1fr 240px; /* 3 columnas proporcionales */
+            grid-template-columns: 270px minmax(0, 1fr) 240px; /* La columna de lectura puede encogerse ante un ejemplo largo. */
             gap: 20px; /* Separación entre columnas */
             padding: 22px; /* Margen interno */
             flex: 1; /* Crece para llenar el alto disponible */
@@ -224,7 +224,12 @@
         .reader-head h1 { font-size: 1.7rem; font-weight: 800; color: #fff; }
 
         /* Cuerpo tipográfico del Markdown renderizado */
-        .md-body { line-height: 1.74; color: #cbd5e1; font-size: 0.98rem; }
+        .md-body {
+            line-height: 1.74; /* Las líneas densas de texto técnico necesitan espacio vertical. */
+            color: #cbd5e1; /* Conserva contraste entre texto y superficie oscura. */
+            font-size: 0.98rem; /* Mantiene la escala de texto elegida por el estudiante. */
+            overflow-wrap: anywhere; /* Las rutas o identificadores largos se ajustan al ancho de lectura. */
+        }
 
         /* Encabezados dentro del cuerpo Markdown */
         .md-body h1, .md-body h2, .md-body h3 { color: #fff; margin: 1.4em 0 0.6em; line-height: 1.3; scroll-margin-top: 84px; }
@@ -281,14 +286,41 @@
         .md-body tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
         /* Separador horizontal Markdown (---) */
         .md-body hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
-        /* Contenedor oscuro para diagramas Mermaid */
-        .md-body .mermaid { background: #050811; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
+        /* Conserva la estructura de las líneas del diagrama aunque el navegador esté sin conexión. */
+        .md-body .mermaid {
+            background: #050811; /* Separa el diagrama del texto del apunte. */
+            border: 1px solid var(--border); /* Mantiene el borde de la superficie del curso. */
+            border-radius: 12px; /* Conserva el radio de los ejemplos de código. */
+            padding: 16px; /* Deja espacio entre el contenido y el borde. */
+            margin: 14px 0; /* Aparta el diagrama de los párrafos anterior y siguiente. */
+            overflow-x: auto; /* Una línea larga se desplaza dentro del bloque. */
+            white-space: pre-wrap; /* Respeta líneas e indentación y admite salto visual al agotar el ancho. */
+        }
+        .md-body .mermaid > svg {
+            display: block; /* Permite centrar el gráfico con márgenes automáticos. */
+            margin-inline: auto; /* Reparte el espacio horizontal a ambos lados del gráfico generado. */
+        }
 
         /* Reglas responsivas para tabletas (oculta el índice derecho) */
-        @media (max-width: 1120px) { .layout { grid-template-columns: 260px 1fr; } .toc { display: none; } }
+        @media (max-width: 1120px) { .layout { grid-template-columns: 260px minmax(0, 1fr); } .toc { display: none; } }
 
         /* Reglas responsivas para móviles (apila las columnas) */
-        @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } .sidebar { position: static; max-height: none; } }
+        @media (max-width: 820px) {
+            .layout { grid-template-columns: minmax(0, 1fr); } /* Apila y acota los paneles al ancho disponible. */
+            .sidebar { position: static; max-height: none; } /* La lista queda dentro del flujo de lectura móvil. */
+            .reader { padding: clamp(12px, 4vw, 28px); } /* Reduce el margen interior al disminuir el área de texto. */
+            .reader-head h1 { overflow-wrap: anywhere; } /* El título también puede contener identificadores técnicos. */
+        }
+        @media (max-width: 560px) {
+            /* La marca y el título pueden compartir fila amplia o separarse dentro de la cabecera móvil. */
+            header.topbar .brand {
+                max-inline-size: 100%; /* El selector común de documentación no puede ampliar este grupo. */
+                flex-wrap: wrap; /* El título pasa debajo de la etiqueta cuando ya no caben juntos. */
+            }
+            header.topbar .title {
+                white-space: normal; /* Permite envolver el título pese al ajuste de escritorio del selector común. */
+            }
+        }
     </style>
     <!-- Favicon oficial de Node.js en Flaticon para la pestaña del navegador -->
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968322.png" />
@@ -377,22 +409,22 @@
           {
                     "file": "GIT AVANZADO.md",
                     "title": "10. Git Avanzado (Bisect, Worktree, Blame)",
-                    "module": "../Ejercicios/05. Cherry-Pick y Git Bisect/index.html"
+                    "module": "../10. Git Avanzado/index.html"
           },
           {
                     "file": "SEGURIDAD Y BUENAS PRACTICAS.md",
                     "title": "11. Seguridad, .gitignore y Secretos",
-                    "module": "../Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html"
+                    "module": "../11. Seguridad y Buenas Practicas/index.html"
           },
           {
                     "file": "GITHUB ACTIONS Y CI.md",
                     "title": "12. GitHub Actions y CI/CD",
-                    "module": "../Proyectos/Flujo GitHub Completo/index.html"
+                    "module": "../12. GitHub Actions y CI/index.html"
           },
           {
                     "file": "FUNCIONAMIENTO INTERNO.md",
                     "title": "13. Funcionamiento Interno (Blobs, Trees, Refs)",
-                    "module": "../Ejercicios/01. Simulador Terminal Git/index.html"
+                    "module": "../13. Funcionamiento Interno/index.html"
           }
 ];
 
@@ -415,7 +447,9 @@
             esc(t)
                 .replace(/`([^`]+)`/g, "<code>$1</code>") // Código en línea
                 .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>") // Negritas
-                .replace(/\*([^*]+)\*/g, "<em>$1</em>"); // Cursivas
+                .replace(/\*([^*]+)\*/g, "<em>$1</em>") // Cursivas
+                .replace(/\[([^\]]+)\]\((https:\/\/[A-Za-z0-9./?&=_:#%~+;-]+)\)/g,
+                    '<a href="$2" rel="noopener noreferrer">$1</a>');
 
         // Convierte texto Markdown en HTML estructurado (incluye listas ordenadas, tablas, Mermaid y separadores) y genera el índice lateral
         function renderMd(md) {
@@ -509,8 +543,13 @@
             // Renderiza diagramas Mermaid si la librería cargó correctamente
             if (window.mermaid && docContent.querySelector(".mermaid")) {
                 try {
-                    window.mermaid.initialize({ startOnLoad: false, theme: "dark" });
-                    window.mermaid.run({ nodes: docContent.querySelectorAll(".mermaid") });
+                    window.mermaid.initialize({ startOnLoad: false, theme: "dark", securityLevel: "strict" });
+                    // El diagrama en texto permanece disponible si falla la conversión asíncrona.
+                    const nodes = [...docContent.querySelectorAll(".mermaid")];
+                    const fallback = nodes.map(node => node.textContent);
+                    window.mermaid.run({ nodes }).catch(() => {
+                        nodes.forEach((node, index) => { node.textContent = fallback[index]; });
+                    });
                 } catch (_) {}
             }
 
@@ -521,9 +560,22 @@
 
             // Activa los botones "Copiar" en todos los bloques de código
             docContent.querySelectorAll(".copy-btn").forEach((b) =>
-                b.addEventListener("click", () => {
-                    navigator.clipboard?.writeText(b.nextElementSibling?.textContent || "");
-                    b.textContent = "¡Copiado!";
+                b.addEventListener("click", async () => {
+                    // Solo confirmamos la copia después de que el navegador acepte la escritura.
+                    const code = b.nextElementSibling;
+                    if (!code) return;
+                    try {
+                        await navigator.clipboard.writeText(code.textContent);
+                        b.textContent = "¡Copiado!";
+                    } catch {
+                        // Fuera de un servidor local, el estudiante puede copiar manualmente la selección.
+                        const selection = window.getSelection();
+                        const range = document.createRange();
+                        range.selectNodeContents(code);
+                        selection.removeAllRanges();
+                        selection.addRange(range);
+                        b.textContent = "Seleccionado";
+                    }
                     setTimeout(() => (b.textContent = "Copiar"), 1400);
                 })
             );

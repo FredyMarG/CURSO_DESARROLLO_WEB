@@ -7,7 +7,7 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Título de la pestaña del navegador -->
-    <title>Ejercicio 05: Cherry-Pick y Git Bisect | Git y GitHub</title>
+    <title>Ejercicio 15: Cherry-Pick y Git Bisect | Git y GitHub</title>
     <!-- Preconexión a Google Fonts para acelerar carga tipográfica -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,7 +69,7 @@
 <body>
     <!-- Contenedor principal del ejercicio -->
     <main class="wrap">
-        <span class="hero-badge">EJERCICIO 05 · GIT &amp; GITHUB · CHERRY-PICK Y BISECT</span>
+        <span class="hero-badge">EJERCICIO 15 · GIT &amp; GITHUB · CHERRY-PICK Y BISECT</span>
         <h1>🍒 Cherry-Pick y Git Bisect</h1>
         <p class="sub">Rescata un commit específico de otra rama con <code>git cherry-pick</code> y encuentra el commit exacto que rompió producción usando búsqueda binaria con <code>git bisect</code>.</p>
 
@@ -123,10 +123,13 @@
             let low = 1; // Límite inferior conocido como bueno (good)
             let high = 7; // Límite superior conocido como malo (bad)
             let marks = { 1: 'good', 7: 'bad' }; // Diccionario de commits ya evaluados
+            let attempts = 0;
 
             // Dibuja los 7 commits y calcula el punto medio recomendado
             const renderBisect = () => {
-                const mid = Math.floor((low + high) / 2); // Calcula el punto medio del rango
+                const available = Array.from({ length: high - low - 1 }, (_, i) => low + i + 1)
+                    .filter(id => !marks[id]);
+                const mid = available[Math.floor(available.length / 2)];
                 listEl.innerHTML = ''; // Limpia el listado previo antes de re-renderizar
 
                 for (let id = 1; id <= 7; id++) {
@@ -136,12 +139,14 @@
                     label.textContent = `Commit #${id} ${marks[id] ? `[${marks[id].toUpperCase()}]` : (id === mid && low + 1 < high ? '← Probar medio' : '')}`;
 
                     const act = document.createElement('button'); // Botón para probar ese commit
+                    act.type = 'button';
                     act.className = id === mid ? 'btn btn-git' : 'btn'; // Destaca el punto medio recomendado
                     act.textContent = 'Probar'; // Texto del botón
-                    act.disabled = Boolean(marks[id]) || low + 1 >= high; // Deshabilita si ya se probó o terminó
+                    act.disabled = !available.includes(id);
 
                     // Evalúa el commit al hacer clic y estrecha el rango binario
                     act.addEventListener('click', () => {
+                        attempts += 1;
                         const isBad = id >= BUG_INTRODUCED_AT; // Simula resultado de pruebas automáticas
                         marks[id] = isBad ? 'bad' : 'good'; // Guarda resultado
                         if (isBad) high = Math.min(high, id); // Si falla, baja el techo
@@ -154,23 +159,98 @@
                             biFb.className = 'fb';
                             biFb.textContent = `Commit #${id} marcado como ${marks[id]}. Nuevo rango sospechoso: #${low} .. #${high}.`;
                         }
+                        biFb.textContent += ' · Intentos: ' + attempts;
                         renderBisect(); // Actualiza la interfaz
                     });
 
-                    row.append(label, act); // Inserta etiqueta y botón en la fila
+                    const skip = document.createElement('button');
+                    skip.type = 'button';
+                    skip.className = 'btn';
+                    skip.textContent = 'Omitir';
+                    skip.disabled = act.disabled;
+                    skip.addEventListener('click', () => {
+                        attempts += 1;
+                        marks[id] = 'skip';
+                        biFb.textContent = '#' + id + ' omitido · Intentos: ' + attempts;
+                        renderBisect();
+                    });
+                    row.append(label, act, skip);
                     listEl.appendChild(row); // Agrega la fila al listado
+                }
+                if (!available.length && high - low > 1) {
+                    biFb.textContent = 'Las revisiones omitidas impiden identificar un único resultado. Candidatos: #' +
+                        (low + 1) + ' a #' + high + ' · Intentos: ' + attempts;
                 }
             };
 
             // Reinicia el rango de búsqueda binaria al estado inicial
             document.getElementById('btnResetBisect').addEventListener('click', () => {
-                low = 1; high = 7; marks = { 1: 'good', 7: 'bad' }; // Restaura límites y marcas
+                low = 1; high = 7; marks = { 1: 'good', 7: 'bad' }; attempts = 0;
                 biFb.className = 'fb';
                 biFb.textContent = 'Bisect reiniciado. Prueba el punto medio #4.';
                 renderBisect(); // Re-renderiza
             });
 
             renderBisect(); // Render inicial al cargar la página
+        })();
+    </script>
+    <link rel="stylesheet" href="../../git-practice.css">
+    <section class="git-practice">
+        <h2>Cherry-pick con conflicto real en el modelo</h2>
+        <p>El commit c002 cambia app.js en la rama corrección. Main cambió la misma línea en c003. Recupera la corrección y conserva lo que main necesita.</p>
+        <button type="button" id="pick-conflict">Aplicar c002 sobre main</button>
+        <label for="pick-editor">Resolución de app.js</label>
+        <textarea id="pick-editor" rows="4" maxlength="4000" style="max-width:100%"></textarea>
+        <button type="button" id="pick-continue">Preparar archivo y continuar</button>
+        <button type="button" id="pick-abort">Abortar</button>
+        <button type="button" id="pick-restart">Reiniciar</button>
+        <p id="pick-progress" role="status"></p>
+        <details><summary>Objetivo y pista</summary><p>La salida debe conservar <code>const version = 2;</code> y <code>const permiso = true;</code> sin marcadores. En un cherry-pick el commit nuevo tiene un solo padre.</p></details>
+    </section>
+    <script src="../../git-simulator.js"></script>
+    <script>
+        (() => {
+            const git = window.CursoGit;
+            const editor = document.getElementById('pick-editor');
+            const status = document.getElementById('pick-progress');
+            let state;
+            function execute(command) {
+                const result = git.execute(state, command);
+                state = result.state;
+                status.textContent = result.message;
+                return result.ok;
+            }
+            function reset() {
+                state = git.initial();
+                ['git init', 'git add .', 'git commit -m "base"', 'git switch -c correccion'].forEach(execute);
+                state = git.edit(state, 'app.js', 'const version = 2;');
+                ['git add app.js', 'git commit -m "fix: corrige versión"', 'git switch main'].forEach(execute);
+                state = git.edit(state, 'app.js', 'const version = 1;\nconst permiso = true;');
+                ['git add app.js', 'git commit -m "feat: conserva permiso"'].forEach(execute);
+                editor.value = state.disk['app.js'];
+                status.textContent = 'Estado inicial: main apunta a c003. El commit a recuperar es c002.';
+            }
+            document.getElementById('pick-conflict').onclick = () => {
+                if (git.head(state) !== 'c003' || state.merge) return;
+                if (execute('git cherry-pick c002')) editor.value = state.disk['app.js'];
+            };
+            document.getElementById('pick-continue').onclick = () => {
+                if (state.merge?.kind !== 'cherry-pick') { status.textContent = 'Aplica c002 primero.'; return; }
+                const lines = editor.value.trim().split(/\r?\n/).map(line => line.trim()).sort();
+                if (lines.join('\n') !== 'const permiso = true;\nconst version = 2;') {
+                    status.textContent = 'Conserva las dos declaraciones requeridas y retira los marcadores.';
+                    return;
+                }
+                state = git.edit(state, 'app.js', editor.value);
+                if (execute('git add app.js') && execute('git cherry-pick --continue')) {
+                    status.textContent += ' · Corrección recuperada. El nuevo commit tiene a c003 como único padre.';
+                }
+            };
+            document.getElementById('pick-abort').onclick = () => {
+                if (execute('git cherry-pick --abort')) editor.value = state.disk['app.js'];
+            };
+            document.getElementById('pick-restart').onclick = reset;
+            reset();
         })();
     </script>
 </body>

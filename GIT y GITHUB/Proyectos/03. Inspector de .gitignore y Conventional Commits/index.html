@@ -4,7 +4,7 @@
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Proyecto: Inspector .gitignore y Conventional Commits | Curso Desarrollo Web</title>
+    <title>Proyecto 01: Inspector .gitignore y Conventional Commits | Curso Desarrollo Web</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -48,13 +48,20 @@
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="wrap">
-        <span class="hero-badge">PROYECTO 03 · REPOSITORY QUALITY STUDIO</span>
+        <span class="hero-badge">PROYECTO 01 · REPOSITORY QUALITY STUDIO</span>
         <h1>🛡️ Inspector .gitignore y Conventional Commits</h1>
         <p style="color:var(--muted);margin-top:6px;">Prueba reglas reales de <code>.gitignore</code> sobre archivos del proyecto y genera mensajes de commit con impacto SemVer automático.</p>
 
-        <div class="grid">
+        <!-- La guía explica cómo construir la interfaz y el desafío se valida con el resultado del inspector. -->
+        <details class="card">
+            <summary>Aprendizaje y desafío</summary>
+            <p><a href="documentacion/01-GUIA-CONSTRUCCION.md">Construye el inspector por etapas</a>.</p>
+            <p>Ignora los logs de prueba, conserva un archivo de ejemplo y demuestra por qué un archivo que ya se rastrea sigue apareciendo en Git. Luego explica qué etiqueta corresponde a un cambio incompatible.</p>
+        </details>
+        <div class="grid" aria-label="Demostración del inspector">
             <section class="card">
                 <h2 style="font-size:1.1rem;">1. Probador en vivo de <code>.gitignore</code></h2>
+                <label for="igRules">Reglas, una por línea</label>
                 <textarea id="igRules" rows="5" spellcheck="false">node_modules/
 .env
 *.log
@@ -64,67 +71,105 @@ dist/</textarea>
 
             <section class="card">
                 <h2 style="font-size:1.1rem;">2. Generador Conventional Commits + SemVer</h2>
-                <select id="ccType">
+                <select id="ccType" aria-label="Tipo de cambio">
                     <option value="feat">feat (Nueva funcionalidad → MINOR)</option>
                     <option value="fix">fix (Corrección de error → PATCH)</option>
                     <option value="docs">docs (Documentación)</option>
                     <option value="refactor">refactor (Refactorización interna)</option>
                     <option value="feat!">feat! (Breaking Change → MAJOR)</option>
                 </select>
-                <input id="ccScope" placeholder="Ámbito opcional (ej: auth, ui, api)" value="api" />
-                <input id="ccDesc" placeholder="Descripción imperativa..." value="agrega validación de token JWT" />
+                <input id="ccScope" aria-label="Ámbito opcional" placeholder="Ámbito opcional (ej: auth, ui, api)" value="api" />
+                <input id="ccDesc" aria-label="Descripción del cambio" placeholder="Descripción imperativa..." value="agrega validación de token JWT" />
                 <div id="ccOut" style="margin-top:12px;padding:12px;border-radius:10px;background:#04070f;border:1px solid var(--border);font-family:'Fira Code',monospace;font-size:.84rem;line-height:1.6;"></div>
             </section>
         </div>
     </div>
 
+    <script src="../../git-inspector.js"></script>
     <script>
-        "use strict"; // Activa el modo estricto de JavaScript
+        "use strict";
+        const model = window.CursoGitInspector;
+        const rules = document.getElementById("igRules");
+        const results = document.getElementById("igResults");
+        const output = document.getElementById("ccOut");
+        const sample = ["index.html", "src/app.js", "src/local.log", "debug.log", "node_modules/x/index.js",
+            ".env", "dist/bundle.js", "dist/keep.txt", "README.md"];
+        const tracked = new Set(["index.html", "src/app.js", "debug.log", "README.md"]);
+        const node = (tag, text) => {
+            const element = document.createElement(tag);
+            element.textContent = text;
+            return element;
+        };
+        rules.setAttribute("aria-label", "Reglas del .gitignore raíz");
+        const scoped = node("textarea", "");
+        scoped.id = "gitignore-src";
+        scoped.rows = 3;
+        scoped.style.width = "100%";
+        const scopedLabel = node("label", "Reglas adicionales en src/.gitignore");
+        scopedLabel.htmlFor = scoped.id;
+        rules.after(scopedLabel, scoped, node("p",
+            "El ejemplo admite *, ?, **, negaciones, reglas ancladas y directorios. Los rangos [] y las fuentes globales se verifican con Git real."));
+        const type = document.getElementById("ccType");
+        const scope = document.getElementById("ccScope");
+        const description = document.getElementById("ccDesc");
+        type.setAttribute("aria-label", "Tipo de commit");
+        scope.setAttribute("aria-label", "Scope opcional del commit");
+        description.setAttribute("aria-label", "Descripción del commit");
+        output.setAttribute("role", "status");
 
-        // Referencia o variable de estado local
-        const SAMPLE_FILES = ["index.html", "src/app.js", "node_modules/express/index.js", ".env", "debug.log", "dist/bundle.js", "README.md"];
-        // Referencia o variable de estado local
-        const igRules = document.getElementById("igRules");
-        // Referencia o variable de estado local
-        const igResults = document.getElementById("igResults");
-
-        // Evalúa reglas básicas de .gitignore (*, carpeta/, nombre exacto)
-        function evalIgnore() {
-            const rules = igRules.value.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith("#"));
-            igResults.innerHTML = SAMPLE_FILES.map(f => {
-                const ignored = rules.some(r => {
-                    if (r.endsWith("/")) return f.startsWith(r) || f.includes("/" + r);
-                    if (r.startsWith("*.")) return f.endsWith(r.slice(1));
-                    return f === r || f.endsWith("/" + r);
-                });
-                return `<div class="file-row"><span>${f}</span><span style="color:${ignored ? "#fb923c" : "#6ee7b7"}">${ignored ? "🙈 Ignorado" : "✅ Rastreado"}</span></div>`;
-            }).join("");
+        function inspect() {
+            const compiled = [...model.compile(rules.value), ...model.compile(scoped.value, "src")];
+            const rows = sample.map(file => {
+                const state = model.inspect(file, compiled, tracked.has(file));
+                const row = node("div", "");
+                row.className = "file-row";
+                const message = state.tracked ? "Rastreado" : state.ignored ? "Ignorado" : "Sin rastrear";
+                const why = state.rule
+                    ? (state.scope ? state.scope + "/" : "") + ".gitignore:" + state.line + " " + state.rule
+                    : "Sin regla aplicable";
+                row.append(node("span", file), node("span", message + " · " + why));
+                return row;
+            });
+            results.replaceChildren(...rows);
         }
-        // Registra manejador de evento interactivo
-        igRules.addEventListener("input", evalIgnore);
-        evalIgnore();
 
-        // Generador de Conventional Commits y cálculo SemVer
-        const ccType = document.getElementById("ccType"), ccScope = document.getElementById("ccScope"), ccDesc = document.getElementById("ccDesc"), ccOut = document.getElementById("ccOut");
-        // Función auxiliar reutilizable
-        function updateCommit() {
-            // Referencia o variable de estado local
-            const t = ccType.value;
-            // Referencia o variable de estado local
-            const rawT = t.replace("!", "");
-            // Referencia o variable de estado local
-            const bang = t.endsWith("!") ? "!" : "";
-            // Referencia o variable de estado local
-            const sc = ccScope.value.trim() ? `(${ccScope.value.trim()})` : "";
-            // Referencia o variable de estado local
-            const msg = `${rawT}${sc}${bang}: ${ccDesc.value.trim() || "actualiza módulo"}`;
-            // Referencia o variable de estado local
-            const bump = bang ? "MAJOR (2.0.0)" : rawT === "feat" ? "MINOR (1.1.0)" : rawT === "fix" ? "PATCH (1.0.1)" : "Sin cambio de versión";
-            ccOut.innerHTML = `<div><code>git commit -m "${msg}"</code></div><div style="color:#38bdf8;margin-top:6px;">Impacto SemVer: <strong>${bump}</strong></div>`;
+        let changelog = "";
+        function commit() {
+            const info = model.generateCommit(type.value.replace(/!$/, ""), scope.value.trim(),
+                description.value, type.value.endsWith("!"));
+            changelog = "";
+            if (!info.ok) { output.textContent = info.message; return; }
+            changelog = "## Sin publicar\n\n- " + info.message + "\n";
+            output.replaceChildren(node("code", info.message), node("p", "Incremento sugerido: " + info.bump),
+                node("pre", changelog));
         }
-        // Registra manejador de evento interactivo
-        [ccType, ccScope, ccDesc].forEach(el => el.addEventListener("input", updateCommit));
-        updateCommit();
+
+        function download(name, content) {
+            if (!content) { output.textContent = "Completa la descripción antes de exportar."; return; }
+            const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = name;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        const controls = [
+            ["Exportar .gitignore", () => download(".gitignore", rules.value)],
+            ["Exportar reglas de src", () => download("src.gitignore", scoped.value)],
+            ["Exportar CHANGELOG", () => download("CHANGELOG.md", changelog)]
+        ];
+        for (const [title, action] of controls) {
+            const button = node("button", title);
+            button.type = "button";
+            button.className = "btn";
+            button.addEventListener("click", action);
+            output.parentElement.append(button);
+        }
+
+        [rules, scoped].forEach(input => input.addEventListener("input", inspect));
+        [type, scope, description].forEach(input => input.addEventListener("input", commit));
+        inspect();
+        commit();
     </script>
 </body>
 </html>

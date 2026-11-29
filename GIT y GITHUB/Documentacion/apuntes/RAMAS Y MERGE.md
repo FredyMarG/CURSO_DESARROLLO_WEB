@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/04. Ramas y Merge/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Intermedio.
+- **Prerrequisitos** · Primer repositorio y lectura de historial.
+- **Objetivo y competencia** · Reconocer un avance rápido y una fusión de ramas divergentes en el grafo.
+- **Evidencia de aprendizaje** · Tras fusionar en una rama de práctica, usa `git log --graph --oneline --all`. En un avance rápido, la rama de destino se mueve al commit que ya existía. Un commit de fusión ordinario tiene dos padres.
+
 ## 1. ¿Por qué usar ramas en lugar de programar directo en main?
 
 Una **rama (branch)** es simplemente un puntero móvil hacia un commit. Crear ramas en Git es instantáneo y te permite aislar cada funcionalidad o corrección sin dañar `main` (la rama estable).
@@ -100,3 +107,32 @@ flowchart LR
 - [ ] Ejecuté los comandos en terminal sin errores.
 - [ ] Completé el Quiz y el Laboratorio interactivo del módulo.
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
+
+## Mover una referencia o crear un commit
+
+Una rama es un nombre para un commit. HEAD normalmente apunta al nombre; en detached HEAD apunta al commit directamente. `git branch nombre <commit>` fija un punto de partida; `git switch nombre` cambia el contexto. `git checkout` también puede cambiar ramas o restaurar archivos, según sus argumentos.
+
+### Operaciones y diagnóstico
+
+`git merge-base main feature` encuentra un ancestro para comparar. `merge --ff-only` mueve la referencia si es posible; `--no-ff` registra explícitamente el punto de integración. `--squash` prepara el resultado combinado sin agregar un padre de merge al commit posterior.
+
+### Criterio profesional
+
+Usa `branch -d` para una rama integrada cuando ya no haga falta. Tras un trabajo en detached HEAD, crea primero una rama con `git switch -c rescate` antes de moverte. Los nombres feature y hotfix expresan intención; la topología depende de cómo se integran.
+
+### Laboratorio y comprobación
+
+En un repo de práctica con base común crea tres ramas destino desde el mismo commit. Integra la misma rama feature en cada una con `--ff-only`, `--no-ff` y `--squash` más commit. Mira `git log --graph --all --oneline` y compara `git show -s --format=%P HEAD` en cada destino.
+
+### Reto
+
+¿Qué comprobación distingue merge commit de squash?
+
+### Solucionario del reto
+
+El número de padres. Un merge ordinario de dos ramas tiene dos; el commit de squash tiene uno.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/git-merge)
+- [Referencia complementaria](https://git-scm.com/docs/git-merge-base)

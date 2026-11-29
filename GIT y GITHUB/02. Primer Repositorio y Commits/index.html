@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Primer Repositorio y Commits">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Distinguir alcance local, global y carpeta de trabajo.</p>
+                <p><strong>Nuevo:</strong> Separar disco, índice y commit mediante un snapshot.</p>
+                <p><strong>Al terminar:</strong> Preparar solo el archivo que corresponde y verificar qué entra.</p>
+                <p><a href="../Ejercicios/08. Dominio del Staging Area/index.html">Práctica recomendada</a> · <a href="../Proyectos/Flujo GitHub Completo/index.html">Aplicación posterior</a>. Esta lección permite publicar un historial local.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 02 · Ciclo Git</span><span class="badge badge-cyan">Staging & Commit</span><span class="badge badge-purple">.gitignore</span>
@@ -204,7 +212,12 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: git add mueve los cambios al Staging Area." data-err="git add selecciona los cambios para el próximo commit.">
                     <div class="quiz-q-title">1. ¿Qué comando prepara los cambios antes de hacer commit?</div>
@@ -213,7 +226,7 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
                         <button class="quiz-option" data-opt="b">git add</button>
                         <button class="quiz-option" data-opt="c">git log</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Exacto: evita rastrear node_modules, .env o archivos temporales." data-err=".gitignore excluye rutas del seguimiento de Git.">
                     <div class="quiz-q-title">2. ¿Para qué sirve el archivo .gitignore?</div>
@@ -222,7 +235,7 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
                         <button class="quiz-option" data-opt="b">Para indicar qué archivos no debe rastrear Git</button>
                         <button class="quiz-option" data-opt="c">Para cifrar contraseñas automáticamente</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: git log --oneline es ideal para leer el historial rápido." data-err="Se usa git log --oneline.">
                     <div class="quiz-q-title">3. ¿Qué comando muestra un historial resumido en una línea por commit?</div>
@@ -231,7 +244,7 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
                         <button class="quiz-option" data-opt="b">git status -o</button>
                         <button class="quiz-option" data-opt="c">git diff --short</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -257,12 +270,12 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
 &lt;/script&gt;">Validador Conventional Commits</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const ignorar = [&quot;node_modules/&quot;, &quot;.env&quot;, &quot;dist/&quot;, &quot;*.log&quot;, &quot;.vscode/&quot;];
   document.getElementById(&quot;out&quot;).innerHTML = &quot;&lt;strong&gt;# .gitignore sugerido&lt;/strong&gt;&lt;br&gt;&quot; + ignorar.join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -274,23 +287,13 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
         <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
     </div>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <script>
-        (function () {
-            
-      let st = 'clean', commits = [];
-      const box = document.getElementById('simRepoState');
-      const render = () => {
-        const w = st === 'modified' ? 'index.html (modificado, rojo)' : 'limpio';
-        const s = st === 'staged' ? 'index.html (en staging, verde)' : 'vacío';
-        box.innerHTML = `<div><strong>Working Tree:</strong> ${w}</div><div><strong>Staging Area:</strong> ${s}</div><div><strong>Commits (${commits.length}):</strong> ${commits.length ? commits.join(' -> ') : 'ninguno aún'}</div>`;
-      };
-      document.getElementById('simEditBtn').onclick = () => { st = 'modified'; render(); };
-      document.getElementById('simAddBtn').onclick = () => { if (st === 'modified') st = 'staged'; render(); };
-      document.getElementById('simCommitBtn').onclick = () => { if (st === 'staged') { commits.unshift('c' + (commits.length + 1) + ' feat: portada'); st = 'clean'; } render(); };
-      document.getElementById('simResetBtn').onclick = () => { st = 'clean'; commits = []; render(); };
-      render();
-    
-        })();
-    </script>
+    <!-- El modelo calcula el snapshot y la demostración enlaza los controles ya definidos. -->
+    <script src="../git-simulator.js" defer></script>
+    <script src="../git-module-demos.js" defer></script>
+    <section class="git-practice" data-git-lesson="2" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/01. Simulador Terminal Git/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

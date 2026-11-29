@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/05. Resolucion de Conflictos/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Intermedio.
+- **Prerrequisitos** · Ramas, ancestro común y merge.
+- **Objetivo y competencia** · Distinguir un conflicto sin resolver de una resolución preparada y verificable.
+- **Evidencia de aprendizaje** · Antes de editar, `git diff --name-only --diff-filter=U` enumera rutas sin resolver. Después de preparar la resolución, verifica que la lista quede vacía y examina el resultado con `git diff --cached` antes de confirmar.
+
 ## 1. ¿Por qué ocurre un conflicto en Git?
 
 Git fusiona automáticamente casi todo, excepto cuando **dos ramas modifican las mismas líneas del mismo archivo** (o una borra un archivo que otra editó). En ese caso, Git se detiene y te pide que decidas como humano qué versión debe quedar.
@@ -56,13 +63,15 @@ git merge --abort
 
 ## 5. Cómo manejar conflictos en package-lock.json
 
-Nunca resuelvas a mano miles de líneas de `package-lock.json`. Quédate con una versión y regenera:
+Este caso es opcional para cuando trabajes con npm. Resuelve primero el manifiesto `package.json`, donde el equipo expresa qué dependencias necesita. Si ambos lados editaron el archivo de bloqueo, usa el de uno de ellos como punto de partida y regenera con la versión de npm que usa el equipo. En el ejemplo de un merge se parte del archivo de la rama actual:
         
 ```bash
 git checkout --ours package-lock.json
 npm install
 git add package-lock.json
 ```
+
+Revisa `git diff --cached -- package-lock.json` y ejecuta las comprobaciones del proyecto. Confirma especialmente los cambios inesperados en versiones o registros. En el laboratorio de texto de este módulo los comandos de npm son opcionales.
 
 ## 6. Cómo reducir conflictos en equipo
 
@@ -108,4 +117,35 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Resuelve 3 conflictos reales paso a paso en **Ejercicio 17 — Resuelve el Conflicto Git** (`GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html`).
+- Resuelve 3 conflictos reales paso a paso en **Ejercicio 09 — Resuelve el Conflicto Git** (`GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html`).
+
+## El índice durante una integración
+
+`git ls-files -u` muestra las versiones del índice en etapas 1 (base), 2 (ours) y 3 (theirs). En add/add falta base; en modify/delete falta la versión de la parte que borró. `git show :2:ruta` e `:3:ruta` inspeccionan las versiones presentes.
+
+### Operaciones y diagnóstico
+
+Durante merge, ours es tu rama actual. Durante rebase, ours corresponde al historial ya reconstruido sobre la nueva base, y theirs al commit que se reproduce. El editor de combinación de VS Code y `git mergetool` ayudan a editar, pero la intención del cambio se valida con pruebas.
+
+### Criterio profesional
+
+Prepara una resolución conservada con `git add -- ruta` o registra la eliminación con `git rm -- ruta` en la práctica. Continúa con el comando del flujo abierto: `git merge --continue`, `git rebase --continue` o `git cherry-pick --continue`. Si eliges abandonar, usa el `--abort` de ese flujo y confirma el estado. Comienza con un árbol limpio.
+
+### Laboratorio y comprobación
+
+Crea tres pares de ramas en repositorios de práctica. En el primero cambia la misma línea de un archivo confirmado; en el segundo añade la misma ruta con contenido distinto en ambas ramas; en el tercero borra la ruta en una rama y edítala en otra. Integra por separado, inspecciona las etapas y elige un resultado justificable. `git ls-files -u` debe quedar vacío antes de continuar.
+
+### Reto
+
+¿Basta con quitar los marcadores visibles?
+
+### Solucionario del reto
+
+Hay que preparar la resolución y comprobar el comportamiento resultante. Un archivo sin marcadores puede seguir sin resolver en el índice.
+
+Git permite preparar un archivo que todavía contiene marcadores. La práctica introduce una comprobación adicional para que distingas el texto del archivo del estado del índice. Con Git real, revisa `git diff --cached --check` y el diff de la resolución antes de confirmar.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/git-merge)
+- [Referencia complementaria](https://git-scm.com/docs/git-ls-files)

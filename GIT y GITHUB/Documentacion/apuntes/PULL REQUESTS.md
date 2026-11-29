@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/08. Pull Requests y Colaboracion/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Intermedio.
+- **Prerrequisitos** · Ramas, remotos y cambios preparados en commits.
+- **Objetivo y competencia** · Preparar un cambio revisable y comprobar que el PR compara las ramas correctas.
+- **Evidencia de aprendizaje** · Antes de abrir el PR, revisa `git diff origin/main...HEAD`. La comparación parte del ancestro común y muestra lo que tu rama propone sobre esa base. En la plataforma, confirma también la rama de destino antes de solicitar revisión.
+
 ## 1. ¿Qué es un Pull Request (PR)?
 
 Un **Pull Request** (en GitHub) es una solicitud para revisar y fusionar los commits de tu rama (ej. `feat/login`) hacia una rama destino (ej. `main`). Antes de fusionar, el equipo puede comentar líneas, sugerir cambios y ejecutar pruebas automáticas.
@@ -103,4 +110,33 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Valida el cierre de Issues (`Closes #35`) y el checklist de Code Review en **Ejercicio 19 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html`).
+- Valida el cierre de Issues (`Closes #35`) y el checklist de Code Review en **Ejercicio 12 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html`).
+
+## Proponer, revisar e integrar
+
+Un draft comunica que el cambio aún no está listo. El autor enlaza el issue y aporta evidencia; el revisor comenta, aprueba o solicita cambios. Resolver una conversación refleja que se atendió, y no reemplaza una aprobación exigida.
+
+### Operaciones y diagnóstico
+
+Compara `git diff origin/main...HEAD` antes de publicar. Merge commit conserva la historia y los padres; squash integra un commit; rebase and merge reproduce los commits sobre la base. Rulesets, protecciones y status checks pueden exigir revisiones o validaciones. CODEOWNERS identifica responsables según patrones; su obligatoriedad depende de reglas activas.
+
+### Criterio profesional
+
+Incluye contexto, prueba reproducible y riesgo de rollback en la plantilla del PR. Usa plantillas de issues para el criterio de aceptación. En una contribución sincroniza el fork con upstream y ten en cuenta que lectura, revisión y escritura dependen de permisos. Gestiona conflictos en la rama propuesta y vuelve a ejecutar pruebas.
+
+### Laboratorio y comprobación
+
+Offline: crea un branch con una corrección y guarda el diff para que otra persona actúe como revisor. Registra una solicitud de cambio, responde con otro commit y prueba el resultado. Opcional en GitHub: usa un repositorio de práctica autorizado, abre un draft, solicita revisión, resuelve conversaciones y verifica los checks antes de integrar.
+
+### Reto
+
+¿Qué debe revisar el autor si un check sigue pendiente tras recibir aprobación?
+
+### Solucionario del reto
+
+El detalle del check y la regla de la rama que lo exige; una aprobación no sustituye el resultado de CI.
+
+### Referencias oficiales
+
+- [Referencia principal](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests)
+- [Referencia complementaria](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)

@@ -1,0 +1,46 @@
+{
+  "proyecto": "Git Rescue Center",
+  "total": 100,
+  "criterios": [
+    {
+      "criterio": "Funcionalidad",
+      "puntos": 25,
+      "evidencia": "Comprueba incidentes y conserva evidencia inicial"
+    },
+    {
+      "criterio": "Exactitud técnica",
+      "puntos": 20,
+      "evidencia": "Compara disco, índice y referencias en cada diagnóstico"
+    },
+    {
+      "criterio": "Arquitectura y código",
+      "puntos": 15,
+      "evidencia": "Aísla modelo, verificación y renderizado"
+    },
+    {
+      "criterio": "Calidad educativa",
+      "puntos": 15,
+      "evidencia": "Incluye objetivo, pista y solucionario verificable"
+    },
+    {
+      "criterio": "Experiencia y accesibilidad",
+      "puntos": 10,
+      "evidencia": "Ejecuta el flujo con teclado y sin depender de color"
+    },
+    {
+      "criterio": "Seguridad",
+      "puntos": 5,
+      "evidencia": "Confirma el descarte y limita los comandos"
+    },
+    {
+      "criterio": "Pruebas",
+      "puntos": 5,
+      "evidencia": "Demuestra una transición válida y una rechazada"
+    },
+    {
+      "criterio": "Construcción",
+      "puntos": 5,
+      "evidencia": "Reproduce y comprueba el proyecto siguiendo la guía"
+    }
+  ]
+}

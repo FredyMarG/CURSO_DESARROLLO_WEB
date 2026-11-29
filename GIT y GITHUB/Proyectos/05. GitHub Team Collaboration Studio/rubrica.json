@@ -1,0 +1,46 @@
+{
+  "proyecto": "GitHub Team Collaboration Studio",
+  "total": 100,
+  "criterios": [
+    {
+      "criterio": "Funcionalidad",
+      "puntos": 25,
+      "evidencia": "Completa el recorrido principal y un camino de error."
+    },
+    {
+      "criterio": "Exactitud técnica",
+      "puntos": 20,
+      "evidencia": "Explica el efecto sobre referencias, índice o regla y contrástalo con el modelo de Git."
+    },
+    {
+      "criterio": "Arquitectura y código",
+      "puntos": 15,
+      "evidencia": "Mantiene el modelo separado de la interfaz y evita cambios parciales ante errores."
+    },
+    {
+      "criterio": "Calidad educativa",
+      "puntos": 15,
+      "evidencia": "Muestra el estado inicial, el objetivo y una explicación de recuperación."
+    },
+    {
+      "criterio": "Experiencia y accesibilidad",
+      "puntos": 10,
+      "evidencia": "Se puede terminar con teclado; el estado tiene texto y se adapta a pantalla estrecha."
+    },
+    {
+      "criterio": "Seguridad y errores",
+      "puntos": 5,
+      "evidencia": "No ejecuta comandos del usuario, usa texto seguro y valida entradas."
+    },
+    {
+      "criterio": "Pruebas",
+      "puntos": 5,
+      "evidencia": "Incluye un caso válido, uno inválido y una comprobación del resultado."
+    },
+    {
+      "criterio": "Construcción",
+      "puntos": 5,
+      "evidencia": "Un estudiante puede repetir el recorrido y sus pruebas siguiendo la guía."
+    }
+  ]
+}

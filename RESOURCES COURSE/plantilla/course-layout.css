@@ -1,0 +1,153 @@
+/* Superficies, índice modular y presentación para cualquier curso.
+   Los alias Git mantienen operativas las páginas creadas antes del estilo compartido. */
+.course-page, .git-course-page {
+    margin: 0; /* Elimina el margen del navegador para aplicar el espaciado solo dentro de los paneles. */
+    background: #0b1020; /* Mantiene el fondo oscuro de la plataforma detrás de los paneles. */
+    color: #f1f5f9; /* Da contraste al texto heredado sobre el fondo oscuro. */
+    font: 1rem/1.6 system-ui, sans-serif; /* Usa una fuente del sistema y una separación proporcional entre líneas. */
+}
+:is(.course-surface, .git-practice) {
+    box-sizing: border-box; /* Incluye el borde y relleno en el tamaño calculado. */
+    width: min(calc(100% - 2rem), 68rem); /* Deja separación en móviles y limita el ancho de lectura. */
+    margin: 1.5rem auto; /* Centra el bloque y lo separa verticalmente. */
+    padding: clamp(1rem, 4vw, 2rem); /* Ajusta el relleno con el ancho disponible dentro de límites legibles. */
+    background: #101a30; /* Diferencia la superficie de lectura del fondo exterior. */
+    color: #f1f5f9; /* Da contraste al texto heredado sobre el fondo oscuro. */
+    border: 1px solid #405372; /* Delimita las tarjetas y áreas de contenido sin usar sombras como único indicador. */
+    border-radius: 1rem; /* Aplica el mismo redondeo a todas las superficies. */
+    overflow-wrap: anywhere; /* Permite romper texto largo en pantallas estrechas. */
+}
+:is(.course-surface, .git-practice) nav,
+:is(.course-surface, .git-practice) > div {
+    display: flex; /* Coloca controles consecutivos en una fila flexible. */
+    flex-wrap: wrap; /* Mueve controles a otra fila cuando no caben. */
+    gap: .65rem; /* Separa los elementos sin necesitar márgenes individuales. */
+}
+:is(.course-surface, .git-practice) a {
+    color: #8be8ff; /* Distingue los enlaces y mantiene su legibilidad sobre el panel. */
+}
+:is(.course-surface, .git-practice) fieldset {
+    min-inline-size: 0; /* Permite al grupo de formulario encogerse sin desbordar su contenedor. */
+    margin-block: .65rem; /* Separa cada grupo de preguntas en el eje de lectura vertical. */
+}
+:is(.course-surface, .git-practice) input,
+:is(.course-surface, .git-practice) select,
+:is(.course-surface, .git-practice) textarea {
+    box-sizing: border-box; /* Incluye el borde y relleno en el tamaño calculado. */
+    max-inline-size: 100%; /* Evita que controles largos excedan el ancho de su grupo. */
+    padding: .4rem; /* Añade espacio dentro del campo para leer y editar. */
+    color: #f1f5f9; /* Da contraste al texto heredado sobre el fondo oscuro. */
+    background: #101a30; /* Diferencia la superficie de lectura del fondo exterior. */
+    border: 1px solid #789cbc; /* Hace visible el límite de controles tanto en foco como en reposo. */
+    border-radius: .35rem; /* Suaviza el borde y distingue controles compactos de los paneles. */
+    font: inherit; /* Conserva el tamaño y tipografía que define el documento. */
+}
+:is(.course-surface, .git-practice) form > label {
+    display: block; /* Coloca cada etiqueta en una unidad de lectura propia. */
+    margin-block: .45rem; /* Da aire entre controles consecutivos sin añadir contenedores. */
+}
+:is(.course-surface, .git-practice) .command {
+    display: flex; /* Coloca controles consecutivos en una fila flexible. */
+    flex-wrap: wrap; /* Mueve controles a otra fila cuando no caben. */
+    align-items: center; /* Alinea el texto de la orden con el botón de copia. */
+    gap: .65rem; /* Separa los elementos sin necesitar márgenes individuales. */
+    margin-block: .4rem; /* Separa cada orden de la siguiente. */
+}
+:is(.course-surface, .git-practice) button {
+    min-height: 2.75rem; /* Ofrece un objetivo táctil de al menos 44 px con la fuente base. */
+    max-width: 100%; /* Evita que el control ocupe más ancho que su panel. */
+    padding: .45rem .75rem; /* Separa el texto de los bordes del botón. */
+    text-align: left; /* Permite leer acciones que envuelven su texto en varias líneas. */
+    color: #f1f5f9; /* Da contraste al texto heredado sobre el fondo oscuro. */
+    background: #1f3453; /* Diferencia los botones de la superficie del panel. */
+    border: 1px solid #789cbc; /* Hace visible el límite de controles tanto en foco como en reposo. */
+    border-radius: .5rem; /* Usa un redondeo intermedio coherente con la jerarquía visual. */
+    cursor: pointer; /* Señala que el control reacciona al clic. */
+}
+:is(.course-surface, .git-practice) :focus-visible {
+    outline: 3px solid #67e8f9; /* Indica el foco de teclado sin depender del color del texto. */
+    outline-offset: 3px; /* Separa la señal de foco del borde propio del control. */
+}
+:is(.course-surface, .git-practice) pre {
+    overflow: auto; /* Añade desplazamiento solo si el ejemplo supera el espacio disponible. */
+    white-space: pre-wrap; /* Conserva líneas y sangría pero permite adaptar el código al ancho. */
+}
+:is(.course-surface, .git-practice) [role="status"] {
+    min-height: 1.5em; /* Reserva espacio para la retroalimentación y evita movimientos bruscos. */
+}
+
+/* La lista nativa conserva el orden accesible y respeta el inicio de cada etapa. */
+.course-activity-list {
+    list-style-type: decimal-leading-zero; /* Iguala los marcadores 01–09 a los números del portal. */
+    padding-inline-start: 2.5rem; /* Deja sitio para los dos dígitos antes del enlace. */
+}
+
+/* Las tarjetas forman una lista continua. Grid decide el número de columnas por espacio disponible. */
+.course-module-grid {
+    display: grid; /* Alinea las tarjetas en filas y columnas. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); /* Evita desbordes al pasar a una sola columna. */
+    gap: 1rem; /* Separa tarjetas sin márgenes individuales. */
+    padding-inline-start: 0; /* Quita la sangría porque cada tarjeta muestra su número. */
+    list-style: none; /* La numeración se proporciona como texto en la tarjeta. */
+}
+.course-module-grid > li {
+    display: grid; /* Extiende el enlace hasta la altura del elemento de la fila. */
+}
+.course-module-grid a {
+    display: flex; /* Separa el título, la clasificación y el resumen. */
+    flex-direction: column; /* Mantiene una secuencia de lectura vertical. */
+    gap: .5rem; /* Deja espacio entre las partes sin añadir texto decorativo. */
+    padding: 1rem; /* Aumenta la zona de interacción. */
+    border: 1px solid #405372; /* Mantiene visible la tarjeta en reposo. */
+    border-radius: .8rem; /* Conserva la identidad de los paneles. */
+    text-decoration: none; /* Desactiva el subrayado en toda la tarjeta. */
+}
+.course-module-grid a:hover,
+.course-module-grid a:focus-visible {
+    border-color: #8be8ff; /* Distingue selección y foco sin cambiar las dimensiones. */
+}
+.course-module-grid a:hover strong {
+    text-decoration: underline; /* Añade otra señal de interacción además del color. */
+}
+.course-module-grid p {
+    margin: 0; /* El espaciado entre elementos se controla con gap. */
+    color: #dbeafe; /* Mantiene legible el resumen en el fondo oscuro. */
+}
+.course-level {
+    align-self: flex-start; /* Ajusta la etiqueta a su texto y deja espacio al título. */
+    padding: .12rem .55rem; /* Separa la palabra del borde. */
+    border: 1px solid currentColor; /* El borde hereda el color del nivel. */
+    border-radius: 999px; /* Mantiene el formato compacto con cualquier longitud. */
+    font-size: .85rem; /* Diferencia el nivel de los encabezados. */
+}
+.course-level[data-level="fundamentos"] {
+    color: #86efac; /* Verde claro con contraste sobre fondo oscuro. */
+}
+.course-level[data-level="intermedio"] {
+    color: #93c5fd; /* Azul claro para el segundo tramo. */
+}
+.course-level[data-level="avanzado"] {
+    color: #d8b4fe; /* Violeta claro para el tercer tramo. */
+}
+.course-deck .course-deck-controls:not([hidden]) {
+    display: flex; /* Alinea controles en la misma fila cuando caben. */
+    flex-wrap: wrap; /* Evita que la navegación desborde en móvil. */
+    align-items: center; /* Alinea el contador y los botones. */
+    gap: .65rem; /* Evita acciones amontonadas. */
+}
+.course-deck-controls button:disabled {
+    cursor: default; /* Indica que el control está temporalmente inactivo. */
+    opacity: .65; /* Atenúa la acción; disabled sigue comunicando el estado semántico. */
+}
+.course-deck [data-course-slide]:not([hidden]) {
+    animation: course-reveal .22s ease-out; /* Distingue la transición entre láminas sin desplazar el texto. */
+}
+@keyframes course-reveal {
+    from { opacity: .75; /* La lámina nueva aparece sin saltos de posición. */ }
+    to { opacity: 1; /* El texto termina con su contraste normal. */ }
+}
+@media (prefers-reduced-motion: reduce) {
+    .course-deck [data-course-slide]:not([hidden]) {
+        animation: none; /* Respeta la preferencia del sistema operativo. */
+    }
+}

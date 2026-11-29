@@ -16,6 +16,9 @@ Carpeta centralizada y reutilizable para crear **cualquier curso, módulo, centr
 | `slides-engine.css/js` | Motor compartido de diapositivas, quiz, copia de código y laboratorio en vivo |
 | `course-polish.css/js` | Temas neón, barra superior/inferior, retos prácticos, favicon temático y enlace `?doc=` |
 | `docs-switcher.js` | Selector cruzado, barra de lectura, ScrollSpy, Modo Enfoque, `↑ Subir`, atajos `/` / `Ctrl+K` y numeración uniforme `01.` / `01.1` |
+| `course-layout.css` | Superficies, tarjetas, campos, foco de teclado y categorías compartidas para índices y presentaciones |
+| `course-deck.js` | Navegación y avance para presentaciones nuevas con láminas en HTML. Conserva los registros anteriores. |
+| `curso-index-template.html` | Modelo de índice con ruta separada, tarjetas numeradas y accesos a recursos auxiliares |
 
 ---
 
@@ -41,3 +44,14 @@ Carpeta centralizada y reutilizable para crear **cualquier curso, módulo, centr
    - Añadir la nueva entrada en `DOC_CENTERS` y su color en `THEME_BY_ID`.
 5. **Publicar en el portal (`index.html` y `RESOURCES COURSE/portal/app.js`):**
    - Agregar el paso en `.learning-path`, el botón en `.toolbar` y las tarjetas numeradas (`01.`, `02.`, ...) en `modules`.
+
+## Adoptar el estándar en un curso
+
+1. Copia `curso-index-template.html` como `index.html` del curso. Ajusta las rutas del CSS y del script compartidos a `../RESOURCES COURSE/plantilla/`. La ruta de aprendizaje explica primero las dependencias. La lista de módulos solo contiene módulos, en orden consecutivo. Documentación, ejercicios, laboratorios, proyectos y evaluaciones se enlazan desde la navegación.
+2. Clasifica cada módulo con `Fundamentos`, `Intermedio` o `Avanzado`. Usa `class="course-level"` y `data-level` con el nombre en minúsculas. Incluye motivo, requisitos previos, primer ejemplo, práctica y siguiente paso en su presentación. La cantidad de láminas pertenece al contador de la presentación.
+3. Prepara dos recursos por módulo. La presentación introduce y permite predecir. La guía Markdown explica mecanismos, casos límite, alternativas, laboratorio y solucionario. Relaciónalos con enlaces en ambos sentidos y regenera el paquete de datos. En presentaciones nuevas se puede usar `course-deck.js` con el patrón de los módulos avanzados de Git.
+4. Para un ejercicio, abre una carpeta propia y declara la competencia y su requisito. Comprueba el resultado, separa pistas de la solución y permite recuperar el estado inicial. Registra el ejercicio y su guía de referencia en el catálogo con un identificador estable.
+5. Para un proyecto, crea su punto de entrada, separa el modelo de la interfaz si la complejidad lo justifica y enlaza la guía de construcción. Define pruebas de resultado, accesibilidad y funcionamiento local. Los proyectos del curso Git se pueden practicar sin aprender JavaScript antes; la construcción de su simulador es un recurso de ingeniería para más adelante.
+6. Comprueba enlaces, catálogo, sintaxis y pruebas desde el README raíz. Prueba en navegador que cada módulo abre su guía, conserva progreso y que los controles se pueden usar con teclado. Mantén los estilos nuevos en componentes optativos para que otros cursos los adopten en su fase.
+
+El índice puede leer avance mediante `data-course-progress`. El valor es la misma ruta que identifica el módulo en el portal. Mantén esa clave aunque cambie el título. Los lectores pueden completar una presentación, mientras que una competencia solo se verifica al cumplir su práctica.

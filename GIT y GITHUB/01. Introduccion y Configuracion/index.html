@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Introducción y Configuración">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Abrir una terminal y reconocer la carpeta actual.</p>
+                <p><strong>Nuevo:</strong> Distinguir Git de GitHub y localizar la configuración efectiva.</p>
+                <p><strong>Al terminar:</strong> Configurar identidad y explicar qué alcance debe cambiar.</p>
+                <p><a href="../Ejercicios/01. Simulador Terminal Git/index.html">Práctica recomendada</a> · <a href="../Proyectos/02. Simulador de Git Flow/index.html">Aplicación posterior</a>. Esta lección prepara el repositorio inicial.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 01 · Bloque Inicial</span><span class="badge badge-cyan">Git vs GitHub</span><span class="badge badge-purple">Config & SSH</span>
@@ -215,7 +223,12 @@ ssh -T git@github.com</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: Git corre en tu equipo y GitHub es la plataforma remota." data-err="Git es local (CLI) y GitHub es un servicio web para alojar repositorios Git.">
                     <div class="quiz-q-title">1. ¿Cuál es la diferencia principal entre Git y GitHub?</div>
@@ -224,7 +237,7 @@ ssh -T git@github.com</code></pre>
                         <button class="quiz-option" data-opt="b">GitHub funciona sin internet y Git solo en la web</button>
                         <button class="quiz-option" data-opt="c">Son exactamente el mismo programa</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Exacto: --global guarda la identidad en tu usuario (~/.gitconfig)." data-err="Para aplicarlo a todos tus proyectos usa --global.">
                     <div class="quiz-q-title">2. ¿Qué comando configura tu correo para todos tus proyectos en tu usuario?</div>
@@ -233,7 +246,7 @@ ssh -T git@github.com</code></pre>
                         <button class="quiz-option" data-opt="b">git config --global user.email "..."</button>
                         <button class="quiz-option" data-opt="c">git init --email "..."</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: solo la llave pública (.pub) se comparte; la privada jamás sale de tu equipo." data-err="Nunca compartas la llave privada; a GitHub solo se sube la terminada en .pub.">
                     <div class="quiz-q-title">3. ¿Qué archivo debes pegar en tu cuenta de GitHub al configurar SSH?</div>
@@ -242,7 +255,7 @@ ssh -T git@github.com</code></pre>
                         <button class="quiz-option" data-opt="b">id_ed25519.pub (llave pública)</button>
                         <button class="quiz-option" data-opt="c">package.json</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -274,7 +287,7 @@ ssh -T git@github.com</code></pre>
 &lt;/script&gt;">Generador de Alias Git</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const config = {
     &quot;user.name&quot;: &quot;Fredy Dev&quot;,
@@ -285,7 +298,7 @@ ssh -T git@github.com</code></pre>
   document.getElementById(&quot;out&quot;).innerHTML = Object.entries(config)
     .map(([k, v]) =&gt; `&lt;div&gt;✅ &lt;strong&gt;${k}&lt;/strong&gt; = &quot;${v}&quot;&lt;/div&gt;`).join(&quot;&quot;);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -309,5 +322,10 @@ ssh -T git@github.com</code></pre>
     
         })();
     </script>
+    <section class="git-practice" data-git-lesson="1" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/01. Simulador Terminal Git/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

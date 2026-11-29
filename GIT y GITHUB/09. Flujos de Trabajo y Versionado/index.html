@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Flujos de Trabajo y Versionado">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Colaborar en ramas y validar un cambio antes de integrarlo.</p>
+                <p><strong>Nuevo:</strong> Distinguir flujo de equipo, SemVer, tags y publicación.</p>
+                <p><strong>Al terminar:</strong> Elegir política de ramas y etiquetar un commit reproducible.</p>
+                <p><a href="../Ejercicios/20. Conventional Commits y SemVer/index.html">Práctica recomendada</a> · <a href="../Proyectos/02. Simulador de Git Flow/index.html">Aplicación posterior</a>. Esta lección prepara el diagnóstico de versiones publicadas.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 09 · Profesional</span><span class="badge badge-cyan">Git Flow vs GitHub Flow</span><span class="badge badge-purple">Tags & SemVer</span>
@@ -142,8 +150,9 @@ git tag -a v1.0.0 -m "Primera versión estable"
 # Listar tags
 git tag
 
-# Subir un tag (o todos) a GitHub para crear un Release
+# Publicar el tag en el remoto
 git push origin v1.0.0</code></pre>
+                <p style="line-height:1.65;">La etiqueta fija la revisión publicada. En GitHub puedes crear un Release a partir de esa etiqueta para añadir notas y archivos descargables.</p>
             </div>
         </section>
 
@@ -203,7 +212,12 @@ git push origin v1.0.0</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: nueva funcionalidad compatible sube MINOR y reinicia PATCH a 0." data-err="Sube MINOR (2 -&gt; 3) y reinicia PATCH a 0: v1.3.0.">
                     <div class="quiz-q-title">1. Si estás en v1.2.3 y lanzas una nueva funcionalidad sin romper compatibilidad, ¿qué versión sigue?</div>
@@ -212,7 +226,7 @@ git push origin v1.0.0</code></pre>
                         <button class="quiz-option" data-opt="b">v1.3.0</button>
                         <button class="quiz-option" data-opt="c">v1.2.4</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="a" data-ok="Exacto: GitHub Flow usa main + ramas cortas + Pull Requests." data-err="Ese es el principio de GitHub Flow.">
                     <div class="quiz-q-title">2. ¿En qué flujo de trabajo todas las ramas salen directamente de main y se integran vía Pull Request?</div>
@@ -221,7 +235,7 @@ git push origin v1.0.0</code></pre>
                         <button class="quiz-option" data-opt="b">FTP manual</button>
                         <button class="quiz-option" data-opt="c">Sin ramas</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: git push no sube tags automáticamente; debes indicarlo explícitamente o usar --tags." data-err="Se usa git push origin v1.0.0.">
                     <div class="quiz-q-title">3. ¿Qué comando sube un tag específico llamado v1.0.0 a GitHub?</div>
@@ -230,7 +244,7 @@ git push origin v1.0.0</code></pre>
                         <button class="quiz-option" data-opt="b">git tag --upload</button>
                         <button class="quiz-option" data-opt="c">git commit v1.0.0</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -253,11 +267,11 @@ git push origin v1.0.0</code></pre>
 &lt;/script&gt;">Publicar Release v1.0.0</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = &quot;&lt;strong&gt;GitHub Flow:&lt;/strong&gt; main + feat/* + PR (rápido, web)&lt;br&gt;&lt;strong&gt;Git Flow:&lt;/strong&gt; main + develop + release/* + hotfix/* (versiones programadas)&quot;;
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -289,5 +303,11 @@ git push origin v1.0.0</code></pre>
     
         })();
     </script>
+    <section class="git-practice" data-git-lesson="9" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/05. Cherry-Pick y Git Bisect/index.html">Ejercicio relacionado</a>
+        <a href="../10. Git Avanzado/index.html">Siguiente: Git avanzado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

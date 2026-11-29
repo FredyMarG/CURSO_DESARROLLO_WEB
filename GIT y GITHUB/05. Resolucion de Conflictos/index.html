@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Resolución de Conflictos">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Identificar la base común y entender una fusión.</p>
+                <p><strong>Nuevo:</strong> Distinguir base, ours y theirs cuando ambas ramas cambian una ruta.</p>
+                <p><strong>Al terminar:</strong> Editar, preparar y verificar una resolución.</p>
+                <p><a href="../Ejercicios/02. Resuelve el Conflicto/index.html">Práctica recomendada</a> · <a href="../Proyectos/06. Git Rescue Center/index.html">Aplicación posterior</a>. Esta lección prepara recuperar o abandonar cambios.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 05 · Conflictos</span><span class="badge badge-cyan">Marcadores Git</span><span class="badge badge-purple">VS Code & CLI</span>
@@ -145,7 +153,7 @@ git commit   # Crea el merge commit final</code></pre>
                 <h2 class="slide-title">Cómo manejar conflictos en package-lock.json</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Nunca resuelvas a mano miles de líneas de <code>package-lock.json</code>. Quédate con una versión y regenera:</p>
+                <p style="line-height:1.65;margin-bottom:12px;">Caso opcional para proyectos futuros con npm. Primero acuerda los cambios de <code>package.json</code>. Después toma un archivo de bloqueo como punto de partida, regenéralo con las herramientas acordadas por el equipo y revisa el resultado.</p>
         <pre class="code-box"><code>git checkout --ours package-lock.json
 npm install
 git add package-lock.json</code></pre>
@@ -174,6 +182,7 @@ git add package-lock.json</code></pre>
                 <h2 class="slide-title">Simulador: Resuelve el Conflicto en Vivo</h2>
             </div>
             <div class="glass-card">
+                <p>La práctica exige retirar los marcadores antes de preparar el archivo. En Git real puedes comprobarlos con <code>git diff --cached --check</code>.</p>
                 <pre class="code-box" id="confPreview">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 const titulo = "Curso Node.js";
 =======
@@ -183,8 +192,11 @@ const titulo = "Curso Full Stack + Git";
       <button type="button" class="preset-btn" data-pick="current">Aceptar Actual (HEAD)</button>
       <button type="button" class="preset-btn" data-pick="incoming">Aceptar Entrante (feat/git)</button>
       <button type="button" class="preset-btn" data-pick="both">Combinar Ambas</button>
+      <button type="button" class="preset-btn" id="confStage">Preparar resolución</button>
+      <button type="button" class="preset-btn" id="confFinish">Confirmar merge</button>
+      <button type="button" class="preset-btn" id="confRestart">Reiniciar</button>
     </div>
-    <div id="confStatus" style="margin-top:10px;color:#38bdf8;font-family:var(--mono);"></div>
+    <div id="confStatus" role="status" style="margin-top:10px;color:#38bdf8;font-family:var(--mono);"></div>
             </div>
         </section>
 
@@ -194,7 +206,12 @@ const titulo = "Curso Full Stack + Git";
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: git merge --abort revierte la fusión en curso." data-err="Usa git merge --abort para cancelar el merge.">
                     <div class="quiz-q-title">1. ¿Qué comando cancela un merge con conflictos y te devuelve al estado anterior?</div>
@@ -203,25 +220,25 @@ const titulo = "Curso Full Stack + Git";
                         <button class="quiz-option" data-opt="b">git reset --soft</button>
                         <button class="quiz-option" data-opt="c">git push --force</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Exacto: git add marca el conflicto como resuelto y git commit cierra el merge." data-err="Debes hacer git add del archivo resuelto y luego git commit.">
                     <div class="quiz-q-title">2. Después de editar un archivo con conflicto y borrar los marcadores, ¿qué debes ejecutar?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">git init</button>
-                        <button class="quiz-option" data-opt="b">git add <archivo> y git commit</button>
+                        <button class="quiz-option" data-opt="b">git add &lt;archivo&gt; y git commit</button>
                         <button class="quiz-option" data-opt="c">git clone</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="a" data-ok="Correcto: HEAD siempre representa tu rama actual." data-err="HEAD es tu rama actual; debajo de ======= está la rama entrante.">
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: durante este merge, HEAD indica el lado de la rama actual." data-err="Durante este merge, HEAD identifica la versión actual y debajo de ======= aparece la versión entrante.">
                     <div class="quiz-q-title">3. ¿Qué representa el bloque entre <<<<<<< HEAD y =======?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Los cambios de la rama actual</button>
                         <button class="quiz-option" data-opt="b">Los cambios de la rama entrante</button>
                         <button class="quiz-option" data-opt="c">Archivos ignorados</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -246,13 +263,13 @@ const titulo = "Curso Full Stack + Git";
 &lt;/script&gt;">Comandos de resolución</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const codigo = &quot;const x = 1;\n=======\nconst x = 2;&quot;;
   const tieneMarcador = /^(&lt;&lt;&lt;&lt;&lt;&lt;&lt;|=======|&gt;&gt;&gt;&gt;&gt;&gt;&gt;)/m.test(codigo);
   document.getElementById(&quot;out&quot;).innerHTML = tieneMarcador ? &quot;❌ Aún quedan marcadores de conflicto&quot; : &quot;✅ Archivo limpio&quot;;
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -264,19 +281,13 @@ const titulo = "Curso Full Stack + Git";
         <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
     </div>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <script>
-        (function () {
-            
-      const prev = document.getElementById('confPreview'), st = document.getElementById('confStatus');
-      document.querySelectorAll('[data-pick]').forEach(btn => btn.onclick = () => {
-        const p = btn.dataset.pick;
-        if (p === 'current') prev.textContent = 'const titulo = "Curso Node.js";';
-        else if (p === 'incoming') prev.textContent = 'const titulo = "Curso Full Stack + Git";';
-        else prev.textContent = 'const titulo = "Curso Full Stack + Git & Node.js";';
-        st.textContent = '✅ Marcadores eliminados. Siguiente paso: git add archivo.js && git commit';
-      });
-    
-        })();
-    </script>
+    <!-- El simulador y esta demostracion usan el mismo modelo de snapshots que los ejercicios. -->
+    <script src="../git-simulator.js" defer></script>
+    <script src="../git-module-demos.js" defer></script>
+    <section class="git-practice" data-git-lesson="5" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/02. Resuelve el Conflicto/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

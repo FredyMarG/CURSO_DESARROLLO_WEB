@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Pull Requests y Colaboración">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Trabajar con ramas, remotos y diferencias de commits.</p>
+                <p><strong>Nuevo:</strong> Coordinar un PR con roles, revisiones y condiciones de integración.</p>
+                <p><strong>Al terminar:</strong> Preparar evidencia, atender comentarios y verificar checks.</p>
+                <p><a href="../Ejercicios/04. Rebase y Pull Request/index.html">Práctica recomendada</a> · <a href="../Proyectos/05. GitHub Team Collaboration Studio/index.html">Aplicación posterior</a>. Esta lección prepara decisiones de entrega por equipo.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 08 · Equipo</span><span class="badge badge-cyan">Pull Requests</span><span class="badge badge-purple">Forks & Code Review</span>
@@ -130,7 +138,7 @@ git fetch upstream &amp;&amp; git merge upstream/main</code></pre>
                 <h2 class="slide-title">Issues y palabras clave de cierre</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">En la descripción de tu PR puedes enlazar el Issue correspondiente para que GitHub lo cierre automáticamente al hacer merge:</p>
+                <p style="line-height:1.65;margin-bottom:12px;">Si el PR apunta a la rama predeterminada, puedes vincular el issue con una palabra de cierre. GitHub lo cierra cuando el PR se integra en esa rama.</p>
         <pre class="code-box"><code>Closes #42
 Fixes #18
 Resolves #7</code></pre>
@@ -176,9 +184,12 @@ Resolves #7</code></pre>
             </div>
             <div class="glass-card">
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px;">
-      <input id="prTitle" value="feat: agrega filtro de tareas completadas" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;">
-      <input id="prIssue" value="14" placeholder="Número de Issue" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;">
+      <!-- Las etiquetas identifican los campos sin depender de los ejemplos iniciales. -->
+      <label>Título del PR <input id="prTitle" value="feat: agrega filtro de tareas completadas" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
+      <label>Número de issue <input id="prIssue" type="text" inputmode="numeric" pattern="[1-9][0-9]*" value="14" aria-describedby="prHint" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
+      <label><input id="prVerified" type="checkbox"> He revisado y probado el cambio</label>
     </div>
+    <p id="prHint" role="status"></p>
     <pre id="prPreview" class="code-box" style="min-height:130px;white-space:pre-wrap;"></pre>
             </div>
         </section>
@@ -189,7 +200,12 @@ Resolves #7</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: el PR sigue tu rama hasta que se cierre o fusione." data-err="Cada push a esa rama actualiza el PR existente.">
                     <div class="quiz-q-title">1. ¿Qué ocurre si haces un nuevo commit y push en tu rama mientras tienes un Pull Request abierto?</div>
@@ -198,7 +214,7 @@ Resolves #7</code></pre>
                         <button class="quiz-option" data-opt="b">El PR abierto se actualiza automáticamente con el nuevo commit</button>
                         <button class="quiz-option" data-opt="c">Se borra el PR</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="a" data-ok="Exacto: es la base de la colaboración Open Source." data-err="Un Fork crea una copia del repo en tu cuenta de GitHub.">
                     <div class="quiz-q-title">2. ¿Para qué sirve un Fork en GitHub?</div>
@@ -207,16 +223,16 @@ Resolves #7</code></pre>
                         <button class="quiz-option" data-opt="b">Para borrar ramas locales</button>
                         <button class="quiz-option" data-opt="c">Para instalar Node.js</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Correcto: Closes #25 (o Fixes #25) enlaza y cierra el issue." data-err="GitHub reconoce Closes #25, Fixes #25 o Resolves #25.">
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: Closes #25 vincula el issue y programa su cierre al integrar en la rama predeterminada." data-err="GitHub reconoce Closes #25, Fixes #25 o Resolves #25.">
                     <div class="quiz-q-title">3. ¿Qué palabra clave en un PR cierra automáticamente el issue #25 al fusionarse?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Delete #25</button>
                         <button class="quiz-option" data-opt="b">Closes #25</button>
                         <button class="quiz-option" data-opt="c">Ignore #25</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -240,11 +256,11 @@ Resolves #7</code></pre>
 &lt;/script&gt;">Checklist Code Review</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = [&quot;1. Fork en GitHub&quot;, &quot;2. git clone &lt;tu-fork&gt;&quot;, &quot;3. git remote add upstream &lt;original&gt;&quot;, &quot;4. git switch -c fix/docs&quot;, &quot;5. git push -u origin fix/docs&quot;, &quot;6. Abrir Pull Request&quot;].join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -258,15 +274,38 @@ Resolves #7</code></pre>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
     <script>
         (function () {
-            
-      const t = document.getElementById('prTitle'), i = document.getElementById('prIssue'), out = document.getElementById('prPreview');
-      const upd = () => {
-        out.textContent = `## ${t.value || 'Título del PR'}\n\n### Resumen\n- Implementa cambios en rama dedicada sin afectar main.\n\n### Pruebas\n- [x] npm test aprobado\n\nCloses #${i.value || '1'}`;
-      };
-      [t, i].forEach(el => el.addEventListener('input', upd));
-      upd();
-    
+            // Cada campo representa una parte del borrador de revisión.
+            const title = document.getElementById('prTitle');
+            const issue = document.getElementById('prIssue');
+            const verified = document.getElementById('prVerified');
+            const preview = document.getElementById('prPreview');
+            const hint = document.getElementById('prHint');
+
+            /** Construye un borrador Markdown desde los controles locales. */
+            function renderPreview() {
+                // Un issue válido empieza en 1. Una referencia vacía permite proponer cambios sin issue.
+                const number = issue.value.trim();
+                const validNumber = /^[1-9][0-9]*$/.test(number);
+                // El estado pertenece a la persona que hizo las pruebas. El formulario solo lo refleja.
+                const evidence = verified.checked ? '[x] Cambio revisado y probado' : '[ ] Revisar y probar el cambio';
+                const closes = validNumber ? '\n\nCloses #' + number : '';
+                hint.textContent = number && !validNumber ? 'Escribe un número positivo o deja el campo vacío.' : '';
+                // textContent mantiene el borrador como texto, incluso si el título contiene HTML.
+                preview.textContent = '## ' + (title.value.trim() || 'Título del PR') +
+                    '\n\n### Resumen\n- Describe el cambio y por qué se propone.\n\n### Pruebas\n- ' + evidence + closes;
+            }
+
+            // input actualiza texto en cada edición. change se dispara al cambiar el estado de la casilla.
+            title.addEventListener('input', renderPreview);
+            issue.addEventListener('input', renderPreview);
+            verified.addEventListener('change', renderPreview);
+            renderPreview();
         })();
     </script>
+    <section class="git-practice" data-git-lesson="8" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/04. Rebase y Pull Request/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

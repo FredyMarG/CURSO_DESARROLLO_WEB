@@ -6,71 +6,106 @@ const modules = [
   // --- SECCIÓN: GIT Y GITHUB PROFESIONAL (Bloque 0: Control de Versiones) ---
   {
     cat: "git",
+    title: "Ruta del curso Git y GitHub",
+    tag: "Índice",
+    desc: "Módulos, competencias, ejercicios, laboratorios y evaluación.",
+    href: "GIT y GITHUB/index.html",
+  },
+  {
+    cat: "git",
     title: "01. Introducción y Configuración Git",
-    tag: "10 Slides",
+    tag: "Fundamentos",
     desc: "Control de versiones distribuido, Git vs GitHub, identidad global y llaves SSH Ed25519.",
     href: "GIT y GITHUB/01. Introduccion y Configuracion/index.html",
   },
   {
     cat: "git",
     title: "02. Primer Repositorio y Commits",
-    tag: "10 Slides",
+    tag: "Fundamentos",
     desc: "git init, Working Tree, Staging Area, git add, commit, status, diff y .gitignore.",
     href: "GIT y GITHUB/02. Primer Repositorio y Commits/index.html",
   },
   {
     cat: "git",
     title: "03. Repositorios Remotos y GitHub",
-    tag: "10 Slides",
+    tag: "Fundamentos",
     desc: "git remote, origin, clone, push, pull, fetch y creación de README.md.",
     href: "GIT y GITHUB/03. Repositorios Remotos y GitHub/index.html",
   },
   {
     cat: "git",
     title: "04. Ramas y Merge",
-    tag: "10 Slides",
+    tag: "Intermedio",
     desc: "git branch, switch -c, HEAD, Fast-Forward y Merge de 3 vías.",
     href: "GIT y GITHUB/04. Ramas y Merge/index.html",
   },
   {
     cat: "git",
     title: "05. Resolución de Conflictos",
-    tag: "10 Slides",
+    tag: "Intermedio",
     desc: "Cómo leer marcadores <<<<<<< ======= >>>>>>>, resolver colisiones y usar merge --abort.",
     href: "GIT y GITHUB/05. Resolucion de Conflictos/index.html",
   },
   {
     cat: "git",
     title: "06. Deshacer Cambios y Stash",
-    tag: "10 Slides",
+    tag: "Intermedio",
     desc: "git stash, restore, commit --amend, reset (--soft, --mixed, --hard), revert y reflog.",
     href: "GIT y GITHUB/06. Deshacer Cambios y Stash/index.html",
   },
   {
     cat: "git",
     title: "07. Rebase e Historial Limpio",
-    tag: "10 Slides",
+    tag: "Intermedio",
     desc: "merge vs rebase, regla de oro de historia pública, rebase interactivo (-i) y cherry-pick.",
     href: "GIT y GITHUB/07. Rebase e Historial Limpio/index.html",
   },
   {
     cat: "git",
     title: "08. Pull Requests y Colaboración",
-    tag: "10 Slides",
+    tag: "Intermedio",
     desc: "Forks, upstream, Pull Requests, Code Review, Issues y flujo colaborativo Open Source.",
     href: "GIT y GITHUB/08. Pull Requests y Colaboracion/index.html",
   },
   {
     cat: "git",
     title: "09. Flujos de Trabajo y Versionado",
-    tag: "10 Slides",
+    tag: "Intermedio",
     desc: "GitHub Flow vs Git Flow, Conventional Commits, git tag y Versionado Semántico (SemVer).",
     href: "GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html",
   },
   {
     cat: "git",
+    title: "10. Git avanzado",
+    tag: "Avanzado",
+    desc: "Diagnostica regresiones e investiga commits con una prueba reproducible.",
+    href: "GIT y GITHUB/10. Git Avanzado/index.html",
+  },
+  {
+    cat: "git",
+    title: "11. Seguridad y buenas prácticas",
+    tag: "Avanzado",
+    desc: "Aplica exclusiones y responde a incidentes con valores ficticios.",
+    href: "GIT y GITHUB/11. Seguridad y Buenas Practicas/index.html",
+  },
+  {
+    cat: "git",
+    title: "12. GitHub Actions y CI/CD",
+    tag: "Avanzado",
+    desc: "Localiza la causa de una validación fallida y reconoce cuándo hacen falta permisos.",
+    href: "GIT y GITHUB/12. GitHub Actions y CI/index.html",
+  },
+  {
+    cat: "git",
+    title: "13. Funcionamiento interno de Git",
+    tag: "Avanzado",
+    desc: "Relaciona referencias, commits, árboles, blobs e índice.",
+    href: "GIT y GITHUB/13. Funcionamiento Interno/index.html",
+  },
+  {
+    cat: "git",
     title: "Documentación Completa Git y GitHub",
-    tag: "9 Guías MD",
+    tag: "13 Guías MD",
     desc: "Apuntes completos en Markdown con diagramas Mermaid, cheatsheets y autoevaluaciones.",
     href: "GIT y GITHUB/Documentacion/index.html",
   },
@@ -1423,48 +1458,146 @@ const modules = [
   },
 
 // --- SECCIÓN: EJERCICIOS PRÁCTICOS (PROGRESIÓN: GIT → JUNIOR → MID LEVEL) ---
-  // 01–04: Ejercicios Git y GitHub
+  // 01–19: Ejercicios Git y GitHub en orden de aprendizaje
   {
     cat: "ejercicios",
-    title: "01. Simulador Terminal Git",
+    title: "01. Configuración de Git",
+    tag: "Git · Principiante",
+    desc: "Diagnosticar configuración efectiva.",
+    href: "GIT y GITHUB/Ejercicios/07. Configuración de Git/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "02. Dominio del staging area",
+    tag: "Git · Principiante",
+    desc: "Seleccionar cambios para un commit.",
+    href: "GIT y GITHUB/Ejercicios/08. Dominio del Staging Area/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "03. Simulador Terminal Git",
     tag: "Git",
     desc: "Completa 5 misiones ejecutando git init, add, commit, switch -c y log en terminal.",
     href: "GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html",
   },
   {
     cat: "ejercicios",
-    title: "02. Resuelve el Conflicto Git",
+    title: "04. Archivos ignorados y rastreados",
+    tag: "Git · Intermedio",
+    desc: "Interpretar exclusión y rastreo.",
+    href: "GIT y GITHUB/Ejercicios/09. Archivos Ignorados y Rastreados/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "05. Fetch, pull y push",
+    tag: "Git · Intermedio",
+    desc: "Distinguir referencias locales y remotas.",
+    href: "GIT y GITHUB/Ejercicios/13. Fetch Pull y Push/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "06. Comparación de versiones",
+    tag: "Git · Intermedio",
+    desc: "Elegir los extremos de una comparación.",
+    href: "GIT y GITHUB/Ejercicios/19. Comparación de Versiones/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "07. Estrategias de merge",
+    tag: "Git · Intermedio",
+    desc: "Predecir la topología de la integración.",
+    href: "GIT y GITHUB/Ejercicios/14. Estrategias de Merge/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "08. Ramas divergentes",
+    tag: "Git · Intermedio",
+    desc: "Interpretar ahead y behind.",
+    href: "GIT y GITHUB/Ejercicios/12. Ramas Divergentes/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "09. Resolución de conflictos",
     tag: "Git",
     desc: "Limpia marcadores de conflicto en 3 escenarios reales y verifica git add + commit.",
     href: "GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html",
   },
   {
     cat: "ejercicios",
-    title: "03. Rescate con Stash y Reset",
+    title: "10. Rechazo de push",
+    tag: "Git · Intermedio",
+    desc: "Proteger cambios ajenos durante la integración.",
+    href: "GIT y GITHUB/Ejercicios/23. Rechazo de Push/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "11. Recuperación con stash, reset y reflog",
     tag: "Git",
     desc: "Resuelve 4 emergencias reales eligiendo entre stash, restore, reset --soft y revert.",
     href: "GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html",
   },
   {
     cat: "ejercicios",
-    title: "04. Rebase Interactivo y Pull Request",
+    title: "12. Rebase y preparación de pull requests",
     tag: "Git",
     desc: "Compacta commits con squash/drop, cierra Issues con Closes #35 y valida tu PR.",
     href: "GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html",
   },
   {
     cat: "ejercicios",
-    title: "05. Cherry-Pick y Git Bisect",
+    title: "13. Conventional Commits y SemVer",
+    tag: "Git · Intermedio",
+    desc: "Calcular una versión según el contrato.",
+    href: "GIT y GITHUB/Ejercicios/20. Conventional Commits y SemVer/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "14. Investigación con blame y grep",
+    tag: "Git · Intermedio",
+    desc: "Localizar una línea y leer su contexto.",
+    href: "GIT y GITHUB/Ejercicios/18. Investigación con Blame y Grep/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "15. Cherry-pick y Git bisect",
     tag: "Git",
     desc: "Rescata commits específicos con cherry-pick y localiza bugs en el historial con búsqueda binaria.",
     href: "GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html",
   },
   {
     cat: "ejercicios",
-    title: "06. Diagnóstico e Internos Git",
+    title: "16. Protección de secretos",
+    tag: "Git · Avanzado",
+    desc: "Responder a una exposición ficticia.",
+    href: "GIT y GITHUB/Ejercicios/21. Protección de Secretos/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "17. Diagnóstico de GitHub Actions",
+    tag: "Git · Avanzado",
+    desc: "Distinguir errores del pipeline.",
+    href: "GIT y GITHUB/Ejercicios/22. Diagnóstico de GitHub Actions/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "18. Objetos internos de Git",
+    tag: "Git · Avanzado",
+    desc: "Vincular objetos y nombres.",
+    href: "GIT y GITHUB/Ejercicios/24. Objetos Internos de Git/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "19. Diagnóstico de staging, remoto y worktree",
     tag: "Git",
     desc: "Diagnostica el estado del repositorio y reconoce los objetos internos de Git.",
     href: "GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "Evaluación integradora de Git",
+    tag: "Evaluación Git",
+    desc: "Diagnostica un incidente de entrega que combina índice, historia, remotos, CI y seguridad.",
+    href: "GIT y GITHUB/Ejercicios/evaluacion-final.html",
   },
   // 01–08: Ejercicios HTML y CSS
   {
@@ -1689,13 +1822,13 @@ const modules = [
     desc: "Exhibición del proyecto integrador de Node.js nativo: API HTTP, persistencia JSON, NDJSON y testing.",
     href: "NODE/Proyectos/index.html",
   },
-  // 04–06: Proyectos Git y GitHub
+  // 01–05: Proyectos Git y GitHub en orden de aprendizaje
   {
     cat: "proyectos",
-    title: "01. Flujo GitHub Completo (Studio)",
+    title: "01. Inspector de .gitignore y Conventional Commits",
     tag: "Proyecto Git",
-    desc: "Simulador GitHub Flow + SemVer y generador de .gitignore + README.md para tus repos.",
-    href: "GIT y GITHUB/Proyectos/Flujo GitHub Completo/index.html",
+    desc: "Prueba reglas .gitignore en vivo y calcula el impacto SemVer de tus Conventional Commits.",
+    href: "GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html",
   },
   {
     cat: "proyectos",
@@ -1706,17 +1839,32 @@ const modules = [
   },
   {
     cat: "proyectos",
-    title: "03. Inspector .gitignore y Conventional Commits",
+    title: "03. GitHub Team Collaboration Studio",
     tag: "Proyecto Git",
-    desc: "Prueba reglas .gitignore en vivo y calcula el impacto SemVer de tus Conventional Commits.",
-    href: "GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html",
+    desc: "Simula issues, revisión por roles, verificación de CI y protección antes de integrar.",
+    href: "GIT y GITHUB/Proyectos/05. GitHub Team Collaboration Studio/index.html",
   },
-        {
-          title: "04. Centro de Laboratorios Git",
-          desc: "Scripts desechables en carpeta temporal para practicar Rescue Center, remoto bare offline y SemVer.",
-          href: "GIT y GITHUB/Proyectos/04. Centro de Laboratorios Git/index.html",
-          tag: "Git & GitHub"
-        },
+  {
+    cat: "proyectos",
+    title: "04. Git Rescue Center",
+    tag: "Proyecto Git",
+    desc: "Diagnostica y recupera cambios, referencias e integraciones con evidencia inicial y final.",
+    href: "GIT y GITHUB/Proyectos/06. Git Rescue Center/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "05. Flujo GitHub Completo",
+    tag: "Proyecto Git",
+    desc: "Simulador GitHub Flow + SemVer y generador de .gitignore + README.md para tus repos.",
+    href: "GIT y GITHUB/Proyectos/Flujo GitHub Completo/index.html",
+  },
+  {
+    cat: "git",
+    title: "Centro de Laboratorios Git",
+    tag: "Laboratorios",
+    desc: "Practica Git real con evidencia en repositorios temporales.",
+    href: "GIT y GITHUB/Proyectos/04. Centro de Laboratorios Git/index.html",
+  },
   // 01–11: Proyectos HTML y CSS
   {
     cat: "proyectos",
@@ -2181,12 +2329,14 @@ function render() { // Define función reutilizable
     // Si ningún módulo coincide en esta categoría, no creamos sección vacía
     if (items.length === 0) return; // Evalúa condición lógica
 
-    // Ordena numéricamente Ejercicios y Proyectos (dejando los Exhibidores primero si no llevan número)
+    // Ordena los recursos enumerados, deja los exhibidores primero y la evaluación de Git al final.
     if (cat === "ejercicios" || cat === "proyectos") { // Evalúa condición lógica
+      const position = (item) => {
+        if (item.href === "GIT y GITHUB/Ejercicios/evaluacion-final.html") return Number.MAX_SAFE_INTEGER;
+        return Number.parseInt(item.title, 10) || 0;
+      };
       items.sort((a, b) => {
-        const na = parseInt(a.title, 10);
-        const nb = parseInt(b.title, 10);
-        return (Number.isNaN(na) ? 0 : na) - (Number.isNaN(nb) ? 0 : nb);
+        return position(a) - position(b);
       });
     }
 
@@ -2279,13 +2429,17 @@ function render() { // Define función reutilizable
         a.className = "card" + (progressMap[item.href]?.completed ? " card-done" : ""); // Marca completado si aplica
         a.href = encodeURI(item.href); // Codifica espacios y acentos en la URL
         const tagClass = getTagClass(item.tag); // Clase cromática de la píldora
+        // Solo las tres categorías pedagógicas comparten la escala de colores del índice.
+        const levelClass = ["Fundamentos", "Intermedio", "Avanzado"].includes(item.tag)
+          ? ` class="course-level" data-level="${item.tag.toLowerCase()}"`
+          : ` class="tag ${tagClass}"`;
         const doneMark = progressMap[item.href]?.completed ? ' <span title="Completado">✅</span>' : ''; // Indicador de completado
         const topicIcon = getTopicIcon(item); // Icono temático por proyecto/ejercicio
         const techIcon = getCardTechIcon(item).replace(/class="tech-icon"/g, 'class="tech-icon tech-icon-sm"'); // Icono compacto del lenguaje
         a.innerHTML = `
                 <div class="card-top">
                     <span class="card-title">${topicIcon ? topicIcon + " " : ""}${techIcon} ${item.title}${doneMark}</span>
-                    <span class="tag ${tagClass}">${item.tag}</span>
+                    <span${levelClass}>${item.tag}</span>
                 </div>
                 <p class="card-desc">${item.desc}</p>
             `;

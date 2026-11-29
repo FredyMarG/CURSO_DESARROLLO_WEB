@@ -4,7 +4,7 @@
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ejercicio 03: Rescate con Stash y Reset | Curso Desarrollo Web</title>
+    <title>Ejercicio 11: Rescate con Stash y Reset | Curso Desarrollo Web</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -55,7 +55,7 @@
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="wrap">
-        <span class="hero-badge">EJERCICIO 03 · RESCATE EN EMERGENCIAS GIT</span>
+        <span class="hero-badge">EJERCICIO 11 · RESCATE EN EMERGENCIAS GIT</span>
         <h1>⏪ Rescate con Stash, Restore, Reset y Revert</h1>
         <p style="color:var(--muted);margin-top:6px;">Elige el comando exacto para resolver cada situación sin perder código ni romper el historial compartido.</p>
 
@@ -134,6 +134,108 @@
             box.appendChild(fb);
             area.appendChild(box);
         });
+    </script>
+    <link rel="stylesheet" href="../../git-practice.css">
+    <section class="git-practice" aria-labelledby="rescue-title">
+        <h2 id="rescue-title">Terminal de recuperación</h2>
+        <p>La práctica es simulada. Reset hard descarta ediciones rastreadas en el escenario activo.</p>
+        <label for="rescue-case">Incidente</label>
+        <select id="rescue-case">
+            <option value="stash">Borrador interrumpido</option>
+            <option value="reset">Commit perdido tras reset</option>
+            <option value="revert">Corrección en historial compartido</option>
+        </select>
+        <p id="rescue-goal"></p>
+        <details><summary>Pista y comandos de diagnóstico</summary>
+            Usa git status -s, git log, git reflog o git stash list. Examina el estado final antes de darlo por recuperado.
+        </details>
+        <details><summary>Soluciones guiadas</summary>
+            <ul>
+                <li>Guarda app.js y notas.txt con git stash push -u. Recupera con git stash apply para mantener el respaldo.</li>
+                <li>Consulta git reflog y fija el commit perdido con git switch --detach c002 seguido de git switch -c rescate.</li>
+                <li>Usa git revert HEAD para mantener la historia compartida y restaurar el contenido anterior.</li>
+            </ul>
+        </details>
+        <form id="rescue-form">
+            <label for="rescue-command">Comando Git simulado</label>
+            <input id="rescue-command" maxlength="512" autocomplete="off" required>
+            <button>Ejecutar</button>
+            <button type="button" id="rescue-reset">Reiniciar incidente</button>
+        </form>
+        <pre id="rescue-state"></pre>
+        <p id="rescue-feedback" role="status"></p>
+    </section>
+    <script src="../../git-simulator.js"></script>
+    <script>
+        (() => {
+            const model = window.CursoGit;
+            const select = document.getElementById('rescue-case');
+            const command = document.getElementById('rescue-command');
+            const feedback = document.getElementById('rescue-feedback');
+            const goal = document.getElementById('rescue-goal');
+            const output = document.getElementById('rescue-state');
+            const goals = {
+                stash: 'Recupera app.js y notas.txt conservando una copia del borrador en stash.',
+                reset: 'Crea la rama rescate apuntando al commit c002 que pedimos recuperar.',
+                revert: 'Revierte el cambio de c002 manteniendo c002 en el historial.'
+            };
+            let state;
+            let savedOnce;
+            const execute = cmd => {
+                const result = model.execute(state, cmd);
+                state = result.state;
+                return result.message;
+            };
+            function render(message) {
+                const history = model.history(state);
+                const complete = {
+                    stash: savedOnce && state.stashes.length > 0
+                        && state.disk['app.js'] === 'borrador' && state.disk['notas.txt'] === 'pendiente',
+                    reset: state.branches.rescate === 'c002',
+                    revert: history[0]?.message === 'Revert cambio' && history[1]?.id === 'c002'
+                        && state.disk['app.js'] === 'const version = 1;'
+                }[select.value];
+                output.textContent = [
+                    'HEAD: ' + model.head(state), 'Índice: ' + Object.keys(state.index).join(', '),
+                    'Disco: ' + Object.keys(state.disk).join(', '), 'Estado: ' + (model.status(state).join(', ') || 'limpio'),
+                    'Stash: ' + state.stashes.length, 'Historial: ' + history.map(c => c.id + ' ' + c.message).join(' → ')
+                ].join('\n');
+                feedback.textContent = message + (complete ? ' · Objetivo verificado.' : '');
+                if (complete) {
+                    try { localStorage.setItem('curso_git_rescate_v1_' + select.value, 'completado'); } catch {}
+                }
+            }
+            function reset() {
+                state = model.initial();
+                savedOnce = false;
+                ['git init', 'git add .', 'git commit -m "base"'].forEach(execute);
+                if (select.value === 'stash') {
+                    state = model.edit(model.edit(state, 'app.js', 'borrador'), 'notas.txt', 'pendiente');
+                } else {
+                    state = model.edit(state, 'app.js', 'cambio problemático');
+                    ['git add app.js', 'git commit -m "cambio"'].forEach(execute);
+                    if (select.value === 'reset') execute('git reset --hard HEAD~1');
+                }
+                goal.textContent = goals[select.value];
+                try {
+                    if (localStorage.getItem('curso_git_rescate_v1_' + select.value) === 'completado') {
+                        goal.textContent += ' Ya verificaste este objetivo antes.';
+                    }
+                } catch {}
+                command.value = '';
+                render('Incidente preparado.');
+            }
+            select.addEventListener('change', reset);
+            document.getElementById('rescue-reset').addEventListener('click', reset);
+            document.getElementById('rescue-form').addEventListener('submit', event => {
+                event.preventDefault();
+                const result = execute(command.value);
+                savedOnce ||= state.stashes.length > 0;
+                command.value = '';
+                render(result);
+            });
+            reset();
+        })();
     </script>
 </body>
 </html>

@@ -13,7 +13,7 @@ Repositorio integral e interactivo de aprendizaje y práctica progresiva de desa
   - **Carrusel de teoría interactiva + Laboratorio en vivo + Reto Práctico + Quiz + Consola integrada**.
 - **Visores de documentación**: Git y GitHub, HTML y CSS, JavaScript Junior, Mid y Master, y Node.js.
 - **4 Exhibiciones de Proyectos conectadas entre sí**:
-  - `GIT y GITHUB/Proyectos/` (**4 proyectos**)
+  - `GIT y GITHUB/Proyectos/` (**5 proyectos y un centro de práctica con Git real**)
   - `HTML y CSS/PROYECTOS/` (**12 entradas**, incluidas dos variantes del acordeón)
   - `JAVASCRIPT/PROYECTOS/` (**16 proyectos integradores**)
   - `NODE/Proyectos/` (**1 proyecto full-stack**)
@@ -32,7 +32,7 @@ CURSO_DESARROLLO_WEB/
 │   ├── academy/                  # Inventario educativo, prerrequisitos, rúbricas y progreso
 │   ├── plantilla/                # Motor de lecciones y plantillas reutilizables
 │   └── exercises/                # ejercicios-neon.js/.css para ejercicios y proyectos JS
-├── GIT y GITHUB/                 # 9 módulos + 13 guías + 6 ejercicios + 4 proyectos
+├── GIT y GITHUB/                 # 13 módulos, 13 guías, 19 ejercicios, 5 proyectos y laboratorios
 ├── HTML y CSS/                   # 10 módulos + 9 guías .md + 9 ejercicios + 12 proyectos
 ├── JAVASCRIPT/
 │   ├── JAVASCRIPT JUNIOR LEVEL/  # 13 módulos + 15 guías + 12 ejercicios
@@ -51,9 +51,10 @@ CURSO_DESARROLLO_WEB/
 
 ## 📚 Contenido por Nivel
 
-### 0. [Git y GitHub](./GIT%20y%20GITHUB/Documentacion/index.html)
+### 0. [Git y GitHub](./GIT%20y%20GITHUB/index.html)
 - **Documentación:** 13 guías técnicas, incluidas las de Git interno, seguridad y CI.
-- **Práctica:** 9 módulos, 6 ejercicios y [4 proyectos integradores](./GIT%20y%20GITHUB/Proyectos/index.html).
+- **Práctica:** 13 módulos, 19 ejercicios y una evaluación integradora. La [galería](./GIT%20y%20GITHUB/Proyectos/index.html) separa los cinco proyectos del Centro de Laboratorios. Los retos de eliminación preparada, remotos, detached HEAD, reflog y worktree se integran en ejercicios existentes.
+- **Verificaciones del bloque:** `node --test scripts/git-course.test.cjs` comprueba los modelos simulados, `node --test scripts/git-labs.test.cjs` ejecuta Git real en repositorios temporales y `node scripts/browser-smoke.cjs --git` comprueba los recorridos en el navegador.
 
 ### 1. [HTML y CSS](./HTML%20y%20CSS/index.html)
 - **Documentación (`HTML y CSS/Documentacion/`):** 9 guías técnicas (`HTML.md`, `CSS.md`, `FLEXBOX.md`, `GRID.md`, `FORMULARIOS.md`, `RESPONSIVE.md`, `ANIMACIONES.md`, `FUNCIONES_AVANZADAS.md`, `HOSTING.md`).
@@ -127,7 +128,7 @@ node --test scripts/progress.test.cjs
 
 El verificador admite `--base-path /nombre-del-sitio/` para rutas absolutas en publicaciones bajo un prefijo. Las referencias externas y los ejemplos dinámicos se registran como omitidos. Los destinos locales rotos generan un código de salida distinto de cero.
 
-El catálogo de Academia contiene 90 guías, 46 ejercicios y 32 entradas de proyectos. Las lecciones y demostraciones se enlazan desde el portal y los módulos. `offline` indica que la actividad principal puede funcionar sin internet con una copia local servida por HTTP cuando corresponda. Las fuentes, iconos externos y APIs de terceros pueden requerir conexión.
+El catálogo de Academia contiene 90 guías, 60 entradas de práctica (incluida una evaluación) y 34 entradas de proyectos (incluido un registro histórico del Centro de Laboratorios Git). Las lecciones y demostraciones se enlazan desde el portal y los módulos. `offline` indica que la actividad principal puede funcionar sin internet con una copia local servida por HTTP cuando corresponda. Las fuentes, iconos externos y APIs de terceros pueden requerir conexión.
 
 GitHub Actions ejecuta estas cinco comprobaciones frontend en un trabajo independiente. El trabajo existente de Node.js conserva su configuración.
 

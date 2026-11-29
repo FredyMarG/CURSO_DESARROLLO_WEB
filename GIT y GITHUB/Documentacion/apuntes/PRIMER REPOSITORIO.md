@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/02. Primer Repositorio y Commits/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Inicial · básica.
+- **Prerrequisitos** · Introducción y configuración.
+- **Objetivo y competencia** · Preparar cambios de forma selectiva y comprobar qué quedará en un commit.
+- **Evidencia de aprendizaje** · Si modificas dos archivos rastreados y preparas solo uno, `git diff --cached --name-status` muestra el preparado y `git diff --name-status` muestra el otro. Explica qué tres estados estás comparando.
+
 ## 1. Crear un repositorio con git init
 
 Al ejecutar `git init` dentro de la carpeta de tu proyecto, Git crea una subcarpeta oculta llamada `.git` donde guardará todo el historial.
@@ -113,5 +120,34 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Pon en práctica estos comandos en **Ejercicio 16 — Simulador Terminal Git** (`GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html`).
+- Pon en práctica estos comandos en **Ejercicio 03 — Simulador Terminal Git** (`GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html`).
 - Prueba reglas de `.gitignore` y Conventional Commits en **Proyecto 34 — Inspector .gitignore y Conventional Commits** (`GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html`).
+
+## Tres fotografías del mismo archivo
+
+El árbol de trabajo contiene lo que editas; el índice selecciona el próximo snapshot y `HEAD` identifica el commit base. La columna X de `git status --short` compara el índice con HEAD; Y compara el disco con el índice. `MM` indica que hay dos conjuntos de cambios diferentes; `??` indica un archivo aún sin rastrear.
+
+### Operaciones y diagnóstico
+
+`git add -- archivo` actualiza esa ruta. `git add -p` permite elegir fragmentos; `git add -A` también prepara eliminaciones. `git commit -a` prepara modificaciones y eliminaciones rastreadas, y deja intactos los archivos nuevos no preparados. `git show HEAD` muestra el último commit; `git diff --cached` anticipa el siguiente.
+
+### Criterio profesional
+
+Un commit atómico conserva un cambio lógico con su prueba. Si ves `D `, comprueba el disco y `git ls-files -- archivo` antes de asumir que el archivo físico se borró. Las reglas de ignore afectan a archivos sin rastrear. Conventional Commits ayuda a explicar el motivo del cambio cuando el equipo adopta esa convención.
+
+### Laboratorio y comprobación
+
+Crea dos archivos, prepara ambos y confirma el snapshot inicial en el repositorio de práctica. Edita uno, prepáralo y edítalo otra vez. Añade un tercero sin prepararlo. Predice ambas columnas de `status --short`; confirma únicamente lo preparado y comprueba lo que queda.
+
+### Reto
+
+¿Cómo sacas del próximo commit solo una ruta cuando ya existe HEAD?
+
+### Solucionario del reto
+
+Usa `git restore --staged -- ruta` y revisa `git diff -- ruta`. La edición sigue en disco.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/git-status)
+- [Referencia complementaria](https://git-scm.com/docs/git-add)

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- UTF-8 cubre los textos del curso; viewport permite probar la tarjeta en el ancho real del dispositivo. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Índice de un curso | Plantilla</title>
+    <!-- Al copiar esta plantilla, ajusta estas dos rutas al directorio compartido. -->
+    <link rel="stylesheet" href="course-layout.css">
+    <script src="course-deck.js" defer></script>
+</head>
+<body class="course-page">
+    <!-- main identifica el contenido del índice. Las opciones de navegación quedan fuera del inventario. -->
+    <main>
+        <header class="course-surface">
+            <h1>Nombre del curso</h1>
+            <nav aria-label="Recursos de aprendizaje">
+                <a href="documentacion-template.html">Documentación</a>
+                <a href="ejercicio-template.html">Ejercicios</a>
+            </nav>
+        </header>
+        <!-- La ruta enuncia dependencias y prepara al estudiante antes de abrir un tema. -->
+        <section class="course-surface" aria-labelledby="ruta">
+            <h2 id="ruta">Ruta de aprendizaje</h2>
+            <ul>
+                <li>Fundamentos. Explica qué debe aprender primero.</li>
+                <li>Intermedio. Describe qué combina con los fundamentos.</li>
+                <li>Avanzado. Indica qué competencia depende de las anteriores.</li>
+            </ul>
+        </section>
+        <section class="course-surface" aria-labelledby="modulos">
+            <h2 id="modulos">Módulos</h2>
+            <!-- La lista ordenada contiene solo módulos. El enlace permite activar la tarjeta con Enter. -->
+            <ol class="course-module-grid">
+                <li>
+                    <a href="modulo-template.html">
+                        <strong>01. Primer tema</strong>
+                        <span class="course-level" data-level="fundamentos">Fundamentos</span>
+                        <p>Describe la competencia que se comprobará.</p>
+                        <!-- Los datos identifican el módulo. Usa la misma ruta estable en el portal y las pruebas. -->
+                        <small data-course-progress="RUTA DEL CURSO/modulo-template.html">Consultar presentación</small>
+                    </a>
+                </li>
+            </ol>
+        </section>
+    </main>
+</body>
+</html>

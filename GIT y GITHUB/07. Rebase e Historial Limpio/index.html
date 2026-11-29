@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Rebase e Historial Limpio">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Leer un grafo divergente, resolver conflictos y recuperar referencias.</p>
+                <p><strong>Nuevo:</strong> Reproducir cambios sobre otra base y comprobar su identidad nueva.</p>
+                <p><strong>Al terminar:</strong> Conservar cambios mientras se simplifica el historial privado.</p>
+                <p><a href="../Ejercicios/04. Rebase y Pull Request/index.html">Práctica recomendada</a> · <a href="../Proyectos/06. Git Rescue Center/index.html">Aplicación posterior</a>. Esta lección prepara la revisión de una propuesta.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 07 · Historial</span><span class="badge badge-cyan">merge vs rebase</span><span class="badge badge-purple">squash & -i</span>
@@ -172,7 +180,7 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
       <button type="button" class="preset-btn" id="rbMergeBtn">Simular Merge</button>
       <button type="button" class="preset-btn" id="rbRebaseBtn">Simular Rebase</button>
     </div>
-    <pre id="rbOut" class="code-box" style="min-height:130px;line-height:1.65;"></pre>
+    <pre id="rbOut" role="status" class="code-box" style="min-height:130px;line-height:1.65;"></pre>
             </div>
         </section>
 
@@ -182,7 +190,12 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: rebase reaplica tus commits sobre la punta de la rama base." data-err="rebase deja un historial lineal sin merge commits.">
                     <div class="quiz-q-title">1. ¿Qué efecto visual tiene git rebase sobre el historial?</div>
@@ -191,7 +204,7 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
                         <button class="quiz-option" data-opt="b">Borra todos los archivos .md</button>
                         <button class="quiz-option" data-opt="c">Sube automáticamente a npm</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="a" data-ok="Exacto: reescribir historia pública rompe la sincronía de los demás." data-err="Rebase genera nuevos hashes; nunca reescribas historia compartida.">
                     <div class="quiz-q-title">2. ¿Por qué NO debes hacer rebase de main después de que otros ya hicieron pull?</div>
@@ -200,7 +213,7 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
                         <button class="quiz-option" data-opt="b">Porque GitHub cobra extra</button>
                         <button class="quiz-option" data-opt="c">Porque borra el .gitignore</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: squash fusiona el commit con el previo." data-err="squash (s) combina el commit con el anterior.">
                     <div class="quiz-q-title">3. En git rebase -i, ¿qué acción une un commit con el anterior?</div>
@@ -209,7 +222,7 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
                         <button class="quiz-option" data-opt="b">squash</button>
                         <button class="quiz-option" data-opt="c">clone</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -232,11 +245,11 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
 &lt;/script&gt;">Plan de Squash (-i)</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch feat/api&quot;, &quot;git fetch origin&quot;, &quot;git rebase origin/main&quot;, &quot;git push --force-with-lease origin feat/api&quot;].join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -248,19 +261,13 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
         <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
     </div>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <script>
-        (function () {
-            
-      const out = document.getElementById('rbOut');
-      document.getElementById('rbMergeBtn').onclick = () => {
-        out.textContent = "Historial con MERGE (fiel a la cronología real):\n  c1 --- c2 (main) -------- M (Merge feat)\n     \\                    /\n      f1 --- f2 (feat) ---'";
-      };
-      document.getElementById('rbRebaseBtn').onclick = () => {
-        out.textContent = "Historial con REBASE (lineal, hashes nuevos f1', f2'):\n  c1 --- c2 (main) --- f1' --- f2' (feat)";
-      };
-      document.getElementById('rbMergeBtn').click();
-    
-        })();
-    </script>
+    <!-- El simulador y esta demostracion usan el mismo modelo de snapshots que los ejercicios. -->
+    <script src="../git-simulator.js" defer></script>
+    <script src="../git-module-demos.js" defer></script>
+    <section class="git-practice" data-git-lesson="7" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/04. Rebase y Pull Request/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

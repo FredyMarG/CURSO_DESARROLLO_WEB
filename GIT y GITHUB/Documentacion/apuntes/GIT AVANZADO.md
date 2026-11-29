@@ -7,6 +7,13 @@
 
 > Esta guía amplía los módulos previos y se practica en `GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html`.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Avanzado.
+- **Prerrequisitos** · Rebase, reflog y lectura de un grafo de commits.
+- **Objetivo y competencia** · Elegir una herramienta de diagnóstico según si buscas un texto, la historia de una línea o el primer cambio defectuoso.
+- **Evidencia de aprendizaje** · Usa `git grep -n` para identificar el archivo afectado. Si conoces una revisión buena y otra defectuosa, usa `git bisect` con una prueba estable y registra el primer commit que satisface el criterio de defecto.
+
 ## 1. Diagnóstico rápido: `git bisect` (búsqueda binaria)
 
 Cuando una funcionalidad dejó de funcionar entre hace 64 commits y hoy, revisar uno por uno toma 64 pruebas. `git bisect` divide el rango por la mitad en cada paso ($O(\log_2 n)$: máximo ~6 pruebas).
@@ -40,8 +47,8 @@ git bisect reset
 Si estás programando en `feat/ui` y necesitas revisar un bug urgente en `main` sin hacer commits sucios ni `stash`, `worktree` crea una segunda carpeta de trabajo vinculada al mismo `.git`:
 
 ```bash
-# Crea una carpeta paralela apuntando a la rama main
-git worktree add ../curso-hotfix main
+# Desde un repositorio de práctica, crea una rama nueva con base en main
+git worktree add -b hotfix/practica ../curso-hotfix main
 
 # Lista worktrees activos
 git worktree list
@@ -91,4 +98,33 @@ flowchart TD
 
 - [ ] Probé `git bisect` en una carpeta de práctica desechable.
 - [ ] Listé y eliminé un `worktree` sin errores.
-- [ ] Practiqué `cherry-pick` y `bisect` en el Ejercicio 05 de Git.
+- [ ] Practiqué `cherry-pick` y `bisect` en el Ejercicio 15 de Git.
+
+## Investigar antes de corregir
+
+`blame` indica la revisión registrada para una línea, no quién causó un problema. Cruza `git grep -n`, `git show`, `git log --follow -- ruta` y `git diff A B -- ruta`. `log -S` filtra variaciones en el número de apariciones de texto; `log -G` busca líneas cambiadas que coincidan con una expresión.
+
+### Operaciones y diagnóstico
+
+`bisect run` automatiza un veredicto reproducible: 0 indica bueno, 125 indica revisión no evaluable. Con demasiados skips pueden quedar varios candidatos. `cherry-pick` reproduce un cambio en otro linaje; si se detiene, resuelve y continúa o aborta.
+
+### Criterio profesional
+
+Usa `git clean -n` como vista previa en una práctica; no presupongas que los archivos mostrados están recuperables. `git archive` empaqueta un snapshot. `format-patch` y `am` transportan cambios con metadatos de commits. Submodules enlazan otra revisión; sparse-checkout limita las rutas materializadas; un clon shallow limita historial y puede impedir análisis profundos.
+
+### Laboratorio y comprobación
+
+Prepara commits con una prueba que pasa en los dos primeros y falla en los siguientes. Localiza la regresión con bisect, prueba un skip intermedio y termina con `git bisect reset`. Usa un worktree con rama nueva para reproducir una corrección aislada y tráela a otra rama mediante cherry-pick. Comprueba qué commits y archivos cambiaron.
+
+### Reto
+
+¿Qué haces si no hay un único culpable tras saltar revisiones?
+
+### Solucionario del reto
+
+Informa el conjunto de candidatos y adapta la prueba para reducir las revisiones no evaluables.
+
+### Referencias oficiales
+
+- [Referencia principal](https://git-scm.com/docs/git-bisect)
+- [Referencia complementaria](https://git-scm.com/docs/git-log)

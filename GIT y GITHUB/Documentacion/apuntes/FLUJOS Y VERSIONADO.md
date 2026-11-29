@@ -7,6 +7,13 @@
 
 > Esta guía acompaña al módulo interactivo `GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
+## Qué debes poder hacer
+
+- **Nivel y dificultad** · Intermedio · alta.
+- **Prerrequisitos** · Ramas, pull requests y actualización desde el remoto.
+- **Objetivo y competencia** · Elegir un flujo según el ritmo de entrega y etiquetar un commit reproducible.
+- **Evidencia de aprendizaje** · Después de crear una etiqueta anotada en el laboratorio, contrasta `git cat-file -t v1.0.0` con `git rev-parse 'v1.0.0^{commit}'`. El primero devuelve `tag` y el segundo identifica el commit que debe coincidir con la entrega.
+
 ## 1. GitHub Flow (ideal para web y despliegue continuo)
 
 Es el flujo más usado hoy en desarrollo web moderno por su simplicidad:
@@ -48,9 +55,11 @@ git tag -a v1.0.0 -m "Primera versión estable"
 # Listar tags
 git tag
 
-# Subir un tag (o todos) a GitHub para crear un Release
+# Publicar un tag en el remoto del laboratorio
 git push origin v1.0.0
 ```
+
+El tag publicado identifica la revisión. Para crear un GitHub Release, selecciona ese tag y publica por separado sus notas y, si corresponde, sus artefactos.
 
 ## 5. Conectar Conventional Commits con SemVer
 
@@ -105,3 +114,32 @@ flowchart LR
 
 ## 11. Proyecto integrador del bloque
 - Practica el ciclo completo (rama, commit, PR, merge y tag SemVer) y genera tu `.gitignore` + `README.md` en **Proyecto 32 — Flujo GitHub Completo (Studio)** (`GIT y GITHUB/Proyectos/Flujo GitHub Completo/index.html`).
+
+## Entregar y saber volver
+
+GitHub Flow favorece ramas cortas y revisión; Git Flow separa desarrollo, estabilización y correcciones según el calendario; Trunk-Based Development reduce el tiempo fuera de trunk, apoyándose en CI rápida y cambios pequeños. Elige según frecuencia de entrega, mantenimiento paralelo y coste de integración.
+
+### Operaciones y diagnóstico
+
+SemVer depende del contrato público: MAJOR rompe compatibilidad, MINOR agrega capacidad compatible, PATCH corrige sin romper. `1.2.0-rc.1` precede a `1.2.0`; `+build.8` no cambia precedencia. Una etiqueta ligera es una referencia; una anotada crea un objeto y puede firmarse con `git tag -s`. Publicar el tag y crear un GitHub Release son acciones separadas.
+
+### Criterio profesional
+
+Un CHANGELOG explica impacto para usuarios. Conserva los artefactos de versiones anteriores. Para rollback operativo puedes volver a desplegar un artefacto anterior o integrar un revert, según el incidente y la compatibilidad de los datos.
+
+### Laboratorio y comprobación
+
+En un repositorio de práctica crea una versión inicial y la etiqueta anotada `v1.0.0`. Añade una funcionalidad compatible y etiqueta `v1.1.0`. Corrige un fallo preservando la interfaz y etiqueta `v1.1.1`. Verifica destinos con `git show` y escribe notas para cada versión.
+
+### Reto
+
+Una corrección cambia un comportamiento previamente garantizado. ¿PATCH?
+
+### Solucionario del reto
+
+Si rompe el contrato público, es MAJOR aunque su motivación sea corregir un error.
+
+### Referencias oficiales
+
+- [Referencia principal](https://semver.org/spec/v2.0.0.html)
+- [Referencia complementaria](https://git-scm.com/docs/git-tag)

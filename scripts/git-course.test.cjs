@@ -1,0 +1,277 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const git = require('../GIT y GITHUB/git-simulator.js');
+const { scenarios, advance } = require('../GIT y GITHUB/git-lesson.js');
+const { cases, evaluate } = require('../GIT y GITHUB/git-exercises.js');
+const inspector = require('../GIT y GITHUB/git-inspector.js');
+const workflow = require('../GIT y GITHUB/git-workflow.js');
+const { cases: incidents } = require('../GIT y GITHUB/git-rescue.js');
+const deck = require('../RESOURCES COURSE/plantilla/course-deck.js');
+
+function commands(state, ...list) {
+    for (const command of list) {
+        const result = git.execute(state, command);
+        assert.ok(result.ok, command + ': ' + result.message);
+        state = result.state;
+    }
+    return state;
+}
+
+test('un commit toma una copia del índice y deja pendientes en disco', () => {
+    let state = commands(git.initial(), 'git init', 'git add index.html');
+    state = git.edit(state, 'index.html', 'nuevo');
+    assert.deepEqual(git.status(state), ['?? app.js', 'AM index.html']);
+    state = commands(state, 'git commit -m "portada"');
+    assert.equal(git.snapshot(state)['index.html'], '<h1>Portada</h1>');
+    assert.equal(state.disk['index.html'], 'nuevo');
+    assert.deepEqual(git.status(state), ['?? app.js', ' M index.html']);
+});
+
+test('retirar una ruta del índice no borra el archivo físico', () => {
+    let state = commands(git.initial(), 'git init', 'git add .', 'git commit -m "base"', 'git rm --cached app.js');
+    assert.match(git.execute(state, 'git diff --cached --name-status').message, /D\tapp\.js/);
+    assert.ok(state.disk['app.js']);
+    state = commands(state, 'git restore --staged -- app.js');
+    assert.deepEqual(git.status(state), []);
+    state = commands(git.edit(state, 'app.js', null), 'git add -A', 'git commit -m "retira archivo"');
+    assert.ok(!Object.hasOwn(git.snapshot(state), 'app.js'));
+});
+
+test('ramas, historial y detached HEAD siguen el commit que referencia cada punta', () => {
+    let state = commands(git.initial(), 'git init', 'git add .', 'git commit -m "base"', 'git switch -c tema');
+    state = commands(git.edit(state, 'app.js', 'tema'), 'git add app.js', 'git commit -m "tema"', 'git switch main');
+    assert.deepEqual(git.history(state).map(c => c.message), ['base']);
+    assert.equal(state.disk['app.js'], 'const version = 1;');
+    state = commands(state, 'git switch --detach c002');
+    assert.equal(state.branch, null);
+    state = commands(git.edit(state, 'app.js', 'rescate'), 'git add app.js', 'git commit -m "rescate"', 'git switch -c rescate');
+    assert.equal(state.branches.rescate, 'c003');
+    assert.equal(state.branches.tema, 'c002');
+});
+
+test('sintaxis incompleta, rutas inválidas y ramas duplicadas conservan el estado', () => {
+    const state = commands(git.initial(), 'git init', 'git add .', 'git commit -m "base"');
+    for (const command of ['git add index.html no-existe.txt', 'git log basura', 'git switch -c main',
+        'git switch -c __proto__', 'git commit -m "texto" sobrante', 'git init sobrante']) {
+        const result = git.execute(state, command);
+        assert.equal(result.ok, false, command);
+        assert.equal(result.state, state);
+        assert.deepEqual(git.status(state), []);
+    }
+});
+
+test('las trece prácticas verifican elecciones correctas y dejan el estado intacto al equivocarse', () => {
+    assert.equal(scenarios.length, 13);
+    for (const scenario of scenarios) {
+        let position = 0;
+        for (const step of scenario.steps) {
+            assert.equal(advance(scenario, position, scenario.distractors[0][0]).position, position);
+            assert.equal(advance(scenario, position, step[1]).position, position + 1);
+            position += 1;
+        }
+        assert.equal(advance(scenario, position, 'acción fuera de orden').position, position);
+    }
+});
+
+test('stash guarda archivos nuevos y admite una recuperación sin retirar el respaldo', () => {
+    let state = commands(git.initial(), 'git init', 'git add .', 'git commit -m "base"');
+    state = git.edit(git.edit(state, 'app.js', 'borrador'), 'notas.txt', 'pendiente');
+    state = commands(state, 'git stash push -u');
+    assert.deepEqual(git.status(state), []);
+    assert.equal(state.stashes.length, 1);
+    state = commands(state, 'git stash apply');
+    assert.equal(state.disk['notas.txt'], 'pendiente');
+    assert.equal(state.stashes.length, 1);
+    assert.equal(git.execute(state, 'git stash pop').state, state);
+});
+
+test('reset, reflog y revert conservan los commits de recuperación', () => {
+    let state = commands(git.initial(), 'git init', 'git add .', 'git commit -m "base"');
+    state = commands(git.edit(state, 'app.js', 'defecto'), 'git add app.js', 'git commit -m "defecto"');
+    const hard = commands(state, 'git reset --hard HEAD~1');
+    assert.deepEqual(git.status(hard), []);
+    assert.equal(git.head(hard), 'c001');
+    assert.match(git.execute(hard, 'git reflog').message, /c002 → c001/);
+    assert.equal(commands(hard, 'git switch --detach c002', 'git switch -c rescate').branches.rescate, 'c002');
+    const soft = commands(state, 'git reset --soft HEAD~1');
+    assert.deepEqual(git.status(soft), ['M  app.js']);
+    const mixed = commands(state, 'git reset --mixed HEAD~1');
+    assert.deepEqual(git.status(mixed), [' M app.js']);
+    const reverted = commands(state, 'git revert HEAD');
+    assert.equal(git.history(reverted)[0].parent, 'c002');
+    assert.equal(reverted.disk['app.js'], 'const version = 1;');
+});
+
+test('merge conflictivo requiere una resolución y conserva dos padres al confirmar', () => {
+    let state = commands(git.initial(), 'git init', 'git add .', 'git commit -m "base"', 'git switch -c tema');
+    state = commands(git.edit(state, 'app.js', 'rama'), 'git add app.js', 'git commit -m "tema"', 'git switch main');
+    state = commands(git.edit(state, 'app.js', 'principal'), 'git add app.js', 'git commit -m "principal"');
+    assert.equal(git.execute(state, 'git merge --ff-only tema').state, state);
+    let conflicted = commands(state, 'git merge tema');
+    assert.deepEqual(conflicted.merge.conflicts, ['app.js']);
+    assert.equal(git.execute(conflicted, 'git add app.js').state, conflicted);
+    assert.equal(commands(conflicted, 'git merge --abort').disk['app.js'], 'principal');
+    conflicted = commands(git.edit(conflicted, 'app.js', 'consenso'), 'git add app.js', 'git merge --continue');
+    assert.deepEqual([conflicted.commits.c004.parent, conflicted.commits.c004.mergeParent], ['c003', 'c002']);
+    assert.equal(git.snapshot(conflicted)['app.js'], 'consenso');
+});
+
+test('ejercicios y evaluación aceptan el resultado de cada control y rechazan respuestas vacías', () => {
+    assert.equal(Object.keys(cases).length, 14);
+    for (const exercise of Object.values(cases)) {
+        const answers = exercise.fields.map(([, , expected]) => expected);
+        assert.ok(evaluate(exercise.fields, answers).every(Boolean));
+        assert.ok(evaluate(exercise.fields, []).every(result => !result));
+    }
+});
+
+test('el inspector respeta precedencia, directorios excluidos, alcance y rastreo previo', () => {
+    const rules = [...inspector.compile('/dist/\n!dist/keep.txt\n*.log\n!keep.log'),
+        ...inspector.compile('!local.log', 'src')];
+    assert.equal(inspector.inspect('dist/keep.txt', rules).ignored, true);
+    assert.equal(inspector.inspect('nested/dist/keep.txt', rules).ignored, false);
+    assert.equal(inspector.inspect('src/local.log', rules).ignored, false);
+    assert.equal(inspector.inspect('local.log', rules).ignored, true);
+    assert.equal(inspector.inspect('debug.log', rules, true).ignored, false);
+    assert.equal(inspector.inspect('keep.log', rules).rule, '!keep.log');
+    assert.equal(inspector.generateCommit('feat', 'api', 'agrega acceso', false).bump, 'MINOR');
+    assert.equal(inspector.generateCommit('fix', '', 'retira acceso', true).bump, 'MAJOR');
+    assert.equal(inspector.generateCommit('fix', 'varios espacios', 'describe', false).ok, false);
+});
+
+test('el flujo protege la rama, invalida verificaciones al publicar y conserva el historial en rollback', () => {
+    let current = workflow.initial();
+    const apply = (role, action, value) => {
+        const result = workflow.operate(current, { role, action, value });
+        assert.ok(result.ok, action + ': ' + result.message);
+        current = result.state;
+    };
+    apply('Líder', 'init');
+    apply('Líder', 'issue', 'Cambiar la versión');
+    apply('Líder', 'assign');
+    apply('Autor', 'branch');
+    apply('Autor', 'edit', 'const version = 2; // TODO');
+    apply('Autor', 'stage');
+    apply('Autor', 'commit', 'feat: prepara entrega');
+    apply('Autor', 'push');
+    apply('Autor', 'request');
+    apply('Revisor', 'changes', 'Elimina TODO');
+    assert.equal(workflow.operate(current, { role: 'Autor', action: 'approve' }).state, current);
+    assert.equal(workflow.operate(current, { role: 'Líder', action: 'merge' }).state, current);
+    apply('Líder', 'ci');
+    assert.match(current.check, /^falló/);
+    apply('Autor', 'edit', 'const version = 2;');
+    apply('Autor', 'stage');
+    apply('Autor', 'commit', 'fix: completa revisión');
+    apply('Autor', 'push');
+    assert.equal(current.check, 'pendiente');
+    apply('Autor', 'reply', 'Retiré el marcador');
+    apply('Revisor', 'approve');
+    apply('Líder', 'ci');
+    apply('Líder', 'merge');
+    assert.ok(current.issue.closed);
+    apply('Responsable de entrega', 'tag', 'v1.1.0');
+    apply('Responsable de entrega', 'release', 'Cambio compatible');
+    const tip = current.repo.branches.main;
+    apply('Responsable de entrega', 'rollback');
+    assert.equal(current.release.active, 'v1.0.0');
+    assert.equal(current.repo.branches.main, tip);
+    apply('Responsable de entrega', 'hotfix');
+    apply('Líder', 'issue', 'Estabiliza la entrega');
+    apply('Líder', 'assign');
+    apply('Autor', 'branch');
+    assert.match(current.branch, /^hotfix\//);
+    apply('Autor', 'edit', 'const version = 2;\nconst estable = true;');
+    apply('Autor', 'stage');
+    apply('Autor', 'commit', 'fix: estabiliza entrega');
+    apply('Autor', 'push');
+    apply('Autor', 'request');
+    apply('Revisor', 'approve');
+    apply('Líder', 'ci');
+    apply('Líder', 'merge');
+    apply('Responsable de entrega', 'tag', 'v1.1.1');
+    apply('Responsable de entrega', 'release', 'Entrega estabilizada');
+    assert.equal(current.release.active, 'v1.1.1');
+});
+
+test('cherry-pick conflictivo recrea el cambio con un solo padre', () => {
+    const state = incidents.conflict.init();
+    const before = commands(state, 'git merge --abort');
+    const conflicted = commands(before, 'git cherry-pick c002');
+    assert.equal(conflicted.merge.kind, 'cherry-pick');
+    assert.equal(commands(conflicted, 'git cherry-pick --abort').disk['app.js'], before.disk['app.js']);
+    const fixed = commands(git.edit(conflicted, 'app.js', 'ambos'), 'git add app.js', 'git cherry-pick --continue');
+    assert.equal(fixed.commits.c004.parent, 'c003');
+    assert.equal(fixed.commits.c004.mergeParent, null);
+    assert.equal(git.snapshot(fixed)['app.js'], 'ambos');
+});
+
+test('los nueve incidentes del centro verifican el resultado y el rechazo conserva el remoto', () => {
+    assert.equal(Object.keys(incidents).length, 9);
+    const paths = {
+        branch: ['git branch rescate', 'git reset --hard HEAD~1'],
+        detached: ['git switch -c rescate'],
+        disk: ['git restore -- app.js'],
+        reset: ['git switch --detach c002', 'git switch -c rescate'],
+        rebase: ['git rebase --abort'],
+        stash: ['git stash apply'],
+        rejected: ['git fetch origin', 'git merge origin/main', 'git push origin main'],
+        staged: ['git restore --staged -- app.js'],
+    };
+    for (const [id, incident] of Object.entries(incidents)) {
+        let state = incident.init();
+        assert.equal(incident.check(state), false, id);
+        if (id === 'rejected') {
+            assert.equal(git.execute(state, 'git push origin main').state, state);
+        }
+        state = id === 'conflict'
+            ? commands(git.edit(state, 'app.js', 'mi cambio local + cambio del compañero'),
+                'git add app.js', 'git merge --continue')
+            : commands(state, ...paths[id]);
+        assert.ok(incident.check(state), id);
+    }
+});
+
+test('la persistencia del flujo recupera el estado inicial y descarta acciones inválidas', () => {
+    assert.deepEqual(workflow.replay('{').state, workflow.initial());
+    const journal = [
+        null,
+        { role: 'Líder', action: 'init' },
+        { role: 'Autor', action: 'approve' },
+        { role: 'Líder', action: 'issue', value: 'Cambio compatible' }
+    ];
+    const recovered = workflow.replay(JSON.stringify(journal));
+    assert.equal(recovered.journal.length, 2);
+    assert.equal(recovered.state.repo.branches.main, 'c001');
+    assert.equal(recovered.state.issue.text, 'Cambio compatible');
+    assert.deepEqual(workflow.replay(JSON.stringify(recovered.journal)).state, recovered.state);
+});
+
+test('el tablero activa otro issue sin alterar una tarea con rama en curso', () => {
+    let state = workflow.initial();
+    const move = (role, action, value) => {
+        const result = workflow.operate(state, { role, action, value });
+        assert.ok(result.ok, result.message);
+        state = result.state;
+    };
+    move('Líder', 'init');
+    move('Líder', 'issue', 'Primer cambio');
+    move('Líder', 'issue', 'Segundo cambio');
+    move('Líder', 'activate', '2');
+    move('Líder', 'assign');
+    move('Autor', 'branch');
+    assert.deepEqual(state.issues.map(issue => issue.assigned), [false, true]);
+    assert.equal(state.branch, 'feat/issue-2');
+    assert.equal(workflow.operate(state, { role: 'Líder', action: 'activate', value: '1' }).state, state);
+});
+
+test('el lector compartido conserva la posición sin alterar las claves de progreso existentes', () => {
+    const data = new Map([['curso_web_progress', '{"otra-guia":{"completed":true}}']]);
+    const fakeStorage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) };
+    deck.save(fakeStorage, 'curso/modulo/index.html', { index: 3, complete: false });
+    assert.deepEqual(deck.load(fakeStorage, 'curso/modulo/index.html', 5), { index: 3, complete: false });
+    assert.deepEqual(deck.load(fakeStorage, 'curso/modulo/index.html', 2), { index: 0, complete: false });
+    assert.equal(data.get('curso_web_progress'), '{"otra-guia":{"completed":true}}');
+    data.set('curso_presentacion_v1:invalido', '{');
+    assert.deepEqual(deck.load(fakeStorage, 'invalido', 5), { index: 0, complete: false });
+});

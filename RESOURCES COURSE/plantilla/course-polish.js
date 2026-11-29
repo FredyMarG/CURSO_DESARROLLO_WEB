@@ -411,6 +411,11 @@
     pEl.textContent = heroDesc; // Actualiza texto plano en el DOM
     hero.append(badgeEl, h1El, pEl);
     shell.appendChild(hero);
+    if (courseFolder === 'GIT y GITHUB') {
+        // Conserva los requisitos de la portada dentro de la interfaz reconstruida.
+        const readingGuide = heroSlide.querySelector('.course-learning-guide');
+        if (readingGuide) hero.appendChild(readingGuide);
+    }
 
     // 3. Carrusel de teoría (#jrDocSlides)
     if (theorySlides.length > 0) { // Evalúa condición lógica
@@ -464,8 +469,22 @@
             prevBtn.disabled = cur === 0;
             nextBtn.disabled = cur === panes.length - 1;
         }
-        prevBtn.addEventListener('click', () => { showSlide(cur - 1); logConsole(`⬅ Diapositiva ${cur + 1}/${panes.length}`); });
-        nextBtn.addEventListener('click', () => { showSlide(cur + 1); logConsole(`➡ Diapositiva ${cur + 1}/${panes.length}`); });
+        /** Registra que el estudiante navegó por la teoría en el mismo historial que usa el cuestionario. */
+        function recordGitReading() {
+            if (courseFolder !== 'GIT y GITHUB') return;
+            try {
+                // El motor anterior ya usa la ruta corta. Conservarla permite leer también el puntaje existente.
+                const reports = JSON.parse(localStorage.getItem('curso_web_progress') || '{}');
+                if (!reports || typeof reports !== 'object' || Array.isArray(reports)) return;
+                const key = rawFolder + '/index.html';
+                reports[key] = { ...reports[key], readingVisited: true };
+                localStorage.setItem('curso_web_progress', JSON.stringify(reports));
+            } catch {
+                // El bloqueo de almacenamiento deja disponibles los controles de lectura.
+            }
+        }
+        prevBtn.addEventListener('click', () => { showSlide(cur - 1); recordGitReading(); logConsole(`⬅ Diapositiva ${cur + 1}/${panes.length}`); });
+        nextBtn.addEventListener('click', () => { showSlide(cur + 1); recordGitReading(); logConsole(`➡ Diapositiva ${cur + 1}/${panes.length}`); });
         showSlide(0);
 
         // Visor integrado de la guía Markdown (.md) del módulo dentro de las diapositivas
@@ -707,6 +726,11 @@
     });
 
     shell.appendChild(mainGrid);
+    if (courseFolder === 'GIT y GITHUB') {
+        // La decisión guiada reemplaza el reto de coincidencia de texto en los módulos que ya la incorporan.
+        const practice = document.querySelector('[data-git-lesson]');
+        if (practice) challengeCard.replaceWith(practice);
+    }
 
     // 5. Consola en Vivo (.jr-console-panel)
     const consolePanel = document.createElement('section'); // Declara e inicializa variable local
@@ -736,7 +760,7 @@
 
     // 6. Navegación directa entre módulos del mismo nivel (⬅ Anterior / Siguiente ➡)
     const COURSE_MODULES = { // Mapa ordenado de carpetas de módulos por nivel
-        'GIT y GITHUB': ['01. Introduccion y Configuracion', '02. Primer Repositorio y Commits', '03. Repositorios Remotos y GitHub', '04. Ramas y Merge', '05. Resolucion de Conflictos', '06. Deshacer Cambios y Stash', '07. Rebase e Historial Limpio', '08. Pull Requests y Colaboracion', '09. Flujos de Trabajo y Versionado'],
+        'GIT y GITHUB': ['01. Introduccion y Configuracion', '02. Primer Repositorio y Commits', '03. Repositorios Remotos y GitHub', '04. Ramas y Merge', '05. Resolucion de Conflictos', '06. Deshacer Cambios y Stash', '07. Rebase e Historial Limpio', '08. Pull Requests y Colaboracion', '09. Flujos de Trabajo y Versionado', '10. Git Avanzado', '11. Seguridad y Buenas Practicas', '12. GitHub Actions y CI', '13. Funcionamiento Interno'],
         'HTML y CSS': ['01. HTML BASICO', '02. HTML avanzado', '03. CSS BASICO', '04. CSS avanzado', '05. Formularios', '06. Flexbox', '07. Grid', '08. Animaciones', '09. Funciones Avanzadas', '10. Responsive Design'],
         'JAVASCRIPT MID LEVEL': ['01. Window', '02. Objetos Barprop', '03. Location', '04. Screen y Scroll', '05. Resize y Move', '06. Eventos', '07. Switch', '08. Try-Catch', '09. Temporizadores', '10. Callbacks', '11. Promesas', '12. Async y Await', '13. Datos Estructurados (JSON)', '14. Expresiones Regulares', '15. Peticiones HTTP', '16. Ajax', '17. Fetch', '18. Libreria Axios', '19. Codigo Obsoleto', '20. Pestañas DevTools'],
         'JAVASCRIPT MASTER LEVEL': ['01. Modo Estricto', '02. Operador Ternario', '03. Funciones Flecha', '04. Prototipos', '05. Memoization', '06. Objeto Date', '07. Objeto Screen', '08. Navigator', '09. Matchmedia', '10. Visibility Change', '11. Historial', '12. Geolocalization', '13. Drag & Drop', '14. File Reader', '15. Canvas', '16. Local Storage', '17. Cookies', '18. IndexedDB', '19. Intersection Observer', '20. Apis', '21. Cache', '22. Notifications', '23. Web Workers', '24. Service Workers'],

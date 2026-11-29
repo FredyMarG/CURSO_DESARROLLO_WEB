@@ -1,4 +1,16 @@
-# Guía de Construcción — Git Rescue Center & Git Professional Workflow
+# Construye el Centro de Laboratorios Git
+
+El centro presenta comandos y resultados comprobables. Las operaciones Git se ejecutan en una terminal de práctica, y el navegador solo presenta y copia texto.
+
+## Estructura, interfaz y pruebas
+
+1. Crea `index.html` y carga `git-practice.css`. Usa una sección por laboratorio con tres partes: preparación, comandos y resultado esperado.
+2. Presenta cada comando en <code>code</code> y su acción en un botón adyacente. Añade <code>&lt;p id="copy-state" role="status"&gt;&lt;/p&gt;</code> para anunciar el resultado de la copia.
+3. Conecta el botón a <code>navigator.clipboard.writeText(code.textContent)</code>. Si la API falla, selecciona el texto sin alterar el contenido; anuncia que puede copiarse con teclado.
+4. Define el alcance de cada orden con <code>git -C ruta</code> en las pruebas. Asigna identidad ficticia de forma local y usa remotos bare dentro de la carpeta temporal.
+5. Ejecuta `node --test scripts/git-labs.test.cjs`. Contrasta salidas observables como etapas del índice, grafo de padres y referencias guardadas. En navegador comprueba la selección y copia con teclado.
+
+Si falla un comando, registra el subcomando y su directorio de trabajo antes de continuar. Prueba cada bloque partiendo del estado que exige; algunos ejemplos presuponen un primer commit.
 
 ## 1. Requisitos previos
 - Git instalado (`git --version`) y configuración local dentro de carpeta temporal (`$env:TEMP`).

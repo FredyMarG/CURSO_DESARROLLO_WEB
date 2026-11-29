@@ -45,6 +45,14 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Deshacer Cambios y Stash">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Distinguir un cambio en disco de un cambio preparado.</p>
+                <p><strong>Nuevo:</strong> Elegir restore, reset, revert o stash según qué se debe conservar.</p>
+                <p><strong>Al terminar:</strong> Recuperar un cambio y verificar el estado final sin perder la referencia.</p>
+                <p><a href="../Ejercicios/03. Rescate con Stash y Reset/index.html">Práctica recomendada</a> · <a href="../Proyectos/06. Git Rescue Center/index.html">Aplicación posterior</a>. Esta lección prepara la reescritura segura de una rama privada.</p>
+            </details>
             <div class="hero-slide">
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 06 · Rescate</span><span class="badge badge-cyan">git stash</span><span class="badge badge-purple">restore, reset y revert</span>
@@ -127,11 +135,11 @@ git commit --amend -m "feat: mensaje corregido"</code></pre>
             </div>
             <div class="glass-card">
                 <table class="compare-table">
-          <thead><tr><th>Comando</th><th>Mueve HEAD</th><th>Limpia Staging</th><th>Borra archivos locales</th></tr></thead>
+          <thead><tr><th>Comando</th><th>Mueve HEAD</th><th>Actualiza el índice</th><th>Efecto en el directorio de trabajo</th></tr></thead>
           <tbody>
-            <tr><td><code>git reset --soft HEAD~1</code></td><td>Sí</td><td>No (quedan listos para commit)</td><td>No</td></tr>
-            <tr><td><code>git reset --mixed HEAD~1</code></td><td>Sí</td><td>Sí (vuelven a Working Tree)</td><td>No</td></tr>
-            <tr><td><code>git reset --hard HEAD~1</code></td><td>Sí</td><td>Sí</td><td><strong>Sí (¡se pierden!)</strong></td></tr>
+            <tr><td><code>git reset --soft HEAD~1</code></td><td>Sí</td><td>No</td><td>Conserva los archivos y las ediciones.</td></tr>
+            <tr><td><code>git reset --mixed HEAD~1</code></td><td>Sí</td><td>Sí, copia el commit elegido.</td><td>Conserva las ediciones en disco.</td></tr>
+            <tr><td><code>git reset --hard HEAD~1</code></td><td>Sí</td><td>Sí, copia el commit elegido.</td><td>Sobrescribe cambios rastreados y puede eliminar archivos sin rastrear que impidan la restauración.</td></tr>
           </tbody>
         </table>
             </div>
@@ -171,12 +179,12 @@ git switch -c rescate &lt;hash&gt;</code></pre>
             </div>
             <div class="glass-card">
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-      <button type="button" class="preset-btn" data-act="soft">reset --soft HEAD~1</button>
-      <button type="button" class="preset-btn" data-act="mixed">reset --mixed HEAD~1</button>
-      <button type="button" class="preset-btn" data-act="hard">reset --hard HEAD~1</button>
-      <button type="button" class="preset-btn" data-act="revert">git revert c2</button>
+      <button type="button" class="preset-btn" data-undo="soft">reset --soft HEAD~1</button>
+      <button type="button" class="preset-btn" data-undo="mixed">reset --mixed HEAD~1</button>
+      <button type="button" class="preset-btn" data-undo="hard">reset --hard HEAD~1</button>
+      <button type="button" class="preset-btn" data-undo="revert">git revert c002</button>
     </div>
-    <div id="undoOut" class="code-box" style="min-height:120px;line-height:1.7;"></div>
+    <pre id="undoOut" role="status" class="code-box" style="min-height:120px;line-height:1.7;"></pre>
             </div>
         </section>
 
@@ -186,7 +194,12 @@ git switch -c rescate &lt;hash&gt;</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
                 <h2 class="slide-title">Comprueba lo aprendido</h2>
             </div>
-            <div class="glass-card quiz-box">
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
                 
                 <div class="quiz-question" data-answer="a" data-ok="Correcto: git stash guarda tus cambios en una pila temporal." data-err="Para guardar cambios temporales usa git stash.">
                     <div class="quiz-q-title">1. ¿Qué comando guarda tus cambios temporales sin hacer commit para poder cambiar de rama?</div>
@@ -195,7 +208,7 @@ git switch -c rescate &lt;hash&gt;</code></pre>
                         <button class="quiz-option" data-opt="b">git revert</button>
                         <button class="quiz-option" data-opt="c">git clone</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Exacto: git revert crea un commit inverso sin reescribir el historial público." data-err="En ramas compartidas usa git revert.">
                     <div class="quiz-q-title">2. ¿Qué comando debes usar para deshacer un commit que YA subiste a una rama compartida en GitHub?</div>
@@ -204,7 +217,7 @@ git switch -c rescate &lt;hash&gt;</code></pre>
                         <button class="quiz-option" data-opt="b">git revert</button>
                         <button class="quiz-option" data-opt="c">git rm -rf</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="c" data-ok="Correcto: --soft solo mueve HEAD y mantiene Staging intacto." data-err="--soft mantiene tus cambios en el Staging Area.">
                     <div class="quiz-q-title">3. ¿Cuál modo de git reset conserva tus archivos editados y los deja en Staging?</div>
@@ -213,7 +226,7 @@ git switch -c rescate &lt;hash&gt;</code></pre>
                         <button class="quiz-option" data-opt="b">--mixed</button>
                         <button class="quiz-option" data-opt="c">--soft</button>
                     </div>
-                    <div class="quiz-feedback"></div>
+                    <div class="quiz-feedback" role="status"></div>
                 </div>
             </div>
         </section>
@@ -243,7 +256,7 @@ git switch -c rescate &lt;hash&gt;</code></pre>
 &lt;/script&gt;">Pila de git stash</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const casos = [
     &quot;Cambio sin git add -&gt; git restore archivo&quot;,
@@ -253,7 +266,7 @@ git switch -c rescate &lt;hash&gt;</code></pre>
   ];
   document.getElementById(&quot;out&quot;).innerHTML = casos.map(c =&gt; `&lt;div&gt;• ${c}&lt;/div&gt;`).join(&quot;&quot;);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
         </section>
@@ -265,20 +278,13 @@ git switch -c rescate &lt;hash&gt;</code></pre>
         <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
     </div>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <script>
-        (function () {
-            
-      const out = document.getElementById('undoOut');
-      const map = {
-        soft: 'Commits: [c1] | Staging: cambios de c2 listos | Disco: intacto. Ideal para rehacer el mensaje o agrupar.',
-        mixed: 'Commits: [c1] | Staging: vacío | Disco: cambios de c2 sin stagear. (Modo por defecto de reset).',
-        hard: 'Commits: [c1] | Staging: vacío | Disco: ❌ cambios de c2 eliminados.',
-        revert: 'Commits: [c1, c2, "Revert c2"] | Historial intacto -> ✅ Seguro para ramas ya subidas a GitHub.'
-      };
-      out.textContent = 'Estado inicial: Commits [c1, c2]. Elige una operación arriba.';
-      document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { out.textContent = map[b.dataset.act]; });
-    
-        })();
-    </script>
+    <!-- El simulador y esta demostracion usan el mismo modelo de snapshots que los ejercicios. -->
+    <script src="../git-simulator.js" defer></script>
+    <script src="../git-module-demos.js" defer></script>
+    <section class="git-practice" data-git-lesson="6" aria-label="Práctica del módulo">
+        <a href="../Ejercicios/03. Rescate con Stash y Reset/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../git-practice.css">
+    <script src="../git-lesson.js" defer></script>
 </body>
 </html>

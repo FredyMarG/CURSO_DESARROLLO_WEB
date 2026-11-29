@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <!-- Diseño responsivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ejercicio 01: Simulador Terminal Git | Curso Desarrollo Web</title>
+    <title>Ejercicio 03: Simulador Terminal Git | Curso Desarrollo Web</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -99,9 +99,9 @@
     <div class="glow glow-2"></div>
 
     <div class="wrap">
-        <span class="hero-badge">EJERCICIO 01 · LABORATORIO CLI INTERACTIVO</span>
+        <span class="hero-badge">EJERCICIO 03 · LABORATORIO CLI INTERACTIVO</span>
         <h1>🔀 Simulador Terminal Git</h1>
-        <p class="sub">Completa las 5 misiones escribiendo comandos reales o pulsando los atajos sugeridos en la terminal.</p>
+        <p class="sub">Practica snapshots, índice y ramas en un modelo local. La terminal interpreta solo las operaciones documentadas. Usa help para verlas y las flechas para recuperar comandos.</p>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
         <div class="grid">
@@ -111,7 +111,7 @@
                 <div class="win-banner" id="winBanner">🎉 ¡Todas las misiones completadas! Ya dominas el ciclo inicial de Git.</div>
                 <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
                     <strong style="font-size:.86rem;color:var(--muted);">Estado en vivo del repositorio:</strong>
-                    <div id="liveState" style="margin-top:6px;"></div>
+                    <div id="liveState" style="margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;"></div>
                 </div>
             </section>
 
@@ -121,7 +121,7 @@
                         <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
                         <span>bash — ~/mi-proyecto</span>
                     </div>
-                    <div class="term" id="termOut"></div>
+                    <div class="term" id="termOut" role="log" aria-label="Salida de la terminal"></div>
                 </div>
 
                 <div class="chips" aria-label="Comandos rápidos">
@@ -134,129 +134,163 @@
                 </div>
 
                 <form class="prompt-row" id="cmdForm">
-                    <input id="cmdInput" class="prompt-input" placeholder="Escribe un comando Git (ej. git init)..." autocomplete="off" />
+                    <input id="cmdInput" class="prompt-input" aria-label="Comando Git simulado" placeholder="Escribe git init..." autocomplete="off" maxlength="512" />
                     <button type="submit" class="btn primary">Ejecutar</button>
                 </form>
+                <fieldset>
+                    <legend>Árbol de trabajo</legend>
+                    <label for="pathEditor">Archivo</label>
+                    <select id="pathEditor">
+                        <option>index.html</option><option>app.js</option><option>notas.txt</option>
+                    </select>
+                    <label for="fileEditor">Nuevo contenido</label>
+                    <textarea id="fileEditor" rows="3" maxlength="4000" style="max-width:100%"></textarea>
+                    <button type="button" class="chip" id="editFile">Guardar cambio en disco</button>
+                    <button type="button" class="chip" id="deleteFile">Eliminar del disco simulado</button>
+                    <button type="button" class="chip" id="resetTerminal">Reiniciar práctica</button>
+                </fieldset>
             </section>
         </div>
     </div>
 
+    <script src="../../git-simulator.js"></script>
     <script>
         "use strict"; // Activa el modo estricto de JavaScript
 
-        // Estado simulado del repositorio local
-        const state = { initialized: false, staged: false, commits: [], branch: "main", branches: ["main"], viewedLog: false };
-        // Referencia o variable de estado local
+        const model = window.CursoGit;
+        let state = model.initial();
+        const storageKey = 'curso_git_terminal_journal_v1';
+        const journal = [];
+        try {
+            const saved = JSON.parse(localStorage.getItem(storageKey));
+            if (Array.isArray(saved) && saved.length <= 150) {
+                for (const entry of saved) {
+                    if (typeof entry === 'string' && entry.length <= 512) {
+                        const result = model.execute(state, entry);
+                        if (result.ok) { state = result.state; journal.push(entry); }
+                    } else if (entry && ['index.html', 'app.js', 'notas.txt'].includes(entry.file)
+                        && (entry.value === null || (typeof entry.value === 'string' && entry.value.length <= 4000))) {
+                        state = model.edit(state, entry.file, entry.value);
+                        journal.push(entry);
+                    }
+                }
+            }
+        } catch { /* Conserva un escenario utilizable si el almacenamiento no está disponible. */ }
         const missions = [
-            { id: "init", text: "1. Inicializa el repositorio (git init)", check: () => state.initialized },
-            { id: "add", text: "2. Prepara index.html y app.js (git add .)", check: () => state.staged || state.commits.length > 0 },
-            { id: "commit", text: "3. Guarda tu primer commit (git commit -m \"...\")", check: () => state.commits.length > 0 },
-            { id: "branch", text: "4. Crea y cambia a una rama (git switch -c feat/ui)", check: () => state.branches.length > 1 && state.branch !== "main" },
-            { id: "log", text: "5. Consulta el historial (git log)", check: () => state.viewedLog === true }
+            ['Inicializa el repositorio', () => state.initialized],
+            ['Prepara index.html y app.js', () => ['index.html', 'app.js'].every(file =>
+                Object.hasOwn(state.index, file) || Object.hasOwn(model.snapshot(state), file))],
+            ['Crea el primer commit', () => Object.keys(state.commits).length > 0],
+            ['Crea y activa otra rama', () => Object.keys(state.branches).length > 1 && !!state.branch && state.branch !== 'main'],
+            ['Consulta el historial de la rama', () => state.viewedLog]
         ];
+        const termOut = document.getElementById('termOut');
+        const cmdInput = document.getElementById('cmdInput');
+        const missionsEl = document.getElementById('missions');
+        const liveState = document.getElementById('liveState');
+        const commandHistory = [];
+        let cursor = 0;
 
-        // Referencia o variable de estado local
-        const termOut = document.getElementById("termOut");
-        // Referencia o variable de estado local
-        const cmdInput = document.getElementById("cmdInput");
-        // Referencia o variable de estado local
-        const missionsEl = document.getElementById("missions");
-        // Referencia o variable de estado local
-        const liveState = document.getElementById("liveState");
-        // Referencia o variable de estado local
-        const progressFill = document.getElementById("progressFill");
-        // Referencia o variable de estado local
-        const missionCount = document.getElementById("missionCount");
-        // Referencia o variable de estado local
-        const winBanner = document.getElementById("winBanner");
+        function save(entry) {
+            if (entry !== undefined) journal.push(entry);
+            if (journal.length > 150) {
+                printLine('Límite del historial guardado. Puedes continuar en esta sesión.');
+                return;
+            }
+            try { localStorage.setItem(storageKey, JSON.stringify(journal)); } catch { /* La terminal sigue disponible. */ }
+        }
 
-        // Imprime una línea en la terminal simulada
-        function printLine(text, color = "#e2e8f0") {
-            // Referencia o variable de estado local
-            const div = document.createElement("div");
-            div.style.color = color;
-            div.textContent = text;
-            termOut.appendChild(div);
+        function printLine(text, color = '#e2e8f0') {
+            const line = document.createElement('div');
+            line.style.color = color;
+            line.style.whiteSpace = 'pre-wrap';
+            line.textContent = text;
+            termOut.append(line);
             termOut.scrollTop = termOut.scrollHeight;
         }
 
-        // Actualiza misiones, barra de progreso y estado visual
         function renderUI() {
-            // Referencia o variable de estado local
-            let done = 0;
-            missionsEl.innerHTML = missions.map(m => {
-                // Referencia o variable de estado local
-                const ok = m.check();
-                if (ok) done++;
-                return `<div class="mission ${ok ? "done" : ""}"><span>${m.text}</span><span>${ok ? "✅" : "⏳"}</span></div>`;
-            }).join("");
-            missionCount.textContent = `${done}/${missions.length}`;
-            progressFill.style.width = `${(done / missions.length) * 100}%`;
-            winBanner.style.display = done === missions.length ? "block" : "none";
-            liveState.innerHTML = `
-                <span class="state-pill">Repo: ${state.initialized ? "Activo (.git)" : "Sin inicializar"}</span>
-                <span class="state-pill">Rama: ${state.branch}</span>
-                <span class="state-pill">Staging: ${state.staged ? "Listo" : "Vacío"}</span>
-                <span class="state-pill">Commits: ${state.commits.length}</span>
-            `;
+            const progress = missions.map(([, check]) => check());
+            missionsEl.replaceChildren(...missions.map(([label], index) => {
+                const row = document.createElement('p');
+                row.textContent = (progress[index] ? 'Completada: ' : 'Pendiente: ') + label;
+                return row;
+            }));
+            const done = progress.filter(Boolean).length;
+            document.getElementById('missionCount').textContent = done + '/' + missions.length;
+            document.getElementById('progressFill').style.width = (100 * done / missions.length) + '%';
+            document.getElementById('winBanner').style.display = done === missions.length ? 'block' : 'none';
+            liveState.textContent = [
+                'HEAD: ' + (state.branch ?? model.head(state)),
+                'Disco: ' + (Object.keys(state.disk).join(', ') || '(vacío)'),
+                'Índice: ' + (Object.keys(state.index).join(', ') || '(vacío)'),
+                'Snapshot HEAD: ' + (Object.keys(model.snapshot(state)).join(', ') || '(sin archivos)'),
+                'Estado: ' + (model.status(state).join(' · ') || 'limpio')
+            ].join('\n');
         }
 
-        // Procesa comandos escritos o seleccionados mediante chips
-        function runCommand(raw) {
-            printLine(`$ ${raw}`, "#38bdf8");
-            if (raw === "clear") { termOut.innerHTML = ""; return; }
-            if (raw === "help") { printLine("Prueba: git init -> git add . -> git commit -m \"feat: inicio\" -> git switch -c feat/ui -> git log"); return; }
-            if (raw === "git init") {
-                state.initialized = true;
-                printLine("Initialized empty Git repository in ~/mi-proyecto/.git/", "#10b981");
-            } else if (!state.initialized) {
-                printLine("fatal: not a git repository (ejecuta primero git init)", "#f87171");
-            } else if (raw === "git status") {
-                printLine(`On branch ${state.branch}`);
-                printLine(state.staged ? "Changes to be committed: index.html, app.js" : state.commits.length ? "nothing to commit, working tree clean" : "Untracked files: index.html, app.js");
-            } else if (raw === "git add ." || raw.startsWith("git add ")) {
-                state.staged = true;
-                printLine("Archivos movidos al Staging Area.", "#10b981");
-            } else if (/^git commit -m ["'].+["']$/.test(raw)) {
-                if (!state.staged) { printLine("nothing added to commit (usa git add . primero)", "#fbbf24"); }
-                else {
-                    // Referencia o variable de estado local
-                    const msg = raw.match(/["'](.+)["']/)[1];
-                    state.commits.unshift({ hash: Math.random().toString(16).slice(2, 9), msg, branch: state.branch });
-                    state.staged = false;
-                    printLine(`[${state.branch} ${state.commits[0].hash}] ${msg}`, "#10b981");
-                }
-            } else if (/^git (switch -c|checkout -b)\s+\S+$/.test(raw)) {
-                // Referencia o variable de estado local
-                const br = raw.split(/\s+/).pop();
-                if (!state.branches.includes(br)) state.branches.push(br);
-                state.branch = br;
-                printLine(`Switched to a new branch '${br}'`, "#10b981");
-            } else if (raw.startsWith("git log")) {
-                state.viewedLog = true;
-                if (!state.commits.length) printLine("fatal: your current branch does not have any commits yet", "#fbbf24");
-                else state.commits.forEach(c => printLine(`${c.hash} (${c.branch}) ${c.msg}`));
-            } else if (raw === "git diff --cached --name-status") {
-                printLine(state.staged ? "A\tindex.html\nD\tassets/logo.svg (eliminación simulada)" : "Sin cambios preparados en Staging.", "#fbbf24");
-            } else if (raw.startsWith("git restore --staged")) {
-                state.staged = false;
-                printLine("Cambio sacado del Staging Area conservando tu archivo en disco.", "#10b981");
-            } else {
-                printLine(`Comando no reconocido en el simulador: ${raw}. Escribe 'help'.`, "#f87171");
+        function runCommand(command) {
+            commandHistory.push(command);
+            cursor = commandHistory.length;
+            if (command === 'clear') {
+                termOut.replaceChildren();
+                return;
             }
+            printLine('$ ' + command, '#38bdf8');
+            if (command === 'help') {
+                printLine('Comandos: git init; git status -s; git add . o ruta; git diff --cached; git rm --cached ruta; git restore --staged -- ruta; git commit -m "mensaje"; git log; git branch; git switch -c rama; git switch rama; git switch --detach c001.');
+                return;
+            }
+            const result = model.execute(state, command);
+            state = result.state;
+            if (result.ok) save(command);
+            printLine(result.message, result.ok ? '#e2e8f0' : '#fca5a5');
             renderUI();
         }
 
-        // Registra manejador de evento interactivo
-        document.getElementById("cmdForm").addEventListener("submit", (e) => {
-            e.preventDefault();
-            const raw = cmdInput.value.trim();
-            if (!raw) return;
-            cmdInput.value = "";
-            runCommand(raw);
+        document.getElementById('cmdForm').addEventListener('submit', event => {
+            event.preventDefault();
+            const command = cmdInput.value.trim();
+            if (!command) return;
+            cmdInput.value = '';
+            runCommand(command);
         });
-        document.querySelectorAll(".chip[data-cmd]").forEach(btn => {
-            btn.addEventListener("click", () => runCommand(btn.dataset.cmd));
+        cmdInput.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+            if (!commandHistory.length) return;
+            event.preventDefault();
+            cursor = Math.max(0, Math.min(commandHistory.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
+            cmdInput.value = commandHistory[cursor] || '';
+        });
+        document.querySelectorAll('.chip[data-cmd]').forEach(button => {
+            button.addEventListener('click', () => runCommand(button.dataset.cmd));
+        });
+        document.getElementById('editFile').addEventListener('click', () => {
+            const file = document.getElementById('pathEditor').value;
+            const value = document.getElementById('fileEditor').value;
+            state = model.edit(state, file, value);
+            save({ file, value });
+            printLine('Edición en el árbol de trabajo: ' + file);
+            renderUI();
+        });
+        document.getElementById('deleteFile').addEventListener('click', () => {
+            const file = document.getElementById('pathEditor').value;
+            state = model.edit(state, file, null);
+            save({ file, value: null });
+            printLine('Eliminación simulada en disco: ' + file);
+            renderUI();
+        });
+        document.getElementById('resetTerminal').addEventListener('click', () => {
+            state = model.initial();
+            journal.length = 0;
+            save();
+            commandHistory.length = 0;
+            cursor = 0;
+            termOut.replaceChildren();
+            cmdInput.value = '';
+            printLine('Repositorio de práctica reiniciado.');
+            renderUI();
+            cmdInput.focus();
         });
 
         // Diccionario buscable de comandos Git esenciales

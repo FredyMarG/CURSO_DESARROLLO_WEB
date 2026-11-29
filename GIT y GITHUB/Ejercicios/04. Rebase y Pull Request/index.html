@@ -4,7 +4,7 @@
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ejercicio 04: Rebase Interactivo y Pull Request | Curso Desarrollo Web</title>
+    <title>Ejercicio 12: Rebase Interactivo y Pull Request | Curso Desarrollo Web</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -56,31 +56,34 @@
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="wrap">
-        <span class="hero-badge">EJERCICIO 04 · REBASE INTERACTIVO &amp; PULL REQUEST</span>
+        <span class="hero-badge">EJERCICIO 12 · REBASE INTERACTIVO &amp; PULL REQUEST</span>
         <h1>🧬 Limpia tu Historial y Prepara tu PR</h1>
         <p style="color:var(--muted);margin-top:6px;">Aplica <code>squash</code> para compactar commits ruidosos antes de abrir un Pull Request profesional.</p>
 
         <div class="grid">
             <section class="card">
                 <h2 style="font-size:1.1rem;">1. Plan de <code>git rebase -i HEAD~4</code></h2>
-                <p style="color:var(--muted);font-size:.88rem;margin:6px 0 10px;">Deja el primer commit en <code>pick</code>, une los 2 commits de "wip/typo" con <code>squash</code> y descarta el de pruebas basura con <code>drop</code>.</p>
+                <p style="color:var(--muted);font-size:.88rem;margin:6px 0 10px;">Reproduce la serie privada sobre main. Conserva formulario, estilos y etiqueta en un solo commit. Quita el registro temporal. El CSS y la etiqueta necesitan que el formulario ya exista.</p>
                 <div class="row"><span>a101 feat: crea formulario</span><select id="c1"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
                 <div class="row"><span>b202 wip css</span><select id="c2"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
                 <div class="row"><span>c303 fix typo label</span><select id="c3"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
                 <div class="row"><span>d404 console.log temporal</span><select id="c4"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
                 <button type="button" class="btn primary" id="checkRebase" style="margin-top:12px;">✅ Ejecutar Rebase Interactivo</button>
-                <div class="fb" id="rbFb"></div>
+                <button type="button" class="btn" id="reset-rebase">Restablecer plan</button>
+                <pre id="rebase-graph" aria-label="Historial simulado" style="white-space:pre-wrap">base → main: cambios publicados
+base → a101 → b202 → c303 → d404 (rama privada)</pre>
+                <div class="fb" id="rbFb" role="status"></div>
             </section>
 
             <section class="card">
                 <h2 style="font-size:1.1rem;">2. Cierre de Issue y Seguridad del PR</h2>
                 <p style="color:var(--muted);font-size:.88rem;margin:6px 0 10px;">Escribe la palabra clave de GitHub para cerrar el Issue <strong>#35</strong> al hacer merge y marca las verificaciones:</p>
-                <input id="issueInput" placeholder="Ej: Closes #35" style="width:100%;padding:10px;margin-bottom:10px;" />
+                <input id="issueInput" aria-label="Referencia de cierre del issue" placeholder="Ej: Closes #35" style="width:100%;padding:10px;margin-bottom:10px;" />
                 <label style="display:block;margin:6px 0;font-size:.9rem;"><input type="checkbox" id="chk1"> Pasaron los tests (<code>npm test</code>)</label>
                 <label style="display:block;margin:6px 0;font-size:.9rem;"><input type="checkbox" id="chk2"> Sin archivos <code>.env</code> ni secretos</label>
                 <label style="display:block;margin:6px 0;font-size:.9rem;"><input type="checkbox" id="chk3"> Rama actualizada con <code>main</code></label>
                 <button type="button" class="btn primary" id="checkPr" style="margin-top:12px;">🤝 Validar Pull Request</button>
-                <div class="fb" id="prFb"></div>
+                <div class="fb" id="prFb" role="status"></div>
             </section>
         </div>
     </div>
@@ -88,7 +91,38 @@
     <script>
         "use strict"; // Activa el modo estricto de JavaScript
 
-        // Valida la estrategia de rebase interactivo
+        const rows = ["c1", "c2", "c3", "c4"].map(id => document.getElementById(id).parentElement);
+        const graph = document.getElementById("rebase-graph");
+        const originalGraph = graph.textContent;
+        const checkButton = document.getElementById("checkRebase");
+        let rewritten = false;
+        for (const row of rows) {
+            const select = row.querySelector("select");
+            select.setAttribute("aria-label", "Acción para " + row.querySelector("span").textContent);
+            select.append(new Option("fixup", "fixup"));
+            const up = document.createElement("button");
+            up.type = "button";
+            up.className = "btn";
+            up.textContent = "Subir";
+            up.setAttribute("aria-label", "Subir " + row.querySelector("span").textContent);
+            up.addEventListener("click", () => {
+                if (rows.includes(row.previousElementSibling)) row.parentNode.insertBefore(row, row.previousElementSibling);
+                up.focus();
+            });
+            row.append(up);
+        }
+        document.getElementById("reset-rebase").onclick = () => {
+            for (const row of rows) {
+                row.querySelector("select").value = "pick";
+                checkButton.before(row);
+            }
+            rewritten = false;
+            graph.textContent = originalGraph;
+            document.getElementById("rbFb").className = "fb";
+            document.getElementById("prFb").className = "fb";
+        };
+
+        // Cada paso mueve o combina una parte del cambio sobre la rama reconstruida.
         document.getElementById("checkRebase").onclick = () => {
             // Referencia o variable de estado local
             const v1 = document.getElementById("c1").value;
@@ -100,12 +134,18 @@
             const v4 = document.getElementById("c4").value;
             // Referencia o variable de estado local
             const fb = document.getElementById("rbFb");
-            if (v1 === "pick" && v2 === "squash" && v3 === "squash" && v4 === "drop") {
+            const order = [...rows[0].parentNode.querySelectorAll(".row")].filter(row => rows.includes(row));
+            const squashOrFixup = action => ["squash", "fixup"].includes(action);
+            rewritten = v1 === "pick" && squashOrFixup(v2) && squashOrFixup(v3) && v4 === "drop"
+                && [rows[1], rows[2]].every(row => order.indexOf(row) > order.indexOf(rows[0]));
+            if (rewritten) {
+                graph.textContent = "base → main: cambios publicados → a101′: formulario, estilos y etiqueta";
                 fb.className = "fb ok";
-                fb.textContent = "✅ ¡Historial impecable! 4 commits ruidosos compactados en 1 solo commit limpio.";
+                fb.textContent = "Resultado verificado: un commit sobre main conserva los tres cambios requeridos.";
             } else {
+                graph.textContent = originalGraph;
                 fb.className = "fb err";
-                fb.textContent = "❌ Revisa: el primero va en pick, los wip/typo en squash y el console.log temporal en drop.";
+                fb.textContent = "Revisa las dependencias: conserva el formulario antes de sus correcciones y omite el registro temporal.";
             }
         };
 
@@ -119,12 +159,12 @@
             const okIssue = /^(closes|fixes|resolves)\s+#35$/i.test(txt);
             // Referencia o variable de estado local
             const fb = document.getElementById("prFb");
-            if (okIssue && okChecks) {
+            if (okIssue && okChecks && rewritten) {
                 fb.className = "fb ok";
-                fb.textContent = "✅ ¡Pull Request listo para Code Review y Merge! GitHub cerrará #35 automáticamente.";
+                fb.textContent = "PR simulado listo para revisión. GitHub cierra el issue al integrar hacia la rama predeterminada si aplican las palabras clave.";
             } else {
                 fb.className = "fb err";
-                fb.textContent = "❌ Escribe exactamente 'Closes #35' (o Fixes/Resolves #35) y marca los 3 checks.";
+                fb.textContent = "Verifica primero el historial, enlaza el issue #35 y marca las tres comprobaciones.";
             }
         };
     </script>
