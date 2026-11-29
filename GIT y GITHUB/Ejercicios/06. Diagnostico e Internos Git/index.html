@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html
+     Título: Ejercicio 06: Diagnóstico, Rescate e Internos de Git
+     Propósito: práctica guiada y autónoma sobre origin erróneo, archivo D en staging,
+                detached HEAD, reflog, worktree, blame, cat-file y CI defectuoso.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ejercicio interactivo de diagnóstico Git: origin, detached HEAD, staging D, reflog, cat-file y GitHub Actions." />
+  <title>Ejercicio 06: Diagnóstico e Internos Git | Curso Desarrollo Web</title>
+  <link rel="stylesheet" href="../../git-hud.css" />
+  <script src="../../git-hud.js" defer></script>
+  <style>
+    :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(255,255,255,.12); --git:#f05032; --cyan:#38bdf8; --ok:#34d399; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; min-height:100vh; padding:28px 16px 96px; line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; display:grid; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    .badge { display:inline-block; font-family:monospace; font-size:.75rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:8px; }
+    h1 { font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:6px; }
+    .scenario { padding:14px; border-radius:12px; background:rgba(2,6,23,.65); border:1px solid var(--border); margin-top:12px; display:grid; gap:8px; }
+    .scenario.is-ok { border-color:rgba(52,211,153,.55); background:rgba(16,185,129,.1); }
+    .row { display:flex; gap:8px; flex-wrap:wrap; }
+    input { flex:1; min-width:240px; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:#0b1120; color:#fff; font-family:ui-monospace,Consolas,monospace; font-size:.86rem; }
+    .btn { border:0; border-radius:8px; padding:9px 14px; font-weight:700; cursor:pointer; background:var(--cyan); color:#070a13; font-size:.85rem; }
+    .btn-ghost { background:rgba(255,255,255,.08); color:#e2e8f0; border:1px solid var(--border); }
+    .fb { font-size:.86rem; color:var(--muted); }
+    .hint-box { font-size:.84rem; color:#fde68a; background:rgba(251,191,36,.1); padding:8px 10px; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <span class="badge">EJERCICIO 06 · DIAGNÓSTICO, RESCATE E INTERNOS GIT</span>
+      <h1>🔬 Diagnóstico e Internos de Git</h1>
+      <p style="color:var(--muted);">Resuelve 5 incidentes reales escribiendo comandos válidos equivalentes (no evalúa una única cadena rígida). Las pistas y soluciones permanecen ocultas hasta que las solicites.</p>
+      <p id="scoreLine" style="margin-top:10px;color:var(--ok);font-weight:700;">Progreso: 0 / 5 incidentes resueltos</p>
+    </section>
+
+    <section class="card" id="incidentsWrap"></section>
+  </main>
+
+  <script>
+    "use strict";
+    // Incidentes de diagnóstico con múltiples respuestas válidas por comportamiento
+    const INCIDENTS = [
+      {
+        id: "inc-deleted",
+        title: "1. Archivo marcado como 'D' en git diff --cached --name-status pero existe en disco",
+        prompt: "Deseas cancelar únicamente la eliminación preparada de src/app.js sin usar reset --hard ni perder otras ediciones.",
+        hint: "Usa git restore sobre el índice (--staged) indicando la ruta exacta.",
+        solution: "git restore --staged -- src/app.js (o git reset HEAD -- src/app.js)",
+        validate: (cmd) => /git\s+restore\s+--staged\s+(--\s+)?src\/app\.js/i.test(cmd) || /git\s+reset\s+(HEAD\s+)?(--\s+)?src\/app\.js/i.test(cmd)
+      },
+      {
+        id: "inc-origin",
+        title: "2. URL incorrecta en el remoto origin",
+        prompt: "El remoto 'origin' apunta a una URL equivocada. Actualízala a https://github.com/equipo/app.git sin borrar ramas.",
+        hint: "El subcomando de git remote para cambiar la URL existente es set-url.",
+        solution: "git remote set-url origin https://github.com/equipo/app.git",
+        validate: (cmd) => /git\s+remote\s+set-url\s+origin\s+https:\/\/github\.com\/equipo\/app\.git/i.test(cmd)
+      },
+      {
+        id: "inc-detached",
+        title: "3. Trabajas en Detached HEAD y necesitas guardar tus nuevos commits en una rama",
+        prompt: "Crea una rama llamada 'rescate' desde el commit actual en Detached HEAD y cámbiate a ella.",
+        hint: "Usa git switch -c o git checkout -b.",
+        solution: "git switch -c rescate (o git checkout -b rescate)",
+        validate: (cmd) => /git\s+(switch\s+-c|checkout\s+-b)\s+rescate/i.test(cmd)
+      },
+      {
+        id: "inc-catfile",
+        title: "4. Inspeccionar el tree y commit padre de HEAD",
+        prompt: "Imprime el contenido legible del objeto commit actual apuntado por HEAD.",
+        hint: "Usa el comando de bajo nivel git cat-file con la bandera -p.",
+        solution: "git cat-file -p HEAD",
+        validate: (cmd) => /git\s+cat-file\s+-p\s+HEAD/i.test(cmd)
+      },
+      {
+        id: "inc-worktree",
+        title: "5. Abrir la rama 'main' en otra carpeta sin hacer stash",
+        prompt: "Crea un worktree paralelo en ../hotfix-dir apuntando a la rama main.",
+        hint: "Usa git worktree add <carpeta> <rama>.",
+        solution: "git worktree add ../hotfix-dir main",
+        validate: (cmd) => /git\s+worktree\s+add\s+\.\.\/hotfix-dir\s+main/i.test(cmd)
+      }
+    ];
+
+    const wrap = document.getElementById("incidentsWrap");
+    const scoreLine = document.getElementById("scoreLine");
+    const solved = new Set();
+
+    function updateScore() {
+      scoreLine.textContent = `Progreso: ${solved.size} / ${INCIDENTS.length} incidentes resueltos`;
+    }
+
+    INCIDENTS.forEach((inc) => {
+      const box = document.createElement("article");
+      box.className = "scenario";
+      box.innerHTML = `
+        <h3>${inc.title}</h3>
+        <p style="font-size:.9rem;color:#cbd5e1;">${inc.prompt}</p>
+        <div class="row">
+          <input type="text" placeholder="Escribe el comando Git..." aria-label="${inc.title}" />
+          <button type="button" class="btn" data-check>Comprobar</button>
+          <button type="button" class="btn btn-ghost" data-hint>💡 Pista</button>
+          <button type="button" class="btn btn-ghost" data-sol>👁️ Solución</button>
+        </div>
+        <p class="fb" data-fb></p>
+        <div class="hint-box" data-hint-box hidden>${inc.hint}</div>
+        <div class="hint-box" data-sol-box hidden style="border-left:3px solid var(--ok);color:#d1fae5;">${inc.solution}</div>
+      `;
+
+      const input = box.querySelector("input");
+      const fb = box.querySelector("[data-fb]");
+      const hintBox = box.querySelector("[data-hint-box]");
+      const solBox = box.querySelector("[data-sol-box]");
+
+      box.querySelector("[data-check]").addEventListener("click", () => {
+        const val = input.value.trim();
+        if (inc.validate(val)) {
+          solved.add(inc.id);
+          box.classList.add("is-ok");
+          fb.textContent = "✅ Correcto: estado del repositorio diagnosticado y resuelto sin pérdida.";
+          fb.style.color = "#6ee7b7";
+        } else {
+          fb.textContent = "❌ Ese comando no resuelve este incidente exactamente. Revisa banderas y ruta.";
+          fb.style.color = "#fda4af";
+        }
+        updateScore();
+      });
+
+      box.querySelector("[data-hint]").addEventListener("click", () => {
+        hintBox.hidden = !hintBox.hidden;
+      });
+      box.querySelector("[data-sol]").addEventListener("click", () => {
+        solBox.hidden = !solBox.hidden;
+      });
+
+      wrap.appendChild(box);
+    });
+  </script>
+</body>
+</html>

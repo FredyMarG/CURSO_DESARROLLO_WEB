@@ -3,95 +3,253 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Visualizador paso a paso de algoritmos de ordenamiento y búsqueda en JS Mid." />
+  <meta name="description" content="Visualizador paso a paso de Bubble, Selection, Insertion, Quick Sort y Búsqueda Lineal/Binaria en JS Mid." />
   <title>Algorithm Visualizer | JavaScript Mid</title>
   <link rel="stylesheet" href="../../../RESOURCES COURSE/exercises/ejercicios-neon.css" />
   <script src="../../../RESOURCES COURSE/exercises/ejercicios-neon.js" defer></script>
   <style>
     * { box-sizing:border-box; }
     body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:920px; margin:0 auto; display:grid; gap:16px; }
+    .shell { max-width:980px; margin:0 auto; display:grid; gap:16px; }
     .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
-    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-    .btn { border:0; border-radius:10px; padding:9px 15px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+    select, input { padding:8px 12px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; }
+    .btn { border:0; border-radius:10px; padding:9px 14px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
     .bars { display:flex; align-items:flex-end; gap:8px; height:220px; padding:16px; background:#020617; border-radius:12px; border:1px solid rgba(255,255,255,.08); }
-    .bar { flex:1; background:#38bdf8; border-radius:6px 6px 0 0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; font-size:.8rem; font-weight:700; color:#070a13; transition:height .2s, background .2s; }
+    .bar { flex:1; background:#38bdf8; border-radius:6px 6px 0 0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; font-size:.8rem; font-weight:700; color:#070a13; transition:height .16s, background .16s; }
     .bar.active { background:#facc15; }
     .bar.sorted { background:#34d399; }
+    .bar.found { background:#fb7185; color:#fff; }
   </style>
 </head>
 <body>
   <main class="shell">
     <section class="card">
-      <h1>📊 Algorithm Visualizer (Bubble Sort &amp; Binary Search)</h1>
-      <p style="color:#94a3b8;">Observa paso a paso cómo compara e intercambia elementos Bubble Sort sobre un dataset fijo.</p>
-      <div class="controls" style="margin-top:14px;">
-        <button type="button" class="btn" id="btnStart">▶ Ordenar (Bubble Sort)</button>
-        <button type="button" class="btn" id="btnReset" style="background:#38bdf8;">↻ Reiniciar Dataset</button>
-        <span id="algoStatus" style="color:#fde047;font-size:.9rem;"></span>
+      <h1>📊 Algorithm Visualizer (Ordenamiento y Búsqueda)</h1>
+      <p style="color:#94a3b8;">Explora comparaciones, intercambios y complejidad de algoritmos reales con cancelación limpia al reiniciar.</p>
+      <div class="controls">
+        <select id="algoSelect" aria-label="Algoritmo">
+          <option value="bubble">Bubble Sort — O(n²)</option>
+          <option value="selection">Selection Sort — O(n²)</option>
+          <option value="insertion">Insertion Sort — O(n²)</option>
+          <option value="quick">Quick Sort — O(n log n) prom.</option>
+          <option value="linear">Búsqueda Lineal — O(n)</option>
+          <option value="binary">Búsqueda Binaria — O(log n)</option>
+        </select>
+        <input id="targetVal" type="number" value="56" style="width:90px;" title="Valor a buscar" aria-label="Valor a buscar" />
+        <label style="font-size:.84rem;color:#cbd5e1;">Velocidad
+          <input id="speedRange" type="range" min="40" max="320" value="140" />
+        </label>
+        <button type="button" class="btn" id="btnStart">▶ Ejecutar</button>
+        <button type="button" class="btn" id="btnRandom" style="background:#34d399;">🎲 Aleatorio</button>
+        <button type="button" class="btn" id="btnReset" style="background:#38bdf8;">↻ Reiniciar</button>
       </div>
+      <p id="algoStatus" style="margin-top:10px;color:#fde047;font-size:.9rem;"></p>
     </section>
 
     <section class="card">
       <div id="bars" class="bars"></div>
+      <p id="algoNotes" style="margin-top:12px;font-size:.86rem;color:#cbd5e1;"></p>
     </section>
   </main>
 
   <script>
     "use strict";
-    // Visualizador paso a paso con cancelación limpia al reiniciar
     const INITIAL = [42, 15, 78, 23, 91, 8, 56, 34, 67, 19];
+    const NOTES = {
+      bubble: "Bubble Sort: compara pares adyacentes e intercambia si están desordenados. Tiempo O(n²), Espacio O(1), Estable.",
+      selection: "Selection Sort: busca el mínimo restante y lo coloca al inicio en cada pasada. Tiempo O(n²), Espacio O(1).",
+      insertion: "Insertion Sort: inserta cada elemento en su posición dentro de la sublista ya ordenada. Muy rápido en arreglos casi ordenados.",
+      quick: "Quick Sort: divide el arreglo alrededor de un pivote en menores y mayores recursivamente. Tiempo promedio O(n log n).",
+      linear: "Búsqueda Lineal: recorre elemento por elemento hasta encontrar el objetivo. Funciona en arreglos desordenados.",
+      binary: "Búsqueda Binaria: divide el rango a la mitad en cada paso. REQUIERE que el arreglo esté ordenado previamente."
+    };
+
     let arr = [...INITIAL];
     let runId = 0;
 
     const barsEl = document.getElementById("bars");
     const statusEl = document.getElementById("algoStatus");
+    const notesEl = document.getElementById("algoNotes");
+    const algoSelect = document.getElementById("algoSelect");
+    const speedEl = document.getElementById("speedRange");
+    const targetEl = document.getElementById("targetVal");
 
-    function render(activeA = -1, activeB = -1, sortedFrom = arr.length) {
+    function delay() {
+      return new Promise(r => setTimeout(r, Number(speedEl.value || 140)));
+    }
+
+    function render(active = [], sortedSet = new Set(), foundIdx = -1) {
       barsEl.innerHTML = "";
       arr.forEach((val, idx) => {
         const div = document.createElement("div");
         div.className = "bar";
-        if (idx >= sortedFrom) div.classList.add("sorted");
-        else if (idx === activeA || idx === activeB) div.classList.add("active");
-        div.style.height = `${val * 2}px`;
+        if (idx === foundIdx) div.classList.add("found");
+        else if (sortedSet.has(idx)) div.classList.add("sorted");
+        else if (active.includes(idx)) div.classList.add("active");
+        div.style.height = `${Math.max(18, val * 2)}px`;
         div.textContent = String(val);
         barsEl.appendChild(div);
       });
     }
 
-    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-
-    document.getElementById("btnStart").addEventListener("click", async () => {
-      const currentRun = ++runId;
-      let comparisons = 0;
+    async function bubbleSort(id) {
+      let comps = 0, swaps = 0;
+      const sorted = new Set();
       for (let i = 0; i < arr.length; i++) {
         for (let j = 0; j < arr.length - i - 1; j++) {
-          if (currentRun !== runId) return;
-          comparisons += 1;
-          render(j, j + 1, arr.length - i);
-          statusEl.textContent = `Comparando ${arr[j]} y ${arr[j + 1]} (comparaciones: ${comparisons})`;
-          await sleep(160);
+          if (id !== runId) return;
+          comps++;
+          render([j, j + 1], sorted);
+          statusEl.textContent = `Comparaciones: ${comps} · Intercambios: ${swaps}`;
+          await delay();
           if (arr[j] > arr[j + 1]) {
             [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
-            render(j, j + 1, arr.length - i);
-            await sleep(120);
+            swaps++;
           }
         }
+        sorted.add(arr.length - 1 - i);
       }
-      if (currentRun === runId) {
-        render(-1, -1, 0);
-        statusEl.textContent = `✅ Ordenado en ${comparisons} comparaciones.`;
+      if (id === runId) { render([], new Set(arr.keys())); statusEl.textContent = `✅ Bubble Sort listo (${comps} comp., ${swaps} interc.).`; }
+    }
+
+    async function selectionSort(id) {
+      let comps = 0, swaps = 0;
+      const sorted = new Set();
+      for (let i = 0; i < arr.length; i++) {
+        let minIdx = i;
+        for (let j = i + 1; j < arr.length; j++) {
+          if (id !== runId) return;
+          comps++;
+          render([minIdx, j], sorted);
+          await delay();
+          if (arr[j] < arr[minIdx]) minIdx = j;
+        }
+        if (minIdx !== i) { [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]]; swaps++; }
+        sorted.add(i);
       }
+      if (id === runId) { render([], new Set(arr.keys())); statusEl.textContent = `✅ Selection Sort listo (${comps} comp., ${swaps} interc.).`; }
+    }
+
+    async function insertionSort(id) {
+      let comps = 0, swaps = 0;
+      for (let i = 1; i < arr.length; i++) {
+        let j = i;
+        while (j > 0) {
+          if (id !== runId) return;
+          comps++;
+          render([j - 1, j]);
+          await delay();
+          if (arr[j - 1] > arr[j]) {
+            [arr[j - 1], arr[j]] = [arr[j], arr[j - 1]];
+            swaps++;
+            j--;
+          } else break;
+        }
+      }
+      if (id === runId) { render([], new Set(arr.keys())); statusEl.textContent = `✅ Insertion Sort listo (${comps} comp., ${swaps} mov.).`; }
+    }
+
+    async function quickSort(id, lo = 0, hi = arr.length - 1, stats = { comps: 0, swaps: 0 }) {
+      if (id !== runId || lo >= hi) return stats;
+      const pivot = arr[hi];
+      let i = lo;
+      for (let j = lo; j < hi; j++) {
+        if (id !== runId) return stats;
+        stats.comps++;
+        render([j, hi]);
+        await delay();
+        if (arr[j] < pivot) {
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+          stats.swaps++;
+          i++;
+        }
+      }
+      [arr[i], arr[hi]] = [arr[hi], arr[i]];
+      stats.swaps++;
+      await quickSort(id, lo, i - 1, stats);
+      await quickSort(id, i + 1, hi, stats);
+      if (lo === 0 && hi === arr.length - 1 && id === runId) {
+        render([], new Set(arr.keys()));
+        statusEl.textContent = `✅ Quick Sort listo (${stats.comps} comp., ${stats.swaps} interc.).`;
+      }
+      return stats;
+    }
+
+    async function linearSearch(id) {
+      const target = Number(targetEl.value);
+      for (let i = 0; i < arr.length; i++) {
+        if (id !== runId) return;
+        render([i]);
+        statusEl.textContent = `Buscando ${target} en índice ${i}...`;
+        await delay();
+        if (arr[i] === target) {
+          render([], new Set(), i);
+          statusEl.textContent = `✅ Encontrado ${target} en índice ${i} tras ${i + 1} paso(s).`;
+          return;
+        }
+      }
+      if (id === runId) statusEl.textContent = `❌ ${target} no está en el arreglo.`;
+    }
+
+    async function binarySearch(id) {
+      const isSorted = arr.every((v, i) => i === 0 || arr[i - 1] <= v);
+      if (!isSorted) {
+        arr.sort((a, b) => a - b);
+        render();
+        statusEl.textContent = "ℹ️ Se ordenó el arreglo automáticamente porque Búsqueda Binaria requiere orden.";
+        await delay();
+      }
+      const target = Number(targetEl.value);
+      let lo = 0, hi = arr.length - 1, steps = 0;
+      while (lo <= hi) {
+        if (id !== runId) return;
+        const mid = Math.floor((lo + hi) / 2);
+        steps++;
+        render([lo, mid, hi]);
+        await delay();
+        if (arr[mid] === target) {
+          render([], new Set(), mid);
+          statusEl.textContent = `✅ Encontrado ${target} en índice ${mid} en ${steps} paso(s).`;
+          return;
+        }
+        if (arr[mid] < target) lo = mid + 1;
+        else hi = mid - 1;
+      }
+      if (id === runId) statusEl.textContent = `❌ ${target} no encontrado (${steps} pasos).`;
+    }
+
+    document.getElementById("btnStart").addEventListener("click", () => {
+      const id = ++runId;
+      const algo = algoSelect.value;
+      notesEl.textContent = NOTES[algo] || "";
+      if (algo === "bubble") bubbleSort(id);
+      else if (algo === "selection") selectionSort(id);
+      else if (algo === "insertion") insertionSort(id);
+      else if (algo === "quick") quickSort(id);
+      else if (algo === "linear") linearSearch(id);
+      else if (algo === "binary") binarySearch(id);
     });
 
-    document.getElementById("btnReset").addEventListener("click", () => {
-      runId += 1;
-      arr = [...INITIAL];
-      statusEl.textContent = "Dataset reiniciado.";
+    document.getElementById("btnRandom").addEventListener("click", () => {
+      runId++;
+      arr = Array.from({ length: 10 }, () => Math.floor(Math.random() * 85) + 10);
+      statusEl.textContent = "Dataset aleatorio generado.";
       render();
     });
 
+    document.getElementById("btnReset").addEventListener("click", () => {
+      runId++;
+      arr = [...INITIAL];
+      statusEl.textContent = "Dataset inicial restaurado.";
+      render();
+    });
+
+    algoSelect.addEventListener("change", () => {
+      notesEl.textContent = NOTES[algoSelect.value] || "";
+    });
+
+    notesEl.textContent = NOTES.bubble;
     render();
   </script>
 </body>

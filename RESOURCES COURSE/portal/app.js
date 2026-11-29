@@ -1988,6 +1988,12 @@ const modules = [
           href: "JAVASCRIPT/PROYECTOS/Offline Productivity PWA/index.html",
           tag: "JavaScript"
         },
+        {
+          title: "27. Calculator Pro (JS Junior)",
+          desc: "Calculadora modular sin eval() con historial de sesión y teclado.",
+          href: "JAVASCRIPT/PROYECTOS/Calculator Pro/index.html",
+          tag: "JavaScript"
+        },
   { // Proyecto práctico de tienda con carrito persistente en localStorage
     cat: "proyectos",
     title: "17. Mini E-Commerce (Carrito)",

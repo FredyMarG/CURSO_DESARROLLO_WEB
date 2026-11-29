@@ -1,0 +1,15 @@
+{
+  "proyecto": "Git Rescue Center & Professional Workflow",
+  "puntuacion_total": 100,
+  "dominio_minimo": 80,
+  "criterios": [
+    { "id": "conceptos", "nombre": "Comprensión de estados, refs y objetos Git", "puntos": 20 },
+    { "id": "diagnostico", "nombre": "Diagnóstico con status, diff, log y reflog sin destruir datos", "puntos": 20 },
+    { "id": "conservacion", "nombre": "Conservación íntegra de archivos y commits requeridos", "puntos": 15 },
+    { "id": "historial", "nombre": "Historial limpio y commits atómicos", "puntos": 15 },
+    { "id": "colaboracion", "nombre": "Remoto bare, clones locales, Pull Request y resolución de conflictos", "puntos": 10 },
+    { "id": "documentacion", "nombre": "Informe de diagnóstico, prevención y CHANGELOG", "puntos": 10 },
+    { "id": "automatizacion", "nombre": "Tags SemVer, hotfix y validación CI/CD", "puntos": 10 }
+  ],
+  "fallo_critico": "Pérdida injustificada de datos o exposición de credenciales reales."
+}

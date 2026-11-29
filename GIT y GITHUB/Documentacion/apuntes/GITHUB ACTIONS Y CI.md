@@ -34,8 +34,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Validar sintaxis JS
-        run: node --check "RESOURCES COURSE/academy/academy-panel.js"
+      - name: Validar sintaxis JS y enlaces del curso
+        run: |
+          python scripts/check-links.py
+          node --check "RESOURCES COURSE/academy/academy-panel.js"
+```
 ```
 
 ## 2. Conceptos clave

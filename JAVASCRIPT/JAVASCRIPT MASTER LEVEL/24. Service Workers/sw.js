@@ -7,8 +7,9 @@
  * ============================================================================
  */
 
-// Definimos el nombre versionado de nuestra caché estática
-const NOMBRE_CACHE = "sw-master-level-v1";
+// Definimos el prefijo exclusivo y el nombre versionado de nuestra caché estática
+const CACHE_PREFIX = "sw-master-level-";
+const NOMBRE_CACHE = `${CACHE_PREFIX}v1`;
 
 // Listamos los recursos mínimos del App Shell a precargar en la instalación
 const RECURSOS_BASE = ["./", "./index.html", "./style.css", "./app.js"];
@@ -25,11 +26,13 @@ self.addEventListener("install", (event) => {
 
 // 2. EVENTO ACTIVATE: Se dispara cuando el Service Worker toma el control
 self.addEventListener("activate", (event) => {
-    // Limpiamos cualquier caché antigua que no coincida con NOMBRE_CACHE
+    // Limpiamos únicamente versiones anteriores de esta aplicación sin borrar cachés ajenas
     event.waitUntil(
         caches.keys().then((nombres) =>
             Promise.all(
-                nombres.map((nombre) => (nombre !== NOMBRE_CACHE ? caches.delete(nombre) : null))
+                nombres
+                    .filter((nombre) => nombre.startsWith(CACHE_PREFIX) && nombre !== NOMBRE_CACHE)
+                    .map((nombre) => caches.delete(nombre))
             )
         )
     );

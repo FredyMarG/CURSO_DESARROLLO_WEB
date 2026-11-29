@@ -14,7 +14,8 @@ Cada objeto dentro de `.git/objects/` se identifica por un hash criptográfico (
 | **Blob** | El contenido de un archivo | Solo bytes del archivo (no guarda el nombre ni la ruta) |
 | **Tree** | Una carpeta / directorio | Lista de permisos, nombres y punteros a blobs u otros trees |
 | **Commit** | Una fotografía en el tiempo | Puntero al `tree` raíz, commit(s) padre(s), autor y mensaje |
-| **Tag anotado** | Una etiqueta firmada o versionada | Puntero a un commit, autor, fecha y nota |
+| **Tag anotado (`-a`)** | Una etiqueta versionada con metadatos | Puntero a un commit, autor, fecha y mensaje (no implica firma criptográfica) |
+| **Tag firmado (`-s`)** | Una etiqueta verificada criptográficamente | Igual que el tag anotado, más firma GPG/SSH verificable con `git tag -v` |
 
 ## 2. Inspeccionar objetos reales con `git cat-file`
 
@@ -30,6 +31,12 @@ git cat-file -p HEAD^{tree}
 
 # Ver dónde apunta HEAD actualmente
 git symbolic-ref HEAD   # ej: refs/heads/main (falla en detached HEAD)
+
+# Inspeccionar entradas del Staging Area (índice): modo, hash de blob y ruta
+git ls-files --stage
+
+# Detectar objetos huérfanos (inalcanzables) antes de que los limpie el recolector (gc)
+git fsck --unreachable
 ```
 
 ## 3. ¿Por qué dos archivos idénticos no duplican espacio?

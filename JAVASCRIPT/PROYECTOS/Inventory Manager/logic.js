@@ -1,8 +1,4 @@
-// Reglas de negocio de inventario sin stock negativo
-/**
- * Lógica pura del Gestor de Inventario (JS Junior)
- * Impide stock negativo, cantidades inválidas y duplicados por SKU.
- */
+// Reglas de negocio de inventario sin stock negativo ni SKUs inexistentes
 (function (root) {
   "use strict";
 
@@ -17,9 +13,13 @@
   }
 
   function ajustarStock(lista, sku, delta) {
+    const cleanSku = String(sku || "").trim().toUpperCase();
     if (!Number.isInteger(delta) || delta === 0) throw new Error("El ajuste debe ser un entero distinto de 0.");
+    const existe = lista.some(p => p.sku === cleanSku);
+    if (!existe) throw new Error(`Producto no encontrado para SKU: ${cleanSku}`);
+
     return lista.map(p => {
-      if (p.sku !== sku) return p;
+      if (p.sku !== cleanSku) return p;
       const next = p.stock + delta;
       if (next < 0) throw new Error(`Stock insuficiente para ${p.nombre}.`);
       return { ...p, stock: next };
@@ -34,5 +34,4 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.InventoryLogic = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
-
 // Exportación dual para navegador y Node.js

@@ -474,8 +474,8 @@ textarea:focus { /* Propiedad CSS: textarea */
     box-shadow: 0 0 14px rgba(250, 204, 21, 0.35) !important; /* Sombra proyectada */
 }
 
-/* Botones principales y etiquetas que actúan como botón de solución */
-button,
+/* Botones principales y etiquetas que actúan como botón de solución (excluye muestras de color) */
+button:not(.swatch):not([data-color]),
 input[type="submit"],
 input[type="button"],
 .btn,
@@ -493,7 +493,7 @@ label.btn-solucion { /* Regla de estilo para label.btn-solucion */
     transition: transform 0.2s, box-shadow 0.2s, background 0.2s !important; /* Transición suave de propiedades */
 }
 
-button:hover,
+button:not(.swatch):not([data-color]):hover,
 input[type="submit"]:hover,
 input[type="button"]:hover,
 .btn:hover,

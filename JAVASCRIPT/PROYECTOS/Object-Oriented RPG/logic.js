@@ -1,14 +1,15 @@
-// Modelo orientado a objetos para combate por turnos
-/**
- * Modelo POO del RPG por turnos (JS Junior)
- * Demuestra clases, encapsulamiento de HP e invariantes de combate.
- */
+// Modelo orientado a objetos para combate por turnos con invariantes estrictas
 (function (root) {
   "use strict";
 
   class Personaje {
     constructor(nombre, vidaMax, ataque) {
-      this.nombre = nombre;
+      const cleanName = String(nombre || "").trim();
+      if (!cleanName) throw new Error("El nombre del personaje es obligatorio.");
+      if (!Number.isFinite(vidaMax) || vidaMax <= 0) throw new Error("La vida máxima debe ser > 0.");
+      if (!Number.isFinite(ataque) || ataque < 0) throw new Error("El ataque debe ser >= 0.");
+
+      this.nombre = cleanName;
       this.vidaMax = vidaMax;
       this.vida = vidaMax;
       this.ataque = ataque;
@@ -20,7 +21,9 @@
     }
 
     recibirDanio(cantidad) {
-      if (!Number.isFinite(cantidad) || cantidad < 0) return 0;
+      if (!Number.isFinite(cantidad) || cantidad < 0) {
+        throw new Error("El daño debe ser un número >= 0.");
+      }
       this.vida = Math.max(0, this.vida - cantidad);
       return this.vida;
     }
@@ -47,5 +50,4 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.RpgLogic = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
-
 // Exportación dual para navegador y Node.js

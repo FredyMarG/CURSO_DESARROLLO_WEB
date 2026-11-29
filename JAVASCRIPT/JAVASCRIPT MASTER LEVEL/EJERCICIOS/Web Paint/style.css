@@ -102,13 +102,21 @@ body { /* Estilos generales del cuerpo del documento */
 }
 
 .swatch { /* Botón circular de color rápido */
-    width: 22px; /* Diámetro */
-    height: 22px; /* Diámetro */
+    width: 24px; /* Diámetro */
+    height: 24px; /* Diámetro */
     border-radius: 50%; /* Círculo perfecto */
-    border: 2px solid rgba(255, 255, 255, 0.25); /* Borde sutil */
+    border: 2px solid rgba(255, 255, 255, 0.35); /* Borde sutil */
     cursor: pointer; /* Manita */
     transition: transform 0.15s ease, border-color 0.15s ease; /* Suavidad */
+    flex-shrink: 0;
 }
+
+.swatch[data-color="#facc15"] { background: #facc15 !important; }
+.swatch[data-color="#38bdf8"] { background: #38bdf8 !important; }
+.swatch[data-color="#f97316"] { background: #f97316 !important; }
+.swatch[data-color="#10b981"] { background: #10b981 !important; }
+.swatch[data-color="#fb7185"] { background: #fb7185 !important; }
+.swatch[data-color="#ffffff"] { background: #ffffff !important; }
 
 .swatch.active, .swatch:hover { /* Destaca el color seleccionado */
     transform: scale(1.15); /* Ligero zoom */

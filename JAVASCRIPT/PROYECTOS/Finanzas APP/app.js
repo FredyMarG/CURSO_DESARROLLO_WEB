@@ -1,18 +1,34 @@
 /**
  * ============================================================================
  * LÓGICA DE FINANZAS APP — INGRESOS, GASTOS, CANVAS, CATEGORÍAS Y CSV
- * Comentado línea por línea en español.
+ * Incluye: recuperación ante JSON corrupto, renderizado seguro con textContent,
+ * fechas ISO completas, protección contra inyección de fórmulas en CSV y
+ * confirmación con deshacer al limpiar historial.
  * ============================================================================
  */
 (() => {
-  'use strict'; // Activa modo estricto
+  'use strict';
 
-  // 1. ESTADO INICIAL Y PERSISTENCIA
-  let transacciones = JSON.parse(localStorage.getItem('transacciones') || '[]'); // Carga historial previo
-  let filtroActual = 'todos'; // Filtro por tipo ('todos', 'ingreso', 'gasto')
-  let textoBusqueda = ''; // Filtro por texto de concepto o categoría
+  const LS_KEY = 'transacciones';
 
-  // 2. REFERENCIAS AL DOM
+  // Carga segura desde localStorage con recuperación ante JSON inválido
+  function cargarTransacciones() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  let transacciones = cargarTransacciones();
+  let ultimoRespaldo = null;
+  let confirmarLimpieza = false;
+  let filtroActual = 'todos';
+  let textoBusqueda = '';
+
   const formulario = document.getElementById('form-transaccion');
   const inputConcepto = document.getElementById('concepto');
   const inputMonto = document.getElementById('monto');
@@ -25,18 +41,30 @@
   const lienzoGrafico = document.getElementById('grafico-resumen');
   const ctx = lienzoGrafico.getContext('2d');
 
-  // 3. FORMATEO DE CIFRAS Y FECHAS
   function formatearMiles(numero) {
     return Math.round(numero).toLocaleString('es-CO', { maximumFractionDigits: 0 });
   }
 
-  // Formatea el monto con separador de miles mientras el usuario escribe
+  function generarId() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+    return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+  }
+
+  function escaparCeldaCSV(valor) {
+    let texto = String(valor ?? '');
+    if (/^[=+\-@\t\r]/.test(texto)) {
+      texto = `'${texto}`;
+    }
+    return `"${texto.replace(/"/g, '""')}"`;
+  }
+
   inputMonto.addEventListener('input', () => {
     const soloDigitos = inputMonto.value.replace(/\D/g, '');
     inputMonto.value = soloDigitos === '' ? '' : formatearMiles(parseInt(soloDigitos, 10));
   });
 
-  // 4. CÁLCULO DE TOTALES, BALANCE DINÁMICO Y TASA DE AHORRO
   function actualizarTotales() {
     const totalIngresos = transacciones
       .filter((t) => t.tipo === 'ingreso')
@@ -60,7 +88,6 @@
     dibujarGrafico(totalIngresos, totalGastos, tasaAhorro);
   }
 
-  // 5. GRÁFICO DE DONA EN HTML5 CANVAS
   function dibujarGrafico(totalIngresos, totalGastos, tasaAhorro) {
     const sumaTotal = totalIngresos + totalGastos;
     const centroX = lienzoGrafico.width / 2;
@@ -70,7 +97,6 @@
 
     ctx.clearRect(0, 0, lienzoGrafico.width, lienzoGrafico.height);
 
-    // Estado vacío cuando no hay registros
     if (sumaTotal === 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, 0, Math.PI * 2);
@@ -79,7 +105,7 @@
       ctx.stroke();
 
       ctx.fillStyle = '#e5ddc0';
-      ctx.font = '600 13px Outfit, sans-serif';
+      ctx.font = '600 13px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('Sin datos', centroX, centroY);
@@ -96,10 +122,9 @@
     document.getElementById('porcentaje-ingresos').textContent = `${pctIngresos}%`;
     document.getElementById('porcentaje-gastos').textContent = `${pctGastos}%`;
 
-    const angInicio = -Math.PI / 2; // Comienza arriba (12 en punto)
+    const angInicio = -Math.PI / 2;
     const angFinIng = angInicio + propIngresos * Math.PI * 2;
 
-    // Arco de ingresos (verde esmeralda)
     if (totalIngresos > 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, angInicio, angFinIng);
@@ -108,7 +133,6 @@
       ctx.stroke();
     }
 
-    // Arco de gastos (rosa)
     if (totalGastos > 0) {
       ctx.beginPath();
       ctx.arc(centroX, centroY, radio, angFinIng, angInicio + Math.PI * 2);
@@ -117,25 +141,24 @@
       ctx.stroke();
     }
 
-    // Etiqueta central con tasa de ahorro y conteo de movimientos
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#facc15';
-    ctx.font = '700 13px Outfit, sans-serif';
+    ctx.font = '700 13px system-ui, sans-serif';
     ctx.fillText(`Ahorro ${tasaAhorro}%`, centroX, centroY - 9);
     ctx.fillStyle = '#e5ddc0';
-    ctx.font = '500 12px Outfit, sans-serif';
+    ctx.font = '500 12px system-ui, sans-serif';
     ctx.fillText(`${transacciones.length} mov.`, centroX, centroY + 10);
   }
 
-  // 6. RENDERIZADO DE LISTA Y PERSISTENCIA
+  // Renderiza la lista usando textContent para evitar XSS y guarda en localStorage
   function renderizarTransacciones() {
     listaMovimientos.innerHTML = '';
 
     const visibles = transacciones.filter((t) => {
       const okTipo = filtroActual === 'todos' || t.tipo === filtroActual;
       const cat = (t.categoria || 'General').toLowerCase();
-      const okTexto = !textoBusqueda || t.concepto.toLowerCase().includes(textoBusqueda) || cat.includes(textoBusqueda);
+      const okTexto = !textoBusqueda || String(t.concepto || '').toLowerCase().includes(textoBusqueda) || cat.includes(textoBusqueda);
       return okTipo && okTexto;
     });
 
@@ -154,50 +177,79 @@
         const signo = esIngreso ? '+' : '-';
         li.className = esIngreso ? 'item-ingreso' : 'item-gasto';
 
-        li.innerHTML = `
-          <div class="item-info">
-            <strong>${t.concepto}</strong>
-            <div class="item-meta">
-              <span class="badge-cat">${t.categoria || 'General'}</span>
-              <span>${t.fecha || 'Hoy'}</span>
-            </div>
-          </div>
-          <div class="item-right">
-            <strong class="monto-item">${signo}$${formatearMiles(t.monto)}</strong>
-            <button type="button" class="btn-del-mov" data-delete-id="${t.id}" title="Eliminar movimiento">✕</button>
-          </div>
-        `;
+        const info = document.createElement('div');
+        info.className = 'item-info';
+
+        const conceptoEl = document.createElement('strong');
+        conceptoEl.textContent = t.concepto;
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'item-meta';
+
+        const catBadge = document.createElement('span');
+        catBadge.className = 'badge-cat';
+        catBadge.textContent = t.categoria || 'General';
+
+        const fechaEl = document.createElement('span');
+        fechaEl.textContent = t.fecha || new Date().toISOString().slice(0, 10);
+
+        metaEl.append(catBadge, fechaEl);
+        info.append(conceptoEl, metaEl);
+
+        const right = document.createElement('div');
+        right.className = 'item-right';
+
+        const montoEl = document.createElement('strong');
+        montoEl.className = 'monto-item';
+        montoEl.textContent = `${signo}$${formatearMiles(t.monto)}`;
+
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn-del-mov';
+        btnDel.dataset.deleteId = String(t.id);
+        btnDel.title = 'Eliminar movimiento';
+        btnDel.textContent = '✕';
+
+        right.append(montoEl, btnDel);
+        li.append(info, right);
         frag.appendChild(li);
       });
       listaMovimientos.appendChild(frag);
     }
 
     actualizarTotales();
-    try { localStorage.setItem('transacciones', JSON.stringify(transacciones)); } catch (_) {}
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(transacciones));
+    } catch {
+      estadoEl.textContent = '⚠️ No se pudo guardar en localStorage (cuota o modo privado).';
+    }
   }
 
-  // 7. REGISTRO DE NUEVA TRANSACCIÓN
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
     const montoLimpio = parseInt(inputMonto.value.replace(/\D/g, ''), 10);
-    if (!montoLimpio || montoLimpio <= 0) return;
+    const conceptoLimpio = inputConcepto.value.trim();
+    if (!conceptoLimpio || !Number.isFinite(montoLimpio) || montoLimpio <= 0) {
+      estadoEl.textContent = '⚠️ Ingresa un concepto válido y un monto entero positivo.';
+      return;
+    }
 
-    const hoy = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: '2-digit' });
-    transacciones.unshift({ // Agrega los movimientos más recientes primero
-      id: Date.now(),
-      concepto: inputConcepto.value.trim(),
+    const fechaISO = new Date().toISOString().slice(0, 10);
+    transacciones.unshift({
+      id: generarId(),
+      concepto: conceptoLimpio,
       monto: montoLimpio,
       tipo: selectTipo.value,
       categoria: selectCategoria.value,
-      fecha: hoy
+      fecha: fechaISO
     });
 
+    confirmarLimpieza = false;
     estadoEl.textContent = '';
     renderizarTransacciones();
     formulario.reset();
   });
 
-  // 8. DELEGACIÓN PARA FILTROS, BÚSQUEDA, ELIMINACIÓN, CSV Y LIMPIEZA
   contenedorFiltros.addEventListener('click', (evento) => {
     const boton = evento.target.closest('.filtro-btn');
     if (!boton) return;
@@ -214,12 +266,11 @@
   listaMovimientos.addEventListener('click', (evento) => {
     const btn = evento.target.closest('[data-delete-id]');
     if (!btn) return;
-    const id = Number(btn.dataset.deleteId);
-    transacciones = transacciones.filter((t) => t.id !== id);
+    const id = btn.dataset.deleteId;
+    transacciones = transacciones.filter((t) => String(t.id) !== id);
     renderizarTransacciones();
   });
 
-  // Exporta los movimientos actuales en formato CSV compatible con Excel/Sheets
   document.getElementById('btn-exportar').addEventListener('click', () => {
     if (transacciones.length === 0) {
       estadoEl.textContent = 'No hay movimientos para exportar.';
@@ -227,8 +278,13 @@
     }
     const filas = ['Fecha,Concepto,Categoria,Tipo,Monto'];
     transacciones.forEach((t) => {
-      const safeConcept = `"${String(t.concepto).replace(/"/g, '""')}"`;
-      filas.push(`${t.fecha || ''},${safeConcept},${t.categoria || 'General'},${t.tipo},${t.monto}`);
+      filas.push([
+        escaparCeldaCSV(t.fecha || ''),
+        escaparCeldaCSV(t.concepto),
+        escaparCeldaCSV(t.categoria || 'General'),
+        escaparCeldaCSV(t.tipo),
+        t.monto
+      ].join(','));
     });
     const blob = new Blob([filas.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -237,17 +293,31 @@
     link.download = 'finanzas-curso.csv';
     link.click();
     URL.revokeObjectURL(url);
-    estadoEl.textContent = '📥 Archivo finanzas-curso.csv exportado correctamente.';
+    estadoEl.textContent = '📥 Archivo finanzas-curso.csv exportado de forma segura.';
   });
 
-  // Limpia el historial completo con mensaje en pantalla
   document.getElementById('btn-limpiar').addEventListener('click', () => {
-    if (transacciones.length === 0) return;
+    if (transacciones.length === 0) {
+      if (ultimoRespaldo) {
+        transacciones = ultimoRespaldo;
+        ultimoRespaldo = null;
+        renderizarTransacciones();
+        estadoEl.textContent = '↩️ Historial restaurado.';
+      }
+      return;
+    }
+    if (!confirmarLimpieza) {
+      confirmarLimpieza = true;
+      estadoEl.textContent = '⚠️ Pulsa "Limpiar" otra vez para confirmar el borrado completo.';
+      setTimeout(() => { confirmarLimpieza = false; }, 4000);
+      return;
+    }
+    ultimoRespaldo = [...transacciones];
+    confirmarLimpieza = false;
     transacciones = [];
     renderizarTransacciones();
-    estadoEl.textContent = '🗑️ Historial de movimientos limpiado.';
+    estadoEl.textContent = '🗑️ Historial limpiado. Pulsa "Limpiar" nuevamente si deseas deshacer.';
   });
 
-  // 9. INICIALIZACIÓN
   renderizarTransacciones();
 })();
