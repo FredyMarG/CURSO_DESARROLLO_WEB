@@ -36,6 +36,14 @@
             <button id="add">Añadir</button>
         </div>
 
+        <!-- Barra de búsqueda en vivo, contador y acción de limpiar todo -->
+        <div class="barra-idb">
+            <input type="search" id="buscarNombre" placeholder="🔍 Filtrar nombres..." autocomplete="off">
+            <span class="contador-idb" id="contadorNombres">0 registros</span>
+            <button type="button" class="btn-limpiar-idb" id="btnLimpiarIdb" title="Vaciar base de datos">🗑️ Vaciar</button>
+        </div>
+        <p class="estado-idb" id="estadoIdb" aria-live="polite"></p>
+
         <!-- Contenedor donde se listan los nombres almacenados -->
         <div class="nombres">
             <!-- Los elementos se cargan dinámicamente desde main.js -->

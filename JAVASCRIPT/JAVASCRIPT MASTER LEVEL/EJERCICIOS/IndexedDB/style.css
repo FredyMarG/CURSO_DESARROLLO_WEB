@@ -5,20 +5,20 @@
 
 /* Selector para definir variables de colores y fuentes principales */
 :root {
-    /* Color de fondo principal azul muy oscuro */
-    --color-fondo: #0b0f19;
+    /* Color de fondo principal oscuro cálido JavaScript */
+    --color-fondo: #0b0904;
     /* Fondo de tarjeta translúcido con glassmorphism */
-    --color-tarjeta: rgba(17, 24, 39, 0.85);
-    /* Borde fino translúcido para delimitar contenedores */
-    --borde-suave: rgba(255, 255, 255, 0.1);
-    /* Color de texto principal blanco suave */
-    --color-texto: #f3f4f6;
-    /* Color de texto secundario grisáceo */
-    --color-texto-mutado: #9ca3af;
-    /* Color de acento primario azul índigo */
-    --color-primario: #3b82f6;
-    /* Resplandor luminoso azul */
-    --resplandor-primario: rgba(59, 130, 246, 0.35);
+    --color-tarjeta: rgba(20, 16, 6, 0.88);
+    /* Borde fino translúcido en tono amarillo JS */
+    --borde-suave: rgba(250, 204, 21, 0.28);
+    /* Color de texto principal blanco cálido */
+    --color-texto: #fefce8;
+    /* Color de texto secundario cálido */
+    --color-texto-mutado: #e5ddc0;
+    /* Color de acento primario amarillo JavaScript */
+    --color-primario: #facc15;
+    /* Resplandor luminoso amarillo */
+    --resplandor-primario: rgba(250, 204, 21, 0.35);
     /* Color verde esmeralda para el botón de guardar activo */
     --color-exito: #10b981;
     /* Color carmesí para el botón de eliminar */
@@ -41,10 +41,6 @@
 
 /* Selector para el cuerpo completo del documento */
 body {
-    /* Aplica el color de fondo oscuro de base */
-    background-color: var(--color-fondo);
-    /* Fondo con gradiente radial sutil que ilumina el centro */
-    background-image: radial-gradient(circle at 50% 10%, #172554 0%, var(--color-fondo) 70%);
     /* Asigna el color de texto claro predeterminado */
     color: var(--color-texto);
     /* Tipografía moderna Outfit */
@@ -53,22 +49,20 @@ body {
     line-height: 1.5;
     /* Asegura ocupar al menos el 100% de la altura visible */
     min-height: 100vh;
-    /* Relleno superior e inferior para despegar del borde de la pantalla */
-    padding: 40px 16px;
-    /* Disposición flexible para centrar el contenido */
-    display: flex;
-    /* Centra horizontalmente el contenedor principal */
-    justify-content: center;
-    /* Alineación superior natural */
-    align-items: flex-start;
+    /* Relleno seguro arriba/abajo para respetar .js-hero-header y la cápsula inferior */
+    padding: 28px 16px 96px;
+    /* Disposición en bloque para apilar la cabecera arriba y el panel centrado debajo */
+    display: block;
 }
 
 /* Contenedor principal que estructura el ejercicio de forma limpia y compacta */
 .contenedor-app {
-    /* Ancho máximo cómodo de 520 píxeles */
+    /* Ancho máximo cómodo de 560 píxeles */
     width: 100%;
     /* Límite de ancho para no verse estirado */
-    max-width: 520px;
+    max-width: 560px;
+    /* Centrado horizontal */
+    margin: 0 auto;
     /* Fondo de cristal tipo tarjeta */
     background: var(--color-tarjeta);
     /* Desenfoque de fondo tipo glassmorphism */
@@ -191,6 +185,60 @@ body {
 #add:active {
     /* Contracción sutil al hacer clic */
     transform: translateY(0);
+}
+
+/* Barra de búsqueda, contador y botón vaciar en IndexedDB */
+.barra-idb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.barra-idb input {
+    flex: 1;
+    min-width: 150px;
+    background: #0b0904;
+    color: var(--color-texto);
+    border: 1px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.barra-idb input:focus {
+    border-color: var(--color-primario);
+}
+
+.contador-idb {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    background: rgba(250, 204, 21, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.32);
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+.btn-limpiar-idb {
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.estado-idb {
+    min-height: 1.2em;
+    font-size: 0.82rem;
+    color: var(--color-primario);
+    margin-bottom: 10px;
 }
 
 /* Contenedor donde se listan los elementos (.nombres) */

@@ -10,7 +10,7 @@
 body {
     min-height: 100vh; /* Hace que la página mida como mínimo toda la altura de la ventana. */
     padding: 20px; /* Separa el contenido de los bordes de la ventana. */
-    background: linear-gradient(135deg, #eef2f7 0%, #dfe6f0 100%); /* Crea un fondo degradado diagonal y suave. */
+    background: linear-gradient(135deg, #141006 0%, #0b0904 100%); /* Crea un fondo degradado diagonal y suave. */
 }
 
 /* Comparte el diseño de tarjeta entre el enunciado, la invitación y el panel de resultados. */
@@ -63,7 +63,7 @@ body {
     margin: 0 auto 30px; /* Centra el aviso y lo separa del bloque siguiente. */
     padding: 22px 26px; /* Da espacio generoso alrededor del contenido. */
     border: 1px solid #dbeafe; /* Delimita el aviso con un borde azul tenue. */
-    border-left: 5px solid #3b82f6; /* Añade un acento azul para identificar el aviso rápidamente. */
+    border-left: 5px solid #facc15; /* Añade un acento azul para identificar el aviso rápidamente. */
     border-radius: 16px; /* Redondea las esquinas de la tarjeta informativa. */
     background: linear-gradient(120deg, #fff 0%, #f3f7ff 100%); /* Aplica un fondo claro con un suave matiz azul. */
     box-shadow: 0 8px 24px rgba(30, 58, 138, 0.08); /* Separa visualmente el aviso del fondo de la página. */
@@ -148,7 +148,7 @@ button {
 /* Cambia la apariencia del botón cuando el puntero está encima. */
 button:hover {
     transform: translateY(-4px); /* Eleva el botón para indicar interacción. */
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); /* Aclara el degradado azul. */
+    background: linear-gradient(135deg, #2563eb 0%, #facc15 100%); /* Aclara el degradado azul. */
     box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35); /* Hace más intensa la sombra del botón. */
 }
 

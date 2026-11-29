@@ -36,8 +36,18 @@
             <div class="paint-toolbar">
                 <label class="control-item">
                     <span>Color</span>
-                    <input type="color" id="color" value="#00f0ff" title="Seleccionar color del pincel" />
+                    <input type="color" id="color" value="#facc15" title="Seleccionar color del pincel" />
                 </label>
+
+                <!-- Paleta rápida de colores con un clic -->
+                <div class="color-swatches" id="colorSwatches" aria-label="Colores rápidos">
+                    <button type="button" class="swatch active" data-color="#facc15" style="background:#facc15" title="Amarillo JS"></button>
+                    <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8" title="Azul CSS3"></button>
+                    <button type="button" class="swatch" data-color="#f97316" style="background:#f97316" title="Naranja HTML5"></button>
+                    <button type="button" class="swatch" data-color="#10b981" style="background:#10b981" title="Verde"></button>
+                    <button type="button" class="swatch" data-color="#fb7185" style="background:#fb7185" title="Rosa"></button>
+                    <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" title="Blanco"></button>
+                </div>
 
                 <label class="control-item control-range">
                     <span>Grosor: <strong id="lwVal">4px</strong></span>
@@ -47,7 +57,9 @@
                 <div class="toolbar-actions">
                     <button type="button" class="paint-btn active" id="btnBrush">✏️ Pincel</button>
                     <button type="button" class="paint-btn" id="btnEraser">🧽 Borrador</button>
+                    <button type="button" class="paint-btn" id="btnFill" title="Rellenar fondo con el color actual">🪣 Fondo</button>
                     <button type="button" class="paint-btn" id="btnUndo" title="Deshacer (Ctrl+Z)">↩️ Deshacer</button>
+                    <button type="button" class="paint-btn" id="btnRedo" title="Rehacer (Ctrl+Y)">↪️ Rehacer</button>
                     <button type="button" class="paint-btn" id="btnClear">🧹 Limpiar</button>
                     <button type="button" class="paint-btn primary" id="btnDownload">💾 Descargar PNG</button>
                 </div>

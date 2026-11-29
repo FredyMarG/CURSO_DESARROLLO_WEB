@@ -6,13 +6,13 @@
 /* Variables globales de diseño para mantener consistencia visual */
 :root {
     /* Fondo oscuro principal de la presentación */
-    --bg-dark: #070a13;
+    --bg-dark: #0b0904;
     /* Fondo de tarjeta translúcido estilo cristal */
     --bg-card: rgba(16, 24, 42, 0.78);
     /* Color de acento primario índigo */
-    --primary: #6366f1;
+    --primary: #f59e0b;
     /* Color de acento secundario cian */
-    --cyan: #38bdf8;
+    --cyan: #facc15;
     /* Color de acento esmeralda para estados activos */
     --emerald: #10b981;
     /* Color principal de texto claro */
@@ -128,9 +128,9 @@ body {
     /* Color cian */
     color: var(--cyan);
     /* Fondo cian translúcido */
-    background: rgba(56, 189, 248, 0.12);
+    background: rgba(250, 204, 21, 0.12);
     /* Borde fino cian */
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(250, 204, 21, 0.3);
     /* Relleno tipo píldora */
     padding: 5px 14px;
     /* Bordes completamente redondeados */
@@ -176,7 +176,7 @@ body {
     /* Color cian */
     color: var(--cyan);
     /* Fondo oscuro translúcido */
-    background: rgba(56, 189, 248, 0.12);
+    background: rgba(250, 204, 21, 0.12);
     /* Relleno compacto */
     padding: 2px 6px;
     /* Esquinas redondeadas */
@@ -236,7 +236,7 @@ body {
     /* Ajuste exacto al ancho del texto */
     display: inline-block;
     /* Línea decorativa inferior */
-    border-bottom: 2px solid rgba(56, 189, 248, 0.45);
+    border-bottom: 2px solid rgba(250, 204, 21, 0.45);
     /* Separación debajo del texto */
     padding-bottom: 4px;
 }
@@ -268,7 +268,7 @@ body {
     /* Relleno interno cómodo */
     padding: 10px 14px;
     /* Borde fino sutil */
-    border: 1px solid rgba(99, 102, 241, 0.35);
+    border: 1px solid rgba(245, 158, 11, 0.35);
     /* Color de texto blanco */
     color: #ffffff;
     /* Elimina contorno azul predeterminado */

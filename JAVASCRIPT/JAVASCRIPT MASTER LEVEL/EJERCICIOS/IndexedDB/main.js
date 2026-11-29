@@ -31,6 +31,16 @@ if (typeof document !== "undefined") {
     const nameInput = document.getElementById("name");
     // Seleccionamos el botón para añadir nuevos nombres por su id 'add'
     const addBtn = document.getElementById("add");
+    // Referencias para búsqueda en vivo, contador, botón vaciar y estado
+    const buscarInput = document.getElementById("buscarNombre");
+    const contadorEl = document.getElementById("contadorNombres");
+    const btnLimpiar = document.getElementById("btnLimpiarIdb");
+    const estadoEl = document.getElementById("estadoIdb");
+
+    // Muestra un aviso breve no bloqueante dentro del panel
+    const mostrarEstado = (texto) => {
+        if (estadoEl) estadoEl.textContent = texto;
+    };
 
     // Función auxiliar que maneja la acción de añadir un nuevo nombre a la base de datos
     const manejarNuevoNombre = () => {
@@ -38,26 +48,12 @@ if (typeof document !== "undefined") {
         let nombre = nameInput.value.trim();
         // Validamos que el campo no se encuentre vacío
         if (nombre.length > 0) {
-            // Verificamos si existe algún elemento en pantalla con cambios pendientes de guardar (.posible)
             if (document.querySelector(".posible")) {
-                // Consultamos al usuario mediante confirmación si desea proceder sin guardar
-                if (confirm("Hay elementos sin guardar: ¿Quieres continuar?")) {
-                    // Guardamos el nuevo objeto en IndexedDB
-                    addObjeto({ nombre });
-                    // Limpiamos el valor del campo de texto
-                    nameInput.value = "";
-                    // Restauramos el foco en el campo para seguir escribiendo cómodamente
-                    nameInput.focus();
-                }
-            // Si no hay elementos pendientes de guardar, procedemos de forma directa
-            } else {
-                // Guardamos el objeto en la base de datos
-                addObjeto({ nombre });
-                // Limpiamos el campo de texto
-                nameInput.value = "";
-                // Restauramos el foco
-                nameInput.focus();
+                mostrarEstado("⚠️ Tienes un cambio pendiente: pulsa Guardar en la fila editada o añade igual.");
             }
+            addObjeto({ nombre });
+            nameInput.value = "";
+            nameInput.focus();
         }
     };
 
@@ -129,10 +125,20 @@ if (typeof document !== "undefined") {
                 cursor.result.continue();
             // Si cursor.result es nulo, significa que ya no existen más registros por recorrer
             } else {
+                if (contadorEl) {
+                    contadorEl.textContent = `${cantidadRegistros} ${cantidadRegistros === 1 ? "registro" : "registros"}`;
+                }
                 // Si se encontró al menos un registro
                 if (cantidadRegistros > 0) {
                     // Inyectamos el fragmento con todos los nombres en el DOM
                     contenedorNombres.appendChild(fragment);
+                    if (buscarInput && buscarInput.value.trim()) {
+                        const q = buscarInput.value.trim().toLowerCase();
+                        contenedorNombres.querySelectorAll(".nombre").forEach((fila) => {
+                            const txt = (fila.querySelector("h2")?.textContent || "").toLowerCase();
+                            fila.style.display = txt.includes(q) ? "" : "none";
+                        });
+                    }
                 // Si la base de datos se encuentra vacía
                 } else {
                     // Mostramos un mensaje discreto invitando al usuario a registrar su primer nombre
@@ -236,6 +242,13 @@ if (typeof document !== "undefined") {
         h2.addEventListener("keyup", activarGuardado);
         // Escuchamos también el evento 'input' para capturar borrados o pegados de texto
         h2.addEventListener("input", activarGuardado);
+        // Permite confirmar y guardar la edición directamente con Enter
+        h2.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                saveButton.click();
+            }
+        });
 
         // Escuchamos el clic sobre el botón de guardar
         saveButton.addEventListener("click", () => {
@@ -268,11 +281,34 @@ if (typeof document !== "undefined") {
             deleteObjeto(id);
             // Removemos de forma inmediata el elemento visual del DOM
             container.remove();
+            const restantes = document.querySelectorAll(".nombres .nombre").length;
+            if (contadorEl) contadorEl.textContent = `${restantes} ${restantes === 1 ? "registro" : "registros"}`;
+            mostrarEstado("🗑️ Registro eliminado de IndexedDB.");
         });
 
         // Retornamos el nodo del contenedor completo listo para agregarse al fragmento
         return container;
     };
+
+    // Filtrado en vivo sobre las filas renderizadas
+    buscarInput?.addEventListener("input", () => {
+        const q = buscarInput.value.trim().toLowerCase();
+        document.querySelectorAll(".nombres .nombre").forEach((fila) => {
+            const txt = (fila.querySelector("h2")?.textContent || "").toLowerCase();
+            fila.style.display = txt.includes(q) ? "" : "none";
+        });
+    });
+
+    // Vacía por completo el Object Store "nombres"
+    btnLimpiar?.addEventListener("click", () => {
+        const db = IDBRequest.result;
+        const tx = db.transaction("nombres", "readwrite");
+        tx.objectStore("nombres").clear();
+        tx.addEventListener("complete", () => {
+            mostrarEstado("🧹 Base de datos IndexedDB vaciada.");
+            leerObjetos();
+        });
+    });
 
 // Si el script se ejecuta en un entorno sin DOM (como Node.js desde la terminal)
 } else {

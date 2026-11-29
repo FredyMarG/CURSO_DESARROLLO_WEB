@@ -5,12 +5,12 @@
 
 /* Variables CSS globales para mantener la misma paleta oscura y neón del curso */
 :root {
-  --fondo-oscuro: #070a13; /* Color principal de fondo de la página */
+  --fondo-oscuro: #0b0904; /* Color principal de fondo de la página */
   --fondo-tarjeta: rgba(16, 24, 42, 0.85); /* Fondo translúcido para tarjetas y modal */
   --fondo-input: rgba(10, 15, 28, 0.92); /* Fondo oscuro para la barra de búsqueda */
   --borde-sutil: rgba(255, 255, 255, 0.1); /* Borde fino semitransparente */
-  --cian: #38bdf8; /* Color de acento cian para focos y detalles */
-  --indigo: #6366f1; /* Color secundario índigo para degradados */
+  --cian: #facc15; /* Color de acento cian para focos y detalles */
+  --indigo: #f59e0b; /* Color secundario índigo para degradados */
   --texto-principal: #f8fafc; /* Color claro para títulos y textos principales */
   --texto-secundario: #94a3b8; /* Color gris azulado para subtítulos y años */
 }
@@ -27,8 +27,8 @@ body {
   min-height: 100vh; /* Ocupa como mínimo toda la altura visible de la ventana */
   background-color: var(--fondo-oscuro); /* Fondo oscuro base */
   background-image: /* Halos luminosos sutiles en esquinas opuestas */
-    radial-gradient(circle at 12% 12%, rgba(56, 189, 248, 0.14), transparent 36%), /* Luz cian superior izquierda */
-    radial-gradient(circle at 88% 88%, rgba(99, 102, 241, 0.16), transparent 38%); /* Luz índigo inferior derecha */
+    radial-gradient(circle at 12% 12%, rgba(250, 204, 21, 0.14), transparent 36%), /* Luz cian superior izquierda */
+    radial-gradient(circle at 88% 88%, rgba(245, 158, 11, 0.16), transparent 38%); /* Luz índigo inferior derecha */
   color: var(--texto-principal); /* Color de texto por defecto */
   font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Tipografía moderna del curso */
   padding: 36px 20px 80px; /* Espacio superior, lateral e inferior (deja sitio al HUD flotante) */
@@ -74,7 +74,7 @@ header h1 {
 /* Resaltado luminoso al enfocar el buscador */
 #buscador:focus {
   border-color: var(--cian); /* Ilumina el borde en cian */
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16); /* Halo luminoso alrededor del input */
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.16); /* Halo luminoso alrededor del input */
 }
 
 /* Contenedor de botones de sugerencia rápida debajo del buscador */
@@ -103,9 +103,9 @@ header h1 {
 /* Efecto hover y estado activo para los botones de sugerencia */
 .btn-sugerencia:hover,
 .btn-sugerencia.activo {
-  background: rgba(56, 189, 248, 0.16); /* Fondo cian translúcido */
+  background: rgba(250, 204, 21, 0.16); /* Fondo cian translúcido */
   color: var(--cian); /* Texto en cian brillante */
-  border-color: rgba(56, 189, 248, 0.45); /* Borde cian destacado */
+  border-color: rgba(250, 204, 21, 0.45); /* Borde cian destacado */
   transform: translateY(-1px); /* Eleva ligeramente el botón */
 }
 
@@ -148,7 +148,7 @@ main {
 /* Elevación y brillo cian al pasar el cursor sobre una tarjeta */
 .card-pelicula:hover {
   transform: translateY(-4px); /* Eleva ligeramente la tarjeta */
-  border-color: rgba(56, 189, 248, 0.45); /* Resalta el borde en cian */
+  border-color: rgba(250, 204, 21, 0.45); /* Resalta el borde en cian */
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45); /* Sombra profunda debajo de la tarjeta */
 }
 
@@ -188,7 +188,7 @@ main {
 .card-pelicula .info button {
   margin-top: auto; /* Empuja el botón hacia la parte inferior de la tarjeta */
   background: linear-gradient(135deg, var(--cian), var(--indigo)); /* Degradado cian-índigo */
-  color: #070a13; /* Texto oscuro para alto contraste */
+  color: #0b0904; /* Texto oscuro para alto contraste */
   border: none; /* Sin borde por defecto */
   border-radius: 10px; /* Esquinas redondeadas */
   padding: 9px 12px; /* Relleno cómodo */
@@ -209,9 +209,9 @@ main {
 #modal-detalle {
   margin: auto; /* Centra el <dialog> tanto horizontal como verticalmente */
   width: min(92%, 540px); /* Ocupa hasta 540px o el 92% en pantallas pequeñas */
-  background: #0f172a; /* Fondo azul noche sólido para máxima legibilidad */
+  background: #141006; /* Fondo azul noche sólido para máxima legibilidad */
   color: var(--texto-principal); /* Texto claro */
-  border: 1px solid rgba(56, 189, 248, 0.35); /* Borde cian sutil */
+  border: 1px solid rgba(250, 204, 21, 0.35); /* Borde cian sutil */
   border-radius: 18px; /* Esquinas redondeadas */
   padding: 26px; /* Espaciado interno amplio */
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7); /* Sombra marcada sobre el fondo */
@@ -261,6 +261,6 @@ main {
 
 /* Efecto hover del botón cerrar */
 #btn-cerrar-modal:hover {
-  background: rgba(56, 189, 248, 0.16); /* Fondo cian suave */
+  background: rgba(250, 204, 21, 0.16); /* Fondo cian suave */
   border-color: var(--cian); /* Borde cian brillante */
 }

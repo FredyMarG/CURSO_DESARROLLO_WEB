@@ -15,7 +15,6 @@
 }
 
 body { /* Regla de estilo para body */
-    background: linear-gradient(135deg, #eef2f7, #dfe6f0); /* Fondo o degradado */
     min-height: 100vh; /* Alto mínimo permitido */
 }
 
@@ -24,10 +23,12 @@ body { /* Regla de estilo para body */
     width: 90%; /* Ancho del elemento */
     max-width: 1200px; /* Ancho máximo permitido */
     margin: 30px auto; /* Margen exterior */
-    background: #ffffff; /* Fondo o degradado */
+    background: rgba(20, 16, 6, 0.88); /* Superficie cristal oscura amarilla JS */
+    border: 1px solid rgba(250, 204, 21, 0.28); /* Borde amarillo JS */
+    color: #fefce8; /* Texto claro de alto contraste */
     padding: 25px; /* Relleno interior */
     border-radius: 18px; /* Redondeo de esquinas */
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); /* Sombra proyectada */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); /* Sombra proyectada */
     transition: 0.3s; /* Transición suave de propiedades */
 }
 

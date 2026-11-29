@@ -7,10 +7,9 @@
 
 body { /* Estilos generales del cuerpo del documento */
     font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Tipografía moderna principal */
-    background: #070b14; /* Fondo oscuro base */
-    color: #f8fafc; /* Color de texto principal claro */
+    color: #fefce8; /* Color de texto principal claro cálido */
     min-height: 100vh; /* Altura mínima equivalente a la ventana */
-    padding: 2rem 1rem 3rem; /* Espaciado interno general */
+    padding: 2rem 1rem 5.5rem; /* Espaciado interno general respetando el HUD */
 }
 
 .contenedor-app { /* Contenedor central del ejercicio */
@@ -52,8 +51,8 @@ body { /* Estilos generales del cuerpo del documento */
 }
 
 .editor { /* Contenedor principal del editor de pintura */
-    background: rgba(15, 23, 42, 0.88); /* Fondo oscuro translúcido */
-    border: 1px solid rgba(56, 189, 248, 0.3); /* Borde luminoso */
+    background: rgba(20, 16, 6, 0.9); /* Fondo oscuro cálido amarillo JS */
+    border: 1px solid rgba(250, 204, 21, 0.3); /* Borde luminoso amarillo JS */
     border-radius: 16px; /* Esquinas redondeadas */
     padding: 1rem; /* Relleno interior */
     display: flex; /* Diseño flexible */
@@ -91,9 +90,29 @@ body { /* Estilos generales del cuerpo del documento */
 }
 
 #lw { /* Control deslizante de grosor */
-    width: 140px; /* Ancho del slider */
-    accent-color: #00f0ff; /* Color de acento neón */
+    width: 120px; /* Ancho del slider */
+    accent-color: #facc15; /* Color de acento amarillo JS */
     cursor: pointer; /* Puntero interactivo */
+}
+
+.color-swatches { /* Fila de muestras rápidas de color */
+    display: inline-flex; /* Alineación horizontal */
+    align-items: center; /* Centrado vertical */
+    gap: 6px; /* Separación entre círculos */
+}
+
+.swatch { /* Botón circular de color rápido */
+    width: 22px; /* Diámetro */
+    height: 22px; /* Diámetro */
+    border-radius: 50%; /* Círculo perfecto */
+    border: 2px solid rgba(255, 255, 255, 0.25); /* Borde sutil */
+    cursor: pointer; /* Manita */
+    transition: transform 0.15s ease, border-color 0.15s ease; /* Suavidad */
+}
+
+.swatch.active, .swatch:hover { /* Destaca el color seleccionado */
+    transform: scale(1.15); /* Ligero zoom */
+    border-color: #facc15; /* Borde amarillo JS */
 }
 
 .toolbar-actions { /* Grupo de botones de herramientas */
@@ -116,19 +135,19 @@ body { /* Estilos generales del cuerpo del documento */
 }
 
 .paint-btn:hover { /* Efecto al pasar el cursor sobre el botón */
-    border-color: #00f0ff; /* Resalta borde en cian */
+    border-color: #facc15; /* Resalta borde en amarillo JS */
     transform: translateY(-1px); /* Elevación sutil */
 }
 
 .paint-btn.active, .paint-btn.primary { /* Estilo para herramienta activa y botón principal */
-    background: #00f0ff; /* Fondo cian neón */
-    color: #020617; /* Texto oscuro para máximo contraste */
-    border-color: #00f0ff; /* Borde a juego */
+    background: linear-gradient(135deg, #facc15, #f59e0b); /* Fondo amarillo JS */
+    color: #0b0904; /* Texto oscuro para máximo contraste */
+    border-color: #facc15; /* Borde a juego */
 }
 
 .canvas-stage { /* Marco contenedor del lienzo */
-    background: #020617; /* Fondo profundo */
-    border: 1px solid rgba(0, 240, 255, 0.28); /* Borde luminoso */
+    background: #0b0904; /* Fondo profundo */
+    border: 1px solid rgba(250, 204, 21, 0.3); /* Borde luminoso amarillo JS */
     border-radius: 12px; /* Esquinas redondeadas */
     padding: 0.5rem; /* Margen interior del marco */
 }
@@ -138,7 +157,7 @@ body { /* Estilos generales del cuerpo del documento */
     height: auto; /* Mantiene la proporción declarada (760x440) */
     display: block; /* Evita espacio inferior de elementos en línea */
     border-radius: 8px; /* Esquinas redondeadas */
-    background: #0b1120; /* Fondo oscuro del área de dibujo */
+    background: #0b0904; /* Fondo oscuro del área de dibujo */
     cursor: crosshair; /* Cursor tipo mira para precisión al dibujar */
     touch-action: none; /* Evita scroll accidental al dibujar en pantallas táctiles */
 }
@@ -150,6 +169,6 @@ body { /* Estilos generales del cuerpo del documento */
     gap: 0.5rem; /* Separación mínima */
     font-family: 'Fira Code', monospace; /* Fuente monoespaciada para métricas */
     font-size: 0.82rem; /* Tamaño compacto */
-    color: #38bdf8; /* Color cian informativo */
+    color: #facc15; /* Color amarillo JS informativo */
     padding: 0.25rem 0.35rem 0; /* Espaciado sutil */
 }

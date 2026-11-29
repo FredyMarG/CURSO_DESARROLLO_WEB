@@ -115,8 +115,9 @@ async function verDetalles(imdbID) {
       <p><strong>Calificación IMDb:</strong> ⭐ ${pelicula.imdbRating}</p>
     `;
     modal.showModal(); // Método nativo de <dialog> que abre el modal en pantalla con fondo bloqueado
-  } catch (error) { // Si falla la petición de detalles
-    alert('No se pudieron cargar los detalles.'); // Muestra una alerta rápida al usuario
+  } catch (error) { // Si falla la petición de detalles, muestra mensaje elegante dentro del modal
+    modalContenido.innerHTML = `<h2>⚠️ Error de conexión</h2><p>No se pudieron cargar los detalles de la película en este momento.</p>`;
+    modal.showModal();
   }
 }
 

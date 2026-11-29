@@ -22,9 +22,14 @@
     <main class="shop-shell">
         <h1 class="title">🛒 Mini E-Commerce — Carrito con Estado</h1>
 
-        <!-- Barra de búsqueda y filtro por categoría -->
+        <!-- Barra de búsqueda, ordenamiento y filtro por categoría -->
         <section class="shop-controls" aria-label="Filtros del catálogo">
             <input type="search" id="searchInput" class="shop-input" placeholder="Buscar producto (ej. teclado, monitor, ssd)..." />
+            <select id="sortSelect" class="shop-select" aria-label="Ordenar productos">
+                <option value="default">Orden: Destacados</option>
+                <option value="asc">Precio: Menor a mayor</option>
+                <option value="desc">Precio: Mayor a menor</option>
+            </select>
             <div class="cat-pills" id="catPills">
                 <button type="button" class="cat-btn active" data-cat="Todos">Todos</button>
                 <button type="button" class="cat-btn" data-cat="Periféricos">Periféricos</button>
@@ -48,9 +53,14 @@
                 <!-- Lista dinámica de ítems agregados -->
                 <div class="cart-items" id="cartItems"></div>
 
-                <!-- Resumen financiero con Intl.NumberFormat -->
+                <!-- Cupón promocional (DEV10) y resumen financiero -->
                 <div class="cart-summary">
+                    <div class="coupon-row">
+                        <input type="text" id="couponInput" class="coupon-input" placeholder="Cupón (prueba DEV10)" />
+                        <button type="button" class="btn-clear" id="btnApplyCoupon">Aplicar</button>
+                    </div>
                     <div class="sum-row"><span>Subtotal</span><strong id="sumSub">$0</strong></div>
+                    <div class="sum-row sum-discount" id="discountRow" hidden><span>Descuento (10%)</span><strong id="sumDisc">-$0</strong></div>
                     <div class="sum-row"><span>IVA (19%)</span><strong id="sumTax">$0</strong></div>
                     <div class="sum-row sum-total"><span>Total</span><strong id="sumTotal">$0</strong></div>
                     <button type="button" class="btn-checkout" id="btnCheckout">Finalizar Compra</button>

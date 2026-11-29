@@ -10,7 +10,7 @@
 
 /* Estilos globales: configuración básica de fuente y colores. */
 body{
-    background: #fff; /* Fondo blanco para el documento. */
+    background: #070a13; /* Fondo oscuro unificado HTML5/CSS3. */
     font-family: sans-serif; /* Tipografía base. */
     color: white; /* Color de texto por defecto (para herencia). */
 }

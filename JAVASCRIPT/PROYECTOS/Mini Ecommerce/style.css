@@ -23,16 +23,21 @@
     border-radius: 16px; /* Esquinas redondeadas */
 }
 
-/* Buscador de texto en vivo */
-.shop-input {
-    flex: 1; /* Crece para ocupar el espacio disponible */
-    min-width: 220px; /* Ancho mínimo legible */
+/* Buscador de texto en vivo y selector de orden */
+.shop-input,
+.shop-select,
+.coupon-input {
     padding: 10px 14px; /* Relleno interno */
     border-radius: 10px; /* Esquinas redondeadas */
     border: 1px solid rgba(250, 204, 21, 0.3); /* Borde amarillo suave */
     background: #0b0904; /* Fondo oscuro profundo */
     color: #fefce8; /* Texto claro cálido */
-    font-size: 0.92rem; /* Tamaño legible */
+    font-size: 0.9rem; /* Tamaño legible */
+}
+
+.shop-input {
+    flex: 1; /* Crece para ocupar el espacio disponible */
+    min-width: 210px; /* Ancho mínimo legible */
 }
 
 /* Grupo de píldoras de categoría */
@@ -99,6 +104,28 @@
     border-color: #facc15; /* Resalta borde amarillo JS */
 }
 
+/* Contenedor de fotografía del producto en el catálogo */
+.prod-media {
+    height: 148px; /* Alto uniforme para todas las tarjetas */
+    border-radius: 12px; /* Esquinas redondeadas */
+    overflow: hidden; /* Recorta la imagen suavemente */
+    border: 1px solid rgba(250, 204, 21, 0.22); /* Marco sutil amarillo JS */
+    background: #0b0904; /* Fondo de carga oscuro */
+}
+
+/* Imagen responsiva con zoom suave al pasar el ratón */
+.prod-media img {
+    width: 100%; /* Ancho completo */
+    height: 100%; /* Alto completo */
+    object-fit: cover; /* Recorte proporcional sin deformar */
+    display: block; /* Elimina espacio inferior inline */
+    transition: transform 0.3s ease; /* Suaviza el zoom */
+}
+
+.prod-card:hover .prod-media img {
+    transform: scale(1.05); /* Acercamiento elegante en hover */
+}
+
 /* Insignia de categoría del producto */
 .prod-cat {
     width: fit-content; /* Ajustada al texto */
@@ -134,6 +161,43 @@
     color: #0b0904; /* Contraste oscuro */
     font-weight: 800; /* Negrita */
     cursor: pointer; /* Manita */
+}
+
+.btn-add:disabled {
+    opacity: 0.45; /* Apariencia deshabilitada al agotar stock */
+    cursor: not-allowed; /* Cursor de bloqueo */
+}
+
+/* Fila superior de metadatos (categoría + stock restante) */
+.prod-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Indicador de stock disponible */
+.prod-stock {
+    font-size: 0.74rem;
+    color: #cbd5e1;
+}
+
+/* Fila para ingresar cupón de descuento */
+.coupon-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.coupon-input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+}
+
+.sum-discount {
+    color: #4ade80; /* Resalta ahorro en verde */
 }
 
 /* Panel lateral del carrito */
@@ -196,6 +260,23 @@
     border-radius: 12px; /* Esquinas redondeadas */
     background: rgba(0, 0, 0, 0.35); /* Fondo profundo */
     border: 1px solid rgba(255, 255, 255, 0.08); /* Borde sutil */
+}
+
+/* Agrupa miniatura y nombre del producto en el carrito */
+.cart-item-info {
+    display: flex; /* Disposición horizontal */
+    align-items: center; /* Centrado vertical */
+    gap: 10px; /* Separación entre foto y texto */
+}
+
+/* Miniatura cuadrada de producto dentro del carrito */
+.cart-thumb {
+    width: 42px; /* Ancho compacto */
+    height: 42px; /* Alto compacto */
+    border-radius: 8px; /* Esquinas redondeadas */
+    object-fit: cover; /* Recorte proporcional */
+    border: 1px solid rgba(250, 204, 21, 0.28); /* Borde amarillo JS */
+    flex-shrink: 0; /* Evita que se encoja en pantallas estrechas */
 }
 
 /* Controles de cantidad (+/- y eliminar) */

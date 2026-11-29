@@ -14,9 +14,9 @@
     /* Color de texto secundario en gris azulado suave */
     --color-texto-suave: #94a3b8;
     /* Color primario de énfasis: tono índigo eléctrico */
-    --color-primario: #6366f1;
+    --color-primario: #f59e0b;
     /* Resplandor luminoso neón para el color primario */
-    --resplandor-primario: rgba(99, 102, 241, 0.35);
+    --resplandor-primario: rgba(245, 158, 11, 0.35);
     /* Color secundario tecnológico: cian brillante */
     --color-cian: #06b6d4;
     /* Resplandor neón cian */
@@ -46,7 +46,7 @@
 /* Selector para el elemento body que configura el lienzo visual completo */
 body {
     /* Fondo con gradiente radial que proyecta una aureola de luz en la parte superior */
-    background: radial-gradient(circle at 50% 12%, #1a233d 0%, var(--color-fondo) 65%);
+    background: radial-gradient(circle at 50% 12%, #1e1808 0%, var(--color-fondo) 65%);
     /* Asigna el color de texto claro predeterminado */
     color: var(--color-texto);
     /* Aplica la tipografía principal del sistema de diseño */
@@ -96,7 +96,7 @@ body {
     /* Relleno interno superior/inferior y lateral */
     padding: 0.3rem 0.85rem;
     /* Fondo oscuro translúcido con tinte índigo */
-    background: rgba(99, 102, 241, 0.15);
+    background: rgba(245, 158, 11, 0.15);
     /* Borde fino con acento cian */
     border: 1px solid rgba(6, 182, 212, 0.35);
     /* Esquinas completamente redondeadas en forma de píldora */
@@ -540,14 +540,14 @@ video {
 .glow-1 {
     width: 420px;
     height: 420px;
-    background: #6366f1;
+    background: #f59e0b;
     top: -120px;
     left: -120px;
 }
 .glow-2 {
     width: 380px;
     height: 380px;
-    background: #38bdf8;
+    background: #facc15;
     bottom: -100px;
     right: -100px;
 }

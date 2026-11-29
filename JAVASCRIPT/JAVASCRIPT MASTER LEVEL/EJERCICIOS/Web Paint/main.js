@@ -22,27 +22,32 @@ const modeLabel = document.getElementById("paintMode"); // Indicador de herramie
 // Seleccionamos los botones de herramientas y acciones
 const btnBrush = document.getElementById("btnBrush"); // Botón de modo pincel
 const btnEraser = document.getElementById("btnEraser"); // Botón de modo borrador
+const btnFill = document.getElementById("btnFill"); // Botón para rellenar fondo con el color actual
 const btnUndo = document.getElementById("btnUndo"); // Botón para deshacer último trazo
+const btnRedo = document.getElementById("btnRedo"); // Botón para rehacer trazo deshecho
 const btnClear = document.getElementById("btnClear"); // Botón para limpiar todo el lienzo
 const btnDownload = document.getElementById("btnDownload"); // Botón para descargar como PNG
+const swatchesEl = document.getElementById("colorSwatches"); // Paleta rápida de colores
 
 // Variables de estado interno del editor
-const CANVAS_BG = "#0b1120"; // Color de fondo base del lienzo (usado al limpiar y borrar)
+let canvasBg = "#0b0904"; // Color de fondo vigente del lienzo (usado al limpiar y borrar)
 let painting = false; // Indica si el botón/puntero está presionado dibujando
 let eraserMode = false; // Indica si está activo el borrador en lugar del pincel
 let difX = 0; // Última coordenada horizontal registrada
 let difY = 0; // Última coordenada vertical registrada
 const history = []; // Pila de capturas ImageData para deshacer cambios (Undo)
+const redoStack = []; // Pila de capturas para rehacer cambios (Redo)
 
 // Guarda una captura del estado actual del lienzo en la pila de historial
 const guardarEstado = () => { // Declara función de guardado en historial
     history.push(ctx.getImageData(0, 0, canvas.width, canvas.height)); // Almacena píxeles actuales
     if (history.length > 25) history.shift(); // Limita la pila a 25 estados para cuidar memoria
+    redoStack.length = 0; // Limpia la pila de rehacer al realizar un nuevo trazo
 };
 
 // Inicializa el lienzo con el fondo oscuro base y guarda el estado inicial
 const inicializarLienzo = () => { // Declara función de inicialización
-    ctx.fillStyle = CANVAS_BG; // Selecciona color de fondo oscuro
+    ctx.fillStyle = canvasBg; // Selecciona color de fondo oscuro
     ctx.fillRect(0, 0, canvas.width, canvas.height); // Rellena todo el rectángulo del lienzo
     guardarEstado(); // Registra el lienzo vacío como primer estado en historial
 };
@@ -61,7 +66,7 @@ const obtenerCoordenadas = (e) => { // Declara función de cálculo de posición
 // Dibuja un segmento suave entre dos puntos usando el color y grosor actuales
 const dibujar = (x1, y1, x2, y2) => { // Declara función de trazo
     ctx.beginPath(); // Inicia una ruta nueva para no mezclar trazos anteriores
-    ctx.strokeStyle = eraserMode ? CANVAS_BG : colorInput.value; // Usa fondo si es borrador, o color elegido
+    ctx.strokeStyle = eraserMode ? canvasBg : colorInput.value; // Usa fondo si es borrador, o color elegido
     ctx.lineWidth = Number(lwInput.value); // Asigna el grosor numérico del slider
     ctx.lineCap = "round"; // Redondea los extremos del trazo para suavidad
     ctx.lineJoin = "round"; // Suaviza las uniones entre segmentos
@@ -121,22 +126,54 @@ btnEraser.addEventListener("click", () => { // Escucha clic en botón Borrador
 // Función para revertir el último trazo del historial
 const deshacer = () => { // Declara función Undo
     if (history.length <= 1) return; // Mantiene al menos el estado inicial vacío
-    history.pop(); // Descarta la última captura
+    redoStack.push(history.pop()); // Mueve la captura actual a la pila Redo
     ctx.putImageData(history[history.length - 1], 0, 0); // Restaura la captura anterior en el lienzo
 };
 
-// Vincula el botón Deshacer y el atajo de teclado Ctrl+Z
+// Función para rehacer el último trazo deshecho
+const rehacer = () => { // Declara función Redo
+    if (redoStack.length === 0) return; // No hace nada si no hay pasos para rehacer
+    const siguiente = redoStack.pop(); // Recupera la captura siguiente
+    history.push(siguiente); // La devuelve al historial activo
+    ctx.putImageData(siguiente, 0, 0); // Pinta el estado recuperado en el lienzo
+};
+
+// Vincula botones Deshacer/Rehacer y atajos Ctrl+Z / Ctrl+Y
 btnUndo.addEventListener("click", deshacer); // Ejecuta deshacer al hacer clic
+btnRedo?.addEventListener("click", rehacer); // Ejecuta rehacer al hacer clic
 window.addEventListener("keydown", (e) => { // Escucha atajos de teclado globales
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { // Detecta Ctrl+Z o Cmd+Z
         e.preventDefault(); // Evita comportamiento por defecto del navegador
         deshacer(); // Revierte el último trazo
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { // Detecta Ctrl+Y
+        e.preventDefault(); // Evita comportamiento por defecto
+        rehacer(); // Rehace el último trazo
     }
 });
 
-// Limpia todo el lienzo rellenándolo de nuevo con el color base
+// Cambia el color rápido desde las muestras de paleta
+swatchesEl?.addEventListener("click", (e) => {
+    const sw = e.target.closest(".swatch"); // Detecta muestra clicada
+    if (!sw) return;
+    colorInput.value = sw.dataset.color; // Actualiza el selector de color
+    eraserMode = false; // Vuelve automáticamente al modo pincel
+    btnBrush.classList.add("active");
+    btnEraser.classList.remove("active");
+    swatchesEl.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("active", s === sw));
+});
+
+// Rellena el fondo completo del lienzo con el color seleccionado actualmente
+btnFill?.addEventListener("click", () => {
+    canvasBg = colorInput.value; // Actualiza el color de fondo vigente para el borrador
+    ctx.fillStyle = canvasBg; // Selecciona el nuevo color de fondo
+    ctx.fillRect(0, 0, canvas.width, canvas.height); // Rellena todo el lienzo
+    guardarEstado(); // Guarda estado en el historial
+});
+
+// Limpia todo el lienzo rellenándolo de nuevo con el color base oscuro
 btnClear.addEventListener("click", () => { // Escucha clic en botón Limpiar
-    ctx.fillStyle = CANVAS_BG; // Color base oscuro
+    canvasBg = "#0b0904"; // Restaura color base oscuro
+    ctx.fillStyle = canvasBg; // Color base oscuro
     ctx.fillRect(0, 0, canvas.width, canvas.height); // Limpia toda el área
     guardarEstado(); // Guarda el estado limpio en el historial
 });

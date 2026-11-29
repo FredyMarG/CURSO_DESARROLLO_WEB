@@ -56,6 +56,28 @@ const cambiarTextura = (n, e) => {
 // 3. REGISTRO DINÁMICO DE EVENTOS DEL OBJETO EN CADA MINIATURA (.textura1..N)
 // ==============================================================================
 
+// Aplica una textura sobre .zona (usado tanto en drop como al hacer clic directo en móvil)
+const aplicarTextura = (n) => {
+    const ext = Number(n) <= 3 ? "jpg" : "svg"; // Texturas 1–3 en JPG y 4–8 en SVG
+    const ruta = `img/textura${n}.${ext}`; // Ruta relativa de la textura
+
+    // Usamos style.backgroundImage para preservar background-size: cover y background-repeat
+    zona.style.backgroundImage = `url("${ruta}")`;
+    zona.classList.remove("zona-activa");
+    zona.classList.add("zona-aplicada");
+    zona.setAttribute("data-mensaje", `✅ Textura ${n} aplicada (${ruta})`);
+
+    // Resalta la miniatura activa en la galería superior
+    Array.from(hijos.children).forEach((el, idx) => {
+        el.classList.toggle("textura-activa", idx + 1 === Number(n));
+    });
+
+    if (estadoTransfer) {
+        estadoTransfer.textContent = `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`;
+    }
+    console.log(`[textura] Textura #${n} aplicada con éxito: url("${ruta}")`);
+};
+
 // Recorremos dinámicamente todos los hijos de '.texturas' desde 1 hasta 'hijos.children.length':
 for (let i = 1; i <= hijos.children.length; i++) {
     // Seleccionamos cada miniatura específica usando plantillas literales (`.textura1`, `.textura2`, etc.)
@@ -67,7 +89,10 @@ for (let i = 1; i <= hijos.children.length; i++) {
     // 1. Evento 'dragstart': Se dispara en el instante en que el usuario comienza a arrastrar la miniatura
     miniatura.addEventListener("dragstart", (e) => cambiarTextura(i, e));
 
-    // 2. Evento 'dragend': Se dispara cuando termina el arrastre (se haya soltado dentro o fuera de la zona)
+    // 2. Evento 'click': Respaldo táctil/directo para aplicar la textura con un solo clic
+    miniatura.addEventListener("click", () => aplicarTextura(i));
+
+    // 3. Evento 'dragend': Se dispara cuando termina el arrastre (se haya soltado dentro o fuera de la zona)
     miniatura.addEventListener("dragend", (e) => {
         // Quitamos la clase '.arrastrando' para devolverle el 100% de opacidad a la miniatura
         e.currentTarget.classList.remove("arrastrando");
@@ -120,27 +145,8 @@ zona.addEventListener("drop", (e) => {
     // Validamos que 'n' exista (por si el usuario arrastró un texto o elemento externo ajeno)
     if (!n) return;
 
-    // ⚠️ Nota técnica clave:
-    // Usamos 'style.backgroundImage' en lugar del atajo 'style.background' para NO sobrescribir
-    // ni perder las propiedades 'background-size: cover' y 'background-repeat: no-repeat' del CSS:
-    zona.style.backgroundImage = `url("img/textura${n}.jpg")`;
-
-    // Actualizamos las clases de estado visual de la zona receptora
-    zona.classList.remove("zona-activa");
-    zona.classList.add("zona-aplicada");
-    zona.setAttribute("data-mensaje", `✅ Textura ${n} aplicada (img/textura${n}.jpg)`);
-
-    // Marcamos visualmente en la galería superior cuál es la miniatura activa actual
-    Array.from(hijos.children).forEach((el, idx) => {
-        el.classList.toggle("textura-activa", idx + 1 === Number(n));
-    });
-
-    // Actualizamos la píldora superior confirmando la lectura exitosa con getData()
-    if (estadoTransfer) {
-        estadoTransfer.textContent = `drop ➔ e.dataTransfer.getData("textura") === "${n}" ✅`;
-    }
-
-    console.log(`[drop] Textura #${n} aplicada con éxito: url("img/textura${n}.jpg")`);
+    // Aplica la textura correspondiente (.jpg o .svg) sobre la zona receptora
+    aplicarTextura(n);
 });
 
 

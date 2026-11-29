@@ -147,8 +147,13 @@
         badge.textContent = `${kindTag} · ${levelTag} · ${topicTag}`;
         header.appendChild(badge);
 
-        const cardWrap = h1.closest('.enunciado, .container, .contenedor, .ejercicio, main') || document.body.firstElementChild;
+        const oldHeader = h1.closest('.encabezado'); // Detecta si el H1 estaba dentro de una cabecera previa
+        const cardWrap = h1.closest('.enunciado, .container, .contenedor-app, .contenedor, .ejercicio, main') || document.body.firstElementChild;
         header.appendChild(h1); // Mueve el H1 fuera de la tarjeta hacia la cabecera
+        if (oldHeader) {
+            oldHeader.querySelector('.badge-modulo')?.remove(); // Evita duplicar la insignia del bloque
+            if (!oldHeader.textContent.trim()) oldHeader.remove(); // Elimina el contenedor si quedó vacío
+        }
         if (currentItem?.desc) { // Agrega descripción corta de tecnologías y objetivo debajo del H1
             const sub = document.createElement('p');
             sub.className = 'js-hero-sub';

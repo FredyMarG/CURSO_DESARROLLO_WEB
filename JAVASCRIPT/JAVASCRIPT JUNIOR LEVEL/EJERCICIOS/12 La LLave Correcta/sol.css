@@ -6,7 +6,7 @@
 body { /* Regla de estilo para body */
     margin: 0; /* Margen exterior */
     min-height: 100vh; /* Alto mínimo permitido */
-    background: radial-gradient(circle at top left, #0f172a, #070a13 65%); /* Fondo o degradado */
+    background: radial-gradient(circle at top left, #141006, #0b0904 65%); /* Fondo o degradado */
     color: #f1f5f9; /* Color del texto */
     font-family: system-ui, -apple-system, sans-serif; /* Familia tipográfica */
     overflow-x: hidden; /* Control de desbordamiento horizontal */
@@ -22,18 +22,18 @@ body { /* Regla de estilo para body */
 .back-btn { /* Regla de estilo para .back-btn */
     display: inline-block; /* Define el tipo de caja/layout */
     margin-bottom: 12px; /* Margen exterior inferior */
-    color: #38bdf8; /* Color del texto */
+    color: #facc15; /* Color del texto */
     text-decoration: none; /* Decoración del texto */
     font-weight: 600; /* Grosor de la fuente */
     font-size: 0.9rem; /* Tamaño de fuente */
-    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde del contenedor */
+    border: 1px solid rgba(250, 204, 21, 0.35); /* Borde del contenedor */
     padding: 6px 14px; /* Relleno interior */
     border-radius: 999px; /* Redondeo de esquinas */
     transition: background-color 0.2s; /* Transición suave de propiedades */
 }
 
 .back-btn:hover { /* Regla de estilo para .back-btn:hover */
-    background: rgba(56, 189, 248, 0.14); /* Fondo o degradado */
+    background: rgba(250, 204, 21, 0.14); /* Fondo o degradado */
 }
 
 .top-header h1 { /* Regla de estilo para .top-header h1 */
@@ -47,7 +47,7 @@ body { /* Regla de estilo para body */
     padding: 8px 18px; /* Relleno interior */
     border-radius: 999px; /* Redondeo de esquinas */
     background: rgba(15, 23, 42, 0.85); /* Fondo o degradado */
-    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde del contenedor */
+    border: 1px solid rgba(250, 204, 21, 0.35); /* Borde del contenedor */
     color: #94a3b8; /* Color del texto */
     font-size: 0.92rem; /* Tamaño de fuente */
 }
@@ -72,7 +72,7 @@ body { /* Regla de estilo para body */
     color: #e2e8f0; /* Color del texto */
     background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.75)); /* Fondo o degradado */
     backdrop-filter: blur(12px); /* Filtro aplicado al fondo detrás del elemento */
-    --current-color: #38bdf8; /* Variable CSS personalizada (--current-color) */
+    --current-color: #facc15; /* Variable CSS personalizada (--current-color) */
     border: 2px solid var(--current-color); /* Borde del contenedor */
     border-radius: 20px; /* Redondeo de esquinas */
     padding: 1.5rem 1.25rem; /* Relleno interior */
@@ -84,7 +84,7 @@ body { /* Regla de estilo para body */
 
 .flex-item:hover { /* Regla de estilo para .flex-item:hover */
     transform: translateY(-6px); /* Transformación 2D/3D (escala, rotación, traslación) */
-    box-shadow: 0 20px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.25); /* Sombra proyectada */
+    box-shadow: 0 20px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(250, 204, 21, 0.25); /* Sombra proyectada */
 }
 
 .flex-item:focus-visible { /* Regla de estilo para .flex-item:focus-visible */
@@ -110,7 +110,7 @@ h2 { /* Regla de estilo para h2 */
 
 h3 { /* Regla de estilo para h3 */
     font-size: 0.98rem; /* Tamaño de fuente */
-    color: #38bdf8; /* Color del texto */
+    color: #facc15; /* Color del texto */
     font-weight: 600; /* Grosor de la fuente */
 }
 

@@ -18,7 +18,7 @@
 }
 
 body {
-    background: linear-gradient(135deg, #eef2f7 0%, #dfe6f0 100%); /* Fondo con degradado suave en diagonal. */
+    background: linear-gradient(135deg, #141006 0%, #0b0904 100%); /* Fondo con degradado suave en diagonal. */
     min-height: 100vh;                                             /* Garantiza que el body ocupe al menos el alto total de la pantalla. */
     padding: 20px;                                                 /* Añade un margen interno para que el contenido no toque los bordes del navegador. */
 }
@@ -173,7 +173,7 @@ ol>li::before {
 
 /* Estilo específico para el botón de enviar (input submit). */
 .ask input[type="submit"] {
-    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); /* Degradado azul vibrante. */
+    background: linear-gradient(135deg, #facc15 0%, #1d4ed8 100%); /* Degradado azul vibrante. */
     color: white;                               /* Texto en color blanco. */
     padding: 15px;                              /* Relleno interno. */
     border: none;                               /* Quita el borde por defecto. */
@@ -265,7 +265,7 @@ button {
 
 button:hover {
     transform: translateY(-6px) scale(1.05);    /* Elevación más pronunciada y zoom sutil. */
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); /* Hover un poco más claro pero manteniendo la gama azul. */
+    background: linear-gradient(135deg, #2563eb 0%, #facc15 100%); /* Hover un poco más claro pero manteniendo la gama azul. */
     box-shadow: 0 15px 30px rgba(37, 99, 235, 0.55); /* Sombra más intensa y brillante. */
     color: #ffffff;                             /* Mantiene el texto en blanco para legibilidad. */
 }
@@ -341,7 +341,7 @@ button:active {
     padding: 14px 45px;              /* Relleno generoso para un look robusto */
     border: none;                    /* Sin bordes toscos */
     border-radius: 14px;             /* Bordes redondeados consistentes con las tarjetas */
-    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); /* Degradado profesional */
+    background: linear-gradient(135deg, #1e40af 0%, #facc15 100%); /* Degradado profesional */
     color: #ffffff;                  /* Texto blanco puro */
     font-size: 14px;                 /* Tamaño de fuente equilibrado */
     font-weight: 700;                /* Texto en negrita para resaltar la acción */

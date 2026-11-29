@@ -57,20 +57,16 @@
 body {
     /* Altura mínima del 100% de la ventana visible */
     min-height: 100vh;
-    /* Activa Flexbox para centrar el panel del texturizador en la pantalla */
-    display: flex;
-    /* Centra horizontalmente */
-    justify-content: center;
-    /* Centra verticalmente */
-    align-items: center;
+    /* Disposición en bloque para apilar .js-hero-header arriba y el panel centrado debajo */
+    display: block;
     /* Fondo oscuro con degradado radial suave */
     background: radial-gradient(circle at center, var(--bg-radial) 0%, var(--bg-page) 100%);
     /* Color de texto principal */
     color: var(--text-main);
     /* Tipografía moderna del sistema sin remates */
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-    /* Relleno lateral de seguridad para pantallas móviles */
-    padding: 20px;
+    /* Relleno seguro superior e inferior para no solapar con el HUD */
+    padding: 28px 20px 96px;
 }
 
 /* --- 3. PANEL CONTENEDOR PRINCIPAL (.panel-texturizador) --- */
@@ -80,6 +76,8 @@ body {
     max-width: 620px;
     /* Ocupa el 100% disponible hasta llegar a los 620px */
     width: 100%;
+    /* Centrado horizontal */
+    margin: 0 auto;
     /* Relleno interno equilibrado */
     padding: 36px 32px;
     /* Fondo con degradado oscuro elegante */
@@ -159,8 +157,9 @@ body {
 /* --- 4. GALERÍA DE MINIATURAS ARRASTRABLES (.texturas) --- */
 /* Contenedor que aloja las 3 muestras de textura (.textura1, .textura2, .textura3) */
 .texturas {
-    /* Usa Flexbox para alinear las miniaturas en fila y centrarlas */
+    /* Usa Flexbox para alinear las miniaturas en fila y envolverlas en múltiples filas */
     display: flex;
+    flex-wrap: wrap;
     /* Centra horizontalmente las muestras */
     justify-content: center;
     /* Centra verticalmente las muestras */
@@ -283,6 +282,22 @@ body {
 .textura3::after {
     content: "Textura 3";
 }
+
+/* Nuevas texturas SVG 4..8 añadidas manteniendo la estructura .texturaN */
+.textura4 { background-image: url("img/textura4.svg"); }
+.textura4::after { content: "Hexagonal"; }
+
+.textura5 { background-image: url("img/textura5.svg"); }
+.textura5::after { content: "Carbono"; }
+
+.textura6 { background-image: url("img/textura6.svg"); }
+.textura6::after { content: "Ondas"; }
+
+.textura7 { background-image: url("img/textura7.svg"); }
+.textura7::after { content: "Circuito"; }
+
+.textura8 { background-image: url("img/textura8.svg"); }
+.textura8::after { content: "Mármol"; }
 
 /* --- 5. ZONA RECEPTORA / LIENZO DE DESTINO (.zona) --- */
 /* Contenedor donde el usuario suelta la textura para previsualizarla a gran escala */

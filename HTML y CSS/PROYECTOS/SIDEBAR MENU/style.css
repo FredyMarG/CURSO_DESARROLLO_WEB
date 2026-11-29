@@ -128,39 +128,6 @@ body{ /* Regla de estilo para body */
     text-shadow: 0 0 14px rgba(249, 115, 22, 0.75); /* Resplandor naranja */
 }
 
-.sidebar-item::before,
-
-
-/* Pseudo-elemento .sidebar-item::after: agrega contenido o decoración adicional. */
-.sidebar-item::after{ /* Regla de estilo para .sidebar-item::after */
-    content: ''; /* Contenido generado para pseudoelemento */
-    background-color: var(--bg-color); /* Color de fondo */
-    position: absolute; /* Define el esquema de posicionamiento */
-    right: 0; /* Desplazamiento derecho */
-    width: 18px; /* Ancho del elemento */
-    height: 18px; /* Alto del elemento */
-    background-color: transparent; /* Color de fondo */
-}
-
-
-
-/* Pseudo-elemento .sidebar-item:hover::before: agrega contenido o decoración adicional. */
-.sidebar-item:hover::before{ /* Regla de estilo para .sidebar-item:hover::before */
-    top: -18px; /* Desplazamiento superior */
-    border-bottom-right-radius: 25px; /* Propiedad CSS: border-bottom-right-radius */
-    box-shadow: 4px 4px 0 4px var(--bg-color); /* Sombra proyectada */
-}
-
-
-
-/* Pseudo-elemento .sidebar-item:hover::after: agrega contenido o decoración adicional. */
-.sidebar-item:hover::after{ /* Regla de estilo para .sidebar-item:hover::after */
-    bottom: -18px; /* Desplazamiento inferior */
-    border-top-right-radius: 25px; /* Propiedad CSS: border-top-right-radius */
-    
-    box-shadow: 4px -4px 0 4px var(--bg-color); /* Sombra proyectada */
-}
-
 
 
 /* Estilos del selector .sidebar-picture. */
