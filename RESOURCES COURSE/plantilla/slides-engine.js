@@ -146,11 +146,13 @@
             // Lee el registro previo guardado en el navegador
             const raw = localStorage.getItem('curso_web_progress');
             // Parsea el JSON existente o inicia un objeto vacío
-            const data = raw ? JSON.parse(raw) : {};
+            let stored;
+            try { stored = raw ? JSON.parse(raw) : null; } catch { stored = null; }
+            const data = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
             // Obtiene el identificador del módulo actual
             const key = getModuleKey();
             // Fusiona marca de tiempo actual, datos previos y los nuevos cambios
-            data[key] = Object.assign({ updatedAt: Date.now() }, data[key] || {}, patch);
+            data[key] = { ...data[key], ...patch, updatedAt: Date.now() };
             // Persiste el objeto actualizado en localStorage
             localStorage.setItem('curso_web_progress', JSON.stringify(data));
         } catch (_) {

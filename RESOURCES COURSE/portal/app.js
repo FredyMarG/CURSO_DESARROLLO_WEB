@@ -1459,6 +1459,13 @@ const modules = [
     desc: "Rescata commits específicos con cherry-pick y localiza bugs en el historial con búsqueda binaria.",
     href: "GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html",
   },
+  {
+    cat: "ejercicios",
+    title: "06. Diagnóstico e Internos Git",
+    tag: "Git",
+    desc: "Diagnostica el estado del repositorio y reconoce los objetos internos de Git.",
+    href: "GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html",
+  },
   // 01–08: Ejercicios HTML y CSS
   {
     cat: "ejercicios",
@@ -1815,95 +1822,95 @@ const modules = [
   },
   // 01–16: Proyectos JavaScript
   {
-    cat: "proyectos",
-    title: "01. La Llave Correcta",
-    tag: "Proyecto Junior",
+    cat: "ejercicios",
+    title: "La Llave Correcta",
+    tag: "Junior",
     desc: "Creación dinámica de tarjetas seleccionables en el DOM.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/12 La LLave Correcta/index.html",
   },
   // Proyectos Mid Level
   {
-    cat: "proyectos",
-    title: "02. Recuperación por Docente",
-    tag: "Proyecto Mid",
+    cat: "ejercicios",
+    title: "Recuperación por Docente",
+    tag: "Mid",
     desc: "Asignación y control de estado académico.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/4 Recuperacion de Materia por Docente/index.html",
   },
   {
-    cat: "proyectos",
-    title: "03. Notas de Cofla",
-    tag: "Proyecto Mid",
+    cat: "ejercicios",
+    title: "Notas de Cofla",
+    tag: "Mid",
     desc: "Promesas y asincronía simulando obtención de calificaciones.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Notas de Cofla/index.html",
   },
   {
-    cat: "proyectos",
-    title: "04. Compañeros de Cofla",
-    tag: "Proyecto Mid",
+    cat: "ejercicios",
+    title: "Compañeros de Cofla",
+    tag: "Mid",
     desc: "Consumo asíncrono de datos con Fetch/Axios.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Compañeros de Cofla Htdocs/index.html",
   },
   // Proyectos Master Level
   {
-    cat: "proyectos",
-    title: "05. Reloj Digital (Date)",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "Reloj Digital (Date)",
+    tag: "Master",
     desc: "Reloj digital en tiempo real con setInterval.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Reloj/index.html",
   },
   {
-    cat: "proyectos",
-    title: "06. Idioma con LocalStorage",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "Idioma con LocalStorage",
+    tag: "Master",
     desc: "Selector bilingüe persistente con modal animado.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Local Storage/index.html",
   },
   {
-    cat: "proyectos",
-    title: "07. Drag & Drop File Reader",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "Drag & Drop File Reader",
+    tag: "Master",
     desc: "Carga de archivos con barra de progreso animada.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Drag & Drop File Reader/index.html",
   },
   {
-    cat: "proyectos",
-    title: "08. Texturizador Drag & Drop",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "Texturizador Drag & Drop",
+    tag: "Master",
     desc: "Aplicación de texturas por arrastre con dataTransfer.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Texturizador/index.html",
   },
   {
-    cat: "proyectos",
-    title: "09. Galería Dinámica",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "Galería Dinámica",
+    tag: "Master",
     desc: "Bento Grid interactivo con FileReader y Lightbox.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Galeria Dinamica/index.html",
   },
   {
-    cat: "proyectos",
-    title: "10. Lazy Load con IntersectionObserver",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "Lazy Load con IntersectionObserver",
+    tag: "Master",
     desc: "Carga progresiva de 45 publicaciones con animación al scroll.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Intersection Objects Lazyload/index.html",
   },
   {
-    cat: "proyectos",
-    title: "11. CRUD con IndexedDB",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "CRUD con IndexedDB",
+    tag: "Master",
     desc: "Gestor persistente de nombres en IndexedDB.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/IndexedDB/index.html",
   },
   {
-    cat: "proyectos",
-    title: "12. Uso de Cookies (Consentimiento)",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "Uso de Cookies (Consentimiento)",
+    tag: "Master",
     desc: "Modal interactivo de aceptación de cookies con expiración UTC y estado neón.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Uso de Cookies/index.html",
   },
   { // Ejercicio interactivo de pizarra 2D con HTML5 Canvas API
-    cat: "proyectos",
-    title: "13. Web Paint (Canvas 2D)",
-    tag: "Proyecto Master",
+    cat: "ejercicios",
+    title: "Web Paint (Canvas 2D)",
+    tag: "Master",
     desc: "Pizarra interactiva con pincel, borrador, grosor, Deshacer (Ctrl+Z) y descarga PNG.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Web Paint/index.html",
   },
@@ -2139,7 +2146,10 @@ function render() { // Define función reutilizable
 
   // Leemos una única vez el progreso guardado en localStorage antes de recorrer categorías
   let progressMap = {}; // Declara e inicializa variable local
-  try { progressMap = JSON.parse(localStorage.getItem("curso_web_progress") || "{}"); } catch (_) {}
+  try {
+    const stored = JSON.parse(localStorage.getItem("curso_web_progress") || "{}");
+    if (stored && typeof stored === "object" && !Array.isArray(stored)) progressMap = stored;
+  } catch (_) {}
   renderGlobalProgress(progressMap);
   // Fragmento principal para insertar todas las secciones en una sola operación DOM
   const portalFrag = document.createDocumentFragment(); // Crea DocumentFragment para minimizar reflows
@@ -2352,9 +2362,12 @@ function renderGlobalProgress(progressMap) {
   const completed = modules.filter((m) => progressMap[m.href]?.completed).length; // Conteo de recursos completados
   const pct = total ? Math.round((completed / total) * 100) : 0; // Porcentaje redondeado
   let lastMod = null; // Último recurso abierto en sesiones previas
-  try { lastMod = JSON.parse(localStorage.getItem("curso_web_last_module") || "null"); } catch (_) {}
-  const continueHtml = lastMod && lastMod.href
-    ? `<a class="continue-btn" href="${encodeURI(lastMod.href)}">▶ Continuar: ${lastMod.title}</a>`
+  try {
+    const saved = JSON.parse(localStorage.getItem("curso_web_last_module") || "null");
+    lastMod = modules.find(module => module.href === saved?.href);
+  } catch (_) {}
+  const continueHtml = lastMod
+    ? '<a class="continue-btn"></a>'
     : `<span class="continue-btn" style="opacity:0.75;cursor:default;">🧭 ${total} recursos disponibles</span>`;
   const resetHtml = (completed > 0 || lastMod)
     ? `<button type="button" class="reset-progress-btn" id="resetProgressBtn" title="Reiniciar progreso guardado">↺ Reiniciar</button>`
@@ -2366,6 +2379,11 @@ function renderGlobalProgress(progressMap) {
     </div>
     <div class="progress-actions">${continueHtml}${resetHtml}</div>
   `;
+  if (lastMod) {
+    const link = bar.querySelector("a.continue-btn");
+    link.href = encodeURI(lastMod.href);
+    link.textContent = `▶ Continuar: ${lastMod.title}`;
+  }
   document.getElementById("resetProgressBtn")?.addEventListener("click", () => {
     if (!confirm("¿Reiniciar tu progreso guardado en este navegador?")) return;
     try {

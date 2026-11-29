@@ -7,14 +7,18 @@
   "use strict";
 
   const PROGRESS_KEY = "curso_web_progress_v1";
-  const VALID_STATES = ["no_iniciado", "estudiando", "practicando", "completado", "dominado"];
+  const VALID_STATES = Object.freeze(["no_iniciado", "visitado", "estudiando", "practicando", "completado", "dominado"]);
+  const validId = id => typeof id === "string" && id.trim() && !Object.hasOwn(Object.prototype, id) && id !== "prototype";
+  const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const validEntry = entry => isRecord(entry) && VALID_STATES.includes(entry.state);
 
   function readStore() {
     try {
       const raw = localStorage.getItem(PROGRESS_KEY);
       if (!raw) return { schemaVersion: 1, updatedAt: null, items: {} };
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.schemaVersion === 1 && parsed.items && typeof parsed.items === "object") {
+      if (parsed?.schemaVersion === 1 && isRecord(parsed.items)) {
+        parsed.items = Object.fromEntries(Object.entries(parsed.items).filter(([id, entry]) => validId(id) && validEntry(entry)));
         return parsed;
       }
     } catch {
@@ -35,23 +39,24 @@
 
   function getItemState(id) {
     const store = readStore();
-    return store.items[id]?.state || "no_iniciado";
+    return Object.hasOwn(store.items, id) ? store.items[id].state : "no_iniciado";
   }
 
   function setItemState(id, state, extra = {}) {
-    if (!id || !VALID_STATES.includes(state)) return false;
+    if (!validId(id) || !VALID_STATES.includes(state)) return false;
     const store = readStore();
     store.items[id] = {
+      ...store.items[id],
+      ...extra,
       state,
-      updatedAt: new Date().toISOString(),
-      ...extra
+      updatedAt: new Date().toISOString()
     };
     return writeStore(store);
   }
 
   function resetItem(id) {
     const store = readStore();
-    if (store.items[id]) {
+    if (Object.hasOwn(store.items, id)) {
       delete store.items[id];
       writeStore(store);
     }
@@ -69,13 +74,8 @@
   }
 
   function validatePayload(data) {
-    if (!data || typeof data !== "object") return false;
-    if (data.schemaVersion !== 1) return false;
-    if (!data.items || typeof data.items !== "object" || Array.isArray(data.items)) return false;
-    for (const entry of Object.values(data.items)) {
-      if (!entry || typeof entry !== "object" || !VALID_STATES.includes(entry.state)) return false;
-    }
-    return true;
+    return isRecord(data) && data.schemaVersion === 1 && isRecord(data.items)
+      && Object.entries(data.items).every(([id, entry]) => validId(id) && validEntry(entry));
   }
 
   async function importProgress(file) {
@@ -86,7 +86,14 @@
       if (!validatePayload(parsed)) {
         return { ok: false, message: "Esquema JSON inválido o versión no compatible." };
       }
-      writeStore(parsed);
+      const store = readStore();
+      for (const [id, entry] of Object.entries(parsed.items)) {
+        const local = store.items[id];
+        if (!local || Date.parse(entry.updatedAt) > (Date.parse(local.updatedAt) || 0)) {
+          store.items[id] = entry;
+        }
+      }
+      if (!writeStore(store)) return { ok: false, message: "No se pudo guardar el progreso en este navegador." };
       return { ok: true, count: Object.keys(parsed.items).length };
     } catch {
       return { ok: false, message: "El archivo no contiene JSON válido." };

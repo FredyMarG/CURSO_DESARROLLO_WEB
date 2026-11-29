@@ -10,6 +10,7 @@
   // Evita doble inicialización si el script se incluye más de una vez
   if (window.__ACADEMY_PANEL_INIT__) return;
   window.__ACADEMY_PANEL_INIT__ = true;
+  const panelSource = document.currentScript?.src;
 
   // Catálogo pedagógico enriquecido por ruta normalizada
   const CATALOG = [
@@ -294,7 +295,9 @@
   ];
 
   function normalizePath() {
-    return decodeURIComponent(window.location.pathname || "").replace(/\\/g, "/");
+    const path = window.location.pathname || "";
+    try { return decodeURIComponent(path).replace(/\\/g, "/"); }
+    catch { return path; }
   }
 
   function inferMeta() {
@@ -377,8 +380,10 @@
     const meta = inferMeta();
 
     let mode = loadState(storageKey("mode"), "demo"); // "demo" | "learn"
-    let revealedHints = loadState(storageKey("hints"), 0);
-    let checks = loadState(storageKey("checks"), {});
+    const storedHints = loadState(storageKey("hints"), 0);
+    let revealedHints = Number.isInteger(storedHints) && storedHints >= 0 ? storedHints : 0;
+    const storedChecks = loadState(storageKey("checks"), {});
+    let checks = storedChecks && typeof storedChecks === "object" && !Array.isArray(storedChecks) ? storedChecks : {};
 
     // Botón lanzador flotante
     const launcher = document.createElement("button");
@@ -427,6 +432,7 @@
           <h3>Mi Progreso en esta Práctica</h3>
           <select class="acad-status-select" data-progress-state aria-label="Estado de progreso">
             <option value="no_iniciado">⚪ No iniciado</option>
+            <option value="visitado">Visitado</option>
             <option value="estudiando">📘 Estudiando</option>
             <option value="practicando">🛠️ Practicando</option>
             <option value="completado">✅ Completado</option>
@@ -500,33 +506,28 @@
 
     const itemId = normalizePath();
 
-    function getGlobalProgressStore() {
-      try {
-        return JSON.parse(localStorage.getItem("curso_web_progress_v1") || '{"schemaVersion":1,"items":{}}');
-      } catch {
-        return { schemaVersion: 1, items: {} };
-      }
-    }
-
-    function saveGlobalProgressState(newState) {
-      try {
-        const store = getGlobalProgressStore();
-        store.schemaVersion = 1;
-        store.updatedAt = new Date().toISOString();
-        store.items = store.items || {};
-        store.items[itemId] = { state: newState, updatedAt: store.updatedAt };
-        localStorage.setItem("curso_web_progress_v1", JSON.stringify(store));
-      } catch {
-        // Ignora errores de almacenamiento
-      }
-    }
-
+    const progress = window.CursoProgress;
     if (progressSelect) {
-      const store = getGlobalProgressStore();
-      progressSelect.value = store.items?.[itemId]?.state || "no_iniciado";
-      progressSelect.addEventListener("change", () => {
-        saveGlobalProgressState(progressSelect.value);
-      });
+      progressSelect.disabled = !progress;
+      if (progress) {
+        progressSelect.value = progress.getItemState(itemId);
+        progressSelect.addEventListener("change", () => {
+          const state = progressSelect.value;
+          const rubricPassed = meta.rubric.every(item => checks[item.id] === true);
+          if (state === "dominado" && !rubricPassed) {
+            importFeedback.textContent = "Completa la rúbrica antes de marcar Dominado.";
+            progressSelect.value = progress.getItemState(itemId);
+            return;
+          }
+          const evidence = state === "dominado" ? { evidence: "rubrica-completa" } : {};
+          if (!progress.setItemState(itemId, state, evidence)) {
+            importFeedback.textContent = "No se pudo guardar el progreso.";
+            progressSelect.value = progress.getItemState(itemId);
+          } else {
+            importFeedback.textContent = "";
+          }
+        });
+      }
     }
 
     if (resetPracticeBtn) {
@@ -542,34 +543,20 @@
     }
 
     if (exportProgressBtn) {
-      exportProgressBtn.addEventListener("click", () => {
-        const store = getGlobalProgressStore();
-        const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `progreso-curso-web-v1.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-      });
+      exportProgressBtn.disabled = !progress;
+      exportProgressBtn.addEventListener("click", () => progress?.exportProgress());
     }
 
     if (importProgressInput) {
+      importProgressInput.disabled = !progress;
       importProgressInput.addEventListener("change", async () => {
         const file = importProgressInput.files?.[0];
-        if (!file) return;
-        try {
-          const parsed = JSON.parse(await file.text());
-          if (parsed?.schemaVersion !== 1 || !parsed.items || typeof parsed.items !== "object") {
-            if (importFeedback) importFeedback.textContent = "⚠️ Esquema JSON no compatible.";
-            return;
-          }
-          localStorage.setItem("curso_web_progress_v1", JSON.stringify(parsed));
-          if (progressSelect) progressSelect.value = parsed.items?.[itemId]?.state || "no_iniciado";
-          if (importFeedback) importFeedback.textContent = `✅ Progreso importado (${Object.keys(parsed.items).length} registros).`;
-        } catch {
-          if (importFeedback) importFeedback.textContent = "⚠️ Archivo JSON inválido.";
-        }
+        if (!file || !progress) return;
+        const result = await progress.importProgress(file);
+        if (progressSelect) progressSelect.value = progress.getItemState(itemId);
+        if (importFeedback) importFeedback.textContent = result.ok
+          ? `Progreso importado (${result.count} registros en el archivo).`
+          : result.message;
         importProgressInput.value = "";
       });
     }
@@ -718,9 +705,21 @@
       .replace(/"/g, "&quot;");
   }
 
+  function start() {
+    if (window.CursoProgress || !panelSource) {
+      init();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = new URL("progress-manager.js", panelSource).href;
+    script.addEventListener("load", init, { once: true });
+    script.addEventListener("error", init, { once: true });
+    document.head.appendChild(script);
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", start, { once: true });
   } else {
-    init();
+    start();
   }
 })();

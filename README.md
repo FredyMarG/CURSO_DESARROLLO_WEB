@@ -13,9 +13,9 @@ Repositorio integral e interactivo de aprendizaje y práctica progresiva de desa
   - **Carrusel de teoría interactiva + Laboratorio en vivo + Reto Práctico + Quiz + Consola integrada**.
 - **Visores de documentación**: Git y GitHub, HTML y CSS, JavaScript Junior, Mid y Master, y Node.js.
 - **4 Exhibiciones de Proyectos conectadas entre sí**:
-  - `GIT y GITHUB/Proyectos/` (**3 proyectos**)
-  - `HTML y CSS/PROYECTOS/` (**12 proyectos**)
-  - `JAVASCRIPT/PROYECTOS/` (**18 proyectos**)
+  - `GIT y GITHUB/Proyectos/` (**4 proyectos**)
+  - `HTML y CSS/PROYECTOS/` (**12 entradas**, incluidas dos variantes del acordeón)
+  - `JAVASCRIPT/PROYECTOS/` (**16 proyectos integradores**)
   - `NODE/Proyectos/` (**1 proyecto full-stack**)
 
 ---
@@ -29,15 +29,16 @@ CURSO_DESARROLLO_WEB/
 ├── RESOURCES COURSE/             # Motor visual, catálogo, temas neón, iconos locales y navegación
 │   ├── assets/icons/             # Iconos SVG locales para soporte offline (Git, HTML, CSS, JS, Node)
 │   ├── portal/                   # app.js y style.css del portal principal
+│   ├── academy/                  # Inventario educativo, prerrequisitos, rúbricas y progreso
 │   ├── plantilla/                # Motor de lecciones y plantillas reutilizables
 │   └── exercises/                # ejercicios-neon.js/.css para ejercicios y proyectos JS
-├── GIT y GITHUB/                 # 9 módulos + 9 guías .md + 5 ejercicios + 3 proyectos
+├── GIT y GITHUB/                 # 9 módulos + 13 guías + 6 ejercicios + 4 proyectos
 ├── HTML y CSS/                   # 10 módulos + 9 guías .md + 9 ejercicios + 12 proyectos
 ├── JAVASCRIPT/
-│   ├── JAVASCRIPT JUNIOR LEVEL/  # 13 módulos + 14 guías .md + 11 ejercicios + 1 proyecto
-│   ├── JAVASCRIPT MID LEVEL/     # 20 módulos + 26 guías .md + 7 ejercicios + 3 proyectos
-│   ├── JAVASCRIPT MASTER LEVEL/  # 24 módulos + 24 guías .md + 9 proyectos
-│   └── PROYECTOS/                # Exhibición de 18 proyectos JS + 5 apps completas
+│   ├── JAVASCRIPT JUNIOR LEVEL/  # 13 módulos + 15 guías + 12 ejercicios
+│   ├── JAVASCRIPT MID LEVEL/     # 20 módulos + 28 guías + 10 ejercicios
+│   ├── JAVASCRIPT MASTER LEVEL/  # 24 módulos + 25 guías + 9 ejercicios
+│   └── PROYECTOS/                # 16 proyectos integradores de JavaScript
 └── NODE/                         # 17 módulos, 17 guías .md, scripts CLI y gestor de tareas
     ├── 02. Fundamentos/          # Presentación e index.js (CLI)
     ├── 04. REPL/                 # Presentación y catalogo.js
@@ -51,24 +52,24 @@ CURSO_DESARROLLO_WEB/
 ## 📚 Contenido por Nivel
 
 ### 0. [Git y GitHub](./GIT%20y%20GITHUB/Documentacion/index.html)
-- **Documentación (`GIT y GITHUB/Documentacion/`):** 9 guías técnicas (`PRIMER REPOSITORIO.md` → `REBASE E HISTORIAL.md`).
-- **Práctica:** 9 módulos interactivos, **5 ejercicios** (`Terminal Git`, `Resuelve el Conflicto`, `Stash y Reset`, `Rebase y PR`, `Cherry-Pick y Git Bisect`) y **3 proyectos** en [GIT y GITHUB/Proyectos/index.html](./GIT%20y%20GITHUB/Proyectos/index.html).
+- **Documentación:** 13 guías técnicas, incluidas las de Git interno, seguridad y CI.
+- **Práctica:** 9 módulos, 6 ejercicios y [4 proyectos integradores](./GIT%20y%20GITHUB/Proyectos/index.html).
 
 ### 1. [HTML y CSS](./HTML%20y%20CSS/index.html)
 - **Documentación (`HTML y CSS/Documentacion/`):** 9 guías técnicas (`HTML.md`, `CSS.md`, `FLEXBOX.md`, `GRID.md`, `FORMULARIOS.md`, `RESPONSIVE.md`, `ANIMACIONES.md`, `FUNCIONES_AVANZADAS.md`, `HOSTING.md`).
 - **Práctica:** 10 módulos interactivos, **9 ejercicios** (`01` al `09`, incluyendo `@container` y `:has()`) y **12 proyectos** en [HTML y CSS/PROYECTOS/index.html](./HTML%20y%20CSS/PROYECTOS/index.html).
 
 ### 2. [JavaScript Junior Level](./index.html?filter=junior)
-- **Documentación (`JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/`):** 14 guías progresivas (`VARIABLES.md` → `DOM.md`).
-- **Práctica:** 13 laboratorios interactivos, 11 ejercicios (`01` al `11`) y proyecto `01. La Llave Correcta`.
+- **Documentación:** 15 guías, incluida la de objetos y desestructuración.
+- **Práctica:** 13 módulos y 12 ejercicios de fundamentos, incluido La Llave Correcta.
 
 ### 3. [JavaScript Mid Level](./index.html?filter=mid)
-- **Documentación (`JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/`):** 26 guías técnicas (`WINDOW.md`, `LOCATION.md` → `PESTAÑA APPLICATION.md`), con soporte de tablas Markdown.
-- **Práctica:** 20 módulos interactivos, 7 ejercicios (`12` al `18`, incluyendo Arrays inmutables, Delegación de eventos y Fetch + UI) y 3 proyectos (`02` al `04`).
+- **Documentación:** 28 guías, incluidas las de módulos ES y pruebas.
+- **Práctica:** 20 módulos y 10 ejercicios de eventos, asincronía, HTTP y manipulación de datos.
 
 ### 4. [JavaScript Master Level](./index.html?filter=master)
-- **Documentación (`JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/`):** 24 guías avanzadas (`MODO ESTRICTO.md` → `SERVICE WORKERS.md`).
-- **Práctica:** 24 módulos interactivos, 9 proyectos avanzados (`05` al `13`) y 5 aplicaciones integradoras (`14` al `18`: Finanzas APP, Buscador de Películas, Tablero Kanban, Mini E-Commerce y Quiz Técnico) en [JAVASCRIPT/PROYECTOS/index.html](./JAVASCRIPT/PROYECTOS/index.html).
+- **Documentación:** 25 guías de JavaScript avanzado y API del navegador.
+- **Práctica:** 24 módulos, 9 ejercicios avanzados y acceso a los [16 proyectos integradores de JavaScript](./JAVASCRIPT/PROYECTOS/index.html).
 
 ### 5. [Node.js](./index.html?filter=node)
 - **Documentación:** [17 guías de Node.js](./NODE/Documentacion/index.html).
@@ -111,3 +112,21 @@ npm test
 ```
 
 Abre [el gestor local](http://127.0.0.1:3000/). Desde esa pantalla, **Portal** abre el índice del curso en el mismo servidor.
+
+## Validaciones frontend
+
+Ejecuta estos comandos desde la raíz con Python 3.12 o superior y Node.js 22 o superior.
+
+```powershell
+python -B scripts/check-links.py
+python -B scripts/validate-catalog.py
+python -B scripts/check-frontend-syntax.py
+python -B -m unittest discover -s scripts
+node --test scripts/progress.test.cjs
+```
+
+El verificador admite `--base-path /nombre-del-sitio/` para rutas absolutas en publicaciones bajo un prefijo. Las referencias externas y los ejemplos dinámicos se registran como omitidos. Los destinos locales rotos generan un código de salida distinto de cero.
+
+El catálogo de Academia contiene 90 guías, 46 ejercicios y 32 entradas de proyectos. Las lecciones y demostraciones se enlazan desde el portal y los módulos. `offline` indica que la actividad principal puede funcionar sin internet con una copia local servida por HTTP cuando corresponda. Las fuentes, iconos externos y APIs de terceros pueden requerir conexión.
+
+GitHub Actions ejecuta estas cinco comprobaciones frontend en un trabajo independiente. El trabajo existente de Node.js conserva su configuración.

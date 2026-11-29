@@ -221,8 +221,8 @@
                     mdToc.appendChild(b);
                 });
                 mdLoaded = true;
-            } catch (err) {
-                mdBody.innerHTML = `<p>No se pudo cargar la guía (${err.message}). Abre <a href="../DOCUMENTACION/index.html" style="color:#38bdf8;">Apuntes ↗</a>.</p>`;
+            } catch {
+                mdBody.innerHTML = '<p>No se pudo cargar la guía. Abre <a href="../DOCUMENTACION/index.html" style="color:#38bdf8;">Apuntes ↗</a>.</p>';
             }
         });
     }

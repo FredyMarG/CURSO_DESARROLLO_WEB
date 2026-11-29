@@ -618,8 +618,13 @@
                 });
                 mdLoaded = true;
                 logConsole(`📖 Guía teórica "${key}" cargada dentro de las diapositivas`, 'ok');
-            } catch (err) {
-                mdBody.innerHTML = `<p>No se pudo cargar la guía en línea (${err.message}). Abre <a href="${meta.docsHref}" style="color:#38bdf8;">Apuntes ↗</a>.</p>`; // Actualiza estructura HTML interna
+            } catch {
+                const link = document.createElement('a');
+                link.href = meta.docsHref;
+                link.textContent = 'Apuntes ↗';
+                const message = document.createElement('p');
+                message.append('No se pudo cargar la guía en línea. Abre ', link, '.');
+                mdBody.replaceChildren(message);
             }
         });
 

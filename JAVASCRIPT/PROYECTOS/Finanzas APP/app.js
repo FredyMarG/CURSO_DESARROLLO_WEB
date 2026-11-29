@@ -54,7 +54,7 @@
 
   function escaparCeldaCSV(valor) {
     let texto = String(valor ?? '');
-    if (/^[=+\-@\t\r]/.test(texto)) {
+    if (/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(texto)) {
       texto = `'${texto}`;
     }
     return `"${texto.replace(/"/g, '""')}"`;
