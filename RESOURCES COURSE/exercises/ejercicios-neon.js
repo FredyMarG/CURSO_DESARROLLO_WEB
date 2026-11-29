@@ -180,4 +180,18 @@
     group.appendChild(createPillLink(`${toPortalRoot}index.html`, '🏠 Portal')); // Botón Portal Principal
     if (nextItem) group.appendChild(createPillLink(encodeURI(toPortalRoot + nextItem.path), `${nextItem.label} ➡`)); // Botón Siguiente
     document.body.appendChild(group); // Inserta la barra en la página
+
+    // Carga el Panel de Academia compartido (Modo Aprendizaje, pistas progresivas y rúbrica)
+    if (!document.querySelector('script[data-academy-panel]')) {
+        const acadCss = document.createElement('link');
+        acadCss.rel = 'stylesheet';
+        acadCss.href = encodeURI(`${toPortalRoot}RESOURCES COURSE/academy/academy-panel.css`);
+        document.head.appendChild(acadCss);
+
+        const acadJs = document.createElement('script');
+        acadJs.src = encodeURI(`${toPortalRoot}RESOURCES COURSE/academy/academy-panel.js`);
+        acadJs.defer = true;
+        acadJs.dataset.academyPanel = '1';
+        document.head.appendChild(acadJs);
+    }
 })();

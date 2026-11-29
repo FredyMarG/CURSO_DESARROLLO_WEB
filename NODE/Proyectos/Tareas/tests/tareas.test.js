@@ -5,11 +5,23 @@
  *   CRUD completo (crear -> listar -> completar por prefijo -> eliminar) dejando data/ limpio.
  */
 // Importamos el corredor nativo de pruebas de Node.js (sin dependencias externas)
-import test from 'node:test';
+import test, { after } from 'node:test';
 // Importamos aserciones estrictas (=== en lugar de ==)
 import assert from 'node:assert/strict';
 // Importamos las funciones de negocio que vamos a probar desde src/tareas.js
-import { crear, listar, completar, eliminar } from '../src/tareas.js';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const dataDir = await mkdtemp(join(tmpdir(), 'curso-tareas-'));
+process.env.TAREAS_DATA_DIR = dataDir;
+const { crear, listar, completar, eliminar } = await import('../src/tareas.js');
+const { leerEventos } = await import('../src/storage.js');
+const { server } = await import('../src/server.js');
+after(async () => {
+  await leerEventos();
+  await rm(dataDir, { recursive: true, force: true });
+});
 
 // Prueba 1: verifica que la validación rechace descripciones vacías
 test('crear() rechaza descripciones vacías con código validation', async () => {
@@ -42,4 +54,69 @@ test('flujo completo: crear, listar, completar y eliminar tarea', async () => {
   // Confirmamos que ya no existe en el listado final
   const restantes = await listar();
   assert.equal(restantes.some((t) => t.id === creada.id), false);
+});
+
+test('el gestor, el portal y la API funcionan en el mismo servidor', async (t) => {
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = 'http://127.0.0.1:' + server.address().port;
+
+  for (const [ruta, contenido] of [
+    ['/', 'id="taskForm"'],
+    ['/index.html', 'RESOURCES COURSE/portal/app.js'],
+    ['/NODE/Proyectos/Tareas/public/index.html', 'id="taskForm"'],
+    ['/RESOURCES%20COURSE/portal/app.js', 'Gestor de Tareas'],
+    ['/HTML%20y%20CSS/08.%20Animaciones/05.%20Scroll/View/view.html', '<html'],
+  ]) {
+    const respuesta = await fetch(base + ruta);
+    assert.equal(respuesta.status, 200, ruta);
+    assert.ok((await respuesta.text()).includes(contenido), ruta);
+  }
+
+  for (const ruta of ['/.git/config', '/NODE/Proyectos/Tareas/data/tareas.json', '/NODE/Proyectos/Tareas/src/server.js']) {
+    const respuesta = await fetch(base + ruta);
+    assert.equal(respuesta.status, 404, ruta);
+    await respuesta.text();
+  }
+
+  const creada = await fetch(base + '/api/tareas', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ descripcion: 'Tarea HTTP' }),
+  });
+  assert.equal(creada.status, 201);
+  const { id } = await creada.json();
+  const tareas = await fetch(base + '/api/tareas');
+  assert.equal(tareas.status, 200);
+  assert.ok((await tareas.json()).some(tarea => tarea.id === id));
+  const eventos = await fetch(base + '/api/eventos');
+  assert.equal(eventos.status, 200);
+  assert.ok((await eventos.json()).some(evento => evento.id === id && evento.tipo === 'tarea:creada'));
+
+  // Verifica completar (PATCH) y eliminar (DELETE) vía HTTP REST
+  const patchRes = await fetch(base + '/api/tareas/' + id.slice(0, 8), { method: 'PATCH' });
+  assert.equal(patchRes.status, 200);
+  assert.equal((await patchRes.json()).completada, true);
+
+  const delRes = await fetch(base + '/api/tareas/' + id.slice(0, 8), { method: 'DELETE' });
+  assert.equal(delRes.status, 200);
+  assert.equal((await delRes.json()).id, id);
+
+  // Verifica rechazo 400 para JSON malformado y 413 para payload > 1 MB
+  const badJsonRes = await fetch(base + '/api/tareas', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{invalido',
+  });
+  assert.equal(badJsonRes.status, 400);
+
+  const hugeRes = await fetch(base + '/api/tareas', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ descripcion: 'x'.repeat(1_050_000) }),
+  });
+  assert.equal(hugeRes.status, 413);
 });

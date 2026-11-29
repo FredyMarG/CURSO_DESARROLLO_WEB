@@ -56,8 +56,10 @@ function crearLLave(nombre, modelo, precio, indice) {
 function seleccionarLlave(card, nombre, modelo, precio) {
     document.querySelectorAll(".flex-item.selected").forEach((el) => {
         el.classList.remove("selected");
+        el.setAttribute("aria-pressed", "false");
     });
     card.classList.add("selected");
+    card.setAttribute("aria-pressed", "true");
     keyDataInput.value = modelo;
 
     if (statusPill) {
@@ -83,6 +85,7 @@ for (let i = 1; i <= 20; i++) {
 
     div.tabIndex = 0;
     div.setAttribute("role", "button");
+    div.setAttribute("aria-pressed", "false");
     div.classList.add(`item-${i}`, "flex-item");
     div.innerHTML = llave.join(""); // Actualiza contenido en el DOM
 

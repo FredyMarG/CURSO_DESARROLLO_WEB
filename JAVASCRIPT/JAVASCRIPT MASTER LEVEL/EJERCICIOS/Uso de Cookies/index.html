@@ -27,6 +27,11 @@
             <p class="modal-desc">
                 Guardaremos tu decisión en la cookie <code>acceptedCookies</code> durante 30 días usando <code>expires</code> en formato UTC.
             </p>
+            <div style="text-align:left;margin:12px 0;display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:#cbd5e1;">
+                <label><input type="checkbox" checked disabled /> Esenciales (requeridas)</label>
+                <label><input type="checkbox" id="chkAnalytics" checked /> Analítica de rendimiento</label>
+                <label><input type="checkbox" id="chkPrefs" checked /> Personalización de interfaz</label>
+            </div>
             <div class="modal-actions">
                 <button type="button" id="accept" class="btn-accept">✅ Sí, aceptar</button>
                 <button type="button" id="deny" class="btn-deny">❌ No, rechazar</button>

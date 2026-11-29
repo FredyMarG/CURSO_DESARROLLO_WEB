@@ -92,41 +92,54 @@ const obtenerMateria = (id) => {
  * de cada petición de forma secuencial y construye la interfaz visual dinámicamente.
  */
 const devolverMaterias = async () => {
-    materiasHTML.innerHTML = '<h2>Notas Cofla</h2>';
-    let materia = [];
+    materiasHTML.innerHTML = "<h2>Notas Cofla — Consultando...</h2>";
+    let sumaNotas = 0;
 
     // Recorremos secuencialmente todas las materias disponibles
     for (let i = 0; i < materias.length; i++) {
-        // 'await' pausa la ejecución hasta que la Promesa de 'obtenerMateria' se resuelve
-        materia[i] = await obtenerMateria(i);
+        const item = await obtenerMateria(i);
+        sumaNotas += item.nota;
 
-        // Estructura HTML con los datos de la materia obtenida
-        let newHtmlcode = `<div class="materia">
-                <div class="nombre">${materia[i].nombre}</div>
-                <div class="nota">${materia[i].nota}</div>
-            </div>`;
+        const row = document.createElement("div");
+        row.className = "materia";
 
-        // Inyectamos el nuevo nodo HTML en el contenedor del DOM
-        materiasHTML.innerHTML += newHtmlcode;
+        const nombreEl = document.createElement("div");
+        nombreEl.className = "nombre";
+        nombreEl.textContent = item.nombre;
+
+        const notaEl = document.createElement("div");
+        notaEl.className = "nota";
+        notaEl.textContent = `${item.nota} / 10`;
+
+        row.append(nombreEl, notaEl);
+        materiasHTML.appendChild(row);
     }
+
+    const promedio = (sumaNotas / materias.length).toFixed(2);
+    const resumen = document.createElement("div");
+    resumen.className = "materia";
+    resumen.style.borderTop = "1px solid rgba(250, 204, 21, 0.35)";
+    resumen.innerHTML = `<div class="nombre"><strong>Promedio General</strong></div><div class="nota"><strong>${promedio}</strong></div>`;
+    materiasHTML.appendChild(resumen);
+    const heading = materiasHTML.querySelector("h2");
+    if (heading) heading.textContent = "Notas Cofla (Completado)";
 };
 
+let cargandoMaterias = false;
 
-// ==========================================================================
-// 5. CONTROLADOR DE EVENTOS (INTERACCIÓN DEL USUARIO)
-// ==========================================================================
-
-/**
- * Escuchador del evento 'click' en el botón "Solución".
- * Desencadena la animación para hacer visible el panel y comienza
- * la carga asíncrona de las notas de Cofla.
- */
 button.addEventListener("click", async () => {
-    // Muestra el panel de solución inmediatamente y agrega la clase 'mostrar'
+    if (cargandoMaterias) return;
+    cargandoMaterias = true;
+    button.disabled = true;
+
     solucion.style.visibility = "visible";
     solucion.style.display = "block";
     solucion.classList.add("mostrar");
 
-    // Ejecuta la consulta secuencial y pintado de las materias en pantalla
-    await devolverMaterias();
+    try {
+        await devolverMaterias();
+    } finally {
+        cargandoMaterias = false;
+        button.disabled = false;
+    }
 });

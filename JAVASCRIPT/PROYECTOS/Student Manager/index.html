@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema de gestión de estudiantes en JS Junior con funciones puras, validación de rangos y pruebas unitarias." />
+  <title>Student Manager | JavaScript Junior</title>
+  <link rel="stylesheet" href="../../../RESOURCES COURSE/exercises/ejercicios-neon.css" />
+  <script src="../../../RESOURCES COURSE/exercises/ejercicios-neon.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
+    .shell { max-width:960px; margin:0 auto; display:grid; gap:18px; }
+    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; align-items:end; }
+    label { display:flex; flex-direction:column; gap:6px; font-size:.86rem; color:#cbd5e1; }
+    input { padding:10px 12px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; }
+    .btn { border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
+    .btn-ghost { background:rgba(56,189,248,.16); color:#38bdf8; border:1px solid rgba(56,189,248,.35); }
+    .student-list { display:grid; gap:10px; }
+    .student-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 14px; border-radius:10px; background:rgba(2,6,23,.6); border:1px solid rgba(255,255,255,.08); }
+    .pill { font-size:.78rem; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(250,204,21,.18); color:#fde047; }
+    .err { color:#fda4af; font-size:.88rem; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <h1>🎓 Student Manager (JavaScript Junior)</h1>
+      <p style="color:#94a3b8;">Registra estudiantes con notas (0–10), calcula promedios sin mutar arreglos y valida casos límite.</p>
+      <form id="studentForm" class="form-grid" style="margin-top:14px;">
+        <label>Estudiante<input id="stName" type="text" placeholder="Ej. Sofía López" required /></label>
+        <label>Materia<input id="stSubject" type="text" placeholder="Ej. Algoritmos" required /></label>
+        <label>Notas (separadas por coma)<input id="stGrades" type="text" placeholder="8, 9.5, 7" required /></label>
+        <button type="submit" class="btn">Agregar estudiante</button>
+      </form>
+      <p id="stError" class="err" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2>Listado (<span id="stCount">0</span>)</h2>
+        <input id="stSearch" type="search" placeholder="Buscar por nombre o materia..." style="min-width:220px;" />
+      </div>
+      <div id="stList" class="student-list"></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2>🧪 Pruebas Unitarias Integradas</h2>
+        <button type="button" id="btnRunTests" class="btn btn-ghost">▶ Ejecutar pruebas</button>
+      </div>
+      <pre id="testOut" style="margin-top:10px;color:#cbd5e1;font-size:.84rem;white-space:pre-wrap;"></pre>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script>
+    "use strict";
+    // Controlador de interfaz para Student Manager
+    let students = [
+      { id: "1", nombre: "Cofla", materia: "JavaScript Junior", notas: [8, 9, 8.5], promedio: 8.5, estado: "Aprobado" }
+    ];
+
+    const listEl = document.getElementById("stList");
+    const countEl = document.getElementById("stCount");
+    const searchEl = document.getElementById("stSearch");
+    const errEl = document.getElementById("stError");
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = students.filter(s => !q || s.nombre.toLowerCase().includes(q) || s.materia.toLowerCase().includes(q));
+      countEl.textContent = String(filtered.length);
+      listEl.innerHTML = "";
+      if (!filtered.length) {
+        listEl.innerHTML = '<p style="color:#94a3b8;">No hay estudiantes registrados.</p>';
+        return;
+      }
+      filtered.forEach(s => {
+        const row = document.createElement("div");
+        row.className = "student-row";
+        const left = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = `${s.nombre} — ${s.materia}`;
+        const small = document.createElement("div");
+        small.style.cssText = "font-size:.84rem;color:#94a3b8;";
+        small.textContent = `Notas: [${s.notas.join(", ")}]`;
+        left.append(strong, small);
+
+        const right = document.createElement("div");
+        right.style.cssText = "display:flex;gap:8px;align-items:center;";
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = `${s.promedio} · ${s.estado}`;
+        right.appendChild(pill);
+
+        row.append(left, right);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("studentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      errEl.textContent = "";
+      try {
+        const notas = document.getElementById("stGrades").value.split(",").map(x => Number(x.trim()));
+        students = window.StudentLogic.agregarEstudiante(students, {
+          nombre: document.getElementById("stName").value,
+          materia: document.getElementById("stSubject").value,
+          notas
+        });
+        e.target.reset();
+        render();
+      } catch (err) {
+        errEl.textContent = "⚠️ " + err.message;
+      }
+    });
+
+    searchEl.addEventListener("input", render);
+
+    document.getElementById("btnRunTests").addEventListener("click", () => {
+      const logs = [];
+      const L = window.StudentLogic;
+      logs.push(L.calcularPromedio([]) === 0 ? "✅ Arreglo vacío retorna 0" : "❌ Falló arreglo vacío");
+      logs.push(L.calcularPromedio([8, 9, 10]) === 9 ? "✅ Promedio exacto [8,9,10] === 9" : "❌ Falló promedio");
+      let threw = false;
+      try { L.calcularPromedio([12]); } catch { threw = true; }
+      logs.push(threw ? "✅ Rechaza nota fuera de rango (>10)" : "❌ No rechazó nota 12");
+      document.getElementById("testOut").textContent = logs.join("\n");
+    });
+
+    render();
+  </script>
+</body>
+</html>

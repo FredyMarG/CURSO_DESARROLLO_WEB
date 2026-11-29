@@ -1704,6 +1704,12 @@ const modules = [
     desc: "Prueba reglas .gitignore en vivo y calcula el impacto SemVer de tus Conventional Commits.",
     href: "GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html",
   },
+        {
+          title: "04. Centro de Laboratorios Git",
+          desc: "Scripts desechables en carpeta temporal para practicar Rescue Center, remoto bare offline y SemVer.",
+          href: "GIT y GITHUB/Proyectos/04. Centro de Laboratorios Git/index.html",
+          tag: "Git & GitHub"
+        },
   // 01–11: Proyectos HTML y CSS
   {
     cat: "proyectos",
@@ -1768,6 +1774,24 @@ const modules = [
     desc: "Transiciones y @keyframes aplicados a una landing page.",
     href: "HTML y CSS/PROYECTOS/WEB PAGE ANIMATIONS/index.html",
   },
+        {
+          title: "13. Design System Studio",
+          desc: "Tokens CSS centralizados, botones, inputs con validación nativa, alertas y tabla adaptable.",
+          href: "HTML y CSS/PROYECTOS/DESIGN SYSTEM STUDIO/index.html",
+          tag: "HTML & CSS"
+        },
+        {
+          title: "14. Admin Dashboard",
+          desc: "Panel administrativo con CSS Grid, barra lateral, tarjetas KPI y tabla sin overflow.",
+          href: "HTML y CSS/PROYECTOS/ADMIN DASHBOARD/index.html",
+          tag: "HTML & CSS"
+        },
+        {
+          title: "15. Magazine Editorial",
+          desc: "Portada editorial semántica con tipografía fluida clamp() y rejilla adaptable.",
+          href: "HTML y CSS/PROYECTOS/MAGAZINE EDITORIAL/index.html",
+          tag: "HTML & CSS"
+        },
   {
     cat: "proyectos",
     title: "10. Ventana Modal (<dialog> + BEM)",
@@ -1904,6 +1928,66 @@ const modules = [
     desc: "Organizador de tareas en 3 columnas con Drag & Drop nativo y persistencia localStorage.",
     href: "JAVASCRIPT/PROYECTOS/Tablero Kanban/index.html",
   },
+        {
+          title: "17. Student Manager (JS Junior)",
+          desc: "Gestión de estudiantes, promedios sin mutación, rangos válidos y pruebas unitarias.",
+          href: "JAVASCRIPT/PROYECTOS/Student Manager/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "18. Inventory Manager (JS Junior)",
+          desc: "Control de inventario con bloqueo de stock negativo, SKUs únicos y pruebas.",
+          href: "JAVASCRIPT/PROYECTOS/Inventory Manager/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "19. Object-Oriented RPG (JS Junior)",
+          desc: "Combate por turnos con clases POO, encapsulamiento de vida e invariantes.",
+          href: "JAVASCRIPT/PROYECTOS/Object-Oriented RPG/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "20. Appointment Scheduler (JS Mid)",
+          desc: "Planificador de citas con detección automática de solapamientos horarios.",
+          href: "JAVASCRIPT/PROYECTOS/Appointment Scheduler/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "21. GitHub Profile Explorer (JS Mid)",
+          desc: "Búsqueda de perfiles y repositorios con AbortController, caché y fixture offline.",
+          href: "JAVASCRIPT/PROYECTOS/GitHub Profile Explorer/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "22. Algorithm Visualizer (JS Mid)",
+          desc: "Visualización paso a paso de Bubble Sort sobre dataset determinista.",
+          href: "JAVASCRIPT/PROYECTOS/Algorithm Visualizer/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "23. Notes Workspace (JS Master)",
+          desc: "Espacio de notas offline con IndexedDB, búsqueda, favoritas y exportación JSON.",
+          href: "JAVASCRIPT/PROYECTOS/Notes Workspace/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "24. Data Analytics Studio (JS Master)",
+          desc: "Parser CSV con comillas, estadísticas en vivo y gráfico en Canvas 2D.",
+          href: "JAVASCRIPT/PROYECTOS/Data Analytics Studio/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "25. Spreadsheet Lite (JS Master)",
+          desc: "Hoja de cálculo sin eval() con SUM(), referencias y detección de #CICLO!.",
+          href: "JAVASCRIPT/PROYECTOS/Spreadsheet Lite/index.html",
+          tag: "JavaScript"
+        },
+        {
+          title: "26. Offline Productivity PWA (JS Master)",
+          desc: "Tareas, Pomodoro y Service Worker con alcance aislado (./).",
+          href: "JAVASCRIPT/PROYECTOS/Offline Productivity PWA/index.html",
+          tag: "JavaScript"
+        },
   { // Proyecto práctico de tienda con carrito persistente en localStorage
     cat: "proyectos",
     title: "17. Mini E-Commerce (Carrito)",
@@ -1921,21 +2005,21 @@ const modules = [
   // 01: Proyecto Node.js
   {
     cat: "proyectos",
-    title: "01. Gestor de Tareas (Node.js)",
+    title: "01. Gestor de Tareas (demo web y API Node.js)",
     tag: "Proyecto Node",
     desc: "Interfaz web + API HTTP nativa (node:http), persistencia JSON, auditoría NDJSON y EventEmitter.",
     href: "NODE/Proyectos/Tareas/public/index.html",
   },
 ];
 
-// Iconos oficiales tomados de Flaticon (Git, GitHub, HTML5, CSS3, JavaScript y Node.js) con carga diferida
+// Iconos SVG locales para garantizar funcionamiento 100% offline sin depender de CDNs externos
 const TECH_ICONS = {
-  git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" alt=""></span>',
-  github: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt=""></span>',
-  html: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/174/174854.png" alt=""></span>',
-  css: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt=""></span>',
-  js: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt=""></span>',
-  node: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/5968/5968322.png" alt=""></span>',
+  git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/git.svg" alt=""></span>',
+  github: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/github.svg" alt=""></span>',
+  html: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/html5.svg" alt=""></span>',
+  css: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/css3.svg" alt=""></span>',
+  js: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/js.svg" alt=""></span>',
+  node: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/node.svg" alt=""></span>',
 };
 
 // Función auxiliar que determina qué icono de tecnología corresponde a cada tarjeta del portal
@@ -2255,13 +2339,13 @@ function render() { // Define función reutilizable
 
 
 // Renderiza la barra superior de progreso global y el botón de continuar/reiniciar
-function renderGlobalProgress(progressMap) { // Define función reutilizable
-  const bar = document.getElementById("globalProgressBar"); // Declara e inicializa variable local
-  if (!bar) return; // Evalúa condición lógica
-  const total = modules.length; // Declara e inicializa variable local
-  const completed = modules.filter((m) => progressMap[m.href]?.completed).length; // Declara e inicializa variable local
-  const pct = total ? Math.round((completed / total) * 100) : 0; // Declara e inicializa variable local
-  let lastMod = null; // Declara e inicializa variable local
+function renderGlobalProgress(progressMap) {
+  const bar = document.getElementById("globalProgressBar"); // Barra de progreso global
+  if (!bar) return; // Sale si no existe la barra en el DOM
+  const total = modules.length; // Total de recursos registrados
+  const completed = modules.filter((m) => progressMap[m.href]?.completed).length; // Conteo de recursos completados
+  const pct = total ? Math.round((completed / total) * 100) : 0; // Porcentaje redondeado
+  let lastMod = null; // Último recurso abierto en sesiones previas
   try { lastMod = JSON.parse(localStorage.getItem("curso_web_last_module") || "null"); } catch (_) {}
   const continueHtml = lastMod && lastMod.href
     ? `<a class="continue-btn" href="${encodeURI(lastMod.href)}">▶ Continuar: ${lastMod.title}</a>`
@@ -2276,8 +2360,8 @@ function renderGlobalProgress(progressMap) { // Define función reutilizable
     </div>
     <div class="progress-actions">${continueHtml}${resetHtml}</div>
   `;
-  document.getElementById("resetProgressBtn")?.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    if (!confirm("¿Reiniciar tu progreso guardado en este navegador?")) return; // Evalúa condición lógica
+  document.getElementById("resetProgressBtn")?.addEventListener("click", () => {
+    if (!confirm("¿Reiniciar tu progreso guardado en este navegador?")) return;
     try {
       localStorage.removeItem("curso_web_progress");
       localStorage.removeItem("curso_web_last_module");
@@ -2287,8 +2371,8 @@ function renderGlobalProgress(progressMap) { // Define función reutilizable
 }
 
 // Atajos de teclado globales: "/" o Ctrl+K enfocan el buscador; Escape limpia el filtro
-document.addEventListener("keydown", (e) => { // Registra escuchador de evento en el DOM
-  if ((e.key === "/" || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) && document.activeElement !== searchInput) { // Evalúa condición lógica
+document.addEventListener("keydown", (e) => {
+  if ((e.key === "/" || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) && document.activeElement !== searchInput) {
     e.preventDefault();
     searchInput.focus();
     searchInput.select();
@@ -2298,12 +2382,13 @@ document.addEventListener("keydown", (e) => { // Registra escuchador de evento e
   }
 });
 
-portal.addEventListener("click", (e) => { // Registra escuchador de evento en el DOM
-  const card = e.target.closest("a.card"); // Declara e inicializa variable local
-  if (!card) return; // Evalúa condición lógica
-  const titleEl = card.querySelector(".card-title"); // Declara e inicializa variable local
-  const href = card.getAttribute("href"); // Declara e inicializa variable local
-  if (href) { // Evalúa condición lógica
+// Guarda el último módulo visitado para ofrecer acceso rápido desde "Continuar"
+portal.addEventListener("click", (e) => {
+  const card = e.target.closest("a.card");
+  if (!card) return;
+  const titleEl = card.querySelector(".card-title");
+  const href = card.getAttribute("href");
+  if (href) {
     try {
       localStorage.setItem("curso_web_last_module", JSON.stringify({
         title: (titleEl?.textContent || "Último módulo").trim().slice(0, 48),
@@ -2315,41 +2400,30 @@ portal.addEventListener("click", (e) => { // Registra escuchador de evento en el
 
 // Registramos el evento clic en cada botón de filtro para cambiar la categoría activa
 filterBtns.forEach((btn) => {
-  // Escuchamos el clic del botón actual
-  btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    // Quitamos la clase 'active' de todos los botones
+  btn.addEventListener("click", () => {
     filterBtns.forEach((b) => b.classList.remove("active"));
-    // Marcamos como activo el botón presionado
     btn.classList.add("active");
-    // Actualizamos el filtro activo leyendo su atributo data-filter
     activeFilter = btn.dataset.filter;
-    // Volvemos a renderizar el portal con el nuevo filtro
     render();
   });
 });
 
-// Escuchamos el evento 'input' en la barra de búsqueda con un breve retardo (debounce) para evitar renders innecesarios al teclear rápido
-let searchTimer; // Temporizador de debounce para búsqueda
-searchInput.addEventListener("input", () => { // Registra escuchador de evento en el DOM
-  clearTimeout(searchTimer); // Cancela el render pendiente si sigue escribiendo
-  searchTimer = setTimeout(render, 80); // Ejecuta render 80ms después de pausar la escritura
+// Búsqueda en vivo con debounce de 80ms para evitar repintados excesivos al escribir rápido
+let searchTimer;
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render, 80);
 });
 
-// Conectamos los botones de la Ruta Visual Paso a Paso para activar el filtro correspondiente con un clic
+// Conecta los pasos de la ruta visual para activar su filtro y hacer scroll suave al catálogo
 document.querySelectorAll(".path-step").forEach((stepBtn) => {
-  // Escuchamos el clic en cada paso de la ruta
-  stepBtn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-    // Obtenemos la categoría destino desde data-jump
-    const targetCat = stepBtn.dataset.jump; // Declara e inicializa variable local
-    // Buscamos el botón de filtro equivalente y simulamos su selección visual
+  stepBtn.addEventListener("click", () => {
+    const targetCat = stepBtn.dataset.jump;
     filterBtns.forEach((b) =>
       b.classList.toggle("active", b.dataset.filter === targetCat),
     );
-    // Actualizamos la variable del filtro activo
     activeFilter = targetCat;
-    // Volvemos a renderizar mostrando solo ese nivel
     render();
-    // Desplazamos suavemente la pantalla hacia el contenido filtrado
     portal.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });

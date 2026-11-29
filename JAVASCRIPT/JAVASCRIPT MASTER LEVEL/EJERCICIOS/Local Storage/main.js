@@ -142,12 +142,43 @@ if (btnCambiarIdioma) {
 // Si el usuario pulsa "Borrar localStorage y reiniciar", eliminamos la clave "idioma" y recargamos
 if (btnBorrarStorage) {
     btnBorrarStorage.addEventListener("click", () => {
-        // Eliminamos selectivamente la clave "idioma" usando removeItem()
         localStorage.removeItem("idioma");
-        // Recargamos la página para comprobar cómo vuelve a aparecer el modal automáticamente
         location.reload();
     });
 }
+
+// Exporta las preferencias actuales en formato JSON descargable
+const btnExportStorage = document.getElementById("btnExportStorage");
+const storageStats = document.getElementById("storageStats");
+
+function actualizarEstadisticasStorage() {
+    if (!storageStats) return;
+    let totalBytes = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const v = localStorage.getItem(k) || "";
+        totalBytes += k.length + v.length;
+    }
+    storageStats.textContent = `Claves guardadas en este origen: ${localStorage.length} (${totalBytes} caracteres aprox.)`;
+}
+
+if (btnExportStorage) {
+    btnExportStorage.addEventListener("click", () => {
+        const payload = {
+            idioma: localStorage.getItem("idioma") || "es",
+            exportadoEn: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "preferencias-localstorage.json";
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+}
+
+actualizarEstadisticasStorage();
 
 
 // ==============================================================================

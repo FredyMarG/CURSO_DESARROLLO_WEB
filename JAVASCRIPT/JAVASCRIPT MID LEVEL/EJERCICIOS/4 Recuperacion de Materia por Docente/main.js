@@ -40,20 +40,20 @@ show.addEventListener("click", () => {
     sol.classList.add("mostrar");
     gridContainer.innerHTML = ""; // Limpieza de seguridad antes de renderizar
 
-    // Iteración sobre la colección para construir el template HTML
+    // Iteración sobre la colección para construir el template HTML sin IDs duplicados
     for (let datos of alumnos) {
-        let { nombre, email, materia } = datos; // Desestructuración para limpieza
+        let { nombre, email, materia } = datos;
         let html = `
         <div class="nombre">${nombre}</div>
         <div class="email">${email}</div>
         <div class="materia">${materia}</div>
         <div class="semana">
-            <select name="semana" id="semana" class="semana-elegida">
+            <select name="semana" aria-label="Semana para ${nombre}" class="semana-elegida">
                 <option value="0" selected disabled>Selecciona la semana</option>
                 <option value="Semana 1">Semana 1</option>
                 <option value="Semana 2">Semana 2</option>
             </select>
-        </div>`
+        </div>`;
         gridContainer.innerHTML += html; // Actualiza contenido en el DOM
     }
 });
@@ -93,20 +93,16 @@ boton.addEventListener("click", () => {
                 resultadoDiv.style.display = "none";
             }, 1500);
     } else {
-        // Solicita confirmación antes de reemplazar los selectores
-        const confirmar = confirm("¿Deseas guardar los cambios?");
-        if (!confirmar) return;
-
-        // Reemplaza los selects por la semana confirmada en verde neón
+        // Reemplaza los selects por la semana confirmada usando textContent seguro
         for (let i = 0; i < elementos.length; i++) {
             const contenedorSemana = elementos[i];
-            contenedorSemana.innerHTML = semanaElegida[i].value; // Actualiza contenido en el DOM
+            contenedorSemana.textContent = semanaElegida[i].value;
             contenedorSemana.classList.add("success");
         }
 
         // Muestra mensaje de confirmación en verde neón y oculta el botón confirmar
         resultadoDiv.style.display = "block";
-        resultadoDiv.innerHTML = "<p>✅ Semanas de recuperación asignadas y guardadas correctamente.</p>"; // Actualiza contenido en el DOM
+        resultadoDiv.textContent = "✅ Semanas de recuperación asignadas y guardadas correctamente.";
         resultadoDiv.className = "resultado-msg success";
         boton.style.display = "none";
     }

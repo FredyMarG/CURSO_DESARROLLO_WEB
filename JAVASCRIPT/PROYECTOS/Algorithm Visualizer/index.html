@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Visualizador paso a paso de algoritmos de ordenamiento y búsqueda en JS Mid." />
+  <title>Algorithm Visualizer | JavaScript Mid</title>
+  <link rel="stylesheet" href="../../../RESOURCES COURSE/exercises/ejercicios-neon.css" />
+  <script src="../../../RESOURCES COURSE/exercises/ejercicios-neon.js" defer></script>
+  <style>
+    * { box-sizing:border-box; }
+    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
+    .shell { max-width:920px; margin:0 auto; display:grid; gap:16px; }
+    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .btn { border:0; border-radius:10px; padding:9px 15px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
+    .bars { display:flex; align-items:flex-end; gap:8px; height:220px; padding:16px; background:#020617; border-radius:12px; border:1px solid rgba(255,255,255,.08); }
+    .bar { flex:1; background:#38bdf8; border-radius:6px 6px 0 0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; font-size:.8rem; font-weight:700; color:#070a13; transition:height .2s, background .2s; }
+    .bar.active { background:#facc15; }
+    .bar.sorted { background:#34d399; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <h1>📊 Algorithm Visualizer (Bubble Sort &amp; Binary Search)</h1>
+      <p style="color:#94a3b8;">Observa paso a paso cómo compara e intercambia elementos Bubble Sort sobre un dataset fijo.</p>
+      <div class="controls" style="margin-top:14px;">
+        <button type="button" class="btn" id="btnStart">▶ Ordenar (Bubble Sort)</button>
+        <button type="button" class="btn" id="btnReset" style="background:#38bdf8;">↻ Reiniciar Dataset</button>
+        <span id="algoStatus" style="color:#fde047;font-size:.9rem;"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="bars" class="bars"></div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+    // Visualizador paso a paso con cancelación limpia al reiniciar
+    const INITIAL = [42, 15, 78, 23, 91, 8, 56, 34, 67, 19];
+    let arr = [...INITIAL];
+    let runId = 0;
+
+    const barsEl = document.getElementById("bars");
+    const statusEl = document.getElementById("algoStatus");
+
+    function render(activeA = -1, activeB = -1, sortedFrom = arr.length) {
+      barsEl.innerHTML = "";
+      arr.forEach((val, idx) => {
+        const div = document.createElement("div");
+        div.className = "bar";
+        if (idx >= sortedFrom) div.classList.add("sorted");
+        else if (idx === activeA || idx === activeB) div.classList.add("active");
+        div.style.height = `${val * 2}px`;
+        div.textContent = String(val);
+        barsEl.appendChild(div);
+      });
+    }
+
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    document.getElementById("btnStart").addEventListener("click", async () => {
+      const currentRun = ++runId;
+      let comparisons = 0;
+      for (let i = 0; i < arr.length; i++) {
+        for (let j = 0; j < arr.length - i - 1; j++) {
+          if (currentRun !== runId) return;
+          comparisons += 1;
+          render(j, j + 1, arr.length - i);
+          statusEl.textContent = `Comparando ${arr[j]} y ${arr[j + 1]} (comparaciones: ${comparisons})`;
+          await sleep(160);
+          if (arr[j] > arr[j + 1]) {
+            [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            render(j, j + 1, arr.length - i);
+            await sleep(120);
+          }
+        }
+      }
+      if (currentRun === runId) {
+        render(-1, -1, 0);
+        statusEl.textContent = `✅ Ordenado en ${comparisons} comparaciones.`;
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      runId += 1;
+      arr = [...INITIAL];
+      statusEl.textContent = "Dataset reiniciado.";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

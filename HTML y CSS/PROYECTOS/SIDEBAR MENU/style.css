@@ -116,11 +116,19 @@ body{ /* Regla de estilo para body */
 
 
 
-/* Estado o pseudo-clase .sidebar-item:hover: estilo cuando el usuario interactúa. */
+/* Estado activo y navegación por teclado (:focus-visible) en la barra lateral. */
+.sidebar-item--active,
 .sidebar-item:hover{ /* Regla de estilo para .sidebar-item:hover */
     background: linear-gradient(90deg, rgba(56, 189, 248, 0.26), rgba(249, 115, 22, 0.22)); /* Resplandor HTML5/CSS3 */
     color: #ffffff; /* Blanco puro en hover */
     box-shadow: inset 4px 0 0 #38bdf8, 0 0 22px rgba(56, 189, 248, 0.28); /* Borde y halo neón */
+}
+
+.sidebar-item a:focus-visible,
+.sidebar label:focus-visible { /* Anillo visible para navegación con teclado (Tab) */
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+    border-radius: 8px;
 }
 
 .sidebar-item:hover span { /* Brillo naranja HTML5 al pasar el ratón */

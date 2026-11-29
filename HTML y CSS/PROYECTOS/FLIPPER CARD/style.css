@@ -176,3 +176,103 @@ body {
 .skill-bar:nth-child(5) .bar { width: 68%; }
 /* Porcentaje visual de la barra 5 (Python) */
 .skill-bar:last-child .bar { width: 60%; }
+
+/* Soporte táctil y navegación por teclado para voltear la tarjeta */
+.card:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 6px;
+}
+
+.card:focus .card-front,
+.card:focus-within .card-front {
+    transform: perspective(1200px) rotateY(180deg);
+}
+
+.card:focus .card-back,
+.card:focus-within .card-back {
+    transform: perspective(1200px) rotateY(360deg);
+}
+
+/* Cabecera visual para la variante de producto */
+.product-cover {
+    height: 196px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(56, 189, 248, 0.25)), #0b1120;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.product-tag {
+    align-self: flex-start;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.18);
+    color: var(--accent-blue);
+}
+
+.product-cover strong {
+    font-size: 1.25rem;
+    color: #f8fafc;
+}
+
+.product-cover small {
+    color: #cbd5e1;
+}
+
+/* Guía educativa inferior sobre las 4 propiedades 3D */
+.flip-guide {
+    max-width: 1020px;
+    margin: 28px auto 0;
+    padding: 18px 20px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+}
+
+.flip-guide h2 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: #f8fafc;
+}
+
+.flip-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.flip-pill {
+    background: rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.flip-pill code {
+    color: var(--accent-blue);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.flip-pill span {
+    color: #94a3b8;
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+/* Respeta la preferencia del usuario para reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .card-front,
+    .card-back {
+        transition: none;
+    }
+}

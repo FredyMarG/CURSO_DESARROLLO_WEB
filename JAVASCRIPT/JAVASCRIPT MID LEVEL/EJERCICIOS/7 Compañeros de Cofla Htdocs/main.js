@@ -17,41 +17,45 @@ aceptar.addEventListener("click", () => {
     solucion.classList.add("mostrar");
 });
 
+// Respaldo local equivalente a informacion.txt para funcionar sin servidor HTTP o sin conexión
+const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
+
 // Al hacer clic en "Obtener Info", solicita los datos y actualiza la página.
 botonInfo.addEventListener("click", async () => {
-    // Intenta solicitar el archivo y manejar la respuesta antes de continuar.
+    let data = null;
+    let origen = "servidor";
+
     try {
-        // Descarga informacion.txt; Axios interpreta su contenido como JSON.
-        const resultado = await axios.get("informacion.txt");
-
-        // Vacía el contenido anterior y deja la etiqueta de aprobados.
-        aprobados.replaceChildren("Aprobados: ");
-        // Crea un elemento en negrita para destacar la cantidad de aprobados.
-        const totalAprobados = document.createElement("b");
-        // Coloca en el elemento el número recibido desde el archivo.
-        totalAprobados.textContent = resultado.data.aprobados;
-        // Inserta la cantidad destacada dentro de su tarjeta.
-        aprobados.append(totalAprobados);
-
-        // Vacía el contenido anterior y deja la etiqueta de desaprobados.
-        desaprobados.replaceChildren("Desaprobados: ");
-        // Crea un elemento en negrita para destacar la cantidad de desaprobados.
-        const totalDesaprobados = document.createElement("b");
-        // Coloca en el elemento el número recibido desde el archivo.
-        totalDesaprobados.textContent = resultado.data.desaprobados;
-        // Inserta la cantidad destacada dentro de su tarjeta.
-        desaprobados.append(totalDesaprobados);
-
-        // Borra cualquier mensaje de error que hubiera quedado de una petición previa.
-        errorMsg.textContent = "";
-        // Quita la clase que aplica los estilos visuales de error.
-        errorMsg.classList.remove("error");
+        if (typeof axios !== "undefined") {
+            const resultado = await axios.get("informacion.txt");
+            data = typeof resultado.data === "string" ? JSON.parse(resultado.data) : resultado.data;
+        } else {
+            const res = await fetch("informacion.txt");
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            data = await res.json();
+        }
     } catch (error) {
-        // Registra en la consola el detalle técnico para ayudar a diagnosticar el fallo.
-        console.error("No se pudo obtener la información:", error);
-        // Informa al usuario que la carga no se pudo completar.
-        errorMsg.textContent = "Error al obtener la información del API. Por favor, inténtalo de nuevo más tarde.";
-        // Añade la clase CSS que resalta el mensaje de error.
-        errorMsg.classList.add("error");
+        // Si se abre con file:// o sin servidor local, activa respaldo offline educativo
+        console.warn("Usando respaldo offline porque informacion.txt no es accesible vía HTTP:", error);
+        data = RESPALDO_OFFLINE;
+        origen = "offline";
+    }
+
+    aprobados.replaceChildren("Aprobados: ");
+    const totalAprobados = document.createElement("b");
+    totalAprobados.textContent = data.aprobados;
+    aprobados.append(totalAprobados);
+
+    desaprobados.replaceChildren("Desaprobados: ");
+    const totalDesaprobados = document.createElement("b");
+    totalDesaprobados.textContent = data.desaprobados;
+    desaprobados.append(totalDesaprobados);
+
+    if (origen === "offline") {
+        errorMsg.textContent = "ℹ️ Modo offline activo: datos cargados desde respaldo local (abre con Live Server / htdocs para probar Axios sobre HTTP).";
+        errorMsg.classList.remove("error");
+    } else {
+        errorMsg.textContent = "";
+        errorMsg.classList.remove("error");
     }
 });

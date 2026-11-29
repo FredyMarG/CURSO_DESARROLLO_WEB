@@ -96,11 +96,17 @@ body {
     border-color: rgba(56, 189, 248, 0.48); /* Resalta borde al estar abierto */
 }
 
-/* Oculta el checkbox nativo conservando accesibilidad */
-.faq-option input[type="checkbox"] {
+/* Oculta el input nativo conservando navegación por teclado */
+.faq-option input[type="checkbox"],
+.faq-option input[type="radio"] {
     position: absolute; /* Sale del flujo visual */
     opacity: 0; /* Invisible */
     pointer-events: none; /* No intercepta clics */
+}
+
+.faq-option:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 /* Cabecera de la pregunta */
@@ -112,6 +118,11 @@ body {
     font-weight: 700; /* Seminegrita */
     font-size: 1.02rem; /* Tamaño legible */
     user-select: none; /* Evita selección accidental */
+    transition: background-color 0.18s ease;
+}
+
+.faq-option:hover .faq-ask {
+    background: rgba(56, 189, 248, 0.08);
 }
 
 /* Píldora numérica */
@@ -141,18 +152,60 @@ body {
     color: var(--html); /* Naranja */
 }
 
-/* Contenido colapsado por defecto */
+/* Contenido colapsado por defecto con transición fluida de altura mediante Grid */
+.content-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.24s ease;
+}
+
 .content {
-    display: none; /* Oculto por defecto */
-    padding: 0 20px 18px 62px; /* Alineado con el texto */
+    overflow: hidden;
+    padding: 0 20px 0 62px; /* Alineado con el texto */
     color: #cbd5e1; /* Gris claro */
     line-height: 1.65; /* Interlineado */
 }
 
-/* Se muestra cuando el checkbox está marcado */
-.faq-option input:checked ~ .content {
-    display: block; /* Visible */
-    animation: fadeSlide 0.25s ease both; /* Animación de entrada */
+/* Se muestra cuando el input hermano está marcado */
+.faq-option input:checked ~ .content-wrap {
+    grid-template-rows: 1fr;
+}
+
+.faq-option input:checked ~ .content-wrap .content {
+    padding-bottom: 18px;
+}
+
+.faq-section {
+    margin-top: 26px;
+}
+
+.section-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.section-label code {
+    font-family: 'Fira Code', monospace;
+    color: var(--accent);
+}
+
+.faq--warm .faq-option:has(input:checked) {
+    border-color: rgba(249, 115, 22, 0.56);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-option, .faq-ask, .chev, .content-wrap {
+        transition: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
 }
 
 .content code {

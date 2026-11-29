@@ -133,16 +133,23 @@ function actualizarEstadoUI() {
     }
 }
 
-// Al pulsar "Sí, aceptar", guardamos la cookie por 30 días, cerramos el modal y refrescamos UI
+const chkAnalytics = document.getElementById("chkAnalytics");
+const chkPrefs = document.getElementById("chkPrefs");
+
+// Al pulsar "Sí, aceptar", guardamos las cookies (consentimiento + categorías) por 30 días
 btnAccept.addEventListener("click", () => {
     crearCookie("acceptedCookies=si", 30);
+    crearCookie(`cookieAnalytics=${chkAnalytics && chkAnalytics.checked ? "1" : "0"}`, 30);
+    crearCookie(`cookiePrefs=${chkPrefs && chkPrefs.checked ? "1" : "0"}`, 30);
     cerrarModal();
     actualizarEstadoUI();
 });
 
-// Al pulsar "No, rechazar", guardamos "no" por 30 días, cerramos el modal y refrescamos UI
+// Al pulsar "No, rechazar", guardamos "no" y desactivamos categorías opcionales
 btnDeny.addEventListener("click", () => {
     crearCookie("acceptedCookies=no", 30);
+    crearCookie("cookieAnalytics=0", 30);
+    crearCookie("cookiePrefs=0", 30);
     cerrarModal();
     actualizarEstadoUI();
 });

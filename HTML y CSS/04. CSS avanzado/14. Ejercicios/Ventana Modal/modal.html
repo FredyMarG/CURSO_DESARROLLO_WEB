@@ -25,7 +25,8 @@
         }
         .demo-stage {
             text-align: center;
-            max-width: 520px;
+            max-width: 640px;
+            width: 100%;
             background: rgba(15, 23, 42, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 18px;
@@ -42,20 +43,52 @@
             color: #94a3b8;
             line-height: 1.55;
         }
+        .variant-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
         .open-modal-btn {
             background: #38bdf8;
             color: #0b1120;
             border: 0;
             border-radius: 999px;
-            padding: 11px 22px;
-            font-size: 0.95rem;
+            padding: 11px 20px;
+            font-size: 0.92rem;
             font-weight: 700;
             cursor: pointer;
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
+        .open-modal-btn--confirm {
+            background: #34d399;
+        }
+        .open-modal-btn--warning {
+            background: #fbbf24;
+        }
         .open-modal-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+        }
+        .open-modal-btn:focus-visible {
+            outline: 2px solid #f8fafc;
+            outline-offset: 3px;
+        }
+        .a11y-note {
+            text-align: left;
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+        .a11y-note strong {
+            color: #38bdf8;
+            display: block;
+            margin-bottom: 6px;
         }
         /* Contenedor nativo <dialog>: modal centrado automáticamente por el navegador */
         .modal {
@@ -64,9 +97,35 @@
             background: #111827;
             color: #f8fafc;
             padding: 0;
-            max-width: 420px;
-            width: calc(100% - 32px);
+            max-width: 440px;
+            max-height: 90dvh;
+            overflow-y: auto;
+            width: calc(100% - 28px);
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+        .modal[open] {
+            animation: modalIn 0.2s ease-out;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal--confirm { border-color: rgba(52, 211, 153, 0.5); }
+        .modal--warning { border-color: rgba(251, 191, 36, 0.55); }
+        .modal--confirm .modal__title { color: #34d399; }
+        .modal--warning .modal__title { color: #fbbf24; }
+        .modal--confirm .modal__confirm {
+            background: rgba(52, 211, 153, 0.16);
+            color: #34d399;
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+        .modal--warning .modal__confirm {
+            background: rgba(251, 191, 36, 0.16);
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.45);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .open-modal-btn, .modal[open] { transition: none; animation: none; }
         }
         /* Fondo oscurecido y desenfocado detrás del modal cuando se abre con showModal() */
         .modal::backdrop {
@@ -118,31 +177,70 @@
 <body data-hud-title="Ventana Modal (<dialog> + BEM)" data-hud-desc="Proyecto de ventana modal accesible usando etiqueta nativa <dialog>, ::backdrop, position: absolute en el cierre y metodología BEM." data-hud-back="../../../PROYECTOS/index.html" data-hud-portal="../../../../index.html">
     <main class="demo-stage">
         <h1>🪟 Proyecto: Ventana Modal</h1>
-        <p>Presiona el botón para abrir el <code>&lt;dialog&gt;</code> nativo usando <code>showModal()</code> y ciérralo con la <strong>X</strong> (<code>method="dialog"</code>) o con la tecla <code>Escape</code>.</p>
-        <button type="button" class="open-modal-btn" id="btnOpenModal">Abrir Ventana Modal</button>
+        <p>Explora las 3 variantes semánticas usando el elemento nativo <code>&lt;dialog&gt;</code> con <code>showModal()</code>, cierre nativo con <code>method="dialog"</code> y tecla <code>Escape</code>.</p>
+        <div class="variant-actions">
+            <button type="button" class="open-modal-btn" data-variant="info">ℹ️ Información</button>
+            <button type="button" class="open-modal-btn open-modal-btn--confirm" data-variant="confirm">✅ Confirmación</button>
+            <button type="button" class="open-modal-btn open-modal-btn--warning" data-variant="warning">⚠️ Advertencia</button>
+        </div>
+        <aside class="a11y-note">
+            <strong>Limitación de una modal exclusivamente CSS (:target / :checked)</strong>
+            Una modal hecha solo con CSS no atrapa el foco del teclado dentro del diálogo, no cierra al pulsar <code>Escape</code> ni devuelve el foco al botón que la abrió. Por eso esta práctica usa <code>&lt;dialog&gt;</code> nativo en lugar de simular atributos ARIA sin respaldo real.
+        </aside>
     </main>
 
     <!-- Ventana modal nativa (<dialog>): soporta cierre con Escape y foco accesible -->
     <dialog class="modal" id="demoModal">
         <div class="modal__content">
-            <h2 class="modal__title">VENTANA MODAL</h2>
-            <p class="modal__text">Este modal utiliza la etiqueta semántica <code>&lt;dialog&gt;</code>, pseudoelemento <code>::backdrop</code>, clases BEM y cierre nativo mediante <code>&lt;form method="dialog"&gt;</code>.</p>
+            <h2 class="modal__title" id="modalTitle">VENTANA MODAL</h2>
+            <p class="modal__text" id="modalText">Este modal utiliza la etiqueta semántica <code>&lt;dialog&gt;</code>, pseudoelemento <code>::backdrop</code>, clases BEM y cierre nativo mediante <code>&lt;form method="dialog"&gt;</code>.</p>
             <!-- Un <form method="dialog"> cierra el <dialog> automáticamente al enviar cualquier botón -->
             <form method="dialog">
                 <button class="modal__close-button" aria-label="Cerrar modal">X</button>
-                <button class="modal__confirm">Entendido</button>
+                <button class="modal__confirm" id="modalConfirmBtn">Entendido</button>
             </form>
         </div>
     </dialog>
 
     <script>
-        // Obtenemos referencias al <dialog> y al botón de apertura
+        "use strict";
+        // Variantes semánticas de la ventana modal
+        const VARIANTS = {
+            info: {
+                cls: "",
+                title: "ℹ️ Información del Sistema",
+                text: "Este modal utiliza <dialog>, ::backdrop y clases BEM para comunicar avisos informativos con contraste adecuado.",
+                cta: "Entendido"
+            },
+            confirm: {
+                cls: "modal--confirm",
+                title: "✅ Confirmar Operación",
+                text: "Los cambios están listos para guardarse. Confirma la acción o cierra con Escape sin perder el foco.",
+                cta: "Confirmar guardado"
+            },
+            warning: {
+                cls: "modal--warning",
+                title: "⚠️ Advertencia de Seguridad",
+                text: "Esta acción modifica la configuración actual. Revisa los parámetros antes de continuar.",
+                cta: "Continuar de todos modos"
+            }
+        };
+
         const modal = document.getElementById('demoModal');
-        const btnOpen = document.getElementById('btnOpenModal');
-        // showModal() abre el diálogo en modo modal (bloquea el fondo y activa ::backdrop)
-        btnOpen.addEventListener('click', () => modal.showModal());
-        // Lo abrimos inicialmente para mostrar el resultado al cargar la página
-        modal.showModal();
+        const titleEl = document.getElementById('modalTitle');
+        const textEl = document.getElementById('modalText');
+        const confirmBtn = document.getElementById('modalConfirmBtn');
+
+        document.querySelectorAll('[data-variant]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const v = VARIANTS[btn.dataset.variant] || VARIANTS.info;
+                modal.className = `modal ${v.cls}`.trim();
+                titleEl.textContent = v.title;
+                textEl.textContent = v.text;
+                confirmBtn.textContent = v.cta;
+                modal.showModal();
+            });
+        });
     </script>
 </body>
 </html>

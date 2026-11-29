@@ -212,3 +212,87 @@ h1 {
     flex-direction: column; /* Coloca el botón debajo del input */
   }
 }
+
+/* ============================================================================
+   Estilos adicionales para prioridades, contadores, búsqueda y accesibilidad
+   ============================================================================ */
+.nueva-tarea select,
+.kanban-toolbar input,
+.kanban-toolbar select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.kanban-toolbar {
+  max-width: 1120px;
+  margin: 0 auto 18px;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.kanban-toolbar input {
+  min-width: 220px;
+}
+
+.col-count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde047;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarjeta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.prio-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.prio-alta { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+.prio-media { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+.prio-baja { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+
+.tarjeta-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.tarjeta-btn {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.tarjeta-btn:hover {
+  border-color: #facc15;
+  color: #fde047;
+}

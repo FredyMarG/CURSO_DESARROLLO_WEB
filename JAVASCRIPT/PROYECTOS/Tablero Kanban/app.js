@@ -1,106 +1,199 @@
 /**
  * ============================================================================
- * LÓGICA DE TABLERO KANBAN — DRAG & DROP API NATIVA Y PERSISTENCIA
- * Comentado línea a línea de forma educativa en español
+ * LÓGICA DE TABLERO KANBAN — DRAG & DROP, PRIORIDADES, FILTROS Y ACCESIBILIDAD
+ * Incluye movimiento por teclado (⬅/➡), contadores, eliminación segura y
+ * persistencia en localStorage con recuperación ante JSON inválido.
  * ============================================================================
  */
+"use strict";
 
-// 1. ESTADO INICIAL Y PERSISTENCIA EN LOCALSTORAGE
-// Recupera el tablero guardado en el navegador; si no existe, inicia con tareas de ejemplo.
-let estadoKanban = JSON.parse(localStorage.getItem('kanban_estado')) || {
-  pendiente: [{ id: '1', texto: 'Aprender HTML & CSS' }], // Arreglo de tareas en la columna "Por Hacer"
-  progreso: [{ id: '2', texto: 'Aprender JavaScript' }], // Arreglo de tareas en la columna "En Progreso"
-  completado: [] // Arreglo inicialmente vacío para la columna "Completado"
+const COLUMNS = ["pendiente", "progreso", "completado"];
+const DEFAULT_STATE = {
+  pendiente: [{ id: "1", texto: "Aprender HTML & CSS", prioridad: "alta" }],
+  progreso: [{ id: "2", texto: "Aprender JavaScript", prioridad: "media" }],
+  completado: []
 };
 
-// Guarda el objeto "estadoKanban" en localStorage convirtiéndolo primero a texto JSON.
-function guardarEstado() {
-  localStorage.setItem('kanban_estado', JSON.stringify(estadoKanban)); // Persiste los datos entre recargas
+function cargarEstado() {
+  try {
+    const raw = localStorage.getItem("kanban_estado");
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return {
+      pendiente: Array.isArray(parsed.pendiente) ? parsed.pendiente : [],
+      progreso: Array.isArray(parsed.progreso) ? parsed.progreso : [],
+      completado: Array.isArray(parsed.completado) ? parsed.completado : []
+    };
+  } catch {
+    return structuredClone(DEFAULT_STATE);
+  }
 }
 
-// 2. RENDERIZADO DEL TABLERO
-// Recorre las 3 columnas del HTML y dibuja las tarjetas correspondientes según "estadoKanban".
+let estadoKanban = cargarEstado();
+
+function guardarEstado() {
+  try {
+    localStorage.setItem("kanban_estado", JSON.stringify(estadoKanban));
+  } catch {
+    // Ignora errores de almacenamiento en modo privado
+  }
+}
+
+const formTarea = document.getElementById("form-tarea");
+const inputTarea = document.getElementById("texto-tarea");
+const prioridadSelect = document.getElementById("prioridad-tarea");
+const buscarInput = document.getElementById("buscar-kanban");
+const filtroPrioridad = document.getElementById("filtro-prioridad");
+
+function moverTarea(id, origen, destino) {
+  if (!estadoKanban[origen] || !estadoKanban[destino] || origen === destino) return;
+  const indice = estadoKanban[origen].findIndex((t) => t.id === id);
+  if (indice === -1) return;
+  const [tareaMovida] = estadoKanban[origen].splice(indice, 1);
+  estadoKanban[destino].push(tareaMovida);
+  guardarEstado();
+  renderizarTablero();
+}
+
+function eliminarTarea(id, origen) {
+  if (!estadoKanban[origen]) return;
+  estadoKanban[origen] = estadoKanban[origen].filter((t) => t.id !== id);
+  guardarEstado();
+  renderizarTablero();
+}
+
 function renderizarTablero() {
-  document.querySelectorAll('.columna').forEach((columnaEl) => { // Itera sobre cada <div class="columna">
-    const claveColumna = columnaEl.dataset.columna; // Lee el atributo data-columna ('pendiente', 'progreso' o 'completado')
-    const contenedor = columnaEl.querySelector('.contenedor-tarjetas'); // Obtiene el área interna donde van las tarjetas
-    contenedor.innerHTML = ''; // Limpia las tarjetas anteriores para evitar duplicados al redibujar
+  const query = (buscarInput ? buscarInput.value : "").trim().toLowerCase();
+  const prioFilter = filtroPrioridad ? filtroPrioridad.value : "todas";
 
-    estadoKanban[claveColumna].forEach((tarea) => { // Recorre cada tarea almacenada en esa columna
-      const tarjeta = document.createElement('div'); // Crea un nuevo elemento <div> en memoria
-      tarjeta.className = 'tarjeta'; // Asigna la clase CSS para darle estilo visual
-      tarjeta.draggable = true; // Habilita la API nativa de arrastrar y soltar en este elemento
-      tarjeta.dataset.id = tarea.id; // Guarda el id de la tarea en el atributo data-id
-      tarjeta.textContent = tarea.texto; // Inserta el texto de la tarea de forma segura
+  document.querySelectorAll(".columna").forEach((columnaEl) => {
+    const claveColumna = columnaEl.dataset.columna;
+    const colIndex = COLUMNS.indexOf(claveColumna);
+    const contenedor = columnaEl.querySelector(".contenedor-tarjetas");
+    const countEl = columnaEl.querySelector(`[data-count="${claveColumna}"]`);
+    contenedor.innerHTML = "";
 
-      // Evento que se dispara justo cuando el usuario comienza a arrastrar la tarjeta.
-      tarjeta.addEventListener('dragstart', (evento) => {
-        // dataTransfer permite adjuntar datos (como texto JSON) durante el arrastre para leerlos al soltar.
-        evento.dataTransfer.setData('text/plain', JSON.stringify({
-          id: tarea.id, // ID único de la tarea arrastrada
-          origen: claveColumna // Nombre de la columna desde donde salió la tarjeta
+    const todas = estadoKanban[claveColumna] || [];
+    const visibles = todas.filter((t) => {
+      const prio = t.prioridad || "media";
+      const matchTexto = !query || t.texto.toLowerCase().includes(query);
+      const matchPrio = prioFilter === "todas" || prio === prioFilter;
+      return matchTexto && matchPrio;
+    });
+
+    if (countEl) countEl.textContent = String(visibles.length);
+
+    visibles.forEach((tarea) => {
+      const prio = tarea.prioridad || "media";
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "tarjeta";
+      tarjeta.draggable = true;
+      tarjeta.dataset.id = tarea.id;
+
+      const top = document.createElement("div");
+      top.className = "tarjeta-top";
+
+      const badge = document.createElement("span");
+      badge.className = `prio-badge prio-${prio}`;
+      badge.textContent = prio;
+
+      const actions = document.createElement("div");
+      actions.className = "tarjeta-actions";
+
+      if (colIndex > 0) {
+        const btnPrev = document.createElement("button");
+        btnPrev.type = "button";
+        btnPrev.className = "tarjeta-btn";
+        btnPrev.textContent = "⬅";
+        btnPrev.title = "Mover a la columna anterior";
+        btnPrev.setAttribute("aria-label", `Mover "${tarea.texto}" a la columna anterior`);
+        btnPrev.addEventListener("click", () => moverTarea(tarea.id, claveColumna, COLUMNS[colIndex - 1]));
+        actions.appendChild(btnPrev);
+      }
+
+      if (colIndex < COLUMNS.length - 1) {
+        const btnNext = document.createElement("button");
+        btnNext.type = "button";
+        btnNext.className = "tarjeta-btn";
+        btnNext.textContent = "➡";
+        btnNext.title = "Mover a la siguiente columna";
+        btnNext.setAttribute("aria-label", `Mover "${tarea.texto}" a la siguiente columna`);
+        btnNext.addEventListener("click", () => moverTarea(tarea.id, claveColumna, COLUMNS[colIndex + 1]));
+        actions.appendChild(btnNext);
+      }
+
+      const btnDel = document.createElement("button");
+      btnDel.type = "button";
+      btnDel.className = "tarjeta-btn";
+      btnDel.textContent = "✕";
+      btnDel.title = "Eliminar tarea";
+      btnDel.setAttribute("aria-label", `Eliminar "${tarea.texto}"`);
+      btnDel.addEventListener("click", () => eliminarTarea(tarea.id, claveColumna));
+      actions.appendChild(btnDel);
+
+      top.append(badge, actions);
+
+      const textoEl = document.createElement("p");
+      textoEl.style.margin = "0";
+      textoEl.textContent = tarea.texto;
+
+      tarjeta.append(top, textoEl);
+
+      tarjeta.addEventListener("dragstart", (evento) => {
+        evento.dataTransfer.setData("text/plain", JSON.stringify({
+          id: tarea.id,
+          origen: claveColumna
         }));
       });
 
-      contenedor.appendChild(tarjeta); // Inserta la tarjeta terminada dentro del contenedor de su columna
+      contenedor.appendChild(tarjeta);
     });
   });
 }
 
-// 3. CONFIGURACIÓN DE ZONAS DE SUELTA (DROPZONES)
-// Configura los eventos de arrastre y suelta en cada columna del tablero.
-document.querySelectorAll('.columna').forEach((columnaEl) => {
-  const contenedor = columnaEl.querySelector('.contenedor-tarjetas'); // Área receptora de tarjetas dentro de la columna
+// Configuración de zonas de suelta (Dropzones)
+document.querySelectorAll(".columna").forEach((columnaEl) => {
+  const contenedor = columnaEl.querySelector(".contenedor-tarjetas");
 
-  // Se dispara continuamente mientras una tarjeta arrastrada pasa sobre esta columna.
-  contenedor.addEventListener('dragover', (evento) => {
-    evento.preventDefault(); // OBLIGATORIO: por defecto el navegador bloquea soltar elementos; esto lo habilita
-    columnaEl.classList.add('drag-over'); // Añade la clase visual para resaltar la columna destino
+  contenedor.addEventListener("dragover", (evento) => {
+    evento.preventDefault();
+    columnaEl.classList.add("drag-over");
   });
 
-  // Se dispara cuando la tarjeta arrastrada sale del área de esta columna sin haberse soltado.
-  contenedor.addEventListener('dragleave', () => {
-    columnaEl.classList.remove('drag-over'); // Quita el resaltado visual de la columna
+  contenedor.addEventListener("dragleave", () => {
+    columnaEl.classList.remove("drag-over");
   });
 
-  // Se dispara cuando el usuario suelta la tarjeta dentro de esta columna.
-  contenedor.addEventListener('drop', (evento) => {
-    evento.preventDefault(); // Evita comportamientos por defecto del navegador al soltar contenido
-    columnaEl.classList.remove('drag-over'); // Quita el resaltado visual tras soltar
-
-    // Recupera y convierte a objeto los datos enviados en el evento 'dragstart'.
-    const datosArrastre = JSON.parse(evento.dataTransfer.getData('text/plain'));
-    const columnaDestino = columnaEl.dataset.columna; // Obtiene el nombre de la columna donde se soltó
-
-    if (datosArrastre.origen === columnaDestino) return; // Si se soltó en la misma columna, no hace nada
-
-    // Busca la posición (índice) de la tarea dentro del arreglo de la columna de origen.
-    const indice = estadoKanban[datosArrastre.origen].findIndex((tarea) => tarea.id === datosArrastre.id);
-    // splice(indice, 1) extrae la tarea del arreglo origen y devuelve un arreglo con el elemento eliminado.
-    const [tareaMovida] = estadoKanban[datosArrastre.origen].splice(indice, 1);
-    estadoKanban[columnaDestino].push(tareaMovida); // Agrega la tarea extraída al arreglo de la columna destino
-
-    guardarEstado(); // Guarda el nuevo orden en localStorage
-    renderizarTablero(); // Redibuja todo el tablero para reflejar el movimiento
+  contenedor.addEventListener("drop", (evento) => {
+    evento.preventDefault();
+    columnaEl.classList.remove("drag-over");
+    try {
+      const datosArrastre = JSON.parse(evento.dataTransfer.getData("text/plain"));
+      moverTarea(datosArrastre.id, datosArrastre.origen, columnaEl.dataset.columna);
+    } catch {
+      // Ignora drops con payload no válido
+    }
   });
 });
 
-// 4. CREACIÓN DE NUEVAS TAREAS
-// Escucha el clic en el botón "Agregar Tarea" para añadir una tarjeta en la columna "Por Hacer".
-document.getElementById('btn-agregar').addEventListener('click', () => {
-  const inputTarea = document.getElementById('texto-tarea'); // Obtiene la referencia al campo de texto
-  const textoLimpio = inputTarea.value.trim(); // Lee el texto y elimina espacios innecesarios al inicio y al final
+if (formTarea) {
+  formTarea.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const textoLimpio = inputTarea.value.trim();
+    if (!textoLimpio) return;
 
-  if (textoLimpio) { // Solo agrega la tarea si el campo no está vacío
-    estadoKanban.pendiente.push({ // Añade la nueva tarea al arreglo 'pendiente'
-      id: Date.now().toString(), // Genera un ID único usando la marca de tiempo actual en texto
-      texto: textoLimpio // Guarda el texto escrito por el usuario
+    estadoKanban.pendiente.push({
+      id: Date.now().toString(),
+      texto: textoLimpio,
+      prioridad: prioridadSelect ? prioridadSelect.value : "media"
     });
-    inputTarea.value = ''; // Limpia el campo de texto para facilitar el siguiente registro
-    guardarEstado(); // Persiste la nueva tarea en localStorage
-    renderizarTablero(); // Vuelve a dibujar el tablero con la nueva tarjeta visible
-  }
-});
+    inputTarea.value = "";
+    guardarEstado();
+    renderizarTablero();
+  });
+}
 
-// 5. INICIALIZACIÓN DEL TABLERO
-renderizarTablero(); // Dibuja las columnas y tareas guardadas apenas carga la página
+if (buscarInput) buscarInput.addEventListener("input", renderizarTablero);
+if (filtroPrioridad) filtroPrioridad.addEventListener("change", renderizarTablero);
+
+renderizarTablero();

@@ -143,4 +143,21 @@
         btnCopy.textContent = '¡Copiado!'; // Confirmación visual temporal
         setTimeout(() => { btnCopy.textContent = 'Copiar'; }, 1400); // Restaura el texto original
     });
+
+    // Carga el Panel de Academia compartido resolviendo la ruta desde este mismo script
+    if (!document.querySelector('script[data-academy-panel]')) {
+        const hudScript = document.querySelector('script[src*="ejercicios-hud.js"]');
+        if (hudScript && hudScript.src) {
+            const acadCss = document.createElement('link');
+            acadCss.rel = 'stylesheet';
+            acadCss.href = new URL('../../RESOURCES COURSE/academy/academy-panel.css', hudScript.src).href;
+            document.head.appendChild(acadCss);
+
+            const acadJs = document.createElement('script');
+            acadJs.src = new URL('../../RESOURCES COURSE/academy/academy-panel.js', hudScript.src).href;
+            acadJs.defer = true;
+            acadJs.dataset.academyPanel = '1';
+            document.head.appendChild(acadJs);
+        }
+    }
 })();

@@ -264,3 +264,97 @@ main {
   background: rgba(250, 204, 21, 0.16); /* Fondo cian suave */
   border-color: var(--cian); /* Borde cian brillante */
 }
+
+/* ============================================================================
+   Controles avanzados de CineSearch (Tabs, Filtros, Skeletons y Acciones)
+   ============================================================================ */
+.cine-controls {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.cine-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cine-tab {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, color 0.16s;
+}
+
+.cine-tab.is-active {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: #facc15;
+  color: #fef08a;
+}
+
+.cine-select {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+}
+
+.cine-status {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+  min-height: 1.2em;
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.card-actions .btn-icon {
+  flex: 1;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card-actions .btn-icon.is-active {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde047;
+}
+
+.skeleton-card {
+  height: 360px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(15,23,42,0.8) 25%, rgba(30,41,59,0.9) 50%, rgba(15,23,42,0.8) 75%);
+  background-size: 200% 100%;
+  animation: cineShimmer 1.2s infinite linear;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes cineShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-card { animation: none; }
+}

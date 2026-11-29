@@ -7,12 +7,14 @@
  *   de escritura (encolarEscritura) para evitar condiciones de carrera entre peticiones.
  */
 import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Calculamos rutas absolutas hacia data/ partiendo de la ubicación real de este archivo
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = join(__dirname, '..', 'data');
+const DATA_DIR = process.env.TAREAS_DATA_DIR
+  ? resolve(process.env.TAREAS_DATA_DIR)
+  : join(__dirname, '..', 'data');
 const TAREAS_PATH = join(DATA_DIR, 'tareas.json');
 const EVENTOS_PATH = join(DATA_DIR, 'eventos.ndjson');
 
@@ -52,8 +54,25 @@ export async function guardarTareas(tareas) {
 }
 
 // Agrega un evento al final de data/eventos.ndjson sin reescribir todo el archivo
-export async function registrarEvento(evento) {
-  await ensureDataDir();
+let eventQueue = Promise.resolve();
+
+export function registrarEvento(evento) {
   const linea = JSON.stringify({ ts: new Date().toISOString(), ...evento }) + '\n';
-  await appendFile(EVENTOS_PATH, linea, 'utf8');
+  const escritura = eventQueue.then(async () => {
+    await ensureDataDir();
+    await appendFile(EVENTOS_PATH, linea, 'utf8');
+  });
+  eventQueue = escritura.catch(() => {});
+  return escritura;
+}
+
+export async function leerEventos() {
+  await eventQueue;
+  try {
+    const texto = await readFile(EVENTOS_PATH, 'utf8');
+    return texto.split(/\r?\n/).filter(linea => linea.trim()).map(linea => JSON.parse(linea));
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
 }

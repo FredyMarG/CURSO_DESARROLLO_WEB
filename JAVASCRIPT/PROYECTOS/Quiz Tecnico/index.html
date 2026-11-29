@@ -22,6 +22,22 @@
     <main class="quiz-shell">
         <h1 class="title">⏱️ Quiz Técnico — HTML, CSS y JS</h1>
 
+        <!-- Selector de Modo (Examen, Estudio, Refuerzo) y Módulo -->
+        <div class="quiz-toolbar" role="region" aria-label="Configuración del quiz">
+            <div class="quiz-modes" role="group" aria-label="Modo de práctica">
+                <button type="button" class="mode-pill is-active" data-mode="exam">⏱️ Examen</button>
+                <button type="button" class="mode-pill" data-mode="study">📖 Estudio</button>
+                <button type="button" class="mode-pill" data-mode="review">🔁 Refuerzo (<span id="reviewCount">0</span>)</button>
+            </div>
+            <select id="topicFilter" class="quiz-select" aria-label="Filtrar por módulo">
+                <option value="ALL">Todos los módulos (15)</option>
+                <option value="HTML5">HTML5</option>
+                <option value="CSS3">CSS3</option>
+                <option value="JavaScript">JS Junior / Mid</option>
+                <option value="JS Master">JS Master (APIs)</option>
+            </select>
+        </div>
+
         <div class="quiz-layout">
             <!-- Tarjeta principal del cuestionario -->
             <section class="quiz-card" aria-label="Área de preguntas">
@@ -42,6 +58,7 @@
                     <h2 class="q-text" id="qText">Cargando pregunta...</h2>
                     <div class="options-grid" id="optionsGrid"></div>
                     <p class="q-feedback" id="qFeedback" aria-live="polite"></p>
+                    <p class="q-explanation" id="qExplanation" hidden></p>
                     <button type="button" class="btn-next" id="btnNext" hidden>Siguiente pregunta ➡</button>
                 </div>
 

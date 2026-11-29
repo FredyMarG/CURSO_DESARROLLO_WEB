@@ -35,8 +35,10 @@
                     <span class="q-text">¿Cómo funciona sin JavaScript?</span>
                     <span class="chev" aria-hidden="true">+</span>
                 </div>
-                <div class="content">
-                    Al envolver el <code>&lt;input type="checkbox"&gt;</code> dentro de un <code>&lt;label&gt;</code>, cualquier clic alterna su estado <code>:checked</code> y CSS muestra <code>.content</code> mediante <code>input:checked ~ .content</code>.
+                <div class="content-wrap">
+                    <div class="content">
+                        Al envolver el <code>&lt;input type="checkbox"&gt;</code> dentro de un <code>&lt;label&gt;</code>, cualquier clic alterna su estado <code>:checked</code> y CSS muestra <code>.content</code> mediante <code>input:checked ~ .content-wrap</code>.
+                    </div>
                 </div>
             </label>
 
@@ -47,8 +49,10 @@
                     <span class="q-text">¿Cómo logro que solo quede uno abierto?</span>
                     <span class="chev" aria-hidden="true">+</span>
                 </div>
-                <div class="content">
-                    Cambia <code>type="checkbox"</code> por <code>type="radio"</code> con el mismo atributo <code>name="faq"</code> en todos los ítems.
+                <div class="content-wrap">
+                    <div class="content">
+                        Cambia <code>type="checkbox"</code> por <code>type="radio"</code> con el mismo atributo <code>name="faq"</code> en todos los ítems.
+                    </div>
                 </div>
             </label>
 
@@ -59,10 +63,46 @@
                     <span class="q-text">¿Qué ventaja tiene frente a display: none?</span>
                     <span class="chev" aria-hidden="true">+</span>
                 </div>
-                <div class="content">
-                    Usar <code>grid-template-rows: 0fr</code> a <code>1fr</code> o <code>max-height</code> permite animar la apertura de forma fluida con <code>transition</code>.
+                <div class="content-wrap">
+                    <div class="content">
+                        Usar <code>grid-template-rows: 0fr</code> a <code>1fr</code> permite animar la apertura de forma fluida con <code>transition</code> sin conocer la altura exacta.
+                    </div>
                 </div>
             </label>
+        </section>
+
+        <!-- Variante exclusiva con inputs tipo radio -->
+        <section class="faq-section" aria-label="Variante exclusiva con radio buttons">
+            <h2 class="section-label">Variante exclusiva (<code>type="radio" name="faq-radio"</code>)</h2>
+            <div class="faq faq--warm">
+                <label class="faq-option">
+                    <input type="radio" name="faq-radio" checked>
+                    <div class="faq-ask">
+                        <span class="num">R1</span>
+                        <span class="q-text">¿Cómo funciona el selector :checked ~ ?</span>
+                        <span class="chev" aria-hidden="true">+</span>
+                    </div>
+                    <div class="content-wrap">
+                        <div class="content">
+                            Cuando el input oculto recibe clic o foco+Espacio, pasa a <code>:checked</code> y el combinador de hermanos generales <code>~</code> activa los estilos de <code>.faq-ask</code> y <code>.content-wrap</code>.
+                        </div>
+                    </div>
+                </label>
+
+                <label class="faq-option">
+                    <input type="radio" name="faq-radio">
+                    <div class="faq-ask">
+                        <span class="num">R2</span>
+                        <span class="q-text">Limitaciones frente al acordeón semántico</span>
+                        <span class="chev" aria-hidden="true">+</span>
+                    </div>
+                    <div class="content-wrap">
+                        <div class="content">
+                            Un lector de pantalla interpreta los inputs como casillas o botones de radio, no como regiones FAQ colapsables (<code>aria-expanded</code>). Por ello, en producción se prefiere <code>&lt;details&gt;</code>.
+                        </div>
+                    </div>
+                </label>
+            </div>
         </section>
     </main>
 </body>

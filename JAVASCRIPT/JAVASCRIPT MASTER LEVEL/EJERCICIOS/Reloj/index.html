@@ -38,6 +38,28 @@
             <div class="min"></div>
             <div class="seg"></div>
         </div>
+
+        <!-- Controles Master: formato 12h/24h, zona horaria y cronómetro -->
+        <section class="reloj-extras" aria-label="Herramientas del reloj">
+            <p class="reloj-fecha" id="relojFecha"></p>
+            <div class="reloj-controles">
+                <button type="button" class="reloj-btn" id="btnFormato">Formato: 24h</button>
+                <select id="zonaHoraria" class="reloj-select" aria-label="Zona horaria">
+                    <option value="local">Hora Local</option>
+                    <option value="UTC">UTC</option>
+                    <option value="America/Bogota">Bogotá</option>
+                    <option value="Europe/Madrid">Madrid</option>
+                    <option value="Asia/Tokyo">Tokio</option>
+                </select>
+            </div>
+            <div class="crono-box">
+                <span class="crono-display" id="cronoDisplay">00:00.0</span>
+                <div class="reloj-controles">
+                    <button type="button" class="reloj-btn" id="btnCronoToggle">▶ Iniciar cronómetro</button>
+                    <button type="button" class="reloj-btn" id="btnCronoReset">↺ Reiniciar</button>
+                </div>
+            </div>
+        </section>
     </div>
 
     <script src="main.js"></script>

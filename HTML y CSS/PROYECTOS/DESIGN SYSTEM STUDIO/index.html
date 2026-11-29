@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: HTML y CSS/PROYECTOS/DESIGN SYSTEM STUDIO/index.html
+     Título: Design System Studio
+     Propósito: biblioteca documentada de tokens CSS, botones, inputs, tablas,
+                tarjetas, alertas y estados accesibles (:focus-visible, disabled, error).
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema de diseño en HTML5 y CSS3 con tokens, variantes de componentes, contraste y estados accesibles." />
+  <title>Design System Studio | HTML y CSS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../ejercicios-hud.css" />
+  <script src="../ejercicios-hud.js" defer></script>
+</head>
+<body data-hud-title="Design System Studio" data-hud-desc="Biblioteca documentada de tokens CSS, botones, formularios, alertas, tarjetas y tabla adaptable." data-hud-back="../index.html" data-hud-portal="../../index.html">
+  <main class="ds-wrap">
+    <header class="ds-hero">
+      <span class="ds-badge">SISTEMA DE DISEÑO · TOKENS &amp; COMPONENTES</span>
+      <h1>🎨 Design System Studio</h1>
+      <p>Tokens centralizados en <code>:root</code>, estados de foco accesible, variantes semánticas y componentes reutilizables en HTML5 y CSS3 puro.</p>
+    </header>
+
+    <section class="ds-section" aria-labelledby="sec-tokens">
+      <h2 id="sec-tokens">1. Tokens de Color y Tipografía</h2>
+      <div class="token-grid">
+        <div class="token-card"><span class="swatch" style="background:var(--ds-primary)"></span><strong>--ds-primary</strong><code>#38bdf8</code></div>
+        <div class="token-card"><span class="swatch" style="background:var(--ds-accent)"></span><strong>--ds-accent</strong><code>#f97316</code></div>
+        <div class="token-card"><span class="swatch" style="background:var(--ds-success)"></span><strong>--ds-success</strong><code>#34d399</code></div>
+        <div class="token-card"><span class="swatch" style="background:var(--ds-danger)"></span><strong>--ds-danger</strong><code>#fb7185</code></div>
+      </div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="sec-buttons">
+      <h2 id="sec-buttons">2. Botones y Estados</h2>
+      <div class="ds-row">
+        <button type="button" class="ds-btn ds-btn--primary">Primario</button>
+        <button type="button" class="ds-btn ds-btn--secondary">Secundario</button>
+        <button type="button" class="ds-btn ds-btn--danger">Peligro</button>
+        <button type="button" class="ds-btn ds-btn--primary" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="sec-inputs">
+      <h2 id="sec-inputs">3. Inputs con Validación Nativa</h2>
+      <form class="ds-form" action="#sec-inputs">
+        <div class="ds-field">
+          <label for="ds-email">Correo institucional</label>
+          <input id="ds-email" type="email" placeholder="estudiante@academia.dev" required />
+        </div>
+        <div class="ds-field">
+          <label for="ds-code">Código de curso (ej. WEB-01)</label>
+          <input id="ds-code" type="text" pattern="[A-Z]{3}-\d{2}" placeholder="WEB-01" required />
+        </div>
+        <button type="submit" class="ds-btn ds-btn--primary">Probar validación nativa</button>
+      </form>
+    </section>
+
+    <section class="ds-section" aria-labelledby="sec-alerts">
+      <h2 id="sec-alerts">4. Alertas Semánticas</h2>
+      <div class="ds-alerts">
+        <div class="ds-alert ds-alert--info" role="status">ℹ️ <strong>Info:</strong> Todos los tokens heredan de <code>:root</code>.</div>
+        <div class="ds-alert ds-alert--ok" role="status">✅ <strong>Éxito:</strong> Contraste AA verificado sobre fondo oscuro.</div>
+        <div class="ds-alert ds-alert--err" role="alert">⚠️ <strong>Error:</strong> Revisa el formato antes de enviar.</div>
+      </div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="sec-table">
+      <h2 id="sec-table">5. Tabla Adaptable</h2>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead>
+            <tr><th>Componente</th><th>Técnica CSS</th><th>Estado A11y</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Botones</td><td>Custom properties + <code>:focus-visible</code></td><td>Contraste ≥ 4.5:1</td></tr>
+            <tr><td>Inputs</td><td><code>:user-invalid</code> / <code>:valid</code> nativo</td><td>Label explícito</td></tr>
+            <tr><td>Rejilla</td><td>CSS Grid <code>auto-fit</code> + <code>minmax</code></td><td>Sin overflow en 320px</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

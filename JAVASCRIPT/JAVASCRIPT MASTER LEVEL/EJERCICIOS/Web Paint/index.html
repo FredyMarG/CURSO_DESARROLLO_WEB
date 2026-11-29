@@ -54,12 +54,18 @@
                     <input type="range" min="1" max="24" value="4" id="lw" title="Ajustar grosor del trazo" />
                 </label>
 
+                <label class="control-item control-range">
+                    <span>Opacidad: <strong id="alphaVal">100%</strong></span>
+                    <input type="range" min="10" max="100" value="100" id="alphaRange" title="Ajustar opacidad del trazo" />
+                </label>
+
                 <div class="toolbar-actions">
                     <button type="button" class="paint-btn active" id="btnBrush">✏️ Pincel</button>
                     <button type="button" class="paint-btn" id="btnEraser">🧽 Borrador</button>
                     <button type="button" class="paint-btn" id="btnFill" title="Rellenar fondo con el color actual">🪣 Fondo</button>
                     <button type="button" class="paint-btn" id="btnUndo" title="Deshacer (Ctrl+Z)">↩️ Deshacer</button>
                     <button type="button" class="paint-btn" id="btnRedo" title="Rehacer (Ctrl+Y)">↪️ Rehacer</button>
+                    <button type="button" class="paint-btn" id="btnSaveDraft" title="Guardar borrador en navegador">📌 Guardar</button>
                     <button type="button" class="paint-btn" id="btnClear">🧹 Limpiar</button>
                     <button type="button" class="paint-btn primary" id="btnDownload">💾 Descargar PNG</button>
                 </div>

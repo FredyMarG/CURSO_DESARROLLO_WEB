@@ -107,6 +107,21 @@ summary {
     font-weight: 700; /* Seminegrita */
     font-size: 1.02rem; /* Tamaño legible */
     user-select: none; /* Evita selección accidental al hacer clic */
+    transition: background-color 0.18s ease, transform 0.12s ease; /* Estados interactivos */
+}
+
+summary:hover {
+    background: rgba(56, 189, 248, 0.08); /* Realce sutil al pasar el cursor */
+}
+
+summary:active {
+    transform: scale(0.995); /* Micro-respuesta táctil al presionar */
+}
+
+summary:focus-visible {
+    outline: 2px solid var(--accent); /* Foco accesible únicamente con teclado */
+    outline-offset: -2px;
+    background: rgba(56, 189, 248, 0.12);
 }
 
 summary::-webkit-details-marker {
@@ -159,4 +174,86 @@ details[open] .chev {
 @keyframes fadeSlide {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sección de variante exclusiva y comparativa educativa */
+.faq-section {
+    margin-top: 26px;
+}
+
+.section-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.section-label code {
+    font-family: 'Fira Code', monospace;
+    color: #fb923c;
+}
+
+.faq--accent details {
+    border-color: rgba(249, 115, 22, 0.25);
+}
+
+.faq--accent details[open] {
+    border-color: rgba(249, 115, 22, 0.58);
+    box-shadow: 0 0 22px rgba(249, 115, 22, 0.14);
+}
+
+.edu-compare {
+    margin-top: 28px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 18px 20px;
+}
+
+.edu-compare h2 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: #f8fafc;
+}
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.compare-card {
+    background: rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.compare-card h3 {
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+.compare-card ul {
+    padding-left: 18px;
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    details, summary, .chev, .content {
+        transition: none;
+        animation: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .content {
+        padding: 0 16px 16px 16px;
+    }
 }

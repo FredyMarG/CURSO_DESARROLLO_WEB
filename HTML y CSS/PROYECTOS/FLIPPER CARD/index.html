@@ -20,8 +20,8 @@
 <body data-hud-title="Flipper Card 3D" data-hud-desc="Tarjeta giratoria 3D usando perspective, transform-style: preserve-3d, rotateY(180deg) y backface-visibility: hidden." data-hud-back="../index.html" data-hud-portal="../../index.html">
     <!-- Escenario centrado para las tarjetas 3D debajo del encabezado -->
     <main class="cards-stage">
-        <!-- Tarjeta 1: perfil de Fredy Martínez -->
-        <article class="card">
+        <!-- Tarjeta 1: perfil de Fredy Martínez (tabindex="0" habilita giro por teclado y toque) -->
+        <article class="card" tabindex="0" aria-label="Tarjeta de perfil de Fredy Martínez. Enfoca o pasa el cursor para ver habilidades.">
             <div class="card-front">
                 <picture class="card-worker">
                     <source srcset="https://picsum.photos/seed/fredy-dev/360/220" media="(max-width:600px)" />
@@ -45,7 +45,7 @@
         </article>
 
         <!-- Tarjeta 2: perfil de Nicolás Martínez -->
-        <article class="card">
+        <article class="card" tabindex="0" aria-label="Tarjeta de perfil de Nicolás Martínez. Enfoca o pasa el cursor para ver habilidades.">
             <div class="card-front">
                 <picture class="card-worker">
                     <source srcset="https://picsum.photos/seed/nicolas-dev/360/220" media="(max-width:600px)" />
@@ -67,6 +67,41 @@
                 <div class="skill-bar"><div class="bar">Python · 55%</div></div>
             </div>
         </article>
+
+        <!-- Tarjeta 3: variante de Producto / Plan Académico -->
+        <article class="card card--product" tabindex="0" aria-label="Tarjeta de producto Curso Fullstack. Enfoca o pasa el cursor para ver especificaciones.">
+            <div class="card-front">
+                <div class="product-cover" aria-hidden="true">
+                    <span class="product-tag">VARIANTE PRODUCTO</span>
+                    <strong>Pack Desarrollo Web</strong>
+                    <small>HTML5 · CSS3 · JS Vanilla</small>
+                </div>
+                <div class="card-data">
+                    <span>Ruta Interactiva 2026</span>
+                    <small class="card-role">Acceso Offline · +55 Retos</small>
+                    <p>Diseñada para practicar maquetación moderna, accesibilidad real y APIs nativas del navegador paso a paso.</p>
+                </div>
+            </div>
+
+            <div class="card-back">
+                <span>Incluye</span>
+                <div class="skill-bar"><div class="bar">HTML5 &amp; Semántica · 100%</div></div>
+                <div class="skill-bar"><div class="bar">Flexbox &amp; Grid · 100%</div></div>
+                <div class="skill-bar"><div class="bar">JS Junior/Mid/Master · 100%</div></div>
+                <div class="skill-bar"><div class="bar">Modo Academia · Incluido</div></div>
+            </div>
+        </article>
     </main>
+
+    <!-- Guía visual de propiedades 3D -->
+    <section class="flip-guide" aria-label="Propiedades CSS 3D explicadas">
+        <h2>Anatomía de la transformación 3D</h2>
+        <div class="flip-guide-grid">
+            <div class="flip-pill"><code>perspective</code><span>Define la distancia del observador en el eje Z para dar profundidad real.</span></div>
+            <div class="flip-pill"><code>transform-style: preserve-3d</code><span>Mantiene las caras hijas dentro del mismo espacio 3D sin aplanarlas.</span></div>
+            <div class="flip-pill"><code>rotateY(180deg)</code><span>Gira la cara trasera al inicio y la tarjeta completa al activar hover/focus.</span></div>
+            <div class="flip-pill"><code>backface-visibility: hidden</code><span>Oculta el reverso de cada cara para que no se vea invertida al girar.</span></div>
+        </div>
+    </section>
 </body>
 </html>

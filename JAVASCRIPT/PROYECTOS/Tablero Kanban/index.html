@@ -28,24 +28,39 @@
     <h1>📋 Tablero Kanban</h1>
   </header>
 
-  <!-- Formulario rápido para crear nuevas tareas -->
-  <div class="nueva-tarea">
-    <input type="text" id="texto-tarea" placeholder="Nueva tarea..." />
-    <button id="btn-agregar">Agregar Tarea</button>
+  <!-- Formulario rápido para crear nuevas tareas con prioridad y búsqueda -->
+  <form class="nueva-tarea" id="form-tarea">
+    <input type="text" id="texto-tarea" placeholder="Nueva tarea (Enter para agregar)..." aria-label="Descripción de la nueva tarea" required />
+    <select id="prioridad-tarea" aria-label="Prioridad de la tarea">
+      <option value="media">🟡 Media</option>
+      <option value="alta">🔴 Alta</option>
+      <option value="baja">🟢 Baja</option>
+    </select>
+    <button type="submit" id="btn-agregar">Agregar Tarea</button>
+  </form>
+
+  <div class="kanban-toolbar">
+    <input type="search" id="buscar-kanban" placeholder="Filtrar tareas..." aria-label="Filtrar tareas" />
+    <select id="filtro-prioridad" aria-label="Filtrar por prioridad">
+      <option value="todas">Todas las prioridades</option>
+      <option value="alta">🔴 Alta</option>
+      <option value="media">🟡 Media</option>
+      <option value="baja">🟢 Baja</option>
+    </select>
   </div>
 
-  <!-- Tablero de 3 columnas con soporte Drag & Drop -->
+  <!-- Tablero de 3 columnas con soporte Drag & Drop y controles accesibles -->
   <div class="kanban-board">
     <div class="columna" data-columna="pendiente">
-      <h2>Por Hacer</h2>
+      <h2>Por Hacer <span class="col-count" data-count="pendiente">0</span></h2>
       <div class="contenedor-tarjetas"></div>
     </div>
     <div class="columna" data-columna="progreso">
-      <h2>En Progreso</h2>
+      <h2>En Progreso <span class="col-count" data-count="progreso">0</span></h2>
       <div class="contenedor-tarjetas"></div>
     </div>
     <div class="columna" data-columna="completado">
-      <h2>Completado</h2>
+      <h2>Completado <span class="col-count" data-count="completado">0</span></h2>
       <div class="contenedor-tarjetas"></div>
     </div>
   </div>

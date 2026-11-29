@@ -78,6 +78,18 @@
         .state-pill { display:inline-block; font-family:'Fira Code',monospace; font-size:.76rem; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:var(--cyan); margin:4px 4px 0 0; }
         /* Estilos para .win-banner */
         .win-banner { display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; font-weight:600; }
+        /* Diccionario buscable de comandos Git */
+        .dict-card { margin-top:20px; }
+        .dict-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+        .dict-search { min-width:240px; flex:1; max-width:360px; background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:9px 12px; color:#fff; font-size:.9rem; }
+        .dict-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; }
+        .dict-item { background:rgba(2,6,23,.55); border:1px solid var(--border); border-radius:12px; padding:13px; display:flex; flex-direction:column; gap:6px; }
+        .dict-item code { font-family:'Fira Code',monospace; color:var(--cyan); font-size:.86rem; font-weight:700; }
+        .dict-risk { font-size:.74rem; font-weight:700; padding:2px 8px; border-radius:999px; align-self:flex-start; }
+        .risk-low { background:rgba(16,185,129,.16); color:#6ee7b7; }
+        .risk-med { background:rgba(251,191,36,.16); color:#fde68a; }
+        .risk-high { background:rgba(244,63,94,.18); color:#fda4af; }
+        .dict-item p { font-size:.84rem; color:#cbd5e1; line-height:1.45; }
     </style>
     <link rel="stylesheet" href="../../git-hud.css" />
     <script src="../../git-hud.js" defer></script>
@@ -224,6 +236,11 @@
                 state.viewedLog = true;
                 if (!state.commits.length) printLine("fatal: your current branch does not have any commits yet", "#fbbf24");
                 else state.commits.forEach(c => printLine(`${c.hash} (${c.branch}) ${c.msg}`));
+            } else if (raw === "git diff --cached --name-status") {
+                printLine(state.staged ? "A\tindex.html\nD\tassets/logo.svg (eliminación simulada)" : "Sin cambios preparados en Staging.", "#fbbf24");
+            } else if (raw.startsWith("git restore --staged")) {
+                state.staged = false;
+                printLine("Cambio sacado del Staging Area conservando tu archivo en disco.", "#10b981");
             } else {
                 printLine(`Comando no reconocido en el simulador: ${raw}. Escribe 'help'.`, "#f87171");
             }
@@ -233,16 +250,60 @@
         // Registra manejador de evento interactivo
         document.getElementById("cmdForm").addEventListener("submit", (e) => {
             e.preventDefault();
-            // Referencia o variable de estado local
             const raw = cmdInput.value.trim();
             if (!raw) return;
             cmdInput.value = "";
             runCommand(raw);
         });
         document.querySelectorAll(".chip[data-cmd]").forEach(btn => {
-            // Registra manejador de evento interactivo
             btn.addEventListener("click", () => runCommand(btn.dataset.cmd));
         });
+
+        // Diccionario buscable de comandos Git esenciales
+        const GIT_DICTIONARY = [
+            { cmd: "git status -s", impact: "Solo lectura", risk: "low", desc: "Muestra estado compacto de Working Tree y Staging Area.", ex: "git status -s" },
+            { cmd: "git restore --staged -- <ruta>", impact: "Staging Area", risk: "low", desc: "Saca un archivo o eliminación preparada del índice sin tocar el disco.", ex: "git restore --staged -- app.js" },
+            { cmd: "git diff --cached --name-status", impact: "Solo lectura", risk: "low", desc: "Lista qué rutas están agregadas (A), modificadas (M) o eliminadas (D) en Staging.", ex: "git diff --cached --name-status" },
+            { cmd: "git switch -c <rama>", impact: "HEAD / Ramas", risk: "low", desc: "Crea una nueva rama desde el commit actual y cambia a ella.", ex: "git switch -c feat/login" },
+            { cmd: "git stash push -m \"...\"", impact: "Working & Staging", risk: "low", desc: "Guarda temporalmente cambios sin commit en una pila local.", ex: "git stash push -m \"wip: modal\"" },
+            { cmd: "git revert <hash>", impact: "Historial (seguro)", risk: "med", desc: "Crea un nuevo commit inverso sin reescribir historia pública.", ex: "git revert a1b2c3d" },
+            { cmd: "git reset --hard <ref>", impact: "HEAD + Staging + Disco", risk: "high", desc: "Descarta cambios locales y mueve HEAD; verifica antes con git reflog.", ex: "git reset --hard HEAD~1" },
+            { cmd: "git bisect start / bad / good", impact: "HEAD (Detached)", risk: "low", desc: "Búsqueda binaria para localizar el primer commit que introdujo un bug.", ex: "git bisect start" },
+            { cmd: "git cat-file -p HEAD", impact: "Solo lectura", risk: "low", desc: "Inspecciona objetos internos (commit, tree, blob) en .git/objects.", ex: "git cat-file -p HEAD" }
+        ];
+
+        const dictWrap = document.createElement("section");
+        dictWrap.className = "card dict-card";
+        dictWrap.setAttribute("aria-label", "Diccionario de comandos Git");
+        dictWrap.innerHTML = `
+            <div class="dict-head">
+                <h2>📖 Diccionario Buscable de Comandos Git</h2>
+                <input type="search" id="dictSearch" class="dict-search" placeholder="Filtrar comando (ej. restore, bisect, stash)..." aria-label="Filtrar comandos Git" />
+            </div>
+            <div class="dict-grid" id="dictGrid"></div>
+        `;
+        document.querySelector(".wrap").appendChild(dictWrap);
+
+        const dictSearch = document.getElementById("dictSearch");
+        const dictGrid = document.getElementById("dictGrid");
+
+        function renderDictionary(q = "") {
+            const term = q.trim().toLowerCase();
+            const items = GIT_DICTIONARY.filter(item =>
+                !term || item.cmd.toLowerCase().includes(term) || item.desc.toLowerCase().includes(term)
+            );
+            dictGrid.innerHTML = items.map(item => `
+                <article class="dict-item">
+                    <code>${item.cmd}</code>
+                    <span class="dict-risk risk-${item.risk}">Impacto: ${item.impact} · Riesgo ${item.risk === "low" ? "Bajo" : item.risk === "med" ? "Medio" : "Alto"}</span>
+                    <p>${item.desc}</p>
+                    <p style="color:#94a3b8;font-family:'Fira Code',monospace;font-size:.78rem;">Ej: ${item.ex}</p>
+                </article>
+            `).join("");
+        }
+
+        dictSearch.addEventListener("input", () => renderDictionary(dictSearch.value));
+        renderDictionary();
 
         printLine("Bienvenido al simulador Git. Escribe 'git init' o pulsa un comando sugerido.", "#94a3b8");
         renderUI();

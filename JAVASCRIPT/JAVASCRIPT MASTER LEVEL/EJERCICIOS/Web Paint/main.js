@@ -186,5 +186,43 @@ btnDownload.addEventListener("click", () => { // Escucha clic en botón Descarga
     enlace.click(); // Dispara la descarga automáticamente
 });
 
-// Ejecuta la inicialización al cargar el script
+// Ejecuta la inicialización al cargar el script y restaura borrador si existe
 inicializarLienzo(); // Prepara el lienzo y su primer estado en el historial
+
+const DRAFT_KEY = "webpaint_draft_v1";
+const alphaRange = document.getElementById("alphaRange");
+const alphaVal = document.getElementById("alphaVal");
+const btnSaveDraft = document.getElementById("btnSaveDraft");
+
+if (alphaRange) {
+    alphaRange.addEventListener("input", () => {
+        const pct = Number(alphaRange.value);
+        ctx.globalAlpha = pct / 100;
+        if (alphaVal) alphaVal.textContent = `${pct}%`;
+    });
+}
+
+if (btnSaveDraft) {
+    btnSaveDraft.addEventListener("click", () => {
+        try {
+            localStorage.setItem(DRAFT_KEY, canvas.toDataURL("image/png"));
+            if (modeLabel) modeLabel.textContent = "✅ Borrador guardado en localStorage";
+        } catch {
+            if (modeLabel) modeLabel.textContent = "⚠️ No se pudo guardar el borrador";
+        }
+    });
+}
+
+try {
+    const savedDraft = localStorage.getItem(DRAFT_KEY);
+    if (savedDraft) {
+        const img = new Image();
+        img.onload = () => {
+            ctx.drawImage(img, 0, 0);
+            guardarEstado();
+        };
+        img.src = savedDraft;
+    }
+} catch {
+    // Ignora errores de lectura
+}

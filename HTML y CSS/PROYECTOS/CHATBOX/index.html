@@ -26,6 +26,26 @@
             <p class="sub">Interfaz de mensajería moderna construida con <code>display: flex</code>, <code>flex-direction: column</code> y alineación cruzada mediante <code>align-self</code>.</p>
         </header>
 
+        <!-- Contenedor principal con lista de contactos (Flexbox) + conversación -->
+        <div class="chat-shell">
+            <aside class="chat-contacts" aria-label="Lista de contactos">
+                <h2 class="contacts-title">Contactos</h2>
+                <ul class="contacts-list">
+                    <li class="contact-item active">
+                        <img src="https://picsum.photos/seed/devteam/120" alt="Avatar de Laura Méndez">
+                        <div><strong>Laura Méndez</strong><small>En línea · Frontend</small></div>
+                    </li>
+                    <li class="contact-item">
+                        <img src="https://picsum.photos/seed/carlos-ui/120" alt="Avatar de Carlos Ruiz">
+                        <div><strong>Carlos Ruiz</strong><small>Hace 5 min · UI/UX</small></div>
+                    </li>
+                    <li class="contact-item">
+                        <img src="https://picsum.photos/seed/sofia-css/120" alt="Avatar de Sofía Vega">
+                        <div><strong>Sofía Vega</strong><small>Ausente · QA Web</small></div>
+                    </li>
+                </ul>
+            </aside>
+
         <!-- Contenedor principal del chat -->
         <main class="chat">
             <!-- Cabecera de usuario con indicador en línea -->
@@ -69,6 +89,7 @@
                 <button type="button" aria-label="Enviar mensaje">Enviar ➤</button>
             </footer>
         </main>
+        </div>
     </div>
 </body>
 </html>

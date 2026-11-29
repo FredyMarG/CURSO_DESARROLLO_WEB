@@ -25,7 +25,7 @@
   <header>
     <span class="badge-modulo">JAVASCRIPT PROYECTOS</span>
     <h1>🎬 CineSearch</h1>
-    <input type="text" id="buscador" placeholder="Busca una película (ej. Batman)..." />
+    <input type="text" id="buscador" placeholder="Busca una película o serie (ej. Batman, Matrix)..." aria-label="Buscar película o serie" />
     <!-- Botones de sugerencia rápida para probar búsquedas con un clic -->
     <div class="sugerencias" id="sugerencias-peliculas">
       <button type="button" class="btn-sugerencia" data-pelicula="Batman">🦇 Batman</button>
@@ -33,6 +33,21 @@
       <button type="button" class="btn-sugerencia" data-pelicula="Inception">🌀 Inception</button>
       <button type="button" class="btn-sugerencia" data-pelicula="Spider-Man">🕷️ Spider-Man</button>
     </div>
+
+    <!-- Barra de vistas, filtro por tipo y estado de red/caché -->
+    <div class="cine-controls">
+      <div class="cine-tabs" role="tablist" aria-label="Vistas de CineSearch">
+        <button type="button" class="cine-tab is-active" data-view="explore" role="tab" aria-selected="true">Explorar</button>
+        <button type="button" class="cine-tab" data-view="favorites" role="tab" aria-selected="false">⭐ Favoritas (<span id="favCount">0</span>)</button>
+        <button type="button" class="cine-tab" data-view="watchlist" role="tab" aria-selected="false">🎬 Por Ver (<span id="watchCount">0</span>)</button>
+      </div>
+      <select id="filtro-tipo" class="cine-select" aria-label="Filtrar por tipo">
+        <option value="all">Todos los tipos</option>
+        <option value="movie">Solo películas</option>
+        <option value="series">Solo series</option>
+      </select>
+    </div>
+    <p id="estado-busqueda" class="cine-status" aria-live="polite"></p>
   </header>
 
   <main>

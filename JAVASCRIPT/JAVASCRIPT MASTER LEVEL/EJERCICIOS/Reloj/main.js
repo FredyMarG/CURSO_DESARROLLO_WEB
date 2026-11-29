@@ -1,77 +1,117 @@
 /**
  * ==============================================================================
- * 🕰️ EJERCICIO PRÁCTICO: RELOJ DIGITAL EN TIEMPO REAL CON EL OBJETO DATE
- * ==============================================================================
- * Archivo: main.js
- * Propósito: Obtener la hora del sistema segundo a segundo, formatear los dígitos
- *            con ceros a la izquierda y actualizar el DOM dinámicamente.
- * Documentación pedagógica detallada línea por línea.
+ * 🕰️ RELOJ DIGITAL MASTER: DATE, ZONAS HORARIAS, FORMATO 12H/24H Y CRONÓMETRO
  * ==============================================================================
  */
-
-// ==============================================================================
-// 1. DIRECTIVA DE MODO ESTRICTO
-// ==============================================================================
-
-// Activamos el modo estricto de ECMAScript para evitar errores silenciosos y variables globales accidentales
 "use strict";
 
+const addZeros = (n) => String(n).padStart(2, "0");
 
-// ==============================================================================
-// 2. FUNCIÓN AUXILIAR DE FORMATEO: CEROS A LA IZQUIERDA (addZeros)
-// ==============================================================================
+let use12h = false;
+let timeZone = "local";
 
-// Declaramos una función flecha que recibe un número 'n' (horas, minutos o segundos)
-// para garantizar que siempre tenga al menos 2 dígitos (ej. convierte 5 en "05").
-const addZeros = n => {
-    // Convertimos el número 'n' a cadena de texto con .toString() y evaluamos su longitud (.length).
-    // Si tiene menos de 2 caracteres (es decir, números del 0 al 9), le concatenamos un "0" delante:
-    if (n.toString().length < 2) return "0".concat(n);
+const horaEl = document.querySelector(".hora");
+const minEl = document.querySelector(".min");
+const segEl = document.querySelector(".seg");
+const fechaEl = document.getElementById("relojFecha");
+const btnFormato = document.getElementById("btnFormato");
+const zonaSelect = document.getElementById("zonaHoraria");
 
-    // Si el número ya tiene 2 dígitos (del 10 al 59), lo retornamos tal cual sin modificarlo:
-    // (Nota técnica: En ES2017+ también se puede lograr con: String(n).padStart(2, "0"))
-    return n;
-};
-
-
-// ==============================================================================
-// 3. FUNCIÓN PRINCIPAL DE EXTRACCIÓN Y RENDERIZADO (actualizarHora)
-// ==============================================================================
-
-// Declaramos la función flecha encargada de leer el reloj del sistema y pintar los datos en el HTML
 const actualizarHora = () => {
-    // Instanciamos el objeto nativo 'Date' para capturar una fotografía exacta del tiempo actual del sistema
-    const time = new Date();
+    const now = new Date();
+    let h = now.getHours();
+    let m = now.getMinutes();
+    let s = now.getSeconds();
 
-    // Extraemos la hora actual (0 a 23) con .getHours() y la pasamos por 'addZeros' para asegurar 2 dígitos
-    let horas = addZeros(time.getHours());
+    if (timeZone !== "local") {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone,
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+        }).formatToParts(now);
+        h = Number(parts.find((p) => p.type === "hour").value);
+        m = Number(parts.find((p) => p.type === "minute").value);
+        s = Number(parts.find((p) => p.type === "second").value);
+    }
 
-    // Extraemos los minutos actuales (0 a 59) con .getMinutes() y aplicamos el relleno de cero a la izquierda
-    let min = addZeros(time.getMinutes());
+    let suffix = "";
+    if (use12h) {
+        suffix = h >= 12 ? " PM" : " AM";
+        h = h % 12 || 12;
+    }
 
-    // Extraemos los segundos actuales (0 a 59) con .getSeconds() y aplicamos el relleno de cero a la izquierda
-    let seg = addZeros(time.getSeconds());
+    horaEl.textContent = addZeros(h);
+    minEl.textContent = addZeros(m);
+    segEl.textContent = addZeros(s) + suffix;
 
-    // Seleccionamos el elemento <div class="hora"> del DOM e inyectamos el texto de las horas formateadas
-    document.querySelector(".hora").textContent = horas;
-
-    // Seleccionamos el elemento <div class="min"> del DOM e inyectamos el texto de los minutos formateados
-    document.querySelector(".min").textContent = min;
-
-    // Seleccionamos el elemento <div class="seg"> del DOM e inyectamos el texto de los segundos formateados
-    document.querySelector(".seg").textContent = seg;
+    if (fechaEl) {
+        const opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+        if (timeZone !== "local") opts.timeZone = timeZone;
+        fechaEl.textContent = new Intl.DateTimeFormat("es-ES", opts).format(now);
+    }
 };
 
+if (btnFormato) {
+    btnFormato.addEventListener("click", () => {
+        use12h = !use12h;
+        btnFormato.textContent = `Formato: ${use12h ? "12h" : "24h"}`;
+        actualizarHora();
+    });
+}
 
-// ==============================================================================
-// 4. INICIALIZACIÓN INMEDIATA Y CICLO DE ACTUALIZACIÓN (setInterval)
-// ==============================================================================
+if (zonaSelect) {
+    zonaSelect.addEventListener("change", () => {
+        timeZone = zonaSelect.value;
+        actualizarHora();
+    });
+}
 
-// Invocamos 'actualizarHora()' inmediatamente al cargar el script.
-// ¿Por qué?: Porque 'setInterval' tarda 1 segundo (1000 ms) en ejecutar su primera llamada;
-// sin esta línea inicial, el reloj mostraría "00 : 00 : 00" durante el primer segundo en pantalla.
 actualizarHora();
-
-// Programamos la ejecución repetitiva de 'actualizarHora' cada 1000 milisegundos (1 segundo)
-// para mantener el reloj digital sincronizado en tiempo real.
 setInterval(actualizarHora, 1000);
+
+// Cronómetro de precisión basado en performance.now()
+const cronoDisplay = document.getElementById("cronoDisplay");
+const btnCronoToggle = document.getElementById("btnCronoToggle");
+const btnCronoReset = document.getElementById("btnCronoReset");
+
+let cronoRunning = false;
+let cronoStart = 0;
+let cronoElapsed = 0;
+let cronoTimer = null;
+
+function renderCrono() {
+    const totalMs = cronoElapsed + (cronoRunning ? performance.now() - cronoStart : 0);
+    const mins = Math.floor(totalMs / 60000);
+    const secs = Math.floor((totalMs % 60000) / 1000);
+    const tenths = Math.floor((totalMs % 1000) / 100);
+    if (cronoDisplay) cronoDisplay.textContent = `${addZeros(mins)}:${addZeros(secs)}.${tenths}`;
+}
+
+if (btnCronoToggle) {
+    btnCronoToggle.addEventListener("click", () => {
+        if (cronoRunning) {
+            cronoElapsed += performance.now() - cronoStart;
+            cronoRunning = false;
+            clearInterval(cronoTimer);
+            btnCronoToggle.textContent = "▶ Reanudar";
+        } else {
+            cronoStart = performance.now();
+            cronoRunning = true;
+            cronoTimer = setInterval(renderCrono, 100);
+            btnCronoToggle.textContent = "⏸ Pausar";
+        }
+        renderCrono();
+    });
+}
+
+if (btnCronoReset) {
+    btnCronoReset.addEventListener("click", () => {
+        cronoRunning = false;
+        cronoElapsed = 0;
+        clearInterval(cronoTimer);
+        if (btnCronoToggle) btnCronoToggle.textContent = "▶ Iniciar cronómetro";
+        renderCrono();
+    });
+}

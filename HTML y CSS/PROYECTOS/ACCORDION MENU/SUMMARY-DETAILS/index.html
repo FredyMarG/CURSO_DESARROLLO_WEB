@@ -72,6 +72,56 @@
                 </div>
             </details>
         </section>
+
+        <!-- Variante exclusiva usando el atributo nativo name="exclusivo" -->
+        <section class="faq-section" aria-label="Variante exclusiva con atributo name">
+            <h2 class="section-label">Variante exclusiva (<code>name="exclusivo"</code>)</h2>
+            <div class="faq faq--accent">
+                <details name="exclusivo" open>
+                    <summary>
+                        <span class="num">A1</span>
+                        <span class="q-text">Ventaja semántica frente a divs</span>
+                        <span class="chev" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="content">
+                        El navegador expone automáticamente el rol de botón expandible, el estado <code>open</code> y el foco con <code>Tab</code>, <code>Enter</code> y <code>Espacio</code>.
+                    </div>
+                </details>
+                <details name="exclusivo">
+                    <summary>
+                        <span class="num">A2</span>
+                        <span class="q-text">¿Cuándo elegir otra alternativa?</span>
+                        <span class="chev" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="content">
+                        Si necesitas animaciones complejas de altura en navegadores antiguos o sincronizar estado con una API externa, conviene combinar botones <code>&lt;button aria-expanded&gt;</code> con JavaScript.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Comparativa educativa -->
+        <aside class="edu-compare" aria-label="Comparativa técnica">
+            <h2>Comparativa: <code>&lt;details&gt;</code> vs Divs + <code>:checked</code></h2>
+            <div class="compare-grid">
+                <article class="compare-card">
+                    <h3>✅ Nativo (&lt;details&gt; + &lt;summary&gt;)</h3>
+                    <ul>
+                        <li>Semántica real y soporte nativo de lectores de pantalla.</li>
+                        <li>Teclado listo de fábrica (<code>Tab</code>, <code>Enter</code>, <code>Espacio</code>).</li>
+                        <li>Soporta modo exclusivo con <code>name="..."</code> sin JS.</li>
+                    </ul>
+                </article>
+                <article class="compare-card">
+                    <h3>⚙️ CSS puro (Divs + :checked)</h3>
+                    <ul>
+                        <li>Útil para practicar selectores de hermanos (<code>~</code>) y estados CSS.</li>
+                        <li>Control total del layout interno, pero sin semántica ARIA automática.</li>
+                        <li>No anuncia cambios de estado expandido/colapsado por sí solo.</li>
+                    </ul>
+                </article>
+            </div>
+        </aside>
     </main>
 </body>
 </html>
