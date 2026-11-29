@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes y emojis -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto: Inspector .gitignore y Conventional Commits | Curso Desarrollo Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" />
+    <style>
+        /* Variables visuales para Inspector Git */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(255,255,255,.11); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:24px 16px 64px; position:relative; overflow-x:hidden; }
+        .glow { position:fixed; width:420px; height:420px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        .glow-1 { background:var(--git); top:-140px; left:-140px; }
+        .glow-2 { background:var(--cyan); bottom:-140px; right:-140px; }
+        .wrap { max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
+        .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; }
+        .btn:hover { border-color:var(--git); }
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px; }
+        @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(16px); }
+        textarea, input, select { width:100%; background:#04070f; color:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; font-family:'Fira Code',monospace; font-size:.84rem; margin-top:8px; }
+        .file-row { display:flex; justify-content:space-between; padding:7px 10px; border-radius:8px; margin-top:6px; font-family:'Fira Code',monospace; font-size:.82rem; background:rgba(2,6,23,.5); }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="wrap">
+        <div class="top">
+            <a class="btn" href="../../../index.html?filter=proyectos">⬅ Volver a Proyectos</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn" href="../index.html">📂 Exhibición Git</a>
+                <a class="btn" href="../../02. Primer Repositorio y Commits/index.html">📘 Módulo 02</a>
+            </div>
+        </div>
+        <span class="hero-badge">PROYECTO 34 · REPOSITORY QUALITY STUDIO</span>
+        <h1>🛡️ Inspector .gitignore y Conventional Commits</h1>
+        <p style="color:var(--muted);margin-top:6px;">Prueba reglas reales de <code>.gitignore</code> sobre archivos del proyecto y genera mensajes de commit con impacto SemVer automático.</p>
+
+        <div class="grid">
+            <section class="card">
+                <h2 style="font-size:1.1rem;">1. Probador en vivo de <code>.gitignore</code></h2>
+                <textarea id="igRules" rows="5" spellcheck="false">node_modules/
+.env
+*.log
+dist/</textarea>
+                <div id="igResults" style="margin-top:10px;"></div>
+            </section>
+
+            <section class="card">
+                <h2 style="font-size:1.1rem;">2. Generador Conventional Commits + SemVer</h2>
+                <select id="ccType">
+                    <option value="feat">feat (Nueva funcionalidad → MINOR)</option>
+                    <option value="fix">fix (Corrección de error → PATCH)</option>
+                    <option value="docs">docs (Documentación)</option>
+                    <option value="refactor">refactor (Refactorización interna)</option>
+                    <option value="feat!">feat! (Breaking Change → MAJOR)</option>
+                </select>
+                <input id="ccScope" placeholder="Ámbito opcional (ej: auth, ui, api)" value="api" />
+                <input id="ccDesc" placeholder="Descripción imperativa..." value="agrega validación de token JWT" />
+                <div id="ccOut" style="margin-top:12px;padding:12px;border-radius:10px;background:#04070f;border:1px solid var(--border);font-family:'Fira Code',monospace;font-size:.84rem;line-height:1.6;"></div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        "use strict"; // Activa el modo estricto de JavaScript
+
+        const SAMPLE_FILES = ["index.html", "src/app.js", "node_modules/express/index.js", ".env", "debug.log", "dist/bundle.js", "README.md"];
+        const igRules = document.getElementById("igRules");
+        const igResults = document.getElementById("igResults");
+
+        // Evalúa reglas básicas de .gitignore (*, carpeta/, nombre exacto)
+        function evalIgnore() {
+            const rules = igRules.value.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith("#"));
+            igResults.innerHTML = SAMPLE_FILES.map(f => {
+                const ignored = rules.some(r => {
+                    if (r.endsWith("/")) return f.startsWith(r) || f.includes("/" + r);
+                    if (r.startsWith("*.")) return f.endsWith(r.slice(1));
+                    return f === r || f.endsWith("/" + r);
+                });
+                return `<div class="file-row"><span>${f}</span><span style="color:${ignored ? "#fb923c" : "#6ee7b7"}">${ignored ? "🙈 Ignorado" : "✅ Rastreado"}</span></div>`;
+            }).join("");
+        }
+        igRules.addEventListener("input", evalIgnore);
+        evalIgnore();
+
+        // Generador de Conventional Commits y cálculo SemVer
+        const ccType = document.getElementById("ccType"), ccScope = document.getElementById("ccScope"), ccDesc = document.getElementById("ccDesc"), ccOut = document.getElementById("ccOut");
+        function updateCommit() {
+            const t = ccType.value;
+            const rawT = t.replace("!", "");
+            const bang = t.endsWith("!") ? "!" : "";
+            const sc = ccScope.value.trim() ? `(${ccScope.value.trim()})` : "";
+            const msg = `${rawT}${sc}${bang}: ${ccDesc.value.trim() || "actualiza módulo"}`;
+            const bump = bang ? "MAJOR (2.0.0)" : rawT === "feat" ? "MINOR (1.1.0)" : rawT === "fix" ? "PATCH (1.0.1)" : "Sin cambio de versión";
+            ccOut.innerHTML = `<div><code>git commit -m "${msg}"</code></div><div style="color:#38bdf8;margin-top:6px;">Impacto SemVer: <strong>${bump}</strong></div>`;
+        }
+        [ccType, ccScope, ccDesc].forEach(el => el.addEventListener("input", updateCommit));
+        updateCommit();
+    </script>
+</body>
+</html>

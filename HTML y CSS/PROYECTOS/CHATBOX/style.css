@@ -1,124 +1,176 @@
 /*
  * CURSO_WEB_DOC_CSS v1
  * Archivo: HTML y CSS/PROYECTOS/CHATBOX/style.css
- * Carpeta del tema: «CHATBOX». Hoja: «style».
- * Propósito: define la apariencia (colores, tipografía, cajas, disposición) de la página enlazada.
- * Cómo leerlo: cada bloque `selector { ... }` aplica estilos a los elementos del HTML que cumplan el selector.
+ * Propósito: estiliza la interfaz de mensajería moderna con diseño dark-glass y Flexbox.
  */
 
-
-
-/* Reset general: normaliza márgenes y box-sizing. */
-*{ /* Regla de estilo para * */
-    box-sizing: border-box; /* Cálculo del tamaño total de la caja */
-    font-family: sans-serif; /* Familia tipográfica */
-    margin: 0; /* Margen exterior */
-    padding: 0; /* Relleno interior */
+/* Reset general: normaliza márgenes y modelo de caja */
+* {
+    box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+    font-family: 'Outfit', system-ui, sans-serif; /* Tipografía moderna */
+    margin: 0; /* Sin márgenes externos por defecto */
+    padding: 0; /* Sin rellenos por defecto */
 }
 
-
-
-/* Estilos globales del documento: tipografía, color de fondo y espaciado base. */
-body{ /* Regla de estilo para body */
-    --bg-color: color-mix(in srgb, #f62 70%, #fff); /* Variable CSS personalizada (--bg-color) */
-    --cb-color:#fff; /* Variable CSS personalizada (--cb-color) */
-    --darkcolor: #f62; /* Variable CSS personalizada (--darkcolor) */
-    background-color: var(--bg-color); /* Color de fondo */
+/* Variables globales y fondo oscuro con degradado ambiental */
+body {
+    --bg-color: #070a13; /* Fondo oscuro principal */
+    --cb-color: rgba(15, 23, 42, 0.88); /* Fondo translúcido de la tarjeta */
+    --accent: #38bdf8; /* Azul cian para acentos y mensajes propios */
+    --border: rgba(255, 255, 255, 0.12); /* Borde sutil semitransparente */
+    min-height: 100vh; /* Ocupa toda la altura de la ventana */
+    background: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.18), transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.16), transparent 40%),
+                var(--bg-color); /* Capas de luz ambiental sobre el fondo */
+    color: #f8fafc; /* Color de texto claro */
+    padding: 84px 16px 40px; /* Espacio superior para el HUD del curso */
 }
 
-
-
-/* Estilos del selector .chat. */
-.chat{ /* Regla de estilo para .chat */
-    max-width: clamp(300px, 70%, 900pc); /* Ancho máximo permitido */
-    background-color: var(--cb-color); /* Color de fondo */
-    margin: 50px auto; /* Margen exterior */
-    border-radius: 20px; /* Redondeo de esquinas */
-    box-shadow: 2px 2px 6px #0003; /* Sombra proyectada */
+/* Contenedor principal de la ventana de chat */
+.chat {
+    max-width: clamp(310px, 92%, 720px); /* Ancho fluido centrado */
+    background: var(--cb-color); /* Fondo glassmorphism */
+    margin: 0 auto; /* Centrado horizontal */
+    border-radius: 22px; /* Esquinas redondeadas */
+    border: 1px solid var(--border); /* Borde fino */
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); /* Sombra profunda */
+    backdrop-filter: blur(16px); /* Desenfoque de fondo */
+    overflow: hidden; /* Recorta esquinas internas */
 }
 
-
-
-/* Estilos del selector .chat-user. */
-.chat-user{ /* Regla de estilo para .chat-user */
-    display: flex; /* Define el tipo de caja/layout */
-    align-items: center; /* Alineación en el eje cruzado */
-    border-bottom: 1px solid  var(--darkcolor); /* Borde inferior */
+/* Cabecera del contacto */
+.chat-user {
+    display: flex; /* Disposición horizontal */
+    align-items: center; /* Centrado vertical */
+    gap: 12px; /* Separación entre avatar y texto */
+    padding: 14px 18px; /* Relleno interno */
+    background: rgba(255, 255, 255, 0.03); /* Fondo ligeramente más claro */
+    border-bottom: 1px solid var(--border); /* Línea divisoria inferior */
 }
 
-
-
-/* Estilos del selector .chat-user img. */
-.chat-user img{ /* Regla de estilo para .chat-user img */
-    max-width: 2.3rem; /* Ancho máximo permitido */
-    border-radius: 50%; /* Redondeo de esquinas */
-    margin: 6px; /* Margen exterior */
+/* Contenedor relativo del avatar para posicionar el punto verde */
+.avatar-wrap {
+    position: relative; /* Referencia para .status-dot */
+    width: 44px; /* Ancho fijo del avatar */
+    height: 44px; /* Alto fijo del avatar */
 }
 
-
-
-/* Estilos del selector .chat-user span. */
-.chat-user span{ /* Regla de estilo para .chat-user span */
-    margin-left: 5px; /* Margen exterior izquierdo */
-    font-size: .9rem; /* Tamaño de fuente */
+/* Imagen circular de perfil */
+.chat-user img {
+    width: 100%; /* Ocupa todo el contenedor */
+    height: 100%; /* Mantiene proporción cuadrada */
+    object-fit: cover; /* Recorta sin deformar */
+    border-radius: 50%; /* Forma circular */
+    border: 2px solid var(--accent); /* Aro de color */
 }
 
-
-
-/* Estilos del selector .chat-content. */
-.chat-content{ /* Regla de estilo para .chat-content */
-    padding: 12px; /* Relleno interior */
-    display: flex; /* Define el tipo de caja/layout */
-    flex-direction: column; /* Dirección del eje principal flex */
+/* Indicador de estado en línea */
+.status-dot {
+    position: absolute; /* Posicionado sobre la esquina del avatar */
+    right: 1px; /* Margen derecho */
+    bottom: 1px; /* Margen inferior */
+    width: 11px; /* Diámetro del punto */
+    height: 11px; /* Diámetro del punto */
+    border-radius: 50%; /* Círculo perfecto */
+    background: #10b981; /* Verde en línea */
+    border: 2px solid #0f172a; /* Contorno oscuro separador */
 }
 
-
-
-/* Estilos del selector .msg. */
-.msg{ /* Regla de estilo para .msg */
-    background-color: var(--bg-color); /* Color de fondo */
-    color: #fff; /* Color del texto */
-    font-size: .6rem; /* Tamaño de fuente */
-    padding: 7px; /* Relleno interior */
-    border-radius: 9px 9px 9px 0; /* Redondeo de esquinas */
-    position: relative; /* Define el esquema de posicionamiento */
-    z-index: 10; /* Orden de apilamiento en el eje Z */
-    max-width: clamp(300px, 70%, 600px); /* Ancho máximo permitido */
-    margin: 6px; /* Margen exterior */
-    width: fit-content; /* Ancho del elemento */
+/* Bloque de nombre y estado */
+.user-meta {
+    display: flex; /* Apila nombre y estado */
+    flex-direction: column; /* Dirección vertical */
 }
 
-
-
-/* Pseudo-elemento .msg::before: agrega contenido o decoración adicional. */
-.msg::before{ /* Regla de estilo para .msg::before */
-    content: ''; /* Contenido generado para pseudoelemento */
-    position: absolute; /* Define el esquema de posicionamiento */
-    height: 18px; /* Alto del elemento */
-    width: 18px; /* Ancho del elemento */
-    background-color: var(--bg-color); /* Color de fondo */
-    bottom: -3px; /* Desplazamiento inferior */
-    left: -4px; /* Desplazamiento izquierdo */
-    clip-path: polygon(43% 0, 0 100%, 100% 68%); /* Propiedad CSS: clip-path */
-    z-index: -1; /* Orden de apilamiento en el eje Z */
+.user-name {
+    font-weight: 700; /* Seminegrita */
+    font-size: 1rem; /* Tamaño legible */
 }
 
-
-
-/* Estilos del selector .self. */
-.self{ /* Regla de estilo para .self */
-    background-color: var(--darkcolor); /* Color de fondo */
-    margin-left: auto; /* Margen exterior izquierdo */
-    border-radius: 9px 9px 0px 9px; /* Redondeo de esquinas */
+.user-status {
+    color: #34d399; /* Verde suave */
+    font-size: 0.78rem; /* Tamaño secundario */
 }
 
+/* Área scrollable de burbujas */
+.chat-content {
+    display: flex; /* Activa Flexbox */
+    flex-direction: column; /* Apila mensajes verticalmente */
+    gap: 12px; /* Separación uniforme entre burbujas */
+    padding: 20px 18px; /* Espaciado interior */
+}
 
+/* Burbuja recibida (alineada a la izquierda por defecto) */
+.msg {
+    align-self: flex-start; /* Alinea a la izquierda del eje cruzado */
+    max-width: 78%; /* Evita que la burbuja ocupe todo el ancho */
+    background: rgba(30, 41, 59, 0.9); /* Fondo oscuro azulado */
+    border: 1px solid var(--border); /* Borde sutil */
+    padding: 11px 14px; /* Relleno cómodo */
+    border-radius: 16px 16px 16px 4px; /* Esquina inferior izquierda en punta */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); /* Sombra ligera */
+}
 
-/* Pseudo-elemento .self::before: agrega contenido o decoración adicional. */
-.self::before{ /* Regla de estilo para .self::before */
-    background-color: var(--darkcolor); /* Color de fondo */
-    clip-path: polygon(57% 0, 100% 100%, 0% 68%); /* Propiedad CSS: clip-path */
-    bottom: -3px; /* Desplazamiento inferior */
-    left: auto; /* Desplazamiento izquierdo */
-    right: -4px; /* Desplazamiento derecho */
+/* Burbuja propia (alineada a la derecha con align-self) */
+.msg.self {
+    align-self: flex-end; /* Mueve la burbuja al extremo derecho */
+    background: linear-gradient(135deg, #0284c7, #2563eb); /* Degradado azul moderno */
+    border-color: rgba(56, 189, 248, 0.45); /* Borde luminoso */
+    border-radius: 16px 16px 4px 16px; /* Esquina inferior derecha en punta */
+}
+
+/* Texto del mensaje */
+.msg-content {
+    font-size: 0.94rem; /* Tamaño de lectura */
+    line-height: 1.5; /* Interlineado aireado */
+}
+
+/* Etiquetas de código dentro del mensaje */
+.msg-content code {
+    background: rgba(0, 0, 0, 0.28); /* Fondo oscuro sutil */
+    padding: 1px 6px; /* Relleno lateral */
+    border-radius: 6px; /* Esquinas redondeadas */
+    font-size: 0.84rem; /* Ligeramente más compacto */
+}
+
+/* Hora y estado de lectura */
+.msg-time {
+    display: block; /* Ocupa su propia línea */
+    text-align: right; /* Alineado a la derecha */
+    font-size: 0.72rem; /* Texto pequeño */
+    color: rgba(248, 250, 252, 0.72); /* Blanco translúcido */
+    margin-top: 5px; /* Separación del texto */
+}
+
+/* Barra inferior de entrada de texto */
+.chat-composer {
+    display: flex; /* Input y botón en fila */
+    gap: 10px; /* Espacio entre ambos */
+    padding: 14px 18px; /* Relleno interno */
+    background: rgba(2, 6, 23, 0.55); /* Fondo más oscuro */
+    border-top: 1px solid var(--border); /* Borde superior */
+}
+
+.chat-composer input {
+    flex: 1; /* Ocupa todo el espacio disponible */
+    background: rgba(255, 255, 255, 0.06); /* Fondo translúcido */
+    border: 1px solid var(--border); /* Borde fino */
+    border-radius: 999px; /* Forma de píldora */
+    padding: 10px 16px; /* Relleno interno */
+    color: #fff; /* Texto blanco */
+    outline: none; /* Quita borde por defecto */
+}
+
+.chat-composer input:focus {
+    border-color: var(--accent); /* Resalta al enfocar */
+}
+
+.chat-composer button {
+    background: var(--accent); /* Fondo azul cian */
+    color: #070a13; /* Texto oscuro de alto contraste */
+    border: none; /* Sin borde */
+    border-radius: 999px; /* Botón tipo píldora */
+    padding: 10px 18px; /* Relleno horizontal */
+    font-weight: 700; /* Negrita */
+    cursor: pointer; /* Cursor interactivo */
 }

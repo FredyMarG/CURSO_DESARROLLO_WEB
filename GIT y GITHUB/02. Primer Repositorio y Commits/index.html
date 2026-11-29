@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="Primer Repositorio y Commits — Domina el ciclo de vida de los archivos en Git: Working Directory, Staging Area y Repository con git init, status, add, commit y .gitignore." />
+    <title>Primer Repositorio y Commits — Git y GitHub | Curso Desarrollo Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+</head>
+<body class="mode-presentation">
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 02</span>
+            <div class="brand-title"><span>📦</span><span>Primer Repositorio y Commits</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Primer Repositorio y Commits">
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 02 · Ciclo Git</span><span class="badge badge-cyan">Staging & Commit</span><span class="badge badge-purple">.gitignore</span>
+                </div>
+                <h1 class="hero-title">Primer Repositorio y Commits</h1>
+                <p class="hero-subtitle">Domina el ciclo de vida de los archivos en Git: Working Directory, Staging Area y Repository con git init, status, add, commit y .gitignore.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">📁</div>
+                        <h3>1. git init</h3>
+                        <p>Convierte cualquier carpeta en un repositorio Git.</p>
+                    </div>
+                    <div class="hero-card" data-jump="3">
+                        <div class="hero-card-icon">🔄</div>
+                        <h3>2. Los 3 Estados</h3>
+                        <p>Working Tree, Staging Area (Index) y HEAD.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">🙈</div>
+                        <h3>3. .gitignore</h3>
+                        <p>Evita subir node_modules, .env y basura.</p>
+                    </div>
+                    <div class="hero-card" data-jump="8">
+                        <div class="hero-card-icon">🎛️</div>
+                        <h3>4. Simulador y Lab</h3>
+                        <p>Practica add, commit y log paso a paso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="Crear un repositorio con git init">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · INICIALIZACIÓN</span>
+                <h2 class="slide-title">Crear un repositorio con git init</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Al ejecutar <code>git init</code> dentro de la carpeta de tu proyecto, Git crea una subcarpeta oculta llamada <code>.git</code> donde guardará todo el historial.</p>
+        <pre class="code-box"><code>mkdir mi-portafolio
+cd mi-portafolio
+git init
+git status</code></pre>
+        <p style="line-height:1.65;margin-top:10px;"><strong>Regla de oro:</strong> nunca hagas <code>git init</code> en tu carpeta de usuario (<code>C:\Users\tu</code>) ni dentro de otro repo Git ya existente.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="Los 3 estados fundamentales de Git">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · ARQUITECTURA DE ESTADOS</span>
+                <h2 class="slide-title">Los 3 estados fundamentales de Git</h2>
+            </div>
+            <div class="glass-card">
+                <table class="compare-table">
+          <thead><tr><th>Área</th><th>Qué contiene</th><th>Comando que la mueve</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Working Directory</strong></td><td>Archivos modificados o nuevos (sin preparar)</td><td>Editas en VS Code</td></tr>
+            <tr><td><strong>2. Staging Area (Index)</strong></td><td>Cambios seleccionados para la próxima foto</td><td><code>git add archivo</code> / <code>git add .</code></td></tr>
+            <tr><td><strong>3. Repository (.git)</strong></td><td>Historial permanente de commits guardados</td><td><code>git commit -m "mensaje"</code></td></tr>
+          </tbody>
+        </table>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="Revisar cambios con status, diff y log">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · INSPECCIÓN</span>
+                <h2 class="slide-title">Revisar cambios con status, diff y log</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code># Ver qué cambió y qué está en staging
+git status
+git status -s          # Formato corto
+
+# Ver líneas exactas modificadas antes de git add
+git diff
+
+# Ver historial de commits
+git log
+git log --oneline --graph --decorate</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="Cómo escribir mensajes de commit profesionales">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · BUENOS COMMITS</span>
+                <h2 class="slide-title">Cómo escribir mensajes de commit profesionales</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Un commit debe representar <strong>una unidad lógica de trabajo</strong> y explicar qué cambia (en imperativo):</p>
+        <table class="compare-table">
+          <thead><tr><th>Mal mensaje ❌</th><th>Buen mensaje ✅</th></tr></thead>
+          <tbody>
+            <tr><td><code>cambios</code> / <code>arreglado</code></td><td><code>feat: agrega formulario de registro</code></td></tr>
+            <tr><td><code>asdfasdf</code></td><td><code>fix: corrige validación de correo vacío</code></td></tr>
+            <tr><td><code>todo el proyecto</code></td><td><code>docs: actualiza guía de instalación en README</code></td></tr>
+          </tbody>
+        </table>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="El archivo .gitignore">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · PROTEGER EL REPO</span>
+                <h2 class="slide-title">El archivo .gitignore</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;"><code>.gitignore</code> le indica a Git qué archivos o carpetas <strong>jamás</strong> debe rastrear ni subir (dependencias pesadas, secretos, temporales).</p>
+        <pre class="code-box"><code># Ejemplo .gitignore profesional para Web/Node
+node_modules/
+.env
+.env.local
+dist/
+coverage/
+*.log
+.DS_Store</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="¿Qué pasa si ya subí un .env antes del .gitignore?">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · ERROR COMÚN</span>
+                <h2 class="slide-title">¿Qué pasa si ya subí un .env antes del .gitignore?</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Añadir un archivo a <code>.gitignore</code> <strong>no</strong> lo deja de rastrear si Git ya lo guardó en un commit previo. Debes sacarlo del índice sin borrarlo de tu disco:</p>
+        <pre class="code-box"><code>git rm --cached .env
+git commit -m "chore: deja de rastrear .env"</code></pre>
+        <p style="line-height:1.65;margin-top:10px;">Y si contenía contraseñas o API keys reales y ya hiciste push, <strong>rótalas inmediatamente</strong>.</p>
+            </div>
+        </section>
+        <!-- SLIDE 8: SIMULADOR -->
+        <section class="slide" data-slide="8" data-title="Simulador: Working Directory → Staging → Commit">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
+                <h2 class="slide-title">Simulador: Working Directory → Staging → Commit</h2>
+            </div>
+            <div class="glass-card">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="preset-btn" id="simEditBtn">1. Editar index.html</button>
+      <button type="button" class="preset-btn" id="simAddBtn">2. git add index.html</button>
+      <button type="button" class="preset-btn" id="simCommitBtn">3. git commit -m "feat: portada"</button>
+      <button type="button" class="preset-btn" id="simResetBtn">Reiniciar</button>
+    </div>
+    <div id="simRepoState" class="code-box" style="min-height:130px;line-height:1.7;"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: Primer Repositorio y Commits">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box">
+                
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: git add mueve los cambios al Staging Area." data-err="git add selecciona los cambios para el próximo commit.">
+                    <div class="quiz-q-title">1. ¿Qué comando prepara los cambios antes de hacer commit?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git push</button>
+                        <button class="quiz-option" data-opt="b">git add</button>
+                        <button class="quiz-option" data-opt="c">git log</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: evita rastrear node_modules, .env o archivos temporales." data-err=".gitignore excluye rutas del seguimiento de Git.">
+                    <div class="quiz-q-title">2. ¿Para qué sirve el archivo .gitignore?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Para borrar archivos del disco duro</button>
+                        <button class="quiz-option" data-opt="b">Para indicar qué archivos no debe rastrear Git</button>
+                        <button class="quiz-option" data-opt="c">Para cifrar contraseñas automáticamente</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: git log --oneline es ideal para leer el historial rápido." data-err="Se usa git log --oneline.">
+                    <div class="quiz-q-title">3. ¿Qué comando muestra un historial resumido en una línea por commit?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git log --oneline</button>
+                        <button class="quiz-option" data-opt="b">git status -o</button>
+                        <button class="quiz-option" data-opt="c">git diff --short</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Primer Repositorio y Commits">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const ignorar = [&quot;node_modules/&quot;, &quot;.env&quot;, &quot;dist/&quot;, &quot;*.log&quot;, &quot;.vscode/&quot;];
+  document.getElementById(&quot;out&quot;).innerHTML = &quot;&lt;strong&gt;# .gitignore sugerido&lt;/strong&gt;&lt;br&gt;&quot; + ignorar.join(&quot;&lt;br&gt;&quot;);
+&lt;/script&gt;">Generador de .gitignore</button>
+                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const msgs = [&quot;feat: login con JWT&quot;, &quot;arreglos&quot;, &quot;fix: corrige ruta /api/tasks&quot;];
+  const re = /^(feat|fix|docs|style|refactor|test|chore):\s.+/;
+  document.getElementById(&quot;out&quot;).innerHTML = msgs.map(m =&gt; `&lt;div&gt;${re.test(m) ? &quot;✅&quot; : &quot;❌&quot;} ${m}&lt;/div&gt;`).join(&quot;&quot;);
+&lt;/script&gt;">Validador Conventional Commits</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const ignorar = [&quot;node_modules/&quot;, &quot;.env&quot;, &quot;dist/&quot;, &quot;*.log&quot;, &quot;.vscode/&quot;];
+  document.getElementById(&quot;out&quot;).innerHTML = &quot;&lt;strong&gt;# .gitignore sugerido&lt;/strong&gt;&lt;br&gt;&quot; + ignorar.join(&quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <script>
+        (function () {
+            
+      let st = 'clean', commits = [];
+      const box = document.getElementById('simRepoState');
+      const render = () => {
+        const w = st === 'modified' ? 'index.html (modificado, rojo)' : 'limpio';
+        const s = st === 'staged' ? 'index.html (en staging, verde)' : 'vacío';
+        box.innerHTML = `<div><strong>Working Tree:</strong> ${w}</div><div><strong>Staging Area:</strong> ${s}</div><div><strong>Commits (${commits.length}):</strong> ${commits.length ? commits.join(' -> ') : 'ninguno aún'}</div>`;
+      };
+      document.getElementById('simEditBtn').onclick = () => { st = 'modified'; render(); };
+      document.getElementById('simAddBtn').onclick = () => { if (st === 'modified') st = 'staged'; render(); };
+      document.getElementById('simCommitBtn').onclick = () => { if (st === 'staged') { commits.unshift('c' + (commits.length + 1) + ' feat: portada'); st = 'clean'; } render(); };
+      document.getElementById('simResetBtn').onclick = () => { st = 'clean'; commits = []; render(); };
+      render();
+    
+        })();
+    </script>
+</body>
+</html>

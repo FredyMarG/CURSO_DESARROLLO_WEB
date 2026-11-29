@@ -16,12 +16,12 @@
     const fileBase = fileName.replace(/\.html?$/i, ''); // Declara e inicializa variable local
     const brandTitleText = document.querySelector('.brand-title')?.textContent.trim(); // Declara e inicializa variable local
     const topicFolder = /^index\.html?$/i.test(fileName) ? rawFolder : (brandTitleText || fileBase); // Declara e inicializa variable local
-    const knownCourses = ['HTML y CSS', 'JAVASCRIPT MID LEVEL', 'JAVASCRIPT MASTER LEVEL', 'NODE']; // Declara e inicializa variable local
+    const knownCourses = ['GIT y GITHUB', 'HTML y CSS', 'JAVASCRIPT MID LEVEL', 'JAVASCRIPT MASTER LEVEL', 'NODE']; // Declara e inicializa variable local
     const courseIdx = parts.findIndex(p => knownCourses.includes(p)); // Declara e inicializa variable local
     const courseFolder = courseIdx !== -1 ? parts[courseIdx] : (parts.length >= 3 ? parts[parts.length - 3] : 'Curso'); // Declara e inicializa variable local
     const depthInCourse = courseIdx !== -1 ? Math.max(1, parts.length - 2 - courseIdx) : 1; // Declara e inicializa variable local
     const toCourseRoot = '../'.repeat(depthInCourse); // Declara e inicializa variable local
-    const portalIdx = parts.findIndex(p => p === 'HTML y CSS' || p === 'JAVASCRIPT' || p === 'NODE'); // Ubica la carpeta raíz del bloque respecto al portal
+    const portalIdx = parts.findIndex(p => p === 'GIT y GITHUB' || p === 'HTML y CSS' || p === 'JAVASCRIPT' || p === 'NODE'); // Ubica la carpeta raíz del bloque respecto al portal
     const depthToPortal = portalIdx !== -1 ? Math.max(1, parts.length - 1 - portalIdx) : depthInCourse + 1; // Calcula niveles hasta la raíz del repositorio
     const toPortalRoot = '../'.repeat(depthToPortal); // Declara e inicializa variable local
 
@@ -45,10 +45,24 @@
         '16. AutenticacionJWT': 'AUTENTICACION Y JWT.md',
         '17. DespliegueProduccion': 'DESPLIEGUE Y PRODUCCION.md'
     };
+    // Mapa que vincula cada carpeta de módulo Git y GitHub con su guía Markdown exacta
+    const gitDocMap = {
+        '01. Introduccion y Configuracion': 'INTRODUCCION Y CONFIGURACION.md',
+        '02. Primer Repositorio y Commits': 'PRIMER REPOSITORIO.md',
+        '03. Repositorios Remotos y GitHub': 'REMOTOS Y GITHUB.md',
+        '04. Ramas y Merge': 'RAMAS Y MERGE.md',
+        '05. Resolucion de Conflictos': 'RESOLUCION DE CONFLICTOS.md',
+        '06. Deshacer Cambios y Stash': 'DESHACER Y STASH.md',
+        '07. Rebase e Historial Limpio': 'REBASE E HISTORIAL.md',
+        '08. Pull Requests y Colaboracion': 'PULL REQUESTS.md',
+        '09. Flujos de Trabajo y Versionado': 'FLUJOS Y VERSIONADO.md'
+    };
+    const gitDocQuery = (courseFolder === 'GIT y GITHUB' && gitDocMap[rawFolder]) ? `?doc=${encodeURIComponent(gitDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
     // Si estamos dentro de NODE/, añadimos ?doc= para abrir directamente el apunte del módulo actual
     const nodeDocQuery = (courseFolder === 'NODE' && nodeDocMap[rawFolder]) ? `?doc=${encodeURIComponent(nodeDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
 
     const courseMeta = {
+        'GIT y GITHUB': { badge: '🔀 GIT & GITHUB', levelLabel: '🔀 Git y GitHub', filter: 'git', docsHref: `${toCourseRoot}Documentacion/index.html${gitDocQuery}`, portalHref: `${toPortalRoot}index.html` },
         'HTML y CSS': { badge: '🎨 HTML5 & CSS3', levelLabel: '🎨 HTML y CSS', filter: 'htmlcss', docsHref: `${toCourseRoot}Documentacion/index.html`, portalHref: `${toPortalRoot}index.html` },
         'JAVASCRIPT MID LEVEL': { badge: '⚡ JS MID LEVEL', levelLabel: '⚡ JS Mid Level', filter: 'mid', docsHref: `${toCourseRoot}DOCUMENTACION/index.html`, portalHref: `${toPortalRoot}index.html` },
         'JAVASCRIPT MASTER LEVEL': { badge: '🚀 JS MASTER LEVEL', levelLabel: '🚀 JS Master Level', filter: 'master', docsHref: `${toCourseRoot}DOCUMENTACION/index.html`, portalHref: `${toPortalRoot}index.html` },
@@ -551,6 +565,9 @@
         function resolveDocKey(docsMap) { // Define función reutilizable
             const keys = Object.keys(docsMap || {}); // Declara e inicializa variable local
             if (keys.length === 0) return null; // Evalúa condición lógica
+            if (courseFolder === 'GIT y GITHUB' && gitDocMap[rawFolder] && docsMap[gitDocMap[rawFolder]]) { // Evalúa condición lógica
+                return gitDocMap[rawFolder]; // Retorna el resultado de la función
+            }
             if (courseFolder === 'NODE' && nodeDocMap[rawFolder] && docsMap[nodeDocMap[rawFolder]]) { // Evalúa condición lógica
                 return nodeDocMap[rawFolder]; // Retorna el resultado de la función
             }
@@ -719,6 +736,7 @@
 
     // 6. Navegación directa entre módulos del mismo nivel (⬅ Anterior / Siguiente ➡)
     const COURSE_MODULES = { // Mapa ordenado de carpetas de módulos por nivel
+        'GIT y GITHUB': ['01. Introduccion y Configuracion', '02. Primer Repositorio y Commits', '03. Repositorios Remotos y GitHub', '04. Ramas y Merge', '05. Resolucion de Conflictos', '06. Deshacer Cambios y Stash', '07. Rebase e Historial Limpio', '08. Pull Requests y Colaboracion', '09. Flujos de Trabajo y Versionado'],
         'HTML y CSS': ['01. HTML BASICO', '02. HTML avanzado', '03. CSS BASICO', '04. CSS avanzado', '05. Formularios', '06. Flexbox', '07. Grid', '08. Animaciones', '09. Funciones Avanzadas', '10. Responsive Design'],
         'JAVASCRIPT MID LEVEL': ['01. Window', '02. Objetos Barprop', '03. Location', '04. Screen y Scroll', '05. Resize y Move', '06. Eventos', '07. Switch', '08. Try-Catch', '09. Temporizadores', '10. Callbacks', '11. Promesas', '12. Async y Await', '13. Datos Estructurados (JSON)', '14. Expresiones Regulares', '15. Peticiones HTTP', '16. Ajax', '17. Fetch', '18. Libreria Axios', '19. Codigo Obsoleto', '20. Pestañas DevTools'],
         'JAVASCRIPT MASTER LEVEL': ['01. Modo Estricto', '02. Operador Ternario', '03. Funciones Flecha', '04. Prototipos', '05. Memoization', '06. Objeto Date', '07. Objeto Screen', '08. Navigator', '09. Matchmedia', '10. Visibility Change', '11. Historial', '12. Geolocalization', '13. Drag & Drop', '14. File Reader', '15. Canvas', '16. Local Storage', '17. Cookies', '18. IndexedDB', '19. Intersection Observer', '20. Apis', '21. Cache', '22. Notifications', '23. Web Workers', '24. Service Workers'],
@@ -871,7 +889,11 @@
 
             // Conexión entre cursos cuando estamos en el primer o último módulo de un nivel
             const CROSS_COURSE = !subGroupKey ? {
-                'HTML y CSS': { next: { href: `${toCourseRoot}${HTML_CSS_SUBMODULES[0].path}`, label: HTML_CSS_SUBMODULES[0].label } },
+                'GIT y GITHUB': { next: { href: `${toPortalRoot}HTML y CSS/01. HTML BASICO/index.html`, label: 'HTML y CSS: HTML Básico' } },
+                'HTML y CSS': {
+                    prev: { href: `${toPortalRoot}GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html`, label: 'Git y GitHub: Flujos y Versionado' },
+                    next: { href: `${toCourseRoot}${HTML_CSS_SUBMODULES[0].path}`, label: HTML_CSS_SUBMODULES[0].label }
+                },
                 'JAVASCRIPT MID LEVEL': {
                     prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/13. Dom/index.html`, label: 'JS Junior: Dom' },
                     next: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/01. Modo Estricto/index.html`, label: 'JS Master: Modo Estricto' }

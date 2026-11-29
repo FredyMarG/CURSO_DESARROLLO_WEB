@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="Resolución de Conflictos — Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt; y cómo resolverlos paso a paso." />
+    <title>Resolución de Conflictos — Git y GitHub | Curso Desarrollo Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+</head>
+<body class="mode-presentation">
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 05</span>
+            <div class="brand-title"><span>⚔️</span><span>Resolución de Conflictos</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Resolución de Conflictos">
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 05 · Conflictos</span><span class="badge badge-cyan">Marcadores Git</span><span class="badge badge-purple">VS Code & CLI</span>
+                </div>
+                <h1 class="hero-title">Resolución de Conflictos</h1>
+                <p class="hero-subtitle">Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores <<<<<<< ======= >>>>>>> y cómo resolverlos paso a paso.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">❓</div>
+                        <h3>1. Por qué ocurren</h3>
+                        <p>Dos ramas modifican la misma zona del mismo archivo.</p>
+                    </div>
+                    <div class="hero-card" data-jump="3">
+                        <div class="hero-card-icon">🏷️</div>
+                        <h3>2. Leer Marcadores</h3>
+                        <p>Qué significa HEAD, ======= y la rama entrante.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">🛠️</div>
+                        <h3>3. Resolver y Cerrar</h3>
+                        <p>Editar, limpiar marcadores, git add y git commit.</p>
+                    </div>
+                    <div class="hero-card" data-jump="8">
+                        <div class="hero-card-icon">🎛️</div>
+                        <h3>4. Simulador y Lab</h3>
+                        <p>Resuelve un conflicto real de forma interactiva.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="¿Por qué ocurre un conflicto en Git?">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · CAUSA REAL</span>
+                <h2 class="slide-title">¿Por qué ocurre un conflicto en Git?</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Git fusiona automáticamente casi todo, excepto cuando <strong>dos ramas modifican las mismas líneas del mismo archivo</strong> (o una borra un archivo que otra editó). En ese caso, Git se detiene y te pide que decidas como humano qué versión debe quedar.</p>
+        <p style="line-height:1.65;"><strong>Importante:</strong> un conflicto <strong>no rompe nada</strong>; es una pausa controlada.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="Cómo leer los marcadores de conflicto">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · ANATOMÍA DEL CONFLICTO</span>
+                <h2 class="slide-title">Cómo leer los marcadores de conflicto</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+const puerto = 3000; // Tu rama actual (main)
+=======
+const puerto = 8080; // Rama entrante (feat/deploy)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/deploy</code></pre>
+        <ul style="line-height:1.8;padding-left:20px;margin-top:10px;">
+          <li><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> a <code>=======</code>: lo que tienes en tu rama actual.</li>
+          <li><code>=======</code> a <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; rama</code>: lo que viene de la otra rama.</li>
+        </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="Pasos exactos para resolver un conflicto">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · PROCESO DE 4 PASOS</span>
+                <h2 class="slide-title">Pasos exactos para resolver un conflicto</h2>
+            </div>
+            <div class="glass-card">
+                <ol style="line-height:1.85;padding-left:20px;">
+          <li>Ejecuta <code>git status</code> para ver qué archivos están en <em>both modified</em>.</li>
+          <li>Abre el archivo (en VS Code puedes pulsar <em>Accept Current</em>, <em>Accept Incoming</em>, <em>Accept Both</em> o editar manualmente).</li>
+          <li><strong>Borra por completo</strong> los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
+          <li>Marca como resuelto y finaliza el merge:</li>
+        </ol>
+        <pre class="code-box"><code>git add archivo.js
+git commit   # Crea el merge commit final</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="Cómo abortar un merge conflictivo">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · BOTÓN DE PÁNICO</span>
+                <h2 class="slide-title">Cómo abortar un merge conflictivo</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Si empezaste un merge, ves demasiados conflictos y prefieres volver exactamente a como estabas antes de intentarlo:</p>
+        <pre class="code-box"><code>git merge --abort</code></pre>
+        <p style="line-height:1.65;margin-top:10px;">Este comando cancela la fusión de forma segura y restaura tu rama al estado previo.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="Cómo manejar conflictos en package-lock.json">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · CONFLICTOS EN PACKAGE-LOCK</span>
+                <h2 class="slide-title">Cómo manejar conflictos en package-lock.json</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Nunca resuelvas a mano miles de líneas de <code>package-lock.json</code>. Quédate con una versión y regenera:</p>
+        <pre class="code-box"><code>git checkout --ours package-lock.json
+npm install
+git add package-lock.json</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="Cómo reducir conflictos en equipo">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · PREVENCIÓN</span>
+                <h2 class="slide-title">Cómo reducir conflictos en equipo</h2>
+            </div>
+            <div class="glass-card">
+                <ul style="line-height:1.8;padding-left:20px;">
+          <li>Haz ramas pequeñas y de corta duración.</li>
+          <li>Sincroniza con <code>main</code> frecuentemente (<code>git pull</code>).</li>
+          <li>Evita formatear todo un archivo que no estás tocando.</li>
+          <li>Divide el código en módulos pequeños por responsabilidad.</li>
+        </ul>
+            </div>
+        </section>
+        <!-- SLIDE 8: SIMULADOR -->
+        <section class="slide" data-slide="8" data-title="Simulador: Resuelve el Conflicto en Vivo">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
+                <h2 class="slide-title">Simulador: Resuelve el Conflicto en Vivo</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box" id="confPreview">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+const titulo = "Curso Node.js";
+=======
+const titulo = "Curso Full Stack + Git";
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/git</pre>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button type="button" class="preset-btn" data-pick="current">Aceptar Actual (HEAD)</button>
+      <button type="button" class="preset-btn" data-pick="incoming">Aceptar Entrante (feat/git)</button>
+      <button type="button" class="preset-btn" data-pick="both">Combinar Ambas</button>
+    </div>
+    <div id="confStatus" style="margin-top:10px;color:#38bdf8;font-family:var(--mono);"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: Resolución de Conflictos">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box">
+                
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: git merge --abort revierte la fusión en curso." data-err="Usa git merge --abort para cancelar el merge.">
+                    <div class="quiz-q-title">1. ¿Qué comando cancela un merge con conflictos y te devuelve al estado anterior?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git merge --abort</button>
+                        <button class="quiz-option" data-opt="b">git reset --soft</button>
+                        <button class="quiz-option" data-opt="c">git push --force</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: git add marca el conflicto como resuelto y git commit cierra el merge." data-err="Debes hacer git add del archivo resuelto y luego git commit.">
+                    <div class="quiz-q-title">2. Después de editar un archivo con conflicto y borrar los marcadores, ¿qué debes ejecutar?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git init</button>
+                        <button class="quiz-option" data-opt="b">git add <archivo> y git commit</button>
+                        <button class="quiz-option" data-opt="c">git clone</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: HEAD siempre representa tu rama actual." data-err="HEAD es tu rama actual; debajo de ======= está la rama entrante.">
+                    <div class="quiz-q-title">3. ¿Qué representa el bloque entre <<<<<<< HEAD y =======?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Los cambios de la rama actual</button>
+                        <button class="quiz-option" data-opt="b">Los cambios de la rama entrante</button>
+                        <button class="quiz-option" data-opt="c">Archivos ignorados</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Resolución de Conflictos">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const codigo = &quot;const x = 1;\n=======\nconst x = 2;&quot;;
+  const tieneMarcador = /^(&lt;&lt;&lt;&lt;&lt;&lt;&lt;|=======|&gt;&gt;&gt;&gt;&gt;&gt;&gt;)/m.test(codigo);
+  document.getElementById(&quot;out&quot;).innerHTML = tieneMarcador ? &quot;❌ Aún quedan marcadores de conflicto&quot; : &quot;✅ Archivo limpio&quot;;
+&lt;/script&gt;">Detector de marcadores sin limpiar</button>
+                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById(&quot;out&quot;).innerHTML = [&quot;1. git status&quot;, &quot;2. Editar y quitar &lt;&lt;&lt;&lt; ==== &gt;&gt;&gt;&gt;&quot;, &quot;3. git add src/app.js&quot;, &quot;4. git commit&quot;].join(&quot;&lt;br&gt;&quot;);
+&lt;/script&gt;">Comandos de resolución</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const codigo = &quot;const x = 1;\n=======\nconst x = 2;&quot;;
+  const tieneMarcador = /^(&lt;&lt;&lt;&lt;&lt;&lt;&lt;|=======|&gt;&gt;&gt;&gt;&gt;&gt;&gt;)/m.test(codigo);
+  document.getElementById(&quot;out&quot;).innerHTML = tieneMarcador ? &quot;❌ Aún quedan marcadores de conflicto&quot; : &quot;✅ Archivo limpio&quot;;
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <script>
+        (function () {
+            
+      const prev = document.getElementById('confPreview'), st = document.getElementById('confStatus');
+      document.querySelectorAll('[data-pick]').forEach(btn => btn.onclick = () => {
+        const p = btn.dataset.pick;
+        if (p === 'current') prev.textContent = 'const titulo = "Curso Node.js";';
+        else if (p === 'incoming') prev.textContent = 'const titulo = "Curso Full Stack + Git";';
+        else prev.textContent = 'const titulo = "Curso Full Stack + Git & Node.js";';
+        st.textContent = '✅ Marcadores eliminados. Siguiente paso: git add archivo.js && git commit';
+      });
+    
+        })();
+    </script>
+</body>
+</html>

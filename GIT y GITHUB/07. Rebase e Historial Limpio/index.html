@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="Rebase e Historial Limpio — Comprende qué hace git rebase frente a git merge, cómo limpiar commits con rebase interactivo (-i) y la regla de oro de no reescribir historia pública." />
+    <title>Rebase e Historial Limpio — Git y GitHub | Curso Desarrollo Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+</head>
+<body class="mode-presentation">
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 07</span>
+            <div class="brand-title"><span>🧬</span><span>Rebase e Historial Limpio</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Rebase e Historial Limpio">
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 07 · Historial</span><span class="badge badge-cyan">merge vs rebase</span><span class="badge badge-purple">squash & -i</span>
+                </div>
+                <h1 class="hero-title">Rebase e Historial Limpio</h1>
+                <p class="hero-subtitle">Comprende qué hace git rebase frente a git merge, cómo limpiar commits con rebase interactivo (-i) y la regla de oro de no reescribir historia pública.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">📏</div>
+                        <h3>1. Qué es Rebase</h3>
+                        <p>Mover la base de tu rama al último commit de main.</p>
+                    </div>
+                    <div class="hero-card" data-jump="3">
+                        <div class="hero-card-icon">⚖️</div>
+                        <h3>2. Merge vs Rebase</h3>
+                        <p>Historial fiel de bifurcaciones vs historial lineal.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">✨</div>
+                        <h3>3. Rebase Interactivo</h3>
+                        <p>Combinar commits (squash) y renombrar mensajes.</p>
+                    </div>
+                    <div class="hero-card" data-jump="8">
+                        <div class="hero-card-icon">🎛️</div>
+                        <h3>4. Simulador y Lab</h3>
+                        <p>Compara visualmente Merge vs Rebase.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="¿Qué hace git rebase?">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · CONCEPTO</span>
+                <h2 class="slide-title">¿Qué hace git rebase?</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;"><code>git rebase main</code> toma los commits de tu rama actual y los <strong>reaplica uno por uno</strong> encima del último commit de <code>main</code>, dejando un historial totalmente lineal.</p>
+        <pre class="code-box"><code>git switch feat/perfil
+git rebase main
+# Si hay conflictos: resuelve, git add ., git rebase --continue</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="Merge vs Rebase: ¿cuál elegir?">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · COMPARATIVA</span>
+                <h2 class="slide-title">Merge vs Rebase: ¿cuál elegir?</h2>
+            </div>
+            <div class="glass-card">
+                <table class="compare-table">
+          <thead><tr><th>Criterio</th><th>git merge</th><th>git rebase</th></tr></thead>
+          <tbody>
+            <tr><td>Historial</td><td>Conserva bifurcaciones y merge commits</td><td>Lineal, limpio, sin merge commits</td></tr>
+            <tr><td>Hashes de commits</td><td>No los modifica</td><td>Crea hashes nuevos para los commits movidos</td></tr>
+            <tr><td>Seguridad en ramas compartidas</td><td><strong>Alta</strong></td><td><strong>Peligrosa</strong> si otros ya bajaron esa rama</td></tr>
+          </tbody>
+        </table>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="La regla de oro del Rebase">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · REGLA DE ORO</span>
+                <h2 class="slide-title">La regla de oro del Rebase</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;"><strong>Nunca hagas rebase sobre una rama pública/compartida (como <code>main</code>)</strong> que otras personas ya clonaron o de la que sacaron ramas.</p>
+        <p style="line-height:1.65;">Úsalo únicamente sobre <strong>tu rama local personal</strong> antes de abrir un Pull Request.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="Rebase interactivo: squash y reword">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · LIMPIEZA DE COMMITS</span>
+                <h2 class="slide-title">Rebase interactivo: squash y reword</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Si hiciste 4 commits pequeños ("wip", "fix typo", "casi listo"), puedes unirlos en uno solo antes del PR:</p>
+        <pre class="code-box"><code>git rebase -i HEAD~3
+# En el editor:
+# pick   a1b2c3d feat: crea formulario
+# squash d4e5f6g fix typo
+# squash h7i8j9k ajuste css</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="Evitar merge commits innecesarios al hacer pull">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · GIT PULL --REBASE</span>
+                <h2 class="slide-title">Evitar merge commits innecesarios al hacer pull</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code># Descarga lo remoto y coloca tus commits locales encima
+git pull --rebase origin main</code></pre>
+        <p style="line-height:1.65;margin-top:10px;">Es muy usado para mantener limpio tu historial antes de hacer push.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="Bonus: copiar un commit puntual con cherry-pick">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · CHERRY-PICK</span>
+                <h2 class="slide-title">Bonus: copiar un commit puntual con cherry-pick</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">¿Necesitas traer un solo fix de otra rama sin fusionar toda la rama?</p>
+        <pre class="code-box"><code>git switch main
+git cherry-pick &lt;hash-del-commit&gt;</code></pre>
+            </div>
+        </section>
+        <!-- SLIDE 8: SIMULADOR -->
+        <section class="slide" data-slide="8" data-title="Simulador: Historial Merge vs Rebase">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
+                <h2 class="slide-title">Simulador: Historial Merge vs Rebase</h2>
+            </div>
+            <div class="glass-card">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="preset-btn" id="rbMergeBtn">Simular Merge</button>
+      <button type="button" class="preset-btn" id="rbRebaseBtn">Simular Rebase</button>
+    </div>
+    <pre id="rbOut" class="code-box" style="min-height:130px;line-height:1.65;"></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: Rebase e Historial Limpio">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box">
+                
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: rebase reaplica tus commits sobre la punta de la rama base." data-err="rebase deja un historial lineal sin merge commits.">
+                    <div class="quiz-q-title">1. ¿Qué efecto visual tiene git rebase sobre el historial?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Crea un historial lineal reubicando tus commits encima de la rama base</button>
+                        <button class="quiz-option" data-opt="b">Borra todos los archivos .md</button>
+                        <button class="quiz-option" data-opt="c">Sube automáticamente a npm</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Exacto: reescribir historia pública rompe la sincronía de los demás." data-err="Rebase genera nuevos hashes; nunca reescribas historia compartida.">
+                    <div class="quiz-q-title">2. ¿Por qué NO debes hacer rebase de main después de que otros ya hicieron pull?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Porque cambia los hashes y desincroniza el historial del equipo</button>
+                        <button class="quiz-option" data-opt="b">Porque GitHub cobra extra</button>
+                        <button class="quiz-option" data-opt="c">Porque borra el .gitignore</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: squash fusiona el commit con el previo." data-err="squash (s) combina el commit con el anterior.">
+                    <div class="quiz-q-title">3. En git rebase -i, ¿qué acción une un commit con el anterior?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">drop</button>
+                        <button class="quiz-option" data-opt="b">squash</button>
+                        <button class="quiz-option" data-opt="c">clone</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Rebase e Historial Limpio">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch feat/api&quot;, &quot;git fetch origin&quot;, &quot;git rebase origin/main&quot;, &quot;git push --force-with-lease origin feat/api&quot;].join(&quot;&lt;br&gt;&quot;);
+&lt;/script&gt;">Flujo Rebase Seguro</button>
+                    <button class="preset-btn" data-code="&lt;pre id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+  document.getElementById(&quot;out&quot;).textContent = &quot;pick 101a feat: base\nsquash 202b fix typo\nsquash 303c estilos&quot;;
+&lt;/script&gt;">Plan de Squash (-i)</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch feat/api&quot;, &quot;git fetch origin&quot;, &quot;git rebase origin/main&quot;, &quot;git push --force-with-lease origin feat/api&quot;].join(&quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <script>
+        (function () {
+            
+      const out = document.getElementById('rbOut');
+      document.getElementById('rbMergeBtn').onclick = () => {
+        out.textContent = "Historial con MERGE (fiel a la cronología real):\n  c1 --- c2 (main) -------- M (Merge feat)\n     \\                    /\n      f1 --- f2 (feat) ---'";
+      };
+      document.getElementById('rbRebaseBtn').onclick = () => {
+        out.textContent = "Historial con REBASE (lineal, hashes nuevos f1', f2'):\n  c1 --- c2 (main) --- f1' --- f2' (feat)";
+      };
+      document.getElementById('rbMergeBtn').click();
+    
+        })();
+    </script>
+</body>
+</html>

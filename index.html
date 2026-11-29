@@ -35,6 +35,15 @@
 
         <!-- Ruta visual guiada para principiantes -->
         <section class="learning-path" aria-label="Ruta recomendada de estudio">
+            <button class="path-step" data-jump="git">
+                <span class="step-num">Paso 0</span>
+                <strong>
+                    <span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" alt=""></span>
+                    Git y GitHub
+                </strong>
+                <small>Repos, ramas y PRs</small>
+            </button>
+            <span class="path-arrow">➔</span>
             <button class="path-step" data-jump="htmlcss">
                 <span class="step-num">Paso 1</span>
                 <strong>
@@ -91,6 +100,7 @@
             <input type="text" class="search-input" id="searchInput" placeholder="🔍 Buscar tema (ej. Node.js, Fetch, Grid, EventEmitter, IndexedDB)..." aria-label="Buscar tema del curso">
             <!-- Botones de filtro: data-filter identifica la categoría mostrada en app.js -->
             <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="git">Git y GitHub</button>
             <button class="filter-btn" data-filter="htmlcss">HTML y CSS</button>
             <button class="filter-btn" data-filter="junior">JS Junior Level</button>
             <button class="filter-btn" data-filter="mid">JS Mid Level</button>

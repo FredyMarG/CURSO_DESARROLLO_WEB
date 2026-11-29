@@ -16,8 +16,9 @@
     const isJsNested = /\/JAVASCRIPT\/JAVASCRIPT (?:JUNIOR|MID|MASTER) LEVEL\//i.test(pathNorm);
     const toRoot = isJsNested ? '../../../' : '../../'; // Declara e inicializa variable local
 
-    // Catálogo ordenado de los 5 centros de documentación del curso con su favicon oficial (Flaticon)
+    // Catálogo ordenado de los 6 centros de documentación del curso con su favicon oficial (Flaticon)
     const DOC_CENTERS = [
+        { id: 'git',     label: '🔀 Git & GitHub', href: `${toRoot}GIT y GITHUB/Documentacion/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/4494/4494740.png', match: /\/GIT y GITHUB\//i },
         { id: 'htmlcss', label: '🎨 HTML & CSS', href: `${toRoot}HTML y CSS/Documentacion/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/174/174854.png', match: /\/HTML y CSS\//i },
         { id: 'junior',  label: '🌱 JS Junior',   href: `${toRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png', match: /JAVASCRIPT JUNIOR LEVEL/i },
         { id: 'mid',     label: '⚡ JS Mid',      href: `${toRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png', match: /JAVASCRIPT MID LEVEL/i },
@@ -35,6 +36,7 @@
 
     // Paleta de color acorde a cada tecnología con contraste alto sobre fondo oscuro (#070a13)
     const THEME_BY_ID = {
+        git:     { primary: '#f05032', secondary: '#38bdf8', onPrimary: '#ffffff' }, // Coral Git
         htmlcss: { primary: '#38bdf8', secondary: '#f97316', onPrimary: '#070a13' }, // Azul CSS + Naranja HTML
         junior:  { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' }, // Amarillo oficial JS
         mid:     { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' },
@@ -54,16 +56,39 @@
         const st = document.createElement('style'); // Declara e inicializa variable local
         st.id = 'docsSwitcherStyle';
         st.textContent = `
-            .docs-switcher { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+            .topbar {
+                gap: 10px 14px !important;
+                padding: 10px 20px !important;
+            }
+            .topbar .brand {
+                flex-shrink: 0;
+            }
+            .topbar .title {
+                font-size: 0.98rem !important;
+                white-space: nowrap;
+            }
+            .topbar .btn {
+                padding: 6px 12px !important;
+                font-size: 0.82rem !important;
+                white-space: nowrap;
+            }
+            .docs-switcher {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                flex-wrap: wrap;
+                flex: 1 1 auto;
+            }
             .docs-switch-pill {
                 font-family: var(--sans, 'Outfit', system-ui, sans-serif);
-                font-size: 0.78rem;
+                font-size: 0.76rem;
                 font-weight: 600;
                 color: var(--muted, #94a3b8);
                 background: rgba(255, 255, 255, 0.04);
                 border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
                 border-radius: 999px;
-                padding: 5px 11px;
+                padding: 5px 10px;
                 text-decoration: none;
                 transition: all 0.2s ease;
                 white-space: nowrap;

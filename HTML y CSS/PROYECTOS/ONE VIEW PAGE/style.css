@@ -1,151 +1,92 @@
 /*
  * CURSO_WEB_DOC_CSS v1
  * Archivo: HTML y CSS/PROYECTOS/ONE VIEW PAGE/style.css
- * Carpeta del tema: «ONE VIEW PAGE». Hoja: «style».
- * Propósito: define la apariencia (colores, tipografía, cajas, disposición) de la página enlazada.
- * Cómo leerlo: cada bloque `selector { ... }` aplica estilos a los elementos del HTML que cumplan el selector.
+ * Propósito: portada creativa de pantalla completa con tipografía dividida y animación por scroll.
  */
 
-
-
-/* Reset general: normaliza márgenes y box-sizing. */
-*{ /* Regla de estilo para * */
-    box-sizing: border-box; /* Cálculo del tamaño total de la caja */
-    font-family: sans-serif; /* Familia tipográfica */
-    margin: 0; /* Margen exterior */
-    padding: 0; /* Relleno interior */
+/* Reset general: normaliza márgenes y box-sizing */
+* {
+    box-sizing: border-box; /* Incluye padding y borde en el tamaño */
+    font-family: 'Outfit', system-ui, sans-serif; /* Tipografía moderna de alto impacto */
+    margin: 0; /* Sin márgenes externos */
+    padding: 0; /* Sin rellenos externos */
 }
 
-
-
-/* Estilos globales del documento: tipografía, color de fondo y espaciado base. */
-body{ /* Regla de estilo para body */
-    --bg-color: #ff9464; /* Variable CSS personalizada (--bg-color) */
-    --card-color:#fff; /* Variable CSS personalizada (--card-color) */
-    --darkcolor: #f62; /* Variable CSS personalizada (--darkcolor) */
-    background-image: url("img/fondo.gif"); /* Imagen o degradado de fondo */
-    background-position: center; /* Posición del fondo */
-    background-size: cover; /* Escalado del fondo */
+/* Fondo animado de la portada */
+body {
+    --bg-color: #0b1120; /* Color de respaldo oscuro */
+    --card-color: #ffffff; /* Color de contraste principal */
+    background-color: var(--bg-color); /* Aplica fondo base */
+    background-image: linear-gradient(180deg, rgba(7, 10, 19, 0.45), rgba(7, 10, 19, 0.72)), url("img/fondo.gif"); /* Capa oscura + GIF de fondo */
+    background-position: center; /* Centra el fondo */
+    background-size: cover; /* Cubre toda la pantalla */
+    background-attachment: fixed; /* Mantiene el fondo fijo al desplazar */
 }
 
-
-
-/* Estilos del selector header. */
-header{ /* Regla de estilo para header */
-    min-height: 200dvh; /* Alto mínimo permitido */
-    display: flex; /* Define el tipo de caja/layout */
-    justify-content: center; /* Alineación en el eje principal */
-    mix-blend-mode: difference; /* Propiedad CSS: mix-blend-mode */
+/* Contenedor principal con altura de 200dvh para permitir recorrido de scroll */
+header {
+    min-height: 200dvh; /* Doble altura de pantalla para la animación */
+    display: flex; /* Activa Flexbox */
+    justify-content: center; /* Centra la imagen horizontalmente */
+    mix-blend-mode: difference; /* Efecto visual de fusión sobre el fondo */
+    position: relative; /* Referencia para el indicador de scroll */
 }
 
-
-
-/* Estilos del selector .text-container. */
-.text-container{ /* Regla de estilo para .text-container */
-    min-height: 100vh; /* Alto mínimo permitido */
-    position: fixed; /* Define el esquema de posicionamiento */
-    top: 0; /* Desplazamiento superior */
-    display: flex; /* Define el tipo de caja/layout */
-    font-size: clamp(1rem, 9vw, 12rem ); /* Tamaño de fuente */
-    color: #999; /* Color del texto */
-    font-weight: 600; /* Grosor de la fuente */
-    justify-content: space-between; /* Alineación en el eje principal */
-    width: 100%; /* Ancho del elemento */
-    align-items: center; /* Alineación en el eje cruzado */
-    padding: 3vw; /* Relleno interior */
-    animation: aparecer-texto both; /* Animación con keyframes */
-    animation-timeline: scroll(); /* Propiedad CSS: animation-timeline */
+/* Imagen central fija en pantalla */
+header img {
+    position: fixed; /* Permanece centrada mientras haces scroll */
+    top: 50%; /* Centro vertical */
+    left: 50%; /* Centro horizontal */
+    transform: translate(-50%, -50%); /* Centra exactamente por su propio tamaño */
+    width: min(56vw, 420px); /* Tamaño adaptable */
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.55)); /* Sombra profunda */
+    pointer-events: none; /* No interfiere con clics */
 }
 
-
-
-/* Estilos del selector .left-text. */
-.left-text{ /* Regla de estilo para .left-text */
-    color:#48e; /* Color del texto */
-    padding-left: 4vw; /* Relleno interior izquierdo */
-    filter: drop-shadow(0px 0px 1px #48e) drop-shadow(0px 0px 9px #48e); /* Filtro gráfico aplicado al elemento */
+/* Contenedor de texto dividido izquierda/derecha */
+.text-container {
+    min-height: 100vh; /* Ocupa toda la altura visible */
+    position: fixed; /* Fijo sobre la portada */
+    top: 0; /* Alineado arriba */
+    left: 0; /* Alineado a la izquierda */
+    display: flex; /* Disposición horizontal */
+    font-size: clamp(2.2rem, 8.5vw, 10rem); /* Tipografía fluida gigante */
+    color: #f8fafc; /* Color claro para contrastar con difference */
+    font-weight: 800; /* Extra negrita */
+    letter-spacing: 0.06em; /* Espaciado elegante entre letras */
+    justify-content: space-between; /* Separa ambos bloques a los extremos */
+    width: 100%; /* Ancho completo */
+    align-items: center; /* Centrado vertical */
+    padding: 4vw; /* Margen interno proporcional */
+    animation: aparecer-texto both; /* Vincula keyframes */
+    animation-timeline: scroll(); /* Controlado por la barra de scroll */
 }
 
-
-
-/* Estilos del selector .right-text. */
-.right-text{ /* Regla de estilo para .right-text */
-    font-weight: 900; /* Grosor de la fuente */
+/* Indicador inferior tipo píldora */
+.scroll-cue {
+    position: fixed; /* Fijo en la parte inferior */
+    bottom: 28px; /* Separación del borde inferior */
+    left: 50%; /* Centro horizontal */
+    transform: translateX(-50%); /* Ajuste de centrado exacto */
+    padding: 8px 18px; /* Relleno interno */
+    border-radius: 999px; /* Forma de píldora */
+    background: rgba(255, 255, 255, 0.14); /* Fondo cristalino */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borde suave */
+    backdrop-filter: blur(10px); /* Efecto esmerilado */
+    color: #ffffff; /* Texto blanco */
+    font-size: 0.85rem; /* Tamaño compacto */
+    font-weight: 600; /* Seminegrita */
+    letter-spacing: 0.03em; /* Espaciado ligero */
 }
 
-
-
-/* Estilos del selector img. */
-img{ /* Regla de estilo para img */
-    mix-blend-mode: screen; /* Propiedad CSS: mix-blend-mode */
-    filter: grayscale(); /* Filtro gráfico aplicado al elemento */
-    position: fixed; /* Define el esquema de posicionamiento */
-    mix-blend-mode: darken; /* Propiedad CSS: mix-blend-mode */
-    top: 0; /* Desplazamiento superior */
-    max-width: 100dvw; /* Ancho máximo permitido */
-    animation: aparecer both; /* Animación con keyframes */
-    animation-timeline: scroll(); /* Propiedad CSS: animation-timeline */
-}
-
-
-
-
-/* Animación aparecer: define los cambios de estilo que ocurren con el tiempo. */
-@keyframes aparecer { /* Definición de animación por fotogramas clave */
-
-
-/* Estilos del selector 0%. */
-    0%{ /* Regla de estilo para 0% */
-        opacity: 0; /* Nivel de transparencia */
-        filter: grayscale(); /* Filtro gráfico aplicado al elemento */
-        translate: 0 -20%; /* Propiedad CSS: translate */
-        scale: .7; /* Propiedad CSS: scale */
+/* Animación progresiva al hacer scroll */
+@keyframes aparecer-texto {
+    from {
+        opacity: 0.25; /* Comienza sutil */
+        transform: scale(0.92); /* Ligeramente contraído */
     }
-
-
-
-/* Estilos del selector 100%. */
-    100%{ /* Regla de estilo para 100% */
-        opacity: 1; /* Nivel de transparencia */
-        filter: grayscale(); /* Filtro gráfico aplicado al elemento */
-        translate: 0 0; /* Propiedad CSS: translate */
-        scale: 1; /* Propiedad CSS: scale */
-    }
-}
-
-
-
-
-/* Animación aparecer-texto: define los cambios de estilo que ocurren con el tiempo. */
-@keyframes aparecer-texto { /* Definición de animación por fotogramas clave */
-
-
-/* Estilos del selector 0%. */
-    0%{ /* Regla de estilo para 0% */
-        opacity: 0; /* Nivel de transparencia */
-        translate: 0 20%; /* Propiedad CSS: translate */
-        scale: 2; /* Propiedad CSS: scale */
-    }
-
-
-
-/* Estilos del selector 100%. */
-    100%{ /* Regla de estilo para 100% */
-        opacity: 1; /* Nivel de transparencia */
-        translate: 0 0; /* Propiedad CSS: translate */
-        scale: 1; /* Propiedad CSS: scale */
-    }
-}
-
-
-
-
-/* Media query: adapta el diseño a pantallas o condiciones específicas. */
-@media screen and (max-width: 900px) { /* Regla responsiva según tamaño de pantalla */
-
-
-/* Estilos del selector .text-container. */
-    .text-container{ /* Regla de estilo para .text-container */
-        justify-content: space-evenly; /* Alineación en el eje principal */
+    to {
+        opacity: 1; /* Totalmente visible */
+        transform: scale(1.03); /* Expansión sutil final */
     }
 }

@@ -3,6 +3,78 @@
 
 // Arreglo maestro que contiene todos los módulos, guías interactivas, ejercicios, proyectos y documentación del curso
 const modules = [
+  // --- SECCIÓN: GIT Y GITHUB PROFESIONAL (Bloque 0: Control de Versiones) ---
+  {
+    cat: "git",
+    title: "01. Introducción y Configuración Git",
+    tag: "10 Slides",
+    desc: "Control de versiones distribuido, Git vs GitHub, identidad global y llaves SSH Ed25519.",
+    href: "GIT y GITHUB/01. Introduccion y Configuracion/index.html",
+  },
+  {
+    cat: "git",
+    title: "02. Primer Repositorio y Commits",
+    tag: "10 Slides",
+    desc: "git init, Working Tree, Staging Area, git add, commit, status, diff y .gitignore.",
+    href: "GIT y GITHUB/02. Primer Repositorio y Commits/index.html",
+  },
+  {
+    cat: "git",
+    title: "03. Repositorios Remotos y GitHub",
+    tag: "10 Slides",
+    desc: "git remote, origin, clone, push, pull, fetch y creación de README.md.",
+    href: "GIT y GITHUB/03. Repositorios Remotos y GitHub/index.html",
+  },
+  {
+    cat: "git",
+    title: "04. Ramas y Merge",
+    tag: "10 Slides",
+    desc: "git branch, switch -c, HEAD, Fast-Forward y Merge de 3 vías.",
+    href: "GIT y GITHUB/04. Ramas y Merge/index.html",
+  },
+  {
+    cat: "git",
+    title: "05. Resolución de Conflictos",
+    tag: "10 Slides",
+    desc: "Cómo leer marcadores <<<<<<< ======= >>>>>>>, resolver colisiones y usar merge --abort.",
+    href: "GIT y GITHUB/05. Resolucion de Conflictos/index.html",
+  },
+  {
+    cat: "git",
+    title: "06. Deshacer Cambios y Stash",
+    tag: "10 Slides",
+    desc: "git stash, restore, commit --amend, reset (--soft, --mixed, --hard), revert y reflog.",
+    href: "GIT y GITHUB/06. Deshacer Cambios y Stash/index.html",
+  },
+  {
+    cat: "git",
+    title: "07. Rebase e Historial Limpio",
+    tag: "10 Slides",
+    desc: "merge vs rebase, regla de oro de historia pública, rebase interactivo (-i) y cherry-pick.",
+    href: "GIT y GITHUB/07. Rebase e Historial Limpio/index.html",
+  },
+  {
+    cat: "git",
+    title: "08. Pull Requests y Colaboración",
+    tag: "10 Slides",
+    desc: "Forks, upstream, Pull Requests, Code Review, Issues y flujo colaborativo Open Source.",
+    href: "GIT y GITHUB/08. Pull Requests y Colaboracion/index.html",
+  },
+  {
+    cat: "git",
+    title: "09. Flujos de Trabajo y Versionado",
+    tag: "10 Slides",
+    desc: "GitHub Flow vs Git Flow, Conventional Commits, git tag y Versionado Semántico (SemVer).",
+    href: "GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html",
+  },
+  {
+    cat: "git",
+    title: "Documentación Completa Git y GitHub",
+    tag: "9 Guías MD",
+    desc: "Apuntes completos en Markdown con diagramas Mermaid, cheatsheets y autoevaluaciones.",
+    href: "GIT y GITHUB/Documentacion/index.html",
+  },
+
   // --- SECCIÓN: HTML Y CSS (Guías Dinámicas, Prácticas y Proyectos) ---
   // 0. Mega-Portal Unificado HTML5 y CSS3
   {
@@ -1350,342 +1422,402 @@ const modules = [
     href: "NODE/Documentacion/index.html", // Ruta relativa al lector de documentación
   },
 
-// --- SECCIÓN: EJERCICIOS PRÁCTICOS (PROGRESIÓN: JUNIOR → MID LEVEL) ---
-  // 01–11: Ejercicios Junior Level
+// --- SECCIÓN: EJERCICIOS PRÁCTICOS (PROGRESIÓN: GIT → JUNIOR → MID LEVEL) ---
+  // 01–04: Ejercicios Git y GitHub
   {
     cat: "ejercicios",
-    title: "01. Helados y Precios",
+    title: "01. Simulador Terminal Git",
+    tag: "Git",
+    desc: "Completa 5 misiones ejecutando git init, add, commit, switch -c y log en terminal.",
+    href: "GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "02. Resuelve el Conflicto Git",
+    tag: "Git",
+    desc: "Limpia marcadores de conflicto en 3 escenarios reales y verifica git add + commit.",
+    href: "GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "03. Rescate con Stash y Reset",
+    tag: "Git",
+    desc: "Resuelve 4 emergencias reales eligiendo entre stash, restore, reset --soft y revert.",
+    href: "GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "04. Rebase Interactivo y Pull Request",
+    tag: "Git",
+    desc: "Compacta commits con squash/drop, cierra Issues con Closes #35 y valida tu PR.",
+    href: "GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html",
+  },
+  // 05–15: Ejercicios Junior Level
+  {
+    cat: "ejercicios",
+    title: "05. Helados y Precios",
     tag: "Junior",
     desc: "Condicionales y selección de productos según dinero disponible.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html",
   },
   {
     cat: "ejercicios",
-    title: "02. Fiesta y Entrada",
+    title: "06. Fiesta y Entrada",
     tag: "Junior",
     desc: "Control de edad y horario con funciones y condicionales.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/2 Fiesta y Entrada/index.html",
   },
   {
     cat: "ejercicios",
-    title: "03. Control de Asistencia",
+    title: "07. Control de Asistencia",
     tag: "Junior",
     desc: "Registro de asistencia con bucles y arreglos.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/3 Asistencia/index.html",
   },
   {
     cat: "ejercicios",
-    title: "04. Calculadora Básica",
+    title: "08. Calculadora Básica",
     tag: "Junior",
     desc: "Operaciones aritméticas básicas mediante funciones.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/4 Calculadora Básica/index.html",
   },
   {
     cat: "ejercicios",
-    title: "05. Celular Nuevo (POO)",
+    title: "09. Celular Nuevo (POO)",
     tag: "Junior",
     desc: "Modelado de dispositivos con clases y métodos.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/5 Celular Nuevo/index.html",
   },
   {
     cat: "ejercicios",
-    title: "06. Apps Celular Nuevo",
+    title: "10. Apps Celular Nuevo",
     tag: "Junior",
     desc: "Simulación de descarga e instalación de aplicaciones.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/6 Apps Celular Nuevo/index.html",
   },
   {
     cat: "ejercicios",
-    title: "07. Calculadora Avanzada",
+    title: "11. Calculadora Avanzada",
     tag: "Junior",
     desc: "Potencias y raíces usando el objeto Math.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/7 Calculadora Avanzada/index.html",
   },
   {
     cat: "ejercicios",
-    title: "08. Materias y Profesores",
+    title: "12. Materias y Profesores",
     tag: "Junior",
     desc: "Búsqueda y filtrado sobre arreglos de datos.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/8 Materias y Profesores/index.html",
   },
   {
     cat: "ejercicios",
-    title: "09. Inscripción de Materias",
+    title: "13. Inscripción de Materias",
     tag: "Junior",
     desc: "Validación de cupos e inscripción dinámica.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/9 Inscripción de Materias/index.html",
   },
   {
     cat: "ejercicios",
-    title: "10. Nota Final Consola",
+    title: "14. Nota Final Consola",
     tag: "Junior",
     desc: "Cálculo de resultados y estilos en console.log.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/10 Nota Final Consola/index.html",
   },
   {
     cat: "ejercicios",
-    title: "11. Ordenar Tareas",
+    title: "15. Ordenar Tareas",
     tag: "Junior",
     desc: "Planificación y agrupación de actividades diarias.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/11 Ordenar Tareas/index.html",
   },
-  // 12–15: Ejercicios Mid Level
+  // 16–19: Ejercicios Mid Level
   {
     cat: "ejercicios",
-    title: "12. Comprar Computador",
+    title: "16. Comprar Computador",
     tag: "Mid",
     desc: "Práctica de objetos, condiciones y presupuesto en pantalla.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/1 Comprar Computador/index.html",
   },
   {
     cat: "ejercicios",
-    title: "13. Mostrar Datos Web",
+    title: "17. Mostrar Datos Web",
     tag: "Mid",
     desc: "Renderizado dinámico de información en el DOM.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/2 Mostrar Datos Web/index.html",
   },
   {
     cat: "ejercicios",
-    title: "14. Materia Pendiente",
+    title: "18. Materia Pendiente",
     tag: "Mid",
     desc: "Validación de formularios y gestión de materias.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/3 Materia Pendiente/index.html",
   },
   {
     cat: "ejercicios",
-    title: "15. Promedio de Notas",
+    title: "19. Promedio de Notas",
     tag: "Mid",
     desc: "Cálculo y validación de promedios con manejo de errores.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/5 Promedio de Notas Corrección/index.html",
   },
 
-  // --- SECCIÓN: PROYECTOS INTEGRADORES (PROGRESIÓN: HTML/CSS → JUNIOR → MID → MASTER) ---
-  // 01–09: Proyectos HTML y CSS (al inicio de Proyectos)
+  // --- SECCIÓN: PROYECTOS INTEGRADORES (PROGRESIÓN: GIT → HTML/CSS → JS → NODE.JS) ---
+  // 00–03: Exhibiciones por bloque
   {
     cat: "proyectos",
-    title: "00. Proyectos HTML y CSS (Exhibición)",
+    title: "00. Exhibición de Proyectos Git y GitHub",
+    tag: "Proyecto Git",
+    desc: "Portafolio práctico de Git: simulador terminal, resolución de conflictos y flujo GitHub.",
+    href: "GIT y GITHUB/Proyectos/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "01. Proyectos HTML y CSS (Exhibición)",
     tag: "Proyecto",
     desc: "Exhibición visual de los 11 proyectos prácticos de HTML5 y CSS3.",
     href: "HTML y CSS/PROYECTOS/index.html",
   },
   {
     cat: "proyectos",
-    title: "01. Exhibición de Proyectos JS",
+    title: "02. Exhibición de Proyectos JS",
     tag: "Proyecto",
     desc: "Exhibición visual de las 16 aplicaciones y proyectos prácticos de JavaScript.",
     href: "JAVASCRIPT/PROYECTOS/index.html",
   },
   {
     cat: "proyectos",
-    title: "02. Exhibición de Proyectos Node.js",
+    title: "03. Exhibición de Proyectos Node.js",
     tag: "Proyecto Node.js",
     desc: "Exhibición del proyecto integrador de Node.js nativo: API HTTP, persistencia JSON, NDJSON y testing.",
     href: "NODE/Proyectos/index.html",
   },
+  // 04–06: Proyectos Git y GitHub
   {
     cat: "proyectos",
-    title: "03. Accordion (Summary)",
+    title: "04. Flujo GitHub Completo (Studio)",
+    tag: "Proyecto Git",
+    desc: "Simulador GitHub Flow + SemVer y generador de .gitignore + README.md para tus repos.",
+    href: "GIT y GITHUB/Proyectos/Flujo GitHub Completo/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "05. Simulador de Git Flow",
+    tag: "Proyecto Git",
+    desc: "Carriles visuales de main, develop, feature/*, release/* y hotfix/* con tags SemVer.",
+    href: "GIT y GITHUB/Proyectos/02. Simulador de Git Flow/index.html",
+  },
+  {
+    cat: "proyectos",
+    title: "06. Inspector .gitignore y Conventional Commits",
+    tag: "Proyecto Git",
+    desc: "Prueba reglas .gitignore en vivo y calcula el impacto SemVer de tus Conventional Commits.",
+    href: "GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html",
+  },
+  // 07–17: Proyectos HTML y CSS
+  {
+    cat: "proyectos",
+    title: "07. Accordion (Summary)",
     tag: "Proyecto",
     desc: "Acordeón semántico nativo usando <details> y <summary>.",
     href: "HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html",
   },
   {
     cat: "proyectos",
-    title: "04. Accordion Menu (Divs)",
+    title: "08. Accordion Menu (Divs)",
     tag: "Proyecto",
     desc: "Acordeón interactivo construido con contenedores div.",
     href: "HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html",
   },
   {
     cat: "proyectos",
-    title: "05. Chatbox",
+    title: "09. Chatbox",
     tag: "Proyecto",
     desc: "Interfaz de mensajería moderna con Flexbox y burbujas.",
     href: "HTML y CSS/PROYECTOS/CHATBOX/index.html",
   },
   {
     cat: "proyectos",
-    title: "06. Flipper Card 3D",
+    title: "10. Flipper Card 3D",
     tag: "Proyecto",
     desc: "Efecto de rotación 3D con perspectiva CSS.",
     href: "HTML y CSS/PROYECTOS/FLIPPER CARD/index.html",
   },
   {
     cat: "proyectos",
-    title: "07. Tarjeta de Presentación",
+    title: "11. Tarjeta de Presentación",
     tag: "Proyecto",
     desc: "Maquetación de tarjeta de perfil con Box Model, sombras, border-radius: 50% y variantes de color.",
     href: "HTML y CSS/03. CSS BASICO/11. Ejercicios/Tarjeta de presentacion/index.html",
   },
   {
     cat: "proyectos",
-    title: "08. One View Page",
+    title: "12. One View Page",
     tag: "Proyecto",
     desc: "Maquetación de pantalla completa con diseño limpio.",
     href: "HTML y CSS/PROYECTOS/ONE VIEW PAGE/index.html",
   },
   {
     cat: "proyectos",
-    title: "09. Sidebar Menu",
+    title: "13. Sidebar Menu",
     tag: "Proyecto",
     desc: "Barra de navegación lateral adaptable con transiciones.",
     href: "HTML y CSS/PROYECTOS/SIDEBAR MENU/index.html",
   },
   {
     cat: "proyectos",
-    title: "10. Web Page",
+    title: "14. Web Page",
     tag: "Proyecto",
     desc: "Sitio web completo estructurado con Grid y Flexbox.",
     href: "HTML y CSS/PROYECTOS/WEB PAGE/index.html",
   },
   {
     cat: "proyectos",
-    title: "11. Web Page Animations",
+    title: "15. Web Page Animations",
     tag: "Proyecto",
     desc: "Transiciones y @keyframes aplicados a una landing page.",
     href: "HTML y CSS/PROYECTOS/WEB PAGE ANIMATIONS/index.html",
   },
   {
     cat: "proyectos",
-    title: "12. Ventana Modal (<dialog> + BEM)",
+    title: "16. Ventana Modal (<dialog> + BEM)",
     tag: "Proyecto",
     desc: "Construcción de una ventana modal accesible con <dialog>, position y metodología BEM.",
     href: "HTML y CSS/04. CSS avanzado/14. Ejercicios/Ventana Modal/modal.html",
   },
   {
     cat: "proyectos",
-    title: "13. Holy Grail Layout",
+    title: "17. Holy Grail Layout",
     tag: "Proyecto",
     desc: "Estructura clásica de cabecera, 3 columnas fluidas y pie de página con CSS Grid.",
     href: "HTML y CSS/10. Responsive Design/09. Holi Grail/holigrail.html",
   },
-  // 10: Proyecto Junior Level
+  // 18: Proyecto Junior Level
   {
     cat: "proyectos",
-    title: "14. La Llave Correcta",
+    title: "18. La Llave Correcta",
     tag: "Proyecto Junior",
     desc: "Creación dinámica de tarjetas seleccionables en el DOM.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/12 La LLave Correcta/index.html",
   },
-  // 11–13: Proyectos Mid Level
+  // 19–21: Proyectos Mid Level
   {
     cat: "proyectos",
-    title: "15. Recuperación por Docente",
+    title: "19. Recuperación por Docente",
     tag: "Proyecto Mid",
     desc: "Asignación y control de estado académico.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/4 Recuperacion de Materia por Docente/index.html",
   },
   {
     cat: "proyectos",
-    title: "16. Notas de Cofla",
+    title: "20. Notas de Cofla",
     tag: "Proyecto Mid",
     desc: "Promesas y asincronía simulando obtención de calificaciones.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Notas de Cofla/index.html",
   },
   {
     cat: "proyectos",
-    title: "17. Compañeros de Cofla",
+    title: "21. Compañeros de Cofla",
     tag: "Proyecto Mid",
     desc: "Consumo asíncrono de datos con Fetch/Axios.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Compañeros de Cofla Htdocs/index.html",
   },
-  // 14–20: Proyectos Master Level
+  // 22–30: Proyectos Master Level
   {
     cat: "proyectos",
-    title: "18. Reloj Digital (Date)",
+    title: "22. Reloj Digital (Date)",
     tag: "Proyecto Master",
     desc: "Reloj digital en tiempo real con setInterval.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Reloj/index.html",
   },
   {
     cat: "proyectos",
-    title: "19. Idioma con LocalStorage",
+    title: "23. Idioma con LocalStorage",
     tag: "Proyecto Master",
     desc: "Selector bilingüe persistente con modal animado.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Local Storage/index.html",
   },
   {
     cat: "proyectos",
-    title: "20. Drag & Drop File Reader",
+    title: "24. Drag & Drop File Reader",
     tag: "Proyecto Master",
     desc: "Carga de archivos con barra de progreso animada.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Drag & Drop File Reader/index.html",
   },
   {
     cat: "proyectos",
-    title: "21. Texturizador Drag & Drop",
+    title: "25. Texturizador Drag & Drop",
     tag: "Proyecto Master",
     desc: "Aplicación de texturas por arrastre con dataTransfer.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Texturizador/index.html",
   },
   {
     cat: "proyectos",
-    title: "22. Galería Dinámica",
+    title: "26. Galería Dinámica",
     tag: "Proyecto Master",
     desc: "Bento Grid interactivo con FileReader y Lightbox.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Galeria Dinamica/index.html",
   },
   {
     cat: "proyectos",
-    title: "23. Lazy Load con IntersectionObserver",
+    title: "27. Lazy Load con IntersectionObserver",
     tag: "Proyecto Master",
     desc: "Carga progresiva de 45 publicaciones con animación al scroll.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Intersection Objects Lazyload/index.html",
   },
   {
     cat: "proyectos",
-    title: "24. CRUD con IndexedDB",
+    title: "28. CRUD con IndexedDB",
     tag: "Proyecto Master",
     desc: "Gestor persistente de nombres en IndexedDB.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/IndexedDB/index.html",
   },
   {
     cat: "proyectos",
-    title: "25. Uso de Cookies (Consentimiento)",
+    title: "29. Uso de Cookies (Consentimiento)",
     tag: "Proyecto Master",
     desc: "Modal interactivo de aceptación de cookies con expiración UTC y estado neón.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Uso de Cookies/index.html",
   },
   { // Ejercicio interactivo de pizarra 2D con HTML5 Canvas API
     cat: "proyectos",
-    title: "26. Web Paint (Canvas 2D)",
+    title: "30. Web Paint (Canvas 2D)",
     tag: "Proyecto Master",
     desc: "Pizarra interactiva con pincel, borrador, grosor, Deshacer (Ctrl+Z) y descarga PNG.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Web Paint/index.html",
   },
   { // Proyecto práctico de gestor de finanzas personales con Canvas y localStorage
     cat: "proyectos",
-    title: "27. Finanzas APP",
+    title: "31. Finanzas APP",
     tag: "Proyecto JS",
     desc: "Control de ingresos y gastos con separador de miles en vivo, localStorage y gráfico Canvas.",
     href: "JAVASCRIPT/PROYECTOS/Finanzas APP/index.html",
   },
   { // Proyecto práctico de buscador de películas en vivo con OMDb API, Debounce y <dialog>
     cat: "proyectos",
-    title: "28. Buscador de Películas",
+    title: "32. Buscador de Películas",
     tag: "Proyecto JS",
     desc: "Buscador CineSearch con Debounce, fetch a OMDb API y modal nativo HTML5.",
     href: "JAVASCRIPT/PROYECTOS/Buscador de Peliculas/index.html",
   },
   { // Proyecto práctico de tablero Kanban con Drag & Drop nativo y localStorage
     cat: "proyectos",
-    title: "29. Tablero Kanban",
+    title: "33. Tablero Kanban",
     tag: "Proyecto JS",
     desc: "Organizador de tareas en 3 columnas con Drag & Drop nativo y persistencia localStorage.",
     href: "JAVASCRIPT/PROYECTOS/Tablero Kanban/index.html",
   },
-
+  // 34: Proyecto Node.js
   {
     cat: "proyectos",
-    title: "30. Gestor de Tareas (Node.js)",
+    title: "34. Gestor de Tareas (Node.js)",
     tag: "Proyecto Node.js",
     desc: "Interfaz web + API HTTP nativa (node:http), persistencia JSON, auditoría NDJSON y EventEmitter.",
     href: "NODE/Proyectos/Tareas/public/index.html",
   },
 ];
 
-// Iconos oficiales tomados de Flaticon (HTML5, CSS3, JavaScript y Node.js) con carga diferida
+// Iconos oficiales tomados de Flaticon (Git, HTML5, CSS3, JavaScript y Node.js) con carga diferida
 const TECH_ICONS = {
+  git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" alt=""></span>',
   html: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/174/174854.png" alt=""></span>',
   css: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt=""></span>',
   js: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt=""></span>',
@@ -1694,6 +1826,8 @@ const TECH_ICONS = {
 
 // Función auxiliar que determina qué icono de tecnología corresponde a cada tarjeta del portal
 function getCardTechIcon(item) { // Define función reutilizable
+  // Si pertenece a Git y GitHub o apunta a la carpeta GIT y GITHUB/, usamos el icono de Git
+  if (item.cat === "git" || item.href.startsWith("GIT y GITHUB/")) return TECH_ICONS.git; // Evalúa condición lógica
   // Si pertenece a Node.js o apunta a la carpeta NODE/, usamos el icono oficial de Node.js
   if (item.cat === "node" || item.href.startsWith("NODE/")) return TECH_ICONS.node; // Evalúa condición lógica
   // Si pertenece a cualquier nivel de JavaScript o apunta a JAVASCRIPT/, usamos el icono oficial JS
@@ -1750,6 +1884,8 @@ function getTopicIcon(item) { // Define función reutilizable
 
 // Diccionario que asigna un título legible con su icono oficial a cada categoría del portal
 const titles = {
+  // Encabezado para Git y GitHub
+  git: `${TECH_ICONS.git} Git y GitHub Profesional — Control de Versiones`,
   // Encabezado para Node.js con hexágono verde N
   node: `${TECH_ICONS.node} Node.js — Backend y Entorno de Ejecución`,
   // Encabezado para Master Level con icono oficial JS
@@ -1774,8 +1910,8 @@ const searchInput = document.getElementById("searchInput"); // Declara e inicial
 const filterBtns = document.querySelectorAll(".filter-btn"); // Declara e inicializa variable local
 // Variable que almacena el filtro de categoría seleccionado actualmente (soporta ?filter=proyectos en la URL)
 const urlFilter = new URLSearchParams(window.location.search).get("filter"); // Lee parámetro de filtro desde la URL
-let activeFilter = urlFilter && ["all", "htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"].includes(urlFilter) ? urlFilter : "all"; // Declara e inicializa variable local
-let projectSubFilter = "all"; // Subfiltro interno de la sección Proyectos (all, htmlcss, js, node)
+let activeFilter = urlFilter && ["all", "git", "htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"].includes(urlFilter) ? urlFilter : "all"; // Declara e inicializa variable local
+let projectSubFilter = "all"; // Subfiltro interno de la sección Proyectos (all, git, htmlcss, js, node)
 
 // Si la URL trajo un filtro válido, sincronizamos el botón activo en la barra de herramientas
 if (activeFilter !== "all") { // Evalúa condición lógica
@@ -1789,9 +1925,10 @@ function render() { // Define función reutilizable
   // Limpiamos el contenido previo del portal antes de volver a dibujar
   portal.innerHTML = ""; // Actualiza contenido en el DOM
 
-  // Función auxiliar que indica si un proyecto pertenece al filtro de nivel activo (JS, Node o HTML/CSS)
+  // Función auxiliar que indica si un proyecto pertenece al filtro de nivel activo (Git, JS, Node o HTML/CSS)
   const projectMatchesFilter = (m, filter) => {
     if (m.cat !== "proyectos") return false; // Solo aplica a proyectos
+    if (filter === "git") return m.href.startsWith("GIT y GITHUB/"); // Proyectos de Git y GitHub
     if (filter === "node") return m.href.startsWith("NODE/"); // Proyectos de Node.js
     if (filter === "junior") return m.href.includes("JAVASCRIPT JUNIOR LEVEL"); // Proyectos de JS Junior
     if (filter === "mid") return m.href.includes("JAVASCRIPT MID LEVEL"); // Proyectos de JS Mid
@@ -1807,19 +1944,20 @@ function render() { // Define función reutilizable
   renderGlobalProgress(progressMap);
   // Fragmento principal para insertar todas las secciones en una sola operación DOM
   const portalFrag = document.createDocumentFragment(); // Crea DocumentFragment para minimizar reflows
-  // Guarda el ámbito activo ('htmlcss', 'js', 'node' o 'all') para respetar filtros al navegar entre proyectos
+  // Guarda el ámbito activo ('git', 'htmlcss', 'js', 'node' o 'all') para respetar filtros al navegar entre proyectos
   let projectScope = "all";
-  if (activeFilter === "htmlcss" || (activeFilter === "proyectos" && projectSubFilter === "htmlcss")) projectScope = "htmlcss";
+  if (activeFilter === "git" || (activeFilter === "proyectos" && projectSubFilter === "git")) projectScope = "git";
+  else if (activeFilter === "htmlcss" || (activeFilter === "proyectos" && projectSubFilter === "htmlcss")) projectScope = "htmlcss";
   else if (["junior", "mid", "master"].includes(activeFilter) || (activeFilter === "proyectos" && projectSubFilter === "js")) projectScope = "js";
   else if (activeFilter === "node" || (activeFilter === "proyectos" && projectSubFilter === "node")) projectScope = "node";
   try { sessionStorage.setItem("cursoProjectScope", projectScope); } catch (_) {}
 
-  // Definimos el orden progresivo del curso (HTML/CSS → JS Junior → JS Mid → JS Master → Node.js → Ejercicios → Proyectos)
-  const order = ["htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"]; // Declara e inicializa variable local
+  // Definimos el orden progresivo del curso (Git/GitHub → HTML/CSS → JS Junior → JS Mid → JS Master → Node.js → Ejercicios → Proyectos)
+  const order = ["git", "htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"]; // Declara e inicializa variable local
   // Recorremos cada categoría en el orden establecido
   order.forEach((cat) => {
-    // Permitimos mostrar también la sección de proyectos del nivel cuando el usuario filtra por JS, Node o HTML/CSS
-    const isLevelProjects = activeFilter !== "all" && cat === "proyectos" && ["htmlcss", "junior", "mid", "master", "node"].includes(activeFilter); // Declara e inicializa variable local
+    // Permitimos mostrar también la sección de proyectos del nivel cuando el usuario filtra por Git, JS, Node o HTML/CSS
+    const isLevelProjects = activeFilter !== "all" && cat === "proyectos" && ["git", "htmlcss", "junior", "mid", "master", "node"].includes(activeFilter); // Declara e inicializa variable local
     // Si hay un filtro activo distinto de 'all' y no coincide con esta categoría (ni es proyectos del nivel), la omitimos
     if (activeFilter !== "all" && activeFilter !== cat && !isLevelProjects) return; // Evalúa condición lógica
     // Filtramos los módulos que pertenecen a esta categoría y coinciden con la búsqueda
@@ -1854,6 +1992,7 @@ function render() { // Define función reutilizable
       subBar.style.marginBottom = "16px";
       const subOpts = [
         { id: "all", label: "Todos" },
+        { id: "git", label: "Git y GitHub" },
         { id: "htmlcss", label: "HTML y CSS" },
         { id: "js", label: "JavaScript" },
         { id: "node", label: "Node.js" },

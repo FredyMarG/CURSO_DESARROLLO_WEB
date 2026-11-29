@@ -1,78 +1,65 @@
 <!DOCTYPE html>
 <!-- CURSO_WEB_DOC_HTML v1
      Archivo: HTML y CSS/PROYECTOS/CHATBOX/index.html
-     Título: ChatBox
-     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
-     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+     Título: ChatBox Moderno
+     Propósito: interfaz de mensajería moderna con Flexbox, burbujas alineadas y barra de entrada.
 -->
-<!-- CURSO_WEB_HTML_STRUCT v1 -->
-
-
-<html lang="en">
+<html lang="es">
 <head>
-<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
-
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChatBox</title>
+    <title>ChatBox — Flexbox Moderno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../ejercicios-hud.css">
     <script src="../ejercicios-hud.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%2338bdf8'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%92%AC%3C%2Ftext%3E%3C%2Fsvg%3E" />
 </head>
-<body data-hud-title="Chatbox Flexbox" data-hud-desc="Interfaz de mensajería moderna con burbujas alineadas mediante Flexbox (align-self) y pseudoelementos." data-hud-back="../index.html" data-hud-portal="../../index.html">
-    <!-- Aquí comienza el contenido visible de la página. -->
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+<body data-hud-title="Chatbox Flexbox" data-hud-desc="Interfaz de mensajería moderna con burbujas alineadas mediante Flexbox (align-self) y diseño dark-glass." data-hud-back="../index.html" data-hud-portal="../../index.html">
+    <!-- Contenedor principal del chat -->
+    <main class="chat">
+        <!-- Cabecera de usuario con indicador en línea -->
+        <header class="chat-user">
+            <div class="avatar-wrap">
+                <img src="https://picsum.photos/seed/devteam/200" alt="Avatar del contacto">
+                <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <div class="user-meta">
+                <span class="user-name">Laura Méndez · Frontend Lead</span>
+                <small class="user-status">En línea ahora</small>
+            </div>
+        </header>
 
-    <!-- Contenedor con clase(s) chat para estilo o disposición. -->
-    <div class="chat">
-    <!-- Contenedor con clase(s) chat-user para estilo o disposición. -->
-        <div class="chat-user">
-            <img src="https://picsum.photos/200" alt="">
-            <span>Nombre Usuario</span>
-        </div>
-    <!-- Contenedor con clase(s) chat-content para estilo o disposición. -->
-        <div class="chat-content">
-            <!--MSG 1-->
-    <!-- Contenedor con clase(s) msg para estilo o disposición. -->
+        <!-- Área de mensajes con Flexbox vertical -->
+        <section class="chat-content" aria-label="Mensajes del chat">
             <div class="msg">
-    <!-- Párrafo de texto. -->
-                <p class="msg-content">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum facere unde dolores! Excepturi, debitis dicta. Voluptatibus possimus ratione, placeat repudiandae fugiat, doloremque iure corrupti, eaque a hic dolorem doloribus reprehenderit?
-                </p>
+                <p class="msg-content">¡Hola! ¿Ya pudiste revisar el Pull Request del diseño con Flexbox?</p>
+                <span class="msg-time">10:14</span>
             </div>
 
-            <!--MSG 2-->
-    <!-- Contenedor con clase(s) msg self para estilo o disposición. -->
             <div class="msg self">
-    <!-- Párrafo de texto. -->
-                <p class="msg-content">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum facere unde dolores! Excepturi, debitis dicta. Voluptatibus possimus ratione, placeat repudiandae fugiat, doloremque iure corrupti, eaque a hic dolorem doloribus reprehenderit?
-                </p>
+                <p class="msg-content">Sí, justo acabo de hacer <code>git pull</code>. Las burbujas alineadas con <code>align-self</code> quedaron súper limpias.</p>
+                <span class="msg-time">10:15 ✓✓</span>
             </div>
 
-            <!--MSG 3-->
-    <!-- Contenedor con clase(s) msg para estilo o disposición. -->
             <div class="msg">
-    <!-- Párrafo de texto. -->
-                <p class="msg-content">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum facere unde dolores! Excepturi.
-                </p>
+                <p class="msg-content">Genial, recuerda dejar el <code>max-width</code> en porcentaje relativo para que responda bien en móvil.</p>
+                <span class="msg-time">10:16</span>
             </div>
 
-            <!--MSG 4-->
-    <!-- Contenedor con clase(s) msg self para estilo o disposición. -->
             <div class="msg self">
-    <!-- Párrafo de texto. -->
-                <p class="msg-content">
-                    corrupti, eaque a hic dolorem doloribus reprehenderit?
-                </p>
+                <p class="msg-content">¡Listo! Ya pasé las pruebas en DevTools y subí el commit final a GitHub.</p>
+                <span class="msg-time">10:17 ✓✓</span>
             </div>
-        </div>
-    </div>
+        </section>
+
+        <!-- Barra inferior decorativa de escritura -->
+        <footer class="chat-composer">
+            <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje">
+            <button type="button" aria-label="Enviar mensaje">Enviar ➤</button>
+        </footer>
+    </main>
 </body>
-<!-- Cierre del documento HTML -->
 </html>

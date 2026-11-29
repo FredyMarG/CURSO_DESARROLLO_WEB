@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes y emojis -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 04: Rebase Interactivo y Pull Request | Curso Desarrollo Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" />
+    <style>
+        /* Variables de diseño oscuro para Rebase y PR */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.85); --border:rgba(255,255,255,.11); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:24px 16px 64px; position:relative; overflow-x:hidden; }
+        .glow { position:fixed; width:400px; height:400px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        .glow-1 { background:var(--git); top:-130px; left:-130px; }
+        .glow-2 { background:var(--cyan); bottom:-130px; right:-130px; }
+        .wrap { max-width:1020px; margin:0 auto; position:relative; z-index:1; }
+        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
+        .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; }
+        .btn:hover { border-color:var(--git); }
+        .btn.primary { background:linear-gradient(135deg, #f05032, #fb7185); border-color:transparent; color:#fff; }
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px; }
+        @media (max-width:840px){ .grid{ grid-template-columns:1fr; } }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; backdrop-filter:blur(16px); }
+        .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px; border:1px solid var(--border); border-radius:10px; margin-top:8px; background:#04070f; font-family:'Fira Code',monospace; font-size:.82rem; }
+        select, input { background:#0f172a; color:#fff; border:1px solid var(--border); border-radius:8px; padding:6px 8px; font-family:'Fira Code',monospace; font-size:.8rem; }
+        .fb { margin-top:12px; padding:10px 12px; border-radius:10px; display:none; font-size:.9rem; }
+        .fb.ok { display:block; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; }
+        .fb.err { display:block; background:rgba(248,113,113,.15); border:1px solid rgba(248,113,113,.45); color:#fca5a5; }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="wrap">
+        <div class="top">
+            <a class="btn" href="../../../index.html?filter=ejercicios">⬅ Volver a Ejercicios</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn" href="../../07. Rebase e Historial Limpio/index.html">📘 Módulo 07</a>
+                <a class="btn" href="../../08. Pull Requests y Colaboracion/index.html">📘 Módulo 08</a>
+            </div>
+        </div>
+        <span class="hero-badge">EJERCICIO 19 · REBASE INTERACTIVO &amp; PULL REQUEST</span>
+        <h1>🧬 Limpia tu Historial y Prepara tu PR</h1>
+        <p style="color:var(--muted);margin-top:6px;">Aplica <code>squash</code> para compactar commits ruidosos antes de abrir un Pull Request profesional.</p>
+
+        <div class="grid">
+            <section class="card">
+                <h2 style="font-size:1.1rem;">1. Plan de <code>git rebase -i HEAD~4</code></h2>
+                <p style="color:var(--muted);font-size:.88rem;margin:6px 0 10px;">Deja el primer commit en <code>pick</code>, une los 2 commits de "wip/typo" con <code>squash</code> y descarta el de pruebas basura con <code>drop</code>.</p>
+                <div class="row"><span>a101 feat: crea formulario</span><select id="c1"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
+                <div class="row"><span>b202 wip css</span><select id="c2"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
+                <div class="row"><span>c303 fix typo label</span><select id="c3"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
+                <div class="row"><span>d404 console.log temporal</span><select id="c4"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
+                <button type="button" class="btn primary" id="checkRebase" style="margin-top:12px;">✅ Ejecutar Rebase Interactivo</button>
+                <div class="fb" id="rbFb"></div>
+            </section>
+
+            <section class="card">
+                <h2 style="font-size:1.1rem;">2. Cierre de Issue y Seguridad del PR</h2>
+                <p style="color:var(--muted);font-size:.88rem;margin:6px 0 10px;">Escribe la palabra clave de GitHub para cerrar el Issue <strong>#35</strong> al hacer merge y marca las verificaciones:</p>
+                <input id="issueInput" placeholder="Ej: Closes #35" style="width:100%;padding:10px;margin-bottom:10px;" />
+                <label style="display:block;margin:6px 0;font-size:.9rem;"><input type="checkbox" id="chk1"> Pasaron los tests (<code>npm test</code>)</label>
+                <label style="display:block;margin:6px 0;font-size:.9rem;"><input type="checkbox" id="chk2"> Sin archivos <code>.env</code> ni secretos</label>
+                <label style="display:block;margin:6px 0;font-size:.9rem;"><input type="checkbox" id="chk3"> Rama actualizada con <code>main</code></label>
+                <button type="button" class="btn primary" id="checkPr" style="margin-top:12px;">🤝 Validar Pull Request</button>
+                <div class="fb" id="prFb"></div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        "use strict"; // Activa el modo estricto de JavaScript
+
+        // Valida la estrategia de rebase interactivo
+        document.getElementById("checkRebase").onclick = () => {
+            const v1 = document.getElementById("c1").value;
+            const v2 = document.getElementById("c2").value;
+            const v3 = document.getElementById("c3").value;
+            const v4 = document.getElementById("c4").value;
+            const fb = document.getElementById("rbFb");
+            if (v1 === "pick" && v2 === "squash" && v3 === "squash" && v4 === "drop") {
+                fb.className = "fb ok";
+                fb.textContent = "✅ ¡Historial impecable! 4 commits ruidosos compactados en 1 solo commit limpio.";
+            } else {
+                fb.className = "fb err";
+                fb.textContent = "❌ Revisa: el primero va en pick, los wip/typo en squash y el console.log temporal en drop.";
+            }
+        };
+
+        // Valida la palabra clave de cierre de Issue y el checklist del PR
+        document.getElementById("checkPr").onclick = () => {
+            const txt = document.getElementById("issueInput").value.trim();
+            const okChecks = document.getElementById("chk1").checked && document.getElementById("chk2").checked && document.getElementById("chk3").checked;
+            const okIssue = /^(closes|fixes|resolves)\s+#35$/i.test(txt);
+            const fb = document.getElementById("prFb");
+            if (okIssue && okChecks) {
+                fb.className = "fb ok";
+                fb.textContent = "✅ ¡Pull Request listo para Code Review y Merge! GitHub cerrará #35 automáticamente.";
+            } else {
+                fb.className = "fb err";
+                fb.textContent = "❌ Escribe exactamente 'Closes #35' (o Fixes/Resolves #35) y marca los 3 checks.";
+            }
+        };
+    </script>
+</body>
+</html>

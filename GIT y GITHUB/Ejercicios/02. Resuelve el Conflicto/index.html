@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes y emojis -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 02: Resuelve el Conflicto Git | Curso Desarrollo Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" />
+    <style>
+        /* Variables visuales del ejercicio */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.84); --border:rgba(255,255,255,.11); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:24px 16px 64px; position:relative; overflow-x:hidden; }
+        .glow { position:fixed; width:400px; height:400px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        .glow-1 { background:var(--git); top:-130px; left:-130px; }
+        .glow-2 { background:var(--cyan); bottom:-130px; right:-130px; }
+        .wrap { max-width:980px; margin:0 auto; position:relative; z-index:1; }
+        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
+        .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; transition:all .2s ease; }
+        .btn:hover { border-color:var(--git); }
+        .btn.active { border-color:var(--cyan); background:rgba(56,189,248,.16); color:var(--cyan); }
+        .btn.primary { background:linear-gradient(135deg, #f05032, #fb7185); border-color:transparent; color:#fff; }
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; margin-top:16px; backdrop-filter:blur(16px); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+        .diff-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; }
+        @media (max-width:740px){ .diff-grid{ grid-template-columns:1fr; } }
+        .diff-box { border-radius:12px; padding:12px; font-family:'Fira Code',monospace; font-size:.82rem; border:1px solid var(--border); white-space:pre-wrap; }
+        .diff-head { background:rgba(56,189,248,.08); border-color:rgba(56,189,248,.35); }
+        .diff-in { background:rgba(16,185,129,.08); border-color:rgba(16,185,129,.35); }
+        textarea { width:100%; min-height:190px; background:#04070f; color:#e2e8f0; border:1px solid var(--border); border-radius:12px; padding:14px; font-family:'Fira Code',monospace; font-size:.88rem; line-height:1.55; margin:10px 0; }
+        .feedback { padding:12px 14px; border-radius:10px; font-size:.92rem; display:none; margin-top:12px; }
+        .feedback.ok { display:block; background:rgba(16,185,129,.14); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; }
+        .feedback.err { display:block; background:rgba(248,113,113,.14); border:1px solid rgba(248,113,113,.45); color:#fca5a5; }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="wrap">
+        <div class="top">
+            <a class="btn" href="../../../index.html?filter=ejercicios">⬅ Volver a Ejercicios</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn" href="../../05. Resolucion de Conflictos/index.html">📘 Módulo 05</a>
+                <a class="btn" href="../../Documentacion/index.html">📚 Apuntes Git</a>
+            </div>
+        </div>
+
+        <span class="hero-badge">EJERCICIO 17 · RESOLUCIÓN VISUAL DE MERGE</span>
+        <h1>⚔️ Resuelve el Conflicto de Merge</h1>
+        <p style="color:var(--muted);margin-top:6px;">Compara ambas ramas, elige o edita la solución final y elimina los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
+
+        <section class="card">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+                <strong id="caseTitle">Escenario 1 de 3: config.js</strong>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn active" data-case="0">1. config.js</button>
+                    <button type="button" class="btn" data-case="1">2. styles.css</button>
+                    <button type="button" class="btn" data-case="2">3. app.js</button>
+                </div>
+            </div>
+
+            <div class="diff-grid">
+                <div class="diff-box diff-head" id="headBox"></div>
+                <div class="diff-box diff-in" id="inBox"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <button type="button" class="btn" id="pickHead">Aceptar Actual (HEAD)</button>
+                <button type="button" class="btn" id="pickIn">Aceptar Entrante</button>
+                <button type="button" class="btn" id="pickBoth">Combinar Ambas</button>
+            </div>
+
+            <textarea id="editor" spellcheck="false"></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn primary" id="verifyBtn">✅ git add + git commit (Verificar)</button>
+                <button type="button" class="btn" id="resetBtn">↺ Restaurar conflicto</button>
+            </div>
+            <div id="fb" class="feedback"></div>
+        </section>
+    </div>
+
+    <script>
+        "use strict"; // Activa el modo estricto de JavaScript
+
+        // Tres escenarios reales de conflicto con vistas separadas HEAD vs Entrante
+        const CASES = [
+            {
+                title: "Escenario 1 de 3: config.js (Puerto del servidor)",
+                head: "HEAD (main):\nconst PORT = 3000;\nexport default { PORT };",
+                incoming: "feat/produccion:\nconst PORT = process.env.PORT || 8080;\nexport default { PORT };",
+                code: "<<<<<<< HEAD\nconst PORT = 3000;\n=======\nconst PORT = process.env.PORT || 8080;\n>>>>>>> feat/produccion\nexport default { PORT };",
+                optHead: "const PORT = 3000;\nexport default { PORT };",
+                optIn: "const PORT = process.env.PORT || 8080;\nexport default { PORT };",
+                optBoth: "const PORT = process.env.PORT || 3000;\nexport default { PORT };",
+                mustContain: ["PORT", "export default"]
+            },
+            {
+                title: "Escenario 2 de 3: styles.css (Color primario)",
+                head: "HEAD (main):\n:root {\n  --primary: #38bdf8;\n}",
+                incoming: "feat/tema-node:\n:root {\n  --primary: #10b981;\n}",
+                code: ":root {\n<<<<<<< HEAD\n  --primary: #38bdf8;\n=======\n  --primary: #10b981;\n>>>>>>> feat/tema-node\n}",
+                optHead: ":root {\n  --primary: #38bdf8;\n}",
+                optIn: ":root {\n  --primary: #10b981;\n}",
+                optBoth: ":root {\n  --primary: #38bdf8;\n  --accent: #10b981;\n}",
+                mustContain: ["--primary:", ":root"]
+            },
+            {
+                title: "Escenario 3 de 3: app.js (Combinar ambas funciones)",
+                head: "HEAD (main):\nexport function sumar(a, b) { return a + b; }",
+                incoming: "feat/resta:\nexport function restar(a, b) { return a - b; }",
+                code: "<<<<<<< HEAD\nexport function sumar(a, b) { return a + b; }\n=======\nexport function restar(a, b) { return a - b; }\n>>>>>>> feat/resta",
+                optHead: "export function sumar(a, b) { return a + b; }",
+                optIn: "export function restar(a, b) { return a - b; }",
+                optBoth: "export function sumar(a, b) { return a + b; }\nexport function restar(a, b) { return a - b; }",
+                mustContain: ["sumar", "restar"]
+            }
+        ];
+
+        let active = 0;
+        const editor = document.getElementById("editor");
+        const title = document.getElementById("caseTitle");
+        const headBox = document.getElementById("headBox");
+        const inBox = document.getElementById("inBox");
+        const fb = document.getElementById("fb");
+
+        // Carga el escenario elegido en la vista comparativa y el editor
+        function loadCase(idx) {
+            active = idx;
+            const c = CASES[idx];
+            title.textContent = c.title;
+            headBox.textContent = c.head;
+            inBox.textContent = c.incoming;
+            editor.value = c.code;
+            fb.className = "feedback";
+            fb.textContent = "";
+            document.querySelectorAll("[data-case]").forEach((b, i) => b.classList.toggle("active", i === idx));
+        }
+
+        document.querySelectorAll("[data-case]").forEach(b => b.onclick = () => loadCase(Number(b.dataset.case)));
+        document.getElementById("resetBtn").onclick = () => loadCase(active);
+        document.getElementById("pickHead").onclick = () => { editor.value = CASES[active].optHead; };
+        document.getElementById("pickIn").onclick = () => { editor.value = CASES[active].optIn; };
+        document.getElementById("pickBoth").onclick = () => { editor.value = CASES[active].optBoth; };
+
+        // Verifica que no queden marcadores y se conserve el código válido
+        document.getElementById("verifyBtn").onclick = () => {
+            const val = editor.value;
+            const hasMarkers = /^(<<<<<<<|=======|>>>>>>>)/m.test(val);
+            if (hasMarkers) {
+                fb.className = "feedback err";
+                fb.textContent = "❌ Aún quedan marcadores de conflicto (<<<<<<<, ======= o >>>>>>>). Bórralos antes de hacer commit.";
+                return;
+            }
+            const missing = CASES[active].mustContain.filter(token => !val.includes(token));
+            if (missing.length) {
+                fb.className = "feedback err";
+                fb.textContent = `❌ El archivo quedó incompleto; asegúrate de conservar: ${missing.join(", ")}.`;
+                return;
+            }
+            fb.className = "feedback ok";
+            fb.textContent = "✅ ¡Conflicto resuelto limpiamente! git add y git commit completados.";
+        };
+
+        loadCase(0);
+    </script>
+</body>
+</html>
