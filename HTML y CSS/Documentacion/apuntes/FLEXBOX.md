@@ -389,3 +389,6 @@ Cambiar `order` (o usar `row-reverse` / `column-reverse`) **solo altera el orden
 | `gap` | `1rem` / `8px 16px` | Espacio uniforme entre ítems sin márgenes extra |
 | `flex` | `1` / `0 0 250px` / `1 1 260px` | Atajo de `flex-grow`, `flex-shrink` y `flex-basis` |
 | `align-self` | `flex-end` / `center` | Sobrescribe `align-items` para un único hijo |
+
+## Práctica interactiva recomendada
+- Pon en práctica Flexbox y Grid en el **Ejercicio 05 — Reto Flexbox y CSS Grid** (`HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html`).

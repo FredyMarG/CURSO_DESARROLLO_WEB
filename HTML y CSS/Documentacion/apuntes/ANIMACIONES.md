@@ -396,3 +396,6 @@ Respeta a los usuarios con sensibilidad al movimiento o trastornos vestibulares:
 | `interpolate-size: allow-keywords` | Permite transicionar `height: 0` → `height: auto` |
 | `@view-transition { navigation: auto; }` | Transiciones nativas entre páginas o estados del DOM |
 | `@media (prefers-reduced-motion: reduce)` | Desactiva o suaviza animaciones por accesibilidad |
+
+## Práctica interactiva recomendada
+- Prueba curvas y `@keyframes` en **Ejercicio 11 — Transiciones y Keyframes** (`HTML y CSS/Ejercicios/07. Transiciones y Keyframes/index.html`).

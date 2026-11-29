@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Position y Z-Index | HTML y CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+    <link rel="stylesheet" href="../html-ejercicios-hud.css" />
+    <script src="../html-ejercicios-hud.js" defer></script>
+    <style>
+        /* Estilos para :root */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.26); --css:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Estilos para body */
+        body { background:radial-gradient(circle at 14% 12%, rgba(56,189,248,.16), transparent 40%), radial-gradient(circle at 86% 84%, rgba(249,115,22,.14), transparent 42%), var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
+        /* Estilos para .wrap */
+        .wrap { max-width:960px; margin:0 auto; }
+        /* Estilos para .hero-badge */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para h1 */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Estilos para .sub */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Estilos para .grid */
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        @media (max-width:820px){ .grid{ grid-template-columns:1fr; } }
+        /* Estilos para .card */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
+        /* Estilos para select, input */
+        select, input { width:100%; margin:8px 0; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#04070f; color:#fff; }
+        /* Estilos para .parent-box */
+        .parent-box { position:relative; height:190px; background:#04070f; border:2px dashed rgba(56,189,248,.45); border-radius:14px; display:flex; align-items:center; justify-content:center; }
+        /* Estilos para .badge-dot */
+        .badge-dot { position:absolute; top:12px; right:12px; background:#f97316; color:#fff; font-weight:700; font-size:.8rem; padding:5px 11px; border-radius:999px; }
+        /* Estilos para .layer */
+        .layer { position:absolute; width:120px; height:80px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <span class="hero-badge">EJERCICIO 05 · CSS3 · POSITION Y Z-INDEX</span>
+        <h1>📌 Posicionamiento y Capas (Z-Index)</h1>
+        <p class="sub">Experimenta cómo <code>relative</code> sirve de ancla a <code>absolute</code> y cómo <code>z-index</code> controla qué capa queda encima.</p>
+
+        <div class="grid">
+            <section class="card">
+                <h2 style="font-size:1.08rem;">1. Anclaje <code>relative</code> + <code>absolute</code></h2>
+                <select id="badgePos">
+                    <option value="top:12px;right:12px;">Esquina Superior Derecha</option>
+                    <option value="top:12px;left:12px;">Esquina Superior Izquierda</option>
+                    <option value="bottom:12px;right:12px;">Esquina Inferior Derecha</option>
+                </select>
+                <div class="parent-box" style="margin-top:10px;">
+                    <span>Tarjeta Contenedora (relative)</span>
+                    <span id="badgeDot" class="badge-dot">NUEVO</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 style="font-size:1.08rem;">2. Batalla de <code>z-index</code></h2>
+                <label>z-index Capa Azul: <input id="zA" type="number" value="2" min="0" max="10" /></label>
+                <label>z-index Capa Naranja: <input id="zB" type="number" value="1" min="0" max="10" /></label>
+                <div style="position:relative;height:140px;background:#04070f;border-radius:14px;margin-top:10px;">
+                    <div id="layerA" class="layer" style="top:20px;left:30px;background:#0284c7;z-index:2;">Azul</div>
+                    <div id="layerB" class="layer" style="top:45px;left:85px;background:#ea580c;z-index:1;">Naranja</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        "use strict"; // Activa modo estricto
+
+        // Referencia o variable de estado local
+        const badgePos = document.getElementById("badgePos"), badgeDot = document.getElementById("badgeDot");
+        // Registra manejador de evento interactivo
+        badgePos.addEventListener("change", () => {
+            badgeDot.style.cssText = badgePos.value;
+        });
+
+        // Referencia o variable de estado local
+        const zA = document.getElementById("zA"), zB = document.getElementById("zB");
+        // Referencia o variable de estado local
+        const lA = document.getElementById("layerA"), lB = document.getElementById("layerB");
+        const updZ = () => { lA.style.zIndex = zA.value; lB.style.zIndex = zB.value; };
+        // Registra manejador de evento interactivo
+        [zA, zB].forEach(el => el.addEventListener("input", updZ));
+    </script>
+</body>
+</html>

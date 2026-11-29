@@ -1,7 +1,7 @@
 /*
  * CURSO_WEB_DOC_CSS v1
  * Archivo: HTML y CSS/PROYECTOS/CHATBOX/style.css
- * Propósito: estiliza la interfaz de mensajería moderna con diseño dark-glass y Flexbox.
+ * Propósito: estiliza la interfaz de mensajería moderna con diseño dark-glass HTML5/CSS3 y Flexbox.
  */
 
 /* Reset general: normaliza márgenes y modelo de caja */
@@ -12,25 +12,71 @@
     padding: 0; /* Sin rellenos por defecto */
 }
 
-/* Variables globales y fondo oscuro con degradado ambiental */
+/* Fondo oscuro con resplandores HTML5 (naranja) + CSS3 (azul) y cuadrícula sutil */
 body {
     --bg-color: #070a13; /* Fondo oscuro principal */
     --cb-color: rgba(15, 23, 42, 0.88); /* Fondo translúcido de la tarjeta */
-    --accent: #38bdf8; /* Azul cian para acentos y mensajes propios */
+    --accent: #38bdf8; /* Azul CSS3 */
+    --html: #f97316; /* Naranja HTML5 */
     --border: rgba(255, 255, 255, 0.12); /* Borde sutil semitransparente */
     min-height: 100vh; /* Ocupa toda la altura de la ventana */
-    background: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.18), transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.16), transparent 40%),
-                var(--bg-color); /* Capas de luz ambiental sobre el fondo */
+    background:
+        radial-gradient(circle at 14% 12%, rgba(249, 115, 22, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 84%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        var(--bg-color); /* Capas de luz ambiental y puntos */
+    background-size: auto, auto, 26px 26px, auto; /* Escala de cuadrícula */
     color: #f8fafc; /* Color de texto claro */
-    padding: 84px 16px 40px; /* Espacio superior para el HUD del curso */
+    padding: 32px 16px 96px; /* Espacio inferior para el HUD */
+}
+
+/* Contenedor principal alineado con la cabecera */
+.wrap {
+    max-width: 820px; /* Mismo ancho estándar que los demás proyectos */
+    margin: 0 auto; /* Centrado horizontal */
+}
+
+/* Cabecera uniforme del proyecto */
+.hero-head {
+    margin-bottom: 22px; /* Separación respecto al chat */
+}
+
+.hero-badge {
+    display: inline-block; /* Píldora ajustada al texto */
+    font-family: 'Fira Code', monospace; /* Tipografía monoespaciada */
+    font-size: 0.74rem; /* Compacta */
+    font-weight: 700; /* Negrita */
+    color: #fb923c; /* Naranja HTML5 */
+    background: rgba(249, 115, 22, 0.14); /* Fondo translúcido naranja */
+    border: 1px solid rgba(249, 115, 22, 0.4); /* Borde naranja */
+    padding: 4px 12px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    margin-bottom: 10px; /* Espacio inferior */
+}
+
+.hero-head h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.3rem); /* Tipografía fluida */
+    font-weight: 800; /* Extra negrita */
+    margin-bottom: 6px; /* Separación */
+}
+
+.sub {
+    color: #94a3b8; /* Gris legible */
+    line-height: 1.55; /* Interlineado */
+}
+
+.sub code {
+    font-family: 'Fira Code', monospace; /* Monoespaciada */
+    color: var(--accent); /* Azul CSS3 */
+    background: rgba(56, 189, 248, 0.12); /* Fondo sutil */
+    padding: 1px 6px; /* Relleno */
+    border-radius: 6px; /* Esquinas redondeadas */
 }
 
 /* Contenedor principal de la ventana de chat */
 .chat {
-    max-width: clamp(310px, 92%, 720px); /* Ancho fluido centrado */
+    width: 100%; /* Ocupa el ancho de .wrap */
     background: var(--cb-color); /* Fondo glassmorphism */
-    margin: 0 auto; /* Centrado horizontal */
     border-radius: 22px; /* Esquinas redondeadas */
     border: 1px solid var(--border); /* Borde fino */
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); /* Sombra profunda */
@@ -114,7 +160,7 @@ body {
 /* Burbuja propia (alineada a la derecha con align-self) */
 .msg.self {
     align-self: flex-end; /* Mueve la burbuja al extremo derecho */
-    background: linear-gradient(135deg, #0284c7, #2563eb); /* Degradado azul moderno */
+    background: linear-gradient(135deg, #0284c7, #2563eb); /* Degradado azul CSS3 */
     border-color: rgba(56, 189, 248, 0.45); /* Borde luminoso */
     border-radius: 16px 16px 4px 16px; /* Esquina inferior derecha en punta */
 }
@@ -166,8 +212,8 @@ body {
 }
 
 .chat-composer button {
-    background: var(--accent); /* Fondo azul cian */
-    color: #070a13; /* Texto oscuro de alto contraste */
+    background: linear-gradient(135deg, #ea580c, #f97316); /* Degradado naranja HTML5 */
+    color: #ffffff; /* Texto blanco de alto contraste */
     border: none; /* Sin borde */
     border-radius: 999px; /* Botón tipo píldora */
     padding: 10px 18px; /* Relleno horizontal */

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23F7DF1E'%2F%3E%3Ctext%20x%3D'52'%20y%3D'52'%20text-anchor%3D'end'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'32'%20fill%3D'%23111827'%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
     <style>
         /* ==================================================================
            ESTILOS DE LA EXHIBICIÓN DE PROYECTOS JAVASCRIPT
@@ -242,8 +242,20 @@
             </div>
         </nav>
 
+        <!-- Navegación directa entre los 4 exhibidores de proyectos del curso -->
+        <nav class="topbar" aria-label="Navegación entre exhibidores" style="margin-top:-20px;margin-bottom:30px;padding:9px 16px;">
+            <span class="nav-badge" style="color:var(--muted);">EXHIBIDORES:</span>
+            <div class="nav-actions">
+                <a class="btn" href="../../GIT%20y%20GITHUB/Proyectos/index.html">🔀 Git y GitHub</a>
+                <a class="btn" href="../../HTML%20y%20CSS/PROYECTOS/index.html">⬅ HTML y CSS</a>
+                <span class="btn btn-primary" style="cursor:default;">🟨 JavaScript</span>
+                <a class="btn" href="../../NODE/Proyectos/index.html">🟢 Node.js</a>
+                <a class="btn" href="../../NODE/Proyectos/index.html">Siguiente: Node.js ➡</a>
+            </div>
+        </nav>
+
         <header>
-            <span class="hero-badge">16 PROYECTOS REALES · VANILLA JS &amp; WEB APIS</span>
+            <span class="hero-badge">18 PROYECTOS REALES · VANILLA JS &amp; WEB APIS</span>
             <h1>Exhibición de Proyectos JavaScript</h1>
             <p class="subtitle">
                 Explora las aplicaciones web completas, laboratorios con Web APIs modernas (Canvas, IndexedDB, LocalStorage, Drag &amp; Drop, Cookies) y proyectos prácticos del curso.
@@ -251,7 +263,7 @@
         </header>
 
         <section class="section">
-            <h2 class="section-title">💼 Aplicaciones Completas <span class="count">3</span></h2>
+            <h2 class="section-title">💼 Aplicaciones Completas <span class="count">5</span></h2>
             <div class="grid">
                 <a class="card" href="Finanzas%20APP/index.html">
                     <div>
@@ -273,6 +285,22 @@
                     <div>
                         <div class="card-top"><span class="card-title">🗂️ Tablero Kanban</span><span class="card-tag">Drag &amp; Drop</span></div>
                         <p class="card-desc">Organizador visual de tareas por columnas con arrastrar y soltar y estado persistente.</p>
+                    </div>
+                    <span class="card-cta">Abrir proyecto →</span>
+                </a>
+
+                <a class="card" href="Mini%20Ecommerce/index.html">
+                    <div>
+                        <div class="card-top"><span class="card-title">🛒 Mini E-Commerce</span><span class="card-tag">Estado + LS</span></div>
+                        <p class="card-desc">Catálogo con búsqueda, filtros por categoría y carrito persistente en <code>localStorage</code>.</p>
+                    </div>
+                    <span class="card-cta">Abrir proyecto →</span>
+                </a>
+
+                <a class="card" href="Quiz%20Tecnico/index.html">
+                    <div>
+                        <div class="card-top"><span class="card-title">⏱️ Quiz Técnico</span><span class="card-tag">Timer + Rank</span></div>
+                        <p class="card-desc">Preguntas cronometradas con <code>setInterval</code>, racha de aciertos y Top 5 guardado.</p>
                     </div>
                     <span class="card-cta">Abrir proyecto →</span>
                 </a>

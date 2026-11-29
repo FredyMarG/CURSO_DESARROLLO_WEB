@@ -1,177 +1,162 @@
 /*
  * CURSO_WEB_DOC_CSS v1
  * Archivo: HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/style.css
- * Carpeta del tema: «SUMMARY-DETAILS». Hoja: «style».
- * Propósito: define la apariencia (colores, tipografía, cajas, disposición) de la página enlazada.
- * Cómo leerlo: cada bloque `selector { ... }` aplica estilos a los elementos del HTML que cumplan el selector.
+ * Propósito: estiliza el acordeón nativo <details>/<summary> con diseño dark-glass moderno.
  */
 
-
-
-/* Reset general: normaliza márgenes y box-sizing. */
-*{ /* Regla de estilo para * */
-    box-sizing: border-box; /* Cálculo del tamaño total de la caja */
-    font-family: sans-serif; /* Familia tipográfica */
-    margin: 0; /* Margen exterior */
-    padding: 0; /* Relleno interior */
+/* Reset general */
+* {
+    box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+    margin: 0; /* Sin márgenes externos */
+    padding: 0; /* Sin rellenos externos */
 }
 
-
-
-/* Estilos globales del documento: tipografía, color de fondo y espaciado base. */
-body{ /* Regla de estilo para body */
-    --bg-color: #ff9464; /* Variable CSS personalizada (--bg-color) */
-    --card-color:#fff; /* Variable CSS personalizada (--card-color) */
-    --darkcolor: #f62; /* Variable CSS personalizada (--darkcolor) */
-    --text-color: #333; /* Variable CSS personalizada (--text-color) */
-    background-color: var(--bg-color); /* Color de fondo */
+/* Fondo oscuro con resplandores HTML5/CSS3 y cuadrícula sutil */
+body {
+    --bg: #070a13; /* Fondo base */
+    --card: rgba(15, 23, 42, 0.86); /* Tarjeta dark-glass */
+    --border: rgba(56, 189, 248, 0.24); /* Borde azul sutil */
+    --accent: #38bdf8; /* Azul CSS3 */
+    --html: #f97316; /* Naranja HTML5 */
+    min-height: 100vh; /* Altura mínima completa */
+    background:
+        radial-gradient(circle at 14% 12%, rgba(249, 115, 22, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 84%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        var(--bg); /* Capas de luz y puntos */
+    background-size: auto, auto, 26px 26px, auto; /* Escala de cuadrícula */
+    color: #f8fafc; /* Texto claro */
+    font-family: 'Outfit', system-ui, sans-serif; /* Tipografía principal */
+    padding: 32px 16px 96px; /* Espacio inferior para el HUD */
 }
 
-
-
-/* Sección interactiva de preguntas frecuentes o acordeón. */
-.faq{ /* Regla de estilo para .faq */
-    max-width: clamp(300px, 70%, 900px); /* Ancho máximo permitido */
-    margin: auto; /* Margen exterior */
+/* Contenedor principal centrado */
+.wrap {
+    max-width: 820px; /* Ancho cómodo de lectura */
+    margin: 0 auto; /* Centrado horizontal */
 }
 
-
-
-/* Estilos del selector details. */
-details{ /* Regla de estilo para details */
-    background-color: var(--card-color); /* Color de fondo */
-    margin: 7px; /* Margen exterior */
-    padding: 7px; /* Relleno interior */
-    border-radius: 10px; /* Redondeo de esquinas */
-    max-height: 34px; /* Alto máximo permitido */
-    transition: max-height 2s; /* Transición suave de propiedades */
-    overflow: hidden; /* Control de contenido desbordado */
+/* Cabecera superior con insignia y subtítulo */
+.hero-head {
+    margin-bottom: 22px; /* Separación respecto al acordeón */
 }
 
-
-
-/* Estilos del selector details[open]. */
-details[open]{ /* Regla de estilo para details[open] */
-    max-height: 400px; /* Alto máximo permitido */
+.hero-badge {
+    display: inline-block; /* Píldora ajustada al texto */
+    font-family: 'Fira Code', monospace; /* Tipografía monoespaciada */
+    font-size: 0.74rem; /* Tamaño compacto */
+    font-weight: 700; /* Negrita */
+    color: #fb923c; /* Naranja HTML5 */
+    background: rgba(249, 115, 22, 0.14); /* Fondo translúcido */
+    border: 1px solid rgba(249, 115, 22, 0.38); /* Borde naranja */
+    padding: 4px 12px; /* Relleno interno */
+    border-radius: 999px; /* Forma redondeada */
+    margin-bottom: 10px; /* Espacio inferior */
 }
 
-
-
-/* Bloque de contenido con información principal. */
-details[open] .content{ /* Regla de estilo para details[open] .content */
-    animation: aparecer 1s .3s both; /* Animación con keyframes */
+.hero-head h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.3rem); /* Tamaño responsivo */
+    font-weight: 800; /* Extra negrita */
+    margin-bottom: 6px; /* Separación */
 }
 
-
-
-/* Estilos del selector summary. */
-summary{ /* Regla de estilo para summary */
-    user-select: none; /* Control de selección de texto */
-    position: relative; /* Define el esquema de posicionamiento */
+.sub {
+    color: #94a3b8; /* Gris azulado legible */
+    line-height: 1.55; /* Interlineado limpio */
 }
 
-
-
-/* Bloque de contenido con información principal. */
-.content { /* Regla de estilo para .content */
-    padding:5px 10px; /* Relleno interior */
-    margin:10px; /* Margen exterior */
-    margin-bottom: 0; /* Margen exterior inferior */
-    font-size: .8rem; /* Tamaño de fuente */
-    color: var(--text-color); /* Color del texto */
+.sub code {
+    font-family: 'Fira Code', monospace; /* Fuente de código */
+    color: var(--accent); /* Resaltado azul */
+    background: rgba(56, 189, 248, 0.12); /* Fondo sutil */
+    padding: 1px 6px; /* Relleno lateral */
+    border-radius: 6px; /* Esquinas redondeadas */
 }
 
-
-
-/* Pseudo-elemento summary::marker: agrega contenido o decoración adicional. */
-summary::marker{ /* Propiedad CSS: summary */
-    content: '';     /* Contenido generado para pseudoelemento */
+/* Lista vertical de elementos desplegables */
+.faq {
+    display: flex; /* Disposición vertical */
+    flex-direction: column; /* Apila tarjetas */
+    gap: 12px; /* Separación uniforme */
 }
 
-
-
-/* Pseudo-elemento summary::before: agrega contenido o decoración adicional. */
-summary::before{ /* Propiedad CSS: summary */
-    content: '+'; /* Contenido generado para pseudoelemento */
-    color: var(--darkcolor); /* Color del texto */
-    position: absolute; /* Define el esquema de posicionamiento */
-    right: 0; /* Desplazamiento derecho */
-    font-weight: 900; /* Grosor de la fuente */
-    top: -2px; /* Desplazamiento superior */
+/* Cada bloque <details> */
+details {
+    background: var(--card); /* Fondo glassmorphism */
+    border: 1px solid rgba(255, 255, 255, 0.12); /* Borde fino */
+    border-radius: 16px; /* Esquinas redondeadas */
+    backdrop-filter: blur(14px); /* Efecto cristal */
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); /* Sombra profunda */
+    overflow: hidden; /* Recorta bordes internos */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Transición suave */
 }
 
-
-
-/* Pseudo-elemento details[open] summary::before: agrega contenido o decoración adicional. */
-details[open] summary::before{ /* Regla de estilo para details[open] summary::before */
-    content: '-'; /* Contenido generado para pseudoelemento */
-    font-weight: 900; /* Grosor de la fuente */
-    right: 2px; /* Desplazamiento derecho */
-    top: -2px; /* Desplazamiento superior */
+details[open] {
+    border-color: rgba(56, 189, 248, 0.48); /* Borde luminoso cuando está abierto */
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.14), 0 14px 32px rgba(0, 0, 0, 0.4); /* Resplandor */
 }
 
-
-
-/* Estilos del selector details b. */
-details b { /* Regla de estilo para details b */
-    background-color: var(--darkcolor); /* Color de fondo */
-    color: #fff; /* Color del texto */
-    padding:2px 4px; /* Relleno interior */
+/* Cabecera clicable <summary> */
+summary {
+    list-style: none; /* Oculta flecha nativa en Firefox */
+    display: flex; /* Alinea número, pregunta y signo + */
+    align-items: center; /* Centrado vertical */
+    gap: 12px; /* Separación interna */
+    padding: 16px 20px; /* Relleno cómodo */
+    cursor: pointer; /* Cursor interactivo */
+    font-weight: 700; /* Seminegrita */
+    font-size: 1.02rem; /* Tamaño legible */
+    user-select: none; /* Evita selección accidental al hacer clic */
 }
 
-
-
-/* Estado o pseudo-clase details:nth-child(2) b: estilo cuando el usuario interactúa. */
-details:nth-child(2) b{ /* Propiedad CSS: details */
-    background-color: #48e; /* Color de fondo */
+summary::-webkit-details-marker {
+    display: none; /* Oculta triángulo nativo en Chrome/Safari */
 }
 
-
-
-/* Estado o pseudo-clase details:nth-child(3) b: estilo cuando el usuario interactúa. */
-details:nth-child(3) b{ /* Propiedad CSS: details */
-    background-color: #4b7; /* Color de fondo */
+/* Píldora numérica 01, 02... */
+.num {
+    font-family: 'Fira Code', monospace; /* Tipografía monoespaciada */
+    font-size: 0.78rem; /* Compacto */
+    color: #070a13; /* Texto oscuro */
+    background: var(--accent); /* Fondo azul CSS3 */
+    padding: 3px 9px; /* Relleno interno */
+    border-radius: 999px; /* Píldora */
 }
 
-
-
-
-/* Animación aparecer: define los cambios de estilo que ocurren con el tiempo. */
-@keyframes aparecer { /* Definición de animación por fotogramas clave */
-
-
-/* Estilos del selector from. */
-    from{ /* Regla de estilo para from */
-        opacity: 0; /* Nivel de transparencia */
-        translate: 0 -20px; /* Propiedad CSS: translate */
-    }
-
-
-
-/* Estilos del selector 50%. */
-    50%{ /* Regla de estilo para 50% */
-        border-top:1px solid transparent ; /* Borde superior */
-    }
-
-
-
-/* Estilos del selector to. */
-    to{ /* Regla de estilo para to */
-        opacity: 1; /* Nivel de transparencia */
-        translate: 0 0; /* Propiedad CSS: translate */
-        border-top: 1px solid var(--bg-color); /* Borde superior */
-    }
+.q-text {
+    flex: 1; /* Ocupa el espacio central */
 }
 
+/* Signo indicador que rota al abrir */
+.chev {
+    font-family: 'Fira Code', monospace; /* Fuente monoespaciada */
+    font-size: 1.2rem; /* Tamaño visible */
+    color: var(--accent); /* Color azul */
+    transition: transform 0.25s ease; /* Rotación suave */
+}
 
+details[open] .chev {
+    transform: rotate(45deg); /* Convierte + en × al abrir */
+    color: var(--html); /* Cambia a naranja HTML5 */
+}
 
+/* Contenido desplegado */
+.content {
+    padding: 0 20px 18px 62px; /* Alineado con el texto de la pregunta */
+    color: #cbd5e1; /* Gris claro legible */
+    line-height: 1.65; /* Interlineado aireado */
+    animation: fadeSlide 0.25s ease both; /* Entrada suave */
+}
 
-/* Media query: adapta el diseño a pantallas o condiciones específicas. */
-@media screen and (min-width:600px) { /* Regla responsiva según tamaño de pantalla */
+.content code {
+    font-family: 'Fira Code', monospace; /* Fuente monoespaciada */
+    color: #fb923c; /* Naranja claro */
+    background: rgba(249, 115, 22, 0.12); /* Fondo sutil */
+    padding: 1px 6px; /* Relleno */
+    border-radius: 6px; /* Esquinas redondeadas */
+}
 
-
-/* Sección interactiva de preguntas frecuentes o acordeón. */
-    .faq{ /* Regla de estilo para .faq */
-        max-width: clamp(300px, 70%,700px); /* Ancho máximo permitido */
-    }
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
 }

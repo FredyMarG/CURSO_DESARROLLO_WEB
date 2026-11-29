@@ -70,107 +70,29 @@
     };
     const meta = courseMeta[courseFolder] || { badge: '📘 CURSO WEB', levelLabel: '📘 Curso', filter: 'all', docsHref: `${toPortalRoot}index.html`, portalHref: `${toPortalRoot}index.html` }; // Declara e inicializa variable local
 
-    // Asigna un favicon único y transparente acorde al tema específico de cada módulo
+    // Asigna el icono oficial de Flaticon en la pestaña según la tecnología y tema del módulo
     (function setTopicTabIcon() {
         const key = `${topicFolder} ${fileBase} ${document.title}`.toLowerCase(); // Declara e inicializa variable local
-        const TOPIC_ICONS = [
-            // Node.js (8 módulos únicos)
-            [/introducci[oó]n.*node|node.*introducci[oó]n/, '🟢', '#10b981'],
-            [/fundamentos.*node|node.*fundamentos/, '🏛️', '#38bdf8'],
-            [/instalaci[oó]n/, '🛠️', '#38bdf8'],
-            [/javascript moderno|es6\+/, '⚡', '#f59e0b'],
-            [/asincron/, '⏱️', '#a855f7'],
-            [/archivos nativos|archivosnativos/, '📁', '#10b981'],
-            [/eventos.*stream|eventosstreams/, '🌊', '#38bdf8'],
-            [/crypto|criptograf/, '🔐', '#f59e0b'],
-            [/\brepl\b/, '>_', '#10b981'],
-            [/m[oó]dulos/, '🧩', '#10b981'],
-            [/\bnpm\b|paquete/, '📦', '#ef4444'],
-            [/\bjson\b/, '{}', '#f59e0b'],
-            [/\bprocess\b|proceso/, '⚙️', '#38bdf8'],
-            [/\btesting\b|node:test/, '🧪', '#10b981'],
-            [/\bhttpapi\b|apis rest|servidores http/, '🌐', '#38bdf8'],
-            [/formulario/, '📝', '#10b981'],
-            [/expresiones regulares|regexp/, '🔎', '#a855f7'],
-            // JS Master Level (24 módulos únicos)
-            [/estricto|strict/, '🔒', '#f43f5e'],
-            [/ternario/, '❓', '#a855f7'],
-            [/flecha|arrow/, '🏹', '#38bdf8'],
-            [/prototipo/, '🧬', '#f59e0b'],
-            [/memoiz/, '🧠', '#a855f7'],
-            [/\bdate\b|fecha/, '📅', '#38bdf8'],
-            [/\bscreen\b/, '📺', '#38bdf8'],
-            [/navigator/, '🧭', '#10b981'],
-            [/matchmedia/, '📐', '#a855f7'],
-            [/visibility/, '👁️', '#38bdf8'],
-            [/historial|history/, '🕰️', '#f59e0b'],
-            [/geoloc/, '📍', '#f43f5e'],
-            [/drag/, '🧲', '#a855f7'],
-            [/file\s*reader/, '📂', '#10b981'],
-            [/canvas/, '🖌️', '#f43f5e'],
-            [/local\s*storage/, '💾', '#38bdf8'],
-            [/cookie/, '🍪', '#f59e0b'],
-            [/indexeddb/, '🗄️', '#a855f7'],
-            [/intersection/, '🔭', '#38bdf8'],
-            [/service\s*worker/, '🛰️', '#10b981'],
-            [/web\s*worker|worker/, '👷', '#f59e0b'],
-            [/notif/, '🔔', '#f59e0b'],
-            [/cache/, '⚡', '#38bdf8'],
-            [/\bapis?\b/, '🔌', '#10b981'],
-            // JS Mid Level
-            [/window/, '🪟', '#38bdf8'],
-            [/barprop|location/, '🗺️', '#a855f7'],
-            [/teclado|key/, '⌨️', '#38bdf8'],
-            [/mouse|puntero/, '🖱️', '#a855f7'],
-            [/evento/, '⚡', '#f59e0b'],
-            [/temporizador|timeout|interval/, '⏳', '#a855f7'],
-            [/try|catch|error|flujo/, '🛡️', '#f43f5e'],
-            [/callback/, '📞', '#38bdf8'],
-            [/promesa/, '🤝', '#10b981'],
-            [/await|async/, '⚡', '#a855f7'],
-            [/\bjson\b/, '🧾', '#f59e0b'],
-            [/ajax/, '📡', '#38bdf8'],
-            [/fetch/, '🚚', '#10b981'],
-            [/axios/, '🚀', '#a855f7'],
-            [/devtools|elements|network|application/, '🔍', '#38bdf8'],
-            // HTML & CSS granulares
-            [/subgrid/, '🪟', '#a855f7'],
-            [/\bgap\b/, '📏', '#38bdf8'],
-            [/repeat/, '🔁', '#10b981'],
-            [/\barea\b/, '🗺️', '#f59e0b'],
-            [/dense/, '🧱', '#f43f5e'],
-            [/grid/, '🔲', '#38bdf8'],
-            [/flex|grow|shrink|basis|order|align/, '↔️', '#38bdf8'],
-            [/keyframe|animaci/, '🎬', '#f43f5e'],
-            [/bot[oó]n|button/, '🔘', '#a855f7'],
-            [/texto|initial\s*letter/, '✍️', '#f59e0b'],
-            [/transici/, '✨', '#38bdf8'],
-            [/scroll/, '📜', '#10b981'],
-            [/variable/, '🎛️', '#38bdf8'],
-            [/calc|clamp|min|max/, '🧮', '#a855f7'],
-            [/viewport|unidad/, '🖥️', '#38bdf8'],
-            [/color/, '🌈', '#f43f5e'],
-            [/filter|backdrop/, '🔮', '#a855f7'],
-            [/clip/, '✂️', '#f59e0b'],
-            [/transform/, '🌀', '#38bdf8'],
-            [/mobile/, '📱', '#10b981'],
-            [/media\s*quer/, '📡', '#38bdf8'],
-            [/container\s*quer/, '📦', '#a855f7'],
-            [/feature\s*quer/, '🧪', '#f59e0b'],
-            [/holy\s*grail/, '🏛️', '#38bdf8'],
-            [/picture|srcset|multimedia/, '🖼️', '#10b981'],
-            [/html/, '📄', '#e34f26'],
-            [/css/, '🎨', '#38bdf8']
-        ];
-        const match = TOPIC_ICONS.find(([re]) => re.test(key)); // Declara e inicializa variable local
-        const symbol = match ? match[1] : (courseFolder === 'NODE' ? 'N' : courseFolder === 'HTML y CSS' ? '🎨' : 'JS'); // Símbolo único o respaldo por bloque
-        const accent = match ? match[2] : (courseFolder === 'NODE' ? '#10b981' : '#00f0ff'); // Color del símbolo si es texto
-        const fontSize = symbol.length > 1 ? 40 : 52; // Escala tipográfica según cantidad de caracteres
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Fira Code,Arial,sans-serif" font-weight="800" font-size="${fontSize}" fill="${accent}">${symbol}</text></svg>`;
-        // Reutiliza el <link rel="icon"> existente o crea uno nuevo de forma compacta
+        const FLATICON = {
+            git: 'https://cdn-icons-png.flaticon.com/512/4494/4494740.png',
+            github: 'https://cdn-icons-png.flaticon.com/512/733/733553.png',
+            html: 'https://cdn-icons-png.flaticon.com/512/174/174854.png',
+            css: 'https://cdn-icons-png.flaticon.com/512/732/732190.png',
+            js: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png',
+            node: 'https://cdn-icons-png.flaticon.com/512/5968/5968322.png'
+        };
+        let iconUrl = FLATICON.js; // Respaldo por defecto JavaScript
+        if (courseFolder === 'GIT y GITHUB') { // Bloques de Git y GitHub
+            iconUrl = /github|remotos|pull request|colaboraci/.test(key) ? FLATICON.github : FLATICON.git;
+        } else if (courseFolder === 'NODE') { // Bloques de Node.js
+            iconUrl = FLATICON.node;
+        } else if (courseFolder === 'HTML y CSS') { // Bloques de HTML5 o CSS3
+            iconUrl = (/html/.test(key) && !/css/.test(key)) ? FLATICON.html : FLATICON.css;
+        }
+        // Reutiliza el <link rel="icon"> existente o crea uno nuevo apuntando a Flaticon
         const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Declara e inicializa variable local
-        link.type = 'image/svg+xml';
-        link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+        link.type = 'image/png';
+        link.href = iconUrl;
     })();
 
     // Asigna un tema de color distinto por módulo (como en Junior Level)
@@ -183,6 +105,79 @@
 
     // Banco de retos prácticos específicos por tema
     const CHALLENGES = {
+        // Retos específicos para los 9 módulos de Git y GitHub
+        '01. Introduccion y Configuracion': {
+            title: 'Reto Git 01: Identidad Global y Rama Inicial',
+            desc: 'Escribe los comandos para configurar user.name, user.email y init.defaultBranch en main.',
+            placeholder: 'git config --global user.name "Tu Nombre"\ngit config --global user.email "tu@correo.com"\ngit config --global init.defaultBranch main',
+            hint: 'Usa git config --global con user.name, user.email e init.defaultBranch main.',
+            solution: 'git config --global user.name "Ana García"\ngit config --global user.email "ana@correo.com"\ngit config --global init.defaultBranch main',
+            test: v => /user\.name/.test(v) && /user\.email/.test(v) && /--global/.test(v)
+        },
+        '02. Primer Repositorio y Commits': {
+            title: 'Reto Git 02: Inicializar, Preparar y Confirmar',
+            desc: 'Escribe la secuencia para iniciar un repo, pasar cambios a Staging y crear un commit.',
+            placeholder: 'git init\ngit add .\ngit commit -m "feat: estructura inicial"',
+            hint: 'Incluye git init, git add y git commit -m "...".',
+            solution: 'git init\ngit add .\ngit commit -m "feat: estructura inicial"',
+            test: v => /git\s+init/.test(v) && /git\s+add/.test(v) && /git\s+commit\s+-m/.test(v)
+        },
+        '03. Repositorios Remotos y GitHub': {
+            title: 'Reto Git 03: Conectar Origin y Primer Push',
+            desc: 'Agrega el remoto origin y sube la rama main vinculando el upstream (-u).',
+            placeholder: 'git remote add origin https://github.com/user/repo.git\ngit push -u origin main',
+            hint: 'Usa git remote add origin ... y git push -u origin main.',
+            solution: 'git remote add origin https://github.com/usuario/mi-repo.git\ngit push -u origin main',
+            test: v => /git\s+remote\s+add\s+origin/.test(v) && /git\s+push/.test(v)
+        },
+        '04. Ramas y Merge': {
+            title: 'Reto Git 04: Crear Rama y Fusionar en Main',
+            desc: 'Crea una rama con git switch -c, vuelve a main y fusiónala con git merge.',
+            placeholder: 'git switch -c feat/login\ngit switch main\ngit merge feat/login',
+            hint: 'Incluye switch -c (o checkout -b) y git merge.',
+            solution: 'git switch -c feat/login\ngit switch main\ngit merge feat/login',
+            test: v => /(switch\s+-c|checkout\s+-b)/.test(v) && /git\s+merge/.test(v)
+        },
+        '05. Resolucion de Conflictos': {
+            title: 'Reto Git 05: Cerrar un Conflicto Resuelto',
+            desc: 'Escribe los 2 comandos finales tras limpiar los marcadores <<<<<<< ======= >>>>>>>.',
+            placeholder: 'git add app.js\ngit commit',
+            hint: 'Primero marca como resuelto con git add y luego confirma con git commit.',
+            solution: 'git add app.js\ngit commit',
+            test: v => /git\s+add/.test(v) && /git\s+commit/.test(v)
+        },
+        '06. Deshacer Cambios y Stash': {
+            title: 'Reto Git 06: Stash Temporal vs Revert Seguro',
+            desc: 'Escribe el comando para guardar cambios temporales (stash) y el comando seguro para deshacer un commit ya subido (revert).',
+            placeholder: 'git stash\ngit revert <hash>',
+            hint: 'Incluye git stash y git revert.',
+            solution: 'git stash push -m "wip"\ngit revert a1b2c3d',
+            test: v => /git\s+stash/.test(v) && /git\s+revert/.test(v)
+        },
+        '07. Rebase e Historial Limpio': {
+            title: 'Reto Git 07: Rebase Interactivo',
+            desc: 'Escribe el comando para abrir el rebase interactivo de los últimos 3 commits.',
+            placeholder: 'git rebase -i HEAD~3',
+            hint: 'Usa git rebase -i HEAD~3.',
+            solution: 'git rebase -i HEAD~3',
+            test: v => /git\s+rebase\s+-i/.test(v) && /HEAD~\d+/.test(v)
+        },
+        '08. Pull Requests y Colaboracion': {
+            title: 'Reto Git 08: Fork + Upstream + Cierre de Issue',
+            desc: 'Registra el remoto upstream y escribe la sintaxis de PR para cerrar el issue #12.',
+            placeholder: 'git remote add upstream https://github.com/autor/repo.git\nCloses #12',
+            hint: 'Incluye git remote add upstream y Closes #12.',
+            solution: 'git remote add upstream https://github.com/autor/repo.git\nCloses #12',
+            test: v => /remote\s+add\s+upstream/.test(v) && /(closes|fixes|resolves)\s+#\d+/i.test(v)
+        },
+        '09. Flujos de Trabajo y Versionado': {
+            title: 'Reto Git 09: Crear y Subir Tag SemVer',
+            desc: 'Crea un tag anotado v1.0.0 y súbelo a origin.',
+            placeholder: 'git tag -a v1.0.0 -m "Primera versión"\ngit push origin v1.0.0',
+            hint: 'Usa git tag -a v1.0.0 -m "..." y git push origin v1.0.0.',
+            solution: 'git tag -a v1.0.0 -m "Primera versión"\ngit push origin v1.0.0',
+            test: v => /git\s+tag\s+-a\s+v\d+\.\d+\.\d+/.test(v) && /git\s+push/.test(v)
+        },
         // Reto práctico específico para el módulo Instalación y Entorno de Node.js
         '03. Instalacion': {
             title: 'Reto Node.js Instalación: Script de Recarga con --watch', // Título del reto

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%23f59e0b'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%9A%80%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
     <style>
         /* ==================================================================
            ESTILOS DE LA EXHIBICIÓN DE PROYECTOS HTML5 Y CSS3
@@ -242,8 +242,20 @@
             </div>
         </nav>
 
+        <!-- Navegación directa entre los 4 exhibidores de proyectos del curso -->
+        <nav class="topbar" aria-label="Navegación entre exhibidores" style="margin-top:-20px;margin-bottom:30px;padding:9px 16px;">
+            <span class="nav-badge" style="color:var(--muted);">EXHIBIDORES:</span>
+            <div class="nav-actions">
+                <a class="btn" href="../../GIT%20y%20GITHUB/Proyectos/index.html">⬅ Git y GitHub</a>
+                <span class="btn btn-primary" style="cursor:default;">🎨 HTML y CSS</span>
+                <a class="btn" href="../../JAVASCRIPT/PROYECTOS/index.html">🟨 JavaScript</a>
+                <a class="btn" href="../../NODE/Proyectos/index.html">🟢 Node.js</a>
+                <a class="btn" href="../../JAVASCRIPT/PROYECTOS/index.html">Siguiente: JavaScript ➡</a>
+            </div>
+        </nav>
+
         <header>
-            <span class="hero-badge">11 PROYECTOS REALES · CSS PURO Y MAQUETACIÓN</span>
+            <span class="hero-badge">12 PROYECTOS REALES · CSS PURO Y MAQUETACIÓN</span>
             <h1>Exhibición de Proyectos HTML y CSS</h1>
             <p class="subtitle">
                 Explora cada componente interactivo y página completa construida con HTML semántico, Flexbox, Grid, transiciones y animaciones CSS.
@@ -251,7 +263,7 @@
         </header>
 
         <section class="section">
-            <h2 class="section-title">🧩 Componentes UI <span class="count">7</span></h2>
+            <h2 class="section-title">🧩 Componentes UI <span class="count">8</span></h2>
             <div class="grid">
                 <a class="card" href="ACCORDION%20MENU/SUMMARY-DETAILS/index.html">
                     <div>
@@ -297,6 +309,14 @@
                     <div>
                         <div class="card-top"><span class="card-title">🪪 Tarjeta de Presentación</span><span class="card-tag">Box Model</span></div>
                         <p class="card-desc">Tarjeta de perfil con sombras, <code>border-radius: 50%</code> y variantes de color.</p>
+                    </div>
+                    <span class="card-cta">Abrir proyecto →</span>
+                </a>
+
+                <a class="card" href="PRICING%20CARDS/index.html">
+                    <div>
+                        <div class="card-top"><span class="card-title">💳 Pricing Cards</span><span class="card-tag">:has() + Grid</span></div>
+                        <p class="card-desc">Tabla comparativa de planes con switch Mensual/Anual interactivo en CSS puro.</p>
                     </div>
                     <span class="card-cta">Abrir proyecto →</span>
                 </a>

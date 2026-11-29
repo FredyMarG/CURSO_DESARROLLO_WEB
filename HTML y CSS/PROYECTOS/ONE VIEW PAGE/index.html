@@ -11,23 +11,64 @@
     <title>One View Page — Portada Creativa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../ejercicios-hud.css">
     <script src="../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%2300f0ff'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%8C%90%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
 </head>
-<body data-hud-title="One View Page" data-hud-desc="Portada de pantalla completa (100vh) con composición tipográfica dividida, mix-blend-mode y animación al scroll." data-hud-back="../index.html" data-hud-portal="../../index.html">
-    <!-- Encabezado principal con altura extendida para activar scroll-driven animation -->
-    <header>
+<body data-hud-title="One View Page" data-hud-desc="Portada de pantalla completa con composición tipográfica dividida, rotación orbital y animación progresiva al hacer scroll." data-hud-back="../index.html" data-hud-portal="../../index.html">
+    <!-- Escena principal con altura extendida para recorrer la animación con el scroll -->
+    <header class="one-view-stage">
+        <!-- Halo luminoso detrás de la esfera que se intensifica al bajar -->
+        <div class="stage-aura" aria-hidden="true"></div>
+        <!-- Esfera central fija que rota y crece según el porcentaje de scroll -->
         <img src="img/world.png" alt="Ilustración esférica central">
-        <!-- Texto dividido animado al hacer scroll -->
+        <!-- Texto dividido animado en direcciones opuestas al hacer scroll -->
         <div class="text-container">
             <div class="left-text">WEB</div>
             <div class="right-text">STUDIO</div>
         </div>
-        <!-- Indicador flotante para invitar a hacer scroll -->
-        <div class="scroll-cue">Desliza para revelar el efecto ↓</div>
+        <!-- Indicador flotante con barra de progreso en vivo -->
+        <div class="scroll-cue">
+            <span id="scrollCueText">Desliza para activar el efecto · 0%</span>
+            <span class="scroll-cue-bar"><i id="scrollCueFill"></i></span>
+        </div>
     </header>
+
+    <!-- Sección final revelada al completar el recorrido del scroll -->
+    <section class="scroll-reveal-panel">
+        <span class="reveal-pill">EFECTO COMPLETADO · SCROLL-DRIVEN CSS</span>
+        <h2>Composición dinámica con perspectiva y desplazamiento</h2>
+        <p>Al bajar, el progreso del scroll controla en tiempo real la apertura lateral de la tipografía, la rotación de la esfera y el resplandor HTML5/CSS3.</p>
+    </section>
+
+    <script>
+        /* Controla la variable CSS --p (0 a 1) según el desplazamiento vertical para potenciar el efecto en cualquier navegador */
+        (function () {
+            const root = document.documentElement; // Referencia al elemento raíz
+            const cueText = document.getElementById('scrollCueText'); // Texto del indicador
+            const cueFill = document.getElementById('scrollCueFill'); // Barra de progreso
+
+            // Actualiza el progreso de scroll de 0 a 1
+            const updateScroll = () => {
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); // Recorrido máximo
+                const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll)); // Normaliza entre 0 y 1
+                root.style.setProperty('--p', progress.toFixed(4)); // Expone --p al CSS
+                const pct = Math.round(progress * 100); // Porcentaje entero
+                if (cueText) cueText.textContent = pct >= 95 ? `Efecto revelado · ${pct}% ✓` : `Desliza para revelar el efecto · ${pct}%`;
+                if (cueFill) cueFill.style.width = `${pct}%`; // Rellena la barra
+            };
+
+            let ticking = false; // Evita cálculos redundantes por frame
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => { updateScroll(); ticking = false; });
+                    ticking = true;
+                }
+            }, { passive: true });
+            updateScroll(); // Estado inicial
+        })();
+    </script>
 </body>
 </html>

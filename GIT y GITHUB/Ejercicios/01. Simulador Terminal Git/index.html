@@ -16,10 +16,12 @@
         /* Normalización base */
         * { box-sizing:border-box; margin:0; padding:0; }
         /* Fondo con patrón de cuadrícula sutil */
-        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:24px 16px 64px; position:relative; overflow-x:hidden; }
+        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; position:relative; overflow-x:hidden; }
         /* Orbes de iluminación ambiental */
         .glow { position:fixed; width:420px; height:420px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        /* Estilos para .glow-1 */
         .glow-1 { background:var(--git); top:-140px; left:-140px; }
+        /* Estilos para .glow-2 */
         .glow-2 { background:var(--cyan); bottom:-140px; right:-140px; }
         /* Contenedor principal centrado */
         .wrap { max-width:1080px; margin:0 auto; position:relative; z-index:1; }
@@ -27,14 +29,19 @@
         .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:24px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
         /* Botones reutilizables */
         .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; transition:all .2s ease; }
+        /* Estilos para .btn:hover */
         .btn:hover { border-color:var(--git); transform:translateY(-1px); }
+        /* Estilos para .btn.primary */
         .btn.primary { background:linear-gradient(135deg, #f05032, #fb7185); border-color:transparent; color:#fff; }
         /* Encabezado */
         .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para h1 */
         h1 { font-size:clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom:6px; }
+        /* Estilos para .sub */
         .sub { color:var(--muted); margin-bottom:20px; }
         /* Barra de progreso de misiones */
         .progress-track { height:8px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; margin-bottom:20px; }
+        /* Estilos para .progress-fill */
         .progress-fill { height:100%; width:0%; background:linear-gradient(90deg, var(--git), var(--ok)); transition:width .3s ease; }
         /* Rejilla de 2 columnas */
         .grid { display:grid; grid-template-columns:1fr 1.25fr; gap:18px; }
@@ -43,39 +50,44 @@
         .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; backdrop-filter:blur(16px); box-shadow:0 18px 40px rgba(0,0,0,.35); }
         /* Tarjeta de cada misión */
         .mission { padding:11px 13px; border-radius:12px; border:1px solid var(--border); margin-bottom:8px; font-size:.92rem; display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(2,6,23,.45); transition:all .2s ease; }
+        /* Estilos para .mission.done */
         .mission.done { border-color:rgba(16,185,129,.45); background:rgba(16,185,129,.12); color:#6ee7b7; }
         /* Ventana tipo macOS para la terminal */
         .term-win { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#04070f; }
+        /* Estilos para .term-bar */
         .term-bar { display:flex; align-items:center; justify-content:space-between; padding:9px 14px; background:rgba(255,255,255,.04); border-bottom:1px solid var(--border); font-family:'Fira Code',monospace; font-size:.76rem; color:var(--muted); }
+        /* Estilos para .dots */
         .dots { display:flex; gap:6px; }
+        /* Estilos para .dot */
         .dot { width:10px; height:10px; border-radius:50%; }
+        /* Estilos para .term */
         .term { padding:14px; font-family:'Fira Code',monospace; font-size:.85rem; height:270px; overflow-y:auto; line-height:1.65; }
         /* Chips de acceso rápido */
         .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+        /* Estilos para .chip */
         .chip { font-family:'Fira Code',monospace; font-size:.74rem; padding:5px 10px; border-radius:999px; background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.3); color:var(--cyan); cursor:pointer; }
+        /* Estilos para .chip:hover */
         .chip:hover { background:rgba(56,189,248,.22); }
         /* Entrada de comandos */
         .prompt-row { display:flex; gap:8px; margin-top:12px; }
+        /* Estilos para .prompt-input */
         .prompt-input { flex:1; background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:#fff; font-family:'Fira Code',monospace; font-size:.9rem; }
+        /* Estilos para .prompt-input:focus */
         .prompt-input:focus { outline:none; border-color:var(--git); }
+        /* Estilos para .state-pill */
         .state-pill { display:inline-block; font-family:'Fira Code',monospace; font-size:.76rem; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:var(--cyan); margin:4px 4px 0 0; }
+        /* Estilos para .win-banner */
         .win-banner { display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; font-weight:600; }
     </style>
+    <link rel="stylesheet" href="../../git-hud.css" />
+    <script src="../../git-hud.js" defer></script>
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
     <div class="wrap">
-        <div class="top">
-            <a class="btn" href="../../../index.html?filter=ejercicios">⬅ Volver a Ejercicios</a>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a class="btn" href="../../02. Primer Repositorio y Commits/index.html">📘 Módulo 02</a>
-                <a class="btn" href="../../Documentacion/index.html">📚 Apuntes Git</a>
-            </div>
-        </div>
-
-        <span class="hero-badge">EJERCICIO 16 · LABORATORIO CLI INTERACTIVO</span>
+        <span class="hero-badge">EJERCICIO 01 · LABORATORIO CLI INTERACTIVO</span>
         <h1>🔀 Simulador Terminal Git</h1>
         <p class="sub">Completa las 5 misiones escribiendo comandos reales o pulsando los atajos sugeridos en la terminal.</p>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -122,6 +134,7 @@
 
         // Estado simulado del repositorio local
         const state = { initialized: false, staged: false, commits: [], branch: "main", branches: ["main"], viewedLog: false };
+        // Referencia o variable de estado local
         const missions = [
             { id: "init", text: "1. Inicializa el repositorio (git init)", check: () => state.initialized },
             { id: "add", text: "2. Prepara index.html y app.js (git add .)", check: () => state.staged || state.commits.length > 0 },
@@ -130,16 +143,24 @@
             { id: "log", text: "5. Consulta el historial (git log)", check: () => state.viewedLog === true }
         ];
 
+        // Referencia o variable de estado local
         const termOut = document.getElementById("termOut");
+        // Referencia o variable de estado local
         const cmdInput = document.getElementById("cmdInput");
+        // Referencia o variable de estado local
         const missionsEl = document.getElementById("missions");
+        // Referencia o variable de estado local
         const liveState = document.getElementById("liveState");
+        // Referencia o variable de estado local
         const progressFill = document.getElementById("progressFill");
+        // Referencia o variable de estado local
         const missionCount = document.getElementById("missionCount");
+        // Referencia o variable de estado local
         const winBanner = document.getElementById("winBanner");
 
         // Imprime una línea en la terminal simulada
         function printLine(text, color = "#e2e8f0") {
+            // Referencia o variable de estado local
             const div = document.createElement("div");
             div.style.color = color;
             div.textContent = text;
@@ -149,8 +170,10 @@
 
         // Actualiza misiones, barra de progreso y estado visual
         function renderUI() {
+            // Referencia o variable de estado local
             let done = 0;
             missionsEl.innerHTML = missions.map(m => {
+                // Referencia o variable de estado local
                 const ok = m.check();
                 if (ok) done++;
                 return `<div class="mission ${ok ? "done" : ""}"><span>${m.text}</span><span>${ok ? "✅" : "⏳"}</span></div>`;
@@ -185,12 +208,14 @@
             } else if (/^git commit -m ["'].+["']$/.test(raw)) {
                 if (!state.staged) { printLine("nothing added to commit (usa git add . primero)", "#fbbf24"); }
                 else {
+                    // Referencia o variable de estado local
                     const msg = raw.match(/["'](.+)["']/)[1];
                     state.commits.unshift({ hash: Math.random().toString(16).slice(2, 9), msg, branch: state.branch });
                     state.staged = false;
                     printLine(`[${state.branch} ${state.commits[0].hash}] ${msg}`, "#10b981");
                 }
             } else if (/^git (switch -c|checkout -b)\s+\S+$/.test(raw)) {
+                // Referencia o variable de estado local
                 const br = raw.split(/\s+/).pop();
                 if (!state.branches.includes(br)) state.branches.push(br);
                 state.branch = br;
@@ -205,14 +230,17 @@
             renderUI();
         }
 
+        // Registra manejador de evento interactivo
         document.getElementById("cmdForm").addEventListener("submit", (e) => {
             e.preventDefault();
+            // Referencia o variable de estado local
             const raw = cmdInput.value.trim();
             if (!raw) return;
             cmdInput.value = "";
             runCommand(raw);
         });
         document.querySelectorAll(".chip[data-cmd]").forEach(btn => {
+            // Registra manejador de evento interactivo
             btn.addEventListener("click", () => runCommand(btn.dataset.cmd));
         });
 

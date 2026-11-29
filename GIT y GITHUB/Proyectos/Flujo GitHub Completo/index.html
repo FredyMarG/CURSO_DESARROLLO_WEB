@@ -13,43 +13,55 @@
         /* Variables de diseño oscuro para GitHub Studio */
         :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(255,255,255,.11); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
         * { box-sizing:border-box; margin:0; padding:0; }
-        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:24px 16px 64px; position:relative; overflow-x:hidden; }
+        /* Estilos para body */
+        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; position:relative; overflow-x:hidden; }
+        /* Estilos para .glow */
         .glow { position:fixed; width:420px; height:420px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        /* Estilos para .glow-1 */
         .glow-1 { background:var(--git); top:-140px; left:-140px; }
+        /* Estilos para .glow-2 */
         .glow-2 { background:var(--cyan); bottom:-140px; right:-140px; }
+        /* Estilos para .wrap */
         .wrap { max-width:1140px; margin:0 auto; position:relative; z-index:1; }
+        /* Estilos para .top */
         .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
+        /* Estilos para .btn */
         .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; transition:all .2s ease; }
+        /* Estilos para .btn:hover */
         .btn:hover { border-color:var(--git); }
+        /* Estilos para .btn.primary */
         .btn.primary { background:linear-gradient(135deg, #f05032, #fb7185); border-color:transparent; color:#fff; }
+        /* Estilos para .hero-badge */
         .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para .grid */
         .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:18px; margin-top:18px; }
         @media (max-width:880px){ .grid{ grid-template-columns:1fr; } }
+        /* Estilos para .card */
         .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(16px); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+        /* Estilos para input, select */
         input, select { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:#0b1120; color:#fff; font-family:'Outfit',sans-serif; margin-top:6px; }
         /* Grafo visual de nodos de commits */
         .graph-lane { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; background:#04070f; border:1px solid var(--border); border-radius:12px; margin-top:10px; }
+        /* Estilos para .node */
         .node { font-family:'Fira Code',monospace; font-size:.75rem; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,.16); border:1px solid rgba(56,189,248,.4); color:var(--cyan); }
+        /* Estilos para .node.feat */
         .node.feat { background:rgba(240,80,50,.16); border-color:rgba(240,80,50,.45); color:#fb923c; }
+        /* Estilos para .node.tag */
         .node.tag { background:rgba(16,185,129,.16); border-color:rgba(16,185,129,.45); color:#6ee7b7; }
+        /* Estilos para pre */
         pre { background:#04070f; border:1px solid var(--border); border-radius:12px; padding:14px; font-family:'Fira Code',monospace; font-size:.82rem; line-height:1.6; overflow-x:auto; white-space:pre-wrap; margin-top:10px; }
+        /* Estilos para .log-box */
         .log-box { max-height:175px; overflow-y:auto; }
     </style>
+    <link rel="stylesheet" href="../../git-hud.css" />
+    <script src="../../git-hud.js" defer></script>
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
     <div class="wrap">
-        <div class="top">
-            <a class="btn" href="../../../index.html?filter=proyectos">⬅ Volver a Proyectos</a>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a class="btn" href="../index.html">📂 Exhibición Git</a>
-                <a class="btn" href="../../Documentacion/index.html">📚 Apuntes Git</a>
-            </div>
-        </div>
-
-        <span class="hero-badge">PROYECTO 32 · GITHUB WORKFLOW STUDIO</span>
+        <span class="hero-badge">PROYECTO 01 · GITHUB WORKFLOW STUDIO</span>
         <h1>🚀 Flujo GitHub Completo</h1>
         <p style="color:var(--muted);margin-top:6px;">Practica el ciclo profesional de principio a fin con grafo visual de ramas y genera los archivos base listos para tu próximo repositorio en GitHub.</p>
 
@@ -91,9 +103,12 @@
 
         // Estado del flujo GitHub Flow
         const flow = { main: ["c1 init"], branch: null, feat: [], prOpen: false, minor: 0, logs: [] };
+        // Referencia o variable de estado local
         const visualGraph = document.getElementById("visualGraph");
+        // Referencia o variable de estado local
         const logEl = document.getElementById("flowLog");
 
+        // Función auxiliar reutilizable
         function addLog(msg) {
             flow.logs.unshift(`[${new Date().toLocaleTimeString()}] ${msg}`);
             renderFlow();
@@ -101,8 +116,10 @@
 
         // Dibuja los nodos visuales de main, rama feat y tag SemVer
         function renderFlow() {
+            // Referencia o variable de estado local
             const tag = `v1.${flow.minor}.0`;
             const mainNodes = flow.main.map(c => `<span class="node">${c}</span>`).join(" → ");
+            // Referencia o variable de estado local
             const featNodes = flow.branch
                 ? `<div style="width:100%;margin-top:6px;">🌿 <strong>${flow.branch}</strong>: ${flow.feat.map(f => `<span class="node feat">${f}</span>`).join(" → ") || '<span class="muted">sin commits</span>'} ${flow.prOpen ? ' · <span class="node tag">PR Abierto</span>' : ''}</div>`
                 : "";
@@ -110,21 +127,25 @@
             logEl.textContent = flow.logs.join("\n") || "Pulsa el paso 1 para iniciar el flujo.";
         }
 
+        // Registra manejador de evento interactivo
         document.getElementById("stepBranch").onclick = () => {
             flow.branch = "feat/api";
             flow.feat = [];
             addLog("$ git switch -c feat/api");
         };
+        // Registra manejador de evento interactivo
         document.getElementById("stepCommit").onclick = () => {
             if (!flow.branch) { addLog("⚠️ Crea primero la rama en el paso 1."); return; }
             flow.feat.push("f" + (flow.feat.length + 1));
             addLog('$ git add . && git commit -m "feat: nueva funcionalidad"');
         };
+        // Registra manejador de evento interactivo
         document.getElementById("stepPush").onclick = () => {
             if (!flow.branch || !flow.feat.length) { addLog("⚠️ Haz al menos un commit en la rama."); return; }
             flow.prOpen = true;
             addLog("$ git push -u origin feat/api -> PR abierto en GitHub");
         };
+        // Registra manejador de evento interactivo
         document.getElementById("stepMerge").onclick = () => {
             if (!flow.prOpen) { addLog("⚠️ Abre primero el Pull Request en el paso 3."); return; }
             flow.minor++;
@@ -132,6 +153,7 @@
             flow.branch = null;
             flow.feat = [];
             flow.prOpen = false;
+            // Referencia o variable de estado local
             const tag = `v1.${flow.minor}.0`;
             addLog(`✅ PR fusionado en main -> $ git tag -a ${tag} -m "Release ${tag}"`);
         };
@@ -139,11 +161,16 @@
 
         // Generador de Kit (.gitignore + README.md + plantilla PR)
         const projName = document.getElementById("projName");
+        // Referencia o variable de estado local
         const projStack = document.getElementById("projStack");
+        // Referencia o variable de estado local
         const kitOut = document.getElementById("kitOut");
 
+        // Función auxiliar reutilizable
         function updateKit() {
+            // Referencia o variable de estado local
             const name = (projName.value || "mi-proyecto").trim();
+            // Referencia o variable de estado local
             const ignore = projStack.value === "node"
                 ? "node_modules/\n.env\n.env.local\ndist/\n*.log"
                 : ".DS_Store\n*.log\n.vscode/";
@@ -165,7 +192,9 @@ git remote add origin https://github.com/tu-usuario/${name}.git
 git push -u origin main`;
         }
 
+        // Registra manejador de evento interactivo
         [projName, projStack].forEach(el => el.addEventListener("input", updateKit));
+        // Registra manejador de evento interactivo
         document.getElementById("copyKit").onclick = () => {
             navigator.clipboard?.writeText(kitOut.textContent);
             document.getElementById("copyMsg").textContent = "✅ ¡Copiado al portapapeles!";

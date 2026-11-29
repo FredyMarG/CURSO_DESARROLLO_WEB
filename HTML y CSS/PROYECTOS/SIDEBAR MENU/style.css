@@ -25,13 +25,17 @@ label, .sidebar-nav{ /* Regla de estilo para label, .sidebar-nav */
 
 
 
-/* Estilos globales del documento: tipografía, color de fondo y espaciado base. */
+/* Estilos globales del documento: tema oscuro HTML5 y CSS3 para Sidebar Menu. */
 body{ /* Regla de estilo para body */
-    --bg-color: color-mix(in srgb, #f62 70%, #fff); /* Variable CSS personalizada (--bg-color) */
-    --sidebar-color: #fff; /* Variable CSS personalizada (--sidebar-color) */
-    --darkcolor: #f62; /* Variable CSS personalizada (--darkcolor) */
-    --text-color: #444; /* Variable CSS personalizada (--text-color) */
-    background-color: var(--bg-color); /* Color de fondo */
+    --bg-color: #070a13; /* Fondo oscuro unificado */
+    --sidebar-color: #0f172a; /* Superficie oscura de la barra lateral */
+    --darkcolor: #38bdf8; /* Azul CSS3 para acentos */
+    --text-color: #e2e8f0; /* Texto claro legible */
+    background:
+        radial-gradient(circle at 20% 18%, rgba(249, 115, 22, 0.14), transparent 36%),
+        radial-gradient(circle at 84% 24%, rgba(56, 189, 248, 0.14), transparent 38%),
+        #070a13; /* Fondo oscuro con destellos HTML5 y CSS3 */
+    min-height: 100vh; /* Altura mínima de pantalla */
 }
 
 
@@ -40,10 +44,15 @@ body{ /* Regla de estilo para body */
 
 /* Estilos del selector .sidebar. */
 .sidebar{ /* Regla de estilo para .sidebar */
-    background-color: var(--sidebar-color); /* Color de fondo */
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(7, 10, 19, 0.98)); /* Panel oscuro neón */
+    border-right: 1px solid rgba(56, 189, 248, 0.42); /* Borde neón CSS3 */
+    box-shadow: 8px 0 36px rgba(56, 189, 248, 0.16); /* Resplandor lateral */
     position: fixed; /* Define el esquema de posicionamiento */
+    top: 0; /* Alineado arriba */
+    left: 0; /* Alineado a la izquierda */
+    z-index: 80; /* Por encima del banner superior */
     height: 100dvh; /* Alto del elemento */
-    width: clamp(220px, 20vw,300px); /* Ancho del elemento */
+    width: clamp(220px, 20vw, 300px); /* Ancho del elemento */
     font-size: clamp(1rem, 2.2vw, 3rem); /* Tamaño de fuente */
     display: flex; /* Define el tipo de caja/layout */
     flex-direction: column; /* Dirección del eje principal flex */
@@ -77,11 +86,14 @@ body{ /* Regla de estilo para body */
     display: flex; /* Define el tipo de caja/layout */
     align-items: center; /* Alineación en el eje cruzado */
     text-transform: uppercase; /* Transformación de mayúsculas/minúsculas */
-    font-size: .9rem; /* Tamaño de fuente */
-    padding-right: 6px; /* Relleno interior derecho */
-    color: var(--darkcolor); /* Color del texto */
+    font-size: .92rem; /* Tamaño de fuente legible */
+    font-weight: 600; /* Seminegrita nítida */
+    letter-spacing: 0.04em; /* Espaciado limpio */
+    padding: 2px 12px 2px 6px; /* Relleno interior */
+    color: #bae6fd; /* Cian neón suave muy legible */
     border-radius: 36px 0 0 36px; /* Redondeo de esquinas */
     position: relative; /* Define el esquema de posicionamiento */
+    transition: all 0.2s ease; /* Transición suave al pasar el ratón */
 }
 
 
@@ -89,23 +101,31 @@ body{ /* Regla de estilo para body */
 /* Estilos del selector .sidebar-item span. */
 .sidebar-item span{ /* Regla de estilo para .sidebar-item span */
     padding: 12px; /* Relleno interior */
-    font-size: 2rem; /* Tamaño de fuente */
+    font-size: 1.75rem; /* Ícono nítido */
+    color: #38bdf8; /* Azul neón CSS3 */
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.6); /* Brillo neón en iconos */
 }
 
 
 
 /* Estilos del selector .sidebar-item a. */
 .sidebar-item a{ /* Regla de estilo para .sidebar-item a */
-    color:inherit ; /* Color del texto */
-    text-decoration: none; /* Decoración del texto */
+    color: inherit; /* Hereda color neón */
+    text-decoration: none; /* Sin subrayado */
 }
 
 
 
 /* Estado o pseudo-clase .sidebar-item:hover: estilo cuando el usuario interactúa. */
 .sidebar-item:hover{ /* Regla de estilo para .sidebar-item:hover */
-    background-color: var(--bg-color); /* Color de fondo */
-    color: var(--sidebar-color); /* Color del texto */
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.26), rgba(249, 115, 22, 0.22)); /* Resplandor HTML5/CSS3 */
+    color: #ffffff; /* Blanco puro en hover */
+    box-shadow: inset 4px 0 0 #38bdf8, 0 0 22px rgba(56, 189, 248, 0.28); /* Borde y halo neón */
+}
+
+.sidebar-item:hover span { /* Brillo naranja HTML5 al pasar el ratón */
+    color: #fb923c; /* Naranja neón */
+    text-shadow: 0 0 14px rgba(249, 115, 22, 0.75); /* Resplandor naranja */
 }
 
 .sidebar-item::before,
@@ -234,54 +254,32 @@ input[type="checkbox"]{ /* Regla de estilo para input[type="checkbox"] */
 
 
 
-/* Estilos del selector .sidebar label. */
+/* Estilos del selector .sidebar label (botón X neón de cierre). */
 .sidebar label{ /* Regla de estilo para .sidebar label */
     position: relative; /* Define el esquema de posicionamiento */
-    color: var(--sidebar-color); /* Color del texto */
-    background-color: var(--bg-color); /* Color de fondo */
-    font-size: 2rem; /* Tamaño de fuente */
-    border-radius: 50%; /* Redondeo de esquinas */
-    padding: .4rem; /* Relleno interior */
+    color: #04070f; /* Ícono oscuro de máximo contraste */
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9); /* Fondo cian neón */
+    border: 2px solid #e0f2fe; /* Aro luminoso */
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.85); /* Halo neón azul */
+    font-size: 1.45rem; /* Tamaño nítido del símbolo */
+    font-weight: 800; /* Trazo grueso */
+    border-radius: 50%; /* Botón circular */
+    padding: .45rem; /* Relleno interior */
+    cursor: pointer; /* Manita interactiva */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Animación suave */
 }
 
-.sidebar label::before,
-
-
-/* Pseudo-elemento .sidebar label::after: agrega contenido o decoración adicional. */
-.sidebar label::after{ /* Regla de estilo para .sidebar label::after */
-    content: ''; /* Contenido generado para pseudoelemento */
-    background-color: transparent; /* Color de fondo */
-    position: absolute; /* Define el esquema de posicionamiento */
-    width: 10px; /* Ancho del elemento */
-    height: 25px; /* Alto del elemento */
+.sidebar label:hover { /* Efecto neón intenso al pasar el ratón */
+    transform: scale(1.08); /* Ligero zoom */
+    box-shadow: 0 0 26px rgba(56, 189, 248, 1); /* Halo completo */
 }
 
-
-
-/* Pseudo-elemento .sidebar label::before: agrega contenido o decoración adicional. */
-.sidebar label::before{ /* Regla de estilo para .sidebar label::before */
-    top: -25px; /* Desplazamiento superior */
-    left: 19px; /* Desplazamiento izquierdo */
-    border-bottom-right-radius: 25px; /* Propiedad CSS: border-bottom-right-radius */
-    box-shadow: 4px 4px 0px 4px var(--bg-color); /* Sombra proyectada */
-}
-
-
-
-/* Pseudo-elemento .sidebar label::after: agrega contenido o decoración adicional. */
-.sidebar label::after{ /* Regla de estilo para .sidebar label::after */
-    bottom: -25px; /* Desplazamiento inferior */
-    left: 19px; /* Desplazamiento izquierdo */
-    border-top-right-radius: 25px; /* Propiedad CSS: border-top-right-radius */
-    box-shadow: 4px -4px 0px 4px var(--bg-color); /* Sombra proyectada */
-}
-
-
-
-/* Estado o pseudo-clase input[type="checkbox"]:checked ~ label: estilo cuando el usuario interactúa. */
+/* Estado o pseudo-clase input[type="checkbox"]:checked ~ label (botón > neón naranja al colapsar). */
 input[type="checkbox"]:checked ~ label{ /* Regla de estilo para input[type="checkbox"]:checked ~ label */
-    color: var(--bg-color); /* Color del texto */
-    background-color: var(--sidebar-color); /* Color de fondo */
+    color: #070a13; /* Flecha oscura de alto contraste */
+    background: linear-gradient(135deg, #fb923c, #f97316); /* Fondo naranja neón HTML5 */
+    border-color: #ffedd5; /* Aro luminoso cálido */
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.9); /* Halo neón naranja */
 }
 
 input[type="checkbox"]:checked ~ label::before,

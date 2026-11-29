@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes y emojis -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario Semántico y Validación | HTML y CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/174/174854.png" />
+    <link rel="stylesheet" href="../html-ejercicios-hud.css" />
+    <script src="../html-ejercicios-hud.js" defer></script>
+    <style>
+        /* Variables visuales HTML5 (Naranja) + CSS3 (Azul) */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(249,115,22,.28); --html:#f97316; --css:#38bdf8; --ok:#10b981; --err:#f87171; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Estilos para body */
+        body {
+            background:radial-gradient(circle at 14% 12%, rgba(249,115,22,.16), transparent 40%),
+                       radial-gradient(circle at 86% 84%, rgba(56,189,248,.14), transparent 42%),
+                       var(--bg);
+            color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px;
+        }
+        /* Estilos para .wrap */
+        .wrap { max-width:980px; margin:0 auto; }
+        /* Estilos para .hero-badge */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(249,115,22,.14); border:1px solid rgba(249,115,22,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para h1 */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Estilos para .sub */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Estilos para .grid */
+        .grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; }
+        @media (max-width:840px){ .grid{ grid-template-columns:1fr; } }
+        /* Estilos para .card */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
+        /* Estilos para label */
+        label { display:block; font-size:.9rem; font-weight:600; margin-top:12px; }
+        /* Estilos para input */
+        input { width:100%; padding:10px 12px; margin-top:6px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:#04070f; color:#fff; font-family:'Outfit',sans-serif; }
+        /* Pseudoclases nativas :valid e :invalid */
+        input:user-valid { border-color:var(--ok); }
+        /* Estilos para input:user-invalid */
+        input:user-invalid { border-color:var(--err); }
+        /* Estilos para .btn */
+        .btn { margin-top:16px; background:linear-gradient(135deg, #ea580c, #f97316); color:#fff; border:none; border-radius:10px; padding:10px 18px; font-weight:700; cursor:pointer; }
+        /* Estilos para .check-item */
+        .check-item { padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.1); margin-top:8px; font-size:.88rem; background:#04070f; }
+        /* Estilos para .fb */
+        .fb { margin-top:12px; padding:10px 12px; border-radius:10px; display:none; font-size:.9rem; }
+        /* Estilos para .fb.ok */
+        .fb.ok { display:block; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <span class="hero-badge">EJERCICIO 02 · HTML5 · FORMULARIOS Y VALIDACIÓN</span>
+        <h1>📝 Formulario Semántico y Validación Nativa</h1>
+        <p class="sub">Prueba en vivo cómo funcionan los atributos nativos (<code>required</code>, <code>type="email"</code>, <code>minlength</code>, <code>pattern</code>) junto a <code>:user-valid</code> / <code>:user-invalid</code>.</p>
+
+        <div class="grid">
+            <section class="card">
+                <form id="demoForm">
+                    <label for="fName">Nombre completo (mínimo 3 caracteres)</label>
+                    <input id="fName" name="nombre" type="text" required minlength="3" placeholder="Ej. Laura Gómez" />
+
+                    <label for="fEmail">Correo electrónico válido</label>
+                    <input id="fEmail" name="correo" type="email" required placeholder="laura@ejemplo.com" />
+
+                    <label for="fCode">Código de curso (pattern: 3 letras + 3 números, ej. WEB101)</label>
+                    <input id="fCode" name="codigo" type="text" required pattern="[A-Za-z]{3}[0-9]{3}" placeholder="WEB101" />
+
+                    <button type="submit" class="btn">✅ Enviar con Validación Nativa</button>
+                </form>
+                <div id="formFb" class="fb"></div>
+            </section>
+
+            <section class="card">
+                <h2 style="font-size:1.05rem;margin-bottom:8px;">♿ Checklist Semántico Aplicado</h2>
+                <div class="check-item">✅ Cada <code>&lt;input&gt;</code> tiene su <code>&lt;label for="..."&gt;</code></div>
+                <div class="check-item">✅ Validación sin JS usando <code>required</code>, <code>minlength</code> y <code>pattern</code></div>
+                <div class="check-item">✅ Feedback visual CSS con <code>:user-valid</code> y <code>:user-invalid</code></div>
+                <div class="check-item">✅ Lectura estructurada con <code>new FormData(form)</code></div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        "use strict"; // Activa el modo estricto de JavaScript
+
+        // Referencia o variable de estado local
+        const form = document.getElementById("demoForm");
+        // Referencia o variable de estado local
+        const fb = document.getElementById("formFb");
+
+        // Captura el envío solo cuando la validación nativa HTML5 ya pasó
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            // Referencia o variable de estado local
+            const datos = Object.fromEntries(new FormData(form).entries());
+            fb.className = "fb ok";
+            fb.textContent = `✅ Formulario válido enviado: ${datos.nombre} (${datos.correo}) — Código ${datos.codigo}`;
+        });
+    </script>
+</body>
+</html>

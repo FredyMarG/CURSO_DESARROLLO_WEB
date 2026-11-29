@@ -1,62 +1,77 @@
 <!DOCTYPE html>
 <!-- CURSO_WEB_DOC_HTML v1
      Archivo: HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html
-     Título: Menu de Acordeon
-     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
-     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+     Título: Acordeón Semántico (<details> y <summary>)
+     Propósito: preguntas frecuentes accesibles sin JavaScript usando etiquetas nativas HTML5.
 -->
-<!-- CURSO_WEB_HTML_STRUCT v1 -->
-
-
-<html lang="en">
+<html lang="es">
 <head>
-<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
-
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8"><link rel="stylesheet" href="style.css">
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu de Acordeon</title>
+    <title>Acordeón Semántico (&lt;details&gt;) | HTML y CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../ejercicios-hud.css">
     <script src="../../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%2310b981'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%93%82%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/174/174854.png" />
 </head>
 <body data-hud-title="Acordeón Nativo (details)" data-hud-desc="Preguntas frecuentes accesibles usando únicamente las etiquetas semánticas <details> y <summary>." data-hud-back="../../index.html" data-hud-portal="../../../index.html">
-    <!-- Aquí comienza el contenido visible de la página. -->
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+    <main class="wrap">
+        <!-- Cabecera uniforme del proyecto -->
+        <header class="hero-head">
+            <span class="hero-badge">PROYECTO 01 · HTML5 &amp; CSS3 · &lt;DETAILS&gt; Y &lt;SUMMARY&gt;</span>
+            <h1>📂 Acordeón Semántico Nativo</h1>
+            <p class="sub">Componente FAQ accesible y desplegable sin una sola línea de JavaScript usando <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code> y transiciones CSS.</p>
+        </header>
 
-    <!-- Elemento estructural de navegación o sección informativa. -->
-    <div class="faq">
-        <details>
-            <summary>
-                <b>01</b> - ¿El evento es GRATUITO?
-            </summary>
-    <!-- Contenido interno del bloque que se muestra al usuario. -->
-            <div class="content">
-                Si, el evento es  completamente gratuito.
-            La única condición es estar inscrito
-            </div>
-        </details>
-        <details>
-            <summary>
-                <b>02</b> - ¿Debo ser mayor de edad?
-            </summary>
-    <!-- Contenido interno del bloque que se muestra al usuario. -->
-            <div class="content">
-                Los menores de 16 deben ir acompañados de un mayor
-            </div>
-        </details>
-        <details>
-            <summary>
-                <b>03</b> - ¿Que actividades habrá?
-            </summary>
-    <!-- Contenido interno del bloque que se muestra al usuario. -->
-            <div class="content">
-                Habrá una feria de empleo, una hackaton, charlas y workshops interactivos y muchas cosas más.
-            </div>
-        </details>
-        
-    </div>
+        <!-- Contenedor principal del acordeón -->
+        <section class="faq" aria-label="Preguntas frecuentes">
+            <details open>
+                <summary>
+                    <span class="num">01</span>
+                    <span class="q-text">¿El curso y sus proyectos son gratuitos?</span>
+                    <span class="chev" aria-hidden="true">+</span>
+                </summary>
+                <div class="content">
+                    Sí, todo el material práctico de HTML5, CSS3, JavaScript, Git y Node.js está organizado paso a paso para practicar en local sin costo.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <span class="num">02</span>
+                    <span class="q-text">¿Por qué usar &lt;details&gt; en lugar de &lt;div&gt;?</span>
+                    <span class="chev" aria-hidden="true">+</span>
+                </summary>
+                <div class="content">
+                    Las etiquetas nativas ofrecen navegación por teclado (<code>Enter</code> / <code>Space</code>) y estado accesible para lectores de pantalla automáticamente.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <span class="num">03</span>
+                    <span class="q-text">¿Cómo se anima la apertura del contenido?</span>
+                    <span class="chev" aria-hidden="true">+</span>
+                </summary>
+                <div class="content">
+                    Con el selector de atributo <code>details[open]</code> puedes rotar el icono indicador y animar suavemente la aparición del bloque <code>.content</code>.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <span class="num">04</span>
+                    <span class="q-text">¿Puedo agrupar varios acordeones exclusivos?</span>
+                    <span class="chev" aria-hidden="true">+</span>
+                </summary>
+                <div class="content">
+                    Sí: en HTML moderno basta asignar el mismo atributo <code>name="faq"</code> a cada <code>&lt;details&gt;</code> para que al abrir uno se cierre el anterior.
+                </div>
+            </details>
+        </section>
+    </main>
 </body>
-<!-- Cierre del documento HTML -->
 </html>

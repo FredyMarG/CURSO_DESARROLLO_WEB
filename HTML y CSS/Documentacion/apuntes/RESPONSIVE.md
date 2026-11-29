@@ -681,3 +681,6 @@ Dominar estos conceptos convierte el responsive en una **base obligatoria** para
 | `@media (hover: hover)` / `(pointer: coarse)` | Evita hovers pegados en táctil y amplía áreas táctiles |
 | `@media (prefers-color-scheme: dark)` | Respeta el tema oscuro del sistema operativo |
 | `img { max-width: 100%; height: auto; }` | Evita que las imágenes desborden contenedores pequeños |
+
+## Práctica interactiva recomendada
+- Simula viewports y `clamp()` en **Ejercicio 12 — Responsive Media y Clamp** (`HTML y CSS/Ejercicios/08. Responsive Media y Clamp/index.html`).

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transiciones y Keyframes | HTML y CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+    <link rel="stylesheet" href="../html-ejercicios-hud.css" />
+    <script src="../html-ejercicios-hud.js" defer></script>
+    <style>
+        /* Estilos para :root */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.26); --css:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Estilos para body */
+        body { background:radial-gradient(circle at 14% 12%, rgba(56,189,248,.16), transparent 40%), radial-gradient(circle at 86% 84%, rgba(249,115,22,.14), transparent 42%), var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
+        /* Estilos para .wrap */
+        .wrap { max-width:960px; margin:0 auto; }
+        /* Estilos para .hero-badge */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para h1 */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Estilos para .sub */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Estilos para .card */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
+        /* Estilos para .track */
+        .track { height:120px; background:#04070f; border-radius:14px; border:1px solid var(--border); display:flex; align-items:center; padding:18px; margin-top:14px; }
+        /* Estilos para .ball */
+        .ball { width:64px; height:64px; border-radius:16px; background:linear-gradient(135deg, #38bdf8, #f97316); display:flex; align-items:center; justify-content:center; font-weight:800; }
+        /* Estilos para @keyframes slideBounce */
+        @keyframes slideBounce {
+            /* Estilos para 0% */
+            0% { transform: translateX(0) rotate(0deg); }
+            /* Estilos para 50% */
+            50% { transform: translateX(260px) rotate(180deg) scale(1.1); }
+            /* Estilos para 100% */
+            100% { transform: translateX(0) rotate(360deg); }
+        }
+        /* Estilos para select */
+        select { background:#04070f; color:#fff; border:1px solid var(--border); border-radius:8px; padding:8px 12px; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <span class="hero-badge">EJERCICIO 07 · CSS3 · ANIMACIONES 60 FPS</span>
+        <h1>🎬 Transiciones, Curvas y Keyframes</h1>
+        <p class="sub">Prueba curvas de aceleración (<code>linear</code>, <code>ease-in-out</code>, <code>cubic-bezier</code>) animando únicamente <code>transform</code>.</p>
+
+        <section class="card">
+            <label>Curva <code>animation-timing-function</code>:
+                <select id="curve">
+                    <option value="ease-in-out">ease-in-out</option>
+                    <option value="linear">linear</option>
+                    <option value="cubic-bezier(0.68, -0.55, 0.27, 1.55)">cubic-bezier (rebote elástico)</option>
+                </select>
+            </label>
+            <div class="track">
+                <div id="ball" class="ball" style="animation: slideBounce 2.2s ease-in-out infinite;">CSS</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        "use strict"; // Activa modo estricto
+
+        // Registra manejador de evento interactivo
+        document.getElementById("curve").addEventListener("change", (e) => {
+            document.getElementById("ball").style.animationTimingFunction = e.target.value;
+        });
+    </script>
+</body>
+</html>

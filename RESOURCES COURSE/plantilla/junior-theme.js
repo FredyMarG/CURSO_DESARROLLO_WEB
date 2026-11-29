@@ -17,30 +17,10 @@
      */
     (function setJuniorTopicTabIcon() {
         const key = `${parts.join('/')} ${document.title}`.toLowerCase(); // Texto normalizado para coincidencia temática
-        // Tabla ordenada de coincidencias: [expresión regular, símbolo/emoji, color acento para texto]
-        const JUNIOR_ICONS = [
-            [/variable/, '📦', '#38bdf8'],
-            [/operador/, '⚖️', '#a855f7'],
-            [/condicional/, '🔀', '#f59e0b'],
-            [/m[eé]todo.*array|array.*m[eé]todo/, '🧰', '#10b981'],
-            [/array/, '🧺', '#38bdf8'],
-            [/bucle|for|while/, '🔄', '#10b981'],
-            [/funci/, 'ƒx', '#38bdf8'],
-            [/poo|objeto/, '🏗️', '#f59e0b'],
-            [/cadena|string/, '🔤', '#a855f7'],
-            [/math|matem/, '🧮', '#f43f5e'],
-            [/consola/, '>_', '#10b981'],
-            [/dom/, '🌳', '#10b981']
-        ];
-        const match = JUNIOR_ICONS.find(([re]) => re.test(key));
-        const symbol = match ? match[1] : 'JS'; // Símbolo temático o respaldo JS
-        const accent = match ? match[2] : '#f7df1e'; // Color del símbolo cuando es texto (ej. ƒx, >_)
-        const fontSize = symbol.length > 1 ? 40 : 52; // Ajusta tamaño para símbolos de 2 caracteres
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Fira Code,Arial,sans-serif" font-weight="800" font-size="${fontSize}" fill="${accent}">${symbol}</text></svg>`;
-
+        // Asigna el icono oficial de JavaScript en Flaticon para la pestaña del navegador
         const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' });
-        link.type = 'image/svg+xml';
-        link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+        link.type = 'image/png';
+        link.href = 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png';
     })();
 
     // Paleta de 5 temas neón intercambiables en módulos Junior

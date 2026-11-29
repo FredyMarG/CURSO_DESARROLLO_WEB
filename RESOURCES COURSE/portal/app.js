@@ -1288,7 +1288,7 @@ const modules = [
   {
     cat: "master",
     title: "Documentación Completa Master Level",
-    tag: "23 Guías MD",
+    tag: "24 Guías MD",
     desc: "Todas las guías teóricas, ejercicios y cheatsheets de Master Level (incluyendo Cookies y Objeto Screen).",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/index.html",
   },
@@ -1452,372 +1452,486 @@ const modules = [
     desc: "Compacta commits con squash/drop, cierra Issues con Closes #35 y valida tu PR.",
     href: "GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html",
   },
-  // 05–15: Ejercicios Junior Level
   {
     cat: "ejercicios",
-    title: "05. Helados y Precios",
+    title: "05. Cherry-Pick y Git Bisect",
+    tag: "Git",
+    desc: "Rescata commits específicos con cherry-pick y localiza bugs en el historial con búsqueda binaria.",
+    href: "GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html",
+  },
+  // 01–08: Ejercicios HTML y CSS
+  {
+    cat: "ejercicios",
+    title: "01. Reto Flexbox y CSS Grid",
+    tag: "CSS",
+    desc: "Completa retos interactivos de maquetación con Flexbox y CSS Grid viendo el resultado en vivo.",
+    href: "HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "02. Formulario Semántico y Validación",
+    tag: "HTML",
+    desc: "Practica <label>, required, minlength, pattern y pseudoclases :user-valid / :user-invalid.",
+    href: "HTML y CSS/Ejercicios/02. Formulario Semantico y Validacion/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "03. HTML Semántico y Accesibilidad",
+    tag: "HTML",
+    desc: "Refactoriza <div> genéricos a <header>, <nav>, <main>, <article>, <footer> y alt accesibles.",
+    href: "HTML y CSS/Ejercicios/03. HTML Semantico y Accesibilidad/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "04. Box Model y Especificidad CSS",
+    tag: "CSS",
+    desc: "Simula content-box vs border-box y compara la especificidad de selectores y :where().",
+    href: "HTML y CSS/Ejercicios/04. Box Model y Especificidad CSS/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "05. Position y Z-Index",
+    tag: "CSS",
+    desc: "Controla anclajes relative/absolute y el orden de apilamiento entre capas z-index.",
+    href: "HTML y CSS/Ejercicios/05. Position y Z-Index/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "06. Variables CSS y Modo Oscuro",
+    tag: "CSS",
+    desc: "Cambia temas claro/oscuro con [data-theme] y actualiza Custom Properties en tiempo real.",
+    href: "HTML y CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "07. Transiciones y Keyframes",
+    tag: "CSS",
+    desc: "Prueba curvas linear, ease-in-out y cubic-bezier animando transform a 60 FPS.",
+    href: "HTML y CSS/Ejercicios/07. Transiciones y Keyframes/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "08. Responsive Media y Clamp",
+    tag: "CSS",
+    desc: "Simula anchos móvil/tablet/escritorio viendo adaptarse columnas y tipografía clamp().",
+    href: "HTML y CSS/Ejercicios/08. Responsive Media y Clamp/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "09. Container Queries y Selector :has()",
+    tag: "CSS",
+    desc: "Adapta tarjetas al ancho de su contenedor con @container y estiliza al padre con :has().",
+    href: "HTML y CSS/Ejercicios/09. Container Queries y Selector Has/index.html",
+  },
+  // 01–15: Ejercicios JavaScript (Junior y Mid Level)
+  {
+    cat: "ejercicios",
+    title: "01. Helados y Precios",
     tag: "Junior",
     desc: "Condicionales y selección de productos según dinero disponible.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html",
   },
   {
     cat: "ejercicios",
-    title: "06. Fiesta y Entrada",
+    title: "02. Fiesta y Entrada",
     tag: "Junior",
     desc: "Control de edad y horario con funciones y condicionales.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/2 Fiesta y Entrada/index.html",
   },
   {
     cat: "ejercicios",
-    title: "07. Control de Asistencia",
+    title: "03. Control de Asistencia",
     tag: "Junior",
     desc: "Registro de asistencia con bucles y arreglos.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/3 Asistencia/index.html",
   },
   {
     cat: "ejercicios",
-    title: "08. Calculadora Básica",
+    title: "04. Calculadora Básica",
     tag: "Junior",
     desc: "Operaciones aritméticas básicas mediante funciones.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/4 Calculadora Básica/index.html",
   },
   {
     cat: "ejercicios",
-    title: "09. Celular Nuevo (POO)",
+    title: "05. Celular Nuevo (POO)",
     tag: "Junior",
     desc: "Modelado de dispositivos con clases y métodos.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/5 Celular Nuevo/index.html",
   },
   {
     cat: "ejercicios",
-    title: "10. Apps Celular Nuevo",
+    title: "06. Apps Celular Nuevo",
     tag: "Junior",
     desc: "Simulación de descarga e instalación de aplicaciones.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/6 Apps Celular Nuevo/index.html",
   },
   {
     cat: "ejercicios",
-    title: "11. Calculadora Avanzada",
+    title: "07. Calculadora Avanzada",
     tag: "Junior",
     desc: "Potencias y raíces usando el objeto Math.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/7 Calculadora Avanzada/index.html",
   },
   {
     cat: "ejercicios",
-    title: "12. Materias y Profesores",
+    title: "08. Materias y Profesores",
     tag: "Junior",
     desc: "Búsqueda y filtrado sobre arreglos de datos.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/8 Materias y Profesores/index.html",
   },
   {
     cat: "ejercicios",
-    title: "13. Inscripción de Materias",
+    title: "09. Inscripción de Materias",
     tag: "Junior",
     desc: "Validación de cupos e inscripción dinámica.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/9 Inscripción de Materias/index.html",
   },
   {
     cat: "ejercicios",
-    title: "14. Nota Final Consola",
+    title: "10. Nota Final Consola",
     tag: "Junior",
     desc: "Cálculo de resultados y estilos en console.log.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/10 Nota Final Consola/index.html",
   },
   {
     cat: "ejercicios",
-    title: "15. Ordenar Tareas",
+    title: "11. Ordenar Tareas",
     tag: "Junior",
     desc: "Planificación y agrupación de actividades diarias.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/11 Ordenar Tareas/index.html",
   },
-  // 16–19: Ejercicios Mid Level
+  // Ejercicios Mid Level
   {
     cat: "ejercicios",
-    title: "16. Comprar Computador",
+    title: "12. Comprar Computador",
     tag: "Mid",
     desc: "Práctica de objetos, condiciones y presupuesto en pantalla.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/1 Comprar Computador/index.html",
   },
   {
     cat: "ejercicios",
-    title: "17. Mostrar Datos Web",
+    title: "13. Mostrar Datos Web",
     tag: "Mid",
     desc: "Renderizado dinámico de información en el DOM.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/2 Mostrar Datos Web/index.html",
   },
   {
     cat: "ejercicios",
-    title: "18. Materia Pendiente",
+    title: "14. Materia Pendiente",
     tag: "Mid",
     desc: "Validación de formularios y gestión de materias.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/3 Materia Pendiente/index.html",
   },
   {
     cat: "ejercicios",
-    title: "19. Promedio de Notas",
+    title: "15. Promedio de Notas",
     tag: "Mid",
     desc: "Cálculo y validación de promedios con manejo de errores.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/5 Promedio de Notas Corrección/index.html",
   },
+  {
+    cat: "ejercicios",
+    title: "16. Métodos de Arrays e Inmutabilidad",
+    tag: "Mid",
+    desc: "Transforma y totaliza colecciones con .map(), .filter(), .reduce() y desestructuración sin mutar.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Metodos de Arrays e Inmutabilidad/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "17. Delegación de Eventos y closest()",
+    tag: "Mid",
+    desc: "Controla listas dinámicas con un único addEventListener padre y e.target.closest().",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Delegacion de Eventos y Closest/index.html",
+  },
+  {
+    cat: "ejercicios",
+    title: "18. Fetch API y Estados de UI",
+    tag: "Mid",
+    desc: "Controla estados cargando, éxito, vacío, error y cancelación limpia con AbortController.",
+    href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/8 Fetch y Estados de UI/index.html",
+  },
 
   // --- SECCIÓN: PROYECTOS INTEGRADORES (PROGRESIÓN: GIT → HTML/CSS → JS → NODE.JS) ---
-  // 00–03: Exhibiciones por bloque
+  // Exhibiciones por bloque
   {
     cat: "proyectos",
-    title: "00. Exhibición de Proyectos Git y GitHub",
+    title: "Exhibición de Proyectos Git y GitHub",
     tag: "Proyecto Git",
     desc: "Portafolio práctico de Git: simulador terminal, resolución de conflictos y flujo GitHub.",
     href: "GIT y GITHUB/Proyectos/index.html",
   },
   {
     cat: "proyectos",
-    title: "01. Proyectos HTML y CSS (Exhibición)",
-    tag: "Proyecto",
-    desc: "Exhibición visual de los 11 proyectos prácticos de HTML5 y CSS3.",
+    title: "Exhibición de Proyectos HTML y CSS",
+    tag: "Proyecto CSS",
+    desc: "Exhibición visual de los 12 proyectos prácticos de HTML5 y CSS3.",
     href: "HTML y CSS/PROYECTOS/index.html",
   },
   {
     cat: "proyectos",
-    title: "02. Exhibición de Proyectos JS",
-    tag: "Proyecto",
-    desc: "Exhibición visual de las 16 aplicaciones y proyectos prácticos de JavaScript.",
+    title: "Exhibición de Proyectos JS",
+    tag: "Proyecto JS",
+    desc: "Exhibición visual de las 18 aplicaciones y proyectos prácticos de JavaScript.",
     href: "JAVASCRIPT/PROYECTOS/index.html",
   },
   {
     cat: "proyectos",
-    title: "03. Exhibición de Proyectos Node.js",
-    tag: "Proyecto Node.js",
+    title: "Exhibición de Proyectos Node.js",
+    tag: "Proyecto Node",
     desc: "Exhibición del proyecto integrador de Node.js nativo: API HTTP, persistencia JSON, NDJSON y testing.",
     href: "NODE/Proyectos/index.html",
   },
   // 04–06: Proyectos Git y GitHub
   {
     cat: "proyectos",
-    title: "04. Flujo GitHub Completo (Studio)",
+    title: "01. Flujo GitHub Completo (Studio)",
     tag: "Proyecto Git",
     desc: "Simulador GitHub Flow + SemVer y generador de .gitignore + README.md para tus repos.",
     href: "GIT y GITHUB/Proyectos/Flujo GitHub Completo/index.html",
   },
   {
     cat: "proyectos",
-    title: "05. Simulador de Git Flow",
+    title: "02. Simulador de Git Flow",
     tag: "Proyecto Git",
     desc: "Carriles visuales de main, develop, feature/*, release/* y hotfix/* con tags SemVer.",
     href: "GIT y GITHUB/Proyectos/02. Simulador de Git Flow/index.html",
   },
   {
     cat: "proyectos",
-    title: "06. Inspector .gitignore y Conventional Commits",
+    title: "03. Inspector .gitignore y Conventional Commits",
     tag: "Proyecto Git",
     desc: "Prueba reglas .gitignore en vivo y calcula el impacto SemVer de tus Conventional Commits.",
     href: "GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html",
   },
-  // 07–17: Proyectos HTML y CSS
+  // 01–11: Proyectos HTML y CSS
   {
     cat: "proyectos",
-    title: "07. Accordion (Summary)",
-    tag: "Proyecto",
+    title: "01. Accordion (Summary)",
+    tag: "Proyecto HTML",
     desc: "Acordeón semántico nativo usando <details> y <summary>.",
     href: "HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html",
   },
   {
     cat: "proyectos",
-    title: "08. Accordion Menu (Divs)",
-    tag: "Proyecto",
+    title: "02. Accordion Menu (Divs)",
+    tag: "Proyecto CSS",
     desc: "Acordeón interactivo construido con contenedores div.",
     href: "HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html",
   },
   {
     cat: "proyectos",
-    title: "09. Chatbox",
-    tag: "Proyecto",
+    title: "03. Chatbox",
+    tag: "Proyecto CSS",
     desc: "Interfaz de mensajería moderna con Flexbox y burbujas.",
     href: "HTML y CSS/PROYECTOS/CHATBOX/index.html",
   },
   {
     cat: "proyectos",
-    title: "10. Flipper Card 3D",
-    tag: "Proyecto",
+    title: "04. Flipper Card 3D",
+    tag: "Proyecto CSS",
     desc: "Efecto de rotación 3D con perspectiva CSS.",
     href: "HTML y CSS/PROYECTOS/FLIPPER CARD/index.html",
   },
   {
     cat: "proyectos",
-    title: "11. Tarjeta de Presentación",
-    tag: "Proyecto",
+    title: "05. Tarjeta de Presentación",
+    tag: "Proyecto CSS",
     desc: "Maquetación de tarjeta de perfil con Box Model, sombras, border-radius: 50% y variantes de color.",
     href: "HTML y CSS/03. CSS BASICO/11. Ejercicios/Tarjeta de presentacion/index.html",
   },
   {
     cat: "proyectos",
-    title: "12. One View Page",
-    tag: "Proyecto",
+    title: "06. One View Page",
+    tag: "Proyecto CSS",
     desc: "Maquetación de pantalla completa con diseño limpio.",
     href: "HTML y CSS/PROYECTOS/ONE VIEW PAGE/index.html",
   },
   {
     cat: "proyectos",
-    title: "13. Sidebar Menu",
-    tag: "Proyecto",
+    title: "07. Sidebar Menu",
+    tag: "Proyecto CSS",
     desc: "Barra de navegación lateral adaptable con transiciones.",
     href: "HTML y CSS/PROYECTOS/SIDEBAR MENU/index.html",
   },
   {
     cat: "proyectos",
-    title: "14. Web Page",
-    tag: "Proyecto",
+    title: "08. Web Page",
+    tag: "Proyecto CSS",
     desc: "Sitio web completo estructurado con Grid y Flexbox.",
     href: "HTML y CSS/PROYECTOS/WEB PAGE/index.html",
   },
   {
     cat: "proyectos",
-    title: "15. Web Page Animations",
-    tag: "Proyecto",
+    title: "09. Web Page Animations",
+    tag: "Proyecto CSS",
     desc: "Transiciones y @keyframes aplicados a una landing page.",
     href: "HTML y CSS/PROYECTOS/WEB PAGE ANIMATIONS/index.html",
   },
   {
     cat: "proyectos",
-    title: "16. Ventana Modal (<dialog> + BEM)",
-    tag: "Proyecto",
+    title: "10. Ventana Modal (<dialog> + BEM)",
+    tag: "Proyecto HTML",
     desc: "Construcción de una ventana modal accesible con <dialog>, position y metodología BEM.",
     href: "HTML y CSS/04. CSS avanzado/14. Ejercicios/Ventana Modal/modal.html",
   },
   {
     cat: "proyectos",
-    title: "17. Holy Grail Layout",
-    tag: "Proyecto",
+    title: "11. Holy Grail Layout",
+    tag: "Proyecto CSS",
     desc: "Estructura clásica de cabecera, 3 columnas fluidas y pie de página con CSS Grid.",
     href: "HTML y CSS/10. Responsive Design/09. Holi Grail/holigrail.html",
   },
-  // 18: Proyecto Junior Level
   {
     cat: "proyectos",
-    title: "18. La Llave Correcta",
+    title: "12. Pricing Cards (CSS Puro)",
+    tag: "Proyecto CSS",
+    desc: "Tabla comparativa de planes en CSS Grid con switch Mensual/Anual interactivo usando :has() y :checked.",
+    href: "HTML y CSS/PROYECTOS/PRICING CARDS/index.html",
+  },
+  // 01–16: Proyectos JavaScript
+  {
+    cat: "proyectos",
+    title: "01. La Llave Correcta",
     tag: "Proyecto Junior",
     desc: "Creación dinámica de tarjetas seleccionables en el DOM.",
     href: "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/12 La LLave Correcta/index.html",
   },
-  // 19–21: Proyectos Mid Level
+  // Proyectos Mid Level
   {
     cat: "proyectos",
-    title: "19. Recuperación por Docente",
+    title: "02. Recuperación por Docente",
     tag: "Proyecto Mid",
     desc: "Asignación y control de estado académico.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/4 Recuperacion de Materia por Docente/index.html",
   },
   {
     cat: "proyectos",
-    title: "20. Notas de Cofla",
+    title: "03. Notas de Cofla",
     tag: "Proyecto Mid",
     desc: "Promesas y asincronía simulando obtención de calificaciones.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Notas de Cofla/index.html",
   },
   {
     cat: "proyectos",
-    title: "21. Compañeros de Cofla",
+    title: "04. Compañeros de Cofla",
     tag: "Proyecto Mid",
     desc: "Consumo asíncrono de datos con Fetch/Axios.",
     href: "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Compañeros de Cofla Htdocs/index.html",
   },
-  // 22–30: Proyectos Master Level
+  // Proyectos Master Level
   {
     cat: "proyectos",
-    title: "22. Reloj Digital (Date)",
+    title: "05. Reloj Digital (Date)",
     tag: "Proyecto Master",
     desc: "Reloj digital en tiempo real con setInterval.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Reloj/index.html",
   },
   {
     cat: "proyectos",
-    title: "23. Idioma con LocalStorage",
+    title: "06. Idioma con LocalStorage",
     tag: "Proyecto Master",
     desc: "Selector bilingüe persistente con modal animado.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Local Storage/index.html",
   },
   {
     cat: "proyectos",
-    title: "24. Drag & Drop File Reader",
+    title: "07. Drag & Drop File Reader",
     tag: "Proyecto Master",
     desc: "Carga de archivos con barra de progreso animada.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Drag & Drop File Reader/index.html",
   },
   {
     cat: "proyectos",
-    title: "25. Texturizador Drag & Drop",
+    title: "08. Texturizador Drag & Drop",
     tag: "Proyecto Master",
     desc: "Aplicación de texturas por arrastre con dataTransfer.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Texturizador/index.html",
   },
   {
     cat: "proyectos",
-    title: "26. Galería Dinámica",
+    title: "09. Galería Dinámica",
     tag: "Proyecto Master",
     desc: "Bento Grid interactivo con FileReader y Lightbox.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Galeria Dinamica/index.html",
   },
   {
     cat: "proyectos",
-    title: "27. Lazy Load con IntersectionObserver",
+    title: "10. Lazy Load con IntersectionObserver",
     tag: "Proyecto Master",
     desc: "Carga progresiva de 45 publicaciones con animación al scroll.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Intersection Objects Lazyload/index.html",
   },
   {
     cat: "proyectos",
-    title: "28. CRUD con IndexedDB",
+    title: "11. CRUD con IndexedDB",
     tag: "Proyecto Master",
     desc: "Gestor persistente de nombres en IndexedDB.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/IndexedDB/index.html",
   },
   {
     cat: "proyectos",
-    title: "29. Uso de Cookies (Consentimiento)",
+    title: "12. Uso de Cookies (Consentimiento)",
     tag: "Proyecto Master",
     desc: "Modal interactivo de aceptación de cookies con expiración UTC y estado neón.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Uso de Cookies/index.html",
   },
   { // Ejercicio interactivo de pizarra 2D con HTML5 Canvas API
     cat: "proyectos",
-    title: "30. Web Paint (Canvas 2D)",
+    title: "13. Web Paint (Canvas 2D)",
     tag: "Proyecto Master",
     desc: "Pizarra interactiva con pincel, borrador, grosor, Deshacer (Ctrl+Z) y descarga PNG.",
     href: "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Web Paint/index.html",
   },
   { // Proyecto práctico de gestor de finanzas personales con Canvas y localStorage
     cat: "proyectos",
-    title: "31. Finanzas APP",
+    title: "14. Finanzas APP",
     tag: "Proyecto JS",
     desc: "Control de ingresos y gastos con separador de miles en vivo, localStorage y gráfico Canvas.",
     href: "JAVASCRIPT/PROYECTOS/Finanzas APP/index.html",
   },
   { // Proyecto práctico de buscador de películas en vivo con OMDb API, Debounce y <dialog>
     cat: "proyectos",
-    title: "32. Buscador de Películas",
+    title: "15. Buscador de Películas",
     tag: "Proyecto JS",
     desc: "Buscador CineSearch con Debounce, fetch a OMDb API y modal nativo HTML5.",
     href: "JAVASCRIPT/PROYECTOS/Buscador de Peliculas/index.html",
   },
   { // Proyecto práctico de tablero Kanban con Drag & Drop nativo y localStorage
     cat: "proyectos",
-    title: "33. Tablero Kanban",
+    title: "16. Tablero Kanban",
     tag: "Proyecto JS",
     desc: "Organizador de tareas en 3 columnas con Drag & Drop nativo y persistencia localStorage.",
     href: "JAVASCRIPT/PROYECTOS/Tablero Kanban/index.html",
   },
-  // 34: Proyecto Node.js
+  { // Proyecto práctico de tienda con carrito persistente en localStorage
+    cat: "proyectos",
+    title: "17. Mini E-Commerce (Carrito)",
+    tag: "Proyecto JS",
+    desc: "Catálogo filtrable con búsqueda en vivo, carrito persistente en localStorage y totales con Intl.NumberFormat.",
+    href: "JAVASCRIPT/PROYECTOS/Mini Ecommerce/index.html",
+  },
+  { // Proyecto práctico de evaluación cronometrada con temporizador y ranking
+    cat: "proyectos",
+    title: "18. Quiz Técnico Interactivo",
+    tag: "Proyecto JS",
+    desc: "Cuestionario de HTML, CSS y JS con temporizador, racha de aciertos y Top 5 en localStorage.",
+    href: "JAVASCRIPT/PROYECTOS/Quiz Tecnico/index.html",
+  },
+  // 01: Proyecto Node.js
   {
     cat: "proyectos",
-    title: "34. Gestor de Tareas (Node.js)",
-    tag: "Proyecto Node.js",
+    title: "01. Gestor de Tareas (Node.js)",
+    tag: "Proyecto Node",
     desc: "Interfaz web + API HTTP nativa (node:http), persistencia JSON, auditoría NDJSON y EventEmitter.",
     href: "NODE/Proyectos/Tareas/public/index.html",
   },
 ];
 
-// Iconos oficiales tomados de Flaticon (Git, HTML5, CSS3, JavaScript y Node.js) con carga diferida
+// Iconos oficiales tomados de Flaticon (Git, GitHub, HTML5, CSS3, JavaScript y Node.js) con carga diferida
 const TECH_ICONS = {
   git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" alt=""></span>',
+  github: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt=""></span>',
   html: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/174/174854.png" alt=""></span>',
   css: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt=""></span>',
   js: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt=""></span>',
@@ -1826,66 +1940,61 @@ const TECH_ICONS = {
 
 // Función auxiliar que determina qué icono de tecnología corresponde a cada tarjeta del portal
 function getCardTechIcon(item) { // Define función reutilizable
-  // Si pertenece a Git y GitHub o apunta a la carpeta GIT y GITHUB/, usamos el icono de Git
-  if (item.cat === "git" || item.href.startsWith("GIT y GITHUB/")) return TECH_ICONS.git; // Evalúa condición lógica
+  const titleLower = item.title.toLowerCase(); // Título normalizado para coincidir con el icono exacto
+  // Si pertenece a Git y GitHub o apunta a GIT y GITHUB/, distinguimos Git vs GitHub vs ambos
+  if (item.cat === "git" || item.href.startsWith("GIT y GITHUB/")) {
+    if (titleLower.includes("git y github")) return TECH_ICONS.git + TECH_ICONS.github;
+    if (titleLower.includes("github") || titleLower.includes("pull request")) return TECH_ICONS.github;
+    return TECH_ICONS.git;
+  }
   // Si pertenece a Node.js o apunta a la carpeta NODE/, usamos el icono oficial de Node.js
   if (item.cat === "node" || item.href.startsWith("NODE/")) return TECH_ICONS.node; // Evalúa condición lógica
   // Si pertenece a cualquier nivel de JavaScript o apunta a JAVASCRIPT/, usamos el icono oficial JS
   if (item.cat === "master" || item.cat === "mid" || item.cat === "junior" || item.href.startsWith("JAVASCRIPT/")) return TECH_ICONS.js; // Evalúa condición lógica
-  // Si es un proyecto de HTML y CSS, mostramos ambos iconos (HTML5 y CSS3) juntos
-  if (item.cat === "proyectos" && item.href.startsWith("HTML y CSS/")) return TECH_ICONS.html + TECH_ICONS.css; // Evalúa condición lógica
-  // Si el módulo es específicamente de HTML, usamos el icono naranja de HTML5
-  if (/html/i.test(item.title) && !/css/i.test(item.title)) return TECH_ICONS.html; // Evalúa condición lógica
+  // Si el título menciona tanto HTML como CSS o es un proyecto HTML y CSS, mostramos ambos iconos juntos
+  if ((item.cat === "proyectos" && item.href.startsWith("HTML y CSS/")) || (/html/i.test(item.title) && /css/i.test(item.title))) return TECH_ICONS.html + TECH_ICONS.css; // Evalúa condición lógica
+  // Si el módulo o ejercicio es de HTML o Formularios HTML5, usamos el icono naranja de HTML5
+  if (/html/i.test(item.title) || item.href.includes("05. Formularios") || item.href.includes("02. Formulario Semantico")) return TECH_ICONS.html; // Evalúa condición lógica
   // Si es un módulo de CSS, Flexbox, Grid, Animaciones, Responsive o Funciones Avanzadas, usamos el icono azul CSS3
   if (item.cat === "htmlcss" || item.cat === "proyectos") return TECH_ICONS.css; // Evalúa condición lógica
   // Respaldo por defecto
   return ""; // Retorna el resultado de la función
 }
 
+// Tabla de correspondencia entre palabras clave y emoji temático para ejercicios/proyectos
+const TOPIC_ICON_RULES = [
+  ["cherry", "🍒"], ["bisect", "🍒"], ["container", "📦"], [":has", "📦"],
+  ["arrays", "🧩"], ["delegación", "🎯"], ["fetch api", "🌐"],
+  ["pricing", "💳"], ["e-commerce", "🛒"], ["carrito", "🛒"], ["quiz", "⏱️"],
+  ["helado", "🍦"], ["fiesta", "🎉"], ["asistencia", "📋"], ["calculadora", "🧮"],
+  ["celular", "📱"], ["materia", "📚"], ["inscripción", "📚"], ["recuperación", "📚"],
+  ["nota", "🎓"], ["promedio", "🎓"], ["tareas", "✅"], ["computador", "💻"],
+  ["datos web", "🌐"], ["llave", "🔑"], ["compañeros", "👥"], ["reloj", "⏰"],
+  ["idioma", "🌍"], ["drag", "🖱️"], ["texturizador", "🖱️"], ["galería", "🖼️"],
+  ["lazy", "🖼️"], ["indexeddb", "🗄️"], ["cookies", "🍪"], ["paint", "🎨"],
+  ["finanzas", "💰"], ["películas", "🎬"], ["kanban", "🗂️"], ["accordion", "📂"],
+  ["chatbox", "💬"], ["flipper", "🃏"], ["one view", "📄"], ["sidebar", "📑"],
+  ["animations", "✨"], ["web page", "🖥️"], ["exhibición", "🧩"], ["proyectos html", "🧩"],
+  ["terminal git", "💻"], ["conflicto", "⚔️"], ["stash", "⏪"], ["rescate", "⏪"],
+  ["rebase", "🧬"], ["pull request", "🧬"], ["flujo github", "🚀"], ["git flow", "🏗️"],
+  [".gitignore", "🛡️"], ["inspector", "🛡️"], ["tarjeta", "🪪"], ["modal", "🪟"],
+  ["holy grail", "🏛️"], ["flexbox", "📐"], ["formulario", "📝"],
+  ["semántico y accesibilidad", "🧱"], ["box model", "📦"], ["position", "📌"],
+  ["variables css", "🎛️"], ["transiciones", "🎬"], ["responsive", "📱"]
+];
+
 // Función auxiliar que asigna un icono temático acorde al contenido de cada ejercicio o proyecto
 function getTopicIcon(item) { // Define función reutilizable
-  // Solo aplicamos icono temático adicional en ejercicios y proyectos
-  if (item.cat !== "ejercicios" && item.cat !== "proyectos") return ""; // Evalúa condición lógica
-  // Normalizamos el título a minúsculas para comparar palabras clave
-  const t = item.title.toLowerCase(); // Declara e inicializa variable local
-  if (t.includes("helado")) return "🍦"; // Helados y Precios
-  if (t.includes("fiesta")) return "🎉"; // Fiesta y Entrada
-  if (t.includes("asistencia")) return "📋"; // Control de Asistencia
-  if (t.includes("calculadora")) return "🧮"; // Calculadora Básica / Avanzada
-  if (t.includes("celular")) return "📱"; // Celular Nuevo / Apps Celular
-  if (t.includes("materia") || t.includes("inscripción") || t.includes("recuperación")) return "📚"; // Materias / Inscripción / Recuperación
-  if (t.includes("nota") || t.includes("promedio")) return "🎓"; // Nota Final / Promedio / Notas de Cofla
-  if (t.includes("tareas")) return "✅"; // Ordenar Tareas
-  if (t.includes("computador")) return "💻"; // Comprar Computador
-  if (t.includes("datos web")) return "🌐"; // Mostrar Datos Web
-  if (t.includes("llave")) return "🔑"; // La Llave Correcta
-  if (t.includes("compañeros")) return "👥"; // Compañeros de Cofla
-  if (t.includes("reloj")) return "⏰"; // Reloj Digital
-  if (t.includes("idioma")) return "🌍"; // Idioma con LocalStorage
-  if (t.includes("drag") || t.includes("texturizador")) return "🖱️"; // Drag & Drop / Texturizador
-  if (t.includes("galería") || t.includes("lazy")) return "🖼️"; // Galería Dinámica / Lazy Load
-  if (t.includes("indexeddb")) return "🗄️"; // CRUD con IndexedDB
-  if (t.includes("cookies")) return "🍪"; // Uso de Cookies
-  if (t.includes("paint")) return "🎨"; // Web Paint
-  if (t.includes("finanzas")) return "💰"; // Finanzas APP
-  if (t.includes("películas")) return "🎬"; // Buscador de Películas
-  if (t.includes("kanban")) return "🗂️"; // Tablero Kanban
-  if (t.includes("accordion")) return "📂"; // Accordion Menu
-  if (t.includes("chatbox")) return "💬"; // Chatbox
-  if (t.includes("flipper")) return "🃏"; // Flipper Card 3D
-  if (t.includes("one view")) return "📄"; // One View Page
-  if (t.includes("sidebar")) return "📑"; // Sidebar Menu
-  if (t.includes("animations")) return "✨"; // Web Page Animations
-  if (t.includes("web page")) return "🖥️"; // Web Page
-  if (t.includes("proyectos html")) return "🧩"; // Proyectos HTML y CSS (Guía)
-  // Icono genérico por defecto si no coincide ninguna palabra clave
-  return "⚡"; // Retorna icono por defecto
+  if (item.cat !== "ejercicios" && item.cat !== "proyectos") return ""; // Solo aplica en ejercicios y proyectos
+  const t = item.title.toLowerCase(); // Normaliza el título para comparar palabras clave
+  const hit = TOPIC_ICON_RULES.find(([kw]) => t.includes(kw)); // Busca coincidencia en la tabla
+  return hit ? hit[1] : "⚡"; // Retorna el emoji encontrado o el icono por defecto
 }
 
 // Diccionario que asigna un título legible con su icono oficial a cada categoría del portal
 const titles = {
   // Encabezado para Git y GitHub
-  git: `${TECH_ICONS.git} Git y GitHub Profesional — Control de Versiones`,
+  git: `${TECH_ICONS.git}${TECH_ICONS.github} Git y GitHub Profesional — Control de Versiones`,
   // Encabezado para Node.js con hexágono verde N
   node: `${TECH_ICONS.node} Node.js — Backend y Entorno de Ejecución`,
   // Encabezado para Master Level con icono oficial JS
@@ -1899,7 +2008,7 @@ const titles = {
   // Encabezado para HTML y CSS con iconos oficiales H y CSS
   htmlcss: `${TECH_ICONS.html}${TECH_ICONS.css} HTML5 y CSS3`,
   // Encabezado para Proyectos Integradores
-  proyectos: `${TECH_ICONS.html}${TECH_ICONS.css}${TECH_ICONS.js} Proyectos Integradores — HTML/CSS, JavaScript y Node.js`,
+  proyectos: `${TECH_ICONS.git}${TECH_ICONS.github}${TECH_ICONS.html}${TECH_ICONS.css}${TECH_ICONS.js}${TECH_ICONS.node} Proyectos Integradores — Git, HTML/CSS, JavaScript y Node.js`,
 };
 
 // Referencia al contenedor principal donde se inyectan las secciones y tarjetas
@@ -1972,9 +2081,13 @@ function render() { // Define función reutilizable
     // Si ningún módulo coincide en esta categoría, no creamos sección vacía
     if (items.length === 0) return; // Evalúa condición lógica
 
-    // Ordena numéricamente Ejercicios (01–15) y Proyectos (01–20) según el avance del curso
+    // Ordena numéricamente Ejercicios y Proyectos (dejando los Exhibidores primero si no llevan número)
     if (cat === "ejercicios" || cat === "proyectos") { // Evalúa condición lógica
-      items.sort((a, b) => parseInt(a.title, 10) - parseInt(b.title, 10));
+      items.sort((a, b) => {
+        const na = parseInt(a.title, 10);
+        const nb = parseInt(b.title, 10);
+        return (Number.isNaN(na) ? 0 : na) - (Number.isNaN(nb) ? 0 : nb);
+      });
     }
 
     // Creamos el elemento <section> contenedor de la categoría
@@ -2036,49 +2149,108 @@ function render() { // Define función reutilizable
       sec.appendChild(jsBar);
     }
 
-    // Creamos el contenedor en cuadrícula para las tarjetas de esta categoría
-    const grid = document.createElement("div"); // Declara e inicializa variable local
-    // Asignamos la clase CSS de rejilla responsiva
-    grid.className = "grid";
-    // Fragmento local para insertar todas las tarjetas de la sección juntas
-    const gridFrag = document.createDocumentFragment(); // Crea fragmento de cuadrícula
+    // Tabla de correspondencia entre etiqueta tecnológica y clase CSS de color
+    const TAG_CLASS_RULES = [
+      ["Git", "tag-git"],
+      ["HTML", "tag-html"],
+      ["CSS", "tag-css"],
+      ["JS", "tag-js"],
+      ["Junior", "tag-js"],
+      ["Mid", "tag-js"],
+      ["Master", "tag-js"],
+      ["Node", "tag-node"],
+      ["MD", "tag-doc"],
+    ];
 
-    // Recorremos cada módulo filtrado para construir su tarjeta clicable
-    items.forEach((item) => {
-      // Creamos un enlace <a> para que toda la tarjeta sea navegable
-      const a = document.createElement("a"); // Declara e inicializa variable local
-      // Asignamos la clase CSS de tarjeta estilo Glassmorphism
-      a.className = "card" + (progressMap[item.href]?.completed ? " card-done" : "");
-      // Codificamos la ruta para manejar espacios y caracteres especiales en la URL
-      a.href = encodeURI(item.href);
-      // Detectamos si la etiqueta corresponde a documentación o proyectos para darle color distinto
-      const isDoc = item.tag.includes("MD") || item.tag === "Proyecto"; // Declara e inicializa variable local
-      const done = progressMap[item.href]?.completed; // Declara e inicializa variable local
-      const doneMark = done ? ' <span title="Completado">✅</span>' : ''; // Declara e inicializa variable local
-      // Obtenemos el icono temático (para ejercicios/proyectos) y el icono oficial del lenguaje en tamaño compacto
-      const topicIcon = getTopicIcon(item); // Declara e inicializa variable local
-      const techIcon = getCardTechIcon(item).replace(/class="tech-icon"/g, 'class="tech-icon tech-icon-sm"'); // Declara e inicializa variable local
-      // Construimos el HTML interno de la tarjeta con icono temático + icono del lenguaje + título
-      a.innerHTML = `
+    // Devuelve la clase visual de la píldora según la tecnología del recurso
+    const getTagClass = (tag) => {
+      const match = TAG_CLASS_RULES.find(([key]) => tag.includes(key)); // Busca coincidencia en tabla
+      return match ? match[1] : (tag === "Proyecto" ? "tag-doc" : ""); // Clase encontrada o respaldo
+    };
+
+    // Helper reutilizable para construir una rejilla de tarjetas a partir de un arreglo de ítems
+    const buildGrid = (list) => {
+      const grid = document.createElement("div"); // Contenedor en cuadrícula
+      grid.className = "grid"; // Clase responsiva del portal
+      const gridFrag = document.createDocumentFragment(); // Fragmento para minimizar reflujos del DOM
+
+      list.forEach((item) => {
+        const a = document.createElement("a"); // Tarjeta navegable completa
+        a.className = "card" + (progressMap[item.href]?.completed ? " card-done" : ""); // Marca completado si aplica
+        a.href = encodeURI(item.href); // Codifica espacios y acentos en la URL
+        const tagClass = getTagClass(item.tag); // Clase cromática de la píldora
+        const doneMark = progressMap[item.href]?.completed ? ' <span title="Completado">✅</span>' : ''; // Indicador de completado
+        const topicIcon = getTopicIcon(item); // Icono temático por proyecto/ejercicio
+        const techIcon = getCardTechIcon(item).replace(/class="tech-icon"/g, 'class="tech-icon tech-icon-sm"'); // Icono compacto del lenguaje
+        a.innerHTML = `
                 <div class="card-top">
                     <span class="card-title">${topicIcon ? topicIcon + " " : ""}${techIcon} ${item.title}${doneMark}</span>
-                    <span class="tag ${isDoc ? "tag-doc" : ""}">${item.tag}</span>
+                    <span class="tag ${tagClass}">${item.tag}</span>
                 </div>
                 <p class="card-desc">${item.desc}</p>
             `;
-      // Añadimos la tarjeta al fragmento de cuadrícula
-      gridFrag.appendChild(a); // Inserta nodo en el fragmento
-    });
+        gridFrag.appendChild(a); // Agrega tarjeta al fragmento
+      });
 
-    // Insertamos todas las tarjetas de una sola vez en la cuadrícula
-    grid.appendChild(gridFrag); // Inserta fragmento en el DOM
-    // Insertamos la cuadrícula dentro de la sección
-    sec.appendChild(grid);
+      grid.appendChild(gridFrag); // Monta todas las tarjetas juntas
+      return grid; // Retorna rejilla lista
+    };
+
+    // Helper compartido para agrupar tarjetas por bloque tecnológico con divisores visuales
+    const appendTopicGroups = (targetSec, list, groups) => {
+      groups.forEach((grp) => {
+        const grpItems = list.filter((it) => it.href.startsWith(grp.prefix)); // Filtra ítems del bloque
+        if (grpItems.length === 0) return; // Omite bloques vacíos bajo búsqueda/subfiltro
+        const divider = document.createElement("div"); // Separador visual entre tecnologías
+        divider.className = "projects-divider";
+        const span = document.createElement("span"); // Texto seguro del divisor
+        span.textContent = `${grp.label} (${grpItems.length})`;
+        divider.appendChild(span);
+        targetSec.appendChild(divider); // Inserta divisor
+        targetSec.appendChild(buildGrid(grpItems)); // Inserta rejilla del bloque
+      });
+    };
+
+    // En Proyectos y Ejercicios separamos por tema; en el resto mostramos una rejilla directa
+    if (cat === "proyectos") {
+      const showcases = items.filter((it) => it.title.startsWith("Exhibición")); // Exhibidores superiores
+      const projects = items.filter((it) => !it.title.startsWith("Exhibición")); // Proyectos individuales
+      if (showcases.length > 0) sec.appendChild(buildGrid(showcases));
+
+      appendTopicGroups(sec, projects, [
+        { label: "🔀 Proyectos Git y GitHub", prefix: "GIT y GITHUB/" },
+        { label: "🎨 Proyectos HTML y CSS", prefix: "HTML y CSS/" },
+        { label: "🟨 Proyectos JavaScript", prefix: "JAVASCRIPT/" },
+        { label: "🟢 Proyectos Node.js", prefix: "NODE/" },
+      ]);
+    } else if (cat === "ejercicios") {
+      appendTopicGroups(sec, items, [
+        { label: "🔀 Ejercicios Git y GitHub", prefix: "GIT y GITHUB/" },
+        { label: "🎨 Ejercicios HTML y CSS", prefix: "HTML y CSS/" },
+        { label: "🟨 Ejercicios JavaScript", prefix: "JAVASCRIPT/" },
+      ]);
+    } else {
+      sec.appendChild(buildGrid(items)); // Rejilla directa para módulos teóricos
+    }
     // Añadimos la sección al fragmento principal
     portalFrag.appendChild(sec); // Inserta sección en el fragmento
   });
+  // Si ningún módulo coincide con la búsqueda o filtro, mostramos un estado vacío amigable
+  if (portalFrag.children.length === 0) {
+    const empty = document.createElement("div"); // Tarjeta de estado vacío
+    empty.className = "portal-empty";
+    empty.innerHTML = `<p>No se encontraron recursos para tu búsqueda actual.</p><button type="button" class="filter-btn active" id="btnResetPortalFilters">↺ Ver todos los recursos</button>`;
+    portalFrag.appendChild(empty);
+  }
   // Insertamos todas las secciones en el portal en una sola operación DOM
   portal.appendChild(portalFrag); // Inserta fragmento completo en el DOM
+  document.getElementById("btnResetPortalFilters")?.addEventListener("click", () => {
+    searchInput.value = "";
+    activeFilter = "all";
+    projectSubFilter = "all";
+    filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+    render();
+  });
 }
 
 
@@ -2181,6 +2353,16 @@ document.querySelectorAll(".path-step").forEach((stepBtn) => {
     portal.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
+
+// Botón flotante para volver arriba suavemente al explorar el portal largo
+const topBtn = document.createElement("button"); // Botón flotante superior
+topBtn.type = "button";
+topBtn.className = "portal-top-btn";
+topBtn.setAttribute("aria-label", "Volver arriba");
+topBtn.textContent = "↑ Subir";
+topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+document.body.appendChild(topBtn);
+window.addEventListener("scroll", () => topBtn.classList.toggle("visible", window.scrollY > 420), { passive: true });
 
 // Ejecutamos el renderizado inicial al cargar la página
 render();

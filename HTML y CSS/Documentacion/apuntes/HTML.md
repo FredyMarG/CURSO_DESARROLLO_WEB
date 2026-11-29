@@ -994,3 +994,6 @@ El contenido dentro de `<template>` no se renderiza ni ejecuta scripts al cargar
 | `<template>` | Fragmento HTML inerte listo para clonar desde JavaScript |
 | `<script type="module">` | Carga ES Modules en paralelo con ejecución diferida y scope propio |
 | `aria-label` / `aria-live` | Mejora accesibilidad en controles sin texto y regiones dinámicas |
+
+## Práctica interactiva recomendada
+- Refactoriza un HTML genérico en **Ejercicio 07 — HTML Semántico y Accesibilidad** (`HTML y CSS/Ejercicios/03. HTML Semantico y Accesibilidad/index.html`).

@@ -13,39 +13,53 @@
         /* Variables visuales del tablero Git Flow */
         :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(255,255,255,.11); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
         * { box-sizing:border-box; margin:0; padding:0; }
-        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:24px 16px 64px; position:relative; overflow-x:hidden; }
+        /* Estilos para body */
+        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; position:relative; overflow-x:hidden; }
+        /* Estilos para .glow */
         .glow { position:fixed; width:420px; height:420px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        /* Estilos para .glow-1 */
         .glow-1 { background:var(--git); top:-140px; left:-140px; }
+        /* Estilos para .glow-2 */
         .glow-2 { background:var(--cyan); bottom:-140px; right:-140px; }
+        /* Estilos para .wrap */
         .wrap { max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+        /* Estilos para .top */
         .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
+        /* Estilos para .btn */
         .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; }
+        /* Estilos para .btn:hover */
         .btn:hover { border-color:var(--git); }
+        /* Estilos para .btn.primary */
         .btn.primary { background:linear-gradient(135deg, #f05032, #fb7185); border-color:transparent; color:#fff; }
+        /* Estilos para .hero-badge */
         .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para .card */
         .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; margin-top:16px; backdrop-filter:blur(16px); }
+        /* Estilos para .lane */
         .lane { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:12px; border-radius:12px; border:1px solid var(--border); background:#04070f; margin-top:10px; font-family:'Fira Code',monospace; font-size:.8rem; }
+        /* Estilos para .lane-name */
         .lane-name { min-width:110px; font-weight:700; }
+        /* Estilos para .pill */
         .pill { padding:4px 10px; border-radius:999px; border:1px solid; }
+        /* Estilos para .p-main */
         .p-main { color:#6ee7b7; border-color:rgba(16,185,129,.45); background:rgba(16,185,129,.12); }
+        /* Estilos para .p-dev */
         .p-dev { color:var(--cyan); border-color:rgba(56,189,248,.45); background:rgba(56,189,248,.12); }
+        /* Estilos para .p-feat */
         .p-feat { color:#fb923c; border-color:rgba(240,80,50,.45); background:rgba(240,80,50,.12); }
+        /* Estilos para .p-hot */
         .p-hot { color:#fbbf24; border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.12); }
+        /* Estilos para pre */
         pre { background:#04070f; border:1px solid var(--border); border-radius:12px; padding:12px; font-family:'Fira Code',monospace; font-size:.8rem; margin-top:14px; max-height:170px; overflow-y:auto; }
     </style>
+    <link rel="stylesheet" href="../../git-hud.css" />
+    <script src="../../git-hud.js" defer></script>
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="wrap">
-        <div class="top">
-            <a class="btn" href="../../../index.html?filter=proyectos">⬅ Volver a Proyectos</a>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a class="btn" href="../index.html">📂 Exhibición Git</a>
-                <a class="btn" href="../../09. Flujos de Trabajo y Versionado/index.html">📘 Módulo 09</a>
-            </div>
-        </div>
-        <span class="hero-badge">PROYECTO 33 · ARQUITECTURA GIT FLOW</span>
+        <span class="hero-badge">PROYECTO 02 · ARQUITECTURA GIT FLOW</span>
         <h1>🏗️ Simulador Visual de Git Flow</h1>
         <p style="color:var(--muted);margin-top:6px;">Coordina entregas planificadas entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code>.</p>
 
@@ -82,25 +96,31 @@
             document.getElementById("gfLog").textContent = gf.logs.join("\n") || "Inicia creando una rama feature desde develop.";
         }
 
+        // Registra manejador de evento interactivo
         document.getElementById("btnFeat").onclick = () => {
             gf.feat.push("feat/pagos#" + (gf.feat.length + 1));
             log("git switch develop && git switch -c feature/pagos");
         };
+        // Registra manejador de evento interactivo
         document.getElementById("btnMergeFeat").onclick = () => {
             if (!gf.feat.length) return log("# Crea primero un commit en feature/pagos");
             gf.dev.push("merge(pagos)");
             gf.feat = [];
             log("git switch develop && git merge --no-ff feature/pagos");
         };
+        // Registra manejador de evento interactivo
         document.getElementById("btnRelease").onclick = () => {
             gf.ver[1]++; gf.ver[2] = 0;
+            // Referencia o variable de estado local
             const tag = `v${gf.ver.join(".")}`;
             gf.main.push(tag);
             gf.dev.push(`sync(${tag})`);
             log(`git switch -c release/${tag} develop -> merge main & develop -> git tag -a ${tag}`);
         };
+        // Registra manejador de evento interactivo
         document.getElementById("btnHotfix").onclick = () => {
             gf.ver[2]++;
+            // Referencia o variable de estado local
             const tag = `v${gf.ver.join(".")}`;
             gf.hot = [`hotfix(${tag})`];
             gf.main.push(tag);

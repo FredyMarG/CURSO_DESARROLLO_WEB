@@ -450,3 +450,6 @@ Personaliza al instante el color nativo de `checkbox`, `radio`, `range` y `<prog
 | Variable tipada | `@property --x { syntax: "<color>"; inherits: false; initial-value: #000; }` |
 | Propiedades lógicas | `margin-inline: auto; padding-block: 2rem; inset: 0;` |
 | Proporción y formularios | `aspect-ratio: 16 / 9;` / `accent-color: #38bdf8;` |
+
+## Práctica interactiva recomendada
+- Practica `box-sizing`, especificidad y capas en **Ejercicio 08 — Box Model y Especificidad CSS** (`HTML y CSS/Ejercicios/04. Box Model y Especificidad CSS/index.html`) y **Ejercicio 09 — Position y Z-Index** (`HTML y CSS/Ejercicios/05. Position y Z-Index/index.html`).

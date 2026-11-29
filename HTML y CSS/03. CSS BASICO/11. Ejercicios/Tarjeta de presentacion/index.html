@@ -9,58 +9,77 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../../../PROYECTOS/ejercicios-hud.css" />
     <script src="../../../PROYECTOS/ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%2338bdf8'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%AA%AA%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
     <style>
+        /* Fondo oscuro HTML5/CSS3 en bloque para apilar el encabezado arriba y las tarjetas debajo */
         body {
-            background: #0f172a;
-            min-height: 100vh;
-            margin: 0;
-            padding: 88px 20px 48px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 28px;
-            flex-wrap: wrap;
+            background:
+                radial-gradient(circle at 12% 14%, rgba(249, 115, 22, 0.16), transparent 36%),
+                radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.14), transparent 38%),
+                #070a13; /* Fondo oscuro unificado */
+            min-height: 100vh; /* Altura mínima de pantalla */
+            margin: 0; /* Sin márgenes externos */
+            padding: 32px 20px 96px; /* Espacio superior y margen inferior para la cápsula HUD */
         }
+
+        /* Contenedor flexible que centra las tres tarjetas debajo del encabezado */
+        .cards-stage {
+            max-width: 1020px; /* Ancho alineado con el banner superior */
+            margin: 28px auto 0; /* Separación superior y centrado */
+            display: flex; /* Disposición en fila */
+            justify-content: center; /* Centrado horizontal */
+            align-items: stretch; /* Misma altura visual */
+            gap: 28px; /* Separación uniforme entre tarjetas */
+            flex-wrap: wrap; /* Envuelve en pantallas pequeñas */
+        }
+
+        /* Ajuste de margen para convivir dentro de .cards-stage */
         .card {
-            margin: 0;
+            margin: 0; /* Anula el margin-top: 50px heredado */
         }
+
+        /* Avatar circular con borde translúcido */
         .card_img {
-            width: 104px;
-            height: 104px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid rgba(255, 255, 255, 0.75);
-            margin-bottom: 12px;
+            width: 104px; /* Ancho fijo */
+            height: 104px; /* Alto fijo */
+            border-radius: 50%; /* Círculo perfecto */
+            object-fit: cover; /* Recorte proporcional */
+            border: 3px solid rgba(255, 255, 255, 0.78); /* Aro blanco suave */
+            margin-bottom: 12px; /* Separación con el nombre */
         }
+
+        /* Texto descriptivo de cada perfil */
         .card_content {
-            font-size: 14px;
-            line-height: 1.55;
-            margin: 12px 0 0;
-            text-align: justify;
+            font-size: 14px; /* Tamaño legible */
+            line-height: 1.55; /* Interlineado cómodo */
+            margin: 12px 0 0; /* Separación superior */
+            text-align: justify; /* Alineación justificada */
         }
     </style>
 </head>
 <body data-hud-title="Tarjeta de Presentación" data-hud-desc="Proyecto práctico de Box Model, sombras, border-radius: 50%, jerarquía tipográfica y variantes de color (.card, .red-card, .green-card)." data-hud-back="../../../PROYECTOS/index.html" data-hud-portal="../../../../index.html">
-    <article class="card">
-        <img class="card_img" src="https://picsum.photos/seed/card-blue/240" alt="Foto de perfil azul" />
-        <h1 class="card_title">Fredy Martínez</h1>
-        <h2 class="card_subtitle">Desarrollador Frontend</h2>
-        <p class="card_content">Especialista en maquetación semántica con HTML5, diseño responsivo, Box Model y sistemas de componentes reutilizables en CSS3.</p>
-    </article>
+    <!-- Escenario centrado para las tarjetas de presentación -->
+    <main class="cards-stage">
+        <article class="card">
+            <img class="card_img" src="https://picsum.photos/seed/card-blue/240" alt="Foto de perfil azul" />
+            <h1 class="card_title">Fredy Martínez</h1>
+            <h2 class="card_subtitle">Desarrollador Frontend</h2>
+            <p class="card_content">Especialista en maquetación semántica con HTML5, diseño responsivo, Box Model y sistemas de componentes reutilizables en CSS3.</p>
+        </article>
 
-    <article class="card red-card">
-        <img class="card_img" src="https://picsum.photos/seed/card-coral/240" alt="Foto de perfil coral" />
-        <h1 class="card_title">Camila Rojas</h1>
-        <h2 class="card_subtitle">Diseñadora UI / UX</h2>
-        <p class="card_content">Enfocada en accesibilidad, contraste tipográfico, jerarquía visual y prototipos interactivos centrados en el usuario.</p>
-    </article>
+        <article class="card red-card">
+            <img class="card_img" src="https://picsum.photos/seed/card-coral/240" alt="Foto de perfil coral" />
+            <h1 class="card_title">Camila Rojas</h1>
+            <h2 class="card_subtitle">Diseñadora UI / UX</h2>
+            <p class="card_content">Enfocada en accesibilidad, contraste tipográfico, jerarquía visual y prototipos interactivos centrados en el usuario.</p>
+        </article>
 
-    <article class="card green-card">
-        <img class="card_img" src="https://picsum.photos/seed/card-green/240" alt="Foto de perfil verde" />
-        <h1 class="card_title">Mateo Silva</h1>
-        <h2 class="card_subtitle">Full Stack JS</h2>
-        <p class="card_content">Construcción de aplicaciones web modernas con JavaScript, APIs REST en Node.js y arquitectura limpia.</p>
-    </article>
+        <article class="card green-card">
+            <img class="card_img" src="https://picsum.photos/seed/card-green/240" alt="Foto de perfil verde" />
+            <h1 class="card_title">Mateo Silva</h1>
+            <h2 class="card_subtitle">Full Stack JS</h2>
+            <p class="card_content">Construcción de aplicaciones web modernas con JavaScript, APIs REST en Node.js y arquitectura limpia.</p>
+        </article>
+    </main>
 </body>
 </html>

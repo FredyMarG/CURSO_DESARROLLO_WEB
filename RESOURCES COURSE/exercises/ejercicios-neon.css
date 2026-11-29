@@ -5,46 +5,48 @@
    ========================================================================== */
 
 :root { /* Regla de estilo para :root */
-    --neon-bg: #050711; /* Variable CSS personalizada (--neon-bg) */
-    --neon-card: rgba(12, 18, 36, 0.88); /* Variable CSS personalizada (--neon-card) */
-    --neon-surface: #0b1020; /* Variable CSS personalizada (--neon-surface) */
-    --neon-cyan: #00f0ff; /* Variable CSS personalizada (--neon-cyan) */
-    --neon-purple: #a855f7; /* Variable CSS personalizada (--neon-purple) */
-    --neon-green: #00ff88; /* Variable CSS personalizada (--neon-green) */
-    --neon-red: #ff3358; /* Variable CSS personalizada (--neon-red) */
-    --neon-text: #f8fafc; /* Variable CSS personalizada (--neon-text) */
-    --neon-muted: #cbd5e1; /* Variable CSS personalizada (--neon-muted) */
-    --neon-border: rgba(0, 240, 255, 0.26); /* Variable CSS personalizada (--neon-border) */
+    --neon-bg: #0b0904; /* Fondo oscuro cálido para resaltar el amarillo JS */
+    --neon-card: rgba(20, 17, 9, 0.88); /* Tarjeta dark-glass cálida */
+    --neon-surface: #141007; /* Superficie interna oscura */
+    --neon-js: #facc15; /* Amarillo oficial JavaScript */
+    --neon-cyan: #facc15; /* Acento principal amarillo JS */
+    --neon-purple: #f59e0b; /* Ámbar dorado secundario (sin azul) */
+    --neon-green: #00ff88; /* Verde neón para aciertos */
+    --neon-red: #ff3358; /* Rojo neón para errores */
+    --neon-text: #fefce8; /* Blanco cálido de alto contraste */
+    --neon-muted: #e5ddc0; /* Texto secundario cálido */
+    --neon-border: rgba(250, 204, 21, 0.32); /* Borde suave amarillo JS */
 }
 
-/* Personalización de barras de desplazamiento en tema oscuro neón */
+/* Personalización de barras de desplazamiento en tema oscuro amarillo JS */
 * {
-    /* Barra delgada cian sobre fondo oscuro */
+    /* Barra delgada amarilla sobre fondo oscuro */
     scrollbar-width: thin;
-    scrollbar-color: rgba(0, 240, 255, 0.5) #050711;
+    scrollbar-color: rgba(250, 204, 21, 0.55) #0b0904;
 }
 /* Tamaño de barra WebKit */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-/* Carril oscuro */
-::-webkit-scrollbar-track { background: #050711; }
-/* Pulgar con degradado cian-púrpura neón */
+/* Carril oscuro cálido */
+::-webkit-scrollbar-track { background: #0b0904; }
+/* Pulgar con degradado amarillo JS */
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(0, 240, 255, 0.55), rgba(168, 85, 247, 0.55));
+    background: linear-gradient(180deg, rgba(250, 204, 21, 0.65), rgba(245, 158, 11, 0.65));
     border-radius: 999px;
-    border: 2px solid #050711;
+    border: 2px solid #0b0904;
 }
 /* Pulgar iluminado al pasar el ratón */
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple)); }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #fde047, #f59e0b); }
 
-/* Fondo oscuro profundo con resplandores neón ambientales */
+/* Fondo con degradado amarillo/ámbar oscuro y cuadrícula sutil (sin azul) */
 html, body { /* Regla de estilo para html, body */
     background:
-        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.14), transparent 38%),
-        var(--neon-bg) !important; /* Regla CSS */
+        radial-gradient(circle at 14% 12%, rgba(250, 204, 21, 0.22), transparent 42%),
+        radial-gradient(circle at 86% 84%, rgba(245, 158, 11, 0.20), transparent 44%),
+        linear-gradient(145deg, #0b0904 0%, #171206 50%, #0d0a04 100%) !important; /* Degradado cálido amarillo oscuro */
     color: var(--neon-text) !important; /* Color del texto */
     font-family: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif !important; /* Familia tipográfica */
     min-height: 100vh; /* Alto mínimo permitido */
+    padding-bottom: 92px !important; /* Espacio inferior para la cápsula flotante */
 }
 
 /* Tarjetas principales de enunciado, preguntas, formularios y soluciones */
@@ -75,7 +77,7 @@ form { /* Regla de estilo para form */
     color: var(--neon-text) !important; /* Color del texto */
     border: 1px solid var(--neon-border) !important; /* Borde del contenedor */
     border-radius: 16px !important; /* Redondeo de esquinas */
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.5) !important; /* Sombra proyectada */
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.1), 0 12px 32px rgba(0, 0, 0, 0.5) !important; /* Sombra proyectada cálida */
     backdrop-filter: blur(12px); /* Filtro aplicado al fondo detrás del elemento */
     animation: neonFadeUp 0.35s ease both; /* Animación con keyframes */
     transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; /* Transición suave de propiedades */
@@ -87,8 +89,8 @@ form { /* Regla de estilo para form */
 .ejercicio:hover,
 .publicacion:hover,
 .flex-item:hover { /* Regla de estilo para .flex-item:hover */
-    border-color: rgba(0, 240, 255, 0.48) !important; /* Color del borde */
-    box-shadow: 0 0 28px rgba(0, 240, 255, 0.18), 0 14px 34px rgba(0, 0, 0, 0.55) !important; /* Sombra proyectada */
+    border-color: rgba(250, 204, 21, 0.52) !important; /* Borde amarillo JS al pasar el ratón */
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.18), 0 14px 34px rgba(0, 0, 0, 0.55) !important; /* Resplandor amarillo */
 }
 
 @keyframes neonFadeUp { /* Definición de animación por fotogramas clave */
@@ -171,8 +173,8 @@ form { /* Regla de estilo para form */
 /* Cabeceras y filas de Nota Final Materias (10 Nota Final Consola) */
 .sol .label { /* Regla de estilo para .sol .label */
     color: var(--neon-cyan) !important; /* Color del texto */
-    border-bottom: 2px solid rgba(0, 240, 255, 0.45) !important; /* Borde inferior */
-    background: rgba(0, 240, 255, 0.06); /* Fondo o degradado */
+    border-bottom: 2px solid rgba(250, 204, 21, 0.45) !important; /* Borde inferior */
+    background: rgba(250, 204, 21, 0.06); /* Fondo o degradado */
     border-radius: 10px 10px 0 0; /* Redondeo de esquinas */
 }
 
@@ -185,7 +187,7 @@ form { /* Regla de estilo para form */
 
 .fila { /* Regla de estilo para .fila */
     background: rgba(255, 255, 255, 0.03) !important; /* Fondo o degradado */
-    border: 1px solid rgba(0, 240, 255, 0.16) !important; /* Borde del contenedor */
+    border: 1px solid rgba(250, 204, 21, 0.16) !important; /* Borde del contenedor */
     border-radius: 12px !important; /* Redondeo de esquinas */
     gap: 18px !important; /* Separación entre filas y columnas */
     padding: 12px 16px !important; /* Relleno interior */
@@ -211,7 +213,7 @@ form { /* Regla de estilo para form */
 
 #solucion .grid-container > div { /* Regla de estilo para #solucion .grid-container > div */
     background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
-    border: 1px solid rgba(0, 240, 255, 0.18); /* Borde del contenedor */
+    border: 1px solid rgba(250, 204, 21, 0.18); /* Borde del contenedor */
     border-radius: 10px; /* Redondeo de esquinas */
     padding: 10px 14px; /* Relleno interior */
     min-height: 46px; /* Alto mínimo permitido */
@@ -262,7 +264,7 @@ form { /* Regla de estilo para form */
 }
 
 .aviso-servidor code { /* Regla de estilo para .aviso-servidor code */
-    background: rgba(0, 240, 255, 0.12); /* Fondo o degradado */
+    background: rgba(250, 204, 21, 0.12); /* Fondo o degradado */
     color: var(--neon-cyan); /* Color del texto */
     padding: 2px 7px; /* Relleno interior */
     border-radius: 6px; /* Redondeo de esquinas */
@@ -322,7 +324,7 @@ form { /* Regla de estilo para form */
     align-items: center; /* Alineación en el eje cruzado */
     justify-content: space-between; /* Alineación en el eje principal */
     background: rgba(255, 255, 255, 0.03) !important; /* Fondo o degradado */
-    border: 1px solid rgba(0, 240, 255, 0.22) !important; /* Borde del contenedor */
+    border: 1px solid rgba(250, 204, 21, 0.22) !important; /* Borde del contenedor */
     border-radius: 12px !important; /* Redondeo de esquinas */
     overflow: hidden; /* Control de contenido desbordado */
 }
@@ -402,14 +404,14 @@ ol > li::before { /* Regla de estilo para ol > li::before */
 /* Zonas interactivas Drag & Drop (sin !important en background de .zona para permitir texturas dinámicas) */
 .zona-arrastre,
 .zona-drop { /* Regla de estilo para .zona-drop */
-    border: 2px dashed rgba(0, 240, 255, 0.45) !important; /* Borde del contenedor */
-    background: rgba(0, 240, 255, 0.05) !important; /* Fondo o degradado */
+    border: 2px dashed rgba(250, 204, 21, 0.45) !important; /* Borde del contenedor */
+    background: rgba(250, 204, 21, 0.05) !important; /* Fondo o degradado */
     color: #e2e8f0 !important; /* Color del texto */
     transition: all 0.25s ease; /* Transición suave de propiedades */
 }
 
 .zona { /* Regla de estilo para .zona */
-    border: 2px dashed rgba(0, 240, 255, 0.45); /* Borde del contenedor */
+    border: 2px dashed rgba(250, 204, 21, 0.45); /* Borde del contenedor */
     color: #e2e8f0; /* Color del texto */
     transition: all 0.25s ease; /* Transición suave de propiedades */
 }
@@ -418,14 +420,14 @@ ol > li::before { /* Regla de estilo para ol > li::before */
 .zona-drop:hover,
 .zona-drop.dragover { /* Regla de estilo para .zona-drop.dragover */
     border-color: var(--neon-cyan) !important; /* Color del borde */
-    background: rgba(0, 240, 255, 0.12) !important; /* Fondo o degradado */
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.28) !important; /* Sombra proyectada */
+    background: rgba(250, 204, 21, 0.12) !important; /* Fondo o degradado */
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.28) !important; /* Sombra proyectada */
 }
 
 /* Títulos con acento cian neón */
 h1, h2, h3, .title, .titulo { /* Regla de estilo para h1, h2, h3, .title, .titulo */
     color: var(--neon-cyan) !important; /* Color del texto */
-    text-shadow: 0 0 14px rgba(0, 240, 255, 0.3); /* Sombra del texto */
+    text-shadow: 0 0 14px rgba(250, 204, 21, 0.3); /* Sombra del texto */
 }
 
 /* Textos generales legibles sobre fondo oscuro (baja especificidad con :where para no pisar estados neón) */
@@ -456,9 +458,9 @@ ul > li::before { /* Regla de estilo para ul > li::before */
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
 select,
 textarea { /* Regla de estilo para textarea */
-    background: #070b17 !important; /* Fondo o degradado */
+    background: #100d05 !important; /* Fondo o degradado */
     color: #f8fafc !important; /* Color del texto */
-    border: 1px solid rgba(0, 240, 255, 0.28) !important; /* Borde del contenedor */
+    border: 1px solid rgba(250, 204, 21, 0.28) !important; /* Borde del contenedor */
     border-radius: 10px !important; /* Redondeo de esquinas */
     padding: 10px 12px !important; /* Relleno interior */
     outline: none; /* Contorno de enfoque accesible */
@@ -469,7 +471,7 @@ input:focus,
 select:focus,
 textarea:focus { /* Propiedad CSS: textarea */
     border-color: var(--neon-cyan) !important; /* Color del borde */
-    box-shadow: 0 0 14px rgba(0, 240, 255, 0.35) !important; /* Sombra proyectada */
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.35) !important; /* Sombra proyectada */
 }
 
 /* Botones principales y etiquetas que actúan como botón de solución */
@@ -481,11 +483,11 @@ label[onclick],
 label#sol,
 label[for="mostrar"],
 label.btn-solucion { /* Regla de estilo para label.btn-solucion */
-    background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(168, 85, 247, 0.22)) !important; /* Fondo o degradado */
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(245, 158, 11, 0.22)) !important; /* Fondo o degradado */
     color: #ffffff !important; /* Color del texto */
-    border: 1px solid rgba(0, 240, 255, 0.5) !important; /* Borde del contenedor */
+    border: 1px solid rgba(250, 204, 21, 0.5) !important; /* Borde del contenedor */
     border-radius: 10px !important; /* Redondeo de esquinas */
-    box-shadow: 0 0 16px rgba(0, 240, 255, 0.18) !important; /* Sombra proyectada */
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.18) !important; /* Sombra proyectada */
     font-weight: 700 !important; /* Grosor de la fuente */
     cursor: pointer; /* Estilo del puntero al pasar encima */
     transition: transform 0.2s, box-shadow 0.2s, background 0.2s !important; /* Transición suave de propiedades */
@@ -501,26 +503,37 @@ label[for="mostrar"]:hover,
 label.btn-solucion:hover { /* Regla de estilo para label.btn-solucion:hover */
     background: var(--neon-cyan) !important; /* Fondo o degradado */
     color: #050711 !important; /* Color del texto */
-    box-shadow: 0 0 22px rgba(0, 240, 255, 0.55) !important; /* Sombra proyectada */
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.55) !important; /* Sombra proyectada */
     transform: translateY(-2px); /* Transformación 2D/3D (escala, rotación, traslación) */
 }
 
 /* Tablas oscuras con bordes, filas alternas y hover cian neón */
 table { /* Regla de estilo para table */
-    background: #070b17 !important; /* Fondo o degradado */
-    border-collapse: collapse; /* Propiedad CSS: border-collapse */
-    border: 1px solid var(--neon-border) !important; /* Borde del contenedor */
+    width: 100% !important; /* Ancho completo dentro del contenedor */
+    max-width: 100% !important; /* Evita desbordamiento horizontal */
+    background: #100d05 !important; /* Fondo oscuro cálido */
+    border-collapse: collapse; /* Bordes colapsados */
+    border: 1px solid var(--neon-border) !important; /* Borde amarillo JS */
+    border-radius: 12px !important; /* Esquinas redondeadas */
+    overflow: hidden; /* Recorta bordes internos */
+}
+.sol, .solucion, #solucion { /* Contenedores de solución con scroll seguro en tablas anchas */
+    overflow-x: auto !important;
+}
+th, td { /* Celdas compactas para tablas de muchas columnas */
+    padding: 10px 8px !important;
+    font-size: 0.88rem !important;
 }
 
 thead,
 thead .title { /* Regla de estilo para thead .title */
-    background: rgba(0, 240, 255, 0.12) !important; /* Fondo o degradado */
+    background: rgba(250, 204, 21, 0.12) !important; /* Fondo o degradado */
     color: var(--neon-cyan) !important; /* Color del texto */
 }
 
 th,
 thead th { /* Regla de estilo para thead th */
-    background: rgba(0, 240, 255, 0.12) !important; /* Fondo o degradado */
+    background: rgba(250, 204, 21, 0.12) !important; /* Fondo o degradado */
     color: var(--neon-cyan) !important; /* Color del texto */
     border-bottom: 1px solid var(--neon-border) !important; /* Borde inferior */
 }
@@ -536,13 +549,13 @@ tbody tr:nth-child(even) { /* Regla de estilo para tbody tr:nth-child(even) */
 }
 
 tbody tr:hover { /* Regla de estilo para tbody tr:hover */
-    background: rgba(0, 240, 255, 0.14) !important; /* Fondo o degradado */
-    box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.2) !important; /* Sombra proyectada */
+    background: rgba(250, 204, 21, 0.14) !important; /* Fondo o degradado */
+    box-shadow: inset 0 0 16px rgba(250, 204, 21, 0.2) !important; /* Sombra proyectada */
 }
 
 tbody tr:hover td { /* Regla de estilo para tbody tr:hover td */
     color: #ffffff !important; /* Color del texto */
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.55); /* Sombra del texto */
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.55); /* Sombra del texto */
 }
 
 /* ==========================================================================
@@ -609,35 +622,49 @@ tbody tr:hover td { /* Regla de estilo para tbody tr:hover td */
     text-shadow: 0 0 8px rgba(255, 51, 88, 0.45); /* Sombra del texto */
 }
 
-/* Cápsula flotante de regreso a Proyectos y al Portal Principal */
+/* Cápsula flotante inferior derecha uniforme con Git y HTML/CSS */
 .neon-nav-group { /* Regla de estilo para .neon-nav-group */
-    position: fixed; /* Define el esquema de posicionamiento */
-    bottom: 16px; /* Desplazamiento inferior */
-    right: 16px; /* Desplazamiento derecho */
-    z-index: 9999; /* Orden de apilamiento en el eje Z */
-    display: flex; /* Define el tipo de caja/layout */
-    align-items: center; /* Alineación en el eje cruzado */
-    gap: 8px; /* Separación entre filas y columnas */
+    position: fixed; /* Fija la cápsula en la esquina inferior derecha */
+    bottom: 16px; /* Margen inferior */
+    right: 16px; /* Margen derecho */
+    z-index: 9999; /* Por encima del contenido */
+    display: flex; /* Disposición horizontal */
+    align-items: center; /* Centrado vertical */
+    flex-wrap: wrap; /* Envuelve en pantallas estrechas */
+    gap: 8px; /* Separación entre elementos */
+    background: rgba(5, 7, 17, 0.92); /* Fondo oscuro translúcido */
+    backdrop-filter: blur(14px); /* Efecto cristal esmerilado */
+    border: 1px solid rgba(250, 204, 21, 0.45); /* Borde amarillo JS */
+    border-radius: 999px; /* Forma de píldora */
+    padding: 7px 12px; /* Relleno interno */
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.18), 0 12px 30px rgba(0, 0, 0, 0.55); /* Sombra luminosa */
+}
+
+/* Título del ejercicio o proyecto dentro de la cápsula */
+.neon-hud-title { /* Regla de estilo para .neon-hud-title */
+    font-size: 0.78rem; /* Tamaño compacto */
+    font-weight: 700; /* Seminegrita */
+    color: #facc15; /* Amarillo JS */
+    padding: 0 6px; /* Relleno lateral */
 }
 
 .neon-portal-pill { /* Regla de estilo para .neon-portal-pill */
-    background: rgba(5, 7, 17, 0.92); /* Fondo o degradado */
-    color: var(--neon-cyan) !important; /* Color del texto */
-    border: 1px solid rgba(0, 240, 255, 0.5); /* Borde del contenedor */
+    background: rgba(255, 255, 255, 0.07); /* Fondo sutil */
+    color: #f8fafc !important; /* Texto claro */
+    border: 1px solid rgba(255, 255, 255, 0.16); /* Borde fino */
     border-radius: 999px; /* Redondeo de esquinas */
-    padding: 8px 14px; /* Relleno interior */
-    font-size: 0.8rem; /* Tamaño de fuente */
-    font-weight: 700; /* Grosor de la fuente */
-    text-decoration: none !important; /* Decoración del texto */
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.25); /* Sombra proyectada */
-    backdrop-filter: blur(12px); /* Filtro aplicado al fondo detrás del elemento */
+    padding: 5px 11px; /* Relleno interior compacto */
+    font-size: 0.76rem; /* Tamaño legible */
+    font-weight: 600; /* Grosor de la fuente */
+    text-decoration: none !important; /* Sin subrayado */
     transition: all 0.2s ease; /* Transición suave de propiedades */
 }
 
 .neon-portal-pill:hover { /* Regla de estilo para .neon-portal-pill:hover */
-    background: var(--neon-cyan) !important; /* Fondo o degradado */
-    color: #050711 !important; /* Color del texto */
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.6); /* Sombra proyectada */
+    background: #facc15 !important; /* Fondo amarillo JS */
+    border-color: #facc15 !important; /* Borde amarillo JS */
+    color: #070a13 !important; /* Texto oscuro de alto contraste */
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.45); /* Sombra luminosa */
 }
 
 [style*="color: red"],
@@ -682,20 +709,20 @@ tbody tr:hover td { /* Regla de estilo para tbody tr:hover td */
 .before,
 .after { /* Regla de estilo para .after */
     background: rgba(255, 255, 255, 0.03) !important; /* Fondo o degradado */
-    border: 1px solid rgba(0, 240, 255, 0.2) !important; /* Borde del contenedor */
+    border: 1px solid rgba(250, 204, 21, 0.2) !important; /* Borde del contenedor */
     border-radius: 12px !important; /* Redondeo de esquinas */
     padding: 14px 18px !important; /* Relleno interior */
 }
 
 /* Mensajes de datos/resultado neutros (ej. 2 Mostrar Datos Web: #protocol, #host, #path, #href) */
 .resultado-msg:not(.success):not(.error):not(.warning) { /* Regla de estilo para .resultado-msg:not(.success):not(.error):not(.warning) */
-    background: rgba(0, 240, 255, 0.06) !important; /* Fondo o degradado */
-    border: 1px solid rgba(0, 240, 255, 0.28) !important; /* Borde del contenedor */
+    background: rgba(250, 204, 21, 0.06) !important; /* Fondo o degradado */
+    border: 1px solid rgba(250, 204, 21, 0.28) !important; /* Borde del contenedor */
     border-radius: 12px !important; /* Redondeo de esquinas */
     padding: 12px 16px !important; /* Relleno interior */
     margin-top: 10px !important; /* Margen exterior superior */
     color: #f8fafc !important; /* Color del texto */
-    box-shadow: 0 0 14px rgba(0, 240, 255, 0.1) !important; /* Sombra proyectada */
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.1) !important; /* Sombra proyectada */
     word-break: break-word; /* Control de quiebre de palabras */
 }
 
@@ -711,4 +738,123 @@ tbody tr:hover td { /* Regla de estilo para tbody tr:hover td */
 .success-res:empty,
 .error-res:empty { /* Regla de estilo para .error-res:empty */
     display: none !important; /* Define el tipo de caja/layout */
+}
+
+/* ==========================================================================
+   CAJAS INTERNAS DE RESULTADOS (EVITA FONDOS BLANCOS EN TEMA OSCURO JS)
+   ========================================================================== */
+.sol > ul,
+.sol .result,
+.sol .resultados,
+.sol .respuesta,
+#solucion .result,
+details.week,
+.dia,
+.semana-elegida,
+.grid-container > div { /* Contenedores internos de salida de datos */
+    background: rgba(12, 10, 4, 0.82) !important; /* Fondo oscuro cálido */
+    color: #fefce8 !important; /* Texto claro cálido */
+    border: 1px solid rgba(250, 204, 21, 0.32) !important; /* Borde amarillo JS */
+    border-radius: 12px !important; /* Esquinas redondeadas */
+    padding: 14px 18px !important; /* Relleno cómodo */
+    box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.08), 0 8px 22px rgba(0, 0, 0, 0.4) !important; /* Profundidad */
+}
+
+.sol > ul li,
+.sol .result p,
+#solucion .result p,
+.dia * { /* Texto interno dentro de resultados */
+    color: #f8fafc !important; /* Legibilidad garantizada */
+    line-height: 1.6; /* Interlineado limpio */
+}
+
+.sol .result #msg,
+.sol #msg { /* Mensaje principal de resolución en ejercicios Junior */
+    color: #fde047 !important; /* Amarillo claro JS para destacar la respuesta */
+    font-weight: 700 !important; /* Negrita */
+}
+
+/* ==========================================================================
+   CAJAS INTERNAS DE RESULTADOS (EVITA FONDOS BLANCOS EN TEMA OSCURO JS)
+   ========================================================================== */
+.sol > ul,
+.sol .result,
+.sol .resultados,
+.sol .respuesta,
+#solucion .result,
+details.week,
+.dia,
+.semana-elegida,
+.grid-container > div { /* Contenedores internos de salida de datos */
+    background: rgba(12, 10, 4, 0.82) !important; /* Fondo oscuro cálido */
+    color: #fefce8 !important; /* Texto claro cálido */
+    border: 1px solid rgba(250, 204, 21, 0.32) !important; /* Borde amarillo JS */
+    border-radius: 12px !important; /* Esquinas redondeadas */
+    padding: 14px 18px !important; /* Relleno cómodo */
+    box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.08), 0 8px 22px rgba(0, 0, 0, 0.4) !important; /* Profundidad */
+}
+
+.sol > ul li,
+.sol .result p,
+#solucion .result p,
+.dia * { /* Texto interno dentro de resultados */
+    color: #f8fafc !important; /* Legibilidad garantizada */
+    line-height: 1.6; /* Interlineado limpio */
+}
+
+.sol .result #msg,
+.sol #msg { /* Mensaje principal de resolución en ejercicios Junior */
+    color: #fde047 !important; /* Amarillo claro JS para destacar la respuesta */
+    font-weight: 700 !important; /* Negrita */
+}
+
+/* Cabecera superior limpia fuera de la tarjeta (mismo diseño que Git y HTML/CSS) */
+.js-hero-header {
+    width: 85%; /* Mismo ancho base que .enunciado */
+    max-width: 900px; /* Mismo ancho máximo que .enunciado */
+    margin: 24px auto 14px; /* Centrado con separación inferior */
+    text-align: left !important; /* Alineación izquierda */
+}
+
+.js-hero-header h1 {
+    font-size: clamp(1.65rem, 3vw, 2.25rem) !important; /* Tamaño uniforme */
+    font-weight: 800 !important; /* Extra negrita */
+    font-style: normal !important; /* Sin cursiva */
+    color: #fefce8 !important; /* Blanco cálido de alto contraste */
+    text-align: left !important; /* Alineado a la izquierda */
+    text-shadow: none !important; /* Limpio sin neón excesivo */
+    margin: 0 !important; /* Sin márgenes extra */
+}
+
+/* Subtítulo descriptivo con tecnologías usadas debajo del H1 */
+.js-hero-sub {
+    color: #d6cfa8 !important; /* Tono cálido legible */
+    font-size: 0.96rem !important; /* Tamaño uniforme */
+    line-height: 1.55 !important; /* Interlineado limpio */
+    margin-top: 6px !important; /* Separación del H1 */
+    text-align: left !important; /* Alineación izquierda */
+}
+
+/* Insignia superior sobre el H1 (mismo estilo que Git y HTML/CSS) */
+.js-hero-badge {
+    display: inline-block; /* Alineado a la izquierda como en Git y HTML/CSS */
+    width: fit-content; /* Ajusta al ancho del texto */
+    margin: 0 0 12px 0; /* Alineado a la izquierda y espacio inferior */
+    font-family: 'Fira Code', monospace; /* Tipografía monoespaciada */
+    font-size: 0.74rem; /* Tamaño compacto */
+    font-weight: 700; /* Negrita */
+    letter-spacing: 0.04em; /* Espaciado elegante */
+    color: #facc15; /* Amarillo oficial JS */
+    background: rgba(250, 204, 21, 0.14); /* Fondo translúcido amarillo */
+    border: 1px solid rgba(250, 204, 21, 0.42); /* Borde amarillo JS */
+    padding: 5px 14px; /* Relleno interno uniforme */
+    border-radius: 999px; /* Forma de píldora */
+}
+
+/* Alinea los títulos de ejercicios a la izquierda bajo la insignia, igual que en Git y HTML/CSS */
+.enunciado h1,
+.container h1,
+.ejercicio h1,
+h1.title {
+    text-align: left !important; /* Alineación izquierda uniforme */
 }

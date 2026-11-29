@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Media y Clamp | HTML y CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+    <link rel="stylesheet" href="../html-ejercicios-hud.css" />
+    <script src="../html-ejercicios-hud.js" defer></script>
+    <style>
+        /* Estilos para :root */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.26); --css:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Estilos para body */
+        body { background:radial-gradient(circle at 14% 12%, rgba(56,189,248,.16), transparent 40%), radial-gradient(circle at 86% 84%, rgba(249,115,22,.14), transparent 42%), var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
+        /* Estilos para .wrap */
+        .wrap { max-width:980px; margin:0 auto; }
+        /* Estilos para .hero-badge */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para h1 */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Estilos para .sub */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Estilos para .card */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
+        /* Estilos para .vp-frame */
+        .vp-frame { margin:14px auto 0; background:#04070f; border:2px solid rgba(56,189,248,.4); border-radius:14px; padding:16px; transition:width .2s ease; }
+        /* Estilos para .vp-grid */
+        .vp-grid { display:grid; gap:10px; }
+        /* Estilos para .vp-item */
+        .vp-item { background:rgba(56,189,248,.16); border:1px solid rgba(56,189,248,.35); border-radius:10px; padding:14px; text-align:center; font-weight:700; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <span class="hero-badge">EJERCICIO 08 · CSS3 · RESPONSIVE Y CLAMP()</span>
+        <h1>📱 Simulador Responsive Mobile-First</h1>
+        <p class="sub">Desliza el ancho del dispositivo para ver cómo cambian las columnas y la tipografía fluida con <code>clamp()</code>.</p>
+
+        <section class="card">
+            <label>Ancho simulado: <strong id="vpW">768px</strong> (<span id="bpName">Tablet</span>)
+                <input id="vpRange" type="range" min="320" max="920" value="768" style="width:100%;margin-top:8px;accent-color:#38bdf8;" />
+            </label>
+            <div class="vp-frame" id="vpFrame" style="width:768px;max-width:100%;">
+                <h2 id="fluidH2" style="margin-bottom:10px;">Título Fluido</h2>
+                <div class="vp-grid" id="vpGrid">
+                    <div class="vp-item">Tarjeta 1</div>
+                    <div class="vp-item">Tarjeta 2</div>
+                    <div class="vp-item">Tarjeta 3</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        "use strict"; // Activa modo estricto
+
+        // Referencia o variable de estado local
+        const range = document.getElementById("vpRange"), frame = document.getElementById("vpFrame"), grid = document.getElementById("vpGrid"), h2 = document.getElementById("fluidH2");
+        // Función auxiliar reutilizable
+        function upd() {
+            // Referencia o variable de estado local
+            const w = Number(range.value);
+            document.getElementById("vpW").textContent = w + "px";
+            document.getElementById("bpName").textContent = w < 640 ? "Móvil (1 col)" : w < 860 ? "Tablet (2 cols)" : "Escritorio (3 cols)";
+            frame.style.width = w + "px";
+            grid.style.gridTemplateColumns = w < 640 ? "1fr" : w < 860 ? "1fr 1fr" : "repeat(3, 1fr)";
+            h2.style.fontSize = Math.min(34, Math.max(18, Math.round(w * 0.036))) + "px";
+        }
+        // Registra manejador de evento interactivo
+        range.addEventListener("input", upd);
+        upd();
+    </script>
+</body>
+</html>

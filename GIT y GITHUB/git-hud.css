@@ -1,0 +1,74 @@
+/* ==========================================================================
+   HUD FLOTANTE INFERIOR — GIT Y GITHUB
+   Barra inferior derecha no invasiva para navegar entre proyectos, ejercicios
+   y otros bloques del curso (misma estructura que HTML y CSS).
+   ========================================================================== */
+
+/* Personalización de barras de desplazamiento en tema oscuro coral Git */
+* {
+    scrollbar-width: thin; /* Barra delgada en Firefox */
+    scrollbar-color: rgba(240, 80, 50, 0.58) #070913; /* Pulgar coral Git sobre carril oscuro */
+}
+/* Tamaño de barra WebKit */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+/* Carril oscuro Git */
+::-webkit-scrollbar-track { background: #070913; }
+/* Pulgar con degradado coral Git */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(240, 80, 50, 0.72), rgba(251, 146, 60, 0.68));
+    border-radius: 999px;
+    border: 2px solid #070913;
+}
+/* Pulgar iluminado al pasar el ratón */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #f05032, #fb923c);
+}
+
+/* Cápsula flotante fija en la esquina inferior derecha */
+.ej-hud {
+    position: fixed; /* Fija la barra en pantalla */
+    bottom: 16px; /* Margen inferior */
+    right: 16px; /* Margen derecho */
+    z-index: 9999; /* Por encima de cualquier tarjeta */
+    display: flex; /* Disposición horizontal */
+    align-items: center; /* Centrado vertical */
+    gap: 8px; /* Separación entre botones */
+    flex-wrap: wrap; /* Envuelve en pantallas pequeñas */
+    background: rgba(5, 7, 17, 0.92); /* Fondo oscuro translúcido */
+    backdrop-filter: blur(14px); /* Efecto cristal esmerilado */
+    border: 1px solid rgba(240, 80, 50, 0.45); /* Borde coral Git */
+    border-radius: 999px; /* Forma de píldora */
+    padding: 7px 12px; /* Relleno interno */
+    box-shadow: 0 0 24px rgba(240, 80, 50, 0.2), 0 12px 30px rgba(0, 0, 0, 0.55); /* Sombra luminosa */
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Fuente principal */
+    color: #f8fafc; /* Texto claro */
+}
+
+/* Título del proyecto o ejercicio dentro del HUD */
+.ej-hud-title {
+    font-size: 0.78rem; /* Tamaño compacto */
+    font-weight: 700; /* Seminegrita */
+    color: #fb923c; /* Coral claro */
+    padding: 0 6px; /* Relleno lateral */
+}
+
+/* Botones y enlaces de navegación del HUD */
+.ej-hud-btn {
+    background: rgba(255, 255, 255, 0.07); /* Fondo sutil */
+    color: #f8fafc; /* Texto claro */
+    border: 1px solid rgba(255, 255, 255, 0.16); /* Borde fino */
+    border-radius: 999px; /* Forma de píldora */
+    padding: 5px 11px; /* Relleno interno */
+    font-size: 0.76rem; /* Tamaño legible */
+    font-weight: 600; /* Seminegrita */
+    text-decoration: none; /* Sin subrayado */
+    cursor: pointer; /* Cursor interactivo */
+    transition: all 0.2s ease; /* Transición suave */
+}
+
+/* Resaltado al pasar el ratón */
+.ej-hud-btn:hover {
+    background: #f05032; /* Fondo coral Git */
+    border-color: #f05032; /* Borde coral */
+    color: #ffffff; /* Texto blanco de alto contraste */
+}

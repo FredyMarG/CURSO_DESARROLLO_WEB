@@ -29,43 +29,62 @@
     const rootIdx = parts.findIndex(p => p === 'JAVASCRIPT' || p === 'HTML y CSS'); // Carpeta raíz de bloque
     const toPortalRoot = '../'.repeat(rootIdx !== -1 ? Math.max(1, parts.length - 1 - rootIdx) : 4); // Niveles hacia raíz
 
-    // Secuencia ordenada de los 15 ejercicios prácticos (JS Junior + JS Mid)
+    // Secuencia ordenada de ejercicios por bloque (Git 01–05, HTML/CSS 01–09, JS 01–18)
     const EXERCISES = [
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html', label: '01. Helados y Precios' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/2 Fiesta y Entrada/index.html', label: '02. Fiesta y Entrada' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/3 Asistencia/index.html', label: '03. Asistencia' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/4 Calculadora Básica/index.html', label: '04. Calculadora Básica' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/5 Celular Nuevo/index.html', label: '05. Celular Nuevo' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/6 Apps Celular Nuevo/index.html', label: '06. Apps Celular' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/7 Calculadora Avanzada/index.html', label: '07. Calc. Avanzada' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/8 Materias y Profesores/index.html', label: '08. Materias' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/9 Inscripción de Materias/index.html', label: '09. Inscripción' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/10 Nota Final Consola/index.html', label: '10. Nota Final' },
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/11 Ordenar Tareas/index.html', label: '11. Ordenar Tareas' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/1 Comprar Computador/index.html', label: '12. Computador' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/2 Mostrar Datos Web/index.html', label: '13. Datos Web' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/3 Materia Pendiente/index.html', label: '14. Materia Pendiente' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/5 Promedio de Notas Corrección/index.html', label: '15. Promedio Notas' }
+        { path: 'GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html', label: '01. Terminal Git' },
+        { path: 'GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html', label: '02. Resuelve Conflicto' },
+        { path: 'GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html', label: '03. Stash y Reset' },
+        { path: 'GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html', label: '04. Rebase y PR' },
+        { path: 'GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html', label: '05. Cherry-Pick y Bisect' },
+        { path: 'HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' },
+        { path: 'HTML y CSS/Ejercicios/02. Formulario Semantico y Validacion/index.html', label: '02. Formulario Semántico' },
+        { path: 'HTML y CSS/Ejercicios/03. HTML Semantico y Accesibilidad/index.html', label: '03. HTML Semántico' },
+        { path: 'HTML y CSS/Ejercicios/04. Box Model y Especificidad CSS/index.html', label: '04. Box Model' },
+        { path: 'HTML y CSS/Ejercicios/05. Position y Z-Index/index.html', label: '05. Position y Z-Index' },
+        { path: 'HTML y CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html', label: '06. Variables CSS' },
+        { path: 'HTML y CSS/Ejercicios/07. Transiciones y Keyframes/index.html', label: '07. Keyframes' },
+        { path: 'HTML y CSS/Ejercicios/08. Responsive Media y Clamp/index.html', label: '08. Responsive' },
+        { path: 'HTML y CSS/Ejercicios/09. Container Queries y Selector Has/index.html', label: '09. Container y :has()' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html', label: '01. Helados y Precios', desc: 'Practica condicionales if/else, operadores de comparación y selección de productos según presupuesto.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/2 Fiesta y Entrada/index.html', label: '02. Fiesta y Entrada', desc: 'Aplica funciones, condicionales compuestos y control de acceso por edad y horario.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/3 Asistencia/index.html', label: '03. Asistencia', desc: 'Usa bucles for, arreglos bidimensionales y conteo de asistencias en clase.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/4 Calculadora Básica/index.html', label: '04. Calculadora Básica', desc: 'Implementa funciones aritméticas puras, parámetros y manejo de operaciones básicas.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/5 Celular Nuevo/index.html', label: '05. Celular Nuevo', desc: 'Modela dispositivos usando clases (class), constructor, propiedades y métodos en POO.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/6 Apps Celular Nuevo/index.html', label: '06. Apps Celular', desc: 'Practica Programación Orientada a Objetos simulando instalación, apertura y desinstalación de apps.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/7 Calculadora Avanzada/index.html', label: '07. Calc. Avanzada', desc: 'Extiende funciones matemáticas usando el objeto nativo Math (pow, sqrt, cbrt).' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/8 Materias y Profesores/index.html', label: '08. Materias', desc: 'Consulta, filtra y recorre arreglos asociativos y listas de materias con métodos de array.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/9 Inscripción de Materias/index.html', label: '09. Inscripción', desc: 'Valida cupos disponibles e inscribe estudiantes dinámicamente actualizando arrays.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/10 Nota Final Consola/index.html', label: '10. Nota Final', desc: 'Evalúa promedios académicos y formatea salidas personalizadas en console.log.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/11 Ordenar Tareas/index.html', label: '11. Ordenar Tareas', desc: 'Agrupa tiempos diarios y organiza rutinas mediante console.group y cálculos.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/1 Comprar Computador/index.html', label: '12. Computador', desc: 'Trabaja con objetos, condiciones y renderizado dinámico de opciones de compra en pantalla.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/2 Mostrar Datos Web/index.html', label: '13. Datos Web', desc: 'Inspecciona el BOM (window.location, protocol, hostname, pathname) y muéstralo en el DOM.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/3 Materia Pendiente/index.html', label: '14. Materia Pendiente', desc: 'Valida formularios HTML5 con eventos submit, preventDefault() y retroalimentación en el DOM.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/5 Promedio de Notas Corrección/index.html', label: '15. Promedio Notas', desc: 'Calcula promedios controlando excepciones con try/catch, throw y switch.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Metodos de Arrays e Inmutabilidad/index.html', label: '16. Arrays Inmutables', desc: 'Transforma, filtra y reduce colecciones con map, filter, reduce y desestructuración sin mutar.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Delegacion de Eventos y Closest/index.html', label: '17. Delegación Eventos', desc: 'Gestiona eventos dinámicos con un único listener padre y e.target.closest().' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/8 Fetch y Estados de UI/index.html', label: '18. Fetch y Estados UI', desc: 'Controla estados cargando, éxito, vacío, error y cancelación con AbortController.' }
     ];
 
     // Secuencia ordenada de los 16 proyectos de JavaScript
     const JS_PROJECTS = [
-        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/12 La LLave Correcta/index.html', label: 'La Llave Correcta' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/4 Recuperacion de Materia por Docente/index.html', label: 'Recuperación Docente' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Notas de Cofla/index.html', label: 'Notas de Cofla' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Compañeros de Cofla Htdocs/index.html', label: 'Compañeros Cofla' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Reloj/index.html', label: 'Reloj Digital' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Local Storage/index.html', label: 'Idioma LocalStorage' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Drag & Drop File Reader/index.html', label: 'Drag & Drop Reader' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Texturizador/index.html', label: 'Texturizador' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Galeria Dinamica/index.html', label: 'Galería Dinámica' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Intersection Objects Lazyload/index.html', label: 'Lazy Load Observer' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/IndexedDB/index.html', label: 'CRUD IndexedDB' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Uso de Cookies/index.html', label: 'Cookies' },
-        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Web Paint/index.html', label: 'Web Paint' },
-        { path: 'JAVASCRIPT/PROYECTOS/Finanzas APP/index.html', label: 'Finanzas APP' },
-        { path: 'JAVASCRIPT/PROYECTOS/Buscador de Peliculas/index.html', label: 'Buscador Películas' },
-        { path: 'JAVASCRIPT/PROYECTOS/Tablero Kanban/index.html', label: 'Tablero Kanban' }
+        { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/12 La LLave Correcta/index.html', label: 'La Llave Correcta', desc: 'Genera tarjetas seleccionables dinámicamente con createElement y DocumentFragment.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/4 Recuperacion de Materia por Docente/index.html', label: 'Recuperación Docente', desc: 'Gestiona estados académicos con eventos del DOM y actualización dinámica de tablas.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Notas de Cofla/index.html', label: 'Notas de Cofla', desc: 'Simula consultas asíncronas de calificaciones usando Promesas y async/await.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Compañeros de Cofla Htdocs/index.html', label: 'Compañeros Cofla', desc: 'Consume datos externos de forma asíncrona con Fetch API, Axios y manejo de errores.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Reloj/index.html', label: 'Reloj Digital', desc: 'Construye un reloj en tiempo real con el objeto Date y temporizadores setInterval.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Local Storage/index.html', label: 'Idioma LocalStorage', desc: 'Persiste el idioma seleccionado por el usuario usando localStorage y modales animados.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Drag & Drop File Reader/index.html', label: 'Drag & Drop Reader', desc: 'Carga archivos arrastrándolos con Drag & Drop API, FileReader y barra de progreso.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Texturizador/index.html', label: 'Texturizador', desc: 'Aplica texturas en vivo transfiriendo datos entre elementos con dataTransfer.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Galeria Dinamica/index.html', label: 'Galería Dinámica', desc: 'Renderiza un Bento Grid interactivo con FileReader y visor Lightbox.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Intersection Objects Lazyload/index.html', label: 'Lazy Load Observer', desc: 'Implementa carga diferida progresiva al hacer scroll con IntersectionObserver.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/IndexedDB/index.html', label: 'CRUD IndexedDB', desc: 'Crea un CRUD persistente en el navegador usando transacciones de IndexedDB.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Uso de Cookies/index.html', label: 'Cookies', desc: 'Gestiona consentimiento de cookies con document.cookie y fecha de expiración UTC.' },
+        { path: 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Web Paint/index.html', label: 'Web Paint', desc: 'Pizarra de dibujo interactiva con HTML5 Canvas 2D, historial Ctrl+Z y exportación PNG.' },
+        { path: 'JAVASCRIPT/PROYECTOS/Finanzas APP/index.html', label: 'Finanzas APP', desc: 'Controla ingresos y gastos con localStorage, Intl.NumberFormat y gráficos en Canvas.' },
+        { path: 'JAVASCRIPT/PROYECTOS/Buscador de Peliculas/index.html', label: 'Buscador Películas', desc: 'Consulta películas en vivo con Fetch API, Debounce y modal nativo <dialog>.' },
+        { path: 'JAVASCRIPT/PROYECTOS/Tablero Kanban/index.html', label: 'Tablero Kanban', desc: 'Organiza tareas en 3 columnas usando Drag & Drop nativo y persistencia localStorage.' },
+        { path: 'JAVASCRIPT/PROYECTOS/Mini Ecommerce/index.html', label: 'Mini E-Commerce', desc: 'Catálogo filtrable con carrito persistente en localStorage, Intl.NumberFormat y delegación.' },
+        { path: 'JAVASCRIPT/PROYECTOS/Quiz Tecnico/index.html', label: 'Quiz Técnico', desc: 'Evaluación cronometrada con setInterval, barra de progreso, racha y ranking en localStorage.' }
     ];
 
     // Helper reutilizable para crear botones tipo píldora en la barra flotante
@@ -98,16 +117,62 @@
         prevItem = jsProjIdx > 0 ? JS_PROJECTS[jsProjIdx - 1] : null; // Proyecto JS anterior
         nextItem = jsProjIdx < JS_PROJECTS.length - 1 ? JS_PROJECTS[jsProjIdx + 1] : null; // Siguiente proyecto JS
         // Si no hay filtro de lenguaje activo ('all'), conecta con CSS Holy Grail y Node Gestor de Tareas
-        if (scope === 'all' && jsProjIdx === 0) prevItem = { path: 'HTML y CSS/10. Responsive Design/Holi Grail/holigrail.html', label: 'CSS: Holy Grail' };
+        if (scope === 'all' && jsProjIdx === 0) prevItem = { path: 'HTML y CSS/10. Responsive Design/09. Holi Grail/holigrail.html', label: 'CSS: Holy Grail' };
         if (scope === 'all' && jsProjIdx === JS_PROJECTS.length - 1) nextItem = { path: 'NODE/Proyectos/Tareas/public/index.html', label: 'Node: Gestor de Tareas' };
     }
 
-    // Construye y monta la cápsula flotante en el documento
+    // Determina la ruta de documentación JS acorde al nivel de la página actual
+    const docRelPath = relFromRoot.includes('MID LEVEL')
+        ? 'JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html'
+        : relFromRoot.includes('MASTER LEVEL')
+            ? 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/index.html'
+            : 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html';
+
+    // Etiqueta legible del ejercicio o proyecto actual para el título de la cápsula
+    const currentItem = exIdx !== -1 ? EXERCISES[exIdx] : (jsProjIdx !== -1 ? JS_PROJECTS[jsProjIdx] : null); // Elemento actual
+    const currentTitle = currentItem ? currentItem.label : (document.title || 'JavaScript'); // Título para la cápsula
+
+    // Crea una cabecera limpia fuera de la tarjeta (mismo diseño que Git y HTML/CSS)
+    const h1 = document.querySelector('h1'); // Busca el encabezado principal
+    if (h1 && !document.querySelector('.js-hero-header')) { // Evita duplicados
+        const levelTag = relFromRoot.includes('MID LEVEL') ? 'JS MID' : relFromRoot.includes('MASTER LEVEL') ? 'JS MASTER' : 'JS JUNIOR';
+        const kindTag = exIdx !== -1 ? `EJERCICIO ${String(exIdx - 13).padStart(2, '0')}` : `PROYECTO ${String(jsProjIdx + 1).padStart(2, '0')}`;
+        const h1Parts = (h1.textContent || '').split('—'); // Extrae el tema si viene después de "—"
+        const topicTag = (h1Parts[1] || currentTitle.replace(/^\d+\.\s*/, '')).trim().toUpperCase();
+
+        const header = document.createElement('header'); // Contenedor de cabecera superior
+        header.className = 'js-hero-header';
+        const badge = document.createElement('span'); // Insignia superior tipo píldora
+        badge.className = 'js-hero-badge';
+        badge.textContent = `${kindTag} · ${levelTag} · ${topicTag}`;
+        header.appendChild(badge);
+
+        const cardWrap = h1.closest('.enunciado, .container, .contenedor, .ejercicio, main') || document.body.firstElementChild;
+        header.appendChild(h1); // Mueve el H1 fuera de la tarjeta hacia la cabecera
+        if (currentItem?.desc) { // Agrega descripción corta de tecnologías y objetivo debajo del H1
+            const sub = document.createElement('p');
+            sub.className = 'js-hero-sub';
+            sub.textContent = currentItem.desc;
+            header.appendChild(sub);
+        }
+        if (cardWrap && cardWrap !== document.body && cardWrap.parentNode) {
+            cardWrap.parentNode.insertBefore(header, cardWrap); // Coloca la cabecera justo encima de la tarjeta
+        } else {
+            document.body.prepend(header);
+        }
+    }
+
+    // Construye y monta la cápsula flotante en la esquina inferior derecha (estilo uniforme con Git y HTML/CSS)
     const group = document.createElement('div'); // Contenedor de píldoras de navegación
     group.className = 'neon-nav-group'; // Clase de posicionamiento fijo
+    const hudTitle = document.createElement('span'); // Insignia con el nombre del ejercicio/proyecto
+    hudTitle.className = 'neon-hud-title';
+    hudTitle.textContent = `🟨 ${currentTitle}`;
+    group.appendChild(hudTitle);
     if (prevItem) group.appendChild(createPillLink(encodeURI(toPortalRoot + prevItem.path), `⬅ ${prevItem.label}`)); // Botón Anterior
+    group.appendChild(createPillLink(encodeURI(toPortalRoot + docRelPath), '📘 Apuntes')); // Enlace a Documentación JS
     group.appendChild(createPillLink(hubHref, hubLabel)); // Botón Ejercicios o Proyectos
-    group.appendChild(createPillLink(`${toPortalRoot}index.html`, '🏠 Portal del Curso')); // Botón Portal Principal
+    group.appendChild(createPillLink(`${toPortalRoot}index.html`, '🏠 Portal')); // Botón Portal Principal
     if (nextItem) group.appendChild(createPillLink(encodeURI(toPortalRoot + nextItem.path), `${nextItem.label} ➡`)); // Botón Siguiente
     document.body.appendChild(group); // Inserta la barra en la página
 })();

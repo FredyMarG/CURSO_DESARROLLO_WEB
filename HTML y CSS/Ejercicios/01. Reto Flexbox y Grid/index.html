@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes y emojis -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reto Flexbox y CSS Grid | HTML y CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+    <link rel="stylesheet" href="../html-ejercicios-hud.css" />
+    <script src="../html-ejercicios-hud.js" defer></script>
+    <style>
+        /* Variables visuales para HTML y CSS (Azul CSS3 + Naranja HTML5) */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.24); --css:#38bdf8; --html:#f97316; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Estilos para body */
+        body {
+            background:radial-gradient(circle at 14% 12%, rgba(56,189,248,.16), transparent 40%),
+                       radial-gradient(circle at 86% 84%, rgba(249,115,22,.14), transparent 42%),
+                       var(--bg);
+            color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px;
+        }
+        /* Estilos para .wrap */
+        .wrap { max-width:1040px; margin:0 auto; }
+        /* Estilos para .hero-badge */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para h1 */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Estilos para .sub */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Estilos para .grid */
+        .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:18px; }
+        @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+        /* Estilos para .card */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; backdrop-filter:blur(14px); }
+        /* Estilos para textarea */
+        textarea { width:100%; min-height:165px; background:#04070f; color:#e2e8f0; border:1px solid var(--border); border-radius:12px; padding:12px; font-family:'Fira Code',monospace; font-size:.86rem; line-height:1.55; margin:10px 0; }
+        /* Estilos para .btn */
+        .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid rgba(255,255,255,.16); border-radius:10px; padding:8px 14px; font-weight:600; font-size:.86rem; cursor:pointer; }
+        /* Estilos para .btn.primary */
+        .btn.primary { background:linear-gradient(135deg, #0284c7, #38bdf8); border-color:transparent; color:#04131f; font-weight:700; }
+        /* Estilos para .btn.active */
+        .btn.active { border-color:var(--css); background:rgba(56,189,248,.18); color:var(--css); }
+        /* Estilos para .stage */
+        .stage { min-height:210px; background:#04070f; border:1px dashed rgba(56,189,248,.4); border-radius:14px; padding:14px; }
+        /* Estilos para .box */
+        .box { background:linear-gradient(135deg, rgba(56,189,248,.22), rgba(249,115,22,.22)); border:1px solid rgba(56,189,248,.45); border-radius:10px; padding:14px 18px; font-weight:700; text-align:center; }
+        /* Estilos para .fb */
+        .fb { margin-top:10px; padding:10px 12px; border-radius:10px; font-size:.9rem; display:none; }
+        /* Estilos para .fb.ok */
+        .fb.ok { display:block; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; }
+        /* Estilos para .fb.err */
+        .fb.err { display:block; background:rgba(248,113,113,.15); border:1px solid rgba(248,113,113,.45); color:#fca5a5; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <span class="hero-badge">EJERCICIO 01 · CSS3 · FLEXBOX Y GRID</span>
+        <h1>📐 Reto Flexbox y CSS Grid</h1>
+        <p class="sub">Escribe las propiedades CSS para completar los 2 retos de maquetación moderna y observa el resultado en vivo.</p>
+
+        <div class="grid">
+            <section class="card">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                    <button type="button" class="btn active" data-ch="0">Reto 1: Navbar Flexbox</button>
+                    <button type="button" class="btn" data-ch="1">Reto 2: Galería CSS Grid</button>
+                </div>
+                <p id="chDesc" style="color:var(--muted);font-size:.92rem;line-height:1.5;"></p>
+                <textarea id="cssInput" spellcheck="false"></textarea>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn primary" id="runBtn">▶ Aplicar y Verificar</button>
+                    <button type="button" class="btn" id="hintBtn">💡 Ver Pista</button>
+                </div>
+                <div id="fb" class="fb"></div>
+            </section>
+
+            <section class="card">
+                <h2 style="font-size:1.05rem;margin-bottom:10px;">🖥️ Vista Previa en Vivo (<code>.contenedor</code>)</h2>
+                <div id="stage" class="stage">
+                    <div class="box">Inicio</div>
+                    <div class="box">Módulos</div>
+                    <div class="box">Proyectos</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        "use strict"; // Activa el modo estricto de JavaScript
+
+        // Referencia o variable de estado local
+        const CHALLENGES = [
+            {
+                desc: "Convierte .contenedor en Flexbox horizontal, separa los 3 bloques en los extremos (space-between) y céntralos verticalmente (align-items: center).",
+                starter: "display: flex;\njustify-content: flex-start;",
+                hint: "display: flex; justify-content: space-between; align-items: center; gap: 12px;",
+                check: v => /display\s*:\s*flex/i.test(v) && /justify-content\s*:\s*space-between/i.test(v) && /align-items\s*:\s*center/i.test(v)
+            },
+            {
+                desc: "Convierte .contenedor en CSS Grid de 3 columnas iguales usando repeat(3, 1fr) y un gap de 14px.",
+                starter: "display: grid;\ngap: 8px;",
+                hint: "display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;",
+                check: v => /display\s*:\s*grid/i.test(v) && /grid-template-columns\s*:\s*repeat\(\s*3\s*,\s*1fr\s*\)/i.test(v) && /gap\s*:\s*14px/i.test(v)
+            }
+        ];
+
+        // Referencia o variable de estado local
+        let cur = 0;
+        // Referencia o variable de estado local
+        const input = document.getElementById("cssInput");
+        // Referencia o variable de estado local
+        const stage = document.getElementById("stage");
+        // Referencia o variable de estado local
+        const fb = document.getElementById("fb");
+
+        // Carga el reto seleccionado
+        function load(idx) {
+            cur = idx;
+            document.getElementById("chDesc").textContent = CHALLENGES[idx].desc;
+            input.value = CHALLENGES[idx].starter;
+            stage.setAttribute("style", input.value);
+            fb.className = "fb";
+            document.querySelectorAll("[data-ch]").forEach((b, i) => b.classList.toggle("active", i === idx));
+        }
+
+        // Registra manejador de evento interactivo
+        document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => load(Number(b.dataset.ch)));
+        // Registra manejador de evento interactivo
+        document.getElementById("runBtn").onclick = () => {
+            stage.setAttribute("style", input.value);
+            // Referencia o variable de estado local
+            const ok = CHALLENGES[cur].check(input.value);
+            fb.className = ok ? "fb ok" : "fb err";
+            fb.textContent = ok ? "✅ ¡Excelente! Maquetación aplicada correctamente." : "❌ Aún falta alguna propiedad requerida. Revisa la pista.";
+        };
+        // Registra manejador de evento interactivo
+        document.getElementById("hintBtn").onclick = () => {
+            fb.className = "fb ok";
+            fb.textContent = "💡 Pista: " + CHALLENGES[cur].hint;
+        };
+
+        load(0);
+    </script>
+</body>
+</html>

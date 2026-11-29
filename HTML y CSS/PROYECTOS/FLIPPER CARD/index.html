@@ -1,124 +1,72 @@
 <!DOCTYPE html>
 <!-- CURSO_WEB_DOC_HTML v1
      Archivo: HTML y CSS/PROYECTOS/FLIPPER CARD/index.html
-     Título: FLIPPER CARD
-     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
-     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+     Título: Flipper Card 3D
+     Propósito: estructura semántica y contenido; tarjetas giratorias 3D con HTML5 y CSS3.
+     Relación: clases e IDs enlazan con style.css y el HUD de proyectos.
 -->
-<!-- CURSO_WEB_HTML_STRUCT v1 -->
-
-
-<html lang="en">
+<html lang="es">
 <head>
-<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
-
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLIPPER CARD</title>
-    <link rel="stylesheet" href="../ejercicios-hud.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flipper Card 3D — Proyecto HTML &amp; CSS</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../ejercicios-hud.css" />
     <script src="../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%23a855f7'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
 </head>
 <body data-hud-title="Flipper Card 3D" data-hud-desc="Tarjeta giratoria 3D usando perspective, transform-style: preserve-3d, rotateY(180deg) y backface-visibility: hidden." data-hud-back="../index.html" data-hud-portal="../../index.html">
-    <!-- Aquí comienza el contenido visible de la página. -->
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+    <!-- Escenario centrado para las tarjetas 3D debajo del encabezado -->
+    <main class="cards-stage">
+        <!-- Tarjeta 1: perfil de Fredy Martínez -->
+        <article class="card">
+            <div class="card-front">
+                <picture class="card-worker">
+                    <source srcset="https://picsum.photos/seed/fredy-dev/360/220" media="(max-width:600px)" />
+                    <img src="https://picsum.photos/seed/fredy-dev/400/240" alt="Retrato de Fredy Martínez" />
+                </picture>
+                <div class="card-data">
+                    <span>Fredy Martínez</span>
+                    <small class="card-role">Desarrollador Frontend · HTML5 &amp; CSS3</small>
+                    <p>Especialista en maquetación semántica, animaciones 3D en CSS, diseño responsivo con Flexbox/Grid y componentes reutilizables de alto contraste.</p>
+                </div>
+            </div>
 
-    <!-- Caja visual para agrupar contenido con fondo, borde o padding. -->
-    <div class="card">
-    <!-- Contenedor con clase(s) card-front para estilo o disposición. -->
-        <div class="card-front">
-            <picture class="card-worker">
-                <source srcset="https://picsum.photos/360" media="(max-width:600px)">
-                <img src="https://picsum.photos/400" alt="">
-            </picture>
-    <!-- Contenedor con clase(s) card-data para estilo o disposición. -->
-            <div class="card-data">
-                <span>FREDY MARTINEZ</span>
-    <!-- Párrafo de texto. -->
-                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Accusantium maxime, ipsum dolorem, eius vitae assumenda necessitatibus non reiciendis quis consequatur doloribus deserunt incidunt. Nobis mollitia quisquam reiciendis distinctio vitae perferendis?Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum assumenda illo pariatur asperiores commodi quo voluptatum dolore voluptas quibusdam soluta ullam illum necessitatibus rerum, ipsa quas beatae rem dolorem ad.</p>
+            <div class="card-back">
+                <span>Habilidades</span>
+                <div class="skill-bar"><div class="bar">HTML5 · 95%</div></div>
+                <div class="skill-bar"><div class="bar">CSS3 · 88%</div></div>
+                <div class="skill-bar"><div class="bar">JavaScript · 80%</div></div>
+                <div class="skill-bar"><div class="bar">SQL · 68%</div></div>
+                <div class="skill-bar"><div class="bar">Python · 60%</div></div>
             </div>
-        </div>
+        </article>
 
-    <!-- Contenedor con clase(s) card-back para estilo o disposición. -->
-        <div class="card-back">
-            <span>SKILLS</span>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">HTML</div>
+        <!-- Tarjeta 2: perfil de Nicolás Martínez -->
+        <article class="card">
+            <div class="card-front">
+                <picture class="card-worker">
+                    <source srcset="https://picsum.photos/seed/nicolas-dev/360/220" media="(max-width:600px)" />
+                    <img src="https://picsum.photos/seed/nicolas-dev/400/240" alt="Retrato de Nicolás Martínez" />
+                </picture>
+                <div class="card-data">
+                    <span>Nicolás Martínez</span>
+                    <small class="card-role">Arquitecto UI · Sistemas de Diseño</small>
+                    <p>Enfocado en microinteracciones fluidas, transiciones 3D con GPU, accesibilidad web y sistemas visuales escalables centrados en la experiencia del usuario.</p>
+                </div>
             </div>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">CSS</div>
-            </div>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">JavaScript</div>
-            </div>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">SQL</div>
-            </div>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">PYTHON</div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Caja visual para agrupar contenido con fondo, borde o padding. -->
-    <div class="card">
-    <!-- Contenedor con clase(s) card-front para estilo o disposición. -->
-        <div class="card-front">
-            <picture class="card-worker">
-                <source srcset="https://picsum.photos/360" media="(max-width:600px)">
-                <img src="https://picsum.photos/400" alt="">
-            </picture>
-    <!-- Contenedor con clase(s) card-data para estilo o disposición. -->
-            <div class="card-data">
-                <span>NICOLAS MARTINEZ</span>
-    <!-- Párrafo de texto. -->
-                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Accusantium maxime, ipsum dolorem, eius vitae assumenda necessitatibus non reiciendis quis consequatur doloribus deserunt incidunt. Nobis mollitia quisquam reiciendis distinctio vitae perferendis?Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum assumenda illo pariatur asperiores commodi quo voluptatum dolore voluptas quibusdam soluta ullam illum necessitatibus rerum, ipsa quas beatae rem dolorem ad.</p>
+            <div class="card-back">
+                <span>Habilidades</span>
+                <div class="skill-bar"><div class="bar">HTML5 · 92%</div></div>
+                <div class="skill-bar"><div class="bar">CSS3 · 90%</div></div>
+                <div class="skill-bar"><div class="bar">JavaScript · 76%</div></div>
+                <div class="skill-bar"><div class="bar">SQL · 65%</div></div>
+                <div class="skill-bar"><div class="bar">Python · 55%</div></div>
             </div>
-        </div>
-
-    <!-- Contenedor con clase(s) card-back para estilo o disposición. -->
-        <div class="card-back">
-            <span>SKILLS</span>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">HTML</div>
-            </div>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">CSS</div>
-            </div>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">JavaScript</div>
-            </div>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">SQL</div>
-            </div>
-    <!-- Contenedor con clase(s) skill-bar para estilo o disposición. -->
-            <div class="skill-bar">
-    <!-- Contenedor con clase(s) bar para estilo o disposición. -->
-                <div class="bar">PYTHON</div>
-            </div>
-        </div>
-    </div>
+        </article>
+    </main>
 </body>
-<!-- Cierre del documento HTML -->
 </html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: HTML y CSS/PROYECTOS/PRICING CARDS/index.html
+     Título: Pricing Cards Comparativas
+     Propósito: tarjetas de planes mensuales/anuales con cambio de estado en CSS puro (:has y :checked).
+-->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Cards — Proyecto HTML &amp; CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../ejercicios-hud.css" />
+    <script src="../ejercicios-hud.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+</head>
+<body data-hud-title="Pricing Cards" data-hud-desc="Tabla comparativa de planes en CSS Grid con switch Mensual/Anual interactivo sin JavaScript usando :has() y :checked." data-hud-back="../index.html" data-hud-portal="../../index.html">
+    <!-- Escenario principal centrado debajo del banner .ej-hero-head -->
+    <main class="pricing-wrap">
+        <!-- Selector Mensual / Anual controlado únicamente con CSS (:has + :checked) -->
+        <div class="billing-bar">
+            <span class="billing-label">Facturación:</span>
+            <label class="billing-switch" for="billing-annual">
+                <span class="opt-month">Mensual</span>
+                <input type="checkbox" id="billing-annual" class="billing-input" />
+                <span class="switch-track" aria-hidden="true"><i class="switch-thumb"></i></span>
+                <span class="opt-annual">Anual <em class="save-pill">-20%</em></span>
+            </label>
+        </div>
+
+        <!-- Rejilla de 3 planes comparativos -->
+        <section class="plans-grid" aria-label="Planes disponibles">
+            <!-- Plan Básico -->
+            <article class="plan-card">
+                <span class="plan-tier">Starter</span>
+                <h2>Plan Básico</h2>
+                <p class="plan-desc">Ideal para portafolios personales y sitios estáticos ligeros.</p>
+                <div class="plan-price">
+                    <strong class="price-month">$12<span>/mes</span></strong>
+                    <strong class="price-year">$9<span>/mes</span></strong>
+                </div>
+                <ul class="plan-list">
+                    <li>✔ 3 sitios web publicados</li>
+                    <li>✔ Certificado SSL gratuito</li>
+                    <li>✔ 10 GB de ancho de banda</li>
+                    <li>✖ Dominio personalizado</li>
+                </ul>
+                <a href="#plan-starter" class="plan-btn">Elegir Básico</a>
+            </article>
+
+            <!-- Plan Pro (destacado) -->
+            <article class="plan-card plan-card--featured">
+                <span class="plan-badge">RECOMENDADO</span>
+                <span class="plan-tier">Profesional</span>
+                <h2>Plan Pro</h2>
+                <p class="plan-desc">Pensado para desarrolladores freelance y aplicaciones en producción.</p>
+                <div class="plan-price">
+                    <strong class="price-month">$29<span>/mes</span></strong>
+                    <strong class="price-year">$23<span>/mes</span></strong>
+                </div>
+                <ul class="plan-list">
+                    <li>✔ Sitios y previews ilimitados</li>
+                    <li>✔ Dominios personalizados + CDN</li>
+                    <li>✔ 250 GB de ancho de banda</li>
+                    <li>✔ Copias de seguridad diarias</li>
+                </ul>
+                <a href="#plan-pro" class="plan-btn plan-btn--primary">Comenzar con Pro</a>
+            </article>
+
+            <!-- Plan Equipo -->
+            <article class="plan-card">
+                <span class="plan-tier">Empresas</span>
+                <h2>Plan Equipo</h2>
+                <p class="plan-desc">Colaboración multiusuario, roles y soporte prioritario 24/7.</p>
+                <div class="plan-price">
+                    <strong class="price-month">$65<span>/mes</span></strong>
+                    <strong class="price-year">$52<span>/mes</span></strong>
+                </div>
+                <ul class="plan-list">
+                    <li>✔ Hasta 15 miembros de equipo</li>
+                    <li>✔ Control de acceso SSO / RBAC</li>
+                    <li>✔ 1 TB de ancho de banda</li>
+                    <li>✔ SLA garantizado del 99.99%</li>
+                </ul>
+                <a href="#plan-team" class="plan-btn">Contactar Ventas</a>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

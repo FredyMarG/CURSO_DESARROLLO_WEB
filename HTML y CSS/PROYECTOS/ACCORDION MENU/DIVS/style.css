@@ -1,205 +1,169 @@
 /*
  * CURSO_WEB_DOC_CSS v1
  * Archivo: HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/style.css
- * Carpeta del tema: «DIVS». Hoja: «style».
- * Propósito: define la apariencia (colores, tipografía, cajas, disposición) de la página enlazada.
- * Cómo leerlo: cada bloque `selector { ... }` aplica estilos a los elementos del HTML que cumplan el selector.
+ * Propósito: estiliza el acordeón con divs y :checked en diseño dark-glass moderno.
  */
 
-
-
-/* Reset general: normaliza márgenes y box-sizing. */
-*{ /* Regla de estilo para * */
-    box-sizing: border-box; /* Cálculo del tamaño total de la caja */
-    font-family: sans-serif; /* Familia tipográfica */
-    margin: 0; /* Margen exterior */
-    padding: 0; /* Relleno interior */
+/* Reset general */
+* {
+    box-sizing: border-box; /* Incluye padding y borde */
+    margin: 0; /* Sin márgenes externos */
+    padding: 0; /* Sin rellenos externos */
 }
 
-
-
-/* Estilos globales del documento: tipografía, color de fondo y espaciado base. */
-body{ /* Regla de estilo para body */
-    --bg-color: #ff9464; /* Variable CSS personalizada (--bg-color) */
-    --card-color:#fff; /* Variable CSS personalizada (--card-color) */
-    --darkcolor: #f62; /* Variable CSS personalizada (--darkcolor) */
-    --text-color: #333; /* Variable CSS personalizada (--text-color) */
-    background-color: var(--bg-color); /* Color de fondo */
-
-
-/* Estilos del selector }*. */
-}*{ /* Regla de estilo para }* */
-    box-sizing: border-box; /* Cálculo del tamaño total de la caja */
-    font-family: sans-serif; /* Familia tipográfica */
-    margin: 0; /* Margen exterior */
-    padding: 0; /* Relleno interior */
+/* Fondo oscuro con resplandores CSS3/HTML5 y cuadrícula sutil */
+body {
+    --bg: #070a13; /* Fondo base */
+    --card: rgba(15, 23, 42, 0.86); /* Tarjeta dark-glass */
+    --accent: #38bdf8; /* Azul CSS3 */
+    --html: #f97316; /* Naranja HTML5 */
+    min-height: 100vh; /* Altura mínima completa */
+    background:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 84%, rgba(249, 115, 22, 0.15), transparent 42%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        var(--bg); /* Capas ambientales */
+    background-size: auto, auto, 26px 26px, auto; /* Escala de puntos */
+    color: #f8fafc; /* Texto claro */
+    font-family: 'Outfit', system-ui, sans-serif; /* Tipografía */
+    padding: 32px 16px 96px; /* Espacio inferior para el HUD */
 }
 
-
-
-/* Estilos globales del documento: tipografía, color de fondo y espaciado base. */
-body{ /* Regla de estilo para body */
-    --bg-color: #ff9464; /* Variable CSS personalizada (--bg-color) */
-    --card-color:#fff; /* Variable CSS personalizada (--card-color) */
-    --darkcolor: #f62; /* Variable CSS personalizada (--darkcolor) */
-    --text-color: #333; /* Variable CSS personalizada (--text-color) */
-    background-color: var(--bg-color); /* Color de fondo */
+/* Contenedor principal centrado */
+.wrap {
+    max-width: 820px; /* Ancho máximo */
+    margin: 0 auto; /* Centrado horizontal */
 }
 
-
-
-/* Sección interactiva de preguntas frecuentes o acordeón. */
-.faq{ /* Regla de estilo para .faq */
-    margin: auto; /* Margen exterior */
+/* Cabecera superior con insignia y subtítulo */
+.hero-head {
+    margin-bottom: 22px; /* Separación */
 }
 
-
-
-/* Estilos del selector .faq-option. */
-.faq-option{ /* Regla de estilo para .faq-option */
-    background-color: var(--card-color); /* Color de fondo */
-    margin: 7px; /* Margen exterior */
-    padding: 7px; /* Relleno interior */
-    border-radius: 10px; /* Redondeo de esquinas */
-    max-height: 34px; /* Alto máximo permitido */
-    transition: max-height .5s; /* Transición suave de propiedades */
-    overflow: hidden; /* Control de contenido desbordado */
-    display: block; /* Define el tipo de caja/layout */
+.hero-badge {
+    display: inline-block; /* Píldora */
+    font-family: 'Fira Code', monospace; /* Fuente monoespaciada */
+    font-size: 0.74rem; /* Tamaño compacto */
+    font-weight: 700; /* Negrita */
+    color: var(--accent); /* Azul CSS3 */
+    background: rgba(56, 189, 248, 0.14); /* Fondo translúcido */
+    border: 1px solid rgba(56, 189, 248, 0.38); /* Borde azul */
+    padding: 4px 12px; /* Relleno */
+    border-radius: 999px; /* Redondeado */
+    margin-bottom: 10px; /* Margen inferior */
 }
 
-
-
-/* Estado o pseudo-clase .faq-option:has(input[type="checkbox"]:checked): estilo cuando el usuario interactúa. */
-.faq-option:has(input[type="checkbox"]:checked){ /* Regla de estilo para .faq-option:has(input[type="checkbox"]:checked) */
-    max-height: 150px; /* Alto máximo permitido */
-    transition: max-height 1s; /* Transición suave de propiedades */
+.hero-head h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.3rem); /* Tipografía fluida */
+    font-weight: 800; /* Extra negrita */
+    margin-bottom: 6px; /* Separación */
 }
 
-
-
-/* Estado o pseudo-clase .faq-option:has(input[type="checkbox"]:checked) .content: estilo cuando el usuario interactúa. */
-.faq-option:has(input[type="checkbox"]:checked) .content{ /* Regla de estilo para .faq-option:has(input[type="checkbox"]:checked) .content */
-    animation: aparecer 1s both; /* Animación con keyframes */
+.sub {
+    color: #94a3b8; /* Gris legible */
+    line-height: 1.55; /* Interlineado */
 }
 
-
-
-/* Estilos del selector .faq-ask. */
-.faq-ask{ /* Regla de estilo para .faq-ask */
-    user-select: none; /* Control de selección de texto */
-    position: relative; /* Define el esquema de posicionamiento */
+.sub code {
+    font-family: 'Fira Code', monospace; /* Código */
+    color: var(--accent); /* Azul */
+    background: rgba(56, 189, 248, 0.12); /* Fondo sutil */
+    padding: 1px 6px; /* Relleno */
+    border-radius: 6px; /* Esquinas redondeadas */
 }
 
-
-
-/* Bloque de contenido con información principal. */
-.content { /* Regla de estilo para .content */
-    padding:5px 10px; /* Relleno interior */
-    margin:10px; /* Margen exterior */
-    margin-bottom: 0; /* Margen exterior inferior */
-    font-size: .8rem; /* Tamaño de fuente */
-    color: var(--text-color); /* Color del texto */
+/* Lista vertical de opciones */
+.faq {
+    display: flex; /* Disposición vertical */
+    flex-direction: column; /* Apila opciones */
+    gap: 12px; /* Separación uniforme */
 }
 
-
-
-/* Pseudo-elemento .faq-ask::marker: agrega contenido o decoración adicional. */
-.faq-ask::marker{ /* Regla de estilo para .faq-ask::marker */
-    content: '';     /* Contenido generado para pseudoelemento */
+/* Cada opción <label class="faq-option"> */
+.faq-option {
+    display: block; /* Ocupa todo el ancho */
+    background: var(--card); /* Fondo dark-glass */
+    border: 1px solid rgba(255, 255, 255, 0.12); /* Borde fino */
+    border-radius: 16px; /* Esquinas redondeadas */
+    backdrop-filter: blur(14px); /* Efecto cristal */
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); /* Sombra profunda */
+    overflow: hidden; /* Recorta bordes internos */
+    cursor: pointer; /* Cursor interactivo */
+    transition: border-color 0.2s ease; /* Transición */
 }
 
-
-
-/* Pseudo-elemento .faq-ask::before: agrega contenido o decoración adicional. */
-.faq-ask::before{ /* Regla de estilo para .faq-ask::before */
-    content: '+'; /* Contenido generado para pseudoelemento */
-    color: var(--darkcolor); /* Color del texto */
-    position: absolute; /* Define el esquema de posicionamiento */
-    right: 0; /* Desplazamiento derecho */
-    font-weight: 900; /* Grosor de la fuente */
-    top: -2px; /* Desplazamiento superior */
+.faq-option:has(input:checked) {
+    border-color: rgba(56, 189, 248, 0.48); /* Resalta borde al estar abierto */
 }
 
-
-
-/* Estilos del selector input[type="checkbox"]. */
-input[type="checkbox"]{ /* Regla de estilo para input[type="checkbox"] */
-    display: none; /* Define el tipo de caja/layout */
+/* Oculta el checkbox nativo conservando accesibilidad */
+.faq-option input[type="checkbox"] {
+    position: absolute; /* Sale del flujo visual */
+    opacity: 0; /* Invisible */
+    pointer-events: none; /* No intercepta clics */
 }
 
-
-
-/* Pseudo-elemento .faq-option:has(input[type="checkbox"]:checked) .faq-ask::before: agrega contenido o decoración adicional. */
-.faq-option:has(input[type="checkbox"]:checked) .faq-ask::before{ /* Regla de estilo para .faq-option:has(input[type="checkbox"]:checked) .faq-ask::before */
-    content: '-'; /* Contenido generado para pseudoelemento */
-    font-weight: 900; /* Grosor de la fuente */
-    right: 2px; /* Desplazamiento derecho */
-    top: -2px; /* Desplazamiento superior */
+/* Cabecera de la pregunta */
+.faq-ask {
+    display: flex; /* Alinea número, pregunta y signo */
+    align-items: center; /* Centrado vertical */
+    gap: 12px; /* Separación */
+    padding: 16px 20px; /* Relleno */
+    font-weight: 700; /* Seminegrita */
+    font-size: 1.02rem; /* Tamaño legible */
+    user-select: none; /* Evita selección accidental */
 }
 
-
-
-/* Estilos del selector .faq-option b. */
-.faq-option b { /* Regla de estilo para .faq-option b */
-    background-color: var(--darkcolor); /* Color de fondo */
-    color: #fff; /* Color del texto */
-    padding:2px 4px; /* Relleno interior */
+/* Píldora numérica */
+.num {
+    font-family: 'Fira Code', monospace; /* Monoespaciada */
+    font-size: 0.78rem; /* Compacta */
+    color: #070a13; /* Texto oscuro */
+    background: var(--accent); /* Fondo azul */
+    padding: 3px 9px; /* Relleno */
+    border-radius: 999px; /* Píldora */
 }
 
-
-
-/* Estado o pseudo-clase .faq-option:nth-child(2) b: estilo cuando el usuario interactúa. */
-.faq-option:nth-child(2) b{ /* Regla de estilo para .faq-option:nth-child(2) b */
-    background-color: #48e; /* Color de fondo */
+.q-text {
+    flex: 1; /* Ocupa espacio central */
 }
 
-
-
-/* Estado o pseudo-clase .faq-option:nth-child(3) b: estilo cuando el usuario interactúa. */
-.faq-option:nth-child(3) b{ /* Regla de estilo para .faq-option:nth-child(3) b */
-    background-color: #4b7; /* Color de fondo */
+.chev {
+    font-family: 'Fira Code', monospace; /* Monoespaciada */
+    font-size: 1.2rem; /* Tamaño visible */
+    color: var(--accent); /* Azul */
+    transition: transform 0.25s ease; /* Rotación suave */
 }
 
-
-
-
-/* Animación aparecer: define los cambios de estilo que ocurren con el tiempo. */
-@keyframes aparecer { /* Definición de animación por fotogramas clave */
-
-
-/* Estilos del selector from. */
-    from{ /* Regla de estilo para from */
-        opacity: 0; /* Nivel de transparencia */
-        translate: 0 -20px; /* Propiedad CSS: translate */
-    }
-
-
-
-/* Estilos del selector 50%. */
-    50%{ /* Regla de estilo para 50% */
-        border-top:1px solid transparent ; /* Borde superior */
-    }
-
-
-
-/* Estilos del selector to. */
-    to{ /* Regla de estilo para to */
-        opacity: 1; /* Nivel de transparencia */
-        translate: 0 0; /* Propiedad CSS: translate */
-        border-top: 1px solid var(--bg-color); /* Borde superior */
-    }
+/* Rota el signo cuando el checkbox hermano está marcado */
+.faq-option input:checked ~ .faq-ask .chev {
+    transform: rotate(45deg); /* + pasa a × */
+    color: var(--html); /* Naranja */
 }
 
+/* Contenido colapsado por defecto */
+.content {
+    display: none; /* Oculto por defecto */
+    padding: 0 20px 18px 62px; /* Alineado con el texto */
+    color: #cbd5e1; /* Gris claro */
+    line-height: 1.65; /* Interlineado */
+}
 
+/* Se muestra cuando el checkbox está marcado */
+.faq-option input:checked ~ .content {
+    display: block; /* Visible */
+    animation: fadeSlide 0.25s ease both; /* Animación de entrada */
+}
 
+.content code {
+    font-family: 'Fira Code', monospace; /* Monoespaciada */
+    color: #fb923c; /* Naranja claro */
+    background: rgba(249, 115, 22, 0.12); /* Fondo sutil */
+    padding: 1px 6px; /* Relleno */
+    border-radius: 6px; /* Esquinas redondeadas */
+}
 
-/* Media query: adapta el diseño a pantallas o condiciones específicas. */
-@media screen and (min-width:600px) { /* Regla responsiva según tamaño de pantalla */
-
-
-/* Sección interactiva de preguntas frecuentes o acordeón. */
-    .faq{ /* Regla de estilo para .faq */
-        max-width: clamp(300px, 70%,700px); /* Ancho máximo permitido */
-        margin: 40px auto; /* Margen exterior */
-    }
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
 }

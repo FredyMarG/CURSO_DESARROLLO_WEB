@@ -1,0 +1,258 @@
+/* ============================================================================
+   MINI E-COMMERCE — ESTILOS DARK-GLASS AMARILLO JAVASCRIPT
+   Comentado línea por línea en español.
+   ============================================================================ */
+
+/* Contenedor principal alineado con .js-hero-header */
+.shop-shell {
+    max-width: 1080px; /* Ancho máximo cómodo */
+    margin: 0 auto 36px; /* Centrado con margen inferior */
+}
+
+/* Barra superior de búsqueda y categorías */
+.shop-controls {
+    display: flex; /* Disposición en fila */
+    flex-wrap: wrap; /* Envuelve en móviles */
+    justify-content: space-between; /* Separa buscador y botones */
+    align-items: center; /* Centrado vertical */
+    gap: 12px; /* Separación uniforme */
+    margin-bottom: 20px; /* Espacio antes del catálogo */
+    padding: 14px 16px; /* Relleno interior */
+    background: rgba(20, 16, 6, 0.85); /* Cristal oscuro cálido */
+    border: 1px solid rgba(250, 204, 21, 0.28); /* Borde amarillo JS */
+    border-radius: 16px; /* Esquinas redondeadas */
+}
+
+/* Buscador de texto en vivo */
+.shop-input {
+    flex: 1; /* Crece para ocupar el espacio disponible */
+    min-width: 220px; /* Ancho mínimo legible */
+    padding: 10px 14px; /* Relleno interno */
+    border-radius: 10px; /* Esquinas redondeadas */
+    border: 1px solid rgba(250, 204, 21, 0.3); /* Borde amarillo suave */
+    background: #0b0904; /* Fondo oscuro profundo */
+    color: #fefce8; /* Texto claro cálido */
+    font-size: 0.92rem; /* Tamaño legible */
+}
+
+/* Grupo de píldoras de categoría */
+.cat-pills {
+    display: flex; /* Botones en línea */
+    flex-wrap: wrap; /* Envuelve en móviles */
+    gap: 8px; /* Separación entre píldoras */
+}
+
+/* Botón de filtro de categoría */
+.cat-btn {
+    padding: 7px 14px; /* Relleno tipo píldora */
+    border-radius: 999px; /* Píldora */
+    background: rgba(255, 255, 255, 0.06); /* Fondo sutil */
+    border: 1px solid rgba(250, 204, 21, 0.25); /* Borde suave */
+    color: #fefce8; /* Texto claro */
+    font-size: 0.82rem; /* Tamaño compacto */
+    font-weight: 600; /* Seminegrita */
+    cursor: pointer; /* Manita */
+}
+
+/* Categoría seleccionada actualmente */
+.cat-btn.active {
+    background: linear-gradient(135deg, #facc15, #f59e0b); /* Amarillo JS */
+    color: #0b0904; /* Texto oscuro de máximo contraste */
+    border-color: transparent; /* Sin borde */
+    font-weight: 800; /* Negrita */
+}
+
+/* Rejilla principal: catálogo (izquierda) + carrito (derecha) */
+.shop-layout {
+    display: grid; /* Activa CSS Grid */
+    grid-template-columns: 1.45fr 1fr; /* Proporción catálogo / carrito */
+    gap: 20px; /* Separación entre columnas */
+    align-items: start; /* Alinea ambos bloques arriba */
+}
+
+/* Pasa a una columna en pantallas menores a 880px */
+@media (max-width: 880px) {
+    .shop-layout { grid-template-columns: 1fr; }
+}
+
+/* Rejilla de tarjetas del catálogo */
+.catalog-grid {
+    display: grid; /* CSS Grid adaptable */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Columnas automáticas */
+    gap: 16px; /* Separación entre productos */
+}
+
+/* Tarjeta individual de producto */
+.prod-card {
+    background: rgba(20, 16, 6, 0.88); /* Fondo cristal oscuro */
+    border: 1px solid rgba(250, 204, 21, 0.24); /* Borde amarillo */
+    border-radius: 16px; /* Esquinas redondeadas */
+    padding: 16px; /* Relleno interno */
+    display: flex; /* Disposición vertical */
+    flex-direction: column; /* Apila contenido */
+    gap: 8px; /* Separación vertical */
+    transition: transform 0.2s ease, border-color 0.2s ease; /* Suavidad en hover */
+}
+
+.prod-card:hover {
+    transform: translateY(-3px); /* Elevación sutil */
+    border-color: #facc15; /* Resalta borde amarillo JS */
+}
+
+/* Insignia de categoría del producto */
+.prod-cat {
+    width: fit-content; /* Ajustada al texto */
+    font-size: 0.7rem; /* Compacta */
+    font-weight: 700; /* Negrita */
+    color: #fde047; /* Amarillo claro */
+    background: rgba(250, 204, 21, 0.14); /* Fondo amarillo sutil */
+    border: 1px solid rgba(250, 204, 21, 0.35); /* Borde amarillo */
+    padding: 2px 8px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+}
+
+/* Título del producto */
+.prod-card h3 {
+    font-size: 1rem; /* Tamaño claro */
+    color: #fefce8; /* Blanco cálido */
+}
+
+/* Precio destacado del producto */
+.prod-price {
+    font-size: 1.2rem; /* Destacado */
+    font-weight: 800; /* Extra negrita */
+    color: #facc15; /* Amarillo JS */
+    margin-top: auto; /* Empuja el precio hacia el botón */
+}
+
+/* Botón para agregar al carrito */
+.btn-add {
+    padding: 9px 12px; /* Relleno cómodo */
+    border-radius: 10px; /* Esquinas redondeadas */
+    background: linear-gradient(135deg, #facc15, #f59e0b); /* Degradado amarillo */
+    border: none; /* Sin borde */
+    color: #0b0904; /* Contraste oscuro */
+    font-weight: 800; /* Negrita */
+    cursor: pointer; /* Manita */
+}
+
+/* Panel lateral del carrito */
+.cart-panel {
+    background: rgba(20, 16, 6, 0.92); /* Cristal oscuro */
+    border: 1px solid rgba(250, 204, 21, 0.35); /* Borde amarillo */
+    border-radius: 18px; /* Esquinas redondeadas */
+    padding: 20px; /* Relleno interior */
+    position: sticky; /* Se mantiene visible al hacer scroll */
+    top: 20px; /* Separación superior */
+}
+
+/* Cabecera del carrito */
+.cart-head {
+    display: flex; /* Extremos opuestos */
+    justify-content: space-between; /* Separa título y botón Vaciar */
+    align-items: center; /* Centrado vertical */
+    margin-bottom: 14px; /* Separación inferior */
+}
+
+/* Contador circular de ítems */
+.cart-count {
+    display: inline-block; /* En línea */
+    min-width: 24px; /* Ancho mínimo */
+    text-align: center; /* Centrado */
+    padding: 2px 7px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    background: #facc15; /* Amarillo JS */
+    color: #0b0904; /* Texto oscuro */
+    font-size: 0.8rem; /* Compacto */
+}
+
+/* Botón para vaciar todo el carrito */
+.btn-clear {
+    background: rgba(255, 255, 255, 0.08); /* Fondo sutil */
+    border: 1px solid rgba(255, 255, 255, 0.18); /* Borde fino */
+    color: #fefce8; /* Texto claro */
+    border-radius: 8px; /* Esquinas suaves */
+    padding: 5px 10px; /* Relleno */
+    font-size: 0.78rem; /* Compacto */
+    cursor: pointer; /* Manita */
+}
+
+/* Lista scrollable de productos en el carrito */
+.cart-items {
+    display: grid; /* Apila ítems */
+    gap: 10px; /* Separación entre filas */
+    max-height: 290px; /* Limita altura */
+    overflow-y: auto; /* Scroll vertical si hay muchos productos */
+    margin-bottom: 16px; /* Separación con totales */
+}
+
+/* Fila individual dentro del carrito */
+.cart-row {
+    display: flex; /* Disposición horizontal */
+    justify-content: space-between; /* Separa nombre/precio y controles */
+    align-items: center; /* Centrado vertical */
+    gap: 10px; /* Separación */
+    padding: 10px; /* Relleno interno */
+    border-radius: 12px; /* Esquinas redondeadas */
+    background: rgba(0, 0, 0, 0.35); /* Fondo profundo */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Borde sutil */
+}
+
+/* Controles de cantidad (+/- y eliminar) */
+.qty-box {
+    display: flex; /* En fila */
+    align-items: center; /* Centrado vertical */
+    gap: 6px; /* Separación */
+}
+
+.qty-btn {
+    width: 26px; /* Botón cuadrado */
+    height: 26px; /* Botón cuadrado */
+    border-radius: 7px; /* Esquinas redondeadas */
+    border: 1px solid rgba(250, 204, 21, 0.35); /* Borde amarillo */
+    background: rgba(255, 255, 255, 0.06); /* Fondo oscuro */
+    color: #fefce8; /* Texto claro */
+    font-weight: 700; /* Negrita */
+    cursor: pointer; /* Manita */
+}
+
+/* Bloque de resumen financiero */
+.cart-summary {
+    border-top: 1px solid rgba(255, 255, 255, 0.12); /* Línea divisoria */
+    padding-top: 14px; /* Relleno superior */
+    display: grid; /* Apila filas */
+    gap: 8px; /* Separación */
+}
+
+.sum-row {
+    display: flex; /* Extremos opuestos */
+    justify-content: space-between; /* Etiqueta izquierda, valor derecha */
+    font-size: 0.92rem; /* Legible */
+    color: #e5ddc0; /* Texto cálido */
+}
+
+/* Fila destacada del total final */
+.sum-total {
+    font-size: 1.15rem; /* Mayor tamaño */
+    color: #facc15; /* Amarillo JS */
+    padding-top: 4px; /* Separación */
+}
+
+/* Botón principal de compra */
+.btn-checkout {
+    margin-top: 8px; /* Separación superior */
+    padding: 11px 14px; /* Relleno cómodo */
+    border-radius: 10px; /* Esquinas redondeadas */
+    border: none; /* Sin borde */
+    background: linear-gradient(135deg, #facc15, #f59e0b); /* Amarillo JS */
+    color: #0b0904; /* Contraste oscuro */
+    font-weight: 800; /* Negrita */
+    cursor: pointer; /* Manita */
+}
+
+/* Mensaje de confirmación tras finalizar compra */
+.checkout-msg {
+    font-size: 0.85rem; /* Compacto */
+    color: #4ade80; /* Verde éxito */
+    min-height: 1.2em; /* Evita saltos visuales */
+}

@@ -8,58 +8,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChatBox — Flexbox Moderno</title>
+    <title>Chatbox Flexbox | HTML y CSS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../ejercicios-hud.css">
     <script src="../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%2338bdf8'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%92%AC%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
 </head>
 <body data-hud-title="Chatbox Flexbox" data-hud-desc="Interfaz de mensajería moderna con burbujas alineadas mediante Flexbox (align-self) y diseño dark-glass." data-hud-back="../index.html" data-hud-portal="../../index.html">
-    <!-- Contenedor principal del chat -->
-    <main class="chat">
-        <!-- Cabecera de usuario con indicador en línea -->
-        <header class="chat-user">
-            <div class="avatar-wrap">
-                <img src="https://picsum.photos/seed/devteam/200" alt="Avatar del contacto">
-                <span class="status-dot" aria-hidden="true"></span>
-            </div>
-            <div class="user-meta">
-                <span class="user-name">Laura Méndez · Frontend Lead</span>
-                <small class="user-status">En línea ahora</small>
-            </div>
+    <div class="wrap">
+        <!-- Cabecera uniforme del proyecto -->
+        <header class="hero-head">
+            <span class="hero-badge">PROYECTO 03 · HTML5 &amp; CSS3 · FLEXBOX (ALIGN-SELF)</span>
+            <h1>💬 Chatbox Flexbox</h1>
+            <p class="sub">Interfaz de mensajería moderna construida con <code>display: flex</code>, <code>flex-direction: column</code> y alineación cruzada mediante <code>align-self</code>.</p>
         </header>
 
-        <!-- Área de mensajes con Flexbox vertical -->
-        <section class="chat-content" aria-label="Mensajes del chat">
-            <div class="msg">
-                <p class="msg-content">¡Hola! ¿Ya pudiste revisar el Pull Request del diseño con Flexbox?</p>
-                <span class="msg-time">10:14</span>
-            </div>
+        <!-- Contenedor principal del chat -->
+        <main class="chat">
+            <!-- Cabecera de usuario con indicador en línea -->
+            <header class="chat-user">
+                <div class="avatar-wrap">
+                    <img src="https://picsum.photos/seed/devteam/200" alt="Avatar del contacto">
+                    <span class="status-dot" aria-hidden="true"></span>
+                </div>
+                <div class="user-meta">
+                    <span class="user-name">Laura Méndez · Frontend Lead</span>
+                    <small class="user-status">En línea ahora</small>
+                </div>
+            </header>
 
-            <div class="msg self">
-                <p class="msg-content">Sí, justo acabo de hacer <code>git pull</code>. Las burbujas alineadas con <code>align-self</code> quedaron súper limpias.</p>
-                <span class="msg-time">10:15 ✓✓</span>
-            </div>
+            <!-- Área de mensajes con Flexbox vertical -->
+            <section class="chat-content" aria-label="Mensajes del chat">
+                <div class="msg">
+                    <p class="msg-content">¡Hola! ¿Ya pudiste revisar el Pull Request del diseño con Flexbox?</p>
+                    <span class="msg-time">10:14</span>
+                </div>
 
-            <div class="msg">
-                <p class="msg-content">Genial, recuerda dejar el <code>max-width</code> en porcentaje relativo para que responda bien en móvil.</p>
-                <span class="msg-time">10:16</span>
-            </div>
+                <div class="msg self">
+                    <p class="msg-content">Sí, justo acabo de hacer <code>git pull</code>. Las burbujas alineadas con <code>align-self</code> quedaron súper limpias.</p>
+                    <span class="msg-time">10:15 ✓✓</span>
+                </div>
 
-            <div class="msg self">
-                <p class="msg-content">¡Listo! Ya pasé las pruebas en DevTools y subí el commit final a GitHub.</p>
-                <span class="msg-time">10:17 ✓✓</span>
-            </div>
-        </section>
+                <div class="msg">
+                    <p class="msg-content">Genial, recuerda dejar el <code>max-width</code> en porcentaje relativo para que responda bien en móvil.</p>
+                    <span class="msg-time">10:16</span>
+                </div>
 
-        <!-- Barra inferior decorativa de escritura -->
-        <footer class="chat-composer">
-            <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje">
-            <button type="button" aria-label="Enviar mensaje">Enviar ➤</button>
-        </footer>
-    </main>
+                <div class="msg self">
+                    <p class="msg-content">¡Listo! Ya pasé las pruebas en DevTools y subí el commit final a GitHub.</p>
+                    <span class="msg-time">10:17 ✓✓</span>
+                </div>
+            </section>
+
+            <!-- Barra inferior decorativa de escritura -->
+            <footer class="chat-composer">
+                <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje">
+                <button type="button" aria-label="Enviar mensaje">Enviar ➤</button>
+            </footer>
+        </main>
+    </div>
 </body>
 </html>

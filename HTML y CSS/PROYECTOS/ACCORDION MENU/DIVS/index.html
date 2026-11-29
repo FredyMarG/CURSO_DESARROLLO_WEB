@@ -1,69 +1,69 @@
 <!DOCTYPE html>
 <!-- CURSO_WEB_DOC_HTML v1
      Archivo: HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html
-     Título: MENU ACORDEON
-     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
-     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+     Título: Acordeón Interactivo (Divs + :checked)
+     Propósito: acordeón CSS puro sin JavaScript mediante checkbox oculto y selector hermano ~.
 -->
-<!-- CURSO_WEB_HTML_STRUCT v1 -->
-
-
-<html lang="en">
+<html lang="es">
 <head>
-<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
-
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MENU ACORDEON</title>
+    <title>Acordeón Interactivo (Divs + :checked) | HTML y CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../ejercicios-hud.css">
     <script src="../../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b1120'%20stroke%3D'%2310b981'%20stroke-width%3D'4'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-size%3D'36'%3E%F0%9F%93%82%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
 </head>
 <body data-hud-title="Acordeón (Divs + :checked)" data-hud-desc="Acordeón interactivo sin JavaScript usando inputs checkbox ocultos y el selector hermano ~ :checked." data-hud-back="../../index.html" data-hud-portal="../../../index.html">
-    <!-- Aquí comienza el contenido visible de la página. -->
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+    <main class="wrap">
+        <!-- Cabecera uniforme del proyecto -->
+        <header class="hero-head">
+            <span class="hero-badge">PROYECTO 02 · CSS3 · SELECTOR ~ :CHECKED</span>
+            <h1>📂 Acordeón Interactivo con Divs</h1>
+            <p class="sub">Controla la apertura y cierre de cada panel con CSS puro combinando <code>&lt;label&gt;</code>, <code>input:checked</code> y el selector hermano general <code>~</code>.</p>
+        </header>
 
-    <!-- Elemento estructural de navegación o sección informativa. -->
-    <div class="faq">
-        <label class="faq-option">
-            <input type="checkbox">
-    <!-- Contenedor con clase(s) faq-ask para estilo o disposición. -->
-            <div class="faq-ask">
-                <b>01</b> - ¿El evento es GRATUITO?
-            </div>
-    <!-- Contenido interno del bloque que se muestra al usuario. -->
-            <div class="content">
-                Si, el evento es  completamente gratuito.
-            La única condición es estar inscrito
-            </div>
-        </label>
-        <label class="faq-option">
-            <input type="checkbox">
-    <!-- Contenedor con clase(s) faq-ask para estilo o disposición. -->
-            <div class="faq-ask">
-                <b>02</b> - ¿Debo ser mayor de edad?
-            </div>
-    <!-- Contenido interno del bloque que se muestra al usuario. -->
-            <div class="content">
-                Los menores de 16 deben ir acompañados de un mayor
-            </div>
-        </label>
-        <label class="faq-option">
-            <input type="checkbox">
-    <!-- Contenedor con clase(s) faq-ask para estilo o disposición. -->
-            <div class="faq-ask">
-                <b>03</b> - ¿Que actividades habrá?
-            </div>
-    <!-- Contenido interno del bloque que se muestra al usuario. -->
-            <div class="content">
-                Habrá una feria de empleo, una hackaton, charlas y workshops interactivos y muchas cosas más.
-            </div>
-        </label>
-        
-    </div>
+        <!-- Contenedor principal del acordeón -->
+        <section class="faq" aria-label="Preguntas frecuentes">
+            <label class="faq-option">
+                <input type="checkbox" checked>
+                <div class="faq-ask">
+                    <span class="num">01</span>
+                    <span class="q-text">¿Cómo funciona sin JavaScript?</span>
+                    <span class="chev" aria-hidden="true">+</span>
+                </div>
+                <div class="content">
+                    Al envolver el <code>&lt;input type="checkbox"&gt;</code> dentro de un <code>&lt;label&gt;</code>, cualquier clic alterna su estado <code>:checked</code> y CSS muestra <code>.content</code> mediante <code>input:checked ~ .content</code>.
+                </div>
+            </label>
+
+            <label class="faq-option">
+                <input type="checkbox">
+                <div class="faq-ask">
+                    <span class="num">02</span>
+                    <span class="q-text">¿Cómo logro que solo quede uno abierto?</span>
+                    <span class="chev" aria-hidden="true">+</span>
+                </div>
+                <div class="content">
+                    Cambia <code>type="checkbox"</code> por <code>type="radio"</code> con el mismo atributo <code>name="faq"</code> en todos los ítems.
+                </div>
+            </label>
+
+            <label class="faq-option">
+                <input type="checkbox">
+                <div class="faq-ask">
+                    <span class="num">03</span>
+                    <span class="q-text">¿Qué ventaja tiene frente a display: none?</span>
+                    <span class="chev" aria-hidden="true">+</span>
+                </div>
+                <div class="content">
+                    Usar <code>grid-template-rows: 0fr</code> a <code>1fr</code> o <code>max-height</code> permite animar la apertura de forma fluida con <code>transition</code>.
+                </div>
+            </label>
+        </section>
+    </main>
 </body>
-<!-- Cierre del documento HTML -->
 </html>

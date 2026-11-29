@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variables CSS y Modo Oscuro | HTML y CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+    <link rel="stylesheet" href="../html-ejercicios-hud.css" />
+    <script src="../html-ejercicios-hud.js" defer></script>
+    <style>
+        /* Estilos para :root */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.26); --css:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Estilos para body */
+        body { background:radial-gradient(circle at 14% 12%, rgba(56,189,248,.16), transparent 40%), radial-gradient(circle at 86% 84%, rgba(249,115,22,.14), transparent 42%), var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
+        /* Estilos para .wrap */
+        .wrap { max-width:960px; margin:0 auto; }
+        /* Estilos para .hero-badge */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para h1 */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Estilos para .sub */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Estilos para .card */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
+        /* Vista previa controlada con Custom Properties */
+        .theme-preview { --pv-bg:#f8fafc; --pv-text:#0f172a; --pv-accent:#0284c7; background:var(--pv-bg); color:var(--pv-text); border-radius:14px; padding:22px; margin-top:14px; transition:all .25s ease; }
+        /* Estilos para .theme-preview[data-theme="dark"] */
+        .theme-preview[data-theme="dark"] { --pv-bg:#0f172a; --pv-text:#f8fafc; }
+        /* Estilos para .pv-btn */
+        .pv-btn { background:var(--pv-accent); color:#fff; border:none; border-radius:10px; padding:9px 16px; font-weight:700; margin-top:10px; cursor:pointer; }
+        /* Estilos para .btn */
+        .btn { background:rgba(255,255,255,.08); color:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 14px; font-weight:600; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <span class="hero-badge">EJERCICIO 06 · CSS3 · CUSTOM PROPERTIES</span>
+        <h1>🎛️ Variables CSS y Cambio de Tema</h1>
+        <p class="sub">Controla un componente completo cambiando <code>[data-theme="dark"]</code> y el valor de <code>--pv-accent</code> en tiempo real.</p>
+
+        <section class="card">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn" id="toggleTheme">🌓 Alternar Claro / Oscuro</button>
+                <label>Color primario (<code>--pv-accent</code>): <input type="color" id="accentPick" value="#0284c7" /></label>
+            </div>
+            <div class="theme-preview" id="preview" data-theme="light">
+                <h2>Tarjeta Tematizada con Variables CSS</h2>
+                <p style="margin-top:6px;">Este bloque lee <code>var(--pv-bg)</code>, <code>var(--pv-text)</code> y <code>var(--pv-accent)</code>.</p>
+                <button type="button" class="pv-btn">Botón Principal</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        "use strict"; // Activa modo estricto
+
+        // Referencia o variable de estado local
+        const pv = document.getElementById("preview");
+        // Registra manejador de evento interactivo
+        document.getElementById("toggleTheme").onclick = () => {
+            pv.dataset.theme = pv.dataset.theme === "dark" ? "light" : "dark";
+        };
+        // Registra manejador de evento interactivo
+        document.getElementById("accentPick").addEventListener("input", (e) => {
+            pv.style.setProperty("--pv-accent", e.target.value);
+        });
+    </script>
+</body>
+</html>

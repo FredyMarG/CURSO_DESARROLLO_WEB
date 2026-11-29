@@ -1,438 +1,457 @@
 /* ============================================================================
-   WEB PAGE — ESTILO EDITORIAL CLARO Y MODERNO (GRID + FLEXBOX)
+   WEB PAGE — PORTAFOLIO DARK-GLASS HTML5 & CSS3 (GRID + FLEXBOX)
    Comentado línea por línea en español.
    ============================================================================ */
 
 /* Normalización de modelo de caja, márgenes y rellenos */
 * {
     box-sizing: border-box; /* Incluye padding y border dentro del ancho declarado */
-    margin: 0; /* Elimina márgenes por defecto del navegador */
-    padding: 0; /* Elimina rellenos por defecto del navegador */
+    margin: 0; /* Elimina márgenes por defecto */
+    padding: 0; /* Elimina rellenos por defecto */
 }
 
-/* Paleta de variables globales de diseño editorial */
+/* Paleta de variables globales HTML5 (naranja) + CSS3 (azul) */
 :root {
-    --bg: #f4f6fb; /* Fondo gris azulado claro y limpio */
-    --surface: #ffffff; /* Fondo blanco puro para tarjetas */
-    --ink: #0f172a; /* Color principal de texto con alto contraste */
-    --muted: #475569; /* Color secundario para descripciones */
-    --accent: #2563eb; /* Azul cobalto institucional para acentos */
-    --accent-soft: #dbeafe; /* Azul muy suave para etiquetas */
-    --border: #e2e8f0; /* Borde sutil para delimitar tarjetas */
-    --shadow: 0 12px 30px rgba(15, 23, 42, 0.08); /* Sombra suave editorial */
+    --bg: #070a13; /* Fondo oscuro principal */
+    --surface: rgba(15, 23, 42, 0.88); /* Superficie cristal oscura */
+    --surface-2: rgba(2, 6, 23, 0.72); /* Superficie secundaria para inputs y barras */
+    --ink: #f8fafc; /* Texto principal blanco nítido */
+    --muted: #94a3b8; /* Texto secundario gris azulado */
+    --html: #f97316; /* Naranja HTML5 */
+    --css: #38bdf8; /* Azul CSS3 */
+    --border: rgba(56, 189, 248, 0.24); /* Borde suave CSS3 */
+    --shadow: 0 20px 48px rgba(0, 0, 0, 0.48); /* Sombra de elevación */
 }
 
 /* Desplazamiento suave al navegar por anclas internas */
 html {
-    scroll-behavior: smooth; /* Suaviza el scroll hacia #profile, #skills, #portfolio, #contact */
+    scroll-behavior: smooth; /* Suaviza el scroll hacia secciones */
 }
 
-/* Configuración tipográfica y fondo base del documento */
+/* Fondo oscuro con destellos HTML5 y CSS3 */
 body {
-    font-family: 'Montserrat', system-ui, -apple-system, sans-serif; /* Tipografía principal limpia */
-    background: var(--bg); /* Aplica el fondo editorial claro */
-    color: var(--ink); /* Aplica texto oscuro de alta legibilidad */
-    line-height: 1.6; /* Altura de línea cómoda para lectura */
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif; /* Tipografía moderna */
+    background:
+        radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.14), transparent 38%),
+        var(--bg); /* Fondo unificado */
+    color: var(--ink); /* Texto claro */
+    line-height: 1.6; /* Altura de línea cómoda */
+    padding-bottom: 72px; /* Espacio inferior para la cápsula HUD */
 }
 
 /* Contenedor centrado reutilizable */
 .container {
-    max-width: 1120px; /* Limita el ancho máximo en pantallas grandes */
-    margin: 0 auto; /* Centra horizontalmente el bloque */
-    padding: 0 20px; /* Espaciado lateral seguro en móviles */
+    max-width: 1120px; /* Ancho máximo en escritorio */
+    margin: 0 auto; /* Centrado horizontal */
+    padding: 0 20px; /* Margen lateral en móviles */
 }
 
-/* Cabecera fija superior */
+/* Barra de navegación fija superior */
 .site-header {
-    position: sticky; /* Mantiene la barra visible al hacer scroll */
-    top: 0; /* Se fija en la parte superior */
-    z-index: 30; /* Permanece sobre el contenido de la página */
-    background: rgba(255, 255, 255, 0.92); /* Fondo blanco ligeramente translúcido */
-    backdrop-filter: blur(10px); /* Difumina sutilmente el contenido detrás */
-    border-bottom: 1px solid var(--border); /* Línea divisoria inferior */
+    position: sticky; /* Permanece arriba al hacer scroll */
+    top: 0; /* Anclada al borde superior */
+    z-index: 40; /* Por encima del contenido */
+    background: rgba(7, 10, 19, 0.9); /* Cristal oscuro translúcido */
+    backdrop-filter: blur(14px); /* Efecto esmerilado */
+    border-bottom: 1px solid var(--border); /* Línea divisoria azul */
 }
 
 /* Distribución interna de la barra de navegación */
 .header-inner {
-    display: flex; /* Organiza logo y enlaces en fila */
-    justify-content: space-between; /* Separa el logo a la izquierda y el menú a la derecha */
-    align-items: center; /* Alinea verticalmente al centro */
-    height: 68px; /* Altura fija de la cabecera */
-    position: relative; /* Referencia para menú móvil desplegable */
+    display: flex; /* Disposición horizontal */
+    justify-content: space-between; /* Marca a la izquierda, menú a la derecha */
+    align-items: center; /* Centrado vertical */
+    height: 68px; /* Altura fija */
+    position: relative; /* Referencia para menú móvil */
 }
 
 /* Marca y logotipo */
 .brand {
-    display: flex; /* Alinea imagen y nombre en línea */
-    align-items: center; /* Centra verticalmente ambos elementos */
-    gap: 10px; /* Separación entre logo y texto */
-    text-decoration: none; /* Quita subrayado del enlace */
-    color: var(--ink); /* Color oscuro para el nombre de marca */
-    font-weight: 800; /* Negrita fuerte para identidad visual */
+    display: flex; /* Alinea imagen y texto */
+    align-items: center; /* Centrado vertical */
+    gap: 10px; /* Separación */
+    text-decoration: none; /* Sin subrayado */
+    color: var(--ink); /* Blanco */
+    font-weight: 800; /* Negrita */
 }
 
-/* Imagen cuadrada redondeada del logo */
+/* Imagen del logotipo */
 .brand__logo {
-    width: 36px; /* Ancho fijo del logotipo */
-    height: 36px; /* Alto fijo del logotipo */
-    border-radius: 8px; /* Esquinas suavemente redondeadas */
-    object-fit: cover; /* Evita deformación de la imagen */
+    width: 36px; /* Ancho fijo */
+    height: 36px; /* Alto fijo */
+    border-radius: 10px; /* Esquinas redondeadas */
+    object-fit: cover; /* Recorte proporcional */
+    border: 1px solid rgba(249, 115, 22, 0.5); /* Borde naranja HTML5 */
 }
 
-/* Checkbox oculto para controlar el menú móvil sin JavaScript */
+/* Checkbox oculto para menú móvil */
 .nav-toggle {
-    display: none; /* Oculta el checkbox nativo */
+    display: none; /* Oculto visualmente */
 }
 
-/* Botón hamburguesa visible solo en pantallas pequeñas */
+/* Botón hamburguesa móvil */
 .nav-btn {
     display: none; /* Oculto en escritorio */
-    font-size: 1.5rem; /* Tamaño cómodo para tocar en móvil */
-    cursor: pointer; /* Cursor de mano interactivo */
-    color: var(--ink); /* Color oscuro del ícono */
+    font-size: 1.5rem; /* Tamaño táctil */
+    cursor: pointer; /* Manita */
+    color: var(--css); /* Azul CSS3 */
 }
 
 /* Lista horizontal de enlaces */
 .nav-list {
-    list-style: none; /* Quita viñetas de la lista */
-    display: flex; /* Coloca enlaces en fila */
-    align-items: center; /* Centra verticalmente los enlaces */
-    gap: 24px; /* Separación uniforme entre enlaces */
+    list-style: none; /* Sin viñetas */
+    display: flex; /* En fila */
+    align-items: center; /* Centrado vertical */
+    gap: 24px; /* Separación uniforme */
 }
 
-/* Estilo base de los enlaces del menú */
+/* Enlaces del menú */
 .nav-list a {
     text-decoration: none; /* Sin subrayado */
-    color: var(--muted); /* Color gris pizarra */
-    font-weight: 600; /* Seminegrita legible */
-    font-size: 0.95rem; /* Tamaño compacto */
-    transition: color 0.2s ease; /* Cambio suave de color al pasar el ratón */
+    color: var(--muted); /* Gris legible */
+    font-weight: 600; /* Seminegrita */
+    font-size: 0.92rem; /* Compacto */
+    transition: color 0.2s ease; /* Transición suave */
 }
 
-/* Estado hover de enlaces */
 .nav-list a:hover {
-    color: var(--accent); /* Resalta en azul institucional */
+    color: var(--css); /* Resalte azul CSS3 */
 }
 
-/* Botón destacado de contacto en el menú */
+/* Botón destacado de contacto en la cabecera */
 .nav-cta {
-    background: var(--accent); /* Fondo azul institucional */
-    color: #ffffff !important; /* Texto blanco con alto contraste */
-    padding: 8px 18px; /* Relleno tipo píldora */
-    border-radius: 999px; /* Bordes completamente redondeados */
+    padding: 8px 16px; /* Relleno tipo píldora */
+    border-radius: 999px; /* Píldora */
+    background: linear-gradient(135deg, var(--html), var(--css)); /* Degradado HTML5 a CSS3 */
+    color: #070a13 !important; /* Máximo contraste */
+    font-weight: 700 !important; /* Negrita */
 }
 
-/* Sección Hero de presentación */
+/* Sección principal de perfil */
 .hero-section {
-    margin-top: 32px; /* Separación respecto a la cabecera */
-    margin-bottom: 44px; /* Separación hacia la sección de habilidades */
+    padding: 36px 20px 28px; /* Espaciado cómodo */
 }
 
-/* Tarjeta principal del Hero con dos columnas */
+/* Tarjeta principal de presentación */
 .hero-card {
-    background: var(--surface); /* Fondo blanco limpio */
-    border: 1px solid var(--border); /* Borde sutil */
-    border-radius: 22px; /* Esquinas amplias */
-    box-shadow: var(--shadow); /* Sombra suave */
-    padding: 36px; /* Relleno interno generoso */
-    display: grid; /* Activa CSS Grid para imagen + texto */
-    grid-template-columns: 280px 1fr; /* Columna fija para foto y columna elástica para texto */
-    gap: 36px; /* Espacio entre fotografía y contenido */
-    align-items: center; /* Centra verticalmente ambas columnas */
+    display: grid; /* Dos columnas en escritorio */
+    grid-template-columns: 280px 1fr; /* Foto fija + texto fluido */
+    gap: 32px; /* Separación entre columnas */
+    align-items: center; /* Centrado vertical */
+    background: var(--surface); /* Fondo cristal oscuro */
+    border: 1px solid var(--border); /* Borde CSS3 */
+    border-radius: 24px; /* Esquinas amplias */
+    padding: 30px; /* Relleno interior */
+    box-shadow: var(--shadow); /* Sombra profunda */
+    backdrop-filter: blur(14px); /* Desenfoque */
 }
 
-/* Marco de la fotografía de perfil */
+/* Contenedor de fotografía */
+.hero-media {
+    border-radius: 18px; /* Esquinas redondeadas */
+    overflow: hidden; /* Recorte limpio */
+    border: 2px solid rgba(56, 189, 248, 0.35); /* Marco azul CSS3 */
+}
+
+/* Fotografía de perfil */
 .hero-photo {
-    width: 100%; /* Ocupa todo el ancho de su columna */
-    aspect-ratio: 1 / 1; /* Mantiene proporción cuadrada exacta */
-    object-fit: cover; /* Recorta manteniendo proporciones reales */
-    border-radius: 18px; /* Esquinas redondeadas acordes a la tarjeta */
-    border: 4px solid var(--accent-soft); /* Marco azul claro alrededor */
+    width: 100%; /* Ancho completo */
+    aspect-ratio: 1 / 1; /* Cuadrado perfecto */
+    object-fit: cover; /* Recorte proporcional */
+    display: block; /* Sin espacio inferior */
 }
 
 /* Etiqueta superior de sección */
 .eyebrow {
-    display: inline-block; /* Permite aplicar márgenes y padding */
-    font-size: 0.75rem; /* Tamaño compacto */
-    font-weight: 700; /* Negrita para jerarquía */
-    letter-spacing: 0.1em; /* Espaciado entre letras editorial */
-    color: var(--accent); /* Azul institucional */
-    margin-bottom: 8px; /* Separación inferior */
+    display: inline-block; /* Ajustada al texto */
+    font-size: 0.72rem; /* Compacta */
+    font-weight: 700; /* Negrita */
+    letter-spacing: 0.1em; /* Espaciado editorial */
+    color: var(--html); /* Naranja HTML5 */
+    background: rgba(249, 115, 22, 0.14); /* Fondo naranja sutil */
+    border: 1px solid rgba(249, 115, 22, 0.36); /* Borde naranja */
+    padding: 4px 10px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    margin-bottom: 10px; /* Separación inferior */
 }
 
 /* Título principal del perfil */
 .hero-body h1 {
-    font-size: clamp(1.9rem, 3.2vw, 2.6rem); /* Tamaño fluido entre móvil y escritorio */
-    margin-bottom: 12px; /* Espacio antes del párrafo */
-    color: var(--ink); /* Color oscuro principal */
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem); /* Fluido */
+    font-weight: 800; /* Extra negrita */
+    margin-bottom: 10px; /* Separación */
 }
 
-/* Texto introductorio del perfil */
+/* Párrafo introductorio */
 .hero-lead {
-    color: var(--muted); /* Gris legible */
-    font-size: 1.03rem; /* Tamaño ligeramente mayor al cuerpo normal */
-    margin-bottom: 22px; /* Separación respecto a las estadísticas */
+    color: var(--muted); /* Gris azulado */
+    margin-bottom: 20px; /* Separación inferior */
+    max-width: 60ch; /* Ancho óptimo de lectura */
 }
 
-/* Fila de métricas rápidas */
+/* Fila de métricas destacadas */
 .hero-stats {
-    display: flex; /* Disposición en fila */
-    gap: 14px; /* Espacio entre píldoras */
-    flex-wrap: wrap; /* Permite saltar de línea en pantallas estrechas */
+    display: flex; /* Disposición horizontal */
+    flex-wrap: wrap; /* Envuelve en móviles */
+    gap: 12px; /* Separación */
 }
 
 /* Píldora individual de estadística */
 .stat-pill {
-    background: var(--bg); /* Fondo gris claro */
-    border: 1px solid var(--border); /* Borde fino */
-    border-radius: 12px; /* Esquinas suaves */
-    padding: 10px 16px; /* Relleno interno */
-    display: flex; /* Alinea valor y etiqueta */
-    flex-direction: column; /* Apila número arriba y texto abajo */
+    background: var(--surface-2); /* Fondo oscuro profundo */
+    border: 1px solid rgba(56, 189, 248, 0.25); /* Borde azul */
+    border-radius: 14px; /* Esquinas redondeadas */
+    padding: 10px 16px; /* Relleno */
+    display: flex; /* Alinea cifra y etiqueta */
+    flex-direction: column; /* Apilado vertical */
 }
 
-/* Valor numérico destacado */
 .stat-pill strong {
-    font-size: 1.15rem; /* Tamaño destacado */
-    color: var(--accent); /* Azul institucional */
+    color: var(--css); /* Azul CSS3 */
+    font-size: 1.15rem; /* Destacado */
 }
 
-/* Etiqueta descriptiva de la métrica */
 .stat-pill span {
-    font-size: 0.8rem; /* Tamaño compacto */
-    color: var(--muted); /* Gris secundario */
+    color: var(--muted); /* Gris claro */
+    font-size: 0.78rem; /* Compacto */
 }
 
-/* Márgenes comunes de secciones */
+/* Espaciado vertical común de secciones */
 .skills-section,
 .portfolio-section,
 .contact-section {
-    margin-bottom: 52px; /* Separación uniforme entre bloques */
+    padding: 36px 20px; /* Separación entre bloques */
 }
 
-/* Encabezado de sección */
+/* Cabecera de sección */
 .section-header {
     margin-bottom: 22px; /* Espacio antes del contenido */
 }
 
-/* Título de sección */
 .section-header h2 {
-    font-size: 1.7rem; /* Tamaño de subtítulo principal */
-    color: var(--ink); /* Color oscuro */
+    font-size: clamp(1.5rem, 2.6vw, 2rem); /* Tamaño fluido */
+    font-weight: 800; /* Negrita */
 }
 
-/* Rejilla de habilidades */
+/* Cuadrícula de habilidades */
 .skills-grid {
-    display: grid; /* Activa CSS Grid */
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* Columnas adaptables */
-    gap: 16px; /* Separación entre tarjetas */
+    display: grid; /* Grilla responsiva */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Columnas automáticas */
+    gap: 16px; /* Separación */
 }
 
 /* Tarjeta individual de habilidad */
 .skill-item {
-    background: var(--surface); /* Fondo blanco */
-    border: 1px solid var(--border); /* Borde fino */
-    border-radius: 14px; /* Esquinas redondeadas */
-    padding: 18px; /* Relleno interno */
-}
-
-/* Fila superior con nombre y porcentaje */
-.skill-head {
-    display: flex; /* Separa nombre a la izquierda y porcentaje a la derecha */
-    justify-content: space-between; /* Distribuye en extremos */
-    font-weight: 700; /* Negrita */
-    font-size: 0.92rem; /* Tamaño compacto */
-    margin-bottom: 10px; /* Separación antes de la barra */
-}
-
-/* Carril base de la barra de progreso */
-.progress {
-    height: 10px; /* Grosor de la barra */
-    background: var(--border); /* Fondo gris suave */
-    border-radius: 999px; /* Extremos redondeados */
-    overflow: hidden; /* Recorta el relleno interno */
-}
-
-/* Relleno azul de progreso */
-.progress-fill {
-    height: 100%; /* Ocupa toda la altura del carril */
-    background: linear-gradient(90deg, #2563eb, #38bdf8); /* Degradado azul limpio */
-    border-radius: 999px; /* Extremos redondeados */
-}
-
-/* Porcentajes individuales de cada habilidad */
-.w-90 { width: 90%; } /* 90% de dominio */
-.w-88 { width: 88%; } /* 88% de dominio */
-.w-85 { width: 85%; } /* 85% de dominio */
-.w-80 { width: 80%; } /* 80% de dominio */
-.w-75 { width: 75%; } /* 75% de dominio */
-
-/* Rejilla de tarjetas de portafolio */
-.portfolio-grid {
-    display: grid; /* Activa CSS Grid */
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); /* Grilla responsiva automática */
-    gap: 20px; /* Separación entre tarjetas */
-}
-
-/* Tarjeta individual de proyecto */
-.work-card {
-    background: var(--surface); /* Fondo blanco */
-    border: 1px solid var(--border); /* Borde sutil */
+    background: var(--surface); /* Fondo cristal */
+    border: 1px solid var(--border); /* Borde CSS3 */
     border-radius: 16px; /* Esquinas redondeadas */
-    padding: 24px; /* Relleno interno */
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; /* Elevación suave al hover */
+    padding: 18px; /* Relleno interior */
 }
 
-/* Efecto hover en tarjetas de portafolio */
+/* Encabezado nombre + porcentaje */
+.skill-head {
+    display: flex; /* Extremos opuestos */
+    justify-content: space-between; /* Separa título y % */
+    font-weight: 700; /* Negrita */
+    font-size: 0.92rem; /* Compacto */
+    margin-bottom: 10px; /* Separación de la barra */
+}
+
+.skill-head span:last-child {
+    color: var(--css); /* Porcentaje azul CSS3 */
+}
+
+/* Carril de barra de progreso */
+.progress {
+    height: 10px; /* Grosor limpio */
+    border-radius: 999px; /* Píldora */
+    background: var(--surface-2); /* Carril oscuro */
+    overflow: hidden; /* Recorta relleno */
+}
+
+/* Relleno degradado HTML5 -> CSS3 */
+.progress-fill {
+    height: 100%; /* Alto completo */
+    border-radius: 999px; /* Píldora */
+    background: linear-gradient(90deg, var(--html), var(--css)); /* Naranja HTML5 a azul CSS3 */
+}
+
+/* Anchos específicos por habilidad */
+.w-90 { width: 90%; }
+.w-85 { width: 85%; }
+.w-80 { width: 80%; }
+.w-75 { width: 75%; }
+.w-88 { width: 88%; }
+
+/* Cuadrícula de tarjetas del portafolio */
+.portfolio-grid {
+    display: grid; /* CSS Grid adaptable */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas fluidas */
+    gap: 18px; /* Separación */
+}
+
+/* Tarjeta de proyecto */
+.work-card {
+    background: var(--surface); /* Fondo oscuro cristal */
+    border: 1px solid var(--border); /* Borde azul */
+    border-radius: 18px; /* Esquinas redondeadas */
+    padding: 22px; /* Relleno interno */
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; /* Microinteracción */
+}
+
 .work-card:hover {
-    transform: translateY(-4px); /* Eleva ligeramente la tarjeta */
-    border-color: var(--accent); /* Resalta el borde en azul */
-    box-shadow: var(--shadow); /* Aplica sombra editorial */
+    transform: translateY(-4px); /* Elevación suave */
+    border-color: rgba(249, 115, 22, 0.55); /* Destello naranja HTML5 */
+    box-shadow: 0 18px 36px rgba(56, 189, 248, 0.14); /* Sombra luminosa */
 }
 
-/* Etiqueta de categoría del proyecto */
+/* Etiqueta de categoría en tarjeta */
 .work-tag {
-    display: inline-block; /* Permite relleno en línea */
-    background: var(--accent-soft); /* Fondo azul muy suave */
-    color: var(--accent); /* Texto azul institucional */
-    font-size: 0.74rem; /* Tamaño compacto */
+    display: inline-block; /* Píldora */
+    font-size: 0.72rem; /* Compacta */
     font-weight: 700; /* Negrita */
-    padding: 4px 10px; /* Relleno tipo píldora */
-    border-radius: 999px; /* Bordes redondeados */
-    margin-bottom: 12px; /* Separación antes del título */
+    color: var(--css); /* Azul CSS3 */
+    background: rgba(56, 189, 248, 0.14); /* Fondo azul sutil */
+    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde azul */
+    padding: 3px 10px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    margin-bottom: 10px; /* Separación */
 }
 
-/* Título del proyecto */
 .work-card h3 {
-    font-size: 1.15rem; /* Tamaño destacado */
-    margin-bottom: 8px; /* Separación antes de la descripción */
+    font-size: 1.12rem; /* Título claro */
+    margin-bottom: 8px; /* Separación */
 }
 
-/* Descripción del proyecto */
 .work-card p {
-    color: var(--muted); /* Color gris legible */
-    font-size: 0.93rem; /* Tamaño de lectura cómodo */
+    color: var(--muted); /* Gris legible */
+    font-size: 0.9rem; /* Tamaño cómodo */
 }
 
-/* Contenedor de formulario de contacto */
+.work-card code {
+    color: #fb923c; /* Código resaltado en naranja HTML5 */
+}
+
+/* Tarjeta de formulario de contacto */
 .contact-card {
-    background: var(--surface); /* Fondo blanco */
-    border: 1px solid var(--border); /* Borde sutil */
-    border-radius: 20px; /* Esquinas redondeadas */
-    box-shadow: var(--shadow); /* Sombra suave */
-    padding: 34px; /* Relleno interno */
+    background: var(--surface); /* Fondo cristal */
+    border: 1px solid var(--border); /* Borde CSS3 */
+    border-radius: 22px; /* Esquinas amplias */
+    padding: 30px; /* Relleno interior */
+    box-shadow: var(--shadow); /* Elevación */
 }
 
-/* Rejilla de dos columnas para campos del formulario */
+/* Cuadrícula de campos del formulario */
 .contact-form {
-    display: grid; /* Activa CSS Grid */
-    grid-template-columns: repeat(2, 1fr); /* Dos columnas iguales */
-    gap: 16px; /* Separación entre campos */
+    display: grid; /* Dos columnas */
+    grid-template-columns: 1fr 1fr; /* Mitad y mitad */
+    gap: 16px; /* Separación */
 }
 
-/* Campos que ocupan todo el ancho */
+/* Grupo de campo */
+.form-group {
+    display: flex; /* Apila etiqueta e input */
+    flex-direction: column; /* Vertical */
+    gap: 6px; /* Separación */
+}
+
+/* Campo que ocupa las dos columnas */
 .form-group--full {
-    grid-column: 1 / -1; /* Abarca ambas columnas */
+    grid-column: 1 / -1; /* Ancho completo */
 }
 
-/* Etiqueta de cada campo */
 .form-group label {
-    display: block; /* Ocupa su propia línea */
-    font-size: 0.85rem; /* Tamaño compacto */
-    font-weight: 700; /* Negrita */
-    margin-bottom: 6px; /* Espacio antes del input */
-    color: var(--ink); /* Color oscuro */
+    font-size: 0.86rem; /* Compacta */
+    font-weight: 600; /* Seminegrita */
+    color: #cbd5e1; /* Gris claro */
 }
 
-/* Inputs y área de texto */
 .form-group input,
 .form-group textarea {
-    width: 100%; /* Ocupa el ancho completo de su celda */
-    padding: 11px 14px; /* Relleno cómodo para escribir */
-    border-radius: 10px; /* Esquinas suaves */
-    border: 1px solid var(--border); /* Borde fino */
-    background: var(--bg); /* Fondo gris suave */
-    font: inherit; /* Hereda la tipografía Montserrat */
-    color: var(--ink); /* Texto oscuro */
+    background: var(--surface-2); /* Fondo oscuro profundo */
+    border: 1px solid rgba(255, 255, 255, 0.16); /* Borde sutil */
+    border-radius: 12px; /* Esquinas redondeadas */
+    padding: 11px 14px; /* Relleno cómodo */
+    color: var(--ink); /* Texto blanco */
+    font-family: inherit; /* Hereda Montserrat */
+    font-size: 0.92rem; /* Legible */
+    outline: none; /* Reemplazado por foco personalizado */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Suavidad */
 }
 
-/* Estado de foco accesible */
 .form-group input:focus,
 .form-group textarea:focus {
-    outline: 2px solid rgba(37, 99, 235, 0.25); /* Anillo visible de foco */
-    border-color: var(--accent); /* Borde azul institucional */
+    border-color: var(--css); /* Borde azul CSS3 al enfocar */
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); /* Anillo de enfoque */
 }
 
-/* Botón de envío del formulario */
+/* Botón de envío */
 .submit-btn {
-    background: var(--accent); /* Fondo azul institucional */
-    color: #ffffff; /* Texto blanco */
-    border: 0; /* Sin borde predeterminado */
-    border-radius: 10px; /* Esquinas redondeadas */
-    padding: 12px 24px; /* Relleno amplio */
-    font: inherit; /* Hereda fuente */
-    font-weight: 700; /* Negrita */
-    cursor: pointer; /* Cursor de mano */
-    transition: background 0.2s ease; /* Transición suave de color */
+    background: linear-gradient(135deg, var(--html), var(--css)); /* Degradado HTML5 + CSS3 */
+    color: #070a13; /* Texto oscuro de máximo contraste */
+    border: none; /* Sin borde */
+    border-radius: 12px; /* Esquinas redondeadas */
+    padding: 12px 22px; /* Relleno cómodo */
+    font-weight: 800; /* Negrita fuerte */
+    font-size: 0.95rem; /* Legible */
+    cursor: pointer; /* Manita */
+    width: fit-content; /* Ajustado al texto */
+    transition: transform 0.2s ease, filter 0.2s ease; /* Suavidad */
 }
 
-/* Hover del botón de envío */
 .submit-btn:hover {
-    background: #1d4ed8; /* Azul ligeramente más profundo */
+    transform: translateY(-2px); /* Elevación sutil */
+    filter: brightness(1.08); /* Mayor luminosidad */
 }
 
 /* Mensaje de confirmación tras enviar */
 .form-status {
-    margin-top: 10px; /* Separación superior */
-    color: #059669; /* Verde esmeralda accesible */
+    margin-top: 8px; /* Separación superior */
+    color: #4ade80; /* Verde confirmación */
     font-weight: 600; /* Seminegrita */
+    font-size: 0.9rem; /* Legible */
 }
 
 /* Pie de página */
 .site-footer {
-    text-align: center; /* Centra el texto */
-    padding: 24px 16px 36px; /* Espaciado vertical */
-    color: var(--muted); /* Gris secundario */
-    border-top: 1px solid var(--border); /* Línea superior sutil */
-    background: var(--surface); /* Fondo blanco limpio */
+    text-align: center; /* Centrado */
+    color: var(--muted); /* Gris suave */
+    font-size: 0.88rem; /* Compacto */
+    padding: 18px 20px 32px; /* Espaciado inferior */
 }
 
-/* Adaptación responsiva para tabletas y móviles */
-@media (max-width: 780px) {
+/* Adaptación responsiva en pantallas pequeñas */
+@media (max-width: 760px) {
     .hero-card {
-        grid-template-columns: 1fr; /* Apila la foto sobre el texto */
-        text-align: center; /* Centra los textos en móvil */
-        padding: 24px; /* Reduce relleno interno */
+        grid-template-columns: 1fr; /* Una sola columna */
+        text-align: left; /* Mantiene lectura cómoda */
     }
-    .hero-photo {
-        max-width: 220px; /* Limita el tamaño de la foto en móvil */
-        margin: 0 auto; /* Centra la foto horizontalmente */
-    }
-    .hero-stats {
-        justify-content: center; /* Centra las métricas */
-    }
-    .contact-form {
-        grid-template-columns: 1fr; /* Apila los campos en una columna */
+    .hero-media {
+        max-width: 240px; /* Limita el tamaño de la foto */
     }
     .nav-btn {
-        display: block; /* Muestra el botón hamburguesa */
+        display: block; /* Muestra menú hamburguesa */
     }
     .site-nav {
-        display: none; /* Oculta el menú hasta marcar el checkbox */
-        position: absolute; /* Despliega debajo de la cabecera */
-        top: 68px; /* Debajo de la barra fija */
-        left: 0; /* Alineado al borde izquierdo */
-        right: 0; /* Alineado al borde derecho */
-        background: var(--surface); /* Fondo blanco */
-        padding: 16px 20px; /* Relleno del menú móvil */
-        border-bottom: 1px solid var(--border); /* Borde inferior */
+        display: none; /* Oculto hasta marcar checkbox */
+        position: absolute; /* Desplegable sobre el contenido */
+        top: 68px; /* Debajo de la barra */
+        right: 20px; /* Alineado a la derecha */
+        background: rgba(15, 23, 42, 0.96); /* Fondo oscuro */
+        border: 1px solid var(--border); /* Borde azul */
+        border-radius: 16px; /* Esquinas redondeadas */
+        padding: 14px 18px; /* Relleno */
     }
     .nav-toggle:checked ~ .site-nav {
-        display: block; /* Muestra el menú al pulsar ☰ */
+        display: block; /* Muestra el menú al activar checkbox */
     }
     .nav-list {
-        flex-direction: column; /* Enlaces apilados verticalmente */
+        flex-direction: column; /* Enlaces en columna */
         align-items: flex-start; /* Alineados a la izquierda */
-        gap: 14px; /* Separación entre enlaces */
+        gap: 12px; /* Separación */
+    }
+    .contact-form {
+        grid-template-columns: 1fr; /* Formulario en una columna */
     }
 }

@@ -22,13 +22,14 @@
         { path: 'PROYECTOS/ACCORDION MENU/DIVS/index.html', label: 'Accordion (Divs)' },
         { path: 'PROYECTOS/CHATBOX/index.html', label: 'Chatbox UI' },
         { path: 'PROYECTOS/FLIPPER CARD/index.html', label: 'Flipper Card 3D' },
-        { path: 'CSS BASICO/Ejercicios/Tarjeta de presentacion/index.html', label: 'Tarjeta de Presentación' },
+        { path: '03. CSS BASICO/11. Ejercicios/Tarjeta de presentacion/index.html', label: 'Tarjeta de Presentación' },
         { path: 'PROYECTOS/ONE VIEW PAGE/index.html', label: 'One View Page' },
         { path: 'PROYECTOS/SIDEBAR MENU/index.html', label: 'Sidebar Menu' },
         { path: 'PROYECTOS/WEB PAGE/index.html', label: 'Web Page' },
         { path: 'PROYECTOS/WEB PAGE ANIMATIONS/index.html', label: 'Web Page Animations' },
-        { path: 'CSS avanzado/Ejercicios/Ventana Modal/modal.html', label: 'Ventana Modal' },
-        { path: 'Responsive Design/Holi Grail/holigrail.html', label: 'Holy Grail Layout' }
+        { path: '04. CSS avanzado/14. Ejercicios/Ventana Modal/modal.html', label: 'Ventana Modal' },
+        { path: '10. Responsive Design/09. Holi Grail/holigrail.html', label: 'Holy Grail Layout' },
+        { path: 'PROYECTOS/PRICING CARDS/index.html', label: 'Pricing Cards' }
     ];
 
     // Helper reutilizable para construir enlaces dentro del HUD flotante
@@ -52,7 +53,10 @@
     let isHtmlOnly = false; // Por defecto permite continuar hacia JS
     try { isHtmlOnly = sessionStorage.getItem('cursoProjectScope') === 'htmlcss'; } catch (_) {} // Consulta filtro activo
 
-    const prevProj = projIdx > 0 ? HTML_CSS_PROJECTS[projIdx - 1] : null; // Proyecto anterior si existe
+    let prevProj = projIdx > 0 ? HTML_CSS_PROJECTS[projIdx - 1] : null; // Proyecto anterior si existe
+    if (!prevProj && projIdx === 0 && !isHtmlOnly) {
+        prevProj = { path: '../GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html', label: 'Git: Inspector .gitignore' }; // Enlace al último proyecto Git
+    }
     let nextProj = projIdx !== -1 && projIdx < HTML_CSS_PROJECTS.length - 1 ? HTML_CSS_PROJECTS[projIdx + 1] : null; // Siguiente proyecto HTML/CSS
     if (!nextProj && projIdx === HTML_CSS_PROJECTS.length - 1 && !isHtmlOnly) {
         nextProj = { path: '../JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/12 La LLave Correcta/index.html', label: 'JS: La Llave Correcta' }; // Enlace al primer proyecto JS
@@ -80,6 +84,24 @@
     hud.appendChild(createHudLink(backPortal, '🏠 Portal')); // Enlace al portal principal
     if (nextProj) hud.appendChild(createHudLink(encodeURI(toHtmlCssRoot + nextProj.path), `${nextProj.label} ➡`, `Siguiente: ${nextProj.label}`)); // Botón Siguiente
     document.body.appendChild(hud); // Monta el HUD en el documento
+
+    // Inyecta cabecera uniforme en todos los proyectos HTML5 y CSS3 que aún no tengan .hero-head
+    const isFullPageLayout = /ONE VIEW PAGE|SIDEBAR MENU|WEB PAGE/i.test(relFromHtmlCss);
+    const isSidebarLayout = /SIDEBAR MENU/i.test(relFromHtmlCss);
+    if (!document.querySelector('.hero-head, .ej-hero-head') && projIdx !== -1) {
+        const head = document.createElement('header'); // Cabecera uniforme HTML5 + CSS3
+        head.className = 'ej-hero-head' + (isFullPageLayout ? ' ej-hero-head--banner' : '') + (isSidebarLayout ? ' ej-hero-head--sidebar' : '');
+        const badge = document.createElement('span'); // Insignia superior con número del proyecto
+        badge.className = 'ej-hero-badge';
+        badge.textContent = `PROYECTO ${String(projIdx + 1).padStart(2, '0')} · HTML5 & CSS3 · ${title.toUpperCase()}`;
+        const h1 = document.createElement('h1'); // Título principal
+        h1.textContent = `🎨 ${title}`;
+        const sub = document.createElement('p'); // Subtítulo descriptivo
+        sub.className = 'ej-hero-sub';
+        sub.textContent = desc;
+        head.append(badge, h1, sub);
+        document.body.prepend(head);
+    }
 
     // Crea el cajón lateral para inspeccionar el archivo style.css del proyecto
     const drawer = document.createElement('aside'); // Contenedor lateral deslizable

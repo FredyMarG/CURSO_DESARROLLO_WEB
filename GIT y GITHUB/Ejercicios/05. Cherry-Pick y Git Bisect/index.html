@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- Archivo: GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html -->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título de la pestaña del navegador -->
+    <title>Ejercicio 05: Cherry-Pick y Git Bisect | Git y GitHub</title>
+    <!-- Preconexión a Google Fonts para acelerar carga tipográfica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fuentes Outfit (interfaz) y Fira Code (código/comandos) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Favicon oficial de Git desde Flaticon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" />
+    <!-- Estilos y lógica del HUD flotante coral Git -->
+    <link rel="stylesheet" href="../../git-hud.css" />
+    <script src="../../git-hud.js" defer></script>
+    <style>
+        /* Variables visuales del tema oscuro coral Git */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.88); --border:rgba(240,80,50,.32); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --err:#f87171; --text:#f8fafc; --muted:#94a3b8; }
+        /* Reset básico de caja, márgenes y rellenos */
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Fondo oscuro con resplandores coral Git y espacio inferior para el HUD */
+        body {
+            background:radial-gradient(circle at 14% 12%, rgba(240,80,50,.16), transparent 40%),
+                       radial-gradient(circle at 86% 84%, rgba(56,189,248,.12), transparent 42%),
+                       var(--bg);
+            color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px;
+        }
+        /* Contenedor principal centrado */
+        .wrap { max-width:980px; margin:0 auto; }
+        /* Insignia superior en tono coral Git */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Título principal fluido */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Subtítulo descriptivo */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Rejilla responsiva de dos columnas para ambos laboratorios */
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        /* Apila a una sola columna en pantallas menores a 860px */
+        @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+        /* Tarjeta translúcida con efecto cristal */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
+        /* Subtítulo interno de cada tarjeta */
+        .card h2 { font-size:1.12rem; margin-bottom:8px; }
+        /* Texto guía de cada laboratorio */
+        .hint { font-size:.88rem; color:var(--muted); margin-bottom:14px; line-height:1.5; }
+        /* Fila visual para cada commit del historial */
+        .commit { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:#04070f; border:1px solid rgba(255,255,255,.12); margin-bottom:8px; font-family:'Fira Code',monospace; font-size:.8rem; }
+        /* Estado visual de commit con fallo (bad) */
+        .commit.bad { border-color:var(--err); background:rgba(248,113,113,.1); }
+        /* Estado visual de commit funcional (good) */
+        .commit.good { border-color:var(--ok); background:rgba(16,185,129,.1); }
+        /* Botón neutro base */
+        .btn { background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.16); border-radius:9px; padding:6px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+        /* Resalta borde al pasar el ratón */
+        .btn:hover { border-color:var(--git); }
+        /* Botón principal con degradado coral Git */
+        .btn-git { background:linear-gradient(135deg,#f05032,#fb923c); border:none; color:#070a13; }
+        /* Caja de retroalimentación */
+        .fb { margin-top:12px; padding:10px 12px; border-radius:10px; font-size:.86rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); }
+        /* Variante verde de éxito */
+        .fb.ok { background:rgba(16,185,129,.14); border-color:rgba(16,185,129,.45); color:#6ee7b7; }
+    </style>
+</head>
+<body>
+    <!-- Contenedor principal del ejercicio -->
+    <main class="wrap">
+        <span class="hero-badge">EJERCICIO 05 · GIT &amp; GITHUB · CHERRY-PICK Y BISECT</span>
+        <h1>🍒 Cherry-Pick y Git Bisect</h1>
+        <p class="sub">Rescata un commit específico de otra rama con <code>git cherry-pick</code> y encuentra el commit exacto que rompió producción usando búsqueda binaria con <code>git bisect</code>.</p>
+
+        <!-- Cuadrícula con los dos laboratorios interactivos -->
+        <div class="grid">
+            <!-- Laboratorio 1: Selección puntual con Cherry-Pick -->
+            <section class="card">
+                <h2>1. Rescata el hotfix con <code>git cherry-pick</code></h2>
+                <p class="hint">En <code>feature/pagos</code> hay 3 commits, pero en <code>main</code> solo necesitas el parche de seguridad (<code>f4c9a12</code>) sin fusionar funciones incompletas.</p>
+                <div class="commit"><span><code>a10b301</code> feat: nuevo carrito v2</span><button class="btn" data-cp="wrong">cherry-pick</button></div>
+                <div class="commit"><span><code>f4c9a12</code> fix: validar token JWT</span><button class="btn btn-git" data-cp="ok">cherry-pick</button></div>
+                <div class="commit"><span><code>c88d910</code> wip: diseño en progreso</span><button class="btn" data-cp="wrong">cherry-pick</button></div>
+                <div class="fb" id="cpFeedback">Selecciona el commit exacto que debes copiar hacia <code>main</code>.</div>
+            </section>
+
+            <!-- Laboratorio 2: Búsqueda binaria de bugs con Git Bisect -->
+            <section class="card">
+                <h2>2. Caza el bug con <code>git bisect</code></h2>
+                <p class="hint">El commit <code>#1</code> funcionaba (<code>good</code>) y el <code>#7</code> falla (<code>bad</code>). Prueba el punto medio para hallar el primer commit roto en pocos pasos.</p>
+                <div id="bisectList"></div>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                    <button class="btn btn-git" id="btnResetBisect">Reiniciar bisect</button>
+                </div>
+                <div class="fb" id="bisectFeedback">Haz clic en el commit medio sugerido (<code>#4</code>) para ejecutar la prueba.</div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        /* Lógica interactiva para practicar git cherry-pick y git bisect */
+        (() => {
+            const cpFb = document.getElementById('cpFeedback'); // Caja de mensaje para cherry-pick
+
+            // Registra el clic sobre cada botón de commit disponible en cherry-pick
+            document.querySelectorAll('[data-cp]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.dataset.cp === 'ok') { // Valida si corresponde al hotfix JWT
+                        cpFb.className = 'fb ok'; // Aplica estilo de éxito
+                        cpFb.textContent = '✅ Ejecutado: git cherry-pick f4c9a12 copió únicamente el parche JWT a main sin traer código en progreso.';
+                    } else { // Commit incorrecto
+                        cpFb.className = 'fb'; // Mantiene estilo neutro
+                        cpFb.textContent = '❌ Ese commit no corresponde al parche de seguridad; busca fix: validar token JWT.';
+                    }
+                });
+            });
+
+            // Simulador de búsqueda binaria git bisect (el fallo real ocurrió en el commit #5)
+            const BUG_INTRODUCED_AT = 5; // Índice oculto donde nació el error
+            const listEl = document.getElementById('bisectList'); // Contenedor de filas de commits
+            const biFb = document.getElementById('bisectFeedback'); // Caja de retroalimentación de bisect
+            let low = 1; // Límite inferior conocido como bueno (good)
+            let high = 7; // Límite superior conocido como malo (bad)
+            let marks = { 1: 'good', 7: 'bad' }; // Diccionario de commits ya evaluados
+
+            // Dibuja los 7 commits y calcula el punto medio recomendado
+            const renderBisect = () => {
+                const mid = Math.floor((low + high) / 2); // Calcula el punto medio del rango
+                listEl.innerHTML = ''; // Limpia el listado previo antes de re-renderizar
+
+                for (let id = 1; id <= 7; id++) {
+                    const row = document.createElement('div'); // Crea contenedor de fila
+                    row.className = 'commit' + (marks[id] ? ` ${marks[id]}` : ''); // Asigna clase good/bad si existe
+                    const label = document.createElement('span'); // Etiqueta descriptiva del commit
+                    label.textContent = `Commit #${id} ${marks[id] ? `[${marks[id].toUpperCase()}]` : (id === mid && low + 1 < high ? '← Probar medio' : '')}`;
+
+                    const act = document.createElement('button'); // Botón para probar ese commit
+                    act.className = id === mid ? 'btn btn-git' : 'btn'; // Destaca el punto medio recomendado
+                    act.textContent = 'Probar'; // Texto del botón
+                    act.disabled = Boolean(marks[id]) || low + 1 >= high; // Deshabilita si ya se probó o terminó
+
+                    // Evalúa el commit al hacer clic y estrecha el rango binario
+                    act.addEventListener('click', () => {
+                        const isBad = id >= BUG_INTRODUCED_AT; // Simula resultado de pruebas automáticas
+                        marks[id] = isBad ? 'bad' : 'good'; // Guarda resultado
+                        if (isBad) high = Math.min(high, id); // Si falla, baja el techo
+                        else low = Math.max(low, id); // Si funciona, sube el piso
+
+                        if (low + 1 >= high) { // Condición de término: ya se aisló el culpable
+                            biFb.className = 'fb ok';
+                            biFb.textContent = `🎯 ¡Culpable encontrado! git bisect señala al Commit #${high} como el primero que introdujo el error.`;
+                        } else { // Continúa acotando el rango
+                            biFb.className = 'fb';
+                            biFb.textContent = `Commit #${id} marcado como ${marks[id]}. Nuevo rango sospechoso: #${low} .. #${high}.`;
+                        }
+                        renderBisect(); // Actualiza la interfaz
+                    });
+
+                    row.append(label, act); // Inserta etiqueta y botón en la fila
+                    listEl.appendChild(row); // Agrega la fila al listado
+                }
+            };
+
+            // Reinicia el rango de búsqueda binaria al estado inicial
+            document.getElementById('btnResetBisect').addEventListener('click', () => {
+                low = 1; high = 7; marks = { 1: 'good', 7: 'bad' }; // Restaura límites y marcas
+                biFb.className = 'fb';
+                biFb.textContent = 'Bisect reiniciado. Prueba el punto medio #4.';
+                renderBisect(); // Re-renderiza
+            });
+
+            renderBisect(); // Render inicial al cargar la página
+        })();
+    </script>
+</body>
+</html>

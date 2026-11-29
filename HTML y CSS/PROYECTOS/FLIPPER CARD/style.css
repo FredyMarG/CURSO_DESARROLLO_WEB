@@ -2,187 +2,177 @@
  * CURSO_WEB_DOC_CSS v1
  * Archivo: HTML y CSS/PROYECTOS/FLIPPER CARD/style.css
  * Carpeta del tema: «FLIPPER CARD». Hoja: «style».
- * Propósito: define la apariencia (colores, tipografía, cajas, disposición) de la página enlazada.
- * Cómo leerlo: cada bloque `selector { ... }` aplica estilos a los elementos del HTML que cumplan el selector.
+ * Propósito: define la apariencia 3D y el tema oscuro HTML5/CSS3 de las tarjetas giratorias.
  */
 
-
-
-/* Reset general: normaliza márgenes y box-sizing. */
-*{ /* Regla de estilo para * */
-    box-sizing: border-box; /* Cálculo del tamaño total de la caja */
-    font-family: sans-serif; /* Familia tipográfica */
-    margin: 0; /* Margen exterior */
-    padding: 0; /* Relleno interior */
+/* Reset general: normaliza márgenes y box-sizing */
+* {
+    box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Tipografía moderna */
+    margin: 0; /* Limpia márgenes por defecto */
+    padding: 0; /* Limpia rellenos por defecto */
 }
 
-
-
-/* Estilos globales del documento: tipografía, color de fondo y espaciado base. */
-body{ /* Regla de estilo para body */
-    --bg-color: color-mix(in srgb, #f62 70%, #fff); /* Variable CSS personalizada (--bg-color) */
-    --card-color:#fff; /* Variable CSS personalizada (--card-color) */
-    --card-bg-color:#fff6; /* Variable CSS personalizada (--card-bg-color) */
-    --darkcolor: #f62; /* Variable CSS personalizada (--darkcolor) */
-    --text-color: #444; /* Variable CSS personalizada (--text-color) */
-    background-color: var(--bg-color); /* Color de fondo */
-    display: flex; /* Define el tipo de caja/layout */
+/* Fondo oscuro HTML5 (naranja) y CSS3 (azul) con espacio inferior para el HUD */
+body {
+    --accent-orange: #f97316; /* Naranja HTML5 */
+    --accent-blue: #38bdf8; /* Azul CSS3 */
+    --card-bg: rgba(15, 23, 42, 0.92); /* Superficie oscura de tarjeta */
+    --text-main: #f8fafc; /* Texto principal claro */
+    --text-muted: #94a3b8; /* Texto secundario legible */
+    min-height: 100vh; /* Ocupa al menos toda la pantalla */
+    padding: 32px 20px 96px; /* Margen superior y espacio inferior para la cápsula HUD */
+    color: var(--text-main); /* Color de texto base */
+    background:
+        radial-gradient(circle at 12% 14%, rgba(249, 115, 22, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.14), transparent 38%),
+        #070a13; /* Fondo oscuro unificado */
 }
 
-
-
-/* Caja visual que agrupa contenido con estilo propio. */
-.card{ /* Regla de estilo para .card */
-    max-width: clamp(160px, 50%, 320px ); /* Ancho máximo permitido */
-    background-color: var(--card-bg-color); /* Color de fondo */
-    margin: 50px auto; /* Margen exterior */
-    position: relative; /* Define el esquema de posicionamiento */
-    border-radius: 20px; /* Redondeo de esquinas */
+/* Contenedor centrado de tarjetas debajo del encabezado */
+.cards-stage {
+    max-width: 960px; /* Alineado con .ej-hero-head */
+    margin: 28px auto 0; /* Centrado horizontal con separación superior */
+    display: flex; /* Disposición flexible de tarjetas */
+    flex-wrap: wrap; /* Permite salto a nueva fila en pantallas pequeñas */
+    justify-content: center; /* Centra las tarjetas horizontalmente */
+    gap: 32px; /* Espacio uniforme entre tarjetas */
 }
 
-
-
-/* Estilos del selector .card-front, .card-back. */
-.card-front, .card-back{ /* Regla de estilo para .card-front, .card-back */
-    backface-visibility: hidden; /* Propiedad CSS: backface-visibility */
-    transition: transform 1s; /* Transición suave de propiedades */
-    background-color: var(--card-color); /* Color de fondo */
-    border-radius: 20px; /* Redondeo de esquinas */
-    overflow: hidden; /* Control de contenido desbordado */
-    padding-bottom: 6px; /* Relleno interior inferior */
+/* Contenedor de tarjeta 3D con perspectiva */
+.card {
+    width: 100%; /* Ocupa el ancho disponible hasta el máximo */
+    max-width: 330px; /* Ancho máximo cómodo por tarjeta */
+    min-height: 420px; /* Altura consistente entre cara frontal y trasera */
+    position: relative; /* Referencia para posicionar el reverso */
+    perspective: 1100px; /* Profundidad de la rotación 3D */
 }
 
-
-
-/* Estado o pseudo-clase .card:hover .card-front: estilo cuando el usuario interactúa. */
-.card:hover .card-front{ /* Regla de estilo para .card:hover .card-front */
-    transform: perspective(1100px) rotateY(180deg); /* Transformación 2D/3D (escala, rotación, traslación) */
+/* Estilos compartidos entre cara frontal y cara trasera */
+.card-front,
+.card-back {
+    backface-visibility: hidden; /* Oculta la cara invertida durante el giro */
+    transform-style: preserve-3d; /* Mantiene contexto 3D */
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); /* Giro suave */
+    background: var(--card-bg); /* Fondo oscuro cristal */
+    border: 1px solid rgba(56, 189, 248, 0.28); /* Borde sutil CSS3 */
+    border-radius: 20px; /* Esquinas redondeadas */
+    overflow: hidden; /* Recorta la imagen dentro del borde */
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); /* Sombra de elevación */
 }
 
-
-
-/* Estado o pseudo-clase .card:hover .card-back: estilo cuando el usuario interactúa. */
-.card:hover .card-back{ /* Regla de estilo para .card:hover .card-back */
-    transform: perspective(1100px) rotateY(360deg); /* Transformación 2D/3D (escala, rotación, traslación) */
+/* Rotación al pasar el ratón por encima de la tarjeta */
+.card:hover .card-front {
+    transform: rotateY(180deg); /* Gira el frente hacia atrás */
 }
 
-
-
-/* Estilos del selector .card-front. */
-.card-front{ /* Regla de estilo para .card-front */
-    transform: perspective(1100px) rotateY(0deg); /* Transformación 2D/3D (escala, rotación, traslación) */
+/* Muestra la cara trasera al pasar el ratón */
+.card:hover .card-back {
+    transform: rotateY(360deg); /* Lleva el reverso al frente */
 }
 
-
-
-/* Estilos del selector .card-back. */
-.card-back{ /* Regla de estilo para .card-back */
-    position: absolute; /* Define el esquema de posicionamiento */
-    top: 0; /* Desplazamiento superior */
-    width: 100%; /* Ancho del elemento */
-    height: 100%; /* Alto del elemento */
-    display: grid; /* Define el tipo de caja/layout */
-    padding: 12px; /* Relleno interior */
-    transform: perspective(1100px) rotateY(180deg); /* Transformación 2D/3D (escala, rotación, traslación) */
+/* Estado inicial de la cara frontal */
+.card-front {
+    position: relative; /* Mantiene la altura natural de la tarjeta */
+    height: 100%; /* Iguala altura con el reverso */
+    transform: rotateY(0deg); /* Ángulo inicial frontal */
 }
 
-
-
-/* Estilos del selector .card-back > span. */
-.card-back > span{ /* Regla de estilo para .card-back > span */
-    font-size: 1.4rem; /* Tamaño de fuente */
-    margin: 6px 0; /* Margen exterior */
+/* Estado inicial de la cara trasera oculta a 180 grados */
+.card-back {
+    position: absolute; /* Superpuesta exactamente sobre el frente */
+    inset: 0; /* Cubre todo el contenedor */
+    display: flex; /* Apila título y barras de habilidad */
+    flex-direction: column; /* Dirección vertical */
+    justify-content: center; /* Centra verticalmente las barras */
+    gap: 12px; /* Separación entre filas */
+    padding: 22px; /* Relleno interior equilibrado */
+    transform: rotateY(180deg); /* Oculta inicialmente */
+    border-color: rgba(249, 115, 22, 0.36); /* Borde naranja HTML5 en el reverso */
 }
 
-
-
-/* Estilos del selector .card-worker. */
-.card-worker { /* Regla de estilo para .card-worker */
-    max-height: 150px; /* Alto máximo permitido */
-    overflow: hidden; /* Control de contenido desbordado */
-    display: block; /* Define el tipo de caja/layout */
+/* Título del reverso */
+.card-back > span {
+    font-size: 1.25rem; /* Tamaño destacado */
+    font-weight: 800; /* Negrita fuerte */
+    color: var(--accent-orange); /* Naranja HTML5 */
+    letter-spacing: 0.04em; /* Espaciado elegante */
+    text-transform: uppercase; /* En mayúsculas */
+    margin-bottom: 4px; /* Separación inferior */
 }
 
-
-
-/* Estilos del selector .card-worker img. */
-.card-worker img { /* Regla de estilo para .card-worker img */
-    max-width: 100%; /* Ancho máximo permitido */
+/* Contenedor de imagen de cabecera */
+.card-worker {
+    height: 165px; /* Alto fijo de cabecera */
+    overflow: hidden; /* Recorte limpio */
+    display: block; /* Evita espacio inferior fantasma */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Línea divisoria */
 }
 
-
-
-/* Estilos del selector .card-data. */
-.card-data{ /* Regla de estilo para .card-data */
-    padding: 12px; /* Relleno interior */
+/* Imagen responsiva de la tarjeta */
+.card-worker img {
+    width: 100%; /* Cubre el ancho completo */
+    height: 100%; /* Cubre el alto de la cabecera */
+    object-fit: cover; /* Recorte proporcional */
+    display: block; /* Elimina espacio inline */
 }
 
-
-
-/* Estilos del selector .card-data > span. */
-.card-data > span{ /* Regla de estilo para .card-data > span */
-    font-size: 1.4rem; /* Tamaño de fuente */
-    margin: 6px 0; /* Margen exterior */
-    display: block; /* Define el tipo de caja/layout */
+/* Bloque de datos del perfil */
+.card-data {
+    padding: 18px 20px 22px; /* Espaciado interior amplio */
 }
 
-
-
-/* Estilos del selector .skill-bar. */
-.skill-bar{ /* Regla de estilo para .skill-bar */
-    border: 3px solid var(--bg-color); /* Borde del contenedor */
-    margin: 15px; /* Margen exterior */
-    padding: 3px ; /* Relleno interior */
-    border-radius: 4px; /* Redondeo de esquinas */
+/* Nombre de la persona en el frente */
+.card-data > span {
+    font-size: 1.3rem; /* Tamaño de nombre */
+    font-weight: 700; /* Seminegrita */
+    color: var(--text-main); /* Blanco nítido */
+    display: block; /* En línea propia */
+    margin-bottom: 4px; /* Separación con el rol */
 }
 
-
-
-/* Estilos del selector .skill-bar .bar. */
-.skill-bar .bar{ /* Regla de estilo para .skill-bar .bar */
-    background-color: var(--bg-color); /* Color de fondo */
-    padding: 9px; /* Relleno interior */
-    color: var(--card-color); /* Color del texto */
+/* Rol profesional bajo el nombre */
+.card-role {
+    display: block; /* Ocupa su propia línea */
+    font-size: 0.82rem; /* Tamaño compacto */
+    font-weight: 600; /* Seminegrita */
+    color: var(--accent-blue); /* Azul CSS3 */
+    margin-bottom: 12px; /* Separación con la descripción */
 }
 
-
-
-/* Estado o pseudo-clase .skill-bar:nth-child(2) .bar: estilo cuando el usuario interactúa. */
-.skill-bar:nth-child(2) .bar{ /* Regla de estilo para .skill-bar:nth-child(2) .bar */
-    width: 95%; /* Ancho del elemento */
+/* Párrafo descriptivo del perfil */
+.card-data p {
+    font-size: 0.9rem; /* Tamaño legible */
+    line-height: 1.55; /* Interlineado cómodo */
+    color: var(--text-muted); /* Gris azulado suave */
 }
 
-
-
-/* Estado o pseudo-clase .skill-bar:nth-child(3) .bar: estilo cuando el usuario interactúa. */
-.skill-bar:nth-child(3) .bar{ /* Regla de estilo para .skill-bar:nth-child(3) .bar */
-    width: 80%; /* Ancho del elemento */
+/* Pista exterior de barra de habilidad */
+.skill-bar {
+    background: rgba(255, 255, 255, 0.05); /* Carril oscuro sutil */
+    border: 1px solid rgba(56, 189, 248, 0.28); /* Borde azul CSS3 */
+    padding: 4px; /* Margen interior */
+    border-radius: 10px; /* Esquinas redondeadas */
 }
 
-
-
-/* Estado o pseudo-clase .skill-bar:nth-child(4) .bar: estilo cuando el usuario interactúa. */
-.skill-bar:nth-child(4) .bar{ /* Regla de estilo para .skill-bar:nth-child(4) .bar */
-    width: 75%; /* Ancho del elemento */
+/* Relleno degradado HTML5 -> CSS3 de cada barra */
+.skill-bar .bar {
+    background: linear-gradient(90deg, var(--accent-orange), var(--accent-blue)); /* Degradado HTML5 y CSS3 */
+    padding: 7px 10px; /* Relleno interno */
+    border-radius: 7px; /* Bordes suaves */
+    color: #070a13; /* Texto oscuro de alto contraste */
+    font-size: 0.82rem; /* Tamaño legible */
+    font-weight: 700; /* Negrita para lectura rápida */
+    white-space: nowrap; /* Evita saltos de línea */
 }
 
-
-
-/* Estado o pseudo-clase .skill-bar:nth-child(5) .bar: estilo cuando el usuario interactúa. */
-.skill-bar:nth-child(5) .bar{ /* Regla de estilo para .skill-bar:nth-child(5) .bar */
-    width: 60%; /* Ancho del elemento */
-}
-
-
-
-/* Estado o pseudo-clase .skill-bar:last-child .bar: estilo cuando el usuario interactúa. */
-.skill-bar:last-child .bar{ /* Regla de estilo para .skill-bar:last-child .bar */
-    width: 50%; /* Ancho del elemento */
-}
-
-
-
-/* Estado o pseudo-clase .card:nth-child(2) img: estilo cuando el usuario interactúa. */
-.card:nth-child(2) img { /* Regla de estilo para .card:nth-child(2) img */
-    opacity: .7; /* Nivel de transparencia */
-}
+/* Porcentaje visual de la barra 1 (HTML5) */
+.skill-bar:nth-child(2) .bar { width: 95%; }
+/* Porcentaje visual de la barra 2 (CSS3) */
+.skill-bar:nth-child(3) .bar { width: 88%; }
+/* Porcentaje visual de la barra 3 (JavaScript) */
+.skill-bar:nth-child(4) .bar { width: 80%; }
+/* Porcentaje visual de la barra 4 (SQL) */
+.skill-bar:nth-child(5) .bar { width: 68%; }
+/* Porcentaje visual de la barra 5 (Python) */
+.skill-bar:last-child .bar { width: 60%; }

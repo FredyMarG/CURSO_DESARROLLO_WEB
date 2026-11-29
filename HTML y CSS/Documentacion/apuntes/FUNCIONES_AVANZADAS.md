@@ -380,3 +380,6 @@ button {
   color: var(--btn-text, #ffffff); /* Fallback si --btn-text no existe */
 }
 ```
+
+## Práctica interactiva recomendada
+- Cambia temas y variables en vivo en **Ejercicio 10 — Variables CSS y Modo Oscuro** (`HTML y CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html`).

@@ -194,3 +194,6 @@ form.addEventListener('submit', async (e) => {
 | `<select>` / `<datalist>` | Opciones cerradas vs sugerencias abiertas |
 | `new FormData(form)` | Captura rápida de todos los campos y archivos en JS |
 | `:user-valid` / `:user-invalid` | Feedback visual tras interacción real |
+
+## Práctica interactiva recomendada
+- Pon en práctica `<label>`, validación nativa y `:user-valid` en el **Ejercicio 06 — Formulario Semántico y Validación** (`HTML y CSS/Ejercicios/02. Formulario Semantico y Validacion/index.html`).
