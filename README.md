@@ -130,3 +130,20 @@ El verificador admite `--base-path /nombre-del-sitio/` para rutas absolutas en p
 El catálogo de Academia contiene 90 guías, 46 ejercicios y 32 entradas de proyectos. Las lecciones y demostraciones se enlazan desde el portal y los módulos. `offline` indica que la actividad principal puede funcionar sin internet con una copia local servida por HTTP cuando corresponda. Las fuentes, iconos externos y APIs de terceros pueden requerir conexión.
 
 GitHub Actions ejecuta estas cinco comprobaciones frontend en un trabajo independiente. El trabajo existente de Node.js conserva su configuración.
+
+### Prueba funcional en navegador
+
+Desde la raíz, ejecuta la prueba con Chrome, Chromium o Edge instalado.
+
+```powershell
+node scripts/browser-smoke.cjs
+```
+
+La prueba busca el navegador en `PATH` y en ubicaciones de instalación habituales. Si necesitas elegir otro ejecutable, configura `BROWSER_BIN` con su ruta o con un nombre que esté en `PATH`.
+
+```powershell
+$env:BROWSER_BIN = 'C:/ruta/al/navegador.exe'
+node scripts/browser-smoke.cjs
+```
+
+En Bash puedes usar `BROWSER_BIN=chromium node scripts/browser-smoke.cjs`. La prueba inicia un servidor local y un perfil temporal, bloquea las dependencias de internet y verifica el recorrido frontend bajo `/curso/`. Comprueba el portal a 320, 375, 768, 1024 y 1440 px. Los fallos de interacción, los errores de consola y los recursos locales faltantes producen un código de salida distinto de cero. Si falta el navegador, la prueba informa cómo configurarlo.

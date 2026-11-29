@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+
+# Controlador temporal de la intervención 01. La prueba reutilizable vive en scripts/.
+/.intervencion-browser-smoke.cjs
