@@ -2,11 +2,13 @@
 import argparse
 import json
 import os
+import posixpath
 import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from importlib import import_module
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 links = import_module("check-links")
 JS_TYPES = {"", "module", "text/javascript", "application/javascript", "text/ecmascript", "application/ecmascript"}
@@ -18,8 +20,10 @@ def check_js(task):
     path, offset, kind, code = task
     if not code.strip():
         return None
+    command = (["node", "-e", "new (require('node:vm').Script)(require('node:fs').readFileSync(0, 'utf8'), {filename: '[stdin]'})"]
+               if kind == "classic" else ["node", "--no-experimental-detect-module", f"--input-type={kind}", "--check"])
     result = subprocess.run(
-        ["node", "--no-experimental-detect-module", f"--input-type={kind}", "--check"],
+        command,
         input=code, encoding="utf-8", capture_output=True, errors="replace", check=False,
     )
     if result.returncode:
@@ -33,7 +37,7 @@ def check_js(task):
 def validate(root):
     tasks, errors, json_count = [], [], 0
     files = links.inventory(root)
-    modules = set()
+    modes = {}
 
     def read_json(path, line, content):
         try:
@@ -44,16 +48,19 @@ def validate(root):
     for name, file in sorted(files.items()):
         if file.suffix == ".html":
             page = links.Page(file.read_text(encoding="utf-8-sig"))
-            modules.update(page.modules | {
-                f"{file.parent.relative_to(root).as_posix()}/{source[2:]}"
-                for source in page.modules if source.startswith("./")
-            })
+            for kind, source in page.scripts:
+                url = urlsplit(source)
+                if kind in JS_TYPES and not (url.scheme or url.netloc) and url.path:
+                    local = unquote(url.path)
+                    target = posixpath.normpath(local.lstrip("/") if local.startswith("/") else
+                                               posixpath.join(posixpath.dirname(name), local))
+                    modes.setdefault(target, set()).add("module" if kind == "module" else "classic")
             for line, kind, external, code in page.code:
                 if external:
                     continue
                 kind = kind.split(";", 1)[0].strip()
                 if kind in JS_TYPES and code.strip():
-                    tasks.append((name, line, "module" if kind == "module" else "commonjs", code))
+                    tasks.append((name, line, "module" if kind == "module" else "classic", code))
                 elif kind in JSON_TYPES:
                     read_json(name, line, code)
                     json_count += 1
@@ -65,8 +72,13 @@ def validate(root):
         if file.suffix not in {".js", ".mjs", ".cjs"}:
             continue
         code = file.read_text(encoding="utf-8-sig")
-        module = file.suffix == ".mjs" or (file.suffix == ".js" and (name in modules or MODULE.search(code)))
-        tasks.append((name, 1, "module" if module else "commonjs", code))
+        if file.suffix == ".mjs":
+            kinds = {"module"}
+        elif file.suffix == ".cjs":
+            kinds = {"commonjs"}
+        else:
+            kinds = modes.get(name) or {"module" if MODULE.search(code) else "classic"}
+        tasks.extend((name, 1, kind, code) for kind in sorted(kinds))
 
     with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as pool:
         errors.extend(error for error in pool.map(check_js, tasks) if error)

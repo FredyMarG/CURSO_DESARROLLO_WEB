@@ -48,6 +48,12 @@
       </select>
     </div>
     <p id="estado-busqueda" class="cine-status" aria-live="polite"></p>
+    <details class="cine-status">
+      <summary>Activar búsqueda en OMDb</summary>
+      <label for="omdb-key">Clave de OMDb para esta sesión</label>
+      <input id="omdb-key" type="password" autocomplete="off" spellcheck="false" />
+      <p>Sin clave puedes buscar en el catálogo local. La clave se envía a OMDb y no se guarda en el curso.</p>
+    </details>
   </header>
 
   <main>

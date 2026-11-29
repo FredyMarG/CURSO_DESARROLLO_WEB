@@ -28,11 +28,12 @@ class LinkTests(Fixture):
         self.write("carpeta/index.html")
         self.write("foto.png")
         self.write("estilo.css", 'body { background: url("foto.png"); }')
-        self.write("guia.md", "[Curso](carpeta/index.html)\n    [ejemplo](no.md)\n")
+        self.write("guia.md", "# Guía práctica\n[Curso](carpeta/index.html)\n    [ejemplo](no.md)\n")
         self.write("index.html", """
             <a href="guía útil.html">Guía</a>
             <a href="gu%C3%ADa%20%C3%BAtil.html#aqu%C3%AD">Guía</a>
             <a href="/curso/carpeta/">Inicio</a>
+            <a href="guia.md#guía-práctica">Apuntes</a>
             <link href="estilo.css" rel="stylesheet">
             <img srcset="foto.png 1x, foto.png 2x">
             <a href="https://example.org">Fuera</a>
@@ -41,7 +42,7 @@ class LinkTests(Fixture):
         """)
         counts, errors, warnings = links.check(self.root, "/curso/")
         self.assertEqual(errors, [])
-        self.assertEqual(counts["comprobadas"], 8)
+        self.assertEqual(counts["comprobadas"], 9)
         self.assertEqual(counts["omitidas: URL externa o esquema especial"], 1)
         self.assertEqual(len(warnings), 1)
 
@@ -61,13 +62,14 @@ class LinkTests(Fixture):
 <audio src="audio.mp3"></audio>""")
         self.write("estilo.css", '@import "base.css";')
         self.write("guia.md", "~~~html\n[Ejemplo](demostracion.html)\n~~~\n[Real](faltante.md)")
+        self.write("modulo.mjs", 'export { value } from "./dependencia.mjs";')
         _, errors, _ = links.check(self.root)
         expected = [
             "index.html:1: ausente.html", "index.html:2: ausente.js",
             "index.html:3: ausente.png", "index.html:4: ausente.css",
             "mayúsculas/minúsculas", "ancla inexistente", "carpeta/index.html",
             "fuera del repositorio", "poster.png", "video.mp4", "marco.html",
-            "audio.mp3", "base.css", "guia.md:4: faltante.md",
+            "audio.mp3", "base.css", "guia.md:4: faltante.md", "modulo.mjs:1: ./dependencia.mjs",
         ]
         self.assertEqual(len(errors), len(expected))
         for item in expected:
@@ -114,6 +116,12 @@ class CatalogTests(Fixture):
         _, warnings, _ = self.validate([self.row("a", version="uno", duration="mucho", difficulty="Otro")])
         self.assertEqual(len(warnings), 3)
 
+    def test_unregistered_material_warns(self):
+        self.row("no-registrado")
+        errors, warnings, _ = self.validate([])
+        self.assertEqual(errors, [])
+        self.assertTrue(any("Recurso sin registrar" in warning for warning in warnings))
+
 
 class SyntaxTests(Fixture):
     def test_inline_modes_and_json(self):
@@ -128,6 +136,13 @@ class SyntaxTests(Fixture):
         self.assertEqual((js, json_count, len(errors)), (4, 1, 2))
         self.assertTrue(any("index.html:2:" in error for error in errors))
         self.assertTrue(any("index.html:3:" in error for error in errors))
+
+    def test_classic_script_cannot_use_module_syntax(self):
+        self.write("classic.js", "export const value = 1;")
+        self.write("index.html", '<script src="classic.js"></script>')
+        _, _, errors = syntax.validate(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("classic.js:1:", errors[0])
 
 
 if __name__ == "__main__":

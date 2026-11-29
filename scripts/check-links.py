@@ -12,7 +12,15 @@ EXCLUDED = {"NODE", "node_modules", "__pycache__", "PLAN_MAESTRO"}
 CSS = re.compile(r"""/\*[\s\S]*?\*/|url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)|@import\s+["']([^"']+)["']""", re.I)
 MARKDOWN = re.compile(r"""!\[.*?\]\(\s*(<[^>]+>|(?:\\.|[^()\s]|\([^()]*\))+)|\[.*?\]\(\s*(<[^>]+>|(?:\\.|[^()\s]|\([^()]*\))+)|^\s{0,3}\[[^\]]+\]:\s*(<[^>]+>|\S+)""", re.M)
 CODE = re.compile(r"^( {0,3})(?:([~]{3,}|[\x60]{3,}))[^\n]*\n[\s\S]*?^\1\2[~\x60]*[ \t]*$|(\x60+)[^\n]*?\3|^(?: {4}|\t).*$", re.M)
-IMPORT = re.compile(r"""^[ \t]*(?:import\s*(?:[^;\n"'()]+?\s+from\s*)?|export\s+[^;\n"']+?\s+from\s*)["'](\.{1,2}/[^"']+)["']""", re.M)
+IMPORT = re.compile(r"""^[ \t]*(?:import\s*\(\s*|import\s*(?:[^;\n"'()]+?\s+from\s*)?|export\s+[^;\n"']+?\s+from\s*)["']((?:\.{1,2})?/[^"']+)["']""", re.M)
+NAVIGATION_TABLES = {
+    "RESOURCES COURSE/portal/app.js": "href",
+    "RESOURCES COURSE/exercises/ejercicios-neon.js": "path",
+}
+TEMPLATE_EXAMPLES = {
+    ("RESOURCES COURSE/plantilla/documentacion-template.html", "docs-data.js"),
+    ("RESOURCES COURSE/plantilla/documentacion-template.html", "../Modulo01/index.html"),
+}
 
 
 def inventory(root):
@@ -44,7 +52,7 @@ class Page(HTMLParser):
         self.refs = []
         self.anchors = set()
         self.code = []
-        self.modules = set()
+        self.scripts = []
         self.block = None
         self.literal = []
         self.feed(content)
@@ -61,8 +69,8 @@ class Page(HTMLParser):
             self.block = tag
             if tag == "script":
                 self.code.append((line, (attrs.get("type") or "").strip().lower(), "src" in attrs, ""))
-                if attrs.get("type", "").lower() == "module" and attrs.get("src"):
-                    self.modules.add(attrs["src"])
+                if attrs.get("src"):
+                    self.scripts.append((self.code[-1][1], attrs["src"]))
         self.anchors.update(v for v in (attrs.get("id"), attrs.get("name") if tag == "a" else None) if v)
         for key in ("href", "src", "poster", "data-href"):
             if attrs.get(key):
@@ -90,30 +98,39 @@ class Page(HTMLParser):
         self.handle_endtag(tag)
 
 
-def markdown_refs(content):
-    cleaned = CODE.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), content)
+def markdown_refs(cleaned):
     for match in MARKDOWN.finditer(cleaned):
         value = next(v for v in match.groups() if v is not None)
         yield cleaned.count("\n", 0, match.start()) + 1, value.strip("<>")
 
 
+def markdown_anchors(content):
+    counts = Counter()
+    for match in re.finditer(r"^[ ]{0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", content, re.M):
+        heading = re.sub(r"[^\w -]", "", match[1].strip().lower())
+        anchor = heading.replace(" ", "-")
+        if anchor:
+            yield f"{anchor}-{counts[anchor]}" if counts[anchor] else anchor
+            counts[anchor] += 1
+
+
 def check(root, base_path="/"):
     files = inventory(root)
-    pages = {}
+    directories = {parent.as_posix() for key in files for parent in Path(key).parents}
+    anchors = {}
     refs = []
     counts = Counter()
     errors = []
     warnings = []
-    template_dir = "RESOURCES COURSE/plantilla/"
     for source, file in sorted(files.items()):
         suffix = file.suffix.lower()
-        is_portal = source == "RESOURCES COURSE/portal/app.js"
         if suffix not in {".html", ".css", ".md", ".js", ".mjs", ".cjs"}:
             continue
         counts["archivos"] += 1
         content = file.read_text(encoding="utf-8-sig")
         if suffix == ".html":
-            page = pages[source] = Page(content)
+            page = Page(content)
+            anchors[source] = page.anchors
             refs.extend((source, line, ref, source) for line, ref in page.refs)
             for line, kind, external, script in page.code:
                 if kind == "module" and not external:
@@ -122,24 +139,30 @@ def check(root, base_path="/"):
         elif suffix == ".css":
             refs.extend((source, line, ref, source) for line, ref in css_refs(content))
         elif suffix == ".md":
-            refs.extend((source, line, ref, source) for line, ref in markdown_refs(content))
+            cleaned = CODE.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), content)
+            anchors[source] = set(markdown_anchors(cleaned))
+            refs.extend((source, line, ref, source) for line, ref in markdown_refs(cleaned))
         else:
             refs.extend((source, content.count("\n", 0, m.start()) + 1, m[1], source) for m in IMPORT.finditer(content))
-        if is_portal:
+        if key := NAVIGATION_TABLES.get(source):
             refs.extend((source, content.count("\n", 0, m.start()) + 1, m[1], "index.html")
-                        for m in re.finditer(r"""\bhref:\s*["']([^"']+)""", content))
+                        for m in re.finditer(rf"""\b{key}:\s*["']([^"']+)""", content))
 
     folded = {name.casefold(): name for name in files}
     prefix = "/" + base_path.strip("/") + "/" if base_path.strip("/") else "/"
     for source, line, raw, context in refs:
         label = f"{source}:{line}: {raw}"
-        url = urlsplit(raw)
-        if url.scheme or url.netloc:
-            counts["omitidas: URL externa o esquema especial"] += 1
-            continue
         if re.search(r"\$\{|\{\{|<%|^\s*<[^>]+>", raw):
             counts["omitidas: destino dinámico"] += 1
             warnings.append(f"{label} — destino dinámico")
+            continue
+        try:
+            url = urlsplit(raw)
+        except ValueError as error:
+            errors.append(f"{label} (URL inválida: {error})")
+            continue
+        if url.scheme or url.netloc:
+            counts["omitidas: URL externa o esquema especial"] += 1
             continue
         path = unquote(url.path).replace("\\", "/")
         if path.startswith("/") and prefix != "/" and not path.startswith(prefix):
@@ -151,7 +174,7 @@ def check(root, base_path="/"):
         if target == "NODE" or target.startswith("NODE/"):
             counts["omitidas: NODE excluido"] += 1
             continue
-        if source.endswith("-template.html") and source.startswith(template_dir) and target not in files and not path.startswith("/"):
+        if (source, raw) in TEMPLATE_EXAMPLES and target not in files:
             counts["omitidas: ruta de ejemplo en plantilla"] += 1
             warnings.append(f"{label} — ejemplo a sustituir al instanciar la plantilla ({target})")
             continue
@@ -161,7 +184,7 @@ def check(root, base_path="/"):
             continue
         if target == ".":
             target = "index.html"
-        elif path.endswith("/") or (target not in files and not posixpath.splitext(target)[1]):
+        elif path.endswith("/") or target in directories or f"{target}/index.html".casefold() in folded:
             target += "/index.html"
         if target not in files:
             correct = folded.get(target.casefold())
@@ -169,7 +192,7 @@ def check(root, base_path="/"):
             errors.append(f"{label} → {target} ({reason})")
             continue
         fragment = unquote(url.fragment).split(":~:text=", 1)[0]
-        if fragment and target in pages and fragment not in pages[target].anchors and fragment != "top":
+        if fragment and target in anchors and fragment not in anchors[target] and fragment != "top":
             errors.append(f"{label} → {target}#{fragment} (ancla inexistente)")
     return counts, errors, warnings
 

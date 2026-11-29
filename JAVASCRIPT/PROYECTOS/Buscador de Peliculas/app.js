@@ -8,7 +8,7 @@
 "use strict";
 
 // 1. CONFIGURACIÓN Y REFERENCIAS AL DOM
-const API_KEY = "2ed0427b";
+const apiKeyInput = document.getElementById("omdb-key");
 const buscadorInput = document.getElementById("buscador");
 const contenedorSugerencias = document.getElementById("sugerencias-peliculas");
 const gridPeliculas = document.getElementById("grid-peliculas");
@@ -241,8 +241,29 @@ function renderizarPeliculas(peliculas) {
 }
 
 // 4. BÚSQUEDA CON DEBOUNCE, CACHÉ, ABORTCONTROLLER Y RESPALDO OFFLINE
+function omdbUrl(params, apiKey) {
+  const url = new URL("https://www.omdbapi.com/");
+  url.search = new URLSearchParams({ ...params, apikey: apiKey });
+  return url;
+}
+
+function mostrarCatalogoLocal(key) {
+  const locales = DEMO_CATALOG.filter(item => item.Title.toLowerCase().includes(key));
+  currentResults = locales.length ? locales : DEMO_CATALOG;
+  estadoBusqueda.textContent = locales.length
+    ? `📦 Modo offline: mostrando ${locales.length} coincidencia(s) del catálogo local.`
+    : "📦 Modo offline: mostrando catálogo demo destacado.";
+  renderActiveView();
+}
+
 async function buscarPeliculas(consulta) {
   const key = consulta.toLowerCase();
+  const apiKey = apiKeyInput.value.trim();
+  activeController?.abort();
+  if (!apiKey) {
+    mostrarCatalogoLocal(key);
+    return;
+  }
   if (searchCache.has(key)) {
     currentResults = searchCache.get(key);
     estadoBusqueda.textContent = `⚡ Resultados cargados desde caché (${currentResults.length}).`;
@@ -250,7 +271,6 @@ async function buscarPeliculas(consulta) {
     return;
   }
 
-  if (activeController) activeController.abort();
   activeController = new AbortController();
 
   renderSkeletons(4);
@@ -258,12 +278,12 @@ async function buscarPeliculas(consulta) {
 
   try {
     const respuesta = await fetch(
-      `https://www.omdbapi.com/?s=${encodeURIComponent(consulta)}&apikey=${API_KEY}`,
+      omdbUrl({ s: consulta }, apiKey),
       { signal: activeController.signal }
     );
     const datos = await respuesta.json();
 
-    if (datos.Response === "True") {
+    if (respuesta.ok && datos.Response === "True" && Array.isArray(datos.Search)) {
       searchCache.set(key, datos.Search);
       currentResults = datos.Search;
       estadoBusqueda.textContent = `✅ ${datos.Search.length} resultados en vivo desde OMDb.`;
@@ -273,25 +293,20 @@ async function buscarPeliculas(consulta) {
     }
   } catch (error) {
     if (error.name === "AbortError") return;
-    // Búsqueda sobre el catálogo demo local si no hay conexión o la API no responde
-    const locales = DEMO_CATALOG.filter((item) => item.Title.toLowerCase().includes(key));
-    currentResults = locales.length ? locales : DEMO_CATALOG;
-    estadoBusqueda.textContent = locales.length
-      ? `📦 Modo offline: mostrando ${locales.length} coincidencia(s) del catálogo local.`
-      : "📦 Modo offline: mostrando catálogo demo destacado.";
-    renderActiveView();
+    mostrarCatalogoLocal(key);
   }
 }
 
 // 5. DETALLES EN <dialog> CON CACHÉ Y RESPALDO LOCAL
 async function verDetalles(imdbID) {
   let pelicula = detailCache.get(imdbID) || DEMO_CATALOG.find((m) => m.imdbID === imdbID);
+  const apiKey = apiKeyInput.value.trim();
 
-  if (!pelicula || !pelicula.Plot) {
+  if (apiKey && (!pelicula || !pelicula.Plot)) {
     try {
-      const res = await fetch(`https://www.omdbapi.com/?i=${encodeURIComponent(imdbID)}&plot=full&apikey=${API_KEY}`);
+      const res = await fetch(omdbUrl({ i: imdbID, plot: "full" }, apiKey));
       const data = await res.json();
-      if (data.Response === "True") {
+      if (res.ok && data.Response === "True") {
         pelicula = data;
         detailCache.set(imdbID, data);
       }
@@ -301,7 +316,7 @@ async function verDetalles(imdbID) {
   }
 
   if (!pelicula) {
-    modalContenido.innerHTML = `<h2>⚠️ Detalle no disponible</h2><p>Conéctate a internet para consultar la ficha completa de este título.</p>`;
+    modalContenido.innerHTML = "<h2>⚠️ Detalle no disponible</h2><p>Se necesita una clave de OMDb y conexión para consultar la ficha completa.</p>";
     modal.showModal();
     return;
   }
@@ -404,5 +419,5 @@ btnCerrarModal.addEventListener("click", () => modal.close());
 // Carga inicial del catálogo destacado
 syncCounters();
 currentResults = DEMO_CATALOG;
-estadoBusqueda.textContent = "Catálogo inicial listo (funciona online con OMDb y 100% offline).";
+estadoBusqueda.textContent = "Catálogo demo listo. Puedes activar la búsqueda en OMDb con tu propia clave.";
 renderActiveView();

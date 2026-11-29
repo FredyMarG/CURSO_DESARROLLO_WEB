@@ -26,7 +26,7 @@
 
     // Calcula dinámicamente la ruta hacia la raíz del repositorio
     const parts = decodeURIComponent(window.location.pathname).split('/').filter(Boolean); // Segmentos de URL
-    const rootIdx = parts.findIndex(p => p === 'JAVASCRIPT' || p === 'HTML y CSS'); // Carpeta raíz de bloque
+    const rootIdx = parts.findIndex(p => ['JAVASCRIPT', 'HTML y CSS', 'GIT y GITHUB'].includes(p));
     const toPortalRoot = '../'.repeat(rootIdx !== -1 ? Math.max(1, parts.length - 1 - rootIdx) : 4); // Niveles hacia raíz
 
     // Secuencia ordenada de ejercicios por bloque (Git 01–05, HTML/CSS 01–09, JS 01–18)
@@ -36,6 +36,7 @@
         { path: 'GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html', label: '03. Stash y Reset' },
         { path: 'GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html', label: '04. Rebase y PR' },
         { path: 'GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html', label: '05. Cherry-Pick y Bisect' },
+        { path: 'GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html', label: '06. Diagnóstico e Internos Git' },
         { path: 'HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' },
         { path: 'HTML y CSS/Ejercicios/02. Formulario Semantico y Validacion/index.html', label: '02. Formulario Semántico' },
         { path: 'HTML y CSS/Ejercicios/03. HTML Semantico y Accesibilidad/index.html', label: '03. HTML Semántico' },
@@ -100,8 +101,13 @@
     let scope = 'all'; // Ámbito de filtro por defecto
     try { scope = sessionStorage.getItem('cursoProjectScope') || 'all'; } catch (_) {} // Lee filtro activo del portal
 
-    const exIdx = EXERCISES.findIndex(e => e.path.toLowerCase() === relFromRoot.toLowerCase()); // Busca en ejercicios
-    const jsProjIdx = JS_PROJECTS.findIndex(p => p.path.toLowerCase() === relFromRoot.toLowerCase()); // Busca en proyectos JS
+    const isExercise = item => /\/ejercicios\//i.test(item.path);
+    const exerciseGroup = relFromRoot.split(/\/ejercicios\//i)[0];
+    const exercises = [...EXERCISES, ...JS_PROJECTS.filter(isExercise)]
+        .filter(item => item.path.split(/\/ejercicios\//i)[0] === exerciseGroup);
+    const projects = JS_PROJECTS.filter(item => !isExercise(item));
+    const exIdx = exercises.findIndex(e => e.path.toLowerCase() === relFromRoot.toLowerCase());
+    const jsProjIdx = projects.findIndex(p => p.path.toLowerCase() === relFromRoot.toLowerCase());
 
     let prevItem = null; // Enlace al elemento anterior
     let nextItem = null; // Enlace al elemento siguiente
@@ -111,32 +117,35 @@
     if (exIdx !== -1) {
         hubHref = `${toPortalRoot}index.html?filter=ejercicios`; // Cambia el enlace central a Ejercicios
         hubLabel = '🧪 Ejercicios'; // Etiqueta de ejercicios
-        prevItem = exIdx > 0 ? EXERCISES[exIdx - 1] : null; // Ejercicio anterior
-        nextItem = exIdx < EXERCISES.length - 1 ? EXERCISES[exIdx + 1] : null; // Siguiente ejercicio
+        prevItem = exercises[exIdx - 1] || null;
+        nextItem = exercises[exIdx + 1] || null;
     } else if (jsProjIdx !== -1) {
-        prevItem = jsProjIdx > 0 ? JS_PROJECTS[jsProjIdx - 1] : null; // Proyecto JS anterior
-        nextItem = jsProjIdx < JS_PROJECTS.length - 1 ? JS_PROJECTS[jsProjIdx + 1] : null; // Siguiente proyecto JS
+        prevItem = projects[jsProjIdx - 1] || null;
+        nextItem = projects[jsProjIdx + 1] || null;
         // Si no hay filtro de lenguaje activo ('all'), conecta con CSS Holy Grail y Node Gestor de Tareas
         if (scope === 'all' && jsProjIdx === 0) prevItem = { path: 'HTML y CSS/10. Responsive Design/09. Holi Grail/holigrail.html', label: 'CSS: Holy Grail' };
-        if (scope === 'all' && jsProjIdx === JS_PROJECTS.length - 1) nextItem = { path: 'NODE/Proyectos/Tareas/public/index.html', label: 'Node: Gestor de Tareas' };
+        if (scope === 'all' && jsProjIdx === projects.length - 1) nextItem = { path: 'NODE/Proyectos/Tareas/public/index.html', label: 'Node: Gestor de Tareas' };
     }
 
-    // Determina la ruta de documentación JS acorde al nivel de la página actual
-    const docRelPath = relFromRoot.includes('MID LEVEL')
+    const docRelPath = parts[rootIdx] === 'GIT y GITHUB'
+        ? 'GIT y GITHUB/Documentacion/index.html'
+        : parts[rootIdx] === 'HTML y CSS'
+        ? 'HTML y CSS/Documentacion/index.html'
+        : relFromRoot.includes('MID LEVEL')
         ? 'JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html'
         : relFromRoot.includes('MASTER LEVEL')
             ? 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/index.html'
             : 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html';
 
     // Etiqueta legible del ejercicio o proyecto actual para el título de la cápsula
-    const currentItem = exIdx !== -1 ? EXERCISES[exIdx] : (jsProjIdx !== -1 ? JS_PROJECTS[jsProjIdx] : null); // Elemento actual
+    const currentItem = exercises[exIdx] || projects[jsProjIdx];
     const currentTitle = currentItem ? currentItem.label : (document.title || 'JavaScript'); // Título para la cápsula
 
     // Crea una cabecera limpia fuera de la tarjeta (mismo diseño que Git y HTML/CSS)
     const h1 = document.querySelector('h1'); // Busca el encabezado principal
     if (h1 && !document.querySelector('.js-hero-header')) { // Evita duplicados
         const levelTag = relFromRoot.includes('MID LEVEL') ? 'JS MID' : relFromRoot.includes('MASTER LEVEL') ? 'JS MASTER' : 'JS JUNIOR';
-        const kindTag = exIdx !== -1 ? `EJERCICIO ${String(exIdx - 13).padStart(2, '0')}` : `PROYECTO ${String(jsProjIdx + 1).padStart(2, '0')}`;
+        const kindTag = exIdx !== -1 ? 'EJERCICIO' : (jsProjIdx !== -1 ? 'PROYECTO' : 'PRÁCTICA');
         const h1Parts = (h1.textContent || '').split('—'); // Extrae el tema si viene después de "—"
         const topicTag = (h1Parts[1] || currentTitle.replace(/^\d+\.\s*/, '')).trim().toUpperCase();
 

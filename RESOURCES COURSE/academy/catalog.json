@@ -13,7 +13,7 @@
     "prerequisites": [
       "git-doc-ramas y merge"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -32,7 +32,7 @@
     "prerequisites": [
       "git-doc-ramas y merge"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -51,8 +51,8 @@
     "prerequisites": [
       "git-doc-primer repositorio"
     ],
-    "difficulty": "Básico / Intermedio",
-    "duration": "20 min",
+    "difficulty": "Avanzado",
+    "duration": "30 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -70,8 +70,8 @@
     "prerequisites": [
       "git-doc-rebase e historial"
     ],
-    "difficulty": "Básico / Intermedio",
-    "duration": "20 min",
+    "difficulty": "Avanzado",
+    "duration": "30 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -89,8 +89,8 @@
     "prerequisites": [
       "git-doc-remotos y github"
     ],
-    "difficulty": "Básico / Intermedio",
-    "duration": "20 min",
+    "difficulty": "Avanzado",
+    "duration": "30 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -106,7 +106,7 @@
       "introduccion y configuracion"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Básico",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -125,7 +125,7 @@
     "prerequisites": [
       "git-doc-introduccion y configuracion"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Básico",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -144,7 +144,7 @@
     "prerequisites": [
       "git-doc-remotos y github"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -163,7 +163,7 @@
     "prerequisites": [
       "git-doc-primer repositorio"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -182,8 +182,8 @@
     "prerequisites": [
       "git-doc-ramas y merge"
     ],
-    "difficulty": "Básico / Intermedio",
-    "duration": "20 min",
+    "difficulty": "Avanzado",
+    "duration": "30 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -201,7 +201,7 @@
     "prerequisites": [
       "git-doc-primer repositorio"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -220,7 +220,7 @@
     "prerequisites": [
       "git-doc-ramas y merge"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -239,8 +239,8 @@
     "prerequisites": [
       "git-doc-remotos y github"
     ],
-    "difficulty": "Básico / Intermedio",
-    "duration": "20 min",
+    "difficulty": "Avanzado",
+    "duration": "30 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -417,7 +417,7 @@
     "prerequisites": [
       "html-doc-css"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -436,7 +436,7 @@
     "prerequisites": [
       "html-doc-html"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Básico",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -455,7 +455,7 @@
     "prerequisites": [
       "html-doc-css"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -474,7 +474,7 @@
     "prerequisites": [
       "html-doc-html"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -493,7 +493,7 @@
     "prerequisites": [
       "html-doc-css"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -512,7 +512,7 @@
     "prerequisites": [
       "html-doc-css"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -529,7 +529,7 @@
       "hosting"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -546,7 +546,7 @@
       "html"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Básico",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -565,7 +565,7 @@
     "prerequisites": [
       "html-doc-grid"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
@@ -963,7 +963,7 @@
     "prerequisites": [
       "js-jr-doc-variables"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -982,7 +982,7 @@
       "js-jr-doc-funciones",
       "js-jr-doc-arrays"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1000,7 +1000,7 @@
     "prerequisites": [
       "js-jr-doc-condicionales"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1018,7 +1018,7 @@
     "prerequisites": [
       "js-jr-doc-variables"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1036,7 +1036,7 @@
     "prerequisites": [
       "js-jr-doc-cadenas"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1054,7 +1054,7 @@
     "prerequisites": [
       "js-jr-doc-operadores"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1072,7 +1072,7 @@
     "prerequisites": [
       "js-jr-doc-variables"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1090,7 +1090,7 @@
     "prerequisites": [
       "js-jr-doc-funciones"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1108,7 +1108,7 @@
     "prerequisites": [
       "js-jr-doc-condicionales"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1126,7 +1126,7 @@
     "prerequisites": [
       "js-jr-doc-operadores"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1144,7 +1144,7 @@
     "prerequisites": [
       "js-jr-doc-cadenas"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1162,7 +1162,7 @@
     "prerequisites": [
       "js-jr-doc-variables"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1180,7 +1180,7 @@
     "prerequisites": [
       "js-jr-doc-funciones"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1196,7 +1196,7 @@
       "variables"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1213,8 +1213,8 @@
     "prerequisites": [
       "js-jr-doc-condicionales"
     ],
-    "difficulty": "Intermedio",
-    "duration": "35 min",
+    "difficulty": "Básico",
+    "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -1230,8 +1230,8 @@
     "prerequisites": [
       "js-jr-doc-arrays_methods"
     ],
-    "difficulty": "Intermedio",
-    "duration": "35 min",
+    "difficulty": "Básico",
+    "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -1247,8 +1247,8 @@
     "prerequisites": [
       "js-jr-doc-dom"
     ],
-    "difficulty": "Intermedio",
-    "duration": "35 min",
+    "difficulty": "Básico",
+    "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -1281,8 +1281,8 @@
     "prerequisites": [
       "js-jr-doc-condicionales"
     ],
-    "difficulty": "Intermedio",
-    "duration": "35 min",
+    "difficulty": "Básico",
+    "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -1298,8 +1298,8 @@
     "prerequisites": [
       "js-jr-doc-arrays"
     ],
-    "difficulty": "Intermedio",
-    "duration": "35 min",
+    "difficulty": "Básico",
+    "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -1315,8 +1315,8 @@
     "prerequisites": [
       "js-jr-doc-funciones"
     ],
-    "difficulty": "Intermedio",
-    "duration": "35 min",
+    "difficulty": "Básico",
+    "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -1332,8 +1332,8 @@
     "prerequisites": [
       "js-jr-doc-poo"
     ],
-    "difficulty": "Intermedio",
-    "duration": "35 min",
+    "difficulty": "Básico",
+    "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -1383,8 +1383,8 @@
     "prerequisites": [
       "js-jr-doc-arrays_methods"
     ],
-    "difficulty": "Intermedio",
-    "duration": "35 min",
+    "difficulty": "Básico",
+    "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -1418,7 +1418,7 @@
     "prerequisites": [
       "js-mid-doc-peticiones http"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1436,7 +1436,7 @@
     "prerequisites": [
       "js-mid-doc-promesas"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1454,7 +1454,7 @@
     "prerequisites": [
       "js-mid-doc-fetch"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1472,7 +1472,7 @@
     "prerequisites": [
       "js-jr-doc-funciones"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1488,7 +1488,7 @@
       "codigo obsoleto"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1506,7 +1506,7 @@
     "prerequisites": [
       "js-jr-doc-condicionales"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1524,7 +1524,7 @@
     "prerequisites": [
       "js-jr-doc-objetos-y-desestructuracion"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1542,7 +1542,7 @@
     "prerequisites": [
       "js-jr-doc-dom"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1558,7 +1558,7 @@
       "excepciones"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1574,7 +1574,7 @@
       "expresiones regulares"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1593,7 +1593,7 @@
       "js-mid-doc-async y await",
       "js-mid-doc-peticiones http"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1611,7 +1611,7 @@
     "prerequisites": [
       "js-mid-doc-window"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1629,7 +1629,7 @@
     "prerequisites": [
       "js-jr-doc-objetos-y-desestructuracion"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1647,7 +1647,7 @@
     "prerequisites": [
       "js-mid-doc-window"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1663,7 +1663,7 @@
       "pestaña application"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1679,7 +1679,7 @@
       "pestaña consola"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1695,7 +1695,7 @@
       "pestaña elements"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1711,7 +1711,7 @@
       "pestaña network"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1727,7 +1727,7 @@
       "pestaña sources"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1743,7 +1743,7 @@
       "pestaña timeline"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1759,7 +1759,7 @@
       "peticiones http"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1777,7 +1777,7 @@
     "prerequisites": [
       "js-mid-doc-callbacks"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1795,7 +1795,7 @@
     "prerequisites": [
       "js-mid-doc-screen y scroll"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1813,7 +1813,7 @@
     "prerequisites": [
       "js-mid-doc-window"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1831,7 +1831,7 @@
     "prerequisites": [
       "js-mid-doc-control de flujo"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1849,7 +1849,7 @@
     "prerequisites": [
       "js-mid-doc-async y await"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1867,7 +1867,7 @@
     "prerequisites": [
       "js-mid-doc-excepciones"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -1885,7 +1885,7 @@
     "prerequisites": [
       "js-jr-doc-dom"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2071,8 +2071,8 @@
       "apis modernas y seguridad"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
-    "duration": "25 min",
+    "difficulty": "Avanzado",
+    "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2087,7 +2087,7 @@
       "apis"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2105,8 +2105,8 @@
     "prerequisites": [
       "js-mid-doc-async y await"
     ],
-    "difficulty": "Básico / Avanzado",
-    "duration": "25 min",
+    "difficulty": "Avanzado",
+    "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2123,8 +2123,8 @@
     "prerequisites": [
       "js-jr-doc-dom"
     ],
-    "difficulty": "Básico / Avanzado",
-    "duration": "25 min",
+    "difficulty": "Avanzado",
+    "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2139,7 +2139,7 @@
       "cookies"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2157,7 +2157,7 @@
     "prerequisites": [
       "js-mid-doc-eventos"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2173,7 +2173,7 @@
       "file reader"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2191,7 +2191,7 @@
     "prerequisites": [
       "js-jr-doc-funciones"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2207,7 +2207,7 @@
       "geolocalización"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2223,7 +2223,7 @@
       "historial"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2242,8 +2242,8 @@
       "js-mid-doc-async y await",
       "js-mst-doc-localstorage"
     ],
-    "difficulty": "Básico / Avanzado",
-    "duration": "25 min",
+    "difficulty": "Avanzado",
+    "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2260,8 +2260,8 @@
     "prerequisites": [
       "js-mid-doc-eventos"
     ],
-    "difficulty": "Básico / Avanzado",
-    "duration": "25 min",
+    "difficulty": "Avanzado",
+    "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2278,7 +2278,7 @@
     "prerequisites": [
       "js-mid-doc-datos estructurados (json)"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2294,7 +2294,7 @@
       "matchmedia"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2310,7 +2310,7 @@
       "memoization"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2328,7 +2328,7 @@
     "prerequisites": [
       "js-jr-doc-funciones"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2344,7 +2344,7 @@
       "notifications"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2360,7 +2360,7 @@
       "objeto date"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2378,7 +2378,7 @@
     "prerequisites": [
       "js-mid-doc-window"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2394,7 +2394,7 @@
       "objeto screen"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2410,7 +2410,7 @@
       "operador ternario"
     ],
     "prerequisites": [],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2428,7 +2428,7 @@
     "prerequisites": [
       "js-jr-doc-poo"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2447,8 +2447,8 @@
       "js-mid-doc-eventos",
       "js-mst-doc-cache"
     ],
-    "difficulty": "Básico / Avanzado",
-    "duration": "25 min",
+    "difficulty": "Avanzado",
+    "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2465,7 +2465,7 @@
     "prerequisites": [
       "js-mid-doc-eventos"
     ],
-    "difficulty": "Básico / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "25 min",
     "offline": true,
     "version": "1.0.0"
@@ -2483,8 +2483,8 @@
     "prerequisites": [
       "js-mid-doc-promesas"
     ],
-    "difficulty": "Básico / Avanzado",
-    "duration": "25 min",
+    "difficulty": "Avanzado",
+    "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2649,12 +2649,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Algorithm Visualizer/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "algorithm visualizer"
     ],
     "prerequisites": [
       "js-jr-doc-bucles"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2666,13 +2667,14 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Appointment Scheduler/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "appointment scheduler"
     ],
     "prerequisites": [
       "js-mst-doc-localstorage",
       "js-mst-doc-objeto date"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2684,12 +2686,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Buscador de Peliculas/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "buscador de peliculas"
     ],
     "prerequisites": [
       "js-mid-doc-fetch"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": false,
     "version": "1.0.0"
@@ -2701,13 +2704,14 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Data Analytics Studio/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "data analytics studio"
     ],
     "prerequisites": [
       "js-mst-doc-file reader"
     ],
-    "difficulty": "Intermedio / Avanzado",
-    "duration": "60 min",
+    "difficulty": "Avanzado",
+    "duration": "75 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2718,12 +2722,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Finanzas APP/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "finanzas app"
     ],
     "prerequisites": [
       "js-mst-doc-canvas"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2735,12 +2740,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/GitHub Profile Explorer/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "github profile explorer"
     ],
     "prerequisites": [
       "js-mid-doc-fetch"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": false,
     "version": "1.0.0"
@@ -2752,12 +2758,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Inventory Manager/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "inventory manager"
     ],
     "prerequisites": [
       "js-mst-doc-localstorage"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2769,12 +2776,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Mini Ecommerce/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "mini ecommerce"
     ],
     "prerequisites": [
       "js-mst-doc-localstorage"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2786,13 +2794,14 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Notes Workspace/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "notes workspace"
     ],
     "prerequisites": [
       "js-mst-doc-localstorage"
     ],
-    "difficulty": "Intermedio / Avanzado",
-    "duration": "60 min",
+    "difficulty": "Avanzado",
+    "duration": "75 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2803,12 +2812,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Object-Oriented RPG/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "object-oriented rpg"
     ],
     "prerequisites": [
       "js-jr-doc-poo"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2820,13 +2830,14 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Offline Productivity PWA/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "offline productivity pwa"
     ],
     "prerequisites": [
       "js-mst-doc-service workers"
     ],
-    "difficulty": "Intermedio / Avanzado",
-    "duration": "60 min",
+    "difficulty": "Avanzado",
+    "duration": "75 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2837,12 +2848,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Quiz Tecnico/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "quiz tecnico"
     ],
     "prerequisites": [
       "js-mid-doc-eventos"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2854,13 +2866,14 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Spreadsheet Lite/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "spreadsheet lite"
     ],
     "prerequisites": [
       "js-mst-doc-localstorage"
     ],
-    "difficulty": "Intermedio / Avanzado",
-    "duration": "60 min",
+    "difficulty": "Avanzado",
+    "duration": "75 min",
     "offline": true,
     "version": "1.0.0"
   },
@@ -2871,12 +2884,13 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Student Manager/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "student manager"
     ],
     "prerequisites": [
       "js-mst-doc-localstorage"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2888,13 +2902,14 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Tablero Kanban/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "tablero kanban"
     ],
     "prerequisites": [
       "js-mst-doc-localstorage",
       "js-mst-doc-drag & drop"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "60 min",
     "offline": true,
     "version": "1.0.0"
@@ -2931,7 +2946,7 @@
     "prerequisites": [
       "js-jr-doc-arrays"
     ],
-    "difficulty": "Básico / Intermedio",
+    "difficulty": "Intermedio",
     "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
@@ -2943,7 +2958,8 @@
     "type": "proyecto",
     "path": "JAVASCRIPT/PROYECTOS/Calculator Pro/index.html",
     "topics": [
-      "javascript"
+      "javascript",
+      "calculator pro"
     ],
     "prerequisites": [
       "js-mid-doc-modulos es y estado"
