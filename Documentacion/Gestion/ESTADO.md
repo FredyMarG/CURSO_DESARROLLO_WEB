@@ -295,3 +295,8 @@ Cuatro archivos con comentarios contextualizados y actividad transversal añadid
 ### Consolidación de validación visual y técnica — 30 de noviembre de 2026
 
 Rol: IA auditora, técnica y ejecutora. Las diez ejecuciones más recientes hasta `3a55127` concluyeron correctamente; [CI de referencia](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46467338553). El workflow anterior no ejecutaba Chrome. Se añadieron comprobaciones de las tres secciones del filtro Git, 16 accesos teóricos, 25 actividades, nueve accesos de proyecto y estilos calculados de cápsulas, además de un trabajo Chrome con exportación de evidencia. Las comprobaciones nuevas todavía no se han ejecutado en esta sesión. Se conserva H-081 abierto por revisión semántica incompleta, H-082 por autorización de entorno alojado, H-083 por lector real y contraste, y rendimiento por falta de mediciones comparables. No se modifica NODE ni se aprueba el piloto.
+
+
+### Seguimiento de Chrome — 30 de noviembre de 2026
+
+Rol: IA técnica y auditora. [Primera ejecución de Chrome](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46467896881/job/142021501867): 44 comprobaciones superadas, una fallida (selección de código del visor), cero errores de navegador y cero recursos faltantes. Filtro Git, etiquetas y fuente local aprobados en las comprobaciones alcanzadas. Se ajusta el visor para seleccionar el nodo code directamente y confirmar los límites y contenido de Range antes de informar éxito; la prueba comprueba esos mismos límites, sin depender de saltos de presentación de Selection. Hipótesis de causa: diferencia entre texto renderizado y DOM; pendiente confirmar en la nueva CI. El recorrido completo, H-081, H-082, H-083 y rendimiento no se consideran cerrados.

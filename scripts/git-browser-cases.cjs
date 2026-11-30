@@ -101,8 +101,17 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     Object.defineProperty(browser().navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject() } });
     copyExample.click();
     await waitFor('El visor no ofreció copiar manualmente', () => read('#docCopyStatus').startsWith('Código seleccionado.'));
+    // El texto de Selection puede incorporar saltos de presentación de un pre según el navegador.
+    // Los límites y el texto de Range verifican el contenido exacto sin aceptar nodos vecinos.
+    const selectedCode = copyExample.nextElementSibling.querySelector('code');
+    const expectedRange = page().createRange();
+    expectedRange.selectNodeContents(selectedCode);
+    const selection = browser().getSelection();
+    const selectedRange = selection.rangeCount ? selection.getRangeAt(0) : null;
     check('Git: el respaldo selecciona solo el código del ejemplo',
-        browser().getSelection().toString() === copyExample.nextElementSibling.textContent);
+        Boolean(selectedRange) && selectedRange.toString() === selectedCode.textContent &&
+        selectedRange.compareBoundaryPoints(0, expectedRange) === 0 &&
+        selectedRange.compareBoundaryPoints(2, expectedRange) === 0);
     delete browser().navigator.clipboard;
     // Una copia pendiente no debe anunciar resultados cuando se abre otra guía.
     let rejectOldCopy;

@@ -269,8 +269,8 @@
             // Activa los botones "Copiar" en todos los bloques de código
             docContent.querySelectorAll(".copy-btn").forEach((b) =>
                 b.addEventListener("click", async () => {
-                    // El hermano siguiente contiene el ejemplo, separado del texto del botón.
-                    const code = b.nextElementSibling;
+                    // El hermano pre contiene code; selecciona directamente el contenido del ejemplo, no el contenedor de bloque.
+                    const code = b.nextElementSibling?.querySelector("code");
                     // Si falta el bloque de código, evita intentar copiar una referencia inexistente.
                     if (!code) return;
                     // Distingue este clic de otros intentos y cancela su aviso anterior.
@@ -301,6 +301,14 @@
                         }
                         selection.removeAllRanges();
                         selection.addRange(range);
+                        // Comprueba los límites reales de la selección antes de anunciar que está disponible.
+                        const selected = selection.rangeCount ? selection.getRangeAt(0) : null;
+                        if (!selected || selected.compareBoundaryPoints(Range.START_TO_START, range) !== 0 ||
+                            selected.compareBoundaryPoints(Range.END_TO_END, range) !== 0 || selected.toString() !== code.textContent) {
+                            b.textContent = "Copiar";
+                            docCopyStatus.textContent = "No se pudo copiar. Selecciona el código manualmente.";
+                            return;
+                        }
                         b.textContent = "Seleccionado"; // Distingue la selección del éxito de Clipboard API.
                         docCopyStatus.textContent = "Código seleccionado. Usa el atajo de copiar del navegador.";
                     }
