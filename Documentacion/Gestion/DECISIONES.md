@@ -1,8 +1,8 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
-## D-001 — Trabajo directo en `main` durante la fase inmediata
+## D-001 — Trabajo exclusivo en `main`
 - **Fecha:** 2026-11-29
-- **Decisión:** Trabajar directamente sobre `main`.
+- **Decisión:** Trabajar exclusivamente en `main`. Integrar los commits de las ramas existentes antes de eliminar esas ramas.
 - **Motivo:** Autorización explícita del propietario (`"quiero trabajar en main"`).
 
 ## D-002 — Conservación e inventario individual de rutas antiguas en `GIT y GITHUB` (`H-003`)

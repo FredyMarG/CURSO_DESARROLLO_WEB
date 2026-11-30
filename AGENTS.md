@@ -30,7 +30,7 @@ Toda coordinación entre **ChatGPT** y **Antigravity** se registra en `Documenta
 ## 5. Seguridad y flujo de trabajo Git
 - Nunca incluir credenciales reales, tokens o datos personales.
 - No ejecutar comandos destructivos sobre el repositorio principal; las pruebas destructivas de Git se ejecutan exclusivamente en carpetas temporales desechables (`os.tmpdir()`).
-- Trabajar en rama independiente salvo autorización explícita del propietario para trabajar directamente en `main` (`D-001`).
+- Trabajar exclusivamente en `main`, según la instrucción del propietario (`D-001`).
 - No eliminar archivos ni rutas antiguas sin verificar sus dependencias y referencias (`scripts/check-links.cjs`, `scripts/validate-catalog.cjs`).
 
 ## 6. Protocolo de validación y entrega
