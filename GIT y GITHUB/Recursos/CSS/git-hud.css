@@ -385,3 +385,31 @@ body.git-exercise-ui {
     margin: 6px 0 0; /* Sitúa la descripción inmediatamente bajo el título. */
     text-align: left; /* Conserva el eje de lectura de la cabecera. */
 }
+
+
+/* Menú superior idéntico para fichas simples y simuladores, independiente del HUD inferior. */
+body.git-exercise-ui main > nav.git-exercise-menu {
+    display: flex; /* Alinea los tres destinos en una fila flexible. */
+    flex-wrap: wrap; /* Permite varias filas en pantallas estrechas. */
+    gap: .6rem; /* Mantiene la misma separación entre botones. */
+    margin: 0 0 1.25rem; /* Sitúa el menú encima de la cabecera. */
+    padding: 0 0 1rem; /* Separa visualmente navegación y título. */
+    border-bottom: 1px solid rgba(255,255,255,.14); /* Delimita la región sin añadir otra tarjeta. */
+}
+body.git-exercise-ui main > nav.git-exercise-menu a {
+    display: inline-flex; /* Centra el texto dentro de cada destino. */
+    align-items: center; /* Alinea verticalmente el texto. */
+    min-height: 44px; /* Facilita el acceso táctil. */
+    box-sizing: border-box; /* Incluye el relleno en el tamaño final. */
+    padding: .45rem .9rem; /* Reproduce el espaciado del menú original de las fichas. */
+    border: 1px solid rgba(255,255,255,.14); /* Mantiene el borde discreto en reposo. */
+    border-radius: 10px; /* Conserva el radio del menú de referencia. */
+    background: rgba(255,255,255,.06); /* Superficie neutra sobre el fondo oscuro. */
+    color: #f8fafc; /* Texto de alto contraste. */
+    font: 600 .88rem/1.4 var(--git-label-font, system-ui, sans-serif); /* Unifica la tipografía y el peso. */
+    text-decoration: none; /* Presenta enlaces como controles de navegación. */
+}
+body.git-exercise-ui main > nav.git-exercise-menu a:hover {
+    border-color: #f05032; /* Resalta el destino en coral Git. */
+    background: rgba(240,80,50,.14); /* Añade un tinte suave al pasar el puntero. */
+}
