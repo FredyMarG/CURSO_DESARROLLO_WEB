@@ -417,17 +417,50 @@ body.course-page {
     border: 1px solid var(--git-border);
     /* Igual radio que las tarjetas de módulos. */
     border-radius: 14px;
+    /* Establece el bloque de referencia para el contorno decorativo. */
+    position: relative;
+    /* Suaviza la desaparición del borde neutro y la aparición del brillo. */
+    transition: border-color .22s ease, box-shadow .22s ease;
+}
+
+/* El contorno decorativo reproduce el degradado del portal sin modificar el interior. */
+.git-portal-main .git-competency-card::before {
+    /* Crea una capa exclusivamente decorativa, sin contenido accesible adicional. */
+    content: "";
+    /* Posiciona la capa sobre el borde existente sin ocupar espacio en la cuadrícula. */
+    position: absolute;
+    /* Compensa el borde de un píxel para seguir el perímetro exterior de la tarjeta. */
+    inset: -1px;
+    /* Conserva exactamente el radio de esquina del contenedor. */
+    border-radius: inherit;
+    /* Reserva un píxel para dibujar el contorno multicolor. */
+    border: 1px solid transparent;
+    /* La primera capa conserva el interior oscuro; la segunda pinta el borde. */
+    background: linear-gradient(#111827, #111827) padding-box,
+        linear-gradient(135deg, #6366f1, #38bdf8, #10b981) border-box;
+    /* Excluye el interior de la capa para no cubrir el texto ni los controles. */
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box;
+    /* Muestra solamente la diferencia entre las dos máscaras: el perímetro. */
+    mask-composite: exclude;
+    /* No intercepta clics ni altera la interacción de los enlaces. */
+    pointer-events: none;
+    /* Mantiene el degradado invisible en reposo. */
+    opacity: 0;
+    /* Anima la aparición del degradado mediante opacidad, sin interpolar imágenes. */
+    transition: opacity .22s ease;
 }
 
 /* Resalta la tarjeta cuando el puntero o el foco están en uno de sus destinos. */
 .git-portal-main .git-competency-card:is(:hover, :focus-within) {
-    /* El borde transparente permite mostrar el degradado del portal principal sin cambiar su grosor. */
+    /* Atenúa el borde neutro mientras aparece el contorno multicolor. */
     border-color: transparent;
-    /* La primera capa conserva la superficie oscura; la segunda dibuja únicamente el contorno índigo, cian y esmeralda. */
-    background: linear-gradient(#111827, #111827) padding-box,
-        linear-gradient(135deg, #6366f1, #38bdf8, #10b981) border-box;
-    /* Un brillo cian discreto acompaña el contorno sin desplazar las tarjetas vecinas. */
-    box-shadow: 0 0 20px rgba(56, 189, 248, .12);
+    /* Refuerza suavemente la profundidad con la misma familia de sombras del portal. */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .22), 0 0 20px rgba(56, 189, 248, .12);
+}
+
+.git-portal-main .git-competency-card:is(:hover, :focus-within)::before {
+    /* Revela el degradado completo de forma progresiva. */
+    opacity: 1;
 }
 
 .git-portal-main .git-competency-card h3 {
@@ -541,8 +574,10 @@ body.course-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .git-portal-main .git-competency-card,
+    .git-portal-main .git-competency-card::before,
     .git-portal-main .git-competency-group a {
-        /* Conserva los estados de interacción sin animaciones. */
+        /* Conserva todos los estados de interacción sin animaciones. */
         transition: none;
     }
 }
