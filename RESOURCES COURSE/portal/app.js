@@ -2332,6 +2332,26 @@ function render() { // Define función reutilizable
   // Definimos el orden progresivo del curso (Git/GitHub → HTML/CSS → JS Junior → JS Mid → JS Master → Node.js → Ejercicios → Proyectos)
   const order = ["git", "htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"]; // Declara e inicializa variable local
   // Recorremos cada categoría en el orden establecido
+  // Relaciona cada categoría existente con su área pedagógica, sin cambiar rutas ni filtros.
+  const areaByCategory = {
+    git: "herramientas",
+    htmlcss: "frontend",
+    junior: "frontend",
+    mid: "frontend",
+    master: "frontend",
+    node: "backend",
+    ejercicios: "practica",
+    proyectos: "practica",
+  };
+  // Los títulos visibles son independientes de las claves internas del catálogo.
+  const areaTitles = {
+    herramientas: "Herramientas y fundamentos",
+    frontend: "Frontend",
+    backend: "Backend",
+    practica: "Práctica y portafolio",
+  };
+  // Guarda el último grupo insertado para evitar repetir encabezados contiguos.
+  let previousArea = null;
   order.forEach((cat) => {
     // Permitimos mostrar también la sección de proyectos del nivel cuando el usuario filtra por Git, JS, Node o HTML/CSS
     const isLevelProjects = activeFilter !== "all" && cat === "proyectos" && ["git", "htmlcss", "junior", "mid", "master", "node"].includes(activeFilter); // Declara e inicializa variable local
@@ -2366,7 +2386,7 @@ function render() { // Define función reutilizable
     sec.className = "course-section";
     const catDone = items.filter((it) => progressMap[it.progressKey || it.href]?.completed).length; // Declara e inicializa variable local
     const catDoneTag = catDone > 0 ? ` <span class="tag">${catDone}/${items.length} ✓</span>` : ""; // Declara e inicializa variable local
-    sec.innerHTML = `<h2 class="course-title">${titles[cat]} <span class="tag">${items.length}</span>${catDoneTag}</h2>`; // Actualiza contenido en el DOM
+    sec.innerHTML = `<h3 class="course-title">${titles[cat]} <span class="tag">${items.length}</span>${catDoneTag}</h3>`; // Actualiza contenido en el DOM
 
     // Barra de subfiltros exclusiva para la sección de Proyectos (Todos, HTML y CSS, JavaScript, Node.js)
     if (cat === "proyectos" && !isLevelProjects) { // Evalúa condición lógica
@@ -2511,7 +2531,25 @@ function render() { // Define función reutilizable
       sec.appendChild(buildGrid(items)); // Rejilla directa para módulos teóricos
     }
     // Añadimos la sección al fragmento principal
-    portalFrag.appendChild(sec); // Inserta sección en el fragmento
+    // Solo se llega aquí cuando la categoría contiene resultados visibles.
+    const area = areaByCategory[cat];
+    // Cada área recibe un encabezado al aparecer su primera categoría.
+    if (area !== previousArea) {
+      // Crea un título semántico de segundo nivel, subordinado al h1 del portal.
+      const areaHeading = document.createElement("h2");
+      // Aplica la presentación común sin modificar los estilos de las tarjetas.
+      areaHeading.className = "portal-area-title";
+      // Identifica el área para seleccionar su acento visual desde CSS.
+      areaHeading.dataset.area = area;
+      // Inserta el título como texto, no como código HTML.
+      areaHeading.textContent = areaTitles[area];
+      // Coloca el encabezado antes de las categorías que agrupa.
+      portalFrag.appendChild(areaHeading);
+      // Evita repetir el mismo título en las categorías siguientes.
+      previousArea = area;
+    }
+    // Conserva el orden original de las tarjetas y sus claves de progreso.
+    portalFrag.appendChild(sec);
   });
   // Si ningún módulo coincide con la búsqueda o filtro, mostramos un estado vacío amigable
   if (portalFrag.children.length === 0) {

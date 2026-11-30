@@ -739,3 +739,25 @@ h1 {
     font-size: 1rem;
     user-select: none;
 }
+
+/* Encabezados pedagógicos del portal: no modifican la rejilla existente. */
+.portal-area-title {
+    --area-accent: #cbd5e1; /* Acento neutro para las prácticas transversales. */
+    margin: 2.5rem 0 1rem; /* Separa las áreas sin introducir contenedores vacíos. */
+    padding: .65rem .9rem; /* Da espacio al texto incluso en pantallas estrechas. */
+    border-inline-start: 4px solid var(--area-accent); /* Identifica el área sin depender exclusivamente del color. */
+    border-radius: .4rem; /* Conserva la estética de los paneles existentes. */
+    color: var(--text-main, #f8fafc); /* Mantiene contraste sobre el fondo oscuro. */
+    background: rgba(255, 255, 255, .045); /* Diferencia el encabezado del catálogo. */
+    font-size: clamp(1.15rem, 2.5vw, 1.65rem); /* Ajusta el tamaño al ancho disponible. */
+    font-weight: 700; /* Refuerza la jerarquía sobre los títulos de curso. */
+}
+.portal-area-title[data-area="herramientas"] {
+    --area-accent: #f05032; /* Coral de Git. */
+}
+.portal-area-title[data-area="frontend"] {
+    --area-accent: #38bdf8; /* Azul de agrupación; cada tarjeta conserva su color tecnológico. */
+}
+.portal-area-title[data-area="backend"] {
+    --area-accent: #10b981; /* Verde de Node.js. */
+}
