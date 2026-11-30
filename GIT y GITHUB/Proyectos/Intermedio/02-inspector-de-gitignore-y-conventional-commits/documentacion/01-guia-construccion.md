@@ -153,3 +153,43 @@ flowchart LR
 - **Referencias oficiales:** [gitignore](https://git-scm.com/docs/gitignore) · [git-check-ignore](https://git-scm.com/docs/git-check-ignore) · [Conventional Commits](https://www.conventionalcommits.org/)
 
 **Aprobación:** cumple los 3 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.
+
+## Modalidades semiguiada y autónoma — Auditoría de exclusiones y versiones
+
+**Prerrequisitos:** Módulos 01–09. No exige programar el inspector.
+
+**Contexto profesional:** Un repositorio de documentación incluye logs, archivos temporales y una plantilla de configuración. Debes impedir que los residuos entren al historial sin excluir los archivos necesarios, y clasificar cambios compatibles e incompatibles.
+
+### Modalidad guiada
+
+Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica original.
+
+### Modalidad semiguiada
+
+Crea un directorio logs con ruido.log y conservar.log. Prueba reglas de exclusión con una excepción; comprueba el comportamiento de una ruta previamente rastreada. Prepara commits con mensajes apropiados y calcula versiones desde 1.0.0.
+
+### Pistas progresivas
+
+1. Define el estado inicial y los datos o referencias que deben conservarse.
+2. Consulta estos comandos de inspección: `git status -s --ignored; git check-ignore -v; git ls-files; git log --oneline`.
+3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+
+### Modalidad autónoma
+
+Recibes un repositorio desechable con un registro temporal rastreado y reglas demasiado amplias. Corrige el seguimiento sin borrar datos locales, conserva una excepción dentro de logs, entrega una política de mensajes y clasifica tres cambios independientes según compatibilidad.
+
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+
+### Entregables y rúbrica complementaria de dominio
+
+Entrega el repositorio de práctica, las salidas de verificación, un informe de decisiones y los resultados finales. Excluye credenciales, datos personales y archivos innecesarios.
+
+El registro temporal permanece en disco pero deja de rastrearse; el archivo permitido está versionado; las reglas coinciden con las salidas de Git; los incrementos PATCH, MINOR y MAJOR están justificados por compatibilidad.
+
+Cada requisito debe demostrarse mediante evidencia reproducible; si falta una evidencia, corrige y vuelve a comprobar. Esta valoración es manual y no sustituye la rúbrica original ni la nota del simulador.
+
+### Solucionario de referencia (consulta después del intento)
+
+Ignorar logs/ impide reintroducir una ruta hija; usa logs/* seguido de !logs/conservar.log. Retira un archivo rastreado con git rm --cached -- ruta y confirma la retirada. Para cambios independientes desde 1.0.0: corrección compatible 1.0.1, opción compatible 1.1.0 y ruptura de interfaz pública 2.0.0. Los mensajes Conventional Commits ayudan a expresar intención, pero no sustituyen el análisis de compatibilidad.
+
+Se admiten alternativas técnicamente válidas que satisfagan los requisitos y preserven la información.

@@ -100,3 +100,43 @@ flowchart LR
 - **Referencias:** [git-branch](https://git-scm.com/docs/git-branch) · [git-tag](https://git-scm.com/docs/git-tag) · [git-merge](https://git-scm.com/docs/git-merge)
 
 **Aprobación:** cumple los 3 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.
+
+## Modalidades semiguiada y autónoma — Entrega y corrección de emergencia
+
+**Prerrequisitos:** Módulos 01–09. El simulador es apoyo opcional.
+
+**Contexto profesional:** Mantienes un manual que se entrega mediante versiones. Una mejora planificada y una corrección urgente deben llegar a las ramas apropiadas sin perder información.
+
+### Modalidad guiada
+
+Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica original.
+
+### Modalidad semiguiada
+
+Crea main y develop en un repositorio temporal. Desarrolla una mejora en feature/manual, intégrala a develop, prepara release/1.1.0 e integra la entrega. Crea después una rama hotfix desde main y propaga su corrección a develop.
+
+### Pistas progresivas
+
+1. Define el estado inicial y los datos o referencias que deben conservarse.
+2. Consulta estos comandos de inspección: `git log --oneline --graph --all; git branch; git tag -n; git show`.
+3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+
+### Modalidad autónoma
+
+Organiza una entrega con una mejora compatible pendiente y una corrección urgente para la versión publicada. Conserva los dos trabajos, publica las etiquetas apropiadas en un remoto local y justifica si Git Flow o un flujo más simple sería preferible.
+
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+
+### Entregables y rúbrica complementaria de dominio
+
+Entrega el repositorio de práctica, las salidas de verificación, un informe de decisiones y los resultados finales. Excluye credenciales, datos personales y archivos innecesarios.
+
+La mejora aparece en la entrega prevista; la corrección urgente aparece en main y develop; las etiquetas corresponden a los commits correctos; el grafo y la explicación demuestran que no se perdió trabajo.
+
+Cada requisito debe demostrarse mediante evidencia reproducible; si falta una evidencia, corrige y vuelve a comprobar. Esta valoración es manual y no sustituye la rúbrica original ni la nota del simulador.
+
+### Solucionario de referencia (consulta después del intento)
+
+Integra feature a develop, prepara release desde develop y fusiona release a main y develop según corresponda. Etiqueta el commit entregado con git tag -a. Crea hotfix desde main, confirma y fusiona a main y develop. Si las puntas divergen, usa merge normal y resuelve conflictos según el requisito. No muevas una etiqueta publicada para ocultar un error.
+
+Se admiten alternativas técnicamente válidas que satisfagan los requisitos y preserven la información.
