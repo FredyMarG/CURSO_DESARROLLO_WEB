@@ -140,7 +140,7 @@
             if (typeof rawProgress === 'string' && rawProgress.trim().startsWith('{')) {
                 // Un JSON de progreso inválido no debe sobrescribirse con un mapa vacío.
                 try {
-                    // Parsea el diccionario `{ ruta: estado }`.
+                    // JSON.parse convierte la cadena persistida en un diccionario de rutas; el bloque catch conserva los datos si la cadena es inválida.
                     const progress = JSON.parse(rawProgress);
                     // Valida que el resultado sea un objeto plano y no un arreglo ni null.
                     if (progress && typeof progress === 'object' && !Array.isArray(progress)) {
@@ -158,7 +158,7 @@
                             const existing = progress[canonKey];
                             // Si no había registro previo válido, mueve el valor tal cual a la clave canónica.
                             if (!existing || typeof existing !== 'object') {
-                                // Reutiliza el valor histórico cuando no hay un objeto canónico que fusionar.
+                                // Copia el registro histórico a su ruta vigente sin perder campos de progreso cuando no existe un registro canónico utilizable.
                                 progress[canonKey] = value;
                             } else {
                                 // Ante colisión, conserva las propiedades nuevas y mantiene `completed: true` si alguna lo era.
@@ -221,7 +221,7 @@
 
         // Si la página actual pertenece a un módulo del curso, guarda su identificador canónico en localStorage.
         if (moduleId) {
-            // Conserva el resultado para futuras visitas al mismo origen.
+            // Guarda una ruta canónica relativa al portal: así Continuar no depende del directorio desde el que se abrió el módulo.
             root.localStorage.setItem(resumeKey, 'GIT y GITHUB/' + resolverRutaCanonica(moduleId + '/index.html'));
         }
 

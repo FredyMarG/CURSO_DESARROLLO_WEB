@@ -242,7 +242,9 @@
             repo = result.state;
             show(result.message);
         };
+        // El clic crea un commit en la rama de trabajo; createOn recibe el resultado de cambiar de rama.
         byId('brCommitFeat').onclick = () => createOn(feature(), 'ui.txt', 'Cambio en feature');
+        // El segundo control introduce una modificación en main para que ambas ramas puedan divergir.
         byId('brCommitMain').onclick = () => createOn(run(repo, ['git switch main']), 'principal.txt', 'Cambio en main');
         byId('brMerge').onclick = () => {
             // Regresa a main antes de integrar la rama para que la fusión mueva la referencia prevista.
@@ -260,7 +262,7 @@
     if (conflict) {
         // Dos ramas reemplazan el mismo texto a partir de una versión conocida (`título=Curso`).
         const local = 'título=Git y GitHub';
-        // Establece el valor inicial de incoming antes de procesar las decisiones de la demostración del módulo.
+        // incoming es la versión confirmada en feat/git; difiere del texto local para provocar un conflicto reproducible.
         const incoming = 'título=Control de versiones';
         // Las dos puntas parten de un título común confirmado en el repositorio.
         const pivot = record(base(), 'titulo.txt', 'título=Curso', 'base del título').state;
@@ -391,7 +393,9 @@
             const result = run(diverged, commands);
             show(result.state, result.message);
         }
+        // Merge integra feat/api desde main y conserva los commits originales mediante sus referencias.
         byId('rbMergeBtn').onclick = () => compare('git merge feat/api');
+        // Rebase cambia a feat/api y reaplica su commit sobre main; compara la cadena de padres resultante.
         byId('rbRebaseBtn').onclick = () => compare('git switch feat/api', 'git rebase main');
         show(diverged, 'Compara integrar la rama en main con reaplicar su commit sobre main.');
     }

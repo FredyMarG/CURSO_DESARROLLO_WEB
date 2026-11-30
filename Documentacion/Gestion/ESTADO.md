@@ -300,3 +300,8 @@ Rol: IA auditora, técnica y ejecutora. Las diez ejecuciones más recientes hast
 ### Seguimiento de Chrome — 30 de noviembre de 2026
 
 Rol: IA técnica y auditora. [Primera ejecución de Chrome](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46467896881/job/142021501867): 44 comprobaciones superadas, una fallida (selección de código del visor), cero errores de navegador y cero recursos faltantes. Filtro Git, etiquetas y fuente local aprobados en las comprobaciones alcanzadas. Se ajusta el visor para seleccionar el nodo code directamente y confirmar los límites y contenido de Range antes de informar éxito; la prueba comprueba esos mismos límites, sin depender de saltos de presentación de Selection. Hipótesis de causa: diferencia entre texto renderizado y DOM; pendiente confirmar en la nueva CI. El recorrido completo, H-081, H-082, H-083 y rendimiento no se consideran cerrados.
+
+
+### Verificación posterior a f9ec515 — 30 de noviembre de 2026
+
+Rol: IA auditora y pedagógica. [Chrome en f9ec515](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46468151147/job/142022435826): 729 comprobaciones correctas, cero fallos, cero errores de navegador y cero recursos locales faltantes. Confirma el arreglo de selección y el recorrido cubierto. Se precisan comentarios de demostraciones de ramas y migración de progreso y se añade práctica optativa de comparación de historias. No se han ejecutado las nuevas instrucciones de práctica en esta intervención. H-081 continúa abierto para revisión exhaustiva, H-082 requiere autorización de repositorio alojado, H-083 lector real y contraste completo; rendimiento y aprobación integral pendientes. La evidencia Chrome corresponde a f9ec515, no al nuevo commit.
