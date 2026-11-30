@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- HTML5 y español para navegadores y lectores de pantalla. -->
+<html lang="es"><head>
+<!-- UTF-8 conserva caracteres y comandos; viewport adapta el ancho. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08. Mantenimiento de múltiples versiones | Git y GitHub</title>
+<!-- Reutiliza estilos y navegación existentes, sin dependencias adicionales. -->
+<link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+<link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
+<script src="../../../Recursos/JS/git-hud.js" defer></script>
+</head><body class="git-course-page" data-tech="git">
+<!-- main delimita el contenido y aplica la presentación compartida. -->
+<main class="git-practice"><nav aria-label="Navegación del proyecto"><a href="../../index.html">Proyectos</a><a href="../../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a><a href="../../../index.html">Curso Git</a></nav>
+<h1>08. Mantenimiento de múltiples versiones</h1><p><strong>Avanzado.</strong> Mantener dos versiones y trasladar una corrección sin mezclar funcionalidades incompatibles.</p>
+<!-- Cada sección separa una modalidad de aprendizaje. -->
+<section><h2>Preparación segura</h2><p>Crea un repositorio temporal con git init -b main e identidad local ficticia. Crea manual.txt con una errata y version.txt con 1.0.0; confirma ambos.</p><p>Ejecuta los comandos por separado en PowerShell o Git Bash. Usa exclusivamente carpetas desechables y datos ficticios.</p><p><a href="../../../Laboratorios/index.html#preparacion">Preparar laboratorio</a> · <a href="documentacion/01-guia-construccion.md">Guía</a> · <a href="rubrica.json">Rúbrica</a></p></section>
+<section><h2>Modalidad guiada</h2><ol><li>Etiqueta el commit inicial: git tag -a v1.0.0 -m &quot;Versión inicial&quot;. Crea la rama mantenimiento/1.x. En main cambia version.txt a 2.0.0, crea novedades.txt, confirma y etiqueta v2.0.0.</li>
+<li>Ejecuta git worktree add ../manual-mantenimiento mantenimiento/1.x. Comprueba git branch --show-current y git status en ambos directorios.</li>
+<li>En main corrige solo la errata de manual.txt, prepara esa ruta, confirma y registra el SHA con git rev-parse HEAD.</li>
+<li>En el árbol adicional ejecuta git cherry-pick SHA, sustituyendo SHA por el identificador real. Si hay conflicto, inspecciona status, resuelve y prepara; continúa con --continue o cancela con --abort.</li>
+<li>Actualiza version.txt a 1.0.1 en mantenimiento y 2.0.1 en main; confirma cada cambio en su árbol y etiqueta v1.0.1 y v2.0.1. Comprueba git log --oneline --graph --all y git show para ambas etiquetas.</li>
+<li>Crea un remoto bare local mediante git init --bare -b main en una carpeta hermana. Configura origin hacia su ruta, publica ambas ramas y las cuatro etiquetas explícitamente. Comprueba git ls-remote --heads --tags origin y un segundo clon. Elimina el worktree limpio con git worktree remove ../manual-mantenimiento desde el directorio principal.</li></ol></section>
+<section><h2>Modalidad semiguiada</h2><p>Repite con otra errata. Comprueba que novedades.txt no aparece en mantenimiento/1.x.</p></section>
+<section><h2>Modalidad autónoma</h2><p>Recibe dos requisitos: una mejora exclusiva de 2.x y una corrección compartida. Diseña ramas, selección de commits, etiquetas y verificación remota sin receta.</p></section>
+<!-- details oculta las ayudas hasta que se solicitan, también mediante teclado. -->
+<section><h2>Ayudas progresivas</h2><details><summary>Concepto</summary><p>Identifica qué datos y referencias deben conservarse.</p></details><details><summary>Herramienta</summary><p>Consulta los comandos del modo guiado.</p></details><details><summary>Procedimiento</summary><p>Registra estado inicial, operación y evidencia final.</p></details><details><summary>Solución razonada</summary><p>Cherry-pick reaplica el parche seleccionado, normalmente con otro SHA. Ambas versiones contienen la corrección, pero solo 2.x contiene novedades.txt. Las etiquetas apuntan a commits concretos. No muevas etiquetas publicadas para ocultar errores.</p></details></section>
+<section><h2>Rúbrica manual</h2><ul><li><strong>Separación:</strong> git worktree list y ramas correctas.</li><li><strong>Corrección selectiva:</strong> Errata corregida en ambas líneas y novedades.txt exclusivo de 2.x.</li><li><strong>Versiones:</strong> Las cuatro etiquetas corresponden al contenido previsto.</li><li><strong>Publicación:</strong> Ramas y etiquetas verificadas en remoto local y segundo clon.</li></ul><p>Entrega salidas y justificación; se aceptan alternativas reproducibles. No incluyas credenciales.</p></section>
+</main></body></html>

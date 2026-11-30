@@ -3,7 +3,7 @@
  * Propósito: inyectar la barra flotante inferior de navegación (HUD) en ejercicios, evaluaciones
  *   y proyectos de Git y GitHub, conectando Anterior, Apuntes, Índice, Portal y Siguiente.
  * Responsabilidades:
- *   1. Mantener las secuencias ordenadas GIT_PROJECTS (01-06) y GIT_EXERCISES (01-22 + evaluación).
+ *   1. Mantener las secuencias ordenadas GIT_PROJECTS (01-08) y GIT_EXERCISES (01-22 + evaluación).
  *   2. Calcular dinámicamente las rutas relativas hacia GIT y GITHUB/ y la raíz de la academia.
  *   3. Construir el HUD de forma segura con createElement/textContent sin innerHTML.
  * Dependencias: window.location.pathname, sessionStorage (cursoProjectScope opcional) y git-hud.css.
@@ -12,7 +12,7 @@
     // Activa el modo estricto para evitar asignaciones globales implícitas.
     'use strict';
 
-    // Catálogo ordenado de los 6 proyectos oficiales del curso y su guía Markdown asociada.
+    // Catálogo ordenado de los 8 proyectos oficiales del curso y su guía Markdown asociada.
     const GIT_PROJECTS = [
         { path: 'Proyectos/Fundamentos/01-repositorio-personal/index.html', label: '01. Repositorio personal', doc: 'PRIMER REPOSITORIO.md' },
         { path: 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html', label: '02. Inspector de .gitignore y Conventional Commits', doc: 'FLUJOS Y VERSIONADO.md' },
@@ -20,6 +20,10 @@
         { path: 'Proyectos/Intermedio/04-github-team-collaboration-studio/index.html', label: '04. GitHub Team Collaboration Studio', doc: 'PULL REQUESTS.md' },
         { path: 'Proyectos/Avanzado/05-git-rescue-center/index.html', label: '05. Git Rescue Center', doc: 'DESHACER Y STASH.md' },
         { path: 'Proyectos/Avanzado/06-flujo-github-completo/index.html', label: '06. Flujo GitHub Completo', doc: 'GITHUB ACTIONS Y CI.md' },
+        // Proyecto avanzado con evidencias manuales de Git real.
+        { path: 'Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html', label: '07. Auditoría de integración continua', doc: 'GITHUB ACTIONS Y CI.md' },
+        // Proyecto avanzado con evidencias manuales de Git real.
+        { path: 'Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html', label: '08. Mantenimiento de múltiples versiones', doc: 'GIT AVANZADO.md' },
     ];
 
     // Catálogo ordenado de los 22 ejercicios canónicos y la evaluación integradora final.

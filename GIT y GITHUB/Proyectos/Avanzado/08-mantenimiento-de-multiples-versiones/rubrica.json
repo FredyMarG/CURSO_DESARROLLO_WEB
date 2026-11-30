@@ -1,0 +1,27 @@
+{
+  "proyecto": "08. Mantenimiento de múltiples versiones",
+  "aprobacion": "Demuestra todos los criterios con evidencias reproducibles.",
+  "fallo_critico": "Pérdida injustificada de datos o intervención en el repositorio original.",
+  "criterios": [
+    {
+      "id": "isolation",
+      "nombre": "Separación",
+      "evidencia": "git worktree list y ramas correctas."
+    },
+    {
+      "id": "selection",
+      "nombre": "Corrección selectiva",
+      "evidencia": "Errata corregida en ambas líneas y novedades.txt exclusivo de 2.x."
+    },
+    {
+      "id": "release",
+      "nombre": "Versiones",
+      "evidencia": "Las cuatro etiquetas corresponden al contenido previsto."
+    },
+    {
+      "id": "remote",
+      "nombre": "Publicación",
+      "evidencia": "Ramas y etiquetas verificadas en remoto local y segundo clon."
+    }
+  ]
+}

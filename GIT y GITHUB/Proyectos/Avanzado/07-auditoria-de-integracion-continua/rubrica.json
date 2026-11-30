@@ -1,0 +1,27 @@
+{
+  "proyecto": "07. Auditoría de integración continua",
+  "aprobacion": "Demuestra todos los criterios con evidencias reproducibles.",
+  "fallo_critico": "Pérdida injustificada de datos o intervención en el repositorio original.",
+  "criterios": [
+    {
+      "id": "baseline",
+      "nombre": "Línea base",
+      "evidencia": "SHA y código de salida inicial."
+    },
+    {
+      "id": "failure",
+      "nombre": "Fallo reproducible",
+      "evidencia": "SHA defectuoso, ruta y código no cero."
+    },
+    {
+      "id": "repair",
+      "nombre": "Corrección",
+      "evidencia": "SHA correctivo, diff revisado y código cero."
+    },
+    {
+      "id": "audit",
+      "nombre": "Diagnóstico",
+      "evidencia": "Explica eventos, pasos, permisos y diferencias entre CI local y alojada."
+    }
+  ]
+}

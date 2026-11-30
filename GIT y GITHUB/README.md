@@ -40,7 +40,7 @@ Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas se
 ## Responsabilidades del código
 
 - `Recursos/CSS/git-portal.css` estiliza el índice principal del curso. `Recursos/CSS/git-slides-extras.css` centraliza los estilos de diapositivas y laboratorios de los módulos. `Recursos/CSS/git-practice.css` conecta las actividades con el diseño común. `git-hud.css` organiza la barra flotante inferior.
-- `Recursos/JS/git-hud.js` enlaza ejercicios, proyectos y apuntes (`01`–`06` en proyectos, `01`–`19` + `Evaluaciones/avanzado.html` en ejercicios). `Recursos/JS/git-recorrido.js` registra el avance y migra claves históricas de `localStorage`.
+- `Recursos/JS/git-hud.js` enlaza ejercicios, proyectos y apuntes (`01`–`08` en proyectos, `01`–`22` + `Evaluaciones/avanzado.html` en ejercicios). `Recursos/JS/git-recorrido.js` registra el avance y migra claves históricas de `localStorage`.
 - `Recursos/JS/git-simulator.js` calcula el estado del repositorio de práctica. `git-module-demos.js`, `git-workflow.js` y `git-rescue.js` usan ese estado en demostraciones, proyectos y diagnósticos.
 - `Recursos/JS/git-lesson.js` verifica decisiones por módulo. `git-exercises.js` construye y corrige fichas y evaluaciones. `Recursos/Datos/evaluaciones.js` describe las preguntas por nivel.
 - `Recursos/JS/git-inspector.js` analiza el subconjunto de patrones documentado y genera mensajes y resultados SemVer. `git-diagramas.js` muestra las relaciones de los diagramas locales.
@@ -69,3 +69,8 @@ La prueba de navegador usa un perfil temporal y sirve la plataforma bajo un pref
 Las normas permanentes de colaboración y calidad ya están activas en [AGENTS.md](../AGENTS.md) y en el sistema centralizado de gestión en [Documentacion/Gestion/](../Documentacion/Gestion/ESTADO.md) (`ESTANDARES.md`, `ESTADO.md`, `DECISIONES.md`, `AUDITORIAS.md`, `TAREAS.md`).
 
 Ejecuta los validadores compartidos desde la raíz del repositorio con Node.js 22 o superior. Los scripts son `scripts/check-links.cjs`, `scripts/validate-catalog.cjs` y `scripts/check-frontend-syntax.cjs`. Ejecuta `node --test scripts/validators.test.cjs` para comprobar los casos de regresión de los validadores.
+
+## Proyectos avanzados adicionales
+
+- [07. Auditoría de integración continua](Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html)
+- [08. Mantenimiento de múltiples versiones](Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html)

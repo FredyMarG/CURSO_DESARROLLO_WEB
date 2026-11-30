@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- HTML5 y español para navegadores y lectores de pantalla. -->
+<html lang="es"><head>
+<!-- UTF-8 conserva caracteres y comandos; viewport adapta el ancho. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07. Auditoría de integración continua | Git y GitHub</title>
+<!-- Reutiliza estilos y navegación existentes, sin dependencias adicionales. -->
+<link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+<link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
+<script src="../../../Recursos/JS/git-hud.js" defer></script>
+</head><body class="git-course-page" data-tech="git">
+<!-- main delimita el contenido y aplica la presentación compartida. -->
+<main class="git-practice"><nav aria-label="Navegación del proyecto"><a href="../../index.html">Proyectos</a><a href="../../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Apuntes</a><a href="../../../index.html">Curso Git</a></nav>
+<h1>07. Auditoría de integración continua</h1><p><strong>Avanzado.</strong> Diagnosticar una validación fallida y asociar cada evidencia al commit comprobado.</p>
+<!-- Cada sección separa una modalidad de aprendizaje. -->
+<section><h2>Preparación segura</h2><p>En una copia temporal del curso, verifica Git y Node.js 22. Usa el validador preparado, sin programarlo. No modifiques el original.</p><p>Ejecuta los comandos por separado en PowerShell o Git Bash. Usa exclusivamente carpetas desechables y datos ficticios.</p><p><a href="../../../Laboratorios/index.html#preparacion">Preparar laboratorio</a> · <a href="documentacion/01-guia-construccion.md">Guía</a> · <a href="rubrica.json">Rúbrica</a></p></section>
+<section><h2>Modalidad guiada</h2><ol><li>Ejecuta node scripts/check-links.cjs desde la raíz de la copia. Registra la salida y git rev-parse HEAD. Si la línea base falla, diagnostica antes de continuar.</li>
+<li>Crea una rama auditoria/enlaces. Edita un enlace HTML interno para que apunte a un destino inexistente, revisa git diff, prepara exclusivamente esa ruta y confirma.</li>
+<li>Ejecuta de nuevo el validador. Registra la ruta afectada y código de salida: PowerShell usa $LASTEXITCODE y Bash echo $? inmediatamente después.</li>
+<li>Restaura el destino válido, confirma la corrección, repite el validador y registra el nuevo SHA.</li>
+<li>Lee .github/workflows/checks.yml y localiza eventos, jobs, runners, pasos y permisos. Distingue ejecución local de GitHub Actions alojado.</li></ol></section>
+<section><h2>Modalidad semiguiada</h2><p>Repite con otro enlace. Descarta tres hipótesis: destino incorrecto, directorio de trabajo incorrecto y herramienta ausente.</p></section>
+<section><h2>Modalidad autónoma</h2><p>Recibe una copia defectuosa con un check anterior aprobado. Reproduce, diagnostica y corrige sin receta; entrega un informe por SHA. La práctica en GitHub real es opcional y requiere un repositorio autorizado.</p></section>
+<!-- details oculta las ayudas hasta que se solicitan, también mediante teclado. -->
+<section><h2>Ayudas progresivas</h2><details><summary>Concepto</summary><p>Identifica qué datos y referencias deben conservarse.</p></details><details><summary>Herramienta</summary><p>Consulta los comandos del modo guiado.</p></details><details><summary>Procedimiento</summary><p>Registra estado inicial, operación y evidencia final.</p></details><details><summary>Solución razonada</summary><p>El validador debe fallar ante el enlace inexistente y pasar tras restaurarlo si la línea base era válida. Un check antiguo no acredita un SHA nuevo. Una ruta incorrecta requiere corregir el destino; una herramienta ausente requiere preparar el entorno; un permiso insuficiente requiere identificar el alcance mínimo, no conceder permisos globales.</p></details></section>
+<section><h2>Rúbrica manual</h2><ul><li><strong>Línea base:</strong> SHA y código de salida inicial.</li><li><strong>Fallo reproducible:</strong> SHA defectuoso, ruta y código no cero.</li><li><strong>Corrección:</strong> SHA correctivo, diff revisado y código cero.</li><li><strong>Diagnóstico:</strong> Explica eventos, pasos, permisos y diferencias entre CI local y alojada.</li></ul><p>Entrega salidas y justificación; se aceptan alternativas reproducibles. No incluyas credenciales.</p></section>
+</main></body></html>

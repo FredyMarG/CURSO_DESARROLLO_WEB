@@ -3297,7 +3297,7 @@
     "prerequisites": [
       "git-doc-primer repositorio"
     ],
-    "difficulty": "Principiante",
+    "difficulty": "Básico",
     "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
@@ -3333,6 +3333,43 @@
     ],
     "difficulty": "Avanzado",
     "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-07-auditoria-de-integracion-continua",
+    "title": "07. Auditoría de integración continua",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html",
+    "topics": [
+      "git",
+      "github"
+    ],
+    "prerequisites": [
+      "git-doc-github actions y ci"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-08-mantenimiento-de-multiples-versiones",
+    "title": "08. Mantenimiento de múltiples versiones",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html",
+    "topics": [
+      "git",
+      "github"
+    ],
+    "prerequisites": [
+      "git-doc-git avanzado",
+      "git-doc-flujos y versionado"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "90 min",
     "offline": true,
     "version": "1.0.0"
   }
