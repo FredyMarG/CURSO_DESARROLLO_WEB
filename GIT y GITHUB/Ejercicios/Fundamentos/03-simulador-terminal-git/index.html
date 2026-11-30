@@ -28,17 +28,20 @@
             <a href="../../../Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header agrupa la identificación de la práctica; h1 es su título principal y el icono decorativo usa aria-hidden para evitar una lectura redundante. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 03 · GIT Y GITHUB · FUNDAMENTOS</span>
             <h1><span aria-hidden="true">🔀</span> 03. Simulador Terminal Git</h1>
             <p class="git-exercise-description">Practica commits, ramas y estados del repositorio en una terminal Git simulada.</p>
         </header>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
+        <!-- section delimita el enunciado y aria-label proporciona un nombre a la región para localizarla con tecnologías de asistencia. -->
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <p><strong>Fundamentos. Estudia antes:</strong> 01–02 y 04.</p>
         <p><strong>Criterio de aprobación:</strong> Completa las cinco misiones y verifica la rama y el historial resultantes.</p>
         <p class="sub">Practica snapshots, índice y ramas en un modelo local. La terminal interpreta solo las operaciones documentadas. Usa help para verlas y las flechas para recuperar comandos.</p>
         </section>
+        <!-- actividad.js calcula el porcentaje de misiones verdaderas y ajusta progressFill; el contador textual identifica la misma escala. -->
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
         <div class="grid">
@@ -58,9 +61,11 @@
                         <div class="dots"><span class="dot git-dot-err"></span><span class="dot git-dot-warn"></span><span class="dot git-dot-ok"></span></div>
                         <span>bash — ~/mi-proyecto</span>
                     </div>
+                    <!-- role=log identifica una salida que recibe mensajes sucesivos; el controlador agrega texto del simulador sin ejecutar una terminal del sistema. -->
                     <div class="term" id="termOut" role="log" aria-label="Salida de la terminal"></div>
                 </div>
 
+                <!-- data-cmd contiene el comando que el controlador copia o procesa; type=button evita enviar un formulario por accidente. -->
                 <div class="chips" aria-label="Comandos rápidos">
                     <button type="button" class="chip" data-cmd="git init">git init</button>
                     <button type="button" class="chip" data-cmd="git status">git status</button>
@@ -97,7 +102,31 @@
         </div>
     
         <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Historial y estado real</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>En un repositorio temporal crea dos commits de documentación. Añade un archivo nuevo sin preparar y modifica uno rastreado. Predice status y log.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Un archivo nuevo sin preparar y uno rastreado que modificaste aparecen con códigos distintos. El historial solo incluye commits.</p></details><details><summary>Pista de herramienta</summary><p><code>git status -s</code></p></details><details><summary>Pista de procedimiento</summary><p>Compara la salida con git log --oneline; prepara únicamente el archivo rastreado.</p></details><details><summary>Solución y criterio de aprobación</summary><p>El nuevo archivo aparece ??; el rastreado modificado aparece con M en la segunda columna antes de add. El nuevo commit no contiene el archivo no preparado.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>
+        <!-- aria-labelledby toma el nombre de la región del h2 con id reto-autonomo; el evaluador encuentra esta sección para insertar la práctica guiada antes. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Historial y estado real</h2>
+            <p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p>
+            <p>En un repositorio temporal crea dos commits de documentación. Añade un archivo nuevo sin preparar y modifica uno rastreado. Predice status y log.</p>
+            <p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p>
+            <!-- details y summary revelan cada ayuda mediante un control nativo; no requieren JavaScript ni cambian la evaluación. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Un archivo nuevo sin preparar y uno rastreado que modificaste aparecen con códigos distintos. El historial solo incluye commits.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git status -s</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Compara la salida con git log --oneline; prepara únicamente el archivo rastreado.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>El nuevo archivo aparece ??; el rastreado modificado aparece con M en la segunda columna antes de add. El nuevo commit no contiene el archivo no preparado.</p>
+                <p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p>
+            </details>
+        </section>
     </main>
 
     <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->

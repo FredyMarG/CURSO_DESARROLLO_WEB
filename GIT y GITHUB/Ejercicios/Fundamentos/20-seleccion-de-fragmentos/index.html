@@ -23,21 +23,55 @@
             <a href="../../../Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header agrupa la identificación de la práctica; h1 es su título principal y el icono decorativo usa aria-hidden para evitar una lectura redundante. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 07 · GIT Y GITHUB · FUNDAMENTOS</span>
             <h1><span aria-hidden="true">✂️</span> 07. Selección de fragmentos con Git</h1>
             <p class="git-exercise-description">Separa modificaciones de un archivo mediante selección interactiva de fragmentos.</p>
         </header>
+        <!-- section delimita el enunciado y aria-label proporciona un nombre a la región para localizarla con tecnologías de asistencia. -->
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <p><strong>Nivel:</strong> Fundamentos. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Aprender a separar modificaciones independientes de un mismo archivo antes de confirmar.</p>
         </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
-        <section><h2>Preparación</h2><p>Crea un repositorio temporal con git init -b main. Configura identidad local ficticia. Crea manual.txt con 20 líneas numeradas y confirma el archivo. Modifica la línea 2 y la línea 19, dejando el resto igual.</p><p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en PowerShell o Git Bash. No modifiques el repositorio del curso.</p><p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p></section>
-        <section><h2>Desafío</h2><p>Confirma únicamente la modificación de la línea 2. Conserva la modificación de la línea 19 sin preparar. Predice las diferencias antes y después del commit.</p><p>Escribe tus predicciones y comandos antes de consultar las pistas. Conserva las salidas reales y explica las decisiones.</p></section>
+        <section>
+            <h2>Preparación</h2>
+            <p>Crea un repositorio temporal con git init -b main. Configura identidad local ficticia. Crea manual.txt con 20 líneas numeradas y confirma el archivo. Modifica la línea 2 y la línea 19, dejando el resto igual.</p>
+            <p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en PowerShell o Git Bash. No modifiques el repositorio del curso.</p>
+            <p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p>
+        </section>
+        <section>
+            <h2>Desafío</h2>
+            <p>Confirma únicamente la modificación de la línea 2. Conserva la modificación de la línea 19 sin preparar. Predice las diferencias antes y después del commit.</p>
+            <p>Escribe tus predicciones y comandos antes de consultar las pistas. Conserva las salidas reales y explica las decisiones.</p>
+        </section>
         <!-- details y summary proporcionan revelación progresiva nativa y navegación con teclado. -->
-        <section><h2>Ayudas progresivas</h2><details><summary>1. Pista conceptual</summary><p>El índice admite fragmentos de un archivo. Las modificaciones alejadas suelen presentarse en bloques separados.</p></details><details><summary>2. Pista de herramienta</summary><p><code>git add -p -- manual.txt</code></p></details><details><summary>3. Pista de procedimiento</summary><p>La distancia entre las modificaciones facilita que Git presente bloques independientes. Responde y para el bloque que quieres preparar y n para el otro; verifica antes de confirmar.</p></details><details><summary>4. Solución razonada</summary><p>Ejecuta git diff --staged y git diff. El primero debe contener la modificación de la línea 2 y el segundo la de la línea 19. Confirma con git commit -m &quot;docs: corrige introducción&quot;. Verifica con git show HEAD:manual.txt y git status -s. Si ambos cambios quedaron en un bloque, usa s para dividirlo cuando Git lo permita o restaura solo el índice con git restore --staged -- manual.txt y vuelve a preparar. No descartes las ediciones del disco.</p></details></section>
-        <section><h2>Evidencias y aprobación</h2><p>Entrega predicción, comandos, resultados y una justificación. La práctica se evalúa manualmente: reproduce el resultado, explica el mecanismo y corrige cualquier diferencia. No se requiere implementar una interfaz ni introducir tecnologías posteriores.</p><p><a href="https://git-scm.com/docs/git-add">Referencia oficial de Git</a> (consulta opcional en línea).</p></section>
+        <section>
+            <h2>Ayudas progresivas</h2>
+            <!-- details y summary revelan cada ayuda mediante un control nativo; no requieren JavaScript ni cambian la evaluación. -->
+            <details>
+                <summary>1. Pista conceptual</summary>
+                <p>El índice admite fragmentos de un archivo. Las modificaciones alejadas suelen presentarse en bloques separados.</p>
+            </details>
+            <details>
+                <summary>2. Pista de herramienta</summary>
+                <p><code>git add -p -- manual.txt</code></p>
+            </details>
+            <details>
+                <summary>3. Pista de procedimiento</summary>
+                <p>La distancia entre las modificaciones facilita que Git presente bloques independientes. Responde y para el bloque que quieres preparar y n para el otro; verifica antes de confirmar.</p>
+            </details>
+            <details>
+                <summary>4. Solución razonada</summary>
+                <p>Ejecuta git diff --staged y git diff. El primero debe contener la modificación de la línea 2 y el segundo la de la línea 19. Confirma con git commit -m &quot;docs: corrige introducción&quot;. Verifica con git show HEAD:manual.txt y git status -s. Si ambos cambios quedaron en un bloque, usa s para dividirlo cuando Git lo permita o restaura solo el índice con git restore --staged -- manual.txt y vuelve a preparar. No descartes las ediciones del disco.</p>
+            </details>
+        </section>
+        <section>
+            <h2>Evidencias y aprobación</h2>
+            <p>Entrega predicción, comandos, resultados y una justificación. La práctica se evalúa manualmente: reproduce el resultado, explica el mecanismo y corrige cualquier diferencia. No se requiere implementar una interfaz ni introducir tecnologías posteriores.</p>
+            <p><a href="https://git-scm.com/docs/git-add">Referencia oficial de Git</a> (consulta opcional en línea).</p>
+        </section>
     </main>
 </body>
 </html>
