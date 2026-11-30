@@ -210,45 +210,135 @@ h1 {
     margin-bottom: 34px;
 }
 
+/* Caja del buscador: etiqueta que agrupa lupa, campo y atajo de teclado */
+.search-box {
+    /* Contexto de posicionamiento para colocar la lupa y el atajo encima del campo */
+    position: relative;
+    /* Flexbox para alinear horizontalmente los elementos internos */
+    display: flex;
+    /* Centra verticalmente lupa, texto y atajo */
+    align-items: center;
+    /* Ocupa una fila completa de la barra para separar búsqueda y filtros */
+    flex: 1 1 100%;
+    /* Limita el ancho para que el campo no sea excesivo en escritorio */
+    max-width: 640px;
+    /* Cursor de texto en toda la caja, porque al pulsarla se enfoca el campo */
+    cursor: text;
+}
+
+/* Icono de lupa decorativo situado dentro del campo, a la izquierda */
+.search-box .search-icon {
+    /* Se saca del flujo para superponerlo al campo */
+    position: absolute;
+    /* Distancia desde el borde izquierdo del campo */
+    left: 16px;
+    /* Color atenuado mientras el campo no está enfocado */
+    color: var(--text-muted);
+    /* Deja pasar los clics hacia el campo de texto */
+    pointer-events: none;
+    /* Anima el cambio de color al enfocar */
+    transition: color 0.2s ease;
+}
+
+/* Indicador del atajo de teclado "/" a la derecha del campo */
+.search-box kbd {
+    /* Se superpone al campo igual que la lupa */
+    position: absolute;
+    /* Distancia desde el borde derecho del campo */
+    right: 12px;
+    /* Tipografía monoespaciada propia de las teclas */
+    font-family: 'Fira Code', monospace;
+    /* Tamaño pequeño para no competir con el texto escrito */
+    font-size: 0.72rem;
+    /* Color atenuado */
+    color: var(--text-muted);
+    /* Fondo translúcido que imita una tecla física */
+    background: rgba(255, 255, 255, 0.06);
+    /* Borde fino de la tecla */
+    border: 1px solid var(--border-light);
+    /* Borde inferior más grueso para simular relieve */
+    border-bottom-width: 2px;
+    /* Esquinas ligeramente redondeadas */
+    border-radius: 6px;
+    /* Relleno interno de la tecla */
+    padding: 2px 8px;
+    /* Deja pasar los clics hacia el campo */
+    pointer-events: none;
+}
+
 /* Campo de búsqueda en tiempo real */
 .search-input {
+    /* Ocupa todo el ancho disponible de la caja */
+    width: 100%;
     /* Fondo oscuro semitransparente */
     background: rgba(14, 21, 38, 0.85);
     /* Borde fino translúcido */
     border: 1px solid var(--border-light);
-    /* Esquinas redondeadas */
-    border-radius: 10px;
-    /* Relleno interno cómodo */
-    padding: 10px 16px;
+    /* Forma de píldora coherente con los botones de filtro */
+    border-radius: 999px;
+    /* Relleno: 46px a la izquierda para la lupa y 52px a la derecha para el atajo */
+    padding: 13px 52px 13px 46px;
     /* Color de texto claro */
     color: var(--text-main);
     /* Tipografía principal */
     font-family: 'Outfit', sans-serif;
     /* Tamaño legible */
-    font-size: 0.95rem;
-    /* Ancho mínimo del buscador */
-    min-width: 280px;
-    /* Elimina el contorno azul por defecto del navegador */
+    font-size: 0.98rem;
+    /* Elimina el contorno por defecto; se sustituye por el halo del enfoque */
     outline: none;
+    /* Sombra interior sutil que da profundidad al campo */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.25);
+    /* Transición suave de borde y sombra al enfocar */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Texto de ejemplo dentro del buscador */
+.search-input::placeholder {
+    /* Gris atenuado para distinguirlo del texto real */
+    color: rgba(148, 163, 184, 0.75);
+}
+
+/* Oculta la "x" nativa de type="search" en Chrome/Edge: se solapaba con el atajo y Escape ya limpia */
+.search-input::-webkit-search-cancel-button {
+    /* Elimina la apariencia nativa del control */
+    -webkit-appearance: none;
+    /* No se muestra */
+    display: none;
 }
 
 /* Estilo del buscador cuando el usuario hace clic o escribe en él */
 .search-input:focus {
     /* Resalta el borde con color cian */
     border-color: var(--cyan);
+    /* Halo cian exterior que indica claramente el foco */
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
-/* Botones de filtro por categoría */
+/* La lupa se ilumina cuando el campo tiene el foco */
+.search-box:focus-within .search-icon {
+    /* Cambia a cian para acompañar al borde */
+    color: var(--cyan);
+}
+
+/* Botones de filtro por categoría (barra superior y subfiltros de sección) */
 .filter-btn {
-    /* Fondo translúcido tenue */
-    background: rgba(255, 255, 255, 0.06);
+    /* Color de acento por defecto (índigo); cada categoría lo redefine más abajo */
+    --accent: var(--primary);
+    /* Flexbox en línea para alinear icono y texto */
+    display: inline-flex;
+    /* Centra verticalmente icono y texto */
+    align-items: center;
+    /* Separación entre icono y texto */
+    gap: 8px;
+    /* Fondo con degradado vertical muy sutil que da volumen */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
     /* Borde fino sutil */
     border: 1px solid var(--border-light);
     /* Color de texto claro */
     color: var(--text-main);
-    /* Relleno interno tipo cápsula */
-    padding: 9px 16px;
-    /* Bordes completamente redondeados */
+    /* Relleno interno: algo menos a la izquierda porque el icono ya aporta peso visual */
+    padding: 8px 16px 8px 12px;
+    /* Bordes completamente redondeados (cápsula) */
     border-radius: 999px;
     /* Cursor de manito indicando interactividad */
     cursor: pointer;
@@ -258,19 +348,42 @@ h1 {
     font-weight: 600;
     /* Tamaño de texto */
     font-size: 0.88rem;
-    /* Transición suave para cambios de color y borde */
-    transition: all 0.2s ease;
+    /* Evita que el texto del botón se parta en dos líneas */
+    white-space: nowrap;
+    /* Sombra suave que separa el botón del fondo */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    /* Transición suave de color, borde, sombra y desplazamiento */
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* Estado hover y estado activo del botón de filtro */
-.filter-btn:hover,
+/* Estado hover: el botón se eleva y adopta el color de su categoría */
+.filter-btn:hover {
+    /* Eleva ligeramente el botón */
+    transform: translateY(-2px);
+    /* Borde con el color de acento mezclado al 70 % */
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+    /* Fondo teñido muy suave del color de acento */
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    /* Sombra coloreada que simula un brillo */
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Estado activo: filtro seleccionado actualmente */
 .filter-btn.active {
-    /* Fondo cian translúcido */
-    background: rgba(56, 189, 248, 0.18);
-    /* Borde cian iluminado */
-    border-color: var(--cyan);
-    /* Texto cian brillante */
-    color: var(--cyan);
+    /* Fondo degradado con el color de acento, más intenso que en hover */
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 34%, transparent), color-mix(in srgb, var(--accent) 14%, transparent));
+    /* Borde sólido del color de acento */
+    border-color: var(--accent);
+    /* Texto blanco para máximo contraste sobre el fondo teñido */
+    color: #ffffff;
+    /* Brillo exterior y reflejo interior superior */
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 8px 24px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Efecto de pulsación al hacer clic */
+.filter-btn:active {
+    /* Devuelve el botón a su posición y lo encoge levemente */
+    transform: translateY(0) scale(0.97);
 }
 
 /* Separador visual entre los exhibidores superiores y los proyectos individuales */
@@ -378,8 +491,12 @@ h1 {
     gap: 16px;
 }
 
-/* Tarjeta individual de cada módulo o guía */
+/* Tarjeta individual de cada módulo o guía (enlace navegable completo) */
 .card {
+    /* Contexto de posicionamiento para la línea luminosa superior (::before) */
+    position: relative;
+    /* Recorta la línea luminosa a las esquinas redondeadas */
+    overflow: hidden;
     /* Fondo oscuro translúcido */
     background: var(--bg-card);
     /* Desenfoque de cristal (Glassmorphism) */
@@ -394,22 +511,102 @@ h1 {
     display: flex;
     /* Orientación vertical */
     flex-direction: column;
-    /* Separación entre fila superior y descripción */
+    /* Separación entre fila superior, descripción y llamada a la acción */
     gap: 10px;
-    /* Transición suave al pasar el cursor */
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    /* Transición suave de elevación, borde, sombra y fondo */
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     /* Elimina el subrayado clásico de los enlaces */
     text-decoration: none;
     /* Hereda el color de texto claro del cuerpo */
     color: inherit;
 }
 
-/* Efecto de elevación e iluminación al pasar el cursor sobre la tarjeta */
-.card:hover {
-    /* Eleva ligeramente la tarjeta hacia arriba */
-    transform: translateY(-3px);
-    /* Ilumina el borde con color cian */
-    border-color: var(--cyan);
+/* Línea luminosa superior que aparece al pasar el cursor */
+.card::before {
+    /* Pseudo-elemento sin texto */
+    content: "";
+    /* Se coloca sobre el borde superior de la tarjeta */
+    position: absolute;
+    /* Pegado arriba */
+    top: 0;
+    /* Desde el borde izquierdo */
+    left: 0;
+    /* Hasta el borde derecho */
+    right: 0;
+    /* Grosor de la línea */
+    height: 2px;
+    /* Degradado índigo → cian → esmeralda */
+    background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+    /* Comienza invisible */
+    opacity: 0;
+    /* Aparece suavemente */
+    transition: opacity 0.22s ease;
+}
+
+/* Efecto de elevación e iluminación al pasar el cursor o enfocar con teclado */
+.card:hover,
+.card:focus-visible {
+    /* Eleva la tarjeta hacia arriba */
+    transform: translateY(-4px);
+    /* Ilumina el borde con cian translúcido */
+    border-color: rgba(56, 189, 248, 0.6);
+    /* Aclara ligeramente el fondo */
+    background: rgba(22, 32, 56, 0.86);
+    /* Sombra profunda con brillo cian */
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(56, 189, 248, 0.15), 0 0 28px rgba(56, 189, 248, 0.12);
+}
+
+/* Muestra la línea luminosa superior en hover o foco */
+.card:hover::before,
+.card:focus-visible::before {
+    /* Totalmente visible */
+    opacity: 1;
+}
+
+/* Llamada a la acción al pie de la tarjeta ("Abrir recurso →") */
+.card-cta {
+    /* Flexbox en línea para alinear texto y flecha */
+    display: inline-flex;
+    /* Centra verticalmente texto y flecha */
+    align-items: center;
+    /* Separación entre texto y flecha */
+    gap: 6px;
+    /* Empuja la llamada al fondo para alinear todas las tarjetas de una fila */
+    margin-top: auto;
+    /* Tamaño compacto */
+    font-size: 0.8rem;
+    /* Peso seminegrita */
+    font-weight: 600;
+    /* Cian atenuado en reposo */
+    color: rgba(56, 189, 248, 0.75);
+    /* Transición del color */
+    transition: color 0.2s ease;
+}
+
+/* Icono de flecha de la llamada a la acción */
+.card-cta .btn-icon {
+    /* Transición del desplazamiento de la flecha */
+    transition: transform 0.22s ease;
+}
+
+/* La llamada se ilumina al pasar el cursor sobre la tarjeta */
+.card:hover .card-cta,
+.card:focus-visible .card-cta {
+    /* Cian brillante */
+    color: var(--cyan);
+}
+
+/* La flecha avanza hacia la derecha invitando a hacer clic */
+.card:hover .card-cta .btn-icon,
+.card:focus-visible .card-cta .btn-icon {
+    /* Desplazamiento horizontal de 4px */
+    transform: translateX(4px);
+}
+
+/* En tarjetas completadas la llamada usa el verde esmeralda */
+.card.card-done .card-cta {
+    /* Verde de completado */
+    color: var(--emerald);
 }
 
 /* Fila superior de la tarjeta que contiene título y etiqueta */
@@ -514,48 +711,92 @@ h1 {
 
 /* Estado vacío cuando una búsqueda no arroja coincidencias */
 .portal-empty {
+    /* Centra el texto del mensaje */
     text-align: center;
+    /* Relleno amplio para dar aire al mensaje */
     padding: 40px 24px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    /* Usa el fondo de tarjeta definido en :root (antes apuntaba a una variable inexistente) */
+    background: var(--bg-card);
+    /* Usa el borde fino definido en :root */
+    border: 1px solid var(--border-light);
+    /* Esquinas redondeadas amplias */
     border-radius: 18px;
+    /* Texto atenuado */
     color: var(--text-muted);
+    /* Rejilla para apilar mensaje y botón */
     display: grid;
+    /* Centra horizontalmente mensaje y botón */
     justify-items: center;
+    /* Separación entre mensaje y botón */
     gap: 14px;
 }
 
 /* Botón flotante para volver rápidamente al inicio del portal */
 .portal-top-btn {
+    /* Fijo en la ventana aunque se haga scroll */
     position: fixed;
+    /* Distancia al borde derecho */
     right: 20px;
+    /* Distancia al borde inferior */
     bottom: 20px;
+    /* Por encima del contenido del portal */
     z-index: 90;
-    padding: 10px 16px;
+    /* Flexbox en línea para alinear flecha y texto */
+    display: inline-flex;
+    /* Centra verticalmente flecha y texto */
+    align-items: center;
+    /* Separación entre flecha y texto */
+    gap: 6px;
+    /* Relleno interno tipo cápsula */
+    padding: 10px 18px 10px 14px;
+    /* Forma de píldora */
     border-radius: 999px;
+    /* Borde cian translúcido */
     border: 1px solid rgba(56, 189, 248, 0.45);
-    background: rgba(15, 23, 42, 0.92);
+    /* Degradado oscuro índigo → azul noche */
+    background: linear-gradient(135deg, rgba(49, 46, 129, 0.92), rgba(15, 23, 42, 0.95));
+    /* Texto claro */
     color: #f8fafc;
+    /* Hereda la tipografía del documento */
     font-family: inherit;
+    /* Tamaño compacto */
     font-size: 0.85rem;
+    /* Negrita */
     font-weight: 700;
+    /* Cursor de botón */
     cursor: pointer;
+    /* Efecto cristal sobre el contenido que pasa por detrás */
     backdrop-filter: blur(12px);
+    /* Sombra profunda que lo despega del fondo */
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    /* Oculto hasta que el usuario baja lo suficiente */
     opacity: 0;
+    /* No captura clics mientras está oculto */
     pointer-events: none;
+    /* Ligeramente desplazado hacia abajo para animar su entrada */
     transform: translateY(10px);
-    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    /* Transiciones de aparición y de hover */
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Estado visible del botón flotante (lo activa app.js al hacer scroll) */
 .portal-top-btn.visible {
+    /* Totalmente opaco */
     opacity: 1;
+    /* Vuelve a aceptar clics */
     pointer-events: auto;
+    /* Posición final */
     transform: translateY(0);
 }
 
+/* Hover del botón flotante: se ilumina y se eleva */
 .portal-top-btn:hover {
+    /* Borde cian sólido */
     border-color: #38bdf8;
+    /* Brillo cian alrededor */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(56, 189, 248, 0.28);
+    /* Elevación ligera */
+    transform: translateY(-2px);
 }
 
 /* Etiqueta verde para proyectos de Node.js */
@@ -591,35 +832,104 @@ h1 {
 
 /* Tarjeta-botón individual de cada paso en la ruta */
 .path-step {
-    background: rgba(16, 24, 42, 0.85);
+    /* Color de acento por defecto; cada paso lo redefine según su tecnología */
+    --accent: var(--cyan);
+    /* Contexto de posicionamiento para la barra de color superior */
+    position: relative;
+    /* Recorta la barra de color a las esquinas redondeadas */
+    overflow: hidden;
+    /* Fondo con degradado vertical oscuro que da volumen */
+    background: linear-gradient(180deg, rgba(22, 32, 56, 0.92), rgba(12, 18, 33, 0.92));
+    /* Borde fino claro */
     border: 1px solid var(--border-light);
-    border-radius: 12px;
-    padding: 10px 16px;
+    /* Esquinas redondeadas */
+    border-radius: 14px;
+    /* Relleno interno; más arriba para dejar sitio a la barra de color */
+    padding: 14px 16px 12px;
+    /* Texto claro */
     color: var(--text-main);
+    /* Tipografía principal */
     font-family: 'Outfit', sans-serif;
+    /* Columna: número, título y descripción */
     display: flex;
+    /* Apila verticalmente */
     flex-direction: column;
+    /* Alinea el contenido a la izquierda */
     align-items: flex-start;
-    gap: 2px;
+    /* Separación entre líneas de texto */
+    gap: 4px;
+    /* Cursor de botón */
     cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    min-width: 155px;
+    /* Sombra suave de reposo */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    /* Transiciones de elevación, borde y sombra */
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    /* Ancho mínimo para que todos los pasos se vean equilibrados */
+    min-width: 160px;
+    /* Texto alineado a la izquierda (los botones lo centran por defecto) */
     text-align: left;
+}
+
+/* Barra de color superior que identifica la tecnología del paso */
+.path-step::before {
+    /* Pseudo-elemento sin texto */
+    content: "";
+    /* Se coloca sobre el borde superior */
+    position: absolute;
+    /* Pegada arriba */
+    top: 0;
+    /* Ocupa todo el ancho */
+    left: 0;
+    /* Ocupa todo el ancho */
+    right: 0;
+    /* Grosor de la barra */
+    height: 3px;
+    /* Degradado del color de acento hacia transparente */
+    background: linear-gradient(90deg, var(--accent), transparent);
+    /* Semitransparente en reposo */
+    opacity: 0.55;
+    /* Se intensifica en hover */
+    transition: opacity 0.22s ease;
 }
 
 /* Efecto hover para resaltar el paso interactivo */
 .path-step:hover {
-    transform: translateY(-2px);
-    border-color: var(--cyan);
+    /* Eleva el paso */
+    transform: translateY(-3px);
+    /* Borde del color de acento */
+    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+    /* Sombra con brillo del color de acento */
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* La barra superior se ve completa en hover */
+.path-step:hover::before {
+    /* Opacidad total */
+    opacity: 1;
+}
+
+/* Título del paso: icono(s) + nombre alineados */
+.path-step strong {
+    /* Flexbox en línea para alinear iconos y texto */
+    display: inline-flex;
+    /* Centra verticalmente */
+    align-items: center;
+    /* Separación entre iconos y texto */
+    gap: 6px;
+    /* Tamaño algo mayor que la descripción */
+    font-size: 0.98rem;
 }
 
 /* Etiqueta superior del número de paso */
 .step-num {
-    font-family: 'Fira Code', monospace;
-    font-size: 0.68rem;
-    color: var(--cyan);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+    font-family: 'Fira Code', monospace; /* Tipografía técnica */
+    font-size: 0.66rem; /* Tamaño pequeño */
+    color: var(--accent); /* Usa el color de la tecnología del paso */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.8px; /* Espaciado entre letras */
+    background: color-mix(in srgb, var(--accent) 14%, transparent); /* Fondo teñido tipo píldora */
+    border-radius: 999px; /* Forma de píldora */
+    padding: 1px 8px; /* Relleno de la píldora */
 }
 
 /* Subtítulo descriptivo corto del paso */
@@ -680,24 +990,39 @@ h1 {
     border-radius: 999px;
     transition: width 0.3s ease;
 }
+/* Botón/enlace principal "Continuar" de la barra de progreso */
 .continue-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    border-radius: 10px;
-    background: rgba(0, 240, 255, 0.14);
-    border: 1px solid rgba(0, 240, 255, 0.4);
-    color: #fff;
-    font-size: 0.84rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: transform 0.2s ease, background 0.2s ease;
-    white-space: nowrap;
+    display: inline-flex; /* Alinea icono y texto en línea */
+    align-items: center; /* Centra verticalmente */
+    gap: 8px; /* Separación entre icono y texto */
+    padding: 10px 18px 10px 14px; /* Relleno tipo botón; menos a la izquierda por el icono */
+    border-radius: 999px; /* Forma de píldora coherente con los filtros */
+    background: linear-gradient(135deg, var(--primary), #0ea5e9); /* Degradado índigo → azul cielo llamativo */
+    border: 1px solid rgba(255, 255, 255, 0.18); /* Borde claro sutil que define el contorno */
+    color: #fff; /* Texto blanco */
+    font-size: 0.86rem; /* Tamaño legible */
+    font-weight: 700; /* Negrita para destacar la acción principal */
+    text-decoration: none; /* Sin subrayado de enlace */
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2); /* Brillo exterior y reflejo superior */
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; /* Transiciones suaves */
+    white-space: nowrap; /* Evita saltos de línea */
 }
 .continue-btn:hover {
-    background: rgba(0, 240, 255, 0.24);
-    transform: translateY(-1px);
+    transform: translateY(-2px); /* Eleva el botón */
+    filter: brightness(1.1); /* Aclara ligeramente el degradado */
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25); /* Brillo más intenso */
+}
+/* Variante informativa (sin progreso guardado): no es clicable, por eso es discreta */
+.continue-btn.is-static {
+    background: rgba(255, 255, 255, 0.05); /* Fondo neutro translúcido */
+    border-color: var(--border-light); /* Borde fino claro */
+    color: var(--text-muted); /* Texto atenuado */
+    box-shadow: none; /* Sin brillo, no invita al clic */
+    cursor: default; /* Cursor normal: no es interactivo */
+}
+.continue-btn.is-static:hover {
+    transform: none; /* Sin elevación */
+    filter: none; /* Sin aclarado */
 }
 /* Contenedor de botones de acción (Continuar / Reiniciar) en la barra de progreso */
 .progress-actions {
@@ -709,8 +1034,11 @@ h1 {
 
 /* Botón discreto para reiniciar el progreso almacenado en localStorage */
 .reset-progress-btn {
-    padding: 9px 12px; /* Relleno interno */
-    border-radius: 10px; /* Esquinas redondeadas */
+    display: inline-flex; /* Alinea icono y texto */
+    align-items: center; /* Centra verticalmente */
+    gap: 6px; /* Separación entre icono y texto */
+    padding: 9px 14px 9px 12px; /* Relleno interno */
+    border-radius: 999px; /* Forma de píldora */
     background: rgba(255, 255, 255, 0.05); /* Fondo translúcido sutil */
     border: 1px solid var(--border-light); /* Borde fino claro */
     color: var(--text-muted); /* Color de texto atenuado */
@@ -733,11 +1061,12 @@ h1 {
     border-color: rgba(16, 185, 129, 0.45); /* Resalte esmeralda */
 }
 
-/* Flecha conectora entre pasos */
+/* Flecha conectora entre pasos (chevron SVG) */
 .path-arrow {
-    color: var(--text-muted);
-    font-size: 1rem;
-    user-select: none;
+    display: inline-flex; /* Permite centrar el SVG */
+    align-items: center; /* Centrado vertical */
+    color: rgba(148, 163, 184, 0.55); /* Gris atenuado para no competir con los pasos */
+    user-select: none; /* Evita seleccionarla al arrastrar */
 }
 
 /* Encabezados pedagógicos del portal: no modifican la rejilla existente. */
@@ -760,4 +1089,131 @@ h1 {
 }
 .portal-area-title[data-area="backend"] {
     --area-accent: #10b981; /* Verde de Node.js. */
+}
+
+
+/* ==========================================================================
+   ICONOS DE BOTONES, ACENTOS POR CATEGORÍA Y ACCESIBILIDAD
+   ========================================================================== */
+
+/* Contenedor común de iconos en botones y enlaces (SVG en línea o imagen local) */
+.btn-icon {
+    display: inline-flex; /* Permite centrar el icono dentro de su caja */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    flex-shrink: 0; /* El icono no se encoge si el texto es largo */
+    width: 18px; /* Ancho fijo para alinear todos los botones */
+    height: 18px; /* Alto fijo igual al ancho (caja cuadrada) */
+}
+
+/* Iconos SVG de interfaz: trazo lineal que hereda el color del texto del botón */
+.btn-icon svg {
+    width: 100%; /* Ocupa toda la caja del icono */
+    height: 100%; /* Ocupa toda la caja del icono */
+    fill: none; /* Sin relleno: estilo de línea */
+    stroke: currentColor; /* El trazo toma el color del texto (cambia con hover/activo) */
+    stroke-width: 2; /* Grosor del trazo legible a tamaño pequeño */
+    stroke-linecap: round; /* Extremos de línea redondeados */
+    stroke-linejoin: round; /* Uniones redondeadas */
+}
+
+/* Iconos que necesitan relleno sólido (por ejemplo, el triángulo de "Continuar") */
+.btn-icon svg.is-filled {
+    fill: currentColor; /* Relleno con el color del texto */
+    stroke: none; /* Sin trazo para que el triángulo quede limpio */
+}
+
+/* Iconos tecnológicos (imágenes SVG a color de Git, HTML, JS, Node.js…) */
+.btn-icon img {
+    width: 100%; /* Ocupa toda la caja del icono */
+    height: 100%; /* Ocupa toda la caja del icono */
+    object-fit: contain; /* Mantiene la proporción original */
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4)); /* Sombra sutil sobre fondo oscuro */
+}
+
+/* Botones con dos iconos tecnológicos juntos (Git + GitHub, HTML + CSS) */
+.btn-icon-pair {
+    display: inline-flex; /* Coloca ambos iconos en fila */
+    gap: 3px; /* Pequeña separación entre ellos */
+}
+
+/* Icono decorativo del botón de reinicio: gira al pasar el cursor */
+.reset-progress-btn .btn-icon {
+    transition: transform 0.35s ease; /* Animación suave del giro */
+}
+.reset-progress-btn:hover .btn-icon {
+    transform: rotate(-200deg); /* Gira en sentido antihorario, como "deshacer" */
+}
+
+/* Icono del botón flotante: sube un poco al pasar el cursor */
+.portal-top-btn .btn-icon {
+    transition: transform 0.2s ease; /* Movimiento suave */
+}
+.portal-top-btn:hover .btn-icon {
+    transform: translateY(-2px); /* Pequeño impulso hacia arriba */
+}
+
+/* Colores de acento por categoría: se aplican a filtros, subfiltros y pasos de la ruta */
+[data-filter="all"], [data-accent="all"] { --accent: #818cf8; } /* Índigo claro para "Todos" */
+[data-filter="git"], [data-accent="git"], [data-jump="git"] { --accent: #f05032; } /* Coral oficial de Git */
+[data-filter="htmlcss"], [data-accent="htmlcss"], [data-jump="htmlcss"] { --accent: #f97316; } /* Naranja de HTML5 */
+[data-filter="junior"], [data-filter="mid"], [data-filter="master"], [data-accent="js"], [data-jump="junior"], [data-jump="mid"], [data-jump="master"] { --accent: #facc15; } /* Amarillo de JavaScript */
+[data-filter="node"], [data-accent="node"], [data-jump="node"] { --accent: #4ade80; } /* Verde de Node.js */
+[data-filter="ejercicios"], [data-jump="ejercicios"] { --accent: #c084fc; } /* Púrpura para la práctica */
+[data-filter="proyectos"], [data-jump="proyectos"] { --accent: #38bdf8; } /* Cian para el portafolio */
+
+/* Contorno de foco visible y uniforme para navegación con teclado */
+.filter-btn:focus-visible,
+.path-step:focus-visible,
+.continue-btn:focus-visible,
+.reset-progress-btn:focus-visible,
+.portal-top-btn:focus-visible,
+.card:focus-visible {
+    outline: 2px solid var(--cyan); /* Anillo cian claramente visible */
+    outline-offset: 3px; /* Separado del borde para no tapar el contenido */
+}
+
+/* Pantallas estrechas: buscador a todo el ancho y ruta en rejilla fluida */
+@media (max-width: 640px) {
+    .toolbar {
+        justify-content: flex-start; /* Los filtros se alinean a la izquierda para una lectura más natural */
+    }
+    .search-box {
+        max-width: none; /* El buscador usa todo el ancho disponible */
+    }
+    .search-box kbd {
+        display: none; /* El atajo de teclado no aplica en pantallas táctiles */
+    }
+    .search-input {
+        padding-right: 18px; /* Recupera el espacio reservado al atajo */
+    }
+    .path-arrow {
+        display: none; /* En móvil los pasos se apilan y las flechas sobran */
+    }
+    .path-step {
+        flex: 1 1 140px; /* Los pasos se reparten el ancho en rejilla fluida */
+        min-width: 0; /* Permite que se estrechen por debajo de 160px */
+    }
+}
+
+/* Respeta la preferencia del sistema de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .filter-btn,
+    .path-step,
+    .card,
+    .continue-btn,
+    .reset-progress-btn,
+    .portal-top-btn,
+    .btn-icon {
+        transition: none !important; /* Sin transiciones animadas */
+    }
+    .filter-btn:hover,
+    .path-step:hover,
+    .card:hover,
+    .continue-btn:hover,
+    .portal-top-btn:hover,
+    .reset-progress-btn:hover .btn-icon,
+    .card:hover .card-cta .btn-icon {
+        transform: none !important; /* Sin desplazamientos ni giros */
+    }
 }

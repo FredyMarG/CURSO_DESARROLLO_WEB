@@ -2261,6 +2261,32 @@ const TECH_ICONS = {
   node: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/5968/5968322.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/node.svg&apos;" alt=""></span>',
 };
 
+// Trazados SVG de los iconos de interfaz (estilo lineal, 24×24). Son locales: funcionan sin conexión.
+// Solo contienen el interior del <svg>; el color y el grosor del trazo los define .btn-icon svg en style.css.
+const UI_ICON_PATHS = {
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', // Cuadrícula: "Todos"
+  arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>', // Flecha: "Abrir recurso"
+  arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>', // Flecha arriba: botón "Subir"
+  play: '<path d="M7 4.5v15l12-7.5z"/>', // Triángulo de reproducción: "Continuar"
+  reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', // Flecha circular: "Reiniciar"
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>', // Brújula: recursos disponibles
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', // Círculo con check: "Repasar" (completado)
+};
+
+// Devuelve el HTML de un icono de interfaz listo para insertar dentro de un botón o enlace.
+// name: clave de UI_ICON_PATHS. filled: true para iconos rellenos (por ejemplo, "play").
+// aria-hidden="true" porque el icono es decorativo: el texto del botón ya describe la acción.
+function uiIcon(name, filled = false) { // Define función reutilizable
+  const cls = filled ? ' class="is-filled"' : ""; // Clase opcional para relleno sólido
+  return `<span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"${cls}>${UI_ICON_PATHS[name]}</svg></span>`; // Retorna el marcado completo
+}
+
+// Devuelve un icono tecnológico local en tamaño de botón (sin la clase tech-icon de los títulos).
+// file: nombre del SVG dentro de RESOURCES COURSE/assets/icons.
+function techBtnIcon(file) { // Define función reutilizable
+  return `<span class="btn-icon" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/${file}" alt=""></span>`; // Imagen decorativa local
+}
+
 // Función auxiliar que determina qué icono de tecnología corresponde a cada tarjeta del portal
 function getCardTechIcon(item) { // Define función reutilizable
   const titleLower = item.title.toLowerCase(); // Título normalizado para coincidir con el icono exacto
@@ -2449,17 +2475,21 @@ function render() { // Define función reutilizable
       subBar.className = "filters proj-subfilters";
       subBar.style.marginBottom = "16px";
       const subOpts = [
-        { id: "all", label: "Todos" },
-        { id: "git", label: "Git y GitHub" },
-        { id: "htmlcss", label: "HTML y CSS" },
-        { id: "js", label: "JavaScript" },
-        { id: "node", label: "Node.js" },
+        { id: "all", label: "Todos", icon: uiIcon("grid") }, // Cuadrícula para "Todos"
+        { id: "git", label: "Git y GitHub", icon: techBtnIcon("git.svg") }, // Marca de Git
+        { id: "htmlcss", label: "HTML y CSS", icon: `<span class="btn-icon-pair">${techBtnIcon("html5.svg")}${techBtnIcon("css3.svg")}</span>` }, // Marcas de HTML5 y CSS3 agrupadas
+        { id: "js", label: "JavaScript", icon: techBtnIcon("js.svg") }, // Marca de JavaScript
+        { id: "node", label: "Node.js", icon: techBtnIcon("node.svg") }, // Marca local de Node.js
       ];
       subOpts.forEach((opt) => {
         const btn = document.createElement("button"); // Declara e inicializa variable local
         btn.type = "button";
         btn.className = "filter-btn" + (projectSubFilter === opt.id ? " active" : "");
-        btn.textContent = opt.label; // Actualiza texto plano en el DOM
+        btn.dataset.accent = opt.id; // Color de acento de la categoría (lo lee style.css)
+        btn.innerHTML = opt.icon; // Iconos estáticos definidos arriba (sin datos del usuario)
+        const label = document.createElement("span"); // Texto visible del botón
+        label.textContent = opt.label; // Actualiza texto plano en el DOM
+        btn.appendChild(label); // Coloca el texto después del icono
         btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
           projectSubFilter = opt.id;
           render();
@@ -2474,16 +2504,20 @@ function render() { // Define función reutilizable
       const jsBar = document.createElement("div"); // Declara e inicializa variable local
       jsBar.className = "proj-subfilters js-subfilters";
       const jsOpts = [
-        { id: "all", label: "Todos" },
-        { id: "junior", label: "JS Junior" },
-        { id: "mid", label: "JS Mid" },
-        { id: "master", label: "JS Master" },
+        { id: "all", label: "Todos", accent: "all", icon: uiIcon("grid") }, // Cuadrícula para "Todos"
+        { id: "junior", label: "JS Junior", accent: "js", icon: techBtnIcon("js.svg") }, // Marca de JavaScript
+        { id: "mid", label: "JS Mid", accent: "js", icon: techBtnIcon("js.svg") }, // Marca de JavaScript
+        { id: "master", label: "JS Master", accent: "js", icon: techBtnIcon("js.svg") }, // Marca de JavaScript
       ];
       jsOpts.forEach((opt) => {
         const btn = document.createElement("button"); // Declara e inicializa variable local
         btn.type = "button";
         btn.className = "filter-btn" + (activeFilter === opt.id ? " active" : "");
-        btn.textContent = opt.label; // Actualiza texto plano en el DOM
+        btn.dataset.accent = opt.accent; // Color de acento (lo lee style.css)
+        btn.innerHTML = opt.icon; // Icono estático definido arriba
+        const label = document.createElement("span"); // Texto visible del botón
+        label.textContent = opt.label; // Actualiza texto plano en el DOM
+        btn.appendChild(label); // Coloca el texto después del icono
         btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
           activeFilter = opt.id;
           filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === opt.id));
@@ -2534,12 +2568,15 @@ function render() { // Define función reutilizable
           : ` class="tag ${tagClass}"`;
         const doneMark = progressMap[item.progressKey || item.href]?.completed ? ' <span title="Completado">✅</span>' : ''; // Indicador de completado
         const techIcon = getCardTechIcon(item).replace(/class="tech-icon"/g, 'class="tech-icon tech-icon-sm"'); // Icono compacto del lenguaje
+        const isDone = Boolean(progressMap[item.progressKey || item.href]?.completed); // Indica si el recurso ya se completó
+        const cta = isDone ? `${uiIcon("check")} Repasar` : `Abrir recurso ${uiIcon("arrowRight")}`; // Llamada a la acción del pie de tarjeta
         a.innerHTML = `
                 <div class="card-top">
                     <span class="card-title">${techIcon} ${item.title}${doneMark}</span>
                     <span${levelClass}>${item.tag}</span>
                 </div>
                 <p class="card-desc">${item.desc}</p>
+                <span class="card-cta" aria-hidden="true">${cta}</span>
             `;
         gridFrag.appendChild(a); // Agrega tarjeta al fragmento
       });
@@ -2609,7 +2646,7 @@ function render() { // Define función reutilizable
   if (portalFrag.children.length === 0) {
     const empty = document.createElement("div"); // Tarjeta de estado vacío
     empty.className = "portal-empty";
-    empty.innerHTML = `<p>No se encontraron recursos para tu búsqueda actual.</p><button type="button" class="filter-btn active" id="btnResetPortalFilters">↺ Ver todos los recursos</button>`;
+    empty.innerHTML = `<p>No se encontraron recursos para tu búsqueda actual.</p><button type="button" class="filter-btn active" data-accent="all" id="btnResetPortalFilters">${uiIcon("reset")}<span>Ver todos los recursos</span></button>`;
     portalFrag.appendChild(empty);
   }
   // Insertamos todas las secciones en el portal en una sola operación DOM
@@ -2637,10 +2674,10 @@ function renderGlobalProgress(progressMap) {
     lastMod = modules.find(module => module.href === saved?.href);
   } catch (_) {}
   const continueHtml = lastMod
-    ? '<a class="continue-btn"></a>'
-    : `<span class="continue-btn" style="opacity:0.75;cursor:default;">🧭 ${total} recursos disponibles</span>`;
+    ? `<a class="continue-btn">${uiIcon("play", true)}<span class="continue-label"></span></a>`
+    : `<span class="continue-btn is-static">${uiIcon("compass")}<span>${total} recursos disponibles</span></span>`;
   const resetHtml = (completed > 0 || lastMod)
-    ? `<button type="button" class="reset-progress-btn" id="resetProgressBtn" title="Reiniciar progreso guardado">↺ Reiniciar</button>`
+    ? `<button type="button" class="reset-progress-btn" id="resetProgressBtn" title="Reiniciar progreso guardado">${uiIcon("reset")}<span>Reiniciar</span></button>`
     : "";
   bar.innerHTML = `
     <div class="global-progress-info">
@@ -2652,7 +2689,7 @@ function renderGlobalProgress(progressMap) {
   if (lastMod) {
     const link = bar.querySelector("a.continue-btn");
     link.href = encodeURI(lastMod.href);
-    link.textContent = `▶ Continuar: ${lastMod.title}`;
+    link.querySelector(".continue-label").textContent = `Continuar: ${lastMod.title}`; // Texto seguro: el título se inserta como texto plano
   }
   document.getElementById("resetProgressBtn")?.addEventListener("click", () => {
     if (!confirm("¿Reiniciar tu progreso guardado en este navegador?")) return;
@@ -2727,7 +2764,7 @@ const topBtn = document.createElement("button"); // Botón flotante superior
 topBtn.type = "button";
 topBtn.className = "portal-top-btn";
 topBtn.setAttribute("aria-label", "Volver arriba");
-topBtn.textContent = "↑ Subir";
+topBtn.innerHTML = `${uiIcon("arrowUp")}<span>Subir</span>`; // Icono decorativo + texto visible
 topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 document.body.appendChild(topBtn);
 window.addEventListener("scroll", () => topBtn.classList.toggle("visible", window.scrollY > 420), { passive: true });
