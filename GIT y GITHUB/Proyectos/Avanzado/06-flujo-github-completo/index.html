@@ -56,6 +56,7 @@
                 </label>
                 <div class="git-flex-row">
                     <button type="button" class="btn primary" id="copyKit">📋 Copiar Kit Completo</button>
+                    <!-- La región status anuncia el resultado de la copia sin obligar a cambiar el foco. -->
                     <span id="copyMsg" role="status" class="git-status-inline"></span>
                 </div>
                 <pre id="kitOut" class="git-scroll-list"></pre>
@@ -63,18 +64,32 @@
         </div>
     
         <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
-        <section aria-labelledby="modalidades-proyecto"><h2 id="modalidades-proyecto">Modalidades de aprendizaje · Entrega profesional y auditoría de CI</h2>
+        <!-- aria-labelledby identifica esta región mediante su h2; las modalidades separan ejecución guiada, práctica con pistas y trabajo autónomo. -->
+        <section aria-labelledby="modalidades-proyecto">
+            <h2 id="modalidades-proyecto">Modalidades de aprendizaje · Entrega profesional y auditoría de CI</h2>
             <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
             <p><strong>Prerrequisitos:</strong> Módulos 01–13. Usa validadores preparados; no se exige programarlos.</p><p>Un equipo publica un manual versionado. Una propuesta rompe un enlace, aparece un archivo sensible ficticio y una corrección urgente debe llegar después de la entrega.</p>
             <!-- La guía existente conserva el itinerario guiado y sus resultados esperados. -->
             <h3>1. Guiado</h3><p>Sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y comprueba la <a href="rubrica.json">rúbrica original</a>.</p>
             <h3>2. Semiguiado</h3><p>En una copia temporal prepara un cambio, comprueba archivos rastreados y ejecuta un validador existente. Provoca un enlace roto, registra el fallo y corrígelo. Clasifica el incremento de versión, revisa el cambio y etiqueta la revisión validada.</p>
             <!-- El control nativo details oculta las ayudas hasta que el estudiante las solicita. -->
-            <details><summary>Pista conceptual</summary><p>Define el estado inicial, las condiciones que deben conservarse y los resultados que necesitas demostrar.</p></details><details><summary>Pista de herramientas</summary><p><code>git status -s; git diff --staged; git log --oneline --graph --all; git tag -n; salida del validador</code></p></details>
+            <!-- Los desplegables nativos permiten consultar una pista sin revelar automáticamente las demás ni modificar el progreso. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Define el estado inicial, las condiciones que deben conservarse y los resultados que necesitas demostrar.</p>
+            </details>
+            <details>
+                <summary>Pista de herramientas</summary>
+                <p><code>git status -s; git diff --staged; git log --oneline --graph --all; git tag -n; salida del validador</code></p>
+            </details>
             <h3>3. Autónomo</h3><p>Administra de forma autónoma un repositorio de documentación con dos aportes divergentes, un fallo de validación, un archivo ficticio que no debe rastrearse y una corrección posterior a la entrega. Entrega historial, decisiones de integración, evidencias de comprobaciones, versión y plan de recuperación.</p><p>Utiliza carpetas temporales desechables y datos ficticios. Los comandos Git son comunes a PowerShell y Git Bash; ejecútalos por separado y comprueba cada salida. No operes sobre el repositorio del curso.</p>
             <h3>Entregables y aprobación manual</h3><p>Presenta el repositorio de práctica, las salidas relevantes sin datos personales, un informe de decisiones y la verificación final.</p><p>Ambos aportes válidos están integrados; el archivo ficticio no está en la entrega; el fallo se reproduce y desaparece tras corregirlo; la etiqueta corresponde a la revisión comprobada; la corrección posterior queda trazada; el informe distingue CI local, simulada y real.</p>
             <!-- El solucionario se mantiene plegado para no anticipar la estrategia autónoma. -->
-            <details><summary>Solución de referencia razonada</summary><p>Inspecciona el índice antes de cada commit. Si un secreto real fue expuesto, revócalo primero; en esta práctica usa únicamente datos ficticios. Ejecuta el validador preparado antes y después de corregir el enlace y conserva su código de salida. Integra los cambios mediante una estrategia justificada, etiqueta el SHA comprobado y usa un nuevo commit correctivo para la entrega posterior. En GitHub real comprueba el SHA y el primer step fallido; no amplíes permisos innecesariamente.</p><p>Se aceptan procedimientos alternativos si cumplen todos los requisitos y sus resultados son reproducibles.</p></details>
+            <details>
+                <summary>Solución de referencia razonada</summary>
+                <p>Inspecciona el índice antes de cada commit. Si un secreto real fue expuesto, revócalo primero; en esta práctica usa únicamente datos ficticios. Ejecuta el validador preparado antes y después de corregir el enlace y conserva su código de salida. Integra los cambios mediante una estrategia justificada, etiqueta el SHA comprobado y usa un nuevo commit correctivo para la entrega posterior. En GitHub real comprueba el SHA y el primer step fallido; no amplíes permisos innecesariamente.</p>
+                <p>Se aceptan procedimientos alternativos si cumplen todos los requisitos y sus resultados son reproducibles.</p>
+            </details>
         </section>
     </main>
 

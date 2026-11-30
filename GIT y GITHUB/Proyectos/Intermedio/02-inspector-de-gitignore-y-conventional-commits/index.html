@@ -38,6 +38,7 @@
                 <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
                 <label for="igRules">Reglas, una por línea</label>
                 <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
+                <!-- textarea conserva las reglas multilínea; su ID permite que actividad.js lea el contenido actual, no solo el valor inicial. -->
                 <textarea id="igRules" rows="5" spellcheck="false">node_modules/
 .env
 *.log
@@ -64,18 +65,32 @@ dist/</textarea>
         </div>
     
         <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
-        <section aria-labelledby="modalidades-proyecto"><h2 id="modalidades-proyecto">Modalidades de aprendizaje · Auditoría de exclusiones y versiones</h2>
+        <!-- aria-labelledby identifica esta región mediante su h2; las modalidades separan ejecución guiada, práctica con pistas y trabajo autónomo. -->
+        <section aria-labelledby="modalidades-proyecto">
+            <h2 id="modalidades-proyecto">Modalidades de aprendizaje · Auditoría de exclusiones y versiones</h2>
             <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
             <p><strong>Prerrequisitos:</strong> Módulos 01–09. No exige programar el inspector.</p><p>Un repositorio de documentación incluye logs, archivos temporales y una plantilla de configuración. Debes impedir que los residuos entren al historial sin excluir los archivos necesarios, y clasificar cambios compatibles e incompatibles.</p>
             <!-- La guía existente conserva el itinerario guiado y sus resultados esperados. -->
             <h3>1. Guiado</h3><p>Sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y comprueba la <a href="rubrica.json">rúbrica original</a>.</p>
             <h3>2. Semiguiado</h3><p>Crea un directorio logs con ruido.log y conservar.log. Prueba reglas de exclusión con una excepción; comprueba el comportamiento de una ruta previamente rastreada. Prepara commits con mensajes apropiados y calcula versiones desde 1.0.0.</p>
             <!-- El control nativo details oculta las ayudas hasta que el estudiante las solicita. -->
-            <details><summary>Pista conceptual</summary><p>Define el estado inicial, las condiciones que deben conservarse y los resultados que necesitas demostrar.</p></details><details><summary>Pista de herramientas</summary><p><code>git status -s --ignored; git check-ignore -v; git ls-files; git log --oneline</code></p></details>
+            <!-- Los desplegables nativos permiten consultar una pista sin revelar automáticamente las demás ni modificar el progreso. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Define el estado inicial, las condiciones que deben conservarse y los resultados que necesitas demostrar.</p>
+            </details>
+            <details>
+                <summary>Pista de herramientas</summary>
+                <p><code>git status -s --ignored; git check-ignore -v; git ls-files; git log --oneline</code></p>
+            </details>
             <h3>3. Autónomo</h3><p>Recibes un repositorio desechable con un registro temporal rastreado y reglas demasiado amplias. Corrige el seguimiento sin borrar datos locales, conserva una excepción dentro de logs, entrega una política de mensajes y clasifica tres cambios independientes según compatibilidad.</p><p>Utiliza carpetas temporales desechables y datos ficticios. Los comandos Git son comunes a PowerShell y Git Bash; ejecútalos por separado y comprueba cada salida. No operes sobre el repositorio del curso.</p>
             <h3>Entregables y aprobación manual</h3><p>Presenta el repositorio de práctica, las salidas relevantes sin datos personales, un informe de decisiones y la verificación final.</p><p>El registro temporal permanece en disco pero deja de rastrearse; el archivo permitido está versionado; las reglas coinciden con las salidas de Git; los incrementos PATCH, MINOR y MAJOR están justificados por compatibilidad.</p>
             <!-- El solucionario se mantiene plegado para no anticipar la estrategia autónoma. -->
-            <details><summary>Solución de referencia razonada</summary><p>Ignorar logs/ impide reintroducir una ruta hija; usa logs/* seguido de !logs/conservar.log. Retira un archivo rastreado con git rm --cached -- ruta y confirma la retirada. Para cambios independientes desde 1.0.0: corrección compatible 1.0.1, opción compatible 1.1.0 y ruptura de interfaz pública 2.0.0. Los mensajes Conventional Commits ayudan a expresar intención, pero no sustituyen el análisis de compatibilidad.</p><p>Se aceptan procedimientos alternativos si cumplen todos los requisitos y sus resultados son reproducibles.</p></details>
+            <details>
+                <summary>Solución de referencia razonada</summary>
+                <p>Ignorar logs/ impide reintroducir una ruta hija; usa logs/* seguido de !logs/conservar.log. Retira un archivo rastreado con git rm --cached -- ruta y confirma la retirada. Para cambios independientes desde 1.0.0: corrección compatible 1.0.1, opción compatible 1.1.0 y ruptura de interfaz pública 2.0.0. Los mensajes Conventional Commits ayudan a expresar intención, pero no sustituyen el análisis de compatibilidad.</p>
+                <p>Se aceptan procedimientos alternativos si cumplen todos los requisitos y sus resultados son reproducibles.</p>
+            </details>
         </section>
     </main>
 
