@@ -99,9 +99,9 @@
 - [ ] Obtener aprobación visual del propietario y revisión técnica de ChatGPT antes de implementar o modificar recursos compartidos. Mantener D-006 y esperar aprobación integral antes de adoptar el modelo o etiquetarlo.
 - [x] **Estándar Visual Permanente (`D-017`) — Piloto `GIT y GITHUB`:** creado `RESOURCES COURSE/plantilla/tech-themes.css` (identidad por tecnología separada de niveles y estados semánticos), aplicado `data-tech="git"` en índice, laboratorio y guías de `GIT y GITHUB`, unificada la tipografía `Outfit` / `Outfit Git` y cápsulas del portal (`Índice` en verde `#86efac` arriba a la derecha), y registrado en `ESTANDARES.md`, `DECISIONES.md` y `TAREAS.md` (**IMPLEMENTADO EN PILOTO / PENDIENTE DE APROBACIÓN VISUAL**).
 - [x] **Estándar Permanente de Aprendizaje Integral (`D-018`) — Registro y Auditoría de Cobertura inicial:** incorporado en `AGENTS.md` (§8), `ESTANDARES.md` (§7), `DECISIONES.md` (`D-018`) y `MATRIZ_PEDAGOGICA_GIT.md` (§4 con inspección real de los `13` módulos `01`–`13`).
-- [ ] **Ampliación de cobertura de los `13` módulos de `GIT y GITHUB` (`D-018`):** eliminar el tope previo de `10`–`11` láminas y `1` quiz por módulo ampliando presentaciones, ejemplos reproducibles, ejercicios de predicción/diagnóstico y criterios de dominio en `Fundamentos`, `Intermedio` y `Avanzado` sin modificar todavía otros cursos.
+- [x] **Ampliación de cobertura de los 13 módulos (`D-018`):** se retiró el límite de láminas y se individualizaron los prerrequisitos, pistas y criterios de las ampliaciones. La matriz vigente conserva los resultados por módulo y el diagnóstico anterior en su sección histórica.
 - [x] **Estándar Permanente Práctico (`D-019`) — Registro y Plan Consolidado:** registrado en `AGENTS.md` (§9), `ESTANDARES.md` (§8), `DECISIONES.md` (`D-019`) y `MATRIZ_PEDAGOGICA_GIT.md` (§5) con diagnóstico real de los `19` ejercicios, `12` laboratorios, `6` proyectos y `3` evaluaciones de `GIT y GITHUB`.
-- [ ] **Ejecución del Plan Consolidado en `GIT y GITHUB` (`D-019`, §27):** tras revisión del diagnóstico y aportes de diseño de ChatGPT, perfeccionar y crear ejercicios con escritura de comandos y pistas en `4` niveles, ampliar los `12` laboratorios con escenarios de fallo/recuperación, añadir variantes semiguiada y autónoma en los `6` proyectos, crear retos integradores finales y ampliar las evaluaciones sin modificar todavía otros cursos ni etiquetar `git-github-v1.0.0`.
+- [x] **Ejecución de las ampliaciones (`D-019`):** los 22 ejercicios, 12 laboratorios, ocho proyectos y tres evaluaciones tienen criterios y ayudas de práctica. Las 16 variantes de proyectos y los 12 retos del centro tienen evidencia de Git real. La matriz distingue las comprobaciones automáticas de una entrega razonada del estudiante.
 
 ## Seguimiento de ampliaciones — 1ef93b9
 
@@ -121,10 +121,11 @@ Inventario vigente: 13 módulos, 22 ejercicios independientes, 8 proyectos, 12 l
 
 CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374007140) y [portal](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374710548), ambas exitosas. Las pruebas existentes no acreditan automáticamente la ejecución de las nuevas prácticas.
 
-### Pendientes de aceptación integral
+### Pendientes de aceptación integral después de `21b3ddd`
 
-- Revisar cobertura y prerrequisitos de cada competencia D-018/D-019; las ampliaciones son una primera implementación.
-- Ejecutar las nuevas prácticas en PowerShell y Git Bash, documentar salidas y contrastar rúbricas.
-- H-081: revisar comentarios explicativos por archivo; H-082: prácticas GitHub reales en entorno autorizado; H-083: lector de pantalla.
-- Medir rendimiento, comprobar coherencia visual, navegación, accesibilidad y regresión de recursos compartidos.
-- No etiquetar el piloto ni replicar a otros cursos hasta aprobarlo integralmente.
+- [x] **Aprobación técnica parcial por ChatGPT:** H-084, H-085, H-086 y H-087. Esta aprobación corresponde a `21b3ddd`.
+- [x] **Inventario y casos reales:** evidencia individual de 135 archivos, 13 módulos, 22 ejercicios, ocho proyectos, 12 retos de laboratorio y tres evaluaciones. El peso de fuentes y la prueba de SVG se registran junto al estado actual.
+- [ ] **H-081:** completada la inspección estructural de los 135 archivos. Revisados los comentarios comunes de HTML y secciones críticas de CSS y JS. Falta acreditar la calidad explicativa de todas las declaraciones y los controladores locales restantes.
+- [ ] **H-082:** falta un repositorio de práctica autorizado para una cuenta de estudiante y operaciones de PR, reglas y Release. El CI del propio piloto solo aporta evidencia de su SHA.
+- [ ] **H-083:** teclado, árbol de accesibilidad, reflujo y contraste de títulos verificados en vistas representativas. Falta escuchar y registrar anuncios con lector de pantalla y ampliar el contraste a todos los estados y paletas.
+- [ ] **Aprobación integral:** revisión independiente y decisión del propietario antes de la etiqueta o la réplica a otros cursos.

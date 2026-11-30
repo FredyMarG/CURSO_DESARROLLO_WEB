@@ -54,7 +54,7 @@
 
 ---
 
-## 4. Auditoría de Cobertura de los 13 Módulos (`D-018`)
+## 4. Línea base histórica de cobertura antes de las ampliaciones (`D-018`)
 
 Inspección real sobre el estado actual de los `13` módulos (`GIT y GITHUB/Fundamentos/`, `Intermedio/`, `Avanzado/`) contrastando la profundidad de sus presentaciones (`<section class="slide">`), cuestionarios, bloques de diagnóstico (`<details>`), guías `.md` y ejercicios asociados frente al **Estándar Permanente de Aprendizaje Integral y Dominio Profesional (`D-018`)**:
 
@@ -78,7 +78,7 @@ Inspección real sobre el estado actual de los `13` módulos (`GIT y GITHUB/Fund
 
 ---
 
-## 5. Auditoría de Cobertura Práctica y Plan Consolidado (`D-019`)
+## 5. Línea base histórica y plan práctico anterior a las ampliaciones (`D-019`)
 
 Diagnóstico real de los `19` ejercicios, `12` laboratorios, `6` proyectos y `3` evaluaciones actuales de `GIT y GITHUB`, clasificados según **Conservar**, **Perfeccionar**, **Ampliar**, **Crear**, **Unificar** y **Validar**:
 
@@ -124,3 +124,62 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 | Fundamentos · 01–07 | Ejercicio 07 antes de la evaluación de Fundamentos (ruta histórica `20-seleccion-de-fragmentos`) | Módulo 02 explica la selección de cambios y la diferencia entre índice, disco y `HEAD`. |
 | Intermedio · 08–15 | Ejercicio 15 antes de la evaluación de Intermedio (ruta histórica `21-revision-de-pull-request`) | Módulo 08 presenta revisión. El ejercicio usa un remoto local y registra el SHA comparado. El proyecto 04 requiere revisión y colaboración del módulo 08. Su comprobación de CI es simulada. |
 | Avanzado · 16–22 | Ejercicio 22 antes de la evaluación integradora. Proyectos 07 y 08 | El módulo 10 enseña diagnóstico con `bisect`, `worktree` y `cherry-pick`. El módulo 12 prepara para leer el flujo de validación del proyecto 07. La evidencia práctica de ambos está en [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). |
+
+## Cobertura revisada desde `21b3ddd`
+
+Se leyeron encabezados, objetivos, prerrequisitos, ejemplos, retos y criterios de las presentaciones y sus 13 apuntes. Las 17 ampliaciones de los apuntes tienen pistas conceptual, de herramienta y de procedimiento, seguidas del solucionario razonado. Las evidencias de ejecución guiada anteriores se conservan por separado.
+
+| Módulo | Prerrequisito y alcance contrastados | Evidencia de dominio |
+| --- | --- | --- |
+| 01 · Configuración | Arranca con terminal y directorios. GitHub y autenticación introducen la diferencia entre cuenta y autoría. | Compara el origen y el valor efectivo local con una sola invocación `-c`. La consulta posterior conserva la identidad local. |
+| 02 · Commits | Parte de identidad local. Introduce disco, índice, `HEAD` e ignorados antes de la selección parcial. | En un archivo rastreado predice `MM` y demuestra con ambos diffs qué fragmento queda fuera del commit. |
+| 03 · Remotos | Parte de un commit válido. Describe `origin/main` y proporciona la regla de ancestro para la predicción de `--ff-only`; el grafo completo se estudia en M04. | Tras `fetch`, identifica la punta descargada y demuestra que el intento sin avance rápido conserva `HEAD`. |
+| 04 · Ramas | Parte de commits y referencias locales. Separa avance, merge explícito y squash. | Reconstruye A, B y C y cuenta padres tras cada estrategia. Las verificaciones de Git real contrastan estos resultados. |
+| 05 · Conflictos | Parte del merge de tres vías. La regeneración de `package-lock.json` es una ampliación opcional para cuando se conozca npm. | Explica las etapas 1–3. Aborta un add/add desde árbol limpio, repite y compara con modify/delete. |
+| 06 · Recuperación | Parte de índice, historial y distinción local/remota. | Distingue la punta, el índice y el disco antes y después de reset. Recupera el borrador y verifica si conserva la entrada de stash. |
+| 07 · Rebase | Parte del grafo, resolución de conflictos y referencias de rescate. El reto declara un commit base adicional para `HEAD~3`. | Combina dos commits privados, prueba igualdad de árbol y demuestra que abortar un rebase con conflicto restaura la punta previa. |
+| 08 · Colaboración | Parte de ramas y remotos. El revisor usa en el diff la referencia publicada, con un SHA por revisión. | Documenta el requisito eliminado y su reparación. Confirma que la revisión actualizada difiere de la inicial y que integra la punta revisada. |
+| 09 · Flujos y versiones | Parte de PR y estrategia de ramas. Clasifica impacto SemVer sobre el consumidor del proyecto. | Justifica una versión para una corrección, mejora y ruptura. Inspecciona el objeto `tag` y su commit. |
+| 10 · Diagnóstico | Parte de historial, recuperación y ramas. Separa culpabilidad, observación y reproducción. | Ejecuta bisect con una prueba fija, distingue un resultado incierto y traslada únicamente el parche elegido entre árboles. |
+| 11 · Seguridad | Parte de seguimiento e historia publicada. La firma y la configuración real se tratan como extensiones con requisitos propios. | Compara exclusión, índice y objetos históricos. Predice el resultado del hook descrito sin programarlo y justifica revocar ante una exposición real. |
+| 12 · CI | Parte de PR, checks y permisos. Node ejecuta herramientas ya preparadas. | Explica evento, trabajo y primer paso fallido. Reproduce rutas y órdenes; diagnostica con una traza ficticia el permiso que exigiría una operación de escritura alojada. |
+| 13 · Internos | Parte de snapshots, referencias e índice. | Demuestra dos nombres con igual blob y posteriormente tres contenidos en disco, índice y `HEAD`. Distingue inspección de conservación de objetos. |
+
+Fuentes de contraste para restauración, rebase, regresiones y sintaxis del workflow. [git-restore](https://git-scm.com/docs/git-restore) · [git-rebase](https://git-scm.com/docs/git-rebase) · [git-bisect](https://git-scm.com/docs/git-bisect) · [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+
+### Ejercicios y evaluaciones (`D-019`)
+
+Cada ficha tiene tres pistas graduadas y una solución separada para su reto. Las 13 fichas automáticas y las tres evaluaciones disponen además de su propia ayuda graduada. La última columna indica qué evidencia se ejecutó durante esta fase. Un contraste parcial de la competencia no acredita toda la redacción de un informe manual.
+
+| Ejercicio | Prerrequisito y criterio | Evidencia observada |
+| --- | --- | --- |
+| 01 | M01 · diferencia alcance y origen | Consulta temporal `-c`, clave inexistente y persistencia local. Corrector de tres campos. |
+| 02 | M02 · confirma solo lo preparado | `MM`, commit e inspección de la edición pendiente. Corrector de tres campos. |
+| 03 | M02 · distingue estados e historial | Cinco misiones de la terminal, rechazo de ruta inválida y reinicio en navegador. |
+| 04 | M02 · distingue regla e índice | La excepción bajo directorio excluido se contrasta con `check-ignore`; corrección sin pérdida en las variantes P02. |
+| 05 | M03 · separa fetch de integración y push | Dos clones y seguimiento. Demostración de navegador y tres campos del corrector. |
+| 06 | M02–04 · disco, índice e historia | Diferencias de índice y disco contrastadas con Git. Selección de las tres comparaciones en el corrector. |
+| 07 | M02 · selecciona un fragmento | Entrada `y/n` a `git add -p`, índice, commit y archivo físico verificados. |
+| 08 | M04–05 · cuenta padres y decide estrategia | Git real reproduce avance, merge explícito y squash; corrector acepta conteos equivalentes. |
+| 09 | M04–05 · mide divergencia | `rev-list` y rechazo `--ff-only` contrastados con dos clones y ramas divergentes. |
+| 10 | M05 · resuelve modify/delete | Estados del índice en conflicto y resolución proyectados con Git. Simulador rechaza marcadores sin resolver. |
+| 11 | M03–05 · conserva ambos aportes ante rechazo | Git real rechaza la publicación y conserva ambos cambios tras integrar. Corrector rechaza secuencias incompletas o invertidas. |
+| 12 | M06 · recupera commit y borrador | Reflog, reset y stash verificados. Simulador conserva la entrada tras apply. |
+| 13 | M07–08 · reordena historia privada y prueba el árbol | Rebase interactivo combina dos commits, preserva el árbol y recupera la punta tras abortar un conflicto independiente. |
+| 14 | M09 · clasifica tres impactos independientes | Generador verifica PATCH, MINOR y MAJOR y el corrector comprueba versiones y marca de ruptura. |
+| 15 | M08 · vincula comentario y cambio publicado | Dos clones, diff desde base común y SHA revisado antes y después en P04. La revisión remota alojada corresponde a H-082. |
+| 16 | M10 · distingue hallazgo y causa | `grep` y `blame` comparados con Git real, con y sin separador según la sintaxis. |
+| 17 | M10 · separa diagnóstico y traslado de parche | Bisect identifica el primer fallo y cherry-pick conserva un solo padre. |
+| 18 | M11 · distingue el archivo actual del histórico | Regla, índice y persistencia en historia comprobados con marcador ficticio. Corrector de respuesta ante incidente. |
+| 19 | M12 · diagnostica por SHA | Dos variantes de P07 con estados válido, roto y restaurado. Permisos de escritura se analizan con trazas ficticias. |
+| 20 | M13 · compara blob, índice y árbol | Dos rutas comparten SHA; al editar y preparar se observan tres identificadores y dos diffs distintos. |
+| 21 | M10–13 · diagnostica dos árboles y sus índices | Chrome aceptó alternativas de los cinco incidentes y conservó el estado ante errores. Las variantes P08 verifican ramas y árboles separados. |
+| 22 | M10 · admite una revisión indeterminada | Git devolvió más de un candidato con `bisect skip` y recuperó la punta con `bisect reset`. |
+
+| Evaluación | Entrada y criterio | Resultado observado |
+| --- | --- | --- |
+| Fundamentos | M01–04 · cinco comprobaciones más evidencia práctica independiente | Navegador rechaza el intento vacío, acepta `--staged`, conserva foco al reordenar y recupera aprobación tras recargar. |
+| Intermedio | M05–09 · cinco comprobaciones de recuperación, revisión y versión | Navegador acepta `git add -- titulo.txt` y `v2.5.0`, comprueba las dos evidencias de revisión y recupera la aprobación. |
+| Avanzado | M01–13 · siete comprobaciones y práctica de diagnóstico | Navegador valida el resultado completo y recupera aprobación. Git real contrasta por separado staging, divergencia, conflictos, bisect y objetos. |
+
+Las variantes de los ocho proyectos y los doce retos del centro se registran individualmente en [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). Las decisiones argumentadas y el dominio del estudiante requieren revisar sus propias entregas.

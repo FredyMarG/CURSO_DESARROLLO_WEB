@@ -227,4 +227,22 @@ Cambios en `d25d4e5` para numeración y enlaces, y en `01dc901` para las guías 
 | Terminal en Windows | Guías literales de los proyectos 07 y 08 y 26 recorridos de laboratorio (13 módulos en PowerShell y Git Bash). [Salidas verificadas](EVIDENCIAS_LABS_GIT.md). |
 | Inspección visual | Chrome a 900 px, con apertura directa desde disco y red bloqueada. Se comprobó la carga de Outfit y el estilo de cápsula en índice, Laboratorios y Documentación. |
 
-La preparación como curso modelo sigue pendiente de revisión pedagógica por archivo, comprobaciones específicas de variantes ampliadas, métricas comparables de rendimiento, lector de pantalla, práctica de cuenta autorizada y aprobación independiente. No se ha emitido la etiqueta de lanzamiento.
+Al llegar a `21b3ddd` seguían pendientes la revisión pedagógica por archivo, las variantes ampliadas, el rendimiento, el lector de pantalla y la práctica de cuenta autorizada. La fase posterior actualiza estos estados a continuación.
+
+## Segunda revisión pedagógica a partir de `21b3ddd`
+
+La revisión independiente de `21b3ddd` aprobó H-084 a H-087 técnicamente y mantuvo abierta la aceptación integral. El curso conserva 135 archivos y el catálogo general 192 registros. Entorno local de la validación: Windows, Git 2.52.0.windows.1, Node.js 25.6.0 y Chrome 158.0.8127.88.
+
+| Comprobación | Evidencia de esta fase |
+| --- | --- |
+| Inventario | 135 rutas contrastadas 1 a 1 y 135 hashes SHA-256 distintos. [Registros individuales](INVENTARIO_GIT.md) |
+| D-018 y D-019 | 13 módulos y 22 ejercicios contrastados; ayudas graduadas y soluciones para prácticas. Los escenarios de Git real incluyen 16 variantes diferentes de proyecto y los 12 retos del centro. [Matriz](MATRIZ_PEDAGOGICA_GIT.md) · [Evidencias](EVIDENCIAS_LABS_GIT.md) |
+| Correctores | Revisión por pregunta y tipo de entrada, alternativas Git contrastadas en terminal, cinco incidentes con equivalencias y SemVer con compatibilidad de sesiones anteriores. |
+| Reflujo y accesibilidad | Chrome con red bloqueada y apertura `file://`: cinco vistas por Tab y Mayús+Tab a 320 CSS px; a 640 CSS px con escala del dispositivo 2 se contrastaron títulos con sus fondos de color compuestos (entre 18,04:1 y 18,85:1). El árbol expone regiones `status` incluso al iniciar vacío. Son muestras de la paleta inicial y títulos; falta prueba anunciada con lector de pantalla y cobertura de todas las paletas y controles. |
+| Iconos | Chrome decodificó seis SVG bajo un prefijo y con red bloqueada. Se verificaron proporción cuadrada, área opaca y esquinas transparentes. El portal de GitHub utiliza la copia local desde el inicio. |
+| Peso de fuentes | Medición UTF-8 con LF, sin compresión, de `21b3ddd` a `098820c`. HTML 587 702 → 591 586 B, CSS 287 110 → 287 878 B y JS 585 144 → 590 757 B. Incluye comentarios y las guías generadas; no es una medición de carga ni consumo en el navegador. |
+| Organización | Las 30 utilidades de `git-ui-utils.css` tienen referencias fuera de su definición. Se comprobó también el uso de variables de estilos desde scripts compartidos antes de considerar eliminarlas. |
+| Regresión local de `098820c` | Copia temporal obtenida con `git archive`. Pasaron 49 pruebas de validadores, progreso, curso y tareas de Node, 42 con Git real, 701 comprobaciones de Chrome para Git y 18 del recorrido general. Catálogo y sintaxis con 0 errores; enlaces con 0 errores y 2 advertencias de ejemplo en una plantilla. |
+| H-082 | Pendiente de una cuenta y repositorio autorizados para prácticas alojadas; los remotos de todos los escenarios ejecutados son locales. |
+
+H-081 conserva abierta la revisión explicativa exhaustiva. H-082 y H-083 requieren evidencia en su entorno de práctica. La aprobación integral y la etiqueta de lanzamiento siguen pendientes.

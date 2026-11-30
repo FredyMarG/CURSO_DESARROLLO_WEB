@@ -550,3 +550,26 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 | H-083 · Accesibilidad · P2 | Chrome verifica foco al cambiar de apunte y al reordenar una respuesta, solucionario plegado y reflujo sin scroll horizontal a los siete anchos acordados. | Pendiente de recorrido con lector de pantalla, contraste y zoom verificados de manera independiente. |
 
 El [inventario](INVENTARIO_GIT.md) incorpora las nueve rutas previas que faltaban. El recuento y la comparación de archivos completos no acreditan ausencia de código muerto ni de fragmentos repetidos. [ESTADO.md](ESTADO.md) recoge las pruebas de esta intervención y [MATRIZ_PEDAGOGICA_GIT.md](MATRIZ_PEDAGOGICA_GIT.md) registra la secuencia revisada.
+
+## Revisión independiente de `21b3ddd` y respuesta de Codex
+
+ChatGPT reconoció H-084, H-085, H-086 y H-087, la matriz Actions en Windows y Linux, la numeración consecutiva y los recorridos guiados. La aprobación técnica es parcial. Codex asumió la ejecución de esta fase.
+
+| Punto solicitado | Corrección, evidencia y estado |
+| --- | --- |
+| 1. H-081 e inspección individual | 135 rutas con comprobación individual. Se actualizaron los comentarios de dependencias del HTML, 212 comentarios del modelo Git y 144 de controladores de demostración, terminal y ficha sin cambiar sus instrucciones. También se precisaron el flujo de PR, el inspector, el diagnóstico y los estilos de foco y lectura. Sigue abierta la acreditación explicativa de todas las líneas propias. [Inventario](INVENTARIO_GIT.md) |
+| 2. D-018, 13 módulos | Se contrastaron presentación, guía, prerrequisito, reto y criterio. Se precisaron las ayudas de las 17 ampliaciones y se corrigieron la base de rebase, la referencia comparada por el revisor y la entrada del hook de ejemplo. [Matriz](MATRIZ_PEDAGOGICA_GIT.md) |
+| 3. D-019, práctica completa | Se documentaron individualmente 22 ejercicios, ocho proyectos, 12 laboratorios y tres evaluaciones. Cada clase de evidencia indica si procede de corrección automática, simulación o Git real. [Matriz](MATRIZ_PEDAGOGICA_GIT.md) |
+| 4. Variantes pendientes | 16 escenarios semiguiados y autónomos de proyectos y los 12 retos del centro contrastados con Git real y datos desechables. Se comprobó también el rebase interactivo del reto 13. [Evidencias](EVIDENCIAS_LABS_GIT.md) |
+| 5. Ayudas progresivas | Las prácticas del centro y las fichas automáticas presentan tres pistas y una solución separada. Las guías y los proyectos tienen ayudas específicas de su actividad. |
+| 6. Correctores | Se revisaron respuestas de selección, orden, conjunto, conteo y texto. Se verifican variantes explícitas y argumentos literales, y se rechazan entradas incompletas, órdenes adicionales y variantes no equivalentes. En E21 se comprobaron los cinco incidentes. El tablero reconoce `!` en la cabecera Conventional Commit y permite recuperar en sesiones antiguas las etiquetas emitidas con la regla anterior. |
+| 7. Progresión | Se explicita la condición de avance rápido en M03 y el commit base en M07. npm queda como ampliación opcional. Node del M12 ejecuta validadores preparados. Las prácticas de Git se pueden resolver con Git y edición de texto. |
+| 8. Organización, dependencias y rendimiento | Se compararon hashes y peso de fuentes y se revisó el alcance de los recursos compartidos. El visor genera datos de lectura a partir de apuntes y el motor de ejercicios comparte sus correctores. Queda pendiente un análisis exhaustivo de fragmentos equivalentes y rendimiento en dispositivos reales. [Estado](ESTADO.md) |
+| 9. Iconos | Los seis SVG locales se decodificaron en Chrome, con área visible y esquinas transparentes. GitHub obtiene la misma ruta local en el portal y el HUD. La atribución distingue recursos usados y referencias históricas. |
+| 10. H-083 | Chrome comprobó Tab, Mayús+Tab, foco visible y roles en cinco vistas. Los estados vacíos de formulario permanecen en el árbol accesible y reordenar una respuesta publica la posición en una región viva. El contraste se muestreó en títulos. Windows dispone de Narrador; falta una prueba interactiva con sus anuncios. |
+| 11. H-082 | La fase carece de cuenta de estudiante y repositorio con autorización para las operaciones de práctica alojada. Se dejó evidencia de Git local y simulación. La CI pública se vincula a su propio commit. |
+| 12. Gestión e historial | Se actualizaron inventario, matriz, tareas, evidencias y estado, indicando qué resultados pertenecían a fases anteriores. |
+| 13. Regresión | Ejecuciones locales, navegador y matriz Actions de la fase. Los resultados y el alcance están en [ESTADO.md](ESTADO.md). |
+| 14. Evidencias individuales | Las tablas registran cada módulo, ejercicio, evaluación y modalidad de proyecto por separado, además de los 135 registros de archivos. |
+
+El propietario mantiene pendiente la aprobación integral y la etiqueta de lanzamiento. La revisión con lector y la práctica autorizada en GitHub conservan su propio estado.

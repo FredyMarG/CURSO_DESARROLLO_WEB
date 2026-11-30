@@ -90,7 +90,7 @@ Se ejecutaron literalmente los bloques guiados de Markdown en Windows PowerShell
 | 07. Auditoría de integración continua | En PowerShell `22b151d` → `f75037e` → `1689251`. En Git Bash `3280dc4` → `ccb3dfd` → `b3ad10e`. Ambas secuencias dieron salida `0` → `1` → `0`. El fallo indicó `practica-ci.html:1` y destino `inexistente-ci.md`. | Los tres estados tienen SHA propio. El diff identifica el cambio. La matriz y los permisos se revisaron en `checks.yml`. La ejecución de práctica alojada requiere otro repositorio autorizado. |
 | 08. Mantenimiento de múltiples versiones | En ambas consolas Git presentó `main` y `mantenimiento/1.x` en árboles distintos. `git show` devolvió el texto corregido en `v1.0.1` y `v2.0.1`. `novedades.txt` apareció únicamente en `v2.0.1`. El segundo clon mostró `origin/main`, `origin/mantenimiento/1.x` y las etiquetas `v1.0.0`, `v1.0.1`, `v2.0.0` y `v2.0.1`. | El resultado verifica separación, corrección selectiva, etiquetado y publicación local. |
 
-Las variantes semiguiada y autónoma de los proyectos 07 y 08 conservan su propia comprobación pendiente. Los resultados 01–06 de las secciones anteriores son históricos.
+En `21b3ddd` seguía pendiente la comprobación semiguiada y autónoma de los proyectos 07 y 08. La sección 7 recoge el resultado posterior. Los resultados 01–06 de las secciones anteriores son históricos.
 
 ## 6. Reejecución de los laboratorios de los 13 módulos
 
@@ -111,3 +111,39 @@ El 30 de noviembre de 2026 se ejecutaron los 26 bloques `Opción A` y `Opción B
 | 11. Seguridad | La salida final mostró `!! .env` y confirmó la incorporación de `.env.example` y `.gitignore`. Se usaron valores ficticios. |
 | 12. CI | `check-links` y `check-frontend-syntax` devolvieron código `0` en ambas consolas. |
 | 13. Internos | `a.txt` y `b.txt` compartieron blob al contener los mismos bytes. Editar `b.txt` cambió su identificador y preservó el de `a.txt`. |
+
+## 7. Escenarios semiguiados y autónomos reproducidos con Git real
+
+La batería `node --test scripts/git-labs.test.cjs` ejecutó 16 escenarios de proyecto distintos. Se pueden repetir solos con `--test-name-pattern variante`. Cada caso prepara sus propias entradas, usa un entorno temporal y verifica su modalidad mediante comandos de Git y comprobaciones de archivos. Las etapas guiadas y las prácticas en GitHub alojado conservan evidencias propias.
+
+| Proyecto | Variante semiguiada | Variante autónoma |
+| --- | --- | --- |
+| 01 · Repositorio personal | `docs/bienvenida` se integró por avance rápido. El clon verificó dos commits y ausencia de `borrador.tmp`. | Se agregaron bienvenida y contactos en commits separados. El clon verificó tres commits, README actualizado y que el borrador permaneció solo en la copia inicial. |
+| 02 · Inspector | Una regla de `logs/*.log` excluyó el ruido y su excepción conservó `conservar.log`. El archivo rastreado retirado siguió en disco. | Primero se comprobó que `logs/` impedía la excepción. Se corrigió a `logs/*`, se verificó el índice y se contrastaron los tres incrementos de SemVer de forma independiente. |
+| 03 · Flujos | `feature/manual` → `develop` → `release/1.1.0`. El hotfix llegó al historial de `develop` y a `v1.1.1`. | Se publicó `v1.0.1` en un remoto local. La etiqueta contenía el parche urgente y excluía `ejemplos.txt`. La mejora siguió en `develop`. |
+| 04 · Colaboración | La comparación inicial mostró la eliminación de Seguridad. El autor publicó otro SHA y el merge tuvo ese SHA como segundo padre. | Una contribución adicional causó conflicto. Se comprobaron etapas, se conservaron las dos instrucciones y se publicó un merge con la revisión verificada. |
+| 05 · Recuperación | `HEAD@{1}` identificó B. Bisect encontró el tercer commit como primer fallo. `stash apply` recuperó el borrador y mantuvo su entrada. | La rama `hotfix` se mantuvo separada hasta después del diagnóstico. `cherry-pick` trasladó `correccion.txt` y la referencia `respaldo` mantuvo su SHA. |
+| 06 · Entrega | El validador pasó de `1` a `0`. Se publicó `v1.1.0` hacia el remoto local y la etiqueta apuntó al SHA integrado. | Se integraron el manual y una aportación divergente, se excluyó `.env.ficticio` y una corrección posterior produjo `v1.1.1` conservando el SHA de `v1.1.0`. |
+| 07 · CI | El enlace inválido devolvió `1` y su ruta. Se distinguieron directorio inexistente y herramienta ausente. El destino restaurado devolvió `0`. | El recurso faltante se añadió en otro commit. Se verificaron tres SHA distintos, diagnóstico sobre la revisión defectuosa y `0` en la reparada. |
+| 08 · Mantenimiento | Un manual con errata se corrigió en dos ramas mediante cherry-pick. La segunda copia verificó las cuatro etiquetas y la mejora exclusiva de 2.x. | El paso faltante del instalador quedó documentado en ambos árboles. El clon verificó ausencia del instalador nuevo en `v1.0.1` y presencia en `v2.0.1`. |
+
+Los escenarios verifican el comportamiento y las evidencias de estado. La explicación escrita, las justificaciones y el dominio individual son criterios para evaluar una entrega real del estudiante.
+
+## 8. Retos adicionales del centro y contrastes de ejercicios
+
+| Laboratorio | Comprobación ejecutada |
+| --- | --- |
+| Fundamentos | `MM README.md` antes del commit; `HEAD` contenía la edición preparada y el diff conservaba la edición pendiente. |
+| Configuración | La invocación `-c` devolvió Temporal, el valor local persistió y una clave inexistente devolvió `1`. |
+| Historial | `HEAD~2` falló en dos commits y `HEAD~1` identificó el primero. La punta se mantuvo. |
+| Remotos | Publicar sin `-u` y con `push.autoSetupRemote=false` dejó el seguimiento vacío. Se estableció `origin/main` y se verificó el SHA. |
+| Ramas | `--ff-only` rechazó dos puntas divergentes sin mover `HEAD`. La fusión posterior conservó ambos padres y los tres archivos. |
+| Conflictos | Add/add produjo etapas `2` y `3`. `--abort` repuso el árbol limpio. La repetición terminó con ambas aportaciones y sin entradas sin fusionar. |
+| Recuperación | Reset soft trasladó `HEAD` a A y conservó el contenido B en disco e índice. Reflog y rama respaldo permitieron recuperar B. |
+| Colaboración | Con base común, dos clones divergentes produjeron rechazo de publicación y `1/1` en la comparación. La fusión y publicación posteriores conservaron ambos archivos. |
+| Seguridad | Una ruta ya rastreada permaneció en el índice tras añadir la regla. Tras retirarla quedó en disco e ignorada y su commit previo seguía siendo verificable con material ficticio. |
+| Automatización | El enlace roto devolvió `1` y nombró el destino. Crear el recurso o corregir la referencia devolvió `0`. |
+| Internos | Un identificador inválido falló. El identificador obtenido de `HEAD:manual.txt` devolvió `blob` y el contenido esperado. |
+| Entrega | La etiqueta anotada se verificó primero sobre A y luego sobre B tras recrearla en el repositorio temporal que nunca la había publicado. |
+
+En E13 se automatizó la selección en el editor de secuencia para ejecutar `rebase -i` real. Quedaron dos commits desde la base y `git diff respaldo HEAD` quedó vacío. El ensayo de conflicto verificó que `--abort` restaura la punta. E16 contrastó `git grep -n` y `git blame -L` con los separadores admitidos. E20 comprobó los tres identificadores de una ruta modificada en Git real.
