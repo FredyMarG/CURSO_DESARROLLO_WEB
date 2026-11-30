@@ -165,3 +165,7 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 
 - [x] H-081 parcial: documentación contextual del cuestionario y modelo de recuperación y utilidades CSS.
 - [ ] Validar el commit y continuar la revisión semántica restante.
+
+
+- [x] H-081 parcial: explicar recorrido de ancestros, montaje de correctores y migración de progreso.
+- [ ] Revisar secciones restantes de los motores, explicaciones HTML y ejecutar validadores.

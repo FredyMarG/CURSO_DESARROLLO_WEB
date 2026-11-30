@@ -102,7 +102,9 @@
                 const canon = 'GIT y GITHUB/' + resolverRutaCanonica(ultimoGit);
                 // Escribe únicamente si la ruta almacenada aún era histórica; en 2.ª ejecución canon === ultimoGit.
                 if (canon !== ultimoGit) {
+                    // Sustituye el valor histórico sin crear otra clave de almacenamiento.
                     storage.setItem(resumeKey, canon);
+                    // Incrementa el contador solo después de una escritura que no lanzó excepción.
                     migrated += 1;
                 }
             }
@@ -121,7 +123,9 @@
                         const canonHref = 'GIT y GITHUB/' + resolverRutaCanonica(parsed.href);
                         // Solo actualiza si el href cambió; evita escrituras redundantes en ejecuciones repetidas.
                         if (canonHref !== parsed.href) {
+                            // Spread conserva los metadatos del registro y la última propiedad href sustituye la antigua.
                             storage.setItem('curso_web_last_module', JSON.stringify({ ...parsed, href: canonHref }));
+                            // Cuenta esta actualización independiente de la clave dedicada del curso.
                             migrated += 1;
                         }
                     }
@@ -154,12 +158,16 @@
                             const existing = progress[canonKey];
                             // Si no había registro previo válido, mueve el valor tal cual a la clave canónica.
                             if (!existing || typeof existing !== 'object') {
+                                // Reutiliza el valor histórico cuando no hay un objeto canónico que fusionar.
                                 progress[canonKey] = value;
                             } else {
                                 // Ante colisión, conserva las propiedades nuevas y mantiene `completed: true` si alguna lo era.
                                 progress[canonKey] = {
+                                    // Primero copia los datos antiguos para conservar campos que no aparezcan en el registro actual.
                                     ...value,
+                                    // Las propiedades canónicas prevalecen en conflictos ordinarios.
                                     ...existing,
+                                    // La finalización es acumulativa: basta un indicador verdadero en cualquiera de los registros.
                                     completed: Boolean(existing.completed || (value && value.completed))
                                 };
                             }

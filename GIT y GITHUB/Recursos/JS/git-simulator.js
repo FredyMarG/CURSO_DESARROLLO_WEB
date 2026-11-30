@@ -63,11 +63,15 @@
         const pending = [head(state)];
         // Registra cada SHA visitado porque dos ramas pueden llegar al mismo ancestro tras una fusión.
         const seen = new Set();
+        // Continúa mientras queden referencias por visitar; shift y unshift dan prioridad a los padres recién descubiertos.
         while (pending.length) {
             const id = pending.shift(); // Saca la siguiente referencia pendiente para visitar sus padres.
             if (!id || seen.has(id)) continue; // Omite referencias vacías o commits ya visitados en merges.
+            // Resuelve el identificador en el diccionario de commits del modelo.
             const commit = state.commits[id];
+            // Añade el objeto completo al historial que consume la interfaz.
             result.push(commit);
+            // Marca el identificador antes de recorrer los padres para no duplicar ancestros compartidos.
             seen.add(id);
             pending.unshift(commit.parent, commit.mergeParent); // Conserva prioridad del primer padre antes del mergeParent.
         }
@@ -146,9 +150,11 @@
      * @param {string} action Descripción corta del movimiento para el reflog.
      */
     function updateHead(state, id, action) {
+        // Registra primero la punta antigua y la nueva; unshift deja la transición más reciente al comienzo.
         state.reflog.unshift({ before: head(state), after: id, action });
         // Una rama activa recibe el movimiento en su puntero. En detached se actualiza HEAD directamente.
         if (state.branch) state.branches[state.branch] = id;
+        // Sin rama activa, el movimiento cambia únicamente la referencia directa de HEAD.
         else state.detached = id;
     }
 

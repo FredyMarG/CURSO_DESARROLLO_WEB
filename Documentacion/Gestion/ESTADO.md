@@ -280,3 +280,8 @@ Cinco recursos inspeccionados, cuatro con comentarios ampliados y una actividad 
 ### H-081 — ampliación de recuperación
 
 Tres archivos revisados y comentados con mayor precisión; actividad de reconstrucción añadida. Pendiente validación técnica y revisión de los archivos restantes.
+
+
+### H-081 — motores compartidos
+
+Tres archivos con documentación ampliada; práctica transversal incorporada. Pendientes las secciones restantes del simulador, otros controladores y validación del commit.

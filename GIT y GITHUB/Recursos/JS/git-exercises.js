@@ -512,6 +512,7 @@
         const info = node('p');
         // El identificador une la explicación con el grupo semántico aunque el enfoque esté en uno de sus controles.
         info.id = 'resultado-' + index;
+        // Referencia el párrafo por ID para que la descripción del grupo incluya la corrección asociada.
         wrapper.setAttribute('aria-describedby', info.id);
         // Cada rama agrega read y reset con la misma interfaz, aunque sus controles HTML sean diferentes.
         const control = { info };
@@ -537,6 +538,7 @@
                 up.addEventListener('click', () => {
                     // Mover la entrada real actualiza de una vez el orden visual y el que lee el formulario.
                     if (entry.previousElementSibling) {
+                        // insertBefore mueve el nodo existente delante de su hermano; no crea una copia ni pierde listeners.
                         list.insertBefore(entry, entry.previousElementSibling);
                         // El índice visual se cuenta desde uno para coincidir con la lista ordenada.
                         info.textContent = item + '. Posición ' + ([...list.children].indexOf(entry) + 1) + ' de ' + list.children.length + '.';
@@ -566,12 +568,13 @@
                 const input = node('input');
                 // Las casillas son independientes y permiten comprobar conjuntos sin depender del orden.
                 input.type = 'checkbox';
-                // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+                // El valor interno identifica la alternativa aunque cambie su posición visual.
                 input.value = value;
                 // Asocia la descripción a la casilla al situar ambos dentro de su etiqueta.
                 choice.append(input, ' ' + value);
                 // El salto separa visualmente las opciones de un mismo grupo.
                 wrapper.append(choice, node('br'));
+                // Conserva una referencia a cada casilla para leer checked y restaurarlo sin buscar otra vez en el DOM.
                 inputs.push(input);
             }
             // Lee el valor original de cada casilla marcada sin incluir las opciones descartadas.
@@ -583,7 +586,7 @@
             const input = node(kind === 'select' ? 'select' : 'input');
             // Incluye el índice en el identificador para distinguir preguntas de la misma ficha.
             input.id = 'respuesta-' + index;
-            // Sincroniza el atributo del elemento con su función o estado en la interfaz.
+            // Proporciona al control un nombre accesible a partir del enunciado de la pregunta.
             input.setAttribute('aria-label', label);
             // Los campos individuales deben contener una respuesta para que el navegador permita enviar.
             input.required = true;
@@ -612,11 +615,12 @@
             wrapper.append(input);
             // Entrega el valor real para decidir equivalencias sin consultar otra vez el DOM.
             control.read = () => input.value;
-            // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+            // Restablece el campo vacío sin eliminar su nodo ni el logro persistido de intentos anteriores.
             control.reset = () => { input.value = ''; };
         }
         // Muestra el resultado junto al grupo al que se refiere la corrección.
         wrapper.append(info);
+        // Mantiene la correspondencia por índice entre campos, lectores, reinicios y resultados.
         controls.push(control);
         // Deja los grupos en el mismo orden que los datos de la ficha.
         form.append(wrapper);
@@ -664,9 +668,11 @@
     guided.append(node('h2', isAssessment ? 'Evaluación automática' : 'Práctica interactiva'));
     // Los cuatro bloques empiezan plegados para que la ayuda revele la cantidad de información que el estudiante elija.
     const [tool, procedure] = steps[id];
+    // La solución es un desplegable separado de las pistas; abrirlo no cambia la puntuación.
     const solution = details('4. Solución razonada', exercise.solution);
     // El atributo permite probar y localizar el solucionario aunque cambien los títulos o las ayudas anteriores.
     solution.dataset.gitSolution = '';
+    // Agrupa formulario, ayudas graduadas y variante en un fragmento antes de insertarlos en la página.
     guided.append(form, details('1. Pista conceptual', exercise.hint), details('2. Pista de herramienta', tool),
         details('3. Pista de procedimiento', procedure), solution, details('Variante de práctica', exercise.variant));
     // Busca la ampliación manual dentro de esta ficha; las páginas antiguas pueden no contenerla.

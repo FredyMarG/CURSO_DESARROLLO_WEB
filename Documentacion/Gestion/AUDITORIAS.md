@@ -602,3 +602,8 @@ Rol: IA pedagógica y ejecutora. Inspección de git-inspector.js, cherry-pick.js
 ### H-081 — revisión focalizada de recuperación y utilidades
 
 Se revisaron actividad.js y rescate-modelo.js del ejercicio de recuperación, y git-ui-utils.css. Se sustituyeron comentarios genéricos por explicaciones sobre índices, datos, eventos, persistencia, espaciado y dimensionamiento. Se añadió práctica optativa a la matriz. No se modificaron instrucciones ejecutables ni declaraciones CSS; no se ejecutaron pruebas de esta revisión. H-081 permanece abierto.
+
+
+### H-081 — motores compartidos
+
+Rol: IA pedagógica y ejecutora. Se inspeccionaron recorrido y migración, montaje de correctores y la sección inicial del simulador (grafo, estados y referencias). Se ampliaron comentarios sobre recorrido de ancestros, referencias DOM, accesibilidad y fusión de datos históricos. Se añadió actividad optativa a la matriz. No se modificaron instrucciones ejecutables. No se ejecutaron pruebas en esta intervención; no se certifica cobertura completa de estos motores ni cierre de H-081.
