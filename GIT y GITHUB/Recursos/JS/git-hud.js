@@ -205,7 +205,7 @@
     techMark.className = 'course-nav-icon course-tech-mark';
     // Reutiliza la imagen sólida de Flaticon de la pestaña, con respaldo local.
     const tabIconName = /github|pull.requests?/i.test(current?.label || '') ? 'github' : 'git';
-    const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"}; // Marcas sólidas de Flaticon.
+    const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"528/528257","css3":"528/528255","js":"10868/10868443","node":"5968/5968322"}; // Marcas sólidas de Flaticon.
     const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg'); // Respaldo local.
     techMark.addEventListener('error', () => { techMark.src = localIcon; }, { once: true }); // Recupera el SVG cuando no hay conexión.
     techMark.src = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[tabIconName] + '.png'; // Imagen tecnológica sin marco añadido.

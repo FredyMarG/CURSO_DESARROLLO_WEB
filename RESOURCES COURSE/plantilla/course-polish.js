@@ -93,7 +93,7 @@
         else if (courseFolder === 'NODE') icon = 'node'; // Usa el hexágono de Node.js.
         else if (courseFolder === 'HTML y CSS') icon = /html/.test(key) && !/css/.test(key) ? 'html5' : 'css3'; // Distingue los escudos HTML y CSS.
         const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Reutiliza el enlace existente.
-        const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"}; // Identificadores de las imágenes Flaticon usadas en el portal.
+        const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"528/528257","css3":"528/528255","js":"10868/10868443","node":"5968/5968322"}; // Identificadores de las imágenes Flaticon usadas en el portal.
         const localIcon = encodeURI(`${toPortalRoot}RESOURCES COURSE/assets/icons/${icon}.svg`); // Alternativa local.
         link.addEventListener('error', () => { link.type = 'image/svg+xml'; link.href = localIcon; }, { once: true }); // Respaldo si la imagen no carga.
         link.type = 'image/png'; // Las imágenes de Flaticon son PNG.

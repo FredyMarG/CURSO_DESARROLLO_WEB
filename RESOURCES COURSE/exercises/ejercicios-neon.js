@@ -16,7 +16,7 @@
         const prefix = '../'.repeat(segments.length - 1 - root); // Regresa a la raíz general.
         const name = {NODE:'node', JAVASCRIPT:'js', 'HTML y CSS':'css3', 'GIT y GITHUB':'git'}[segments[root]]; // Selecciona la marca correspondiente.
         const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Reutiliza el favicon existente.
-        const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"}; // Identificadores de las marcas utilizadas en el portal.
+        const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"528/528257","css3":"528/528255","js":"10868/10868443","node":"5968/5968322"}; // Identificadores de las marcas utilizadas en el portal.
         const fallback = encodeURI(prefix + 'RESOURCES COURSE/assets/icons/' + name + '.svg'); // Ruta de respaldo.
         link.addEventListener('error', () => { link.type = 'image/svg+xml'; link.href = fallback; }, { once: true }); // Alternativa sin conexión.
         link.type = 'image/png'; // Formato de Flaticon.
@@ -211,7 +211,7 @@
     techMark.className = 'course-nav-icon course-tech-mark';
     // Reutiliza la imagen sólida de Flaticon de la pestaña, con respaldo local.
     const tabIconName = 'js';
-    const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"}; // Marcas sólidas de Flaticon.
+    const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"528/528257","css3":"528/528255","js":"10868/10868443","node":"5968/5968322"}; // Marcas sólidas de Flaticon.
     const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg'); // Respaldo local.
     techMark.addEventListener('error', () => { techMark.src = localIcon; }, { once: true }); // Recupera el SVG cuando no hay conexión.
     techMark.src = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[tabIconName] + '.png'; // Imagen tecnológica sin marco añadido.
