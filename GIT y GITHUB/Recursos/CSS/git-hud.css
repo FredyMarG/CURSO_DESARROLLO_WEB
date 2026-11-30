@@ -252,8 +252,10 @@ body.git-exercise-ui {
     --exercise-line: rgba(240,80,50,.32); /* Equivale al borde neón suave de JS 09. */
     --exercise-panel: rgba(20,16,20,.88); /* Traslada el cristal oscuro cálido al acento Git. */
     --exercise-ink: #f8fafc; /* Mantiene el texto principal claro. */
-    background-color: #0b080b; /* Fondo oscuro con matiz coral, equivalente al fondo cálido JS. */
-    background-image: radial-gradient(circle at 14% 12%, rgba(240,80,50,.18), transparent 42%), radial-gradient(circle at 86% 84%, rgba(251,113,133,.12), transparent 44%); /* Halos suaves sin alterar los componentes. */
+    background-color: #0b080b; /* Base oscura de la opción Naranja ambiental. */
+    background-image: linear-gradient(180deg, transparent, rgba(11, 8, 11, .93)), linear-gradient(90deg, rgba(251, 146, 60, .16) 1px, transparent 1px), linear-gradient(0deg, rgba(251, 146, 60, .16) 1px, transparent 1px), radial-gradient(ellipse at 0% 35%, #813b16, #0b080b 100%); /* Cuadrícula naranja fina que se desvanece hacia abajo e iluminación lateral cálida. */
+    background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%; /* Cuadros de 32 píxeles, como en la opción elegida. */
+    background-attachment: fixed; /* Conserva la iluminación ambiental al recorrer la guía. */
     color: var(--exercise-ink); /* Contraste para instrucciones y etiquetas. */
 }
 body.git-exercise-ui main:is(.wrap,.git-practice) {
@@ -331,7 +333,7 @@ body.git-exercise-ui main.git-practice {
 
 /* Ajustes de coherencia con JS 09: misma superficie, separación y lectura en todos los formatos. */
 body.git-exercise-ui {
-    background-size: auto, auto; /* Los halos ocupan la ventana completa; elimina el mosaico de 26px heredado de los simuladores. */
+    background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%; /* Mantiene la misma cuadrícula y degradados que la guía de ejercicios. */
     font-family: var(--git-label-font, system-ui, sans-serif); /* Usa el archivo Outfit local en todas las fichas. */
 }
 .git-exercise-ui .glow {
