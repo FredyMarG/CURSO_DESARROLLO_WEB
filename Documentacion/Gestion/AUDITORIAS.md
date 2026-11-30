@@ -582,3 +582,8 @@ El propietario mantiene pendiente la aprobación integral y la etiqueta de lanza
 La corrección `cb40352` evita anunciar una copia inexistente en el kit del proyecto 06: espera la promesa del portapapeles y, ante fallo, selecciona el texto para copia manual. La región de respuesta tiene role=status. Se precisaron comentarios de los módulos 08 y 09. La nueva CI se debe comprobar antes de certificar esta revisión; no se ha realizado aquí una prueba de navegador ni lector de pantalla.
 
 H-081 continúa abierto hasta revisar todas las declaraciones y controladores propios. H-082 requiere un repositorio de práctica autorizado. H-083 exige evidencia de anuncios con lector de pantalla real y contraste completo. Las métricas de carga antes/después requieren mediciones reproducibles; el traslado de la herramienta no acredita rendimiento. No se ha aprobado el lanzamiento ni se han cambiado otros cursos.
+
+
+## Intervención consolidada de cierre — ChatGPT, IA ejecutora
+
+Se verificó CI de adf0c35 y 825b4f9. Se incorporó la exportación explícita BROWSER_REPORT del recorrido existente (Navigation Timing, Resource Timing, bytes y nodos), su lectura por la herramienta de auditoría, y ejecución del inventario en CI. Se añadió regresión de cambio de apunte con copia pendiente y se ajustaron estado inválido de issue y movimiento reducido. Las pruebas nuevas requieren confirmación en su propio SHA. No se atribuye una mejora cuantitativa de rendimiento sin medirla; la exportación usa reloj virtual del navegador. Las comprobaciones manuales y autorizaciones pendientes figuran en TAREAS.md. No se ha acreditado H-081 completo ni H-082/H-083 en sus entornos reales.

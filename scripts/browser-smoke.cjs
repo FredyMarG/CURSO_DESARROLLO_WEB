@@ -83,6 +83,8 @@ async function visitCourse(visitGit) {
   const currentPath = () => decodeURIComponent(browser().location.pathname);
   const report = document.getElementById('report');
   const consoleErrors = [];
+  // Registra mediciones del navegador por navegación; no son umbrales de aprobación.
+  const measurements = [];
   let failure = null;
   window.addEventListener('message', event => {
     if (event.source === browser() && event.origin === location.origin && event.data?.browserSmokeError) {
@@ -118,7 +120,21 @@ async function visitCourse(visitGit) {
     });
   }
 
-  const go = relative => navigate(() => { frame.src = new URL(relative, location.origin + '/curso/'); });
+  const go = async relative => {
+    await navigate(() => { frame.src = new URL(relative, location.origin + '/curso/'); });
+    // Navigation Timing y Resource Timing pertenecen a la página, no al iframe anterior.
+    const performance = browser().performance;
+    const nav = performance.getEntriesByType('navigation')[0];
+    const resources = performance.getEntriesByType('resource');
+    if (nav) measurements.push({
+      route: relative,
+      domContentLoadedMs: nav.domContentLoadedEventEnd,
+      loadMs: nav.loadEventEnd || performance.now(),
+      requests: resources.length + 1,
+      transferredBytes: nav.transferSize + resources.reduce((sum, item) => sum + item.transferSize, 0),
+      domNodes: page().querySelectorAll('*').length,
+    });
+  };
 
   try {
     await go('index.html');
@@ -194,7 +210,7 @@ async function visitCourse(visitGit) {
   } catch (error) {
     failure = error.message;
   }
-  report.textContent = encodeURIComponent(JSON.stringify({ checks, consoleErrors, failure }));
+  report.textContent = encodeURIComponent(JSON.stringify({ checks, consoleErrors, failure, measurements }));
 }
 
 async function serve(request, response, failures) {
@@ -285,6 +301,10 @@ async function main() {
     const report = JSON.parse(decodeURIComponent(payload));
     const browserErrors = stderr.split(/\r?\n/).filter(line => /\[.*:ERROR:CONSOLE(?::\d+)?\]/.test(line));
     const errors = [...new Set([...report.consoleErrors, ...browserErrors])];
+    // Exporta únicamente a un destino explícito, fuera del árbol de trabajo si el usuario así lo elige.
+    if (process.env.BROWSER_REPORT) {
+      await require('node:fs/promises').writeFile(path.resolve(process.env.BROWSER_REPORT), JSON.stringify({ browser, ...report }, null, 2) + '\n');
+    }
     for (const check of report.checks) console.log('OK ' + check);
     if (report.failure) console.error('FALLO ' + report.failure);
     for (const failure of failures) console.error('Recurso local no disponible: ' + failure);

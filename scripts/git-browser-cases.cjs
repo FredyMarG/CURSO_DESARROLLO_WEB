@@ -104,6 +104,17 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el respaldo selecciona solo el código del ejemplo',
         browser().getSelection().toString() === copyExample.nextElementSibling.textContent);
     delete browser().navigator.clipboard;
+    // Una copia pendiente no debe anunciar resultados cuando se abre otra guía.
+    let rejectOldCopy;
+    Object.defineProperty(browser().navigator, 'clipboard', { configurable: true, value: { writeText: () => new Promise((resolve, reject) => { rejectOldCopy = reject; }) } });
+    copyExample.click();
+    const otherDoc = get('#docList button:not([aria-current])');
+    otherDoc.click();
+    rejectOldCopy(new Error('permiso denegado'));
+    await Promise.resolve();
+    await Promise.resolve();
+    check('Git: cambiar de apunte invalida una copia pendiente', read('#docCopyStatus') === '');
+    delete browser().navigator.clipboard;
     const documents = [...page().querySelectorAll('#docList button')].map(button => button.querySelector('strong').textContent);
     check('Git: 13 guías en el visor', documents.length === 13);
     const secondDoc = page().querySelectorAll('#docList button')[1];

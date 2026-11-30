@@ -256,3 +256,12 @@ H-081 conserva abierta la revisión explicativa exhaustiva. H-082 y H-083 requie
 La corrección `cb40352` evita anunciar una copia inexistente en el kit del proyecto 06: espera la promesa del portapapeles y, ante fallo, selecciona el texto para copia manual. La región de respuesta tiene role=status. Se precisaron comentarios de los módulos 08 y 09. La nueva CI se debe comprobar antes de certificar esta revisión; no se ha realizado aquí una prueba de navegador ni lector de pantalla.
 
 H-081 continúa abierto hasta revisar todas las declaraciones y controladores propios. H-082 requiere un repositorio de práctica autorizado. H-083 exige evidencia de anuncios con lector de pantalla real y contraste completo. Las métricas de carga antes/después requieren mediciones reproducibles; el traslado de la herramienta no acredita rendimiento. No se ha aprobado el lanzamiento ni se han cambiado otros cursos.
+
+
+## Cierre consolidado — 30 de noviembre de 2026
+
+Las pruebas de los commits 825b4f9 y adf0c35 terminaron correctamente en Windows y Linux ([46461851838](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46461851838)). El visor de apuntes se corrigió posteriormente en f570662. La intervención consolidada añade una prueba de cambio de apunte durante una copia pendiente, estado inválido accesible para el número de issue, respeto de movimiento reducido y exportación de métricas del navegador.
+
+Para medir, ejecuta tres veces el recorrido en cada revisión con idéntico navegador y condiciones; define BROWSER_REPORT como una ruta absoluta distinta por ejecución. La herramienta git-pilot-audit.cjs --browser antes.json despues.json admite los informes exportados. Los tiempos del recorrido headless con reloj virtual son diagnósticos, no equivalen a tiempos de usuarios reales. No se han obtenido aún mediciones comparables de dispositivos reales.
+
+H-081 permanece abierto: las correcciones contextualizadas no acreditan revisión línea por línea de todo el código. H-082 requiere autorización separada para un repositorio de práctica y operaciones de GitHub alojado. H-083 requiere prueba con lector de pantalla y contraste completo. No se ha creado etiqueta ni aprobado el piloto.

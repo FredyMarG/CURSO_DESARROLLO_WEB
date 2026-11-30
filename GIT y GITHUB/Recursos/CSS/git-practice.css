@@ -470,3 +470,13 @@ body.git-course-page {
     outline: 3px solid #67e8f9; /* Hace visible la tarjeta seleccionada mediante teclado. */
     outline-offset: 3px; /* Mantiene el foco separado del borde. */
 }
+
+
+/* Respeta la preferencia de movimiento reducido sin desactivar controles ni estados. */
+@media (prefers-reduced-motion: reduce) {
+    body[data-git-module] *, .git-practice *, .git-course-page * {
+        animation-duration: 0.01ms !important; /* Elimina desplazamientos prolongados conservando el estado final de la animación. */
+        transition-duration: 0.01ms !important; /* Los cambios de foco y selección se muestran prácticamente de inmediato. */
+        scroll-behavior: auto !important; /* Evita animar los saltos hacia anclas o controles de la práctica. */
+    }
+}

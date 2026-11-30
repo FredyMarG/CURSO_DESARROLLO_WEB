@@ -34,3 +34,4 @@ jobs:
       - run: node --test scripts/progress.test.cjs
       - run: node --test scripts/git-course.test.cjs
       - run: node --test scripts/git-labs.test.cjs
+      - run: node scripts/git-pilot-audit.cjs
