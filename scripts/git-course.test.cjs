@@ -456,3 +456,67 @@ test('H-035 y H-046: migrarProgresoGit ejecuta migración real en localStorage, 
     assert.doesNotThrow(() => recorrido.migrarProgresoGit(corruptStorage));
     assert.equal(recorrido.resolverRutaCanonica(null), '');
 });
+
+// Protege la coherencia entre los apuntes editables y su copia disponible sin red.
+test('el paquete offline contiene exactamente los trece apuntes actuales', () => {
+    // Las dependencias nativas permiten verificar archivos sin instalar paquetes externos.
+    const fs = require('node:fs');
+    const path = require('node:path');
+    // Resuelve la carpeta desde el archivo de pruebas, independientemente del directorio de ejecución.
+    const docs = path.join(__dirname, '../GIT y GITHUB/Documentacion');
+    // El paquete generado tiene una asignación fija alrededor de un objeto JSON.
+    const bundle = fs.readFileSync(path.join(docs, 'docs-data.js'), 'utf8').trim();
+    // Extrae exclusivamente JSON; no ejecuta el JavaScript leído del disco.
+    const map = JSON.parse(bundle.replace(/^window\.DOCS_CONTENT\s*=\s*/, '').replace(/;$/, ''));
+    // Obtiene los nombres reales de los apuntes sin depender del orden del sistema de archivos.
+    const files = fs.readdirSync(path.join(docs, 'apuntes')).filter(name => name.endsWith('.md')).sort();
+    // Comprueba que cada módulo conserva su guía y que no existen claves huérfanas.
+    assert.equal(files.length, 13);
+    assert.deepEqual(Object.keys(map).sort(), files);
+    // Compara cada contenido completo, normalizando únicamente los finales de línea entre Windows y Linux.
+    for (const name of files) {
+        const normalize = value => value.replace(/\r\n/g, '\n');
+        assert.equal(normalize(map[name]), normalize(fs.readFileSync(path.join(docs, 'apuntes', name), 'utf8')), name);
+        assert.match(map[name], /Ampliación de dominio/);
+    }
+});
+
+// Evita que una actividad nueva quede accesible solo desde una ruta secundaria.
+test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => {
+    const fs = require('node:fs'); // Lee los archivos de la plataforma sin iniciar un navegador.
+    const path = require('node:path'); // Compone rutas portables en ambos sistemas operativos.
+    const root = path.join(__dirname, '..'); // Localiza la raíz a partir del archivo de prueba.
+    const read = file => fs.readFileSync(path.join(root, file), 'utf8'); // Carga texto UTF-8.
+    const catalog = JSON.parse(read('RESOURCES COURSE/academy/catalog.json')); // Catálogo educativo oficial.
+    const portal = read('RESOURCES COURSE/portal/app.js'); // Catálogo visible del buscador.
+    const hud = read('GIT y GITHUB/Recursos/JS/git-hud.js'); // Secuencia de navegación.
+    // Cada ruta identifica una actividad independiente de las ampliaciones recientes.
+    const activities = [
+        'Ejercicios/Fundamentos/20-seleccion-de-fragmentos',
+        'Ejercicios/Intermedio/21-revision-de-pull-request',
+        'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables',
+        'Proyectos/Avanzado/07-auditoria-de-integracion-continua',
+        'Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones',
+    ];
+    for (const activity of activities) {
+        const relative = activity + '/index.html'; // Ruta desde la raíz del curso.
+        const full = 'GIT y GITHUB/' + relative; // Ruta desde la raíz de la academia.
+        const section = activity.split('/')[0]; // Distingue índices de proyectos y ejercicios.
+        // Exige una única entrada en el catálogo y destinos presentes en todas las superficies de navegación.
+        assert.equal(catalog.filter(item => item.path === full).length, 1, full);
+        assert.ok(portal.includes(full), full + ' falta en portal');
+        assert.ok(hud.includes(relative), full + ' falta en HUD');
+        assert.ok(read('GIT y GITHUB/' + section + '/index.html').includes(relative.slice(section.length + 1)), full + ' falta en índice');
+        // Comprueba existencia y criterios explícitos de la actividad.
+        const html = read(full);
+        assert.match(html, /Solución razonada/);
+        assert.match(html, /<details>/);
+        // Los proyectos además necesitan una guía y una rúbrica con evidencias.
+        if (section === 'Proyectos') {
+            const rubric = JSON.parse(read('GIT y GITHUB/' + activity + '/rubrica.json'));
+            assert.ok(rubric.criterios.length > 0);
+            assert.ok(rubric.criterios.every(item => item.evidencia));
+            assert.match(read('GIT y GITHUB/' + activity + '/documentacion/01-guia-construccion.md'), /Modalidad autónoma/);
+        }
+    }
+});
