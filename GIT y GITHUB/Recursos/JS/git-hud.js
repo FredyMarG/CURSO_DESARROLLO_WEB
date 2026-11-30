@@ -158,6 +158,21 @@
     }
 
     // Construye un enlace seguro del HUD usando textContent para evitar interpretación HTML.
+    // Sustituye únicamente los emojis de navegación por SVG locales, manteniendo las etiquetas textuales.
+    const navIcons = {'📘':'book','🏠':'home','🧪':'lab','🚀':'folder','📋':'clipboard','⬅':'left','➡':'right'};
+    const addNavLabel = (element, label) => {
+        // Identifica el símbolo inicial o final sin modificar el nombre de la actividad.
+        const symbol = Object.keys(navIcons).find(key => label.startsWith(key + ' ') || label.endsWith(' ' + key));
+        if (!symbol) { element.textContent = label; return; } // Conserva etiquetas que no tienen símbolo.
+        const icon = document.createElement('img'); // Crea un icono decorativo sin HTML dinámico.
+        icon.className = 'course-nav-icon';
+        icon.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/ui-' + navIcons[symbol] + '.svg'); // Archivo local compatible con offline.
+        icon.alt = ''; // La etiqueta visible ya comunica el propósito del enlace.
+        icon.setAttribute('aria-hidden', 'true');
+        const clean = label.replace(symbol, '').trim(); // Conserva el nombre de destino.
+        if (symbol === '➡') element.append(document.createTextNode(clean), icon); // Flecha siguiente al final.
+        else element.append(icon, document.createTextNode(clean)); // Resto de iconos antes del texto.
+    };
     const makeBtn = (href, text, titleAttr = '') => {
         // Crea el elemento <a>.
         const a = document.createElement('a');
@@ -166,7 +181,7 @@
         // Asigna el destino ya codificado.
         a.href = href;
         // Inserta el texto visible de forma segura.
-        a.textContent = text;
+        addNavLabel(a, text); // Conserva texto accesible y usa iconos SVG locales.
         // Añade atributo title solo cuando se proporciona texto descriptivo.
         if (titleAttr) a.title = titleAttr;
         // Devuelve el nodo listo para insertar en el contenedor HUD.
@@ -185,7 +200,13 @@
     // La clase separa visualmente el nombre de la actividad de los enlaces de navegación.
     titleEl.className = 'ej-hud-title';
     // textContent evita interpretar etiquetas HTML; document.title sirve de respaldo para páginas no catalogadas.
-    titleEl.textContent = `🔀 ${current ? current.label : document.title}`;
+    // Usa la marca tecnológica local en lugar del emoji de la cápsula.
+    const techMark = document.createElement('img');
+    techMark.className = 'course-nav-icon course-tech-mark';
+    techMark.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + (/github|pull.requests?/i.test(current?.label || '') ? 'github' : 'git') + '.svg');
+    techMark.alt = '';
+    techMark.setAttribute('aria-hidden', 'true');
+    titleEl.append(techMark, document.createTextNode(current ? current.label : document.title));
     // Coloca primero el nombre de la actividad para dar contexto a los enlaces siguientes.
     hud.appendChild(titleEl);
 

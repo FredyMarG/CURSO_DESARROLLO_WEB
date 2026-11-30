@@ -97,11 +97,26 @@
     ];
 
     // Helper reutilizable para crear botones tipo píldora en la barra flotante
+    // Sustituye únicamente los emojis de navegación por SVG locales, manteniendo las etiquetas textuales.
+    const navIcons = {'📘':'book','🏠':'home','🧪':'lab','🚀':'folder','📋':'clipboard','⬅':'left','➡':'right'};
+    const addNavLabel = (element, label) => {
+        // Identifica el símbolo inicial o final sin modificar el nombre de la actividad.
+        const symbol = Object.keys(navIcons).find(key => label.startsWith(key + ' ') || label.endsWith(' ' + key));
+        if (!symbol) { element.textContent = label; return; } // Conserva etiquetas que no tienen símbolo.
+        const icon = document.createElement('img'); // Crea un icono decorativo sin HTML dinámico.
+        icon.className = 'course-nav-icon';
+        icon.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/ui-' + navIcons[symbol] + '.svg'); // Archivo local compatible con offline.
+        icon.alt = ''; // La etiqueta visible ya comunica el propósito del enlace.
+        icon.setAttribute('aria-hidden', 'true');
+        const clean = label.replace(symbol, '').trim(); // Conserva el nombre de destino.
+        if (symbol === '➡') element.append(document.createTextNode(clean), icon); // Flecha siguiente al final.
+        else element.append(icon, document.createTextNode(clean)); // Resto de iconos antes del texto.
+    };
     const createPillLink = (href, text) => {
         const a = document.createElement('a'); // Crea elemento enlace
         a.className = 'neon-portal-pill'; // Aplica estilo píldora neón
         a.href = href; // Asigna URL destino
-        a.textContent = text; // Inserta texto seguro
+        addNavLabel(a, text); // Conserva texto accesible y usa iconos SVG locales. // Inserta texto seguro
         return a; // Retorna el enlace construido
     };
 
@@ -189,7 +204,13 @@
     group.className = 'neon-nav-group'; // Clase de posicionamiento fijo
     const hudTitle = document.createElement('span'); // Insignia con el nombre del ejercicio/proyecto
     hudTitle.className = 'neon-hud-title';
-    hudTitle.textContent = `🟨 ${currentTitle}`;
+    // Usa la marca tecnológica local en lugar del emoji de la cápsula.
+    const techMark = document.createElement('img');
+    techMark.className = 'course-nav-icon course-tech-mark';
+    techMark.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + ('js') + '.svg');
+    techMark.alt = '';
+    techMark.setAttribute('aria-hidden', 'true');
+    hudTitle.append(techMark, document.createTextNode(currentTitle));
     group.appendChild(hudTitle);
     if (prevItem) group.appendChild(createPillLink(encodeURI(toPortalRoot + prevItem.path), `⬅ ${prevItem.label}`)); // Botón Anterior
     group.appendChild(createPillLink(encodeURI(toPortalRoot + docRelPath), '📘 Apuntes')); // Enlace a Documentación JS

@@ -97,3 +97,23 @@ body {
         border-radius: 18px; /* Acomoda varias filas de enlaces. */
     }
 }
+
+/* Iconos locales de navegación: trazo uniforme, sin sustituir el texto de los enlaces. */
+.course-nav-icon {
+    width: 1em; /* Escala con la tipografía de la cápsula. */
+    height: 1em; /* Mantiene la proporción cuadrada. */
+    flex: 0 0 auto; /* Evita deformaciones cuando la barra se ajusta al ancho. */
+    vertical-align: -.12em; /* Alinea el icono con la línea de texto. */
+    filter: brightness(0) invert(1); /* Mantiene los pictogramas monocromáticos legibles sobre oscuro. */
+}
+.course-nav-icon.course-tech-mark {
+    filter: none; /* Conserva el color y forma oficial de las marcas tecnológicas. */
+}
+:is(.ej-hud-btn,.neon-portal-pill,.ej-hud-title,.neon-hud-title):has(> .course-nav-icon) {
+    display: inline-flex; /* Coloca icono y texto en una sola fila. */
+    align-items: center; /* Centra ambas piezas verticalmente. */
+    gap: .35em; /* Mantiene un espacio discreto y consistente. */
+}
+:is(.ej-hud-btn,.neon-portal-pill):hover > .course-nav-icon:not(.course-tech-mark) {
+    filter: brightness(0); /* Contraste sobre el fondo de acento del enlace. */
+}

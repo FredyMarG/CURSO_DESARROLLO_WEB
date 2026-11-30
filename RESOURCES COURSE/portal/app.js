@@ -2518,11 +2518,10 @@ function render() { // Define función reutilizable
           ? ` class="course-level"${levelAttr}`
           : ` class="tag ${tagClass}"`;
         const doneMark = progressMap[item.progressKey || item.href]?.completed ? ' <span title="Completado">✅</span>' : ''; // Indicador de completado
-        const topicIcon = getTopicIcon(item); // Icono temático por proyecto/ejercicio
         const techIcon = getCardTechIcon(item).replace(/class="tech-icon"/g, 'class="tech-icon tech-icon-sm"'); // Icono compacto del lenguaje
         a.innerHTML = `
                 <div class="card-top">
-                    <span class="card-title">${topicIcon ? topicIcon + " " : ""}${techIcon} ${item.title}${doneMark}</span>
+                    <span class="card-title">${techIcon} ${item.title}${doneMark}</span>
                     <span${levelClass}>${item.tag}</span>
                 </div>
                 <p class="card-desc">${item.desc}</p>

@@ -45,11 +45,26 @@
         : { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html`, label: '01. Helados y Precios' };
 
     // Helper para construir enlaces del HUD
+    // Sustituye únicamente los emojis de navegación por SVG locales, manteniendo las etiquetas textuales.
+    const navIcons = {'📘':'book','🏠':'home','🧪':'lab','🚀':'folder','📋':'clipboard','⬅':'left','➡':'right'};
+    const addNavLabel = (element, label) => {
+        // Identifica el símbolo inicial o final sin modificar el nombre de la actividad.
+        const symbol = Object.keys(navIcons).find(key => label.startsWith(key + ' ') || label.endsWith(' ' + key));
+        if (!symbol) { element.textContent = label; return; } // Conserva etiquetas que no tienen símbolo.
+        const icon = document.createElement('img'); // Crea un icono decorativo sin HTML dinámico.
+        icon.className = 'course-nav-icon';
+        icon.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/ui-' + navIcons[symbol] + '.svg'); // Archivo local compatible con offline.
+        icon.alt = ''; // La etiqueta visible ya comunica el propósito del enlace.
+        icon.setAttribute('aria-hidden', 'true');
+        const clean = label.replace(symbol, '').trim(); // Conserva el nombre de destino.
+        if (symbol === '➡') element.append(document.createTextNode(clean), icon); // Flecha siguiente al final.
+        else element.append(icon, document.createTextNode(clean)); // Resto de iconos antes del texto.
+    };
     const makeBtn = (href, text) => {
         const a = document.createElement('a'); // Crea enlace
         a.className = 'ej-hud-btn'; // Aplica estilo
         a.href = encodeURI(href); // URL codificada
-        a.textContent = text; // Texto seguro
+        addNavLabel(a, text); // Conserva texto accesible y usa iconos SVG locales. // Texto seguro
         return a; // Retorna enlace
     };
 
@@ -58,7 +73,13 @@
 
     const titleEl = document.createElement('span'); // Título en cápsula
     titleEl.className = 'ej-hud-title';
-    titleEl.textContent = `🎨 ${current ? current.label : document.title}`;
+    // Usa la marca tecnológica local en lugar del emoji de la cápsula.
+    const techMark = document.createElement('img');
+    techMark.className = 'course-nav-icon course-tech-mark';
+    techMark.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + ([1,2].includes(curIdx) ? 'html5' : 'css3') + '.svg');
+    techMark.alt = '';
+    techMark.setAttribute('aria-hidden', 'true');
+    titleEl.append(techMark, document.createTextNode(current ? current.label : document.title));
     hud.appendChild(titleEl);
 
     hud.appendChild(makeBtn(prevItem.href, `⬅ ${prevItem.label}`));
