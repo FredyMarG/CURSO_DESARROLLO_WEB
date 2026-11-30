@@ -58,3 +58,10 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 - **Libertad de ampliación y pistas progresivas:** sin topes de actividades ni solucionarios; usar 4 niveles de ayuda (pista conceptual, herramienta, procedimiento y solucionario razonado completo) y aceptar soluciones alternativas técnicamente válidas.
 - **Proyectos y progreso diferenciados:** cada proyecto integra modalidades **guiada**, **semiguiada** y **autónoma** (por etapas/variantes sin duplicar carpetas) y distingue visita, estudio, práctica, evaluación y dominio acreditado.
 - **Aplicación inicial:** presentar diagnóstico y plan consolidado en `MATRIZ_PEDAGOGICA_GIT.md` (§5) para `GIT y GITHUB` antes de ampliar otros cursos y sin crear todavía `git-github-v1.0.0`.
+
+## 10. Evidencia del piloto y mantenimiento
+
+- **Verificación reproducible:** enlazar la actividad, el prerrequisito y el resultado observado. En guías de terminal, probar las instrucciones literales por consola admitida y registrar evidencias de cada criterio. Documentar las alternativas válidas en las soluciones.
+- **Interfaz funcional:** conservar rutas, identidad tecnológica y claves de progreso. Verificar teclado, foco, lector de pantalla cuando esté disponible y adaptación a 320, 375, 390, 768, 1024, 1366 y 1920 píxeles. Comprobar recursos locales con la red externa bloqueada y las vistas que admiten `file://`.
+- **Ámbito de prácticas:** diferenciar simulaciones, Git real local y GitHub alojado. Usar cuentas y repositorios autorizados para operaciones en GitHub y registrar por separado las comprobaciones que requieran permisos.
+- **Gestión futura:** mantener los recursos de soporte separados conceptualmente del itinerario educativo. Evaluar `CURSO_DESARROLLO_WEB_GESTION` cuando todos los cursos estén perfeccionados y aprobados.

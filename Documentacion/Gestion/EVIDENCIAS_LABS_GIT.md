@@ -80,3 +80,34 @@ Ejecución integral en **PowerShell 5.1** (`$ErrorActionPreference = 'Stop'`, `G
 ## 4. Limitaciones reales registradas
 - Los apartados opcionales de **GitHub real en línea** (`REMOTOS Y GITHUB.md` §7B, `PULL REQUESTS.md` §7B, `FLUJOS Y VERSIONADO.md` §7B, `SEGURIDAD Y BUENAS PRACTICAS.md` §6B, `GITHUB ACTIONS Y CI.md` §6B) requieren cuenta y conexión a internet, por lo que no se automatizan dentro de la batería *offline*.
 - En entornos Windows sin servidor local HTTP, los laboratorios de terminal son 100% *offline* y autónomos.
+
+## 5. Guías actuales de los proyectos 07 y 08
+
+Se ejecutaron literalmente los bloques guiados de Markdown en Windows PowerShell y Git Bash, con configuración Git global aislada, repositorios temporales y sin usar GitHub para publicar. Los SHA de práctica pertenecen a clones desechables y sirven para contrastar las salidas de la ejecución.
+
+| Proyecto | Evidencia observada | Correspondencia con la rúbrica |
+|---|---|---|
+| 07. Auditoría de integración continua | En PowerShell `22b151d` → `f75037e` → `1689251`. En Git Bash `3280dc4` → `ccb3dfd` → `b3ad10e`. Ambas secuencias dieron salida `0` → `1` → `0`. El fallo indicó `practica-ci.html:1` y destino `inexistente-ci.md`. | Los tres estados tienen SHA propio. El diff identifica el cambio. La matriz y los permisos se revisaron en `checks.yml`. La ejecución de práctica alojada requiere otro repositorio autorizado. |
+| 08. Mantenimiento de múltiples versiones | En ambas consolas Git presentó `main` y `mantenimiento/1.x` en árboles distintos. `git show` devolvió el texto corregido en `v1.0.1` y `v2.0.1`. `novedades.txt` apareció únicamente en `v2.0.1`. El segundo clon mostró `origin/main`, `origin/mantenimiento/1.x` y las etiquetas `v1.0.0`, `v1.0.1`, `v2.0.0` y `v2.0.1`. | El resultado verifica separación, corrección selectiva, etiquetado y publicación local. |
+
+Las variantes semiguiada y autónoma de los proyectos 07 y 08 conservan su propia comprobación pendiente. Los resultados 01–06 de las secciones anteriores son históricos.
+
+## 6. Reejecución de los laboratorios de los 13 módulos
+
+El 30 de noviembre de 2026 se ejecutaron los 26 bloques `Opción A` y `Opción B` de los apuntes en Windows PowerShell y Git Bash. Terminaron los 26. Se aisló la configuración global y se limitó Git a rutas locales. Los módulos con cambios de estado usaron repositorios desechables. El módulo 12 solo leyó y validó la copia local.
+
+| Módulo | Evidencia observada en los dos intérpretes |
+|---|---|
+| 01. Configuración | `git config --show-origin --show-scope` identificó la configuración de práctica en `.git/config` y en el ámbito `local`. |
+| 02. Commits | El historial mostró `feat: agrega app inicial y .gitignore`. El diff posterior mostró la edición de `version 1` a `version 2`. |
+| 03. Remotos | La segunda copia consultó el historial con `docs: portada inicial` y `docs: agrega nota de B`. |
+| 04. Ramas | El grafo mostró avance rápido para `rapida.txt` y un commit `merge: integra feat/integrada` para la integración explícita. |
+| 05. Conflictos | Git reprodujo el conflicto en `config.txt`, mostró etapas `1`, `2` y `3` y terminó con dos SHA padre tras la resolución. |
+| 06. Recuperación | Se registraron los cambios de `app.txt` y `notas.txt`. La rama de rescate conservó `feat: cambio importante` tras mover `HEAD`. |
+| 07. Rebase | El grafo mostró `feat: agrega endpoint` reaplicado sobre `docs: agrega guia` y la revisión anterior en la referencia original. |
+| 08. Colaboración | El grafo local mostró dos padres en `Merge PR #1: Closes #35` y el commit de aportación. Esto verifica el grafo de Git; la plataforma alojada gestiona por separado estado de PR e issues. |
+| 09. Versionado | Aparecieron `v1.0.0`, `v1.1.0` y `v1.1.1`. Git informó `tag` al consultar el tipo del objeto de etiqueta anotada. |
+| 10. Diagnóstico | `bisect run` identificó el primer commit defectuoso, `bisect reset` volvió al paso 5 y Git mostró `main` y `hotfix/aislado` en árboles distintos. La guía ahora indica que los pasos 1–3 son buenos y el primer fallo se espera en el paso 4. |
+| 11. Seguridad | La salida final mostró `!! .env` y confirmó la incorporación de `.env.example` y `.gitignore`. Se usaron valores ficticios. |
+| 12. CI | `check-links` y `check-frontend-syntax` devolvieron código `0` en ambas consolas. |
+| 13. Internos | `a.txt` y `b.txt` compartieron blob al contener los mismos bytes. Editar `b.txt` cambió su identificador y preservó el de `a.txt`. |

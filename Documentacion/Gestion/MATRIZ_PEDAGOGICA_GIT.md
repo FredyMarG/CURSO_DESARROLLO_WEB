@@ -116,3 +116,11 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 - H-081: revisar comentarios explicativos por archivo; H-082: prácticas GitHub reales en entorno autorizado; H-083: lector de pantalla.
 - Medir rendimiento, comprobar coherencia visual, navegación, accesibilidad y regresión de recursos compartidos.
 - No etiquetar el piloto ni replicar a otros cursos hasta aprobarlo integralmente.
+
+### Secuencia ajustada y evidencia de competencias
+
+| Nivel | Cierre práctico y evaluación | Prerrequisito contrastado |
+|---|---|---|
+| Fundamentos · 01–07 | Ejercicio 07 antes de la evaluación de Fundamentos (ruta histórica `20-seleccion-de-fragmentos`) | Módulo 02 explica la selección de cambios y la diferencia entre índice, disco y `HEAD`. |
+| Intermedio · 08–15 | Ejercicio 15 antes de la evaluación de Intermedio (ruta histórica `21-revision-de-pull-request`) | Módulo 08 presenta revisión. El ejercicio usa un remoto local y registra el SHA comparado. El proyecto 04 requiere revisión y colaboración del módulo 08. Su comprobación de CI es simulada. |
+| Avanzado · 16–22 | Ejercicio 22 antes de la evaluación integradora. Proyectos 07 y 08 | El módulo 10 enseña diagnóstico con `bisect`, `worktree` y `cherry-pick`. El módulo 12 prepara para leer el flujo de validación del proyecto 07. La evidencia práctica de ambos está en [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). |

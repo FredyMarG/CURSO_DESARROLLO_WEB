@@ -1,7 +1,7 @@
 # Inventario Integral de Archivos con Evidencias Reales — `GIT y GITHUB` (`H-031`, `H-039`, `H-047`, `H-056`, `H-058`)
 
-> **Propósito:** Trazabilidad individual y verificable de los `123` archivos físicos dentro de `GIT y GITHUB/`, detallando responsabilidad, dependencias reales, métricas reales de comentarios, validaciones aplicadas y observaciones concretas.
-> **Contraste 1-a-1 (`H-056`):** `123` archivos físicos = `123` registros (`0` faltantes, `0` sobrantes, `0` rutas duplicadas).
+> **Propósito:** Trazabilidad individual y verificable de los archivos de `GIT y GITHUB/`, detallando responsabilidad, dependencias, documentación y evidencias.
+> **Línea base histórica (`H-056`):** `123` archivos físicos = `123` registros. El contraste vigente incluye los recursos añadidos desde esa auditoría.
 
 > **Auditoría 22 (063ea1d):** la última columna registra el contraste actual de cada archivo. Las columnas anteriores preservan antecedentes. Los recuentos de comentarios son descriptivos y no acreditan explicación por línea. Consulta [AUDITORIAS.md](AUDITORIAS.md) para ver reproducciones, límites y plan.
 
@@ -11,9 +11,25 @@
 
 | Archivo | Responsabilidad y evidencia |
 |---|---|
-| `GIT y GITHUB/Recursos/CSS/git-label-font.css` | Define la cara local de Outfit. Los tres HTML la enlazan y solo los rótulos designados la aplican. |
+| `GIT y GITHUB/Recursos/CSS/git-label-font.css` | Define Outfit local y las reglas compartidas de título, descripción y cápsula del índice, Laboratorios y Documentación. |
 | `GIT y GITHUB/Recursos/Fuentes/outfit-latin.woff2` | Fuente variable latina de Google Fonts. Chrome comprobó la carga desde disco con la red bloqueada en las tres vistas. |
 | `GIT y GITHUB/Recursos/Fuentes/OFL-Outfit.txt` | Licencia SIL OFL 1.1 que acompaña a la copia local de la fuente. [Origen de Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) |
+
+## Contraste vigente desde `beab533`
+
+`git ls-files` y el inventario registran 135 archivos del curso al incorporar las nueve rutas siguientes. El contraste por SHA-256 no encontró archivos completos con contenido idéntico. La revisión de funciones, fragmentos y estilos repetidos requiere evidencia adicional.
+
+| Archivo | Responsabilidad y comprobación |
+|---|---|
+| `GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html` | Ejercicio 07 en el índice. Selección de fragmentos después del módulo 02. La ficha ofrece cuatro pasos de ayuda. Git real comprueba que una edición quede en el índice y la otra en disco. |
+| `GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html` | Ejercicio 15 en el índice. Revisión de `diff` desde un ancestro común después del módulo 08. Incluye cuatro ayudas y distingue la revisión manual del PR alojado. La apertura de un PR real requiere un repositorio autorizado. |
+| `GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html` | Diagnóstico con `bisect skip` después del módulo 10. Git real comprueba el caso con candidatos ambiguos y la recuperación mediante `bisect reset`. |
+| `GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html` | Entrada a las tres modalidades y a las entregas por SHA. Depende de la hoja de prácticas y del HUD del curso. |
+| `GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/documentacion/01-guia-construccion.md` | Guía de diagnóstico del validador preparado con dos consolas. Incluye línea base, fallo y reparación en un clon temporal. |
+| `GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/rubrica.json` | Cuatro criterios, con evidencia de línea base, fallo, reparación y diagnóstico. El análisis de Actions alojado se distingue de la ejecución local. |
+| `GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html` | Entrada a la práctica de mantenimiento 1.x y 2.x. Enlaza guía y rúbrica y conserva navegación de proyectos. |
+| `GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/documentacion/01-guia-construccion.md` | Guía de dos árboles de trabajo, corrección selectiva y publicación a un remoto local. Se ejecutaron los dos recorridos de consola. |
+| `GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/rubrica.json` | Cuatro criterios, con evidencia de ramas, separación de contenido, etiquetas y verificación en otro clon. |
 
 | # | Archivo | Tipo | Responsabilidad y justificación | Dependencias reales | Estado real de comentarios | Validación efectuada | Observaciones concretas | Diagnóstico de Auditoría 22 | Verificación de Auditoría 23 |
 |---|---|---|---|---|---|---|---|---|---|

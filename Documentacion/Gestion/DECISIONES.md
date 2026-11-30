@@ -90,3 +90,10 @@ La fase visual comienza con una propuesta de identidad, componentes y reutilizac
 - **Fecha:** 2026-11-30
 - **Decisión:** Establecer la participación activa de ChatGPT, Codex y Antigravity en la creación y profundización de ejercicios, laboratorios, proyectos (en modalidades guiada, semiguiada y autónoma sin duplicar carpetas), pistas en `4` niveles, solucionarios razonados, evaluaciones y retos integradores. Iniciar en `GIT y GITHUB` mediante diagnóstico y plan consolidado (`MATRIZ_PEDAGOGICA_GIT.md` §5) antes de crear nuevo contenido en otros cursos o emitir la etiqueta `git-github-v1.0.0`.
 - **Registro:** Formalizado en `AGENTS.md` (§9), `ESTANDARES.md` (§8), `MATRIZ_PEDAGOGICA_GIT.md` (§5) y `TAREAS.md`.
+
+## D-020 — Evidencias del modelo y separación de la gestión
+
+- El orden de aprendizaje se determina por prerrequisitos, nivel y evaluación de cierre. La numeración visible es consecutiva del 01 al 22. Las rutas e identificadores de progreso conservan compatibilidad. El índice, el catálogo, el portal y la barra de navegación comparten la secuencia de estudio.
+- La preparación para adoptar el modelo incluye contraste individual de contenidos, reproducción literal de guías, evaluación de dominio, accesibilidad, identidad, validación local sin red y regresión. Codex actúa como IA ejecutora y ChatGPT como IA auditora independiente.
+- Se evaluará `CURSO_DESARROLLO_WEB_GESTION` después de perfeccionar y aprobar todos los cursos. Hasta entonces, se preservan la historia, las evidencias y las herramientas de mantenimiento en las rutas actuales.
+- Criterios en [ESTANDARES.md](ESTANDARES.md) y estados actuales en [AUDITORIAS.md](AUDITORIAS.md).

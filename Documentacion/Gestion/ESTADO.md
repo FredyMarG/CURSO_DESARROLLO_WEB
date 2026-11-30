@@ -211,3 +211,20 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 - H-081: revisar comentarios explicativos por archivo; H-082: prácticas GitHub reales en entorno autorizado; H-083: lector de pantalla.
 - Medir rendimiento, comprobar coherencia visual, navegación, accesibilidad y regresión de recursos compartidos.
 - No etiquetar el piloto ni replicar a otros cursos hasta aprobarlo integralmente.
+
+## Estado de la revisión en `main`, desde `beab533`
+
+Curso Git y GitHub: 135 archivos registrados, 13 módulos, 22 ejercicios consecutivos, 8 proyectos, 12 laboratorios y 3 evaluaciones. El catálogo general incorpora las evaluaciones de Fundamentos e Intermedio y registra 192 entradas (90 de documentación, 65 de ejercicio y 37 de proyecto).
+
+Cambios en `d25d4e5` para numeración y enlaces, y en `01dc901` para las guías de los proyectos 07 y 08.
+
+| Validación | Resultado observado |
+|---|---|
+| CI en `e9afa0a` | Frontend Windows y Linux, y regresión Node.js en Linux correctos en [la ejecución 46389733583](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46389733583). |
+| Windows local | 27 pruebas del curso, 15 de validadores, 3 de progreso, 3 de tareas Node.js y 18 casos con Git real. Los validadores de catálogo y sintaxis pasan. Enlaces conserva dos advertencias históricas de la plantilla. |
+| Chrome por HTTP local | 684 comprobaciones del recorrido Git y 18 del recorrido general, con 0 errores de navegador y 0 recursos locales faltantes. El recorrido cubre 13 módulos y guías, 22 ejercicios, 8 proyectos, tres evaluaciones con rechazo en blanco y aprobación persistente, 12 accesos a laboratorios y la transición a HTML/CSS. Incluye reflujo a 320, 375, 390, 768, 1024, 1366 y 1920 px con red externa bloqueada. |
+| Chrome mediante `file://` | Comprobaciones representativas del índice, Documentación, Laboratorios (52 botones de copia), reto de selección de fragmentos y evaluación integradora. |
+| Terminal en Windows | Guías literales de los proyectos 07 y 08 y 26 recorridos de laboratorio (13 módulos en PowerShell y Git Bash). [Salidas verificadas](EVIDENCIAS_LABS_GIT.md). |
+| Inspección visual | Chrome a 900 px, con apertura directa desde disco y red bloqueada. Se comprobó la carga de Outfit y el estilo de cápsula en índice, Laboratorios y Documentación. |
+
+La preparación como curso modelo sigue pendiente de revisión pedagógica por archivo, comprobaciones específicas de variantes ampliadas, métricas comparables de rendimiento, lector de pantalla, práctica de cuenta autorizada y aprobación independiente. No se ha emitido la etiqueta de lanzamiento.

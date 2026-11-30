@@ -64,3 +64,10 @@
 - **Proyectos en 3 modalidades sin duplicación:** incorporar variantes o etapas **guiada** (paso a paso), **semiguiada** (requisitos + pistas sin comandos completos) y **autónoma** (problema profesional + rúbrica objetiva) dentro de la estructura del proyecto.
 - **Evaluaciones y retos integradores:** distinguir evaluación teórica, práctica, de diagnóstico, de proyecto y reto integrador final; no considerar que aprobar un cuestionario o visitar diapositivas equivale a dominar la tecnología.
 - **Roles colaborativos:** ChatGPT aporta diseños pedagógicos, planteamientos, solucionarios y criterios antes o durante la implementación; Codex y Antigravity implementan, validan, comentan línea por línea y registran evidencias en Git.
+
+## 9. Evidencia de aceptación del modelo (`D-020`)
+
+- **Progresión trazable:** cada actividad enlaza conceptos previos, instrucciones verificables, ayuda graduada y criterios de dominio. Los identificadores históricos permanecen y el orden de estudio sigue el nivel. El mantenimiento incluye contraste entre catálogo, índice, navegación, materiales y rúbricas.
+- **Comentarios educativos:** explicar decisiones, datos, mecanismos y consecuencias. Revisar por componente y preservar las pruebas de comportamiento. Usar comentarios detallados que aclaren el HTML semántico y las instrucciones de CSS y JavaScript.
+- **Validación funcional y visual:** comprobar consola y persistencia, rutas con prefijo, `file://` donde corresponda, red externa bloqueada, teclado, foco, tecnología de asistencia y reflujo en los siete anchos de `AGENTS.md`. Registrar recursos locales, procedencia y licencia. Distinguir una inspección de estilos, una prueba funcional y una revisión visual humana.
+- **Práctica verificable:** registrar consola, entorno y salida real. Cada guía de terminal debe poder reproducirse en las consolas que anuncia. Una evaluación automática y una rúbrica de Git real acreditan competencias diferentes. Las prácticas alojadas requieren el permiso correspondiente y tienen evidencia propia.

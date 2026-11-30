@@ -534,3 +534,19 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 - H-081: revisar comentarios explicativos por archivo; H-082: prácticas GitHub reales en entorno autorizado; H-083: lector de pantalla.
 - Medir rendimiento, comprobar coherencia visual, navegación, accesibilidad y regresión de recursos compartidos.
 - No etiquetar el piloto ni replicar a otros cursos hasta aprobarlo integralmente.
+
+## Seguimiento técnico y pedagógico desde `beab533`
+
+**IA ejecutora:** Codex. **IA auditora independiente:** ChatGPT. La aceptación integral corresponde al propietario tras la revisión independiente.
+
+| Hallazgo | Evidencia inicial y corrección | Estado |
+|---|---|---|
+| H-084 · Técnico · P1 | La [ejecución de referencia](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46385858505) falló en ambos trabajos frontend. El nodo simulado no implementaba `addEventListener`, `append` ni nodos de texto. La prueba ahora ejecuta los HUD reales, reconoce sus flechas locales y comprueba la transición de ida y vuelta a HTML/CSS. Los HUD de Git usan marcas locales. | Corregido en `e9afa0a`. [Windows, Linux y regresión de Node.js en Actions](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46389733583). |
+| H-085 · Pedagógico y técnico · P1 | El navegador aún comprobaba 7 láminas, 19 ejercicios y 6 proyectos. El índice separaba tres retos de su nivel, y el portal solo mostraba una evaluación. Ahora el itinerario termina cada nivel con su reto y evaluación, y la numeración visible del 01 al 22 coincide entre índice, fichas, portal y apuntes. Las rutas y claves de progreso se conservan. | Corregido. La prueba de navegador recorre los elementos reales, permite nuevas láminas y compara el orden de las 25 actividades del portal. |
+| H-086 · Documentación · P2 | Las guías 07 y 08 no daban un recorrido completo por consola. Se añadieron bloques reproducibles para PowerShell y Git Bash, resultados y diagnóstico de errores. | Recorridos guiados verificados en ambas consolas, con evidencia en [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). |
+| H-087 · Navegación · P2 | El visor de apuntes solo reconocía enlaces HTTPS. Los enlaces relativos a ejercicios se mostraban como sintaxis Markdown. | El visor resuelve referencias desde la carpeta original del apunte. Chrome comprueba el enlace al ejercicio 10 con prefijo de publicación. |
+| H-081 · Pedagógico · P2 | Se precisó la explicación de la ficha evaluable, datos, controles, foco, progreso, marca del HUD y procesamiento de bloques y tablas del visor. | Avance parcial. La revisión por archivo, incluido el CSS y los simuladores, sigue pendiente. |
+| H-082 · Documentación y verificación · P2 | El README distingue simulación, Git real en remoto local y GitHub alojado. La CI pública acredita exclusivamente su propio SHA y matriz. | La práctica de cuenta, PR, reglas y Release del estudiante requiere un repositorio de práctica autorizado. |
+| H-083 · Accesibilidad · P2 | Chrome verifica foco al cambiar de apunte y al reordenar una respuesta, solucionario plegado y reflujo sin scroll horizontal a los siete anchos acordados. | Pendiente de recorrido con lector de pantalla, contraste y zoom verificados de manera independiente. |
+
+El [inventario](INVENTARIO_GIT.md) incorpora las nueve rutas previas que faltaban. El recuento y la comparación de archivos completos no acreditan ausencia de código muerto ni de fragmentos repetidos. [ESTADO.md](ESTADO.md) recoge las pruebas de esta intervención y [MATRIZ_PEDAGOGICA_GIT.md](MATRIZ_PEDAGOGICA_GIT.md) registra la secuencia revisada.
