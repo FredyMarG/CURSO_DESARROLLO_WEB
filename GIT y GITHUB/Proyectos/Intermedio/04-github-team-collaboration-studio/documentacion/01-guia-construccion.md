@@ -150,3 +150,43 @@ flowchart LR
 - **Referencias:** [git-fetch](https://git-scm.com/docs/git-fetch) · [GitHub Pull Requests](https://docs.github.com/en/pull-requests)
 
 **Aprobación:** cumple los 4 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.
+
+## Modalidades semiguiada y autónoma — Colaboración y revisión verificable
+
+**Prerrequisitos:** Módulos 01–09. GitHub real es opcional y requiere cuenta y permiso.
+
+**Contexto profesional:** Un autor modifica documentación y un revisor detecta que eliminó una advertencia importante. El equipo debe corregir la propuesta antes de integrar.
+
+### Modalidad guiada
+
+Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica original.
+
+### Modalidad semiguiada
+
+Crea dos clones de un remoto bare. El autor publica una rama de propuesta. El revisor descarga y compara con main; registra una revisión accionable. El autor corrige y publica otra revisión. Verifica el nuevo SHA antes de integrar.
+
+### Pistas progresivas
+
+1. Define el estado inicial y los datos o referencias que deben conservarse.
+2. Consulta estos comandos de inspección: `git fetch; git diff origin/main...HEAD; git log --oneline --graph --all; git rev-parse HEAD`.
+3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+
+### Modalidad autónoma
+
+Coordina dos contribuciones que afectan la misma sección. Resuelve la incompatibilidad conservando las intenciones válidas, registra revisión y evidencias, y entrega una integración reproducible. Si dispones de un repositorio autorizado, replica el proceso mediante PR real; de lo contrario declara que es una práctica local.
+
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+
+### Entregables y rúbrica complementaria de dominio
+
+Entrega el repositorio de práctica, las salidas de verificación, un informe de decisiones y los resultados finales. Excluye credenciales, datos personales y archivos innecesarios.
+
+El cambio se revisa antes de integrar; la observación especifica ruta, problema y verificación; la corrección conserva la advertencia; la revisión final se vincula al SHA correcto; no se afirma haber creado un PR real si solo se usó Git local.
+
+Cada requisito debe demostrarse mediante evidencia reproducible; si falta una evidencia, corrige y vuelve a comprobar. Esta valoración es manual y no sustituye la rúbrica original ni la nota del simulador.
+
+### Solucionario de referencia (consulta después del intento)
+
+El revisor descarga la rama, inspecciona la diferencia desde el ancestro común y documenta un defecto verificable. El autor añade un commit correctivo y lo publica. El revisor vuelve a descargar y comprueba ese nuevo SHA. Integra solo cuando los requisitos acordados se cumplan. Los checks, aprobación y permiso de merge son condiciones separadas en GitHub.
+
+Se admiten alternativas técnicamente válidas que satisfagan los requisitos y preserven la información.

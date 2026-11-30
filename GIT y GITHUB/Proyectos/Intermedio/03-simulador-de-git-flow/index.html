@@ -57,6 +57,21 @@
 
             <pre id="gfLog" role="status" class="git-pre-plain"></pre>
         </section>
+    
+        <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
+        <section aria-labelledby="modalidades-proyecto"><h2 id="modalidades-proyecto">Modalidades de aprendizaje · Entrega y corrección de emergencia</h2>
+            <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
+            <p><strong>Prerrequisitos:</strong> Módulos 01–09. El simulador es apoyo opcional.</p><p>Mantienes un manual que se entrega mediante versiones. Una mejora planificada y una corrección urgente deben llegar a las ramas apropiadas sin perder información.</p>
+            <!-- La guía existente conserva el itinerario guiado y sus resultados esperados. -->
+            <h3>1. Guiado</h3><p>Sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y comprueba la <a href="rubrica.json">rúbrica original</a>.</p>
+            <h3>2. Semiguiado</h3><p>Crea main y develop en un repositorio temporal. Desarrolla una mejora en feature/manual, intégrala a develop, prepara release/1.1.0 e integra la entrega. Crea después una rama hotfix desde main y propaga su corrección a develop.</p>
+            <!-- El control nativo details oculta las ayudas hasta que el estudiante las solicita. -->
+            <details><summary>Pista conceptual</summary><p>Define el estado inicial, las condiciones que deben conservarse y los resultados que necesitas demostrar.</p></details><details><summary>Pista de herramientas</summary><p><code>git log --oneline --graph --all; git branch; git tag -n; git show</code></p></details>
+            <h3>3. Autónomo</h3><p>Organiza una entrega con una mejora compatible pendiente y una corrección urgente para la versión publicada. Conserva los dos trabajos, publica las etiquetas apropiadas en un remoto local y justifica si Git Flow o un flujo más simple sería preferible.</p><p>Utiliza carpetas temporales desechables y datos ficticios. Los comandos Git son comunes a PowerShell y Git Bash; ejecútalos por separado y comprueba cada salida. No operes sobre el repositorio del curso.</p>
+            <h3>Entregables y aprobación manual</h3><p>Presenta el repositorio de práctica, las salidas relevantes sin datos personales, un informe de decisiones y la verificación final.</p><p>La mejora aparece en la entrega prevista; la corrección urgente aparece en main y develop; las etiquetas corresponden a los commits correctos; el grafo y la explicación demuestran que no se perdió trabajo.</p>
+            <!-- El solucionario se mantiene plegado para no anticipar la estrategia autónoma. -->
+            <details><summary>Solución de referencia razonada</summary><p>Integra feature a develop, prepara release desde develop y fusiona release a main y develop según corresponda. Etiqueta el commit entregado con git tag -a. Crea hotfix desde main, confirma y fusiona a main y develop. Si las puntas divergen, usa merge normal y resuelve conflictos según el requisito. No muevas una etiqueta publicada para ocultar un error.</p><p>Se aceptan procedimientos alternativos si cumplen todos los requisitos y sus resultados son reproducibles.</p></details>
+        </section>
     </main>
 
     <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->

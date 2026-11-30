@@ -167,3 +167,43 @@ flowchart LR
 - [git-init](https://git-scm.com/docs/git-init) · [gitignore](https://git-scm.com/docs/gitignore) · [git-merge](https://git-scm.com/docs/git-merge)
 
 **Aprobación:** cumple los 4 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.
+
+## Modalidades semiguiada y autónoma — Portafolio de documentación
+
+**Prerrequisitos:** Módulos 01–04. Sin HTML, CSS ni JS.
+
+**Contexto profesional:** Un equipo necesita versionar su manual de bienvenida. Crea un repositorio local con README.md, bienvenida.txt y un borrador notas.tmp que no debe publicarse. Integra una mejora de documentación desde una rama y entrega una copia verificable en un segundo clon.
+
+### Modalidad guiada
+
+Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica original.
+
+### Modalidad semiguiada
+
+Inicializa el remoto bare con rama main y el repositorio de trabajo con identidad local. Decide qué preparar antes de confirmar. Crea una rama docs/bienvenida, añade una mejora y fusiona mediante avance rápido. Publica hacia el remoto local y clona para comprobar.
+
+### Pistas progresivas
+
+1. Define el estado inicial y los datos o referencias que deben conservarse.
+2. Consulta estos comandos de inspección: `git status -s; git log --oneline --graph --all; git branch -vv; git ls-files`.
+3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+
+### Modalidad autónoma
+
+Un equipo nuevo recibe un manual incompleto y dos solicitudes independientes: actualizar bienvenida y añadir contactos. Entrega ambas mejoras con commits separados, un archivo temporal excluido, historial legible, integración verificable y segundo clon actualizado. Elige tú las ramas y mensajes.
+
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+
+### Entregables y rúbrica complementaria de dominio
+
+Entrega el repositorio de práctica, las salidas de verificación, un informe de decisiones y los resultados finales. Excluye credenciales, datos personales y archivos innecesarios.
+
+La identidad es local; notas.tmp existe solo en la copia de trabajo y no está rastreado; el segundo clon contiene el manual y los commits requeridos; el historial muestra la integración y no contiene archivos temporales.
+
+Cada requisito debe demostrarse mediante evidencia reproducible; si falta una evidencia, corrige y vuelve a comprobar. Esta valoración es manual y no sustituye la rúbrica original ni la nota del simulador.
+
+### Solucionario de referencia (consulta después del intento)
+
+Crea .gitignore antes de preparar notas.tmp. Si se preparó accidentalmente antes del primer commit, retíralo del índice sin borrar el archivo mediante git rm --cached cuando corresponda. Trabaja con git add explícito. Usa git init --bare -b main, git init -b main, switch -c, merge --ff-only y push -u hacia el remoto local. Verifica que el clon reproduce el contenido. Si --ff-only falla en la variante autónoma, inspecciona el grafo y elige merge normal si las puntas divergen y no hay conflicto.
+
+Se admiten alternativas técnicamente válidas que satisfagan los requisitos y preserven la información.

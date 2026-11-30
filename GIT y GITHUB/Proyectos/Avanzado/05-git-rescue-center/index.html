@@ -57,6 +57,21 @@
         </fieldset>
         <!-- Región de estado accesible con la respuesta de cada operación -->
         <pre id="incident-feedback" role="status"></pre>
+    
+        <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
+        <section aria-labelledby="modalidades-proyecto"><h2 id="modalidades-proyecto">Modalidades de aprendizaje · Recuperación de un incidente múltiple</h2>
+            <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
+            <p><strong>Prerrequisitos:</strong> Módulos 01–10. Solo repositorios desechables.</p><p>Una rama perdió su último commit, hay un borrador guardado en stash y una revisión anterior introdujo una regresión. Recupera los datos y documenta el incidente sin destruir evidencia.</p>
+            <!-- La guía existente conserva el itinerario guiado y sus resultados esperados. -->
+            <h3>1. Guiado</h3><p>Sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y comprueba la <a href="rubrica.json">rúbrica original</a>.</p>
+            <h3>2. Semiguiado</h3><p>Crea un historial de cinco commits de estado.txt con OK en los dos primeros y ERROR en los restantes. Guarda un borrador con stash -u y una rama respaldo. Simula la pérdida de la punta en una copia temporal. Recupera el commit y el borrador; identifica la primera revisión mala.</p>
+            <!-- El control nativo details oculta las ayudas hasta que el estudiante las solicita. -->
+            <details><summary>Pista conceptual</summary><p>Define el estado inicial, las condiciones que deben conservarse y los resultados que necesitas demostrar.</p></details><details><summary>Pista de herramientas</summary><p><code>git reflog; git stash list; git log --graph --oneline --all; git bisect; git cherry-pick</code></p></details>
+            <h3>3. Autónomo</h3><p>Recibe un historial de prueba con una corrección aislada en hotfix y dos incidentes: pérdida de punta y regresión. Preserva referencias, recupera el trabajo, identifica el primer fallo y traslada solo la corrección necesaria. Entrega un informe de causa, recuperación y prevención.</p><p>Utiliza carpetas temporales desechables y datos ficticios. Los comandos Git son comunes a PowerShell y Git Bash; ejecútalos por separado y comprueba cada salida. No operes sobre el repositorio del curso.</p>
+            <h3>Entregables y aprobación manual</h3><p>Presenta el repositorio de práctica, las salidas relevantes sin datos personales, un informe de decisiones y la verificación final.</p><p>El commit perdido queda alcanzable por una rama; el borrador se recupera conservando copia de seguridad; se identifica la tercera revisión como primera mala en el historial definido; la corrección selectiva se aplica y se comprueba; el informe distingue hechos de hipótesis.</p>
+            <!-- El solucionario se mantiene plegado para no anticipar la estrategia autónoma. -->
+            <details><summary>Solución de referencia razonada</summary><p>Antes de reset crea una referencia respaldo y guarda cambios no confirmados. Usa reflog para localizar la punta anterior y git branch recuperado HASH para preservarla. Recupera stash con apply. Para bisect marca una revisión buena y otra mala, clasifica mediante el archivo y termina con bisect reset. Traslada el parche mediante cherry-pick del hash elegido; aborta si no puedes resolver un conflicto. No uses gc ni manipules .git manualmente.</p><p>Se aceptan procedimientos alternativos si cumplen todos los requisitos y sus resultados son reproducibles.</p></details>
+        </section>
     </main>
 </body>
 </html>

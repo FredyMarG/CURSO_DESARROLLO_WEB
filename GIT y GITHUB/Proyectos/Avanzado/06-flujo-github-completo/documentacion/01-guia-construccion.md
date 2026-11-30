@@ -151,3 +151,43 @@ flowchart LR
 - **Referencias:** [git-push](https://git-scm.com/docs/git-push) · [git-revert](https://git-scm.com/docs/git-revert) · [SemVer](https://semver.org/)
 
 **Aprobación:** cumple los 4 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.
+
+## Modalidades semiguiada y autónoma — Entrega profesional y auditoría de CI
+
+**Prerrequisitos:** Módulos 01–13. Usa validadores preparados; no se exige programarlos.
+
+**Contexto profesional:** Un equipo publica un manual versionado. Una propuesta rompe un enlace, aparece un archivo sensible ficticio y una corrección urgente debe llegar después de la entrega.
+
+### Modalidad guiada
+
+Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica original.
+
+### Modalidad semiguiada
+
+En una copia temporal prepara un cambio, comprueba archivos rastreados y ejecuta un validador existente. Provoca un enlace roto, registra el fallo y corrígelo. Clasifica el incremento de versión, revisa el cambio y etiqueta la revisión validada.
+
+### Pistas progresivas
+
+1. Define el estado inicial y los datos o referencias que deben conservarse.
+2. Consulta estos comandos de inspección: `git status -s; git diff --staged; git log --oneline --graph --all; git tag -n; salida del validador`.
+3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+
+### Modalidad autónoma
+
+Administra de forma autónoma un repositorio de documentación con dos aportes divergentes, un fallo de validación, un archivo ficticio que no debe rastrearse y una corrección posterior a la entrega. Entrega historial, decisiones de integración, evidencias de comprobaciones, versión y plan de recuperación.
+
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+
+### Entregables y rúbrica complementaria de dominio
+
+Entrega el repositorio de práctica, las salidas de verificación, un informe de decisiones y los resultados finales. Excluye credenciales, datos personales y archivos innecesarios.
+
+Ambos aportes válidos están integrados; el archivo ficticio no está en la entrega; el fallo se reproduce y desaparece tras corregirlo; la etiqueta corresponde a la revisión comprobada; la corrección posterior queda trazada; el informe distingue CI local, simulada y real.
+
+Cada requisito debe demostrarse mediante evidencia reproducible; si falta una evidencia, corrige y vuelve a comprobar. Esta valoración es manual y no sustituye la rúbrica original ni la nota del simulador.
+
+### Solucionario de referencia (consulta después del intento)
+
+Inspecciona el índice antes de cada commit. Si un secreto real fue expuesto, revócalo primero; en esta práctica usa únicamente datos ficticios. Ejecuta el validador preparado antes y después de corregir el enlace y conserva su código de salida. Integra los cambios mediante una estrategia justificada, etiqueta el SHA comprobado y usa un nuevo commit correctivo para la entrega posterior. En GitHub real comprueba el SHA y el primer step fallido; no amplíes permisos innecesariamente.
+
+Se admiten alternativas técnicamente válidas que satisfagan los requisitos y preserven la información.

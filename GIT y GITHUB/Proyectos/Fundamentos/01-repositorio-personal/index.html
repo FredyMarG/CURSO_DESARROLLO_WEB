@@ -44,6 +44,21 @@
             <summary>Solución de referencia</summary>
             <p>Prepara únicamente <code>README.md</code> y <code>.gitignore</code>. Integra la rama de documentación con <code>git merge --ff-only</code>. Publica con <code>git push -u origin main</code> hacia el remoto local. Comprueba en el segundo clon con <code>git log --oneline</code> que el historial contiene ambas revisiones y que <code>notas.tmp</code> se conserva solo en la copia de trabajo original.</p>
         </details>
+    
+        <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
+        <section aria-labelledby="modalidades-proyecto"><h2 id="modalidades-proyecto">Modalidades de aprendizaje · Portafolio de documentación</h2>
+            <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
+            <p><strong>Prerrequisitos:</strong> Módulos 01–04. Sin HTML, CSS ni JS.</p><p>Un equipo necesita versionar su manual de bienvenida. Crea un repositorio local con README.md, bienvenida.txt y un borrador notas.tmp que no debe publicarse. Integra una mejora de documentación desde una rama y entrega una copia verificable en un segundo clon.</p>
+            <!-- La guía existente conserva el itinerario guiado y sus resultados esperados. -->
+            <h3>1. Guiado</h3><p>Sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y comprueba la <a href="rubrica.json">rúbrica original</a>.</p>
+            <h3>2. Semiguiado</h3><p>Inicializa el remoto bare con rama main y el repositorio de trabajo con identidad local. Decide qué preparar antes de confirmar. Crea una rama docs/bienvenida, añade una mejora y fusiona mediante avance rápido. Publica hacia el remoto local y clona para comprobar.</p>
+            <!-- El control nativo details oculta las ayudas hasta que el estudiante las solicita. -->
+            <details><summary>Pista conceptual</summary><p>Define el estado inicial, las condiciones que deben conservarse y los resultados que necesitas demostrar.</p></details><details><summary>Pista de herramientas</summary><p><code>git status -s; git log --oneline --graph --all; git branch -vv; git ls-files</code></p></details>
+            <h3>3. Autónomo</h3><p>Un equipo nuevo recibe un manual incompleto y dos solicitudes independientes: actualizar bienvenida y añadir contactos. Entrega ambas mejoras con commits separados, un archivo temporal excluido, historial legible, integración verificable y segundo clon actualizado. Elige tú las ramas y mensajes.</p><p>Utiliza carpetas temporales desechables y datos ficticios. Los comandos Git son comunes a PowerShell y Git Bash; ejecútalos por separado y comprueba cada salida. No operes sobre el repositorio del curso.</p>
+            <h3>Entregables y aprobación manual</h3><p>Presenta el repositorio de práctica, las salidas relevantes sin datos personales, un informe de decisiones y la verificación final.</p><p>La identidad es local; notas.tmp existe solo en la copia de trabajo y no está rastreado; el segundo clon contiene el manual y los commits requeridos; el historial muestra la integración y no contiene archivos temporales.</p>
+            <!-- El solucionario se mantiene plegado para no anticipar la estrategia autónoma. -->
+            <details><summary>Solución de referencia razonada</summary><p>Crea .gitignore antes de preparar notas.tmp. Si se preparó accidentalmente antes del primer commit, retíralo del índice sin borrar el archivo mediante git rm --cached cuando corresponda. Trabaja con git add explícito. Usa git init --bare -b main, git init -b main, switch -c, merge --ff-only y push -u hacia el remoto local. Verifica que el clon reproduce el contenido. Si --ff-only falla en la variante autónoma, inspecciona el grafo y elige merge normal si las puntas divergen y no hay conflicto.</p><p>Se aceptan procedimientos alternativos si cumplen todos los requisitos y sus resultados son reproducibles.</p></details>
+        </section>
     </main>
 </body>
 </html>

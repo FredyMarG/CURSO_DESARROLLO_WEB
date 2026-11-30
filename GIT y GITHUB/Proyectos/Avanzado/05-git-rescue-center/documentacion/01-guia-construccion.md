@@ -106,3 +106,43 @@ flowchart TD
 - **Referencias:** [git-reflog](https://git-scm.com/docs/git-reflog) · [git-restore](https://git-scm.com/docs/git-restore) · [git-reset](https://git-scm.com/docs/git-reset)
 
 **Aprobación:** cumple los 3 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.
+
+## Modalidades semiguiada y autónoma — Recuperación de un incidente múltiple
+
+**Prerrequisitos:** Módulos 01–10. Solo repositorios desechables.
+
+**Contexto profesional:** Una rama perdió su último commit, hay un borrador guardado en stash y una revisión anterior introdujo una regresión. Recupera los datos y documenta el incidente sin destruir evidencia.
+
+### Modalidad guiada
+
+Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica original.
+
+### Modalidad semiguiada
+
+Crea un historial de cinco commits de estado.txt con OK en los dos primeros y ERROR en los restantes. Guarda un borrador con stash -u y una rama respaldo. Simula la pérdida de la punta en una copia temporal. Recupera el commit y el borrador; identifica la primera revisión mala.
+
+### Pistas progresivas
+
+1. Define el estado inicial y los datos o referencias que deben conservarse.
+2. Consulta estos comandos de inspección: `git reflog; git stash list; git log --graph --oneline --all; git bisect; git cherry-pick`.
+3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+
+### Modalidad autónoma
+
+Recibe un historial de prueba con una corrección aislada en hotfix y dos incidentes: pérdida de punta y regresión. Preserva referencias, recupera el trabajo, identifica el primer fallo y traslada solo la corrección necesaria. Entrega un informe de causa, recuperación y prevención.
+
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+
+### Entregables y rúbrica complementaria de dominio
+
+Entrega el repositorio de práctica, las salidas de verificación, un informe de decisiones y los resultados finales. Excluye credenciales, datos personales y archivos innecesarios.
+
+El commit perdido queda alcanzable por una rama; el borrador se recupera conservando copia de seguridad; se identifica la tercera revisión como primera mala en el historial definido; la corrección selectiva se aplica y se comprueba; el informe distingue hechos de hipótesis.
+
+Cada requisito debe demostrarse mediante evidencia reproducible; si falta una evidencia, corrige y vuelve a comprobar. Esta valoración es manual y no sustituye la rúbrica original ni la nota del simulador.
+
+### Solucionario de referencia (consulta después del intento)
+
+Antes de reset crea una referencia respaldo y guarda cambios no confirmados. Usa reflog para localizar la punta anterior y git branch recuperado HASH para preservarla. Recupera stash con apply. Para bisect marca una revisión buena y otra mala, clasifica mediante el archivo y termina con bisect reset. Traslada el parche mediante cherry-pick del hash elegido; aborta si no puedes resolver un conflicto. No uses gc ni manipules .git manualmente.
+
+Se admiten alternativas técnicamente válidas que satisfagan los requisitos y preserven la información.
