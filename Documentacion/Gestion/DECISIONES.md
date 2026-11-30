@@ -1,22 +1,59 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
-## D-001 — Trabajo directo en `main` en lugar de nueva rama (Fase inmediata)
+## D-001 — Trabajo directo en `main` durante la fase inmediata
 - **Fecha:** 2026-11-29
-- **Decisión:** Trabajar directamente sobre `main` durante esta fase.
-- **Motivo:** Instrucción explícita del propietario (`"quiero trabajar en main"`).
-- **Consecuencia:** Se mantiene coordinación estricta mediante commits pequeños y verificación antes de cada `push`.
+- **Decisión:** Trabajar directamente sobre `main`.
+- **Motivo:** Autorización explícita del propietario (`"quiero trabajar en main"`).
 
-## D-002 — Conservación de las `24` rutas antiguas de transición en `GIT y GITHUB` (`H-003`)
-- **Decisión:** Conservar las `24` entradas de compatibilidad en `GIT y GITHUB/Ejercicios/*` (`19`) y `GIT y GITHUB/Proyectos/*` (`5`), más los módulos `01`..`13` que redirigen mediante `Recursos/JS/git-route.js` hacia `Fundamentos/`, `Intermedio/` y `Avanzado/`.
-- **Justificación:**
-  1. Preserva marcadores históricos, enlaces desde documentación externa/apuntes y claves previas de progreso en `localStorage`.
-  2. Son archivos ligeros (`~16` líneas) con `<a data-git-route href="...">` que no duplican lógica ni contenido.
-  3. `scripts/validate-catalog.py` las reporta como advertencias informativas (`24`), no como errores.
-- **Plan futuro:** No eliminarlas hasta completar una auditoría de todas las referencias internas y decidir si se mantiene compatibilidad permanente.
+## D-002 — Conservación e inventario individual de rutas antiguas en `GIT y GITHUB` (`H-003`)
+- **Decisión:** Conservar las **`38` rutas de transición** (`13` módulos, `19` ejercicios y `6` proyectos/laboratorios) que redirigen mediante `Recursos/JS/git-route.js` hacia `Fundamentos/`, `Intermedio/`, `Avanzado/` y `Laboratorios/`.
+- **Justificación general:** preservan marcadores históricos, enlaces desde guías/ejercicios y claves previas de progreso en `localStorage` sin duplicar contenido (cada archivo mide `~16` líneas). `validate-catalog.py` advierte únicamente sobre las `24` rutas en `Ejercicios/` y `Proyectos/` como recordatorio informativo, sin generar errores.
+
+### Inventario individual de rutas antiguas (`38` entradas)
+
+| Tipo | Ruta antigua (origen) | Destino canónico (`data-git-route`) | Refs. en repo | Propósito y justificación de conservación |
+|---|---|---|---:|---|
+| Módulo | `GIT y GITHUB/01. Introduccion y Configuracion/index.html` | `../Fundamentos/01-introduccion-y-configuracion/index.html` | 5 | Transición de módulo 01; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/02. Primer Repositorio y Commits/index.html` | `../Fundamentos/02-primer-repositorio-y-commits/index.html` | 5 | Transición de módulo 02; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/03. Repositorios Remotos y GitHub/index.html` | `../Fundamentos/03-repositorios-remotos-y-github/index.html` | 5 | Transición de módulo 03; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/04. Ramas y Merge/index.html` | `../Fundamentos/04-ramas-y-merge/index.html` | 5 | Transición de módulo 04; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/05. Resolucion de Conflictos/index.html` | `../Intermedio/05-resolucion-de-conflictos/index.html` | 5 | Transición de módulo 05; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/06. Deshacer Cambios y Stash/index.html` | `../Intermedio/06-deshacer-cambios-y-stash/index.html` | 5 | Transición de módulo 06; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/07. Rebase e Historial Limpio/index.html` | `../Intermedio/07-rebase-e-historial-limpio/index.html` | 5 | Transición de módulo 07; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/08. Pull Requests y Colaboracion/index.html` | `../Intermedio/08-pull-requests-y-colaboracion/index.html` | 5 | Transición de módulo 08; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html` | `../Intermedio/09-flujos-de-trabajo-y-versionado/index.html` | 5 | Transición de módulo 09; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/10. Git Avanzado/index.html` | `../Avanzado/10-git-avanzado/index.html` | 5 | Transición de módulo 10; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/11. Seguridad y Buenas Practicas/index.html` | `../Avanzado/11-seguridad-y-buenas-practicas/index.html` | 5 | Transición de módulo 11; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/12. GitHub Actions y CI/index.html` | `../Avanzado/12-github-actions-y-ci/index.html` | 5 | Transición de módulo 12; conserva marcadores y enlaces históricos. |
+| Módulo | `GIT y GITHUB/13. Funcionamiento Interno/index.html` | `../Avanzado/13-funcionamiento-interno/index.html` | 5 | Transición de módulo 13; conserva marcadores y enlaces históricos. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html` | `../Fundamentos/03-simulador-terminal-git/index.html` | 1 | Enlazado desde apuntes; redirige a ubicación en `Fundamentos`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html` | `../Intermedio/09-resolucion-de-conflictos/index.html` | 1 | Enlazado desde apuntes; redirige a ubicación en `Intermedio`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html` | `../Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html` | 1 | Enlazado desde apuntes; redirige a ubicación en `Intermedio`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html` | `../Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html` | 1 | Enlazado desde apuntes; redirige a ubicación en `Intermedio`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html` | `../Avanzado/15-cherry-pick-y-git-bisect/index.html` | 3 | Enlazado desde apuntes; redirige a ubicación en `Avanzado`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html` | `../Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html` | 2 | Enlazado desde catálogo/apuntes; redirige a `Avanzado`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/07. Configuración de Git/index.html` | `../Fundamentos/01-configuracion-de-git/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/08. Dominio del Staging Area/index.html` | `../Fundamentos/02-dominio-del-staging-area/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/09. Archivos Ignorados y Rastreados/index.html` | `../Fundamentos/04-archivos-ignorados-y-rastreados/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/12. Ramas Divergentes/index.html` | `../Intermedio/08-ramas-divergentes/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/13. Fetch Pull y Push/index.html` | `../Fundamentos/05-fetch-pull-y-push/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/14. Estrategias de Merge/index.html` | `../Intermedio/07-estrategias-de-merge/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/18. Investigación con Blame y Grep/index.html` | `../Avanzado/14-investigacion-con-blame-y-grep/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/19. Comparación de Versiones/index.html` | `../Fundamentos/06-comparacion-de-versiones/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/20. Conventional Commits y SemVer/index.html` | `../Intermedio/13-conventional-commits-y-semver/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/21. Protección de Secretos/index.html` | `../Avanzado/16-proteccion-de-secretos/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/22. Diagnóstico de GitHub Actions/index.html` | `../Avanzado/17-diagnostico-de-github-actions/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/23. Rechazo de Push/index.html` | `../Intermedio/10-rechazo-de-push/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Ejercicio | `GIT y GITHUB/Ejercicios/24. Objetos Internos de Git/index.html` | `../Avanzado/18-objetos-internos-de-git/index.html` | 0 | Conserva URL previa y progreso histórico en `localStorage`. |
+| Proyecto | `GIT y GITHUB/Proyectos/02. Simulador de Git Flow/index.html` | `../Intermedio/02-simulador-de-git-flow/index.html` | 3 | Referenciado por historial/apuntes; redirige a `Intermedio`. |
+| Proyecto | `GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html` | `../Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html` | 1 | Referenciado por apuntes; redirige a `Fundamentos`. |
+| Proyecto | `GIT y GITHUB/Proyectos/04. Centro de Laboratorios Git/index.html` | `../../Laboratorios/index.html` | 1 | Separa el centro de laboratorios de la galería de proyectos. |
+| Proyecto | `GIT y GITHUB/Proyectos/05. GitHub Team Collaboration Studio/index.html` | `../Intermedio/03-github-team-collaboration-studio/index.html` | 0 | Conserva ruta histórica hacia proyecto `03` en `Intermedio`. |
+| Proyecto | `GIT y GITHUB/Proyectos/06. Git Rescue Center/index.html` | `../Avanzado/04-git-rescue-center/index.html` | 0 | Conserva ruta histórica hacia proyecto `04` en `Avanzado`. |
+| Proyecto | `GIT y GITHUB/Proyectos/Flujo GitHub Completo/index.html` | `../Avanzado/05-flujo-github-completo/index.html` | 6 | Enlazado desde apuntes; redirige a proyecto `05` en `Avanzado`. |
 
 ## D-003 — No migrar aún herramientas Python (`H-008`)
 - **Decisión:** Mantener `scripts/check-links.py`, `scripts/validate-catalog.py`, `scripts/check-frontend-syntax.py` y `scripts/test_validators.py` sin migración a Node.js durante la fase inmediata.
-- **Motivo:** Restricción explícita de la fase inmediata; la futura migración a Node.js requerirá paridad verificada de salidas y regresiones.
 
 ## D-004 — Conteos dinámicos del catálogo (`H-012`)
-- **Decisión:** Evitar depender de cifras manuales rígidas en los textos descriptivos usando `python -B scripts/validate-catalog.py` como fuente oficial de conteo de `catalog.json`.
+- **Decisión:** Usar `python -B scripts/validate-catalog.py` como fuente viva de conteo de `catalog.json`.

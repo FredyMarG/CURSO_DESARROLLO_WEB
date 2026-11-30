@@ -12,32 +12,34 @@ La prioridad absoluta es la comprensión técnica, la progresión pedagógica (`
 ## 3. Sistema centralizado de gestión y roles entre IAs
 Toda coordinación entre **ChatGPT** y **Antigravity** se registra en `Documentacion/Gestion/`:
 - [ESTANDARES.md](Documentacion/Gestion/ESTANDARES.md): criterios técnicos y pedagógicos aprobados.
-- [ESTADO.md](Documentacion/Gestion/ESTADO.md): estado real del repositorio, rama activa, métricas y línea base de pruebas.
-- [DECISIONES.md](Documentacion/Gestion/DECISIONES.md): registro de decisiones técnicas, pedagógicas y justificación de rutas de compatibilidad.
+- [ESTADO.md](Documentacion/Gestion/ESTADO.md): estado real del repositorio, rama activa, métricas, línea base y resultados posteriores por separado.
+- [DECISIONES.md](Documentacion/Gestion/DECISIONES.md): registro de decisiones técnicas, pedagógicas e inventario individual de rutas de compatibilidad.
 - [AUDITORIAS.md](Documentacion/Gestion/AUDITORIAS.md): historial de auditorías independientes y seguimiento de hallazgos (`H-001`..`H-012`).
 - [TAREAS.md](Documentacion/Gestion/TAREAS.md): backlog por fases (`Fase inmediata`, `Fundamentos`, `Intermedio`, `Avanzado`).
 
 **Roles:** `IA ejecutora`, `IA auditora`, `IA pedagógica`, `IA técnica`, `IA de experiencia de usuario`. Toda intervención debe indicar el rol asumido y respaldar cada afirmación con evidencia real.
 
-## 4. Estándares de código, documentación y modo offline
-- **HTML:** estructura semántica, accesibilidad, atributos explicados y enlaces relativos verificados.
-- **CSS:** comentado línea por línea explicando qué hace, por qué se usa y cómo interactúa con el layout.
-- **JavaScript:** cabecera de propósito/dependencias y comentarios claros sobre flujo, manejo de errores, DOM y decisiones técnicas; prohibido alterar comportamiento solo para comentar.
-- **Markdown:** formato autodidacta completo con ejemplos ejecutables, errores frecuentes, evaluación y referencias.
-- **Offline:** evitar dependencias externas obligatorias (CDN/fuentes remotas) para el contenido esencial.
+## 4. Estándares obligatorios de código, documentación y pedagogía
+- **HTML:** explicar detalladamente etiquetas, atributos, semántica, estructura, jerarquía, accesibilidad, formularios, componentes, identificadores, clases, dependencias y vinculación con CSS/JS. Verificar siempre enlaces relativos.
+- **CSS:** todo CSS propio debe estar **comentado línea por línea** explicando qué hace, por qué se usa, qué significa su valor, cómo afecta al elemento y cómo interactúa con el layout.
+- **JavaScript:** cabecera con propósito, responsabilidades y dependencias, y **comentarios línea por línea** explicando variables, constantes, funciones, parámetros, objetos, arrays, condicionales, bucles, eventos, DOM, retornos, manejo de errores, almacenamiento, flujo y decisiones técnicas. Prohibido modificar el comportamiento solo para comentar.
+- **Markdown:** formato autodidacta completo (título, nivel, objetivos, prerrequisitos, definición, explicación detallada, sintaxis, ejemplos ejecutables, analogías, diagramas, casos reales, buenas prácticas, errores frecuentes, laboratorio paso a paso, ejercicios, retos, evaluación, solucionario separado, resumen, hoja de referencia y referencias oficiales).
+- **Pedagogía y evaluación:** progresión estricta `Fundamentos` → `Intermedio` → `Avanzado`, sin exigir conceptos no enseñados, diferenciando contenido estudiado, comprendido, practicado, evaluado y dominado, con soluciones separadas.
+- **Offline:** evitar dependencias externas obligatorias (CDN/fuentes remotas) para el contenido esencial y documentar qué requiere HTTP o conexión.
 
 ## 5. Seguridad y flujo de trabajo Git
 - Nunca incluir credenciales reales, tokens o datos personales.
 - No ejecutar comandos destructivos sobre el repositorio principal; las pruebas destructivas de Git se ejecutan exclusivamente en carpetas temporales desechables (`os.tmpdir()`).
-- Trabajar en rama independiente salvo autorización explícita del propietario para trabajar directamente en `main` (como quedó autorizado en la fase inmediata).
+- Trabajar en rama independiente salvo autorización explícita del propietario para trabajar directamente en `main` (`D-001`).
 - No eliminar archivos ni rutas antiguas sin verificar sus dependencias y referencias (`scripts/check-links.py`, `scripts/validate-catalog.py`).
 
 ## 6. Protocolo de validación y entrega
-Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y registrar resultados reales de:
+Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y registrar resultados reales por separado (sin marcar como resueltas las pruebas no ejecutadas):
 - `python -B scripts/check-links.py`
 - `python -B scripts/validate-catalog.py`
 - `python -B scripts/check-frontend-syntax.py`
 - `python -B -m unittest discover -s scripts`
 - `node --test scripts/progress.test.cjs`
 - `node --test scripts/git-course.test.cjs`
-- `node --test scripts/git-labs.test.cjs` (fuera de sandbox si aplica) y `node scripts/browser-smoke.cjs --git` (cuando exista navegador accesible).
+- `node --test scripts/git-labs.test.cjs` (fuera de sandbox si aplica)
+- `node scripts/browser-smoke.cjs --git` (fuera de sandbox con navegador accesible)
