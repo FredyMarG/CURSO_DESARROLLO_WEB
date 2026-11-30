@@ -217,3 +217,23 @@ git log --oneline --graph --decorate --all
 - [Documentación oficial de `git-switch`](https://git-scm.com/docs/git-switch)
 - [Documentación oficial de `git-merge`](https://git-scm.com/docs/git-merge)
 - Práctica de este módulo: [Ejercicio 06 — Comparación de versiones](../../Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html). Tras el Módulo 05, retoma el tema en [Ejercicio 07 — Estrategias de Merge](../../Ejercicios/Intermedio/07-estrategias-de-merge/index.html).
+
+## Ampliación de dominio: Predicción de grafos
+
+Una rama apunta a un commit; HEAD normalmente apunta a una rama. Fast-forward mueve una referencia si su punta es antepasado de la otra. Un merge de tres vías considera la base común y las dos puntas.
+
+```bash
+git log --oneline --graph --all
+```
+
+**Reto autónomo:** Desde A crea B en main y C en feature cambiando archivos distintos. Predice git merge --ff-only feature y luego ejecuta git merge feature.
+
+Utiliza el entorno temporal descrito en esta guía. Registra la predicción, comandos y salidas.
+
+**Pistas:** identifica qué estado debes observar; consulta el comando anterior; compara el estado antes y después de cada operación.
+
+### Solución razonada y criterio de aprobación
+
+Fast-forward falla sin mover main. El merge normal crea un commit con dos padres si no hay conflictos. Comprueba con git show -s --format=%P HEAD. Dibuja el grafo antes y después.
+
+Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](https://git-scm.com/docs/git-merge).

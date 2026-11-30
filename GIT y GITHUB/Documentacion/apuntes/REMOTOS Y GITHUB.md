@@ -268,3 +268,23 @@ Cuando quieras dar el salto del remoto local `--bare` a **GitHub real** (no requ
 - [Documentación oficial de `git-fetch`](https://git-scm.com/docs/git-fetch)
 - [Documentación oficial de `git-push`](https://git-scm.com/docs/git-push)
 - Práctica interactiva asociada: [Ejercicio 05 — Fetch, Pull y Push](../../Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html)
+
+## Ampliación de dominio: Seguimiento y divergencia
+
+origin/main representa la información local sobre la rama remota; main es una rama local. Fetch actualiza referencias sin integrar cambios. El upstream establece la rama de seguimiento habitual.
+
+```bash
+git branch -vv
+```
+
+**Reto autónomo:** Con dos clones de un remoto bare de práctica, confirma un cambio diferente en cada clon desde una base común, publica el primero y ejecuta fetch en el segundo. Predice git merge --ff-only origin/main.
+
+Utiliza el entorno temporal descrito en esta guía. Registra la predicción, comandos y salidas.
+
+**Pistas:** identifica qué estado debes observar; consulta el comando anterior; compara el estado antes y después de cada operación.
+
+### Solución razonada y criterio de aprobación
+
+El avance rápido falla porque ambas puntas tienen commits exclusivos. Fetch no mueve main. Conserva el trabajo y estudia integración divergente en los módulos siguientes; nunca fuerces la publicación para resolverlo.
+
+Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](https://git-scm.com/docs/git-fetch).

@@ -311,3 +311,23 @@ git config --local --get user.name
 - [Documentación oficial de `git-config`](https://git-scm.com/docs/git-config)
 - [Huellas oficiales SSH de GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
 - [Configurando Git por primera vez en Pro Git](https://git-scm.com/book/es/v2/Inicio---Configurando-Git-por-primera-vez)
+
+## Ampliación de dominio: Precedencia de configuración
+
+Git lee configuración de sistema, usuario, repositorio y opciones de invocación. Para una clave escalar como user.name gana el valor de mayor precedencia; algunas claves admiten múltiples valores.
+
+```bash
+git config --show-origin --show-scope user.name
+```
+
+**Reto autónomo:** En un repositorio temporal configura user.name local como Equipo A. Predice qué devuelve git -c user.name=Temporal config --get user.name y luego git config --get user.name.
+
+Utiliza el entorno temporal descrito en esta guía. Registra la predicción, comandos y salidas.
+
+**Pistas:** identifica qué estado debes observar; consulta el comando anterior; compara el estado antes y después de cada operación.
+
+### Solución razonada y criterio de aprobación
+
+Temporal y Equipo A. -c solo afecta esa invocación. Comprueba ámbito y origen. Si Git no puede inferir una identidad al confirmar, configura nombre y correo locales, no credenciales.
+
+Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](https://git-scm.com/docs/git-config).

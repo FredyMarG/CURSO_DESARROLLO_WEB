@@ -348,6 +348,17 @@ fi</code></pre>
                 </div>
             </details>
         </section>
+    
+        <!-- Ampliación de teoría: el encabezado identifica la competencia y la tarjeta reutiliza los estilos del curso. -->
+        <section class="slide" data-slide="11" data-title="Índice y cambios parciales">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Índice y cambios parciales</h2></div>
+            <div class="glass-card"><p>El índice guarda una versión preparada de cada ruta. Si editas después de add, el índice y el disco pueden diferir. MM indica una ruta modificada tanto en índice como en disco.</p><pre><code>git diff --staged</code></pre><p><a href="https://git-scm.com/docs/git-diff">Referencia oficial (consulta en línea opcional)</a></p></div>
+        </section>
+        <!-- Reto autónomo: details y summary permiten revelar cada ayuda con ratón o teclado, sin ejecutar comandos del estudiante. -->
+        <section class="slide" data-slide="12" data-title="Práctica autónoma: Índice y cambios parciales">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Índice y cambios parciales</h2></div>
+            <div class="glass-card"><p>Confirma un archivo de dos líneas. Modifica la primera, prepara el archivo y modifica la segunda. Predice status -s y los dos diff. Confirma solo la modificación preparada.</p><p>Usa una carpeta desechable. Entrega predicción, comandos y salidas reales.</p><details><summary>Pista conceptual</summary><p>El índice guarda una versión preparada de cada ruta. Si editas después de add, el índice y el disco pueden diferir. MM indica una ruta modificada tanto en índice como en disco.</p></details><details><summary>Pista de herramienta</summary><p><code>git diff --staged</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y compara el estado final.</p></details><details><summary>Solución razonada</summary><p>MM; diff --staged compara HEAD con índice y diff compara índice con disco. Después del commit la segunda modificación continúa pendiente. Usa git add -p para seleccionar fragmentos cuando existan bloques separables.</p></details></div>
+        </section>
     </main>
 
     <!-- Controles inferiores de navegación entre diapositivas (#btnPrev y #btnNext enlazados por slides-engine.js). -->

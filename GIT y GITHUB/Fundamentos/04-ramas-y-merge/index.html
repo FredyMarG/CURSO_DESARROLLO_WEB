@@ -280,6 +280,17 @@ git merge --no-ff feature/carrito</code></pre>
             </div>
             </details>
         </section>
+    
+        <!-- Ampliación de teoría: el encabezado identifica la competencia y la tarjeta reutiliza los estilos del curso. -->
+        <section class="slide" data-slide="11" data-title="Predicción de grafos">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Predicción de grafos</h2></div>
+            <div class="glass-card"><p>Una rama apunta a un commit; HEAD normalmente apunta a una rama. Fast-forward mueve una referencia si su punta es antepasado de la otra. Un merge de tres vías considera la base común y las dos puntas.</p><pre><code>git log --oneline --graph --all</code></pre><p><a href="https://git-scm.com/docs/git-merge">Referencia oficial (consulta en línea opcional)</a></p></div>
+        </section>
+        <!-- Reto autónomo: details y summary permiten revelar cada ayuda con ratón o teclado, sin ejecutar comandos del estudiante. -->
+        <section class="slide" data-slide="12" data-title="Práctica autónoma: Predicción de grafos">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Predicción de grafos</h2></div>
+            <div class="glass-card"><p>Desde A crea B en main y C en feature cambiando archivos distintos. Predice git merge --ff-only feature y luego ejecuta git merge feature.</p><p>Usa una carpeta desechable. Entrega predicción, comandos y salidas reales.</p><details><summary>Pista conceptual</summary><p>Una rama apunta a un commit; HEAD normalmente apunta a una rama. Fast-forward mueve una referencia si su punta es antepasado de la otra. Un merge de tres vías considera la base común y las dos puntas.</p></details><details><summary>Pista de herramienta</summary><p><code>git log --oneline --graph --all</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y compara el estado final.</p></details><details><summary>Solución razonada</summary><p>Fast-forward falla sin mover main. El merge normal crea un commit con dos padres si no hay conflictos. Comprueba con git show -s --format=%P HEAD. Dibuja el grafo antes y después.</p></details></div>
+        </section>
     </main>
 
     <div class="bottom-controls">

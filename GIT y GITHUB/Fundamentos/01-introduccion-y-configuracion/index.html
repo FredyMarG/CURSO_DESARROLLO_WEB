@@ -367,6 +367,17 @@ fi</code></pre>
                 </div>
             </details>
         </section>
+    
+        <!-- Ampliación de teoría: el encabezado identifica la competencia y la tarjeta reutiliza los estilos del curso. -->
+        <section class="slide" data-slide="11" data-title="Precedencia de configuración">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Precedencia de configuración</h2></div>
+            <div class="glass-card"><p>Git lee configuración de sistema, usuario, repositorio y opciones de invocación. Para una clave escalar como user.name gana el valor de mayor precedencia; algunas claves admiten múltiples valores.</p><pre><code>git config --show-origin --show-scope user.name</code></pre><p><a href="https://git-scm.com/docs/git-config">Referencia oficial (consulta en línea opcional)</a></p></div>
+        </section>
+        <!-- Reto autónomo: details y summary permiten revelar cada ayuda con ratón o teclado, sin ejecutar comandos del estudiante. -->
+        <section class="slide" data-slide="12" data-title="Práctica autónoma: Precedencia de configuración">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Precedencia de configuración</h2></div>
+            <div class="glass-card"><p>En un repositorio temporal configura user.name local como Equipo A. Predice qué devuelve git -c user.name=Temporal config --get user.name y luego git config --get user.name.</p><p>Usa una carpeta desechable. Entrega predicción, comandos y salidas reales.</p><details><summary>Pista conceptual</summary><p>Git lee configuración de sistema, usuario, repositorio y opciones de invocación. Para una clave escalar como user.name gana el valor de mayor precedencia; algunas claves admiten múltiples valores.</p></details><details><summary>Pista de herramienta</summary><p><code>git config --show-origin --show-scope user.name</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y compara el estado final.</p></details><details><summary>Solución razonada</summary><p>Temporal y Equipo A. -c solo afecta esa invocación. Comprueba ámbito y origen. Si Git no puede inferir una identidad al confirmar, configura nombre y correo locales, no credenciales.</p></details></div>
+        </section>
     </main>
 
     <!-- Controles inferiores de navegación entre diapositivas (#btnPrev y #btnNext controlados por slides-engine.js). -->

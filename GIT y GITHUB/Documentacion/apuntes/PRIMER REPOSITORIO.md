@@ -312,3 +312,23 @@ git log --oneline
 - [Documentación oficial de `git-add`](https://git-scm.com/docs/git-add)
 - [Documentación oficial de `git-commit`](https://git-scm.com/docs/git-commit)
 - [Documentación oficial de `gitignore`](https://git-scm.com/docs/gitignore)
+
+## Ampliación de dominio: Índice y cambios parciales
+
+El índice guarda una versión preparada de cada ruta. Si editas después de add, el índice y el disco pueden diferir. MM indica una ruta modificada tanto en índice como en disco.
+
+```bash
+git diff --staged
+```
+
+**Reto autónomo:** Confirma un archivo de dos líneas. Modifica la primera, prepara el archivo y modifica la segunda. Predice status -s y los dos diff. Confirma solo la modificación preparada.
+
+Utiliza el entorno temporal descrito en esta guía. Registra la predicción, comandos y salidas.
+
+**Pistas:** identifica qué estado debes observar; consulta el comando anterior; compara el estado antes y después de cada operación.
+
+### Solución razonada y criterio de aprobación
+
+MM; diff --staged compara HEAD con índice y diff compara índice con disco. Después del commit la segunda modificación continúa pendiente. Usa git add -p para seleccionar fragmentos cuando existan bloques separables.
+
+Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](https://git-scm.com/docs/git-diff).
