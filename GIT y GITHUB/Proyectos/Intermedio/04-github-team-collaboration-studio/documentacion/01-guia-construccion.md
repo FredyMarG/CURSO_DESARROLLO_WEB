@@ -167,9 +167,9 @@ Crea dos clones de un remoto bare. El autor publica una rama de propuesta. El re
 
 ### Pistas progresivas
 
-1. Define el estado inicial y los datos o referencias que deben conservarse.
-2. Consulta estos comandos de inspección: `git fetch; git diff origin/main...HEAD; git log --oneline --graph --all; git rev-parse HEAD`.
-3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+1. **Conceptual.** Una aprobación solo acredita el SHA revisado. Cambiar la propuesta obliga a comprobar la nueva revisión.
+2. **Herramienta.** En el clon revisor usa `git fetch origin`, `git diff origin/main...origin/docs/propuesta` y `git rev-parse origin/docs/propuesta`. Adapta el nombre de rama al que publicaste.
+3. **Procedimiento.** Detecta el requisito ausente, verifica la corrección en el segundo SHA y comprueba que el segundo padre del merge corresponde a lo revisado.
 
 ### Modalidad autónoma
 

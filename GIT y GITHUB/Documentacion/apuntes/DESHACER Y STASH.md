@@ -220,9 +220,9 @@ Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShe
 
 ### Pistas progresivas
 
-1. Identifica el estado o referencia relevante.
-2. Inspecciona con `git reflog`.
-3. Compara estado inicial y final y justifica cada cambio.
+1. **Conceptual.** Separa el movimiento de la rama de las copias del índice y disco.
+2. **Herramienta.** Compara `git reflog`, `git diff --staged` y `git status --short`.
+3. **Procedimiento.** Registra la punta original y comprueba que restaurarla con la rama de respaldo no borra la entrada de stash.
 
 ### Solución razonada y criterio de aprobación
 

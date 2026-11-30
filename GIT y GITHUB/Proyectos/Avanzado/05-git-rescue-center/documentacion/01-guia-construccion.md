@@ -123,9 +123,9 @@ Crea un historial de cinco commits de estado.txt con OK en los dos primeros y ER
 
 ### Pistas progresivas
 
-1. Define el estado inicial y los datos o referencias que deben conservarse.
-2. Consulta estos comandos de inspección: `git reflog; git stash list; git log --graph --oneline --all; git bisect; git cherry-pick`.
-3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+1. **Conceptual.** La punta perdida, el borrador y la regresión son problemas distintos. Conserva cada estado antes de mover referencias.
+2. **Herramienta.** Consulta `git reflog`, `git stash list`, `git bisect` y `git cherry-pick`.
+3. **Procedimiento.** Restituye primero la revisión valiosa. Usa la misma prueba en cada paso de bisect y conserva el stash hasta comprobar que el borrador volvió.
 
 ### Modalidad autónoma
 

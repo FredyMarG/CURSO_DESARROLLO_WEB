@@ -223,9 +223,9 @@ Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShe
 
 ### Pistas progresivas
 
-1. Identifica el estado o referencia relevante.
-2. Inspecciona con `git tag -a v1.1.0 -m "Entrega compatible"`.
-3. Compara estado inicial y final y justifica cada cambio.
+1. **Conceptual.** Clasifica el impacto de cada cambio de forma independiente para quien usa el proyecto.
+2. **Herramienta.** Aplica MAJOR, MINOR o PATCH y verifica el objeto con `git cat-file -t v1.1.0`.
+3. **Procedimiento.** Justifica los tres resultados partiendo de 1.0.0. Verifica la etiqueta que apunta al commit elegido.
 
 ### Solución razonada y criterio de aprobación
 

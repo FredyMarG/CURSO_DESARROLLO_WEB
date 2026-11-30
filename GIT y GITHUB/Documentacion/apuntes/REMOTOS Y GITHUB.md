@@ -277,11 +277,15 @@ origin/main representa la información local sobre la rama remota; main es una r
 git branch -vv
 ```
 
-**Reto autónomo:** Con dos clones de un remoto bare de práctica, confirma un cambio diferente en cada clon desde una base común, publica el primero y ejecuta fetch en el segundo. Predice git merge --ff-only origin/main.
+**Reto autónomo:** Con dos clones de un remoto bare de práctica, confirma un cambio diferente en cada clon desde una base común, publica el primero y ejecuta fetch en el segundo. Predice `git merge --ff-only origin/main`. Esta opción solo mueve la rama si su punta actual es antepasado de `origin/main`. Si ambas ramas avanzaron por separado, se detiene. El grafo y otras estrategias se estudian en el módulo 04.
 
 Utiliza el entorno temporal descrito en esta guía. Registra la predicción, comandos y salidas.
 
-**Pistas:** identifica qué estado debes observar; consulta el comando anterior; compara el estado antes y después de cada operación.
+### Pistas progresivas
+
+1. **Conceptual.** Las puntas local y descargada pueden separarse aunque compartan un commit base.
+2. **Herramienta.** Usa `git fetch origin`, `git log --oneline --all` y `git merge --ff-only origin/main`.
+3. **Procedimiento.** Guarda el SHA local antes de fetch y comprueba que la negativa de avance rápido no lo cambia.
 
 ### Solución razonada y criterio de aprobación
 

@@ -325,7 +325,11 @@ git diff --staged
 
 Utiliza el entorno temporal descrito en esta guía. Registra la predicción, comandos y salidas.
 
-**Pistas:** identifica qué estado debes observar; consulta el comando anterior; compara el estado antes y después de cada operación.
+### Pistas progresivas
+
+1. **Conceptual.** Cada ruta preparada conserva su versión aunque sigas editando en disco.
+2. **Herramienta.** Contrasta `git status --short`, `git diff --staged` y `git diff`.
+3. **Procedimiento.** Anota qué edición aparece en cada diff antes del commit y verifica cuál sobrevive después.
 
 ### Solución razonada y criterio de aprobación
 

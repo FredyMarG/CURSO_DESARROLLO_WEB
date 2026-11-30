@@ -215,9 +215,9 @@ Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShe
 
 ### Pistas progresivas
 
-1. Identifica el estado o referencia relevante.
-2. Inspecciona con `git ls-files -u`.
-3. Compara estado inicial y final y justifica cada cambio.
+1. **Conceptual.** En add/add la ruta no existía en la base. En modify/delete una punta la quitó y la otra editó su contenido.
+2. **Herramienta.** Inspecciona etapas con `git ls-files -u` y rutas con `git status --short`.
+3. **Procedimiento.** Decide si la ruta se conserva según el requisito, prepara y comprueba que desaparecen sus etapas del índice.
 
 ### Solución razonada y criterio de aprobación
 

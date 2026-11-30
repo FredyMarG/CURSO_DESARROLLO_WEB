@@ -218,9 +218,9 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 
 ### Pistas progresivas
 
-1. Identifica el estado que necesitas observar.
-2. Consulta `git bisect start` y la explicación anterior.
-3. Registra estado inicial, operaciones y estado final.
+1. **Conceptual.** Una revisión no clasificable se deja como indeterminada y puede mantener varios candidatos.
+2. **Herramienta.** Usa `git bisect good`, `git bisect bad`, `git bisect skip` y termina con `git bisect reset`.
+3. **Procedimiento.** Registra SHA y salida reproducible antes de marcar cada revisión. Si quedan candidatos explica qué prueba faltó.
 
 ### Solución razonada y criterio de aprobación
 
@@ -242,9 +242,9 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 
 ### Pistas progresivas
 
-1. Identifica el estado que necesitas observar.
-2. Consulta `git worktree add ../hotfix-practica hotfix` y la explicación anterior.
-3. Registra estado inicial, operaciones y estado final.
+1. **Conceptual.** Un worktree adicional permite mantener dos ramas activas en directorios distintos.
+2. **Herramienta.** Consulta `git worktree list` y `git cherry-pick <sha>` con el SHA creado en hotfix.
+3. **Procedimiento.** Contrasta las puntas y verifica que el árbol adicional está limpio antes de retirarlo.
 
 ### Solución razonada y criterio de aprobación
 

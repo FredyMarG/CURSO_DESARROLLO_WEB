@@ -7,11 +7,11 @@
     <title>18. Protección de Secretos | Git y GitHub</title>
     <!-- La hoja común ofrece controles, foco y tarjetas de práctica. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Construye la ficha a partir del identificador data-git-exercise y guarda el avance si se superan sus comprobaciones. -->
     <script src="../../../Recursos/JS/git-exercises.js" defer></script>
-    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
+    <!-- Coloca la barra de rutas anterior y siguiente y adapta sus controles cuando hay poco ancho. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-exercise-ui git-course-page" data-tech="git">
@@ -39,7 +39,7 @@
         </section>
     
         <!-- Reto de transferencia con Git real o análisis de CI, separado del evaluador automático original. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Incidente ficticio y prevención</h2><p><strong>Objetivo:</strong> investigar y justificar una resolución profesional.</p><p>En una copia desechable confirma un .env con TOKEN=FICTICIO_SIN_VALOR. Ignora la ruta, retírala del índice y comprueba si el valor ficticio permanece en el historial. Diseña una respuesta ante una exposición real.</p><p><strong>Entrega:</strong> diagnóstico inicial, comandos, resultados y explicación. Usa exclusivamente entornos desechables; la evaluación de estas evidencias es manual.</p><details><summary>Pista conceptual</summary><p>Separa las observaciones del diagnóstico y comprueba qué referencias o datos se deben conservar.</p></details><details><summary>Pista de herramienta</summary><p><code>git log -p -- .env</code></p></details><details><summary>Pista de procedimiento</summary><p>Distingue exclusión de archivos no rastreados, retirada del índice y conservación histórica.</p></details><details><summary>Solución y criterio de aprobación</summary><p>git rm --cached -- .env conserva el archivo local; un nuevo commit registra su retirada. El historial previo sigue conteniendo el valor ficticio. En un incidente real revoca o rota primero, limita acceso y coordina limpieza; nunca uses credenciales verdaderas.</p><p>Aprueba si puedes reproducir los resultados y justificar las decisiones sin destruir datos ni atribuir a la simulación operaciones reales.</p></details></section>
+        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Incidente ficticio y prevención</h2><p><strong>Objetivo:</strong> investigar y justificar una resolución profesional.</p><p>En una copia desechable confirma un .env con TOKEN=FICTICIO_SIN_VALOR. Ignora la ruta, retírala del índice y comprueba si el valor ficticio permanece en el historial. Diseña una respuesta ante una exposición real.</p><p><strong>Entrega:</strong> diagnóstico inicial, comandos, resultados y explicación. Usa exclusivamente entornos desechables; la evaluación de estas evidencias es manual.</p><details><summary>Pista conceptual</summary><p>Una regla de exclusión y la retirada del índice no cambian los snapshots previos del historial.</p></details><details><summary>Pista de herramienta</summary><p><code>git log -p -- .env</code></p></details><details><summary>Pista de procedimiento</summary><p>Distingue exclusión de archivos no rastreados, retirada del índice y conservación histórica.</p></details><details><summary>Solución y criterio de aprobación</summary><p>git rm --cached -- .env conserva el archivo local; un nuevo commit registra su retirada. El historial previo sigue conteniendo el valor ficticio. En un incidente real revoca o rota primero, limita acceso y coordina limpieza; nunca uses credenciales verdaderas.</p><p>Aprueba si puedes reproducir los resultados y justificar las decisiones sin destruir datos ni atribuir a la simulación operaciones reales.</p></details></section>
     </main>
 </body>
 </html>

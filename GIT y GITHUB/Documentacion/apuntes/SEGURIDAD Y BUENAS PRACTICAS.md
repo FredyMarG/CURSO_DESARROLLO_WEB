@@ -197,9 +197,9 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 
 ### Pistas progresivas
 
-1. Identifica el estado que necesitas observar.
-2. Consulta `git log -p -- .env` y la explicación anterior.
-3. Registra estado inicial, operaciones y estado final.
+1. **Conceptual.** Una regla de exclusión afecta altas futuras. La versión confirmada sigue existiendo en el historial.
+2. **Herramienta.** Usa `git ls-files -- .env`, `git check-ignore -v -- .env` y `git log -p -- .env` con datos ficticios.
+3. **Procedimiento.** Comprueba por separado archivo físico, índice e historial. Indica la primera medida frente a una exposición real.
 
 ### Solución razonada y criterio de aprobación
 
@@ -215,15 +215,15 @@ Los hooks locales son ejecutables asociados a eventos; pre-commit puede impedir 
 git log --show-signature -1
 ```
 
-**Reto autónomo:** Analiza un hook preparado que rechaza el texto FICTICIO_SIN_VALOR en cambios preparados. Predice qué ocurre si el archivo no está en el índice y qué pasa si se prepara. Compara con una comprobación remota obligatoria.
+**Reto autónomo:** Analiza este hook sin programarlo. En `pre-commit`, busca `FICTICIO_SIN_VALOR` únicamente entre líneas añadidas al diff preparado. Si aparece, informa de la ruta y devuelve `1`. En otro caso devuelve `0`. Predice qué ocurre si el archivo no está en el índice y qué pasa si se prepara. Compara con una comprobación remota obligatoria.
 
 Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 
-1. Identifica el estado que necesitas observar.
-2. Consulta `git log --show-signature -1` y la explicación anterior.
-3. Registra estado inicial, operaciones y estado final.
+1. **Conceptual.** Un hook local toma decisiones según su entrada. En este caso recibe el diff preparado.
+2. **Herramienta.** Consulta `git diff --cached` como entrada del hook descrito. La firma se inspecciona por separado con `git log --show-signature -1`.
+3. **Procedimiento.** Predice el código con el mismo texto preparado y sin preparar. Propón un control en el servidor para el equipo.
 
 ### Solución razonada y criterio de aprobación
 

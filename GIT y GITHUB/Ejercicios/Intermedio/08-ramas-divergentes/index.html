@@ -7,11 +7,11 @@
     <title>09. Ramas Divergentes | Git y GitHub</title>
     <!-- La hoja común ofrece controles, foco y tarjetas de práctica. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Construye la ficha a partir del identificador data-git-exercise y guarda el avance si se superan sus comprobaciones. -->
     <script src="../../../Recursos/JS/git-exercises.js" defer></script>
-    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
+    <!-- Coloca la barra de rutas anterior y siguiente y adapta sus controles cuando hay poco ancho. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-exercise-ui git-course-page" data-tech="git">
@@ -39,7 +39,7 @@
         </section>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Medir antes de integrar</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>Desde dos clones de un remoto local, genera dos commits exclusivos en A y uno en B. Publica A y ejecuta fetch en B. Predice la comparación B frente a origin/main.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>Identifica qué cambios e historial deben conservarse antes de operar.</p></details><details><summary>Pista de herramienta</summary><p><code>git rev-list --left-right --count HEAD...origin/main</code></p></details><details><summary>Pista de procedimiento</summary><p>La primera columna cuenta commits exclusivos de HEAD; la segunda de origin/main. Contrasta con log --graph --all.</p></details><details><summary>Solución y criterio de aprobación</summary><p>La salida esperada es 1 y 2 si no existen otros commits exclusivos. Integra mediante merge en B si el ejercicio requiere conservar ambos linajes; verifica ambos cambios.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
+        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Medir antes de integrar</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>Desde dos clones de un remoto local, genera dos commits exclusivos en A y uno en B. Publica A y ejecuta fetch en B. Predice la comparación B frente a origin/main.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>Numera los commits alcanzables desde cada referencia y elimina los compartidos antes de comparar ambas cantidades.</p></details><details><summary>Pista de herramienta</summary><p><code>git rev-list --left-right --count HEAD...origin/main</code></p></details><details><summary>Pista de procedimiento</summary><p>La primera columna cuenta commits exclusivos de HEAD; la segunda de origin/main. Contrasta con log --graph --all.</p></details><details><summary>Solución y criterio de aprobación</summary><p>La salida esperada es 1 y 2 si no existen otros commits exclusivos. Integra mediante merge en B si el ejercicio requiere conservar ambos linajes; verifica ambos cambios.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
     </main>
 </body>
 </html>

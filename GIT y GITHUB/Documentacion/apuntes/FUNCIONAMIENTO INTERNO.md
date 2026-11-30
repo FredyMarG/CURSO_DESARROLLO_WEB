@@ -201,9 +201,9 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 
 ### Pistas progresivas
 
-1. Identifica el estado que necesitas observar.
-2. Consulta `git cat-file -p HEAD` y la explicación anterior.
-3. Registra estado inicial, operaciones y estado final.
+1. **Conceptual.** Un árbol asocia nombres y objetos. El blob identifica los bytes de una versión.
+2. **Herramienta.** Usa `git cat-file -p HEAD`, `git ls-tree HEAD` y `git cat-file -t <sha>`.
+3. **Procedimiento.** Compara dos nombres con los mismos bytes, modifica uno y comprueba qué identificador permanece.
 
 ### Solución razonada y criterio de aprobación
 
@@ -225,9 +225,9 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 
 ### Pistas progresivas
 
-1. Identifica el estado que necesitas observar.
-2. Consulta `git ls-files --stage` y la explicación anterior.
-3. Registra estado inicial, operaciones y estado final.
+1. **Conceptual.** Disco, índice y HEAD pueden tener tres versiones de la misma ruta.
+2. **Herramienta.** Contrasta `git ls-files --stage`, `git ls-tree HEAD` y `git hash-object archivo.txt`.
+3. **Procedimiento.** Registra los tres identificadores antes de confirmar y predice cuál cambia tras otro add.
 
 ### Solución razonada y criterio de aprobación
 

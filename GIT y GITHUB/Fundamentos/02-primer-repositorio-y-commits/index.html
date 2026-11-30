@@ -371,7 +371,7 @@ fi</code></pre>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
     <!-- El simulador calcula el snapshot y git-module-demos.js enlaza los controles #simEditBtn..#simRepoState. -->
     <script src="../../Recursos/JS/git-simulator.js" defer></script>
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Conecta los botones de demostración con el modelo Git del navegador. -->
     <script src="../../Recursos/JS/git-module-demos.js" defer></script>
     <!-- Integración de la tarjeta inferior de práctica mediante data-git-lesson="2" y git-lesson.js. -->
     <section class="git-practice" data-git-lesson="2" aria-label="Práctica del módulo">
@@ -379,7 +379,7 @@ fi</code></pre>
     </section>
     <!-- Estilos y lógica compartida de la tarjeta inferior de práctica. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Monta el escenario guiado que identifica data-git-lesson y verifica decisiones en su orden. -->
     <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

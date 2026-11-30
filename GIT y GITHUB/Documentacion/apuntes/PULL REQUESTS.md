@@ -221,15 +221,15 @@ Un fork es otro repositorio y una rama interna comparte repositorio. Un PR propo
 git diff origin/main...HEAD
 ```
 
-**Reto autónomo:** En dos clones locales, publica una rama que elimina por error una sección requerida del README. El revisor ejecuta fetch y compara el cambio; redacta una revisión accionable y verifica la corrección publicada.
+**Reto autónomo:** En dos clones locales, publica `docs/manual`, una rama que elimina por error una sección requerida del README. El revisor ejecuta fetch y compara el cambio; redacta una revisión accionable y verifica la corrección publicada.
 
 Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
 
 ### Pistas progresivas
 
-1. Identifica el estado o referencia relevante.
-2. Inspecciona con `git diff origin/main...HEAD`.
-3. Compara estado inicial y final y justifica cada cambio.
+1. **Conceptual.** La revisión se aplica al SHA comprobado. Un push nuevo cambia la referencia revisada.
+2. **Herramienta.** Desde el clon revisor usa `git fetch origin` y `git diff origin/main...origin/docs/manual`.
+3. **Procedimiento.** Registra el primer SHA, señala la sección ausente y verifica el SHA y el diff de la revisión corregida.
 
 ### Solución razonada y criterio de aprobación
 

@@ -190,9 +190,9 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 
 ### Pistas progresivas
 
-1. Identifica el estado que necesitas observar.
-2. Consulta `git diff HEAD~1 HEAD -- .github/workflows` y la explicación anterior.
-3. Registra estado inicial, operaciones y estado final.
+1. **Conceptual.** Una salida de ejecución solo acredita su archivo y SHA de comprobación.
+2. **Herramienta.** Usa `git diff HEAD~1 HEAD -- .github/workflows` y `git rev-parse HEAD`.
+3. **Procedimiento.** Anota si llegó a crearse un job y registra el primer paso fallido. Cambia una sola causa y compara las revisiones.
 
 ### Solución razonada y criterio de aprobación
 
@@ -208,15 +208,15 @@ GITHUB_TOKEN es una credencial temporal de ejecución. permissions limita su alc
 git show HEAD:.github/workflows/checks.yml
 ```
 
-**Reto autónomo:** Examina un workflow existente con checkout, instalación y comprobación. Simula tres fallos: ruta inexistente, herramienta ausente y permiso insuficiente. Clasifica causas y propone la corrección mínima sin cambiar el repositorio real.
+**Reto autónomo:** Examina un workflow existente con checkout, instalación y comprobación. Compara tres mensajes de práctica: «no existe detalle.html», «orden de validación no encontrada» y «403 al intentar escribir». Reproduce los dos primeros localmente. Usa la traza ficticia para justificar el permiso mínimo del tercero. Clasifica causas y propone la corrección mínima sin cambiar el repositorio real.
 
 Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 
-1. Identifica el estado que necesitas observar.
-2. Consulta `git show HEAD:.github/workflows/checks.yml` y la explicación anterior.
-3. Registra estado inicial, operaciones y estado final.
+1. **Conceptual.** Una ruta incorrecta, una orden ausente y un permiso insuficiente dejan síntomas distintos.
+2. **Herramienta.** Lee `git show HEAD:.github/workflows/checks.yml` y el log de cada mensaje ficticio.
+3. **Procedimiento.** Asigna una comprobación mínima a cada síntoma. En el caso de permisos identifica la capacidad solicitada.
 
 ### Solución razonada y criterio de aprobación
 

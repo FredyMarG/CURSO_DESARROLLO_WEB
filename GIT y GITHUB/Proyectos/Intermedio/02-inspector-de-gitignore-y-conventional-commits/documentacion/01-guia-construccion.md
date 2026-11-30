@@ -43,14 +43,14 @@ fi
 ## 4. Estructura esperada y desarrollo por etapas
 ```text
 proj02-<id>/
-├── .gitignore      # Reglas *.log, .env, !.env.example
+├── .gitignore      # Reglas *.log, .env*, !.env.example
 ├── .env.example    # Plantilla visible y rastreada
 ├── .env            # Secreto local ignorado
 └── app.txt         # Archivo de trabajo para commits SemVer
 ```
 
 ### Etapa 1 — Simulador visual en `index.html`
-1. Abre `index.html`, prueba `*.log`, `.env` y `!.env.example`.
+1. Abre `index.html` y prueba `*.log`, `.env*` y `!.env.example`. El comodín alcanza `.env.example` y la excepción posterior lo vuelve a incluir.
 2. Observa la diferencia entre **Ignorado**, **Visible** y **Rastreado**.
 3. Introduce mensajes `fix: ...`, `feat: ...` y `feat!: ...` para comprobar el salto SemVer desde `1.0.0`.
 
@@ -170,9 +170,9 @@ Crea un directorio logs con ruido.log y conservar.log. Prueba reglas de exclusi�
 
 ### Pistas progresivas
 
-1. Define el estado inicial y los datos o referencias que deben conservarse.
-2. Consulta estos comandos de inspección: `git status -s --ignored; git check-ignore -v; git ls-files; git log --oneline`.
-3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+1. **Conceptual.** Una excepción solo puede rescatar una ruta si Git todavía recorre su directorio. El patrón y el índice se comprueban por separado.
+2. **Herramienta.** Usa `git check-ignore -v`, `git ls-files` y `git status --short --ignored`.
+3. **Procedimiento.** Prueba la regla inicial, ajusta el alcance y retira el registro del índice conservando el archivo físico. Clasifica por separado los tres cambios SemVer.
 
 ### Modalidad autónoma
 

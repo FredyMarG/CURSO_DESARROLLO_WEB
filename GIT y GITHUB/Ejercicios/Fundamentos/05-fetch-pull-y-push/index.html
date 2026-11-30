@@ -7,11 +7,11 @@
     <title>05. Fetch Pull y Push | Git y GitHub</title>
     <!-- La hoja común ofrece controles, foco y tarjetas de práctica. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Construye la ficha a partir del identificador data-git-exercise y guarda el avance si se superan sus comprobaciones. -->
     <script src="../../../Recursos/JS/git-exercises.js" defer></script>
-    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
+    <!-- Coloca la barra de rutas anterior y siguiente y adapta sus controles cuando hay poco ancho. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-exercise-ui git-course-page" data-tech="git">
@@ -39,7 +39,7 @@
         </section>
     
         <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Sincronización sin sobrescritura</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>Usa dos clones de un remoto bare temporal. Publica desde A; desde B ejecuta fetch y compara main y origin/main antes de integrar.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Identifica el estado inicial y qué debe conservarse al resolver el caso.</p></details><details><summary>Pista de herramienta</summary><p><code>git branch -vv</code></p></details><details><summary>Pista de procedimiento</summary><p>Verifica el grafo con git log --oneline --graph --all. Integra únicamente si main es ancestro.</p></details><details><summary>Solución y criterio de aprobación</summary><p>git fetch actualiza origin/main sin mover main. git merge --ff-only origin/main integra si no hay divergencia. Si hay commits exclusivos en ambas puntas, detente y conserva el trabajo.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>
+        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Sincronización sin sobrescritura</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>Usa dos clones de un remoto bare temporal. Publica desde A; desde B ejecuta fetch y compara main y origin/main antes de integrar.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Tras fetch revisa dos puntas distintas: main local y origin/main. Solo se mueve la referencia descargada.</p></details><details><summary>Pista de herramienta</summary><p><code>git branch -vv</code></p></details><details><summary>Pista de procedimiento</summary><p>Verifica el grafo con git log --oneline --graph --all. Integra únicamente si main es ancestro.</p></details><details><summary>Solución y criterio de aprobación</summary><p>git fetch actualiza origin/main sin mover main. git merge --ff-only origin/main integra si no hay divergencia. Si hay commits exclusivos en ambas puntas, detente y conserva el trabajo.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>
     </main>
 </body>
 </html>

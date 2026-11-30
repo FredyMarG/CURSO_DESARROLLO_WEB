@@ -149,6 +149,12 @@ Repite con otra errata. Comprueba que novedades.txt no aparece en mantenimiento/
 
 Recibe dos requisitos: una mejora exclusiva de 2.x y una corrección compartida. Diseña ramas, selección de commits, etiquetas y verificación remota sin receta.
 
+### Pistas progresivas
+
+1. **Conceptual.** Mantener dos líneas exige conservar los cambios incompatibles fuera de la versión anterior.
+2. **Herramienta.** Consulta `git worktree list`, `git cherry-pick <sha>`, `git ls-tree` y `git ls-remote --heads --tags origin`.
+3. **Procedimiento.** Etiqueta ambas revisiones corregidas. En un segundo clon prueba que comparten la errata corregida y que la mejora exclusiva solo existe en la línea 2.x.
+
 ## Solución razonada
 
 Cherry-pick reaplica el parche seleccionado, normalmente con otro SHA. Ambas versiones contienen la corrección, pero solo 2.x contiene novedades.txt. Las etiquetas apuntan a commits concretos. No muevas etiquetas publicadas para ocultar errores.

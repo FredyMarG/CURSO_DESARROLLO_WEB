@@ -230,7 +230,11 @@ git log --oneline --graph --all
 
 Utiliza el entorno temporal descrito en esta guía. Registra la predicción, comandos y salidas.
 
-**Pistas:** identifica qué estado debes observar; consulta el comando anterior; compara el estado antes y después de cada operación.
+### Pistas progresivas
+
+1. **Conceptual.** El avance rápido exige que la punta destino esté en el historial de la rama entrante.
+2. **Herramienta.** Usa `git log --graph --oneline --all` y `git show -s --format=%P HEAD`.
+3. **Procedimiento.** Dibuja A, B y C y compara el SHA tras el intento rechazado. Cuenta los padres tras el merge normal.
 
 ### Solución razonada y criterio de aprobación
 

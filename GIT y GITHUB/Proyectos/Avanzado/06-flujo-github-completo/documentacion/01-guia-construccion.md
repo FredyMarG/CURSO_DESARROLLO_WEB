@@ -168,9 +168,9 @@ En una copia temporal prepara un cambio, comprueba archivos rastreados y ejecuta
 
 ### Pistas progresivas
 
-1. Define el estado inicial y los datos o referencias que deben conservarse.
-2. Consulta estos comandos de inspección: `git status -s; git diff --staged; git log --oneline --graph --all; git tag -n; salida del validador`.
-3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+1. **Conceptual.** Una entrega requiere evidencia de la revisión integrada. Una comprobación anterior no acredita el cambio posterior.
+2. **Herramienta.** Usa `git diff --staged`, `git ls-files`, el validador preparado y `git rev-parse`.
+3. **Procedimiento.** Registra el SHA y la salida fallida. Corrige e integra antes de volver a validar. Etiqueta solo la revisión que acabas de comprobar.
 
 ### Modalidad autónoma
 

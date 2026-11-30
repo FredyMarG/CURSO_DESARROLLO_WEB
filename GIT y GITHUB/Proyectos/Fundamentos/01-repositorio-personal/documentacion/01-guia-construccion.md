@@ -184,9 +184,9 @@ Inicializa el remoto bare con rama main y el repositorio de trabajo con identida
 
 ### Pistas progresivas
 
-1. Define el estado inicial y los datos o referencias que deben conservarse.
-2. Consulta estos comandos de inspección: `git status -s; git log --oneline --graph --all; git branch -vv; git ls-files`.
-3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+1. **Conceptual.** Separa borradores de los cambios que integrarás. Cada mejora independiente puede asociarse a un commit.
+2. **Herramienta.** Usa `git status -s`, `git ls-files`, `git branch -vv` y `git log --graph --oneline --all`.
+3. **Procedimiento.** Comprueba la exclusión antes de preparar. Tras integrar y publicar en el remoto local, contrasta el SHA y el contenido del segundo clon.
 
 ### Modalidad autónoma
 

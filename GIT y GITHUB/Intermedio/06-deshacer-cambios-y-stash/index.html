@@ -18,7 +18,7 @@
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Recupera la posición guardada para enlazar el último módulo visitado sin modificar su URL. -->
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body data-git-module="06. Deshacer Cambios y Stash" class="mode-presentation">
@@ -299,15 +299,15 @@ git switch -c rescate &lt;hash&gt;</code></pre>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
     <!-- El simulador y esta demostracion usan el mismo modelo de snapshots que los ejercicios. -->
     <script src="../../Recursos/JS/git-simulator.js" defer></script>
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Conecta los botones de demostración con el modelo Git del navegador. -->
     <script src="../../Recursos/JS/git-module-demos.js" defer></script>
     <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
     <section class="git-practice" data-git-lesson="6" aria-label="Práctica del módulo">
         <a href="../../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html">Ejercicio relacionado</a>
     </section>
-    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
+    <!-- Da a los enunciados, formularios y soluciones la misma cuadrícula y los controles de foco del curso. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Monta el escenario guiado que identifica data-git-lesson y verifica decisiones en su orden. -->
     <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

@@ -324,7 +324,11 @@ git config --show-origin --show-scope user.name
 
 Utiliza el entorno temporal descrito en esta guía. Registra la predicción, comandos y salidas.
 
-**Pistas:** identifica qué estado debes observar; consulta el comando anterior; compara el estado antes y después de cada operación.
+### Pistas progresivas
+
+1. **Conceptual.** Identifica el valor guardado y el de una sola invocación.
+2. **Herramienta.** Consulta `git config --show-origin --show-scope --get user.name`.
+3. **Procedimiento.** Registra el valor local, repite con `git -c user.name=Temporal` y vuelve a consultar sin `-c`.
 
 ### Solución razonada y criterio de aprobación
 

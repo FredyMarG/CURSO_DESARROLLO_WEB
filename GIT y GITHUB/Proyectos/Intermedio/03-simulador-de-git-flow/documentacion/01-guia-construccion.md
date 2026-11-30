@@ -117,9 +117,9 @@ Crea main y develop en un repositorio temporal. Desarrolla una mejora en feature
 
 ### Pistas progresivas
 
-1. Define el estado inicial y los datos o referencias que deben conservarse.
-2. Consulta estos comandos de inspección: `git log --oneline --graph --all; git branch; git tag -n; git show`.
-3. Comprueba los resultados después de cada operación; si el resultado no coincide, detente y diagnostica antes de modificar el estado.
+1. **Conceptual.** La corrección urgente parte de la versión publicada. La mejora pendiente permanece en su línea hasta que le corresponda salir.
+2. **Herramienta.** Inspecciona `git log --graph --oneline --all`, `git show` y `git ls-remote --tags origin`.
+3. **Procedimiento.** Comprueba que la etiqueta urgente contiene el parche y que la rama de desarrollo lo conserva junto con la mejora. Explica qué flujo elegiste.
 
 ### Modalidad autónoma
 

@@ -199,15 +199,15 @@ Rebase reaplica commits; cambiar padres, contenido o metadatos cambia el hash. P
 git rebase -i HEAD~3
 ```
 
-**Reto autónomo:** En rama privada crea tres commits: función, corrección y documentación. Crea rama respaldo. Combina los dos primeros, verifica el árbol final y luego ensaya cancelar un rebase con conflicto en otra rama temporal.
+**Reto autónomo:** Crea un commit base con un archivo inicial y abre una rama privada desde ahí. Crea tres commits en esa rama: función, corrección y documentación. Crea rama respaldo. Combina los dos primeros, verifica el árbol final y luego ensaya cancelar un rebase con conflicto en otra rama temporal.
 
 Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
 
 ### Pistas progresivas
 
-1. Identifica el estado o referencia relevante.
-2. Inspecciona con `git rebase -i HEAD~3`.
-3. Compara estado inicial y final y justifica cada cambio.
+1. **Conceptual.** Separar historial de contenido permite crear otros commits con el mismo árbol final.
+2. **Herramienta.** Usa `git rebase -i HEAD~3` y compara luego con `git diff respaldo HEAD`.
+3. **Procedimiento.** Combina la corrección con su cambio anterior y contrasta el SHA antes y después de abortar en la prueba independiente.
 
 ### Solución razonada y criterio de aprobación
 

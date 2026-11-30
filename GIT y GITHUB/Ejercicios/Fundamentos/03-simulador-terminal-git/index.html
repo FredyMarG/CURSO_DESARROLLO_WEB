@@ -9,9 +9,9 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
-    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
+    <!-- Coloca la barra de rutas anterior y siguiente y adapta sus controles cuando hay poco ancho. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
@@ -97,7 +97,7 @@
         </div>
     
         <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Historial y estado real</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>En un repositorio temporal crea dos commits de documentación. Añade un archivo nuevo sin preparar y modifica uno rastreado. Predice status y log.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Identifica el estado inicial y qué debe conservarse al resolver el caso.</p></details><details><summary>Pista de herramienta</summary><p><code>git status -s</code></p></details><details><summary>Pista de procedimiento</summary><p>Compara la salida con git log --oneline; prepara únicamente el archivo rastreado.</p></details><details><summary>Solución y criterio de aprobación</summary><p>El nuevo archivo aparece ??; el rastreado modificado aparece con M en la segunda columna antes de add. El nuevo commit no contiene el archivo no preparado.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>
+        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Historial y estado real</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>En un repositorio temporal crea dos commits de documentación. Añade un archivo nuevo sin preparar y modifica uno rastreado. Predice status y log.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Un archivo nuevo sin preparar y uno rastreado que modificaste aparecen con códigos distintos. El historial solo incluye commits.</p></details><details><summary>Pista de herramienta</summary><p><code>git status -s</code></p></details><details><summary>Pista de procedimiento</summary><p>Compara la salida con git log --oneline; prepara únicamente el archivo rastreado.</p></details><details><summary>Solución y criterio de aprobación</summary><p>El nuevo archivo aparece ??; el rastreado modificado aparece con M en la segunda columna antes de add. El nuevo commit no contiene el archivo no preparado.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>
     </main>
 
     <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->

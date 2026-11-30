@@ -104,6 +104,12 @@ Repite con otro enlace. Descarta tres hipótesis: destino incorrecto, directorio
 
 Recibe una copia defectuosa con un check anterior aprobado. Reproduce, diagnostica y corrige sin receta; entrega un informe por SHA. La práctica en GitHub real es opcional y requiere un repositorio autorizado.
 
+### Pistas progresivas
+
+1. **Conceptual.** Separa la evidencia de la revisión defectuosa de la salida que corresponde a una versión anterior.
+2. **Herramienta.** Usa `git diff`, `git rev-parse HEAD` y `node scripts/check-links.cjs` en la copia autorizada de práctica local.
+3. **Procedimiento.** Verifica el directorio y la herramienta antes de corregir la ruta. Registra tres revisiones y distingue los códigos del paso y del intérprete.
+
 ## Solución razonada
 
 El validador debe fallar ante el enlace inexistente y pasar tras restaurarlo si la línea base era válida. Un check antiguo no acredita un SHA nuevo. Una ruta incorrecta requiere corregir el destino; una herramienta ausente requiere preparar el entorno; un permiso insuficiente requiere identificar el alcance mínimo, no conceder permisos globales.
