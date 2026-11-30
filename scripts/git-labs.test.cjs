@@ -286,3 +286,91 @@ test('pipeline local reproduce un enlace roto y comprueba que corregirlo restaur
     assert.equal(validate().status, 0);
 });
 
+// Comprueba la selección de fragmentos con Git real, sin modificar el repositorio del curso.
+test('la selección parcial conserva una modificación sin confirmar', t => {
+    const { repo, git, file, commit } = lab(t);
+    // Las veinte líneas separan las dos modificaciones en fragmentos independientes.
+    const lines = Array.from({ length: 20 }, (_, i) => 'linea ' + (i + 1));
+    commit(repo, 'manual.txt', lines.join('\n'));
+    // Modifica la segunda línea y la penúltima, conservando el contexto intermedio.
+    lines[1] = 'introduccion corregida';
+    lines[18] = 'borrador pendiente';
+    file(repo, 'manual.txt', lines.join('\n'));
+    // Simula las respuestas del estudiante a los dos fragmentos de git add -p.
+    const result = spawnSync('git', ['-C', repo, 'add', '-p', '--', 'manual.txt'], {
+        input: 'y\nn\n', encoding: 'utf8', env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: path.join(repo, '..', 'config-vacia'), GIT_CONFIG_COUNT: '0', GIT_TERMINAL_PROMPT: '0' }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    // Cada comparación debe mostrar exclusivamente la modificación de su estado.
+    const staged = git(repo, 'diff', '--staged');
+    const pending = git(repo, 'diff');
+    assert.match(staged, /introduccion corregida/);
+    assert.doesNotMatch(staged, /borrador pendiente/);
+    assert.match(pending, /borrador pendiente/);
+    // El commit registra únicamente lo preparado y mantiene la edición pendiente.
+    git(repo, 'commit', '-m', 'docs: corrige introduccion');
+    assert.match(git(repo, 'show', 'HEAD:manual.txt'), /introduccion corregida/);
+    assert.doesNotMatch(git(repo, 'show', 'HEAD:manual.txt'), /borrador pendiente/);
+    assert.match(git(repo, 'status', '--porcelain'), /M manual\.txt/);
+});
+
+// Comprueba que una revisión imposible de probar no se clasifica artificialmente.
+test('bisect skip conserva la incertidumbre entre candidatos', t => {
+    const { repo, git, run, commit } = lab(t);
+    // Construye un historial lineal con un límite conocido y un candidato indeterminado.
+    const first = commit(repo, 'estado.txt', 'OK');
+    commit(repo, 'estado.txt', 'OK', 'segunda revision correcta');
+    const unknown = commit(repo, 'estado.txt', 'INDETERMINADO');
+    const bad = commit(repo, 'estado.txt', 'ERROR');
+    const tip = commit(repo, 'estado.txt', 'ERROR posterior');
+    git(repo, 'bisect', 'start', tip, first);
+    // Clasifica por contenido real y detén la búsqueda cuando Git informe ambigüedad.
+    let ambiguous = false;
+    for (let attempt = 0; attempt < 6; attempt++) {
+        const value = git(repo, 'show', 'HEAD:estado.txt');
+        const classification = value === 'INDETERMINADO' ? 'skip' : value === 'OK' ? 'good' : 'bad';
+        const result = run(repo, 'bisect', classification);
+        const output = result.stdout + result.stderr;
+        if (result.status === 2) {
+            assert.ok(output.includes(unknown), output);
+            assert.ok(output.includes(bad), output);
+            ambiguous = true;
+            break;
+        }
+        assert.equal(result.status, 0, output);
+    }
+    // No debe anunciarse un único culpable cuando dos revisiones siguen siendo posibles.
+    assert.equal(ambiguous, true);
+    git(repo, 'bisect', 'reset');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), tip);
+});
+
+// Reproduce el objetivo central del proyecto de mantenimiento multiversión.
+test('worktree y cherry-pick mantienen dos versiones con correcciones selectivas', t => {
+    const { root, repo, git, commit } = lab(t);
+    // La versión inicial comparte el manual que después requerirá una corrección.
+    const initial = commit(repo, 'manual.txt', 'errata');
+    git(repo, 'tag', '-a', 'v1.0.0', '-m', 'inicio');
+    git(repo, 'branch', 'mantenimiento/1.x', initial);
+    // La rama principal añade una capacidad exclusiva de la versión siguiente.
+    commit(repo, 'novedades.txt', 'capacidad exclusiva');
+    git(repo, 'tag', '-a', 'v2.0.0', '-m', 'segunda version');
+    const maintenance = path.join(root, 'mantenimiento');
+    git(repo, 'worktree', 'add', maintenance, 'mantenimiento/1.x');
+    // Confirma la corrección en main y aplica únicamente ese parche en mantenimiento.
+    const fix = commit(repo, 'manual.txt', 'corregido', 'fix: corrige errata');
+    git(maintenance, 'cherry-pick', fix);
+    assert.notEqual(git(maintenance, 'rev-parse', 'HEAD'), fix);
+    assert.equal(git(maintenance, 'show', 'HEAD:manual.txt'), 'corregido');
+    assert.equal(git(repo, 'show', 'HEAD:manual.txt'), 'corregido');
+    assert.equal(git(maintenance, 'ls-files', '--', 'novedades.txt'), '');
+    assert.equal(git(repo, 'ls-files', '--', 'novedades.txt'), 'novedades.txt');
+    // Las etiquetas nuevas conservan el estado de cada versión sin alterar las anteriores.
+    git(maintenance, 'tag', '-a', 'v1.0.1', '-m', 'correccion');
+    git(repo, 'tag', '-a', 'v2.0.1', '-m', 'correccion');
+    assert.equal(git(repo, 'rev-parse', 'v1.0.0^{commit}'), initial);
+    assert.equal(git(repo, 'show', 'v1.0.1:manual.txt'), 'corregido');
+    assert.equal(git(repo, 'show', 'v2.0.1:novedades.txt'), 'capacidad exclusiva');
+    // Retira exclusivamente el árbol temporal tras comprobar que está limpio.
+    git(repo, 'worktree', 'remove', maintenance);
+});
