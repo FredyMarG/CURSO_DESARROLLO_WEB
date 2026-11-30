@@ -348,7 +348,7 @@
                 if (own(draft.disk, file)) draft.index[file] = draft.disk[file];
                 else delete draft.index[file];
             }
-            // Quita las rutas recién preparadas de la lista de conflictos sin resolver.
+            // filter conserva únicamente los conflictos cuya ruta no pertenece a selected; preparar una resolución retira esa ruta de los pendientes.
             if (draft.merge) draft.merge.conflicts = draft.merge.conflicts.filter(file => !selected.includes(file));
             // Enumera las rutas afectadas para que el estudiante contraste el alcance con git diff.
             return success('Índice actualizado: ' + selected.join(', '));
@@ -551,7 +551,7 @@
         }
         // El reflog de la práctica muestra movimientos locales del puntero.
         if (verb === 'reflog' && !args.length) {
-            // Cada línea convierte un movimiento almacenado en su antes, después y causa.
+            // map transforma cada entrada del reflog en texto con origen, destino y acción; no cambia las referencias al consultar el historial.
             return success(draft.reflog.map(entry => (entry.before || '(inicio)') + ' → ' + entry.after + ' ' + entry.action)
                 .join('\n') || 'Todavía no hay movimientos registrados.');
         }
@@ -589,7 +589,7 @@
             const tracked = routes(base, draft.index);
             // Con -u la selección considera además el árbol de trabajo para incluir archivos sin seguimiento.
             const files = flags.endsWith('-u') ? routes(draft.disk, base, draft.index) : tracked;
-            // Identifica las rutas cuyo índice o disco difiere de la base actual.
+            // filter compara ambos estados con el snapshot base; || incluye una ruta si cambia en cualquiera de las dos áreas.
             const changes = files.filter(file => draft.disk[file] !== base[file] || draft.index[file] !== base[file]);
             // No registra una entrada vacía si ninguna ruta cambió dentro del alcance solicitado.
             if (!changes.length) return fail('No hay cambios que guardar con estas opciones.');

@@ -115,7 +115,7 @@
             if (typeof rawPortalLast === 'string' && rawPortalLast.trim().startsWith('{')) {
                 // Aísla los errores de esta clave para que todavía se pueda migrar el mapa de progreso.
                 try {
-                    // Convierte el JSON a objeto JavaScript.
+                    // JSON.parse recupera el valor serializado; el tipo y las propiedades se comprueban antes de usarlo como posición de navegación.
                     const parsed = JSON.parse(rawPortalLast);
                     // Actúa únicamente si la propiedad href existe y pertenece a GIT y GITHUB/.
                     if (parsed && typeof parsed.href === 'string' && parsed.href.startsWith('GIT y GITHUB/')) {
@@ -246,10 +246,10 @@
 
             // Convierte la NodeList de tarjetas con progreso en un arreglo estándar.
             const cards = [...root.document.querySelectorAll('[data-course-progress]')];
-            // Localiza la tarjeta cuya clave o enlace `<a>` padre coincida con el último módulo visitado.
+            // find devuelve la primera tarjeta cuya clave de progreso o ruta de enlace coincide con la última visita, o undefined si ya no existe.
             const match = cards.find(card => card.dataset.courseProgress === last ||
                 card.closest('a')?.getAttribute('href') === currentPath);
-            // Obtiene el elemento `<a>` contenedor de la tarjeta encontrada.
+            // closest localiza el enlace ancestro; el encadenamiento opcional evita consultar el DOM si find no encontró ninguna tarjeta.
             const destination = match?.closest('a');
 
             // Si encuentra un destino válido, actualiza texto, href y visibilidad del botón "Continuar".

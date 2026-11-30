@@ -429,7 +429,7 @@
      * @returns {boolean[]} Resultado independiente por pregunta.
      */
     function evaluate(fields, answers) {
-        // Recorre cada pregunta definida en `fields` y la compara contra la respuesta en el mismo índice.
+        // map genera un booleano por pregunta sin modificar fields; el índice vincula cada definición con su respuesta.
         return fields.map((field, index) => {
             // Desestructura tipo de control (`kind`), respuesta esperada (`expected`) y variantes alternativas (`options`).
             const [, kind, expected, ...options] = field;
@@ -641,7 +641,7 @@
         event.preventDefault();
         // Los lectores devuelven datos simples; la evaluación no depende del DOM y puede probarse por separado.
         const results = evaluate(exercise.fields, controls.map(control => control.read()));
-        // Cuenta las comprobaciones correctas una vez y utiliza su total para decidir la aprobación.
+        // filter(Boolean) conserva solo los resultados verdaderos y length obtiene su cantidad; no confunde una respuesta escrita con una respuesta correcta.
         const score = results.filter(Boolean).length;
         // Asocia el resultado de cada índice con su grupo, sin cambiar la respuesta que el estudiante escribió.
         controls.forEach((control, index) => { control.info.textContent = results[index] ? 'Correcto' : 'Revisa este resultado'; });

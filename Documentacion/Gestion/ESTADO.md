@@ -355,3 +355,8 @@ Rol: IA pedagógica y técnica. Se precisaron comentarios en los controladores d
 ### H-081 — revisión de controladores y motores compartidos
 
 Rol: IA pedagógica y técnica. CI satisfactoria en ed3eaa8, f6076bc y d1fd5ec, que abarcan CSS/JS propios de ejercicios, proyectos y laboratorios. Se precisaron comentarios de diagramas, inspector, HUD y lecciones sobre expresiones regulares, arreglos, Map, Set, persistencia y DOM. No se modificó intencionalmente la lógica ejecutable. Pendiente CI del nuevo commit y auditoría semántica exhaustiva de los demás motores, estilos, rendimiento y accesibilidad. H-081, H-082 y H-083 permanecen abiertos.
+
+
+### H-081 — segunda revisión de motores compartidos
+
+Rol: IA pedagógica y técnica. CI satisfactoria en 681fc90, 495ad62, 46f6aeb, b44e553 y 135ad9e. Se precisaron comentarios de los seis motores restantes (ejercicios, demostraciones, recorrido, rescate, simulador y workflow), sin alterar deliberadamente el comportamiento. Las diez piezas JS compartidas han recibido mejoras en esta ronda, no una certificación exhaustiva. Pendiente CI del nuevo commit, hojas CSS, banco de datos y revisión de rendimiento, accesibilidad y prácticas GitHub alojadas.

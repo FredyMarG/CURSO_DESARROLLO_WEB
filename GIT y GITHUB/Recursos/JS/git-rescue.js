@@ -177,15 +177,15 @@
     if (!select) return;
     // Referencias a los elementos de salida, retroalimentación y entrada de comandos.
     const goal = document.getElementById('incident-goal');
-    // Conecta initialState con el control incident-initial para leer o actualizar la vista.
+    // Referencia la región que conserva la evidencia del repositorio antes de ejecutar la primera orden.
     const initialState = document.getElementById('incident-initial');
-    // Conecta currentState con el control incident-current para leer o actualizar la vista.
+    // Referencia la región que presenta el estado resultante para compararlo con el inicial.
     const currentState = document.getElementById('incident-current');
-    // Conecta feedback con el control incident-feedback para leer o actualizar la vista.
+    // Referencia la salida que explica el resultado del comando y orienta el siguiente intento.
     const feedback = document.getElementById('incident-feedback');
-    // Conecta history con el control incident-history para leer o actualizar la vista.
+    // Referencia la región que muestra la secuencia de operaciones del incidente.
     const history = document.getElementById('incident-history');
-    // Conecta text con el control incident-command para leer o actualizar la vista.
+    // Obtiene el input cuyo value se entrega al motor simulado; no se ejecuta un proceso del sistema.
     const text = document.getElementById('incident-command');
     // Conjunto en memoria que almacena los identificadores de incidentes ya verificados.
     const solved = new Set();
@@ -195,7 +195,7 @@
     try {
         // Recupera la lista persistida de incidentes resueltos.
         const saved = JSON.parse(root.localStorage.getItem(key));
-        // Filtra únicamente cadenas que correspondan a claves reales dentro de `cases`.
+        // filter rechaza datos persistidos que no sean identificadores propios del catálogo; forEach los incorpora al Set sin duplicarlos.
         if (Array.isArray(saved)) saved.filter(id => typeof id === 'string' && Object.hasOwn(cases, id)).forEach(id => solved.add(id));
     } catch { /* Se comienza sin incidentes marcados si el almacenamiento falla o es inválido. */ }
     // Puebla el `<select>` con una `<option>` por cada incidente registrado.

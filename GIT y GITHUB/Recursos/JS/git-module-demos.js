@@ -306,7 +306,7 @@
         byId('confStage').addEventListener('click', () => {
             // Git add comprueba los marcadores y prepara el contenido que se confirmó como resolución.
             const result = run(repo, ['git add titulo.txt']);
-            // Actualiza el estado visible solo a través del modelo de preparación.
+            // Sustituye la referencia repo por el estado devuelto por el motor; el DOM se actualizará a partir de ese estado, no al revés.
             repo = result.state;
             show(result.message);
         });

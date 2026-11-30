@@ -215,7 +215,7 @@
             for (let id = next.pr.tip; id && id !== next.issue.base; id = next.repo.commits[id].parent) {
                 changes.push(next.repo.commits[id].message);
             }
-            // Extrae los números MAJOR, MINOR y PATCH de la última entrega publicada.
+            // at(-1) obtiene la última entrega, slice retira v, split separa los componentes y map(Number) los convierte antes de aplicar aritmética SemVer.
             const [major, minor, patch] = next.releases.at(-1).active.slice(1).split('.').map(Number);
             // La ruptura se marca en la cabecera, después del tipo y el ámbito opcional. La puntuación de la descripción no cuenta.
             const majorTag = 'v' + (major + 1) + '.0.0';
@@ -240,7 +240,7 @@
             next.release = { active: tag, notes: value.trim() };
             next.releases.push(next.release);
         } else if (action === 'rollback') {
-            // Registra la posición que permite ubicar el elemento actual dentro de la secuencia.
+            // findIndex obtiene la posición de la entrega activa; devuelve -1 cuando no hay coincidencia.
             const position = next.releases.findIndex(release => release.active === next.release?.active);
             // El historial de releases debe contener una entrega anterior disponible para activar.
             if (position <= 0) return fail('Publica primero una nueva versión que puedas revertir.');
@@ -367,7 +367,7 @@
     const reset = element('button', 'Reiniciar escenario');
     // Un botón de tipo button evita que reiniciar dispare la acción seleccionada.
     reset.type = 'button';
-    // Puebla el selector de roles únicos a partir del mapa `roles`.
+    // Object.values recupera los autores de las acciones y Set evita repetir una misma opción cuando varias acciones comparten rol.
     for (const author of new Set(Object.values(roles))) role.append(new Option(author, author));
     // La comparación de políticas tiene su simulador propio; se conserva la acción en `replay`
     // para poder restaurar los registros creados con la interfaz anterior.
