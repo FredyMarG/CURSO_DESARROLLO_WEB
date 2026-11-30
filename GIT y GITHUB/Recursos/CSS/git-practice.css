@@ -610,8 +610,12 @@ body.git-course-page.git-exercise-index {
     transform: none; /* Evita saltos de posición en la cuadrícula. */
     text-decoration: none; /* Conserva el estilo de tarjeta en interacción. */
 }
-.git-exercise-index .git-guide-evaluation a {
-    display: inline-flex; /* Presenta evaluación y flecha como una acción. */
+.git-exercise-index .git-guide-evaluation a,
+.git-exercise-index #evaluacion a {
+    display: flex; /* Presenta ambos accesos como botones de ancho completo. */
+    align-items: center; /* Centra el icono y el texto verticalmente. */
+    box-sizing: border-box; /* Incluye relleno y borde dentro del ancho disponible. */
+    width: 100%; /* Iguala el ancho de los botones de evaluación. */
     gap: .6rem; /* Separa el nombre del indicador de navegación. */
     padding: .7rem 1rem; /* Aumenta el área de interacción. */
     border: 1px solid rgba(251, 146, 60, .55); /* Distingue la evaluación de las prácticas. */
@@ -620,7 +624,42 @@ body.git-course-page.git-exercise-index {
     color: #fdba74; /* Conserva el acento naranja. */
     text-decoration: none; /* Presenta el enlace como botón. */
 }
-.git-exercise-index .git-guide-evaluation a:is(:hover, :focus-visible) {
+.git-exercise-index .git-guide-evaluation a:is(:hover, :focus-visible),
+.git-exercise-index #evaluacion a:is(:hover, :focus-visible) {
     background: #fb923c; /* Ilumina el acceso al finalizar el nivel. */
     color: #070a13; /* Mantiene contraste sobre naranja. */
+}
+
+/* Contraste del SVG local: el trazo negro original necesita aclararse sobre el fondo oscuro. */
+.git-exercise-index :is(.git-guide-evaluation, #evaluacion) .git-guide-icon {
+    filter: brightness(0) invert(84%) sepia(34%) saturate(1134%) hue-rotate(332deg) brightness(104%); /* Tiñe el icono de naranja claro en reposo. */
+}
+.git-exercise-index :is(.git-guide-evaluation, #evaluacion) a:is(:hover, :focus-visible) .git-guide-icon {
+    filter: brightness(0); /* Recupera el trazo oscuro sobre el relleno naranja. */
+}
+/* El documento y los paneles desplazables comparten el acento naranja del tema Git. */
+html:has(body.git-course-page),
+body.git-course-page,
+body.git-course-page * {
+    scrollbar-width: thin; /* Reduce el grosor sin ocultar el control de desplazamiento. */
+    scrollbar-color: #c87535 #070a13; /* Distingue el pulgar naranja del carril oscuro. */
+}
+html:has(body.git-course-page)::-webkit-scrollbar,
+body.git-course-page ::-webkit-scrollbar {
+    width: 10px; /* Mantiene una zona de desplazamiento vertical cómoda. */
+    height: 10px; /* Aplica el mismo grosor al desplazamiento horizontal. */
+}
+html:has(body.git-course-page)::-webkit-scrollbar-track,
+body.git-course-page ::-webkit-scrollbar-track {
+    background: #070a13; /* Integra el carril con el fondo de los ejercicios. */
+}
+html:has(body.git-course-page)::-webkit-scrollbar-thumb,
+body.git-course-page ::-webkit-scrollbar-thumb {
+    background: #c87535; /* Usa naranja cálido visible sobre el carril. */
+    border: 2px solid #070a13; /* Separa visualmente el pulgar de los bordes. */
+    border-radius: 999px; /* Repite las formas redondeadas del curso. */
+}
+html:has(body.git-course-page)::-webkit-scrollbar-thumb:hover,
+body.git-course-page ::-webkit-scrollbar-thumb:hover {
+    background: #fb923c; /* Aumenta el brillo cuando se utiliza la barra. */
 }
