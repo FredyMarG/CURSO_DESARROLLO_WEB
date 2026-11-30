@@ -11,17 +11,30 @@
     <script src="../Recursos/Datos/evaluaciones.js" defer></script>
     <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../Recursos/JS/git-exercises.js" defer></script>
+    <!-- Comparte la misma interfaz y navegación inferior que los ejercicios. -->
+    <link rel="stylesheet" href="../Recursos/CSS/git-hud.css">
+    <script src="../Recursos/JS/git-hud.js" defer></script>
 </head>
-<body class="git-course-page">
+<body class="git-course-page git-exercise-ui" data-tech="git">
     <!-- El identificador selecciona las preguntas y conserva la aprobación al volver. -->
     <main class="git-practice" data-git-exercise="fundamentos" data-git-assessment>
         <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
-        <nav aria-label="Recursos de la evaluación">
-            <a href="index.html">Evaluaciones</a>
-            <a href="../Proyectos/Fundamentos/01-repositorio-personal/index.html">Proyecto de repositorio personal</a>
+        <nav class="git-exercise-menu" aria-label="Recursos de la evaluación">
+            <a href="index.html">Índice de evaluaciones</a>
+            <a href="../Documentacion/index.html?doc=INTRODUCCION%20Y%20CONFIGURACION.md">Apuntes</a>
+            <a href="../../index.html?filter=git">Portal Git</a>
         </nav>
-        <h1>Evaluación de Fundamentos</h1>
-        <p>Después de los módulos 01–04, interpreta el índice, compara referencias y elige cómo integrar una rama. Para aprobar, verifica las cinco respuestas.</p>
+        <!-- Cabecera común: número, nivel, icono, título y descripción visibles sin JavaScript. -->
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EVALUACIÓN 01 · GIT Y GITHUB · FUNDAMENTOS</span>
+            <h1><span aria-hidden="true">📝</span> 01. Evaluación de Fundamentos</h1>
+            <p class="git-exercise-description">Demuestra que comprendes la configuración, el índice, los commits, las referencias y la integración de ramas.</p>
+        </header>
+        <!-- Las instrucciones originales y enlaces de evidencia se conservan en la tarjeta de enunciado. -->
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+            <p>Después de los módulos 01–04, interpreta el índice, compara referencias y elige cómo integrar una rama. Para aprobar, verifica las cinco respuestas.</p>
+            <p><a href="../Proyectos/Fundamentos/01-repositorio-personal/index.html">Proyecto de repositorio personal</a></p>
+        </section>
     
         <!-- Evaluación complementaria: exige producir y justificar respuestas; el resultado automático anterior permanece independiente. -->
         <section aria-labelledby="evaluacion-practica"><h2 id="evaluacion-practica">Evaluación práctica de dominio</h2><p><strong>Prerrequisitos:</strong> Módulos 01–04. Un compañero prepara un archivo, lo edita después y desea confirmar solo la primera edición. Después necesita publicar una mejora documental desde una rama sin incluir un archivo temporal.</p><p>Resuelve sin consultar soluciones. Usa únicamente repositorios temporales; entrega tus respuestas, comandos, salidas y justificación en un documento propio. Cada caso exige una evidencia; esta parte se revisa manualmente y no altera la puntuación automática.</p>

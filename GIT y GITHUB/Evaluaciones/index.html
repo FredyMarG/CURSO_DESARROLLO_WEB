@@ -9,13 +9,23 @@
     <link rel="stylesheet" href="../Recursos/CSS/git-practice.css">
     <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../Recursos/JS/git-recorrido.js" defer></script>
+    <!-- Reutiliza la presentación de las fichas de ejercicios. -->
+    <link rel="stylesheet" href="../Recursos/CSS/git-hud.css">
 </head>
-<body class="git-course-page">
+<body class="git-course-page git-exercise-ui" data-tech="git">
     <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
     <main class="git-practice">
         <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
-        <nav aria-label="Navegación del curso"><a href="../index.html">Inicio de Git y GitHub</a></nav>
-        <h1>Evaluaciones por nivel</h1>
+        <nav class="git-exercise-menu" aria-label="Navegación del curso">
+            <a href="../Ejercicios/index.html">Índice de ejercicios</a>
+            <a href="../Documentacion/index.html">Apuntes</a>
+            <a href="../../index.html?filter=git">Portal Git</a>
+        </nav>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EVALUACIONES · GIT Y GITHUB</span>
+            <h1><span aria-hidden="true">📋</span> Evaluaciones por nivel</h1>
+            <p class="git-exercise-description">Comprueba tus conocimientos y demuestra tu dominio mediante evidencias de Git real.</p>
+        </header>
         <!-- La lista ordenada refleja qué nivel prepara el siguiente. -->
         <ol class="course-activity-list">
             <li><a href="fundamentos.html">Evaluación de Fundamentos</a> · <span data-git-assessment-result="fundamentos"></span></li>

@@ -11,17 +11,30 @@
     <script src="../Recursos/Datos/evaluaciones.js" defer></script>
     <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../Recursos/JS/git-exercises.js" defer></script>
+    <!-- Comparte la misma interfaz y navegación inferior que los ejercicios. -->
+    <link rel="stylesheet" href="../Recursos/CSS/git-hud.css">
+    <script src="../Recursos/JS/git-hud.js" defer></script>
 </head>
-<body class="git-course-page">
+<body class="git-course-page git-exercise-ui" data-tech="git">
     <!-- El identificador vincula la interfaz con las competencias de los módulos 05–09. -->
     <main class="git-practice" data-git-exercise="intermedio" data-git-assessment>
         <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
-        <nav aria-label="Recursos de la evaluación">
-            <a href="index.html">Evaluaciones</a>
-            <a href="../Proyectos/Intermedio/04-github-team-collaboration-studio/index.html">Proyecto de equipo</a>
+        <nav class="git-exercise-menu" aria-label="Recursos de la evaluación">
+            <a href="index.html">Índice de evaluaciones</a>
+            <a href="../Documentacion/index.html?doc=RESOLUCION%20DE%20CONFLICTOS.md">Apuntes</a>
+            <a href="../../index.html?filter=git">Portal Git</a>
         </nav>
-        <h1>Evaluación de Intermedio</h1>
-        <p>Después de los módulos 05–09, decide cómo resolver una integración, conservar trabajo y publicar una versión comprobable. Para aprobar, verifica las cinco respuestas.</p>
+        <!-- Cabecera común: número, nivel, icono, título y descripción visibles sin JavaScript. -->
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EVALUACIÓN 02 · GIT Y GITHUB · INTERMEDIO</span>
+            <h1><span aria-hidden="true">📋</span> 02. Evaluación de Intermedio</h1>
+            <p class="git-exercise-description">Demuestra que puedes resolver conflictos, recuperar trabajo, organizar el historial y publicar versiones.</p>
+        </header>
+        <!-- Las instrucciones originales y enlaces de evidencia se conservan en la tarjeta de enunciado. -->
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+            <p>Después de los módulos 05–09, decide cómo resolver una integración, conservar trabajo y publicar una versión comprobable. Para aprobar, verifica las cinco respuestas.</p>
+            <p><a href="../Proyectos/Intermedio/04-github-team-collaboration-studio/index.html">Proyecto de equipo</a></p>
+        </section>
     
         <!-- Evaluación complementaria: exige producir y justificar respuestas; el resultado automático anterior permanece independiente. -->
         <section aria-labelledby="evaluacion-practica"><h2 id="evaluacion-practica">Evaluación práctica de dominio</h2><p><strong>Prerrequisitos:</strong> Módulos 05–09. Dos contribuciones de documentación divergen, una contiene un conflicto y otra necesita reorganizar sus commits privados antes de revisión. La entrega añade una capacidad compatible.</p><p>Resuelve sin consultar soluciones. Usa únicamente repositorios temporales; entrega tus respuestas, comandos, salidas y justificación en un documento propio. Cada caso exige una evidencia; esta parte se revisa manualmente y no altera la puntuación automática.</p>

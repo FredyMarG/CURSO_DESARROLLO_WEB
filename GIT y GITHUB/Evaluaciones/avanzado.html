@@ -14,13 +14,26 @@
     <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../Recursos/JS/git-hud.js" defer></script>
 </head>
-<body class="git-course-page">
+<body class="git-course-page git-exercise-ui" data-tech="git">
     <!-- Contenedor principal: data-git-exercise="final" y data-git-assessment activan el formulario evaluativo -->
     <main class="git-practice" data-git-exercise="final" data-git-assessment>
         <!-- Navegación accesible entre evaluaciones, ejercicios y portada del curso -->
-        <nav aria-label="Recursos de la evaluación"><a href="index.html">Evaluaciones</a><a href="../Ejercicios/index.html">Ejercicios</a><a href="../index.html">Curso Git</a></nav>
-        <h1>Evaluación integradora de Git</h1>
-        <p>Una entrega se detuvo por un push rechazado y un check fallido. Haz el diagnóstico desde el índice hasta la publicación. El resultado exige verificar cada decisión.</p>
+        <nav class="git-exercise-menu" aria-label="Recursos de la evaluación">
+            <a href="index.html">Índice de evaluaciones</a>
+            <a href="../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a>
+            <a href="../../index.html?filter=git">Portal Git</a>
+        </nav>
+        <!-- Cabecera común: número, nivel, icono, título y descripción visibles sin JavaScript. -->
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EVALUACIÓN 03 · GIT Y GITHUB · AVANZADO</span>
+            <h1><span aria-hidden="true">🏆</span> 03. Evaluación integradora de Git</h1>
+            <p class="git-exercise-description">Integra diagnóstico, seguridad, recuperación e integración continua para demostrar dominio del curso.</p>
+        </header>
+        <!-- Las instrucciones originales y enlaces de evidencia se conservan en la tarjeta de enunciado. -->
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
+            <p>Una entrega se detuvo por un push rechazado y un check fallido. Haz el diagnóstico desde el índice hasta la publicación. El resultado exige verificar cada decisión.</p>
+            <p><a href="../Ejercicios/index.html">Ejercicios</a> · <a href="../index.html">Curso Git</a></p>
+        </section>
     
         <!-- Evaluación complementaria: exige producir y justificar respuestas; el resultado automático anterior permanece independiente. -->
         <section aria-labelledby="evaluacion-practica"><h2 id="evaluacion-practica">Evaluación práctica de dominio</h2><p><strong>Prerrequisitos:</strong> Módulos 01–13. Una entrega presenta una regresión, un check fallido y una ruta ficticia que no debería rastrearse. El equipo necesita investigar, conservar trabajo y publicar una corrección.</p><p>Resuelve sin consultar soluciones. Usa únicamente repositorios temporales; entrega tus respuestas, comandos, salidas y justificación en un documento propio. Cada caso exige una evidencia; esta parte se revisa manualmente y no altera la puntuación automática.</p>
