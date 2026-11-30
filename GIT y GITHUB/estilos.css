@@ -1,0 +1,441 @@
+/*
+ * Hoja de estilos propia del índice principal de Git y GitHub (GIT y GITHUB/index.html).
+ * Eleva la presentación visual al estándar Mega-Portal de la academia (HTML y CSS / Proyectos),
+ * manteniendo compatibilidad total con course-layout.css, funcionamiento 100% offline y diseño responsivo.
+ */
+
+/* Variables locales del tema oscuro coral Git para mantener coherencia visual y alto contraste. */
+:root {
+    /* Fondo principal azul noche profundo coherente con el portal principal. */
+    --git-bg: #070a13;
+    /* Superficie translúcida para tarjetas y paneles con efecto cristal. */
+    --git-card: rgba(16, 24, 42, 0.86);
+    /* Borde sutil para delimitar tarjetas y botones sin saturar la vista. */
+    --git-border: rgba(255, 255, 255, 0.12);
+    /* Acento principal coral característico de Git. */
+    --git-primary: #f05032;
+    /* Acento secundario ámbar cálido para degradados e insignias. */
+    --git-amber: #fb923c;
+    /* Acento cian para enlaces y señales de estado interactivo. */
+    --git-cyan: #38bdf8;
+    /* Acento esmeralda para el nivel Fundamentos y acciones de inicio. */
+    --git-emerald: #10b981;
+    /* Color de texto principal claro de alto contraste. */
+    --git-text: #f1f5f9;
+    /* Color secundario para subtítulos y descripciones. */
+    --git-muted: #94a3b8;
+}
+
+/* Fondo general del portal del curso Git y GitHub sobre la clase compartida course-page. */
+body.course-page {
+    /* Mantiene el fondo oscuro profundo sobre toda la ventana gráfica. */
+    background: var(--git-bg);
+    /* Fija el color de texto base claro para todos los contenedores. */
+    color: var(--git-text);
+    /* Garantiza que el fondo cubra al menos el 100% de la altura visible. */
+    min-height: 100vh;
+    /* Evita desplazamiento horizontal por los resplandores decorativos de fondo. */
+    overflow-x: hidden;
+}
+
+/* Resplandores ambientales fijos detrás del contenido (no interceptan clics). */
+.bg-glow {
+    /* Fija los halos respecto a la ventana durante el desplazamiento. */
+    position: fixed;
+    /* Da forma circular a cada halo decorativo. */
+    border-radius: 50%;
+    /* Difumina el color para crear iluminación ambiental suave. */
+    filter: blur(120px);
+    /* Permite que clics y selección atraviesen el halo hacia el contenido. */
+    pointer-events: none;
+    /* Coloca los halos detrás del contenido principal. */
+    z-index: 0;
+    /* Atenúa la intensidad al 26% para no restar legibilidad al texto. */
+    opacity: 0.26;
+}
+
+/* Halo superior izquierdo en tono coral Git. */
+.bg-glow-1 {
+    /* Dimensiona el diámetro del halo a 420 píxeles. */
+    width: 420px;
+    /* Mantiene proporción circular de 420 píxeles de alto. */
+    height: 420px;
+    /* Aplica color coral Git. */
+    background: #f05032;
+    /* Posiciona el halo parcialmente fuera del borde superior izquierdo. */
+    top: -140px;
+    /* Desplaza hacia la izquierda para iluminar la cabecera. */
+    left: -120px;
+}
+
+/* Halo inferior derecho en tono índigo/cian para equilibrar el fondo. */
+.bg-glow-2 {
+    /* Dimensiona el segundo halo en 400 píxeles de ancho. */
+    width: 400px;
+    /* Mantiene proporción circular de 400 píxeles de alto. */
+    height: 400px;
+    /* Aplica tono azul cian profundo. */
+    background: #0284c7;
+    /* Posiciona el halo en la esquina inferior derecha. */
+    bottom: -140px;
+    /* Desplaza hacia la derecha fuera del flujo de lectura. */
+    right: -100px;
+}
+
+/* Contenedor principal centrado por encima de los halos decorativos. */
+.git-portal-main {
+    /* Crea contexto de apilamiento encima de .bg-glow. */
+    position: relative;
+    /* Ubica el contenido en z-index 1 sobre el fondo. */
+    z-index: 1;
+    /* Limita el ancho máximo a 1220 px dejando margen en pantallas pequeñas. */
+    width: min(calc(100% - 2rem), 1220px);
+    /* Centra horizontalmente con aire arriba y abajo. */
+    margin: 0 auto;
+    /* Añade relleno vertical generoso para separar cabecera y pie. */
+    padding: 24px 0 64px;
+}
+
+/* Refinamiento de las superficies compartidas (.course-surface y .git-practice) en el índice. */
+.git-portal-main :is(.course-surface, .git-practice) {
+    /* Ocupa todo el ancho del contenedor centrado .git-portal-main. */
+    width: 100%;
+    /* Separa verticalmente cada bloque con 22 píxeles de margen. */
+    margin: 0 0 22px;
+    /* Usa la superficie translúcida estilo Mega-Portal. */
+    background: var(--git-card);
+    /* Aplica borde fino uniforme coherente con HTML y CSS / Proyectos. */
+    border: 1px solid var(--git-border);
+    /* Redondea las esquinas en 18 píxeles. */
+    border-radius: 18px;
+    /* Añade desenfoque sutil de fondo en navegadores compatibles. */
+    backdrop-filter: blur(10px);
+    /* Aporta sombra suave para separar los paneles del fondo. */
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+/* Barra superior dentro de la cabecera con insignia del curso y enlaces rápidos. */
+.git-topbar {
+    /* Alinea insignia y enlaces en fila flexible. */
+    display: flex;
+    /* Distribuye los extremos horizontalmente en pantallas amplias. */
+    justify-content: space-between;
+    /* Centra verticalmente la insignia y los botones. */
+    align-items: center;
+    /* Permite salto de línea limpio en pantallas móviles estrechas. */
+    flex-wrap: wrap;
+    /* Mantiene 12 píxeles de separación entre bloques. */
+    gap: 12px;
+    /* Deja 20 píxeles debajo antes del título principal hero. */
+    margin-bottom: 20px;
+}
+
+/* Insignia identificadora del curso en la barra superior. */
+.git-badge {
+    /* Usa fuente monoespaciada del sistema para estilo técnico legible offline. */
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    /* Tamaño compacto de 0.76 rem. */
+    font-size: 0.76rem;
+    /* Peso seminegrita para legibilidad sobre fondo translúcido. */
+    font-weight: 700;
+    /* Color ámbar claro de alto contraste. */
+    color: var(--git-amber);
+    /* Fondo coral tenue translúcido. */
+    background: rgba(240, 80, 50, 0.14);
+    /* Borde coral semitransparente que delimita la píldora. */
+    border: 1px solid rgba(240, 80, 50, 0.38);
+    /* Relleno cómodo para forma de cápsula. */
+    padding: 5px 12px;
+    /* Bordes completamente redondeados. */
+    border-radius: 999px;
+}
+
+/* Botonera de navegación superior y filtros de nivel. */
+.git-pill-nav {
+    /* Organiza los enlaces como fila flexible. */
+    display: flex;
+    /* Permite envolver enlaces en varias filas en móvil. */
+    flex-wrap: wrap;
+    /* Separa cada botón por 8 píxeles. */
+    gap: 8px;
+}
+
+/* Estilo de botón/píldora reutilizado en cabecera y saltos de nivel. */
+.git-portal-main .git-pill-btn {
+    /* Fondo translúcido sutil en reposo. */
+    background: rgba(255, 255, 255, 0.06);
+    /* Texto blanco azulado de alto contraste. */
+    color: var(--git-text);
+    /* Borde fino coherente con el sistema de tarjetas. */
+    border: 1px solid var(--git-border);
+    /* Esquinas redondeadas a 10 píxeles como en HTML y CSS. */
+    border-radius: 10px;
+    /* Relleno táctil amplio (combinado con min-height accesible). */
+    padding: 8px 14px;
+    /* Tamaño de letra legible. */
+    font-size: 0.88rem;
+    /* Peso seminegrita para destacar las acciones de navegación. */
+    font-weight: 600;
+    /* Quita el subrayado clásico de enlace para aspecto de botón. */
+    text-decoration: none;
+    /* Transición suave de color y borde al interactuar. */
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+/* Estado hover/focus de los botones de navegación. */
+.git-portal-main .git-pill-btn:hover {
+    /* Ilumina el borde en coral Git. */
+    border-color: var(--git-primary);
+    /* Añade fondo coral suave al pasar el cursor. */
+    background: rgba(240, 80, 50, 0.16);
+    /* Eleva levemente el botón 1 píxel para feedback táctil. */
+    transform: translateY(-1px);
+}
+
+/* Botón destacado para reanudar el último módulo visitado. */
+.git-portal-main .git-resume-btn {
+    /* Muestra en bloque en línea cuando deja de tener el atributo hidden. */
+    display: inline-flex;
+    /* Centra icono y texto verticalmente. */
+    align-items: center;
+    /* Degradado coral a ámbar característico del curso. */
+    background: linear-gradient(135deg, var(--git-primary), var(--git-amber));
+    /* Texto oscuro de alto contraste sobre el degradado cálido. */
+    color: #070a13;
+    /* Elimina borde exterior para aspecto sólido limpio. */
+    border: 0;
+    /* Redondea a 10 píxeles. */
+    border-radius: 10px;
+    /* Relleno interno cómodo. */
+    padding: 9px 16px;
+    /* Peso negrita para destacar la acción principal de continuación. */
+    font-weight: 700;
+    /* Sin subrayado de enlace. */
+    text-decoration: none;
+}
+
+/* Respeta siempre el atributo HTML hidden en el botón de reanudación. */
+.git-portal-main .git-resume-btn[hidden] {
+    /* Oculta completamente el enlace si no hay módulo previo guardado. */
+    display: none;
+}
+
+/* Bloque hero centrado de bienvenida al curso. */
+.git-hero {
+    /* Centra título, descripción y botón de reanudación. */
+    text-align: center;
+    /* Añade aire vertical alrededor del hero. */
+    padding: 8px 0 4px;
+}
+
+/* Título principal con degradado visual al estilo Mega-Portal. */
+.git-hero h1 {
+    /* Escala tipográfica fluida entre 2 rem en móvil y 3 rem en escritorio. */
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    /* Peso extra negrita para jerarquía visual clara. */
+    font-weight: 800;
+    /* Interlineado compacto en títulos grandes. */
+    line-height: 1.15;
+    /* Margen inferior antes del subtítulo. */
+    margin: 0 0 12px;
+    /* Degradado de coral a ámbar y cian aplicado al texto. */
+    background: linear-gradient(135deg, #ffffff 20%, #fb923c 65%, #38bdf8 100%);
+    /* Recorta el fondo a la silueta del texto en Chromium/WebKit. */
+    -webkit-background-clip: text;
+    /* Estándar de recorte de fondo al texto. */
+    background-clip: text;
+    /* Hace transparente el relleno sólido para revelar el degradado. */
+    -webkit-text-fill-color: transparent;
+}
+
+/* Subtítulo descriptivo del hero centrado y limitado para lectura cómoda. */
+.git-hero-lead {
+    /* Limita la línea a 720 px para lectura óptima. */
+    max-width: 720px;
+    /* Centra horizontalmente y deja 16 px debajo. */
+    margin: 0 auto 16px;
+    /* Usa el tono gris azulado suave para jerarquía secundaria. */
+    color: var(--git-muted);
+    /* Tamaño levemente superior al texto base. */
+    font-size: 1.04rem;
+}
+
+/* Rejilla de 3 tarjetas resumen para la Ruta de aprendizaje. */
+.git-route-grid {
+    /* Activa CSS Grid responsivo. */
+    display: grid;
+    /* Crea 3 columnas iguales en escritorio y colapsa automáticamente en móvil. */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    /* Separa las tarjetas por 12 píxeles. */
+    gap: 12px;
+    /* Quita viñetas y relleno de lista nativa manteniendo semántica <ul>. */
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 16px;
+}
+
+/* Cada tarjeta resumen de nivel dentro de Ruta de aprendizaje. */
+.git-route-grid li {
+    /* Fondo oscuro semitransparente para diferenciar del panel contenedor. */
+    background: rgba(7, 10, 19, 0.55);
+    /* Borde tenue coherente. */
+    border: 1px solid var(--git-border);
+    /* Esquinas redondeadas a 12 píxeles. */
+    border-radius: 12px;
+    /* Relleno interno equilibrado. */
+    padding: 14px;
+}
+
+/* Encabezado de nivel antes de cada bloque de tarjetas de módulos. */
+.git-level-heading {
+    /* Alinea el título y el enlace de evaluación en los extremos. */
+    display: flex;
+    /* Separa título y enlace horizontalmente. */
+    justify-content: space-between;
+    /* Centra verticalmente ambos elementos. */
+    align-items: center;
+    /* Permite envolver en pantallas pequeñas. */
+    flex-wrap: wrap;
+    /* Separación entre título y botón de evaluación. */
+    gap: 10px;
+    /* Aire superior para distinguir cada etapa del curso. */
+    margin: 26px 0 12px;
+}
+
+/* Elimina margen extra del h3 dentro del encabezado de nivel. */
+.git-level-heading h3 {
+    /* Limpia márgenes por defecto. */
+    margin: 0;
+    /* Tamaño de subtítulo de sección destacado. */
+    font-size: 1.3rem;
+}
+
+/* Rejilla de tarjetas de módulos sobreescribiendo la lista base de course-layout.css. */
+.git-portal-main .course-module-grid {
+    /* Distribuye tarjetas de al menos 280 píxeles en columnas responsivas. */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    /* Separación uniforme de 16 píxeles entre tarjetas. */
+    gap: 16px;
+    /* Quita numeración visual externa manteniendo <ol> semántico para lectores y pruebas. */
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+}
+
+/* Tarjeta individual de módulo como enlace completo. */
+.git-portal-main .course-module-grid li a {
+    /* Convierte todo el enlace en tarjeta flexible vertical de altura completa. */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 18px;
+    background: rgba(7, 10, 19, 0.62);
+    border: 1px solid var(--git-border);
+    border-radius: 14px;
+    color: var(--git-text);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+/* Feedback visual al pasar el cursor sobre la tarjeta de módulo. */
+.git-portal-main .course-module-grid li a:hover {
+    /* Eleva la tarjeta 3 píxeles. */
+    transform: translateY(-3px);
+    /* Resalta el borde en coral Git. */
+    border-color: rgba(240, 80, 50, 0.55);
+    /* Aclara ligeramente el fondo translúcido. */
+    background: rgba(15, 23, 42, 0.88);
+}
+
+/* Título del módulo dentro de la tarjeta. */
+.git-portal-main .course-module-grid strong {
+    /* Tamaño destacado para el nombre del módulo. */
+    font-size: 1.08rem;
+    /* Color blanco puro de máximo contraste. */
+    color: #ffffff;
+}
+
+/* Descripción breve del módulo dentro de la tarjeta. */
+.git-portal-main .course-module-grid p {
+    /* Quita márgenes por defecto. */
+    margin: 0;
+    /* Color secundario legible. */
+    color: var(--git-muted);
+    /* Tamaño compacto de 0.92 rem. */
+    font-size: 0.92rem;
+    /* Empuja el estado inferior (<small>) al pie de la tarjeta. */
+    flex: 1;
+}
+
+/* Píldora de nivel (Fundamentos / Intermedio / Avanzado) dentro de la tarjeta. */
+.git-portal-main .course-level {
+    /* Se ajusta al ancho de su texto como insignia. */
+    align-self: flex-start;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+}
+
+/* Color diferenciado para Fundamentos (esmeralda). */
+.git-portal-main .course-level[data-level="fundamentos"] {
+    border-color: rgba(16, 185, 129, 0.38);
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+}
+
+/* Color diferenciado para Intermedio (ámbar). */
+.git-portal-main .course-level[data-level="intermedio"] {
+    border-color: rgba(251, 146, 60, 0.42);
+    background: rgba(251, 146, 60, 0.14);
+    color: #fdba74;
+}
+
+/* Color diferenciado para Avanzado (coral/púrpura). */
+.git-portal-main .course-level[data-level="avanzado"] {
+    border-color: rgba(240, 80, 50, 0.45);
+    background: rgba(240, 80, 50, 0.15);
+    color: #fca5a5;
+}
+
+/* Texto inferior de estado / progreso de la tarjeta. */
+.git-portal-main .course-module-grid small {
+    /* Alinea el indicador al pie con tono cian claro. */
+    color: #8be8ff;
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+/* Rejilla de 2 columnas para las 6 tarjetas de Matriz de competencias. */
+.git-competency-grid {
+    /* Distribuye artículos de competencias en columnas responsivas. */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+/* Tarjeta individual de competencia dentro de la matriz. */
+.git-competency-grid article {
+    background: rgba(7, 10, 19, 0.55);
+    border: 1px solid var(--git-border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* Ajuste móvil para asegurar 1 columna limpia sin desbordamientos a 320 px. */
+@media (max-width: 600px) {
+    .git-portal-main .course-module-grid,
+    .git-competency-grid,
+    .git-route-grid {
+        /* Fuerza una sola columna en pantallas muy estrechas. */
+        grid-template-columns: 1fr;
+    }
+}
