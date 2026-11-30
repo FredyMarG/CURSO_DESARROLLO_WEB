@@ -346,6 +346,24 @@ test('bisect skip conserva la incertidumbre entre candidatos', t => {
     assert.equal(git(repo, 'rev-parse', 'HEAD'), tip);
 });
 
+test('bisect run conserva los límites tras un fallo fatal de la prueba', t => {
+    const { repo, git, run, commit } = lab(t);
+    const good = commit(repo, 'sistema.txt', 'estado=OK');
+    const pending = commit(repo, 'notas.txt', 'revision intermedia');
+    const bad = commit(repo, 'sistema.txt', 'estado=ERROR');
+    git(repo, 'bisect', 'start', bad, good);
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), pending);
+    const before = git(repo, 'bisect', 'log');
+    const result = run(repo, 'bisect', 'run', 'sh', '-c', 'exit 128');
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr + result.stdout, /128/);
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), pending);
+    assert.equal(git(repo, 'bisect', 'log'), before);
+    git(repo, 'bisect', 'reset');
+    assert.equal(git(repo, 'symbolic-ref', '--short', 'HEAD'), 'main');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), bad);
+});
+
 // Reproduce el objetivo central del proyecto de mantenimiento multiversión.
 test('worktree y cherry-pick mantienen dos versiones con correcciones selectivas', t => {
     const { root, repo, git, commit } = lab(t);

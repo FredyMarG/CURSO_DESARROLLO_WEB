@@ -127,8 +127,8 @@ $bueno = (git rev-list --max-parents=0 HEAD)
 git bisect start
 git bisect bad HEAD
 git bisect good $bueno
-# Prueba automatizada en PowerShell (0 si contiene estado=OK, 1 si no)
-git bisect run powershell -NoProfile -Command "if ((Get-Content sistema.txt -Raw) -match 'estado=OK') { exit 0 } else { exit 1 }"
+# Devuelve 125 si el archivo de la prueba no se puede leer.
+git bisect run powershell -NoProfile -Command "try { if ((Get-Content sistema.txt -Raw -ErrorAction Stop) -cmatch '(?m)^estado=OK\r?$') { exit 0 } else { exit 1 } } catch { exit 125 }"
 git bisect reset
 
 # Worktree temporal y limpieza
@@ -161,7 +161,7 @@ bueno="$(git rev-list --max-parents=0 HEAD)"
 git bisect start
 git bisect bad HEAD
 git bisect good "$bueno"
-git bisect run grep -q "estado=OK" sistema.txt
+git bisect run sh -c 'grep -q "^estado=OK$" sistema.txt; case $? in 0) exit 0 ;; 1) exit 1 ;; *) exit 125 ;; esac'
 git bisect reset
 
 git worktree add -b hotfix/aislado "$lab/wt-hotfix" main
@@ -227,6 +227,18 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 Ejecuta git bisect start, git bisect bad HEAD, git bisect good con el hash del primer commit. En cada revisión lee estado.txt y marca good o bad. La primera revisión mala debe ser la tercera. Guarda el hash y ejecuta git bisect reset para volver al punto inicial. Si automatizas mediante bisect run, usa una prueba ya preparada cuyo código de salida sea 0 para bueno, 1 para malo o 125 para saltar.
 
 Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-bisect).
+
+### Variante semiguiada: diagnostica una interrupción
+
+Después de restablecer la rama en el repositorio desechable del reto anterior, vuelve a iniciar bisect con el último commit como malo y el primero como bueno. Antes de ejecutar la prueba, predice qué pasará si el programa encargado de clasificar las revisiones devuelve `128` al iniciar. Compara ese resultado con el de una revisión que tu prueba marca con `125`.
+
+1. **Pista conceptual.** Una interrupción del programa de prueba afecta a toda la búsqueda. Una revisión indeterminada solo afecta a ese punto del historial.
+2. **Pista de herramienta.** Usa `git bisect run`, `git bisect log` y `git bisect reset`. Un comando que termina con `128` simula el problema sin modificar archivos.
+3. **Pista de procedimiento.** Registra el mensaje y revisa el log antes de restablecer la rama. Comprueba si la revisión que estaba bajo prueba quedó etiquetada como mala.
+
+#### Solución razonada de la variante
+
+En Git Bash, ejecuta `git bisect run sh -c 'exit 128'`. En Windows PowerShell, ejecuta `git bisect run powershell -NoProfile -Command 'exit 128'`. Git informa un error en la automatización. `git bisect log` conserva los límites iniciales y la revisión actual sigue sin clasificar. Una salida de `125` sí registra una omisión y continúa cuando puede. Termina la sesión con `git bisect reset` y verifica con `git status -sb` que volviste a la rama de partida.
 
 ## Ampliación de dominio: Trabajo simultáneo y rescate selectivo
 

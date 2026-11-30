@@ -125,8 +125,9 @@ git push -u origin main</code></pre>
                 <p class="git-slide-intro">Si el repositorio ya existe en GitHub (por ejemplo, al cambiar de computadora o empezar en un equipo), usa <code>git clone</code>:</p>
         <pre class="code-box"><code>git clone https://github.com/usuario/proyecto.git
 cd proyecto
-npm install   # Recuerda: node_modules NO se sube a GitHub</code></pre>
-        <p class="git-slide-note"><code>git clone</code> descarga el código, todo el historial <code>.git</code> y configura automáticamente <code>origin</code>.</p>
+git remote -v
+git log --oneline -5</code></pre>
+        <p class="git-slide-note">Sustituye la URL por la de un repositorio al que tengas acceso. Un clon normal copia los objetos e historial disponibles y configura <code>origin</code>. <code>git remote -v</code> muestra las direcciones de ese remoto y <code>git log --oneline -5</code> muestra hasta cinco commits de la rama actual.</p>
             </div>
         </section>
 
@@ -175,8 +176,8 @@ git log --oneline --left-right HEAD...origin/main</code></pre>
                 <p class="git-slide-intro">GitHub muestra automáticamente el archivo <code>README.md</code> en la portada de tu repositorio. Todo proyecto del curso debería incluir:</p>
         <ul class="git-slide-list">
           <li>Título y descripción breve de qué resuelve el proyecto.</li>
-          <li>Requisitos e instalación (<code>git clone</code>, <code>npm install</code>).</li>
-          <li>Cómo ejecutarlo (<code>npm start</code>, <code>npm test</code>).</li>
+          <li>Requisitos para seguir la guía y el comando <code>git clone</code> con la URL del proyecto.</li>
+          <li>Cómo consultar el resultado y verificarlo. Para una bitácora, abre el documento y compara sus cambios con <code>git log --oneline</code>.</li>
           <li>Capturas o tecnologías usadas.</li>
         </ul>
             </div>
@@ -275,7 +276,7 @@ git log --oneline --left-right HEAD...origin/main</code></pre>
                     <button class="preset-btn active" data-code="" data-git-initial-example>Comandos de primer push</button>
                     <button class="preset-btn" data-code="&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
 &lt;script&gt;
-  document.getElementById(&quot;out&quot;).textContent = &quot;# Mi Proyecto Web\n\n## Instalación\n```bash\ngit clone https://github.com/user/app.git\nnpm install\nnpm start\n```&quot;;
+  document.getElementById(&quot;out&quot;).textContent = &quot;# Bitácora de práctica\n\n## Consulta el historial\n```bash\ngit clone https://github.com/usuario/bitacora.git\ncd bitacora\ngit log --oneline -5\n```&quot;;
 &lt;/script&gt;">Plantilla README.md</button>
                 </div>
                 <div class="lab-split">
