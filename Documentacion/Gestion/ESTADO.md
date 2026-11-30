@@ -330,3 +330,8 @@ Rol: IA pedagógica y técnica. Se precisaron comentarios HTML sobre idioma, vie
 ### H-081 — módulos 07 a 13
 
 Rol: IA pedagógica y técnica. Se ampliaron comentarios HTML en siete módulos restantes sobre scripts defer, idioma, viewport, navegación, regiones accesibles y controles específicos de rebase, PR, versionado, diagnóstico, seguridad, YAML y objetos Git. Los trece módulos han recibido intervenciones en esta ronda, sin certificar una inspección exhaustiva de cada archivo. CI de 5e89e63 aprobada; 5f66f9a estaba en ejecución al consultar. Pendiente validar el nuevo commit, continuar ejercicios y proyectos y cerrar H-081, H-082 y H-083 con evidencia.
+
+
+### H-081 — ronda de organización HTML de ejercicios
+
+Rol: IA pedagógica y técnica. Los 22 ejercicios de Fundamentos, Intermedio y Avanzado recibieron mejoras de formato y comentarios HTML. Los retos autónomos y ayudas se separan en bloques legibles sin modificar sus enunciados, rutas ni lógica. Fundamentos: 94e9bd6; Intermedio: f385a6a. Pendiente validar los commits recientes, revisar CSS y JavaScript propios y completar la inspección exhaustiva. H-081, H-082 y H-083 no se consideran cerrados.

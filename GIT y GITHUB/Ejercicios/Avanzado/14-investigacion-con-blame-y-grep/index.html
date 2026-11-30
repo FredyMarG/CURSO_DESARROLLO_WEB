@@ -23,6 +23,7 @@
             <a href="../../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 16 · GIT Y GITHUB · AVANZADO</span>
             <h1><span aria-hidden="true">🔎</span> 16. Investigación con Blame y Grep</h1>
@@ -39,7 +40,31 @@
         </section>
     
         <!-- Reto de transferencia con Git real o análisis de CI, separado del evaluador automático original. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Investigar sin atribuir culpabilidad</h2><p><strong>Objetivo:</strong> investigar y justificar una resolución profesional.</p><p>Crea tres commits de un archivo config.txt con distintas opciones TIMEOUT. Localiza las líneas actuales, identifica su revisión de origen y compara el parche que introdujo el valor. Explica qué evidencia adicional necesitarías para confirmar un defecto.</p><p><strong>Entrega:</strong> diagnóstico inicial, comandos, resultados y explicación. Usa exclusivamente entornos desechables; la evaluación de estas evidencias es manual.</p><details><summary>Pista conceptual</summary><p>Encontrar el último commit que tocó una línea permite formular una hipótesis. Una prueba reproducible es la evidencia de la regresión.</p></details><details><summary>Pista de herramienta</summary><p><code>git grep -n TIMEOUT</code></p></details><details><summary>Pista de procedimiento</summary><p>Usa git blame -- config.txt y git show con el hash de la revisión encontrada.</p></details><details><summary>Solución y criterio de aprobación</summary><p>Grep localiza coincidencias del árbol consultado; blame muestra el último cambio registrado de cada línea. El parche explica el cambio, pero una prueba reproducible es necesaria para atribuir un defecto.</p><p>Aprueba si puedes reproducir los resultados y justificar las decisiones sin destruir datos ni atribuir a la simulación operaciones reales.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Investigar sin atribuir culpabilidad</h2>
+            <p><strong>Objetivo:</strong> investigar y justificar una resolución profesional.</p>
+            <p>Crea tres commits de un archivo config.txt con distintas opciones TIMEOUT. Localiza las líneas actuales, identifica su revisión de origen y compara el parche que introdujo el valor. Explica qué evidencia adicional necesitarías para confirmar un defecto.</p>
+            <p><strong>Entrega:</strong> diagnóstico inicial, comandos, resultados y explicación. Usa exclusivamente entornos desechables; la evaluación de estas evidencias es manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Encontrar el último commit que tocó una línea permite formular una hipótesis. Una prueba reproducible es la evidencia de la regresión.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git grep -n TIMEOUT</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Usa git blame -- config.txt y git show con el hash de la revisión encontrada.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>Grep localiza coincidencias del árbol consultado; blame muestra el último cambio registrado de cada línea. El parche explica el cambio, pero una prueba reproducible es necesaria para atribuir un defecto.</p>
+                <p>Aprueba si puedes reproducir los resultados y justificar las decisiones sin destruir datos ni atribuir a la simulación operaciones reales.</p>
+            </details>
+        </section>
     </main>
 </body>
 </html>

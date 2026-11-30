@@ -23,6 +23,7 @@
             <a href="../../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 20 · GIT Y GITHUB · AVANZADO</span>
             <h1><span aria-hidden="true">🧩</span> 20. Objetos Internos de Git</h1>
@@ -39,7 +40,31 @@
         </section>
     
         <!-- Reto de transferencia con Git real o análisis de CI, separado del evaluador automático original. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Relacionar objetos con estados</h2><p><strong>Objetivo:</strong> investigar y justificar una resolución profesional.</p><p>Confirma a.txt y b.txt con contenido idéntico. Inspecciona el tree. Modifica a.txt, añade el cambio y modifica nuevamente sin añadir. Compara HEAD, índice y disco.</p><p><strong>Entrega:</strong> diagnóstico inicial, comandos, resultados y explicación. Usa exclusivamente entornos desechables; la evaluación de estas evidencias es manual.</p><details><summary>Pista conceptual</summary><p>Dos rutas pueden compartir blob. En una ruta modificada, disco, índice y HEAD pueden referirse a tres contenidos distintos.</p></details><details><summary>Pista de herramienta</summary><p><code>git ls-files --stage</code></p></details><details><summary>Pista de procedimiento</summary><p>Combina git ls-tree HEAD, git cat-file -p HEAD y git hash-object a.txt.</p></details><details><summary>Solución y criterio de aprobación</summary><p>Ambas rutas inicialmente comparten blob. Después, el índice apunta al contenido preparado y HEAD conserva el anterior. El hash del disco puede diferir de ambos; considera filtros y normalización al interpretar hash-object.</p><p>Aprueba si puedes reproducir los resultados y justificar las decisiones sin destruir datos ni atribuir a la simulación operaciones reales.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Relacionar objetos con estados</h2>
+            <p><strong>Objetivo:</strong> investigar y justificar una resolución profesional.</p>
+            <p>Confirma a.txt y b.txt con contenido idéntico. Inspecciona el tree. Modifica a.txt, añade el cambio y modifica nuevamente sin añadir. Compara HEAD, índice y disco.</p>
+            <p><strong>Entrega:</strong> diagnóstico inicial, comandos, resultados y explicación. Usa exclusivamente entornos desechables; la evaluación de estas evidencias es manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Dos rutas pueden compartir blob. En una ruta modificada, disco, índice y HEAD pueden referirse a tres contenidos distintos.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git ls-files --stage</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Combina git ls-tree HEAD, git cat-file -p HEAD y git hash-object a.txt.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>Ambas rutas inicialmente comparten blob. Después, el índice apunta al contenido preparado y HEAD conserva el anterior. El hash del disco puede diferir de ambos; considera filtros y normalización al interpretar hash-object.</p>
+                <p>Aprueba si puedes reproducir los resultados y justificar las decisiones sin destruir datos ni atribuir a la simulación operaciones reales.</p>
+            </details>
+        </section>
     </main>
 </body>
 </html>

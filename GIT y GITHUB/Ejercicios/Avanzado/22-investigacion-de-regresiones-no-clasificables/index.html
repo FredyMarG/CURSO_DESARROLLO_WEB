@@ -23,6 +23,7 @@
             <a href="../../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 22 · GIT Y GITHUB · AVANZADO</span>
             <h1><span aria-hidden="true">🧪</span> 22. Bisect con revisiones no clasificables</h1>
@@ -33,11 +34,43 @@
         <p><strong>Objetivo:</strong> Distinguir regresión confirmada de incertidumbre cuando una revisión no puede probarse.</p>
         </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
-        <section><h2>Preparación</h2><p>Crea cinco commits lineales: en el primero escribe OK en estado.txt; en el segundo añade notas.txt sin cambiar estado.txt; en el tercero cambia estado.txt a ERROR; en el cuarto y quinto modifica notas.txt conservando ERROR. Así cada revisión registra un cambio real. En una segunda práctica repite el historial, pero escribe INDETERMINADO en estado.txt en el tercer commit y ERROR en el cuarto; en el quinto modifica notas.txt.</p><p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en PowerShell o Git Bash. No modifiques el repositorio del curso.</p><p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p></section>
-        <section><h2>Desafío</h2><p>Identifica el primer fallo mediante bisect en el primer historial. Repite en el segundo sin clasificar la revisión indeterminada como buena ni mala. Explica qué afirmaciones están respaldadas por la evidencia.</p><p>Escribe tus predicciones y comandos antes de consultar las pistas. Conserva las salidas reales y explica las decisiones.</p></section>
+        <section>
+            <h2>Preparación</h2>
+            <p>Crea cinco commits lineales: en el primero escribe OK en estado.txt; en el segundo añade notas.txt sin cambiar estado.txt; en el tercero cambia estado.txt a ERROR; en el cuarto y quinto modifica notas.txt conservando ERROR. Así cada revisión registra un cambio real. En una segunda práctica repite el historial, pero escribe INDETERMINADO en estado.txt en el tercer commit y ERROR en el cuarto; en el quinto modifica notas.txt.</p>
+            <p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en PowerShell o Git Bash. No modifiques el repositorio del curso.</p>
+            <p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p>
+        </section>
+        <section>
+            <h2>Desafío</h2>
+            <p>Identifica el primer fallo mediante bisect en el primer historial. Repite en el segundo sin clasificar la revisión indeterminada como buena ni mala. Explica qué afirmaciones están respaldadas por la evidencia.</p>
+            <p>Escribe tus predicciones y comandos antes de consultar las pistas. Conserva las salidas reales y explica las decisiones.</p>
+        </section>
         <!-- details y summary proporcionan revelación progresiva nativa y navegación con teclado. -->
-        <section><h2>Ayudas progresivas</h2><details><summary>1. Pista conceptual</summary><p>Una revisión sin prueba repetible se marca como indeterminada. Git puede devolver más de un candidato.</p></details><details><summary>2. Pista de herramienta</summary><p><code>git bisect skip</code></p></details><details><summary>3. Pista de procedimiento</summary><p>Usa git bisect start, git bisect bad HEAD y git bisect good con el hash del primer commit. Lee estado.txt en cada revisión y marca good, bad o skip según corresponda.</p></details><details><summary>4. Solución razonada</summary><p>En el primer caso el tercer commit es el primer malo. En el segundo, el primer fallo podría quedar entre las revisiones tercera y cuarta, si el tercero no se puede clasificar; no presentes un candidato ambiguo como causa demostrada. Registra el resultado y termina con git bisect reset en ambos casos.</p></details></section>
-        <section><h2>Evidencias y aprobación</h2><p>Entrega predicción, comandos, resultados y una justificación. La práctica se evalúa manualmente: reproduce el resultado, explica el mecanismo y corrige cualquier diferencia. No se requiere implementar una interfaz ni introducir tecnologías posteriores.</p><p><a href="https://git-scm.com/docs/git-bisect">Referencia oficial de Git</a> (consulta opcional en línea).</p></section>
+        <section>
+            <h2>Ayudas progresivas</h2>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>1. Pista conceptual</summary>
+                <p>Una revisión sin prueba repetible se marca como indeterminada. Git puede devolver más de un candidato.</p>
+            </details>
+            <details>
+                <summary>2. Pista de herramienta</summary>
+                <p><code>git bisect skip</code></p>
+            </details>
+            <details>
+                <summary>3. Pista de procedimiento</summary>
+                <p>Usa git bisect start, git bisect bad HEAD y git bisect good con el hash del primer commit. Lee estado.txt en cada revisión y marca good, bad o skip según corresponda.</p>
+            </details>
+            <details>
+                <summary>4. Solución razonada</summary>
+                <p>En el primer caso el tercer commit es el primer malo. En el segundo, el primer fallo podría quedar entre las revisiones tercera y cuarta, si el tercero no se puede clasificar; no presentes un candidato ambiguo como causa demostrada. Registra el resultado y termina con git bisect reset en ambos casos.</p>
+            </details>
+        </section>
+        <section>
+            <h2>Evidencias y aprobación</h2>
+            <p>Entrega predicción, comandos, resultados y una justificación. La práctica se evalúa manualmente: reproduce el resultado, explica el mecanismo y corrige cualquier diferencia. No se requiere implementar una interfaz ni introducir tecnologías posteriores.</p>
+            <p><a href="https://git-scm.com/docs/git-bisect">Referencia oficial de Git</a> (consulta opcional en línea).</p>
+        </section>
     </main>
 </body>
 </html>
