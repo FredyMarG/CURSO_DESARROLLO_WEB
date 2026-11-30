@@ -14,14 +14,20 @@
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <!-- La clase activa la interfaz común; data-tech identifica el acento de Git. -->
-<body class="git-course-page" data-tech="git">
+<body class="git-exercise-ui git-course-page" data-tech="git">
     <!-- main delimita el contenido principal y la clase git-practice aplica su presentación común. -->
     <main class="git-practice">
         <!-- Enlaces relativos conservan la navegación tanto offline como por HTTP. -->
         <nav aria-label="Navegación de la práctica"><a href="../../index.html">Ejercicios</a><a href="../../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a><a href="../../../index.html">Curso Git</a></nav>
-        <h1>22. Bisect con revisiones no clasificables</h1>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 22 · GIT Y GITHUB · AVANZADO</span>
+            <h1><span aria-hidden="true">🧪</span> 22. Bisect con revisiones no clasificables</h1>
+            <p class="git-exercise-description">Investiga regresiones cuando algunas revisiones no pueden clasificarse.</p>
+        </header>
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <p><strong>Nivel:</strong> Avanzado. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Distinguir regresión confirmada de incertidumbre cuando una revisión no puede probarse.</p>
+        </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
         <section><h2>Preparación</h2><p>Crea cinco commits lineales: en el primero escribe OK en estado.txt; en el segundo añade notas.txt sin cambiar estado.txt; en el tercero cambia estado.txt a ERROR; en el cuarto y quinto modifica notas.txt conservando ERROR. Así cada revisión registra un cambio real. En una segunda práctica repite el historial, pero escribe INDETERMINADO en estado.txt en el tercer commit y ERROR en el cuarto; en el quinto modifica notas.txt.</p><p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en PowerShell o Git Bash. No modifiques el repositorio del curso.</p><p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p></section>
         <section><h2>Desafío</h2><p>Identifica el primer fallo mediante bisect en el primer historial. Repite en el segundo sin clasificar la revisión indeterminada como buena ni mala. Explica qué afirmaciones están respaldadas por la evidencia.</p><p>Escribe tus predicciones y comandos antes de consultar las pistas. Conserva las salidas reales y explica las decisiones.</p></section>

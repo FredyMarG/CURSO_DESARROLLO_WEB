@@ -14,7 +14,7 @@
     <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
-<body class="git-course-page">
+<body class="git-exercise-ui git-course-page" data-tech="git">
     <!-- El motor conecta esta ficha con su escenario y conserva su identificador de progreso. -->
     <main class="git-practice" data-git-exercise="18">
         <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
@@ -23,7 +23,12 @@
             <a href="../../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
-        <h1>14. Investigación con Blame y Grep</h1>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 14 · GIT Y GITHUB · AVANZADO</span>
+            <h1><span aria-hidden="true">🔎</span> 14. Investigación con Blame y Grep</h1>
+            <p class="git-exercise-description">Investiga el origen de cambios y localiza contenido con blame y grep.</p>
+        </header>
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Avanzado. Estudia antes:</strong> 10.</p>
         <p><strong>Criterio de aprobación:</strong> Localiza cambios y justifica qué demuestra cada consulta.</p>
@@ -31,6 +36,7 @@
         <p><strong>Competencia</strong> Localizar una línea y leer su contexto.</p>
         <p>Quieres averiguar en qué archivos rastreados aparece TIMEOUT y luego revisar las líneas 10 a 12 de app.js.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        </section>
     
         <!-- Reto de transferencia con Git real o análisis de CI, separado del evaluador automático original. -->
         <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Investigar sin atribuir culpabilidad</h2><p><strong>Objetivo:</strong> investigar y justificar una resolución profesional.</p><p>Crea tres commits de un archivo config.txt con distintas opciones TIMEOUT. Localiza las líneas actuales, identifica su revisión de origen y compara el parche que introdujo el valor. Explica qué evidencia adicional necesitarías para confirmar un defecto.</p><p><strong>Entrega:</strong> diagnóstico inicial, comandos, resultados y explicación. Usa exclusivamente entornos desechables; la evaluación de estas evidencias es manual.</p><details><summary>Pista conceptual</summary><p>Separa las observaciones del diagnóstico y comprueba qué referencias o datos se deben conservar.</p></details><details><summary>Pista de herramienta</summary><p><code>git grep -n TIMEOUT</code></p></details><details><summary>Pista de procedimiento</summary><p>Usa git blame -- config.txt y git show con el hash de la revisión encontrada.</p></details><details><summary>Solución y criterio de aprobación</summary><p>Grep localiza coincidencias del árbol consultado; blame muestra el último cambio registrado de cada línea. El parche explica el cambio, pero una prueba reproducible es necesaria para atribuir un defecto.</p><p>Aprueba si puedes reproducir los resultados y justificar las decisiones sin destruir datos ni atribuir a la simulación operaciones reales.</p></details></section>

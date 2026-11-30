@@ -14,14 +14,20 @@
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <!-- La clase activa la interfaz común; data-tech identifica el acento de Git. -->
-<body class="git-course-page" data-tech="git">
+<body class="git-exercise-ui git-course-page" data-tech="git">
     <!-- main delimita el contenido principal y la clase git-practice aplica su presentación común. -->
     <main class="git-practice">
         <!-- Enlaces relativos conservan la navegación tanto offline como por HTTP. -->
         <nav aria-label="Navegación de la práctica"><a href="../../index.html">Ejercicios</a><a href="../../../Documentacion/index.html?doc=PULL%20REQUESTS.md">Apuntes</a><a href="../../../index.html">Curso Git</a></nav>
-        <h1>21. Revisión de cambios y Pull Request</h1>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 21 · GIT Y GITHUB · INTERMEDIO</span>
+            <h1><span aria-hidden="true">📝</span> 21. Revisión de cambios y Pull Request</h1>
+            <p class="git-exercise-description">Revisa cambios de una rama y prepara observaciones justificadas para un pull request.</p>
+        </header>
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <p><strong>Nivel:</strong> Intermedio. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Producir una revisión accionable y verificar que la corrección corresponde a la revisión actual.</p>
+        </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
         <section><h2>Preparación</h2><p>Crea un repositorio temporal con README.md que incluya los títulos Instalación y Seguridad, y confirma. Crea un remoto bare local con main y publica. Clona dos veces; configura identidad local en cada clon.</p><p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en PowerShell o Git Bash. No modifiques el repositorio del curso.</p><p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p></section>
         <section><h2>Desafío</h2><p>Desde el clon autor, crea una rama docs/manual, mejora Instalación y elimina accidentalmente Seguridad. Publica la rama. Desde el clon revisor, identifica el defecto, redacta una observación y solicita corregirlo. El autor debe publicar la corrección y el revisor debe verificar el nuevo SHA.</p><p>Escribe tus predicciones y comandos antes de consultar las pistas. Conserva las salidas reales y explica las decisiones.</p></section>

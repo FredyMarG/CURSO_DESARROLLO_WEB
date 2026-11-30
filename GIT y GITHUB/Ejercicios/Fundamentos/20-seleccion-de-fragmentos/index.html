@@ -14,14 +14,20 @@
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <!-- La clase activa la interfaz común; data-tech identifica el acento de Git. -->
-<body class="git-course-page" data-tech="git">
+<body class="git-exercise-ui git-course-page" data-tech="git">
     <!-- main delimita el contenido principal y la clase git-practice aplica su presentación común. -->
     <main class="git-practice">
         <!-- Enlaces relativos conservan la navegación tanto offline como por HTTP. -->
         <nav aria-label="Navegación de la práctica"><a href="../../index.html">Ejercicios</a><a href="../../../Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Apuntes</a><a href="../../../index.html">Curso Git</a></nav>
-        <h1>20. Selección de fragmentos con Git</h1>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 20 · GIT Y GITHUB · FUNDAMENTOS</span>
+            <h1><span aria-hidden="true">✂️</span> 20. Selección de fragmentos con Git</h1>
+            <p class="git-exercise-description">Separa modificaciones de un archivo mediante selección interactiva de fragmentos.</p>
+        </header>
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <p><strong>Nivel:</strong> Fundamentos. Estudia los apuntes vinculados antes de iniciar.</p>
         <p><strong>Objetivo:</strong> Aprender a separar modificaciones independientes de un mismo archivo antes de confirmar.</p>
+        </section>
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
         <section><h2>Preparación</h2><p>Crea un repositorio temporal con git init -b main. Configura identidad local ficticia. Crea manual.txt con 20 líneas numeradas y confirma el archivo. Modifica la línea 2 y la línea 19, dejando el resto igual.</p><p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en PowerShell o Git Bash. No modifiques el repositorio del curso.</p><p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p></section>
         <section><h2>Desafío</h2><p>Confirma únicamente la modificación de la línea 2. Conserva la modificación de la línea 19 sin preparar. Predice las diferencias antes y después del commit.</p><p>Escribe tus predicciones y comandos antes de consultar las pistas. Conserva las salidas reales y explica las decisiones.</p></section>
