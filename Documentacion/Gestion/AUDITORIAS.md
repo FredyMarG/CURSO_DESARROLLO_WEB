@@ -44,3 +44,22 @@
 - **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
 - **Dictamen:** **APROBADO el cierre de la Fase inmediata** de gestión y consolidación, con observaciones menores registradas (hallazgos `H-004`, `H-005`, `H-006` y `H-008` siguen abiertos para sus respectivas fases).
 - **Nueva fase autorizada:** **Fase Fundamentos (`01`–`04`)** de `GIT y GITHUB`, comenzando módulo por módulo por **Módulo 01: `01. Introducción y configuración`**.
+
+---
+
+## Auditoría 05 — Perfeccionamiento del Módulo 01 (`85d9640`)
+- **Commit auditado:** `85d9640b782b12db65f46c812bb597625af39ed5`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor de correcciones:** Antigravity (`IA ejecutora`)
+- **Dictamen:** **NO APROBADO aún.** Se reconocen las mejoras de documentación, organización, comentarios y validaciones, pero quedan 8 hallazgos obligatorios en **Módulo 01** antes de avanzar a **Módulo 02**:
+
+| ID | Hallazgo | Estado |
+|---|---|---|
+| `H-013` | Progresión pedagógica: Git es el primer curso; eliminar obligación de entender/editar HTML/CSS/JS en laboratorios y priorizar terminal Git (cualquier editor de código solo como ampliación opcional con prerrequisitos explícitos) | **RESUELTO (pendiente de auditoría)** |
+| `H-014` | CSS dentro del HTML: trasladar atributos `style="..."` propios de Módulo 01 a `estilos.css` comentado línea por línea y reutilizar estilos compartidos | **RESUELTO (pendiente de auditoría)** |
+| `H-015` | JavaScript: nombres descriptivos en `actividad.js`, comentarios línea por línea en expresiones de comandos, validación/saneamiento de entradas para PowerShell/Bash y diferenciación seguridad DOM vs terminal | **RESUELTO (pendiente de auditoría)** |
+| `H-016` | HTML: completar explicaciones de etiquetas, atributos, clases, IDs, componentes, dependencias y fragmentos internos manteniendo accesibilidad y funcionamiento | **RESUELTO (pendiente de auditoría)** |
+| `H-017` | Exactitud técnica: corregir afirmaciones imprecisas (`git diff` vs `git blame`, identidad vs firma criptográfica, remoto/conexión, gráfica de contribuciones, clones parciales/shallow, HTTPS/SSH/GCM/PAT/EOL) | **RESUELTO (pendiente de auditoría)** |
+| `H-018` | Laboratorio real seguro: carpeta temporal única por práctica, comandos PowerShell y Bash, explicación paso a paso, sin tocar `--global` real y advertencia de llaves SSH previas | **RESUELTO (pendiente de auditoría)** |
+| `H-019` | Evaluación: ampliar con aplicación, interpretación, diagnóstico y configuración real, pistas progresivas, criterios objetivos y soluciones explicadas aparte (sin confundir quiz con dominio) | **RESUELTO (pendiente de auditoría)** |
+| `H-020` | Alcance del módulo: clasificar conceptos (Obligatorio / Introducción conceptual / Ampliación opcional / Módulo posterior) y no adelantar `worktree`, objetos internos, alias o ramas avanzadas sin prerrequisitos | **RESUELTO (pendiente de auditoría)** |

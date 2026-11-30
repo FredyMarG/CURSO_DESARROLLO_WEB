@@ -2,150 +2,153 @@
 
 > **Nivel:** Fundamentos (Módulo 01 de 13)  
 > **Duración estimada:** 45–60 min  
-> **Prerrequisitos:** Saber abrir una terminal (**Windows PowerShell** o **Git Bash**), moverte entre carpetas (`Set-Location` / `cd`), ver la ruta actual (`Get-Location` / `pwd`) y crear una carpeta temporal de práctica.
+> **Prerrequisitos:** Saber abrir una terminal (**Windows PowerShell** o **Git Bash**), ver la ruta actual (`Get-Location` / `pwd`), moverte entre carpetas (`Set-Location` / `cd`) y crear una carpeta temporal de práctica. **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
 ---
 
-## 1. Objetivos de aprendizaje
+## 1. Objetivos de aprendizaje y mapa de alcance
 
 Al terminar este módulo serás capaz de:
-1. Explicar con claridad qué es un **sistema de control de versiones distribuido**, qué es **Git** y en qué se diferencia de **GitHub**.
-2. Instalar y verificar Git en tu equipo tanto en **PowerShell** como en **Git Bash**, diagnosticando problemas de `PATH`.
-3. Distinguir los **niveles de configuración** de Git (`--system`, `--global`, `--local`, `--worktree` y `-c`) e inspeccionar qué archivo define el valor efectivo con `--show-scope --show-origin`.
-4. Configurar tu identidad (`user.name`, `user.email`), la rama inicial (`init.defaultBranch main`), el editor (`core.editor`) y los saltos de línea (`core.autocrlf` / `.gitattributes`).
-5. Comprender cómo autenticar con GitHub mediante **HTTPS (Git Credential Manager / Token)** y **SSH (Ed25519)** sin exponer contraseñas ni llaves privadas.
+1. Explicar qué es un **sistema de control de versiones distribuido**, qué es **Git** y en qué se diferencia de **GitHub**.
+2. Instalar y verificar Git en **PowerShell** y **Git Bash**, diagnosticando problemas de `PATH`.
+3. Distinguir los niveles de configuración (`--system`, `--global`, `--local` y `-c` puntual) e inspeccionar qué archivo define el valor efectivo con `git config --show-scope --show-origin --list`.
+4. Configurar tu identidad de autoría (`user.name`, `user.email`), la rama inicial (`init.defaultBranch main`), el editor (`core.editor`) y los saltos de línea (`core.autocrlf` / `.gitattributes`).
+5. Comprender las opciones de autenticación con GitHub (**HTTPS con GCM/PAT** y **SSH Ed25519**) verificando primero si ya existen llaves previas.
+
+### Clasificación de alcance del módulo
+
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | Control de versiones vs copias manuales, Git vs GitHub, instalación y `git --version`, diagnóstico de `PATH`, `user.name`, `user.email`, `init.defaultBranch main`, `--global` vs `--local`, `git config --show-scope --show-origin --list` |
+| **Introducción conceptual** | Sistema distribuido y *snapshots*, `core.editor`, HTTPS (`GCM` / `PAT`) vs SSH (`Ed25519`), `core.autocrlf` y `.gitattributes`, diferencia básica entre `git diff` (qué cambió) y `git blame` (quién tocó cada línea) |
+| **Ampliación opcional** | Personalización avanzada de terminal o editor; el visor técnico HTML/JS opcional de la lección (requiere cursos posteriores) |
+| **Contenido de módulos posteriores** | Flujo completo de `add`/`commit` (Módulo 02), conexión y `push`/`pull` con GitHub (Módulo 03), ramas y `merge` (Módulo 04), `git blame` en profundidad (Módulos avanzados), `worktree`, objetos internos (`blob`/`tree`), alias y firma criptográfica de commits |
 
 ---
 
 ## 2. ¿Por qué existe el control de versiones?
 
-Cuando trabajas en un proyecto de software sin control de versiones terminas creando copias como `proyecto_final.zip`, `proyecto_final_v2.zip` o `proyecto_este_si.zip`:
-- No sabes exactamente qué líneas cambiaron entre una copia y otra.
-- Si algo se rompe, volver atrás de forma selectiva es lento y propenso a errores.
-- Trabajar en equipo pisándose archivos compartidos se vuelve caótico.
+Sin control de versiones, un proyecto termina lleno de copias como `proyecto_final.zip` o `proyecto_final_v2.zip`: no sabes qué líneas cambiaron entre versiones, volver atrás es lento y trabajar en equipo se vuelve caótico.
 
-Un **Sistema de Control de Versiones (VCS)** resuelve esto guardando un historial ordenado de quién cambió qué, cuándo y por qué, permitiéndote viajar en el tiempo y trabajar en paralelo sin perder código.
+Un **Sistema de Control de Versiones (VCS)** guarda un historial ordenado de cambios:
+- Para ver **qué líneas cambiaron** entre dos versiones existe `git diff`.
+- Para investigar **qué autor y commit modificaron cada línea** existe `git blame` (que estudiarás más adelante).
 
-### Git como sistema distribuido y de snapshots
+### Git como sistema distribuido y de *snapshots*
 
-A diferencia de los sistemas centralizados antiguos (que dependen de un servidor central para registrar cada cambio), **Git es distribuido**: cada clon completo en tu computadora contiene **todo el historial del proyecto**, por lo que puedes consultar cambios, crear ramas y confirmar trabajo **100% sin conexión a internet**.
+- **Distribuido:** En un sistema centralizado necesitas el servidor para confirmar cambios. En Git, cada clon estándar copia el historial del repositorio para que puedas consultar historial, comparar versiones o confirmar localmente **sin conexión a internet** (aunque las operaciones contra remotos como `clone`, `fetch`, `pull` y `push` sí requieren conexión). *Nota técnica:* existen también clones parciales o superficiales (`--depth`, `--filter`) que descargan solo una parte del historial, por lo que no todo clon contiene necesariamente el historial completo.
+- **Snapshots (instantáneas):** Cada confirmación (*commit*) registra una instantánea del estado del proyecto; los archivos que no cambiaron no se duplican innecesariamente.
 
-Internamente, Git no piensa en simples listas de diferencias sueltas, sino en **snapshots** (instantáneas):
-- Cada confirmación (*commit*) apunta a un árbol completo del proyecto en ese momento.
-- Si un archivo no cambió desde la instantánea anterior, Git reutiliza el mismo objeto (*blob*) sin duplicar espacio.
-
-> **Analogía:** Piensa en un álbum de fotografías del mismo escritorio: cada foto muestra cómo está todo el proyecto en ese instante, y las piezas que no moviste simplemente se referencian en lugar de volverse a fabricar.
+> **Analogía:** Es como un álbum de fotos de tu escritorio: cada foto muestra cómo estaba todo en ese momento, sin volver a fabricar las piezas que no moviste.
 
 ---
 
 ## 3. Git no es lo mismo que GitHub
 
-Es la confusión más común al empezar. **Git** es la herramienta que corre en tu equipo; **GitHub** es un servicio en la nube que aloja repositorios Git y añade colaboración.
-
 | Aspecto | Git | GitHub |
 |---|---|---|
-| **Dónde vive** | Local en tu PC (terminal / VS Code) | En la nube (`github.com`) |
-| **Función principal** | Rastrear historial, ramas y commits | Alojar repositorios, Pull Requests, Issues y Actions |
-| **Alternativas** | Mercurial, SVN (histórico) | GitLab, Bitbucket, Gitea |
-| **Requiere internet** | No (100% funcional *offline*) | Sí (para subir, clonar o colaborar en línea) |
+| **Dónde vive** | Local en tu PC (terminal / VS Code) | Servicio web en la nube (`github.com`) |
+| **Función principal** | Rastrear historial, ramas y commits locales | Alojar repositorios remotos, Pull Requests, Issues y Actions |
+| **Alternativas** | Mercurial, SVN | GitLab, Bitbucket, Gitea |
+| **Requiere internet** | No para el trabajo local; sí para sincronizar con remotos | Sí |
 
 ---
 
 ## 4. Instalación y diagnóstico en la terminal
 
-Puedes usar Git desde **Windows PowerShell**, **Git Bash** (incluido con Git for Windows) o la terminal integrada de VS Code. Ambas terminales ejecutan exactamente el mismo binario `git`, aunque cambian los comandos propios del shell (como variables, comillas o listados de archivos).
+**PowerShell** y **Git Bash** ejecutan exactamente el mismo binario `git`; solo cambian los comandos propios de cada shell (variables, rutas y comillas).
 
 ### Instalación recomendada
 - **Windows (PowerShell):** `winget install --id Git.Git -e --source winget` (o instalador oficial de `git-scm.com`).
 - **Linux (Debian/Ubuntu):** `sudo apt update && sudo apt install git`
 - **macOS:** `xcode-select --install` (o `brew install git`)
 
-### Verificación y diagnóstico de `PATH`
+### Diagnóstico de `PATH` y versión
 
 ```powershell
-# En Windows PowerShell: comprobar qué ejecutable de git se está usando y su versión
+# En Windows PowerShell: muestra todas las rutas donde aparece git y confirma su versión
 Get-Command git -All
 git --version
 ```
 
 ```bash
-# En Git Bash / Linux / macOS: comprobar ruta del binario y versión
+# En Git Bash / Linux / macOS: muestra la ruta activa del binario y su versión
 command -v git
 git --version
 ```
 
-**Resultado esperado:** una salida similar a `git version 2.4x.x` (o superior). Si la terminal responde que no reconoce el comando `git`, cierra y vuelve a abrir la terminal tras instalar o revisa la variable de entorno `PATH`.
+**Resultado esperado:** una versión como `git version 2.4x.x`. Si no lo reconoce, cierra y vuelve a abrir la terminal o verifica la variable `PATH`.
 
 ---
 
 ## 5. Niveles de configuración y prioridad
 
-Git guarda sus ajustes en archivos de texto plano organizados en niveles. Cuando dos niveles definen la misma clave, **gana el nivel más específico**:
+Git guarda ajustes en archivos de texto organizados por alcance. Si dos niveles definen la misma clave, **gana el más específico**:
 
-1. **`--system` (menor prioridad):** aplica a todos los usuarios del sistema operativo.
-2. **`--global`:** aplica a tu usuario en tu computadora (`~/.gitconfig`). Es el lugar habitual para tu nombre, correo y editor.
-3. **`--local`:** aplica **solo al repositorio actual** (`.git/config`). Úsalo si en un proyecto específico necesitas otro correo (por ejemplo, trabajo vs personal).
-4. **`--worktree`:** aplica solo a un árbol de trabajo enlazado cuando `extensions.worktreeConfig` está habilitado.
-5. **`-c clave=valor` en ejecución (mayor prioridad):** sobrescribe temporalmente un ajuste **solo para ese comando**, sin modificar ningún archivo.
+1. **`--system` (menor prioridad):** aplica a todos los usuarios del equipo.
+2. **`--global`:** aplica a tu usuario (`~/.gitconfig`). Es el lugar habitual para tu identidad personal.
+3. **`--local`:** aplica **solo al repositorio actual** (`.git/config`). Ideal para prácticas o proyectos con otro correo.
+4. **`-c clave=valor` en ejecución (mayor prioridad):** sobrescribe temporalmente **solo ese comando**, sin modificar ningún archivo.
 
-### Inspeccionar el origen real de cada ajuste
-
-Cuando un valor no coincide con lo que esperas, ejecuta:
+### Inspeccionar el origen real
 
 ```bash
 git config --show-scope --show-origin --list
 ```
 
-Este comando muestra **qué alcance** (`system`, `global`, `local`) y **qué ruta exacta de archivo** está definiendo cada variable.
+Muestra el **alcance** (`system`, `global`, `local`) y el **archivo exacto** de cada variable activa.
 
 ---
 
 ## 6. Configuración esencial paso a paso
 
-Cada commit lleva tu firma (`user.name` y `user.email`). En GitHub, usa el **mismo correo** de tu cuenta (o el correo *noreply* que ofrece GitHub en tus ajustes de privacidad) para que tus contribuciones aparezcan vinculadas a tu perfil.
+`user.name` y `user.email` registran tu **identidad de autoría** en los metadatos del commit (**no** son una firma criptográfica; la firma de commits con GPG o SSH es un tema posterior de seguridad).
 
 ```bash
-# 1. Identidad obligatoria para firmar commits
+# 1. Identidad de autoría (no sobrescribas tu --global si solo estás practicando; usa --local en un repo temporal)
 git config --global user.name "Tu Nombre"
 git config --global user.email "tu@correo.com"
 
-# 2. Usar 'main' como nombre de la rama inicial al crear repositorios
+# 2. Definir 'main' como rama inicial al crear repositorios nuevos
 git config --global init.defaultBranch main
 
-# 3. Usar VS Code como editor por defecto cuando Git pida redactar mensajes
+# 3. Usar VS Code como editor esperando a que cierres la pestaña (--wait)
 git config --global core.editor "code --wait"
 
-# 4. Manejo recomendado de saltos de línea en Windows (CRLF <-> LF)
+# 4. Manejo de saltos de línea en Windows (CRLF <-> LF)
 git config --global core.autocrlf true
 ```
 
-> **Criterio profesional sobre saltos de línea:** en proyectos compartidos entre Windows, Linux y macOS, el estándar más sólido es incluir un archivo `.gitattributes` en la raíz del repositorio (por ejemplo `* text=auto` y `*.sh text eol=lf`), de modo que todo el equipo normalice igual sin depender de la configuración individual de cada máquina. Puedes inspeccionar el estado de finales de línea con `git ls-files --eol`.
+### Aclaraciones técnicas clave
+- **Gráfica de contribuciones en GitHub:** usar un correo verificado en tu cuenta de GitHub es **necesario** para asociar tus commits, pero **no garantiza por sí solo** que todos aparezcan en la gráfica (GitHub exige además condiciones como que el commit esté en la rama por defecto o en `gh-pages` y en un repositorio elegible). Puedes usar el correo privado *noreply* que ofrece GitHub.
+- **Saltos de línea:** Windows usa `CRLF` (`\r\n`) y Linux/macOS usan `LF` (`\n`). `core.autocrlf true` convierte al entrar y salir en tu máquina Windows; en proyectos en equipo, un archivo `.gitattributes` (por ejemplo `* text=auto`) unifica la regla para todos.
 
 ---
 
-## 7. Autenticación con GitHub: HTTPS vs SSH
+## 7. Autenticación con GitHub: HTTPS vs SSH (Introducción conceptual)
 
-GitHub ya no acepta la contraseña normal de tu cuenta web desde la terminal. Tienes dos métodos seguros:
+GitHub no acepta tu contraseña normal de cuenta en la terminal. Sus dos mecanismos principales (que usarás al conectar remotos en el Módulo 03) son:
 
 | Método | Cómo autentica | Cuándo elegirlo |
 |---|---|---|
-| **HTTPS + Git Credential Manager (GCM) / PAT** | Inicio de sesión seguro en el navegador mediante GCM o un *Personal Access Token* de alcance mínimo | Muy rápido de empezar en Windows (viene incluido con Git for Windows) |
-| **SSH (`Ed25519`)** | Par de llaves criptográficas: llave **pública** (`.pub`) en GitHub y llave **privada** protegida con frase de paso en tu PC | Estándar profesional diario; evita iniciar sesión cada vez |
+| **HTTPS + Git Credential Manager (GCM) / PAT** | **GCM** abre el navegador para autenticarte por OAuth y guarda el acceso en el almacén seguro del sistema; un **Personal Access Token (PAT)** reemplaza a la contraseña con permisos acotados (útil en automatización o sin GCM) | Muy directo al empezar en Windows (GCM viene con Git for Windows) |
+| **SSH (`Ed25519`)** | Par de llaves criptográficas: la **pública** (`.pub`) se registra en GitHub y la **privada** (sin extensión) permanece protegida con frase de paso en tu equipo | Uso frecuente sin repetir inicio web |
 
-### Crear y probar una llave SSH moderna (`Ed25519`)
+### Precaución obligatoria antes de crear llaves SSH
 
-```bash
-# 1. Generar el par de llaves (puedes asignar una frase de paso segura)
-ssh-keygen -t ed25519 -C "tu@correo.com"
+Antes de ejecutar `ssh-keygen`, **comprueba si ya tienes llaves** para no sobrescribir una existente:
 
-# 2. Ver tu llave PÚBLICA para copiarla en GitHub (Settings -> SSH and GPG keys)
-cat ~/.ssh/id_ed25519.pub
-
-# 3. Probar la conexión (verifica la huella oficial de GitHub antes de escribir 'yes')
-ssh -T git@github.com
+```powershell
+# PowerShell: listar llaves previas en .ssh
+Get-ChildItem "$HOME\.ssh"
 ```
 
-> **Seguridad:** jamás pegues ni subas el archivo privado (`id_ed25519` sin extensión) ni incrustes tokens dentro de URLs de repositorios.
+```bash
+# Git Bash / Linux / macOS: listar llaves previas en ~/.ssh
+ls -la ~/.ssh
+```
+
+Si no existe `id_ed25519` ni `id_ed25519.pub`, puedes generar el par con `ssh-keygen -t ed25519 -C "tu@correo.com"`, copiar **solo** la pública (`.pub`) a GitHub y comprobar con `ssh -T git@github.com` comparando la huella oficial del servidor antes de confiar en ella. **Jamás** compartas la llave privada ni incrustes tokens en URLs.
 
 ---
 
@@ -153,131 +156,145 @@ ssh -T git@github.com
 
 ```mermaid
 flowchart TD
-    A["Instalar Git y verificar git --version"] --> B["Configurar --global user.name y user.email"]
-    B --> C["Definir init.defaultBranch main y core.editor"]
-    C --> D{"¿Necesitas otro correo en este proyecto?"}
-    D -- "Sí" --> E["Usar git config --local en ese repo"]
-    D -- "No" --> F["Mantener configuración --global"]
-    E --> G["Elegir HTTPS (GCM/PAT) o SSH (Ed25519)"]
-    F --> G
-    G --> H["Verificar origen con git config --show-scope --show-origin --list"]
+    A["1. Verificar git --version y PATH"] --> B{"2. ¿Práctica temporal o uso real?"}
+    B -- "Práctica temporal" --> C["Usar carpeta temporal única + --local"]
+    B -- "Uso real en mi PC" --> D["Configurar --global user.name, user.email e init.defaultBranch main"]
+    C --> E["Auditar con git config --show-scope --show-origin --list"]
+    D --> E
+    E --> F["Preparar autenticación (HTTPS GCM/PAT o SSH Ed25519 revisando ~/.ssh antes)"]
 ```
 
 ---
 
-## 9. Errores frecuentes y buenas prácticas
+## 9. Laboratorio real seguro paso a paso (carpeta temporal única)
 
-### Errores frecuentes
-1. **Usar un correo distinto al de GitHub:** los commits funcionan y se suben, pero no aparecen vinculados a tu usuario ni en tu gráfica de contribuciones.
-2. **Compartir o subir la llave privada (`id_ed25519`):** a GitHub solo se sube la llave pública (`id_ed25519.pub`).
-3. **Probar cambios destruyendo tu configuración global:** si solo estás practicando, usa `--local` dentro de una carpeta de prueba desechable para no alterar tu configuración real.
-4. **Olvidar `--wait` en `core.editor "code --wait"`:** sin `--wait`, Git cree que cerraste el editor al instante y cancela la edición del mensaje.
+Este laboratorio crea una **carpeta temporal nueva y única** cada vez y usa únicamente `--local` para **no modificar tu configuración `--global` real**.
 
-### Buenas prácticas
-- Crea alias cómodos cuando domines los comandos completos, por ejemplo: `git config --global alias.st "status -sb"`.
-- Diagnostica siempre conflictos de identidad con `git config --show-scope --show-origin --list`.
-- Protege tus llaves SSH con una frase de paso y verifica la huella oficial de GitHub al primer `ssh -T git@github.com`.
-
----
-
-## 10. Laboratorio real paso a paso (carpeta temporal segura)
-
-Ejecuta esta práctica en una **carpeta temporal nueva** para comprobar la jerarquía de configuración sin modificar tus ajustes globales reales:
-
-### En Windows PowerShell
+### Opción A — Windows PowerShell
 ```powershell
-mkdir "$env:TEMP\lab-git-config"
-Set-Location "$env:TEMP\lab-git-config"
+# 1. Crea una ruta única en TEMP usando fecha y hora (evita chocar con pruebas anteriores)
+$lab = Join-Path $env:TEMP ("lab-git-config-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+
+# 2. Crea el directorio (-ItemType Directory) y entra en él con Set-Location
+New-Item -ItemType Directory -Path $lab | Out-Null
+Set-Location $lab
+
+# 3. Inicializa un repositorio vacío con rama inicial 'main' (-b main)
 git init -b main
+
+# 4. Define nombre y correo SOLO en este repositorio (--local escribe en .git/config)
 git config --local user.name "Perfil Practica"
 git config --local user.email "practica@ejemplo.local"
+
+# 5. Verifica alcance, archivo de origen y valor efectivo
 git config --show-scope --show-origin user.name
 git config --show-scope --show-origin user.email
 ```
 
-### En Git Bash / Linux / macOS
+### Opción B — Git Bash / Linux / macOS
 ```bash
-mkdir -p /tmp/lab-git-config
-cd /tmp/lab-git-config
+# 1. mktemp -d crea un directorio temporal único y devuelve su ruta
+lab=$(mktemp -d -t lab-git-config-XXXXXX)
+
+# 2. Entra en la carpeta recién creada
+cd "$lab"
+
+# 3. Inicializa un repositorio vacío con rama inicial 'main'
 git init -b main
+
+# 4. Configura identidad únicamente en el ámbito --local (.git/config)
 git config --local user.name "Perfil Practica"
 git config --local user.email "practica@ejemplo.local"
+
+# 5. Comprueba alcance, archivo exacto y valor leído
 git config --show-scope --show-origin user.name
 git config --show-scope --show-origin user.email
 ```
 
-**Resultado esperado:** ambos comandos muestran alcance `local` y archivo `.git/config` dentro de la carpeta temporal. Si sales de esa carpeta y consultas `git config --global user.name`, tu configuración global seguirá intacta.
+**Resultado esperado:** ambas consultas imprimen `local`, la ruta `.git/config` dentro de la carpeta temporal y los valores `"Perfil Practica"` y `"practica@ejemplo.local"`. Si abres otra carpeta fuera del laboratorio y ejecutas `git config --global user.name`, tu configuración real seguirá intacta.
 
 ---
 
-## 11. Reto práctico y autoevaluación
+## 10. Evaluación del módulo (más allá del quiz)
 
-### Reto
-Dentro de la carpeta temporal del laboratorio, ejecuta:
-```bash
-git -c user.name="Temporal" config --get user.name
+> **Importante:** Aprobar un quiz de opción múltiple **no equivale a dominar el módulo**; solo verifica recuerdo básico. Para acreditar dominio real debes completar las cuatro partes siguientes con tus propios comandos y razonamiento.
+
+### Parte A — Aplicación práctica (Prioridad de ámbitos)
+En tu equipo tienes `user.name = "Ana"` en `--global`. Dentro de un repositorio `repo-empresa`, configuras `user.name = "Ana Empresa"` con `--local`.
+1. ¿Qué nombre quedará registrado si haces un commit dentro de `repo-empresa`?
+2. ¿Qué nombre quedará si creas otro repositorio distinto en tu Escritorio sin tocar `--local`?
+
+### Parte B — Interpretación de resultados
+Observas la siguiente salida al ejecutar `git config --show-scope --show-origin --list`:
+```text
+global  file:C:/Users/Ana/.gitconfig           user.email=ana.personal@correo.com
+local   file:.git/config                       user.email=ana.trabajo@empresa.com
 ```
-Después ejecuta `git config --local --get user.name`. ¿Qué valor devuelve cada comando y por qué?
+¿Cuál es el valor efectivo que usará Git en este directorio y por qué aparecen dos líneas?
 
-### Autoevaluación rápida
-1. **¿Cuál es la diferencia principal entre Git y GitHub?**
-   - a) Git es el control de versiones local; GitHub es la plataforma en la nube para alojar repositorios.
-   - b) GitHub funciona sin internet y Git solo en navegador.
-   - c) Son exactamente el mismo programa.
-2. **¿Qué alcance gana si `user.name` está definido tanto en `--global` como en `--local`?**
-   - a) `--system`
-   - b) `--global`
-   - c) `--local`
-3. **¿Qué archivo debes copiar en GitHub al configurar SSH?**
-   - a) `id_ed25519` (llave privada)
-   - b) `id_ed25519.pub` (llave pública)
-   - c) `.gitconfig`
+### Parte C — Diagnóstico de errores
+Diagnostica cada situación indicando causa probable y solución:
+1. Instalas Git en Windows, pero al escribir `git --version` en una terminal que ya estaba abierta dice que el comando no existe.
+2. Subiste tus commits a GitHub, pero no aparecen asociados a tu perfil ni suman en tu gráfica de contribuciones.
+3. Quieres configurar SSH, pero no sabes si ya tienes una llave previa en tu equipo.
+
+### Parte D — Configuración real verificable
+Completa el **Laboratorio real seguro** (Sección 9) y luego ejecuta dentro de esa misma carpeta:
+```bash
+git -c user.name="Prueba Puntual" config --get user.name
+git config --local --get user.name
+```
+Explica qué imprime cada línea.
+
+### Pistas progresivas
+- **Pista 1 (Parte A y B):** En `git config --list`, el alcance más específico (`local`) prevalece sobre `global`, y `global` sobre `system`.
+- **Pista 2 (Parte C1):** Los procesos ya abiertos no recargan automáticamente cambios hechos al `PATH` del sistema.
+- **Pista 3 (Parte C2 y C3):** Revisa si el correo de `user.email` coincide con un correo verificado en GitHub (y la rama del repositorio), y lista `~/.ssh` antes de crear llaves nuevas.
+- **Pista 4 (Parte D):** La bandera `-c` vive solo durante la ejecución de ese comando.
+
+### Criterios objetivos de aprobación del Módulo 01
+- [ ] Distingues sin dudar Git (local) de GitHub (remoto) y cuándo se requiere internet.
+- [ ] Sabes verificar `git --version` y localizar el binario en `PATH`.
+- [ ] Interpretas correctamente `git config --show-scope --show-origin --list` y aplicas `--local` vs `--global` sin dañar tu configuración real.
+- [ ] Completaste el ejercicio interactivo [01. Configuración de Git](../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html).
 
 ---
 
-## 12. Solucionario separado
+## 11. Solucionario separado
 
-- **Solución del reto:** El primer comando (`git -c user.name="Temporal" ...`) imprime `Temporal` porque `-c` aplica una sobrescritura temporal solo para ese proceso. El segundo comando (`git config --local --get user.name`) sigue devolviendo `Perfil Practica`, demostrando que `-c` **no modifica** `.git/config`.
-- **Respuestas de la autoevaluación:**
-  1. **a)** Git corre localmente en tu equipo (incluso *offline*); GitHub aloja repositorios en la nube y suma herramientas colaborativas.
-  2. **c)** `--local` (`.git/config`) tiene prioridad sobre `--global` (`~/.gitconfig`) y `--system`.
-  3. **b)** `id_ed25519.pub`: solo la llave pública se comparte; la llave privada jamás sale de tu equipo.
+- **Parte A:** 1) `"Ana Empresa"`, porque `--local` sobrescribe a `--global` dentro de `repo-empresa`. 2) `"Ana"`, porque `--local` solo afecta al repositorio donde se configuró.
+- **Parte B:** El valor efectivo es `ana.trabajo@empresa.com`. `--list` muestra todas las definiciones encontradas en orden de menor a mayor prioridad; la última (`local`, en `.git/config`) es la que gana.
+- **Parte C:**
+  1. La terminal abierta conserva el `PATH` anterior a la instalación; cierra y abre una terminal nueva y confirma con `Get-Command git -All` o `command -v git`.
+  2. Probablemente `user.email` no coincide con un correo **verificado** en tu cuenta de GitHub (o los commits están en una rama/repositorio que no cumple las reglas de la gráfica de contribuciones).
+  3. Lista primero `~/.ssh` (`Get-ChildItem "$HOME\.ssh"` o `ls -la ~/.ssh`) antes de ejecutar `ssh-keygen`.
+- **Parte D:** El primer comando imprime `Prueba Puntual` (sobrescritura temporal con `-c` en ese único proceso). El segundo sigue imprimiendo `Perfil Practica`, demostrando que `-c` no modifica `.git/config`.
 
 ---
 
-## 13. Hoja de referencia rápida (Cheat Sheet)
+## 12. Hoja de referencia rápida (Cheat Sheet)
 
 | Comando | Propósito |
 |---|---|
-| `git --version` | Verifica la versión instalada de Git |
-| `git config --global user.name "Nombre"` | Define tu nombre para todos tus repositorios |
-| `git config --global user.email "correo"` | Define tu correo de autoría en commits |
+| `git --version` | Comprueba la versión instalada de Git |
+| `Get-Command git -All` / `command -v git` | Verifica la ruta del ejecutable en `PATH` (PowerShell / Bash) |
+| `git config --global user.name "Nombre"` | Define tu nombre de autoría para tu usuario |
+| `git config --global user.email "correo"` | Define tu correo de autoría para tu usuario |
 | `git config --global init.defaultBranch main` | Establece `main` como rama inicial |
-| `git config --global core.editor "code --wait"` | Usa VS Code esperando a que cierres la pestaña |
-| `git config --local clave "valor"` | Sobrescribe un ajuste solo en el repositorio actual |
-| `git config --show-scope --show-origin --list` | Muestra qué archivo y alcance define cada ajuste |
-| `ssh-keygen -t ed25519 -C "correo"` | Genera un par de llaves SSH moderno (Ed25519) |
-| `ssh -T git@github.com` | Verifica la autenticación SSH con GitHub |
+| `git config --global core.editor "code --wait"` | Configura VS Code esperando cierre de pestaña |
+| `git config --local clave "valor"` | Fija un ajuste solo en el repositorio actual |
+| `git config --show-scope --show-origin --list` | Audita alcance, archivo y valor de cada ajuste |
 
 ---
 
-## 14. Práctica guiada y recursos del módulo
+## 13. Práctica guiada y recursos del módulo
 
 - **Presentación interactiva y simulador:** [Módulo 01 — Introducción y configuración](../../Fundamentos/01-introduccion-y-configuracion/index.html)
 - **Ejercicio práctico del módulo:** [01. Configuración de Git](../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html)
 - **Centro de laboratorios Git:** [Laboratorios reales de Git](../../Laboratorios/index.html)
 
-## 15. Checklist de finalización
-
-- [ ] Comprobé `git --version` y la ruta del binario en mi terminal.
-- [ ] Entiendo la diferencia entre Git (local) y GitHub (remoto).
-- [ ] Probé `--local` frente a `--global` en una carpeta temporal y verifiqué `--show-scope --show-origin`.
-- [ ] Completé el Quiz, el Laboratorio interactivo de la lección y el ejercicio **01. Configuración de Git**.
-
----
-
-## 16. Referencias oficiales
+## 14. Referencias oficiales
 
 - [Documentación oficial de `git-config`](https://git-scm.com/docs/git-config)
 - [Huellas oficiales SSH de GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
-- [Primeros pasos y configuración inicial en Pro Git](https://git-scm.com/book/es/v2/Inicio---Configurando-Git-por-primera-vez)
+- [Configurando Git por primera vez en Pro Git](https://git-scm.com/book/es/v2/Inicio---Configurando-Git-por-primera-vez)

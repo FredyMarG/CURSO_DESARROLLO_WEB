@@ -276,3 +276,38 @@ test('el lector compartido conserva la posición sin alterar las claves de progr
     data.set('curso_presentacion_v1:invalido', '{');
     assert.deepEqual(deck.load(fakeStorage, 'invalido', 5), { index: 0, complete: false });
 });
+
+const fs = require('node:fs');
+const path = require('node:path');
+const modulo01Simulador = require('../GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/actividad.js');
+
+test('el simulador del Módulo 01 sanea metacaracteres y escapa comillas en Bash y PowerShell', () => {
+    const bash = modulo01Simulador.construirComandosGit({
+        nombre: "O'Connor; rm -rf / | $HOME\n",
+        correo: 'ana@ejemplo.com',
+        rama: 'rama-falsa;echo',
+        terminal: 'bash'
+    });
+    assert.equal(bash.rama, 'main');
+    assert.ok(bash.textoComandos.includes("user.name 'O'\\''Connor rm -rf /  HOME'"));
+    assert.ok(bash.advertencias.some(msg => msg.includes('caracteres especiales')));
+
+    const ps = modulo01Simulador.construirComandosGit({
+        nombre: "Ana 'Dev'",
+        correo: 'correo-invalido',
+        rama: 'master',
+        terminal: 'powershell'
+    });
+    assert.equal(ps.rama, 'master');
+    assert.ok(ps.textoComandos.includes("user.name 'Ana ''Dev'''"));
+    assert.ok(ps.advertencias.some(msg => msg.includes('correo válido')));
+});
+
+test('el HTML del Módulo 01 no contiene atributos style en línea y enlaza su estilos.css', () => {
+    const htmlModulo01 = fs.readFileSync(
+        path.join(__dirname, '..', 'GIT y GITHUB', 'Fundamentos', '01-introduccion-y-configuracion', 'index.html'),
+        'utf8'
+    );
+    assert.equal(/\sstyle\s*=/.test(htmlModulo01), false);
+    assert.ok(htmlModulo01.includes('href="estilos.css"'));
+});

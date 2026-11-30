@@ -1,0 +1,121 @@
+/*
+ * Hoja de estilos propia del Módulo 01: Introducción y Configuración.
+ * Reutiliza la base visual de slides-engine.css y course-polish.css,
+ * trasladando aquí los estilos propios que antes estaban en atributos style del HTML.
+ */
+
+/* Párrafo introductorio estándar de cada diapositiva con espacio inferior uniforme. */
+.m01-intro-text {
+    /* Establece una altura de línea de 1.65 veces el tamaño de fuente para facilitar la lectura. */
+    line-height: 1.65;
+    /* Separa el párrafo del bloque o tabla siguiente con 14 píxeles de margen inferior. */
+    margin-bottom: 14px;
+}
+
+/* Lista de errores frecuentes y buenas prácticas con interlineado cómodo y sangría clara. */
+.m01-list {
+    /* Aumenta el espacio vertical entre líneas a 1.8 para distinguir cada punto de la lista. */
+    line-height: 1.8;
+    /* Añade 20 píxeles de relleno izquierdo para alinear las viñetas dentro de la tarjeta. */
+    padding-left: 20px;
+}
+
+/* Rejilla responsiva para los controles del simulador de configuración Git. */
+.m01-sim-grid {
+    /* Activa CSS Grid para distribuir los campos en columnas flexibles. */
+    display: grid;
+    /* Crea tantas columnas de al menos 220 px como quepan en el ancho disponible. */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /* Mantiene una separación uniforme de 12 píxeles entre filas y columnas. */
+    gap: 12px;
+    /* Deja 14 píxeles de aire debajo de la rejilla antes del bloque de comandos. */
+    margin-bottom: 14px;
+}
+
+/* Etiqueta contenedora de cada campo del simulador (asocia texto y control verticalmente). */
+.m01-sim-field {
+    /* Usa Flexbox para apilar el texto de la etiqueta encima del control de entrada. */
+    display: flex;
+    /* Orienta los elementos hijos en columna (etiqueta arriba, campo abajo). */
+    flex-direction: column;
+    /* Separa la etiqueta del campo con 6 píxeles verticales. */
+    gap: 6px;
+}
+
+/* Estilo común de campos de texto y selectores del simulador. */
+.m01-sim-control {
+    /* Añade 8 píxeles de relleno interno para ampliar el área táctil y visual del campo. */
+    padding: 8px;
+    /* Redondea las esquinas con un radio de 8 píxeles coherente con las tarjetas del curso. */
+    border-radius: 8px;
+    /* Dibuja un borde sutil semitransparente que delimita el campo sobre fondo oscuro. */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* Aplica un fondo azul pizarra oscuro (#0f172a) para mantener alto contraste con el texto. */
+    background: #0f172a;
+    /* Fija el color del texto en blanco (#ffffff) para garantizar legibilidad accesible. */
+    color: #ffffff;
+}
+
+/* Bloque de salida de comandos del simulador con altura mínima estable. */
+.m01-sim-output {
+    /* Reserva al menos 130 píxeles de altura para evitar saltos visuales al cambiar de terminal. */
+    min-height: 130px;
+}
+
+/* Mensaje de validación o advertencia debajo del simulador (correos inválidos o caracteres saneados). */
+.m01-sim-feedback {
+    /* Separa el aviso 10 píxeles del bloque de código superior. */
+    margin-top: 10px;
+    /* Reduce ligeramente el tamaño de fuente a 0.9 rem para diferenciarlo del comando principal. */
+    font-size: 0.9rem;
+    /* Usa un tono ámbar claro (#fcd34d) legible sobre fondo oscuro para advertencias no bloqueantes. */
+    color: #fcd34d;
+    /* Evita que el contenedor colapse cuando no hay advertencias visibles. */
+    min-height: 1.2em;
+}
+
+/* Nota informativa secundaria para recordar el uso de --local en prácticas temporales. */
+.m01-sim-note {
+    /* Añade 8 píxeles de margen superior respecto al mensaje de validación. */
+    margin-top: 8px;
+    /* Tamaño de texto de 0.9 rem para notas complementarias sin competir con el bloque de comandos. */
+    font-size: 0.9rem;
+    /* Atenúa ligeramente la opacidad al 90 % para jerarquía visual secundaria. */
+    opacity: 0.9;
+}
+
+/* Bloque desplegable para pistas progresivas, solucionarios separados o ampliaciones opcionales. */
+.m01-details-box {
+    /* Añade 14 píxeles de espacio superior para separarlo del contenido obligatorio del módulo. */
+    margin-top: 14px;
+    /* Aplica 12 píxeles de relleno interno para dar aire al contenido desplegado. */
+    padding: 12px;
+    /* Redondea el contenedor a 10 píxeles siguiendo la estética del tema. */
+    border-radius: 10px;
+    /* Dibuja un borde tenue que distingue la sección sin robar protagonismo. */
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    /* Usa un fondo translúcido oscuro para integrar el bloque dentro de la tarjeta glass-card. */
+    background: rgba(15, 23, 42, 0.55);
+}
+
+/* Título interactivo del bloque desplegable (<summary>). */
+.m01-details-summary {
+    /* Muestra el cursor de mano para indicar que el bloque se puede abrir y cerrar. */
+    cursor: pointer;
+    /* Destaca el título en seminegrita para identificar rápidamente la sección opcional o pista. */
+    font-weight: 600;
+}
+
+/* Caja de laboratorio de terminal priorizada en la diapositiva 10. */
+.m01-terminal-lab {
+    /* Añade 14 píxeles de separación inferior antes de la ampliación opcional. */
+    margin-bottom: 14px;
+    /* Aplica 16 píxeles de relleno interno para agrupar pasos y comandos de terminal. */
+    padding: 16px;
+    /* Redondea las esquinas en 12 píxeles para armonizar con el panel de laboratorio. */
+    border-radius: 12px;
+    /* Dibuja un borde verde esmeralda suave para destacar que es la práctica principal de Git. */
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    /* Fondo oscuro semitransparente que mejora el contraste de los comandos. */
+    background: rgba(15, 23, 42, 0.7);
+}

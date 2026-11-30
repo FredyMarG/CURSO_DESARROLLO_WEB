@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** actualización de **Módulo 01 (`01. Introducción y configuración`)** sobre `62dd7b8418bf94318ed13c7f1855521761fe3fde` (Fase Fundamentos — Módulo 01 completado y validado).
+- **Commit de referencia actual:** correcciones de **Auditoría 05** sobre `85d9640b782b12db65f46c812bb597625af39ed5` (**Módulo 01: `01. Introducción y configuración`**).
 - **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` — **Fase Fundamentos (`01`–`04`)**, **Módulo 01 (`01. Introducción y configuración`)** completado; **Módulo 02** bloqueado hasta aprobación de ChatGPT.
-- **Responsable actual:** Antigravity (`IA ejecutora`) en la entrega de Módulo 01; **siguiente responsable:** ChatGPT (`IA auditora`) para auditoría independiente de Módulo 01.
-- **Siguiente acción exacta:** auditoría independiente por ChatGPT del commit de **Módulo 01** en `main` antes de iniciar **Módulo 02 (`02. Primer repositorio y commits`)**.
+- **Curso en foco:** `GIT y GITHUB` — **Fase Fundamentos (`01`–`04`)**, corrigiendo **Módulo 01** (`H-013`..`H-020`); **Módulo 02** bloqueado hasta aprobación de ChatGPT.
+- **Responsable actual:** Antigravity (`IA ejecutora`) en la resolución de `H-013`..`H-020`; **siguiente responsable:** ChatGPT (`IA auditora`) para nueva auditoría independiente de Módulo 01.
+- **Siguiente acción exacta:** completar todas las correcciones `H-013`..`H-020` en **Módulo 01**, añadir pruebas unitarias específicas, re-ejecutar toda la batería de validación y publicar en `main`.
 
 ---
 
@@ -38,17 +38,17 @@
 
 ---
 
-## 2B. Resultados Posteriores — Módulo 01 (`01. Introducción y configuración`)
+## 2B. Resultados Posteriores — Módulo 01 (`01. Introducción y configuración`, Auditoría 05)
 
 | Comprobación | Comando / Entorno | Resultado real obtenido |
 |---|---|---|
 | Regeneración guía JS | `node "RESOURCES COURSE/plantilla/docs-data-generator.js" "GIT y GITHUB/Documentacion"` | `docs-data.js` generado (`13` guías `.md`) |
-| Enlaces locales | `python -B scripts/check-links.py` | `799` archivos, `2856` comprobadas, `0` errores, `2` advertencias en plantilla |
+| Enlaces locales | `python -B scripts/check-links.py` | `800` archivos, `2858` comprobadas, `0` errores, `2` advertencias en plantilla |
 | Catálogo | `python -B scripts/validate-catalog.py` | `184` (`90` doc, `60` ej., `34` proy.), `0` errores, `24` advertencias |
 | Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `262` JS, `10` JSON, `0` errores |
 | Pruebas Python | `python -B -m unittest discover -s scripts` | `9/9` aprobadas |
 | Progreso | `node --test scripts/progress.test.cjs` | `3/3` aprobadas |
-| Simulador Git | `node --test scripts/git-course.test.cjs` | `16/16` aprobadas |
+| Simulador y Módulo 01 | `node --test scripts/git-course.test.cjs` | **`18/18` aprobadas** (`+2` pruebas específicas de saneamiento/escapado y ausencia de `style=` en Módulo 01) |
 | Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
 | Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`502/502` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
 | Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |

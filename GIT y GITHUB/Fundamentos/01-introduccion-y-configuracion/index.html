@@ -15,6 +15,8 @@
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos. -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <!-- Hoja de estilos propia del Módulo 01 (reemplaza los atributos style en línea y se comenta línea por línea). -->
+    <link rel="stylesheet" href="estilos.css" />
     <!-- Registra únicamente el último módulo visitado de este curso usando el atributo data-git-module del <body>. -->
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
@@ -97,12 +99,12 @@
                 <h2 class="slide-title">¿Qué es Git y por qué lo necesitas?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:14px;"><strong>Git</strong> es un <strong>sistema de control de versiones distribuido</strong> creado por Linus Torvalds en 2005. Registra cada cambio que haces en tu código como una fotografía en el tiempo, permitiéndote volver atrás, comparar versiones y trabajar en equipo sin pisarse el código.</p>
+                <p class="m01-intro-text"><strong>Git</strong> es un <strong>sistema de control de versiones distribuido</strong> creado por Linus Torvalds en 2005. Registra la evolución de tus archivos mediante instantáneas en el tiempo, permitiéndote comparar versiones, recuperar estados anteriores y colaborar sin pisar el trabajo de otros.</p>
         <table class="compare-table">
           <thead><tr><th>Sin Git (carpetas manuales)</th><th>Con Git (profesional)</th></tr></thead>
           <tbody>
-            <tr><td><code>proyecto_final_v2_real.zip</code></td><td>Historial limpio con mensajes claros</td></tr>
-            <tr><td>Imposible saber qué línea cambió ayer</td><td><code>git diff</code> muestra línea exacta y autor</td></tr>
+            <tr><td><code>proyecto_final_v2_real.zip</code></td><td>Historial ordenado con mensajes descriptivos</td></tr>
+            <tr><td>Imposible saber qué línea cambió ayer</td><td><code>git diff</code> muestra qué líneas cambiaron (y <code>git blame</code> permite investigar la autoría por línea)</td></tr>
             <tr><td>Si algo se rompe, pierdes horas</td><td>Vuelves a un estado funcional en segundos</td></tr>
             <tr><td>Copiar archivos por USB o correo</td><td>Colaboración ordenada con ramas y PRs</td></tr>
           </tbody>
@@ -117,14 +119,14 @@
                 <h2 class="slide-title">Git no es lo mismo que GitHub</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:14px;">Es la confusión más común al empezar: <strong>Git</strong> funciona en tu computadora aunque no tengas internet; <strong>GitHub</strong> es un servicio en la nube que aloja repositorios Git y añade herramientas sociales y de equipo.</p>
+                <p class="m01-intro-text">Es la confusión más común al empezar: <strong>Git</strong> funciona en tu computadora para el trabajo local; <strong>GitHub</strong> es un servicio en la nube que aloja repositorios Git y añade herramientas sociales y de equipo.</p>
         <table class="compare-table">
           <thead><tr><th>Aspecto</th><th>Git</th><th>GitHub</th></tr></thead>
           <tbody>
             <tr><td>Dónde vive</td><td>Local en tu PC (terminal / VS Code)</td><td>Nube (github.com)</td></tr>
             <tr><td>Función principal</td><td>Rastrear historial, ramas y commits</td><td>Alojar repos, Pull Requests, Issues, Actions</td></tr>
             <tr><td>Alternativas</td><td>Mercurial, SVN (histórico)</td><td>GitLab, Bitbucket, Gitea</td></tr>
-            <tr><td>Requiere internet</td><td>No (100% offline)</td><td>Sí (para subir, clonar o revisar PRs)</td></tr>
+            <tr><td>Requiere internet</td><td>No para trabajo local (commits e historial); sí al sincronizar con remotos</td><td>Sí (para subir, clonar o revisar Pull Requests)</td></tr>
           </tbody>
         </table>
             </div>
@@ -137,7 +139,7 @@
                 <h2 class="slide-title">Instalar Git y comprobar la terminal</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Antes de crear tu primer repositorio, verifica que Git esté instalado (en Windows puedes usar <strong>PowerShell</strong> o <strong>Git Bash</strong>: ambos ejecutan el mismo binario) y conoce los niveles de configuración.</p>
+                <p class="m01-intro-text">Antes de crear tu primer repositorio, verifica que Git esté instalado (en Windows puedes usar <strong>PowerShell</strong> o <strong>Git Bash</strong>: ambos ejecutan el mismo binario) y conoce los niveles de configuración.</p>
         <pre class="code-box"><code># 1. Comprobar versión instalada (PowerShell y Git Bash)
 git --version
 # Diagnóstico de ruta: Get-Command git -All (PowerShell) | command -v git (Bash)
@@ -158,14 +160,14 @@ git config --show-scope --show-origin --list</code></pre>
                 <h2 class="slide-title">Configurar nombre, correo y rama inicial</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Cada commit lleva tu firma (nombre y correo). En GitHub, usa el <strong>mismo correo</strong> de tu cuenta para que tus contribuciones aparezcan en tu perfil.</p>
+                <p class="m01-intro-text">Cada commit guarda tu <strong>identidad de autoría</strong> (nombre y correo, no una firma criptográfica). En GitHub, usar el <strong>mismo correo verificado</strong> de tu cuenta es necesario para vincular commits, aunque aparecer en la gráfica de contribuciones depende además de reglas de GitHub (como la rama principal del repositorio).</p>
         <pre class="code-box"><code>git config --global user.name "Tu Nombre"
 git config --global user.email "tu@correo.com"
 
 # Establecer 'main' como nombre de la rama por defecto
 git config --global init.defaultBranch main
 
-# Usar VS Code como editor por defecto para mensajes de commit
+# Usar VS Code como editor por defecto cuando Git pida redactar mensajes
 git config --global core.editor "code --wait"</code></pre>
             </div>
         </section>
@@ -177,18 +179,21 @@ git config --global core.editor "code --wait"</code></pre>
                 <h2 class="slide-title">HTTPS vs SSH para conectar con GitHub</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">GitHub ya no acepta tu contraseña normal de cuenta en la terminal. Tienes dos vías seguras:</p>
+                <p class="m01-intro-text">GitHub ya no acepta la contraseña de tu cuenta web desde la terminal. Tienes dos vías seguras (ampliadas en el módulo de Remotos y GitHub):</p>
         <table class="compare-table">
           <thead><tr><th>Método</th><th>Cómo autentica</th><th>Cuándo elegirlo</th></tr></thead>
           <tbody>
-            <tr><td><strong>HTTPS + Credential Manager / Token</strong></td><td>Inicio de sesión web o Personal Access Token (PAT)</td><td>Rápido al empezar en Windows</td></tr>
-            <tr><td><strong>SSH (Ed25519)</strong></td><td>Par de llaves criptográficas (pública en GitHub, privada en tu PC)</td><td>Estándar profesional diario sin pedir clave cada vez</td></tr>
+            <tr><td><strong>HTTPS + Git Credential Manager / PAT</strong></td><td>GCM gestiona el inicio web seguro en el navegador; un PAT reemplaza la contraseña con permisos limitados</td><td>Rápido al empezar en Windows (GCM viene con Git for Windows)</td></tr>
+            <tr><td><strong>SSH (Ed25519)</strong></td><td>Par de llaves criptográficas: la pública (<code>.pub</code>) se sube a GitHub y la privada permanece protegida en tu PC</td><td>Uso frecuente sin repetir credenciales web</td></tr>
           </tbody>
         </table>
-        <pre class="code-box"><code># Generar llave SSH moderna (Ed25519)
+        <pre class="code-box"><code># 1. Comprobar antes si ya existe una llave SSH para no sobrescribirla
+# PowerShell: Get-ChildItem "$HOME\.ssh" | Bash: ls -la ~/.ssh
+
+# 2. Generar llave SSH moderna (Ed25519) solo si aún no tienes una
 ssh-keygen -t ed25519 -C "tu@correo.com"
 
-# Probar conexión con GitHub
+# 3. Probar conexión verificando la huella oficial de GitHub
 ssh -T git@github.com</code></pre>
             </div>
         </section>
@@ -200,30 +205,32 @@ ssh -T git@github.com</code></pre>
                 <h2 class="slide-title">Errores comunes al configurar Git</h2>
             </div>
             <div class="glass-card">
-                <ul style="line-height:1.8;padding-left:20px;">
-          <li><strong>Correo distinto al de GitHub:</strong> tus commits se suben pero no suman en tu gráfica de contribuciones.</li>
-          <li><strong>Subir la llave privada <code>id_ed25519</code>:</strong> nunca la compartas; a GitHub solo se pega la pública (<code>id_ed25519.pub</code>) y siempre verifica la huella del servidor.</li>
-          <li><strong>Saltos de línea Windows vs Linux:</strong> en Windows usa <code>git config --global core.autocrlf true</code> y en proyectos compartidos acompáñalo con <code>.gitattributes</code> (<code>* text=auto</code>).</li>
-          <li><strong>Alias útiles:</strong> <code>git config --global alias.st status</code> ahorra tiempo todos los días.</li>
+                <ul class="m01-list">
+          <li><strong>Correo distinto al verificado en GitHub:</strong> los commits se registran y pueden subirse, pero no se asocian a tu usuario ni cumplen el requisito base para tu gráfica de contribuciones.</li>
+          <li><strong>Subir la llave privada <code>id_ed25519</code> o sobrescribirla:</strong> comprueba antes si ya existe en <code>~/.ssh</code>; nunca la compartas, a GitHub solo se sube <code>id_ed25519.pub</code> y debes verificar la huella del servidor.</li>
+          <li><strong>Saltos de línea Windows (CRLF) vs Linux/macOS (LF):</strong> en Windows usa <code>git config --global core.autocrlf true</code> y en proyectos compartidos acompáñalo con <code>.gitattributes</code> (<code>* text=auto</code>).</li>
+          <li><strong>Sobrescribir tu configuración global al practicar:</strong> usa <code>--local</code> dentro de una carpeta temporal de pruebas y audita el origen real con <code>git config --show-scope --show-origin --list</code>.</li>
         </ul>
             </div>
         </section>
-        <!-- SLIDE 8: SIMULADOR (los IDs #gitName, #gitEmail, #gitBranch y #gitCfgOut están vinculados a actividad.js) -->
+        <!-- SLIDE 8: SIMULADOR (los IDs #gitName, #gitEmail, #gitBranch, #gitShell, #gitCfgOut y #gitCfgWarn se enlazan con actividad.js) -->
         <section class="slide" data-slide="8" data-title="Simulador: Generador de Configuración Git">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
                 <h2 class="slide-title">Simulador: Generador de Configuración Git</h2>
             </div>
             <div class="glass-card">
-                <!-- Rejilla responsiva con controles de entrada; cada <label> envuelve su control para asociar clic y foco accesible. -->
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px;">
-      <label style="display:flex;flex-direction:column;gap:6px;">Nombre completo <input id="gitName" value="Ana García" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
-      <label style="display:flex;flex-direction:column;gap:6px;">Correo GitHub <input id="gitEmail" value="ana@ejemplo.com" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
-      <label style="display:flex;flex-direction:column;gap:6px;">Rama inicial <select id="gitBranch" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"><option value="main">main (Recomendada)</option><option value="master">master</option></select></label>
+                <!-- Rejilla responsiva controlada por estilos.css; cada <label> envuelve su campo para accesibilidad por teclado y lector de pantalla. -->
+                <div class="m01-sim-grid">
+      <label class="m01-sim-field">Nombre completo <input id="gitName" class="m01-sim-control" value="Ana García" autocomplete="name" /></label>
+      <label class="m01-sim-field">Correo GitHub <input id="gitEmail" class="m01-sim-control" type="email" value="ana@ejemplo.com" autocomplete="email" /></label>
+      <label class="m01-sim-field">Rama inicial <select id="gitBranch" class="m01-sim-control"><option value="main">main (Recomendada)</option><option value="master">master</option></select></label>
+      <label class="m01-sim-field">Terminal <select id="gitShell" class="m01-sim-control"><option value="bash">Git Bash / Linux / macOS</option><option value="powershell">Windows PowerShell</option></select></label>
     </div>
-    <!-- aria-live="polite" permite que lectores de pantalla anuncien los comandos actualizados sin interrumpir la escritura. -->
-    <pre id="gitCfgOut" class="code-box" style="min-height:130px;" aria-live="polite"></pre>
-    <p style="margin-top:10px;font-size:0.9rem;opacity:0.9;">Consejo: si practicas en una carpeta temporal de prueba, sustituye <code>--global</code> por <code>--local</code> para no sobrescribir tu identidad real.</p>
+    <!-- aria-live="polite" anuncia cambios sin interrumpir; actividad.js escribe con textContent y escapa comillas según la terminal elegida. -->
+    <pre id="gitCfgOut" class="code-box m01-sim-output" aria-live="polite"></pre>
+    <p id="gitCfgWarn" class="m01-sim-feedback" role="status" aria-live="polite"></p>
+    <p class="m01-sim-note">Consejo: si practicas en una carpeta temporal de prueba, sustituye <code>--global</code> por <code>--local</code> para no sobrescribir tu identidad real.</p>
             </div>
         </section>
 
@@ -267,50 +274,96 @@ ssh -T git@github.com</code></pre>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto: --local (.git/config) tiene mayor prioridad que --global y --show-scope --show-origin confirma el archivo ganador." data-err="Cuando un ajuste existe en --global y --local, gana --local dentro de ese repositorio.">
+                    <div class="quiz-q-title">4. Si user.name vale "Ana" en --global y "Equipo A" en --local dentro de un repo, ¿qué comando muestra el valor efectivo y su archivo?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git --version (muestra "Ana")</button>
+                        <button class="quiz-option" data-opt="b">git diff user.name (muestra "Ana")</button>
+                        <button class="quiz-option" data-opt="c">git config --show-scope --show-origin user.name (muestra local: .git/config y "Equipo A")</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <!-- Pista progresiva y aclaración pedagógica (H-019): un quiz rápido comprueba memoria, no sustituye la práctica en terminal. -->
+                <details class="m01-details-box">
+                    <summary class="m01-details-summary">Pista progresiva y criterio real de dominio</summary>
+                    <p class="m01-sim-note">Aprobar este quiz solo valida conceptos básicos. Para dominar el módulo completa el laboratorio en carpeta temporal (Diapositiva 10), la evaluación ampliada en los apuntes y el ejercicio interactivo <strong>01. Configuración de Git</strong>.</p>
+                </details>
             </div>
         </section>
 
-        <!-- SLIDE 10: LABORATORIO -->
+        <!-- SLIDE 10: LABORATORIO PRIORIZADO DE GIT Y TERMINAL (H-013, H-018) -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Introducción y Configuración">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
-            <div class="lab-panel">
-                <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+            <!-- Bloque principal de terminal: no requiere HTML, CSS ni JavaScript y no altera tu --global real. -->
+            <div class="m01-terminal-lab">
+                <p class="m01-intro-text">Crea una <strong>carpeta temporal única</strong>, inicializa un repositorio de prueba y configura <code>--local</code> sin modificar tu identidad global real:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única por fecha/hora)
+$lab = Join-Path $env:TEMP ("lab-git-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+New-Item -ItemType Directory -Path $lab | Out-Null; Set-Location $lab
+git init -b main
+git config --local user.name "Perfil Practica"
+git config --local user.email "practica@ejemplo.local"
+git config --show-scope --show-origin --list
+
+# Git Bash / Linux / macOS (carpeta temporal única con mktemp)
+lab=$(mktemp -d -t lab-git-XXXXXX) && cd "$lab"
+git init -b main
+git config --local user.name "Perfil Practica"
+git config --local user.email "practica@ejemplo.local"
+git config --show-scope --show-origin --list</code></pre>
+                <p class="m01-sim-note">Resultado esperado: verás <code>local</code> apuntando a <code>.git/config</code> dentro de la carpeta temporal. Al terminar, tu <code>--global</code> permanece intacto.</p>
+            </div>
+            <!-- Ampliación opcional (H-013, H-016): conservada solo para quienes ya estudiaron HTML/CSS/JS; no es requisito de Git. -->
+            <details class="m01-details-box">
+                <summary class="m01-details-summary">Ampliación opcional: visor técnico interno (requiere nociones previas de HTML y JavaScript)</summary>
+                <p class="m01-sim-note">No necesitas entender ni editar este bloque para dominar Git y GitHub. Se incluye como demostración opcional dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code> aislado.</p>
+                <div class="lab-panel">
+                    <div class="lab-presets">
+                        <button class="preset-btn active" data-code="&lt;style&gt;.cfg-out{font-family:monospace;padding:14px;line-height:1.7;}&lt;/style&gt;
+&lt;div id=&quot;out&quot; class=&quot;cfg-out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  const config = {
-    &quot;user.name&quot;: &quot;Fredy Dev&quot;,
-    &quot;user.email&quot;: &quot;fredy@correo.com&quot;,
+  const configEjemplo = {
+    &quot;user.name&quot;: &quot;Ana García&quot;,
+    &quot;user.email&quot;: &quot;ana@ejemplo.com&quot;,
     &quot;init.defaultBranch&quot;: &quot;main&quot;,
     &quot;core.autocrlf&quot;: &quot;true&quot;
   };
-  document.getElementById(&quot;out&quot;).innerHTML = Object.entries(config)
-    .map(([k, v]) =&gt; `&lt;div&gt;✅ &lt;strong&gt;${k}&lt;/strong&gt; = &quot;${v}&quot;&lt;/div&gt;`).join(&quot;&quot;);
-&lt;/script&gt;">Validador de .gitconfig</button>
-                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+  const contenedor = document.getElementById(&quot;out&quot;);
+  Object.entries(configEjemplo).forEach(([clave, valor]) =&gt; {
+    const fila = document.createElement(&quot;div&quot;);
+    const etiqueta = document.createElement(&quot;strong&quot;);
+    etiqueta.textContent = clave;
+    fila.append(&quot;✅ &quot;, etiqueta, ` = &quot;${valor}&quot;`);
+    contenedor.appendChild(fila);
+  });
+&lt;/script&gt;">Inspector seguro de .gitconfig</button>
+                    </div>
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor opcional de ejemplo HTML y JavaScript" spellcheck="false">&lt;style&gt;.cfg-out{font-family:monospace;padding:14px;line-height:1.7;}&lt;/style&gt;
+&lt;div id=&quot;out&quot; class=&quot;cfg-out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  const aliases = { st: &quot;status -sb&quot;, co: &quot;checkout&quot;, br: &quot;branch&quot;, lg: &quot;log --oneline --graph -n 10&quot; };
-  document.getElementById(&quot;out&quot;).innerHTML = Object.entries(aliases)
-    .map(([a, cmd]) =&gt; `&lt;div&gt;git config --global alias.${a} &quot;${cmd}&quot;&lt;/div&gt;`).join(&quot;&quot;);
-&lt;/script&gt;">Generador de Alias Git</button>
-                </div>
-                <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
-&lt;script&gt;
-  const config = {
-    &quot;user.name&quot;: &quot;Fredy Dev&quot;,
-    &quot;user.email&quot;: &quot;fredy@correo.com&quot;,
+  const configEjemplo = {
+    &quot;user.name&quot;: &quot;Ana García&quot;,
+    &quot;user.email&quot;: &quot;ana@ejemplo.com&quot;,
     &quot;init.defaultBranch&quot;: &quot;main&quot;,
     &quot;core.autocrlf&quot;: &quot;true&quot;
   };
-  document.getElementById(&quot;out&quot;).innerHTML = Object.entries(config)
-    .map(([k, v]) =&gt; `&lt;div&gt;✅ &lt;strong&gt;${k}&lt;/strong&gt; = &quot;${v}&quot;&lt;/div&gt;`).join(&quot;&quot;);
+  const contenedor = document.getElementById(&quot;out&quot;);
+  Object.entries(configEjemplo).forEach(([clave, valor]) =&gt; {
+    const fila = document.createElement(&quot;div&quot;);
+    const etiqueta = document.createElement(&quot;strong&quot;);
+    etiqueta.textContent = clave;
+    fila.append(&quot;✅ &quot;, etiqueta, ` = &quot;${valor}&quot;`);
+    contenedor.appendChild(fila);
+  });
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa aislada opcional" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                    </div>
                 </div>
-            </div>
+            </details>
         </section>
     </main>
 
