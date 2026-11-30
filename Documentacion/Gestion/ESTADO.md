@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** actualización sobre `6613eefd4964702ff473acfef9bfd497ffe55c85` (Fase inmediata — correcciones de Auditoría 03).
+- **Commit de referencia actual:** actualización de **Módulo 01 (`01. Introducción y configuración`)** sobre `62dd7b8418bf94318ed13c7f1855521761fe3fde` (Fase Fundamentos — Módulo 01 completado y validado).
 - **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` (cierre de Fase inmediata; listo para revisión de ChatGPT antes de iniciar `Fundamentos`).
-- **Responsable actual:** Antigravity (`IA ejecutora`) para el cierre de esta fase; **siguiente responsable:** ChatGPT (`IA auditora`) para aprobar el cierre de la Fase inmediata e iniciar **Fase Fundamentos (`01`–`04`)**.
-- **Siguiente acción exacta:** revisión independiente por ChatGPT del nuevo commit en `main` (`6613eefd...` + commit de cierre de Auditoría 03) y autorización explícita para iniciar la **Fase Fundamentos** de `GIT y GITHUB`.
+- **Curso en foco:** `GIT y GITHUB` — **Fase Fundamentos (`01`–`04`)**, **Módulo 01 (`01. Introducción y configuración`)** completado; **Módulo 02** bloqueado hasta aprobación de ChatGPT.
+- **Responsable actual:** Antigravity (`IA ejecutora`) en la entrega de Módulo 01; **siguiente responsable:** ChatGPT (`IA auditora`) para auditoría independiente de Módulo 01.
+- **Siguiente acción exacta:** auditoría independiente por ChatGPT del commit de **Módulo 01** en `main` antes de iniciar **Módulo 02 (`02. Primer repositorio y commits`)**.
 
 ---
 
@@ -35,6 +35,23 @@
 | Simulador Git | `node --test scripts/git-course.test.cjs` | `16/16` aprobadas |
 | Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** — confirma que los `4` fallos previos eran restricción de subprocesos `git-receive-pack`/`sh.exe` en la sandbox de Windows |
 | Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`502/502` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** en `C:\Program Files\Google\Chrome\Application\chrome.exe` (`320`–`1440` px) |
+
+---
+
+## 2B. Resultados Posteriores — Módulo 01 (`01. Introducción y configuración`)
+
+| Comprobación | Comando / Entorno | Resultado real obtenido |
+|---|---|---|
+| Regeneración guía JS | `node "RESOURCES COURSE/plantilla/docs-data-generator.js" "GIT y GITHUB/Documentacion"` | `docs-data.js` generado (`13` guías `.md`) |
+| Enlaces locales | `python -B scripts/check-links.py` | `799` archivos, `2856` comprobadas, `0` errores, `2` advertencias en plantilla |
+| Catálogo | `python -B scripts/validate-catalog.py` | `184` (`90` doc, `60` ej., `34` proy.), `0` errores, `24` advertencias |
+| Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `262` JS, `10` JSON, `0` errores |
+| Pruebas Python | `python -B -m unittest discover -s scripts` | `9/9` aprobadas |
+| Progreso | `node --test scripts/progress.test.cjs` | `3/3` aprobadas |
+| Simulador Git | `node --test scripts/git-course.test.cjs` | `16/16` aprobadas |
+| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
+| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`502/502` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
+| Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
 
 ---
 

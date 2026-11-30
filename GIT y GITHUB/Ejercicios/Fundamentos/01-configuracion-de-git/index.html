@@ -1,30 +1,43 @@
 <!doctype html>
+<!-- Declara el documento HTML5 estándar y define el idioma español para accesibilidad y lectores de pantalla. -->
 <html lang="es">
 <head>
+    <!-- Codificación UTF-8 para representar tildes, eñes y comandos técnicos correctamente. -->
     <meta charset="utf-8">
+    <!-- Configura la escala inicial en dispositivos móviles y escritorio sin zoom forzado. -->
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <!-- Título en la pestaña del navegador que identifica la práctica y el curso. -->
     <title>01. Configuración de Git | Git y GitHub</title>
-    <!-- La hoja común ofrece controles, foco y tarjetas de práctica. -->
+    <!-- La hoja común ofrece controles, foco y tarjetas de práctica para ejercicios simulados. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <!-- Motor JS de ejercicios: busca data-git-exercise="7" y monta las preguntas y validaciones interactivas. -->
     <script src="../../../Recursos/JS/git-exercises.js" defer></script>
+    <!-- Hoja de estilos del HUD superior (barra de progreso y estado del módulo). -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
+    <!-- Lógica JS del HUD: conecta el avance local (localStorage) y los controles de navegación. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
+<!-- La clase git-course-page aplica el tema visual oscuro y tipografía consistente del curso Git y GitHub. -->
 <body class="git-course-page">
-    <!-- El motor conecta esta ficha con su escenario y conserva su identificador de progreso. -->
+    <!-- El motor conecta esta ficha con su escenario (ID 7) y conserva su identificador de progreso. -->
     <main class="git-practice" data-git-exercise="7">
+        <!-- Barra de navegación semántica que enlaza al índice de ejercicios, los apuntes del módulo y el portal principal. -->
         <nav aria-label="Navegación del ejercicio">
             <a href="../../index.html">Índice de ejercicios</a>
             <a href="../../../Documentacion/index.html?doc=INTRODUCCION%20Y%20CONFIGURACION.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- Título principal visible de la práctica. -->
         <h1>01. Configuración de Git</h1>
-        <!-- Identifica el requisito y la evidencia que se debe obtener. -->
-        <p><strong>Fundamentos. Estudia antes:</strong> 01.</p>
+        <!-- Identifica los prerrequisitos, objetivo, criterio de aprobación y evidencia que se debe obtener. -->
+        <p><strong>Fundamentos. Estudia antes:</strong> 01. Introducción y configuración.</p>
+        <p><strong>Objetivo:</strong> Comprender la jerarquía de configuración en Git (<code>--system</code>, <code>--global</code>, <code>--local</code>) y diagnosticar el valor efectivo con <code>--show-origin</code>.</p>
         <p><strong>Criterio de aprobación:</strong> Identifica el ámbito de cada ajuste y explica de dónde se lee el valor efectivo.</p>
         <p>Principiante · 12 min</p>
-        <p><strong>Competencia</strong> Diagnosticar configuración efectiva.</p>
+        <p><strong>Competencia:</strong> Diagnosticar configuración efectiva.</p>
+        <!-- Estado inicial evaluado por el simulador en git-exercises.js. -->
         <p>El nombre global es Ana. En repo-a se fijó Equipo A localmente. No hay configuración worktree.</p>
+        <p><strong>Pasos sugeridos:</strong> 1) Analiza la prioridad entre <code>--local</code>, <code>--global</code> y <code>--system</code>. 2) Responde cada decisión del simulador. 3) Contrasta en una carpeta temporal real con <code>git config --show-scope --show-origin --list</code> (funciona igual en PowerShell y Git Bash).</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
     </main>
 </body>

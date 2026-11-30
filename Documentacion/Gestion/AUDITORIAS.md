@@ -35,3 +35,12 @@
   8. Aclarados los conteos físicos vs variantes vs `catalog.json` en `ESTADO.md`.
   9. Actualizado `ESTADO.md` con siguiente acción exacta, responsable, commit de referencia y limitaciones.
   10. Registrada esta **Auditoría 03** en `AUDITORIAS.md`.
+
+---
+
+## Auditoría 04 — Aprobación de Fase Inmediata e Inicio de Fase Fundamentos
+- **Commit auditado:** `62dd7b8418bf94318ed13c7f1855521761fe3fde`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Dictamen:** **APROBADO el cierre de la Fase inmediata** de gestión y consolidación, con observaciones menores registradas (hallazgos `H-004`, `H-005`, `H-006` y `H-008` siguen abiertos para sus respectivas fases).
+- **Nueva fase autorizada:** **Fase Fundamentos (`01`–`04`)** de `GIT y GITHUB`, comenzando módulo por módulo por **Módulo 01: `01. Introducción y configuración`**.

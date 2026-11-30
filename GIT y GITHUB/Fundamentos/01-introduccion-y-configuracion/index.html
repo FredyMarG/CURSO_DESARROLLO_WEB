@@ -1,36 +1,42 @@
 <!doctype html>
+<!-- Declara HTML5 estándar y fija el idioma español para lectores de pantalla y motores de búsqueda. -->
 <html lang="es">
 <head>
-    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <!-- Codificación UTF-8 para tildes, eñes, símbolos técnicos y emojis. -->
     <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <!-- Configura el viewport para diseño responsivo en pantallas móviles y de escritorio. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Metadato descriptivo del módulo -->
+    <!-- Metadato descriptivo del módulo para buscadores y resúmenes. -->
     <meta name="description" content="Introducción y Configuración — Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y llaves SSH desde el primer día." />
     <title>Introducción y Configuración — Git y GitHub | Curso Desarrollo Web</title>
-    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <!-- Motor CSS y JS compartido de diapositivas, quiz y laboratorio (controla navegación, #progressBar y #overviewModal). -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos. -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <!-- Registra solo el último tema de este curso. -->
+    <!-- Registra únicamente el último módulo visitado de este curso usando el atributo data-git-module del <body>. -->
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
+<!-- data-git-module identifica el módulo ante git-recorrido.js; mode-presentation activa la vista de diapositivas por defecto. -->
 <body data-git-module="01. Introduccion y Configuracion" class="mode-presentation">
+    <!-- Capas decorativas de fondo definidas en slides-engine.css (no interfieren con el lector de pantalla). -->
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
 
+    <!-- Barra superior fija con marca del módulo, barra de progreso y botones de control del motor slides-engine.js. -->
     <header class="top-nav">
         <div class="nav-brand">
             <span class="brand-badge">GIT & GITHUB · MÓDULO 01</span>
             <div class="brand-title"><span>🔀</span><span>Introducción y Configuración</span></div>
         </div>
+        <!-- Indicador de avance: slides-engine.js actualiza el ancho de #progressBar y el texto de #slideIndicator. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
             <div class="progress-label" id="slideIndicator">1 / 10</div>
         </div>
+        <!-- Botonera superior: cada ID (#btnGoLab, #btnToggleMode, #btnToggleSound, #btnOverview, #btnFullscreen) se enlaza desde slides-engine.js. -->
         <div class="nav-actions">
             <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
             <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
@@ -41,6 +47,7 @@
         </div>
     </header>
 
+    <!-- Contenedor principal semántico que agrupa las 10 diapositivas (<section class="slide">). -->
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Introducción y Configuración">
@@ -130,16 +137,17 @@
                 <h2 class="slide-title">Instalar Git y comprobar la terminal</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Antes de crear tu primer repositorio, verifica que Git esté instalado y conoce los 3 niveles de configuración que maneja.</p>
-        <pre class="code-box"><code># 1. Comprobar versión instalada
+                <p style="line-height:1.65;margin-bottom:12px;">Antes de crear tu primer repositorio, verifica que Git esté instalado (en Windows puedes usar <strong>PowerShell</strong> o <strong>Git Bash</strong>: ambos ejecutan el mismo binario) y conoce los niveles de configuración.</p>
+        <pre class="code-box"><code># 1. Comprobar versión instalada (PowerShell y Git Bash)
 git --version
+# Diagnóstico de ruta: Get-Command git -All (PowerShell) | command -v git (Bash)
 
 # 2. Niveles de configuración (de menor a mayor prioridad)
 # --system : todo el sistema operativo
 # --global : tu usuario (~/.gitconfig) -> el más usado
 # --local  : solo el repositorio actual (.git/config)
 
-git config --list --show-origin</code></pre>
+git config --show-scope --show-origin --list</code></pre>
             </div>
         </section>
 
@@ -194,25 +202,28 @@ ssh -T git@github.com</code></pre>
             <div class="glass-card">
                 <ul style="line-height:1.8;padding-left:20px;">
           <li><strong>Correo distinto al de GitHub:</strong> tus commits se suben pero no suman en tu gráfica de contribuciones.</li>
-          <li><strong>Subir la llave privada <code>id_ed25519</code>:</strong> nunca la compartas; a GitHub solo se pega la pública (<code>id_ed25519.pub</code>).</li>
-          <li><strong>Saltos de línea Windows vs Linux:</strong> en Windows usa <code>git config --global core.autocrlf true</code> para evitar falsos cambios.</li>
+          <li><strong>Subir la llave privada <code>id_ed25519</code>:</strong> nunca la compartas; a GitHub solo se pega la pública (<code>id_ed25519.pub</code>) y siempre verifica la huella del servidor.</li>
+          <li><strong>Saltos de línea Windows vs Linux:</strong> en Windows usa <code>git config --global core.autocrlf true</code> y en proyectos compartidos acompáñalo con <code>.gitattributes</code> (<code>* text=auto</code>).</li>
           <li><strong>Alias útiles:</strong> <code>git config --global alias.st status</code> ahorra tiempo todos los días.</li>
         </ul>
             </div>
         </section>
-        <!-- SLIDE 8: SIMULADOR -->
+        <!-- SLIDE 8: SIMULADOR (los IDs #gitName, #gitEmail, #gitBranch y #gitCfgOut están vinculados a actividad.js) -->
         <section class="slide" data-slide="8" data-title="Simulador: Generador de Configuración Git">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
                 <h2 class="slide-title">Simulador: Generador de Configuración Git</h2>
             </div>
             <div class="glass-card">
+                <!-- Rejilla responsiva con controles de entrada; cada <label> envuelve su control para asociar clic y foco accesible. -->
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px;">
       <label style="display:flex;flex-direction:column;gap:6px;">Nombre completo <input id="gitName" value="Ana García" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
       <label style="display:flex;flex-direction:column;gap:6px;">Correo GitHub <input id="gitEmail" value="ana@ejemplo.com" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
       <label style="display:flex;flex-direction:column;gap:6px;">Rama inicial <select id="gitBranch" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"><option value="main">main (Recomendada)</option><option value="master">master</option></select></label>
     </div>
-    <pre id="gitCfgOut" class="code-box" style="min-height:130px;"></pre>
+    <!-- aria-live="polite" permite que lectores de pantalla anuncien los comandos actualizados sin interrumpir la escritura. -->
+    <pre id="gitCfgOut" class="code-box" style="min-height:130px;" aria-live="polite"></pre>
+    <p style="margin-top:10px;font-size:0.9rem;opacity:0.9;">Consejo: si practicas en una carpeta temporal de prueba, sustituye <code>--global</code> por <code>--local</code> para no sobrescribir tu identidad real.</p>
             </div>
         </section>
 
@@ -303,17 +314,21 @@ ssh -T git@github.com</code></pre>
         </section>
     </main>
 
+    <!-- Controles inferiores de navegación entre diapositivas (#btnPrev y #btnNext controlados por slides-engine.js). -->
     <div class="bottom-controls">
         <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
         <span class="ctrl-hint">Flechas ← → · Tecla O</span>
         <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
     </div>
+    <!-- Modal de vista general de todas las diapositivas (se abre con #btnOverview o la tecla O). -->
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <!-- Este script usa los controles anteriores (#gitName, #gitEmail, #gitBranch, #gitCfgOut) una vez creados en el documento. -->
     <script src="actividad.js"></script>
+    <!-- Bloque de integración con git-lesson.js: data-git-lesson="1" monta el enlace al ejercicio y estado del módulo 01. -->
     <section class="git-practice" data-git-lesson="1" aria-label="Práctica del módulo">
         <a href="../../Ejercicios/Fundamentos/03-simulador-terminal-git/index.html">Ejercicio relacionado</a>
     </section>
+    <!-- Estilos y lógica compartida de la tarjeta de práctica inferior del curso Git y GitHub. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
     <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>

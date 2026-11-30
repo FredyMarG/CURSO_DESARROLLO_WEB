@@ -8,8 +8,14 @@
 - [x] Corregir inconsistencias en `GIT y GITHUB/README.md` y `README.md`
 - [x] Re-ejecutar batería de validación tras cambios y registrar commit final de fase
 
-## Fases posteriores (No iniciar hasta aprobar Fase inmediata)
-1. **Fase Fundamentos (`01`–`04`):** revisión completa de contenido, comentarios HTML/CSS/JS, ejercicios, proyectos y evaluación de nivel.
-2. **Fase Intermedio (`05`–`09`):** revisión completa de conflictos, stash/reset, rebase, PRs, flujos y evaluación.
-3. **Fase Avanzado (`10`–`13`):** revisión completa de Git avanzado, seguridad, Actions, funcionamiento interno y evaluación integradora.
-4. **Migración planificada de validadores Python → Node.js (`H-008`):** solo tras aprobar las 3 fases anteriores.
+## Fase Fundamentos (`01`–`04`) — EN CURSO (Tras aprobación de Auditoría 04 sobre `62dd7b8`)
+- [x] **Módulo 01 (`01. Introducción y configuración`):** auditoría pedagógica, guía `INTRODUCCION Y CONFIGURACION.md`, código/comentarios HTML+JS, ejercicio `01-configuracion-de-git` y validación integral (pendiente de revisión por ChatGPT).
+- [ ] **Módulo 02 (`02. Primer repositorio y commits`):** pendiente de aprobación de Módulo 01.
+- [ ] **Módulo 03 (`03. Repositorios remotos y GitHub`):** pendiente.
+- [ ] **Módulo 04 (`04. Ramas y merge`):** pendiente.
+- [ ] **Evaluación y proyecto de nivel Fundamentos:** pendiente.
+
+## Fases posteriores (No iniciar hasta aprobar Fase Fundamentos)
+1. **Fase Intermedio (`05`–`09`):** revisión completa de conflictos, stash/reset, rebase, PRs, flujos y evaluación.
+2. **Fase Avanzado (`10`–`13`):** revisión completa de Git avanzado, seguridad, Actions, funcionamiento interno y evaluación integradora.
+3. **Migración planificada de validadores Python → Node.js (`H-008`):** solo tras aprobar las 3 fases anteriores.
