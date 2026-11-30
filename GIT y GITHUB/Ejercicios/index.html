@@ -1,60 +1,123 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ejercicios | Git y GitHub</title><link rel="stylesheet" href="../Recursos/CSS/git-practice.css"></head>
-<body class="git-course-page git-exercise-index" data-tech="git"><main class="git-practice">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ejercicios | Git y GitHub</title>
+    <link rel="stylesheet" href="../Recursos/CSS/git-practice.css">
+    <link rel="icon" href="../../RESOURCES COURSE/assets/icons/git.svg" type="image/svg+xml">
+</head>
+<body class="git-course-page git-exercise-index" data-tech="git">
+<main class="git-practice">
 <!-- Insignia de contexto equivalente a los encabezados de los ejercicios JavaScript. -->
-<span class="git-index-badge">GIT Y GITHUB · EJERCICIOS</span>
-<h1>Ejercicios de Git y GitHub</h1>
+<header class="git-guide-hero">
+    <span class="git-index-badge">GIT Y GITHUB · EJERCICIOS</span>
+    <h1>Ejercicios de Git y GitHub</h1>
+    <p>Avanza desde la configuración y el primer commit hasta la integración, la recuperación y el diagnóstico.</p>
+    <!-- Los indicadores resumen las prácticas disponibles, sin afirmar que el estudiante las ha completado. -->
+    <div class="git-guide-stats"><span>22 ejercicios</span><span>3 niveles</span><span>3 evaluaciones</span></div>
+</header>
 <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
 <nav aria-label="Recursos de Git y GitHub">
     <a href="../index.html">Curso Git</a>
     <a href="../Documentacion/index.html">Apuntes</a>
+    <a href="../Laboratorios/index.html">Laboratorios</a>
+    <a href="../../index.html">Portal</a>
 </nav>
-<p>Avanza desde la configuración y el primer commit hasta la integración, la recuperación y el diagnóstico.</p>
+<nav class="git-guide-levels" aria-label="Niveles de ejercicios">
+    <a href="#etapa-1">Fundamentos · 7</a>
+    <a href="#etapa-7">Intermedio · 8</a>
+    <a href="#etapa-14">Avanzado · 7</a>
+</nav>
 <!-- Cada sección reúne los ejercicios, el reto autónomo y la evaluación de un nivel. Los números forman parte de los nombres de enlace porque la cuadrícula oculta los marcadores de ol. role="list" conserva la identificación de las listas cuando el navegador las presenta sin viñetas. -->
 <section aria-labelledby="etapa-1">
     <h2 id="etapa-1">Fundamentos</h2>
     <ol class="course-activity-list" role="list" start="1">
-        <li><a href="Fundamentos/01-configuracion-de-git/index.html">01. Configuración de Git</a></li>
-        <li><a href="Fundamentos/02-dominio-del-staging-area/index.html">02. Dominio del staging area</a></li>
-        <li><a href="Fundamentos/03-simulador-terminal-git/index.html">03. Simulador Terminal Git</a></li>
-        <li><a href="Fundamentos/04-archivos-ignorados-y-rastreados/index.html">04. Archivos ignorados y rastreados</a></li>
-        <li><a href="Fundamentos/05-fetch-pull-y-push/index.html">05. Fetch, pull y push</a></li>
-        <li><a href="Fundamentos/06-comparacion-de-versiones/index.html">06. Comparación de versiones</a></li>
-        <li><a href="Fundamentos/20-seleccion-de-fragmentos/index.html">07. Reto autónomo · Selección de fragmentos con Git</a></li>
+        <li id="ejercicio-01">
+            <a href="Fundamentos/01-configuracion-de-git/index.html"><span class="git-guide-number" aria-hidden="true">01</span><span class="git-guide-name"><span class="git-guide-sr">01. </span>Configuración de Git</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-02">
+            <a href="Fundamentos/02-dominio-del-staging-area/index.html"><span class="git-guide-number" aria-hidden="true">02</span><span class="git-guide-name"><span class="git-guide-sr">02. </span>Dominio del staging area</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-03">
+            <a href="Fundamentos/03-simulador-terminal-git/index.html"><span class="git-guide-number" aria-hidden="true">03</span><span class="git-guide-name"><span class="git-guide-sr">03. </span>Simulador Terminal Git</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-04">
+            <a href="Fundamentos/04-archivos-ignorados-y-rastreados/index.html"><span class="git-guide-number" aria-hidden="true">04</span><span class="git-guide-name"><span class="git-guide-sr">04. </span>Archivos ignorados y rastreados</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-05">
+            <a href="Fundamentos/05-fetch-pull-y-push/index.html"><span class="git-guide-number" aria-hidden="true">05</span><span class="git-guide-name"><span class="git-guide-sr">05. </span>Fetch, pull y push</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-06">
+            <a href="Fundamentos/06-comparacion-de-versiones/index.html"><span class="git-guide-number" aria-hidden="true">06</span><span class="git-guide-name"><span class="git-guide-sr">06. </span>Comparación de versiones</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-07">
+            <a href="Fundamentos/20-seleccion-de-fragmentos/index.html"><span class="git-guide-number" aria-hidden="true">07</span><span class="git-guide-name"><span class="git-guide-sr">07. </span>Reto autónomo · Selección de fragmentos con Git</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
     </ol>
-    <p><a href="../Evaluaciones/fundamentos.html">Evaluación de Fundamentos</a></p>
+    <p class="git-guide-evaluation"><a href="../Evaluaciones/fundamentos.html">Evaluación de Fundamentos <span aria-hidden="true">→</span></a></p>
 </section>
 <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
 <section aria-labelledby="etapa-7">
     <h2 id="etapa-7">Intermedio · Integración y colaboración</h2>
     <ol class="course-activity-list" role="list" start="8">
-        <li><a href="Intermedio/07-estrategias-de-merge/index.html">08. Estrategias de merge</a></li>
-        <li><a href="Intermedio/08-ramas-divergentes/index.html">09. Ramas divergentes</a></li>
-        <li><a href="Intermedio/09-resolucion-de-conflictos/index.html">10. Resolución de conflictos</a></li>
-        <li><a href="Intermedio/10-rechazo-de-push/index.html">11. Rechazo de push</a></li>
-        <li><a href="Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html">12. Recuperación con stash, reset y reflog</a></li>
-        <li><a href="Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">13. Rebase y preparación de pull requests</a></li>
-        <li><a href="Intermedio/13-conventional-commits-y-semver/index.html">14. Conventional Commits y SemVer</a></li>
-        <li><a href="Intermedio/21-revision-de-pull-request/index.html">15. Reto autónomo · Revisión de cambios y Pull Request</a></li>
+        <li id="ejercicio-08">
+            <a href="Intermedio/07-estrategias-de-merge/index.html"><span class="git-guide-number" aria-hidden="true">08</span><span class="git-guide-name"><span class="git-guide-sr">08. </span>Estrategias de merge</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-09">
+            <a href="Intermedio/08-ramas-divergentes/index.html"><span class="git-guide-number" aria-hidden="true">09</span><span class="git-guide-name"><span class="git-guide-sr">09. </span>Ramas divergentes</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-10">
+            <a href="Intermedio/09-resolucion-de-conflictos/index.html"><span class="git-guide-number" aria-hidden="true">10</span><span class="git-guide-name"><span class="git-guide-sr">10. </span>Resolución de conflictos</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-11">
+            <a href="Intermedio/10-rechazo-de-push/index.html"><span class="git-guide-number" aria-hidden="true">11</span><span class="git-guide-name"><span class="git-guide-sr">11. </span>Rechazo de push</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-12">
+            <a href="Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html"><span class="git-guide-number" aria-hidden="true">12</span><span class="git-guide-name"><span class="git-guide-sr">12. </span>Recuperación con stash, reset y reflog</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-13">
+            <a href="Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html"><span class="git-guide-number" aria-hidden="true">13</span><span class="git-guide-name"><span class="git-guide-sr">13. </span>Rebase y preparación de pull requests</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-14">
+            <a href="Intermedio/13-conventional-commits-y-semver/index.html"><span class="git-guide-number" aria-hidden="true">14</span><span class="git-guide-name"><span class="git-guide-sr">14. </span>Conventional Commits y SemVer</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-15">
+            <a href="Intermedio/21-revision-de-pull-request/index.html"><span class="git-guide-number" aria-hidden="true">15</span><span class="git-guide-name"><span class="git-guide-sr">15. </span>Reto autónomo · Revisión de cambios y Pull Request</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
     </ol>
-    <p><a href="../Evaluaciones/intermedio.html">Evaluación de Intermedio</a></p>
+    <p class="git-guide-evaluation"><a href="../Evaluaciones/intermedio.html">Evaluación de Intermedio <span aria-hidden="true">→</span></a></p>
 </section>
 <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
 <section aria-labelledby="etapa-14">
     <h2 id="etapa-14">Avanzado · Diagnóstico</h2>
     <ol class="course-activity-list" role="list" start="16">
-        <li><a href="Avanzado/14-investigacion-con-blame-y-grep/index.html">16. Investigación con blame y grep</a></li>
-        <li><a href="Avanzado/15-cherry-pick-y-git-bisect/index.html">17. Cherry-pick y Git bisect</a></li>
-        <li><a href="Avanzado/16-proteccion-de-secretos/index.html">18. Protección de secretos</a></li>
-        <li><a href="Avanzado/17-diagnostico-de-github-actions/index.html">19. Diagnóstico de GitHub Actions</a></li>
-        <li><a href="Avanzado/18-objetos-internos-de-git/index.html">20. Objetos internos de Git</a></li>
-        <li><a href="Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">21. Diagnóstico de staging, remoto y worktree</a></li>
-        <li><a href="Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html">22. Reto autónomo · Bisect con revisiones no clasificables</a></li>
+        <li id="ejercicio-16">
+            <a href="Avanzado/14-investigacion-con-blame-y-grep/index.html"><span class="git-guide-number" aria-hidden="true">16</span><span class="git-guide-name"><span class="git-guide-sr">16. </span>Investigación con blame y grep</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-17">
+            <a href="Avanzado/15-cherry-pick-y-git-bisect/index.html"><span class="git-guide-number" aria-hidden="true">17</span><span class="git-guide-name"><span class="git-guide-sr">17. </span>Cherry-pick y Git bisect</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-18">
+            <a href="Avanzado/16-proteccion-de-secretos/index.html"><span class="git-guide-number" aria-hidden="true">18</span><span class="git-guide-name"><span class="git-guide-sr">18. </span>Protección de secretos</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-19">
+            <a href="Avanzado/17-diagnostico-de-github-actions/index.html"><span class="git-guide-number" aria-hidden="true">19</span><span class="git-guide-name"><span class="git-guide-sr">19. </span>Diagnóstico de GitHub Actions</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-20">
+            <a href="Avanzado/18-objetos-internos-de-git/index.html"><span class="git-guide-number" aria-hidden="true">20</span><span class="git-guide-name"><span class="git-guide-sr">20. </span>Objetos internos de Git</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-21">
+            <a href="Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html"><span class="git-guide-number" aria-hidden="true">21</span><span class="git-guide-name"><span class="git-guide-sr">21. </span>Diagnóstico de staging, remoto y worktree</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li id="ejercicio-22">
+            <a href="Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html"><span class="git-guide-number" aria-hidden="true">22</span><span class="git-guide-name"><span class="git-guide-sr">22. </span>Reto autónomo · Bisect con revisiones no clasificables</span><span class="git-guide-arrow" aria-hidden="true">→</span></a>
+        </li>
     </ol>
-    <p><a href="../Evaluaciones/avanzado.html">Evaluación integradora de Avanzado</a></p>
+    <p class="git-guide-evaluation"><a href="../Evaluaciones/avanzado.html">Evaluación integradora de Avanzado <span aria-hidden="true">→</span></a></p>
 </section>
 <!-- El acceso general conserva el ancla evaluacion para marcadores y reúne los resultados guardados. -->
 <p id="evaluacion"><a href="../Evaluaciones/index.html">Consultar evaluaciones y resultados</a></p>
-</main></body></html>
+</main>
+</body>
+</html>

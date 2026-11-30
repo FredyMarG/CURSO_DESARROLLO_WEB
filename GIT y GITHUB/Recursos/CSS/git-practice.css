@@ -480,3 +480,98 @@ body.git-course-page {
         scroll-behavior: auto !important; /* Evita animar los saltos hacia anclas o controles de la práctica. */
     }
 }
+
+/* Guía de ejercicios Git: presentación exclusiva de este índice. */
+.git-exercise-index .git-guide-hero {
+    padding: clamp(1rem, 3vw, 1.8rem); /* Escala el espacio de la portada según el ancho disponible. */
+    border: 1px solid rgba(251, 146, 60, .38); /* Contorno naranja de identidad Git. */
+    border-radius: 18px; /* Repite las esquinas del centro de laboratorios. */
+    background: linear-gradient(135deg, rgba(251, 146, 60, .09), transparent 65%), #111827; /* Matiz cálido sobre el fondo oscuro. */
+}
+.git-exercise-index .git-index-badge {
+    color: #fdba74; /* Mantiene la cápsula en naranja claro. */
+    background: transparent; /* Conserva la presentación de etiqueta sin relleno. */
+    border-color: currentColor; /* Usa el color calculado del texto en el borde. */
+}
+.git-exercise-index :is(.git-guide-stats, .git-guide-levels) {
+    display: flex; /* Distribuye los indicadores y niveles horizontalmente. */
+    flex-wrap: wrap; /* Permite saltar de línea sin desbordar en móvil. */
+    gap: .65rem; /* Separa cada acceso del siguiente. */
+}
+.git-exercise-index :is(.git-guide-stats span, .git-guide-levels a) {
+    padding: .5rem .8rem; /* Reserva espacio alrededor del texto. */
+    border: 1px solid rgba(251, 146, 60, .28); /* Delimita cada cuadro con naranja tenue. */
+    border-radius: 10px; /* Mantiene el lenguaje visual de los cuadros. */
+    color: #fdba74; /* Usa texto naranja legible sobre azul oscuro. */
+    background: #0b1220; /* Distingue los indicadores de la portada. */
+    text-decoration: none; /* Elimina el subrayado de los accesos. */
+}
+.git-exercise-index .git-guide-levels {
+    margin-block: 1rem; /* Separa los niveles de los paneles de ejercicios. */
+}
+.git-exercise-index .git-practice > section {
+    border: 1px solid rgba(251, 146, 60, .24); /* Agrupa cada nivel en una tarjeta naranja. */
+    border-radius: 14px; /* Repite el radio de las tarjetas del curso. */
+    background: #111827; /* Mantiene una superficie oscura uniforme. */
+    padding: clamp(1rem, 2.5vw, 1.5rem); /* Ajusta el espacio interno a móvil y escritorio. */
+}
+.git-exercise-index .git-practice > section > h2 {
+    color: #fdba74; /* Identifica visualmente el encabezado del nivel. */
+}
+.git-exercise-index .course-activity-list li {
+    min-width: 0; /* Permite encoger las celdas de la cuadrícula. */
+    scroll-margin-top: 1rem; /* Deja aire encima del ejercicio enlazado desde el laboratorio. */
+}
+.git-exercise-index .course-activity-list li a {
+    box-sizing: border-box; /* Incluye el relleno dentro de la altura de la tarjeta. */
+    gap: .75rem; /* Separa número, nombre y flecha. */
+    min-height: 5rem; /* Unifica la altura mínima de las tarjetas. */
+    border-color: rgba(251, 146, 60, .25); /* Define un contorno naranja discreto. */
+    background: #0b1220; /* Distingue las fichas de su panel de nivel. */
+    color: #f1f5f9; /* Conserva el contraste del título. */
+    text-decoration: none; /* Elimina el subrayado de la tarjeta completa. */
+    transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease; /* Anima la iluminación sin mover la cuadrícula. */
+}
+.git-exercise-index .git-guide-number {
+    flex: 0 0 auto; /* Impide que el número se comprima al crecer el nombre. */
+    color: #fdba74; /* Destaca la posición en el itinerario. */
+    font-weight: 700; /* Distingue la numeración del título. */
+}
+.git-exercise-index .git-guide-name {
+    flex: 1 1 auto; /* Ocupa el espacio restante entre el número y la flecha. */
+    overflow-wrap: anywhere; /* Permite partir títulos largos en pantallas estrechas. */
+}
+.git-exercise-index .git-guide-arrow {
+    flex: 0 0 auto; /* Mantiene visible el indicador de navegación. */
+    color: #fb923c; /* Repite el acento naranja. */
+}
+.git-exercise-index .git-guide-sr {
+    position: absolute; /* Mantiene el número accesible sin duplicarlo visualmente. */
+    width: 1px; /* Reduce la caja auxiliar. */
+    height: 1px; /* Evita que reserve altura. */
+    overflow: hidden; /* Recorta el texto auxiliar. */
+    clip-path: inset(50%); /* Oculta la pintura sin retirar el nombre accesible. */
+}
+.git-exercise-index .course-activity-list li a:is(:hover, :focus-visible),
+.git-exercise-index .course-activity-list li:target a,
+.git-exercise-index .git-guide-levels a:hover {
+    border-color: #fb923c; /* Ilumina el contorno del destino activo o sugerido. */
+    background: rgba(251, 146, 60, .13); /* Resalta el ejercicio relacionado sin alterar el contenido. */
+    box-shadow: 0 0 18px rgba(251, 146, 60, .12); /* Añade un resplandor cálido y discreto. */
+    transform: none; /* Evita saltos de posición en la cuadrícula. */
+    text-decoration: none; /* Conserva el estilo de tarjeta en interacción. */
+}
+.git-exercise-index .git-guide-evaluation a {
+    display: inline-flex; /* Presenta evaluación y flecha como una acción. */
+    gap: .6rem; /* Separa el nombre del indicador de navegación. */
+    padding: .7rem 1rem; /* Aumenta el área de interacción. */
+    border: 1px solid rgba(251, 146, 60, .55); /* Distingue la evaluación de las prácticas. */
+    border-radius: 10px; /* Mantiene la geometría del índice. */
+    background: rgba(251, 146, 60, .12); /* Identifica el paso final de cada nivel. */
+    color: #fdba74; /* Conserva el acento naranja. */
+    text-decoration: none; /* Presenta el enlace como botón. */
+}
+.git-exercise-index .git-guide-evaluation a:is(:hover, :focus-visible) {
+    background: #fb923c; /* Ilumina el acceso al finalizar el nivel. */
+    color: #070a13; /* Mantiene contraste sobre naranja. */
+}
