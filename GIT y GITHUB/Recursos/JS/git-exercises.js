@@ -364,7 +364,7 @@
     "variant": "Predice qué identificadores cambiarán si renombras solo b.txt."
   }
 };
-    // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+    // Asocia el caso integrador a final, que es el identificador de la página y de su progreso persistido.
     cases.final = {
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
         hint: 'Diagnostica las referencias, el índice y los síntomas de CI como evidencias independientes.',
@@ -558,76 +558,76 @@
         } else if (kind === 'checks') {
             // Casillas de verificación múltiple en orden invertido para no mostrar siempre primero las correctas.
             const inputs = [];
-            // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+            // Combina respuestas y distractores antes de invertir su orden de presentación.
             for (const value of [...expected, ...options].reverse()) {
-                // Calcula choice a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
+                // Envuelve casilla y texto para que ambos puedan seleccionarse con el mismo gesto.
                 const choice = node('label');
-                // Calcula input a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
+                // Crea el control nativo que permite seleccionar varias respuestas en este grupo.
                 const input = node('input');
-                // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+                // Las casillas son independientes y permiten comprobar conjuntos sin depender del orden.
                 input.type = 'checkbox';
                 // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
                 input.value = value;
-                // Monta los nodos preparados para que aparezcan en la región correspondiente.
+                // Asocia la descripción a la casilla al situar ambos dentro de su etiqueta.
                 choice.append(input, ' ' + value);
-                // Monta los nodos preparados para que aparezcan en la región correspondiente.
+                // El salto separa visualmente las opciones de un mismo grupo.
                 wrapper.append(choice, node('br'));
                 inputs.push(input);
             }
-            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+            // Lee el valor original de cada casilla marcada sin incluir las opciones descartadas.
             control.read = () => inputs.filter(input => input.checked).map(input => input.value);
-            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+            // Devuelve todas las casillas al estado inicial sin cambiar su orden.
             control.reset = () => inputs.forEach(input => { input.checked = false; });
         } else {
             // Selector `<select>` o campo `<input>` (texto/número) con validación nativa obligatoria.
             const input = node(kind === 'select' ? 'select' : 'input');
-            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+            // Incluye el índice en el identificador para distinguir preguntas de la misma ficha.
             input.id = 'respuesta-' + index;
             // Sincroniza el atributo del elemento con su función o estado en la interfaz.
             input.setAttribute('aria-label', label);
-            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+            // Los campos individuales deben contener una respuesta para que el navegador permita enviar.
             input.required = true;
-            // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
+            // El selector ofrece valores previstos y los demás tipos dejan al estudiante producir su respuesta.
             if (kind === 'select') {
-                // Monta los nodos preparados para que aparezcan en la región correspondiente.
+                // La opción vacía orienta y mantiene el selector sin respuesta hasta una elección real.
                 input.append(new Option('Selecciona una opción', ''));
-                // Conserva el orden de los elementos de choices para recorrerlos sin alterar su secuencia.
+                // Reúne la respuesta y los distractores como opciones del mismo control.
                 const choices = [expected, ...options];
                 // Rota las opciones según el identificador o índice para evitar patrones predecibles.
                 const offset = (Number(id) || index) % choices.length;
-                // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+                // Rota y revierte la lista para distribuir la opción esperada en distintas posiciones.
                 for (const value of [...choices.slice(offset), ...choices.slice(0, offset)].reverse()) {
-                    // Monta los nodos preparados para que aparezcan en la región correspondiente.
+                    // La opción muestra el texto y devuelve exactamente el mismo valor al corrector.
                     input.append(new Option(value, value));
                 }
             } else {
-                // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+                // Distingue un conteo decimal de una orden o una versión que deba permanecer como texto.
                 input.type = kind === 'number' ? 'number' : 'text';
-                // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+                // Evita que respuestas de otras fichas aparezcan como sugerencias del navegador.
                 input.autocomplete = 'off';
-                // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
+                // Acota la respuesta textual al tamaño de una orden o versión de práctica.
                 if (kind !== 'number') input.maxLength = 512;
             }
-            // Monta los nodos preparados para que aparezcan en la región correspondiente.
+            // Coloca el control dentro del grupo identificado por el enunciado.
             wrapper.append(input);
-            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+            // Entrega el valor real para decidir equivalencias sin consultar otra vez el DOM.
             control.read = () => input.value;
             // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
             control.reset = () => { input.value = ''; };
         }
-        // Monta los nodos preparados para que aparezcan en la región correspondiente.
+        // Muestra el resultado junto al grupo al que se refiere la corrección.
         wrapper.append(info);
         controls.push(control);
-        // Monta los nodos preparados para que aparezcan en la región correspondiente.
+        // Deja los grupos en el mismo orden que los datos de la ficha.
         form.append(wrapper);
     }
     // Botones de comprobación y reinicio del formulario.
     const submit = node('button', 'Comprobar');
-    // Calcula reset a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
+    // El reinicio limpia los controles de este intento sin borrar logros ya guardados.
     const reset = node('button', 'Reiniciar');
-    // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
+    // Usa un botón independiente para que reiniciar no envíe el formulario.
     reset.type = 'button';
-    // Monta los nodos preparados para que aparezcan en la región correspondiente.
+    // Sitúa las acciones al final de las preguntas y reserva la región global para el resultado.
     form.append(submit, reset, feedback);
     // Si ya figuraba como completado en `localStorage`, muestra el recordatorio inicial.
     if (complete) feedback.textContent = isAssessment ? 'Cuestionario automático aprobado anteriormente.' : 'Ya verificaste este ejercicio.';
@@ -637,15 +637,15 @@
         event.preventDefault();
         // Los lectores devuelven datos simples; la evaluación no depende del DOM y puede probarse por separado.
         const results = evaluate(exercise.fields, controls.map(control => control.read()));
-        // Calcula score a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
+        // Cuenta las comprobaciones correctas una vez y utiliza su total para decidir la aprobación.
         const score = results.filter(Boolean).length;
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Asocia el resultado de cada índice con su grupo, sin cambiar la respuesta que el estudiante escribió.
         controls.forEach((control, index) => { control.info.textContent = results[index] ? 'Correcto' : 'Revisa este resultado'; });
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Expone cuántas comprobaciones se lograron y cuántas se evaluaron.
         feedback.textContent = score + ' / ' + results.length + ' verificaciones superadas.';
-        // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
+        // Solo una ficha completamente correcta genera la marca de finalización.
         if (score === results.length) {
-            // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
+            // Distingue la acreditación automática de la evidencia práctica que revisa una persona.
             if (isAssessment) feedback.textContent += ' Cuestionario automático aprobado. Conserva la evidencia de Git real por separado.';
             // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
             try { localStorage.setItem(storageKey, 'completado'); } catch {}
@@ -653,9 +653,9 @@
     });
     // Limpia las respuestas y mensajes individuales al reiniciar.
     reset.addEventListener('click', () => {
-        // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+        // Llama al reinicio específico de cada control y quita su mensaje del intento anterior.
         for (const control of controls) { control.reset(); control.info.textContent = ''; }
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // El estado global informa de la restauración incluso si alguna respuesta ya estaba vacía.
         feedback.textContent = 'Estado inicial restaurado.';
     });
     // Construye un bloque con el cuestionario y sus ayudas antes de modificar el DOM.

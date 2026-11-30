@@ -21,18 +21,18 @@
             const saved = JSON.parse(localStorage.getItem(storageKey));
             // Acepta arreglos de hasta 150 entradas para evitar bloqueos de memoria.
             if (Array.isArray(saved) && saved.length <= 150) {
-                // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+                // Reconstruye cada acción desde un repositorio inicial y conserva el orden de los cambios.
                 for (const entry of saved) {
                     // Si es una cadena de comando dentro del límite, la ejecuta en el simulador.
                     if (typeof entry === 'string' && entry.length <= 512) {
-                        // Calcula result a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+                        // Las cadenas guardadas se interpretan de nuevo con las reglas actuales del simulador.
                         const result = model.execute(state, entry);
-                        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+                        // Solo conserva operaciones que el modelo pudo reproducir.
                         if (result.ok) { state = result.state; journal.push(entry); }
                     // Si es una edición/eliminación de archivo permitido, la aplica al árbol de trabajo simulado.
                     } else if (entry && ['index.html', 'app.js', 'notas.txt'].includes(entry.file)
                         && (entry.value === null || (typeof entry.value === 'string' && entry.value.length <= 4000))) {
-                        // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+                        // Las ediciones guardan ruta y contenido además de las órdenes, porque el disco puede cambiar fuera de la terminal.
                         state = model.edit(state, entry.file, entry.value);
                         journal.push(entry);
                     }
@@ -64,9 +64,9 @@
 
         /** Agrega una entrada opcional al diario y lo guarda en `localStorage` respetando el tope de 150. */
         function save(entry) {
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+            // Agrega una acción solo cuando la operación produjo un cambio que se puede reconstruir.
             if (entry !== undefined) journal.push(entry);
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+            // Evita que el historial de reconstrucción crezca sin límite durante una sesión de práctica prolongada.
             if (journal.length > 150) {
                 printLine('Límite del historial guardado. Puedes continuar en esta sesión.');
                 // Termina esta ruta porque la condición previa impide continuar.
@@ -79,38 +79,38 @@
         function printLine(text, color = '#e2e8f0') {
             // Crea line en memoria antes de añadirlo al DOM.
             const line = document.createElement('div');
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Usa el color asociado a una salida correcta, una explicación o un rechazo.
             line.style.color = color;
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Respeta espacios y saltos para que comandos y estados se puedan comparar visualmente.
             line.style.whiteSpace = 'pre-wrap';
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // La respuesta del modelo se muestra como texto literal, incluidos los signos de la terminal.
             line.textContent = text;
-            // Monta los nodos preparados para que aparezcan en la región correspondiente.
+            // Inserta la nueva línea al final para seguir la secuencia de comandos.
             termOut.append(line);
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Mantiene visible la última respuesta al llegar al final de la superficie desplazable.
             termOut.scrollTop = termOut.scrollHeight;
         }
 
         /** Actualiza la lista de misiones, barra de progreso, banner de logro y resumen de áreas de Git. */
         function renderUI() {
-            // Calcula progress a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Cada comprobación devuelve un booleano a partir del repositorio actual.
             const progress = missions.map(([, check]) => check());
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Reemplaza los indicadores a la vez para que todas las misiones reflejen el mismo estado.
             missionsEl.replaceChildren(...missions.map(([label], index) => {
                 // Crea row en memoria antes de añadirlo al DOM.
                 const row = document.createElement('p');
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Añade una palabra de estado que se puede leer aunque no se distinga el color.
                 row.textContent = (progress[index] ? 'Completada: ' : 'Pendiente: ') + label;
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Entrega la fila ya preparada para que replaceChildren la coloque en el orden de las misiones.
                 return row;
             }));
-            // Calcula done a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Cuenta las condiciones verdaderas en lugar de contar órdenes enviadas.
             const done = progress.filter(Boolean).length;
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Muestra el numerador y el total para que el progreso tenga una escala comprensible.
             document.getElementById('missionCount').textContent = done + '/' + missions.length;
             document.getElementById('progressFill').style.width = (100 * done / missions.length) + '%';
             document.getElementById('winBanner').style.display = done === missions.length ? 'block' : 'none';
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Agrupa los datos del repositorio necesarios para predecir el efecto del siguiente comando.
             liveState.textContent = [
                 'HEAD: ' + (state.branch ?? model.head(state)),
                 'Disco: ' + (Object.keys(state.disk).join(', ') || '(vacío)'),
@@ -123,27 +123,27 @@
         /** Procesa un comando ingresado, actualiza el historial y refleja la salida en consola y panel lateral. */
         function runCommand(command) {
             commandHistory.push(command);
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Deja el cursor después de la última entrada para que la primera flecha hacia arriba recupere la más reciente.
             cursor = commandHistory.length;
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+            // Clear limpia la ventana de salida, independientemente del estado del repositorio.
             if (command === 'clear') {
-                // Monta los nodos preparados para que aparezcan en la región correspondiente.
+                // Elimina las líneas de la consola sin modificar commits, índice o historial de teclas.
                 termOut.replaceChildren();
                 // Termina esta ruta porque la condición previa impide continuar.
                 return;
             }
             printLine('$ ' + command, '#38bdf8');
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+            // Help responde desde los comandos de esta práctica sin escribir en el índice.
             if (command === 'help') {
                 printLine('Comandos: git init; git status -s; git add . o ruta; git diff --cached; git rm --cached ruta; git restore --staged -- ruta; git commit -m "mensaje"; git log; git branch; git switch -c rama; git switch rama; git switch --detach c001.');
                 // Termina esta ruta porque la condición previa impide continuar.
                 return;
             }
-            // Calcula result a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Envía la orden solo al simulador y recibe el estado y la explicación del intento.
             const result = model.execute(state, command);
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Usa el nuevo repositorio cuando procede; el modelo entrega el anterior si rechazó la orden.
             state = result.state;
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+            // Los intentos rechazados se muestran en la terminal sin guardarlos como decisiones de la práctica.
             if (result.ok) save(command);
             printLine(result.message, result.ok ? '#e2e8f0' : '#fca5a5');
             renderUI();
@@ -153,9 +153,9 @@
         document.getElementById('cmdForm').addEventListener('submit', event => {
             // Evita el efecto predeterminado del evento porque la actividad controla el siguiente paso.
             event.preventDefault();
-            // Calcula command a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Quita el relleno exterior de la entrada sin cambiar los argumentos interiores.
             const command = cmdInput.value.trim();
-            // Comprueba este requisito antes de seguir para conservar un estado válido del ejercicio simulado.
+            // Una entrada vacía no genera una orden ni añade ruido al historial.
             if (!command) return;
             // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
             cmdInput.value = '';
@@ -163,20 +163,20 @@
         });
         // Permite recorrer comandos previos con las flechas arriba y abajo dentro del campo de entrada.
         cmdInput.addEventListener('keydown', event => {
-            // Comprueba este requisito antes de seguir para conservar un estado válido del ejercicio simulado.
+            // Restringe el historial a las dos flechas y deja el resto de teclas al campo de texto.
             if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-            // Comprueba este requisito antes de seguir para conservar un estado válido del ejercicio simulado.
+            // Al empezar la sesión no hay una orden anterior que mostrar.
             if (!commandHistory.length) return;
             // Evita el efecto predeterminado del evento porque la actividad controla el siguiente paso.
             event.preventDefault();
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Acota la posición a una orden existente o al espacio vacío tras la última.
             cursor = Math.max(0, Math.min(commandHistory.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
             // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
             cmdInput.value = commandHistory[cursor] || '';
         });
         // Conecta los botones rápidos de sugerencia de comandos (`.chip[data-cmd]`).
         document.querySelectorAll('.chip[data-cmd]').forEach(button => {
-            // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
+            // El atributo data-cmd indica la misma orden que se puede teclear en la consola.
             button.addEventListener('click', () => runCommand(button.dataset.cmd));
         });
         // Aplica ediciones manuales del editor de archivo al árbol de trabajo simulado.
@@ -185,7 +185,7 @@
             const file = document.getElementById('pathEditor').value;
             // Conecta value con el control fileEditor para leer o actualizar la vista.
             const value = document.getElementById('fileEditor').value;
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Representa el cambio del editor en el disco y deja al estudiante decidir cuándo preparar.
             state = model.edit(state, file, value);
             save({ file, value });
             printLine('Edición en el árbol de trabajo: ' + file);
@@ -195,7 +195,7 @@
         document.getElementById('deleteFile').addEventListener('click', () => {
             // Conecta file con el control pathEditor para leer o actualizar la vista.
             const file = document.getElementById('pathEditor').value;
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Null representa una eliminación física que todavía hay que registrar en el índice.
             state = model.edit(state, file, null);
             save({ file, value: null });
             printLine('Eliminación simulada en disco: ' + file);
@@ -203,16 +203,16 @@
         });
         // Reinicia el repositorio simulado, la bitácora y la consola manteniendo el foco en la entrada.
         document.getElementById('resetTerminal').addEventListener('click', () => {
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Crea un escenario nuevo con los archivos de ejemplo y sin commits.
             state = model.initial();
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Descarta la cadena de acciones de esta práctica para que recargar no las restaure.
             journal.length = 0;
             save();
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Borra también el recorrido con flechas porque pertenece a la sesión anterior.
             commandHistory.length = 0;
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Devuelve el cursor del historial a la posición vacía.
             cursor = 0;
-            // Monta los nodos preparados para que aparezcan en la región correspondiente.
+            // Quita la salida de la sesión anterior para empezar con una terminal legible.
             termOut.replaceChildren();
             // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
             cmdInput.value = '';
@@ -237,11 +237,11 @@
 
         // Crea e inserta la tarjeta del diccionario de comandos al final del contenedor `.wrap`.
         const dictWrap = document.createElement("section");
-        // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+        // Combina el panel general con las reglas propias del diccionario del ejercicio.
         dictWrap.className = "card dict-card";
         // Sincroniza el atributo del elemento con su función o estado en la interfaz.
         dictWrap.setAttribute("aria-label", "Diccionario de comandos Git");
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+        // Declara un filtro y la rejilla de definiciones que completará el controlador.
         dictWrap.innerHTML = `
             <div class="dict-head">
                 <h2>📖 Diccionario Buscable de Comandos Git</h2>
@@ -249,7 +249,7 @@
             </div>
             <div class="dict-grid" id="dictGrid"></div>
         `;
-        // Monta los nodos preparados para que aparezcan en la región correspondiente.
+        // Monta la ayuda después del simulador, en el flujo natural de lectura.
         document.querySelector(".wrap").appendChild(dictWrap);
 
         // Referencias al campo de filtrado y la rejilla del diccionario.
@@ -259,13 +259,13 @@
 
         /** Filtra y renderiza las tarjetas del diccionario según el texto buscado. */
         function renderDictionary(q = "") {
-            // Calcula term a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Normaliza la consulta para comparar términos sin depender de espacios en los extremos o mayúsculas.
             const term = q.trim().toLowerCase();
-            // Calcula items a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Mantiene las entradas cuyo nombre o descripción contiene el término consultado.
             const items = GIT_DICTIONARY.filter(item =>
                 !term || item.cmd.toLowerCase().includes(term) || item.desc.toLowerCase().includes(term)
             );
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Construye la tarjeta de cada definición del catálogo local y sustituye solo la rejilla filtrada.
             dictGrid.innerHTML = items.map(item => `
                 <article class="dict-item">
                     <code>${item.cmd}</code>
