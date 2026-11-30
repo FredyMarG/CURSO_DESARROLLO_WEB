@@ -656,3 +656,95 @@ html:has(body.git-course-page)::-webkit-scrollbar-thumb:hover,
 body.git-course-page ::-webkit-scrollbar-thumb:hover {
     background: #fb923c; /* Aumenta el brillo cuando se utiliza la barra. */
 }
+
+/* Práctica guiada: una sola composición para los trece módulos de Git. */
+body[data-git-module] [data-git-lesson] {
+    box-sizing: border-box; /* Incluye relleno y borde dentro del ancho. */
+    width: 100%; /* Alinea el panel con las diapositivas. */
+    min-width: 0; /* Permite reducir el panel en móviles. */
+    margin: 0; /* Delega la separación exterior al contenedor común. */
+    padding: clamp(16px, 3vw, 28px); /* Reserva espacio alrededor de las decisiones. */
+    border: 1px solid var(--academy-edge); /* Reutiliza el contorno cálido. */
+    border-radius: 16px; /* Iguala las esquinas de las tarjetas del curso. */
+    background: var(--academy-surface); /* Comparte la superficie temática. */
+    display: grid; /* Organiza las regiones verticalmente. */
+    gap: 14px; /* Separa los bloques de manera uniforme. */
+}
+[data-git-lesson] :is(h2, h3, p) {
+    margin: 0; /* Evita acumular márgenes entre los bloques. */
+}
+[data-git-lesson] .git-lesson-heading {
+    display: grid; /* Ordena la identificación y el título. */
+    gap: 6px; /* Separa los textos relacionados. */
+}
+[data-git-lesson] :is(.git-lesson-eyebrow, .git-lesson-progress) {
+    color: var(--academy-light); /* Identifica la actividad y su avance con el naranja. */
+    font-size: .85rem; /* Mantiene una jerarquía secundaria. */
+    font-weight: 600; /* Facilita reconocer los rótulos. */
+}
+[data-git-lesson] .git-lesson-heading h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem); /* Adapta el título al ancho disponible. */
+    line-height: 1.25; /* Mantiene proporcionados los títulos largos. */
+}
+[data-git-lesson] .git-lesson-heading p {
+    color: #cbd5e1; /* Diferencia la descripción sin perder contraste. */
+}
+[data-git-lesson] .git-lesson-state {
+    padding: 12px 14px; /* Da aire al estado simulado. */
+    background: #0b1019; /* Distingue la evidencia del panel. */
+    border: 1px solid var(--academy-edge); /* Delimita la evidencia. */
+    border-radius: 10px; /* Repite el radio de los controles. */
+    overflow-wrap: anywhere; /* Permite estados extensos en móvil. */
+}
+[data-git-lesson] .git-lesson-goal {
+    font-size: 1rem; /* Evita competir con el título. */
+    color: #f8fafc; /* Mantiene visible el objetivo. */
+}
+[data-git-lesson] .git-lesson-actions {
+    display: grid; /* Distribuye las decisiones en tarjetas del mismo ancho. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); /* Adapta las columnas al espacio disponible. */
+    gap: 10px; /* Separa todas las opciones de forma uniforme. */
+}
+[data-git-lesson] .git-lesson-footer {
+    display: flex; /* Alinea las acciones secundarias. */
+    flex-wrap: wrap; /* Permite envolver controles en pantallas estrechas. */
+    gap: 10px; /* Separa reinicio y ejercicio. */
+    padding-top: 12px; /* Distingue el pie de las decisiones. */
+    border-top: 1px solid var(--academy-edge); /* Añade un divisor temático. */
+}
+html:root body[data-git-module] [data-git-lesson] :is(button, .git-lesson-related) {
+    box-sizing: border-box; /* Mantiene las dimensiones al aplicar el borde. */
+    min-height: 44px; /* Proporciona un área táctil cómoda. */
+    padding: 10px 14px; /* Separa el texto del perímetro. */
+    border: 1px solid var(--academy-edge); /* Reserva un píxel para el contorno. */
+    border-radius: 10px; /* Iguala las esquinas de las opciones. */
+    background: #0b1019; /* Conserva el interior oscuro. */
+    color: #f1f5f9; /* Mantiene el texto legible. */
+    font: inherit; /* Usa Outfit en lugar de la fuente predeterminada del botón. */
+    text-align: left; /* Alinea las decisiones de manera consistente. */
+    text-decoration: none; /* Convierte el enlace relacionado en un botón visual. */
+}
+html:root body[data-git-module] [data-git-lesson] .git-lesson-related {
+    display: inline-flex; /* Alinea el acceso con el botón de reinicio. */
+    align-items: center; /* Centra el texto verticalmente. */
+    color: var(--academy-light); /* Distingue el acceso a la práctica completa. */
+}
+html:root body[data-git-module] [data-git-lesson] :is(button:not(:disabled), .git-lesson-related):is(:hover, :focus-visible) {
+    border-color: transparent; /* Deja visible el perímetro de degradado. */
+    background: linear-gradient(#0b1019, #0b1019) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-accent)) border-box; /* Reutiliza el borde móvil del curso. */
+    animation: academy-border-orbit 3.5s linear infinite; /* Anima únicamente el perímetro. */
+}
+[data-git-lesson] button:disabled {
+    opacity: .5; /* Identifica las decisiones deshabilitadas al terminar. */
+    cursor: not-allowed; /* Informa que ya no se aceptan decisiones. */
+}
+[data-git-lesson] .git-lesson-feedback:not(:empty) {
+    padding: 12px 14px; /* Separa el mensaje de las opciones. */
+    border-inline-start: 3px solid var(--academy-light); /* Identifica la respuesta del simulador. */
+    background: #0b1019; /* Conserva contraste en la retroalimentación. */
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root body[data-git-module] [data-git-lesson] :is(button, .git-lesson-related) {
+        animation: none !important; /* Mantiene el borde estático cuando se reduce el movimiento. */
+    }
+}

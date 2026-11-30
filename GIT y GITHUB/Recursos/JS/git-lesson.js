@@ -239,8 +239,26 @@
     // Define `type="button"` para evitar envíos accidentales si estuviera dentro de un formulario.
     reset.type = 'button';
     // Inserta en orden semántico el título, subtítulo, estado, objetivo, acciones, feedback y reinicio.
-    host.append(element('h2', scenario.title), element('p', 'Práctica de decisiones simuladas.'),
-        state, goal, actions, feedback, reset);
+    const heading = element('header', ''); // Agrupa el título y la descripción del escenario.
+    heading.className = 'git-lesson-heading';
+    const related = host.querySelector('a'); // Conserva la ruta original del ejercicio.
+    const eyebrow = element('span', 'PRÁCTICA GUIADA'); // Identifica la actividad dentro del módulo.
+    eyebrow.className = 'git-lesson-eyebrow';
+    heading.append(eyebrow, element('h2', scenario.title), element('p', 'Práctica de decisiones simuladas.'));
+    const progress = element('p', ''); // Informa cuántas decisiones se han superado.
+    progress.className = 'git-lesson-progress';
+    state.className = 'git-lesson-state'; // Destaca la evidencia del repositorio simulado.
+    goal.className = 'git-lesson-goal'; // Distingue el objetivo pendiente.
+    actions.className = 'git-lesson-actions'; // Agrupa las decisiones en una rejilla adaptable.
+    feedback.className = 'git-lesson-feedback'; // Identifica la respuesta pedagógica.
+    reset.className = 'git-lesson-reset'; // Distingue la acción secundaria.
+    const footer = element('footer', ''); // Reúne reinicio y acceso al ejercicio.
+    footer.className = 'git-lesson-footer';
+    footer.append(reset);
+    if (related) { related.classList.add('git-lesson-related'); footer.append(related); } // Mueve el enlace sin cambiar su destino.
+    host.append(heading, progress, state, goal, actions, feedback, footer);
+    const shell = root.document.querySelector('.jr-app-shell'); // Localiza el contenedor común del módulo.
+    if (shell) shell.append(host); // Alinea la práctica con la portada y las diapositivas.
 
     /** Guarda la posición actual en `localStorage` tolerando entornos con almacenamiento restringido. */
     function save() {
@@ -251,6 +269,7 @@
     /** Muestra la evidencia del último paso superado junto con el objetivo del siguiente. */
     function render() {
         // Si hay pasos superados muestra el estado del último paso; en caso contrario muestra el estado inicial.
+        progress.textContent = position + ' de ' + scenario.steps.length + ' pasos completados'; // Refleja el avance real sin depender del color.
         state.textContent = 'Estado: ' + (position ? scenario.steps[position - 1][2] : scenario.initial);
         // Obtiene el siguiente paso pendiente (o `undefined` si ya se completó todo).
         const step = scenario.steps[position];
