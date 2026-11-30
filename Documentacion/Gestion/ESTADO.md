@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** atención integral de **Auditoría 11** sobre `51d8b6a6ebe48a9a01d3b4a3f77d7b2d0b405e2c` (`H-030`, `H-033`–`H-044`, `INVENTARIO_GIT.md`, `git-ui-utils.css`, guías de proyectos `01`–`06`, `README.md`, `GIT y GITHUB/README.md` y regresión completa de cursos compartidos).
+- **Commit de referencia actual:** atención de **Auditoría 12** sobre `c613fc8ede2fd27bf974644ef940076e05ceea2d` (`H-045`–`H-048` y perfeccionamiento educativo/técnico de `GIT y GITHUB`).
 - **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` — **Pendiente de auditoría independiente** (`H-030`, `H-033`–`H-038`, `H-040`–`H-044` resueltos en lo técnico; `H-031`/`H-039` abiertos solo en comentarios línea por línea de los JS compartidos restantes en `Recursos/JS/` y pulido individual de módulos `03`–`13`).
-- **Responsable actual:** Antigravity (`IA ejecutora`) en la entrega de Auditoría 11; **siguiente responsable:** ChatGPT (`IA auditora`) para revisión integral antes de avanzar al pulido de módulos `03`–`13`.
-- **Siguiente acción exacta:** auditoría independiente de ChatGPT sobre este lote completo en `main` (`README`s, gestión, inventario, proyectos `01`–`06`, `0` `style=`, `0` CDN, `23/23`, `15/15`, `503/503` y regresión `16/16`).
+- **Curso en foco:** `GIT y GITHUB` — **En perfeccionamiento educativo y técnico** (`H-045`–`H-048`, `H-031`, `H-039` y revisión de módulos `01`–`13`).
+- **Responsable actual:** Antigravity (`IA ejecutora`) en la ejecución de Auditoría 12; **siguiente responsable:** ChatGPT (`IA auditora`) tras completar la entrega integral.
+- **Siguiente acción exacta:** completar `H-048`, `H-046`, `H-045`, `H-047` y perfeccionamiento de módulos `03`–`13`, actualizar `INVENTARIO_GIT.md`, ejecutar validación completa y publicar en `main`.
 
 ---
 
@@ -91,6 +91,19 @@
 | Regresión portal y otros cursos | `node scripts/browser-smoke.cjs` (**fuera de sandbox**) | **`16/16` comprobaciones superadas (`fail: 0`, `0` errores)** |
 | Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores, `0` faltantes)** |
 | Exclusión otros cursos | `git status --short NODE "HTML y CSS" JAVASCRIPT` | Sin cambios (`0` archivos modificados) |
+
+## 2F. Resultados Actuales — Hito parcial de Auditoría 12 (`H-045`, `H-046`, `H-048` y avance `H-047`)
+
+| Comprobación | Comando / Entorno | Resultado real obtenido |
+|---|---|---|
+| Enlaces locales | `python -B scripts/check-links.py` | `760` archivos, `2801` comprobadas, **`0` errores**, `2` advertencias en plantilla |
+| Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
+| Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `261` JS, `11` JSON, **`0` errores** |
+| Pruebas Python | `python -B -m unittest discover -s scripts` | **`9/9` aprobadas** |
+| Progreso | `node --test scripts/progress.test.cjs` | **`3/3` aprobadas** |
+| Curso Git y migración real `H-046` | `node --test scripts/git-course.test.cjs` | **`23/23` aprobadas** (`migrarProgresoGit` verificado con colisiones, inválidos, idempotencia y otros cursos) |
+| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
+| Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores, `0` faltantes)** |
 
 ---
 

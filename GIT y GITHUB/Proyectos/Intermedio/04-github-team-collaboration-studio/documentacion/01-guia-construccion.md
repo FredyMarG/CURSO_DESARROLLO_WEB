@@ -1,36 +1,98 @@
-# Proyecto 04 · GitHub Team Collaboration Studio
+# Proyecto 04 · GitHub Team Collaboration Studio (Guía Completa)
 
 > **Nivel:** Intermedio (tras completar el Módulo 08: Pull requests y colaboración)  
-> **Prerrequisitos:** Comprender ramas de trabajo, Pull Requests, revisión por pares, checks de CI y protección de `main`. **No requiere conocimientos de HTML, CSS ni JavaScript.**
+> **Duración estimada:** 60 min  
+> **Modalidad:** Autónomo y **100 % offline** (usa remoto local `--bare` y dos clones; **no requiere conocimientos de HTML, CSS ni JavaScript**).
 
 ---
 
-## 1. Propósito del proyecto
+## 1. Objetivos y prerrequisitos
+- **Objetivos:** Coordinar un ciclo completo de Pull Request entre **Autor**, **Revisor** y **Líder**, comprobar reglas de protección de `main` (revisión + checks de CI), y reproducir la colaboración entre dos clones locales sincronizados con un remoto `--bare`.
+- **Prerrequisitos:** Módulos `03`–`08` (remotos, ramas, conflictos, rebase y Pull Requests).
 
-En este proyecto coordinarás un flujo completo de colaboración entre **Autor**, **Revisor** y **Líder** mediante Pull Requests en el tablero interactivo (`index.html`), y practicarás la sincronización entre dos clones locales y un remoto `--bare` en terminal.
+## 2. Escenario real y herramientas necesarias
+- **Escenario real:** Trabajas en un equipo con rama `main` protegida. Ningún autor puede integrar código directamente; todo cambio parte de un *issue*, viaja en una rama `feat/*`, pasa revisión por pares y checks automáticos antes del `merge`.
+- **Herramientas:** Navegador (`index.html`), Git instalado (`git --version`) y terminal PowerShell o Git Bash.
 
----
+## 3. Preparación segura del entorno
 
-## 2. Paso 1 — Flujo de Pull Request por roles en el simulador
+### Windows PowerShell 5.1
+```powershell
+$base = Join-Path $env:TEMP ("proj04-" + [guid]::NewGuid().ToString("N"))
+$dir = New-Item -ItemType Directory -Path $base -ErrorAction Stop
+if (Test-Path $dir.FullName -PathType Container) {
+    Set-Location $dir.FullName
+    git init --bare remoto.git
+    if ($LASTEXITCODE -ne 0) { throw "Error creando remoto bare" }
+    git clone remoto.git clon-autor
+    git clone remoto.git clon-revisor
+}
+```
 
-1. Abre `index.html` y crea un *issue* de trabajo.
-2. Como **Autor**, crea la rama de la tarea (`feat/issue-N`) y registra un cambio.
-3. Intenta integrar sin aprobación ni checks de CI: verifica que la regla de protección bloquea el `merge`.
-4. Como **Revisor** y **CI**, aprueba la revisión y ejecuta las comprobaciones antes de que el **Líder** integre en `main`.
+### Git Bash
+```bash
+base=$(mktemp -d -t proj04-XXXXXX)
+if [ -d "$base" ]; then
+    cd "$base" || exit 1
+    git init --bare remoto.git
+    git clone remoto.git clon-autor
+    git clone remoto.git clon-revisor
+fi
+```
 
----
+## 4. Estructura esperada
+```text
+proj04-<id>/
+├── remoto.git/      # Remoto central local (--bare)
+├── clon-autor/      # Copia de trabajo del autor (rama feat/issue-1)
+└── clon-revisor/    # Copia de trabajo del revisor (inspección y merge en main)
+```
 
-## 3. Paso 2 — Verificación en terminal con dos clones y remoto `--bare`
+## 5. Desarrollo por etapas y comandos completos
+1. **Simulador (`index.html`):** crea un *issue*, asígnalo, crea su rama, intenta integrar sin aprobación (verifica el bloqueo), luego aprueba la revisión + CI e integra en `main`.
+2. **Terminal (Autor y Revisor):**
+```bash
+# En clon-autor: preparar base inicial y publicar rama de trabajo
+cd clon-autor
+git config --local user.name "Autor Equipo"
+git config --local user.email "autor@ejemplo.local"
+git commit --allow-empty -m "chore: base main" && git push -u origin main
+git switch -c feat/issue-1
+printf "cambio revisado\n" > entrega.txt
+git add entrega.txt && git commit -m "feat: implementa issue 1"
+git push -u origin feat/issue-1
 
-1. En una carpeta temporal única (`$env:TEMP` o `/tmp`), crea un remoto local con `git init --bare remoto.git`.
-2. Clónalo en `clon-autor` y `clon-revisor` usando `git clone`.
-3. En `clon-autor`, crea una rama `feat/ajuste`, confirma un cambio y publícalo con `git push -u origin feat/ajuste`.
-4. En `clon-revisor`, descarga con `git fetch origin`, revisa los cambios (`git diff main..origin/feat/ajuste`), intégralos en `main` y publica.
+# En clon-revisor: descargar referencias, inspeccionar e integrar
+cd ../clon-revisor
+git config --local user.name "Revisor Equipo"
+git config --local user.email "revisor@ejemplo.local"
+git fetch origin
+git diff origin/main..origin/feat/issue-1
+git switch -c main origin/main
+git merge --no-ff origin/feat/issue-1 -m "merge: integra PR feat/issue-1"
+git push origin main
+```
 
----
+- `git fetch origin`: descarga ramas remotas sin tocar tu carpeta de trabajo hasta que revises el cambio.
+- `git diff origin/main..origin/feat/issue-1`: audita las diferencias exactas del PR antes de aprobar.
 
-## 4. Criterios de verificación
+## 6. Diagrama de colaboración
+```mermaid
+flowchart LR
+    A["1. Autor: rama feat/issue-1 + push"] --> B["2. Revisor: git fetch + git diff"]
+    B --> C{"3. ¿Aprobado y CI verde?"}
+    C -- "No" --> D["Bloqueado en main / solicitar cambios"]
+    C -- "Sí" --> E["4. Merge en main + push a origin"]
+```
 
-- [ ] Comprendes por qué un Pull Request requiere revisión y checks antes de integrarse en `main`.
-- [ ] Sabes inspeccionar cambios remotos con `git fetch` + `git diff` antes de hacer `merge`.
-- [ ] **Ampliación opcional (solo tras estudiar HTML, CSS y JavaScript):** la implementación interna del tablero vive en `Recursos/JS/git-workflow.js` como lectura opcional para cursos posteriores.
+## 7. Resultados esperados, errores frecuentes y pistas
+- **Esperado:** `git -C clon-revisor log --oneline --graph` muestra el commit de merge preservando la rama `feat/issue-1`.
+- **Error frecuente:** usar `git pull` a ciegas sin inspeccionar con `git fetch` + `git diff`.
+- **Pista:** si el tablero de `index.html` bloquea el merge, revisa si ejecutaste tanto la aprobación del revisor como la verificación de CI sobre la revisión vigente.
+
+## 8. Solucionario separado, rúbrica y retos
+- **Solucionario:** El autor solo publica `feat/issue-1`; el revisor descarga con `git fetch origin`, revisa `git diff origin/main..origin/feat/issue-1` e integra en `main` con `--no-ff`.
+- **Rúbrica:** (1) Bloqueo sin aprobación comprobado; (2) Revisión + CI superados en simulador; (3) Inspección real con `fetch` + `diff` entre dos clones; (4) `main` actualizada en `remoto.git`.
+- **Reto:** añade un segundo commit en `clon-autor` después de una primera revisión y observa en `index.html` cómo los checks quedan invalidados hasta volver a verificar.
+- **Ampliación opcional (tras estudiar JS):** consulta `Recursos/JS/git-workflow.js`.
+- **Referencias:** [git-fetch](https://git-scm.com/docs/git-fetch) · [GitHub Pull Requests](https://docs.github.com/en/pull-requests)

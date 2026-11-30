@@ -1,84 +1,140 @@
-/* ==========================================================================
-   HUD FLOTANTE INFERIOR — GIT Y GITHUB
-   Barra inferior derecha no invasiva para navegar entre proyectos, ejercicios
-   y otros bloques del curso (misma estructura que HTML y CSS).
-   ========================================================================== */
+/*
+ * Hoja de estilos compartida: Recursos/CSS/git-hud.css
+ * Propósito: estilizar la cápsula flotante inferior de navegación (HUD) en ejercicios,
+ *   evaluaciones y proyectos de Git y GitHub, y personalizar barras de desplazamiento.
+ * Todas las declaraciones están comentadas línea por línea conforme a ESTANDARES.md.
+ */
 
-/* Personalización de barras de desplazamiento en tema oscuro coral Git */
+/* Personalización de barras de desplazamiento en navegadores Gecko/Firefox. */
 * {
-    scrollbar-width: thin; /* Barra delgada en Firefox */
-    scrollbar-color: rgba(240, 80, 50, 0.58) #070913; /* Pulgar coral Git sobre carril oscuro */
+    /* Reduce el grosor de la barra de desplazamiento para no invadir tarjetas estrechas. */
+    scrollbar-width: thin;
+    /* Pinta el pulgar en coral Git semitransparente sobre carril azul noche (#070913). */
+    scrollbar-color: rgba(240, 80, 50, 0.58) #070913;
 }
-/* Tamaño de barra WebKit */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-/* Carril oscuro Git */
-::-webkit-scrollbar-track { background: #070913; }
-/* Pulgar con degradado coral Git */
+
+/* Tamaño de barras de desplazamiento en navegadores basados en WebKit/Blink. */
+::-webkit-scrollbar {
+    /* Define 10 píxeles de ancho para barras verticales. */
+    width: 10px;
+    /* Define 10 píxeles de alto para barras horizontales. */
+    height: 10px;
+}
+
+/* Carril de fondo de la barra de desplazamiento WebKit/Blink. */
+::-webkit-scrollbar-track {
+    /* Mantiene el carril oscuro (#070913) integrado con el fondo del curso. */
+    background: #070913;
+}
+
+/* Pulgar arrastrable de la barra de desplazamiento con degradado coral Git. */
 ::-webkit-scrollbar-thumb {
+    /* Aplica degradado vertical de coral (#f05032) a ámbar (#fb923c). */
     background: linear-gradient(180deg, rgba(240, 80, 50, 0.72), rgba(251, 146, 60, 0.68));
+    /* Redondea completamente los extremos del pulgar. */
     border-radius: 999px;
+    /* Añade un borde de 2 px del color del carril para dar efecto flotante. */
     border: 2px solid #070913;
 }
-/* Pulgar iluminado al pasar el ratón */
+
+/* Resalta el pulgar al pasar el puntero para dar feedback visual. */
 ::-webkit-scrollbar-thumb:hover {
+    /* Intensifica el degradado a opacidad completa en hover. */
     background: linear-gradient(180deg, #f05032, #fb923c);
 }
 
-/* Cápsula flotante fija en la esquina inferior derecha */
+/* Cápsula flotante fija en la esquina inferior derecha inyectada por git-hud.js. */
 .ej-hud {
-    position: fixed; /* Fija la barra en pantalla */
-    bottom: 16px; /* Margen inferior */
-    right: 16px; /* Margen derecho */
-    z-index: 9999; /* Por encima de cualquier tarjeta */
-    display: flex; /* Disposición horizontal */
-    align-items: center; /* Centrado vertical */
-    gap: 8px; /* Separación entre botones */
-    flex-wrap: wrap; /* Envuelve en pantallas pequeñas */
-    background: rgba(5, 7, 17, 0.92); /* Fondo oscuro translúcido */
-    backdrop-filter: blur(14px); /* Efecto cristal esmerilado */
-    border: 1px solid rgba(240, 80, 50, 0.45); /* Borde coral Git */
-    border-radius: 999px; /* Forma de píldora */
-    padding: 7px 12px; /* Relleno interno */
-    box-shadow: 0 0 24px rgba(240, 80, 50, 0.2), 0 12px 30px rgba(0, 0, 0, 0.55); /* Sombra luminosa */
-    font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Fuente principal */
-    color: #f8fafc; /* Texto claro */
+    /* Fija la barra respecto a la ventana gráfica al hacer scroll. */
+    position: fixed;
+    /* Separa la barra 16 píxeles del borde inferior. */
+    bottom: 16px;
+    /* Separa la barra 16 píxeles del borde derecho. */
+    right: 16px;
+    /* Asegura que permanezca por encima de tarjetas y paneles. */
+    z-index: 9999;
+    /* Dispone etiqueta y enlaces en fila flexible. */
+    display: flex;
+    /* Centra verticalmente los botones dentro de la cápsula. */
+    align-items: center;
+    /* Separa cada botón por 8 píxeles. */
+    gap: 8px;
+    /* Permite envolver botones en varias filas si el ancho es limitado. */
+    flex-wrap: wrap;
+    /* Fondo azul oscuro muy opaco para garantizar contraste sobre cualquier contenido. */
+    background: rgba(5, 7, 17, 0.92);
+    /* Aplica desenfoque de fondo estilo cristal esmerilado. */
+    backdrop-filter: blur(14px);
+    /* Borde fino en tono coral Git. */
+    border: 1px solid rgba(240, 80, 50, 0.45);
+    /* Da forma de píldora redondeada al contenedor. */
+    border-radius: 999px;
+    /* Relleno interno compacto alrededor de los botones. */
+    padding: 7px 12px;
+    /* Combina resplandor coral suave con sombra de elevación. */
+    box-shadow: 0 0 24px rgba(240, 80, 50, 0.2), 0 12px 30px rgba(0, 0, 0, 0.55);
+    /* Usa tipografía del sistema sin depender de fuentes externas offline. */
+    font-family: system-ui, -apple-system, sans-serif;
+    /* Color de texto claro por defecto. */
+    color: #f8fafc;
 }
 
-/* Título del proyecto o ejercicio dentro del HUD */
+/* Etiqueta con el nombre del ejercicio o proyecto activo dentro del HUD. */
 .ej-hud-title {
-    font-size: 0.78rem; /* Tamaño compacto */
-    font-weight: 700; /* Seminegrita */
-    color: #fb923c; /* Coral claro */
-    padding: 0 6px; /* Relleno lateral */
+    /* Tamaño compacto de 0.78 rem para no recargar la barra. */
+    font-size: 0.78rem;
+    /* Peso negrita para distinguir el título respecto a los botones. */
+    font-weight: 700;
+    /* Tono coral claro legible sobre fondo oscuro. */
+    color: #fb923c;
+    /* Relleno lateral de 6 píxeles para separar del primer botón. */
+    padding: 0 6px;
 }
 
-/* Botones y enlaces de navegación del HUD */
+/* Enlaces y botones de navegación dentro del HUD. */
 .ej-hud-btn {
-    background: rgba(255, 255, 255, 0.07); /* Fondo sutil */
-    color: #f8fafc; /* Texto claro */
-    border: 1px solid rgba(255, 255, 255, 0.16); /* Borde fino */
-    border-radius: 999px; /* Forma de píldora */
-    padding: 5px 11px; /* Relleno interno */
-    font-size: 0.76rem; /* Tamaño legible */
-    font-weight: 600; /* Seminegrita */
-    text-decoration: none; /* Sin subrayado */
-    cursor: pointer; /* Cursor interactivo */
-    transition: all 0.2s ease; /* Transición suave */
+    /* Fondo sutil translúcido en reposo. */
+    background: rgba(255, 255, 255, 0.07);
+    /* Texto blanco azulado de alto contraste. */
+    color: #f8fafc;
+    /* Borde tenue que delimita cada botón. */
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    /* Forma de píldora uniforme. */
+    border-radius: 999px;
+    /* Relleno interno compacto. */
+    padding: 5px 11px;
+    /* Tamaño de letra legible. */
+    font-size: 0.76rem;
+    /* Peso seminegrita para legibilidad rápida. */
+    font-weight: 600;
+    /* Elimina subrayado clásico de enlace. */
+    text-decoration: none;
+    /* Muestra cursor interactivo al apuntar. */
+    cursor: pointer;
+    /* Anima suavemente fondo y borde en hover. */
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* Resaltado al pasar el ratón */
+/* Estado hover de los botones del HUD. */
 .ej-hud-btn:hover {
-    background: #f05032; /* Fondo coral Git */
-    border-color: #f05032; /* Borde coral */
-    color: #ffffff; /* Texto blanco de alto contraste */
+    /* Cambia el fondo a coral sólido Git. */
+    background: #f05032;
+    /* Alinea el borde con el fondo coral. */
+    border-color: #f05032;
+    /* Mantiene texto blanco puro de alto contraste. */
+    color: #ffffff;
 }
 
-/* En pantallas estrechas la navegación sigue el contenido y deja libre el formulario. */
+/* En pantallas estrechas la barra deja de flotar para no tapar formularios ni botones de práctica. */
 @media (max-width: 700px) {
     .ej-hud {
-        position: static; /* Retira la barra del área superpuesta para no tapar las acciones. */
-        margin: 12px 16px 16px; /* Conserva separación a ambos lados y al pie. */
-        border-radius: 18px; /* El marco acompaña varias filas de enlaces. */
-        overflow-wrap: anywhere; /* Los nombres técnicos largos también pueden envolver. */
+        /* Pasa a flujo normal al pie de la página. */
+        position: static;
+        /* Añade márgenes laterales e inferior equilibrados. */
+        margin: 12px 16px 16px;
+        /* Suaviza el radio a 18 píxeles para alojar múltiples filas de botones. */
+        border-radius: 18px;
+        /* Permite partir nombres largos de ejercicios sin desbordar a 320 px. */
+        overflow-wrap: anywhere;
     }
 }

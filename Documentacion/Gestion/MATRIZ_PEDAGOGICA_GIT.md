@@ -41,8 +41,13 @@
 | `git check-ignore -v <ruta>` | Módulo `02` / `11` | Comprueba qué archivo `.gitignore` y número de línea está excluyendo una ruta antes de usar `git add` |
 | `git -C <ruta> <subcomando>` | `Laboratorios/` y pruebas (`git-labs.test.cjs`) | Ejecuta Git como si el directorio de trabajo fuera `<ruta>` sin necesitar `cd` / `Set-Location` |
 
-### 3. Diferencias clave entre PowerShell y Git Bash
+### 3. Diferencias clave entre PowerShell 5.1 y Git Bash (`H-048`)
 
 - **Variables y rutas temporales:** PowerShell usa `$env:TEMP` y `[guid]::NewGuid().ToString("N")`; Git Bash usa `/tmp` y `mktemp -d`.
 - **Comillas literales:** en ambos, las comillas simples `'...'` evitan expansión de variables; para incluir una comilla simple literal dentro, PowerShell duplica `''` y Bash usa `'\''`.
-- **Encadenamiento condicional:** PowerShell `5.1` usa `;` o bloques `if (...) { ... }`; Bash usa `&&` y `[ -d "$dir" ]`.
+- **Ejecución condicional vs `;`:** en PowerShell `5.1`, el punto y coma `;` **NO equivale a `&&` de Bash**; simplemente separa instrucciones ejecutando siempre la siguiente aunque la anterior falle. Para detener una práctica cuando falla un comando nativo como `git` en PowerShell 5.1, comprueba **`$LASTEXITCODE -ne 0`** (y usa `$ErrorActionPreference = 'Stop'` o `-ErrorAction Stop` para cmdlets de PowerShell):
+  ```powershell
+  git init -b main
+  if ($LASTEXITCODE -ne 0) { throw "Error al inicializar el repositorio" }
+  ```
+  En Git Bash (o PowerShell 7+), `&&` sí ejecuta el segundo comando únicamente si el primero terminó con código `0`.

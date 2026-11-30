@@ -12,8 +12,11 @@
 - [x] Auditoría completa de `GIT y GITHUB` sin modificar archivos del curso (informe de 13 puntos).
 - [x] Aprobación del usuario (`"si, migr todo"`) y ejecución de migración estructural (`H-028`, `H-029`, `H-032`, `cherry-pick.js`, `catalog.json` con `0` advertencias).
 - [x] **Auditoría 10 + Auditoría 11 (`H-030`, `H-033`–`H-038`, `H-040`–`H-044`):** recuperados `H-033`–`H-040`, actualizados `README.md`/`GIT y GITHUB/README.md`, limpiado `ESTADO.md`, reescritas guías de proyectos `01`–`06`, eliminados todos los `style=` en `GIT y GITHUB/` (`git-ui-utils.css`), creado `INVENTARIO_GIT.md` (`123` archivos) y ejecutada regresión completa (`23/23`, `15/15`, `16/16`, `503/503`).
-- [ ] Completar comentarios línea por línea en los archivos JS compartidos restantes de `GIT y GITHUB/Recursos/JS/` y pulir guías/módulos `03`–`13` (`H-031`, `H-039`).
-- [ ] Revisión independiente de ChatGPT sobre el lote completo antes de retomar módulos `03`–`13`.
+## Auditoría 12 — Perfeccionamiento Educativo y Técnico (EN CURSO)
+- [x] **`H-048`:** corregir explicación de PowerShell 5.1 (`;` vs `&&`, `$LASTEXITCODE`) en `MATRIZ_PEDAGOGICA_GIT.md` y ejemplos del curso.
+- [x] **`H-046`:** implementar y probar ejecución real de migración de `localStorage` (módulos, ejercicios, proyectos, evaluaciones, reanudación, colisiones, inválidos, idempotencia y otros cursos).
+- [x] **`H-045`:** ampliar los `6` proyectos (`01`–`06`) con los `21` apartados completos, autónomos y *offline*.
+- [ ] **`H-047` y Módulos `01`–`13`:** comentar línea por línea todo CSS/JS, explicar HTML, revisar módulos `03`–`13`, actualizar `INVENTARIO_GIT.md` y validar íntegramente.
 
 ## Fase Fundamentos (`01`–`04`) — SUSPENDIDA TEMPORALMENTE POR AUDITORÍA 08
 - [ ] **Módulo 01 (`01. Introducción y configuración`):** **REABIERTO parcialmente en Auditoría 08** en lo transversal (dependencias compartidas `Recursos/`, rutas históricas, evaluación unificada y observaciones de Auditoría 07).

@@ -1,31 +1,79 @@
-# Proyecto 05 · Git Rescue Center
+# Proyecto 05 · Git Rescue Center (Guía Completa)
 
 > **Nivel:** Avanzado (tras completar los Módulos 06 y 10: Deshacer cambios, Stash, Reflog, Bisect y Worktree)  
-> **Prerrequisitos:** Dominar `git status`, `git diff --cached`, `git restore --staged`, `git reset`, `git revert`, `git stash` y `git reflog`. **No requiere conocimientos de HTML, CSS ni JavaScript.**
+> **Duración estimada:** 60 min  
+> **Modalidad:** Autónomo y **100 % offline** (**no requiere conocimientos de HTML, CSS ni JavaScript**).
 
 ---
 
-## 1. Propósito del proyecto
+## 1. Objetivos y prerrequisitos
+- **Objetivos:** Diagnosticar **9 incidentes críticos** (eliminación preparada, commits perdidos tras `reset --hard`, *detached HEAD*, push rechazado, rebase interrumpido) conservando la evidencia inicial y final, y reproducir rescates seguros con `git reflog` en carpeta temporal.
+- **Prerrequisitos:** Módulos `01`–`10` (especialmente `06` deshacer/stash/reflog y `07` rebase).
 
-En este proyecto diagnosticarás **9 incidentes reales simulados** en `index.html` (eliminaciones preparadas, commits perdidos tras `reset`, push rechazado, rebase interrumpido, etc.), aplicando primero diagnóstico no destructivo y luego la recuperación exacta.
+## 2. Escenario real y herramientas necesarias
+- **Escenario real:** Un compañero ejecutó `git reset --hard` antes de publicar o dejó un rebase a medias. Tu misión es diagnosticar sin destruir más historial y restaurar las referencias correctas.
+- **Herramientas:** Navegador (`index.html`), Git instalado (`git --version`) y terminal PowerShell o Git Bash.
 
----
+## 3. Preparación segura del entorno
 
-## 2. Protocolo seguro de rescate en terminal Git
+### Windows PowerShell 5.1
+```powershell
+$lab = Join-Path $env:TEMP ("proj05-" + [guid]::NewGuid().ToString("N"))
+$dir = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
+if (Test-Path $dir.FullName -PathType Container) {
+    Set-Location $dir.FullName
+    git init -b main
+    if ($LASTEXITCODE -ne 0) { throw "Error inicializando repositorio" }
+    git config --local user.name "Rescate Git"
+    git config --local user.email "rescate@ejemplo.local"
+}
+```
 
-Antes de ejecutar cualquier comando de recuperación en una carpeta temporal:
-1. **Respaldo preventivo:** crea una rama de respaldo (`git branch backup-rescate`) para no perder referencias actuales.
-2. **Diagnóstico no destructivo:** ejecuta `git status -s`, `git diff --cached --name-status`, `git branch -vv`, `git remote -v` y `git reflog`.
-3. **Recuperación selectiva según el incidente:**
-   - Archivo retirado del índice por error (`D`): `git restore --staged -- <archivo>`.
-   - Commit perdido tras `git reset --hard`: `git switch -c rescate <hash-del-reflog>`.
-   - Push rechazado no *fast-forward*: `git fetch origin` e integración antes de volver a publicar.
-   - Rebase interrumpido: inspecciona conflictos o recupera el estado previo con `git rebase --abort` / `git reflog`.
+### Git Bash
+```bash
+lab=$(mktemp -d -t proj05-XXXXXX)
+if [ -d "$lab" ]; then
+    cd "$lab" || exit 1
+    git init -b main
+    git config --local user.name "Rescate Git"
+    git config --local user.email "rescate@ejemplo.local"
+fi
+```
 
----
+## 4. Estructura de diagnóstico y desarrollo por etapas
+1. **Centro de incidentes (`index.html`):** resuelve los 9 casos comparando **Estado inicial** vs **Estado final**.
+2. **Práctica real de rescate con `git reflog`:**
+```bash
+printf "v1\n" > app.txt && git add app.txt && git commit -m "feat: v1"
+printf "v2\n" > app.txt && git add app.txt && git commit -m "feat: v2 valiosa"
+git branch backup-rescate           # Respaldo preventivo opcional
+git reset --hard HEAD~1             # Simula pérdida accidental de v2
+git reflog -n 5                     # Localiza el hash donde estaba v2
+git switch -c rescate HEAD@{1}      # Recupera v2 en una rama segura
+git log --oneline --all --decorate
+```
 
-## 3. Criterios de verificación
+- `git branch backup-rescate`: crea un puntero de seguridad antes de operar.
+- `git reflog`: registra los movimientos locales de `HEAD` incluso tras `reset --hard`.
+- `git restore --staged -- <ruta>`: saca del índice una eliminación o cambio preparado sin tocar el disco.
 
-- [ ] Resuelves los incidentes del centro conservando la evidencia inicial y final en `index.html`.
-- [ ] Diferencias cuándo usar `git restore`, `git revert`, `git reset` y `git reflog` sin perder trabajo.
-- [ ] **Ampliación opcional (solo tras estudiar HTML, CSS y JavaScript):** los escenarios internos están modelados en `Recursos/JS/git-rescue.js` como referencia opcional para cursos posteriores.
+## 5. Diagrama de rescate no destructivo
+```mermaid
+flowchart TD
+    A["1. Incidente detectado"] --> B["2. Diagnóstico: git status -s, git branch -vv, git reflog"]
+    B --> C["3. Crear rama de respaldo (backup-rescate)"]
+    C --> D["4. Recuperar según caso (restore / revert / reflog / rebase --abort)"]
+    D --> E["5. Verificar contenido y grafo antes de borrar respaldo"]
+```
+
+## 6. Resultados esperados, errores frecuentes y pistas
+- **Esperado:** `rescate` contiene `"feat: v2 valiosa"` íntegro en `app.txt`.
+- **Error frecuente:** ejecutar `git gc --prune=now` o `git clean -fdx` antes de recuperar el commit en `reflog` (borra archivos sin rastrear que nunca pasaron por `add`).
+- **Pista:** los archivos nunca confirmados ni guardados en `stash` **no** aparecen en `reflog`; por eso `git stash -u` es clave antes de limpiar.
+
+## 7. Solucionario separado, rúbrica y retos
+- **Solucionario:** Ante `reset --hard`, `git reflog` expone `HEAD@{1}` (el commit previo); `git switch -c rescate <hash>` restaura la rama sin reescribir `main`.
+- **Rúbrica:** (1) 9 incidentes resueltos en `index.html`; (2) Respaldo preventivo creado; (3) Recuperación real vía `reflog`; (4) Diferencia clara entre `restore`, `revert`, `reset` y `stash`.
+- **Reto:** provoca un conflicto en `git rebase`, resuélvelo parcialmente y practica `git rebase --abort` comprobando que vuelves al estado exacto previo.
+- **Ampliación opcional (tras estudiar JS):** consulta `Recursos/JS/git-rescue.js`.
+- **Referencias:** [git-reflog](https://git-scm.com/docs/git-reflog) · [git-restore](https://git-scm.com/docs/git-restore) · [git-reset](https://git-scm.com/docs/git-reset)

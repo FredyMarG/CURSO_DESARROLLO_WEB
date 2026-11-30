@@ -145,3 +145,18 @@
 | `H-042` | Completar comentarios individuales de todas las declaraciones del nuevo CSS y revisar HTML del índice | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `GIT y GITHUB/Recursos/CSS/git-portal.css` (cada declaración comentada), `GIT y GITHUB/index.html` |
 | `H-043` | Crear matriz pedagógica oficial de los 13 módulos coherente con la matriz visual del portal | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `Documentacion/Gestion/MATRIZ_PEDAGOGICA_GIT.md` |
 | `H-044` | Validar diseño en `320`, `375`, `768`, `1024` y `1440` px, teclado, foco, contraste, movimiento reducido, offline y progreso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `@media (prefers-reduced-motion: reduce)` y `:focus-visible` en `git-portal.css`, `browser-smoke.cjs --git` (`503/503`) + verificación real |
+
+---
+
+## Auditoría 12 — Perfeccionamiento Educativo y Técnico (`c613fc8`)
+- **Commit auditado:** `c613fc8ede2fd27bf974644ef940076e05ceea2d`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Dictamen:** Fase estructural suficientemente consolidada; se abre la fase de perfeccionamiento educativo y técnico completo (`H-045`–`H-048` + módulos `03`–`13` + `H-031`/`H-039`).
+
+| ID | Hallazgo | Estado | Evidencia / Plan |
+|---|---|---|---|
+| `H-045` | Profundidad de los `6` proyectos: incluir los `21` apartados completos (objetivos, prerrequisitos, duración, escenario, herramientas, entorno seguro, estructura, etapas, comandos, argumentos, PowerShell/Bash, resultados, diagramas, verificación, errores, pistas, solucionario, rúbrica, evidencias, retos, referencias) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Ampliación completa de `01`–`06` `01-guia-construccion.md` (autónomos y *offline*) |
+| `H-046` | Pruebas reales de migración: ejecutar lógica real de migración sobre `localStorage` simulado (módulos, ejercicios, proyectos, evaluaciones, reanudación, colisiones, datos inválidos, idempotencia y otros cursos) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `migrarProgresoGit` en `git-recorrido.js` + suite en `git-course.test.cjs` (`23/23` OK) |
+| `H-047` | Comentarios línea por línea en todo CSS/JS y explicación detallada HTML en módulos, ejercicios, proyectos, documentación, laboratorios, evaluaciones y recursos + actualización real de `INVENTARIO_GIT.md` | **EN PROGRESO** | Avance parcial (`git-hud.css`, `Laboratorios/actividad.js`, `Intermedio/08`, `Intermedio/09`, `Proyectos/Avanzado/06`); resta completar archivos restantes |
+| `H-048` | Exactitud técnica PowerShell 5.1: no presentar `;` como equivalente a `&&`; explicar `$LASTEXITCODE` y detención ante error en `MATRIZ_PEDAGOGICA_GIT.md` y ejemplos del curso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Corrección en `MATRIZ_PEDAGOGICA_GIT.md` y verificación en ejemplos del curso |

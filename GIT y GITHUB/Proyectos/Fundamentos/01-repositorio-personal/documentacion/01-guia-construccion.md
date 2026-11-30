@@ -1,85 +1,145 @@
-# Proyecto de Fundamentos — Repositorio personal
+# Proyecto 01 · Repositorio Personal (Guía Completa)
 
-Después de los módulos 01–04 debes poder distinguir disco, índice, historial, ramas y remoto. Este proyecto usa archivos de texto y Git instalado. Las operaciones se ejecutan en un directorio temporal propio.
+> **Nivel:** Fundamentos (tras completar los Módulos 01–04)  
+> **Duración estimada:** 45–60 min  
+> **Modalidad:** Autónomo y **100 % offline** (usa remoto local `--bare` en carpeta temporal; **no requiere HTML, CSS ni JavaScript**).
 
-## 1. Prepara la ubicación
+---
 
-`New-Item` crea una carpeta y `Set-Location` cambia el directorio de trabajo. En Bash, usa `mktemp -d` para crear una carpeta única y `cd` para entrar. Comprueba la ubicación con `Get-Location` o `pwd` antes de iniciar Git.
+## 1. Objetivos y prerrequisitos
+- **Objetivos:** Inicializar un repositorio limpio con `main`, configurar identidad exclusivamente `--local`, excluir archivos temporales con `.gitignore`, trabajar en una rama de documentación, integrar con `git merge --ff-only`, publicar en un remoto local `--bare` y verificar el historial en un segundo clon.
+- **Prerrequisitos:** Módulos `01`–`04` (configuración local, staging area, remotos locales, ramas y merge) y Git `>= 2.28` (para `git init -b main`).
 
-En PowerShell:
+## 2. Escenario real y herramientas necesarias
+- **Escenario real:** Vas a gestionar la documentación de tu portafolio personal en tu equipo antes de subirlo a la nube, asegurando que borradores (`notas.tmp`) nunca entren al historial y que todo cambio pase por una rama de trabajo y un respaldo remoto local.
+- **Herramientas:** Git instalado (`git --version`), terminal **PowerShell 5.1+** o **Git Bash**, y editor de texto plano.
 
+## 3. Preparación segura del entorno (PowerShell y Bash)
+
+### En Windows PowerShell 5.1 (con GUID y comprobación `$LASTEXITCODE`)
 ```powershell
-$practicaGit = Join-Path ([IO.Path]::GetTempPath()) ('git-personal-' + [guid]::NewGuid())
-New-Item -ItemType Directory -Path $practicaGit | Out-Null
-$trabajoGit = Join-Path $practicaGit 'trabajo'
-New-Item -ItemType Directory -Path $trabajoGit | Out-Null
-Set-Location $trabajoGit
-'# Mi portafolio' | Set-Content -Encoding utf8 README.md
-'*.tmp' | Set-Content -Encoding utf8 .gitignore
-'Borrador' | Set-Content -Encoding utf8 notas.tmp
+$base = Join-Path $env:TEMP ("proj01-" + [guid]::NewGuid().ToString("N"))
+$dir = New-Item -ItemType Directory -Path $base -ErrorAction Stop
+if (Test-Path $dir.FullName -PathType Container) {
+    Set-Location $dir.FullName
+    git init --bare remoto.git
+    if ($LASTEXITCODE -ne 0) { throw "Error creando remoto bare" }
+    git init -b main portafolio
+    if ($LASTEXITCODE -ne 0) { throw "Error inicializando portafolio" }
+    Set-Location (Join-Path $dir.FullName "portafolio")
+    git config --local user.name "Estudiante Portafolio"
+    git config --local user.email "portafolio@ejemplo.local"
+}
 ```
 
-En Bash:
+### En Git Bash / Linux / macOS
+```bash
+base=$(mktemp -d -t proj01-XXXXXX)
+if [ -d "$base" ]; then
+    cd "$base" || exit 1
+    git init --bare remoto.git && git init -b main portafolio
+    cd "$base/portafolio" || exit 1
+    git config --local user.name "Estudiante Portafolio"
+    git config --local user.email "portafolio@ejemplo.local"
+fi
+```
+
+## 4. Estructura esperada
+```text
+proj01-<id>/
+├── remoto.git/          # Remoto bare local (sin working tree)
+├── portafolio/          # Repositorio principal de trabajo
+│   ├── .gitignore       # Contiene: *.tmp
+│   ├── README.md        # Portada del portafolio
+│   └── notas.tmp        # Borrador local NO rastreado
+└── clon-verificacion/   # Segundo clon para auditar publicación
+```
+
+## 5. Desarrollo detallado por etapas y explicación de comandos
+
+### Etapa 1 — Base inicial y `.gitignore`
+- `git init --bare remoto.git`: `--bare` crea un repositorio remoto sin archivos de trabajo para recibir `push`.
+- `git init -b main portafolio`: `-b main` fija la rama inicial en `main`.
+- `git config --local ...`: guarda identidad solo en `.git/config` sin alterar tu `--global`.
+
+**PowerShell:**
+```powershell
+Set-Content -Path ".gitignore" -Value "*.tmp"
+Set-Content -Path "README.md" -Value "# Mi Portafolio"
+Set-Content -Path "notas.tmp" -Value "borrador privado"
+git status -s
+git add .gitignore README.md
+git diff --staged
+git commit -m "chore: agrega README e ignore de temporales"
+```
+
+**Bash:**
+```bash
+printf "*.tmp\n" > .gitignore
+printf "# Mi Portafolio\n" > README.md
+printf "borrador privado\n" > notas.tmp
+git status -s
+git add .gitignore README.md
+git diff --staged
+git commit -m "chore: agrega README e ignore de temporales"
+```
+
+### Etapa 2 — Rama de documentación e integración `--ff-only`
+- `git switch -c docs/bio`: crea y cambia a la rama `docs/bio` (Git `>= 2.23`).
+- `git merge --ff-only docs/bio`: avanza `main` solo si es avance rápido limpio (sin crear merge commit innecesario).
 
 ```bash
-practica_git=$(mktemp -d)
-mkdir "$practica_git/trabajo"
-cd "$practica_git/trabajo" || exit
-printf '%s\n' '# Mi portafolio' > README.md
-printf '%s\n' '*.tmp' > .gitignore
-printf '%s\n' 'Borrador' > notas.tmp
-```
-
-## 2. Comprueba las reglas y registra el primer cambio
-
-`git init -b main` crea el repositorio con el nombre elegido para su rama inicial. Configura la identidad solo aquí. `git check-ignore -v` muestra la regla aplicada. `git add` prepara las rutas indicadas y `git diff --cached` te permite revisar la instantánea antes de confirmarla.
-
-```text
-git init -b main
-git config --local user.name "Estudiante de Git"
-git config --local user.email "estudiante@example.invalid"
-git check-ignore -v -- notas.tmp
-git add -- README.md .gitignore
-git diff --cached
-git commit -m "docs: inicia el portafolio"
-```
-
-Si el archivo temporal aparece preparado, comprueba la regla con el inspector y revisa si esa ruta estaba ya bajo seguimiento.
-
-## 3. Integra la mejora
-
-`git switch -c` crea la rama y cambia hacia ella. Añade una línea a README.md con el editor, revisa el cambio y confirma. `--ff-only` exige que el destino pueda avanzar hasta el commit entrante sin crear uno adicional.
-
-```text
-git switch -c docs/mejora
-git diff -- README.md
-git add -- README.md
-git commit -m "docs: describe el portafolio"
+git switch -c docs/bio
+# Edita README.md añadiendo una línea de presentación
+git add README.md
+git commit -m "docs: agrega biografía en README"
 git switch main
-git merge --ff-only docs/mejora
+git merge --ff-only docs/bio
 ```
 
-## 4. Publica en una carpeta local
+### Etapa 3 — Publicación en remoto local y segundo clon
+- `git remote add origin ../remoto.git`: vincula el remoto local `origin`.
+- `git push -u origin main`: publica `main` y configura seguimiento (`-u`).
 
-`git init --bare` crea un remoto sin árbol de trabajo. `--initial-branch=main` configura su rama predeterminada. `remote add` registra la ubicación. `push -u` publica y registra la relación de seguimiento. Ejecuta estas órdenes dentro de la carpeta temporal.
-
-```text
-git init --bare --initial-branch=main ../central.git
-git remote add origin ../central.git
+```bash
+git remote add origin ../remoto.git
 git push -u origin main
 git branch -vv
-git clone ../central.git ../verificacion
-git -C ../verificacion log --oneline
-git status --short
+cd ..
+git clone remoto.git clon-verificacion
+git -C clon-verificacion log --oneline
 ```
 
-Si practicas más de una vez, usa un directorio padre temporal distinto o nombres únicos para `central.git` y `verificacion`. Así cada entrega parte de un remoto vacío. La opción de publicar en GitHub requiere cuenta, conexión y un repositorio de práctica propio.
+## 6. Diagrama del flujo del proyecto
+```mermaid
+flowchart LR
+    A["1. Crear remoto.git (--bare) y portafolio (main)"] --> B["2. Commit inicial con .gitignore y README.md"]
+    B --> C["3. Rama docs/bio + commit"]
+    C --> D["4. git switch main + merge --ff-only"]
+    D --> E["5. git push -u origin main + verificar en segundo clon"]
+```
 
-## 5. Evalúa tu entrega
+## 7. Resultados esperados y puntos de verificación
+1. `git status -s` nunca muestra `notas.tmp` como `??`.
+2. `git branch -vv` muestra `main ... [origin/main]`.
+3. `git -C clon-verificacion log --oneline` lista exactamente los **2** commits creados y `clon-verificacion` **no** contiene `notas.tmp`.
 
-- `git check-ignore -v -- notas.tmp` explica por qué el borrador queda fuera.
-- La rama principal muestra `origin/main` como referencia de seguimiento.
-- El clon de verificación contiene las dos revisiones y su carpeta de trabajo carece del archivo temporal.
-- Puedes explicar qué hizo el avance rápido y qué diferencia hay entre la rama local, la referencia descargada y la rama del remoto.
+## 8. Errores frecuentes y pistas progresivas
+- **Error:** ejecutar `git add .` antes de crear `.gitignore` → `notas.tmp` queda rastreado. *Pista:* usa `git rm --cached notas.tmp`.
+- **Error:** olvidar `--bare` en `remoto.git` → `git push` falla al intentar escribir en una rama activa.
+- **Pista 1:** verifica con `git check-ignore -v notas.tmp` que `.gitignore` coincide en la línea 1.
 
-Como variante, añade una tercera revisión, descarga desde el segundo clon e inspecciona el historial antes de integrarla.
+## 9. Solucionario separado
+- **Verificación clave:** `git -C portafolio status -s` queda limpio (el archivo `notas.tmp` sigue en disco gracias a `*.tmp`), `git -C portafolio log --oneline` muestra `docs: agrega biografía en README` y `chore: agrega README e ignore de temporales`, y `clon-verificacion` reproduce ambos commits sin `notas.tmp`.
+
+## 10. Rúbrica objetiva y evidencias de aprendizaje
+| Criterio | Evidencia requerida |
+|---|---|
+| Identidad local aislada | `git config --show-scope user.name` devuelve `local` |
+| Exclusión efectiva | `git check-ignore -v notas.tmp` apunta a `.gitignore:1:*.tmp` |
+| Integración lineal | `git log --oneline --graph` muestra historial lineal tras `--ff-only` |
+| Sincronización offline | `git -C clon-verificacion log --oneline` coincide con `portafolio` |
+
+## 11. Retos adicionales y referencias oficiales
+- **Reto:** crea una segunda rama `docs/contacto`, añade otro commit y comprueba qué ocurre si `main` avanza antes de integrar (`--ff-only` rechazará el merge).
+- [git-init](https://git-scm.com/docs/git-init) · [gitignore](https://git-scm.com/docs/gitignore) · [git-merge](https://git-scm.com/docs/git-merge)

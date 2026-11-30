@@ -1,37 +1,95 @@
-# Proyecto 03 · Simulador de Git Flow
+# Proyecto 03 · Simulador de Git Flow (Guía Completa)
 
 > **Nivel:** Intermedio (tras completar el Módulo 09: Flujos de trabajo y versionado)  
-> **Prerrequisitos:** Conocer ramas (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`), `merge`, `git tag -a` y versionado SemVer (`MAJOR.MINOR.PATCH`). **No requiere conocimientos de HTML, CSS ni JavaScript.**
+> **Duración estimada:** 60 min  
+> **Modalidad:** Autónomo y **100 % offline** (**no requiere conocimientos de HTML, CSS ni JavaScript**).
 
 ---
 
-## 1. Propósito del proyecto
+## 1. Objetivos y prerrequisitos
+- **Objetivos:** Comparar políticas de ramas (**Git Flow**, **GitHub Flow** y **Trunk-Based**), ejecutar ciclos de `feature/*`, `release/*` y `hotfix/*`, y etiquetar entregas con tags anotados SemVer (`git tag -a`).
+- **Prerrequisitos:** Módulos `04`–`09` (ramas, merge, conflictos, PRs, flujos y SemVer).
 
-En este proyecto compararás tres políticas de entrega (**Git Flow**, **GitHub Flow** y **Trunk-Based**) usando el simulador interactivo `index.html`, y luego reproducirás un ciclo de `feature/*`, `release/*` y `hotfix/*` en un repositorio Git real dentro de una carpeta temporal.
+## 2. Escenario real y herramientas necesarias
+- **Escenario real:** Tu equipo mantiene una versión estable en producción (`main`) mientras desarrolla la siguiente versión (`develop`). Debes simular la entrega de una funcionalidad, una rama de `release` y un `hotfix` de emergencia.
+- **Herramientas:** Navegador (simulador `index.html`), Git instalado (`git --version`) y terminal PowerShell o Git Bash.
 
----
+## 3. Preparación segura del entorno
 
-## 2. Paso 1 — Práctica en el simulador de políticas
+### Windows PowerShell 5.1
+```powershell
+$lab = Join-Path $env:TEMP ("proj03-" + [guid]::NewGuid().ToString("N"))
+$dir = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
+if (Test-Path $dir.FullName -PathType Container) {
+    Set-Location $dir.FullName
+    git init -b main
+    if ($LASTEXITCODE -ne 0) { throw "Error inicializando repositorio" }
+    git config --local user.name "Release Manager"
+    git config --local user.email "release@ejemplo.local"
+}
+```
 
-1. Abre `index.html` y selecciona el escenario **Git Flow**.
-2. Crea una rama `feature/*`, intégrala en `develop` y abre una rama `release/*` para preparar la versión.
-3. Comprueba qué ocurre si intentas publicar una versión sin haber integrado los cambios requeridos: el simulador bloquea la entrega hasta cumplir las reglas.
-4. Simula un `hotfix/*` sobre `main` y observa cómo se etiqueta la versión corregida sin perder el historial de `develop`.
+### Git Bash
+```bash
+lab=$(mktemp -d -t proj03-XXXXXX)
+if [ -d "$lab" ]; then
+    cd "$lab" || exit 1
+    git init -b main
+    git config --local user.name "Release Manager"
+    git config --local user.email "release@ejemplo.local"
+fi
+```
 
----
+## 4. Estructura esperada de ramas
+```text
+main       ──●──────────────────● (v1.1.0) ──● (v1.1.1 hotfix)
+              \                /            /
+develop        ●── feature/x ─●─ release ──●
+```
 
-## 3. Paso 2 — Reproducción en terminal Git real (carpeta temporal)
+## 5. Desarrollo por etapas y comandos completos
+```bash
+# 1. Base estable en main (v1.0.0) y rama develop
+git commit --allow-empty -m "chore: inicio v1.0.0"
+git tag -a v1.0.0 -m "Versión inicial 1.0.0"
+git switch -c develop
 
-Ejecuta en una carpeta temporal nueva (PowerShell o Git Bash):
-1. Crea el repo con `git init -b main` y confirma un commit inicial (`v1.0.0` con `git tag -a v1.0.0 -m "Release inicial"`).
-2. Crea la rama `develop` (`git switch -c develop`), luego `feature/login`, registra un commit e intégralo en `develop`.
-3. Crea `release/1.1.0`, intégrala en `main` y etiqueta `git tag -a v1.1.0 -m "Agrega login"`.
-4. Verifica el grafo resultante con `git log --oneline --graph --decorate --all`.
+# 2. Funcionalidad en feature/login e integración a develop
+git switch -c feature/login
+git commit --allow-empty -m "feat: agrega login"
+git switch develop
+git merge --no-ff feature/login -m "merge: integra feature/login en develop"
 
----
+# 3. Preparar release/1.1.0 y publicar en main con tag anotado
+git switch -c release/1.1.0
+git switch main
+git merge --no-ff release/1.1.0 -m "release: v1.1.0"
+git tag -a v1.1.0 -m "Release 1.1.0"
+git switch develop
+git merge --no-ff release/1.1.0 -m "chore: sincroniza release/1.1.0 en develop"
+```
 
-## 4. Criterios de verificación
+- `--allow-empty`: permite practicar grafos de ramas en laboratorio sin crear archivos adicionales.
+- `--no-ff`: conserva el commit de integración para distinguir el ciclo de cada rama en `git log --graph`.
+- `git tag -a v1.1.0 -m "..."`: crea una etiqueta anotada inmutable asociada al commit de entrega.
 
-- [ ] Diferencias cuándo conviene **Git Flow**, **GitHub Flow** o **Trunk-Based**.
-- [ ] Etiquetas correctamente versiones SemVer (`MAJOR.MINOR.PATCH`) tras `release/*` y `hotfix/*`.
-- [ ] **Ampliación opcional (solo tras estudiar HTML, CSS y JavaScript):** quien ya domine desarrollo web puede inspeccionar `actividad.js` y `Recursos/JS/git-simulator.js` para estudiar cómo se representa el grafo en el navegador.
+## 6. Diagrama del flujo Git Flow
+```mermaid
+flowchart LR
+    A["main (v1.0.0)"] --> B["develop"]
+    B --> C["feature/* -> merge en develop"]
+    C --> D["release/1.1.0 -> merge en main + tag v1.1.0"]
+    D --> E["hotfix/* -> merge en main + develop"]
+```
+
+## 7. Resultados esperados, puntos de verificación y errores frecuentes
+- **Verificación:** `git log --oneline --graph --decorate --all` muestra `tag: v1.0.0` y `tag: v1.1.0` sobre `main`.
+- **Error frecuente:** aplicar un `hotfix/*` solo en `main` y olvidar fusionarlo de vuelta en `develop` (el bug reaparece en la próxima release).
+- **Pista:** en `index.html`, prueba también publicar sin integrar para observar la regla de bloqueo.
+
+## 8. Solucionario separado, rúbrica y retos
+- **Solucionario:** Tras `release/1.1.0`, `main` recibe el merge + `git tag -a v1.1.0` y `develop` recibe el mismo merge (o `hotfix/*` si hubo corrección urgente) antes de borrar las ramas temporales con `git branch -d`.
+- **Rúbrica:** (1) Política comparada en simulador; (2) Grafo `--no-ff` en terminal; (3) Tags anotados `v1.0.0` y `v1.1.0`; (4) Sincronización de vuelta en `develop`.
+- **Reto:** simula `hotfix/1.1.1` desde `main` y etiquétalo como `v1.1.1`.
+- **Ampliación opcional (tras estudiar JS):** consulta `actividad.js` y `Recursos/JS/git-simulator.js`.
+- **Referencias:** [git-branch](https://git-scm.com/docs/git-branch) · [git-tag](https://git-scm.com/docs/git-tag) · [git-merge](https://git-scm.com/docs/git-merge)

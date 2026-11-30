@@ -393,8 +393,57 @@ test('H-030 y H-044: ningún HTML de GIT y GITHUB conserva style= en línea ni d
     assert.deepEqual(htmlWithCdn, []);
 });
 
-test('H-035: git-recorrido.js conserva el mapeo de rutas históricas hacia las rutas canónicas actuales', () => {
-    const recorrido = fs.readFileSync(path.join(__dirname, '..', 'GIT y GITHUB/Recursos/JS/git-recorrido.js'), 'utf8');
-    assert.ok(recorrido.includes("'01. Introduccion y Configuracion/index.html': 'Fundamentos/01-introduccion-y-configuracion/index.html'"));
-    assert.ok(recorrido.includes("'Ejercicios/evaluacion-final.html': 'Evaluaciones/avanzado.html'"));
+test('H-035 y H-046: migrarProgresoGit ejecuta migración real en localStorage, maneja colisiones, inválidos y otros cursos', () => {
+    const recorrido = require('../GIT y GITHUB/Recursos/JS/git-recorrido.js');
+    const store = new Map([
+        ['curso_git_ultimo_modulo', 'GIT y GITHUB/01. Introduccion y Configuracion/index.html'],
+        ['curso_web_last_module', JSON.stringify({ href: 'GIT y GITHUB/Proyectos/02. Simulador de Git Flow/index.html', title: 'Flow' })],
+        ['curso_web_progress', JSON.stringify({
+            'GIT y GITHUB/02. Primer Repositorio y Commits/index.html': { completed: true },
+            'GIT y GITHUB/Ejercicios/07. Configuración de Git/index.html': { completed: true },
+            'GIT y GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html': { completed: false },
+            'GIT y GITHUB/Ejercicios/evaluacion-final.html': { completed: true },
+            'HTML y CSS/01. HTML/index.html': { completed: true },
+            'JAVASCRIPT/PROYECTOS/Kanban/index.html': { completed: false }
+        })],
+        ['curso_git_ficha_v1_fundamentos', 'completado']
+    ]);
+    const fakeStorage = {
+        getItem: (k) => (store.has(k) ? store.get(k) : null),
+        setItem: (k, v) => store.set(k, String(v))
+    };
+
+    const firstRun = recorrido.migrarProgresoGit(fakeStorage);
+    assert.ok(firstRun.migrated > 0);
+    assert.equal(fakeStorage.getItem('curso_git_ultimo_modulo'), 'GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html');
+    assert.equal(JSON.parse(fakeStorage.getItem('curso_web_last_module')).href, 'GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html');
+
+    const progress = JSON.parse(fakeStorage.getItem('curso_web_progress'));
+    // Módulo migrado
+    assert.equal(progress['GIT y GITHUB/Fundamentos/02-primer-repositorio-y-commits/index.html'].completed, true);
+    // Colisión entre clave antigua (completed: true) y nueva (completed: false) conserva completed: true
+    assert.equal(progress['GIT y GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html'].completed, true);
+    // Evaluación final migrada a Evaluaciones/avanzado.html
+    assert.equal(progress['GIT y GITHUB/Evaluaciones/avanzado.html'].completed, true);
+    // Progreso de otros cursos y ficha de evaluación intactos
+    assert.equal(progress['HTML y CSS/01. HTML/index.html'].completed, true);
+    assert.equal(progress['JAVASCRIPT/PROYECTOS/Kanban/index.html'].completed, false);
+    assert.equal(fakeStorage.getItem('curso_git_ficha_v1_fundamentos'), 'completado');
+
+    // Idempotencia: segunda ejecución no falla ni duplica
+    const secondRun = recorrido.migrarProgresoGit(fakeStorage);
+    assert.equal(JSON.parse(fakeStorage.getItem('curso_web_progress'))['HTML y CSS/01. HTML/index.html'].completed, true);
+    assert.ok(secondRun.migrated >= 0);
+
+    // Datos inválidos / JSON corrupto no lanzan excepciones
+    const corruptStore = new Map([
+        ['curso_web_last_module', '{corrupto'],
+        ['curso_web_progress', '{corrupto']
+    ]);
+    const corruptStorage = {
+        getItem: (k) => (corruptStore.has(k) ? corruptStore.get(k) : null),
+        setItem: (k, v) => corruptStore.set(k, String(v))
+    };
+    assert.doesNotThrow(() => recorrido.migrarProgresoGit(corruptStorage));
+    assert.equal(recorrido.resolverRutaCanonica(null), '');
 });
