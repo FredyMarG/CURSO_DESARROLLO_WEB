@@ -421,8 +421,13 @@ body.course-page {
 
 /* Resalta la tarjeta cuando el puntero o el foco están en uno de sus destinos. */
 .git-portal-main .git-competency-card:is(:hover, :focus-within) {
-    /* El coral corresponde a la identidad Git y no implica que toda la tarjeta sea clicable. */
-    border-color: rgba(240, 80, 50, 0.55);
+    /* El borde transparente permite mostrar el degradado del portal principal sin cambiar su grosor. */
+    border-color: transparent;
+    /* La primera capa conserva la superficie oscura; la segunda dibuja únicamente el contorno índigo, cian y esmeralda. */
+    background: linear-gradient(#111827, #111827) padding-box,
+        linear-gradient(135deg, #6366f1, #38bdf8, #10b981) border-box;
+    /* Un brillo cian discreto acompaña el contorno sin desplazar las tarjetas vecinas. */
+    box-shadow: 0 0 20px rgba(56, 189, 248, .12);
 }
 
 .git-portal-main .git-competency-card h3 {
@@ -472,8 +477,8 @@ body.course-page {
 .git-portal-main .git-competency-group a:is(:hover, :focus-visible) {
     /* El cian identifica el destino activo, como en el resto del portal. */
     color: #8be8ff;
-    /* El subrayado aporta una señal adicional al cambio de color. */
-    text-decoration: underline;
+    /* El fondo y el contorno de interacción sustituyen el subrayado. */
+    text-decoration: none;
 }
 
 .git-portal-main .git-competency-actions {
@@ -520,8 +525,6 @@ body.course-page {
     border-radius: 6px;
     /* El contorno interior no modifica el tamaño ni desplaza los enlaces vecinos. */
     box-shadow: inset 0 0 0 1px rgba(103, 232, 249, .16);
-    /* Conserva una señal textual de interacción además del color. */
-    text-underline-offset: 4px;
 }
 
 .git-portal-main .git-competency-actions a:is(:hover, :focus-visible) {
