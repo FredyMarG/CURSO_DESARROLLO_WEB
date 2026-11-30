@@ -630,12 +630,13 @@ body.git-course-page.git-exercise-index {
     color: #070a13; /* Mantiene contraste sobre naranja. */
 }
 
-/* Contraste del SVG local: el trazo negro original necesita aclararse sobre el fondo oscuro. */
-.git-exercise-index :is(.git-guide-evaluation, #evaluacion) .git-guide-icon {
-    filter: brightness(0) invert(84%) sepia(34%) saturate(1134%) hue-rotate(332deg) brightness(104%); /* Tiñe el icono de naranja claro en reposo. */
+/* Los SVG en línea conservan sus trazos explícitos sin depender de filtros de imagen. */
+.git-exercise-index :is(.git-guide-icon, .git-guide-arrow):is(svg) {
+    opacity: 1; /* Mantiene visible el símbolo en todos los estados. */
+    filter: none; /* Evita que filtros heredados oscurezcan los colores. */
 }
-.git-exercise-index :is(.git-guide-evaluation, #evaluacion) a:is(:hover, :focus-visible) .git-guide-icon {
-    filter: brightness(0); /* Recupera el trazo oscuro sobre el relleno naranja. */
+.git-exercise-index :is(.git-guide-evaluation, #evaluacion) a:is(:hover, :focus-visible) .git-guide-ui-clipboard {
+    stroke: #070a13; /* Contraste oscuro cuando el botón adquiere fondo naranja. */
 }
 /* El documento y los paneles desplazables comparten el acento naranja del tema Git. */
 html:has(body.git-course-page),
