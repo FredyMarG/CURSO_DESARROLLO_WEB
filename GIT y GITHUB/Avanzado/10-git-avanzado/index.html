@@ -130,7 +130,8 @@ git bisect reset</code></pre>
                 <ul class="git-slide-list">
                     <li><strong>Salida `0`:</strong> Git marca el commit como <code>good</code>.</li>
                     <li><strong>Salida `125`:</strong> Git marca el commit como <code>skip</code> (revisión no evaluable, por ejemplo no compila).</li>
-                    <li><strong>Cualquier otra salida (`1..127`):</strong> Git marca el commit como <code>bad</code>.</li>
+                    <li><strong>Salidas <code>1–124</code>, <code>126</code> y <code>127</code>:</strong> están en el intervalo documentado de <code>bad</code>. Usa <code>1</code> para indicar deliberadamente que la prueba detectó el defecto.</li>
+                    <li><strong>Fuera del intervalo <code>0–127</code>:</strong> Git aborta la automatización.</li>
                 </ul>
                 <p class="git-subnote">Precaución: si omites muchas revisiones con <code>skip</code>, el resultado puede señalar varios candidatos posibles.</p>
             </div>
@@ -241,7 +242,7 @@ git cherry-pick --continue   # o git cherry-pick --abort</code></pre>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="c" data-ok="Exacto: el código 125 indica revisión no evaluable (skip)." data-err="En git bisect run, 0 es bueno, 125 es skip y otros distintos de 0 son malos.">
+                <div class="quiz-question" data-answer="c" data-ok="Exacto: el código 125 indica revisión no evaluable (skip)." data-err="En git bisect run, 0 es bueno y 125 omite la revisión. Por ejemplo, devuelve 125 si esa revisión no compila y la prueba necesita un binario.">
                     <div class="quiz-q-title">2. En git bisect run, ¿qué código de salida indica que un commit debe omitirse (skip)?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">0</button>

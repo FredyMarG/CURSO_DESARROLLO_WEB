@@ -239,7 +239,7 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
                     <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
                 </div>
 
-                <div class="quiz-question" data-answer="b" data-ok="Correcto: git add mueve los cambios al Staging Area." data-err="git add selecciona los cambios para el próximo commit.">
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: git add registra en el índice la versión actual de la ruta para el próximo commit." data-err="git add prepara el contenido actual en el índice y lo conserva en el directorio de trabajo.">
                     <div class="quiz-q-title">1. ¿Qué comando prepara los cambios antes de hacer commit?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">git push</button>
@@ -248,11 +248,11 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Exacto: evita rastrear node_modules, .env o archivos temporales." data-err=".gitignore excluye rutas del seguimiento de Git.">
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: .gitignore puede excluir archivos aún sin rastrear, como .env o archivos temporales. Los archivos ya rastreados mantienen su seguimiento." data-err=".gitignore define patrones para ignorar rutas sin rastrear. Si la ruta ya está en el índice, Git sigue detectando sus cambios.">
                     <div class="quiz-q-title">2. ¿Para qué sirve el archivo .gitignore?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Para borrar archivos del disco duro</button>
-                        <button class="quiz-option" data-opt="b">Para indicar qué archivos no debe rastrear Git</button>
+                        <button class="quiz-option" data-opt="b">Para indicar qué archivos aún sin rastrear debe ignorar Git</button>
                         <button class="quiz-option" data-opt="c">Para cifrar contraseñas automáticamente</button>
                     </div>
                     <div class="quiz-feedback" role="status"></div>

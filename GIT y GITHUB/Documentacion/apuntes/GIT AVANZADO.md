@@ -39,7 +39,7 @@ git bisect good                # o: git bisect bad  (o: git bisect skip si no es
 git bisect reset
 ```
 
-- Con **`git bisect run <comando>`**, Git automatiza el proceso: código de salida `0` = *good*, `125` = *skip* (revisión no evaluable), cualquier otro código (`1..127`) = *bad*.
+- Con **`git bisect run <comando>`**, Git automatiza el proceso. El código `0` indica *good* y `125` indica *skip* (revisión no evaluable). Las salidas `1–124`, `126` y `127` están en el intervalo documentado de *bad*. Una salida fuera de `0–127` aborta la automatización. En tu script reserva `1` para un defecto detectado y comprueba que puedes ejecutar sus dependencias antes de empezar. La consola puede devolver `126` o `127` si no consigue ejecutar o encontrar un comando.
 - **Precaución:** si usas `skip` en varias revisiones seguidas, Git puede devolver un conjunto de candidatos en lugar de un único culpable.
 
 ---
