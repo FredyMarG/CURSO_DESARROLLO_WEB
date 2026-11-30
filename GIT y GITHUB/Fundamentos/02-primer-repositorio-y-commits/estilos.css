@@ -24,9 +24,9 @@
 .m02-sim-actions {
     /* Activa Flexbox para alinear los botones del flujo en fila horizontal. */
     display: flex;
-    /* Separa cada botón con 8 píxeles de espacio horizontal y vertical. */
+    /* gap separa elementos y líneas flex sin añadir márgenes exteriores al contenedor. */
     gap: 8px;
-    /* Permite que los botones bajen a otra fila en pantallas estrechas sin desbordar. */
+    /* flex-wrap: wrap crea otra línea cuando los tamaños de los botones y los gaps no caben en la fila disponible. */
     flex-wrap: wrap;
     /* Deja 12 píxeles de margen inferior antes del panel de estado del repositorio. */
     margin-bottom: 12px;
@@ -46,7 +46,7 @@
     margin-top: 8px;
     /* Reduce el tamaño de fuente a 0.9 rem para indicar jerarquía secundaria. */
     font-size: 0.9rem;
-    /* Atenúa levemente la opacidad al 90 % para diferenciarla del contenido principal. */
+    /* opacity: .9 atenúa toda la nota y sus descendientes sin alterar sus dimensiones; comprobar contraste al cambiar el fondo. */
     opacity: 0.9;
 }
 

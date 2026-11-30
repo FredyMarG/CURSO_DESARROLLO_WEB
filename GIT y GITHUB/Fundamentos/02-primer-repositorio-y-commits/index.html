@@ -11,11 +11,11 @@
     <title>Primer Repositorio y Commits — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas, quiz y vista general (#progressBar, #overviewModal). -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- defer descarga el motor sin bloquear el análisis del HTML y lo ejecuta después de construir el DOM; así puede localizar las diapositivas por sus atributos data-slide. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos. -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Los scripts clásicos defer conservan el orden del documento; course-polish.js se ejecuta después del motor para complementar sus controles. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Hoja de estilos propia del Módulo 02 (traslada los estilos inline previos y se comenta línea por línea). -->
     <link rel="stylesheet" href="estilos.css" />
@@ -58,6 +58,7 @@
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Primer Repositorio y Commits">
             <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <!-- details ofrece un desplegable nativo sin JavaScript; summary es su control accesible y los párrafos explicitan las competencias. -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Antes:</strong> Distinguir alcance local, global y carpeta de trabajo.</p>
@@ -71,6 +72,7 @@
                 </div>
                 <h1 class="hero-title">Primer Repositorio y Commits</h1>
                 <p class="hero-subtitle">Domina el ciclo de vida de los archivos en Git: Working Directory, Staging Area y Repository con git init, status, add, commit y .gitignore.</p>
+                <!-- La rejilla organiza accesos temáticos; data-jump guarda el número de diapositiva que interpreta el motor y no es una URL. -->
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">📁</div>
@@ -104,6 +106,7 @@
             </div>
             <div class="glass-card">
                 <p class="m02-intro-text">Un <strong>repositorio</strong> es una carpeta cuyo historial controla Git. Al ejecutar <code>git init -b main</code>, Git crea la subcarpeta oculta <code>.git</code>, donde guarda commits, configuración local y metadatos del proyecto.</p>
+        <!-- pre conserva espacios y saltos de línea de la terminal; code identifica semánticamente el fragmento, que el navegador muestra sin ejecutar. -->
         <pre class="code-box"><code>mkdir mi-portafolio
 cd mi-portafolio
 git init -b main
@@ -120,7 +123,8 @@ git status</code></pre>
             </div>
             <div class="glass-card">
                 <p class="m02-intro-text">Git distingue archivos <strong>no rastreados</strong> (nuevos que aún no están en el historial) de archivos <strong>rastreados</strong> (modificados o preparados). Cada archivo recorre tres áreas:</p>
-                <table class="compare-table">
+                <!-- table representa datos comparativos; thead agrupa encabezados th y tbody contiene las filas de datos td. CSS controla la presentación sin cambiar su semántica. -->
+        <table class="compare-table">
           <thead><tr><th>Área</th><th>Qué contiene</th><th>Comando que la mueve</th></tr></thead>
           <tbody>
             <tr><td><strong>1. Directorio de trabajo (Working Directory)</strong></td><td>Archivos en disco (sin rastrear <code>??</code> o modificados sin preparar <code>M</code>)</td><td>Editas o creas archivos en la carpeta</td></tr>

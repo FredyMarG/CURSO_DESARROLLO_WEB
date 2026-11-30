@@ -11,11 +11,11 @@
     <title>Introducción y Configuración — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas, quiz y laboratorio (controla navegación, #progressBar y #overviewModal). -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- defer descarga el motor sin bloquear el análisis del HTML y lo ejecuta después de construir el DOM; así puede localizar las diapositivas por sus atributos data-slide. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos. -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Los scripts clásicos defer conservan el orden del documento; course-polish.js se ejecuta después del motor para complementar sus controles. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Hoja de estilos propia del Módulo 01 (reemplaza los atributos style en línea y se comenta línea por línea). -->
     <link rel="stylesheet" href="estilos.css" />
@@ -58,6 +58,7 @@
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Introducción y Configuración">
             <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <!-- details ofrece un desplegable nativo sin JavaScript; summary es su control accesible y los párrafos explicitan las competencias. -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Antes:</strong> Abre PowerShell o Bash. Ejecuta <code>Get-Location</code> o <code>pwd</code> para ver la carpeta actual. Usa <code>Set-Location "Mi práctica"</code> en PowerShell o <code>cd "Mi práctica"</code> en Bash para entrar en tu carpeta de ejercicios. Repite la comprobación y ejecuta <code>git --version</code>.</p>
@@ -71,6 +72,7 @@
                 </div>
                 <h1 class="hero-title">Introducción y Configuración</h1>
                 <p class="hero-subtitle">Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y llaves SSH desde el primer día.</p>
+                <!-- La rejilla organiza accesos temáticos; data-jump guarda el número de diapositiva que interpreta el motor y no es una URL. -->
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">🧠</div>
@@ -104,6 +106,7 @@
             </div>
             <div class="glass-card">
                 <p class="m01-intro-text"><strong>Git</strong> es un <strong>sistema de control de versiones distribuido</strong> creado por Linus Torvalds en 2005. Registra la evolución de tus archivos mediante instantáneas en el tiempo, permitiéndote comparar versiones, recuperar estados anteriores y colaborar sin pisar el trabajo de otros.</p>
+        <!-- table representa datos comparativos; thead agrupa encabezados th y tbody contiene las filas de datos td. CSS controla la presentación sin cambiar su semántica. -->
         <table class="compare-table">
           <thead><tr><th>Sin Git (carpetas manuales)</th><th>Con Git (profesional)</th></tr></thead>
           <tbody>
@@ -144,6 +147,7 @@
             </div>
             <div class="glass-card">
                 <p class="m01-intro-text">Antes de crear tu primer repositorio, verifica que Git esté instalado (en Windows puedes usar <strong>PowerShell</strong> o <strong>Git Bash</strong>: ambos ejecutan el mismo binario) y conoce los niveles de configuración.</p>
+        <!-- pre conserva espacios y saltos de línea de la terminal; code identifica semánticamente el fragmento, que el navegador muestra sin ejecutar. -->
         <pre class="code-box"><code># 1. Comprobar versión instalada (PowerShell y Git Bash)
 git --version
 # Diagnóstico de ruta: Get-Command git -All (PowerShell) | command -v git (Bash)

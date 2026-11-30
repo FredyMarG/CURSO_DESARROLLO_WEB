@@ -24,7 +24,7 @@
 .m01-sim-grid {
     /* Activa CSS Grid para distribuir los campos en columnas flexibles. */
     display: grid;
-    /* Crea tantas columnas de al menos 220 px como quepan en el ancho disponible. */
+    /* auto-fit repite columnas mientras caben y colapsa las vacías; minmax fija 220 px de mínimo y 1fr reparte el espacio sobrante. */
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     /* Mantiene una separación uniforme de 12 píxeles entre filas y columnas. */
     gap: 12px;
@@ -70,7 +70,7 @@
     font-size: 0.9rem;
     /* Usa un tono ámbar claro (#fcd34d) legible sobre fondo oscuro para advertencias no bloqueantes. */
     color: #fcd34d;
-    /* Evita que el contenedor colapse cuando no hay advertencias visibles. */
+    /* 1.2em se calcula con el tamaño de letra del aviso; reserva una línea aproximada aunque no tenga texto para reducir desplazamientos. */
     min-height: 1.2em;
 }
 
@@ -80,7 +80,7 @@
     margin-top: 8px;
     /* Tamaño de texto de 0.9 rem para notas complementarias sin competir con el bloque de comandos. */
     font-size: 0.9rem;
-    /* Atenúa ligeramente la opacidad al 90 % para jerarquía visual secundaria. */
+    /* opacity: .9 compone todo el elemento, incluidos sus descendientes, con el fondo; no cambia el espacio que ocupa. */
     opacity: 0.9;
 }
 

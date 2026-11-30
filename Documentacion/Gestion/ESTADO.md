@@ -315,3 +315,8 @@ Rol: IA pedagógica y técnica. Se precisaron comentarios de envío local, persi
 ### H-081 — simulación, recuperación y lector de apuntes
 
 Rol: IA pedagógica y técnica. Se precisan comentarios sobre análisis de comandos, criterios de recuperación y distribución CSS del lector. Se mantiene intacto el comportamiento ejecutable. La CI de f9ec515 finalizó correctamente; las dos revisiones posteriores estaban en curso al consultarlas. No se acredita todavía inspección exhaustiva ni cierre de H-081. H-082, H-083 y métricas de rendimiento siguen pendientes.
+
+
+### H-081 — HTML y CSS de Fundamentos 01 y 02
+
+Rol: IA pedagógica y técnica. Se revisaron y precisaron comentarios de los cuatro archivos locales HTML y CSS de los dos primeros módulos: orden de ejecución defer, data-jump, semántica de details/summary, tablas y pre/code, auto-fit, minmax, Flexbox, gap y opacidad. No se modificaron declaraciones ni comportamiento. CI de 232eb6d y d70d61d concluida correctamente; la revisión 02ffa81 estaba en curso al iniciar la intervención. La inspección no certifica la totalidad de H-081; quedan otros módulos, ejercicios, proyectos y laboratorios, pruebas del commit y los pendientes H-082/H-083.
