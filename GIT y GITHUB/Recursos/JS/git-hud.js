@@ -102,7 +102,7 @@
             const description = document.createElement('p');
             // Vincula el párrafo con la tipografía y el espaciado de la descripción común.
             description.className = 'git-exercise-description';
-            // El acceso opcional permite una ficha sin entrada de catálogo y evita mostrar undefined.
+            // current?.desc devuelve undefined si no hay descriptor; || sustituye ese valor por texto vacío antes de escribir en el DOM.
             description.textContent = current?.desc || '';
             // Inserta primero la etiqueta; el título y descripción se añaden según la estructura original.
             header.append(badge);
@@ -137,7 +137,7 @@
         }
     }
 
-    // Comprueba si el usuario activó el filtro exclusivo de Git en la sesión actual.
+    // Lee la preferencia del expositor de proyectos para elegir el destino del último proyecto; no modifica el progreso académico.
     let isGitOnly = false;
     // sessionStorage puede estar bloqueado en file:// o por políticas de privacidad; en ese caso se conserva el recorrido general.
     try { isGitOnly = sessionStorage.getItem('cursoProjectScope') === 'git'; } catch (_) {}
@@ -162,7 +162,7 @@
     // Sustituye únicamente los emojis de navegación por SVG locales, manteniendo las etiquetas textuales.
     const navIcons = {'📘':'book','🏠':'home','🧪':'lab','🚀':'folder','📋':'clipboard','⬅':'left','➡':'right'};
     const addNavLabel = (element, label) => {
-        // Identifica el símbolo inicial o final sin modificar el nombre de la actividad.
+        // Object.keys obtiene los símbolos admitidos y find devuelve el primero situado al inicio o final de la etiqueta, o undefined si no existe.
         const symbol = Object.keys(navIcons).find(key => label.startsWith(key + ' ') || label.endsWith(' ' + key));
         if (!symbol) { element.textContent = label; return; } // Conserva etiquetas que no tienen símbolo.
         const icon = document.createElement('img'); // Crea un icono decorativo sin HTML dinámico.
@@ -179,7 +179,7 @@
     const makeBtn = (href, text, titleAttr = '') => {
         // Crea el elemento <a>.
         const a = document.createElement('a');
-        // Aplica la clase visual de botón del HUD.
+        // Asigna la clase de presentación al enlace nativo; conserva su navegación y su comportamiento por teclado.
         a.className = 'ej-hud-btn';
         // Asigna el destino ya codificado.
         a.href = href;

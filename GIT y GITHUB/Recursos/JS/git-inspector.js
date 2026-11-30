@@ -50,9 +50,9 @@
      * @returns {object[]} Reglas ordenadas por aparición.
      */
     function compile(text, scope = '') {
-        // flatMap conserva los números originales y omite líneas que no producen una regla.
+        // flatMap concatena los arreglos devueltos por cada línea: [] descarta comentarios y [regla] conserva una entrada con su número original.
         return text.split(/\r?\n/).flatMap((line, index) => {
-            // Los espacios escapados son parte del nombre y los demás espacios finales se descartan.
+            // El lookbehind negativo (?<!\\) exige que el primer espacio de la coincidencia no esté precedido de una barra invertida; $ limita el recorte al final.
             const rule = line.replace(/(?<!\\) +$/, '');
             // Una línea vacía, un comentario o un operador sin patrón no seleccionan ningún archivo.
             if (!rule || rule.startsWith('#') || rule === '!' || rule === '/') return [];
@@ -109,7 +109,7 @@
             // Si el directorio sigue visible, vuelve a evaluar las reglas para el siguiente nivel de la ruta.
             if (isDirectory) decision = null;
         }
-        // El patrón ayuda a explicar el diagnóstico incluso cuando el índice conserva la ruta.
+        // La doble negación convierte decision en booleano; la regla coincide como exclusión únicamente si existe y no es negativa.
         const matched = !!decision && !decision.negate;
         // Una ruta rastreada conserva su entrada aunque su nombre coincida con la regla informada.
         return { tracked, ignored: matched && !tracked, rule: decision?.rule, line: decision?.index, scope: decision?.scope };
@@ -133,7 +133,7 @@
         }
         // Los paréntesis solo aparecen si declaraste ámbito. Una incompatibilidad prima sobre el tipo.
         const message = type + (scope ? '(' + scope + ')' : '') + (breaking ? '!' : '') + ': ' + description.trim();
-        // Da prioridad a una ruptura de compatibilidad y luego distingue una funcionalidad de una corrección.
+        // Los ternarios encadenados comprueban primero breaking, después feat y fix. Devuelven una sugerencia, no cambian la versión real.
         const bump = breaking ? 'MAJOR' : type === 'feat' ? 'MINOR' : type === 'fix' ? 'PATCH' : 'Sin incremento automático';
         // Devuelve la cabecera válida junto con el incremento sugerido, sin modificar ningún repositorio.
         return { ok: true, message, bump };

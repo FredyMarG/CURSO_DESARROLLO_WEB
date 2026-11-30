@@ -350,3 +350,8 @@ Rol: IA pedagógica y técnica. Se organizaron bloques de pistas y casos evaluat
 ### H-081 — precisión de comentarios en simuladores de ejercicios
 
 Rol: IA pedagógica y técnica. Se precisaron comentarios en los controladores de terminal, conflictos y rebase y en el CSS de la terminal. Se explican DOM, eventos, persistencia, validación, reset CSS, unidades y distribución. Sin cambios intencionales en instrucciones ejecutables. CI de 5564beb y de los commits de proyectos aprobada; pendiente validar esta revisión y completar archivos locales restantes. H-081 continúa abierto.
+
+
+### H-081 — revisión de controladores y motores compartidos
+
+Rol: IA pedagógica y técnica. CI satisfactoria en ed3eaa8, f6076bc y d1fd5ec, que abarcan CSS/JS propios de ejercicios, proyectos y laboratorios. Se precisaron comentarios de diagramas, inspector, HUD y lecciones sobre expresiones regulares, arreglos, Map, Set, persistencia y DOM. No se modificó intencionalmente la lógica ejecutable. Pendiente CI del nuevo commit y auditoría semántica exhaustiva de los demás motores, estilos, rendimiento y accesibilidad. H-081, H-082 y H-083 permanecen abiertos.

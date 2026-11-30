@@ -173,7 +173,7 @@
         if (!step) return { position, message: 'La práctica ya está completada. Puedes reiniciarla.' };
         // Si la acción coincide con la esperada (índice 1), avanza un paso y devuelve la explicación (índice 3).
         if (step[1] === action) return { position: position + 1, message: step[3] };
-        // Busca si la acción corresponde a un distractor conocido para dar una pista específica.
+        // find devuelve la primera alternativa cuya etiqueta coincide exactamente; si no existe, devuelve undefined y se usa la orientación general.
         const distractor = scenario.distractors.find(option => option[0] === action);
         // Mantiene la posición actual y muestra la razón del distractor o un mensaje genérico de guía.
         return { position, message: distractor ? distractor[1] : 'Esta operación no satisface la comprobación actual. Revisa el estado anterior.' };
@@ -192,7 +192,7 @@
     const slideIndicator = root.document.getElementById('jrSlideInd');
     // El encadenamiento opcional evita una excepción en páginas sin indicador de diapositivas.
     slideIndicator?.setAttribute('role', 'status');
-    // Convierte el atributo `data-git-lesson` (1..13) en número para indexar el arreglo base cero.
+    // dataset expone los atributos data-* como cadenas; Number convierte el identificador a número y después se resta uno para indexar desde cero.
     const number = Number(host.dataset.gitLesson);
     // Selecciona el escenario correspondiente al módulo actual.
     const scenario = scenarios[number - 1];
@@ -204,7 +204,7 @@
     let position = 0;
     // Aísla la lectura y conversión del dato persistido: un error de acceso o JSON inválido deja position en cero.
     try {
-        // Lee y parsea la posición guardada previamente en `localStorage`.
+        // getItem devuelve una cadena o null; JSON.parse recupera el valor y la comprobación siguiente rechaza tipos y posiciones no válidos.
         const saved = JSON.parse(root.localStorage.getItem(key));
         // Valida que el dato recuperado sea un entero dentro del rango válido de pasos del escenario.
         if (Number.isInteger(saved) && saved >= 0 && saved <= scenario.steps.length) position = saved;
@@ -260,7 +260,7 @@
         actions.querySelectorAll('button').forEach(button => { button.disabled = !step; });
     }
 
-    // Usa un `Set` para deduplicar etiquetas si una misma operación aparece en varios pasos.
+    // map extrae las etiquetas de ambos arreglos, ... combina los resultados y Set conserva solo la primera aparición de cada texto.
     const labels = new Set([...scenario.steps.map(step => step[1]), ...scenario.distractors.map(option => option[0])]);
     // Crea un botón interactivo por cada decisión disponible en el escenario.
     for (const label of labels) {

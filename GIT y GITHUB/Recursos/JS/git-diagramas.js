@@ -12,7 +12,7 @@
     // Activa el modo estricto para prevenir errores silenciosos o variables globales accidentales.
     'use strict';
 
-    // Expresión regular que captura nodos con corchetes A[texto] o llaves B{pregunta} y su texto visible.
+    // Las dos alternativas capturan identificador y etiqueta en grupos distintos; la bandera g permite recorrer todas las declaraciones con matchAll.
     const nodeToken = /\b([A-Za-z][A-Za-z0-9]*)\[(.*?)\]|\b([A-Za-z][A-Za-z0-9]*)\{(.*?)\}/g;
 
     // Expresión regular que analiza cada línea de transición: origen, condición opcional y destino.
@@ -24,16 +24,16 @@
      * @returns {string[]} Relaciones listas para leer. Vacío si el bloque usa otra sintaxis.
      */
     function describe(source) {
-        // Divide el bloque en la primera línea (tipo de diagrama) y el resto de líneas de aristas.
+        // trim elimina espacios exteriores; split admite saltos LF y CRLF. La desestructuración separa la cabecera y reúne las demás líneas con ...lines.
         const [kind, ...lines] = source.trim().split(/\r?\n/);
         // Solo procesa diagramas de flujo horizontales (LR) o verticales (TD); otros formatos quedan intactos.
         if (!/^flowchart\s+(?:LR|TD)$/.test(kind)) return [];
 
-        // Primero recopila un mapa identificador -> etiqueta legible para reutilizarlo en nodos sin corchetes.
+        // matchAll entrega grupos de captura; Array.from convierte cada coincidencia en un par [identificador, etiqueta] que Map permite consultar por clave.
         const labels = new Map(Array.from(source.matchAll(nodeToken), match => [match[1] || match[3], match[2] || match[4]]));
         // Filtra líneas vacías y evalúa cada línea contra el patrón de arista esperado.
         const edges = lines.filter(line => line.trim()).map(line => edgeToken.exec(line.trim()));
-        // Si alguna línea no coincide con la sintaxis soportada, aborta devolviendo arreglo vacío.
+        // exec devuelve null al no coincidir; some detecta cualquier línea incompatible y evita representar parcialmente un flujo desconocido.
         if (edges.some(edge => !edge)) return [];
 
         // Construye frases "Origen · condición → Destino" comprensibles para lectores de pantalla y sin colores.
