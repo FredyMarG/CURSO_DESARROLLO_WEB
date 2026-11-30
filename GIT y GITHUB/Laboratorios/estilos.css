@@ -6,9 +6,9 @@ body.lab-page {
     --border: rgba(255, 255, 255, 0.14); /* Delimita tarjetas y botones con el mismo borde fino del índice. */
     --text: #f1f5f9; /* Mantiene texto claro de alto contraste sobre el fondo oscuro. */
     --muted: #94a3b8; /* Iguala el gris azulado de las descripciones de la referencia visual. */
-    --polish-accent: #f05032; /* Usa el coral característico de Git como acento principal por defecto. */
-    --polish-accent-2: #fb923c; /* Usa ámbar cálido para foco de teclado y degradados secundarios. */
-    --polish-bg-tint: rgba(240, 80, 50, 0.14); /* Tiñe suavemente los bloques de resultado en coral Git. */
+    --polish-accent: var(--tech-accent, #f05032); /* Toma el naranja rojizo de Git desde tech-themes.css. */
+    --polish-accent-2: var(--tech-accent-2, #fb923c); /* Toma el acento secundario cálido para foco y degradados. */
+    --polish-bg-tint: var(--tech-accent-soft, rgba(240, 80, 50, 0.14)); /* Tiñe suavemente los bloques de resultado en coral Git. */
     background: var(--bg); /* Pinta el fondo completo de la página en azul noche profundo. */
     color: var(--text); /* Hereda el color claro principal en toda la vista del laboratorio. */
     font-family: var(--git-label-font); /* Aplica Outfit Git a toda la página igual que en el índice y guías. */

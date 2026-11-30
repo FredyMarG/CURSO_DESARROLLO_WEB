@@ -12,6 +12,8 @@
     <link rel="icon" type="image/svg+xml" href="../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Plantilla base compartida de superficies y accesibilidad de la academia. -->
     <link rel="stylesheet" href="../RESOURCES COURSE/plantilla/course-layout.css">
+    <!-- Tokens centralizados de identidad cromática por tecnología (curso piloto Git). -->
+    <link rel="stylesheet" href="../RESOURCES COURSE/plantilla/tech-themes.css">
     <!-- El índice usa la misma copia local de Outfit que Laboratorios y Documentación. -->
     <link rel="stylesheet" href="Recursos/CSS/git-label-font.css">
     <!-- Hoja de estilos propia del índice trasladada a Recursos/CSS/git-portal.css (H-041) y comentada línea por línea. -->
@@ -21,8 +23,8 @@
     <!-- Registra el último módulo visitado, migra rutas históricas en localStorage y muestra estado de evaluaciones. -->
     <script src="Recursos/JS/git-recorrido.js" defer></script>
 </head>
-<!-- course-page activa los estilos base del tema oscuro del curso. -->
-<body class="course-page">
+<!-- course-page activa los estilos base del tema oscuro y data-tech="git" aplica la identidad cromática de Git. -->
+<body class="course-page" data-tech="git">
     <!-- Halos ambientales decorativos posicionados detrás del contenido principal. -->
     <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-2" aria-hidden="true"></div>

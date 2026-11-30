@@ -9,7 +9,7 @@
             --bg: #070a13; /* Fondo oscuro principal */
             --card: rgba(16, 24, 42, 0.86); /* Fondo translúcido para paneles coherente con el índice */
             --border: rgba(255, 255, 255, 0.14); /* Borde fino semitransparente igual que el índice */
-            --primary: #f05032; /* Naranja coral de Git para resaltar navegación y encabezados. */
+            --primary: var(--tech-accent, #f05032); /* Naranja rojizo de Git tomado de tech-themes.css para navegación y encabezados. */
             --cyan: #38bdf8; /* Azul cian para acentos y subtítulos */
             --text: #f1f5f9; /* Color de texto principal claro */
             --muted: #94a3b8; /* Color de texto secundario igual que la descripción de tarjeta */

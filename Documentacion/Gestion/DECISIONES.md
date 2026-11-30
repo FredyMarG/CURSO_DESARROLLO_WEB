@@ -75,3 +75,8 @@ El propietario prioriza material, documentación, ejercicios, solucionarios, lab
 La actualización del propietario sustituye el momento de inicio visual de D-007. Primero se cierran H-067 a H-080 y se obtiene aprobación educativa de Git y GitHub. Después, en su propia fase, se perfecciona su interfaz y la relación con el portal, sin depender de la aprobación previa de los demás cursos.
 
 La fase visual comienza con una propuesta de identidad, componentes y reutilización basada en los recursos de `RESOURCES COURSE/`. Los cambios a recursos compartidos esperan aprobación de esa propuesta y deben pasar regresión en los demás cursos. Para reutilizar el modelo en otros cursos se requiere aprobación integral del contenido, documentación, ejercicios, proyectos, evaluaciones, organización, interfaz y funcionamiento. D-006 sigue vigente para la futura separación de la infraestructura avanzada y la gestión.
+
+## D-017 — Estándar Visual Permanente por Tecnología (`tech-themes.css`)
+- **Fecha:** 2026-11-30
+- **Decisión:** Conservar la estética oscura y tipografía `Outfit` actuales de `CURSO_DESARROLLO_WEB`, centralizando los acentos cromáticos por tecnología en `RESOURCES COURSE/plantilla/tech-themes.css` (`[data-tech="..."]`) separados de los niveles (`Fundamentos`, `Intermedio`, `Avanzado`) y de los estados semánticos (`ok`, `warn`, `error`).
+- **Piloto:** Se aplica primero en `GIT y GITHUB` (`data-tech="git"`, naranja rojizo `#f05032` + neutros compatibles de GitHub) y en las cápsulas del portal (`RESOURCES COURSE/portal/app.js` y `style.css`), sin modificar contenido educativo de `HTML y CSS`, `JAVASCRIPT` ni `NODE`, ni crear carpetas para tecnologías futuras.

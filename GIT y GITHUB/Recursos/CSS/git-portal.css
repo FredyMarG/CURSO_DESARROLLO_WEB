@@ -13,10 +13,10 @@
     --git-card: rgba(16, 24, 42, 0.86);
     /* Borde sutil para delimitar tarjetas y botones sin saturar la vista. */
     --git-border: rgba(255, 255, 255, 0.14);
-    /* Acento principal coral característico de Git. */
-    --git-primary: #f05032;
+    /* Acento principal coral característico de Git tomado del sistema centralizado tech-themes.css. */
+    --git-primary: var(--tech-accent, #f05032);
     /* Acento secundario ámbar cálido para degradados e insignias. */
-    --git-amber: #fb923c;
+    --git-amber: var(--tech-accent-2, #fb923c);
     /* Acento cian para enlaces y señales de estado interactivo. */
     --git-cyan: #38bdf8;
     /* Acento esmeralda para el nivel Fundamentos y acciones de inicio. */
