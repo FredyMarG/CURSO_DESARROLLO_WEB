@@ -306,6 +306,8 @@
             save();
             // Refresca el estado, objetivo y estado habilitado de los botones.
             render();
+            // Al deshabilitar las decisiones finales, lleva el foco a la próxima práctica o al control de reinicio.
+            if (position === scenario.steps.length) (related || reset).focus();
         });
         // Añade el botón al contenedor de acciones.
         actions.append(button);

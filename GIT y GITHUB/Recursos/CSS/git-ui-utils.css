@@ -67,8 +67,8 @@
 
 /* Descripción breve separada 6 píxeles por debajo del título o enlace superior. */
 .git-lead-muted {
-    /* Aplica el color secundario del tema. */
-    color: var(--muted, #cbd5e1);
+    /* Usa gris claro para conservar la jerarquía del subtítulo incluso sobre la parte cálida del fondo ambiental. */
+    color: #cbd5e1;
     /* Añade 6 píxeles de margen superior. */
     margin-top: 6px;
 }

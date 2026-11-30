@@ -28,10 +28,10 @@
         </header>
         <!-- La lista ordenada refleja qué nivel prepara el siguiente. -->
         <ol class="course-activity-list">
-            <!-- data-git-assessment-result vincula cada indicador al identificador de su evaluación; git-recorrido.js consulta la aprobación local, no la evidencia manual. -->
-            <li><a href="fundamentos.html">Evaluación de Fundamentos</a> · <span data-git-assessment-result="fundamentos"></span></li>
-            <li><a href="intermedio.html">Evaluación de Intermedio</a> · <span data-git-assessment-result="intermedio"></span></li>
-            <li><a href="avanzado.html">Evaluación integradora de Avanzado</a> · <span data-git-assessment-result="final"></span></li>
+            <!-- Cada estado tiene texto inicial para cuando falla el acceso a localStorage. El controlador muestra la aprobación si puede leerla. -->
+            <li><a href="fundamentos.html">Evaluación de Fundamentos</a> · <span data-git-assessment-result="fundamentos">Estado local sin consultar</span></li>
+            <li><a href="intermedio.html">Evaluación de Intermedio</a> · <span data-git-assessment-result="intermedio">Estado local sin consultar</span></li>
+            <li><a href="avanzado.html">Evaluación integradora de Avanzado</a> · <span data-git-assessment-result="final">Estado local sin consultar</span></li>
         </ol>
         <h2>Criterio de dominio</h2>
         <p>Aprueba todas las preguntas del nivel, reproduce el caso con Git real en una carpeta de práctica y justifica los cambios que observes. La plataforma registra la aprobación de preguntas. Contrasta la evidencia de terminal con la rúbrica del proyecto. Para acreditar dominio, conserva y explica las salidas correspondientes al nivel.</p>

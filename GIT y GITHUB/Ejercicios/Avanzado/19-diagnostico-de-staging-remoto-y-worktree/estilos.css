@@ -92,13 +92,13 @@ input {
 }
 /* Botón principal de comprobación */
 .btn {
-    border:0; /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+    border:1px solid var(--cyan); /* Identifica el botón de comprobación con el mismo cian de los resultados informativos. */
     border-radius:8px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
     padding:9px 14px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
     font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
     cursor:pointer; /* Da una pista de interacción al apuntar con ratón; la acción sigue disponible mediante teclado. */
-    background:var(--cyan); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-    color:#070a13; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+    background:#102636; /* Da a la acción un fondo oscuro estable en cada tarjeta de diagnóstico. */
+    color:#e0f2fe; /* Distingue la etiqueta clara sobre el fondo y mantiene el contraste durante la lectura. */
     font-size:.85rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
 }
 /* Botón secundario para pistas y solución */

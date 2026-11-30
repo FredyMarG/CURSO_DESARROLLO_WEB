@@ -14,7 +14,17 @@ Abre el [índice del curso](index.html). Para las prácticas reales instala Git 
 
 Cada módulo tiene una presentación y una guía técnica. La presentación orienta. El [visor de apuntes](Documentacion/index.html) explica detalles y conserva ejemplos, diagramas y solucionarios. Los [ejercicios](Ejercicios/index.html) permiten repetir una competencia. Los [proyectos](Proyectos/index.html) integran varias en un caso y tienen guía y rúbrica. El [centro de laboratorios](Laboratorios/index.html) contiene las instrucciones para Git real.
 
-Termina cada nivel con su [evaluación](Evaluaciones/index.html) y reúne evidencia del proyecto. Leer un módulo registra avance de lectura. Aprobar las preguntas registra el resultado de la evaluación. Para acreditar dominio, contrasta también tus resultados de Git real con los criterios del proyecto.
+Termina cada nivel con su [evaluación](Evaluaciones/index.html) y reúne evidencia del proyecto.
+
+| Estado de aprendizaje | Evidencia |
+| --- | --- |
+| Visitado | El curso recuerda qué módulo abriste por última vez para ofrecer «Continuar». |
+| Estudiado | «Completar lectura» registra que terminaste el recorrido teórico. Comprueba tu comprensión explicando la idea y prediciendo el resultado de un ejemplo. |
+| Practicado | La práctica guiada guarda los pasos resueltos. Reúne los comandos y sus salidas para demostrar la práctica de Git real. |
+| Evaluado | La ficha de nivel guarda la aprobación cuando todas las verificaciones del cuestionario son correctas. |
+| Dominio acreditado | Presenta una solución en Git real, explica tus decisiones y contrasta el resultado con la rúbrica del proyecto. La acreditación se conserva con esas evidencias. |
+
+El avance se guarda por navegador y origen. El respaldo JSON del panel de academia contiene sus propios registros. Las posiciones de las prácticas Git, la última visita y las aprobaciones de fichas usan otras claves locales. Conserva por separado tus bitácoras y evidencias si vas a cambiar de navegador.
 
 ## Estructura
 

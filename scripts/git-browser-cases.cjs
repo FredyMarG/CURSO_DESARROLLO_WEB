@@ -210,6 +210,28 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         click('[data-git-lesson] > div button');
         check('Git: transición del módulo ' + (index + 1),
             read('[data-git-lesson] h3') !== before && Boolean(read('[data-git-lesson] [role=status]')));
+        if (index === 1) {
+            // Prueba los distractores y decisiones en el orden visual hasta completar esta práctica.
+            const options = [...practice.querySelectorAll('.git-lesson-actions button')];
+            for (let attempt = 0; attempt < options.length && options.some(option => !option.disabled); attempt++) {
+                const current = read('.git-lesson-progress');
+                for (const option of options) {
+                    if (option.disabled) continue;
+                    option.focus();
+                    option.click();
+                    if (read('.git-lesson-progress') !== current) break;
+                }
+            }
+            check('Git: al finalizar la práctica el foco pasa al ejercicio relacionado',
+                options.every(option => option.disabled) && page().activeElement === related);
+            await navigate(() => browser().location.reload());
+            check('Git: la finalización de la práctica se conserva tras recargar',
+                [...page().querySelectorAll('.git-lesson-actions button')].every(option => option.disabled));
+            click('.git-lesson-reset');
+            check('Git: reiniciar restaura el progreso y anuncia el estado',
+                read('.git-lesson-progress').startsWith('0 de') &&
+                read('.git-lesson-feedback').includes('Estado inicial restaurado.'));
+        }
         // La interfaz unificada (slides-engine + course-polish) mueve la teoría al carrusel y deja portada, laboratorio y quiz visibles en los 13 módulos.
         const slides = [...page().querySelectorAll('.jr-doc-slide')];
         check('Git: posición del carrusel anunciable en el módulo ' + (index + 1),
@@ -460,6 +482,10 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         final: ['git restore --staged -- app.js', 'Hacer fetch e inspeccionar el grafo', 'git ls-files -u',
             ['Revocar y rotar', 'Revisar uso y alcance'], 'El primer error reproducible en el log del paso', '3.4.6', 'Un blob'],
     };
+    await go(course + 'Evaluaciones/index.html');
+    check('Git: el índice muestra tres evaluaciones pendientes en un perfil nuevo',
+        [...page().querySelectorAll('[data-git-assessment-result]')].filter(result =>
+            result.textContent === 'Pendiente de aprobación').length === 3);
     for (const [level, answers] of Object.entries(attempts)) {
         const path = '/Evaluaciones/' + (level === 'final' ? 'avanzado' : level) + '.html';
         await go(course + path.slice(1));
@@ -512,6 +538,10 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         check('Git: persiste la aprobación de ' + level,
             read(score).includes('aprobado anteriormente'));
     }
+    await go(course + 'Evaluaciones/index.html');
+    check('Git: el índice recupera las tres aprobaciones locales',
+        [...page().querySelectorAll('[data-git-assessment-result]')].filter(result =>
+            result.textContent === 'Aprobada').length === 3);
 
     await go('index.html?filter=ejercicios');
     const portalExercises = [...page().querySelectorAll('#portalContent a.card')]

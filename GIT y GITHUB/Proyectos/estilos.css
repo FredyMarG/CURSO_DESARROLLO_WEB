@@ -140,7 +140,7 @@
         .btn-primary {
             background: linear-gradient(135deg, var(--git), #fb7185); /* Degradado diagonal coral-rosa */
             border-color: transparent; /* Oculta el borde para priorizar el degradado */
-            color: #fff; /* Texto blanco puro para máximo contraste */
+            color: #070a13; /* Distingue los accesos principales sobre el coral y el rosa claros del botón. */
         }
 
         /* Encabezado hero de la exhibición */

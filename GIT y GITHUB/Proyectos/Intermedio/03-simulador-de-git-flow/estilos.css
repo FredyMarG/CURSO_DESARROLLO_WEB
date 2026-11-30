@@ -88,11 +88,14 @@
         .btn:hover {
             border-color:var(--git); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
         }
+        main p a {
+            color: #fdba74; /* Contrasta con las tarjetas oscuras y conserva el subrayado nativo para reconocer el enlace en el texto. */
+        }
         /* Estilos para .btn.primary */
         .btn.primary {
             background:linear-gradient(135deg, #f05032, #fb7185); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
             border-color:transparent; /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
-            color:#fff; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            color:#070a13; /* Mantiene el contraste de la etiqueta de publicación en todo el degradado. */
         }
         /* Estilos para .hero-badge */
         .hero-badge {

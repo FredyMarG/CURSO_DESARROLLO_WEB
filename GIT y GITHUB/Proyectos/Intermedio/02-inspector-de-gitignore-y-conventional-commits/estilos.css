@@ -148,10 +148,14 @@
 
 /* Subtítulo introductorio del Proyecto 02 sin estilo inline en el HTML. */
 .hero-lead {
-    /* Aplica el color atenuado definido en las variables del tema. */
-    color: var(--muted);
+    /* Aclara la descripción para que siga siendo legible sobre el extremo cálido del fondo. */
+    color: #cbd5e1;
     /* Separa el subtítulo 6 píxeles por debajo del enlace superior. */
     margin-top: 6px;
+}
+
+main p a {
+    color: #fdba74; /* Identifica el acceso al proyecto anterior y los enlaces del contenido con contraste sobre el fondo oscuro. */
 }
 
 /* Margen superior compacto para resultados de .gitignore. */
