@@ -54,7 +54,7 @@
 
 /* Subtítulo compacto con texto atenuado y márgenes verticales equilibrados. */
 .git-sub-muted {
-    /* Usa el color secundario del tema. */
+    /* var consulta --muted y usa #cbd5e1 si no hay valor disponible; permite cambiar la paleta sin editar la utilidad. */
     color: var(--muted, #cbd5e1);
     /* Reduce ligeramente el tamaño de fuente a 0.88 rem. */
     font-size: 0.88rem;
@@ -210,7 +210,7 @@
 
 /* Botón de enlace ubicado bajo la cabecera de Documentación. */
 .git-doc-portal-btn {
-    /* Ajusta la distancia respecto al encabezado superior. */
+    /* El margen negativo reduce la separación vertical y puede acercar o solapar el botón con la cabecera. */
     margin-top: -20px;
     /* Separa 30 píxeles del visor de documentos inferior. */
     margin-bottom: 30px;
@@ -232,13 +232,13 @@
 .git-scroll-list {
     /* Limita la altura máxima vertical para evitar tarjetas excesivamente largas. */
     max-height: 250px;
-    /* Activa desplazamiento vertical cuando el contenido supera 250 píxeles. */
+    /* auto muestra desplazamiento vertical solo cuando el contenido excede la altura disponible; no lo recorta sin acceso. */
     overflow-y: auto;
 }
 
 /* Evita que editores o campos excedan el ancho del contenedor padre. */
 .git-max-w-full {
-    /* Limita el ancho máximo al 100% del contenedor. */
+    /* Limita el ancho al del bloque contenedor; con content-box, padding y borde pueden añadir tamaño exterior. */
     max-width: 100%;
 }
 
@@ -250,7 +250,7 @@
 
 /* Campo de ancho completo con relleno cómodo para editores de código/mensajes. */
 .git-full-input {
-    /* Ocupa todo el ancho disponible de la tarjeta. */
+    /* El ancho porcentual se calcula respecto al bloque contenedor; box-sizing determina si incluye el relleno. */
     width: 100%;
     /* Añade 10 píxeles de relleno interno. */
     padding: 10px;

@@ -161,3 +161,7 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 
 - [x] H-081 (parcial): precisar comentarios de inspector, cherry-pick, tipografía y estilos de diapositivas; revisar conversor de diagramas y añadir práctica transversal.
 - [ ] Contrastar los archivos restantes y ejecutar validadores del commit; mantener abiertos H-081, H-082 y H-083 hasta contar con evidencia suficiente.
+
+
+- [x] H-081 parcial: documentación contextual del cuestionario y modelo de recuperación y utilidades CSS.
+- [ ] Validar el commit y continuar la revisión semántica restante.

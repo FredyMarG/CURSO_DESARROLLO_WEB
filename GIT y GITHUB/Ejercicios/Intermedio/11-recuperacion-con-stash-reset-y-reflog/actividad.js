@@ -11,37 +11,57 @@
             {
                 // Nombra el escenario que el estudiante reconoce en los controles.
                 title: "Caso 1: Debes cambiar urgente a otra rama, pero tienes cambios a medias sin commit.",
+                // Describe el estado inicial; no consulta ni modifica un repositorio real.
                 state: "Working Tree: app.js (modificado, sin terminar) | Rama actual: feat/perfil",
+                // Enumera las órdenes candidatas que se muestran como texto en los botones.
                 opts: ["git reset --hard HEAD", "git stash push -m \"wip: perfil\"", "git rm -rf ."],
+                // Índice de la respuesta esperada, empezando en cero.
                 ans: 1,
+                // Explicación que se muestra al acertar el criterio del caso.
                 ok: "✅ Exacto: git stash guarda tus cambios en una pila temporal y deja tu carpeta limpia para cambiar de rama.",
+                // Retroalimentación para orientar un nuevo intento sin ejecutar la orden.
                 err: "❌ Cuidado: reset --hard o rm borrarían tu trabajo sin guardarlo."
             },
             {
                 // Nombra el escenario que el estudiante reconoce en los controles.
                 title: "Caso 2: Agregaste .env por error con git add . (aún NO hiciste commit).",
+                // Describe el estado inicial; no consulta ni modifica un repositorio real.
                 state: "Staging Area: [.env, index.html] | Rama actual: main",
+                // Enumera las órdenes candidatas que se muestran como texto en los botones.
                 opts: ["git restore --staged .env", "git revert HEAD", "git push --force"],
+                // Índice de la respuesta esperada, empezando en cero.
                 ans: 0,
+                // Explicación que se muestra al acertar el criterio del caso.
                 ok: "✅ Correcto: git restore --staged saca el archivo del Staging Area sin borrarlo de tu disco.",
+                // Retroalimentación para orientar un nuevo intento sin ejecutar la orden.
                 err: "❌ No hay commit aún que revertir; usa git restore --staged .env."
             },
             {
                 // Nombra el escenario que el estudiante reconoce en los controles.
                 title: "Caso 3: Hiciste un commit local con un mensaje erróneo y quieres deshacer el commit conservando todo en Staging.",
+                // Describe el estado inicial; no consulta ni modifica un repositorio real.
                 state: "Commits locales (sin push): [c1, c2 \"asdf\"]",
+                // Enumera las órdenes candidatas que se muestran como texto en los botones.
                 opts: ["git reset --hard HEAD~1", "git reset --soft HEAD~1", "git clone"],
+                // Índice de la respuesta esperada, empezando en cero.
                 ans: 1,
+                // Explicación que se muestra al acertar el criterio del caso.
                 ok: "✅ Perfecto: --soft mueve HEAD atrás 1 commit y deja tus cambios listos en Staging.",
+                // Retroalimentación para orientar un nuevo intento sin ejecutar la orden.
                 err: "❌ --hard borraría tus cambios locales; --soft los conserva en Staging."
             },
             {
                 // Nombra el escenario que el estudiante reconoce en los controles.
                 title: "Caso 4: Un commit con un bug YA se subió a main en GitHub y otros compañeros ya hicieron pull.",
+                // Describe el estado inicial; no consulta ni modifica un repositorio real.
                 state: "origin/main: [c1, c2(bug), c3] — Rama compartida",
+                // Enumera las órdenes candidatas que se muestran como texto en los botones.
                 opts: ["git reset --hard HEAD~2", "git revert <hash-c2>", "git rebase -i HEAD~3"],
+                // Índice de la respuesta esperada, empezando en cero.
                 ans: 1,
+                // Explicación que se muestra al acertar el criterio del caso.
                 ok: "✅ Muy bien: git revert crea un nuevo commit inverso sin reescribir la historia compartida.",
+                // Retroalimentación para orientar un nuevo intento sin ejecutar la orden.
                 err: "❌ En ramas compartidas ya subidas, nunca reescribas historia con reset o rebase; usa git revert."
             }
         ];
@@ -52,25 +72,25 @@
         SCENARIOS.forEach((sc, idx) => {
             // Bloque contenedor de un caso individual con separador visual excepto en el último.
             const box = document.createElement("div");
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Separa cada pregunta de la siguiente con 22px de margen externo.
             box.style.marginBottom = "22px";
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Reserva 18px de espacio interior debajo de las opciones y la retroalimentación.
             box.style.paddingBottom = "18px";
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Dibuja un separador solo si existe otra pregunta después; idx comienza en cero.
             box.style.borderBottom = idx < SCENARIOS.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none";
             // Muestra el título del caso y la caja de estado del repositorio.
             box.innerHTML = `<h2 style="font-size:1.05rem;">${sc.title}</h2><div class="state-box">${sc.state}</div>`;
             // Elemento de retroalimentación debajo de las opciones de respuesta.
             const fb = document.createElement("div");
-            // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+            // Vincula el contenedor de retroalimentación con sus reglas CSS.
             fb.className = "fb";
             // Crea un botón por cada comando candidato definido en `sc.opts`.
             sc.opts.forEach((optText, oIdx) => {
                 // Botón de opción sin envío de formulario.
                 const btn = document.createElement("button");
-                // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+                // Evita el envío accidental de un formulario si el botón se reutiliza dentro de uno.
                 btn.type = "button";
-                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                // Asigna la clase común que permite estilizar y localizar las opciones de este caso.
                 btn.className = "opt";
                 // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
                 btn.textContent = optText;
@@ -84,7 +104,7 @@
                     btn.classList.add(right ? "ok" : "err");
                     // Muestra la explicación correspondiente y ajusta el color del mensaje.
                     fb.textContent = right ? sc.ok : sc.err;
-                    // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+                    // Refuerza visualmente el resultado; el mensaje textual también distingue acierto y error.
                     fb.style.color = right ? "#6ee7b7" : "#fca5a5";
                 };
                 // Monta los nodos preparados para que aparezcan en la región correspondiente.

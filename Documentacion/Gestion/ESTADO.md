@@ -275,3 +275,8 @@ Se revisaron cinco controladores y se ampliaron comentarios en tres de ellos. Se
 ### Revisión adicional H-081
 
 Cinco recursos inspeccionados, cuatro con comentarios ampliados y una actividad optativa añadida a la matriz. Sin ejecución de pruebas en esta intervención; no se acredita el cierre del piloto.
+
+
+### H-081 — ampliación de recuperación
+
+Tres archivos revisados y comentados con mayor precisión; actividad de reconstrucción añadida. Pendiente validación técnica y revisión de los archivos restantes.

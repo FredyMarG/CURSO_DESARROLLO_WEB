@@ -597,3 +597,8 @@ Rol: IA pedagógica y ejecutora. H-081: inspeccionados los controladores de mód
 ### Revisión focalizada de recursos compartidos (H-081)
 
 Rol: IA pedagógica y ejecutora. Inspección de git-inspector.js, cherry-pick.js, git-diagramas.js, git-label-font.css y git-slides-extras.css. Se ampliaron comentarios en cuatro archivos sobre comodines, secuencia del simulador, flex y grid; git-diagramas.js se leyó sin cambios. Se incorporó actividad optativa con solución en la matriz. No se alteraron instrucciones ejecutables ni declaraciones CSS. No se ejecutaron validadores o navegador; H-081 sigue abierto.
+
+
+### H-081 — revisión focalizada de recuperación y utilidades
+
+Se revisaron actividad.js y rescate-modelo.js del ejercicio de recuperación, y git-ui-utils.css. Se sustituyeron comentarios genéricos por explicaciones sobre índices, datos, eventos, persistencia, espaciado y dimensionamiento. Se añadió práctica optativa a la matriz. No se modificaron instrucciones ejecutables ni declaraciones CSS; no se ejecutaron pruebas de esta revisión. H-081 permanece abierto.

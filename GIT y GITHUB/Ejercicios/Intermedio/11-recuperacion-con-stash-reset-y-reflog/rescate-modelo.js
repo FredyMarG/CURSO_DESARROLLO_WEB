@@ -64,7 +64,7 @@
         feedback.textContent = message + (complete ? ' · Objetivo verificado.' : '');
         // Guarda el logro únicamente cuando el estado cumple la condición concreta del incidente.
         if (complete) {
-            // Consulta el logro anterior sin impedir la práctica si el navegador restringe el almacenamiento.
+            // Escribe el logro bajo una clave por incidente; si el almacenamiento falla, la comprobación sigue siendo visible.
             try { localStorage.setItem('curso_git_rescate_v1_' + select.value, 'completado'); } catch {}
         }
     }
@@ -75,6 +75,7 @@
         state = model.initial();
         // Reinicia la evidencia de haber guardado el borrador; un intento anterior no acredita el nuevo.
         savedOnce = false;
+        // Ejecuta las tres órdenes en el orden del array para preparar el commit inicial del modelo.
         ['git init', 'git add .', 'git commit -m "base"'].forEach(execute);
         // Prepara un borrador sin confirmar para practicar stash; los otros casos requieren un commit problemático.
         if (select.value === 'stash') {
@@ -83,6 +84,7 @@
         } else {
             // Para `reset` y `revert`, crea un segundo commit `c002` con `cambio problemático`.
             state = model.edit(state, 'app.js', 'cambio problemático');
+            // Prepara el archivo antes de confirmar el segundo snapshot; el commit conserva solo lo que está en el índice.
             ['git add app.js', 'git commit -m "cambio"'].forEach(execute);
             // En `reset`, retrocede `HEAD~1` con `--hard` para que el estudiante rescate `c002` usando `reflog`.
             if (select.value === 'reset') execute('git reset --hard HEAD~1');
@@ -111,9 +113,11 @@
         event.preventDefault();
         // Ejecuta el comando ingresado y registra si en algún momento se usó `stash`.
         const result = execute(command.value);
+        // ||= conserva true tras el primer stash; no exige que la pila permanezca intacta durante todos los pasos.
         savedOnce ||= state.stashes.length > 0;
         // Limpia la entrada y actualiza la vista.
         command.value = '';
+        // Vuelve a calcular el criterio de éxito desde el estado resultante, no desde el texto del comando.
         render(result);
     });
     // Prepara el primer incidente al cargar el script.
