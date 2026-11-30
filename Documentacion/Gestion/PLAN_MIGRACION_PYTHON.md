@@ -1,0 +1,57 @@
+# Plan de Preparación para Migración de Scripts Python a Node.js
+
+> **Estado:** Análisis y preparación completados (Auditoría 15). **Ningún script Python ha sido modificado ni eliminado** hasta recibir autorización explícita.
+
+---
+
+## 1. Inventario, responsabilidad y dependencias de los 4 scripts existentes
+
+| Script | Líneas | Responsabilidad principal | Dependencias (stdlib Python) |
+|---|---|---|---|
+| [scripts/check-links.py](../../scripts/check-links.py) | `217` | Recorre todo el repositorio (excluyendo `.git`, `NODE`), extrae enlaces/recursos de HTML (`HTMLParser`), CSS (`url(...)`) y Markdown (enlaces e inventarios) y verifica existencia local y anclas `#id`. | `argparse`, `posixpath`, `re`, `collections.Counter`, `html.parser.HTMLParser`, `pathlib.Path`, `urllib.parse` |
+| [scripts/validate-catalog.py](../../scripts/validate-catalog.py) | `129` | Valida `RESOURCES COURSE/academy/catalog.json` (esquema, duplicados, rutas físicas existentes, conteos por categoría `documentación`/`ejercicio`/`proyecto`, coherencia con `check-links.py` si aplica). | `argparse`, `json`, `re`, `collections.Counter`, `importlib`, `pathlib.Path`, `PurePosixPath` |
+| [scripts/check-frontend-syntax.py](../../scripts/check-frontend-syntax.py) | `100` | Valida sintaxis de todos los `.js` mediante `node --check` en paralelo (`ThreadPoolExecutor`) y todos los `.json` del curso con `json.loads`. | `argparse`, `json`, `os`, `posixpath`, `re`, `subprocess`, `concurrent.futures.ThreadPoolExecutor`, `importlib`, `pathlib.Path`, `urllib.parse` |
+| [scripts/test_validators.py](../../scripts/test_validators.py) | `149` | Suite unitaria (`unittest`, `9` pruebas en `LinkTests`, `CatalogTests`, `SyntaxTests`) con repositorios temporales (`tempfile`) para verificar detección de enlaces rotos, errores de catálogo y sintaxis inválida. | `json`, `tempfile`, `unittest`, `importlib`, `pathlib.Path` |
+
+---
+
+## 2. Referencias desde otros archivos del repositorio
+
+1. **CI/CD:** `.github/workflows/checks.yml` (líneas `27`–`30` ejecutan los 4 comandos Python en `ubuntu-latest`).
+2. **Normas y guías:** [AGENTS.md](../../AGENTS.md) (líneas `34`, `38`–`41`), [README.md](../../README.md) (líneas `124`–`127`, `133`).
+3. **Pruebas automatizadas:** [scripts/git-labs.test.cjs](../../scripts/git-labs.test.cjs) (línea `274` invoca `check-links.py` para simular un enlace roto y verificar código de salida `1` / `0`).
+4. **Contenido educativo del módulo 12:** [GITHUB ACTIONS Y CI.md](../../GIT%20y%20GITHUB/Documentacion/apuntes/GITHUB%20ACTIONS%20Y%20CI.md), [12-github-actions-y-ci/index.html](../../GIT%20y%20GITHUB/Avanzado/12-github-actions-y-ci/index.html) y [17-diagnostico-de-github-actions/index.html](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html).
+5. **Documentación de gestión:** [DECISIONES.md](DECISIONES.md), [ESTADO.md](ESTADO.md), [AUDITORIAS.md](AUDITORIAS.md).
+
+---
+
+## 3. Alternativa equivalente en Node.js (sin dependencias externas)
+
+- **`scripts/check-links.mjs` (o `.cjs`):** usar `node:fs`, `node:path`, `node:url` y un parser ligero de etiquetas/atributos HTML + expresiones regulares equivalentes para CSS (`url(...)`) y Markdown, manteniendo exactamente los mismos códigos de salida (`0`/`1`) y exclusión de `NODE/`.
+- **`scripts/validate-catalog.mjs` / `.cjs`:** lectura y validación directa de `catalog.json` con `JSON.parse` y `node:fs` (sin dependencias npm).
+- **`scripts/check-frontend-syntax.mjs` / `.cjs`:** validación de `.json` con `JSON.parse` y de `.js` mediante `node:vm` (`new vm.Script(code, { filename })` o `node --check` vía `node:child_process` con concurrencia controlada).
+- **`scripts/validators.test.mjs` / `.cjs`:** migración directa a `node:test` + `node:assert/strict` (mismo runner nativo que ya usan `progress.test.cjs`, `git-course.test.cjs` y `git-labs.test.cjs`).
+
+---
+
+## 4. Pruebas necesarias para garantizar equivalencia exacta
+
+1. **Paridad de salida y conteos:** comparar sobre el estado actual del repositorio que `check-links`, `validate-catalog` y `check-frontend-syntax` en Node.js reporten exactamente los mismos totales (`761` archivos, `2839` comprobadas, `185` entradas en catálogo, `261` JS, `11` JSON, `0` errores, `2` advertencias en plantilla).
+2. **Paridad de casos negativos (`9/9`):** replicar en `node:test` las `9` pruebas de `test_validators.py` (enlaces HTML/CSS/MD rotos, anclas inválidas, exclusión de `NODE/`, catálogo duplicado/huérfano, JS/JSON inválido).
+3. **Paridad en CI y en `git-labs.test.cjs`:** comprobar que el test de pipeline en `git-labs.test.cjs` obtiene salida `1` ante enlace roto y `0` tras repararlo con la nueva herramienta Node.js.
+
+---
+
+## 5. Plan de migración por etapas (requiere autorización previa)
+
+1. Implementar los scripts Node.js en paralelo manteniendo temporalmente los `.py` intactos.
+2. Ejecutar ambos en paralelo (`Python` vs `Node.js`) y verificar paridad `100%` en local y en CI.
+3. Actualizar `.github/workflows/checks.yml`, `scripts/git-labs.test.cjs`, `AGENTS.md`, `README.md` y referencias en el Módulo 12.
+4. Retirar los `.py` únicamente tras aprobación explícita del propietario y auditoría independiente.
+
+---
+
+## 6. Riesgos para los demás cursos (`HTML y CSS`, `JAVASCRIPT`, `NODE`)
+
+- **Riesgo de falsos positivos/negativos en `HTML y CSS` y `JAVASCRIPT`:** si el parser HTML/CSS en Node.js difiere levemente del `HTMLParser` de Python (p. ej. `srcset`, comentarios HTML o `url(...)` con comillas), podría omitir enlaces rotos o marcar falsos errores en cursos que no deben modificarse.
+- **Riesgo en exclusión de `NODE/`:** el nuevo `check-links` debe respetar estrictamente la exclusión de `NODE/` y las advertencias esperadas en `RESOURCES COURSE/plantilla/` para no romper la validación global ni el workflow `checks.yml`.

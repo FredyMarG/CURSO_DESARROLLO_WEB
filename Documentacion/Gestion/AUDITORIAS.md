@@ -176,3 +176,18 @@
 | `H-051` | Migración idempotente: definir política de conservación de claves históricas en `migrarProgresoGit`, garantizar cero escrituras y almacenamiento idéntico en la 2.ª ejecución, y validar con aserciones objetivas | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `migrarProgresoGit` elimina claves históricas migradas de `curso_web_progress` y solo escribe si hay cambios; `git-course.test.cjs` verifica `migrated === 0`, `writeCalls === 0` e igualdad exacta de almacenamiento en 2.ª ejecución |
 | `H-052` | Exactitud técnica: corregir afirmaciones sobre inmutabilidad de etiquetas Git, `origin` como nombre de remoto, `main` como rama (no repositorio), `fetch`/`merge`/`pull` y alcance real de operaciones seguras | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Corregido en `Proyectos/03/01-guia-construccion.md`, `FLUJOS Y VERSIONADO.md` y `REMOTOS Y GITHUB.md` |
 | `H-053` | GitHub real: diferenciar explícitamente Git local, remotos locales *offline*, simuladores del navegador y GitHub real con internet, incorporando prácticas guiadas de GitHub real sin exigir programación web | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Tabla de 4 entornos y secciones de práctica real con GitHub en `REMOTOS Y GITHUB.md`, `PULL REQUESTS.md`, `FLUJOS Y VERSIONADO.md`, `SEGURIDAD Y BUENAS PRACTICAS.md` y `GITHUB ACTIONS Y CI.md` |
+
+---
+
+## Auditoría 15 — Preparación del Cierre Definitivo (`bbe6d28`)
+- **Commit auditado:** `bbe6d28beef3dbaedfb4801613453b5a94baa792` (y unificación posterior `726f242` de módulos `10`–`13` y enlaces de `Documentacion/actividad.js`)
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Dictamen:** Se reconocen las correcciones `H-049`–`H-053`; se solicita cerrar coherencia documental, evidencias reproducibles individuales, verificación final 1-a-1 de `INVENTARIO_GIT.md` y análisis de preparación para migrar los scripts Python (sin modificarlos aún).
+
+| ID | Hallazgo | Estado | Evidencia / Plan |
+|---|---|---|---|
+| `H-054` | Coherencia documental: corregir conteos vigentes de `ESTADO.md` (`185`: `90` doc, `60` ej., `35` proy.), responsable actual, estado y siguiente acción conservando resultados históricos | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Actualización de cabecera, sección `3` (`185`) y sección `4` (`522/522`) de `ESTADO.md` conservando `1`–`2G` |
+| `H-055` | Evidencias reproducibles: registrar evidencias individuales de los `19` laboratorios (`13` módulos + `6` proyectos) con comandos, terminal, versión de Git, configuración, códigos de salida, resultados y limitaciones | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `Documentacion/Gestion/EVIDENCIAS_LABS_GIT.md` (`19/19` con `git --version`, PS 5.1, Git Bash y config global aislada) |
+| `H-056` | Verificación final del inventario: contrastar todos los archivos de `GIT y GITHUB` contra `INVENTARIO_GIT.md` con evidencia objetiva (CSS/JS/HTML, sin duplicados/sueltos, accesibilidad, offline) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Contraste 1-a-1: `123/123` físicos/inventario, `0` faltantes, `0` sobrantes, `0` CSS/HTML sin cobertura |
+| `PREP-PY` | Preparación de la migración de Python: analizar los `4` scripts en `scripts/` sin modificarlos (responsabilidad, dependencias, referencias, alternativa Node.js, pruebas, plan y riesgos) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `Documentacion/Gestion/PLAN_MIGRACION_PYTHON.md` (sin modificar los `.py`) |

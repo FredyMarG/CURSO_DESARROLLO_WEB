@@ -18,6 +18,12 @@
 - [x] **`H-045`:** ampliar los `6` proyectos (`01`–`06`) con los `21` apartados completos, autónomos y *offline*.
 - [x] **`H-047` y Módulos `01`–`13`:** comentar línea por línea todo CSS/JS, explicar HTML, revisar módulos `03`–`13`, actualizar `INVENTARIO_GIT.md` y validar íntegramente.
 
+## Auditoría 15 — Preparación del Cierre Definitivo (RESUELTA técnicamente / PENDIENTE DE AUDITORÍA)
+- [x] **`H-054`:** corregir conteos vigentes (`185`), responsable actual, estado y siguiente acción en `ESTADO.md` conservando históricos.
+- [x] **`H-055`:** registrar evidencias reproducibles individuales de los `19` laboratorios (`13` módulos + `6` proyectos) en `EVIDENCIAS_LABS_GIT.md`.
+- [x] **`H-056`:** contrastar todos los archivos de `GIT y GITHUB/` contra `INVENTARIO_GIT.md` con evidencia objetiva (`123/123`).
+- [x] **Preparación migración Python (sin modificar `.py`):** documentar los `4` scripts en `PLAN_MIGRACION_PYTHON.md`.
+
 ## Auditoría 13 — Control de Calidad Final (RESUELTA técnicamente / PENDIENTE DE AUDITORÍA)
 - [x] **`H-049`:** revisar comentarios línea por línea en `git-lesson.js`, `git-recorrido.js` y todo JS/CSS/HTML con `INVENTARIO_GIT.md`, identificando generados y fuentes.
 - [x] **`H-050`:** corregir `--initial-branch=main` en remoto `bare` del módulo 03 y ejecutar literalmente todos los laboratorios (`13` módulos y `6` proyectos) en PowerShell 5.1 y Git Bash verificando códigos de salida.
