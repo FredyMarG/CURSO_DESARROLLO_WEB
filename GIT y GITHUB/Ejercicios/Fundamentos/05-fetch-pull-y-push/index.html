@@ -31,6 +31,9 @@
         <p><strong>Competencia</strong> Distinguir referencias locales y remotas.</p>
         <p>main apunta a A. El remoto real apunta a B, hijo de A. origin/main aún señala A.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+    
+        <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
+        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Sincronización sin sobrescritura</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>Usa dos clones de un remoto bare temporal. Publica desde A; desde B ejecuta fetch y compara main y origin/main antes de integrar.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Identifica el estado inicial y qué debe conservarse al resolver el caso.</p></details><details><summary>Pista de herramienta</summary><p><code>git branch -vv</code></p></details><details><summary>Pista de procedimiento</summary><p>Verifica el grafo con git log --oneline --graph --all. Integra únicamente si main es ancestro.</p></details><details><summary>Solución y criterio de aprobación</summary><p>git fetch actualiza origin/main sin mover main. git merge --ff-only origin/main integra si no hay divergencia. Si hay commits exclusivos en ambas puntas, detente y conserva el trabajo.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>
     </main>
 </body>
 </html>

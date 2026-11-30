@@ -84,6 +84,9 @@
                 </fieldset>
             </section>
         </div>
+    
+        <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
+        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Historial y estado real</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>En un repositorio temporal crea dos commits de documentación. Añade un archivo nuevo sin preparar y modifica uno rastreado. Predice status y log.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Identifica el estado inicial y qué debe conservarse al resolver el caso.</p></details><details><summary>Pista de herramienta</summary><p><code>git status -s</code></p></details><details><summary>Pista de procedimiento</summary><p>Compara la salida con git log --oneline; prepara únicamente el archivo rastreado.</p></details><details><summary>Solución y criterio de aprobación</summary><p>El nuevo archivo aparece ??; el rastreado modificado aparece con M en la segunda columna antes de add. El nuevo commit no contiene el archivo no preparado.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>
     </main>
 
     <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
