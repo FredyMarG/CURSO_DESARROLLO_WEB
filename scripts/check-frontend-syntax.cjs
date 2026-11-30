@@ -5,7 +5,8 @@
  * y comprobar sintaxis JS usando `node --check` (para `module`/`commonjs`) y `node:vm` (para `classic`),
  * con ejecución concurrente acotada y reporte exacto de línea.
  * Dependencias: `./check-links.cjs` (`inventory`, `Page`, `ROOT`) y módulos nativos `node:fs`, `node:path`,
- * `node:vm`, `node:child_process`, `node:os`.
+ * `node:vm`, `node:child_process`, `node:os` como herramienta de infraestructura (no constituyen requisito
+ * para estudiar el curso de Git y GitHub).
  */
 'use strict';
 
@@ -55,24 +56,32 @@ function checkJs(task) {
 
     // Para `module` y `commonjs`, ejecuta `node --no-experimental-detect-module --input-type=<kind> --check` por stdin.
     return new Promise(resolve => {
+        // Lanza el binario actual de Node (`process.execPath`) en modo comprobación sintáctica sin ejecutar el código.
         const child = spawn(
             process.execPath,
             ['--no-experimental-detect-module', `--input-type=${kind}`, '--check'],
             { stdio: ['pipe', 'ignore', 'pipe'] }
         );
+        // Acumulador de la salida de error estándar (`stderr`) emitida por Node.
         let stderr = '';
+        // Configura decodificación UTF-8 para leer el mensaje de error sintáctico.
         child.stderr.setEncoding('utf8');
+        // Concatena cada fragmento de `stderr` conforme llega del subproceso.
         child.stderr.on('data', chunk => { stderr += chunk; });
+        // Al cerrar el subproceso, evalúa su código de salida (`0` = válido, distinto de `0` = error de sintaxis).
         child.on('close', exitCode => {
             if (exitCode === 0) {
                 resolve(null);
                 return;
             }
+            // Extrae el número de línea relativo desde `[stdin]:N` y lo suma al desplazamiento dentro del HTML.
             const lineMatch = /^\[stdin\]:(\d+)/m.exec(stderr);
             const line = offset + (lineMatch ? Number(lineMatch[1]) - 1 : 0);
+            // Selecciona la línea con `SyntaxError:` o, en su defecto, el texto recortado de `stderr`.
             const detail = stderr.split(/\r?\n/).find(s => s.includes('SyntaxError:')) || stderr.trim();
             resolve(`${filePath}:${line}: ${detail}`);
         });
+        // Envía el código fuente al flujo `stdin` del subproceso y lo cierra para iniciar la comprobación.
         child.stdin.end(code);
     });
 }
@@ -85,8 +94,11 @@ function checkJs(task) {
  * @returns {Promise<Array>} Resultados en el mismo orden.
  */
 async function mapConcurrent(items, concurrency, worker) {
+    // Arreglo de resultados predimensionado para preservar el orden original de `items`.
     const results = new Array(items.length);
+    // Índice compartido que avanza atómicamente en el bucle de cada trabajador cooperativo.
     let cursor = 0;
+    /** Toma la siguiente tarea pendiente hasta agotar `items`. */
     async function runner() {
         while (cursor < items.length) {
             const idx = cursor;
@@ -94,7 +106,9 @@ async function mapConcurrent(items, concurrency, worker) {
             results[idx] = await worker(items[idx]);
         }
     }
+    // Crea a lo sumo `concurrency` trabajadores en paralelo (mínimo 1).
     const workers = Array.from({ length: Math.min(concurrency, Math.max(1, items.length)) }, () => runner());
+    // Espera a que todos los trabajadores concluyan antes de devolver los resultados.
     await Promise.all(workers);
     return results;
 }

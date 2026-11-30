@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** atención de **Auditoría 16** sobre `23282c365c16934b2bf163f5e67fdce88854f7f8` (implementación paralela de validadores Node.js y evidencias `H-057`–`H-059`).
+- **Commit de referencia actual:** atención de **Auditoría 17** sobre `e11c4ec3ed70db6f54f7a31b77193eb781867d9b` (endurecimiento de validadores Node.js, evidencias PowerShell contra rúbrica y preparación de retirada de Python, `H-060`–`H-063`).
 - **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` — **Migración paralela Python → Node.js verificada y evidencias completas (`H-057`–`H-059`)**.
-- **Responsable actual:** Antigravity (`IA ejecutora`) en la ejecución de Auditoría 16; **siguiente responsable:** ChatGPT (`IA auditora`) y propietario para autorizar la retirada definitiva de los scripts `.py`.
-- **Siguiente acción exacta:** esperar auditoría independiente de `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs`, `validators.test.cjs` y autorización para retirar Python de `scripts/` y CI.
+- **Curso en foco:** `GIT y GITHUB` — **Validación final de migración Python → Node.js lista para autorización de retirada (`H-060`–`H-063`)**.
+- **Responsable actual:** Antigravity (`IA ejecutora`) en la ejecución de Auditoría 17; **siguiente responsable:** ChatGPT (`IA auditora`) y propietario para aprobar `GIT y GITHUB` como modelo oficial y autorizar la retirada de los `.py`.
+- **Siguiente acción exacta:** ejecutar auditoría independiente sobre `H-060`–`H-063` y, tras aprobación definitiva del propietario, aplicar los cambios preparados en `PLAN_MIGRACION_PYTHON.md` §8.
 
 ---
 
@@ -144,6 +144,18 @@
 | Evidencias 6 proyectos (`H-057`) | [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md) (§3B) | **`6/6` proyectos** ejecutados en todas sus etapas (`PS=0` y `Bash=0`) |
 | Inventario real (`H-058`) | [INVENTARIO_GIT.md](INVENTARIO_GIT.md) | **`123/123`** archivos con responsabilidad, dependencias, comentarios y validación reales |
 | Restricciones (`H-059`) | `git status --short NODE "HTML y CSS" JAVASCRIPT scripts/*.py` | Sin cambios en otros cursos ni en los `.py`; CI conserva Python hasta autorización |
+
+## 2J. Resultados Actuales — Auditoría 17: Validación Final Node.js y Evidencias (`H-060`–`H-063`)
+
+| Comprobación | Comando / Entorno | Resultado real obtenido |
+|---|---|---|
+| Enlaces (Python vs Node.js) | `python -B scripts/check-links.py` / `node scripts/check-links.cjs` | Ambos: `767` archivos, `2896` comprobadas, **`0` errores**, `2` advertencias idénticas en plantilla (conciliado con `AUDITORIAS.md`) |
+| Catálogo (Python vs Node.js) | `python -B scripts/validate-catalog.py` / `node scripts/validate-catalog.cjs` | Ambos: `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
+| Sintaxis (Python vs Node.js) | `python -B scripts/check-frontend-syntax.py` / `node scripts/check-frontend-syntax.cjs` | Ambos: `265` JS, `11` JSON, **`0` errores** |
+| Pruebas validadores (`H-060`/`H-061`) | `python -B -m unittest discover -s scripts` / `node --test scripts/validators.test.cjs` (fuera de sandbox en Windows para junctions) | Python `9/9 OK` / Node.js **`15/15` aprobadas (`fail: 0`)** incluyendo ciclos/junctions/externos y entidades límite |
+| Progreso y Curso Git | `node --test scripts/progress.test.cjs` / `scripts/git-course.test.cjs` | **`3/3`** y **`23/23` aprobadas (`fail: 0`)** |
+| Evidencias rúbrica PS 5.1 (`H-063`) | [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md) (§3C) | **`6/6` proyectos** con salidas Git reales verificadas contra `rubrica.json` |
+| Preparación retirada Python | [PLAN_MIGRACION_PYTHON.md](PLAN_MIGRACION_PYTHON.md) (§8) | Referencias activas inventariadas (`.github/workflows/checks.yml`, `README.md`, `AGENTS.md`, `git-labs.test.cjs`, Módulo 12) sin borrar `.py` todavía |
 
 ---
 

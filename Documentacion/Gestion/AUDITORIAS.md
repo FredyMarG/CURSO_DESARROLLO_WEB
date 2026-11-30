@@ -202,7 +202,23 @@
 
 | ID | Hallazgo / Objetivo | Estado | Evidencia / Plan |
 |---|---|---|---|
-| `MIG-PY-PAR` | Implementación paralela y paridad Python vs Node.js: crear `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `validators.test.cjs` con módulos nativos, comentarios línea por línea y pruebas ampliadas | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `scripts/*.cjs` implementados con paridad exacta (`767` archivos, `2875` refs, `185` catálogo, `265` JS, `11` JSON, `0` errores) + `12/12` en `validators.test.cjs` + tabla en `PLAN_MIGRACION_PYTHON.md` |
+| `MIG-PY-PAR` | Implementación paralela y paridad Python vs Node.js: crear `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `validators.test.cjs` con módulos nativos, comentarios línea por línea y pruebas ampliadas | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `scripts/*.cjs` implementados con paridad exacta (`767` archivos, `2882` refs — conciliado tras los enlaces añadidos en `EVIDENCIAS_LABS_GIT.md` §3B, `185` catálogo, `265` JS, `11` JSON, `0` errores) + `12/12` en `validators.test.cjs` + tabla en `PLAN_MIGRACION_PYTHON.md` |
 | `H-057` | Evidencias completas de proyectos: ejecutar todas las etapas obligatorias de los `6` proyectos (`01`–`06`) diferenciando preparación e integración completa | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `EVIDENCIAS_LABS_GIT.md` §3B (`6/6` proyectos con todas las etapas `exit 0` en PS 5.1 y Git Bash) |
 | `H-058` | Inventario con evidencias reales: reemplazar descripciones genéricas en `INVENTARIO_GIT.md` por responsabilidad, dependencias, estado de comentarios, validación, observaciones y justificación | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `INVENTARIO_GIT.md` (`123/123` filas con evidencia real extraída por archivo) |
 | `H-059` | Conservación histórica: no alterar resultados históricos en `ESTADO.md` y registrar cada nueva ejecución en sección independiente (`2I`) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `ESTADO.md` actualizado con sección `2I` conservando `1`–`2H` intactos |
+
+---
+
+## Auditoría 17 — Validación Final de los Validadores Node.js (`e11c4ec`)
+- **Commit auditado:** `e11c4ec3ed70db6f54f7a31b77193eb781867d9b`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Dictamen:** Se reconocen los 4 validadores Node.js y la paridad previa; se requiere endurecer `inventory()`, `decodeHtmlEntities()`, comentarios educativos línea por línea, evidencias de rúbrica en PowerShell 5.1, conciliación de conteos y preparación de la retirada de Python sin eliminar `.py` ni CI todavía.
+
+| ID | Hallazgo / Objetivo | Estado | Evidencia / Plan |
+|---|---|---|---|
+| `H-060` | Recorrido seguro de directorios en `inventory()` (`check-links.cjs`): enlaces simbólicos, ciclos, junctions de Windows, directorios visitados, rutas externas y errores de acceso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `inventory()` con `realRoot`, `visitedDirs`, `lstatSync`/`statSync`/`realpathSync`, `isInsideRoot()` y `try/catch`; `2` pruebas nuevas en `validators.test.cjs` |
+| `H-061` | Robustez del analizador HTML (`decodeHtmlEntities()` y `check()`): entidades numéricas inválidas, Unicode fuera de rango, sustitutos UTF-16, entidades nombradas y tolerancia ante HTML mal formado | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `decodeHtmlEntities()` devuelve `U+FFFD` sin `RangeError` (paridad con Python `html.unescape`), soporta `NAMED_HTML_ENTITIES` y `check()` aísla fallos por archivo; prueba límite en `validators.test.cjs` |
+| `H-062` | Documentación educativa línea por línea en los 4 `.cjs` documentando conceptos avanzados de Node.js como infraestructura y no como requisito de Git/GitHub | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Cabeceras y comentarios línea por línea completados en `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `validators.test.cjs` |
+| `H-063` | Evidencias finales de PowerShell 5.1 de los `6` proyectos verificadas contra cada criterio de `rubrica.json` con resultados reales de operaciones Git | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `EVIDENCIAS_LABS_GIT.md` §3C con salidas reales de `git status`, `git check-ignore`, `git log`, `git tag`, `git show --stat`, `git reflog` y `git ls-remote` en PowerShell 5.1 |
+| `PREP-RET-PY` | Preparación de la retirada de Python (CI, `README.md`, `AGENTS.md`, pruebas y módulo 12) y conciliación de conteos (`2896`), conservando `.py` hasta autorización | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Inventario de cambios preparado en `PLAN_MIGRACION_PYTHON.md` §8; `AUDITORIAS.md` y `ESTADO.md` (`2J`, `2896` refs) conciliados; `scripts/*.py` y CI intactos |

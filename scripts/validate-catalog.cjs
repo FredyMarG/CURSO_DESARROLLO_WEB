@@ -3,7 +3,8 @@
  * Responsabilidades: Verificar la validez JSON del catálogo, tipos de esquema, unicidad de `id` y `path`,
  * correspondencia entre nivel/tipo/extensión/carpeta y archivos reales en disco, detección de dependencias
  * circulares/autodependencias/prerrequisitos inexistentes, advertencias de metadatos y recursos no registrados.
- * Dependencias: `./check-links.cjs` (`inventory`, `isInsideRoot`, `ROOT`) y módulos nativos `node:fs`, `node:path`.
+ * Dependencias: `./check-links.cjs` (`inventory`, `isInsideRoot`, `ROOT`) y módulos nativos `node:fs`, `node:path`
+ * como herramienta de infraestructura (no constituyen requisito para estudiar el curso de Git y GitHub).
  */
 'use strict';
 
@@ -158,28 +159,34 @@ function validate(catalogPath, root) {
         if (new Set(prerequisites).size !== prerequisites.length) {
             warnings.push(`${label}: prerrequisitos repetidos.`);
         }
+        // Verifica el formato semántico de versión `MAJOR.MINOR.PATCH` con sufijo opcional (`-alpha`, `+build`).
         if (!/^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(row.version)) {
             warnings.push(`${label}: versión con formato inesperado.`);
         }
+        // Verifica que la duración siga el patrón `<entero positivo> min`.
         if (!/^[1-9]\d*\s+min$/.test(row.duration)) {
             warnings.push(`${label}: duración con formato inesperado.`);
         }
+        // Verifica que cada segmento de dificultad pertenezca a la escala oficial (`Básico`, `Intermedio`, `Avanzado`).
         if (row.difficulty.split(' / ').some(part => !['Básico', 'Intermedio', 'Avanzado'].includes(part))) {
             warnings.push(`${label}: dificultad desconocida.`);
         }
     }
 
-    // Recorre el grafo de prerrequisitos mediante DFS para detectar ciclos, autodependencias y destinos ausentes.
+    // Conjuntos para recorrido DFS: `visited` (nodos cerrados sin ciclos) y `active` (pila de recursión actual).
     const visited = new Set();
     const active = new Set();
 
     /** Visita recursivamente un nodo `item` registrando la cadena actual para reportar ciclos claros. */
     function visit(item, chain) {
+        // Si el nodo ya está en la pila activa, se ha encontrado una dependencia circular.
         if (active.has(item)) {
             errors.push(`Dependencia circular: ${[...chain, item].join(' → ')}.`);
             return;
         }
+        // Si ya fue completamente validado en un camino anterior, evita reprocesarlo.
         if (visited.has(item)) return;
+        // Marca el nodo como activo en el camino actual antes de explorar sus prerrequisitos.
         active.add(item);
         for (const dep of graph.get(item) || []) {
             if (dep === item) {
@@ -190,6 +197,7 @@ function validate(catalogPath, root) {
                 visit(dep, [...chain, item]);
             }
         }
+        // Retira el nodo de la pila activa y lo sella como visitado.
         active.delete(item);
         visited.add(item);
     }

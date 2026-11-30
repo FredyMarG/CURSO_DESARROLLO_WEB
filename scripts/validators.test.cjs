@@ -2,8 +2,10 @@
  * Propósito: Suite de pruebas unitarias para los validadores Node.js (`check-links.cjs`, `validate-catalog.cjs` y `check-frontend-syntax.cjs`).
  * Responsabilidades: Migrar las 9 pruebas equivalentes de `test_validators.py` y añadir pruebas adicionales
  * para rutas complejas, caracteres Unicode, enlaces codificados, comentarios HTML, atributos con distintas
- * comillas (dobles, simples y sin comillas) y archivos inválidos.
- * Dependencias: `node:test`, `node:assert/strict`, `node:fs`, `node:os`, `node:path` y los 3 validadores `.cjs`.
+ * comillas, recorrido seguro de directorios/junctions/ciclos (`H-060`), decodificación segura de entidades
+ * y HTML mal formado (`H-061`), y archivos JS/JSON inválidos.
+ * Dependencias: `node:test`, `node:assert/strict`, `node:fs`, `node:os`, `node:path` y los 3 validadores `.cjs`
+ * como infraestructura de verificación (no constituyen requisito para estudiar el curso de Git y GitHub).
  */
 'use strict';
 
@@ -252,4 +254,68 @@ test('Extra: detecta archivos .js, .mjs, .cjs y .json inválidos con línea exac
     assert.equal(errors.some(e => e.includes('roto.mjs:2:')), true);
     assert.equal(errors.some(e => e.includes('roto.cjs:1:')), true);
     assert.equal(errors.some(e => e.includes('roto.json:')), true);
+});
+
+// --- 13-15. Pruebas de robustez solicitadas en Auditoría 17 (H-060 y H-061) ---
+test('H-060: inventory() controla enlaces circulares, junctions de Windows y directorios externos', t => {
+    const { root, write } = createFixture(t);
+    // Crea un directorio hermano externo al repositorio temporal para probar fronteras.
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'curso-outside-'));
+    t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+    fs.writeFileSync(path.join(outside, 'secreto.html'), '<h1>Externo</h1>', 'utf8');
+    write('sub/ok.html', '<h1>Ok</h1>');
+
+    // En Windows usa `'junction'` (no requiere privilegios de administrador); en Linux/macOS usa `'dir'`.
+    const dirLinkType = process.platform === 'win32' ? 'junction' : 'dir';
+    // Crea un ciclo de directorio (`sub/ciclo` -> `sub`) y un enlace externo (`externo` -> `outside`).
+    fs.symlinkSync(path.join(root, 'sub'), path.join(root, 'sub', 'ciclo'), dirLinkType);
+    fs.symlinkSync(outside, path.join(root, 'externo'), dirLinkType);
+
+    // Ejecuta el inventario verificando terminación finita y exclusión del directorio externo.
+    const files = links.inventory(root);
+    assert.equal(files.has('sub/ok.html'), true);
+    assert.equal(files.has('externo/secreto.html'), false);
+    assert.equal([...files.keys()].some(k => k.includes('ciclo/ciclo')), false);
+});
+
+test('H-060: inventory() e isInsideRoot() toleran rutas inexistentes y errores de acceso sin fallar', t => {
+    const { root, write } = createFixture(t);
+    write('visible.html', '<h1>Visible</h1>');
+    // Un directorio raíz inexistente devuelve inventario vacío sin lanzar excepción.
+    const missing = links.inventory(path.join(root, 'carpeta-inexistente'));
+    assert.equal(missing.size, 0);
+    // Un objetivo inexistente nunca se considera dentro del repositorio.
+    assert.equal(links.isInsideRoot(path.join(root, 'no-existe.html'), root), false);
+
+    // En sistemas POSIX prueba un directorio sin permisos de lectura (`0o000`) comprobando que el recorrido continúa.
+    if (process.platform !== 'win32') {
+        const locked = path.join(root, 'bloqueada');
+        fs.mkdirSync(locked);
+        fs.chmodSync(locked, 0o000);
+        t.after(() => fs.chmodSync(locked, 0o755));
+        const files = links.inventory(root);
+        assert.equal(files.has('visible.html'), true);
+    }
+});
+
+test('H-061: decodeHtmlEntities() y Page toleran entidades inválidas, Unicode fuera de rango y HTML mal formado', t => {
+    // Verifica entidades numéricas inválidas (`0`, fuera de rango `> 0x10FFFF`, sustituto `0xD800`) sin lanzar `RangeError`.
+    assert.equal(links.decodeHtmlEntities('&#0;&#x0;&#9999999;&#x110000;&#xD800;&#57343;'), '\uFFFD'.repeat(6));
+    // Verifica entidades numéricas válidas, nombradas conocidas y preservación de entidades desconocidas.
+    assert.equal(
+        links.decodeHtmlEntities('&#65;&#x42;&amp;&lt;&gt;&quot;&apos;&nbsp;&copy;&desconocida;'),
+        'AB&<>"\'\u00A0\u00A9&desconocida;'
+    );
+    // Verifica tolerancia ante valores no textuales.
+    assert.equal(links.decodeHtmlEntities(null), '');
+
+    // Verifica que un HTML mal formado no detiene el validador y continúa reportando el resto del sitio.
+    const { root, write } = createFixture(t);
+    write('destino.html', '<h1 id="ok">Destino</h1>');
+    write('roto.html', '<a href="destino.html#&#9999999;">Fuera rango</a><a href="destino.html" <script>sin cerrar');
+    write('index.html', '<a href="destino.html?a=1&amp;b=2#ok">Correcto</a>');
+    const { counts, errors } = links.check(root);
+    assert.equal(counts.archivos, 3);
+    // El enlace válido en `index.html` se comprueba y el enlace mal formado de `roto.html` reporta ancla inexistente sin abortar.
+    assert.equal(errors.some(e => e.includes('roto.html:1:')), true);
 });

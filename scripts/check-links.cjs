@@ -1,10 +1,11 @@
 /**
  * Propósito: Validador de referencias locales del repositorio (HTML, CSS, Markdown y módulos JS/MJS/CJS) en Node.js nativo.
- * Responsabilidades: Inventariar archivos excluyendo carpetas ocultas y `NODE/`, analizar HTML mediante
- * un tokenizador con estado (sin regex simplificadas sobre etiquetas), extraer referencias de CSS (`url()`, `@import`),
- * Markdown (enlaces, imágenes y definiciones de referencia) y ES modules (`import`/`export`), comprobar existencia
- * física, sensibilidad a mayúsculas/minúsculas y anclas `#id`, y devolver salidas equivalentes a `check-links.py`.
- * Dependencias: Únicamente módulos nativos de Node.js (`node:fs`, `node:path`).
+ * Responsabilidades: Inventariar archivos excluyendo carpetas ocultas y `NODE/` (controlando enlaces simbólicos,
+ * junctions de Windows, ciclos, rutas externas y errores de acceso), analizar HTML mediante un tokenizador con estado
+ * y decodificación segura de entidades, extraer referencias de CSS (`url()`, `@import`), Markdown y ES modules,
+ * comprobar existencia física, sensibilidad a mayúsculas/minúsculas y anclas `#id`, y devolver salidas equivalentes a `check-links.py`.
+ * Dependencias: Únicamente módulos nativos de Node.js (`node:fs`, `node:path`) como herramienta de infraestructura
+ * del repositorio (no constituyen requisito de aprendizaje para estudiar el curso de Git y GitHub).
  */
 'use strict';
 
@@ -46,68 +47,157 @@ function stripBom(text) {
     return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
 }
 
+// Tabla de entidades HTML nombradas frecuentes (sin dependencias externas) para decodificar atributos de forma segura.
+const NAMED_HTML_ENTITIES = Object.freeze({
+    amp: '&',
+    AMP: '&',
+    lt: '<',
+    LT: '<',
+    gt: '>',
+    GT: '>',
+    quot: '"',
+    QUOT: '"',
+    apos: "'",
+    nbsp: '\u00A0',
+    copy: '\u00A9',
+    reg: '\u00AE',
+    trade: '\u2122',
+    ndash: '\u2013',
+    mdash: '\u2014',
+    hellip: '\u2026',
+    laquo: '\u00AB',
+    raquo: '\u00BB',
+    lsquo: '\u2018',
+    rsquo: '\u2019',
+    ldquo: '\u201C',
+    rdquo: '\u201D',
+    bull: '\u2022',
+    middot: '\u00B7',
+    times: '\u00D7',
+    divide: '\u00F7',
+    plusmn: '\u00B1',
+    deg: '\u00B0',
+    euro: '\u20AC',
+    pound: '\u00A3',
+    yen: '\u00A5',
+    cent: '\u00A2',
+    sect: '\u00A7',
+    para: '\u00B6',
+    aacute: '\u00E1',
+    eacute: '\u00E9',
+    iacute: '\u00ED',
+    oacute: '\u00F3',
+    uacute: '\u00FA',
+    ntilde: '\u00F1',
+    uuml: '\u00FC'
+});
+
 /**
- * Decodifica entidades HTML frecuentes dentro de valores de atributos (`&amp;`, `&quot;`, `&#39;`, numéricas).
+ * Decodifica entidades HTML nombradas y numéricas (`&#...;`, `&#x...;`) dentro de valores de atributos.
+ * Controla valores numéricos inválidos, nulos (`0`), sustitutos UTF-16 (`0xD800`–`0xDFFF`) y puntos Unicode
+ * fuera de rango (`> 0x10FFFF`) devolviendo `U+FFFD` (`\uFFFD`) igual que `html.unescape` en Python sin lanzar `RangeError`.
  * @param {string} value Valor crudo extraído de un atributo HTML.
- * @returns {string} Valor decodificado.
+ * @returns {string} Valor decodificado de forma segura.
  */
 function decodeHtmlEntities(value) {
-    // Reemplaza entidades nombradas y referencias numéricas decimales o hexadecimales.
-    return value.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos|#39);/g, (full, entity) => {
-        // Convierte referencias hexadecimales `&#x...;` a su carácter Unicode correspondiente.
-        if (entity.startsWith('#x') || entity.startsWith('#X')) {
-            return String.fromCodePoint(Number.parseInt(entity.slice(2), 16));
-        }
-        // Convierte referencias decimales `&#...;` a su carácter Unicode correspondiente.
+    // Si el valor no es texto (p. ej. atributo mal formado), devuelve cadena vacía sin fallar.
+    if (typeof value !== 'string') return '';
+    // Busca entidades numéricas hexadecimales, decimales o nombres alfanuméricos terminados en `;`.
+    return value.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*);/g, (full, entity) => {
+        // Rama para entidades numéricas (hexadecimales `&#x...;` o decimales `&#...;`).
         if (entity.startsWith('#')) {
-            return String.fromCodePoint(Number.parseInt(entity.slice(1), 10));
+            // Determina si la base numérica es hexadecimal (`16`) o decimal (`10`).
+            const isHex = entity[1] === 'x' || entity[1] === 'X';
+            // Extrae únicamente los dígitos posteriores al prefijo `#x` o `#`.
+            const digits = isHex ? entity.slice(2) : entity.slice(1);
+            // Convierte la cadena numérica a entero en la base correspondiente.
+            const codePoint = Number.parseInt(digits, isHex ? 16 : 10);
+            // Sustituye por `U+FFFD` si hay desbordamiento, valor `0`, fuera de rango Unicode (`> 0x10FFFF`) o sustituto UTF-16.
+            if (!Number.isSafeInteger(codePoint) || codePoint <= 0 || codePoint > 0x10ffff || (codePoint >= 0xd800 && codePoint <= 0xdfff)) {
+                return '\uFFFD';
+            }
+            // Convierte el punto de código válido a su carácter UTF-16 correspondiente.
+            return String.fromCodePoint(codePoint);
         }
-        // Mapa de entidades nominales habituales en HTML.
-        const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-        // Devuelve el carácter mapeado o la secuencia original si no coincide.
-        return named[entity] ?? full;
+        // Si la entidad nombrada existe en la tabla segura (propiedad propia, sin prototipo), devuelve su carácter; si no, conserva el texto original.
+        return Object.hasOwn(NAMED_HTML_ENTITIES, entity) ? NAMED_HTML_ENTITIES[entity] : full;
     });
 }
 
 /**
- * Construye el inventario recursivo de archivos válidos del repositorio usando rutas POSIX relativas.
+ * Construye el inventario recursivo y seguro de archivos válidos del repositorio usando rutas POSIX relativas.
+ * Controla enlaces simbólicos, junctions de Windows, referencias circulares, directorios ya visitados,
+ * rutas externas a `root` y errores de lectura o permisos sin interrumpir el recorrido.
  * @param {string} root Ruta absoluta de la raíz a inventariar.
  * @returns {Map<string, string>} Mapa `{ rutaPosixRelativa: rutaAbsolutaSistema }`.
  */
 function inventory(root) {
-    // Resuelve la raíz absoluta para calcular rutas relativas de manera uniforme.
+    // Resuelve la raíz absoluta solicitada.
     const resolvedRoot = path.resolve(root);
     // Mapa ordenado que almacenará cada archivo físico elegible.
     const files = new Map();
+    // Resuelve la ruta canónica real de la raíz para detectar ciclos y escapes mediante enlaces simbólicos o junctions.
+    let realRoot;
+    try {
+        realRoot = fs.realpathSync(resolvedRoot);
+    } catch {
+        // Si la raíz no existe o no es accesible, devuelve inventario vacío sin abortar.
+        return files;
+    }
+    // Conjunto de rutas canónicas de directorios ya visitados para evitar ciclos infinitos y recorridos duplicados.
+    const visitedDirs = new Set([realRoot]);
 
     /**
-     * Recorre recursivamente un directorio omitiendo carpetas ocultas (`.git`, etc.) y excluidas (`NODE`).
+     * Recorre recursivamente un directorio omitiendo carpetas ocultas (`.git`, etc.), excluidas (`NODE`),
+     * ciclos, objetivos externos al repositorio y directorios inaccesibles.
      * @param {string} currentDir Directorio actual en el recorrido.
      * @param {string} relPrefix Prefijo relativo POSIX acumulado hasta `currentDir`.
      */
     function walk(currentDir, relPrefix) {
-        // Lee las entradas del directorio con metadatos `Dirent` y las ordena lexicográficamente.
-        const entries = fs.readdirSync(currentDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+        // Lee las entradas del directorio protegiendo contra errores de permisos (`EACCES`/`EPERM`) o borrados concurrentes.
+        let entries;
+        try {
+            entries = fs.readdirSync(currentDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+        } catch {
+            return;
+        }
         // Recorre cada entrada del directorio actual.
         for (const entry of entries) {
             // Calcula la ruta relativa POSIX para esta entrada.
             const relPosix = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
             // Construye la ruta absoluta del sistema operativo.
             const fullPath = path.join(currentDir, entry.name);
-            // Usa `fs.statSync` (en lugar de `Dirent.isFile`) para seguir enlaces/reparse points de Windows igual que Python `Path.is_file()`.
+            // Inspecciona metadatos propios (`lstatSync`) y destino resuelto (`statSync`) tolerando enlaces rotos o sin permisos.
+            let lstat;
             let stat;
             try {
+                lstat = fs.lstatSync(fullPath);
                 stat = fs.statSync(fullPath);
             } catch {
                 continue;
             }
-            // Si es directorio, verifica que no empiece por `.` ni pertenezca a `EXCLUDED` antes de descender.
+            // Si el destino es un directorio, aplica controles de exclusión, frontera del repo y ciclos antes de descender.
             if (stat.isDirectory()) {
-                if (!entry.name.startsWith('.') && !EXCLUDED.has(entry.name)) {
-                    walk(fullPath, relPosix);
+                // Omite directorios ocultos (`.git`, `.github`, etc.) y carpetas excluidas (`NODE`, `node_modules`).
+                if (entry.name.startsWith('.') || EXCLUDED.has(entry.name)) {
+                    continue;
                 }
-            // Si es archivo regular, lo incorpora al inventario.
-            } else if (stat.isFile()) {
+                // Resuelve la ruta canónica real del directorio (sigue symlinks y junctions de Windows).
+                let realDir;
+                try {
+                    realDir = fs.realpathSync(fullPath);
+                } catch {
+                    continue;
+                }
+                // Verifica que el directorio real permanezca dentro de `realRoot` y no haya sido visitado previamente.
+                if (!isInsideRoot(realDir, realRoot) || visitedDirs.has(realDir)) {
+                    continue;
+                }
+                // Marca el directorio canónico como visitado antes de descender recursivamente.
+                visitedDirs.add(realDir);
+                walk(fullPath, relPosix);
+            // Si es archivo regular (o enlace a archivo, cuya frontera se valida también en `check()`), lo incorpora si no es un enlace roto.
+            } else if (stat.isFile() && (lstat.isFile() || lstat.isSymbolicLink())) {
                 files.set(relPosix, fullPath);
             }
         }
@@ -538,10 +628,15 @@ function markdownAnchors(content) {
  * @returns {boolean} `true` si el objetivo permanece dentro de `absRoot`.
  */
 function isInsideRoot(absTarget, absRoot) {
-    const realTarget = fs.realpathSync(absTarget);
-    const realRoot = fs.realpathSync(absRoot);
-    const rel = path.relative(realRoot, realTarget);
-    return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+    // Resuelve ambas rutas de forma canónica protegiendo contra enlaces rotos o errores de acceso.
+    try {
+        const realTarget = fs.realpathSync(absTarget);
+        const realRoot = fs.realpathSync(absRoot);
+        const rel = path.relative(realRoot, realTarget);
+        return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+    } catch {
+        return false;
+    }
 }
 
 /**
@@ -578,37 +673,49 @@ function check(root = ROOT, basePath = '/') {
         const suffix = path.posix.extname(source).toLowerCase();
         if (!['.html', '.css', '.md', '.js', '.mjs', '.cjs'].includes(suffix)) continue;
         inc('archivos');
-        const content = stripBom(fs.readFileSync(filePath, 'utf8'));
+        // Protege la lectura y el análisis para que un archivo mal formado o sin permisos no detenga todo el validador.
+        let content;
+        try {
+            content = stripBom(fs.readFileSync(filePath, 'utf8'));
+        } catch (error) {
+            errors.push(`${source}:1: no se pudo leer el archivo (${error.message})`);
+            continue;
+        }
 
-        if (suffix === '.html') {
-            const page = new Page(content);
-            anchors.set(source, page.anchors);
-            for (const item of page.refs) refs.push({ source, line: item.line, raw: item.raw, context: source });
-            // Busca `import` relativos dentro de `<script type="module">` embebidos.
-            for (const block of page.code) {
-                if (block.kind === 'module' && !block.external) {
-                    IMPORT_RE.lastIndex = 0;
-                    let m;
-                    while ((m = IMPORT_RE.exec(block.code)) !== null) {
-                        const relLine = block.code.slice(0, m.index).split('\n').length - 1;
-                        refs.push({ source, line: block.line + relLine, raw: m[1], context: source });
+        try {
+            if (suffix === '.html') {
+                const page = new Page(content);
+                anchors.set(source, page.anchors);
+                for (const item of page.refs) refs.push({ source, line: item.line, raw: item.raw, context: source });
+                // Busca `import` relativos dentro de `<script type="module">` embebidos.
+                for (const block of page.code) {
+                    if (block.kind === 'module' && !block.external) {
+                        IMPORT_RE.lastIndex = 0;
+                        let m;
+                        while ((m = IMPORT_RE.exec(block.code)) !== null) {
+                            const relLine = block.code.slice(0, m.index).split('\n').length - 1;
+                            refs.push({ source, line: block.line + relLine, raw: m[1], context: source });
+                        }
                     }
                 }
+            } else if (suffix === '.css') {
+                for (const item of cssRefs(content)) refs.push({ source, line: item.line, raw: item.value, context: source });
+            } else if (suffix === '.md') {
+                // Reemplaza bloques de código por espacios manteniendo intactos los saltos de línea para no desfasar números de línea.
+                const cleaned = content.replace(CODE_RE, m => m.replace(/[^\n]/g, ' '));
+                anchors.set(source, markdownAnchors(cleaned));
+                for (const item of markdownRefs(cleaned)) refs.push({ source, line: item.line, raw: item.value, context: source });
+            } else {
+                IMPORT_RE.lastIndex = 0;
+                let m;
+                while ((m = IMPORT_RE.exec(content)) !== null) {
+                    const line = content.slice(0, m.index).split('\n').length;
+                    refs.push({ source, line, raw: m[1], context: source });
+                }
             }
-        } else if (suffix === '.css') {
-            for (const item of cssRefs(content)) refs.push({ source, line: item.line, raw: item.value, context: source });
-        } else if (suffix === '.md') {
-            // Reemplaza bloques de código por espacios manteniendo intactos los saltos de línea para no desfasar números de línea.
-            const cleaned = content.replace(CODE_RE, m => m.replace(/[^\n]/g, ' '));
-            anchors.set(source, markdownAnchors(cleaned));
-            for (const item of markdownRefs(cleaned)) refs.push({ source, line: item.line, raw: item.value, context: source });
-        } else {
-            IMPORT_RE.lastIndex = 0;
-            let m;
-            while ((m = IMPORT_RE.exec(content)) !== null) {
-                const line = content.slice(0, m.index).split('\n').length;
-                refs.push({ source, line, raw: m[1], context: source });
-            }
+        } catch (error) {
+            errors.push(`${source}:1: error al analizar el documento (${error.message})`);
+            continue;
         }
 
         // Si el archivo JS es una tabla de navegación del portal/ejercicios, extrae sus rutas `href`/`path`.
@@ -768,4 +875,4 @@ if (require.main === module) {
 }
 
 // Exporta las funciones y utilidades para reutilizarlas desde `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `validators.test.cjs`.
-module.exports = { ROOT, EXCLUDED, Page, inventory, cssRefs, parseSrcset, markdownAnchors, isInsideRoot, check };
+module.exports = { ROOT, EXCLUDED, Page, inventory, cssRefs, parseSrcset, markdownAnchors, decodeHtmlEntities, isInsideRoot, check };

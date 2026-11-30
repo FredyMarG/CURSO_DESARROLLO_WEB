@@ -79,3 +79,25 @@ Ejecución comparativa sobre el mismo estado del repositorio (`23282c3` + implem
 1. **Reparse points / `isFile()` en Windows:** `Dirent.isFile()` de Node.js devolvía `false` para ciertas entradas en NTFS/OneDrive frente a `Path.is_file()` de Python; se resolvió usando `fs.statSync(fullPath)` en `check-links.cjs`.
 2. **Barras finales en `path.posix.normalize`:** `path.posix.normalize("carpeta/")` conserva `/` final a diferencia de `posixpath.normpath("carpeta/")` en Python; se normalizó retirando `/` final tras `normalize`.
 3. **Diferencias y limitaciones documentadas:** el análisis de sintaxis `classic` usa `node:vm` (`vm.Script`) y el de `module`/`commonjs` usa `node --check` por stdin, replicando exactamente la semántica de `check-frontend-syntax.py` sin alterar `NODE/` ni CI.
+
+---
+
+## 8. Preparación de la retirada de Python (Auditoría 17)
+
+> **Regla de control:** Los archivos `scripts/*.py` y el workflow `.github/workflows/checks.yml` **NO se han eliminado ni modificado todavía** en espera de autorización definitiva del propietario tras la Auditoría 17.
+
+### 8.1 Inventario de referencias activas a sustituir tras autorización
+
+| Área | Archivo | Referencia activa actual | Cambio preparado en Node.js |
+|---|---|---|---|
+| **CI / GitHub Actions** | `.github/workflows/checks.yml` (`L24`–`L30`) | `actions/setup-python@v5` + 4 comandos `python -B ...` | Retirar `actions/setup-python@v5` y ejecutar `node scripts/check-links.cjs`, `node scripts/validate-catalog.cjs`, `node scripts/check-frontend-syntax.cjs` y `node --test scripts/validators.test.cjs` |
+| **Normas de colaboración** | [AGENTS.md](../../AGENTS.md) (`L34`, `L38`–`L41`) | Lista de validación con `python -B scripts/...` | Sustituir por los 4 comandos `node` / `node --test` en el protocolo de validación |
+| **Documentación raíz** | [README.md](../../README.md) (`L124`–`L127`, `L133`) | Bloque de comandos `python -B` y mención a `validate-catalog.py` | Actualizar el bloque a comandos `node` / `node --test` y citar `validate-catalog.cjs` |
+| **Documentación del curso** | [GIT y GITHUB/README.md](../../GIT%20y%20GITHUB/README.md) (`L71`) | Mención a validadores Python como herramientas vigentes | Actualizar indicando los 4 validadores Node.js nativos (`*.cjs`) |
+| **Pruebas de laboratorio** | [scripts/git-labs.test.cjs](../../scripts/git-labs.test.cjs) (`L274`) | `const checker = path.join(__dirname, 'check-links.py')` | Cambiar a `check-links.cjs` invocando `process.execPath` en lugar de `python` |
+| **Módulo 12 (UI y apuntes)** | [12-github-actions-y-ci/index.html](../../GIT%20y%20GITHUB/Avanzado/12-github-actions-y-ci/index.html) (`L111`) y [GITHUB ACTIONS Y CI.md](../../GIT%20y%20GITHUB/Documentacion/apuntes/GITHUB%20ACTIONS%20Y%20CI.md) | Ejemplo YAML con `run: python -B scripts/check-links.py` | Actualizar ejemplo YAML a `run: node scripts/check-links.cjs` |
+| **Laboratorios y ejercicios** | [Laboratorios/index.html](../../GIT%20y%20GITHUB/Laboratorios/index.html) (`L141`–`L142`) y [git-exercises.js](../../GIT%20y%20GITHUB/Recursos/JS/git-exercises.js) (`L294`) | Comandos `python -B scripts/check-links.py` y `check-frontend-syntax.py` | Sustituir por `node scripts/check-links.cjs` y `node scripts/check-frontend-syntax.cjs` |
+
+### 8.2 Referencias históricas que deben conservarse
+- Se mantienen intactas las menciones históricas en [ESTADO.md](ESTADO.md) (secciones `1`–`2H`), [AUDITORIAS.md](AUDITORIAS.md) (Auditorías `01`–`16`), [DECISIONES.md](DECISIONES.md) (`D-001`–`D-015`) y [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md) (evidencias de paridad).
+- En la documentación de los validadores `.cjs`, los conceptos avanzados de Node.js (`node:vm`, `node:child_process`, `fs.realpathSync`, `Map`/`Set`) quedan documentados exclusivamente como **herramientas de infraestructura del repositorio**, sin convertirse en requisito para estudiar Git y GitHub.
