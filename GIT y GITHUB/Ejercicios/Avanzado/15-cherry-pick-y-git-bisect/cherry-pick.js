@@ -18,55 +18,55 @@
     function execute(command) {
         // Entrega la orden al repositorio simulado y conserva por separado el nuevo estado y su salida.
         const result = git.execute(state, command);
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio de aplicación selectiva.
+        // Conserva la copia devuelta por el motor para que el siguiente comando parta del resultado anterior.
         state = result.state;
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Muestra el mensaje del motor sin interpretar su contenido como HTML.
         status.textContent = result.message;
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Devuelve si el comando fue aceptado para decidir si actualizar el editor.
         return result.ok;
     }
 
     // Prepara el escenario inicial con c002 en 'correccion' y c003 en 'main'
     function reset() {
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio de aplicación selectiva.
+        // Descarta el escenario anterior y crea un repositorio simulado nuevo.
         state = git.initial();
         ['git init', 'git add .', 'git commit -m "base"', 'git switch -c correccion'].forEach(execute);
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio de aplicación selectiva.
+        // Introduce la corrección de versión en la rama correccion antes de crear c002.
         state = git.edit(state, 'app.js', 'const version = 2;');
         ['git add app.js', 'git commit -m "fix: corrige versión"', 'git switch main'].forEach(execute);
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio de aplicación selectiva.
+        // Prepara el cambio independiente de main, conservando versión antigua y permiso nuevo.
         state = git.edit(state, 'app.js', 'const version = 1;\nconst permiso = true;');
         ['git add app.js', 'git commit -m "feat: conserva permiso"'].forEach(execute);
         // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
         editor.value = state.disk['app.js'];
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Identifica la punta actual y el commit que el estudiante debe recuperar.
         status.textContent = 'Estado inicial: main apunta a c003. El commit a recuperar es c002.';
     }
 
     // Dispara el cherry-pick de c002 sobre main generando el conflicto controlado
     document.getElementById('pick-conflict').onclick = () => {
-        // Comprueba este requisito antes de seguir para conservar un estado válido del ejercicio de aplicación selectiva.
+        // Evita aplicar dos veces el commit o iniciar otra operación mientras existe un conflicto.
         if (git.head(state) !== 'c003' || state.merge) return;
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de aplicación selectiva.
+        // Intenta reaplicar c002 y refleja el contenido que dejó la operación en disco.
         if (execute('git cherry-pick c002')) editor.value = state.disk['app.js'];
     };
 
     // Verifica que el estudiante conserve ambas declaraciones antes de continuar
     document.getElementById('pick-continue').onclick = () => {
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de aplicación selectiva.
+        // Solo permite continuar cuando el motor tiene un cherry-pick pendiente.
         if (state.merge?.kind !== 'cherry-pick') { status.textContent = 'Aplica c002 primero.'; return; }
         // Normaliza saltos de Windows y Unix, recorta las líneas y las ordena para comparar el contenido resuelto sin depender del orden.
         const lines = editor.value.trim().split(/\r?\n/).map(line => line.trim()).sort();
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de aplicación selectiva.
+        // Exige conservar el permiso de main y la versión corregida, sin marcadores sobrantes.
         if (lines.join('\n') !== 'const permiso = true;\nconst version = 2;') {
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Explica el criterio incumplido sin sustituir el contenido escrito por el estudiante.
             status.textContent = 'Conserva las dos declaraciones requeridas y retira los marcadores.';
-            // Termina esta ruta porque la condición previa impide continuar.
+            // Detiene la continuación para que el estudiante pueda reparar el archivo.
             return;
         }
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio de aplicación selectiva.
+        // Traslada al disco simulado la resolución escrita antes de preparar el archivo.
         state = git.edit(state, 'app.js', editor.value);
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de aplicación selectiva.
+        // Prepara la resolución y solo continúa si el primer comando tuvo éxito.
         if (execute('git add app.js') && execute('git cherry-pick --continue')) {
             status.textContent += ' · Corrección recuperada. El nuevo commit tiene a c003 como único padre.';
         }
@@ -74,7 +74,7 @@
 
     // Aborta el cherry-pick restaurando el archivo previo en el editor
     document.getElementById('pick-abort').onclick = () => {
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de aplicación selectiva.
+        // Si la cancelación funciona, recupera el contenido anterior al cherry-pick en el editor.
         if (execute('git cherry-pick --abort')) editor.value = state.disk['app.js'];
     };
 

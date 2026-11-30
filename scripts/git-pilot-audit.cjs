@@ -1,8 +1,14 @@
+/** Auditoría reproducible del inventario y patrones de comentarios del piloto.
+ * Uso: node scripts/git-pilot-audit.cjs
+ * Opcional: --browser antes.json despues.json (mediciones externas con pares de contraste).
+ * No certifica calidad pedagógica ni sustituye pruebas de navegador o lector de pantalla.
+ */
 const fs = require('node:fs');
 const crypto = require('node:crypto');
-const os = require('node:os');
 const path = require('node:path');
 
+// Ejecutar desde cualquier directorio; las rutas se resuelven desde la raíz del repositorio.
+process.chdir(path.resolve(__dirname, '..'));
 const root = 'GIT y GITHUB/';
 const files = fs.readdirSync(root, { recursive: true }).map(name => root + name.split(path.sep).join('/'))
     .filter(name => fs.statSync(name).isFile());
@@ -15,7 +21,10 @@ const hashCount = new Set([...resources.values()].map(bytes => crypto.createHash
 const checked = new Set();
 
 if (process.argv.includes('--browser')) {
-    const load = name => JSON.parse(fs.readFileSync(path.join(os.tmpdir(), 'codex-git-cierre-7799ca2', name + '.json')));
+    // Las mediciones son entradas explícitas, no archivos de una sesión anterior.
+    const args = process.argv.slice(process.argv.indexOf('--browser') + 1);
+    if (args.length !== 2) throw new Error('Uso: node scripts/git-pilot-audit.cjs --browser antes.json despues.json');
+    const load = name => JSON.parse(fs.readFileSync(path.resolve(args[name === 'before' ? 0 : 1]), 'utf8'));
     for (const name of ['before', 'after']) {
         const data = load(name);
         const records = Object.entries(data);
@@ -85,7 +94,8 @@ const closable = old.split(/\r?\n/).map(line => {
     return line + ' ' + auditResource(p) + ' |';
 });
 for (const p of resources.keys()) if (!checked.has(p)) throw new Error('Ruta sin registro: ' + p);
-if (process.argv.includes('--write')) fs.writeFileSync(inventory, closable.join(nl));
+// La auditoría es de solo lectura: el inventario histórico no se reescribe automáticamente.
+if (process.argv.includes('--write')) throw new Error('Actualiza el inventario mediante una revisión humana de los resultados.');
 console.log(JSON.stringify({
     files: resources.size, hashCount, html: implementation.filter(p => p.endsWith('.html')).length,
     css: implementation.filter(p => p.endsWith('.css')).length, js: implementation.filter(p => p.endsWith('.js')).length,
