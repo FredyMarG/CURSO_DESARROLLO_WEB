@@ -911,3 +911,17 @@ html:root body .git-practice[data-git-lesson] a[href*="Ejercicios/"] {
     justify-content: center; /* Centra la etiqueta sin el indicador decorativo. */
     gap: 0; /* Elimina la separación que ocupaba la flecha. */
 }
+
+/* La práctica y la evaluación ocupan filas completas del mismo contenedor. */
+html:root body .jr-main-grid.git-lesson-grid {
+    grid-template-columns: minmax(0, 1fr); /* Apila las tarjetas para que la evaluación quede debajo de la práctica. */
+    gap: 16px; /* Mantiene una separación uniforme entre ambas actividades. */
+    align-items: start; /* Evita que se estiren verticalmente. */
+}
+html:root body .git-lesson-grid > :is(.git-practice, .jr-card) {
+    min-width: 0; /* Permite adaptar el contenido al ancho de la pantalla. */
+    grid-column: 1 / -1; /* Aprovecha todo el ancho disponible. */
+}
+html:root body .git-practice[data-git-lesson] > a:not([href*="Ejercicios/"]) {
+    grid-column: 1 / -1; /* Mantiene la navegación auxiliar fuera de las columnas de decisiones. */
+}
