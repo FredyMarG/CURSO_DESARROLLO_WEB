@@ -726,3 +726,12 @@ La versión final del código pasó 964 comprobaciones en Chrome sobre HTTP loca
 | 30. Gestión | Evidencia y pendientes registrados en los documentos existentes. |
 | 31. Informe | Estado y cifras documentados, con resultados locales reproducibles. La fase pendiente conserva su detalle. |
 | 32. Ejecución | Se aplicaron y verificaron las correcciones identificadas en esta continuación. |
+### H-098 — cancelar una fusión conflictiva
+
+Roles de ChatGPT/Codex: IA pedagógica, técnica y ejecutora. La presentación 05 prometía restauración exacta al cancelar una fusión y sus apuntes repetían la afirmación en los objetivos, el procedimiento y el diagrama. La corrección distingue la prueba desde un árbol limpio de un merge iniciado con trabajo sin confirmar, que Git puede no reconstruir. Se alinearon la presentación, su retroalimentación, los apuntes y el paquete local. [Manual de git merge](https://git-scm.com/docs/git-merge).
+
+### H-099 — revertir en la rama de rescate
+
+El laboratorio del módulo 06 termina en `main`, pero el reto pedía revertir en `rescate` sin indicar el cambio de rama. Se incorporó la comprobación de estado, el cambio explícito y `--no-edit`. La presentación aclara que revertir un commit puede causar conflictos. En PowerShell y Git Bash, el recorrido literal restauró `app.txt` a `v1`, eliminó `notas.txt` y conservó el commit original bajo el nuevo commit de reversión. `git diff --exit-code main HEAD` devolvió 0 en ambos recorridos. [Manual de git revert](https://git-scm.com/docs/git-revert.html).
+
+H-098 y H-099 quedan corregidos y verificados. Los 43 escenarios de Git real pasaron e incluyen el aborto de un conflicto `add/add` desde un árbol limpio. El bloque final pasó 48 pruebas de validadores, progreso y curso, y 964 comprobaciones de Chrome sin fallos. Sintaxis, enlaces y catálogo quedaron sin errores, con dos avisos conocidos de enlaces de ejemplo.

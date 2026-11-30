@@ -164,7 +164,7 @@ git commit --amend -m "feat: mensaje corregido"</code></pre>
                 <h2 class="slide-title">git revert: la forma segura en main</h2>
             </div>
             <div class="glass-card">
-                <p class="git-slide-intro">Si el commit erróneo <strong>ya fue subido a GitHub</strong> y otras personas lo tienen, <strong>no uses reset</strong> (reescribe historia). Usa <code>git revert</code>, que crea un <strong>nuevo commit</strong> haciendo exactamente lo opuesto:</p>
+                <p class="git-slide-intro">Si el commit erróneo ya forma parte del historial compartido, usa <code>git revert</code> desde un árbol limpio. Git intenta invertir los cambios de ese commit sobre el estado actual y registra el resultado en un nuevo commit. Si los cambios posteriores se superponen, la operación puede detenerse por un conflicto.</p>
         <pre class="code-box"><code>git revert &lt;hash-del-commit&gt;
 git push origin main</code></pre>
             </div>

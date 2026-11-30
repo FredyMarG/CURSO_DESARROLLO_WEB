@@ -12,7 +12,7 @@ Al terminar este módulo serás capaz de:
 1. Explicar por qué ocurre un **conflicto de fusión** (ambas ramas modificaron la misma región respecto a su ancestro común, o una modificó un archivo que la otra eliminó).
 2. Interpretar con precisión los marcadores `<<<<<<<`, `=======` y `>>>>>>>`, así como las 3 etapas del índice (`1` base, `2` *ours/HEAD*, `3` *theirs/entrante*).
 3. Resolver conflictos de forma limpia y segura: editar el archivo, verificar con `git diff`, marcar como resuelto con `git add <ruta>` y concluir con `git merge --continue` (o `git commit`).
-4. Abortar una fusión conflictiva sin pérdida usando `git merge --abort`.
+4. Abortar una fusión iniciada desde un árbol limpio y verificar el resultado con `git status`.
 
 ### Clasificación de alcance del módulo
 
@@ -58,7 +58,7 @@ timeout=20
 2. **Edita el archivo:** decide conservar `HEAD`, la rama entrante o combinar ambas, y **borra por completo** las líneas `<<<<<<<`, `=======` y `>>>>>>>`.
 3. **Marca como resuelto:** ejecuta `git add config.txt`. Esto sustituye las 3 etapas de conflicto del índice por tu versión final.
 4. **Verifica y concluye:** confirma que no queden rutas pendientes en `git status -s` y ejecuta `git merge --continue` (o `git commit`).
-5. **Si prefieres cancelar:** ejecuta `git merge --abort` para regresar exactamente al estado previo al intento de fusión.
+5. **Si prefieres cancelar:** ejecuta `git merge --abort` mientras la fusión siga abierta. Git intenta reconstruir el estado anterior. Si ya había cambios sin confirmar, algunos pueden ser difíciles de recuperar. Antes de fusionar, revisa `git status --short` y confirma los cambios que quieras conservar. En el módulo 06 aprenderás a guardarlos temporalmente con `stash`.
 
 ---
 
@@ -69,7 +69,7 @@ flowchart TD
     A["git merge feat/config"] --> B{"¿Choque en la misma ruta?"}
     B -- "No" --> C["Fusión automática completada"]
     B -- "Sí (estado UU)" --> D{"¿Continuar o cancelar?"}
-    D -- "Cancelar" --> E["git merge --abort -> Restaura estado previo"]
+    D -- "Cancelar" --> E["git merge --abort -> Intenta restaurar el estado previo"]
     D -- "Resolver" --> F["Editar archivo y quitar marcadores <<<<<<< ======= >>>>>>>"]
     F --> G["git add <archivo> -> Limpia etapas 1, 2 y 3 del índice"]
     G --> H["git merge --continue -> Crea commit de integración"]
@@ -195,7 +195,7 @@ git show -s --format=%P HEAD
 | `git ls-files -u` | Muestra las etapas `1` (base), `2` (*ours*) y `3` (*theirs*) |
 | `git add <archivo>` | Registra la resolución final en el índice |
 | `git merge --continue` | Finaliza la integración creando el commit de mezcla |
-| `git merge --abort` | Cancela la fusión y restaura el estado previo |
+| `git merge --abort` | Cancela la fusión en curso e intenta restaurar el estado previo |
 
 - [Documentación oficial de `git-merge` (How conflicts are presented)](https://git-scm.com/docs/git-merge#_how_conflicts_are_presented)
 - [Documentación oficial de `git-ls-files`](https://git-scm.com/docs/git-ls-files)

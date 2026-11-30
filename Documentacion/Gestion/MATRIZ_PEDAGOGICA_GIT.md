@@ -253,3 +253,6 @@ El contraste de esta ronda usa los manuales oficiales de [git-add](https://git-s
 En M03, el clon se verifica con `git remote -v` y `git log --oneline -5`, después del historial local de M02. La plantilla README describe una bitácora dentro del alcance de Fundamentos.
 
 En M10, la variante semiguiada acredita predicción, diagnóstico, justificación y recuperación ante fallos de la prueba de bisect. El estudiante debe distinguir un archivo ausente (`125`) de un resultado fallido (`1`) y de una interrupción de la automatización (`128`). El ejercicio conserva la comparación de hipótesis y pide verificar el retorno a la rama inicial. [Pruebas en dos consolas y salida observada](EVIDENCIAS_LABS_GIT.md).
+### M05 — condición inicial de la práctica de cancelación
+
+La evidencia de M05 parte de un árbol limpio. El estudiante comprueba `git status --short`, provoca el conflicto y explica qué muestran el archivo, el índice y la rama tras abortar. El guardado temporal con `stash` se estudia en M06. [Manual de git merge](https://git-scm.com/docs/git-merge).

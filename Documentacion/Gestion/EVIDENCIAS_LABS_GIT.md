@@ -170,3 +170,11 @@ La cuenta y el repositorio de práctica deben estar autorizados antes de iniciar
 | 5. Entrega | Si el alcance lo permite, preparar un borrador de release del repositorio aislado sobre una etiqueta de práctica y comprobar el SHA de destino. La publicación requiere autorización expresa. | Identificador de borrador, etiqueta y commit de destino. Registrar el estado que se observó. |
 
 [Revisiones y reglas de PR](https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests) · [Configuración de GitHub Actions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)
+### M06 — reversión en rama de rescate
+
+| Consola | Base en `main` | Commit rescatado | Reversión |
+|---|---|---|---|
+| Windows PowerShell | `abedc3c` | `6f60c36` | `e8bfcb4` |
+| Git Bash | `bc2f068` | `d6c858f` | `a025bf6` |
+
+Ambos laboratorios se reprodujeron en repositorios temporales. Antes del reto, `git status --short --branch` indicó `main` sin cambios. Después indicó `rescate` sin cambios. `git ls-tree --name-only HEAD` devolvió solo `app.txt`, con contenido `v1`, y el historial conservó el commit rescatado. `git diff --exit-code main HEAD` devolvió 0.

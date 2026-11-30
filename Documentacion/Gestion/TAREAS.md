@@ -272,3 +272,8 @@ Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
 | H-083 | Reflujo al 200 %, barrido estructural y muestreo de teclado completados en 52 vistas. Sigue pendiente el recorrido con lector de pantalla real y la revisión de contraste de todos los estados. |
 
 [Informe por apartado de la misión](AUDITORIAS.md).
+### Revisión pedagógica por correcciones acotadas
+
+- H-098 · M05: corregida la promesa de restauración exacta de `git merge --abort`. El laboratorio conserva un árbol limpio como condición inicial. El estado del caso se registra en [AUDITORIAS.md](AUDITORIAS.md).
+- H-099 · M06: corregida la transición de `main` a `rescate` antes de revertir. Verificado en PowerShell y Git Bash con historial, contenido y estado final. [Evidencia](EVIDENCIAS_LABS_GIT.md).
+- Orden de trabajo: primero discrepancias comprobables entre diapositivas, apuntes y retroalimentación. Después, revisión de requisitos y ejercicios por nivel. Al final, auditoría semántica exhaustiva y pruebas en entornos externos o con lector de pantalla.

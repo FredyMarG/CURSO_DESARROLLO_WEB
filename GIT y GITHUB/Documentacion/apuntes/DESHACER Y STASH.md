@@ -175,7 +175,7 @@ git log --oneline rescate
 ## 8. Ejercicios, retos y autoevaluación
 
 1. **Predicción:** Preparaste `.env` por error con `git add .env` (aún sin commit). ¿Qué comando lo retira del índice sin borrarlo de tu carpeta?
-2. **Reto práctico:** En el laboratorio anterior, prueba `git revert HEAD` sobre la rama `rescate` y observa con `git log --oneline` que el commit original permanece visible en el historial junto al nuevo commit `Revert "..."`.
+2. **Reto práctico:** Después del laboratorio anterior, comprueba con `git status --short --branch` que sigues en `main` y tienes el árbol limpio. Cambia a `rescate` con `git switch rescate`. Predice cómo quedarán `app.txt`, `notas.txt` y el historial tras `git revert --no-edit HEAD`. Comprueba tu predicción con `git status --short --branch`, `git ls-tree --name-only HEAD` y `git log --oneline -3`. La opción `--no-edit` acepta el mensaje generado por Git sin abrir un editor.
 3. **Autoevaluación:**
    - ¿Por qué en PowerShell conviene escribir `'stash@{0}'` o `'HEAD@{1}'` entre comillas simples?
    - ¿Qué diferencia hay entre `git reset --soft HEAD~1` y `git reset --mixed HEAD~1`?
@@ -185,7 +185,7 @@ git log --oneline rescate
 ## 9. Solucionario separado
 
 - **Pregunta 1:** `git restore --staged -- .env` (o `git rm --cached .env` si aún no existe ningún commit en el repositorio).
-- **Reto 2:** `git revert HEAD` agrega un commit nuevo que deshace los cambios del commit revertido sin borrar ni alterar el hash de los commits previos, por eso es seguro en ramas compartidas.
+- **Reto 2:** La rama `rescate` queda limpia, `app.txt` vuelve al contenido `v1` y `notas.txt` desaparece porque fue añadido por el commit revertido. El historial conserva el commit original debajo del nuevo commit de reversión. `main` sigue apuntando a la base. En otros historiales, los cambios posteriores pueden causar un conflicto al invertir el parche.
 - **Autoevaluación 3:** En PowerShell las llaves `{` y `}` tienen significado especial de bloque de script; entrecomillar `'stash@{0}'` evita errores de sintaxis. `--soft` conserva los cambios preparados en el índice; `--mixed` los retira del índice dejándolos modificados en el directorio de trabajo.
 
 ---

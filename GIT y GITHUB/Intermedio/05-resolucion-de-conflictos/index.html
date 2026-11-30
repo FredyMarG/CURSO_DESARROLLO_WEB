@@ -152,9 +152,9 @@ git commit   # Crea el merge commit final</code></pre>
                 <h2 class="slide-title">Cómo abortar un merge conflictivo</h2>
             </div>
             <div class="glass-card">
-                <p class="git-slide-intro">Si empezaste un merge, ves demasiados conflictos y prefieres volver exactamente a como estabas antes de intentarlo:</p>
+                <p class="git-slide-intro">Para cancelar una fusión que sigue abierta después de un conflicto, ejecuta:</p>
         <pre class="code-box"><code>git merge --abort</code></pre>
-        <p class="git-slide-note">Este comando cancela la fusión de forma segura y restaura tu rama al estado previo.</p>
+        <p class="git-slide-note">Git intenta reconstruir el estado anterior. Si empezaste con cambios sin confirmar, puede que no logre recuperarlos tal como estaban. Antes de iniciar un merge, revisa <code>git status --short</code> y confirma los cambios que quieras conservar. El módulo 06 enseña cómo guardar temporalmente el trabajo con <code>stash</code>.</p>
             </div>
         </section>
 
@@ -228,7 +228,7 @@ const titulo = "Curso Full Stack + Git";
                     <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
                 </div>
 
-                <div class="quiz-question" data-answer="a" data-ok="Correcto: git merge --abort revierte la fusión en curso." data-err="Usa git merge --abort para cancelar el merge.">
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: git merge --abort cancela una fusión en curso e intenta restaurar el estado previo. El laboratorio comienza con un árbol limpio." data-err="Usa git merge --abort mientras el merge siga en curso.">
                     <div class="quiz-q-title">1. ¿Qué comando cancela un merge con conflictos y te devuelve al estado anterior?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">git merge --abort</button>
