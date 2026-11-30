@@ -799,3 +799,46 @@ html:root body .git-practice[data-git-lesson] .git-lesson-actions button {
     content: "↻"; /* Identifica la acción de reinicio. */
     margin-inline-end: 8px; /* Separa el símbolo del texto. */
 }
+
+/* Acabado visual de la práctica guiada: limitado a los módulos de Git. */
+html:root body .git-practice[data-git-lesson] {
+    background: #19191e; /* Mantiene la superficie oscura del tema Git. */
+    border-color: #70452e; /* Delimita la tarjeta con el acento cálido. */
+}
+html:root body .git-practice[data-git-lesson] > a[href*="Ejercicios/"],
+html:root body .git-practice[data-git-lesson] a.git-lesson-related[href*="Ejercicios/"] {
+    display: inline-flex; /* Alinea el texto con el indicador de navegación. */
+    align-items: center; /* Centra el contenido verticalmente. */
+    justify-content: space-between; /* Separa el texto de la flecha. */
+    gap: 12px; /* Mantiene una separación uniforme. */
+    min-height: 44px; /* Garantiza una zona táctil cómoda. */
+    max-width: 100%; /* Evita desbordamientos en pantallas pequeñas. */
+    box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
+    padding: 10px 16px; /* Da espacio al texto. */
+    border: 1px solid #f05032; /* Utiliza el naranja rojizo oficial de Git. */
+    border-radius: 10px; /* Conserva la geometría de los controles. */
+    background: rgba(240, 80, 50, .12); /* Aplica un fondo naranja discreto. */
+    color: #ffab91; /* Aclara el naranja para mantener contraste. */
+    font-weight: 600; /* Destaca el acceso al ejercicio. */
+    text-decoration: none; /* Sustituye el subrayado por una apariencia de botón. */
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease; /* Suaviza la interacción. */
+}
+html:root body .git-practice[data-git-lesson] > a[href*="Ejercicios/"]:is(:hover, :focus-visible),
+html:root body .git-practice[data-git-lesson] a.git-lesson-related[href*="Ejercicios/"]:is(:hover, :focus-visible) {
+    background: #ffab91; /* Ilumina el acceso sin animaciones continuas. */
+    border-color: #ffab91; /* Unifica el borde con el fondo activo. */
+    color: #19191e; /* Mantiene contraste sobre el naranja claro. */
+    animation: none; /* Evita competir con la práctica. */
+}
+html:root body .git-practice[data-git-lesson] .git-lesson-actions button {
+    border-color: #70452e; /* Unifica el contorno de las decisiones. */
+    overflow-wrap: anywhere; /* Permite ajustar textos extensos en móvil. */
+}
+html:root body .git-practice[data-git-lesson] .git-lesson-reset {
+    color: #fdba74; /* Distingue el reinicio como acción secundaria. */
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root body .git-practice[data-git-lesson] a {
+        transition: none; /* Respeta la preferencia de movimiento reducido. */
+    }
+}
