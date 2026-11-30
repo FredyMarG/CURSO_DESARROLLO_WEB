@@ -562,3 +562,36 @@ body .theme-dot[data-set-theme="amber"]   { background: #fbbf24; color: #fbbf24;
 .jr-md-body table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.86rem; }
 .jr-md-body th, .jr-md-body td { border: 1px solid rgba(148, 163, 184, 0.22); padding: 7px 9px; text-align: left; }
 .jr-md-body th { background: rgba(56, 189, 248, 0.14); color: #e0f2fe; }
+
+/* Acceso común a la documentación desde las diapositivas de cada curso. */
+html:root body a.jr-slides-apuntes {
+    display: inline-flex; /* Alinea el icono y el texto. */
+    align-items: center; /* Centra ambos elementos verticalmente. */
+    gap: 8px; /* Separa el icono del nombre. */
+    min-height: 44px; /* Asegura un área táctil cómoda. */
+    box-sizing: border-box; /* Incluye el borde en las dimensiones. */
+    padding: 8px 14px; /* Equilibra el espacio interior. */
+    margin: 0; /* Alinea el enlace con los botones vecinos. */
+    border: 1px solid var(--academy-edge, var(--polish-accent)); /* Usa el color del curso. */
+    border-radius: 10px; /* Unifica la forma de los controles. */
+    background: var(--academy-surface, #151c29); /* Conserva una superficie oscura. */
+    color: var(--academy-light, var(--polish-accent)); /* Aplica el acento tecnológico. */
+    font: inherit; /* Hereda la tipografía del módulo. */
+    font-size: .85rem; /* Mantiene una jerarquía compacta. */
+    font-weight: 600; /* Destaca el acceso a los apuntes. */
+    text-decoration: none; /* Elimina la apariencia de enlace genérico. */
+    transition: color .2s, box-shadow .2s; /* Suaviza la interacción. */
+}
+html:root body a.jr-slides-apuntes::before {
+    content: ""; /* Añade un icono decorativo sin texto redundante. */
+    width: 18px; /* Fija el tamaño horizontal del icono. */
+    height: 18px; /* Mantiene una proporción cuadrada. */
+    flex: 0 0 18px; /* Impide que el icono se comprima. */
+    background: currentColor; /* Hereda el color temático. */
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z'/%3E%3C/svg%3E") center / contain no-repeat; /* Dibuja un libro sin dependencias externas. */
+}
+html:root body a.jr-slides-apuntes:is(:hover, :focus-visible) {
+    color: var(--academy-border-light, var(--polish-accent-2)); /* Ilumina el texto en interacción. */
+    border-color: var(--academy-light, var(--polish-accent)); /* Ofrece un borde visible incluso sin animación. */
+    box-shadow: 0 0 14px var(--polish-glow); /* Añade un halo discreto. */
+}
