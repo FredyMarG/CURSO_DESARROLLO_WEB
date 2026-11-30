@@ -2235,7 +2235,7 @@ const modules = [
 
 // Iconos sólidos de Flaticon con respaldo SVG local para trabajar sin conexión
 const TECH_ICONS = {
-  git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/git.svg&apos;" alt=""></span>',
+  git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/git.svg" alt=""></span>',
   github: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/733/733553.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/github.svg&apos;" alt=""></span>',
   html: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/528/528257.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/html5.svg&apos;" alt=""></span>',
   css: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/528/528255.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/css3.svg&apos;" alt=""></span>',

@@ -20,7 +20,8 @@
         const fallback = encodeURI(prefix + 'RESOURCES COURSE/assets/icons/' + name + '.svg'); // Ruta de respaldo.
         link.addEventListener('error', () => { link.type = 'image/svg+xml'; link.href = fallback; }, { once: true }); // Alternativa sin conexión.
         link.type = 'image/png'; // Formato de Flaticon.
-        link.href = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[name] + '.png'; // Mantiene el mismo icono en la pestaña.
+        if (name === 'git') { link.type = 'image/svg+xml'; link.href = fallback; }
+        else link.href = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[name] + '.png'; // Mantiene el mismo icono en la pestaña.
     })();
 
     // Limita la interfaz nueva a ejercicios de JavaScript, no a proyectos ni Node.js.
@@ -214,7 +215,7 @@
     const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"528/528257","css3":"528/528255","js":"10868/10868443","node":"5968/5968322"}; // Marcas sólidas de Flaticon.
     const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg'); // Respaldo local.
     techMark.addEventListener('error', () => { techMark.src = localIcon; }, { once: true }); // Recupera el SVG cuando no hay conexión.
-    techMark.src = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[tabIconName] + '.png'; // Imagen tecnológica sin marco añadido.
+    techMark.src = tabIconName === 'git' ? localIcon : 'https://cdn-icons-png.flaticon.com/512/' + iconIds[tabIconName] + '.png'; // Imagen tecnológica sin marco añadido.
     techMark.alt = '';
     techMark.setAttribute('aria-hidden', 'true');
     hudTitle.append(techMark, document.createTextNode(currentTitle));

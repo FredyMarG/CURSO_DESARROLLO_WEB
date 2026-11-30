@@ -97,7 +97,9 @@
         const localIcon = encodeURI(`${toPortalRoot}RESOURCES COURSE/assets/icons/${icon}.svg`); // Alternativa local.
         link.addEventListener('error', () => { link.type = 'image/svg+xml'; link.href = localIcon; }, { once: true }); // Respaldo si la imagen no carga.
         link.type = 'image/png'; // Las imágenes de Flaticon son PNG.
-        link.href = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[icon] + '.png'; // Misma marca que en el portal.
+        // Git conserva el rombo local; la referencia remota anterior mostraba un círculo.
+        if (icon === 'git') { link.type = 'image/svg+xml'; link.href = localIcon; }
+        else link.href = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[icon] + '.png'; // Misma marca que en el portal.
     })();
 
     // Asigna un tema de color distinto por módulo (como en Junior Level)
