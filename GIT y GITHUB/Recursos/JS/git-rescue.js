@@ -60,76 +60,103 @@
     // Diccionario de incidentes evaluables; cada entrada define título, meta, pista, solución, `init` y `check`.
     const cases = {
         branch: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Commit en rama privada incorrecta',
             goal: 'Conserva c002 en la rama rescate y deja main apuntando a c001.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Primero fija el commit en una nueva referencia. Solo esta rama privada de prueba puede volver al commit base.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'git branch rescate → git reset --hard HEAD~1.',
             init: () => changed(base()),
             check: repo => repo.branches.rescate === 'c002' && repo.branches.main === 'c001'
         },
         detached: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Detached HEAD con commit nuevo',
             goal: 'Representa el trabajo de c002 con una rama llamada rescate.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Lee HEAD y su historial. Una rama puede apuntar al commit sin alterar el contenido.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'git switch -c rescate, o git branch rescate para crear únicamente la referencia.',
             init: () => changed(sequence(base(), 'git switch --detach c001')),
             check: repo => repo.branches.rescate === 'c002'
         },
         disk: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Eliminación en el árbol de trabajo',
             goal: 'Recupera app.js desde su versión preparada y deja el escenario limpio.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'El archivo faltante existe en el índice; restore sin --staged escribe en el árbol de trabajo.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'git restore -- app.js y git status -s.',
             init: () => git.edit(base(), 'app.js', null),
             check: repo => repo.disk['app.js'] === 'const version = 1;' && git.status(repo).length === 0
         },
         reset: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Reset accidental en una rama privada',
             goal: 'Fija el commit perdido c002 en una referencia llamada rescate.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Consulta el reflog para ver la punta antes del reset.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'git reflog → git switch --detach c002 → git switch -c rescate.',
             init: () => sequence(changed(base()), 'git reset --hard HEAD~1'),
             check: repo => repo.branches.rescate === 'c002'
         },
         conflict: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Merge conflictivo',
             goal: 'Resuelve app.js conservando ambas contribuciones en el texto mi cambio local + cambio del compañero.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Usa el editor, prepara app.js y continúa el merge. Lee ambos padres del resultado.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'Escribe el resultado acordado en el editor; git add app.js → git merge --continue.',
             init: () => sequence(split(true), 'git merge companero'),
             check: repo => repo.commits[git.head(repo)]?.mergeParent === 'c002'
                 && repo.disk['app.js'] === 'mi cambio local + cambio del compañero'
         },
         rebase: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Rebase interrumpido',
             goal: 'Aborta el rebase conflictivo y conserva la rama main y el contenido previo.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Durante la reproducción, HEAD temporal apunta a la nueva base. Abort vuelve a la rama de partida.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'git status -s → git rebase --abort → git log --oneline.',
             init: () => sequence(split(true), 'git rebase companero'),
             check: repo => repo.branch === 'main' && repo.branches.main === 'c003'
                 && !repo.rewrite && !repo.merge && repo.disk['app.js'] === 'mi cambio local'
         },
         stash: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Borrador ausente del árbol de trabajo',
             goal: 'Recupera el borrador y conserva la entrada de stash como respaldo.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Lista las entradas disponibles y aplica la más reciente sin retirarla.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'git stash list → git stash apply.',
             init: () => sequence(git.edit(base(), 'app.js', 'borrador'), 'git stash push'),
             check: repo => repo.disk['app.js'] === 'borrador' && repo.stashes.length === 1
         },
         rejected: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Push rechazado con ramas divergentes',
             goal: 'Publica en el remoto simulado un historial que conserve el cambio local y el de tu compañero.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Descarga primero, revisa ambas puntas e integra el trabajo público. El push solo avanzará el remoto.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'git fetch origin → git merge origin/main → git push origin main.',
             init: () => split(false),
             check: repo => repo.origin === repo.branches.main && git.snapshot(repo)['notas.txt'] === 'notas del compañero'
                 && repo.commits[repo.origin]?.mergeParent === 'c002'
         },
         staged: {
+            // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Eliminación preparada por equivocación',
             goal: 'Retira la eliminación del índice sin borrar ni restaurar el archivo físico.',
+            // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Verifica el cambio con diff --cached y restaura únicamente el índice.',
+            // Conserva una respuesta de referencia que se muestra después del intento.
             solution: 'git diff --cached --name-status → git restore --staged -- app.js.',
             init: () => sequence(git.edit(base(), 'app.js', 'edición que debes conservar'), 'git rm --cached app.js'),
             check: repo => repo.index['app.js'] === 'const version = 1;' && repo.disk['app.js'] === 'edición que debes conservar'
@@ -146,15 +173,21 @@
     if (!select) return;
     // Referencias a los elementos de salida, retroalimentación y entrada de comandos.
     const goal = document.getElementById('incident-goal');
+    // Conecta initialState con el control incident-initial para leer o actualizar la vista.
     const initialState = document.getElementById('incident-initial');
+    // Conecta currentState con el control incident-current para leer o actualizar la vista.
     const currentState = document.getElementById('incident-current');
+    // Conecta feedback con el control incident-feedback para leer o actualizar la vista.
     const feedback = document.getElementById('incident-feedback');
+    // Conecta history con el control incident-history para leer o actualizar la vista.
     const history = document.getElementById('incident-history');
+    // Conecta text con el control incident-command para leer o actualizar la vista.
     const text = document.getElementById('incident-command');
     // Conjunto en memoria que almacena los identificadores de incidentes ya verificados.
     const solved = new Set();
     // Clave de `localStorage` dedicada al proyecto Git Rescue Center.
     const key = 'curso_git_rescue_center_v1';
+    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
     try {
         // Recupera la lista persistida de incidentes resueltos.
         const saved = JSON.parse(root.localStorage.getItem(key));
@@ -222,12 +255,15 @@
         repo = active.init();
         // Muestra objetivo, pista y solución de referencia en sus respectivos contenedores.
         goal.textContent = active.goal;
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         document.getElementById('incident-hint').textContent = active.hint;
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         document.getElementById('incident-solution').textContent = active.solution;
         // Muestra la instantánea inicial para que el estudiante pueda compararla durante el rescate.
         initialState.textContent = describe(repo);
         // Limpia el campo de comando y el editor de texto de `app.js`.
         text.value = '';
+        // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
         document.getElementById('incident-file').value = '';
         // Desmarca la casilla de confirmación destructiva por seguridad.
         discard.checked = false;
@@ -254,7 +290,9 @@
         const command = text.value;
         // El simulador admite espacios entre tokens; exige confirmación explícita antes de `reset --hard`.
         if (/^(?:git\s+)?reset\s+--hard(?:\s|$)/.test(command.trim()) && !discard.checked) {
+            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
             feedback.textContent = 'Confirma que aceptas descartar los cambios rastreados del escenario.';
+            // Termina esta ruta porque la condición previa impide continuar.
             return;
         }
         // Ejecuta el comando sobre el estado actual del repositorio simulado.
@@ -263,6 +301,7 @@
         repo = result.state;
         // Limpia el campo de texto y reinicia la casilla de confirmación.
         text.value = '';
+        // Actualiza el estado que leerán los siguientes pasos del escenario de recuperación.
         discard.checked = false;
         // Vuelve a pintar el estado y comprueba si se alcanzó la meta del incidente.
         render(result.message);

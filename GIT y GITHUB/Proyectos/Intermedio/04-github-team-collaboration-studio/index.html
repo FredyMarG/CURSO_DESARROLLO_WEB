@@ -2,23 +2,28 @@
 <html lang="es">
 <!-- Cabecera: codificación, viewport responsivo, estilos y simulador de colaboración -->
 <head>
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>03. GitHub Team Collaboration Studio</title>
+    <title>04. GitHub Team Collaboration Studio</title>
     <!-- Estilos base del proyecto y barra de navegación HUD -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-simulator.js" defer></script>
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-workflow.js" defer></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-course-page">
     <!-- Contenedor principal del estudio colaborativo simulado -->
     <main class="git-practice">
-        <h1>03. GitHub Team Collaboration Studio</h1>
+        <h1>04. GitHub Team Collaboration Studio</h1>
         <!-- Enlaces a proyectos, apuntes de Pull Requests y guía de construcción -->
         <nav aria-label="Navegación del proyecto"><a href="../../index.html">Proyectos</a>
             <a href="../../../Documentacion/index.html?doc=PULL%20REQUESTS.md">Apuntes de PR</a>
-            <a href="documentacion/01-guia-construccion.md">Guía de construcción</a></nav>
+            <a href="documentacion/01-guia-construccion.md">Guía de construcción</a> · <a href="rubrica.json">Criterios de aprobación</a></nav>
         <p>Simula roles de autor, revisor y líder dentro del mismo navegador. El trabajo vive en una copia local simulada.</p>
         <!-- Instrucciones paso a paso por rol y reto de verificación -->
         <details open><summary>Aprendizaje</summary>
@@ -27,6 +32,7 @@
                 <li>Como revisor solicita cambios. Como autor publica otro commit, explica la corrección y cierra la conversación.</li>
                 <li>Verifica el check como líder, vuelve al rol de revisor para aprobar y finalmente integra como líder.</li></ol>
         </details>
+        <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
         <details><summary>Desafío</summary>
             <p>Intenta integrar un cambio sin revisión. Después provoca un fallo dejando TODO en el código del primer commit. Corrige y conserva el historial de revisión.</p>
         </details>

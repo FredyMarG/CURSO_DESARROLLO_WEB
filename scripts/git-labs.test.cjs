@@ -79,6 +79,9 @@ test('dos clones divergen, el remoto rechaza el push y una integración conserva
     assert.notEqual(run(repo, 'push', 'origin', 'main').status, 0);
     git(repo, 'fetch', 'origin');
     assert.equal(git(repo, 'rev-list', '--left-right', '--count', 'HEAD...origin/main'), '1\t1');
+    const divergent = git(repo, 'rev-parse', 'HEAD');
+    assert.notEqual(run(repo, 'merge', '--ff-only', 'origin/main').status, 0);
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), divergent);
     git(repo, 'merge', '--no-edit', 'origin/main');
     git(repo, 'push', 'origin', 'main');
     assert.equal(git(repo, 'ls-tree', '--name-only', 'HEAD'), 'a.txt\nb.txt\nbase.txt');
@@ -102,6 +105,7 @@ test('el portafolio personal integra dos commits y conserva el borrador fuera de
     git(repo, 'clone', '../central.git', verification);
     // El clon independiente prueba lo que se publicó y no depende del árbol de trabajo original.
     assert.equal(git(verification, 'rev-parse', 'HEAD'), expected);
+    assert.equal(git(verification, 'branch', '--show-current'), 'main');
     assert.equal(git(verification, 'rev-list', '--count', 'HEAD'), '2');
     assert.equal(git(verification, 'ls-files'), '.gitignore\nREADME.md');
     assert.equal(fs.existsSync(path.join(repo, 'notas.tmp')), true);
@@ -212,7 +216,7 @@ test('rebase recrea el commit sobre main y conserva los cambios de ambos lados',
     git(repo, 'switch', 'main');
     const base = commit(repo, 'main.txt', 'main');
     git(repo, 'switch', 'tema');
-    git(repo, 'rebase', 'main');
+    git(repo, '-c', 'sequence.editor=true', 'rebase', '-i', 'main');
     assert.notEqual(git(repo, 'rev-parse', 'HEAD'), old);
     assert.equal(git(repo, 'rev-parse', 'HEAD^'), base);
     assert.equal(git(repo, 'ls-tree', '--name-only', 'HEAD'), 'base.txt\nmain.txt\ntema.txt');

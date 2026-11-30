@@ -1,6 +1,7 @@
 # Validación Final por Módulo (`01`–`13`) y por Proyecto (`01`–`06`) — Auditoría 13
 
 > **Propósito:** Registro individual de verificación técnica, pedagógica, documental y funcional para los `13` módulos y `6` proyectos de `GIT y GITHUB` previo a la auditoría definitiva.
+> **Histórico:** estas tablas corresponden a la Auditoría 13. Consulta la evidencia actual en [AUDITORIAS.md](AUDITORIAS.md).
 > **Nota de alcance:** Los simuladores del navegador son herramientas pedagógicas controladas y **no sustituyen** a Git real ni a GitHub real en línea. Las prácticas con GitHub real requieren cuenta y conexión a internet.
 
 ---

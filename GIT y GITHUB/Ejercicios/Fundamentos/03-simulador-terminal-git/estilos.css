@@ -1,80 +1,345 @@
 /* Interfaz de 03-simulador-terminal-git. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
         /* Variables globales de diseño oscuro + acentos Git */
-        :root { --bg:#070a13; --card:rgba(15,23,42,.82); --border:rgba(255,255,255,.11); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+        :root {
+            --bg:#070a13; /* Centraliza fondo de la página para reutilizar el mismo valor en esta vista. */
+            --card:rgba(15,23,42,.82); /* Centraliza fondo de tarjetas para reutilizar el mismo valor en esta vista. */
+            --border:rgba(255,255,255,.11); /* Centraliza límites de cajas para reutilizar el mismo valor en esta vista. */
+            --git:#f05032; /* Centraliza acento de Git para reutilizar el mismo valor en esta vista. */
+            --cyan:#38bdf8; /* Centraliza enlaces y estados informativos para reutilizar el mismo valor en esta vista. */
+            --ok:#10b981; /* Centraliza estados satisfactorios para reutilizar el mismo valor en esta vista. */
+            --text:#f8fafc; /* Centraliza texto principal para reutilizar el mismo valor en esta vista. */
+            --muted:#94a3b8; /* Centraliza texto complementario para reutilizar el mismo valor en esta vista. */
+        }
         /* Normalización base */
-        * { box-sizing:border-box; margin:0; padding:0; }
+        * {
+            box-sizing:border-box; /* Incluye borde y relleno en las dimensiones para calcular el ancho total de manera predecible. */
+            margin:0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            padding:0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+        }
         /* Fondo con patrón de cuadrícula sutil */
-        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; position:relative; overflow-x:hidden; }
+        body {
+            background:var(--bg); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); /* Añade una capa visual sin añadir elementos al árbol del documento. */
+            background-size:26px 26px; /* Controla el tamaño del patrón para que su repetición no compita con el texto. */
+            color:var(--text); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            font-family:'Outfit',system-ui,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            min-height:100vh; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+            overflow-x:hidden; /* Controla el exceso horizontal dentro de esta caja. */
+        }
         /* Orbes de iluminación ambiental */
-        .glow { position:fixed; width:420px; height:420px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        .glow {
+            position:fixed; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+            width:420px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            height:420px; /* Controla la altura de la caja para reservar sitio al contenido o la decoración. */
+            border-radius:50%; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            filter:blur(130px); /* Aplica un efecto a la capa ya dibujada sin cambiar las medidas que ocupa. */
+            opacity:.2; /* Reduce el peso visual del conjunto sin modificar su espacio ni el fondo de su padre. */
+            pointer-events:none; /* Determina si la capa intercepta clics o deja interactuar con lo que hay debajo. */
+            z-index:0; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
+        }
         /* Estilos para .glow-1 */
-        .glow-1 { background:var(--git); top:-140px; left:-140px; }
+        .glow-1 {
+            background:var(--git); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            top:-140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
+            left:-140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
+        }
         /* Estilos para .glow-2 */
-        .glow-2 { background:var(--cyan); bottom:-140px; right:-140px; }
+        .glow-2 {
+            background:var(--cyan); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            bottom:-140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
+            right:-140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
+        }
         /* Contenedor principal centrado */
-        .wrap { max-width:1080px; margin:0 auto; position:relative; z-index:1; }
+        .wrap {
+            max-width:1080px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            margin:0 auto; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+            z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
+        }
         /* Barra superior de navegación */
-        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:24px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
+        .top {
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            justify-content:space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
+            align-items:center; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
+            flex-wrap:wrap; /* Permite reubicar controles en otra fila cuando el ancho es insuficiente. */
+            gap:10px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+            margin-bottom:24px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            padding:12px 16px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            background:rgba(15,23,42,.82); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:14px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            backdrop-filter:blur(14px); /* Suaviza el contenido detrás de una superficie translúcida sin difuminar sus controles. */
+        }
         /* Botones reutilizables */
-        .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; transition:all .2s ease; }
+        .btn {
+            background:rgba(255,255,255,.06); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            color:var(--text); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            padding:8px 14px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            text-decoration:none; /* Controla el subrayado u otro adorno que distingue texto y enlaces. */
+            font-weight:600; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
+            font-size:.86rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            cursor:pointer; /* Da una pista de interacción al apuntar con ratón; la acción sigue disponible mediante teclado. */
+            transition:all .2s ease; /* Suaviza la variación entre estados durante el intervalo indicado. */
+        }
         /* Estilos para .btn:hover */
-        .btn:hover { border-color:var(--git); transform:translateY(-1px); }
+        .btn:hover {
+            border-color:var(--git); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+            transform:translateY(-1px); /* Mueve o escala la pintura sin alterar el espacio reservado en el flujo. */
+        }
         /* Estilos para .btn.primary */
-        .btn.primary { background:linear-gradient(135deg, #f05032, #fb7185); border-color:transparent; color:#fff; }
+        .btn.primary {
+            background:linear-gradient(135deg, #f05032, #fb7185); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border-color:transparent; /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+            color:#fff; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+        }
         /* Encabezado */
-        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        .hero-badge {
+            display:inline-block; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            font-size:.74rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
+            color:#fb923c; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            background:rgba(240,80,50,.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid rgba(240,80,50,.35); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            padding:4px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            margin-bottom:10px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Estilos para h1 */
-        h1 { font-size:clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom:6px; }
+        h1 {
+            font-size:clamp(1.7rem, 3.2vw, 2.3rem); /* Define la escala del contenido respecto al tamaño base de lectura. */
+            margin-bottom:6px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Estilos para .sub */
-        .sub { color:var(--muted); margin-bottom:20px; }
+        .sub {
+            color:var(--muted); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            margin-bottom:20px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Barra de progreso de misiones */
-        .progress-track { height:8px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; margin-bottom:20px; }
+        .progress-track {
+            height:8px; /* Controla la altura de la caja para reservar sitio al contenido o la decoración. */
+            background:rgba(255,255,255,.08); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            overflow:hidden; /* Define cómo se accede al contenido que excede el tamaño asignado a la caja. */
+            margin-bottom:20px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Estilos para .progress-fill */
-        .progress-fill { height:100%; width:0%; background:linear-gradient(90deg, var(--git), var(--ok)); transition:width .3s ease; }
+        .progress-fill {
+            height:100%; /* Controla la altura de la caja para reservar sitio al contenido o la decoración. */
+            width:0%; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            background:linear-gradient(90deg, var(--git), var(--ok)); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            transition:width .3s ease; /* Suaviza la variación entre estados durante el intervalo indicado. */
+        }
         /* Rejilla de 2 columnas */
-        .grid { display:grid; grid-template-columns:1fr 1.25fr; gap:18px; }
+        .grid {
+            display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            grid-template-columns:1fr 1.25fr; /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
+            gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+        }
         @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
         /* Tarjetas Glassmorphism */
-        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; backdrop-filter:blur(16px); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+        .card {
+            background:var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:18px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            padding:20px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            backdrop-filter:blur(16px); /* Suaviza el contenido detrás de una superficie translúcida sin difuminar sus controles. */
+            box-shadow:0 18px 40px rgba(0,0,0,.35); /* Separa visualmente la caja del fondo sin ocupar espacio en el flujo. */
+        }
         /* Tarjeta de cada misión */
-        .mission { padding:11px 13px; border-radius:12px; border:1px solid var(--border); margin-bottom:8px; font-size:.92rem; display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(2,6,23,.45); transition:all .2s ease; }
+        .mission {
+            padding:11px 13px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            margin-bottom:8px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            font-size:.92rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            justify-content:space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
+            align-items:center; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
+            gap:8px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+            background:rgba(2,6,23,.45); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            transition:all .2s ease; /* Suaviza la variación entre estados durante el intervalo indicado. */
+        }
         /* Estilos para .mission.done */
-        .mission.done { border-color:rgba(16,185,129,.45); background:rgba(16,185,129,.12); color:#6ee7b7; }
+        .mission.done {
+            border-color:rgba(16,185,129,.45); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+            background:rgba(16,185,129,.12); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            color:#6ee7b7; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+        }
         /* Ventana tipo macOS para la terminal */
-        .term-win { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#04070f; }
+        .term-win {
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:14px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            overflow:hidden; /* Define cómo se accede al contenido que excede el tamaño asignado a la caja. */
+            background:#04070f; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+        }
         /* Estilos para .term-bar */
-        .term-bar { display:flex; align-items:center; justify-content:space-between; padding:9px 14px; background:rgba(255,255,255,.04); border-bottom:1px solid var(--border); font-family:'Fira Code',monospace; font-size:.76rem; color:var(--muted); }
+        .term-bar {
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            align-items:center; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
+            justify-content:space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
+            padding:9px 14px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            background:rgba(255,255,255,.04); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border-bottom:1px solid var(--border); /* Marca el límite señalado sin dibujar contorno en los demás lados. */
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            font-size:.76rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            color:var(--muted); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+        }
         /* Estilos para .dots */
-        .dots { display:flex; gap:6px; }
+        .dots {
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            gap:6px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+        }
         /* Estilos para .dot */
-        .dot { width:10px; height:10px; border-radius:50%; }
+        .dot {
+            width:10px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            height:10px; /* Controla la altura de la caja para reservar sitio al contenido o la decoración. */
+            border-radius:50%; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+        }
         /* Estilos para .term */
-        .term { padding:14px; font-family:'Fira Code',monospace; font-size:.85rem; height:270px; overflow-y:auto; line-height:1.65; }
+        .term {
+            padding:14px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            font-size:.85rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            height:270px; /* Controla la altura de la caja para reservar sitio al contenido o la decoración. */
+            overflow-y:auto; /* Controla el exceso vertical y el desplazamiento dentro de esta caja. */
+            line-height:1.65; /* Reserva separación vertical entre renglones para facilitar el seguimiento de texto. */
+        }
         /* Chips de acceso rápido */
-        .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+        .chips {
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            flex-wrap:wrap; /* Permite reubicar controles en otra fila cuando el ancho es insuficiente. */
+            gap:6px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+            margin-top:10px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Estilos para .chip */
-        .chip { font-family:'Fira Code',monospace; font-size:.74rem; padding:5px 10px; border-radius:999px; background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.3); color:var(--cyan); cursor:pointer; }
+        .chip {
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            font-size:.74rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            padding:5px 10px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            background:rgba(56,189,248,.1); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid rgba(56,189,248,.3); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            color:var(--cyan); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            cursor:pointer; /* Da una pista de interacción al apuntar con ratón; la acción sigue disponible mediante teclado. */
+        }
         /* Estilos para .chip:hover */
-        .chip:hover { background:rgba(56,189,248,.22); }
+        .chip:hover {
+            background:rgba(56,189,248,.22); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+        }
         /* Entrada de comandos */
-        .prompt-row { display:flex; gap:8px; margin-top:12px; }
+        .prompt-row {
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            gap:8px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+            margin-top:12px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Estilos para .prompt-input */
-        .prompt-input { flex:1; background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:#fff; font-family:'Fira Code',monospace; font-size:.9rem; }
+        .prompt-input {
+            flex:1; /* Controla el espacio inicial y cuánto puede crecer o encogerse dentro de un grupo flexible. */
+            background:#0b1120; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            padding:10px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            color:#fff; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            font-size:.9rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+        }
         /* Estilos para .prompt-input:focus */
-        .prompt-input:focus { outline:none; border-color:var(--git); }
+        .prompt-input:focus {
+            outline:none; /* Controla el contorno que puede marcar foco u otro estado sin desplazar elementos. */
+            border-color:var(--git); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+        }
         /* Estilos para .state-pill */
-        .state-pill { display:inline-block; font-family:'Fira Code',monospace; font-size:.76rem; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:var(--cyan); margin:4px 4px 0 0; }
+        .state-pill {
+            display:inline-block; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            font-size:.76rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            padding:4px 10px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            background:rgba(56,189,248,.12); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid rgba(56,189,248,.35); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            color:var(--cyan); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            margin:4px 4px 0 0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Estilos para .win-banner */
-        .win-banner { display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; font-weight:600; }
+        .win-banner {
+            display:none; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            margin-top:12px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            padding:12px 14px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            background:rgba(16,185,129,.15); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid rgba(16,185,129,.45); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            color:#6ee7b7; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            font-weight:600; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
+        }
         /* Diccionario buscable de comandos Git */
-        .dict-card { margin-top:20px; }
-        .dict-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
-        .dict-search { min-width:240px; flex:1; max-width:360px; background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:9px 12px; color:#fff; font-size:.9rem; }
-        .dict-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; }
-        .dict-item { background:rgba(2,6,23,.55); border:1px solid var(--border); border-radius:12px; padding:13px; display:flex; flex-direction:column; gap:6px; }
-        .dict-item code { font-family:'Fira Code',monospace; color:var(--cyan); font-size:.86rem; font-weight:700; }
-        .dict-risk { font-size:.74rem; font-weight:700; padding:2px 8px; border-radius:999px; align-self:flex-start; }
-        .risk-low { background:rgba(16,185,129,.16); color:#6ee7b7; }
-        .risk-med { background:rgba(251,191,36,.16); color:#fde68a; }
-        .risk-high { background:rgba(244,63,94,.18); color:#fda4af; }
-        .dict-item p { font-size:.84rem; color:#cbd5e1; line-height:1.45; }
+        .dict-card {
+            margin-top:20px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
+        .dict-head {
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            justify-content:space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
+            align-items:center; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
+            flex-wrap:wrap; /* Permite reubicar controles en otra fila cuando el ancho es insuficiente. */
+            gap:10px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+            margin-bottom:14px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
+        .dict-search {
+            min-width:240px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            flex:1; /* Controla el espacio inicial y cuánto puede crecer o encogerse dentro de un grupo flexible. */
+            max-width:360px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            background:#0b1120; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            padding:9px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            color:#fff; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            font-size:.9rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+        }
+        .dict-grid {
+            display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
+            gap:12px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+        }
+        .dict-item {
+            background:rgba(2,6,23,.55); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            padding:13px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            flex-direction:column; /* Elige el eje en el que se disponen los controles de esta fila o columna. */
+            gap:6px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+        }
+        .dict-item code {
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            color:var(--cyan); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            font-size:.86rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
+        }
+        .dict-risk {
+            font-size:.74rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
+            padding:2px 8px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            align-self:flex-start; /* Permite a este elemento ajustar su alineación transversal sin cambiar la del resto. */
+        }
+        .risk-low {
+            background:rgba(16,185,129,.16); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            color:#6ee7b7; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+        }
+        .risk-med {
+            background:rgba(251,191,36,.16); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            color:#fde68a; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+        }
+        .risk-high {
+            background:rgba(244,63,94,.18); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            color:#fda4af; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+        }
+        .dict-item p {
+            font-size:.84rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            color:#cbd5e1; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            line-height:1.45; /* Reserva separación vertical entre renglones para facilitar el seguimiento de texto. */
+        }

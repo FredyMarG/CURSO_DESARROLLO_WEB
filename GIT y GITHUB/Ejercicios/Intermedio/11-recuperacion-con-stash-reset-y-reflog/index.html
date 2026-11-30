@@ -3,19 +3,24 @@
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ejercicio 11: Rescate con Stash y Reset | Curso Desarrollo Web</title>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
-    <div class="wrap">
+    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
+    <main class="wrap">
         <span class="hero-badge">EJERCICIO 11 · RESCATE EN EMERGENCIAS GIT</span>
         <h1>⏪ Rescate con Stash, Restore, Reset y Revert</h1>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
@@ -24,24 +29,30 @@
         <p class="git-lead-muted">Elige el comando exacto para resolver cada situación sin perder código ni romper el historial compartido.</p>
 
         <section class="card" id="quizArea"></section>
-    </div>
+    </main>
 
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
     <section class="git-practice" aria-labelledby="rescue-title">
         <h2 id="rescue-title">Terminal de recuperación</h2>
         <p>La práctica es simulada. Reset hard descarta ediciones rastreadas en el escenario activo.</p>
+        <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
         <label for="rescue-case">Incidente</label>
+        <!-- La lista nativa limita la entrada a opciones visibles y su id permite vincular la etiqueta y la lógica. -->
         <select id="rescue-case">
             <option value="stash">Borrador interrumpido</option>
             <option value="reset">Commit perdido tras reset</option>
             <option value="revert">Corrección en historial compartido</option>
         </select>
         <p id="rescue-goal"></p>
+        <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
         <details><summary>Pista y comandos de diagnóstico</summary>
             Usa git status -s, git log, git reflog o git stash list. Examina el estado final antes de darlo por recuperado.
         </details>
+        <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
         <details><summary>Soluciones guiadas</summary>
             <ul>
                 <li>Guarda app.js y notas.txt con git stash push -u. Recupera con git stash apply para mantener el respaldo.</li>
@@ -49,8 +60,11 @@
                 <li>Usa git revert HEAD para mantener la historia compartida y restaurar el contenido anterior.</li>
             </ul>
         </details>
+        <!-- El formulario agrupa las entradas de una misma comprobación. La lógica escucha su envío para mantener el recorrido por teclado. -->
         <form id="rescue-form">
+            <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
             <label for="rescue-command">Comando Git simulado</label>
+            <!-- El control nativo admite foco y teclado. El tipo determina su comportamiento y el id vincula la etiqueta o el script. -->
             <input id="rescue-command" maxlength="512" autocomplete="off" required>
             <button>Ejecutar</button>
             <button type="button" id="rescue-reset">Reiniciar incidente</button>
@@ -58,6 +72,7 @@
         <pre id="rescue-state"></pre>
         <p id="rescue-feedback" role="status"></p>
     </section>
+    <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
     <script src="../../../Recursos/JS/git-simulator.js"></script>
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="rescate-modelo.js"></script>

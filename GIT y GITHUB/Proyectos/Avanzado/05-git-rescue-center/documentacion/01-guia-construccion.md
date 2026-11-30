@@ -43,13 +43,40 @@ fi
 ## 4. Estructura de diagnóstico y desarrollo por etapas
 1. **Centro de incidentes (`index.html`):** resuelve los 9 casos comparando **Estado inicial** vs **Estado final**.
 2. **Práctica real de rescate con `git reflog`:**
+**PowerShell 5.1**
+
+```powershell
+Set-Content -LiteralPath app.txt -Value 'v1' -Encoding ASCII -ErrorAction Stop
+git add app.txt
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit -m "feat: v1"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+Set-Content -LiteralPath app.txt -Value 'v2' -Encoding ASCII -ErrorAction Stop
+git add app.txt
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit -m "feat: v2 valiosa"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git branch backup-rescate           # Respaldo preventivo opcional
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git reset --hard HEAD~1             # Simula pérdida accidental de v2
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git reflog -n 5                     # Localiza el hash donde estaba v2
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git switch -c rescate 'HEAD@{1}'    # Recupera v2 en una rama segura
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git log --oneline --all --decorate
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+```
+
+**Git Bash**
+
 ```bash
 printf "v1\n" > app.txt && git add app.txt && git commit -m "feat: v1"
 printf "v2\n" > app.txt && git add app.txt && git commit -m "feat: v2 valiosa"
 git branch backup-rescate           # Respaldo preventivo opcional
 git reset --hard HEAD~1             # Simula pérdida accidental de v2
 git reflog -n 5                     # Localiza el hash donde estaba v2
-git switch -c rescate HEAD@{1}      # Recupera v2 en una rama segura
+git switch -c rescate 'HEAD@{1}'    # Recupera v2 en una rama segura
 git log --oneline --all --decorate
 ```
 
@@ -68,12 +95,14 @@ flowchart TD
 
 ## 6. Resultados esperados, errores frecuentes y pistas
 - **Esperado:** `rescate` contiene `"feat: v2 valiosa"` íntegro en `app.txt`.
-- **Error frecuente:** ejecutar `git gc --prune=now` o `git clean -fdx` antes de recuperar el commit en `reflog` (borra archivos sin rastrear que nunca pasaron por `add`).
+- **Error frecuente:** limpiar antes del diagnóstico. `git clean -fdx` puede borrar archivos no rastreados, incluidos ignorados. `git gc --prune=now` acelera la limpieza de objetos inalcanzables. Guarda un respaldo y verifica qué material puedes recuperar.
 - **Pista:** los archivos nunca confirmados ni guardados en `stash` **no** aparecen en `reflog`; por eso `git stash -u` es clave antes de limpiar.
 
 ## 7. Solucionario separado, rúbrica y retos
 - **Solucionario:** Ante `reset --hard`, `git reflog` expone `HEAD@{1}` (el commit previo); `git switch -c rescate <hash>` restaura la rama sin reescribir `main`.
-- **Rúbrica:** (1) 9 incidentes resueltos en `index.html`; (2) Respaldo preventivo creado; (3) Recuperación real vía `reflog`; (4) Diferencia clara entre `restore`, `revert`, `reset` y `stash`.
+- **Evidencias:** justifica la elección de operación para los nueve incidentes. En terminal, demuestra qué revisión conserva el respaldo y qué contenido recupera `rescate` mientras `main` mantiene su propia punta.
 - **Reto:** provoca un conflicto en `git rebase`, resuélvelo parcialmente y practica `git rebase --abort` comprobando que vuelves al estado exacto previo.
 - **Ampliación opcional (tras estudiar JS):** consulta `Recursos/JS/git-rescue.js`.
 - **Referencias:** [git-reflog](https://git-scm.com/docs/git-reflog) · [git-restore](https://git-scm.com/docs/git-restore) · [git-reset](https://git-scm.com/docs/git-reset)
+
+**Aprobación:** cumple los 3 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.

@@ -1,10 +1,11 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit auditado:** `063ea1d90214e3f67caff466f957801f4150e271`, base de la Auditoría 22.
+- **Commit auditado de referencia:** `2eca07868c5c5d80fbbfce16b5868bdc2fe57bea`, diagnóstico aprobado y base de las correcciones de Auditoría 23.
 - **Rama activa:** `main`, única rama de trabajo según D-001.
-- **Curso en foco:** GIT y GITHUB. La migración de Python está aprobada por ChatGPT según la instrucción del propietario. El diagnóstico educativo registra 123 archivos y los hallazgos abiertos H-067 a H-080 en [AUDITORIAS.md](AUDITORIAS.md) e [INVENTARIO_GIT.md](INVENTARIO_GIT.md).
-- **Validación de línea base:** 56 pruebas Node/Git, 522 comprobaciones de navegador por HTTP y 47 aperturas HTML mediante `file://`. Los fallos específicos reproducidos y los límites de cobertura están en Auditoría 22.
-- **Responsables:** Codex como IA ejecutora y ChatGPT como IA auditora. Pendiente la aprobación del plan consolidado antes de aplicar las correcciones importantes.
+- **Curso en foco:** Git y GitHub. Los resultados de H-067 a H-080 están en [AUDITORIAS.md](AUDITORIAS.md) y el [inventario](INVENTARIO_GIT.md). La retirada de Python ya cuenta con aprobación técnica.
+- **Línea base educativa:** 56 pruebas Node/Git, 522 comprobaciones de navegador por HTTP y 47 aperturas HTML mediante `file://` en Auditoría 22.
+- **Validación posterior:** 59 pruebas Node/Git incluida la regresión del Gestor de Tareas. Chrome recorrió los 13 módulos, las 19 fichas y los seis proyectos. Se ejecutaron los 26 bloques de módulos y las 12 variantes de proyectos en PowerShell 5.1 y Git Bash.
+- **Responsables:** Codex como IA ejecutora y ChatGPT como IA auditora. Pendiente aprobación del contenido corregido. Después se abre la fase visual del piloto según D-008, con propuesta previa a cualquier cambio visual compartido.
 
 
 ---

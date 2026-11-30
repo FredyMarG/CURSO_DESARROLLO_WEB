@@ -2,7 +2,7 @@
 
 > **Nivel:** Avanzado (Módulo 12 de 13)  
 > **Duración estimada:** 60–75 min  
-> **Prerrequisitos:** Haber completado los **Módulos 01–11** (Pull Requests, ramas protegidas, seguridad y comandos de validación). **No requiere conocimientos previos de HTML, CSS ni JavaScript** (el YAML describe qué comandos ejecutar en un servidor limpio).
+> **Prerrequisitos:** Haber completado los **Módulos 01–11** (Pull Requests, ramas protegidas, seguridad y comandos de validación). Para la práctica local necesitas una copia del curso y Node.js 22 o superior para ejecutar el verificador preparado. Basta con comprobar `node --version` y lanzar el comando indicado. El YAML describe qué comandos se ejecutan en un servidor limpio.
 
 ---
 
@@ -135,6 +135,8 @@ echo "Código de salida check-frontend-syntax: $?"
 
 ---
 
+Antes de ejecutar los comandos, abre la raíz de la copia del curso y comprueba `node --version`. Para practicar un fallo, ve a [Automatización en el Centro de Laboratorios](../../Laboratorios/index.html#automatizacion). El verificador devuelve 1 para un enlace roto y 0 cuando se corrige. Conserva ambas salidas como evidencia.
+
 ## 6B. Práctica guiada en GitHub real: inspeccionar ejecuciones en la pestaña Actions (requiere internet)
 
 1. En un repositorio propio en GitHub con un archivo `.github/workflows/ci.yml`, abre un Pull Request o realiza un `push`.
@@ -156,7 +158,7 @@ echo "Código de salida check-frontend-syntax: $?"
 ## 8. Solucionario separado
 
 - **Diagnóstico 1:** **No.** El error es una ruta rota detectada por `check-links.cjs` (código `1`), no falta de permisos. Se reproduce localmente, se corrige la ruta y se mantiene el mínimo privilegio (`contents: read`).
-- **Reto 2:** El workflow real ejecuta validadores reproducibles en local con permisos acotados.
+- **Reto 2:** El job `frontend` de `checks.yml` declara permiso de lectura para el contenido y valida en Linux y Windows. El ejemplo de la sección 2 muestra un permiso global, que también se puede declarar por trabajo.
 - **Autoevaluación 3:** `uses:` invoca una acción reutilizable; `run:` ejecuta comandos directos de shell. `pull_request_target` corre en el contexto privilegiado del repositorio base con acceso a secretos; ejecutar código no confiable de un fork allí puede exponer esos secretos.
 
 ---

@@ -11,7 +11,7 @@
 Al terminar este módulo serás capaz de:
 1. Distinguir claramente entre tu **repositorio local** (`main`), el **repositorio remoto** (`origin`) y la **referencia de seguimiento** descargada localmente (`origin/main`).
 2. Conectar un repositorio local existente con un remoto (`git remote add origin <url>`), inspeccionar remotos (`git remote -v`) y clonar repositorios existentes (`git clone`).
-3. Diferenciar con precisión **`git fetch`** (solo descarga y actualiza `origin/main` sin tocar tu rama), **`git merge origin/main`** / **`git pull`** (descarga e integra) y **`git push`** (publica tus commits si el remoto es ancestro).
+3. Diferenciar **`git fetch`** (descarga y actualiza referencias de seguimiento), **`git merge origin/main`** (integra lo que ya descargaste), **`git pull`** (descarga y aplica la política de integración) y **`git push`** (publica si la actualización respeta el historial y las reglas del remoto).
 4. Diagnosticar por qué Git rechaza un `push` (*non-fast-forward*) usando `git log --oneline --left-right HEAD...origin/main` y resolverlo sin sobrescribir trabajo ajeno.
 5. Practicar todo el ciclo remoto **100% offline** usando un repositorio `--bare` en carpeta temporal segura.
 
@@ -42,7 +42,7 @@ Muchos errores con GitHub ocurren porque se confunde **`origin`** (que es solo e
 | Ubicación | Qué es | Cómo se actualiza |
 |---|---|---|
 | **1. `main` (rama local)** | Tu rama de trabajo actual en tu equipo | Con tus propios `git commit` o al integrar con `git merge` / `git pull` |
-| **2. `origin/main` (referencia local de seguimiento)** | La última fotografía que tu Git descargó del remoto llamado `origin` | **Únicamente** al ejecutar `git fetch` (o `git pull` / `git push`) |
+| **2. `origin/main` (referencia local de seguimiento)** | La última fotografía que tu Git descargó del remoto llamado `origin` | Al ejecutar `git fetch` (o `git pull` / `git push`) |
 | **3. `main` en el remoto (GitHub o carpeta `--bare`)** | La rama almacenada en el servidor remoto | Cuando tú u otra persona ejecutan `git push` |
 
 > **Analogía:** El remoto (`origin` u otro nombre) es la sucursal del banco en la nube; `origin/main` es el último estado de cuenta impreso que guardaste en tu carpeta. Si otro compañero deposita dinero hoy, tu estado de cuenta impreso **no cambia** hasta que vas al cajero a actualizarlo (`git fetch`).
@@ -73,7 +73,7 @@ git push -u origin main
 |---|---|---|---|
 | `git fetch origin` | Sí (solo lectura en remoto) | Sí | **No** (solo actualiza referencias remotas de seguimiento; permite inspeccionar antes de integrar) |
 | `git merge origin/main` | **No** (usa lo ya descargado) | No | **Sí** (integra `origin/main` dentro de tu rama actual) |
-| `git pull` | Sí | Sí | **Sí** (ejecuta `git fetch` + integración: `git merge` por defecto, o `rebase`/`--ff-only` según `pull.rebase` y `pull.ff`) |
+| `git pull` | Sí | Sí | **Sí** (ejecuta `git fetch` + integración: la estrategia indicada por las opciones o la configuración. Si hay divergencia y falta una política aplicable, Git puede detenerse) |
 | `git push origin main` | Sí | Sí (si tiene éxito) | No toca tus archivos locales; actualiza la rama `main` del remoto si tu historial incluye al remoto |
 
 ---
@@ -93,7 +93,7 @@ git log --oneline --left-right HEAD...origin/main
 
 - **`<` (izquierda):** commits que solo existen en tu `HEAD` local.
 - **`>` (derecha):** commits que existen en `origin/main` y aún no integraste.
-- **Solución segura:** ejecuta `git merge origin/main` (o `git pull --no-rebase`), resuelve conflictos si aparecen y luego publica con `git push origin main`.
+- **Solución segura:** después de descargar, compara con `git log --oneline --left-right HEAD...origin/main`. Las marcas `<` y `>` identifican commits exclusivos de cada lado. Si solo estás por detrás, `git merge --ff-only origin/main` adelanta tu rama. Si ambos lados avanzaron y el equipo usa fusiones, ejecuta `git merge origin/main` (o `git pull --no-rebase`), resuelve conflictos si aparecen y luego publica con `git push origin main`.
 
 ---
 

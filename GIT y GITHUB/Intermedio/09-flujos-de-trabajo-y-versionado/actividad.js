@@ -20,18 +20,27 @@
         const tag = `v${maj}.${min}.${pat}`;
         // Crea el primer bloque con la versión actual y el motivo del incremento.
         const rowInfo = document.createElement('div');
+        // Crea label en memoria antes de añadirlo al DOM.
         const label = document.createElement('strong');
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         label.textContent = 'Versión actual:';
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         rowInfo.append(label, ` ${tag} (${razon})`);
         // Crea el segundo bloque con el comando para generar el tag anotado.
         const rowTag = document.createElement('div');
+        // Crea codeTag en memoria antes de añadirlo al DOM.
         const codeTag = document.createElement('code');
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         codeTag.textContent = `git tag -a ${tag} -m "${razon}"`;
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         rowTag.appendChild(codeTag);
         // Crea el tercer bloque con el comando para publicar el tag en origin.
         const rowPush = document.createElement('div');
+        // Crea codePush en memoria antes de añadirlo al DOM.
         const codePush = document.createElement('code');
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         codePush.textContent = `git push origin ${tag}`;
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         rowPush.appendChild(codePush);
         // Reemplaza el contenido previo de #svOut de una sola vez sin interpretar HTML.
         out.replaceChildren(rowInfo, rowTag, rowPush);

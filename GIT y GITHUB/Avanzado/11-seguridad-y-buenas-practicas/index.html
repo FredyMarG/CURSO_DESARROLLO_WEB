@@ -10,12 +10,15 @@
     <title>Seguridad y Buenas Prácticas — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Estilos complementarios y registro de recorrido del curso Git -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body data-git-module="11. Seguridad y Buenas Practicas" class="mode-presentation">
@@ -48,6 +51,7 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Seguridad y Buenas Prácticas">
+            <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Antes:</strong> Preparar archivos, usar .gitignore y distinguir historial local de publicado.</p>
@@ -265,7 +269,9 @@ git tag -v v1.0.0</code></pre>
         <a href="../../index.html">Portal Git</a>
         <a href="../12-github-actions-y-ci/index.html">Siguiente: GitHub Actions y CI/CD</a>
     </section>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

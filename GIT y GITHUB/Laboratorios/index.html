@@ -9,20 +9,27 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Centro de laboratorios reales Git con repositorios desechables, remoto bare offline y rúbrica de verificación." />
   <title>Centro de Laboratorios Git | Git y GitHub</title>
+  <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
   <link rel="stylesheet" href="../Recursos/CSS/git-hud.css" />
+  <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
   <script src="../Recursos/JS/git-hud.js" defer></script>
   <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
   <link rel="stylesheet" href="estilos.css">
+  <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
   <link rel="stylesheet" href="../Recursos/CSS/git-practice.css">
 </head>
 <body class="git-course-page">
+  <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
   <main>
+    <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
     <header class="git-practice">
       <h1>Centro de Laboratorios Git</h1>
       <p>Ejecuta un laboratorio por vez en una carpeta temporal nueva. Los ejemplos de terminal actúan sobre el directorio que tengas abierto.</p>
+      <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
       <nav aria-label="Navegación">
         <a href="../Proyectos/index.html">Proyectos</a>
         <a href="../Ejercicios/index.html">Ejercicios</a>
@@ -134,11 +141,12 @@
         <div class="command"><code>git status --short --ignored</code><button type="button" class="copy-btn">Copiar</button></div>
       <p><strong>Resultado esperado</strong> Se muestra la regla; ls-files queda vacío y status puede mostrar !! para .env.</p>
     </section>
-    <section class="git-practice">
+    <!-- El id estable permite vincular esta práctica desde el módulo de CI. -->
+    <section class="git-practice" id="automatizacion">
       <h2>Automatización</h2>
       <p><strong>Objetivo</strong> Reproduce validaciones en una copia de práctica.</p>
-      <p><strong>Preparación</strong> Haz una copia desechable del contenido del curso y altera allí un enlace para provocar un fallo controlado.</p>
-        <div class="command"><code>node scripts/check-links.cjs</code><button type="button" class="copy-btn">Copiar</button></div>
+      <p><strong>Preparación</strong> Abre la raíz del curso y comprueba <code>node --version</code> (22 o superior). Crea una carpeta temporal aparte con un archivo <code>index.html</code> que enlace a un <code>detalle.html</code> inexistente. Usa <code>--root</code> con la ruta de esa carpeta para validar solo el caso. Crea después <code>detalle.html</code> y repite el mismo comando.</p>
+        <div class="command"><code>node scripts/check-links.cjs --root "RUTA_A_LA_CARPETA_TEMPORAL"</code><button type="button" class="copy-btn">Copiar</button></div>
         <div class="command"><code>node scripts/check-frontend-syntax.cjs</code><button type="button" class="copy-btn">Copiar</button></div>
       <p><strong>Resultado esperado</strong> El verificador de enlaces identifica la ruta. Tras corregirla, la ejecución vuelve a salir con código 0.</p>
     </section>

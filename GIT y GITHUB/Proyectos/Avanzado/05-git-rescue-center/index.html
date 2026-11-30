@@ -2,39 +2,48 @@
 <html lang="es">
 <!-- Cabecera: metadatos responsivos, hoja de estilos, simulador compartido y controlador de incidentes -->
 <head>
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>04. Git Rescue Center</title><link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <title>05. Git Rescue Center</title><link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
     <!-- Carga diferida de CursoGit (simulador) y git-rescue.js (escenarios de rescate) -->
     <script src="../../../Recursos/JS/git-simulator.js" defer></script><script src="../../../Recursos/JS/git-rescue.js" defer></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-course-page">
     <!-- Contenedor principal del laboratorio interactivo Git Rescue Center -->
     <main class="git-practice">
-        <h1>04. Git Rescue Center</h1>
+        <h1>05. Git Rescue Center</h1>
         <!-- Navegación hacia el índice de proyectos, apuntes teóricos y guía de construcción -->
         <nav aria-label="Navegación del proyecto"><a href="../../index.html">Proyectos</a>
             <a href="../../../Documentacion/index.html?doc=DESHACER%20Y%20STASH.md">Apuntes</a>
-            <a href="documentacion/01-guia-construccion.md">Guía de construcción</a></nav>
+            <a href="documentacion/01-guia-construccion.md">Guía de construcción</a> · <a href="rubrica.json">Criterios de aprobación</a></nav>
         <p>Investiga incidentes, conserva evidencia y verifica el estado final. Los comandos operan sobre un repositorio simulado.</p>
         <!-- Guías desplegables de aprendizaje, desafío, pista y solucionario -->
         <details open><summary>Aprendizaje</summary><p>Lee la evidencia inicial. Usa git status -s, git diff --cached, git log o git reflog antes de modificar el escenario. Compara el resultado con el objetivo.</p></details>
+        <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
         <details><summary>Desafío</summary><p>Completa tres incidentes sin abrir el solucionario y justifica qué se conservó en el índice, el disco y las referencias.</p></details>
         <h2>Demostración y práctica</h2>
         <!-- Selector de incidente y paneles de meta, historial de logros y ayudas -->
         <label for="incident">Incidente</label><select id="incident"></select>
         <p id="incident-goal"></p>
         <p id="incident-history" role="status"></p>
+        <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
         <details><summary>Pista</summary><p id="incident-hint"></p></details>
+        <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
         <details><summary>Solucionario</summary><p id="incident-solution"></p></details>
         <!-- Comparativa entre evidencia inicial y estado vivo tras cada comando -->
         <h3>Evidencia inicial</h3><pre id="incident-initial"></pre>
         <h3>Estado actual</h3><pre id="incident-current"></pre>
         <!-- Formulario de ejecución de comandos Git simulados con confirmación explícita para reset --hard -->
         <form id="incident-form">
+            <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
             <label for="incident-command">Comando Git simulado</label>
+            <!-- El control nativo admite foco y teclado. El tipo determina su comportamiento y el id vincula la etiqueta o el script. -->
             <input id="incident-command" maxlength="512" required autocomplete="off">
+            <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
             <label><input type="checkbox" id="incident-discard"> Acepto descartar cambios rastreados con reset hard en este escenario.</label>
             <button>Ejecutar</button>
             <button type="button" id="incident-reset">Reiniciar incidente</button>
@@ -42,6 +51,7 @@
         <!-- Editor simulado para modificar app.js en el árbol de trabajo -->
         <fieldset>
             <legend>Editor de app.js en el árbol de trabajo</legend>
+            <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
             <label for="incident-file">Nuevo contenido</label><textarea id="incident-file" rows="3" maxlength="4000"></textarea>
             <button type="button" id="incident-edit">Guardar edición simulada</button>
         </fieldset>

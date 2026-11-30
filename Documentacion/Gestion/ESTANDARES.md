@@ -1,5 +1,15 @@
 # ESTÁNDARES APROBADOS — CURSO_DESARROLLO_WEB
 
+## Prioridades permanentes del propietario (Auditoría 23)
+
+- **Ruta del estudiante:** el material del curso representa los conocimientos adquiridos hasta ese nivel. Los validadores, pruebas automatizadas, flujos CI y demás infraestructura que requieran conceptos posteriores tienen carácter auxiliar. Ejecutar una herramienta preparada puede servir para practicar un concepto del módulo, con sus requisitos identificados y sin exigir su implementación.
+- **Separación futura:** después de perfeccionar todos los cursos, evaluar el traslado de las herramientas auxiliares a un repositorio propio o su retirada controlada, y separar la gestión global del material educativo cuando corresponda. Conservar historial, pruebas, evidencia y herramientas necesarias para mantener la calidad. Introducir sus conceptos en el curso que corresponda y en el punto en que el estudiante ya tenga las bases.
+- **Orden de trabajo:** cerrar los hallazgos de la Auditoría 23 y obtener aprobación del contenido de Git y GitHub. Después se abrirá una fase independiente de perfeccionamiento visual de ese curso. Durante la etapa actual, los ajustes visuales se limitan a funcionalidad, accesibilidad, legibilidad y coherencia.
+- **Alcance del modelo visual:** establecer una identidad coherente para portal principal, inicio, niveles, presentaciones, documentación, ejercicios, laboratorios, proyectos, evaluaciones, solucionarios, progreso y navegación. Definir colores, tipografías, espaciados, botones, tarjetas, formularios, tablas y bloques de código con criterios de responsive, accesibilidad, legibilidad, rendimiento y uso offline aplicable.
+- **Reutilización:** evaluar primero `RESOURCES COURSE/` y presentar una propuesta visual y técnica para aprobación antes de modificar recursos compartidos. Centralizar los componentes realmente comunes, preservar las particularidades educativas de cada curso, evitar duplicaciones y verificar sus regresiones. Los frameworks y dependencias externas requieren autorización.
+- **Aprobación integral:** Git y GitHub se convierte en la referencia pedagógica, técnica, documental, organizativa, funcional y visual cuando se aprueben en conjunto su contenido, documentación, actividades, evaluaciones, interfaz y funcionamiento. Solo entonces se podrá reutilizar la plantilla en HTML y CSS, JavaScript, Node.js y futuros cursos.
+- **Proyectos Git:** evaluar Git y GitHub mediante comandos, decisiones justificadas y evidencias. Cada proyecto entrega pasos para PowerShell y Git Bash, resultados, errores frecuentes, solución y criterios objetivos. Programar interfaces, diseñar un modelo o escribir pruebas queda como ampliación voluntaria tras estudiar esas materias.
+
 ## 1. Curso Piloto y Alcance
 - **`GIT y GITHUB`** es el curso oficial de referencia antes de intervenir `HTML y CSS` o `JAVASCRIPT`.
 - **`NODE/`** permanece estrictamente excluido de modificaciones.

@@ -8,16 +8,21 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ejercicio interactivo de diagnóstico Git: origin, detached HEAD, staging D, reflog, cat-file y GitHub Actions." />
   <title>Ejercicio 19: Diagnóstico e Internos Git | Curso Desarrollo Web</title>
+  <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
   <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+  <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
   <script src="../../../Recursos/JS/git-hud.js" defer></script>
   <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
   <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
+  <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
   <main class="wrap">
     <section class="card">
       <span class="badge">EJERCICIO 19 · DIAGNÓSTICO, RESCATE E INTERNOS GIT</span>
@@ -25,7 +30,7 @@
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Avanzado. Estudia antes:</strong> 06, 10 y 13.</p>
         <p><strong>Criterio de aprobación:</strong> Resuelve cinco incidentes y conserva las rutas y referencias solicitadas.</p>
-      <p class="git-txt-muted">Resuelve 5 incidentes reales escribiendo comandos válidos equivalentes (no evalúa una única cadena rígida). Las pistas y soluciones permanecen ocultas hasta que las solicites.</p>
+      <p class="git-txt-muted">Resuelve cinco incidentes simulados escribiendo los comandos de Git del escenario. La ficha compara variantes previstas sin ejecutar Git. Las pistas y soluciones permanecen ocultas hasta que las solicites.</p>
       <p id="scoreLine" class="git-ok-msg">Progreso: 0 / 5 incidentes resueltos</p>
     </section>
 

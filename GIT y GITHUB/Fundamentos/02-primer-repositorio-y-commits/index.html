@@ -11,9 +11,11 @@
     <title>Primer Repositorio y Commits — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas, quiz y vista general (#progressBar, #overviewModal). -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos. -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Hoja de estilos propia del Módulo 02 (traslada los estilos inline previos y se comenta línea por línea). -->
     <link rel="stylesheet" href="estilos.css" />
@@ -322,22 +324,10 @@ fi</code></pre>
                 <p class="m02-subnote">No necesitas entender ni editar este bloque para completar el Módulo 02. Se ejecuta aislado dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code>.</p>
                 <div class="lab-panel">
                     <div class="lab-presets">
-                        <button class="preset-btn active" data-code="&lt;style&gt;.cfg-out{font-family:monospace;padding:14px;line-height:1.7;}&lt;/style&gt;
-&lt;div id=&quot;out&quot; class=&quot;cfg-out&quot;&gt;&lt;/div&gt;
-&lt;script&gt;
-  const ignorar = [&quot;node_modules/&quot;, &quot;.env&quot;, &quot;dist/&quot;, &quot;*.log&quot;, &quot;.vscode/&quot;];
-  const contenedor = document.getElementById(&quot;out&quot;);
-  const titulo = document.createElement(&quot;strong&quot;);
-  titulo.textContent = &quot;# .gitignore sugerido&quot;;
-  contenedor.appendChild(titulo);
-  ignorar.forEach((regla) =&gt; {
-    const linea = document.createElement(&quot;div&quot;);
-    linea.textContent = regla;
-    contenedor.appendChild(linea);
-  });
-&lt;/script&gt;">Ejemplo .gitignore</button>
+                        <button class="preset-btn active" data-code="" data-git-initial-example>Ejemplo .gitignore</button>
                     </div>
                     <div class="lab-split">
+                        <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
                         <textarea id="labEditor" class="lab-editor" aria-label="Editor opcional de ejemplo HTML y JavaScript" spellcheck="false">&lt;style&gt;.cfg-out{font-family:monospace;padding:14px;line-height:1.7;}&lt;/style&gt;
 &lt;div id=&quot;out&quot; class=&quot;cfg-out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
@@ -352,6 +342,7 @@ fi</code></pre>
     contenedor.appendChild(linea);
   });
 &lt;/script&gt;</textarea>
+                        <!-- La vista previa se ejecuta en un documento independiente. sandbox limita los permisos y title le da nombre accesible. -->
                         <iframe id="labPreview" class="lab-preview" title="Vista previa aislada opcional" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                     </div>
                 </div>
@@ -369,13 +360,15 @@ fi</code></pre>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
     <!-- El simulador calcula el snapshot y git-module-demos.js enlaza los controles #simEditBtn..#simRepoState. -->
     <script src="../../Recursos/JS/git-simulator.js" defer></script>
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-module-demos.js" defer></script>
     <!-- Integración de la tarjeta inferior de práctica mediante data-git-lesson="2" y git-lesson.js. -->
     <section class="git-practice" data-git-lesson="2" aria-label="Práctica del módulo">
-        <a href="../../Ejercicios/Fundamentos/03-simulador-terminal-git/index.html">Ejercicio relacionado</a>
+        <a href="../../Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html">Ejercicio relacionado</a>
     </section>
     <!-- Estilos y lógica compartida de la tarjeta inferior de práctica. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

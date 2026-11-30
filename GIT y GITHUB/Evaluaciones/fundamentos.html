@@ -2,16 +2,20 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Evaluación de Fundamentos | Git y GitHub</title>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../Recursos/CSS/git-practice.css">
     <!-- defer conserva el orden entre el banco de datos y su formulario. -->
     <script src="../Recursos/Datos/evaluaciones.js" defer></script>
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../Recursos/JS/git-exercises.js" defer></script>
 </head>
 <body class="git-course-page">
     <!-- El identificador selecciona las preguntas y conserva la aprobación al volver. -->
     <main class="git-practice" data-git-exercise="fundamentos" data-git-assessment>
+        <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
         <nav aria-label="Recursos de la evaluación">
             <a href="index.html">Evaluaciones</a>
             <a href="../Proyectos/Fundamentos/01-repositorio-personal/index.html">Proyecto de repositorio personal</a>

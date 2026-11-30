@@ -48,6 +48,8 @@ develop        ●── feature/x ─●─ release ──●
 ```
 
 ## 5. Desarrollo por etapas y comandos completos
+
+Los comandos Git se ejecutan igual en PowerShell 5.1 y Git Bash. Copia cada línea después de comprobar la salida anterior.
 ```bash
 # 1. Base estable en main (v1.0.0) y rama develop
 git commit --allow-empty -m "chore: inicio v1.0.0"
@@ -62,11 +64,15 @@ git merge --no-ff feature/login -m "merge: integra feature/login en develop"
 
 # 3. Preparar release/1.1.0 y publicar en main con tag anotado
 git switch -c release/1.1.0
+git commit --allow-empty -m "chore: prepara la version 1.1.0"
 git switch main
 git merge --no-ff release/1.1.0 -m "release: v1.1.0"
 git tag -a v1.1.0 -m "Release 1.1.0"
 git switch develop
 git merge --no-ff release/1.1.0 -m "chore: sincroniza release/1.1.0 en develop"
+git log --oneline --graph --all
+git tag --list
+git cat-file -t v1.1.0
 ```
 
 - `--allow-empty`: permite practicar grafos de ramas en laboratorio sin crear archivos adicionales.
@@ -88,8 +94,9 @@ flowchart LR
 - **Pista:** en `index.html`, prueba también publicar sin integrar para observar la regla de bloqueo.
 
 ## 8. Solucionario separado, rúbrica y retos
-- **Solucionario:** Tras `release/1.1.0`, `main` recibe el merge + `git tag -a v1.1.0` y `develop` recibe el mismo merge (o `hotfix/*` si hubo corrección urgente) antes de borrar las ramas temporales con `git branch -d`.
-- **Rúbrica:** (1) Política comparada en simulador; (2) Grafo `--no-ff` en terminal; (3) Tags anotados `v1.0.0` y `v1.1.0`; (4) Sincronización de vuelta en `develop`.
+- **Solucionario:** `main` y `develop` integran la punta de `release/1.1.0` en dos merges. Sus hashes difieren porque tienen padres distintos. La etiqueta `v1.1.0` se crea sobre la integración en `main`. Examina el grafo antes de borrar ramas temporales con `git branch -d`.
 - **Reto:** simula `hotfix/1.1.1` desde `main` y etiquétalo como `v1.1.1`.
 - **Ampliación opcional (tras estudiar JS):** consulta `actividad.js` y `Recursos/JS/git-simulator.js`.
 - **Referencias:** [git-branch](https://git-scm.com/docs/git-branch) · [git-tag](https://git-scm.com/docs/git-tag) · [git-merge](https://git-scm.com/docs/git-merge)
+
+**Aprobación:** cumple los 3 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.

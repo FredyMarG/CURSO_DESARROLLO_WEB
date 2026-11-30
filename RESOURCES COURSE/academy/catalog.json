@@ -254,9 +254,10 @@
       "git"
     ],
     "prerequisites": [
-      "git-doc-primer repositorio"
+      "git-doc-primer repositorio",
+      "git-doc-ramas y merge"
     ],
-    "difficulty": "Intermedio",
+    "difficulty": "Básico",
     "duration": "30 min",
     "offline": true,
     "version": "1.0.0"
@@ -333,7 +334,7 @@
   },
   {
     "id": "git-proj-03-simulador-de-git-flow",
-    "title": "02. Simulador de Git Flow",
+    "title": "03. Simulador de Git Flow",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html",
@@ -351,7 +352,7 @@
   },
   {
     "id": "git-proj-03-inspector-de-gitignore-y-conventional-commits",
-    "title": "01. Inspector de .gitignore y Conventional Commits",
+    "title": "02. Inspector de .gitignore y Conventional Commits",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html",
@@ -360,6 +361,7 @@
       "github"
     ],
     "prerequisites": [
+      "git-doc-primer repositorio",
       "git-doc-flujos y versionado"
     ],
     "difficulty": "Intermedio",
@@ -406,7 +408,7 @@
   },
   {
     "id": "git-proj-flujo-github-completo",
-    "title": "05. Flujo GitHub Completo",
+    "title": "06. Flujo GitHub Completo",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html",
@@ -3244,7 +3246,7 @@
   },
   {
     "id": "git-proj-team-collaboration",
-    "title": "03. GitHub Team Collaboration Studio",
+    "title": "04. GitHub Team Collaboration Studio",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html",
@@ -3265,7 +3267,7 @@
   },
   {
     "id": "git-proj-rescue-center",
-    "title": "04. Git Rescue Center",
+    "title": "05. Git Rescue Center",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html",

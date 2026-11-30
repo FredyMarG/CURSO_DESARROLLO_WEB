@@ -8,12 +8,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Título de la pestaña del navegador -->
     <title>Ejercicio 15: Cherry-Pick y Git Bisect | Git y GitHub</title>
-    <!-- Preconexión a Google Fonts para acelerar carga tipográfica -->
-    <!-- Fuentes Outfit (interfaz) y Fira Code (código/comandos) -->
-    <!-- Favicon oficial de Git desde Flaticon -->
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos y lógica del HUD flotante coral Git -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
@@ -37,7 +35,7 @@
                 <div class="commit"><span><code>a10b301</code> feat: nuevo carrito v2</span><button class="btn" data-cp="wrong">cherry-pick</button></div>
                 <div class="commit"><span><code>f4c9a12</code> fix: validar token JWT</span><button class="btn btn-git" data-cp="ok">cherry-pick</button></div>
                 <div class="commit"><span><code>c88d910</code> wip: diseño en progreso</span><button class="btn" data-cp="wrong">cherry-pick</button></div>
-                <div class="fb" id="cpFeedback">Selecciona el commit exacto que debes copiar hacia <code>main</code>.</div>
+                <div class="fb" id="cpFeedback" role="status">Selecciona el commit exacto que debes copiar hacia <code>main</code>.</div>
             </section>
 
             <!-- Laboratorio 2: Búsqueda binaria de bugs con Git Bisect -->
@@ -48,26 +46,33 @@
                 <div class="bisect-actions">
                     <button class="btn btn-git" id="btnResetBisect">Reiniciar bisect</button>
                 </div>
-                <div class="fb" id="bisectFeedback">Haz clic en el commit medio sugerido (<code>#4</code>) para ejecutar la prueba.</div>
+                <div class="fb" id="bisectFeedback" role="status">Haz clic en el commit medio sugerido (<code>#4</code>) para ejecutar la prueba.</div>
             </section>
         </div>
     </main>
 
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
     <section class="git-practice">
         <h2>Cherry-pick con conflicto real en el modelo</h2>
         <p>El commit c002 cambia app.js en la rama corrección. Main cambió la misma línea en c003. Recupera la corrección y conserva lo que main necesita.</p>
         <button type="button" id="pick-conflict">Aplicar c002 sobre main</button>
+        <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
         <label for="pick-editor">Resolución de app.js</label>
+        <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
         <textarea id="pick-editor" class="pick-editor" rows="4" maxlength="4000"></textarea>
         <button type="button" id="pick-continue">Preparar archivo y continuar</button>
         <button type="button" id="pick-abort">Abortar</button>
         <button type="button" id="pick-restart">Reiniciar</button>
         <p id="pick-progress" role="status"></p>
-        <details><summary>Objetivo y pista</summary><p>La salida debe conservar <code>const version = 2;</code> y <code>const permiso = true;</code> sin marcadores. En un cherry-pick el commit nuevo tiene un solo padre.</p></details>
+        <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
+        <details><summary>Pista</summary><p>Compara qué valor aporta el parche y qué permiso ya funciona en main.</p></details>
+        <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
+        <details><summary>Solución explicada de los dos laboratorios</summary><p>Selecciona f4c9a12 para copiar el parche aislado. En el conflicto conserva <code>const version = 2;</code> y <code>const permiso = true;</code>. Prepara el archivo y comprueba que el commit nuevo tiene un solo padre.</p><p>En bisect, #4 funciona y #6 falla. Probar #5 lo identifica como primer fallo. Si #5 se omite, #5 y #6 siguen siendo candidatos hasta conseguir evidencia adicional.</p></details>
     </section>
+    <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
     <script src="../../../Recursos/JS/git-simulator.js"></script>
     <!-- Este script enlaza los controles del laboratorio de cherry-pick sobre el simulador compartido. -->
     <script src="cherry-pick.js"></script>

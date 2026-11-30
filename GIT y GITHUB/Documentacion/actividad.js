@@ -108,6 +108,7 @@
             let html = "", inCode = false, codeLang = "", listTag = "", inTable = false, hIdx = 0, toc = [];
             // Helpers para cerrar listas o tablas abiertas antes de cambiar de bloque.
             const closeList = () => { if (listTag) { html += `</${listTag}>`; listTag = ""; } };
+            // Calcula closeTable a partir del estado disponible para reutilizar el resultado del lector de apuntes.
             const closeTable = () => { if (inTable) { html += "</tbody></table>"; inTable = false; } };
 
             // Procesa cada línea del documento Markdown secuencialmente.
@@ -115,17 +116,21 @@
                 // Detecta apertura o cierre de bloque cercado con triple comilla invertida (```).
                 if (line.trim().startsWith("```")) {
                     closeList(); closeTable();
+                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
                     if (!inCode) {
                         // Extrae el lenguaje del bloque para distinguir diagramas Mermaid de código común.
                         codeLang = line.trim().slice(3).trim().toLowerCase();
                         html += codeLang === "mermaid"
                             ? '<div class="mermaid">'
                             : '<div class="code-wrap"><button class="copy-btn">Copiar</button><pre><code>';
+                        // Actualiza el estado que leerán los siguientes pasos del lector de apuntes.
                         inCode = true;
                     } else {
                         // Cierra la etiqueta correspondiente al bloque que estaba abierto.
                         html += codeLang === "mermaid" ? "</div>" : "</code></pre></div>";
+                        // Actualiza el estado que leerán los siguientes pasos del lector de apuntes.
                         inCode = false;
+                        // Actualiza el estado que leerán los siguientes pasos del lector de apuntes.
                         codeLang = "";
                     }
                     continue;
@@ -141,10 +146,13 @@
                 // Detecta filas de tabla Markdown (`| col1 | col2 |`).
                 if (tr.startsWith("|") && tr.endsWith("|")) {
                     closeList();
+                    // Calcula cells a partir del estado disponible para reutilizar el resultado del lector de apuntes.
                     const cells = tr.slice(1, -1).split("|").map(c => c.trim());
                     // Omite la fila separadora de alineación (`|---|---|`).
                     if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
                     if (!inTable) {
+                        // Actualiza el estado que leerán los siguientes pasos del lector de apuntes.
                         inTable = true;
                         html += "<table><thead><tr>" + cells.map(c => `<th>${fmt(c)}</th>`).join("") + "</tr></thead><tbody>";
                     } else {
@@ -162,17 +170,23 @@
                 // Encabezados de nivel 1 a 3 (`#`, `##`, `###`) con ancla generada para el índice lateral.
                 } else if (/^#{1,3}\s+/.test(tr)) {
                     closeList();
+                    // Calcula lvl a partir del estado disponible para reutilizar el resultado del lector de apuntes.
                     const lvl = tr.match(/^(#{1,3})/)[1].length;
+                    // Calcula raw a partir del estado disponible para reutilizar el resultado del lector de apuntes.
                     const raw = tr.replace(/^#{1,3}\s+/, "");
+                    // Calcula id a partir del estado disponible para reutilizar el resultado del lector de apuntes.
                     const id = "s-" + (++hIdx);
+                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
                     if (lvl >= 1 && hIdx > 1) toc.push({ id, lvl, text: raw.replace(/`/g, "") });
                     html += `<h${lvl} id="${id}">${fmt(raw)}</h${lvl}>`;
                 // Elementos de lista no ordenada (`- ` o `* `).
                 } else if (/^[-*]\s+/.test(tr)) {
+                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
                     if (listTag !== "ul") { closeList(); html += "<ul>"; listTag = "ul"; }
                     html += `<li>${fmt(tr.replace(/^[-*]\s+/, ""))}</li>`;
                 // Elementos de lista ordenada (`1. `).
                 } else if (/^\d+\.\s+/.test(tr)) {
+                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
                     if (listTag !== "ol") { closeList(); html += "<ol>"; listTag = "ol"; }
                     html += `<li>${fmt(tr.replace(/^\d+\.\s+/, ""))}</li>`;
                 // Citas en bloque (`> ...`).
@@ -188,7 +202,9 @@
             // Cierra cualquier estructura abierta al llegar al final del documento.
             closeList();
             closeTable();
+            // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
             if (inCode) html += codeLang === "mermaid" ? "</div>" : "</code></pre></div>";
+            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
             return { html, toc };
         }
 
@@ -198,6 +214,7 @@
             docTitle.textContent = doc.title; // Actualiza título en cabecera
             if (moduleBtn && doc.module) moduleBtn.href = encodeURI(doc.module); // Enlaza al módulo interactivo del apunte
             try {
+                // Calcula u a partir del estado disponible para reutilizar el resultado del lector de apuntes.
                 const u = new URL(window.location.href);
                 u.searchParams.set("doc", doc.file);
                 history.replaceState(null, "", u.toString());
@@ -222,19 +239,25 @@
                 b.addEventListener("click", async () => {
                     // Solo confirmamos la copia después de que el navegador acepte la escritura.
                     const code = b.nextElementSibling;
+                    // Comprueba este requisito antes de seguir para conservar un estado válido del lector de apuntes.
                     if (!code) return;
+                    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
                     try {
                         await navigator.clipboard.writeText(code.textContent);
+                        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
                         b.textContent = "¡Copiado!";
                     } catch {
                         // Fuera de un servidor local, el estudiante puede copiar manualmente la selección.
                         const selection = window.getSelection();
+                        // Calcula range a partir del estado disponible para reutilizar el resultado del lector de apuntes.
                         const range = document.createRange();
                         range.selectNodeContents(code);
                         selection.removeAllRanges();
                         selection.addRange(range);
+                        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
                         b.textContent = "Seleccionado";
                     }
+                    // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
                     setTimeout(() => (b.textContent = "Copiar"), 1400);
                 })
             );
@@ -252,9 +275,21 @@
             ).forEach((doc) => {
                 // Creamos un botón para cada apunte coincidente
                 const b = document.createElement("button");
+                // Señala el apunte activo también a las tecnologías de asistencia.
                 b.className = "doc-item" + (doc.file === activeFile ? " active" : "");
+                // Solo el apunte que está abierto recibe el estado que anuncia el lector de pantalla.
+                if (doc.file === activeFile) b.setAttribute("aria-current", "true");
+                // El título ayuda a reconocer la guía y el nombre de archivo permite localizar su fuente.
                 b.innerHTML = `<strong>${doc.title}</strong><span>${doc.file}</span>`;
-                b.addEventListener("click", () => loadDoc(doc));
+                // El render reemplaza el botón; conserva el punto de navegación en su sustituto.
+                b.addEventListener("click", () => {
+                    // Recuerda si la selección partió del botón enfocado antes de que cambie el DOM.
+                    const hadFocus = document.activeElement === b;
+                    loadDoc(doc);
+                    // Evita que el foco se pierda en el body al cambiar de apunte con teclado.
+                    if (hadFocus) docList.querySelector("[aria-current]")?.focus();
+                });
+                // Monta los nodos preparados para que aparezcan en la región correspondiente.
                 docList.appendChild(b);
             });
         }
@@ -264,5 +299,6 @@
 
         // Carga el apunte indicado por ?doc= o el primero por defecto
         const requestedDoc = new URLSearchParams(window.location.search).get("doc");
+        // El enlace puede abrir una guía concreta. Si la clave no coincide, abre la primera del temario.
         const initialDoc = DOCS.find(d => d.file.toLowerCase() === (requestedDoc || "").toLowerCase()) || DOCS[0];
         loadDoc(initialDoc);

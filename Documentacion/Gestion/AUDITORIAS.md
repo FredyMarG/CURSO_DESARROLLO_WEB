@@ -337,3 +337,42 @@ Todos los hallazgos quedan **abiertos y pendientes de aprobación**. P1 correspo
 2. **Alinear práctica, evaluación y dominio.** Atender H-069, H-073, H-074 y H-076. Contrastar teoría, comandos, salida esperada, soluciones y rúbricas. Separar objetivos de Git de la implementación de sus herramientas. Vincular las tres evaluaciones con evidencias de terminal y documentar la frontera de CI real.
 3. **Cerrar experiencia y calidad de código.** Atender H-077 a H-080. Revisar explicación por línea, marcas semánticas, foco, nomenclatura y fragmentos duplicados. Conservar el funcionamiento sin red y el estado local. Repetir el protocolo de AGENTS, las pruebas de teclado, la revisión con lector de pantalla y las reproducciones nuevas.
 4. **Solicitar aprobación educativa.** Contrastar los resultados después de cada corrección con esta línea base, actualizar los mismos inventarios y entregar a ChatGPT la evidencia por módulo, ficha y proyecto. La aprobación de la retirada de Python queda registrada como decisión técnica. El uso del curso como modelo definitivo y su etiqueta quedan sujetos a la aprobación educativa.
+
+## Auditoría 23 — Correcciones educativas y validación del curso piloto
+
+**Base de corrección:** `2eca07868c5c5d80fbbfce16b5868bdc2fe57bea`. **IA ejecutora:** Codex. **IA auditora:** ChatGPT. El propietario comunicó la aprobación del diagnóstico y autorizó H-067 a H-080. Las correcciones quedan presentadas para nueva auditoría.
+
+| ID | Corrección aplicada | Evidencia posterior |
+|---|---|---|
+| H-067 | Separa descarga, inspección e integración explícita. Alinea guía y quiz de M03 con el escenario de rechazo. | En navegador se comprueba que el push sigue rechazado tras fetch y se acepta después de merge. Con Git real, ambas puntas conservan un commit exclusivo y `--ff-only` falla sin mover HEAD. |
+| H-068 | Inicializa el bare en `main` también en PowerShell. | Las dos variantes literales crean un segundo clon en `main` con los mismos dos commits y sin el borrador, aun con `init.defaultBranch=master` aislado. |
+| H-069 | P02 separa negación, coincidencia y rastreo previo, y da tres casos SemVer. | Las dos variantes muestran `!.env.example` en `check-ignore --no-index`. El log deja el índice y permanece en disco. Los mensajes permiten clasificar PATCH, MINOR y MAJOR desde una base común. |
+| H-070 | E19 compara los subcomandos y argumentos respetando las mayúsculas. | Chrome rechaza `CAT-FILE` y argumentos extra, y acepta `git cat-file -p HEAD` y la restauración acotada del índice. |
+| H-071 | Reordena vínculos, requisitos de E03/E07/E12 y P02 y los armoniza con las guías, matriz y catálogo. | M01 ofrece configuración, M02 ofrece staging y M04 incluye la terminal con ramas. E07 se indica desde M05 y E12 tras M08. El catálogo sigue acíclico y conserva los identificadores históricos. |
+| H-072 | E12 usa `git rebase -i main`, distingue la base anterior y exige revisar el plan vigente. | Git real comprueba el nuevo padre en `main`. Chrome verifica la serie acertada y rechaza un PR basado en un plan que cambió después de su comprobación. |
+| H-073 | Seis rúbricas específicas para Git con aprobación y fallo crítico definidos. La implementación web queda como ampliación voluntaria. | Las seis fichas enlazan su rúbrica. Las etapas en Git real se ejecutaron dos veces por proyecto, una por terminal, con resultados por criterio registrados. Las decisiones de PR y CI en navegador corresponden al escenario simulado. |
+| H-074 | M12 explica Node.js 22 como herramienta de ejecución, la raíz y el laboratorio aislado. El trabajo frontend declara `contents: read`. | Bloques de la guía ejecutados en ambas terminales. El laboratorio de regresión devuelve 1 para el enlace inexistente y 0 tras crearlo, sin cambios en el repositorio principal. |
+| H-075 | P01–P06 ofrecen pasos explícitos para ambas terminales o bloques Git comunes rotulados. M08 separa fetch e integración sin operador específico de Bash. | 12 ejecuciones literales aprobadas en copias con configuración temporal aislada. Consulta [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). |
+| H-076 | Añade y separa soluciones de E09, E12 y E15. Vincula salidas de laboratorio y rúbrica con dominio por nivel. | En navegador se verificaron las fichas, los escenarios interactivos, los solucionarios y los casos de respuestas inválidas. En E09 una línea concatenada se rechaza y las dos variables en líneas separadas se aceptan. |
+| H-077 | Conserva el foco del visor tras reconstruir su lista, añade estado activo, etiquetas asociadas y regiones principales. | Chrome abrió 47 HTML con título y `main` mediante `file://`. Una pulsación real de Enter cambió de apunte y conservó el foco en el botón activo. El recorrido HTTP comprobó cinco anchos entre 320 y 1440 px. |
+| H-078 | Alinea títulos, encabezados y números de los proyectos con la galería y el catálogo. | Navegación y comprobación individual de títulos, encabezados y vínculos de rúbrica de P01 a P06. |
+| H-079 | Amplía explicaciones de HTML y anotaciones de declaraciones CSS y JavaScript. Retira datos muertos del E09, atributos duplicados del E12 y estilos en línea del contenido generado en E19. | Revisión individual de 47 HTML, 19 CSS y 28 JS escritos. Para la pasada de comentarios se compararon las declaraciones CSS normalizadas y los árboles de sintaxis JS. El derivado de apuntes se regeneró con su procedimiento normal. La profundidad pedagógica de cada explicación queda para la revisión independiente. |
+| H-080 | Usa el texto del editor como fuente del preset inicial para evitar mantener dos copias. Mantiene independiente el paquete de lectura offline. | Se probaron los nueve presets deduplicados y su restauración desde el editor. El inventario comprobó igualdad entre las 13 fuentes Markdown y el derivado tras normalizar finales de línea. |
+
+Se ejecutaron los bloques locales de los **13 módulos en ambas terminales**. En orden curricular, se comprobó identidad local (01), staging y diferencia pendiente (02), avance y divergencia (03), padres y grafo (04), fusión resuelta (05), respaldo y reflog (06), grafo rebasado (07), inspección de dos clones (08), etiquetas anotadas (09), bisect y worktree (10), exclusión ficticia (11), códigos de validación (12) y árbol de objetos (13). El recorrido Chrome verifica la presentación, la práctica y el quiz de cada módulo y navega las 19 fichas y los seis proyectos. La evidencia individual está en [INVENTARIO_GIT.md](INVENTARIO_GIT.md).
+
+### Resultados de la validación posterior
+
+| Comprobación | Resultado |
+|---|---|
+| Enlaces | 0 errores y dos advertencias por destinos de ejemplo de la plantilla compartida. |
+| Catálogo | 90 guías, 60 ejercicios y 35 proyectos. 0 errores y 0 advertencias. |
+| Sintaxis frontend | 265 JavaScript y 11 JSON. 0 errores. |
+| Suites Node.js y Git real | 15/15 validadores, 3/3 progreso, 23/23 curso, 15/15 laboratorios y 3/3 Gestor de Tareas. |
+| Chrome por HTTP local, red externa bloqueada | 544 comprobaciones superadas, 0 fallidas, 0 errores de navegador y 0 recursos locales faltantes. |
+| Chrome con apertura local | 47/47 HTML por `file://` con título y región principal, sin excepciones ni errores de consola capturados. |
+| PowerShell 5.1 y Git Bash | 26 bloques de módulos con salida final 0. Las 12 variantes de proyectos pasaron las comprobaciones de estado de Git y las evidencias descritas. |
+
+**Alcance de verificación:** las operaciones de GitHub con cuenta propia, las pruebas con lector de pantalla y la aprobación educativa independiente quedan pendientes. Los casos reproducidos en terminal usaron remotos locales y configuración de práctica. La revisión de teclado, estructura y foco acredita las comprobaciones descritas para Chrome.
+
+**Decisión de estrategia:** D-006 conserva la separación futura de herramientas avanzadas y gestión. D-008 establece que la fase visual de Git y GitHub empieza tras la aprobación educativa del curso. Antes de tocar recursos visuales compartidos se presentará una propuesta visual y técnica. La réplica en otros cursos queda sujeta a la aprobación integral del modelo.

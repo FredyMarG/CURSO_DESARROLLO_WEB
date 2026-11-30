@@ -22,7 +22,7 @@ $base = Join-Path $env:TEMP ("proj06-" + [guid]::NewGuid().ToString("N"))
 $dir = New-Item -ItemType Directory -Path $base -ErrorAction Stop
 if (Test-Path $dir.FullName -PathType Container) {
     Set-Location $dir.FullName
-    git init --bare remoto.git
+    git init --bare --initial-branch=main remoto.git
     if ($LASTEXITCODE -ne 0) { throw "Error creando remoto bare" }
     git init -b main entrega
     if ($LASTEXITCODE -ne 0) { throw "Error inicializando entrega" }
@@ -37,7 +37,7 @@ if (Test-Path $dir.FullName -PathType Container) {
 base=$(mktemp -d -t proj06-XXXXXX)
 if [ -d "$base" ]; then
     cd "$base" || exit 1
-    git init --bare remoto.git && git init -b main entrega
+    git init --bare --initial-branch=main remoto.git && git init -b main entrega
     cd "$base/entrega" || exit 1
     git config --local user.name "Entrega Pro"
     git config --local user.email "entrega@ejemplo.local"
@@ -56,16 +56,72 @@ proj06-<id>/
 
 1. **Simulador (`index.html`):** genera `.gitignore` + `README.md` y completa el ciclo de entrega → publicación SemVer → `hotfix` / `rollback`.
 2. **Terminal:**
+**PowerShell 5.1**
+
+```powershell
+Set-Content -LiteralPath .gitignore -Value '.env', '*.log' -Encoding ASCII -ErrorAction Stop
+Set-Content -LiteralPath README.md -Value '# Servicio' -Encoding ASCII -ErrorAction Stop
+Set-Content -LiteralPath servicio.txt -Value 'ok=true' -Encoding ASCII -ErrorAction Stop
+Set-Content -LiteralPath .env -Value 'DEMO_FICTICIO' -Encoding ASCII -ErrorAction Stop
+git check-ignore -v -- .env
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git ls-files -- .env
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git add .gitignore README.md servicio.txt
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit -m "feat: entrega inicial del servicio"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git tag -a v1.0.0 -m "Publicación v1.0.0"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git remote add origin ../remoto.git
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git push -u origin main --follow-tags
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+Set-Content -LiteralPath servicio.txt -Value 'ok=false' -Encoding ASCII -ErrorAction Stop
+git add -- servicio.txt
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit -m "fix: simula una corrección que falla"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git push origin main
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git revert --no-edit HEAD
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git tag -a v1.0.1 -m "Restauración v1.0.1"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git push origin main --follow-tags
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git ls-remote --tags origin
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git log -3 --oneline --decorate
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git show HEAD:servicio.txt
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+```
+
+**Git Bash**
+
 ```bash
 printf ".env\n*.log\n" > .gitignore
 printf "# Servicio\n" > README.md
 printf "ok=true\n" > servicio.txt
-git check-ignore -v .gitignore servicio.txt || true
+printf "DEMO_FICTICIO\n" > .env
+git check-ignore -v -- .env
+git ls-files -- .env
 git add .gitignore README.md servicio.txt
 git commit -m "feat: entrega inicial del servicio"
 git tag -a v1.0.0 -m "Publicación v1.0.0"
 git remote add origin ../remoto.git
 git push -u origin main --follow-tags
+printf "ok=false\n" > servicio.txt
+git add -- servicio.txt
+git commit -m "fix: simula una corrección que falla"
+git push origin main
+git revert --no-edit HEAD
+git tag -a v1.0.1 -m "Restauración v1.0.1"
+git push origin main --follow-tags
+git ls-remote --tags origin
+git log -3 --oneline --decorate
+git show HEAD:servicio.txt
 ```
 
 - `git push -u origin main --follow-tags`: publica la rama `main` junto con los tags anotados que apuntan a commits incluidos.
@@ -83,13 +139,15 @@ flowchart LR
 ```
 
 ## 6. Resultados esperados, errores frecuentes y pistas
-- **Esperado:** `git ls-remote --tags origin` lista `refs/tags/v1.0.0`.
+- **Esperado:** `git ls-remote --tags origin` lista `refs/tags/v1.0.0` y `refs/tags/v1.0.1`. `git show HEAD:servicio.txt` muestra `ok=true` y el log contiene la reversión y el commit revertido.
 - **Error frecuente:** crear tags con `git tag` y ejecutar `git push` sin `--follow-tags` (los tags quedan solo en local).
 - **Pista:** si `git check-ignore -v .env` no devuelve nada, revisa la ortografía del patrón en `.gitignore`.
 
 ## 7. Solucionario separado, rúbrica y retos
 - **Solucionario:** Publicación inicial con `git tag -a v1.0.0` + `git push -u origin main --follow-tags`; ante fallo en rama compartida, `git revert <hash>` crea un nuevo commit inverso y preserva la trazabilidad.
-- **Rúbrica:** (1) Kit `.gitignore` + `README` generado; (2) Revisión y CI superados en simulador; (3) Publicación con `--follow-tags` verificada en `remoto.git`; (4) Rollback seguro mediante `revert` o `hotfix`.
+- **Evidencias:** conserva las comprobaciones de exclusión, el historial del `revert` y las dos etiquetas publicadas. Justifica qué revisión recibió el check y por qué aprobar un PR y publicar una versión son decisiones distintas. El generador ofrece un ejemplo de archivos iniciales para ensayar.
 - **Reto:** comprueba con `git log --oneline --decorate` cómo `v1.0.0` y `v1.0.1` quedan anclados a sus commits exactos.
 - **Ampliación opcional (tras estudiar JS):** consulta `actividad.js` y `Recursos/JS/git-workflow.js`.
 - **Referencias:** [git-push](https://git-scm.com/docs/git-push) · [git-revert](https://git-scm.com/docs/git-revert) · [SemVer](https://semver.org/)
+
+**Aprobación:** cumple los 4 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.

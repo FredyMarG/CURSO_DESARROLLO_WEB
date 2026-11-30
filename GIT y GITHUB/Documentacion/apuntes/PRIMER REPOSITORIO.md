@@ -303,7 +303,7 @@ git log --oneline
 - **Presentación interactiva y simulador:** [Módulo 02 — Primer repositorio y commits](../../Fundamentos/02-primer-repositorio-y-commits/index.html)
 - **Ejercicio de Staging Area:** [02. Dominio del Staging Area](../../Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html)
 - **Ejercicio de .gitignore y rastreo:** [04. Archivos ignorados y rastreados](../../Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html)
-- **Simulador de terminal Git:** [03. Simulador Terminal Git](../../Ejercicios/Fundamentos/03-simulador-terminal-git/index.html)
+- **Ampliación tras el Módulo 04:** [03. Simulador Terminal Git](../../Ejercicios/Fundamentos/03-simulador-terminal-git/index.html). La misión de ramas aplica lo aprendido en ese módulo.
 
 ## 13. Referencias oficiales
 

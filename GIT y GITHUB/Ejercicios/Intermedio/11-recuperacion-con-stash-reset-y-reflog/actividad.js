@@ -9,6 +9,7 @@
         // Casos reales de rescate en Git con su estado inicial, opciones y retroalimentación pedagógica.
         const SCENARIOS = [
             {
+                // Nombra el escenario que el estudiante reconoce en los controles.
                 title: "Caso 1: Debes cambiar urgente a otra rama, pero tienes cambios a medias sin commit.",
                 state: "Working Tree: app.js (modificado, sin terminar) | Rama actual: feat/perfil",
                 opts: ["git reset --hard HEAD", "git stash push -m \"wip: perfil\"", "git rm -rf ."],
@@ -17,6 +18,7 @@
                 err: "❌ Cuidado: reset --hard o rm borrarían tu trabajo sin guardarlo."
             },
             {
+                // Nombra el escenario que el estudiante reconoce en los controles.
                 title: "Caso 2: Agregaste .env por error con git add . (aún NO hiciste commit).",
                 state: "Staging Area: [.env, index.html] | Rama actual: main",
                 opts: ["git restore --staged .env", "git revert HEAD", "git push --force"],
@@ -25,6 +27,7 @@
                 err: "❌ No hay commit aún que revertir; usa git restore --staged .env."
             },
             {
+                // Nombra el escenario que el estudiante reconoce en los controles.
                 title: "Caso 3: Hiciste un commit local con un mensaje erróneo y quieres deshacer el commit conservando todo en Staging.",
                 state: "Commits locales (sin push): [c1, c2 \"asdf\"]",
                 opts: ["git reset --hard HEAD~1", "git reset --soft HEAD~1", "git clone"],
@@ -33,6 +36,7 @@
                 err: "❌ --hard borraría tus cambios locales; --soft los conserva en Staging."
             },
             {
+                // Nombra el escenario que el estudiante reconoce en los controles.
                 title: "Caso 4: Un commit con un bug YA se subió a main en GitHub y otros compañeros ya hicieron pull.",
                 state: "origin/main: [c1, c2(bug), c3] — Rama compartida",
                 opts: ["git reset --hard HEAD~2", "git revert <hash-c2>", "git rebase -i HEAD~3"],
@@ -48,20 +52,27 @@
         SCENARIOS.forEach((sc, idx) => {
             // Bloque contenedor de un caso individual con separador visual excepto en el último.
             const box = document.createElement("div");
+            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
             box.style.marginBottom = "22px";
+            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
             box.style.paddingBottom = "18px";
+            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
             box.style.borderBottom = idx < SCENARIOS.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none";
             // Muestra el título del caso y la caja de estado del repositorio.
             box.innerHTML = `<h2 style="font-size:1.05rem;">${sc.title}</h2><div class="state-box">${sc.state}</div>`;
             // Elemento de retroalimentación debajo de las opciones de respuesta.
             const fb = document.createElement("div");
+            // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
             fb.className = "fb";
             // Crea un botón por cada comando candidato definido en `sc.opts`.
             sc.opts.forEach((optText, oIdx) => {
                 // Botón de opción sin envío de formulario.
                 const btn = document.createElement("button");
+                // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
                 btn.type = "button";
+                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                 btn.className = "opt";
+                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
                 btn.textContent = optText;
                 // Evalúa si el índice pulsado coincide con la respuesta correcta `sc.ans`.
                 btn.onclick = () => {
@@ -73,10 +84,14 @@
                     btn.classList.add(right ? "ok" : "err");
                     // Muestra la explicación correspondiente y ajusta el color del mensaje.
                     fb.textContent = right ? sc.ok : sc.err;
+                    // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
                     fb.style.color = right ? "#6ee7b7" : "#fca5a5";
                 };
+                // Monta los nodos preparados para que aparezcan en la región correspondiente.
                 box.appendChild(btn);
             });
+            // Monta los nodos preparados para que aparezcan en la región correspondiente.
             box.appendChild(fb);
+            // Monta los nodos preparados para que aparezcan en la región correspondiente.
             area.appendChild(box);
         });

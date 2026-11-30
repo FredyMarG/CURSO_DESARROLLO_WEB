@@ -1,5 +1,20 @@
 # Evidencias Reproducibles de los 19 Laboratorios (`H-055`)
 
+## Auditoría 23 — Evidencia posterior a la corrección
+
+Windows PowerShell 5.1 y Git Bash ejecutaron las etapas literales de cada guía en carpetas desechables. Git 2.52.0.windows.1 usó configuración global aislada con `init.defaultBranch=master`. Las evidencias siguientes se comprobaron leyendo las referencias, los contenidos y las salidas tras la ejecución.
+
+| Proyecto | PowerShell | Git Bash | Evidencia de aprobación |
+|---|---|---|---|
+| 01 Repositorio personal | 0 | 0 | El clon queda en `main`. Dos commits, mismo HEAD y `notas.tmp` fuera del índice. |
+| 02 Inspector de reglas y mensajes | 0 | 0 | Se muestra la negación de `.env.example`. `legacy.log` queda en disco tras retirarse del índice y el historial incluye `fix`, `feat` y `feat!`. |
+| 03 Git Flow | 0 | 0 | `v1.1.0` es un objeto tag. Main y develop integran release con merges de dos padres y hashes diferentes. |
+| 04 Colaboración | 0 | 0 | El diff del revisor muestra el cambio. La fusión tiene dos padres y `main` del remoto coincide con el HEAD del revisor. |
+| 05 Rescate | 0 | 0 | `rescate` y `backup-rescate` resuelven al mismo commit con `v2`. `main` conserva `v1`. |
+| 06 Flujo GitHub | 0 | 0 | `revert` preserva el commit del fallo y restaura `ok=true`. Las dos etiquetas se publican y resuelven a commits diferentes. |
+
+También se ejecutaron los 26 bloques literales locales de los 13 módulos, con salida final 0 en ambas terminales. La suite de Git real vuelve a contrastar resultados de merge, rebase, worktree, exclusión y CI local. Las prácticas web de GitHub quedan diferenciadas de esta evidencia de terminal.
+
 > **Propósito:** Evidencia individual de ejecución literal de los bloques publicados en las `13` guías de módulos y `6` guías de proyectos de `GIT y GITHUB`, diferenciada de las pruebas automatizadas (`scripts/git-labs.test.cjs`, `15/15`).
 
 ## 1. Entorno de ejecución verificado

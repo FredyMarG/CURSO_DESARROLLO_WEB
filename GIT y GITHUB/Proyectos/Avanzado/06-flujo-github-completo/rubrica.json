@@ -1,46 +1,27 @@
 {
-  "proyecto": "Git Professional Workflow",
-  "total": 100,
+  "proyecto": "Flujo GitHub Completo",
+  "aprobacion": "Cumple todos los criterios con evidencia y explica qué cambió en disco, índice, commits o referencias según el caso.",
+  "fallo_critico": "Pérdida injustificada de trabajo o uso de credenciales reales en el laboratorio.",
   "criterios": [
     {
-      "criterio": "Funcionalidad",
-      "puntos": 25,
-      "evidencia": "Completa el recorrido principal y un camino de error."
+      "id": "publicacion",
+      "nombre": "Tags y remoto",
+      "evidencia": "git ls-remote --tags origin muestra v1.0.0 y v1.0.1 y los tags resuelven a commits diferentes."
     },
     {
-      "criterio": "Exactitud técnica",
-      "puntos": 20,
-      "evidencia": "Explica el efecto sobre referencias, índice o regla y contrástalo con el modelo de Git."
+      "id": "historial",
+      "nombre": "Recuperación verificable",
+      "evidencia": "El rollback añade un commit con revert, restaura servicio.txt y conserva el tag y el commit del fallo."
     },
     {
-      "criterio": "Arquitectura y código",
-      "puntos": 15,
-      "evidencia": "Mantiene el modelo separado de la interfaz y evita cambios parciales ante errores."
+      "id": "revision",
+      "nombre": "Checks y revisión",
+      "evidencia": "Distingue evidencia de un check para el mismo commit, revisión del PR y publicación. Explica la simulación y la entrega real."
     },
     {
-      "criterio": "Calidad educativa",
-      "puntos": 15,
-      "evidencia": "Muestra el estado inicial, el objetivo y una explicación de recuperación."
-    },
-    {
-      "criterio": "Experiencia y accesibilidad",
-      "puntos": 10,
-      "evidencia": "Se puede terminar con teclado; el estado tiene texto y se adapta a pantalla estrecha."
-    },
-    {
-      "criterio": "Seguridad y errores",
-      "puntos": 5,
-      "evidencia": "No ejecuta comandos del usuario, usa texto seguro y valida entradas."
-    },
-    {
-      "criterio": "Pruebas",
-      "puntos": 5,
-      "evidencia": "Incluye un caso válido, uno inválido y una comprobación del resultado."
-    },
-    {
-      "criterio": "Construcción",
-      "puntos": 5,
-      "evidencia": "Un estudiante puede repetir el recorrido y sus pruebas siguiendo la guía."
+      "id": "exclusion",
+      "nombre": "Preparación del cambio",
+      "evidencia": "git check-ignore -v -- .env muestra la regla y el índice no contiene la ruta ficticia."
     }
   ]
 }

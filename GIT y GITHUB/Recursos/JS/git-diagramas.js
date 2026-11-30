@@ -60,8 +60,11 @@
             list.setAttribute('aria-label', 'Relaciones del diagrama');
             // Inserta cada relación como un elemento <li> usando textContent (evita inyección HTML).
             for (const relation of relations) {
+                // Crea row en memoria antes de añadirlo al DOM.
                 const row = root.document.createElement('li');
+                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
                 row.textContent = relation;
+                // Monta los nodos preparados para que aparezcan en la región correspondiente.
                 list.append(row);
             }
             // Sustituye el bloque de texto plano por la lista accesible generada.

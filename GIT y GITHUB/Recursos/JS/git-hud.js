@@ -68,18 +68,22 @@
 
     // Comprueba si el usuario activó el filtro exclusivo de Git en la sesión actual.
     let isGitOnly = false;
+    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
     try { isGitOnly = sessionStorage.getItem('cursoProjectScope') === 'git'; } catch (_) {}
 
     // Calcula el elemento anterior y el siguiente dentro de la secuencia elegida.
     let prevItem = curIdx > 0 ? list[curIdx - 1] : null;
+    // Calcula nextItem a partir del estado disponible para reutilizar el resultado de los accesos de navegación.
     let nextItem = curIdx !== -1 && curIdx < list.length - 1 ? list[curIdx + 1] : null;
 
     // Conecta el último proyecto de Git con el primero de HTML y CSS cuando no hay filtro exclusivo de Git.
     if (!isExercise && curIdx === list.length - 1 && !isGitOnly) {
+        // Actualiza el estado que leerán los siguientes pasos de los accesos de navegación.
         nextItem = { path: '../HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html', label: 'HTML/CSS: Accordion' };
     }
     // Conecta la evaluación final de Git con el primer ejercicio de HTML y CSS.
     if (isExercise && curIdx === list.length - 1) {
+        // Actualiza el estado que leerán los siguientes pasos de los accesos de navegación.
         nextItem = { path: '../HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' };
     }
 
@@ -101,12 +105,16 @@
 
     // Crea la cápsula flotante principal en la esquina inferior derecha.
     const hud = document.createElement('div');
+    // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
     hud.className = 'ej-hud';
 
     // Crea la etiqueta con el título del ejercicio o proyecto actual.
     const titleEl = document.createElement('span');
+    // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
     titleEl.className = 'ej-hud-title';
+    // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
     titleEl.textContent = `🔀 ${current ? current.label : document.title}`;
+    // Monta los nodos preparados para que aparezcan en la región correspondiente.
     hud.appendChild(titleEl);
 
     // Inserta el botón "Anterior" si existe un elemento previo en la secuencia.
@@ -117,8 +125,10 @@
     hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Documentacion/index.html`) + docQuery, '📘 Apuntes'));
     // Añade el enlace al índice de Ejercicios o de Proyectos según corresponda.
     if (isExercise) {
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
     } else {
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Proyectos/index.html`), '🚀 Proyectos'));
     }
     // Añade el enlace de retorno al portal principal de la academia.

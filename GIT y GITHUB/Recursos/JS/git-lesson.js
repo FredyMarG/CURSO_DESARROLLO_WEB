@@ -196,6 +196,7 @@
     const key = 'curso_git_leccion_v1_' + number;
     // Inicializa la posición en 0 (ningún paso completado todavía).
     let position = 0;
+    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
     try {
         // Lee y parsea la posición guardada previamente en `localStorage`.
         const saved = JSON.parse(root.localStorage.getItem(key));

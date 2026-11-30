@@ -9,15 +9,19 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
-    <div class="wrap">
+    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
+    <main class="wrap">
         <span class="hero-badge">EJERCICIO 03 · LABORATORIO CLI INTERACTIVO</span>
         <h1>🔀 Simulador Terminal Git</h1>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
@@ -55,17 +59,24 @@
                     <button type="button" class="chip" data-cmd="git log">git log</button>
                 </div>
 
+                <!-- El formulario agrupa las entradas de una misma comprobación. La lógica escucha su envío para mantener el recorrido por teclado. -->
                 <form class="prompt-row" id="cmdForm">
+                    <!-- El control nativo admite foco y teclado. El tipo determina su comportamiento y el id vincula la etiqueta o el script. -->
                     <input id="cmdInput" class="prompt-input" aria-label="Comando Git simulado" placeholder="Escribe git init..." autocomplete="off" maxlength="512" />
                     <button type="submit" class="btn primary">Ejecutar</button>
                 </form>
+                <!-- El fieldset agrupa campos de una misma decisión y su legend identifica el grupo. -->
                 <fieldset>
                     <legend>Árbol de trabajo</legend>
+                    <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
                     <label for="pathEditor">Archivo</label>
+                    <!-- La lista nativa limita la entrada a opciones visibles y su id permite vincular la etiqueta y la lógica. -->
                     <select id="pathEditor">
                         <option>index.html</option><option>app.js</option><option>notas.txt</option>
                     </select>
+                    <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
                     <label for="fileEditor">Nuevo contenido</label>
+                    <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
                     <textarea id="fileEditor" rows="3" maxlength="4000" class="git-max-w-full"></textarea>
                     <button type="button" class="chip" id="editFile">Guardar cambio en disco</button>
                     <button type="button" class="chip" id="deleteFile">Eliminar del disco simulado</button>
@@ -73,8 +84,9 @@
                 </fieldset>
             </section>
         </div>
-    </div>
+    </main>
 
+    <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
     <script src="../../../Recursos/JS/git-simulator.js"></script>
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>

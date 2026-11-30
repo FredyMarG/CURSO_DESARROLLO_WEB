@@ -31,6 +31,7 @@
         <header class="course-surface">
             <div class="git-topbar">
                 <span class="git-badge">CURSO 01 · GIT &amp; GITHUB · 13 MÓDULOS</span>
+                <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
                 <nav class="git-pill-nav" aria-label="Recursos del curso">
                     <a class="git-pill-btn" href="../index.html?filter=git">🏠 Portal</a>
                     <a class="git-pill-btn" href="Documentacion/index.html">📘 Apuntes</a>
@@ -60,14 +61,17 @@
             <details>
                 <summary>Diagnóstico para elegir por dónde empezar</summary>
                 <p>Antes de abrir cada respuesta, explica qué cambiaría y cómo lo verificarías. Si dudas, empieza por el módulo sugerido.</p>
+                <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
                 <details>
                     <summary>Editaste un archivo después de prepararlo. ¿Qué versión entra al commit?</summary>
                     <p>Entra la versión preparada en el índice. Usa <code>git diff --staged</code> para verla. <a href="Fundamentos/02-primer-repositorio-y-commits/index.html">Repasar el índice</a>.</p>
                 </details>
+                <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
                 <details>
                     <summary>Tu rama y la remota tienen commits distintos. ¿Cómo examinas la divergencia?</summary>
                     <p>Descarga referencias con <code>git fetch</code> y compara el historial y los cambios antes de integrar. <a href="Fundamentos/03-repositorios-remotos-y-github/index.html">Repasar referencias remotas</a>.</p>
                 </details>
+                <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
                 <details>
                     <summary>Quedó publicado un commit equivocado. ¿Cómo lo reviertes sin reescribir la rama?</summary>
                     <p>Usa <code>git revert</code> y comprueba el nuevo commit y sus cambios. <a href="Intermedio/06-deshacer-cambios-y-stash/index.html">Repasar recuperación</a>.</p>
@@ -79,6 +83,7 @@
         <section class="course-surface">
             <div class="git-topbar">
                 <h2>Módulos del curso</h2>
+                <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
                 <nav class="git-pill-nav" aria-label="Elegir nivel">
                     <a class="git-pill-btn" href="#fundamentos">Fundamentos (01–04)</a>
                     <a class="git-pill-btn" href="#intermedio">Intermedio (05–09)</a>

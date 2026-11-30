@@ -61,3 +61,17 @@
 ## D-005 — Retirar los validadores Python (Auditoría 19, H-008 y H-066)
 
 El propietario aprobó la retirada tras la CI dual verde del commit auditado en Linux y Windows. Esta decisión sucede a D-003 y actualiza D-004. El comando vigente para el catálogo es **node scripts/validate-catalog.cjs**. Los validadores y laboratorios se ejecutan con Node.js y la matriz conserva ambos sistemas. Los enlaces a archivos de Python retirados apuntan al commit auditado para preservar el inventario histórico.
+
+## D-006 — Elementos auxiliares y separación futura (Auditoría 23)
+
+El contenido educativo representa lo estudiado hasta el nivel de la actividad. Testing, validadores, automatizaciones e infraestructura de conocimientos posteriores se conservan como apoyo. Después de perfeccionar los cursos se decidirá su traslado o retirada controlada y la separación de la gestión global. La decisión deberá preservar el historial, las evidencias y los controles necesarios. Los conceptos se incorporarán en la etapa de aprendizaje que les corresponda.
+
+## D-007 — Prioridad pedagógica antes del rediseño (Auditoría 23)
+
+El propietario prioriza material, documentación, ejercicios, solucionarios, laboratorios, proyectos, evaluaciones y progresión. Durante el perfeccionamiento se permiten ajustes visuales necesarios para funcionalidad, accesibilidad, legibilidad y coherencia. El rediseño integral comienza después de aprobar todos los cursos y se ejecutará como fase independiente. La ruta conserva sus tecnologías y prescinde de frameworks ajenos al nivel del estudiante.
+
+## D-008 — Git y GitHub como modelo integral
+
+La actualización del propietario sustituye el momento de inicio visual de D-007. Primero se cierran H-067 a H-080 y se obtiene aprobación educativa de Git y GitHub. Después, en su propia fase, se perfecciona su interfaz y la relación con el portal, sin depender de la aprobación previa de los demás cursos.
+
+La fase visual comienza con una propuesta de identidad, componentes y reutilización basada en los recursos de `RESOURCES COURSE/`. Los cambios a recursos compartidos esperan aprobación de esa propuesta y deben pasar regresión en los demás cursos. Para reutilizar el modelo en otros cursos se requiere aprobación integral del contenido, documentación, ejercicios, proyectos, evaluaciones, organización, interfaz y funcionamiento. D-006 sigue vigente para la futura separación de la infraestructura avanzada y la gestión.

@@ -9,13 +9,16 @@
     <link rel="icon" type="image/svg+xml" href="../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
 
-    <div class="container">
+    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
+    <main class="container">
+        <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
         <nav class="topbar">
             <span class="nav-badge">🔀 GIT &amp; GITHUB · EXHIBICIÓN DE PROYECTOS</span>
             <div class="nav-actions">
@@ -38,6 +41,7 @@
             </div>
         </nav>
 
+        <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
         <header>
             <span class="hero-badge">6 PROYECTOS · FLUJOS Y CALIDAD GIT</span>
             <h1>Exhibición de Proyectos Git y GitHub</h1>
@@ -98,7 +102,7 @@
             <a class="btn" href="../Laboratorios/index.html">Centro de Laboratorios Git</a>
             <a class="btn" href="../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html#rescue-title">Terminal de recuperación</a>
         </section>
-    </div>
+    </main>
 
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>

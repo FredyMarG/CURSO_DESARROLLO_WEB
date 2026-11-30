@@ -216,4 +216,4 @@ git log --oneline --graph --decorate --all
 - [Documentación oficial de `git-branch`](https://git-scm.com/docs/git-branch)
 - [Documentación oficial de `git-switch`](https://git-scm.com/docs/git-switch)
 - [Documentación oficial de `git-merge`](https://git-scm.com/docs/git-merge)
-- Práctica interactiva asociada: [Ejercicio 07 — Estrategias de Merge](../../Ejercicios/Intermedio/07-estrategias-de-merge/index.html)
+- Práctica de este módulo: [Ejercicio 06 — Comparación de versiones](../../Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html). Tras el Módulo 05, retoma el tema en [Ejercicio 07 — Estrategias de Merge](../../Ejercicios/Intermedio/07-estrategias-de-merge/index.html).

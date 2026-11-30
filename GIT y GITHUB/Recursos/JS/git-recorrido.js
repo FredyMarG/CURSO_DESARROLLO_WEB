@@ -86,11 +86,13 @@
     function migrarProgresoGit(storage) {
         // Verifica que exista un objeto de almacenamiento válido con métodos getItem y setItem.
         if (!storage || typeof storage.getItem !== 'function' || typeof storage.setItem !== 'function') {
+            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
             return { migrated: 0 };
         }
         // Contador de migraciones efectivas realizadas; permanece en 0 si no hubo cambios.
         let migrated = 0;
 
+        // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
         try {
             // 1. Lee la clave dedicada del último módulo visitado en Git y GitHub.
             const ultimoGit = storage.getItem(resumeKey);
@@ -109,6 +111,7 @@
             const rawPortalLast = storage.getItem('curso_web_last_module');
             // Comprueba que parezca un objeto JSON serializado antes de intentar parsearlo.
             if (typeof rawPortalLast === 'string' && rawPortalLast.trim().startsWith('{')) {
+                // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
                 try {
                     // Convierte el JSON a objeto JavaScript.
                     const parsed = JSON.parse(rawPortalLast);
@@ -131,6 +134,7 @@
             const rawProgress = storage.getItem('curso_web_progress');
             // Verifica que sea una cadena JSON de objeto antes de parsear.
             if (typeof rawProgress === 'string' && rawProgress.trim().startsWith('{')) {
+                // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
                 try {
                     // Parsea el diccionario `{ ruta: estado }`.
                     const progress = JSON.parse(rawProgress);
@@ -184,29 +188,39 @@
 
     // Expone las funciones puras en Node.js para ejecutar pruebas reales de migración (H-046 y H-051).
     if (typeof module === 'object' && module.exports) {
+        // Actualiza el estado que leerán los siguientes pasos de las rutas y el progreso de Git.
         module.exports = { LEGACY_TO_CANONICAL, resolverRutaCanonica, migrarProgresoGit };
     }
 
     // Si se carga fuera de navegador (sin document), termina después de exportar la API de migración.
     if (!root.document) return;
 
+    // El botón inicial comparte la fuente del editor, sin repetir el ejemplo en el HTML.
+    const initialPreset = root.document.querySelector('[data-git-initial-example]');
+    // El motor de diapositivas usa este atributo al pulsar el preset o restaurarlo.
+    if (initialPreset) initialPreset.dataset.code = root.document.getElementById('labEditor').defaultValue;
+
     // Lee el identificador del módulo actual desde el atributo data-git-module del elemento <body>.
     const moduleId = root.document.body.dataset.gitModule;
 
+    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
     try {
         // Ejecuta la migración de claves históricas al cargar cualquier página del curso.
         migrarProgresoGit(root.localStorage);
 
         // Si la página actual pertenece a un módulo del curso, guarda su identificador canónico en localStorage.
         if (moduleId) {
+            // Conserva el resultado para futuras visitas al mismo origen.
             root.localStorage.setItem(resumeKey, 'GIT y GITHUB/' + resolverRutaCanonica(moduleId + '/index.html'));
         }
 
         // Busca el enlace de reanudación en el índice principal del curso Git y GitHub.
         const resume = root.document.querySelector('[data-git-resume]');
+        // Resuelve la decisión por separado porque el efecto depende del estado actual de las rutas y el progreso de Git.
         if (resume) {
             // Inicializa la ruta de respaldo proveniente del portal principal.
             let portalHref = '';
+            // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
             try {
                 // Lee el último módulo general del portal y extrae su propiedad href si existe.
                 portalHref = JSON.parse(root.localStorage.getItem('curso_web_last_module') || 'null')?.href || '';
@@ -229,8 +243,11 @@
 
             // Si encuentra un destino válido, actualiza texto, href y visibilidad del botón "Continuar".
             if (destination) {
+                // Actualiza el estado que leerán los siguientes pasos de las rutas y el progreso de Git.
                 resume.href = destination.href;
+                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
                 resume.textContent = 'Continuar: ' + destination.querySelector('strong').textContent;
+                // Actualiza el estado que leerán los siguientes pasos de las rutas y el progreso de Git.
                 resume.hidden = false;
             }
         }

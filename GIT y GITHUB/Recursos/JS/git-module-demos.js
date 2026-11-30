@@ -65,6 +65,7 @@
 
     // --- Panel 1: Área de preparación (Working Directory vs Staging vs HEAD) ---
     const staging = byId('simRepoState');
+    // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
     if (staging) {
         // Inicia el repositorio simulado desde el commit `base`.
         let repo = base();
@@ -88,12 +89,15 @@
         // Simula editar `index.html` en el disco sin tocar el índice.
         byId('simEditBtn').onclick = () => {
             edits += 1;
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = git.edit(repo, 'index.html', 'Edición ' + edits);
             show('Cambió el contenido del disco. El índice conserva la copia anterior.');
         };
         // Helper local para aplicar un único comando Git y refrescar el panel.
         const apply = command => {
+            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const result = run(repo, [command]);
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = result.state;
             show(result.message);
         };
@@ -101,7 +105,9 @@
         byId('simAddBtn').onclick = () => apply('git add index.html');
         byId('simCommitBtn').onclick = () => apply('git commit -m "docs: actualiza portada"');
         byId('simResetBtn').onclick = () => {
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = base();
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             edits = 0;
             show('Estado inicial restaurado.');
         };
@@ -111,12 +117,15 @@
 
     // --- Panel 2: Sincronización con remoto (`fetch`, `merge`, `push`, `pull`) ---
     const remote = byId('remStage');
+    // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
     if (remote) {
         // Parte del commit `base` y alinea `origin` y `origin/main` local con `HEAD`.
         let repo = base();
+        // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
         repo = { ...repo, origin: git.head(repo), tracking: git.head(repo) };
         // Accesibilidad y formato multilínea del panel de remoto.
         remote.setAttribute('role', 'status');
+        // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
         remote.style.whiteSpace = 'pre-wrap';
         /** Muestra la posición de `main` local, `origin/main`, el remoto simulado y el linaje. */
         const show = message => {
@@ -131,13 +140,17 @@
         };
         // Ejecuta uno o varios comandos en secuencia y actualiza el estado visual.
         const apply = (...commands) => {
+            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const result = run(repo, commands);
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = result.state;
             show(result.message);
         };
         // Crea un commit en `main` local sin enviarlo todavía al remoto.
         byId('remLocalCommit').onclick = () => {
+            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const result = record(repo, 'local.txt', 'Trabajo local ' + (repo.serial + 1), 'añade trabajo local');
+            // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
             if (result.ok) repo = result.state;
             show(result.message);
         };
@@ -145,23 +158,34 @@
         byId('remTeamCommit').onclick = () => {
             // El otro clon se representa por una rama que parte del remoto, que puede divergir de `main` local.
             const name = 'equipo-' + (repo.serial + 1);
+            // Calcula other a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const other = run(repo, ['git branch ' + name + ' ' + repo.origin, 'git switch ' + name]);
+            // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
             if (!other.ok) { show(other.message); return; }
+            // Calcula changed a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const changed = record(other.state, 'equipo.txt', 'Trabajo remoto ' + name, 'aporte remoto');
+            // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
             if (!changed.ok) { show(changed.message); return; }
+            // Calcula returned a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const returned = run(changed.state, ['git switch main']);
             // Actualiza solo la punta del remoto simulado (`origin`) dejando intacta `origin/main` local.
             if (returned.ok) repo = { ...returned.state, origin: changed.state.branches[name] };
             show('El remoto avanzó. La referencia local aún necesita fetch.');
         };
-        // Conecta los botones de publicación (`push`) e integración (`pull` = `fetch` + `merge`).
+        // Conecta los botones de publicación (`push`) e integración con la referencia descargada.
         byId('remPush').onclick = () => apply('git push origin main');
-        byId('remPull').onclick = () => apply('git fetch origin', 'git merge origin/main');
+        byId('remPull').onclick = () => apply('git merge origin/main');
         // `Fetch` tiene un botón propio para experimentar que descargar referencias no cambia `main`.
         const fetchButton = root.document.createElement('button');
+        // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
         fetchButton.type = 'button';
+        // Identificador estable para ubicar el paso de descarga en el recorrido del curso.
+        fetchButton.id = 'remFetch';
+        // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
         fetchButton.className = byId('remPull').className;
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         fetchButton.textContent = 'Fetch (solo descargar)';
+        // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
         fetchButton.onclick = () => apply('git fetch origin');
         byId('remPull').before(fetchButton);
         show('Los tres estados comenzarán alineados. Prueba un commit local y otro remoto.');
@@ -169,13 +193,17 @@
 
     // --- Panel 3: Ramas y fusión (`Fast-Forward` vs `Merge` con dos padres) ---
     const branches = byId('brOut');
+    // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
     if (branches) {
         // Inicia el escenario de ramas desde el commit `base`.
         let repo = base();
+        // Sincroniza el atributo del elemento con su función o estado en la interfaz.
         branches.setAttribute('role', 'status');
+        // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
         branches.style.whiteSpace = 'pre-wrap';
         /** Muestra HEAD, ambas ramas y los padres del commit actual para distinguir Fast-Forward de Merge. */
         const show = message => {
+            // Calcula tip a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const tip = repo.commits[git.head(repo)];
             // Dos padres corresponden a un merge explícito; un avance rápido conserva el commit de la rama entrante.
             branches.textContent = [
@@ -188,26 +216,35 @@
         };
         /** Cambia a `feat/ui` o la crea si todavía no existe en el repositorio. */
         function feature() {
+            // Calcula command a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const command = repo.branches['feat/ui'] ? 'git switch feat/ui' : 'git switch -c feat/ui';
+            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
             return run(repo, [command]);
         }
         /** Crea un commit sobre la rama devuelta por `result` y actualiza el panel. */
         function createOn(result, file, summary) {
+            // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
             if (!result.ok) { show(result.message); return; }
+            // Calcula created a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const created = record(result.state, file, summary + ' ' + (repo.serial + 1), summary);
+            // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
             if (created.ok) repo = created.state;
             show(created.message);
         }
         // Conecta botones para crear/cambiar a `feat/ui`, hacer commits en cada rama y fusionar en `main`.
         byId('brCreate').onclick = () => {
+            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const result = feature();
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = result.state;
             show(result.message);
         };
         byId('brCommitFeat').onclick = () => createOn(feature(), 'ui.txt', 'Cambio en feature');
         byId('brCommitMain').onclick = () => createOn(run(repo, ['git switch main']), 'principal.txt', 'Cambio en main');
         byId('brMerge').onclick = () => {
+            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const result = run(repo, ['git switch main', 'git merge feat/ui']);
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = result.state;
             show(result.message);
         };
@@ -216,67 +253,90 @@
 
     // --- Panel 4: Resolución interactiva de conflictos ---
     const conflict = byId('confPreview');
+    // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
     if (conflict) {
         // Dos ramas reemplazan el mismo texto a partir de una versión conocida (`título=Curso`).
         const local = 'título=Git y GitHub';
+        // Establece el valor inicial de incoming antes de procesar las decisiones de la demostración del módulo.
         const incoming = 'título=Control de versiones';
+        // Calcula pivot a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const pivot = record(base(), 'titulo.txt', 'título=Curso', 'base del título').state;
+        // Calcula branch a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const branch = run(pivot, ['git switch -c feat/git']).state;
+        // Calcula feature a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const feature = record(branch, 'titulo.txt', incoming, 'título en la rama').state;
+        // Calcula main a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const main = run(feature, ['git switch main']).state;
+        // Calcula current a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const current = record(main, 'titulo.txt', local, 'título en main').state;
         // Ejecuta el merge conflictivo para dejar el estado inicial detenido en conflicto.
         const unresolved = run(current, ['git merge feat/git']).state;
+        // Calcula output a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const output = byId('confStatus');
         // Mapa de resoluciones rápidas que simulan editar `titulo.txt` en el editor.
         const choices = { current: local, incoming, both: local + ' · Control de versiones' };
+        // Calcula repo a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         let repo;
 
         /** Proyecta el texto del disco junto con las rutas que Git aún considera sin resolver. */
         function show(message) {
+            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
             conflict.textContent = repo.disk['titulo.txt'];
+            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
             output.textContent = message + ' · Índice: ' + (repo.merge?.conflicts.length
                 ? repo.merge.conflicts.join(', ') + ' sin resolver' : 'sin rutas pendientes');
         }
         // Cada botón `[data-pick]` escribe la opción elegida en disco sin marcarla aún en el índice.
         for (const button of root.document.querySelectorAll('[data-pick]')) {
+            // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
             button.addEventListener('click', () => {
                 // Editar quita los marcadores del disco; el índice solo cambia con `git add`.
                 if (!repo.merge) return;
+                // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
                 repo = git.edit(repo, 'titulo.txt', choices[button.dataset.pick]);
                 show('Texto editado. Prepara titulo.txt para marcarlo como resuelto.');
             });
         }
         // Marca `titulo.txt` como resuelto en el índice mediante `git add`.
         byId('confStage').addEventListener('click', () => {
+            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const result = run(repo, ['git add titulo.txt']);
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = result.state;
             show(result.message);
         });
         // Concluye el merge creando el commit de integración de dos padres.
         byId('confFinish').addEventListener('click', () => {
+            // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
             if (!repo.merge) { show('El merge ya se confirmó. Reinicia para repetir.'); return; }
+            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const result = run(repo, ['git commit -m "resuelve el título"']);
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = result.state;
+            // Calcula head a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const head = repo.commits[git.head(repo)];
             show(result.ok ? 'Merge confirmado con padres ' + head.parent + ' y ' + head.mergeParent : result.message);
         });
         /** Restaura el estado de conflicto inicial para repetir la práctica. */
         function restart() {
+            // Actualiza el estado que leerán los siguientes pasos de la demostración del módulo.
             repo = unresolved;
             show('Git detuvo la integración.');
         }
+        // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
         byId('confRestart').addEventListener('click', restart);
         restart();
     }
 
     // --- Panel 5: Comparación de `reset --soft`, `--mixed`, `--hard` y `revert` ---
     const undo = byId('undoOut');
+    // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
     if (undo) {
         // Todas las comparaciones parten del mismo commit privado y carpetas limpias.
         const before = record(base(), 'app.js', 'contenido del segundo commit', 'cambio local').state;
         /** Muestra disco, índice, HEAD, historial y estado corto resultantes tras la operación elegida. */
         function show(state, message) {
+            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
             undo.textContent = [
                 'Disco: ' + state.disk['app.js'], 'Índice: ' + state.index['app.js'],
                 'HEAD: ' + git.head(state), 'Historial: ' + git.history(state).map(entry => entry.id).join(' ← '),
@@ -285,9 +345,13 @@
         }
         // Cada botón `[data-undo]` aplica `revert` o `reset` desde el mismo estado inicial `before`.
         for (const button of root.document.querySelectorAll('[data-undo]')) {
+            // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
             button.addEventListener('click', () => {
+                // Calcula mode a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
                 const mode = button.dataset.undo;
+                // Calcula command a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
                 const command = mode === 'revert' ? 'git revert ' + git.head(before) : 'git reset --' + mode + ' HEAD~1';
+                // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
                 const result = run(before, [command]);
                 show(result.state, result.message);
             });
@@ -297,15 +361,21 @@
 
     // --- Panel 6: Comparación de `merge` vs `rebase` ---
     const rewrite = byId('rbOut');
+    // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del módulo.
     if (rewrite) {
         // Las rutas distintas (`api.txt` y `docs.txt`) evitan conflictos para centrar la atención en los padres.
         const before = base();
+        // Calcula feature a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const feature = run(before, ['git switch -c feat/api']).state;
+        // Calcula developed a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const developed = record(feature, 'api.txt', 'respuesta', 'cambio de la rama').state;
+        // Calcula main a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const main = run(developed, ['git switch main']).state;
+        // Calcula diverged a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
         const diverged = record(main, 'docs.txt', 'guía', 'cambio en main').state;
         /** Muestra las puntas de `main` y `feat/api` junto con la cadena de padres de cada commit. */
         function show(state, message) {
+            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
             rewrite.textContent = [
                 'main: ' + state.branches.main, 'feat/api: ' + state.branches['feat/api'],
                 ...git.history(state).map(commit => commit.id + ' ← ' + [commit.parent, commit.mergeParent].filter(Boolean).join(' y ')),
@@ -314,6 +384,7 @@
         }
         /** Ejecuta la estrategia elegida (`merge` o `rebase`) partiendo siempre del estado divergente `diverged`. */
         function compare(...commands) {
+            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del módulo.
             const result = run(diverged, commands);
             show(result.state, result.message);
         }

@@ -3,34 +3,41 @@
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Proyecto 02: Inspector .gitignore y Conventional Commits | Curso Desarrollo Web</title>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
-    <div class="wrap">
+    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
+    <main class="wrap">
         <span class="hero-badge">PROYECTO 02 · REPOSITORY QUALITY STUDIO</span>
-        <h1>🛡️ Inspector .gitignore y Conventional Commits</h1>
+        <h1>Proyecto 02 · Inspector .gitignore y Conventional Commits</h1>
         <p><a href="../../Fundamentos/01-repositorio-personal/index.html">Proyecto 01 (Fundamentos) · Configura y publica tu repositorio personal</a></p>
         <p class="hero-lead">Prueba reglas reales de <code>.gitignore</code> sobre archivos del proyecto y genera mensajes de commit con impacto SemVer automático.</p>
 
         <!-- La guía explica cómo practicar en terminal y el desafío se valida con el resultado del inspector. -->
         <details class="card">
             <summary>Aprendizaje y desafío</summary>
-            <p><a href="documentacion/01-guia-construccion.md">Guía práctica de .gitignore y Conventional Commits</a>.</p>
+            <p><a href="documentacion/01-guia-construccion.md">Guía práctica de .gitignore y Conventional Commits</a> · <a href="rubrica.json">Criterios de aprobación</a>.</p>
             <p>Ignora los logs de prueba, conserva un archivo de ejemplo y demuestra por qué un archivo que ya se rastrea sigue apareciendo en Git. Luego explica qué etiqueta corresponde a un cambio incompatible.</p>
         </details>
         <div class="grid" aria-label="Demostración del inspector">
             <section class="card">
                 <h2 class="git-h-sm">1. Probador en vivo de <code>.gitignore</code></h2>
+                <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
                 <label for="igRules">Reglas, una por línea</label>
+                <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
                 <textarea id="igRules" rows="5" spellcheck="false">node_modules/
 .env
 *.log
@@ -40,6 +47,7 @@ dist/</textarea>
 
             <section class="card">
                 <h2 class="git-h-sm">2. Generador Conventional Commits + SemVer</h2>
+                <!-- La lista nativa limita la entrada a opciones visibles y su id permite vincular la etiqueta y la lógica. -->
                 <select id="ccType" aria-label="Tipo de cambio">
                     <option value="feat">feat (Nueva funcionalidad → MINOR)</option>
                     <option value="fix">fix (Corrección de error → PATCH)</option>
@@ -47,13 +55,16 @@ dist/</textarea>
                     <option value="refactor">refactor (Refactorización interna)</option>
                     <option value="feat!">feat! (Breaking Change → MAJOR)</option>
                 </select>
+                <!-- El control nativo admite foco y teclado. El tipo determina su comportamiento y el id vincula la etiqueta o el script. -->
                 <input id="ccScope" aria-label="Ámbito opcional" placeholder="Ámbito opcional (ej: auth, ui, api)" value="api" />
+                <!-- El control nativo admite foco y teclado. El tipo determina su comportamiento y el id vincula la etiqueta o el script. -->
                 <input id="ccDesc" aria-label="Descripción del cambio" placeholder="Descripción imperativa..." value="agrega validación de token JWT" />
                 <div id="ccOut" class="cc-out-box"></div>
             </section>
         </div>
-    </div>
+    </main>
 
+    <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
     <script src="../../../Recursos/JS/git-inspector.js"></script>
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>

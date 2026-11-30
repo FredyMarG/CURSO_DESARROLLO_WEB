@@ -55,13 +55,19 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await go(course + 'Documentacion/index.html');
     const documents = [...page().querySelectorAll('#docList button')].map(button => button.querySelector('strong').textContent);
     check('Git: 13 guías en el visor', documents.length === 13);
+    const secondDoc = page().querySelectorAll('#docList button')[1];
+    secondDoc.focus();
+    secondDoc.click();
+    check('Git: cambiar de apunte conserva el foco en el selector activo',
+        page().activeElement === get('#docList [aria-current="true"]'));
     let tables = 0;
     let diagrams = 0;
+    const normalized = text => text.replace(/\s+/g, '');
     for (const name of documents) {
-        const button = [...page().querySelectorAll('#docList button')].find(candidate => candidate.textContent.startsWith(name));
+        const button = [...page().querySelectorAll('#docList button')]
+            .find(candidate => normalized(candidate.querySelector('strong')?.textContent || '') === normalized(name));
         if (!button) throw new Error('No aparece la guía ' + name);
         button.click();
-        const normalized = text => text.replace(/\s+/g, '');
         await waitFor('No se seleccionó ' + name, () => normalized(read('#docTitle')) === normalized(name));
         check('Git: lectura y código de ' + name, Boolean(get('#docContent pre code')));
         tables += get('#docContent table') ? 1 : 0;
@@ -102,6 +108,18 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const preview = get('#labPreview');
         if (preview) check('Git: vista previa del módulo ' + (index + 1) + ' queda en un origen aislado',
             preview.sandbox.contains('allow-scripts') && !preview.sandbox.contains('allow-same-origin'));
+        const preset = get('[data-git-initial-example]');
+        if (preset) {
+            const editor = get('#labEditor');
+            const initial = editor.defaultValue;
+            editor.value = 'Edición temporal de prueba';
+            preset.click();
+            const presetRestores = Boolean(initial) && editor.value === initial;
+            editor.value = 'Otra edición de prueba';
+            click('.lab-reset-btn');
+            check('Git: el preset inicial del módulo ' + (index + 1) + ' recupera el ejemplo único',
+                presetRestores && editor.value === initial);
+        }
         await responsive('módulo ' + (index + 1));
     }
     await go(course + 'index.html');
@@ -126,6 +144,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#remLocalCommit');
     click('#remPush');
     check('Git: la demostración remota detecta el push rechazado', read('#remStage').includes('non-fast-forward'));
+    click('#remFetch');
+    click('#remPush');
+    check('Git: descargar referencias todavía exige integrar', read('#remStage').includes('non-fast-forward'));
     click('#remPull');
     click('#remPush');
     check('Git: la demostración remota integra antes de publicar', read('#remStage').includes('El remoto simulado avanzó'));
@@ -192,6 +213,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('[data-case="3"]');
     click('#verifyBtn');
     check('Git: la validación rechaza marcadores', get('#fb').classList.contains('err'));
+    value('#editor', 'PORT=3000LOG_LEVEL=info');
+    click('#verifyBtn');
+    check('Git: la resolución add/add conserva dos variables en líneas distintas', get('#fb').classList.contains('err'));
     click('#pickBoth');
     click('#verifyBtn');
     check('Git: el conflicto add/add se resuelve', get('#fb').classList.contains('ok'));
@@ -213,6 +237,13 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     for (const [id, action] of [['#c1', 'pick'], ['#c2', 'fixup'], ['#c3', 'squash'], ['#c4', 'drop']]) value(id, action);
     click('#checkRebase');
     check('Git: rebase conserva los cambios requeridos', get('#rbFb').classList.contains('ok') && read('#rebase-graph').includes('a101′'));
+    value('#issueInput', 'Closes #35');
+    for (const id of ['#chk1', '#chk2', '#chk3']) click(id);
+    click('#checkPr');
+    check('Git: el PR verifica el check de la revisión simulada', get('#prFb').classList.contains('ok'));
+    value('#c4', 'pick', 'change');
+    click('#checkPr');
+    check('Git: cambiar el plan invalida la revisión antes de aprobar el PR', get('#prFb').classList.contains('err'));
 
     await go(course + 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html');
     const skip = [...page().querySelectorAll('#bisectList button')].find(button => button.textContent === 'Omitir' && !button.disabled);
@@ -233,6 +264,12 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     value('.scenario input', 'git restore --staged -- src/app.js');
     click('[data-check]');
     check('Git: diagnóstico acepta la recuperación acotada', read('[data-fb]').includes('Correcto'));
+    value('.scenario:nth-of-type(4) input', 'git CAT-FILE -p HEAD');
+    click('.scenario:nth-of-type(4) [data-check]');
+    check('Git: diagnóstico rechaza un subcomando en mayúsculas', read('.scenario:nth-of-type(4) [data-fb]').includes('no resuelve'));
+    value('.scenario:nth-of-type(4) input', 'git cat-file -p HEAD');
+    click('.scenario:nth-of-type(4) [data-check]');
+    check('Git: diagnóstico acepta cat-file con la sintaxis de Git', read('.scenario:nth-of-type(4) [data-fb]').includes('Correcto'));
 
     await go(course + 'Ejercicios/index.html');
     const groups = [...page().querySelectorAll('main ol')];
@@ -253,7 +290,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         await go(course + 'Ejercicios/' + link.getAttribute('href'));
         const number = String(index + 1).padStart(2, '0');
         check('Git: ficha del ejercicio ' + number + ' conserva el número del índice',
-            read('.ej-hud-title').includes(number + '. '));
+            read('.ej-hud-title').includes(number + '. ') && Boolean(get('main')));
         checkNeighbors(exercisePaths, index, 'ejercicio ' + number);
         if (get('[data-git-exercise]')) {
             await waitFor('Falta una ficha en ' + link.textContent, () => get('fieldset'));
@@ -292,7 +329,11 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await responsive('índice de proyectos');
     for (const [index, link] of projectCards.entries()) {
         await go(course + 'Proyectos/' + link.getAttribute('href'));
-        checkNeighbors(projectPaths, index, 'proyecto 0' + (index + 1));
+        const number = '0' + (index + 1);
+        checkNeighbors(projectPaths, index, 'proyecto ' + number);
+        check('Git: proyecto ' + number + ' alinea título, encabezado y rúbrica',
+            page().title.includes(number) && read('main h1').includes(number) &&
+            Boolean(get('main a[href="rubrica.json"]')));
     }
     await go('index.html?filter=proyectos');
     const shownProjects = [...page().querySelectorAll('#portalContent a.card')].map(pathOf)

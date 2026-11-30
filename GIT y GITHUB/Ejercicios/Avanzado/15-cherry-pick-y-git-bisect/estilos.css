@@ -1,49 +1,145 @@
 /* Interfaz de 15-cherry-pick-y-git-bisect. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
         /* Variables visuales del tema oscuro coral Git */
-        :root { --bg:#070a13; --card:rgba(15,23,42,.88); --border:rgba(240,80,50,.32); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --err:#f87171; --text:#f8fafc; --muted:#94a3b8; }
+        :root {
+            --bg:#070a13; /* Centraliza fondo de la página para reutilizar el mismo valor en esta vista. */
+            --card:rgba(15,23,42,.88); /* Centraliza fondo de tarjetas para reutilizar el mismo valor en esta vista. */
+            --border:rgba(240,80,50,.32); /* Centraliza límites de cajas para reutilizar el mismo valor en esta vista. */
+            --git:#f05032; /* Centraliza acento de Git para reutilizar el mismo valor en esta vista. */
+            --cyan:#38bdf8; /* Centraliza enlaces y estados informativos para reutilizar el mismo valor en esta vista. */
+            --ok:#10b981; /* Centraliza estados satisfactorios para reutilizar el mismo valor en esta vista. */
+            --err:#f87171; /* Centraliza mensajes de error para reutilizar el mismo valor en esta vista. */
+            --text:#f8fafc; /* Centraliza texto principal para reutilizar el mismo valor en esta vista. */
+            --muted:#94a3b8; /* Centraliza texto complementario para reutilizar el mismo valor en esta vista. */
+        }
         /* Reset básico de caja, márgenes y rellenos */
-        * { box-sizing:border-box; margin:0; padding:0; }
+        * {
+            box-sizing:border-box; /* Incluye borde y relleno en las dimensiones para calcular el ancho total de manera predecible. */
+            margin:0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            padding:0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+        }
         /* Fondo oscuro con resplandores coral Git y espacio inferior para el HUD */
         body {
             background:radial-gradient(circle at 14% 12%, rgba(240,80,50,.16), transparent 40%),
                        radial-gradient(circle at 86% 84%, rgba(56,189,248,.12), transparent 42%),
                        var(--bg);
-            color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px;
+            color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
         }
         /* Contenedor principal centrado */
-        .wrap { max-width:980px; margin:0 auto; }
+        .wrap {
+            max-width:980px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            margin:0 auto; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Insignia superior en tono coral Git */
-        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        .hero-badge {
+            display:inline-block; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            font-size:.74rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
+            color:#fb923c; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            background:rgba(240,80,50,.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid rgba(240,80,50,.38); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            padding:4px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            margin-bottom:10px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Título principal fluido */
-        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        h1 {
+            font-size:clamp(1.7rem,3vw,2.3rem); /* Define la escala del contenido respecto al tamaño base de lectura. */
+            margin-bottom:6px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Subtítulo descriptivo */
-        .sub { color:var(--muted); margin-bottom:20px; }
+        .sub {
+            color:var(--muted); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            margin-bottom:20px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Rejilla responsiva de dos columnas para ambos laboratorios */
-        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        .grid {
+            display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            grid-template-columns:1fr 1fr; /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
+            gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+        }
         /* Apila a una sola columna en pantallas menores a 860px */
         @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
         /* Tarjeta translúcida con efecto cristal */
-        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
+        .card {
+            background:var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:18px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            padding:22px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            backdrop-filter:blur(14px); /* Suaviza el contenido detrás de una superficie translúcida sin difuminar sus controles. */
+        }
         /* Subtítulo interno de cada tarjeta */
-        .card h2 { font-size:1.12rem; margin-bottom:8px; }
+        .card h2 {
+            font-size:1.12rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            margin-bottom:8px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+        }
         /* Texto guía de cada laboratorio */
-        .hint { font-size:.88rem; color:var(--muted); margin-bottom:14px; line-height:1.5; }
+        .hint {
+            font-size:.88rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            color:var(--muted); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            margin-bottom:14px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            line-height:1.5; /* Reserva separación vertical entre renglones para facilitar el seguimiento de texto. */
+        }
         /* Fila visual para cada commit del historial */
-        .commit { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:#04070f; border:1px solid rgba(255,255,255,.12); margin-bottom:8px; font-family:'Fira Code',monospace; font-size:.8rem; }
+        .commit {
+            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            justify-content:space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
+            align-items:center; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
+            gap:10px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+            padding:10px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            background:#04070f; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid rgba(255,255,255,.12); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            margin-bottom:8px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
+            font-size:.8rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+        }
         /* Estado visual de commit con fallo (bad) */
-        .commit.bad { border-color:var(--err); background:rgba(248,113,113,.1); }
+        .commit.bad {
+            border-color:var(--err); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+            background:rgba(248,113,113,.1); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+        }
         /* Estado visual de commit funcional (good) */
-        .commit.good { border-color:var(--ok); background:rgba(16,185,129,.1); }
+        .commit.good {
+            border-color:var(--ok); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+            background:rgba(16,185,129,.1); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+        }
         /* Botón neutro base */
-        .btn { background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.16); border-radius:9px; padding:6px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+        .btn {
+            background:rgba(255,255,255,.08); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            color:#fff; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            border:1px solid rgba(255,255,255,.16); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius:9px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            padding:6px 11px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            font-size:.78rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
+            cursor:pointer; /* Da una pista de interacción al apuntar con ratón; la acción sigue disponible mediante teclado. */
+        }
         /* Resalta borde al pasar el ratón */
-        .btn:hover { border-color:var(--git); }
+        .btn:hover {
+            border-color:var(--git); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+        }
         /* Botón principal con degradado coral Git */
-        .btn-git { background:linear-gradient(135deg,#f05032,#fb923c); border:none; color:#070a13; }
+        .btn-git {
+            background:linear-gradient(135deg,#f05032,#fb923c); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:none; /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            color:#070a13; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+        }
         /* Caja de retroalimentación */
-        .fb { margin-top:12px; padding:10px 12px; border-radius:10px; font-size:.86rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); }
+        .fb {
+            margin-top:12px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            padding:10px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            font-size:.86rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+            background:rgba(255,255,255,.05); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border:1px solid rgba(255,255,255,.12); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+        }
         /* Variante verde de éxito */
-        .fb.ok { background:rgba(16,185,129,.14); border-color:rgba(16,185,129,.45); color:#6ee7b7; }
+        .fb.ok {
+            background:rgba(16,185,129,.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            border-color:rgba(16,185,129,.45); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+            color:#6ee7b7; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+        }
 
 /* Contenedor de acciones de git bisect sin estilos inline en el HTML. */
 .bisect-actions {

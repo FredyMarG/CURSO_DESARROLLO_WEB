@@ -3,20 +3,25 @@
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ejercicio 09: Resuelve el Conflicto Git | Curso Desarrollo Web</title>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
-    <div class="wrap">
+    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
+    <main class="wrap">
         <span class="hero-badge">EJERCICIO 09 · RESOLUCIÓN VISUAL DE MERGE</span>
         <h1>⚔️ Resuelve el Conflicto de Merge</h1>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
@@ -49,6 +54,7 @@
             </div>
 
             <p id="caseGoal"></p>
+            <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
             <textarea id="editor" aria-label="Resolución del archivo" spellcheck="false"></textarea>
             <div class="git-flex-row-md">
                 <button type="button" class="btn primary" id="verifyBtn">✅ git add + git commit (Verificar)</button>
@@ -57,8 +63,10 @@
             </div>
             <div id="fb" class="feedback" role="status"></div>
         </section>
-    </div>
+    </main>
 
+    <!-- details reserva la solución explicada para después del intento. -->
+    <details class="wrap"><summary>Solución explicada</summary><ol><li>Conserva la lectura de PORT y 3000 como valor de respaldo. Mantén la exportación.</li><li>Conserva el color entrante o intégralo como secundario junto al actual, según el objetivo mostrado.</li><li>Conserva ambas funciones completas sin cambiar sus operaciones.</li><li>En add/add, incluye PORT y LOG_LEVEL en líneas diferentes, en cualquier orden.</li><li>En modify/delete, conserva la versión revisada o prepara la eliminación, según la decisión que justifiques.</li></ol><p>En Git real, ejecuta <code>git status</code>, prepara la ruta resuelta con <code>git add -- &lt;ruta&gt;</code> o la eliminación con <code>git rm -- &lt;ruta&gt;</code>, y confirma que <code>git ls-files -u</code> queda vacío.</p></details>
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>
 </body>

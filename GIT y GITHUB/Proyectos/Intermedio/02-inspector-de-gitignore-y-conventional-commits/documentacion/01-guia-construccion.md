@@ -55,17 +55,73 @@ proj02-<id>/
 3. Introduce mensajes `fix: ...`, `feat: ...` y `feat!: ...` para comprobar el salto SemVer desde `1.0.0`.
 
 ### Etapa 2 — Verificación real en terminal (`git check-ignore` y `git rm --cached`)
-- `git check-ignore -v <ruta>`: muestra exactamente qué archivo y línea de `.gitignore` excluye una ruta.
-- `git rm --cached .env`: saca `.env` del índice sin borrarlo de tu carpeta si se confirmó por error antes de `.gitignore`.
+- `git check-ignore -v <ruta>` muestra archivo, línea y regla coincidente. `--no-index` consulta la regla sin filtrar rutas ya rastreadas. Una regla que empieza con `!` permite una ruta si su directorio aún es visible.
+- `git ls-files -- legacy.log` consulta la ruta en el índice. `--` separa el comando y sus opciones del nombre del archivo. Compara la salida antes y después de retirar la ruta del índice.
+- `git rm --cached -- legacy.log` saca la ruta del índice y conserva el archivo en la carpeta. Los tres commits con `--allow-empty` sirven para practicar la clasificación del mensaje sin inventar cambios de aplicación.
+
+**PowerShell 5.1**
+
+```powershell
+Set-Content -LiteralPath legacy.log -Value 'dato de prueba' -Encoding ASCII -ErrorAction Stop
+git add -- legacy.log
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit -m "chore: agrega archivo de prueba antes de las exclusiones"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+Set-Content -LiteralPath .gitignore -Value '.env*', '!.env.example', '*.log' -Encoding ASCII -ErrorAction Stop
+Set-Content -LiteralPath .env.example -Value 'TOKEN=COLOCA_TU_TOKEN_LOCAL' -Encoding ASCII -ErrorAction Stop
+Set-Content -LiteralPath .env -Value 'TOKEN=DEMO_FICTICIO_000' -Encoding ASCII -ErrorAction Stop
+Set-Content -LiteralPath app.txt -Value 'app=v1' -Encoding ASCII -ErrorAction Stop
+git add .gitignore .env.example app.txt
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit -m "feat: agrega plantilla .env.example y app inicial"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git check-ignore -v -- .env
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git check-ignore -v --no-index -- .env.example
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git ls-files -- legacy.log
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git rm --cached -- legacy.log
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit -m "chore: deja de rastrear el log de prueba"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git ls-files -- legacy.log
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git status --short --ignored
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit --allow-empty -m "fix: ajusta un valor compatible"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit --allow-empty -m "feat: añade una salida compatible"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit --allow-empty -m "feat!: cambia el formato de salida"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git log -3 --oneline
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+```
+
+**Git Bash**
 
 ```bash
-printf ".env\n*.log\n" > .gitignore
+printf "dato de prueba\n" > legacy.log
+git add -- legacy.log
+git commit -m "chore: agrega archivo de prueba antes de las exclusiones"
+printf ".env*\n!.env.example\n*.log\n" > .gitignore
 printf "TOKEN=COLOCA_TU_TOKEN_LOCAL\n" > .env.example
 printf "TOKEN=DEMO_FICTICIO_000\n" > .env
 printf "app=v1\n" > app.txt
 git add .gitignore .env.example app.txt
 git commit -m "feat: agrega plantilla .env.example y app inicial"
-git check-ignore -v .env
+git check-ignore -v -- .env
+git check-ignore -v --no-index -- .env.example
+git ls-files -- legacy.log
+git rm --cached -- legacy.log
+git commit -m "chore: deja de rastrear el log de prueba"
+git ls-files -- legacy.log
+git status --short --ignored
+git commit --allow-empty -m "fix: ajusta un valor compatible"
+git commit --allow-empty -m "feat: añade una salida compatible"
+git commit --allow-empty -m "feat!: cambia el formato de salida"
+git log -3 --oneline
 ```
 
 ## 5. Diagrama del proceso
@@ -88,10 +144,12 @@ flowchart LR
 ## 8. Rúbrica objetiva, evidencias y retos
 | Criterio | Evidencia |
 |---|---|
-| Reglas y excepciones `.gitignore` | `git check-ignore -v .env` e `index.html` muestran exclusión correcta |
-| Limpieza de rastreo previo | `git ls-files` no lista `.env` tras `git rm --cached` |
-| Conventional Commits y SemVer | `git log --oneline` y cálculo en `index.html` coinciden en `PATCH/MINOR/MAJOR` |
+| Reglas y excepciones `.gitignore` | `git check-ignore -v -- .env` señala exclusión y `git check-ignore -v --no-index -- .env.example` muestra la negación |
+| Limpieza de rastreo previo | `git ls-files -- legacy.log` queda vacío tras `git rm --cached` y `git status --short --ignored` muestra `!! legacy.log` |
+| Conventional Commits y SemVer | `git log -3 --oneline` aporta los casos compatibles e incompatible. Evalúa cada uno desde la misma base `1.0.0`. |
 
 - **Reto adicional:** crea una subcarpeta `logs/` con `.gitignore` propio e investiga cómo interactúa con la raíz.
 - **Ampliación opcional (tras estudiar JS):** consulta `actividad.js` y `Recursos/JS/git-inspector.js`.
 - **Referencias oficiales:** [gitignore](https://git-scm.com/docs/gitignore) · [git-check-ignore](https://git-scm.com/docs/git-check-ignore) · [Conventional Commits](https://www.conventionalcommits.org/)
+
+**Aprobación:** cumple los 3 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.

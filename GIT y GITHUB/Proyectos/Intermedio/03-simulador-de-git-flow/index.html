@@ -3,31 +3,39 @@
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Proyecto 02: Simulador de Git Flow | Curso Desarrollo Web</title>
+    <title>Proyecto 03: Simulador de Git Flow | Curso Desarrollo Web</title>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
-    <div class="wrap">
-        <span class="hero-badge">PROYECTO 02 · ARQUITECTURA GIT FLOW</span>
-        <h1>🏗️ Simulador Visual de Git Flow</h1>
+    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
+    <main class="wrap">
+        <span class="hero-badge">PROYECTO 03 · FLUJO DE RAMAS</span>
+        <h1>Proyecto 03 · Simulador Visual de Git Flow</h1>
         <p class="git-lead-muted">Coordina entregas planificadas entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code>.</p>
 
         <!-- El reto define evidencia observable antes de abrir el simulador y su solución. -->
         <details class="card">
             <summary>Aprendizaje y desafío</summary>
-            <p><a href="documentacion/01-guia-construccion.md">Construye el simulador por etapas</a>.</p>
+            <p><a href="documentacion/01-guia-construccion.md">Practica Git Flow por etapas</a> · <a href="rubrica.json">Criterios de aprobación</a>.</p>
             <p>Entrega una versión y un hotfix en Git Flow. Repite el cambio en Trunk-Based y explica qué ramas y etiquetas aparecen en cada caso.</p>
         </details>
+        <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
         <section class="card" aria-label="Demostración de estrategias de integración">
+            <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
             <label for="flow-policy">Política del equipo</label>
+            <!-- La lista nativa limita la entrada a opciones visibles y su id permite vincular la etiqueta y la lógica. -->
             <select id="flow-policy">
                 <option value="git-flow">Git Flow · entregas planificadas</option>
                 <option value="github">GitHub Flow · ramas cortas y revisión</option>
@@ -49,8 +57,9 @@
 
             <pre id="gfLog" role="status" class="git-pre-plain"></pre>
         </section>
-    </div>
+    </main>
 
+    <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
     <script src="../../../Recursos/JS/git-simulator.js"></script>
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>

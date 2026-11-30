@@ -51,12 +51,60 @@ proj04-<id>/
 ## 5. Desarrollo por etapas y comandos completos
 1. **Simulador (`index.html`):** crea un *issue*, asígnalo, crea su rama, intenta integrar sin aprobación (verifica el bloqueo), luego aprueba la revisión + CI e integra en `main`.
 2. **Terminal (Autor y Revisor):**
+**PowerShell 5.1**
+
+```powershell
+# En clon-autor: preparar base inicial y publicar rama de trabajo
+Set-Location clon-autor -ErrorAction Stop
+git config --local user.name "Autor Equipo"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git config --local user.email "autor@ejemplo.local"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit --allow-empty -m "chore: base main"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git push -u origin main
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git switch -c feat/issue-1
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+Set-Content -LiteralPath entrega.txt -Value 'cambio revisado' -Encoding ASCII -ErrorAction Stop
+git add entrega.txt
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git commit -m "feat: implementa issue 1"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git push -u origin feat/issue-1
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+
+# En clon-revisor: descargar referencias, inspeccionar e integrar
+Set-Location ../clon-revisor -ErrorAction Stop
+git config --local user.name "Revisor Equipo"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git config --local user.email "revisor@ejemplo.local"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git fetch origin
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git diff origin/main..origin/feat/issue-1
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git switch --track origin/main
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git merge --no-ff origin/feat/issue-1 -m "merge: integra PR feat/issue-1"
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git push origin main
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git show -s --format=%P HEAD
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git rev-parse HEAD
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+git ls-remote --heads origin main
+if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
+```
+
+**Git Bash**
+
 ```bash
 # En clon-autor: preparar base inicial y publicar rama de trabajo
 cd clon-autor
 git config --local user.name "Autor Equipo"
 git config --local user.email "autor@ejemplo.local"
-git checkout -b main
 git commit --allow-empty -m "chore: base main" && git push -u origin main
 git switch -c feat/issue-1
 printf "cambio revisado\n" > entrega.txt
@@ -69,9 +117,12 @@ git config --local user.name "Revisor Equipo"
 git config --local user.email "revisor@ejemplo.local"
 git fetch origin
 git diff origin/main..origin/feat/issue-1
-git switch -c main origin/main
+git switch --track origin/main
 git merge --no-ff origin/feat/issue-1 -m "merge: integra PR feat/issue-1"
 git push origin main
+git show -s --format=%P HEAD
+git rev-parse HEAD
+git ls-remote --heads origin main
 ```
 
 - `git fetch origin`: descarga ramas remotas sin tocar tu carpeta de trabajo hasta que revises el cambio.
@@ -93,7 +144,9 @@ flowchart LR
 
 ## 8. Solucionario separado, rúbrica y retos
 - **Solucionario:** El autor solo publica `feat/issue-1`; el revisor descarga con `git fetch origin`, revisa `git diff origin/main..origin/feat/issue-1` e integra en `main` con `--no-ff`.
-- **Rúbrica:** (1) Bloqueo sin aprobación comprobado; (2) Revisión + CI superados en simulador; (3) Inspección real con `fetch` + `diff` entre dos clones; (4) `main` actualizada en `remoto.git`.
+- **Evidencias:** conserva la rama de trabajo publicada, el diff inspeccionado, los dos padres de la fusión y la punta remota. Explica por qué un PR queda bloqueado mientras falta una condición. Puedes observar el bloqueo en el simulador o en un repositorio propio de GitHub.
 - **Reto:** añade un segundo commit en `clon-autor` después de una primera revisión y observa en `index.html` cómo los checks quedan invalidados hasta volver a verificar.
 - **Ampliación opcional (tras estudiar JS):** consulta `Recursos/JS/git-workflow.js`.
 - **Referencias:** [git-fetch](https://git-scm.com/docs/git-fetch) · [GitHub Pull Requests](https://docs.github.com/en/pull-requests)
+
+**Aprobación:** cumple los 4 criterios del [archivo de evaluación](../rubrica.json). Entrega las salidas de Git indicadas y explica qué prueban. El simulador sirve para ensayar las decisiones de Git. Su implementación web es una ampliación voluntaria.

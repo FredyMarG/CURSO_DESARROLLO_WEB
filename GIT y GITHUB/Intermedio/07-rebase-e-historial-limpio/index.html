@@ -10,12 +10,15 @@
     <title>Rebase e Historial Limpio — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body data-git-module="07. Rebase e Historial Limpio" class="mode-presentation">
@@ -23,6 +26,7 @@
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
 
+    <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
     <header class="top-nav">
         <div class="nav-brand">
             <span class="brand-badge">GIT & GITHUB · MÓDULO 07</span>
@@ -42,6 +46,7 @@
         </div>
     </header>
 
+    <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Rebase e Historial Limpio">
@@ -51,7 +56,7 @@
                 <p><strong>Antes:</strong> Leer un grafo divergente, resolver conflictos y recuperar referencias.</p>
                 <p><strong>Nuevo:</strong> Reproducir cambios sobre otra base y comprobar su identidad nueva.</p>
                 <p><strong>Al terminar:</strong> Conservar cambios mientras se simplifica el historial privado.</p>
-                <p><a href="../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/05-git-rescue-center/index.html">Aplicación posterior</a>. Esta lección prepara la revisión de una propuesta.</p>
+                <p><a href="../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">Práctica de integración tras el Módulo 08</a> · <a href="../../Proyectos/Avanzado/05-git-rescue-center/index.html">Aplicación posterior</a>. Esta lección prepara la revisión de una propuesta.</p>
             </details>
             <div class="hero-slide">
                 <div class="hero-badges">
@@ -236,25 +241,25 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
+            <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
             <details class="git-optional-box">
                 <summary class="git-optional-summary">Ampliación opcional: visor técnico interno (requiere nociones previas de HTML y JavaScript)</summary>
                 <p class="git-subnote">No necesitas entender ni editar este bloque para dominar Git. Se ejecuta aislado dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code>.</p>
                 <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
-&lt;script&gt;
-  document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch feat/api&quot;, &quot;git fetch origin&quot;, &quot;git rebase origin/main&quot;, &quot;git push --force-with-lease origin feat/api&quot;].join(&quot;&lt;br&gt;&quot;);
-&lt;/script&gt;">Flujo Rebase Seguro</button>
+                    <button class="preset-btn active" data-code="" data-git-initial-example>Flujo Rebase Seguro</button>
                     <button class="preset-btn" data-code="&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).textContent = &quot;pick 101a feat: base\nsquash 202b fix typo\nsquash 303c estilos&quot;;
 &lt;/script&gt;">Plan de Squash (-i)</button>
                 </div>
                 <div class="lab-split">
+                    <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
                     <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch feat/api&quot;, &quot;git fetch origin&quot;, &quot;git rebase origin/main&quot;, &quot;git push --force-with-lease origin feat/api&quot;].join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;</textarea>
+                    <!-- La vista previa se ejecuta en un documento independiente. sandbox limita los permisos y title le da nombre accesible. -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
@@ -270,11 +275,15 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
     <!-- El simulador y esta demostracion usan el mismo modelo de snapshots que los ejercicios. -->
     <script src="../../Recursos/JS/git-simulator.js" defer></script>
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-module-demos.js" defer></script>
+    <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
     <section class="git-practice" data-git-lesson="7" aria-label="Práctica del módulo">
-        <a href="../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">Ejercicio relacionado</a>
+        <a href="../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">Ejercicio de rebase y PR tras el Módulo 08</a>
     </section>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

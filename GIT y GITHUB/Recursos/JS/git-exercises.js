@@ -364,7 +364,9 @@
     "variant": "Predice qué identificadores cambiarán si renombras solo b.txt."
   }
 };
+    // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
     cases.final = {
+        // Ofrece una orientación breve antes de mostrar la respuesta completa.
         hint: 'Diagnostica las referencias, el índice y los síntomas de CI como evidencias independientes.',
         fields: [
             ['Fundamentos. Retira del índice una eliminación de app.js y conserva el archivo físico', 'text',
@@ -381,6 +383,7 @@
             ['Internos. Dos nombres contienen los mismos bytes. ¿Qué puede reutilizar Git?', 'select',
                 'Un blob', 'Un nombre de archivo', 'Dos referencias HEAD']
         ],
+        // Conserva una respuesta de referencia que se muestra después del intento.
         solution: 'El índice se restaura desde HEAD sin tocar el disco. Fetch separa diagnóstico e integración. El merge requiere un índice sin conflictos. Revocar y revisar contiene una exposición. Diagnostica el paso de CI, incrementa PATCH para una corrección compatible y reconoce el blob como contenido reutilizable.',
         variant: 'Reproduce las tres primeras evidencias en un repositorio temporal del Centro de Laboratorios.'
     };
@@ -401,6 +404,7 @@
         return fields.map((field, index) => {
             // Desestructura tipo de control (`kind`), respuesta esperada (`expected`) y variantes alternativas (`options`).
             const [, kind, expected, ...options] = field;
+            // Calcula answer a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
             const answer = answers[index];
             // Una secuencia (`order`) exige coincidencia exacta en el orden de sus elementos.
             if (kind === 'order') return JSON.stringify(answer) === JSON.stringify(expected);
@@ -421,129 +425,196 @@
     if (!root.document) return;
     // Busca el contenedor del ejercicio o evaluación en la página actual.
     const host = document.querySelector('[data-git-exercise]');
+    // Calcula id a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
     const id = host?.dataset.gitExercise;
     // Verifica con `Object.hasOwn` que el identificador pertenezca al catálogo propio de `cases`.
     const exercise = Object.hasOwn(cases, id) ? cases[id] : null;
+    // Comprueba este requisito antes de seguir para conservar un estado válido de la ficha evaluable.
     if (!exercise) return;
 
     /** Crea un elemento HTML y asigna texto plano seguro mediante `textContent`. */
     function node(tag, text) {
+        // Crea element en memoria antes de añadirlo al DOM.
         const element = document.createElement(tag);
+        // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
         if (text !== undefined) element.textContent = text;
+        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
         return element;
     }
 
     /** Construye un bloque `<details>` colapsable para pista, solución o variante de práctica. */
     function details(title, text) {
+        // Calcula element a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
         const element = node('details');
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         element.append(node('summary', title), node('p', text));
+        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
         return element;
     }
 
     // Crea el formulario principal, la lista de lectores/reiniciadores de controles y el mensaje de estado.
     const form = node('form');
+    // Conserva el orden de los elementos de controls para recorrerlos sin alterar su secuencia.
     const controls = [];
+    // Calcula feedback a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
     const feedback = node('p');
+    // Sincroniza el atributo del elemento con su función o estado en la interfaz.
     feedback.setAttribute('role', 'status');
     // Clave única en `localStorage` para recordar si la ficha o evaluación ya fue superada.
     const storageKey = 'curso_git_ficha_v1_' + id;
     // Distingue las evaluaciones por nivel (`data-git-assessment`) de las fichas de práctica.
     const isAssessment = host.hasAttribute('data-git-assessment');
+    // Establece el valor inicial de complete antes de procesar las decisiones de la ficha evaluable.
     let complete = false;
+    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
     try { complete = localStorage.getItem(storageKey) === 'completado'; } catch {}
     // Cada pregunta aporta el lector (`read`) y el reinicio (`reset`) que necesita su control nativo.
     for (const [index, field] of exercise.fields.entries()) {
+        // Calcula los valores a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
         const [label, kind, expected, ...options] = field;
         // Agrupa cada pregunta dentro de `<fieldset>` con su `<legend>` para accesibilidad de teclado y lectores.
         const wrapper = node('fieldset');
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         wrapper.append(node('legend', label));
+        // Calcula info a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
         const info = node('p');
+        // Agrupa valores de control que se consultan juntos durante el recorrido.
         const control = { info };
+        // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
         if (kind === 'order') {
             // Lista ordenada con botones "Subir" para reordenar pasos sin arrastrar con el ratón.
             const list = node('ol');
+            // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
             for (const item of options[0]) {
+                // Calcula entry a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
                 const entry = node('li', item + ' ');
+                // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
                 entry.dataset.value = item;
+                // Calcula up a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
                 const up = node('button', 'Subir');
+                // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
                 up.type = 'button';
+                // Sincroniza el atributo del elemento con su función o estado en la interfaz.
                 up.setAttribute('aria-label', 'Subir: ' + item);
+                // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
                 up.addEventListener('click', () => {
                     // Mover la entrada real actualiza de una vez el orden visual y el que lee el formulario.
                     if (entry.previousElementSibling) list.insertBefore(entry, entry.previousElementSibling);
                     // Mantiene el foco en el botón para facilitar varios desplazamientos seguidos por teclado.
                     up.focus();
                 });
+                // Monta los nodos preparados para que aparezcan en la región correspondiente.
                 entry.append(up);
+                // Monta los nodos preparados para que aparezcan en la región correspondiente.
                 list.append(entry);
             }
+            // Monta los nodos preparados para que aparezcan en la región correspondiente.
             wrapper.append(list);
+            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
             control.read = () => [...list.children].map(entry => entry.dataset.value);
+            // Monta los nodos preparados para que aparezcan en la región correspondiente.
             control.reset = () => options[0].forEach(item => list.append([...list.children].find(entry => entry.dataset.value === item)));
         } else if (kind === 'checks') {
             // Casillas de verificación múltiple en orden invertido para no mostrar siempre primero las correctas.
             const inputs = [];
+            // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
             for (const value of [...expected, ...options].reverse()) {
+                // Calcula choice a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
                 const choice = node('label');
+                // Calcula input a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
                 const input = node('input');
+                // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
                 input.type = 'checkbox';
+                // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
                 input.value = value;
+                // Monta los nodos preparados para que aparezcan en la región correspondiente.
                 choice.append(input, ' ' + value);
+                // Monta los nodos preparados para que aparezcan en la región correspondiente.
                 wrapper.append(choice, node('br'));
                 inputs.push(input);
             }
+            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
             control.read = () => inputs.filter(input => input.checked).map(input => input.value);
+            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
             control.reset = () => inputs.forEach(input => { input.checked = false; });
         } else {
             // Selector `<select>` o campo `<input>` (texto/número) con validación nativa obligatoria.
             const input = node(kind === 'select' ? 'select' : 'input');
+            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
             input.id = 'respuesta-' + index;
+            // Sincroniza el atributo del elemento con su función o estado en la interfaz.
             input.setAttribute('aria-label', label);
+            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
             input.required = true;
+            // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
             if (kind === 'select') {
+                // Monta los nodos preparados para que aparezcan en la región correspondiente.
                 input.append(new Option('Selecciona una opción', ''));
+                // Conserva el orden de los elementos de choices para recorrerlos sin alterar su secuencia.
                 const choices = [expected, ...options];
                 // Rota las opciones según el identificador o índice para evitar patrones predecibles.
                 const offset = (Number(id) || index) % choices.length;
+                // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
                 for (const value of [...choices.slice(offset), ...choices.slice(0, offset)].reverse()) {
+                    // Monta los nodos preparados para que aparezcan en la región correspondiente.
                     input.append(new Option(value, value));
                 }
             } else {
+                // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
                 input.type = kind === 'number' ? 'number' : 'text';
+                // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
                 input.autocomplete = 'off';
+                // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
                 if (kind !== 'number') input.maxLength = 512;
             }
+            // Monta los nodos preparados para que aparezcan en la región correspondiente.
             wrapper.append(input);
+            // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
             control.read = () => input.value;
+            // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
             control.reset = () => { input.value = ''; };
         }
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         wrapper.append(info);
         controls.push(control);
+        // Monta los nodos preparados para que aparezcan en la región correspondiente.
         form.append(wrapper);
     }
     // Botones de comprobación y reinicio del formulario.
     const submit = node('button', 'Comprobar');
+    // Calcula reset a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
     const reset = node('button', 'Reiniciar');
+    // Actualiza el estado que leerán los siguientes pasos de la ficha evaluable.
     reset.type = 'button';
+    // Monta los nodos preparados para que aparezcan en la región correspondiente.
     form.append(submit, reset, feedback);
     // Si ya figuraba como completado en `localStorage`, muestra el recordatorio inicial.
     if (complete) feedback.textContent = isAssessment ? 'Evaluación aprobada anteriormente.' : 'Ya verificaste este ejercicio.';
     // Al enviar el formulario, evalúa todas las preguntas y guarda el logro si todas son correctas.
     form.addEventListener('submit', event => {
+        // Evita el efecto predeterminado del evento porque la actividad controla el siguiente paso.
         event.preventDefault();
         // Los lectores devuelven datos simples; la evaluación no depende del DOM y puede probarse por separado.
         const results = evaluate(exercise.fields, controls.map(control => control.read()));
+        // Calcula score a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
         const score = results.filter(Boolean).length;
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         controls.forEach((control, index) => { control.info.textContent = results[index] ? 'Correcto' : 'Revisa este resultado'; });
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         feedback.textContent = score + ' / ' + results.length + ' verificaciones superadas.';
+        // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
         if (score === results.length) {
+            // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
             if (isAssessment) feedback.textContent += ' Evaluación aprobada. Conserva la evidencia de Git real por separado.';
+            // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
             try { localStorage.setItem(storageKey, 'completado'); } catch {}
         }
     });
     // Limpia las respuestas y mensajes individuales al reiniciar.
     reset.addEventListener('click', () => {
+        // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
         for (const control of controls) { control.reset(); control.info.textContent = ''; }
+        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         feedback.textContent = 'Estado inicial restaurado.';
     });
     // Inserta el formulario junto con las secciones colapsables de ayuda y práctica adicional.

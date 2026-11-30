@@ -27,3 +27,16 @@
 
 Las pruebas de los laboratorios reales en carpeta temporal del sistema (`os.tmpdir()`) se validan mediante:
 - `node --test scripts/git-labs.test.cjs` *(fuera de sandbox en Windows)*
+
+## 4. Evidencias de terminal
+
+| Práctica | Entrega verificable |
+|---|---|
+| Fundamentos, configuración e historial | `status` y `diff --cached` que distingan disco e índice, origen de identidad y número de padres. |
+| Remotos, ramas y colaboración | `branch -vv`, conteo de commits exclusivos y grafo antes y después de integrar. |
+| Conflictos y recuperación | `ls-files -u` antes y después, `status` sin marcadores y comprobación del archivo conservado. |
+| Seguridad | Regla que coincide con el archivo ficticio e índice sin la ruta. |
+| Automatización | Salida 1 para un enlace roto y 0 para el mismo caso reparado en una carpeta temporal. |
+| Internos y entrega | Hash del blob compartido, árbol publicado y etiqueta en el remoto de práctica. |
+
+Contrasta las evidencias con la [rúbrica](../rubrica.json). Explica qué cambió y por qué. Las pruebas automatizadas son herramientas auxiliares de mantenimiento.

@@ -1,28 +1,27 @@
 {
-  "proyecto": "01-repositorio-personal",
-  "nivel": "Fundamentos",
-  "prerrequisitos": [
-    "01-introduccion-y-configuracion",
-    "02-primer-repositorio-y-commits",
-    "03-repositorios-remotos-y-github",
-    "04-ramas-y-merge"
-  ],
+  "proyecto": "Repositorio personal",
+  "aprobacion": "Cumple todos los criterios con evidencia y explica qué cambió en disco, índice, commits o referencias según el caso.",
+  "fallo_critico": "Pérdida injustificada de trabajo o uso de credenciales reales en el laboratorio.",
   "criterios": [
     {
       "id": "identidad-local",
-      "descripcion": "Configura user.name y user.email únicamente con --local en una carpeta temporal sin alterar --global."
+      "nombre": "Autoría local",
+      "evidencia": "git config --local --get user.name y git config --local --get user.email muestran los valores ficticios."
     },
     {
       "id": "gitignore-efectivo",
-      "descripcion": "Excluye notas.tmp mediante .gitignore y verifica con git status -s antes de confirmar."
+      "nombre": "Borrador excluido",
+      "evidencia": "notas.tmp existe en portafolio, pero git status -s no lo ofrece para preparar y el segundo clon no contiene ese archivo."
     },
     {
       "id": "rama-y-merge",
-      "descripcion": "Crea una rama de trabajo, registra un commit e integra con git merge --ff-only en main."
+      "nombre": "Integración por avance rápido",
+      "evidencia": "git log --oneline --graph muestra los dos commits en línea tras merge --ff-only."
     },
     {
       "id": "remoto-local-y-clon",
-      "descripcion": "Publica main en un remoto bare local y verifica el historial completo desde un segundo clon."
+      "nombre": "Verificación en otra copia",
+      "evidencia": "El segundo clon queda en main, tiene el mismo HEAD que portafolio y no contiene notas.tmp."
     }
   ]
 }

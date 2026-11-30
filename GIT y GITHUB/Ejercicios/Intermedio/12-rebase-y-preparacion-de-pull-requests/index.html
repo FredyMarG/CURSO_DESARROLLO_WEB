@@ -3,35 +3,40 @@
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ejercicio 12: Rebase Interactivo y Pull Request | Curso Desarrollo Web</title>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
-    <div class="wrap">
+    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
+    <main class="wrap">
         <span class="hero-badge">EJERCICIO 12 · REBASE INTERACTIVO &amp; PULL REQUEST</span>
         <h1>🧬 Limpia tu Historial y Prepara tu PR</h1>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
-        <p><strong>Intermedio. Estudia antes:</strong> 07–08 y ampliación de rebase en Avanzado.</p>
+        <p><strong>Intermedio. Estudia antes:</strong> 07–08.</p>
         <p><strong>Criterio de aprobación:</strong> Verifica por separado el orden de los cambios y el borrador del PR.</p>
         <p class="git-lead-muted">Aplica <code>squash</code> para compactar commits ruidosos antes de abrir un Pull Request profesional.</p>
 
         <div class="grid">
             <section class="card">
-                <h2 class="git-h-sm">1. Plan de <code>git rebase -i HEAD~4</code></h2>
-                <p class="git-sub-muted">Reproduce la serie privada sobre main. Conserva formulario, estilos y etiqueta en un solo commit. Quita el registro temporal. El CSS y la etiqueta necesitan que el formulario ya exista.</p>
-                <div class="row"><span>a101 feat: crea formulario</span><select id="c1"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
-                <div class="row"><span>b202 wip css</span><select id="c2"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
-                <div class="row"><span>c303 fix typo label</span><select id="c3"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
-                <div class="row"><span>d404 console.log temporal</span><select id="c4"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
-                <button type="button" class="btn primary" id="checkRebase" class="git-mt-12">✅ Ejecutar Rebase Interactivo</button>
+                <h2 class="git-h-sm">1. Plan de <code>git rebase -i main</code></h2>
+                <p class="git-sub-muted">Con la rama privada activa, -i abre el plan de sus commits propios. El argumento main fija la nueva base en este grafo. HEAD~4 designaría la base anterior. Conserva formulario, estilos y etiqueta en un solo commit. Quita el registro temporal. El CSS y la etiqueta necesitan que el formulario ya exista.</p>
+                <div class="row"><label for="c1">a101 feat: crea formulario</label><select id="c1"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
+                <div class="row"><label for="c2">b202 wip css</label><select id="c2"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
+                <div class="row"><label for="c3">c303 fix typo label</label><select id="c3"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
+                <div class="row"><label for="c4">d404 console.log temporal</label><select id="c4"><option value="pick">pick</option><option value="squash">squash</option><option value="drop">drop</option></select></div>
+                <button type="button" class="btn primary git-mt-12" id="checkRebase">✅ Ejecutar Rebase Interactivo</button>
                 <button type="button" class="btn" id="reset-rebase">Restablecer plan</button>
                 <pre id="rebase-graph" aria-label="Historial simulado" class="git-pre-plain">base → main: cambios publicados
 base → a101 → b202 → c303 → d404 (rama privada)</pre>
@@ -41,15 +46,21 @@ base → a101 → b202 → c303 → d404 (rama privada)</pre>
             <section class="card">
                 <h2 class="git-h-sm">2. Cierre de Issue y Seguridad del PR</h2>
                 <p class="git-sub-muted">Escribe la palabra clave de GitHub para cerrar el Issue <strong>#35</strong> al hacer merge y marca las verificaciones:</p>
-                <input id="issueInput" aria-label="Referencia de cierre del issue" placeholder="Ej: Closes #35" class="git-full-input" />
-                <label class="git-field-label-sm"><input type="checkbox" id="chk1"> Pasaron los tests (<code>npm test</code>)</label>
+                <!-- El control nativo admite foco y teclado. El tipo determina su comportamiento y el id vincula la etiqueta o el script. -->
+                <input id="issueInput" aria-label="Referencia de cierre del issue" placeholder="Palabra clave y número de issue" class="git-full-input" />
+                <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
+                <label class="git-field-label-sm"><input type="checkbox" id="chk1"> El check simulado corresponde a la revisión que acabo de verificar</label>
+                <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
                 <label class="git-field-label-sm"><input type="checkbox" id="chk2"> Sin archivos <code>.env</code> ni secretos</label>
+                <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
                 <label class="git-field-label-sm"><input type="checkbox" id="chk3"> Rama actualizada con <code>main</code></label>
-                <button type="button" class="btn primary" id="checkPr" class="git-mt-12">🤝 Validar Pull Request</button>
+                <button type="button" class="btn primary git-mt-12" id="checkPr">🤝 Validar Pull Request</button>
                 <div class="fb" id="prFb" role="status"></div>
             </section>
         </div>
-    </div>
+        <!-- details separa el resultado explicado del intento inicial. -->
+        <details><summary>Solución explicada</summary><p>Conserva a101 con pick, integra b202 y c303 con squash o fixup después del formulario y omite d404 con drop. El resultado es un commit sobre main. En el PR usa <code>Closes #35</code>, confirma que el check corresponde a esa revisión y verifica que la rama está actualizada y sin secretos.</p></details>
+    </main>
 
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>

@@ -1,46 +1,22 @@
 {
-  "proyecto": "Inspector de exclusiones y commits",
-  "total": 100,
+  "proyecto": "Inspector de .gitignore y Conventional Commits",
+  "aprobacion": "Cumple todos los criterios con evidencia y explica qué cambió en disco, índice, commits o referencias según el caso.",
+  "fallo_critico": "Pérdida injustificada de trabajo o uso de credenciales reales en el laboratorio.",
   "criterios": [
     {
-      "criterio": "Funcionalidad",
-      "puntos": 25,
-      "evidencia": "Completa el recorrido principal y un camino de error."
+      "id": "reglas",
+      "nombre": "Exclusión y negación",
+      "evidencia": "git check-ignore -v --no-index -- .env y .env.example muestra reglas con efectos opuestos."
     },
     {
-      "criterio": "Exactitud técnica",
-      "puntos": 20,
-      "evidencia": "Explica el efecto sobre referencias, índice o regla y contrástalo con el modelo de Git."
+      "id": "indice",
+      "nombre": "Ruta rastreada frente a regla",
+      "evidencia": "Explica por qué legacy.log sigue en git ls-files y muestra que desaparece del índice tras git rm --cached, conservando el archivo."
     },
     {
-      "criterio": "Arquitectura y código",
-      "puntos": 15,
-      "evidencia": "Mantiene el modelo separado de la interfaz y evita cambios parciales ante errores."
-    },
-    {
-      "criterio": "Calidad educativa",
-      "puntos": 15,
-      "evidencia": "Muestra el estado inicial, el objetivo y una explicación de recuperación."
-    },
-    {
-      "criterio": "Experiencia y accesibilidad",
-      "puntos": 10,
-      "evidencia": "Se puede terminar con teclado; el estado tiene texto y se adapta a pantalla estrecha."
-    },
-    {
-      "criterio": "Seguridad y errores",
-      "puntos": 5,
-      "evidencia": "No ejecuta comandos del usuario, usa texto seguro y valida entradas."
-    },
-    {
-      "criterio": "Pruebas",
-      "puntos": 5,
-      "evidencia": "Incluye un caso válido, uno inválido y una comprobación del resultado."
-    },
-    {
-      "criterio": "Construcción",
-      "puntos": 5,
-      "evidencia": "Un estudiante puede repetir el recorrido y sus pruebas siguiendo la guía."
+      "id": "semver",
+      "nombre": "Clasificación de versiones",
+      "evidencia": "Justifica PATCH, MINOR y MAJOR para tres commits del ejercicio, cada uno evaluado desde 1.0.0."
     }
   ]
 }

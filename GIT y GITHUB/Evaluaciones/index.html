@@ -2,13 +2,18 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Evaluaciones de Git y GitHub</title>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../Recursos/CSS/git-practice.css">
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body class="git-course-page">
+    <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
     <main class="git-practice">
+        <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
         <nav aria-label="Navegación del curso"><a href="../index.html">Inicio de Git y GitHub</a></nav>
         <h1>Evaluaciones por nivel</h1>
         <!-- La lista ordenada refleja qué nivel prepara el siguiente. -->
@@ -18,7 +23,13 @@
             <li><a href="avanzado.html">Evaluación integradora de Avanzado</a> · <span data-git-assessment-result="final"></span></li>
         </ol>
         <h2>Criterio de dominio</h2>
-        <p>Aprueba todas las preguntas del nivel, reproduce el caso con Git real en una carpeta de práctica y justifica los cambios que observes. La plataforma registra la aprobación de preguntas. Usa la rúbrica del proyecto para revisar la evidencia de terminal.</p>
+        <p>Aprueba todas las preguntas del nivel, reproduce el caso con Git real en una carpeta de práctica y justifica los cambios que observes. La plataforma registra la aprobación de preguntas. Contrasta la evidencia de terminal con la rúbrica del proyecto. Para acreditar dominio, conserva y explica las salidas correspondientes al nivel.</p>
+        <!-- Cada enlace asigna una evidencia de Git real a su nivel. -->
+        <ul>
+            <li><strong>Fundamentos:</strong> <a href="../Proyectos/Fundamentos/01-repositorio-personal/index.html">Repositorio personal</a>. Presenta estado, historial y seguimiento remoto.</li>
+            <li><strong>Intermedio:</strong> <a href="../Proyectos/Intermedio/04-github-team-collaboration-studio/index.html">Colaboración</a>. Presenta la diferencia revisada y los padres del merge.</li>
+            <li><strong>Avanzado:</strong> <a href="../Proyectos/Avanzado/05-git-rescue-center/index.html">Rescate</a> y <a href="../Proyectos/Avanzado/06-flujo-github-completo/index.html">entrega</a>. Presenta el reflog, referencias de recuperación, tags publicados y diagnóstico del check.</li>
+        </ul>
     </main>
 </body>
 </html>

@@ -1,46 +1,22 @@
 {
   "proyecto": "Git Rescue Center",
-  "total": 100,
+  "aprobacion": "Cumple todos los criterios con evidencia y explica qué cambió en disco, índice, commits o referencias según el caso.",
+  "fallo_critico": "Pérdida injustificada de trabajo o uso de credenciales reales en el laboratorio.",
   "criterios": [
     {
-      "criterio": "Funcionalidad",
-      "puntos": 25,
-      "evidencia": "Comprueba incidentes y conserva evidencia inicial"
+      "id": "diagnostico",
+      "nombre": "Decisión de recuperación",
+      "evidencia": "Justifica la operación para los nueve escenarios del tablero según disco, índice o referencias."
     },
     {
-      "criterio": "Exactitud técnica",
-      "puntos": 20,
-      "evidencia": "Compara disco, índice y referencias en cada diagnóstico"
+      "id": "respaldo",
+      "nombre": "Referencia de seguridad",
+      "evidencia": "backup-rescate conserva el commit valioso antes del reset de práctica."
     },
     {
-      "criterio": "Arquitectura y código",
-      "puntos": 15,
-      "evidencia": "Aísla modelo, verificación y renderizado"
-    },
-    {
-      "criterio": "Calidad educativa",
-      "puntos": 15,
-      "evidencia": "Incluye objetivo, pista y solucionario verificable"
-    },
-    {
-      "criterio": "Experiencia y accesibilidad",
-      "puntos": 10,
-      "evidencia": "Ejecuta el flujo con teclado y sin depender de color"
-    },
-    {
-      "criterio": "Seguridad",
-      "puntos": 5,
-      "evidencia": "Confirma el descarte y limita los comandos"
-    },
-    {
-      "criterio": "Pruebas",
-      "puntos": 5,
-      "evidencia": "Demuestra una transición válida y una rechazada"
-    },
-    {
-      "criterio": "Construcción",
-      "puntos": 5,
-      "evidencia": "Reproduce y comprueba el proyecto siguiendo la guía"
+      "id": "recuperacion",
+      "nombre": "Evidencia de reflog",
+      "evidencia": "Identifica el commit anterior, crea rescate y demuestra que app.txt contiene v2 y que main conserva su punta separada."
     }
   ]
 }

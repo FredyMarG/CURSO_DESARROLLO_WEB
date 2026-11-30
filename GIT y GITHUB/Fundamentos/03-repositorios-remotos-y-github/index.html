@@ -10,12 +10,15 @@
     <title>Repositorios Remotos y GitHub — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body data-git-module="03. Repositorios Remotos y GitHub" class="mode-presentation">
@@ -23,6 +26,7 @@
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
 
+    <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
     <header class="top-nav">
         <div class="nav-brand">
             <span class="brand-badge">GIT & GITHUB · MÓDULO 03</span>
@@ -42,6 +46,7 @@
         </div>
     </header>
 
+    <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Repositorios Remotos y GitHub">
@@ -128,9 +133,9 @@ npm install   # Recuerda: node_modules NO se sube a GitHub</code></pre>
                 <table class="compare-table">
           <thead><tr><th>Comando</th><th>Qué hace exactamente</th><th>¿Modifica tus archivos actuales?</th></tr></thead>
           <tbody>
-            <tr><td><code>git fetch</code></td><td>Descarga información de commits nuevos del remoto</td><td><strong>No</strong> (solo actualiza referencias <code>origin/main</code>)</td></tr>
-            <tr><td><code>git pull</code></td><td>Equivale a <code>git fetch</code> + <code>git merge</code></td><td><strong>Sí</strong> (integra los cambios en tu rama)</td></tr>
-            <tr><td><code>git push</code></td><td>Sube tus commits locales a GitHub</td><td>Actualiza el remoto si no está adelantado</td></tr>
+            <tr><td><code>git fetch</code></td><td>Descarga información de commits nuevos del remoto</td><td><strong>No</strong> (actualiza las referencias de seguimiento configuradas, como <code>origin/main</code>)</td></tr>
+            <tr><td><code>git pull</code></td><td>Descarga con <code>fetch</code> e integra según las opciones o la configuración</td><td>Puede cambiarlos. Con <code>--ff-only</code> rechaza ramas divergentes</td></tr>
+            <tr><td><code>git push</code></td><td>Sube tus commits locales a GitHub</td><td>No. En un push aceptado se actualiza la rama del remoto</td></tr>
           </tbody>
         </table>
             </div>
@@ -143,11 +148,11 @@ npm install   # Recuerda: node_modules NO se sube a GitHub</code></pre>
                 <h2 class="slide-title">¿Por qué GitHub rechaza mi push ("non-fast-forward")?</h2>
             </div>
             <div class="glass-card">
-                <p class="git-slide-intro">Si alguien más (o tú desde otra PC / desde la web de GitHub) hizo un commit en <code>main</code>, GitHub rechaza tu <code>git push</code> para no borrar historia ajena.</p>
-        <pre class="code-box"><code># Solución segura: trae e integra primero lo remoto
-git pull origin main
-# Resuelve conflictos si los hubiera, luego sube:
-git push origin main</code></pre>
+                <p class="git-slide-intro">Si la rama remota contiene commits que tu rama local no incluye, el remoto rechaza el push. Descarga las referencias y comprueba si solo vas por detrás o si ambos historiales avanzaron.</p>
+        <pre class="code-box"><code>git fetch origin
+git log --oneline --left-right HEAD...origin/main</code></pre>
+        <p><code>--oneline</code> resume cada commit. <code>--left-right</code> marca con <code>&lt;</code> los commits que solo están en tu rama (<code>HEAD</code>) y con <code>&gt;</code> los que solo están en <code>origin/main</code>. Los tres puntos seleccionan los commits exclusivos de ambos lados.</p>
+        <p>Si solo estás por detrás, usa <code>git merge --ff-only origin/main</code> para adelantar tu rama sin crear un commit. Si aparecen marcas de ambos lados y el equipo usa fusiones, ejecuta <code>git merge origin/main</code>. Si se detiene por un conflicto, consulta el Módulo 05 antes de continuar. Tras verificar el resultado con <code>git status</code>, publica con <code>git push origin main</code>. El Módulo 04 explica la fusión con más detalle.</p>
         <p class="git-slide-note"><strong>Evita <code>git push --force</code></strong> en ramas compartidas como <code>main</code>.</p>
             </div>
         </section>
@@ -179,7 +184,7 @@ git push origin main</code></pre>
                 <ul class="git-slide-list">
           <li>Ejecuta <code>git status</code> para comprobar que no subes archivos no deseados.</li>
           <li>Revisa que <code>.env</code> y <code>node_modules</code> estén ignorados.</li>
-          <li>Haz <code>git pull</code> antes de empezar a trabajar cada día.</li>
+          <li>Antes de trabajar, ejecuta <code>git fetch origin</code> y revisa si tu rama necesita actualizarse.</li>
           <li>Sube avances frecuentes con commits claros, no un megacommit al mes.</li>
         </ul>
             </div>
@@ -195,7 +200,7 @@ git push origin main</code></pre>
       <button type="button" class="preset-btn" id="remLocalCommit">+ Commit Local</button>
       <button type="button" class="preset-btn" id="remPush">git push origin main</button>
       <button type="button" class="preset-btn" id="remTeamCommit">+ Commit en GitHub (otro dev)</button>
-      <button type="button" class="preset-btn" id="remPull">git pull origin main</button>
+      <button type="button" class="preset-btn" id="remPull">git merge origin/main</button>
     </div>
     <div id="remStage" class="code-box git-sim-state"></div>
             </div>
@@ -232,10 +237,10 @@ git push origin main</code></pre>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="a" data-ok="Correcto: traes e integras los cambios remotos antes de volver a hacer push." data-err="Debes ejecutar git pull para integrar los cambios de GitHub.">
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: fetch actualiza la referencia descargada. Compara el historial antes de decidir cómo integrar." data-err="Empieza por git fetch origin e inspecciona los commits de cada lado.">
                     <div class="quiz-q-title">3. Si git push es rechazado porque hay commits nuevos en GitHub, ¿qué debes hacer primero?</div>
                     <div class="quiz-options">
-                        <button class="quiz-option" data-opt="a">git pull</button>
+                        <button class="quiz-option" data-opt="a">git fetch origin e inspeccionar el historial</button>
                         <button class="quiz-option" data-opt="b">git init</button>
                         <button class="quiz-option" data-opt="c">git rm -rf .</button>
                     </div>
@@ -253,29 +258,20 @@ git push origin main</code></pre>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
+            <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
             <details class="git-optional-box">
                 <summary class="git-optional-summary">Ampliación opcional: visor técnico interno (requiere nociones previas de HTML y JavaScript)</summary>
                 <p class="git-subnote">No necesitas entender ni editar este bloque para dominar Git. Se ejecuta aislado dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code>.</p>
                 <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
-&lt;script&gt;
-  const pasos = [
-    &quot;git init&quot;,
-    &quot;git add .&quot;,
-    &quot;git commit -m \&quot;chore: estructura inicial\&quot;&quot;,
-    &quot;git branch -M main&quot;,
-    &quot;git remote add origin https://github.com/usuario/repo.git&quot;,
-    &quot;git push -u origin main&quot;
-  ];
-  document.getElementById(&quot;out&quot;).innerHTML = pasos.map((p, i) =&gt; `&lt;div&gt;${i + 1}. ${p}&lt;/div&gt;`).join(&quot;&quot;);
-&lt;/script&gt;">Comandos de primer push</button>
+                    <button class="preset-btn active" data-code="" data-git-initial-example>Comandos de primer push</button>
                     <button class="preset-btn" data-code="&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).textContent = &quot;# Mi Proyecto Web\n\n## Instalación\n```bash\ngit clone https://github.com/user/app.git\nnpm install\nnpm start\n```&quot;;
 &lt;/script&gt;">Plantilla README.md</button>
                 </div>
                 <div class="lab-split">
+                    <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
                     <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const pasos = [
@@ -288,6 +284,7 @@ git push origin main</code></pre>
   ];
   document.getElementById(&quot;out&quot;).innerHTML = pasos.map((p, i) =&gt; `&lt;div&gt;${i + 1}. ${p}&lt;/div&gt;`).join(&quot;&quot;);
 &lt;/script&gt;</textarea>
+                    <!-- La vista previa se ejecuta en un documento independiente. sandbox limita los permisos y title le da nombre accesible. -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
@@ -303,11 +300,15 @@ git push origin main</code></pre>
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
     <!-- El modelo calcula el snapshot y la demostración enlaza los controles ya definidos. -->
     <script src="../../Recursos/JS/git-simulator.js" defer></script>
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-module-demos.js" defer></script>
+    <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
     <section class="git-practice" data-git-lesson="3" aria-label="Práctica del módulo">
-        <a href="../../Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio relacionado</a>
+        <a href="../../Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html">Ejercicio relacionado</a>
     </section>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

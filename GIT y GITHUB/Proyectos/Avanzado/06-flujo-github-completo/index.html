@@ -3,22 +3,27 @@
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
+    <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Proyecto 05: Flujo GitHub Completo | Curso Desarrollo Web</title>
+    <title>Proyecto 06: Flujo GitHub Completo | Curso Desarrollo Web</title>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
-    <div class="wrap">
-        <span class="hero-badge">PROYECTO 05 · GITHUB WORKFLOW STUDIO</span>
-        <h1>🚀 Flujo GitHub Completo</h1>
+    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
+    <main class="wrap">
+        <span class="hero-badge">PROYECTO 06 · ENTREGA CON GITHUB FLOW</span>
+        <h1>Proyecto 06 · Flujo GitHub Completo</h1>
         <p class="git-lead-muted">Practica el ciclo profesional de principio a fin con grafo visual de ramas y genera los archivos base listos para tu próximo repositorio en GitHub.</p>
 
         <div class="grid">
@@ -27,18 +32,23 @@
                 <p>Utiliza una rama corta y revisión antes de integrar. Para comparar políticas, usa el <a href="../../Intermedio/03-simulador-de-git-flow/index.html">Simulador de Git Flow</a>.</p>
                 <p>Ejecuta todo en un escenario local. Desde Liderazgo crea el repo y el issue. Como autor guarda una edición de app.js con la línea <code>const version = 2;</code>, prepara, confirma, publica y abre PR. Completa revisión, CI y merge antes de etiquetar.</p>
                 <div data-git-workflow="delivery"></div>
+                <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
                 <details>
                     <summary>Modos de práctica</summary>
-                    <p>En aprendizaje, sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a>. En desafío, intenta publicar una corrección y luego restaurar la versión anterior. El formulario es la demostración y permite reiniciar.</p>
+                    <p>En aprendizaje, sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> · <a href="rubrica.json">Criterios de aprobación</a>. En desafío, intenta publicar una corrección y luego restaurar la versión anterior. El formulario es la demostración y permite reiniciar.</p>
                 </details>
             </section>
 
             <section class="card">
                 <h2 class="git-h-md">2. Generador de Kit Inicial de Repositorio</h2>
+                <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
                 <label class="git-field-label">Nombre del Proyecto
+                    <!-- El control nativo admite foco y teclado. El tipo determina su comportamiento y el id vincula la etiqueta o el script. -->
                     <input id="projName" value="mi-app-fullstack" />
                 </label>
+                <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
                 <label class="git-field-label">Stack del Curso
+                    <!-- La lista nativa limita la entrada a opciones visibles y su id permite vincular la etiqueta y la lógica. -->
                     <select id="projStack">
                         <option value="node">Node.js + API HTTP</option>
                         <option value="web">HTML5 + CSS3 + JavaScript</option>
@@ -51,9 +61,11 @@
                 <pre id="kitOut" class="git-scroll-list"></pre>
             </section>
         </div>
-    </div>
+    </main>
 
+    <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
     <script src="../../../Recursos/JS/git-simulator.js"></script>
+    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-workflow.js" defer></script>
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
     <script src="actividad.js"></script>
