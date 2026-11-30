@@ -47,14 +47,37 @@ git push -u origin main`;
 
 // Actualiza la salida en tiempo real cada vez que cambia el nombre o el stack.
 [projName, projStack].forEach(el => el.addEventListener("input", updateKit));
-// Copia el texto del kit al portapapeles al pulsar #copyKit y muestra aviso temporal.
-document.getElementById("copyKit").onclick = () => {
-    // Usa encadenamiento opcional por si Clipboard API no está disponible en el contexto actual.
-    navigator.clipboard?.writeText(kitOut.textContent);
-    // Anuncia la copia en #copyMsg.
-    document.getElementById("copyMsg").textContent = "✅ ¡Copiado al portapapeles!";
-    // Limpia el aviso después de 1.6 segundos.
-    setTimeout(() => (document.getElementById("copyMsg").textContent = ""), 1600);
+// Conserva un solo temporizador para que una copia anterior no borre el aviso de la siguiente.
+let copyTimer;
+// Espera el resultado real del portapapeles antes de anunciar éxito.
+document.getElementById("copyKit").onclick = async () => {
+    // Localiza la región que recibe el resultado sin desplazar el foco del botón.
+    const message = document.getElementById("copyMsg");
+    // Cancela el borrado pendiente de un intento previo.
+    clearTimeout(copyTimer);
+    try {
+        // Sin Clipboard API, pasa explícitamente al procedimiento de selección manual.
+        if (!navigator.clipboard?.writeText) throw new Error("Portapapeles no disponible");
+        // La promesa solo se resuelve cuando el navegador confirma la escritura.
+        await navigator.clipboard.writeText(kitOut.textContent);
+        // Anuncia éxito únicamente después de esa confirmación.
+        message.textContent = "Kit copiado al portapapeles.";
+    } catch {
+        // Selecciona exclusivamente el kit, sin copiar encabezados o botones.
+        const range = document.createRange();
+        range.selectNodeContents(kitOut);
+        const selection = window.getSelection();
+        // Si no existe selección disponible, indica el procedimiento manual.
+        if (selection) {
+            selection.removeAllRanges();
+            selection.addRange(range);
+            message.textContent = "Kit seleccionado. Usa Ctrl+C para copiarlo.";
+        } else {
+            message.textContent = "No se pudo copiar. Selecciona el kit y cópialo manualmente.";
+        }
+    }
+    // Mantiene visible el resultado el tiempo suficiente para leer la instrucción.
+    copyTimer = setTimeout(() => { message.textContent = ""; }, 5000);
 };
 // Ejecuta una primera generación al cargar el proyecto.
 updateKit();

@@ -20,27 +20,27 @@
         const tag = `v${maj}.${min}.${pat}`;
         // Crea el primer bloque con la versión actual y el motivo del incremento.
         const rowInfo = document.createElement('div');
-        // Crea label en memoria antes de añadirlo al DOM.
+        // Crea un rótulo en negrita para identificar la versión antes de mostrar su valor.
         const label = document.createElement('strong');
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Etiqueta el resultado para distinguir la versión calculada del comando que la publica.
         label.textContent = 'Versión actual:';
-        // Monta los nodos preparados para que aparezcan en la región correspondiente.
+        // Combina el rótulo con la etiqueta y la razón del incremento en una sola fila.
         rowInfo.append(label, ` ${tag} (${razon})`);
         // Crea el segundo bloque con el comando para generar el tag anotado.
         const rowTag = document.createElement('div');
-        // Crea codeTag en memoria antes de añadirlo al DOM.
+        // Usa code para distinguir tipográficamente la orden de creación del texto explicativo.
         const codeTag = document.createElement('code');
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Construye el comando de etiqueta anotada con el número y el motivo actuales, sin ejecutarlo.
         codeTag.textContent = `git tag -a ${tag} -m "${razon}"`;
-        // Monta los nodos preparados para que aparezcan en la región correspondiente.
+        // Inserta el comando de creación de etiqueta en su propia fila de código.
         rowTag.appendChild(codeTag);
         // Crea el tercer bloque con el comando para publicar el tag en origin.
         const rowPush = document.createElement('div');
-        // Crea codePush en memoria antes de añadirlo al DOM.
+        // Usa code para presentar la orden de publicación como texto de terminal.
         const codePush = document.createElement('code');
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Muestra la publicación exclusiva de la etiqueta calculada hacia origin, sin enviar otras etiquetas.
         codePush.textContent = `git push origin ${tag}`;
-        // Monta los nodos preparados para que aparezcan en la región correspondiente.
+        // Separa el comando de publicación de la creación local de la etiqueta.
         rowPush.appendChild(codePush);
         // Reemplaza el contenido previo de #svOut de una sola vez sin interpretar HTML.
         out.replaceChildren(rowInfo, rowTag, rowPush);

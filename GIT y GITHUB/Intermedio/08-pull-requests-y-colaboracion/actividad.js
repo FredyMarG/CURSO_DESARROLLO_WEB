@@ -39,7 +39,7 @@
 
     // Refresca el borrador en cada pulsación sobre título o número de issue.
     title.addEventListener('input', renderPreview);
-    // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
+    // Recalcula Closes #N mientras se escribe el número, retirándolo si deja de ser válido.
     issue.addEventListener('input', renderPreview);
     // Refresca el borrador cuando cambia el estado marcado/desmarcado de la casilla.
     verified.addEventListener('change', renderPreview);
