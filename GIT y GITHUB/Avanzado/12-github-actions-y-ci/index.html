@@ -260,6 +260,30 @@ jobs:
                 <p class="git-slide-intro">Reproduce los validadores reales del curso y observa su código de salida en <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Apuntes: GitHub Actions y CI/CD</a> o practica con el simulador de entregas del <a href="../../Proyectos/Avanzado/06-flujo-github-completo/index.html">Proyecto 06</a>.</p>
             </div>
         </section>
+    
+        <!-- Sección de profundización: el motor existente registra el número y el título de esta lámina. -->
+        <section class="slide" data-slide="11" data-title="Anatomía y fallos de CI">
+            <!-- Encabezado semántico y tarjeta de lectura; pre y code muestran comandos sin ejecutarlos. -->
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Anatomía y fallos de CI</h2></div>
+            <div class="glass-card"><p>Un workflow YAML declara eventos on, jobs, ejecutores runs-on y steps; matrix permite combinaciones de entornos. Cada check corresponde a una revisión concreta. Un comando con salida distinta de cero puede marcar un step como fallido, según su configuración.</p><pre><code>git diff HEAD~1 HEAD -- .github/workflows</code></pre><p><a href="https://git-scm.com/docs/git-diff">Referencia oficial (consulta opcional en línea)</a></p></div>
+        </section>
+        <!-- Práctica autónoma: details mantiene cada ayuda plegada y permite acceso por teclado sin JavaScript adicional. -->
+        <section class="slide" data-slide="12" data-title="Práctica autónoma: Anatomía y fallos de CI">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Anatomía y fallos de CI</h2></div>
+            <div class="glass-card"><p>En una copia temporal que incluya un validador preparado, rompe un enlace local y ejecuta la comprobación. Anota la salida, corrige el destino y repite. Identifica qué step y qué SHA corresponderían a cada resultado.</p><p>Trabaja en una carpeta desechable. Entrega predicción, comandos, resultados y justificación.</p><details><summary>Pista conceptual</summary><p>Un workflow YAML declara eventos on, jobs, ejecutores runs-on y steps; matrix permite combinaciones de entornos. Cada check corresponde a una revisión concreta. Un comando con salida distinta de cero puede marcar un step como fallido, según su configuración.</p></details><details><summary>Pista de herramienta</summary><p><code>git diff HEAD~1 HEAD -- .github/workflows</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y comprueba la salida antes de continuar.</p></details><details><summary>Solución razonada</summary><p>El fallo debe reproducirse y desaparecer al corregir el enlace. En PowerShell consulta $LASTEXITCODE inmediatamente después del comando; en Bash usa echo $?. Un check antiguo no acredita un commit nuevo. No necesitas desarrollar el validador: solo usarlo e interpretar resultados.</p></details></div>
+        </section>
+
+        <!-- Sección de profundización: el motor existente registra el número y el título de esta lámina. -->
+        <section class="slide" data-slide="13" data-title="Permisos y diagnóstico">
+            <!-- Encabezado semántico y tarjeta de lectura; pre y code muestran comandos sin ejecutarlos. -->
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PROFUNDIZACIÓN</span><h2 class="slide-title">Permisos y diagnóstico</h2></div>
+            <div class="glass-card"><p>GITHUB_TOKEN es una credencial temporal de ejecución. permissions limita su alcance; contents: read suele bastar para leer el repositorio. Un fallo de permiso no se corrige concediendo permisos globales sin analizar la operación. Los logs pueden contener información sensible.</p><pre><code>git show HEAD:.github/workflows/checks.yml</code></pre><p><a href="https://git-scm.com/docs/git-show">Referencia oficial (consulta opcional en línea)</a></p></div>
+        </section>
+        <!-- Práctica autónoma: details mantiene cada ayuda plegada y permite acceso por teclado sin JavaScript adicional. -->
+        <section class="slide" data-slide="14" data-title="Práctica autónoma: Permisos y diagnóstico">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Permisos y diagnóstico</h2></div>
+            <div class="glass-card"><p>Examina un workflow existente con checkout, instalación y comprobación. Simula tres fallos: ruta inexistente, herramienta ausente y permiso insuficiente. Clasifica causas y propone la corrección mínima sin cambiar el repositorio real.</p><p>Trabaja en una carpeta desechable. Entrega predicción, comandos, resultados y justificación.</p><details><summary>Pista conceptual</summary><p>GITHUB_TOKEN es una credencial temporal de ejecución. permissions limita su alcance; contents: read suele bastar para leer el repositorio. Un fallo de permiso no se corrige concediendo permisos globales sin analizar la operación. Los logs pueden contener información sensible.</p></details><details><summary>Pista de herramienta</summary><p><code>git show HEAD:.github/workflows/checks.yml</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y comprueba la salida antes de continuar.</p></details><details><summary>Solución razonada</summary><p>Ruta incorrecta: verifica el directorio de trabajo y el nombre. Herramienta ausente: verifica versión y preparación del entorno. Permiso insuficiente: identifica la API y el alcance exacto requerido. Consulta el primer step fallido y el SHA. No imprimas tokens ni ejecutes workflows ajenos sin autorización.</p></details></div>
+        </section>
     </main>
 
     <!-- Controles inferiores de navegación entre diapositivas -->

@@ -251,6 +251,30 @@ git tag -v v1.0.0</code></pre>
                 <p class="git-slide-intro">Practica con un <code>.env</code> ficticio en una <strong>carpeta temporal única</strong> siguiendo <a href="../../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Apuntes: Seguridad y Buenas Prácticas</a> o desde el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
         </section>
+    
+        <!-- Sección de profundización: el motor existente registra el número y el título de esta lámina. -->
+        <section class="slide" data-slide="11" data-title="Incidentes y secretos">
+            <!-- Encabezado semántico y tarjeta de lectura; pre y code muestran comandos sin ejecutarlos. -->
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Incidentes y secretos</h2></div>
+            <div class="glass-card"><p>Un archivo ignorado no deja de estar rastreado automáticamente. Un secreto confirmado permanece en el historial aunque lo borres del último estado. Ante exposición real, revoca o rota primero; una limpieza coordinada del historial no elimina clones ni copias ajenas.</p><pre><code>git log -p -- .env</code></pre><p><a href="https://git-scm.com/docs/gitignore">Referencia oficial (consulta opcional en línea)</a></p></div>
+        </section>
+        <!-- Práctica autónoma: details mantiene cada ayuda plegada y permite acceso por teclado sin JavaScript adicional. -->
+        <section class="slide" data-slide="12" data-title="Práctica autónoma: Incidentes y secretos">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Incidentes y secretos</h2></div>
+            <div class="glass-card"><p>En un repositorio desechable confirma .env con TOKEN=FICTICIO_SIN_VALOR. Añade .env a .gitignore, retira el archivo del índice conservando el disco y verifica si el valor ficticio sigue en el historial.</p><p>Trabaja en una carpeta desechable. Entrega predicción, comandos, resultados y justificación.</p><details><summary>Pista conceptual</summary><p>Un archivo ignorado no deja de estar rastreado automáticamente. Un secreto confirmado permanece en el historial aunque lo borres del último estado. Ante exposición real, revoca o rota primero; una limpieza coordinada del historial no elimina clones ni copias ajenas.</p></details><details><summary>Pista de herramienta</summary><p><code>git log -p -- .env</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y comprueba la salida antes de continuar.</p></details><details><summary>Solución razonada</summary><p>git rm --cached -- .env retira el seguimiento y un nuevo commit registra la retirada. git check-ignore -v .env identifica la regla; git log -p -- .env aún muestra el valor ficticio histórico. En incidentes reales no publiques la salida, rota la credencial y coordina una limpieza autorizada.</p></details></div>
+        </section>
+
+        <!-- Sección de profundización: el motor existente registra el número y el título de esta lámina. -->
+        <section class="slide" data-slide="13" data-title="Hooks y firmas">
+            <!-- Encabezado semántico y tarjeta de lectura; pre y code muestran comandos sin ejecutarlos. -->
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PROFUNDIZACIÓN</span><h2 class="slide-title">Hooks y firmas</h2></div>
+            <div class="glass-card"><p>Los hooks locales son ejecutables asociados a eventos; pre-commit puede impedir un commit si devuelve un código distinto de cero, pero no sustituye controles remotos. Una firma criptográfica permite comprobar integridad y posesión de una clave, no demuestra que el código esté libre de defectos.</p><pre><code>git log --show-signature -1</code></pre><p><a href="https://git-scm.com/docs/githooks">Referencia oficial (consulta opcional en línea)</a></p></div>
+        </section>
+        <!-- Práctica autónoma: details mantiene cada ayuda plegada y permite acceso por teclado sin JavaScript adicional. -->
+        <section class="slide" data-slide="14" data-title="Práctica autónoma: Hooks y firmas">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Hooks y firmas</h2></div>
+            <div class="glass-card"><p>Analiza un hook preparado que rechaza el texto FICTICIO_SIN_VALOR en cambios preparados. Predice qué ocurre si el archivo no está en el índice y qué pasa si se prepara. Compara con una comprobación remota obligatoria.</p><p>Trabaja en una carpeta desechable. Entrega predicción, comandos, resultados y justificación.</p><details><summary>Pista conceptual</summary><p>Los hooks locales son ejecutables asociados a eventos; pre-commit puede impedir un commit si devuelve un código distinto de cero, pero no sustituye controles remotos. Una firma criptográfica permite comprobar integridad y posesión de una clave, no demuestra que el código esté libre de defectos.</p></details><details><summary>Pista de herramienta</summary><p><code>git log --show-signature -1</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y comprueba la salida antes de continuar.</p></details><details><summary>Solución razonada</summary><p>Un hook que inspecciona exclusivamente el índice no rechaza un cambio que todavía no se ha preparado. Si detecta el texto preparado y devuelve 1, el commit se cancela. Los hooks no se distribuyen automáticamente mediante clone; no uses --no-verify como solución. Firma y verificación requieren claves y configuración autorizadas.</p></details></div>
+        </section>
     </main>
 
     <!-- Controles inferiores de navegación entre diapositivas -->

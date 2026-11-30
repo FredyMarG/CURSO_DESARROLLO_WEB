@@ -203,3 +203,51 @@ git worktree remove "$lab/wt-hotfix"
 - [Documentación oficial de `git-worktree`](https://git-scm.com/docs/git-worktree)
 - [Documentación oficial de `gitsubmodules`](https://git-scm.com/docs/gitsubmodules)
 - Práctica interactiva asociada: [Ejercicio 15 — Cherry-pick y Git Bisect](../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html)
+
+## Ampliación de dominio: Investigación de regresiones
+
+Bisect reduce el conjunto de revisiones candidatas usando una prueba repetible. Marca good si la prueba pasa y bad si falla; skip significa que no puedes clasificar esa revisión. Blame identifica la última modificación registrada de una línea, no demuestra quién causó un defecto.
+
+```bash
+git bisect start
+```
+
+**Reto autónomo:** En un repositorio temporal crea cinco commits que cambien un archivo de texto estado.txt; los dos primeros contienen OK y los tres restantes ERROR. Inicia bisect con el último commit malo y el primero bueno, inspecciona el archivo en cada revisión y clasifícala.
+
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+
+### Pistas progresivas
+
+1. Identifica el estado que necesitas observar.
+2. Consulta `git bisect start` y la explicación anterior.
+3. Registra estado inicial, operaciones y estado final.
+
+### Solución razonada y criterio de aprobación
+
+Ejecuta git bisect start, git bisect bad HEAD, git bisect good con el hash del primer commit. En cada revisión lee estado.txt y marca good o bad. La primera revisión mala debe ser la tercera. Guarda el hash y ejecuta git bisect reset para volver al punto inicial. Si automatizas mediante bisect run, usa una prueba ya preparada cuyo código de salida sea 0 para bueno, 1 para malo o 125 para saltar.
+
+Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-bisect).
+
+## Ampliación de dominio: Trabajo simultáneo y rescate selectivo
+
+Worktree añade otro directorio de trabajo al mismo repositorio; cada árbol tiene su propio índice y HEAD, pero comparte objetos y muchas referencias. Cherry-pick reaplica un cambio seleccionado y crea normalmente otro commit.
+
+```bash
+git worktree add ../hotfix-practica hotfix
+```
+
+**Reto autónomo:** Crea una rama hotfix en un repositorio desechable, añade un worktree y confirma allí una corrección. Comprueba que main no ha cambiado. Integra únicamente esa corrección cuando corresponda.
+
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+
+### Pistas progresivas
+
+1. Identifica el estado que necesitas observar.
+2. Consulta `git worktree add ../hotfix-practica hotfix` y la explicación anterior.
+3. Registra estado inicial, operaciones y estado final.
+
+### Solución razonada y criterio de aprobación
+
+Consulta git worktree list y git status en cada árbol. Tras confirmar en hotfix copia su hash, vuelve a main y usa git cherry-pick con ese hash. Si hay conflicto inspecciona status, resuelve y añade antes de --continue; --abort cancela la operación. Elimina el worktree limpio mediante git worktree remove ../hotfix-practica.
+
+Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-worktree).

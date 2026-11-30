@@ -175,3 +175,51 @@ Antes de ejecutar los comandos, abre la raíz de la copia del curso y comprueba 
 - [Documentación oficial de GitHub Actions — Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 - [Documentación oficial de GitHub Actions — Security hardening](https://docs.github.com/en/actions/reference/security/secure-use)
 - Práctica interactiva asociada: [Módulo 12 — GitHub Actions y CI/CD](../../Avanzado/12-github-actions-y-ci/index.html)
+
+## Ampliación de dominio: Anatomía y fallos de CI
+
+Un workflow YAML declara eventos on, jobs, ejecutores runs-on y steps; matrix permite combinaciones de entornos. Cada check corresponde a una revisión concreta. Un comando con salida distinta de cero puede marcar un step como fallido, según su configuración.
+
+```bash
+git diff HEAD~1 HEAD -- .github/workflows
+```
+
+**Reto autónomo:** En una copia temporal que incluya un validador preparado, rompe un enlace local y ejecuta la comprobación. Anota la salida, corrige el destino y repite. Identifica qué step y qué SHA corresponderían a cada resultado.
+
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+
+### Pistas progresivas
+
+1. Identifica el estado que necesitas observar.
+2. Consulta `git diff HEAD~1 HEAD -- .github/workflows` y la explicación anterior.
+3. Registra estado inicial, operaciones y estado final.
+
+### Solución razonada y criterio de aprobación
+
+El fallo debe reproducirse y desaparecer al corregir el enlace. En PowerShell consulta $LASTEXITCODE inmediatamente después del comando; en Bash usa echo $?. Un check antiguo no acredita un commit nuevo. No necesitas desarrollar el validador: solo usarlo e interpretar resultados.
+
+Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-diff).
+
+## Ampliación de dominio: Permisos y diagnóstico
+
+GITHUB_TOKEN es una credencial temporal de ejecución. permissions limita su alcance; contents: read suele bastar para leer el repositorio. Un fallo de permiso no se corrige concediendo permisos globales sin analizar la operación. Los logs pueden contener información sensible.
+
+```bash
+git show HEAD:.github/workflows/checks.yml
+```
+
+**Reto autónomo:** Examina un workflow existente con checkout, instalación y comprobación. Simula tres fallos: ruta inexistente, herramienta ausente y permiso insuficiente. Clasifica causas y propone la corrección mínima sin cambiar el repositorio real.
+
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+
+### Pistas progresivas
+
+1. Identifica el estado que necesitas observar.
+2. Consulta `git show HEAD:.github/workflows/checks.yml` y la explicación anterior.
+3. Registra estado inicial, operaciones y estado final.
+
+### Solución razonada y criterio de aprobación
+
+Ruta incorrecta: verifica el directorio de trabajo y el nombre. Herramienta ausente: verifica versión y preparación del entorno. Permiso insuficiente: identifica la API y el alcance exacto requerido. Consulta el primer step fallido y el SHA. No imprimas tokens ni ejecutes workflows ajenos sin autorización.
+
+Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-show).

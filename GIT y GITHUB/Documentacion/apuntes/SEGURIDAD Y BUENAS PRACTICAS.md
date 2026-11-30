@@ -182,3 +182,51 @@ git status -s --ignored
 - [Documentación oficial de `gitignore`](https://git-scm.com/docs/gitignore)
 - [Documentación oficial de GitHub — Removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
 - Práctica interactiva asociada: [Módulo 11 — Seguridad y Buenas Prácticas](../../Avanzado/11-seguridad-y-buenas-practicas/index.html)
+
+## Ampliación de dominio: Incidentes y secretos
+
+Un archivo ignorado no deja de estar rastreado automáticamente. Un secreto confirmado permanece en el historial aunque lo borres del último estado. Ante exposición real, revoca o rota primero; una limpieza coordinada del historial no elimina clones ni copias ajenas.
+
+```bash
+git log -p -- .env
+```
+
+**Reto autónomo:** En un repositorio desechable confirma .env con TOKEN=FICTICIO_SIN_VALOR. Añade .env a .gitignore, retira el archivo del índice conservando el disco y verifica si el valor ficticio sigue en el historial.
+
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+
+### Pistas progresivas
+
+1. Identifica el estado que necesitas observar.
+2. Consulta `git log -p -- .env` y la explicación anterior.
+3. Registra estado inicial, operaciones y estado final.
+
+### Solución razonada y criterio de aprobación
+
+git rm --cached -- .env retira el seguimiento y un nuevo commit registra la retirada. git check-ignore -v .env identifica la regla; git log -p -- .env aún muestra el valor ficticio histórico. En incidentes reales no publiques la salida, rota la credencial y coordina una limpieza autorizada.
+
+Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/gitignore).
+
+## Ampliación de dominio: Hooks y firmas
+
+Los hooks locales son ejecutables asociados a eventos; pre-commit puede impedir un commit si devuelve un código distinto de cero, pero no sustituye controles remotos. Una firma criptográfica permite comprobar integridad y posesión de una clave, no demuestra que el código esté libre de defectos.
+
+```bash
+git log --show-signature -1
+```
+
+**Reto autónomo:** Analiza un hook preparado que rechaza el texto FICTICIO_SIN_VALOR en cambios preparados. Predice qué ocurre si el archivo no está en el índice y qué pasa si se prepara. Compara con una comprobación remota obligatoria.
+
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+
+### Pistas progresivas
+
+1. Identifica el estado que necesitas observar.
+2. Consulta `git log --show-signature -1` y la explicación anterior.
+3. Registra estado inicial, operaciones y estado final.
+
+### Solución razonada y criterio de aprobación
+
+Un hook que inspecciona exclusivamente el índice no rechaza un cambio que todavía no se ha preparado. Si detecta el texto preparado y devuelve 1, el commit se cancela. Los hooks no se distribuyen automáticamente mediante clone; no uses --no-verify como solución. Firma y verificación requieren claves y configuración autorizadas.
+
+Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/githooks).

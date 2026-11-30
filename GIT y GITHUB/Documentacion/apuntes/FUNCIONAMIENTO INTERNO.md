@@ -186,3 +186,51 @@ git ls-tree HEAD
 - [Documentación oficial de `git-cat-file`](https://git-scm.com/docs/git-cat-file)
 - [Documentación oficial de `gitrepository-layout`](https://git-scm.com/docs/gitrepository-layout)
 - Práctica interactiva asociada: [Módulo 13 — Funcionamiento Interno](../../Avanzado/13-funcionamiento-interno/index.html)
+
+## Ampliación de dominio: Modelo de objetos y referencias
+
+Blob representa contenido, tree asocia nombres y modos con objetos, commit referencia árbol y padres, tag anotado es un objeto. El historial es un grafo dirigido acíclico. HEAD suele ser una referencia simbólica y una rama apunta a un commit.
+
+```bash
+git cat-file -p HEAD
+```
+
+**Reto autónomo:** En una carpeta temporal confirma dos archivos con contenido idéntico. Ejecuta git ls-tree HEAD y compara identificadores. Cambia uno, confirma y repite; inspecciona el commit y su padre.
+
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+
+### Pistas progresivas
+
+1. Identifica el estado que necesitas observar.
+2. Consulta `git cat-file -p HEAD` y la explicación anterior.
+3. Registra estado inicial, operaciones y estado final.
+
+### Solución razonada y criterio de aprobación
+
+Los dos nombres inicialmente apuntan al mismo blob. Después cambia el blob de la ruta editada y aparecen tree y commit nuevos. El blob anterior sigue alcanzable desde el commit previo. git cat-file -t identifica tipo; -p muestra una representación legible.
+
+Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-cat-file).
+
+## Ampliación de dominio: Índice y conservación de objetos
+
+El índice guarda entradas preparadas con ruta, modo e identificador del objeto, además de metadatos. Las referencias permiten alcanzar commits y sus objetos. Los packfiles comprimen almacenamiento; gc realiza mantenimiento y puede retirar objetos inalcanzables según políticas y antigüedad.
+
+```bash
+git ls-files --stage
+```
+
+**Reto autónomo:** En un repositorio temporal modifica un archivo rastreado, añade el cambio y modifica de nuevo. Compara el identificador del índice con HEAD y el disco mediante git ls-files --stage, git ls-tree HEAD y git hash-object archivo.txt.
+
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+
+### Pistas progresivas
+
+1. Identifica el estado que necesitas observar.
+2. Consulta `git ls-files --stage` y la explicación anterior.
+3. Registra estado inicial, operaciones y estado final.
+
+### Solución razonada y criterio de aprobación
+
+El identificador preparado corresponde al contenido del momento de add; HEAD conserva el contenido confirmado y hash-object calcula el contenido actual según sus opciones. No modifiques manualmente .git/index ni fuerces gc para aprender recuperación: perderías objetos que podrían ser necesarios.
+
+Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-ls-files).

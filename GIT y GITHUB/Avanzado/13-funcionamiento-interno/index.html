@@ -249,6 +249,30 @@ git hash-object a.txt</code></pre>
                 <p class="git-slide-intro">Confirma dos archivos con los mismos bytes y verifica la reutilización de blobs con <code>git ls-tree HEAD</code> siguiendo <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Apuntes: Funcionamiento Interno</a> o el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
         </section>
+    
+        <!-- Sección de profundización: el motor existente registra el número y el título de esta lámina. -->
+        <section class="slide" data-slide="11" data-title="Modelo de objetos y referencias">
+            <!-- Encabezado semántico y tarjeta de lectura; pre y code muestran comandos sin ejecutarlos. -->
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Modelo de objetos y referencias</h2></div>
+            <div class="glass-card"><p>Blob representa contenido, tree asocia nombres y modos con objetos, commit referencia árbol y padres, tag anotado es un objeto. El historial es un grafo dirigido acíclico. HEAD suele ser una referencia simbólica y una rama apunta a un commit.</p><pre><code>git cat-file -p HEAD</code></pre><p><a href="https://git-scm.com/docs/git-cat-file">Referencia oficial (consulta opcional en línea)</a></p></div>
+        </section>
+        <!-- Práctica autónoma: details mantiene cada ayuda plegada y permite acceso por teclado sin JavaScript adicional. -->
+        <section class="slide" data-slide="12" data-title="Práctica autónoma: Modelo de objetos y referencias">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Modelo de objetos y referencias</h2></div>
+            <div class="glass-card"><p>En una carpeta temporal confirma dos archivos con contenido idéntico. Ejecuta git ls-tree HEAD y compara identificadores. Cambia uno, confirma y repite; inspecciona el commit y su padre.</p><p>Trabaja en una carpeta desechable. Entrega predicción, comandos, resultados y justificación.</p><details><summary>Pista conceptual</summary><p>Blob representa contenido, tree asocia nombres y modos con objetos, commit referencia árbol y padres, tag anotado es un objeto. El historial es un grafo dirigido acíclico. HEAD suele ser una referencia simbólica y una rama apunta a un commit.</p></details><details><summary>Pista de herramienta</summary><p><code>git cat-file -p HEAD</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y comprueba la salida antes de continuar.</p></details><details><summary>Solución razonada</summary><p>Los dos nombres inicialmente apuntan al mismo blob. Después cambia el blob de la ruta editada y aparecen tree y commit nuevos. El blob anterior sigue alcanzable desde el commit previo. git cat-file -t identifica tipo; -p muestra una representación legible.</p></details></div>
+        </section>
+
+        <!-- Sección de profundización: el motor existente registra el número y el título de esta lámina. -->
+        <section class="slide" data-slide="13" data-title="Índice y conservación de objetos">
+            <!-- Encabezado semántico y tarjeta de lectura; pre y code muestran comandos sin ejecutarlos. -->
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PROFUNDIZACIÓN</span><h2 class="slide-title">Índice y conservación de objetos</h2></div>
+            <div class="glass-card"><p>El índice guarda entradas preparadas con ruta, modo e identificador del objeto, además de metadatos. Las referencias permiten alcanzar commits y sus objetos. Los packfiles comprimen almacenamiento; gc realiza mantenimiento y puede retirar objetos inalcanzables según políticas y antigüedad.</p><pre><code>git ls-files --stage</code></pre><p><a href="https://git-scm.com/docs/git-ls-files">Referencia oficial (consulta opcional en línea)</a></p></div>
+        </section>
+        <!-- Práctica autónoma: details mantiene cada ayuda plegada y permite acceso por teclado sin JavaScript adicional. -->
+        <section class="slide" data-slide="14" data-title="Práctica autónoma: Índice y conservación de objetos">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Índice y conservación de objetos</h2></div>
+            <div class="glass-card"><p>En un repositorio temporal modifica un archivo rastreado, añade el cambio y modifica de nuevo. Compara el identificador del índice con HEAD y el disco mediante git ls-files --stage, git ls-tree HEAD y git hash-object archivo.txt.</p><p>Trabaja en una carpeta desechable. Entrega predicción, comandos, resultados y justificación.</p><details><summary>Pista conceptual</summary><p>El índice guarda entradas preparadas con ruta, modo e identificador del objeto, además de metadatos. Las referencias permiten alcanzar commits y sus objetos. Los packfiles comprimen almacenamiento; gc realiza mantenimiento y puede retirar objetos inalcanzables según políticas y antigüedad.</p></details><details><summary>Pista de herramienta</summary><p><code>git ls-files --stage</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y comprueba la salida antes de continuar.</p></details><details><summary>Solución razonada</summary><p>El identificador preparado corresponde al contenido del momento de add; HEAD conserva el contenido confirmado y hash-object calcula el contenido actual según sus opciones. No modifiques manualmente .git/index ni fuerces gc para aprender recuperación: perderías objetos que podrían ser necesarios.</p></details></div>
+        </section>
     </main>
 
     <!-- Controles inferiores de navegación entre diapositivas -->
