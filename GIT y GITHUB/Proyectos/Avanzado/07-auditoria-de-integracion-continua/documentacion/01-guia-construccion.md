@@ -20,6 +20,82 @@ Ejecuta cada comando individualmente en PowerShell o Git Bash. Usa carpetas dese
 
 5. Lee .github/workflows/checks.yml y localiza eventos, jobs, runners, pasos y permisos. Distingue ejecución local de GitHub Actions alojado.
 
+### Recorrido en PowerShell
+
+Desde la raíz de una copia local **con historial de Git** del curso, ejecuta lo siguiente. El archivo de práctica se crea exclusivamente en un clon temporal. El validador acepta advertencias de plantilla y falla si encuentra un enlace roto.
+
+```powershell
+$curso = (Get-Location).Path
+$practica = Join-Path $env:TEMP ('git-ci-' + [guid]::NewGuid().ToString('N'))
+git clone --no-local -- $curso $practica
+Set-Location $practica
+git remote remove origin
+git config --local user.name 'Estudiante'
+git config --local user.email 'estudiante@example.invalid'
+git switch -c auditoria/enlaces
+Set-Content practica-ci.html '<!doctype html><title>Auditoria</title><a href="README.md">Guia</a>' -Encoding ascii
+git add -- practica-ci.html
+git commit -m 'docs: prepara enlace de prueba'
+git rev-parse HEAD
+node scripts/check-links.cjs
+$LASTEXITCODE
+Set-Content practica-ci.html '<!doctype html><title>Auditoria</title><a href="inexistente-ci.md">Guia</a>' -Encoding ascii
+git diff -- practica-ci.html
+git add -- practica-ci.html
+git commit -m 'docs: reproduce un enlace roto'
+git rev-parse HEAD
+node scripts/check-links.cjs
+$LASTEXITCODE
+Set-Content practica-ci.html '<!doctype html><title>Auditoria</title><a href="README.md">Guia</a>' -Encoding ascii
+git diff -- practica-ci.html
+git add -- practica-ci.html
+git commit -m 'fix: restaura el destino de la guia'
+git rev-parse HEAD
+node scripts/check-links.cjs
+$LASTEXITCODE
+Get-Content .github/workflows/checks.yml
+```
+
+### Recorrido en Git Bash
+
+```bash
+curso=$PWD
+practica=$(mktemp -d)
+git clone --no-local -- "$curso" "$practica"
+cd "$practica"
+git remote remove origin
+git config --local user.name 'Estudiante'
+git config --local user.email 'estudiante@example.invalid'
+git switch -c auditoria/enlaces
+printf '%s\n' '<!doctype html><title>Auditoria</title><a href="README.md">Guia</a>' > practica-ci.html
+git add -- practica-ci.html
+git commit -m 'docs: prepara enlace de prueba'
+git rev-parse HEAD
+node scripts/check-links.cjs
+echo "$?"
+printf '%s\n' '<!doctype html><title>Auditoria</title><a href="inexistente-ci.md">Guia</a>' > practica-ci.html
+git diff -- practica-ci.html
+git add -- practica-ci.html
+git commit -m 'docs: reproduce un enlace roto'
+git rev-parse HEAD
+node scripts/check-links.cjs
+echo "$?"
+printf '%s\n' '<!doctype html><title>Auditoria</title><a href="README.md">Guia</a>' > practica-ci.html
+git diff -- practica-ci.html
+git add -- practica-ci.html
+git commit -m 'fix: restaura el destino de la guia'
+git rev-parse HEAD
+node scripts/check-links.cjs
+echo "$?"
+cat .github/workflows/checks.yml
+```
+
+### Resultados y diagnóstico
+
+- Registra tres SHA distintos y sus códigos de salida `0`, `1` y `0`. El mensaje de error central debe señalar `practica-ci.html` y `inexistente-ci.md`. En el último diff el destino vuelve a ser `README.md`.
+- Si el clon falla, comprueba que estás en la raíz de un repositorio con `git rev-parse --show-toplevel`. Si `node` no se reconoce, comprueba la instalación con `node --version`. Si el validador informa de otro enlace, léelo antes de atribuir el fallo al cambio de práctica.
+- En `checks.yml`, explica qué activa el flujo, qué trabajo usa la matriz Windows/Linux y qué significa `contents: read`. La ejecución local comprueba un paso. Para relacionarlo con Actions, consulta el SHA, el entorno y la salida del paso de una ejecución alojada.
+
 ## Modalidad semiguiada
 
 Repite con otro enlace. Descarta tres hipótesis: destino incorrecto, directorio de trabajo incorrecto y herramienta ausente.

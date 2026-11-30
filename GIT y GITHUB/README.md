@@ -40,7 +40,7 @@ Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas se
 ## Responsabilidades del código
 
 - `Recursos/CSS/git-portal.css` estiliza el índice principal del curso. `Recursos/CSS/git-slides-extras.css` centraliza los estilos de diapositivas y laboratorios de los módulos. `Recursos/CSS/git-practice.css` conecta las actividades con el diseño común. `git-hud.css` organiza la barra flotante inferior.
-- `Recursos/JS/git-hud.js` enlaza ejercicios, proyectos y apuntes (`01`–`08` en proyectos, `01`–`22` + `Evaluaciones/avanzado.html` en ejercicios). `Recursos/JS/git-recorrido.js` registra el avance y migra claves históricas de `localStorage`.
+- `Recursos/JS/git-hud.js` enlaza los ocho proyectos y organiza los 22 ejercicios por nivel. Fundamentos abarca 01–07, Intermedio 08–15 y Avanzado 16–22. Cada tramo termina con un reto autónomo y su evaluación. Las rutas históricas preservan los enlaces y `Recursos/JS/git-recorrido.js` conserva las claves de progreso. La evaluación integradora enlaza el primer ejercicio de HTML y CSS.
 - `Recursos/JS/git-simulator.js` calcula el estado del repositorio de práctica. `git-module-demos.js`, `git-workflow.js` y `git-rescue.js` usan ese estado en demostraciones, proyectos y diagnósticos.
 - `Recursos/JS/git-lesson.js` verifica decisiones por módulo. `git-exercises.js` construye y corrige fichas y evaluaciones. `Recursos/Datos/evaluaciones.js` describe las preguntas por nivel.
 - `Recursos/JS/git-inspector.js` analiza el subconjunto de patrones documentado y genera mensajes y resultados SemVer. `git-diagramas.js` muestra las relaciones de los diagramas locales.
@@ -50,7 +50,13 @@ Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas se
 
 Con una copia local puedes abrir el curso, leer las guías, resolver ejercicios y usar simuladores. El visor ofrece iconos y diagramas locales y las páginas tienen tipografías de respaldo del sistema. Para acceder al portapapeles y reproducir el comportamiento de una publicación, sirve la raíz por HTTP local.
 
-Un remoto local permite practicar `fetch`, `pull` y `push` sin cuenta. Los PR, reglas, Actions, Releases y la publicación remota real en GitHub requieren conexión y permisos en un repositorio propio. Los simuladores representan esas operaciones en memoria. La práctica opcional de firmado o LFS requiere instalar y configurar sus herramientas correspondientes.
+| Entorno | Qué practicas | Qué evidencia obtienes |
+| --- | --- | --- |
+| Simulador del navegador | Decisiones de revisión, integración, protección y entrega | Estado y mensajes del escenario simulado |
+| Git real y remoto bare local | `fetch`, `pull`, `push`, ramas, etiquetas y recuperación sin cuenta | `git status`, `git log`, `git ls-remote` y estado de un segundo clon |
+| GitHub real, en repositorio de práctica autorizado | Abrir y revisar PR, activar reglas, ejecutar Actions o publicar un Release | PR con SHA, resultado del job y referencias del Release cuando corresponda |
+
+Las prácticas locales acreditan las operaciones de Git. La práctica alojada requiere internet, una cuenta y permiso del propietario para el repositorio y la operación específica. Si solo tienes permiso de lectura, consulta un flujo ya publicado y registra su SHA y rol de cada paso. Para firmado o LFS, consulta los requisitos específicos en los apuntes.
 
 ## Verificar cambios
 
