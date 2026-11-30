@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="estilos.css">
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
@@ -27,19 +28,19 @@
 
         <div class="grid">
             <section class="card">
-                <h2 style="font-size:1.1rem;margin-bottom:12px;">🎯 Misiones del Repositorio (<span id="missionCount">0/5</span>)</h2>
+                <h2 class="git-h-sm-mb">🎯 Misiones del Repositorio (<span id="missionCount">0/5</span>)</h2>
                 <div id="missions"></div>
                 <div class="win-banner" id="winBanner">🎉 ¡Todas las misiones completadas! Ya dominas el ciclo inicial de Git.</div>
-                <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
-                    <strong style="font-size:.86rem;color:var(--muted);">Estado en vivo del repositorio:</strong>
-                    <div id="liveState" style="margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;"></div>
+                <div class="git-divider-top">
+                    <strong class="git-small-muted">Estado en vivo del repositorio:</strong>
+                    <div id="liveState" class="git-pre-wrap"></div>
                 </div>
             </section>
 
             <section class="card">
                 <div class="term-win">
                     <div class="term-bar">
-                        <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+                        <div class="dots"><span class="dot git-dot-err"></span><span class="dot git-dot-warn"></span><span class="dot git-dot-ok"></span></div>
                         <span>bash — ~/mi-proyecto</span>
                     </div>
                     <div class="term" id="termOut" role="log" aria-label="Salida de la terminal"></div>
@@ -65,7 +66,7 @@
                         <option>index.html</option><option>app.js</option><option>notas.txt</option>
                     </select>
                     <label for="fileEditor">Nuevo contenido</label>
-                    <textarea id="fileEditor" rows="3" maxlength="4000" style="max-width:100%"></textarea>
+                    <textarea id="fileEditor" rows="3" maxlength="4000" class="git-max-w-full"></textarea>
                     <button type="button" class="chip" id="editFile">Guardar cambio en disco</button>
                     <button type="button" class="chip" id="deleteFile">Eliminar del disco simulado</button>
                     <button type="button" class="chip" id="resetTerminal">Reiniciar práctica</button>

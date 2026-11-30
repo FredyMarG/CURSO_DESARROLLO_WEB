@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="estilos.css">
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
@@ -18,11 +19,11 @@
     <div class="wrap">
         <span class="hero-badge">PROYECTO 05 · GITHUB WORKFLOW STUDIO</span>
         <h1>🚀 Flujo GitHub Completo</h1>
-        <p style="color:var(--muted);margin-top:6px;">Practica el ciclo profesional de principio a fin con grafo visual de ramas y genera los archivos base listos para tu próximo repositorio en GitHub.</p>
+        <p class="git-lead-muted">Practica el ciclo profesional de principio a fin con grafo visual de ramas y genera los archivos base listos para tu próximo repositorio en GitHub.</p>
 
         <div class="grid">
             <section class="card">
-                <h2 style="font-size:1.15rem;margin-bottom:10px;">Simulador de entrega con GitHub Flow y SemVer</h2>
+                <h2 class="git-h-md">Simulador de entrega con GitHub Flow y SemVer</h2>
                 <p>Utiliza una rama corta y revisión antes de integrar. Para comparar políticas, usa el <a href="../../Intermedio/03-simulador-de-git-flow/index.html">Simulador de Git Flow</a>.</p>
                 <p>Ejecuta todo en un escenario local. Desde Liderazgo crea el repo y el issue. Como autor guarda una edición de app.js con la línea <code>const version = 2;</code>, prepara, confirma, publica y abre PR. Completa revisión, CI y merge antes de etiquetar.</p>
                 <div data-git-workflow="delivery"></div>
@@ -33,21 +34,21 @@
             </section>
 
             <section class="card">
-                <h2 style="font-size:1.15rem;margin-bottom:10px;">2. Generador de Kit Inicial de Repositorio</h2>
-                <label style="display:block;font-size:.9rem;margin-bottom:10px;">Nombre del Proyecto
+                <h2 class="git-h-md">2. Generador de Kit Inicial de Repositorio</h2>
+                <label class="git-field-label">Nombre del Proyecto
                     <input id="projName" value="mi-app-fullstack" />
                 </label>
-                <label style="display:block;font-size:.9rem;margin-bottom:10px;">Stack del Curso
+                <label class="git-field-label">Stack del Curso
                     <select id="projStack">
                         <option value="node">Node.js + API HTTP</option>
                         <option value="web">HTML5 + CSS3 + JavaScript</option>
                     </select>
                 </label>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div class="git-flex-row">
                     <button type="button" class="btn primary" id="copyKit">📋 Copiar Kit Completo</button>
-                    <span id="copyMsg" style="color:var(--ok);font-size:.86rem;align-self:center;"></span>
+                    <span id="copyMsg" class="git-status-inline"></span>
                 </div>
-                <pre id="kitOut" style="max-height:250px;overflow-y:auto;"></pre>
+                <pre id="kitOut" class="git-scroll-list"></pre>
             </section>
         </div>
     </div>

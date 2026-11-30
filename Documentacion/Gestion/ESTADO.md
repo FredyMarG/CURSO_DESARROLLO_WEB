@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** atención a **Auditoría 10** sobre `921bbc854b9f491ddea70990cd38e18a1fa62a8b` (`H-041`–`H-044`, `MATRIZ_PEDAGOGICA_GIT.md`, limpieza de `style=` y `#labEditor` en módulos `03`–`09`, y comentarios línea por línea en `git-portal.css`, `git-slides-extras.css`, `git-diagramas.js`, `git-hud.js`).
+- **Commit de referencia actual:** atención integral de **Auditoría 11** sobre `51d8b6a6ebe48a9a01d3b4a3f77d7b2d0b405e2c` (`H-030`, `H-033`–`H-044`, `INVENTARIO_GIT.md`, `git-ui-utils.css`, guías de proyectos `01`–`06`, `README.md`, `GIT y GITHUB/README.md` y regresión completa de cursos compartidos).
 - **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` — **Pendiente de auditoría independiente** (`H-028`, `H-029`, `H-032`, `H-041`–`H-044` resueltos en lo técnico; `H-030` y `H-031` en progreso en `9` vistas restantes y resto de `Recursos/JS`).
-- **Responsable actual:** Antigravity (`IA ejecutora`) en el cierre de este lote; **siguiente responsable:** ChatGPT (`IA auditora`) para revisión integral y detalle de `H-033`–`H-040` si aplica.
-- **Siguiente acción exacta:** completar `H-030` en las `9` vistas restantes y `H-031` en el resto de `GIT y GITHUB/Recursos/` tras revisión de ChatGPT.
+- **Curso en foco:** `GIT y GITHUB` — **Pendiente de auditoría independiente** (`H-030`, `H-033`–`H-038`, `H-040`–`H-044` resueltos en lo técnico; `H-031`/`H-039` abiertos solo en comentarios línea por línea de los JS compartidos restantes en `Recursos/JS/` y pulido individual de módulos `03`–`13`).
+- **Responsable actual:** Antigravity (`IA ejecutora`) en la entrega de Auditoría 11; **siguiente responsable:** ChatGPT (`IA auditora`) para revisión integral antes de avanzar al pulido de módulos `03`–`13`.
+- **Siguiente acción exacta:** auditoría independiente de ChatGPT sobre este lote completo en `main` (`README`s, gestión, inventario, proyectos `01`–`06`, `0` `style=`, `0` CDN, `23/23`, `15/15`, `503/503` y regresión `16/16`).
 
 ---
 
@@ -38,7 +38,7 @@
 
 ---
 
-## 2B. Resultados Posteriores — Módulo 01 (`01. Introducción y configuración`, Auditoría 06)
+## 2B. Resultados Históricos — Módulo 01 (`01. Introducción y configuración`, Auditoría 06)
 
 | Comprobación | Comando / Entorno | Resultado real obtenido |
 |---|---|---|
@@ -48,69 +48,57 @@
 | Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `262` JS, `10` JSON, `0` errores |
 | Pruebas Python | `python -B -m unittest discover -s scripts` | `9/9` aprobadas |
 | Progreso | `node --test scripts/progress.test.cjs` | `3/3` aprobadas |
-| Simulador y Módulo 01 | `node --test scripts/git-course.test.cjs` | **`19/19` aprobadas** (`+3` pruebas de validación, rechazo explícito, escapado PowerShell/Bash y ausencia de `style=`) |
-| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
-| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
-| Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
+| Simulador y Módulo 01 | `node --test scripts/git-course.test.cjs` | `19/19` aprobadas |
+| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | `15/15` aprobadas |
+| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | `502/502` superadas |
 
 ---
 
-## 2D. Resultados Posteriores — Migración Estructural (Auditoría 08)
+## 2C. Resultados Históricos — Módulo 02 (`02. Primer repositorio y commits`, Auditoría 07)
 
 | Comprobación | Comando / Entorno | Resultado real obtenido |
 |---|---|---|
-| Regeneración guía JS | `node "RESOURCES COURSE/plantilla/docs-data-generator.js" "GIT y GITHUB/Documentacion"` | `docs-data.js` generado (`13` guías `.md`) |
-| Enlaces locales | `python -B scripts/check-links.py` | `755` archivos, `2784` comprobadas, **`0` errores**, `2` advertencias en plantilla |
-| Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
-| Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `261` JS, `11` JSON, **`0` errores** |
-| Pruebas Python | `python -B -m unittest discover -s scripts` | **`9/9` aprobadas** |
-| Progreso | `node --test scripts/progress.test.cjs` | **`3/3` aprobadas** |
-| Simulador, Módulos y Migración | `node --test scripts/git-course.test.cjs` | **`21/21` aprobadas** (`+1` prueba de estructura migrada) |
-| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
-| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
-| Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
-
----
-
-## 2C. Resultados Posteriores — Módulo 02 (`02. Primer repositorio y commits`, Auditoría 07)
-
-| Comprobación | Comando / Entorno | Resultado real obtenido |
-|---|---|---|
-| Regeneración guía JS | `node "RESOURCES COURSE/plantilla/docs-data-generator.js" "GIT y GITHUB/Documentacion"` | `docs-data.js` generado (`13` guías `.md`) |
 | Enlaces locales | `python -B scripts/check-links.py` | `801` archivos, `2865` comprobadas, `0` errores, `2` advertencias en plantilla |
 | Catálogo | `python -B scripts/validate-catalog.py` | `184` (`90` doc, `60` ej., `34` proy.), `0` errores, `24` advertencias |
-| Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `262` JS, `10` JSON, `0` errores |
-| Pruebas Python | `python -B -m unittest discover -s scripts` | `9/9` aprobadas |
-| Progreso | `node --test scripts/progress.test.cjs` | `3/3` aprobadas |
-| Simulador y Módulos 01–02 | `node --test scripts/git-course.test.cjs` | **`20/20` aprobadas** (incluye prueba de Módulo 02 sin `style=`, enlace `estilos.css`, `git diff --staged` y terminal Git priorizado) |
-| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
-| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
-| Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
+| Simulador y Módulos 01–02 | `node --test scripts/git-course.test.cjs` | `20/20` aprobadas |
+| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | `502/502` superadas |
 
 ---
 
-## 2D. Resultados Posteriores — Migración Estructural (Auditoría 08)
+## 2D. Resultados Históricos — Migración Estructural (Auditoría 08)
 
 | Comprobación | Comando / Entorno | Resultado real obtenido |
 |---|---|---|
-| Regeneración guía JS | `node "RESOURCES COURSE/plantilla/docs-data-generator.js" "GIT y GITHUB/Documentacion"` | `docs-data.js` generado (`13` guías `.md`) |
-| Enlaces locales | `python -B scripts/check-links.py` | `755` archivos, `2784` comprobadas, **`0` errores**, `2` advertencias en plantilla |
+| Enlaces locales | `python -B scripts/check-links.py` | `755` archivos, `2784` comprobadas, `0` errores, `2` advertencias en plantilla |
+| Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), `0` errores y `0` advertencias |
+| Simulador, Módulos y Migración | `node --test scripts/git-course.test.cjs` | `21/21` aprobadas |
+| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | `15/15` aprobadas |
+| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | `503/503` superadas |
+
+---
+
+## 2E. Resultados Actuales — Atención Integral de Auditoría 11
+
+| Comprobación | Comando / Entorno | Resultado real obtenido |
+|---|---|---|
+| Enlaces locales | `python -B scripts/check-links.py` | `760` archivos, `2801` comprobadas, **`0` errores**, `2` advertencias en plantilla |
 | Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
 | Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `261` JS, `11` JSON, **`0` errores** |
 | Pruebas Python | `python -B -m unittest discover -s scripts` | **`9/9` aprobadas** |
 | Progreso | `node --test scripts/progress.test.cjs` | **`3/3` aprobadas** |
-| Simulador, Módulos y Migración | `node --test scripts/git-course.test.cjs` | **`21/21` aprobadas** (`+1` prueba de estructura migrada) |
+| Curso Git, `H-030`, `H-035`, `H-044` | `node --test scripts/git-course.test.cjs` | **`23/23` aprobadas** (`0` `style=`, `0` CDN, migración histórica y estructura verificada) |
 | Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
-| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
-| Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
+| Regresión portal y otros cursos | `node scripts/browser-smoke.cjs` (**fuera de sandbox**) | **`16/16` comprobaciones superadas (`fail: 0`, `0` errores)** |
+| Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores, `0` faltantes)** |
+| Exclusión otros cursos | `git status --short NODE "HTML y CSS" JAVASCRIPT` | Sin cambios (`0` archivos modificados) |
 
 ---
 
-## 3. Aclaración Exacta de Conteos (`H-011` y `H-012`)
+## 3. Aclaración Exacta de Conteos Vigentes (`H-011`, `H-012`, `H-034`)
 
 | Área | Carpetas físicas | Variantes / Estructura real | Entradas en `catalog.json` |
 |---|---|---|---|
-| `GIT y GITHUB` | `13` módulos (`Fundamentos`, `Intermedio`, `Avanzado`), `19` ejercicios, `5` proyectos, `1` centro de laboratorios, `3` evaluaciones | Más `38` rutas de transición en carpetas históricas (`13` módulos, `19` ejercicios, `6` proyectos/labs) | Conteo incluido dentro del total de `184` entradas (`90` doc, `60` ej., `34` proy.) |
+| `GIT y GITHUB` | `13` módulos (`Fundamentos`, `Intermedio`, `Avanzado`), `19` ejercicios, `6` proyectos (`01`–`06`), `1` centro de laboratorios, `3` evaluaciones por nivel + índice | `0` rutas de transición físicas (retiradas en `2dac90e`; compatibilidad `localStorage` en `git-recorrido.js`) | Conteo incluido dentro del total de **`185`** entradas (`90` doc, `60` ej., `35` proy.) |
 | `HTML y CSS/PROYECTOS/` | `11` carpetas físicas | `ACCORDION MENU` contiene `2` variantes (`DIVS` y `SUMMARY-DETAILS`), dando **`12` proyectos/variantes publicados** en esa ruta (incluye los `3` integradores `DESIGN SYSTEM STUDIO`, `ADMIN DASHBOARD` y `MAGAZINE EDITORIAL`), más `3` componentes en módulos | Conteo validado por `validate-catalog.py` |
 | `JAVASCRIPT/PROYECTOS/` | `16` carpetas físicas | `16` proyectos integradores independientes (`Algorithm Visualizer` a `Tablero Kanban`) | Conteo validado por `validate-catalog.py` |
 | **Total `catalog.json`** | — | Verificado dinámicamente con `python -B scripts/validate-catalog.py` | **`184`** (`90` documentación, `60` ejercicio, `34` proyecto) |

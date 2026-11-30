@@ -37,3 +37,29 @@
     /* Separa el subtítulo 6 píxeles por debajo del enlace superior. */
     margin-top: 6px;
 }
+
+/* Margen superior compacto para resultados de .gitignore. */
+.git-mt-10 {
+    /* Separa 10 píxeles por debajo del editor de reglas. */
+    margin-top: 10px;
+}
+
+/* Caja de salida para el mensaje Conventional Commit y cálculo SemVer. */
+.cc-out-box {
+    /* Añade 12 píxeles de separación superior respecto al campo de descripción. */
+    margin-top: 12px;
+    /* Aplica 12 píxeles de relleno interno. */
+    padding: 12px;
+    /* Redondea las esquinas en 10 píxeles. */
+    border-radius: 10px;
+    /* Usa fondo oscuro profundo (#04070f) para destacar el bloque de código. */
+    background: #04070f;
+    /* Dibuja borde fino usando --border del tema. */
+    border: 1px solid var(--border);
+    /* Usa fuente monoespaciada consistente. */
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    /* Tamaño compacto de 0.84 rem. */
+    font-size: 0.84rem;
+    /* Interlineado cómodo de 1.6 para leer el commit completo. */
+    line-height: 1.6;
+}

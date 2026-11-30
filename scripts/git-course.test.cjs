@@ -368,4 +368,33 @@ test('la migración de Auditoría 08 eliminó rutas duplicadas y separó Proyect
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Recursos/CSS/git-portal.css')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Recursos/CSS/git-slides-extras.css')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'Documentacion/Gestion/MATRIZ_PEDAGOGICA_GIT.md')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'Documentacion/Gestion/INVENTARIO_GIT.md')), true);
+});
+
+test('H-030 y H-044: ningún HTML de GIT y GITHUB conserva style= en línea ni dependencias CDN externas', () => {
+    const gitRoot = path.join(__dirname, '..', 'GIT y GITHUB');
+    const stack = [gitRoot];
+    const htmlWithStyle = [];
+    const htmlWithCdn = [];
+    while (stack.length > 0) {
+        const dir = stack.pop();
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory()) {
+                stack.push(full);
+            } else if (entry.name.endsWith('.html')) {
+                const html = fs.readFileSync(full, 'utf8');
+                if (/\sstyle\s*=/.test(html)) htmlWithStyle.push(full);
+                if (/https?:\/\/(fonts\.googleapis|cdn\.|unpkg\.com|cdnjs\.)/i.test(html)) htmlWithCdn.push(full);
+            }
+        }
+    }
+    assert.deepEqual(htmlWithStyle, []);
+    assert.deepEqual(htmlWithCdn, []);
+});
+
+test('H-035: git-recorrido.js conserva el mapeo de rutas históricas hacia las rutas canónicas actuales', () => {
+    const recorrido = fs.readFileSync(path.join(__dirname, '..', 'GIT y GITHUB/Recursos/JS/git-recorrido.js'), 'utf8');
+    assert.ok(recorrido.includes("'01. Introduccion y Configuracion/index.html': 'Fundamentos/01-introduccion-y-configuracion/index.html'"));
+    assert.ok(recorrido.includes("'Ejercicios/evaluacion-final.html': 'Evaluaciones/avanzado.html'"));
 });

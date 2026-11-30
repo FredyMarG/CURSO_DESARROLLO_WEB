@@ -43,3 +43,6 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 - `node --test scripts/git-course.test.cjs`
 - `node --test scripts/git-labs.test.cjs` (fuera de sandbox si aplica)
 - `node scripts/browser-smoke.cjs --git` (fuera de sandbox con navegador accesible)
+
+## 7. Regla permanente de registro de auditorías
+- Toda auditoría de ChatGPT debe registrarse íntegramente en `Documentacion/Gestion/AUDITORIAS.md` y `TAREAS.md` con identificador, descripción, evidencia, corrección, pruebas y estado, sin omitir hallazgos ni sustituir requisitos por resúmenes parciales.

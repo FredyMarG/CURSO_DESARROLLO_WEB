@@ -35,16 +35,16 @@ GIT y GITHUB/
     └── Datos/
 ```
 
-Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas separadas por guiones. Los niveles dan contexto al navegar por los archivos. Las rutas anteriores tienen una entrada de transición. Las claves de progreso y los identificadores del catálogo conservan su valor histórico.
+Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas separadas por guiones. Los niveles dan contexto al navegar por los archivos. Las antiguas `39` rutas de transición ya fueron retiradas; las claves de progreso y los identificadores del catálogo conservan compatibilidad automática mediante el mapa centralizado `LEGACY_TO_CANONICAL` en `Recursos/JS/git-recorrido.js` y `data-course-progress`.
 
 ## Responsabilidades del código
 
-- `Recursos/CSS/git-practice.css` conecta las actividades con el diseño común. `git-hud.css` organiza sus enlaces anteriores y siguientes.
-- `Recursos/JS/git-hud.js` enlaza las actividades y sus apuntes. `git-route.js` conserva las rutas antiguas y sus parámetros.
+- `Recursos/CSS/git-portal.css` estiliza el índice principal del curso. `Recursos/CSS/git-slides-extras.css` centraliza los estilos de diapositivas y laboratorios de los módulos. `Recursos/CSS/git-practice.css` conecta las actividades con el diseño común. `git-hud.css` organiza la barra flotante inferior.
+- `Recursos/JS/git-hud.js` enlaza ejercicios, proyectos y apuntes (`01`–`06` en proyectos, `01`–`19` + `Evaluaciones/avanzado.html` en ejercicios). `Recursos/JS/git-recorrido.js` registra el avance y migra claves históricas de `localStorage`.
 - `Recursos/JS/git-simulator.js` calcula el estado del repositorio de práctica. `git-module-demos.js`, `git-workflow.js` y `git-rescue.js` usan ese estado en demostraciones, proyectos y diagnósticos.
 - `Recursos/JS/git-lesson.js` verifica decisiones por módulo. `git-exercises.js` construye y corrige fichas y evaluaciones. `Recursos/Datos/evaluaciones.js` describe las preguntas por nivel.
 - `Recursos/JS/git-inspector.js` analiza el subconjunto de patrones documentado y genera mensajes y resultados SemVer. `git-diagramas.js` muestra las relaciones de los diagramas locales.
-- `Documentacion/docs-data.js` se genera desde `Documentacion/apuntes/`. Para editar una guía, cambia primero el Markdown y regenera el paquete.
+- `Documentacion/docs-data.js` se genera automáticamente desde `Documentacion/apuntes/` mediante `RESOURCES COURSE/plantilla/docs-data-generator.js`. Para editar una guía, cambia primero el Markdown y regenera el paquete.
 
 ## Estudiar sin conexión
 
@@ -68,4 +68,4 @@ La prueba de navegador usa un perfil temporal y sirve la plataforma bajo un pref
 
 Las normas permanentes de colaboración y calidad ya están activas en [AGENTS.md](../AGENTS.md) y en el sistema centralizado de gestión en [Documentacion/Gestion/](../Documentacion/Gestion/ESTADO.md) (`ESTANDARES.md`, `ESTADO.md`, `DECISIONES.md`, `AUDITORIAS.md`, `TAREAS.md`).
 
-Las herramientas Python globales siguen siendo `scripts/check-links.py`, `scripts/validate-catalog.py`, `scripts/check-frontend-syntax.py` y sus pruebas. La futura migración a Node.js comparará enlaces, advertencias, JSON, módulos JavaScript, códigos de salida y casos de regresión antes de sustituirlas. El verificador señala como advertencias de compatibilidad los accesos de transición que conservan rutas históricas de antiguos ejercicios y proyectos.
+Las herramientas Python globales siguen siendo `scripts/check-links.py`, `scripts/validate-catalog.py`, `scripts/check-frontend-syntax.py` y sus pruebas. La futura migración a Node.js comparará enlaces, advertencias, JSON, módulos JavaScript, códigos de salida y casos de regresión antes de sustituirlas. Tras la migración estructural (`2dac90e`), `validate-catalog.py` valida `185` entradas (`90` guías, `60` ejercicios, `35` proyectos) con `0` errores y `0` advertencias.

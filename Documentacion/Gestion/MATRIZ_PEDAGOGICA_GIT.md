@@ -17,3 +17,32 @@
 | `11` | Seguridad, `.gitignore` y secretos | Avanzado | Prevenir fugas de credenciales, auditar historial y firmar commits | Módulos `01`–`10` | Exposición de `.env`/tokens, rotación de secretos, hooks locales, firma de commits | `git rm --cached`, `git check-ignore -v`, hooks `.git/hooks/`, firma SSH/GPG | `SEGURIDAD Y BUENAS PRACTICAS.md` | `Avanzado/11-seguridad-y-buenas-practicas/` | `16-proteccion-de-secretos` | `Laboratorios/` (hook local + ignore) | `06-flujo-github-completo` | `Evaluaciones/avanzado.html` | Detecta secretos, bloquea commits riesgosos y responde ante una exposición |
 | `12` | GitHub Actions y CI/CD | Avanzado | Interpretar *workflows* YAML de CI, diagnosticar pasos fallidos y reproducirlos localmente | Módulos `01`–`11` | *Triggers* (`push`, `pull_request`), *jobs*, *steps*, lectura de logs de CI, validación previa local | Flujos `.github/workflows/*.yml`, comprobación local previa al `push` | `GITHUB ACTIONS Y CI.md` | `Avanzado/12-github-actions-y-ci/` | `17-diagnostico-de-github-actions` | `Laboratorios/` (pipeline local) | `06-flujo-github-completo` | `Evaluaciones/avanzado.html` | Identifica el primer paso fallido de un pipeline y lo reproduce antes de publicar |
 | `13` | Funcionamiento interno de Git | Avanzado | Comprender cómo Git almacena datos en `.git/objects` y mueve referencias | Módulos `01`–`12` | Objetos `blob`, `tree`, `commit`, `tag`, hashes SHA-1/SHA-256, `HEAD` y `refs/` | `git cat-file -t/-p`, `git rev-parse`, `git ls-files --stage` | `FUNCIONAMIENTO INTERNO.md` | `Avanzado/13-funcionamiento-interno/` | `18-objetos-internos-de-git` | `Laboratorios/` (blobs compartidos) | Integración en `Evaluaciones/avanzado.html` | `Evaluaciones/avanzado.html` | Relaciona rutas, árboles, blobs y padres dentro de `.git` |
+
+---
+
+## Solucionarios, criterios de aprobación y prerrequisitos técnicos (`H-036`, `H-040`)
+
+### 1. Solucionarios y criterios de aprobación por nivel
+
+| Nivel | Evaluación oficial | Solucionario separado | Criterio objetivo de aprobación |
+|---|---|---|---|
+| **Fundamentos (`01`–`04`)** | `Evaluaciones/fundamentos.html` + `Ejercicios/Fundamentos/01`–`06` | Plegado en `<details>` de `Evaluaciones/fundamentos.html` + Sección `Solucionario separado` de las guías `.md` | Superar decisiones de configuración, staging, remotos y merge + completar `Proyecto 01 · Repositorio personal` (`rubrica.json`) |
+| **Intermedio (`05`–`09`)** | `Evaluaciones/intermedio.html` + `Ejercicios/Intermedio/07`–`13` | Plegado en `<details>` de `Evaluaciones/intermedio.html` + solucionarios en guías `.md` | Resolver conflictos, recuperación `stash`/`reset`/`reflog`, rebase privado, PRs y SemVer + `Proyectos 02`–`04` |
+| **Avanzado (`10`–`13`)** | `Evaluaciones/avanzado.html` + `Ejercicios/Avanzado/14`–`19` | Plegado en `<details>` de `Evaluaciones/avanzado.html` + solucionarios en guías `.md` | Diagnosticar regresiones (`bisect`/`blame`), secretos, CI e internos + `Proyectos 05`–`06` |
+
+### 2. Verificación de versiones mínimas de Git y comandos contrastados (`H-040`)
+
+| Comando / Opción | Módulo que lo introduce | Versión mínima de Git / Nota técnica |
+|---|---|---|
+| `git init -b <rama>` | Módulo `01` / `02` | Requiere **Git >= `2.28`** (alternativa en versiones anteriores: `git init` seguido de `git symbolic-ref HEAD refs/heads/main`) |
+| `git switch` / `git restore` | Módulo `04` / `06` | Introducidos en **Git `2.23`** como sustitutos claros de `git checkout` para ramas y archivos |
+| `git init --bare` | Módulo `03` (y `Laboratorios/`) | Disponible en todas las versiones modernas; crea un repositorio remoto sin directorio de trabajo para prácticas offline |
+| `git branch -vv` | Módulo `03` / `04` | Muestra ramas locales, hash de punta, rama remota de seguimiento (*upstream*) y estado adelantado/atrasado |
+| `git check-ignore -v <ruta>` | Módulo `02` / `11` | Comprueba qué archivo `.gitignore` y número de línea está excluyendo una ruta antes de usar `git add` |
+| `git -C <ruta> <subcomando>` | `Laboratorios/` y pruebas (`git-labs.test.cjs`) | Ejecuta Git como si el directorio de trabajo fuera `<ruta>` sin necesitar `cd` / `Set-Location` |
+
+### 3. Diferencias clave entre PowerShell y Git Bash
+
+- **Variables y rutas temporales:** PowerShell usa `$env:TEMP` y `[guid]::NewGuid().ToString("N")`; Git Bash usa `/tmp` y `mktemp -d`.
+- **Comillas literales:** en ambos, las comillas simples `'...'` evitan expansión de variables; para incluir una comilla simple literal dentro, PowerShell duplica `''` y Bash usa `'\''`.
+- **Encadenamiento condicional:** PowerShell `5.1` usa `;` o bloques `if (...) { ... }`; Bash usa `&&` y `[ -d "$dir" ]`.

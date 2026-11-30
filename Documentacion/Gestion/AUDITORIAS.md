@@ -119,11 +119,29 @@
 - **Commit auditado:** `921bbc854b9f491ddea70990cd38e18a1fa62a8b`
 - **Fecha:** 2026-11-29
 - **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
-- **Nota sobre Auditoría 09 (`H-033`–`H-040`):** los ítems numerados `H-033`–`H-040` de la Auditoría 09 no quedaron transcritos en el historial previo de `AUDITORIAS.md`; se mantiene el registro abierto para incorporar su detalle exacto si difiere de `H-028`–`H-032` y `H-041`–`H-044`.
+
+---
+
+## Auditoría 09 (Recuperada) y Auditoría 11 — Cierre de Hallazgos Acumulados (`51d8b6a`)
+- **Commit auditado:** `51d8b6a6ebe48a9a01d3b4a3f77d7b2d0b405e2c`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Registro íntegro de `H-033` a `H-040` (Auditoría 09) y hallazgos de Auditoría 10–11:**
+
+| ID | Hallazgo | Estado | Evidencia / Corrección |
+|---|---|---|---|
+| `H-033` | README desactualizado: eliminar `git-route.js`, carpetas de transición, actualizar proyectos (`6`) y conteos (`185`), explicar migración real de progreso y revisar README general | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Actualizados `GIT y GITHUB/README.md` y `README.md` |
+| `H-034` | Gestión contradictoria: eliminar `2D` duplicado en `ESTADO.md`, ordenar cronológicamente, conservar históricos, actualizar conteos vigentes y alinear documentos | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Limpiado `ESTADO.md` y alineados `AUDITORIAS.md`, `TAREAS.md`, `AGENTS.md` |
+| `H-035` | Migración del progreso: verificar módulos, ejercicios, proyectos y evaluaciones, probar datos históricos `localStorage` y documentar URLs eliminadas | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `git-recorrido.js` (`LEGACY_TO_CANONICAL`) + prueba en `scripts/git-course.test.cjs` |
+| `H-036` | Matriz pedagógica: contrastar `13` filas contra archivos reales (comandos, conceptos, ejercicios, proyectos, evaluaciones, solucionarios y criterios) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Contrastado y ampliado en `MATRIZ_PEDAGOGICA_GIT.md` |
+| `H-037` | Proyectos `01`–`06`: revisar guías, interfaces, rúbricas, prerrequisitos; ningún proyecto obligatorio debe exigir programación frontend | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Reescritas guías `01`–`06` para priorizar terminal/simulador Git y dejar desarrollo frontend como ampliación opcional |
+| `H-038` | Regresión en cursos compartidos: ejecutar pruebas de recursos compartidos sin modificar HTML/CSS, JS ni Node.js | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `node scripts/browser-smoke.cjs` (`16/16`), `git status --short NODE "HTML y CSS" JAVASCRIPT` vacío |
+| `H-039` | Comentarios y organización integral en `GIT y GITHUB/` + inventario definitivo único | **EN PROGRESO** | `INVENTARIO_GIT.md` (`123` archivos), `0` `style=` en todo `GIT y GITHUB/`, `git-ui-utils.css` + `evaluaciones.js` comentados línea por línea; quedan comentarios línea por línea en `Recursos/JS/` restantes y pulido de guías `03`–`13` |
+| `H-040` | Prerrequisitos y versiones mínimas de Git (`git check-ignore`, `git branch -vv`, `git init --bare`, `git -C`, `switch`/`restore` >= 2.23, `init -b` >= 2.28, PowerShell vs Bash) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Documentado en `MATRIZ_PEDAGOGICA_GIT.md` |
 
 | ID | Hallazgo | Estado | Evidencia / Archivos |
 |---|---|---|---|
 | `H-041` | Trasladar `GIT y GITHUB/estilos.css` a `Recursos/CSS/git-portal.css` y mantener limpia la raíz del curso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `GIT y GITHUB/Recursos/CSS/git-portal.css`, `GIT y GITHUB/index.html`, prueba en `scripts/git-course.test.cjs` |
 | `H-042` | Completar comentarios individuales de todas las declaraciones del nuevo CSS y revisar HTML del índice | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `GIT y GITHUB/Recursos/CSS/git-portal.css` (cada declaración comentada), `GIT y GITHUB/index.html` |
 | `H-043` | Crear matriz pedagógica oficial de los 13 módulos coherente con la matriz visual del portal | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `Documentacion/Gestion/MATRIZ_PEDAGOGICA_GIT.md` |
-| `H-044` | Validar diseño en `320`, `375`, `768`, `1024` y `1440` px, teclado, foco, contraste, movimiento reducido, offline y progreso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `@media (prefers-reduced-motion: reduce)` y `:focus-visible` en `git-portal.css`, `browser-smoke.cjs --git` (`503/503`) |
+| `H-044` | Validar diseño en `320`, `375`, `768`, `1024` y `1440` px, teclado, foco, contraste, movimiento reducido, offline y progreso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `@media (prefers-reduced-motion: reduce)` y `:focus-visible` en `git-portal.css`, `browser-smoke.cjs --git` (`503/503`) + verificación real |

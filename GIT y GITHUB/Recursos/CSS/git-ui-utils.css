@@ -1,0 +1,259 @@
+/*
+ * Hoja de utilidades visuales compartidas para vistas de Documentación, Ejercicios y Proyectos de Git y GitHub.
+ * Centraliza los estilos que antes estaban en atributos style="" dentro del HTML (H-030).
+ * Todas las declaraciones están comentadas línea por línea conforme a ESTANDARES.md.
+ */
+
+/* Punto indicador verde esmeralda para barra de ventana simulada. */
+.git-dot-ok {
+    /* Aplica color verde esmeralda indicando estado correcto o botón de maximizar. */
+    background: #10b981;
+}
+
+/* Punto indicador rojo coral para barra de ventana simulada. */
+.git-dot-err {
+    /* Aplica color rojo intenso para botón decorativo de cierre. */
+    background: #ef4444;
+}
+
+/* Punto indicador ámbar para barra de ventana simulada. */
+.git-dot-warn {
+    /* Aplica color ámbar para botón decorativo de minimizar. */
+    background: #f59e0b;
+}
+
+/* Color cian técnico para encabezados de estado o columna de índice. */
+.git-txt-cyan {
+    /* Resalta el texto en azul cian legible sobre fondo oscuro. */
+    color: #38bdf8;
+}
+
+/* Color verde menta claro para confirmaciones o cambios válidos. */
+.git-txt-emerald {
+    /* Resalta el texto en verde claro de alto contraste. */
+    color: #6ee7b7;
+}
+
+/* Color naranja coral claro para advertencias o encabezados de rama. */
+.git-txt-orange {
+    /* Resalta el texto en tono naranja suave. */
+    color: #fb923c;
+}
+
+/* Color amarillo ámbar para etiquetas secundarias o alertas suaves. */
+.git-txt-amber {
+    /* Resalta el texto en amarillo cálido legible. */
+    color: #fbbf24;
+}
+
+/* Texto atenuado heredando la variable del tema de la vista. */
+.git-txt-muted {
+    /* Aplica el color secundario definido por --muted en el tema activo. */
+    color: var(--muted, #cbd5e1);
+}
+
+/* Subtítulo compacto con texto atenuado y márgenes verticales equilibrados. */
+.git-sub-muted {
+    /* Usa el color secundario del tema. */
+    color: var(--muted, #cbd5e1);
+    /* Reduce ligeramente el tamaño de fuente a 0.88 rem. */
+    font-size: 0.88rem;
+    /* Deja 6 píxeles arriba y 10 píxeles abajo. */
+    margin: 6px 0 10px;
+}
+
+/* Descripción breve separada 6 píxeles por debajo del título o enlace superior. */
+.git-lead-muted {
+    /* Aplica el color secundario del tema. */
+    color: var(--muted, #cbd5e1);
+    /* Añade 6 píxeles de margen superior. */
+    margin-top: 6px;
+}
+
+/* Etiqueta de estado alineada al centro dentro de barras de botones. */
+.git-status-inline {
+    /* Usa el color de éxito definido en --ok. */
+    color: var(--ok, #10b981);
+    /* Tamaño de letra compacto de 0.86 rem. */
+    font-size: 0.86rem;
+    /* Centra verticalmente el texto respecto a los botones vecinos. */
+    align-self: center;
+}
+
+/* Muestra cursor estándar en elementos informativos no clicables. */
+.git-cursor-default {
+    /* Evita mostrar puntero de enlace cuando el elemento no es interactivo. */
+    cursor: default;
+}
+
+/* Etiqueta de formulario en bloque con espacio inferior de 10 píxeles. */
+.git-field-label {
+    /* Fuerza salto de línea debajo de la etiqueta. */
+    display: block;
+    /* Usa tamaño compacto de 0.9 rem. */
+    font-size: 0.9rem;
+    /* Deja 10 píxeles de aire antes del control asociado. */
+    margin-bottom: 10px;
+}
+
+/* Etiqueta de formulario en bloque con separación vertical de 6 píxeles. */
+.git-field-label-sm {
+    /* Coloca la etiqueta en su propia línea. */
+    display: block;
+    /* Añade 6 píxeles arriba y abajo. */
+    margin: 6px 0;
+    /* Mantiene tamaño legible de 0.9 rem. */
+    font-size: 0.9rem;
+}
+
+/* Fila flexible con separación media de 10 píxeles entre controles. */
+.git-flex-row-md {
+    /* Activa Flexbox horizontal. */
+    display: flex;
+    /* Separa elementos hijos 10 píxeles. */
+    gap: 10px;
+    /* Permite salto de línea en pantallas pequeñas. */
+    flex-wrap: wrap;
+}
+
+/* Fila flexible con separación compacta de 8 píxeles. */
+.git-flex-row {
+    /* Activa Flexbox horizontal. */
+    display: flex;
+    /* Separa elementos hijos 8 píxeles. */
+    gap: 8px;
+    /* Envuelve elementos si no caben en una línea. */
+    flex-wrap: wrap;
+}
+
+/* Fila flexible con distribución a los extremos y alineación centrada. */
+.git-flex-between {
+    /* Activa Flexbox horizontal. */
+    display: flex;
+    /* Separa elementos hijos 8 píxeles. */
+    gap: 8px;
+    /* Permite salto de línea en móvil. */
+    flex-wrap: wrap;
+    /* Centra verticalmente los hijos. */
+    align-items: center;
+    /* Distribuye primer y último grupo en los extremos horizontales. */
+    justify-content: space-between;
+}
+
+/* Fila flexible compacta con margen inferior de 6 píxeles. */
+.git-flex-row-mb {
+    /* Activa Flexbox horizontal. */
+    display: flex;
+    /* Separa elementos hijos 8 píxeles. */
+    gap: 8px;
+    /* Permite salto de línea en móvil. */
+    flex-wrap: wrap;
+    /* Deja 6 píxeles por debajo. */
+    margin-bottom: 6px;
+}
+
+/* Texto auxiliar pequeño en tono atenuado. */
+.git-small-muted {
+    /* Tamaño compacto de 0.86 rem. */
+    font-size: 0.86rem;
+    /* Aplica color secundario del tema. */
+    color: var(--muted, #cbd5e1);
+}
+
+/* Subtítulo de sección de 1.15 rem con margen inferior. */
+.git-h-md {
+    /* Escala la fuente a 1.15 rem. */
+    font-size: 1.15rem;
+    /* Deja 10 píxeles debajo. */
+    margin-bottom: 10px;
+}
+
+/* Subtítulo compacto de 1.1 rem. */
+.git-h-sm {
+    /* Escala la fuente a 1.1 rem. */
+    font-size: 1.1rem;
+}
+
+/* Subtítulo compacto de 1.1 rem con 12 píxeles de separación inferior. */
+.git-h-sm-mb {
+    /* Escala la fuente a 1.1 rem. */
+    font-size: 1.1rem;
+    /* Deja 12 píxeles debajo. */
+    margin-bottom: 12px;
+}
+
+/* Mensaje destacado de éxito con margen superior de 10 píxeles. */
+.git-ok-msg {
+    /* Añade 10 píxeles de aire arriba. */
+    margin-top: 10px;
+    /* Aplica color de éxito del tema. */
+    color: var(--ok, #10b981);
+    /* Resalta el mensaje en negrita. */
+    font-weight: 700;
+}
+
+/* Separador superior estándar de 12 píxeles. */
+.git-mt-12 {
+    /* Añade 12 píxeles de margen superior. */
+    margin-top: 12px;
+}
+
+/* Bloque secundario con línea divisoria superior. */
+.git-divider-top {
+    /* Separa 14 píxeles del bloque anterior. */
+    margin-top: 14px;
+    /* Añade 12 píxeles de relleno interno arriba. */
+    padding-top: 12px;
+    /* Dibuja línea divisoria usando --border del tema. */
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+}
+
+/* Botón de enlace ubicado bajo la cabecera de Documentación. */
+.git-doc-portal-btn {
+    /* Ajusta la distancia respecto al encabezado superior. */
+    margin-top: -20px;
+    /* Separa 30 píxeles del visor de documentos inferior. */
+    margin-bottom: 30px;
+    /* Aplica relleno cómodo de botón. */
+    padding: 9px 16px;
+}
+
+/* Bloque preformateado con ajuste de líneas largas en móvil. */
+.git-pre-wrap {
+    /* Añade 6 píxeles arriba. */
+    margin-top: 6px;
+    /* Conserva saltos de línea ajustando al ancho disponible. */
+    white-space: pre-wrap;
+    /* Rompe palabras o hashes largos si superan el ancho del contenedor. */
+    overflow-wrap: anywhere;
+}
+
+/* Lista desplazable con altura máxima de 250 píxeles. */
+.git-scroll-list {
+    /* Limita la altura máxima vertical para evitar tarjetas excesivamente largas. */
+    max-height: 250px;
+    /* Activa desplazamiento vertical cuando el contenido supera 250 píxeles. */
+    overflow-y: auto;
+}
+
+/* Evita que editores o campos excedan el ancho del contenedor padre. */
+.git-max-w-full {
+    /* Limita el ancho máximo al 100% del contenedor. */
+    max-width: 100%;
+}
+
+/* Conserva saltos de línea en bloques de salida sin margen adicional. */
+.git-pre-plain {
+    /* Conserva saltos de línea ajustando al ancho disponible. */
+    white-space: pre-wrap;
+}
+
+/* Campo de ancho completo con relleno cómodo para editores de código/mensajes. */
+.git-full-input {
+    /* Ocupa todo el ancho disponible de la tarjeta. */
+    width: 100%;
+    /* Añade 10 píxeles de relleno interno. */
+    padding: 10px;
+    /* Separa 10 píxeles del botón inferior. */
+    margin-bottom: 10px;
+}

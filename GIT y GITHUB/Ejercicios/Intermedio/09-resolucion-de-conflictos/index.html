@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="estilos.css">
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
@@ -21,12 +22,12 @@
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Intermedio. Estudia antes:</strong> 05.</p>
         <p><strong>Criterio de aprobación:</strong> Resuelve los conflictos y prepara el contenido o la eliminación correspondiente.</p>
-        <p style="color:var(--muted);margin-top:6px;">Compara ambas ramas, elige o edita la solución final y elimina los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
+        <p class="git-lead-muted">Compara ambas ramas, elige o edita la solución final y elimina los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
 
         <section class="card">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <div class="git-flex-between">
                 <strong id="caseTitle">Escenario 1 de 3: config.js</strong>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div class="git-flex-row">
                     <button type="button" class="btn active" data-case="0">1. config.js</button>
                     <button type="button" class="btn" data-case="1">2. styles.css</button>
                     <button type="button" class="btn" data-case="2">3. app.js</button>
@@ -41,7 +42,7 @@
                 <div class="diff-box diff-in" id="inBox"></div>
             </div>
 
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <div class="git-flex-row-mb">
                 <button type="button" class="btn" id="pickHead">Aceptar Actual (HEAD)</button>
                 <button type="button" class="btn" id="pickIn">Aceptar Entrante</button>
                 <button type="button" class="btn" id="pickBoth">Combinar Ambas</button>
@@ -49,7 +50,7 @@
 
             <p id="caseGoal"></p>
             <textarea id="editor" aria-label="Resolución del archivo" spellcheck="false"></textarea>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div class="git-flex-row-md">
                 <button type="button" class="btn primary" id="verifyBtn">✅ git add + git commit (Verificar)</button>
                 <button type="button" class="btn" id="resetBtn">↺ Restaurar conflicto</button>
                 <button type="button" class="btn" id="abortBtn">Abortar merge simulado</button>

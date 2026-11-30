@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="estilos.css">
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
 <body>
     <div class="glow glow-1"></div>
@@ -17,7 +18,7 @@
     <div class="wrap">
         <span class="hero-badge">PROYECTO 02 · ARQUITECTURA GIT FLOW</span>
         <h1>🏗️ Simulador Visual de Git Flow</h1>
-        <p style="color:var(--muted);margin-top:6px;">Coordina entregas planificadas entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code>.</p>
+        <p class="git-lead-muted">Coordina entregas planificadas entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code>.</p>
 
         <!-- El reto define evidencia observable antes de abrir el simulador y su solución. -->
         <details class="card">
@@ -34,19 +35,19 @@
             </select>
             <button type="button" class="btn" id="flow-reset">Reiniciar escenario</button>
             <p>Elegir otra política reinicia el simulador. <a href="documentacion/01-guia-construccion.md">Guía de construcción</a>.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="git-flex-row">
                 <button type="button" class="btn" id="btnFeat">Crear cambio de pagos</button>
                 <button type="button" class="btn" id="btnMergeFeat">Integrar feature revisada</button>
                 <button type="button" class="btn primary" id="btnRelease">Publicar Release → main + tag</button>
                 <button type="button" class="btn" id="btnHotfix">🚨 Hotfix urgente (main + develop)</button>
             </div>
 
-            <div class="lane"><span class="lane-name" style="color:#6ee7b7;">main (prod)</span><div id="lMain"></div></div>
-            <div class="lane"><span class="lane-name" style="color:#38bdf8;">develop</span><div id="lDev"></div></div>
-            <div class="lane"><span class="lane-name" style="color:#fb923c;">feature/*</span><div id="lFeat"></div></div>
-            <div class="lane"><span class="lane-name" style="color:#fbbf24;">hotfix/*</span><div id="lHot"></div></div>
+            <div class="lane"><span class="lane-name git-txt-emerald">main (prod)</span><div id="lMain"></div></div>
+            <div class="lane"><span class="lane-name git-txt-cyan">develop</span><div id="lDev"></div></div>
+            <div class="lane"><span class="lane-name git-txt-orange">feature/*</span><div id="lFeat"></div></div>
+            <div class="lane"><span class="lane-name git-txt-amber">hotfix/*</span><div id="lHot"></div></div>
 
-            <pre id="gfLog" role="status" style="white-space:pre-wrap"></pre>
+            <pre id="gfLog" role="status" class="git-pre-plain"></pre>
         </section>
     </div>
 

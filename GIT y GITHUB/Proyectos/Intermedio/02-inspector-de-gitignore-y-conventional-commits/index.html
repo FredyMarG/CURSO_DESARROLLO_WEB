@@ -8,6 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
@@ -28,17 +29,17 @@
         </details>
         <div class="grid" aria-label="Demostración del inspector">
             <section class="card">
-                <h2 style="font-size:1.1rem;">1. Probador en vivo de <code>.gitignore</code></h2>
+                <h2 class="git-h-sm">1. Probador en vivo de <code>.gitignore</code></h2>
                 <label for="igRules">Reglas, una por línea</label>
                 <textarea id="igRules" rows="5" spellcheck="false">node_modules/
 .env
 *.log
 dist/</textarea>
-                <div id="igResults" style="margin-top:10px;"></div>
+                <div id="igResults" class="git-mt-10"></div>
             </section>
 
             <section class="card">
-                <h2 style="font-size:1.1rem;">2. Generador Conventional Commits + SemVer</h2>
+                <h2 class="git-h-sm">2. Generador Conventional Commits + SemVer</h2>
                 <select id="ccType" aria-label="Tipo de cambio">
                     <option value="feat">feat (Nueva funcionalidad → MINOR)</option>
                     <option value="fix">fix (Corrección de error → PATCH)</option>
@@ -48,7 +49,7 @@ dist/</textarea>
                 </select>
                 <input id="ccScope" aria-label="Ámbito opcional" placeholder="Ámbito opcional (ej: auth, ui, api)" value="api" />
                 <input id="ccDesc" aria-label="Descripción del cambio" placeholder="Descripción imperativa..." value="agrega validación de token JWT" />
-                <div id="ccOut" style="margin-top:12px;padding:12px;border-radius:10px;background:#04070f;border:1px solid var(--border);font-family:'Fira Code',monospace;font-size:.84rem;line-height:1.6;"></div>
+                <div id="ccOut" class="cc-out-box"></div>
             </section>
         </div>
     </div>
