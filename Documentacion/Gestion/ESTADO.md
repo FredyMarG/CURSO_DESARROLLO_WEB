@@ -325,3 +325,8 @@ Rol: IA pedagógica y técnica. Se revisaron y precisaron comentarios de los cua
 ### H-081 — módulos 03 a 06
 
 Rol: IA pedagógica y técnica. Se precisaron comentarios HTML sobre idioma, viewport, defer, atributos de datos, navegación, controles de ramas, resolución de conflictos y recuperación. Cambios únicamente documentales. CI de 02ffa81 aprobada; 5e89e63 estaba en ejecución al consultar. Pendiente validar el nuevo commit y continuar la inspección exhaustiva. H-082 y H-083 permanecen abiertos.
+
+
+### H-081 — módulos 07 a 13
+
+Rol: IA pedagógica y técnica. Se ampliaron comentarios HTML en siete módulos restantes sobre scripts defer, idioma, viewport, navegación, regiones accesibles y controles específicos de rebase, PR, versionado, diagnóstico, seguridad, YAML y objetos Git. Los trece módulos han recibido intervenciones en esta ronda, sin certificar una inspección exhaustiva de cada archivo. CI de 5e89e63 aprobada; 5f66f9a estaba en ejecución al consultar. Pendiente validar el nuevo commit, continuar ejercicios y proyectos y cerrar H-081, H-082 y H-083 con evidencia.

@@ -1,20 +1,21 @@
 <!doctype html>
+<!-- lang declara el idioma principal para pronunciación y herramientas de asistencia. -->
 <html lang="es">
 <head>
     <!-- Codificación UTF-8 para tildes, ñ y emojis -->
     <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <!-- width=device-width adapta el viewport CSS al dispositivo; initial-scale=1 fija la escala inicial sin bloquear el zoom. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Metadato descriptivo del módulo -->
     <meta name="description" content="Rebase e Historial Limpio — Comprende qué hace git rebase frente a git merge, cómo limpiar commits con rebase interactivo (-i) y la regla de oro de no reescribir historia pública." />
     <title>Rebase e Historial Limpio — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- defer descarga el motor sin bloquear el análisis del HTML y espera a que exista el DOM para localizar las diapositivas. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Los scripts clásicos defer conservan el orden del documento; esta capa complementa el motor ya ejecutado. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
@@ -23,6 +24,7 @@
     <!-- Carga la hoja de práctica desde la cabecera para descubrir antes sus importaciones locales. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
 </head>
+<!-- data-git-module identifica la posición guardada; mode-presentation define la vista inicial. -->
 <body data-git-module="07. Rebase e Historial Limpio" class="mode-presentation">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -53,6 +55,7 @@
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Rebase e Historial Limpio">
             <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <!-- details y summary ofrecen un desplegable nativo para consultar requisitos y competencias sin depender de JS. -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Antes:</strong> Leer un grafo divergente, resolver conflictos y recuperar referencias.</p>
@@ -66,6 +69,7 @@
                 </div>
                 <h1 class="hero-title">Rebase e Historial Limpio</h1>
                 <p class="hero-subtitle">Comprende qué hace git rebase frente a git merge, cómo limpiar commits con rebase interactivo (-i) y la regla de oro de no reescribir historia pública.</p>
+                <!-- Las tarjetas usan data-jump para comunicar el número de diapositiva al motor, independientemente de su estilo CSS. -->
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">📏</div>
@@ -184,6 +188,7 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
             </div>
             <div class="glass-card">
                 <div class="git-sim-actions">
+      <!-- Los ID rbMergeBtn y rbRebaseBtn conectan dos acciones del controlador; ambas comparan historias desde el mismo estado inicial. -->
       <button type="button" class="preset-btn" id="rbMergeBtn">Simular Merge</button>
       <button type="button" class="preset-btn" id="rbRebaseBtn">Simular Rebase</button>
     </div>
@@ -293,6 +298,7 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
     <!-- Conecta los botones de demostración con el modelo Git del navegador. -->
     <script src="../../Recursos/JS/git-module-demos.js" defer></script>
     <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
+    <!-- section agrupa la práctica; data-git-lesson selecciona el escenario del motor y aria-label identifica esta región al navegar con asistencia. -->
     <section class="git-practice" data-git-lesson="7" aria-label="Práctica del módulo">
         <a href="../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">Ejercicio de rebase y PR tras el Módulo 08</a>
     </section>
