@@ -276,6 +276,19 @@ git switch -c rescate &lt;hash&gt;</code></pre>
             </div>
             </details>
         </section>
+    
+        <!-- Amplía una competencia del módulo utilizando los componentes existentes del carrusel. -->
+        <section class="slide" data-slide="11" data-title="Elegir cómo recuperar trabajo">
+            <!-- El título y el indicador permiten identificar el contenido al navegar. -->
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Elegir cómo recuperar trabajo</h2></div>
+            <!-- La tarjeta agrupa la explicación y el comando como texto, sin ejecutarlo. -->
+            <div class="glass-card"><p>Restore --staged cambia el índice, no el disco. Reset --soft mueve HEAD; --mixed también reinicia el índice; --hard además cambia el disco y puede perder cambios. Revert crea un nuevo commit inverso. Stash apply conserva la entrada, pop intenta eliminarla si la aplicación tiene éxito.</p><pre><code>git reflog</code></pre><p><a href="https://git-scm.com/docs/git-reset">Referencia oficial (consulta en línea opcional)</a></p></div>
+        </section>
+        <!-- Reto autónomo con ayudas nativas accesibles mediante teclado; la solución permanece plegada. -->
+        <section class="slide" data-slide="12" data-title="Práctica autónoma: Elegir cómo recuperar trabajo">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Elegir cómo recuperar trabajo</h2></div>
+            <div class="glass-card"><p>En una copia temporal con dos commits A y B, crea una rama respaldo en B. Ejecuta git reset --soft HEAD~1. Predice HEAD, índice y disco; recupera B. Después practica stash con un archivo nuevo usando -u.</p><p>Trabaja en un repositorio desechable. Entrega predicción, comandos, salidas y justificación.</p><details><summary>Pista conceptual</summary><p>Restore --staged cambia el índice, no el disco. Reset --soft mueve HEAD; --mixed también reinicia el índice; --hard además cambia el disco y puede perder cambios. Revert crea un nuevo commit inverso. Stash apply conserva la entrada, pop intenta eliminarla si la aplicación tiene éxito.</p></details><details><summary>Pista de herramienta</summary><p><code>git reflog</code></p></details><details><summary>Pista de procedimiento</summary><p>Inspecciona el estado inicial antes de modificarlo; comprueba la salida después de cada paso y detente ante errores.</p></details><details><summary>Solución razonada</summary><p>HEAD vuelve a A y el índice y disco conservan B. git reset --soft respaldo recupera la punta B; verifica status y log. git stash push -u guarda también archivos no rastreados; git stash apply recupera sin borrar el respaldo. Reflog es local y caduca; no garantiza recuperación de cambios nunca guardados.</p></details></div>
+        </section>
     </main>
 
     <div class="bottom-controls">

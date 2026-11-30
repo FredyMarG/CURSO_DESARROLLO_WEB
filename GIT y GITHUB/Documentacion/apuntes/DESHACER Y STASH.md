@@ -205,3 +205,27 @@ git log --oneline rescate
 - [Documentación oficial de `git-reset`](https://git-scm.com/docs/git-reset)
 - [Documentación oficial de `git-stash`](https://git-scm.com/docs/git-stash)
 - Práctica interactiva asociada: [Ejercicio 11 — Recuperación con Stash, Reset y Reflog](../../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html)
+
+## Ampliación de dominio: Elegir cómo recuperar trabajo
+
+Restore --staged cambia el índice, no el disco. Reset --soft mueve HEAD; --mixed también reinicia el índice; --hard además cambia el disco y puede perder cambios. Revert crea un nuevo commit inverso. Stash apply conserva la entrada, pop intenta eliminarla si la aplicación tiene éxito.
+
+```bash
+git reflog
+```
+
+**Reto autónomo:** En una copia temporal con dos commits A y B, crea una rama respaldo en B. Ejecuta git reset --soft HEAD~1. Predice HEAD, índice y disco; recupera B. Después practica stash con un archivo nuevo usando -u.
+
+Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+
+### Pistas progresivas
+
+1. Identifica el estado o referencia relevante.
+2. Inspecciona con `git reflog`.
+3. Compara estado inicial y final y justifica cada cambio.
+
+### Solución razonada y criterio de aprobación
+
+HEAD vuelve a A y el índice y disco conservan B. git reset --soft respaldo recupera la punta B; verifica status y log. git stash push -u guarda también archivos no rastreados; git stash apply recupera sin borrar el respaldo. Reflog es local y caduca; no garantiza recuperación de cambios nunca guardados.
+
+Entrega evidencias equivalentes y explica por qué son correctas. [Referencia oficial](https://git-scm.com/docs/git-reset).

@@ -212,3 +212,27 @@ En tu repositorio real de práctica en GitHub (sin requerir conocimientos de pro
 - [Documentación oficial de GitHub — About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 - [Documentación oficial de GitHub — Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 - Práctica interactiva asociada: [Proyecto 04 — GitHub Team Collaboration Studio](../../Proyectos/Intermedio/04-github-team-collaboration-studio/index.html)
+
+## Ampliación de dominio: Revisión profesional
+
+Un fork es otro repositorio y una rama interna comparte repositorio. Un PR propone cambios entre referencias. Revisión, checks y permiso de integración son condiciones distintas. Merge commit conserva ambas líneas, squash crea un commit de conjunto y rebase and merge reaplica commits.
+
+```bash
+git diff origin/main...HEAD
+```
+
+**Reto autónomo:** En dos clones locales, publica una rama que elimina por error una sección requerida del README. El revisor ejecuta fetch y compara el cambio; redacta una revisión accionable y verifica la corrección publicada.
+
+Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+
+### Pistas progresivas
+
+1. Identifica el estado o referencia relevante.
+2. Inspecciona con `git diff origin/main...HEAD`.
+3. Compara estado inicial y final y justifica cada cambio.
+
+### Solución razonada y criterio de aprobación
+
+Identifica archivo, requisito incumplido, impacto y prueba. El autor publica un nuevo commit; el revisor revisa el nuevo SHA. Un remoto bare no crea PR web: para practicar aprobaciones y protecciones reales usa una cuenta y repositorio autorizados, con conexión.
+
+Entrega evidencias equivalentes y explica por qué son correctas. [Referencia oficial](https://git-scm.com/docs/git-diff).

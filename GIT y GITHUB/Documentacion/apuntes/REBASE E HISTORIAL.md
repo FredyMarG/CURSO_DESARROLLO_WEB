@@ -190,3 +190,27 @@ git diff respaldo..HEAD -- api.txt
 - [Documentación oficial de `git-rebase`](https://git-scm.com/docs/git-rebase)
 - [Pro Git — Rewriting History](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History)
 - Práctica de integración tras el Módulo 08: [Ejercicio 12 — Rebase y Preparación de Pull Requests](../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html). Usa la práctica guiada del Módulo 07 para ensayar el rebase antes de estudiar PR.
+
+## Ampliación de dominio: Rebase interactivo y cancelación
+
+Rebase reaplica commits; cambiar padres, contenido o metadatos cambia el hash. Pick conserva, reword cambia mensaje, edit pausa, squash combina y permite editar mensaje, fixup combina descartando su mensaje por defecto, drop omite. No reescribas historial compartido sin coordinación.
+
+```bash
+git rebase -i HEAD~3
+```
+
+**Reto autónomo:** En rama privada crea tres commits: función, corrección y documentación. Crea rama respaldo. Combina los dos primeros, verifica el árbol final y luego ensaya cancelar un rebase con conflicto en otra rama temporal.
+
+Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+
+### Pistas progresivas
+
+1. Identifica el estado o referencia relevante.
+2. Inspecciona con `git rebase -i HEAD~3`.
+3. Compara estado inicial y final y justifica cada cambio.
+
+### Solución razonada y criterio de aprobación
+
+En el editor ordena pick, fixup, pick. Quedan dos commits y git diff respaldo HEAD debe estar vacío si solo reorganizaste. Ante conflicto inspecciona status, edita, añade y usa git rebase --continue; --abort recupera el estado previo. --skip omite el parche y requiere justificar que no se pierde un cambio necesario.
+
+Entrega evidencias equivalentes y explica por qué son correctas. [Referencia oficial](https://git-scm.com/docs/git-rebase).

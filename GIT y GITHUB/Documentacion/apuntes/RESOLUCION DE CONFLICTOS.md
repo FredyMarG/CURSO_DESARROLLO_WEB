@@ -200,3 +200,27 @@ git show -s --format=%P HEAD
 - [Documentación oficial de `git-merge` (How conflicts are presented)](https://git-scm.com/docs/git-merge#_how_conflicts_are_presented)
 - [Documentación oficial de `git-ls-files`](https://git-scm.com/docs/git-ls-files)
 - Práctica interactiva asociada: [Ejercicio 09 — Resolución de Conflictos](../../Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html)
+
+## Ampliación de dominio: Conflictos de rutas y contenido
+
+En add/add ambas ramas crean la misma ruta; en modify/delete una modifica y otra elimina. La etapa 1 es la base común, 2 corresponde a nuestra versión y 3 a la otra durante un merge normal. Una etapa puede faltar. diff3 muestra además la base.
+
+```bash
+git ls-files -u
+```
+
+**Reto autónomo:** Desde un commit sin notas.txt, crea dos ramas, añade notas.txt con textos distintos en cada una y confirma. Fusiona conservando ambos textos. Repite con una ruta que una rama elimina y otra modifica.
+
+Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+
+### Pistas progresivas
+
+1. Identifica el estado o referencia relevante.
+2. Inspecciona con `git ls-files -u`.
+3. Compara estado inicial y final y justifica cada cambio.
+
+### Solución razonada y criterio de aprobación
+
+Antes de editar consulta git status y git ls-files -u. Para conservar ambos textos, edita la ruta, retira marcadores y ejecuta git add notas.txt. En modify/delete decide conservar con git add o eliminar con git rm según el requisito. Comprueba git diff --cached y concluye con git commit. Si no puedes decidir, git merge --abort mientras el merge siga abierto.
+
+Entrega evidencias equivalentes y explica por qué son correctas. [Referencia oficial](https://git-scm.com/docs/git-merge).

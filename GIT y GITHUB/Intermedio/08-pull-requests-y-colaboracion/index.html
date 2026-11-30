@@ -280,6 +280,19 @@ Resolves #7</code></pre>
             </div>
             </details>
         </section>
+    
+        <!-- Amplía una competencia del módulo utilizando los componentes existentes del carrusel. -->
+        <section class="slide" data-slide="11" data-title="Revisión profesional">
+            <!-- El título y el indicador permiten identificar el contenido al navegar. -->
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Revisión profesional</h2></div>
+            <!-- La tarjeta agrupa la explicación y el comando como texto, sin ejecutarlo. -->
+            <div class="glass-card"><p>Un fork es otro repositorio y una rama interna comparte repositorio. Un PR propone cambios entre referencias. Revisión, checks y permiso de integración son condiciones distintas. Merge commit conserva ambas líneas, squash crea un commit de conjunto y rebase and merge reaplica commits.</p><pre><code>git diff origin/main...HEAD</code></pre><p><a href="https://git-scm.com/docs/git-diff">Referencia oficial (consulta en línea opcional)</a></p></div>
+        </section>
+        <!-- Reto autónomo con ayudas nativas accesibles mediante teclado; la solución permanece plegada. -->
+        <section class="slide" data-slide="12" data-title="Práctica autónoma: Revisión profesional">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Revisión profesional</h2></div>
+            <div class="glass-card"><p>En dos clones locales, publica una rama que elimina por error una sección requerida del README. El revisor ejecuta fetch y compara el cambio; redacta una revisión accionable y verifica la corrección publicada.</p><p>Trabaja en un repositorio desechable. Entrega predicción, comandos, salidas y justificación.</p><details><summary>Pista conceptual</summary><p>Un fork es otro repositorio y una rama interna comparte repositorio. Un PR propone cambios entre referencias. Revisión, checks y permiso de integración son condiciones distintas. Merge commit conserva ambas líneas, squash crea un commit de conjunto y rebase and merge reaplica commits.</p></details><details><summary>Pista de herramienta</summary><p><code>git diff origin/main...HEAD</code></p></details><details><summary>Pista de procedimiento</summary><p>Inspecciona el estado inicial antes de modificarlo; comprueba la salida después de cada paso y detente ante errores.</p></details><details><summary>Solución razonada</summary><p>Identifica archivo, requisito incumplido, impacto y prueba. El autor publica un nuevo commit; el revisor revisa el nuevo SHA. Un remoto bare no crea PR web: para practicar aprobaciones y protecciones reales usa una cuenta y repositorio autorizados, con conexión.</p></details></div>
+        </section>
     </main>
 
     <div class="bottom-controls">

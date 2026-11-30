@@ -208,3 +208,27 @@ git rev-parse 'v1.1.1^{commit}'
 - [Especificación oficial de SemVer 2.0.0](https://semver.org/spec/v2.0.0.html)
 - [Documentación oficial de `git-tag`](https://git-scm.com/docs/git-tag)
 - Prácticas integradoras asociadas: [Proyecto 03 — Simulador de Git Flow](../../Proyectos/Intermedio/03-simulador-de-git-flow/index.html) y [Proyecto 06 — Flujo GitHub Completo](../../Proyectos/Avanzado/06-flujo-github-completo/index.html)
+
+## Ampliación de dominio: Versionar con criterio
+
+SemVer MAJOR indica ruptura de API pública, MINOR funcionalidad compatible, PATCH corrección compatible. Conventional Commits ayuda a describir cambios: ! o BREAKING CHANGE identifica una ruptura declarada; la compatibilidad real debe verificarse. Las etiquetas anotadas tienen metadatos y mensaje.
+
+```bash
+git tag -a v1.1.0 -m "Entrega compatible"
+```
+
+**Reto autónomo:** Desde 1.0.0 clasifica cambios independientes: corrección compatible, opción nueva compatible y eliminación de una opción pública. Elige una estrategia de ramas para entregas frecuentes y crea una etiqueta anotada en un repositorio temporal.
+
+Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+
+### Pistas progresivas
+
+1. Identifica el estado o referencia relevante.
+2. Inspecciona con `git tag -a v1.1.0 -m "Entrega compatible"`.
+3. Compara estado inicial y final y justifica cada cambio.
+
+### Solución razonada y criterio de aprobación
+
+1.0.1, 1.1.0 y 2.0.0 respectivamente. GitHub Flow favorece ramas cortas y PR; Git Flow separa ramas de entrega; Trunk-Based exige integración frecuente y controles. Comprueba git show v1.1.0; publicar una etiqueta requiere push explícito.
+
+Entrega evidencias equivalentes y explica por qué son correctas. [Referencia oficial](https://git-scm.com/docs/git-tag).
