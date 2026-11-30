@@ -1,11 +1,5 @@
 <!doctype html>
-<!-- CURSO_WEB_DOC_HTML v1
-     Archivo: GIT y GITHUB/Proyectos/04. Centro de Laboratorios Git/index.html
-     Título: Centro de Laboratorios y Proyectos Reales Git
-     Propósito: guía ejecutable con scripts desechables (Windows PowerShell y Bash)
-                para practicar Git Repository Manager, Rescue Center, Team Collaboration,
-                CI/CD Pipeline y Professional Workflow sin tocar el repo principal.
--->
+<!-- Centro de prácticas de Git real. Cada bloque trabaja sobre un repositorio temporal. -->
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -13,166 +7,206 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Centro de laboratorios reales Git con repositorios desechables, remoto bare offline y rúbrica de verificación." />
   <title>Centro de Laboratorios Git | Git y GitHub</title>
-  <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
-  <link rel="stylesheet" href="../Recursos/CSS/git-hud.css" />
-  <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
-  <script src="../Recursos/JS/git-hud.js" defer></script>
-  <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
+  <!-- Las hojas de los módulos dan al laboratorio la misma base y las mismas clases de presentación. -->
+  <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/slides-engine.css">
+  <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-polish.css">
+  <!-- La fuente local mantiene los rótulos de la ruta disponibles sin red. -->
+  <link rel="stylesheet" href="../Recursos/CSS/git-label-font.css">
+  <!-- Los estilos locales se limitan al índice y a los renglones de comandos. -->
   <link rel="stylesheet" href="estilos.css">
-  <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
-  <link rel="stylesheet" href="../Recursos/CSS/git-practice.css">
+  <link rel="icon" href="../../RESOURCES COURSE/assets/icons/git.svg" type="image/svg+xml">
 </head>
-<body class="git-course-page">
-  <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
-  <main>
-    <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
-    <header class="git-practice">
-      <h1>Centro de Laboratorios Git</h1>
-      <p>Ejecuta un laboratorio por vez en una carpeta temporal nueva. Los ejemplos de terminal actúan sobre el directorio que tengas abierto.</p>
-      <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
-      <nav aria-label="Navegación">
-        <a href="../Proyectos/index.html">Proyectos</a>
-        <a href="../Ejercicios/index.html">Ejercicios</a>
-        <a href="../Documentacion/index.html">Apuntes</a>
-        <a href="documentacion/01-guia-construccion.md">Guía del centro</a>
+<body class="jr-unified lab-page" data-theme="rose">
+  <!-- El mismo contenedor de los módulos alinea barra, portada y prácticas a un ancho común. -->
+  <main class="jr-app-shell">
+    <nav class="jr-top-nav" aria-label="Navegación del curso">
+      <span class="git-card-label">Git y GitHub</span>
+      <div class="jr-nav-right">
+        <!-- Los botones usan las paletas del módulo. aria-pressed señala la selección incluso sin color. -->
+        <div class="theme-dots" role="group" aria-label="Color del laboratorio">
+          <button class="theme-dot" type="button" data-set-theme="cyan" aria-label="Cian" aria-pressed="false"></button>
+          <button class="theme-dot" type="button" data-set-theme="purple" aria-label="Morado" aria-pressed="false"></button>
+          <button class="theme-dot" type="button" data-set-theme="emerald" aria-label="Esmeralda" aria-pressed="false"></button>
+          <button class="theme-dot" type="button" data-set-theme="amber" aria-label="Ámbar" aria-pressed="false"></button>
+          <button class="theme-dot active" type="button" data-set-theme="rose" aria-label="Rosa" aria-pressed="true"></button>
+        </div>
+        <a class="jr-nav-link" href="../index.html">🔀 Git y GitHub</a>
+        <a class="jr-nav-link" href="../Documentacion/index.html">📘 Apuntes</a>
+        <a class="jr-nav-link" href="../Proyectos/index.html">🚀 Proyectos</a>
+        <a class="jr-nav-link primary" href="../../index.html">🏠 Portal Principal</a>
+      </div>
+    </nav>
+    <!-- La portada utiliza la jerarquía tipográfica de las presentaciones. -->
+    <header class="jr-hero">
+      <div class="git-card-heading"><h1 class="git-card-title">Centro de Laboratorios Git</h1><span class="git-card-label">Laboratorios</span></div>
+      <p class="git-card-description">Ejecuta un laboratorio por vez en una carpeta temporal nueva. Los ejemplos de terminal actúan sobre el directorio que tengas abierto.</p>
+      <nav class="lab-links" aria-label="Recursos del laboratorio">
+        <a class="jr-nav-link primary" href="#preparacion">Preparar mi entorno</a>
+        <a class="jr-nav-link" href="../Ejercicios/index.html">Ejercicios</a>
+        <a class="jr-nav-link" href="documentacion/01-guia-construccion.md">Guía del centro</a>
       </nav>
     </header>
-    <section class="git-practice">
-      <h2>Preparar una carpeta segura</h2>
+    <!-- Los enlaces por fragmento permiten saltar a cada actividad y volver al índice con el historial. -->
+    <nav class="jr-doc-slides lab-index" id="indice-practicas" aria-labelledby="titulo-practicas">
+      <div class="jr-slides-bar git-card-heading"><h2 class="git-card-title" id="titulo-practicas">Prácticas disponibles</h2><span class="git-card-label">Índice</span></div>
+      <ul>
+        <li><a class="jr-nav-link" href="#fundamentos">Fundamentos</a></li>
+        <li><a class="jr-nav-link" href="#configuracion">Configuración</a></li>
+        <li><a class="jr-nav-link" href="#historial">Historial</a></li>
+        <li><a class="jr-nav-link" href="#remotos">Remotos</a></li>
+        <li><a class="jr-nav-link" href="#ramas">Ramas</a></li>
+        <li><a class="jr-nav-link" href="#conflictos">Conflictos</a></li>
+        <li><a class="jr-nav-link" href="#recuperacion">Recuperación</a></li>
+        <li><a class="jr-nav-link" href="#colaboracion">Colaboración</a></li>
+        <li><a class="jr-nav-link" href="#seguridad">Seguridad</a></li>
+        <li><a class="jr-nav-link" href="#automatizacion">Automatización</a></li>
+        <li><a class="jr-nav-link" href="#internos">Internos</a></li>
+        <li><a class="jr-nav-link" href="#entrega">Entrega</a></li>
+      </ul>
+    </nav>
+    <section class="jr-card lab-step" id="preparacion">
+      <h2 class="git-card-title">Preparar una carpeta segura</h2>
       <h3>PowerShell</h3>
-        <div class="command"><code>$lab = Join-Path $env:TEMP ('curso-git-' + [guid]::NewGuid().ToString('N'))</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>$repo = Join-Path $lab 'repo'; [IO.Directory]::CreateDirectory($repo) | Out-Null; Set-Location -LiteralPath $repo -ErrorAction Stop</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git init -b main</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git config --local user.name 'Estudiante Lab'</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git config --local user.email 'laboratorio@example.invalid'</code><button type="button" class="copy-btn">Copiar</button></div>
+        <div class="command"><code>$lab = Join-Path $env:TEMP ('curso-git-' + [guid]::NewGuid().ToString('N'))</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>$repo = Join-Path $lab 'repo'; [IO.Directory]::CreateDirectory($repo) | Out-Null; Set-Location -LiteralPath $repo -ErrorAction Stop</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git init -b main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.name 'Estudiante Lab'</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.email 'laboratorio@example.invalid'</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       <h3>Git Bash, Linux o macOS</h3>
-        <div class="command"><code>lab=$(mktemp -d) &amp;&amp; mkdir "$lab/repo" &amp;&amp; cd "$lab/repo" &amp;&amp; git init -b main &amp;&amp; git config --local user.name 'Estudiante Lab' &amp;&amp; git config --local user.email 'laboratorio@example.invalid'</code><button type="button" class="copy-btn">Copiar</button></div>
+        <div class="command"><code>lab=$(mktemp -d) &amp;&amp; mkdir "$lab/repo" &amp;&amp; cd "$lab/repo" &amp;&amp; git init -b main &amp;&amp; git config --local user.name 'Estudiante Lab' &amp;&amp; git config --local user.email 'laboratorio@example.invalid'</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       <p>Comprueba la ruta mostrada por <code>git rev-parse --show-toplevel</code>. Los comandos de reset, borrado o publicación se reservan para estas copias.</p>
-      <p id="copy-state" role="status"></p>
     </section>
-    <section class="git-practice">
-      <h2>Fundamentos</h2>
+    <section class="jr-card lab-step" id="fundamentos">
+      <h2 class="git-card-title">Fundamentos</h2>
       <p><strong>Objetivo</strong> Comprueba qué snapshot se preparó.</p>
       <p><strong>Preparación</strong> Escribe un README de ejemplo en la carpeta temporal antes de preparar y vuelve a editarlo después de preparar.</p>
-        <div class="command"><code>git status --short</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git add -- README.md</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git diff --cached --name-status</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git commit -m "docs: inicia laboratorio"</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git show --stat HEAD</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> El commit contiene la versión preparada. La segunda edición queda en el árbol de trabajo.</p>
+        <div class="command"><code>git status --short</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git add -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git diff --cached --name-status</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git commit -m "docs: inicia laboratorio"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git show --stat HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> El commit contiene la versión preparada. La segunda edición queda en el árbol de trabajo.</p>
     </section>
-    <section class="git-practice">
-      <h2>Configuración</h2>
+    <section class="jr-card lab-step" id="configuracion">
+      <h2 class="git-card-title">Configuración</h2>
       <p><strong>Objetivo</strong> Localiza el origen de la identidad.</p>
       <p><strong>Preparación</strong> Ejecuta el bloque de inicio en un repositorio temporal nuevo.</p>
-        <div class="command"><code>git config --show-scope --show-origin --get user.name</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git -c user.name=Temporal config --get user.name</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git config --local --get user.name</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> La consulta temporal muestra Temporal; el valor local sigue siendo Estudiante Lab.</p>
+        <div class="command"><code>git config --show-scope --show-origin --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git -c user.name=Temporal config --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> La consulta temporal muestra Temporal; el valor local sigue siendo Estudiante Lab.</p>
     </section>
-    <section class="git-practice">
-      <h2>Historial</h2>
+    <section class="jr-card lab-step" id="historial">
+      <h2 class="git-card-title">Historial</h2>
       <p><strong>Objetivo</strong> Relaciona padre y snapshot.</p>
       <p><strong>Preparación</strong> Confirma README.md y un segundo cambio antes de consultar.</p>
-        <div class="command"><code>git log --graph --oneline --all</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git show -s --format=%P HEAD</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git diff HEAD~1 HEAD -- README.md</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> HEAD tiene un padre; diff muestra el cambio entre las revisiones seleccionadas.</p>
+        <div class="command"><code>git log --graph --oneline --all</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git show -s --format=%P HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git diff HEAD~1 HEAD -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> HEAD tiene un padre; diff muestra el cambio entre las revisiones seleccionadas.</p>
     </section>
-    <section class="git-practice">
-      <h2>Remotos</h2>
+    <section class="jr-card lab-step" id="remotos">
+      <h2 class="git-card-title">Remotos</h2>
       <p><strong>Objetivo</strong> Inspecciona un servidor bare sin internet.</p>
       <p><strong>Preparación</strong> En una carpeta temporal nueva crea el remoto al lado del repositorio actual y confirma un archivo en main.</p>
-        <div class="command"><code>git init --bare -b main ../origin.git</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git remote add origin ../origin.git</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git push -u origin main</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git fetch origin</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git branch -vv</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> La rama main muestra upstream origin/main. El push solo apunta a un directorio local.</p>
+        <div class="command"><code>git init --bare -b main ../origin.git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git remote add origin ../origin.git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git push -u origin main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git fetch origin</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git branch -vv</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> La rama main muestra upstream origin/main. El push solo apunta a un directorio local.</p>
     </section>
-    <section class="git-practice">
-      <h2>Ramas</h2>
+    <section class="jr-card lab-step" id="ramas">
+      <h2 class="git-card-title">Ramas</h2>
       <p><strong>Objetivo</strong> Compara una fusión explícita con avance directo.</p>
       <p><strong>Preparación</strong> Confirma un README en main, abre feature y confirma un cambio adicional en ella.</p>
-        <div class="command"><code>git switch main</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git merge-base main feature</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git merge --no-ff --no-edit feature</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git show -s --format=%P HEAD</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> La base común es el commit inicial; la última línea contiene dos padres.</p>
+        <div class="command"><code>git switch main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git merge-base main feature</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git merge --no-ff --no-edit feature</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git show -s --format=%P HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> La base común es el commit inicial; la última línea contiene dos padres.</p>
     </section>
-    <section class="git-practice">
-      <h2>Conflictos</h2>
+    <section class="jr-card lab-step" id="conflictos">
+      <h2 class="git-card-title">Conflictos</h2>
       <p><strong>Objetivo</strong> Inspecciona add/add antes de resolver.</p>
       <p><strong>Preparación</strong> En dos ramas a partir del primer commit, crea el mismo archivo config.txt con distinto contenido y confirma. Regresa a main; la otra rama debe llamarse feature.</p>
-        <div class="command"><code>git merge --no-edit feature</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git ls-files -u</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code># Edita config.txt y conserva una resolución útil antes de continuar.</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git add -- config.txt</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git diff --cached --check</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git commit -m "Integra configuración"</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> Antes de preparar hay dos etapas, 2 y 3. Luego desaparecen y el commit conserva la resolución.</p>
+        <div class="command"><code>git merge --no-edit feature</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git ls-files -u</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code># Edita config.txt y conserva una resolución útil antes de continuar.</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git add -- config.txt</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git diff --cached --check</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git commit -m "Integra configuración"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> Antes de preparar hay dos etapas, 2 y 3. Luego desaparecen y el commit conserva la resolución.</p>
     </section>
-    <section class="git-practice">
-      <h2>Recuperación</h2>
+    <section class="jr-card lab-step" id="recuperacion">
+      <h2 class="git-card-title">Recuperación</h2>
       <p><strong>Objetivo</strong> Cancela una eliminación preparada conservando el archivo físico.</p>
       <p><strong>Preparación</strong> Confirma una ruta app.js de ejemplo. Ejecuta los comandos de recuperación únicamente en el repositorio de práctica.</p>
-        <div class="command"><code>git rm --cached -- app.js</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git diff --cached --name-status</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git restore --staged -- app.js</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git status --short</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> La primera salida indica D para app.js. Después de restore, el archivo permanece y la eliminación desaparece.</p>
+        <div class="command"><code>git rm --cached -- app.js</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git diff --cached --name-status</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git restore --staged -- app.js</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git status --short</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> La primera salida indica D para app.js. Después de restore, el archivo permanece y la eliminación desaparece.</p>
     </section>
-    <section class="git-practice">
-      <h2>Colaboración</h2>
+    <section class="jr-card lab-step" id="colaboracion">
+      <h2 class="git-card-title">Colaboración</h2>
       <p><strong>Objetivo</strong> Compara trabajo concurrente en dos clones.</p>
       <p><strong>Preparación</strong> Completa la práctica de remotos y clona el mismo bare en otra carpeta. Configura allí la identidad local. Crea un commit distinto en cada clon y publica el segundo primero.</p>
-        <div class="command"><code>git fetch origin</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git rev-list --left-right --count HEAD...origin/main</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git merge --no-edit origin/main</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git push origin main</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> Antes de integrar hay commits exclusivos en ambos lados; después se conservan ambos cambios.</p>
+        <div class="command"><code>git fetch origin</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git rev-list --left-right --count HEAD...origin/main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git merge --no-edit origin/main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git push origin main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> Antes de integrar hay commits exclusivos en ambos lados; después se conservan ambos cambios.</p>
     </section>
-    <section class="git-practice">
-      <h2>Seguridad</h2>
+    <section class="jr-card lab-step" id="seguridad">
+      <h2 class="git-card-title">Seguridad</h2>
       <p><strong>Objetivo</strong> Distingue exclusión y rastreo.</p>
       <p><strong>Preparación</strong> Crea .gitignore con la regla .env y un .env con un marcador ficticio. No uses una credencial.</p>
-        <div class="command"><code>git check-ignore -v --no-index -- .env</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git ls-files -- .env</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git status --short --ignored</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> Se muestra la regla; ls-files queda vacío y status puede mostrar !! para .env.</p>
+        <div class="command"><code>git check-ignore -v --no-index -- .env</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git ls-files -- .env</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git status --short --ignored</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> Se muestra la regla; ls-files queda vacío y status puede mostrar !! para .env.</p>
     </section>
     <!-- El id estable permite vincular esta práctica desde el módulo de CI. -->
-    <section class="git-practice" id="automatizacion">
-      <h2>Automatización</h2>
+    <section class="jr-card lab-step" id="automatizacion">
+      <h2 class="git-card-title">Automatización</h2>
       <p><strong>Objetivo</strong> Reproduce validaciones en una copia de práctica.</p>
       <p><strong>Preparación</strong> Abre la raíz del curso y comprueba <code>node --version</code> (22 o superior). Crea una carpeta temporal aparte con un archivo <code>index.html</code> que enlace a un <code>detalle.html</code> inexistente. Usa <code>--root</code> con la ruta de esa carpeta para validar solo el caso. Crea después <code>detalle.html</code> y repite el mismo comando.</p>
-        <div class="command"><code>node scripts/check-links.cjs --root "RUTA_A_LA_CARPETA_TEMPORAL"</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>node scripts/check-frontend-syntax.cjs</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> El verificador de enlaces identifica la ruta. Tras corregirla, la ejecución vuelve a salir con código 0.</p>
+        <div class="command"><code>node scripts/check-links.cjs --root "RUTA_A_LA_CARPETA_TEMPORAL"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>node scripts/check-frontend-syntax.cjs</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> El verificador de enlaces identifica la ruta. Tras corregirla, la ejecución vuelve a salir con código 0.</p>
     </section>
-    <section class="git-practice">
-      <h2>Internos</h2>
+    <section class="jr-card lab-step" id="internos">
+      <h2 class="git-card-title">Internos</h2>
       <p><strong>Objetivo</strong> Localiza árboles y blobs de un commit.</p>
       <p><strong>Preparación</strong> Confirma dos archivos con exactamente el mismo contenido en un repositorio de práctica.</p>
-        <div class="command"><code>git symbolic-ref HEAD</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git cat-file -p HEAD</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git ls-tree HEAD</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git fsck</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> El commit apunta al árbol y ambas rutas comparten el identificador del blob. fsck termina sin fallos de integridad.</p>
+        <div class="command"><code>git symbolic-ref HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git cat-file -p HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git ls-tree HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git fsck</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> El commit apunta al árbol y ambas rutas comparten el identificador del blob. fsck termina sin fallos de integridad.</p>
     </section>
-    <section class="git-practice">
-      <h2>Entrega</h2>
+    <section class="jr-card lab-step" id="entrega">
+      <h2 class="git-card-title">Entrega</h2>
       <p><strong>Objetivo</strong> Crea una etiqueta anotada en una carpeta temporal.</p>
       <p><strong>Preparación</strong> Parte de un repositorio aislado iniciado con el bloque de seguridad. Confirma la primera versión antes de etiquetarla.</p>
-        <div class="command"><code>git tag -a v1.0.0 -m "Primera versión"</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git cat-file -t v1.0.0</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>git show --stat v1.0.0</code><button type="button" class="copy-btn">Copiar</button></div>
-      <p><strong>Resultado esperado</strong> El tipo es tag, y git show permite inspeccionar tanto la etiqueta como su commit.</p>
+        <div class="command"><code>git tag -a v1.0.0 -m "Primera versión"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git cat-file -t v1.0.0</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git show --stat v1.0.0</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p class="lab-result"><strong>Resultado esperado</strong> El tipo es tag, y git show permite inspeccionar tanto la etiqueta como su commit.</p>
     </section>
-    <section class="git-practice">
-      <h2>Verificaciones reproducibles</h2>
+    <section class="jr-card">
+      <h2 class="git-card-title">Verificaciones reproducibles</h2>
       <p>Desde la raíz del curso, ejecuta <code>node --test scripts/git-labs.test.cjs</code>. La suite crea copias temporales, utiliza Git real y verifica las operaciones sobre esas copias.</p>
     </section>
+    <!-- Región persistente que anuncia el resultado de copiar desde cualquier laboratorio. -->
+    <p class="lab-copy-status" id="copy-state" role="status" aria-atomic="true"></p>
+    <nav class="lab-links" aria-label="Continuar desde el laboratorio">
+      <a class="jr-nav-link" href="#indice-practicas">Volver a las prácticas</a>
+      <a class="jr-nav-link" href="../index.html">Volver al curso de Git y GitHub</a>
+      <!-- El siguiente curso comienza en su índice para que el estudiante pueda seguir el orden de sus módulos. -->
+      <a class="jr-nav-link primary" href="../../HTML%20y%20CSS/index.html">Continuar a HTML y CSS <span aria-hidden="true">→</span></a>
+    </nav>
   </main>
   <!-- Este script usa los controles anteriores una vez creados en el documento. -->
   <script src="actividad.js"></script>

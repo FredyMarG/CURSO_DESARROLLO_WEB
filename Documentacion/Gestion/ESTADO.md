@@ -5,7 +5,7 @@
 - **Curso en foco:** Git y GitHub. Los resultados de H-067 a H-080 están en [AUDITORIAS.md](AUDITORIAS.md) y el [inventario](INVENTARIO_GIT.md). La retirada de Python ya cuenta con aprobación técnica.
 - **Línea base educativa:** 56 pruebas Node/Git, 522 comprobaciones de navegador por HTTP y 47 aperturas HTML mediante `file://` en Auditoría 22.
 - **Validación posterior:** 59 pruebas Node/Git incluida la regresión del Gestor de Tareas. Chrome recorrió los 13 módulos, las 19 fichas y los seis proyectos. Se ejecutaron los 26 bloques de módulos y las 12 variantes de proyectos en PowerShell 5.1 y Git Bash.
-- **Responsables:** Codex como IA ejecutora y ChatGPT como IA auditora. Pendiente aprobación del contenido corregido. Después se abre la fase visual del piloto según D-008, con propuesta previa a cualquier cambio visual compartido.
+- **Responsables:** Codex como IA ejecutora y ChatGPT como IA auditora. La Auditoría 25 reconoce H-067 a H-080 y la CI del commit `eec6b26`. La [propuesta visual del piloto](AUDITORIAS.md) queda presentada para aprobación visual y revisión técnica. H-081 a H-083 y la aprobación integral siguen pendientes.
 
 
 ---

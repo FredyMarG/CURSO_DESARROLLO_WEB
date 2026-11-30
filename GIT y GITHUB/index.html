@@ -12,6 +12,8 @@
     <link rel="icon" type="image/svg+xml" href="../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Plantilla base compartida de superficies y accesibilidad de la academia. -->
     <link rel="stylesheet" href="../RESOURCES COURSE/plantilla/course-layout.css">
+    <!-- El índice usa la misma copia local de Outfit que Laboratorios y Documentación. -->
+    <link rel="stylesheet" href="Recursos/CSS/git-label-font.css">
     <!-- Hoja de estilos propia del índice trasladada a Recursos/CSS/git-portal.css (H-041) y comentada línea por línea. -->
     <link rel="stylesheet" href="Recursos/CSS/git-portal.css">
     <!-- Controlador compartido de progreso y lectura de estado del curso. -->
@@ -42,8 +44,8 @@
                 </nav>
             </div>
             <div class="git-hero">
-                <h1>Git y GitHub</h1>
-                <p class="git-hero-lead">Practica control de versiones, colaboración y entregas desde tu primer commit hasta el diagnóstico de incidentes, sin requerir conocimientos previos de programación.</p>
+                <div class="git-card-heading"><h1 class="git-card-title">Git y GitHub</h1><span class="git-card-label">Índice</span></div>
+                <p class="git-hero-lead git-card-description">Practica control de versiones, colaboración y entregas desde tu primer commit hasta el diagnóstico de incidentes, sin requerir conocimientos previos de programación.</p>
                 <p><a class="git-resume-btn" data-git-resume hidden>Continuar el último módulo</a></p>
             </div>
         </header>
@@ -99,33 +101,41 @@
             <ol class="course-module-grid">
                 <li>
                     <a href="Fundamentos/01-introduccion-y-configuracion/index.html">
-                        <strong>01. Introducción y configuración</strong>
-                        <span class="course-level" data-level="fundamentos">Fundamentos</span>
-                        <p>Distinguir Git de GitHub y localizar la configuración efectiva.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">01. Introducción y configuración</strong>
+                            <span class="course-level git-card-label" data-level="fundamentos">Fundamentos</span>
+                        </div>
+                        <p class="git-card-description">Distinguir Git de GitHub y localizar la configuración efectiva.</p>
                         <small data-course-progress="GIT y GITHUB/01. Introduccion y Configuracion/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Fundamentos/02-primer-repositorio-y-commits/index.html">
-                        <strong>02. Primer repositorio y commits</strong>
-                        <span class="course-level" data-level="fundamentos">Fundamentos</span>
-                        <p>Separar disco, índice y commit mediante un snapshot.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">02. Primer repositorio y commits</strong>
+                            <span class="course-level git-card-label" data-level="fundamentos">Fundamentos</span>
+                        </div>
+                        <p class="git-card-description">Separar disco, índice y commit mediante un snapshot.</p>
                         <small data-course-progress="GIT y GITHUB/02. Primer Repositorio y Commits/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Fundamentos/03-repositorios-remotos-y-github/index.html">
-                        <strong>03. Repositorios remotos y GitHub</strong>
-                        <span class="course-level" data-level="fundamentos">Fundamentos</span>
-                        <p>Separar Git local, remoto y referencias descargadas.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">03. Repositorios remotos y GitHub</strong>
+                            <span class="course-level git-card-label" data-level="fundamentos">Fundamentos</span>
+                        </div>
+                        <p class="git-card-description">Separar Git local, remoto y referencias descargadas.</p>
                         <small data-course-progress="GIT y GITHUB/03. Repositorios Remotos y GitHub/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Fundamentos/04-ramas-y-merge/index.html">
-                        <strong>04. Ramas y merge</strong>
-                        <span class="course-level" data-level="fundamentos">Fundamentos</span>
-                        <p>Representar ramas como referencias e integrar con avance rápido.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">04. Ramas y merge</strong>
+                            <span class="course-level git-card-label" data-level="fundamentos">Fundamentos</span>
+                        </div>
+                        <p class="git-card-description">Representar ramas como referencias e integrar con avance rápido.</p>
                         <small data-course-progress="GIT y GITHUB/04. Ramas y Merge/index.html">Consultar presentación</small>
                     </a>
                 </li>
@@ -138,41 +148,51 @@
             <ol class="course-module-grid" start="5">
                 <li>
                     <a href="Intermedio/05-resolucion-de-conflictos/index.html">
-                        <strong>05. Resolución de conflictos</strong>
-                        <span class="course-level" data-level="intermedio">Intermedio</span>
-                        <p>Distinguir base, ours y theirs cuando ambas ramas cambian una ruta.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">05. Resolución de conflictos</strong>
+                            <span class="course-level git-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="git-card-description">Distinguir base, ours y theirs cuando ambas ramas cambian una ruta.</p>
                         <small data-course-progress="GIT y GITHUB/05. Resolucion de Conflictos/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Intermedio/06-deshacer-cambios-y-stash/index.html">
-                        <strong>06. Deshacer cambios y stash</strong>
-                        <span class="course-level" data-level="intermedio">Intermedio</span>
-                        <p>Elegir restore, reset, revert o stash según qué se debe conservar.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">06. Deshacer cambios y stash</strong>
+                            <span class="course-level git-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="git-card-description">Elegir restore, reset, revert o stash según qué se debe conservar.</p>
                         <small data-course-progress="GIT y GITHUB/06. Deshacer Cambios y Stash/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Intermedio/07-rebase-e-historial-limpio/index.html">
-                        <strong>07. Rebase e historial limpio</strong>
-                        <span class="course-level" data-level="intermedio">Intermedio</span>
-                        <p>Reproducir cambios sobre otra base y comprobar su identidad nueva.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">07. Rebase e historial limpio</strong>
+                            <span class="course-level git-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="git-card-description">Reproducir cambios sobre otra base y comprobar su identidad nueva.</p>
                         <small data-course-progress="GIT y GITHUB/07. Rebase e Historial Limpio/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Intermedio/08-pull-requests-y-colaboracion/index.html">
-                        <strong>08. Pull requests y colaboración</strong>
-                        <span class="course-level" data-level="intermedio">Intermedio</span>
-                        <p>Coordinar un PR con roles, revisiones y condiciones de integración.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">08. Pull requests y colaboración</strong>
+                            <span class="course-level git-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="git-card-description">Coordinar un PR con roles, revisiones y condiciones de integración.</p>
                         <small data-course-progress="GIT y GITHUB/08. Pull Requests y Colaboracion/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Intermedio/09-flujos-de-trabajo-y-versionado/index.html">
-                        <strong>09. Flujos de trabajo y versionado</strong>
-                        <span class="course-level" data-level="intermedio">Intermedio</span>
-                        <p>Distinguir flujo de equipo, SemVer, tags y publicación.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">09. Flujos de trabajo y versionado</strong>
+                            <span class="course-level git-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="git-card-description">Distinguir flujo de equipo, SemVer, tags y publicación.</p>
                         <small data-course-progress="GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html">Consultar presentación</small>
                     </a>
                 </li>
@@ -185,33 +205,41 @@
             <ol class="course-module-grid" start="10">
                 <li>
                     <a href="Avanzado/10-git-avanzado/index.html">
-                        <strong>10. Git avanzado</strong>
-                        <span class="course-level" data-level="avanzado">Avanzado</span>
-                        <p>Reducir el rango de una regresión y contrastar evidencia de distintos comandos.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">10. Git avanzado</strong>
+                            <span class="course-level git-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="git-card-description">Reducir el rango de una regresión y contrastar evidencia de distintos comandos.</p>
                         <small data-course-progress="GIT y GITHUB/10. Git Avanzado/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Avanzado/11-seguridad-y-buenas-practicas/index.html">
-                        <strong>11. Seguridad y buenas prácticas</strong>
-                        <span class="course-level" data-level="avanzado">Avanzado</span>
-                        <p>Separar rastreo, exclusión, credenciales y respuesta a incidentes.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">11. Seguridad y buenas prácticas</strong>
+                            <span class="course-level git-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="git-card-description">Separar rastreo, exclusión, credenciales y respuesta a incidentes.</p>
                         <small data-course-progress="GIT y GITHUB/11. Seguridad y Buenas Practicas/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Avanzado/12-github-actions-y-ci/index.html">
-                        <strong>12. GitHub Actions y CI/CD</strong>
-                        <span class="course-level" data-level="avanzado">Avanzado</span>
-                        <p>Identificar el primer paso fallido y reproducirlo en una copia.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">12. GitHub Actions y CI/CD</strong>
+                            <span class="course-level git-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="git-card-description">Identificar el primer paso fallido y reproducirlo en una copia.</p>
                         <small data-course-progress="GIT y GITHUB/12. GitHub Actions y CI/index.html">Consultar presentación</small>
                     </a>
                 </li>
                 <li>
                     <a href="Avanzado/13-funcionamiento-interno/index.html">
-                        <strong>13. Funcionamiento interno de Git</strong>
-                        <span class="course-level" data-level="avanzado">Avanzado</span>
-                        <p>Relacionar referencias, snapshots, objetos y padres.</p>
+                        <div class="git-card-heading">
+                            <strong class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">13. Funcionamiento interno de Git</strong>
+                            <span class="course-level git-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="git-card-description">Relacionar referencias, snapshots, objetos y padres.</p>
                         <small data-course-progress="GIT y GITHUB/13. Funcionamiento Interno/index.html">Consultar presentación</small>
                     </a>
                 </li>

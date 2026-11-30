@@ -376,3 +376,135 @@ Se ejecutaron los bloques locales de los **13 módulos en ambas terminales**. En
 **Alcance de verificación:** las operaciones de GitHub con cuenta propia, las pruebas con lector de pantalla y la aprobación educativa independiente quedan pendientes. Los casos reproducidos en terminal usaron remotos locales y configuración de práctica. La revisión de teclado, estructura y foco acredita las comprobaciones descritas para Chrome.
 
 **Decisión de estrategia:** D-006 conserva la separación futura de herramientas avanzadas y gestión. D-008 establece que la fase visual de Git y GitHub empieza tras la aprobación educativa del curso. Antes de tocar recursos visuales compartidos se presentará una propuesta visual y técnica. La réplica en otros cursos queda sujeta a la aprobación integral del modelo.
+
+## Auditoría 25 — Propuesta visual y técnica para Git y GitHub
+
+**Base inventariada:** `eec6b26141b09a86891976ed3e94cdf17550df74`. **IA ejecutora:** Codex. **IA auditora:** ChatGPT, según la instrucción del propietario. La revisión aportada reconoce H-067 a H-080 y confirma la [CI de la Auditoría 23](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46356232094). Se autoriza presentar la propuesta de D-008. La implementación queda condicionada a aprobación visual del propietario y revisión técnica de ChatGPT. La aprobación integral del curso sigue abierta.
+
+### Inventario y diagnóstico visual
+
+El inventario se obtuvo desde el árbol versionado y las referencias HTML/CSS/JS del commit. Los 47 HTML del piloto conservan su ficha individual en [INVENTARIO_GIT.md](INVENTARIO_GIT.md). El portal principal es una superficie adicional, fuera de esos 47. La evaluación visual de esta propuesta se apoya en el código fuente y en el recorrido de navegador de la Auditoría 23.
+
+| Superficie | Inventario y evidencia actual | Propuesta |
+|---|---|---|
+| Portal principal | `index.html`, `RESOURCES COURSE/portal/style.css` y `app.js`. Búsqueda, filtros, tarjetas y progreso global. La cabecera carga Outfit y Fira Code desde Google Fonts. | Mantener catálogo y filtros. Dar prioridad a la búsqueda y a retomar la última actividad. Usar pilas locales para que la tipografía prevista esté disponible sin red. |
+| Inicio y niveles | `GIT y GITHUB/index.html` y `Recursos/CSS/git-portal.css`. La portada reúne ruta, tarjetas, matriz y alcance de las simulaciones. Hay 4 módulos de Fundamentos, 5 de Intermedio y 4 de Avanzado. | Una ruta lineal con tres encabezados y el mismo patrón de tarjeta. Cada nivel muestra entrada, resultado y evaluación asociados en el índice actual. |
+| Presentaciones | Los 13 módulos enlazan motores de diapositivas y estilos propios o compartidos. La vista combina teoría, quiz, práctica y, cuando corresponde, editor con vista previa aislada. | Una cabecera de módulo con ubicación, objetivo y avance dentro de la presentación. Adelantar teoría y práctica de Git. Mantener ejemplos web en la ampliación prevista. |
+| Documentación | Un visor y 13 guías en `Documentacion/apuntes/`, replicadas en `docs-data.js` para apertura offline. El CSS actual oculta el índice lateral por debajo de 1120 px. | Lectura de ancho limitado con selector de guía e índice que se pliegan al estrecharse la pantalla, manteniendo el acceso a los encabezados. Reutilizar los datos y el generador. |
+| Ejercicios y soluciones | Un índice y 19 fichas. Parte de los formularios y solucionarios se genera con `git-exercises.js`, y las prácticas especializadas tienen controladores propios. Ayuda y solución ya usan `details` en varias fichas. | Orden común de objetivo, intento, resultado y ayuda plegada. Mantener las variantes de práctica y ubicar las explicaciones en el contexto de cada error. |
+| Laboratorios | Una vista con 12 bloques prácticos, comandos copiables y guía correspondiente. Los apuntes contienen además laboratorios de módulo. | Señalar entorno, terminal, paso, salida esperada y evidencia. Separar las salidas del comando y conservar las alternativas de copiado. |
+| Proyectos | Galería y seis fichas. Cada proyecto tiene guía y rúbrica. Algunos proyectos usan simuladores con estructura visual propia. | Un encabezado de proyecto con requisito de entrada, guía y rúbrica. Mantener el espacio de cada herramienta y distinguir ensayo de evidencia de terminal. |
+| Evaluaciones | Un índice y tres evaluaciones, una por nivel. El índice expone estado por nivel y criterio de dominio. | Mantener la ficha evaluable y la solución plegada. Separar visualmente el resultado del intento, la evidencia real y la acreditación del dominio. |
+| Progreso y navegación | El portal consulta `curso_web_progress`. `progress-manager.js` usa `curso_web_progress_v1`. `git-recorrido.js` migra rutas y recupera el último módulo. `git-hud.css` coloca navegación fija con tratamiento móvil a 700 px. | Un vocabulario visible de estados sustentado por los datos actuales. Mostrar el conteo con texto. Usar anterior/siguiente cerca del contenido y comprobar que la navegación nunca tapa el foco. |
+
+### Recursos compartidos y estructura propuesta
+
+| Pieza existente | Responsabilidad observada | Propuesta después de aprobar |
+|---|---|---|
+| `RESOURCES COURSE/portal/{style.css,app.js}` e `index.html` raíz | Portal, resultados, filtros, identificadores históricos y reanudación. | Probar primero una composición aislada del portal. Cuando se autorice su integración, adaptar el marcado y las superficies en sus archivos actuales. Conservar filtros, rutas y contrato de progreso. |
+| `RESOURCES COURSE/plantilla/course-layout.css` | Superficies, índices y prácticas genéricas con alias Git ya existentes. | Candidato principal para variables semánticas, contenedores, secciones, tarjetas y controles. Activación explícita por vista piloto para evitar cambios en consumidores existentes. |
+| `plantilla/{slides-engine.js,slides-engine.css,course-polish.js,course-polish.css,course-deck.js,junior-theme.js}` | Motores y capas visuales de presentaciones. El módulo 12 consume `slides-engine` y `course-polish`. | Reutilizar navegación y estados. Inventariar selectores y consumidores de cada motor antes de consolidar una regla. Cualquier cambio compartido requiere regresión de los demás cursos. |
+| `plantilla/{curso-index-template.html,modulo-template.html,documentacion-template.html,ejercicio-template.html}` | Plantillas de referencia para vistas nuevas. | Actualizarlas después de validar el piloto. Reflejar estructura semántica y explicar vínculos entre marcado, estilos y controladores. |
+| `plantilla/{docs-switcher.js,docs-data-generator.js}` e iconos de `assets/icons/` | Navegación entre visores, generación local de apuntes e iconos por tecnología. | Conservar el generador y la paridad del derivado. Usar los seis iconos locales cuando identifiquen un curso o acción con etiqueta. |
+| `academy/{catalog.json,coverage-matrix.json,progress-manager.js,academy-panel.js,academy-panel.css}` | Metadatos, cobertura, almacenamiento y presentación del progreso. | Conservar datos, identificadores, importación y exportación. Evaluar `academy-panel.css` para los estados visibles antes de duplicar componentes. Mantener por separado cualquier futura decisión de migración de datos. |
+| `exercises/ejercicios-neon.*` y `GIT y GITHUB/Recursos/{CSS,JS,Datos}` | Estilos de actividades compartidas y lógica, datos y estilos propios del piloto. | Cotejar contratos y duplicación antes de promover estilos. Los simuladores, validación educativa y datos Git se quedan en su curso. No acoplarlos a la capa de presentación común. |
+
+La estructura propuesta reutiliza las carpetas existentes. `RESOURCES COURSE/plantilla/` albergaría la base y los patrones realmente compartidos, `portal/` y `academy/` conservarían sus responsabilidades actuales, y `GIT y GITHUB/Recursos/CSS/` mantendría el acento y las reglas exclusivas del piloto. No se propone añadir archivos CSS o JS en esta etapa. Las rutas, anclas, `data-*` y claves vigentes se conservan, incluyendo `curso_web_progress`, `curso_web_progress_v1`, `curso_web_last_module`, `curso_git_ultimo_modulo` y `curso_git_ficha_v1_*`. La separación futura de testing, validadores y documentación de gestión se rige por D-006.
+
+### Sistema visual propuesto
+
+**Dirección:** superficies neutras, coral Git para acción principal y azul para foco. El tema claro favorece lectura larga y el oscuro conserva una alternativa para sesiones prolongadas. Se propone respetar `prefers-color-scheme` por defecto y ofrecer «Sistema / Claro / Oscuro» en el ámbito piloto. Si se persiste esa preferencia, su clave queda separada del progreso. Valores propuestos, sujetos a verificación en contexto real.
+
+| Función | Claro | Oscuro |
+|---|---|---|
+| Fondo y superficie | `#F5F7FA` y `#FFFFFF` | `#0C131F` y `#141D2B` |
+| Texto principal y secundario | `#18212D` y `#526173` | `#F0F3F8` y `#B6C2D2` |
+| Botón primario y su texto | `#9B3427` y `#FFFFFF` | `#FF9A81` y `#211612` |
+| Foco y vínculo | `#1459AD` | `#8DBBFF` |
+| Borde funcional | `#6B7788` | `#77869D` |
+| Éxito, aviso y error, sobre superficie | `#176B42`, `#805000`, `#9C2D2D` | `#79D8A6`, `#FFD083`, `#FFA6A6` |
+
+El contraste sRGB calculado de texto del botón primario es 7,21:1 en claro y 8,58:1 en oscuro. El foco sobre superficie alcanza 6,86:1 y 8,61:1. Son mediciones de pares de colores, no una certificación de pantalla. Los enlaces de texto llevan subrayado. Estado, aviso y error combinan etiqueta, texto y señal visual. Objetivo de verificación de accesibilidad WCAG 2.2 AA. [Recomendación WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+
+- **Tipografía y jerarquía:** `system-ui, sans-serif` para interfaz y lectura. `ui-monospace, Consolas, monospace` para comandos. Cuerpo de `1rem` con interlínea 1,6. Escala de títulos `1.25rem`, `1.5rem` y `2rem`, con lectura cercana a `68ch`.
+- **Espaciado:** escala de 4, 8, 12, 16, 24, 32 y 48 px en unidades relativas. Usar 16 px como margen móvil de partida, separación mayor entre etapas y radio base de 8 px en controles y 12 px en tarjetas.
+- **Tarjetas y botones:** tarjetas para un recurso, una decisión o un resultado que requiera su propio contorno. Un botón principal por grupo de acciones, secundarios de menor énfasis y estados normal, hover, foco, pulsado y deshabilitado. Usar enlaces para cambiar de destino y botones para actuar dentro de la página.
+- **Formularios, tablas y código:** etiquetas visibles, error asociado al campo y resultado anunciado al comprobar. Tablas con título, encabezados y desplazamiento acotado cuando sea necesario. Bloques `pre/code` con rótulo de terminal, copia y alternativa manual, con salida separada del texto que se copia.
+- **Menús y progreso:** navegación principal estable, migas donde orienten, anterior/siguiente en orden curricular. Usar `progress` con etiqueta y contador solo si existe un total real, por ejemplo módulos visitados. La aprobación de preguntas y el dominio conservan sus criterios distintos.
+- **Responsive:** una columna base hasta 47,99 rem, dos cuando quepan contenido y navegación desde 48 rem, y tercera columna solo para información complementaria desde 72 rem. Este reparto es inicial. A 320 px, sin desplazamiento horizontal de página. Los bloques largos se desplazan internamente. Usar objetivos táctiles de 44 px como meta de diseño y respetar reducción de movimiento.
+
+### Bocetos de las vistas principales
+
+Los bocetos usan datos ilustrativos y representan el orden de lectura. Las opciones entre corchetes muestran controles previstos. Las rutas y los contenidos siguen siendo los del curso actual.
+
+```text
+PORTAL PRINCIPAL                              INICIO DE GIT Y GITHUB
+┌────────────────────────────────────┐        ┌────────────────────────────────────┐
+│ Academia                  [Tema]  │        │ Academia / Git y GitHub     [Tema] │
+│ Buscar por módulo o tema [______] │        │ Git y GitHub                      │
+│ [Todos] [Git y GitHub] [Proyectos] │        │ [Continuar: Remotos y GitHub]     │
+│ Retomar · Repositorios remotos    │        │ Fundamentos · Módulos 01–04       │
+│ Git y GitHub · 13 módulos         │        │   01 Configuración · Visitado     │
+│ HTML y CSS                        │        │   02 Primer repositorio           │
+│ JavaScript                        │        │ Intermedio · Módulos 05–09        │
+│ Node.js                           │        │ Avanzado · Módulos 10–13          │
+└────────────────────────────────────┘        └────────────────────────────────────┘
+
+PRESENTACIÓN                                  DOCUMENTACIÓN
+┌────────────────────────────────────┐        ┌────────────────────────────────────┐
+│ Git / Fundamentos / Módulo 03     │        │ Git / Apuntes                     │
+│ Repositorios remotos y GitHub     │        │ Buscar guía [______________]      │
+│ Objetivo: distinguir referencias  │        │ Guías        │ Remotos y GitHub   │
+│ Teoría 3 de 7     [‹] [›]         │        │ Configuración│ Ejemplo de fetch   │
+│ fetch, pull y push                │        │ Remotos      │ git fetch origin   │
+│ Tabla · comando · explicación     │        │ Ramas        │ [Copiar comando]    │
+│ [Comprobar] [Abrir práctica]      │        │             [Índice del apunte]    │
+└────────────────────────────────────┘        └────────────────────────────────────┘
+
+EJERCICIO Y SOLUCIONARIO                       LABORATORIO
+┌────────────────────────────────────┐        ┌────────────────────────────────────┐
+│ Git / Intermedio / Ejercicio 09   │        │ Git / Laboratorios / Remotos      │
+│ Resolución de conflictos          │        │ Git local · remoto bare          │
+│ Objetivo y criterio de aprobación │        │ Terminal: [PowerShell] [Git Bash] │
+│ Base | Rama actual | Entrante     │        │ Paso 1 · Preparar carpeta         │
+│ Resolución [________________]     │        │ git init --bare -b main …         │
+│ [Comprobar] Resultado              │        │ [Copiar]                         │
+│ ▸ Pista       ▸ Solución explicada│        │ Salida esperada · Evidencia      │
+└────────────────────────────────────┘        └────────────────────────────────────┘
+
+PROYECTO                                      EVALUACIÓN Y PROGRESO
+┌────────────────────────────────────┐        ┌────────────────────────────────────┐
+│ Git / Proyectos / Repositorio pers.│        │ Git / Evaluaciones                │
+│ Fundamentos · después del módulo 04│       │ Fundamentos · 5 decisiones       │
+│ [Guía] [Rúbrica]                  │        │ [Iniciar evaluación]             │
+│ 1. Preparar   2. Integrar         │        │ Preguntas · Pendiente            │
+│ 3. Publicar en remoto local       │        │ Evidencia · Historial y remoto   │
+│ Entrega: historial y segundo clon  │        │ ▸ Solución explicada             │
+│ [Anterior] [Siguiente]            │        │ [Ver proyecto de Fundamentos]    │
+└────────────────────────────────────┘        └────────────────────────────────────┘
+```
+
+En móvil, cada marco pasa a una columna. En documentación, «Guías» e «Índice del apunte» aparecen antes del texto mediante desplegables. En formularios, el orden de tabulación sigue el de lectura. La navegación anterior/siguiente va después de la actividad y los resultados aparecen junto a su control.
+
+### Hallazgos abiertos y evidencias requeridas
+
+| ID | Evidencia y alcance | Corrección y prueba de cierre |
+|---|---|---|
+| H-081 · Pedagógico · P2 | En `GIT y GITHUB/Documentacion/actividad.js` L149, «Calcula cells a partir del estado disponible» repite un patrón que omite cómo se separan las celdas. El mismo problema se observa en comentarios repetidos sobre fondos del visor. | Revisar HTML, CSS y JS por vista y agrupar instrucciones solo si representan un mismo concepto. Ejemplo para el lector: «Quita las barras externas de la fila, corta por las barras internas y limpia el relleno de cada celda para obtener el texto que se mostrará en la tabla». Revisar entradas, ramas, ciclos, métodos, eventos/DOM, alcance y efectos. Contrastar comportamiento antes y después y pedir revisión humana de la explicación. |
+| H-082 · Documentación y verificación · P2 | La Auditoría 23 verificó remotos locales, simulaciones y su propia CI de repositorio. Sigue abierta la práctica del estudiante con una cuenta de GitHub. | Identificar en cada actividad «Git local», «Simulación» o «GitHub real». Para la tercera, documentar conexión, cuenta, repositorio desechable y rol. Comprobar autenticación y push a un repositorio propio, apertura y revisión de PR con roles autorizados, ejecución e inspección de Actions, y publicación de una etiqueta o Release de práctica cuando se autorice. Cambiar reglas, fusionar o publicar requiere autorización para ese repositorio. Registrar alcance, salida y evidencia sin credenciales ni datos privados. |
+| H-083 · Accesibilidad · P2 | La Auditoría 23 verificó teclado, foco del lector y reflujo en Chrome. Sigue pendiente un recorrido con lector de pantalla. | Probar NVDA en Windows con Firefox o Chrome y, cuando se disponga, VoiceOver en Safari móvil. Recorrer portal, nivel, presentación, apunte, ejercicio, ayuda, laboratorio, proyecto, evaluación y reanudación. Registrar combinación y versión, texto anunciado, destino del foco y resultado. Verificar nombres, roles, estados, encabezados, tablas, cambios de diapositiva, avisos de error y de progreso, retorno desde desplegables y ausencia de trampas o foco oculto. |
+
+### Estrategia, riesgos y pruebas de aceptación
+
+1. **Aprobación previa.** Revisar paleta, temas, jerarquía, fichas y alcance del portal con el propietario. ChatGPT revisa dependencias, accesibilidad, preservación de rutas y aislamiento de estilos. Registrar ambos resultados antes de implementar.
+2. **Piloto acotado.** Después de aprobar, comenzar por inicio, una presentación, visor, un ejercicio con solución y una evaluación. Mantener HTML, CSS y JavaScript del curso, sin dependencias externas nuevas. Cotejar títulos, orden, HTML semántico y criterios de aprendizaje antes de extender a las demás vistas. H-081 se trabaja por componente con muestreo humano y revisión de las instrucciones tocadas.
+3. **Extensión y reutilización.** Aplicar el patrón a los tres niveles, laboratorios, proyectos, progreso y navegación. Medir duplicación y peso antes de mover una regla a la capa común. Integrar el portal compartido con permiso específico y cambios activados solo donde corresponda. Comparar búsqueda, filtros, progreso, rutas bajo prefijo y navegación de los demás cursos contra la línea base.
+4. **Validación antes de adopción.** Ejecutar los validadores y suites existentes de AGENTS, más comparación de contenidos y rutas, pruebas con datos guardados antes del cambio, importación/exportación, teclado y lectores de pantalla. Cubrir 320, 375, 768, 1024 y 1440 px, zoom 200 %, temas, movimiento reducido y errores/estados vacíos. Verificar `file://` y HTTP local con red bloqueada donde corresponda. Medir bytes CSS/JS, solicitudes y tiempos de recorridos representativos antes y después, y revisar cualquier regresión.
+
+**Riesgos prioritarios:** un selector global puede cambiar otros cursos, un componente fijo puede ocultar el foco, un cambio de clave puede perder progreso y una nueva carga remota puede degradar el uso offline. Los controles previstos son activación por vista, comparaciones visuales y funcionales, datos persistidos de prueba y bloqueo de red en navegador. H-082 exige autorización separada para cualquier operación real de cuenta. La etiqueta `git-github-v1.0.0` permanece pendiente de aprobación integral.
+
+### Ajuste puntual solicitado para el Centro de Laboratorios
+
+El propietario pidió que el laboratorio siguiera la misma interfaz de los módulos. El centro utiliza las hojas de presentación existentes y sus clases de barra superior, portada, panel y botón. La variante inicial es rosa y el selector ofrece las cinco paletas de los módulos. El índice conserva sus 12 accesos y cada comando comunica si se copió o quedó seleccionado. El ajuste de la interfaz reside en los tres archivos existentes del centro.
+
+Se compararon con la base los 52 textos de comando y se verificaron los 12 accesos. Una prueba aislada de JavaScript comprobó el cambio de paleta, el estado del selector, las dos rutas de copia y la restauración de la etiqueta. Los validadores de enlaces, catálogo y sintaxis terminaron sin errores. Enlaces conserva dos advertencias de rutas de ejemplo. Chrome superó 544 comprobaciones, incluido el reflujo del laboratorio a 320, 375, 768, 1024 y 1440 px. La revisión con lector de pantalla sigue en H-083. La propuesta general permanece abierta.

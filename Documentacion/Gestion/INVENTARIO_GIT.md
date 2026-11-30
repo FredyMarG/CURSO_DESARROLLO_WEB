@@ -7,6 +7,14 @@
 
 > **Auditoría 23:** la columna final actualiza los 123 registros. Los recuentos de comentarios describen el material y su suficiencia pedagógica queda sujeta a revisión independiente. Consulta la evidencia de terminal, navegador y regresión en [AUDITORIAS.md](AUDITORIAS.md).
 
+**Recursos añadidos después de la línea base:** los tres archivos siguientes corresponden a la tipografía local de los rótulos del índice, Laboratorios y Documentación. Los 123 registros históricos se conservan debajo.
+
+| Archivo | Responsabilidad y evidencia |
+|---|---|
+| `GIT y GITHUB/Recursos/CSS/git-label-font.css` | Define la cara local de Outfit. Los tres HTML la enlazan y solo los rótulos designados la aplican. |
+| `GIT y GITHUB/Recursos/Fuentes/outfit-latin.woff2` | Fuente variable latina de Google Fonts. Chrome comprobó la carga desde disco con la red bloqueada en las tres vistas. |
+| `GIT y GITHUB/Recursos/Fuentes/OFL-Outfit.txt` | Licencia SIL OFL 1.1 que acompaña a la copia local de la fuente. [Origen de Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) |
+
 | # | Archivo | Tipo | Responsabilidad y justificación | Dependencias reales | Estado real de comentarios | Validación efectuada | Observaciones concretas | Diagnóstico de Auditoría 22 | Verificación de Auditoría 23 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `GIT y GITHUB/Avanzado/10-git-avanzado/index.html` | HTML | Vista interactiva: Git Avanzado — Git y GitHub / Curso Desarrollo Web | ../../../RESOURCES COURSE/plantilla/slides-engine.css, ../../../RESOURCES COURSE/plantilla/slides-engine.js, ../../../RESOURCES COURSE/plantilla/course-polish.css, ../../../RESOURCES COURSE/plantilla/course-polish.js | 22 comentarios HTML (286 líneas); 0 style= inline | check-links, check-frontend-syntax, browser-smoke --git | Sin CDN ni estilos inline; apto offline | Chrome file:// cargó el título. 8 enlaces de CSS/script y 22 comentarios HTML, main presente. La guía y E14/E15 separan blame de causalidad, bisect de reproducción y worktree de cambio de rama. E19 corrige por patrones y admite un subcomando inválido (H-070). | Vista del curso abierta por file:// con título y main. 27 comentarios HTML, con recursos enlazados. |

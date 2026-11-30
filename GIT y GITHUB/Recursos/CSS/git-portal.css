@@ -221,42 +221,30 @@ body.course-page {
     display: none;
 }
 
-/* Bloque hero centrado de bienvenida al curso. */
+/* Portada del índice con la misma jerarquía de la tarjeta de referencia. */
 .git-hero {
-    /* Centra título, descripción y botón de reanudación. */
-    text-align: center;
+    /* Alinea el inicio del título y de la descripción con el borde de la tarjeta. */
+    text-align: start;
     /* Añade aire vertical alrededor del hero. */
     padding: 8px 0 4px;
 }
 
-/* Título principal con degradado visual al estilo Mega-Portal. */
+/* Título principal con la tipografía blanca de la tarjeta de referencia. */
 .git-hero h1 {
     /* Escala tipográfica fluida entre 2 rem en móvil y 3 rem en escritorio. */
     font-size: clamp(2rem, 4.2vw, 3rem);
-    /* Peso extra negrita para jerarquía visual clara. */
-    font-weight: 800;
     /* Interlineado compacto en títulos grandes. */
     line-height: 1.15;
     /* Margen inferior antes del subtítulo. */
     margin: 0 0 12px;
-    /* Degradado de blanco a ámbar y cian aplicado al texto. */
-    background: linear-gradient(135deg, #ffffff 20%, #fb923c 65%, #38bdf8 100%);
-    /* Recorta el fondo a la silueta del texto en Chromium/WebKit. */
-    -webkit-background-clip: text;
-    /* Estándar de recorte de fondo al texto. */
-    background-clip: text;
-    /* Hace transparente el relleno sólido para revelar el degradado. */
-    -webkit-text-fill-color: transparent;
 }
 
-/* Subtítulo descriptivo del hero centrado y limitado para lectura cómoda. */
+/* Subtítulo descriptivo con un ancho de lectura limitado. */
 .git-hero-lead {
     /* Limita la línea a 720 px para lectura óptima. */
     max-width: 720px;
-    /* Centra horizontalmente y deja 16 px debajo. */
-    margin: 0 auto 16px;
-    /* Usa tono gris azulado claro con alto contraste sobre fondo oscuro. */
-    color: var(--git-muted);
+    /* Separa la descripción del botón de reanudación. */
+    margin: 0 0 16px;
     /* Tamaño levemente superior al texto base. */
     font-size: 1.04rem;
 }
@@ -333,7 +321,7 @@ body.course-page {
 .git-portal-main .course-module-grid li a {
     /* Convierte todo el enlace en contenedor Flexbox vertical. */
     display: flex;
-    /* Apila título, insignia, descripción y estado en columna. */
+    /* Apila la cabecera de título y etiqueta, la descripción y el estado. */
     flex-direction: column;
     /* Mantiene 10 píxeles de aire entre los elementos internos. */
     gap: 10px;
@@ -343,8 +331,8 @@ body.course-page {
     box-sizing: border-box;
     /* Añade 18 píxeles de relleno interno cómodo. */
     padding: 18px;
-    /* Fondo oscuro translúcido para contrastar sobre .course-surface. */
-    background: rgba(7, 10, 19, 0.62);
+    /* Repite la superficie azul oscura de la tarjeta de referencia. */
+    background: #111827;
     /* Borde fino uniforme alrededor de la tarjeta. */
     border: 1px solid var(--git-border);
     /* Redondea las esquinas de la tarjeta a 14 píxeles. */
@@ -370,7 +358,7 @@ body.course-page {
 /* Título del módulo dentro de la tarjeta. */
 .git-portal-main .course-module-grid strong {
     /* Tamaño destacado para el nombre del módulo. */
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     /* Color blanco puro de máximo contraste. */
     color: #ffffff;
 }
@@ -379,64 +367,10 @@ body.course-page {
 .git-portal-main .course-module-grid p {
     /* Quita márgenes por defecto. */
     margin: 0;
-    /* Color secundario legible. */
-    color: var(--git-muted);
-    /* Tamaño compacto de 0.92 rem. */
-    font-size: 0.92rem;
+    /* Dimensiona la descripción con la escala de lectura de las tarjetas del portal. */
+    font-size: 1rem;
     /* Empuja el estado inferior (<small>) al pie de la tarjeta. */
     flex: 1;
-}
-
-/* Píldora de nivel (Fundamentos / Intermedio / Avanzado) dentro de la tarjeta. */
-.git-portal-main .course-level {
-    /* Se ajusta al ancho de su texto como insignia alineada al inicio. */
-    align-self: flex-start;
-    /* Tipografía monoespaciada consistente sin dependencias externas. */
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    /* Tamaño compacto de etiqueta. */
-    font-size: 0.74rem;
-    /* Peso negrita para destacar el nivel. */
-    font-weight: 700;
-    /* Relleno interno horizontal y vertical de cápsula. */
-    padding: 3px 10px;
-    /* Forma completamente redondeada. */
-    border-radius: 999px;
-    /* Borde cian base por defecto. */
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    /* Fondo cian translúcido base. */
-    background: rgba(56, 189, 248, 0.12);
-    /* Texto azul claro legible. */
-    color: #7dd3fc;
-}
-
-/* Color diferenciado para Fundamentos (esmeralda). */
-.git-portal-main .course-level[data-level="fundamentos"] {
-    /* Borde verde esmeralda translúcido. */
-    border-color: rgba(16, 185, 129, 0.42);
-    /* Fondo esmeralda tenue. */
-    background: rgba(16, 185, 129, 0.16);
-    /* Texto verde menta claro de alto contraste. */
-    color: #6ee7b7;
-}
-
-/* Color diferenciado para Intermedio (ámbar). */
-.git-portal-main .course-level[data-level="intermedio"] {
-    /* Borde ámbar translúcido. */
-    border-color: rgba(251, 146, 60, 0.45);
-    /* Fondo ámbar tenue. */
-    background: rgba(251, 146, 60, 0.16);
-    /* Texto naranja claro de alto contraste. */
-    color: #fdba74;
-}
-
-/* Color diferenciado para Avanzado (coral). */
-.git-portal-main .course-level[data-level="avanzado"] {
-    /* Borde coral translúcido. */
-    border-color: rgba(240, 80, 50, 0.48);
-    /* Fondo coral tenue. */
-    background: rgba(240, 80, 50, 0.18);
-    /* Texto salmón claro de alto contraste. */
-    color: #fca5a5;
 }
 
 /* Texto inferior de estado / progreso de la tarjeta. */

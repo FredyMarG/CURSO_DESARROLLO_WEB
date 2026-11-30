@@ -81,6 +81,14 @@
 - [x] El propietario autorizó las correcciones H-067 a H-080 tras la aprobación del diagnóstico por ChatGPT.
 - [x] Registrar D-006 y D-007 en las decisiones y los estándares. Las actividades de Git evalúan competencias de Git. Las herramientas de niveles posteriores se conservan como apoyo.
 - [ ] Una vez perfeccionados todos los cursos, evaluar separar la gestión global y mover o retirar herramientas auxiliares con trazabilidad, historial, evidencia y validación preservados. Enseñar los conceptos avanzados en su nivel curricular.
-- [ ] Tras cerrar H-067 a H-080 y obtener aprobación educativa de Git y GitHub, iniciar la fase visual independiente del curso piloto (D-008). En la etapa actual limitar ajustes a funcionalidad, accesibilidad, legibilidad y coherencia.
-- [ ] En la fase visual, inventariar `RESOURCES COURSE/` y presentar para aprobación una propuesta visual y técnica. Cubrir portal, inicio, niveles, presentaciones, documentación, ejercicios, laboratorios, proyectos, evaluaciones, soluciones, progreso y navegación. Proponer colores, tipografía, espaciados y componentes compartidos con evidencias de accesibilidad, rendimiento y uso offline.
+- [x] La Auditoría 25 reconoce las correcciones H-067 a H-080 y autoriza iniciar la propuesta visual del piloto (D-008). La aprobación integral queda pendiente.
 - [ ] Después de aprobar la propuesta, implementar el modelo visual y comprobar la regresión de los demás cursos antes de consolidar recursos comunes. Solicitar aprobación integral de Git y GitHub antes de replicar el modelo en HTML y CSS, JavaScript, Node.js y cursos futuros.
+
+## Auditoría 25 — Propuesta visual del piloto
+
+- [x] Inventariar las interfaces del piloto y los recursos compartidos. Presentar diagnóstico, bocetos, sistema visual, estructura, riesgos y pruebas. [Propuesta y evidencia](AUDITORIAS.md).
+- [x] Alinear el Centro de Laboratorios con los módulos mediante un ajuste puntual en su portada, índice, paneles de comandos y confirmación de copia. Conservar los 52 comandos y verificar sus 12 destinos y el recorrido responsive.
+- [ ] **H-081 · Pedagógico · P2:** sustituir comentarios genéricos con explicaciones del propósito, mecanismo y alcance. Verificar por vista y preservar el comportamiento. Evidencia inicial y muestra de corrección en Auditoría 25.
+- [ ] **H-082 · Documentación · P2:** distinguir Git local, simulación y GitHub real. Validar prácticas con cuenta y repositorio autorizados y registrar evidencias saneadas. Matriz de comprobación en Auditoría 25.
+- [ ] **H-083 · Accesibilidad · P2:** ejecutar el recorrido con lector de pantalla, registrar foco y anuncios y corregir regresiones durante la fase visual. Evidencia previa de Chrome y criterios en Auditoría 25.
+- [ ] Obtener aprobación visual del propietario y revisión técnica de ChatGPT antes de implementar o modificar recursos compartidos. Mantener D-006 y esperar aprobación integral antes de adoptar el modelo o etiquetarlo.

@@ -1,0 +1,71 @@
+/* Outfit local para los rótulos del curso. La licencia está junto al archivo de fuente. */
+@font-face {
+    font-family: 'Outfit Git'; /* Da un nombre propio a la copia local para evitar resolver la fuente remota del portal. */
+    src: url('../Fuentes/outfit-latin.woff2') format('woff2'); /* Carga la variante latina comprimida, que incluye las tildes del español. */
+    font-style: normal; /* Aplica esta cara a los rótulos en letra recta. */
+    font-weight: 400 700; /* La misma fuente variable cubre desde texto normal hasta los rótulos en negrita. */
+    font-display: swap; /* Permite leer la etiqueta mientras se carga el archivo local. */
+}
+
+:root {
+    --git-label-font: 'Outfit Git', system-ui, sans-serif; /* Unifica la tipografía de los rótulos y deja una alternativa legible si falla la carga. */
+}
+
+/* La cabecera de tarjeta coloca el título y la etiqueta en la misma fila que la referencia del portal. */
+.git-card-heading {
+    display: flex; /* Coloca el título a la izquierda y la cápsula a la derecha. */
+    flex-wrap: wrap; /* Conserva el título y la etiqueta completos cuando la fila es estrecha. */
+    justify-content: space-between; /* Lleva la cápsula al borde derecho sin fijar el ancho del título. */
+    align-items: flex-start; /* Alinea la cápsula con la primera línea de un título largo. */
+    gap: .5rem; /* Deja separación entre el título y la cápsula tanto en fila como al envolver. */
+}
+
+.git-card-title {
+    font-family: var(--git-label-font); /* Trae la misma geometría de letra que la referencia de la tarjeta. */
+    font-weight: 700; /* Da al nombre del recurso más jerarquía que a su descripción. */
+    color: #fff; /* Separa el título del texto secundario en la superficie oscura. */
+}
+
+.git-card-heading > .git-card-title {
+    flex: 1 1 8rem; /* Deja que el título se parta en dos líneas junto a la cápsula, como en la referencia. */
+    min-inline-size: 0; /* Permite reducir el ancho del título al acomodar la etiqueta. */
+    overflow-wrap: anywhere; /* Evita que un nombre largo salga de la tarjeta en pantallas estrechas. */
+}
+
+.git-card-icon {
+    display: inline-block; /* Mantiene el icono al comienzo del título como en la tarjeta del portal. */
+    inline-size: 1em; /* Escala el icono con el tamaño que tenga el título. */
+    block-size: 1em; /* Conserva la proporción cuadrada del icono de Git. */
+    vertical-align: -.12em; /* Alinea visualmente el icono con las letras de la primera línea. */
+    margin-inline-end: .25em; /* Separa la marca del número sin crear un salto de línea fijo. */
+}
+
+.git-card-description {
+    font-family: var(--git-label-font); /* Mantiene la misma familia del título con un peso de lectura más ligero. */
+    color: #94a3b8; /* Usa el gris azulado de la descripción en la referencia del portal. */
+}
+
+.git-card-label {
+    display: inline-block; /* Ajusta la cápsula al texto incluso fuera de una cuadrícula. */
+    flex: 0 0 auto; /* Impide que la fila comprima la etiqueta en títulos extensos. */
+    max-inline-size: 100%; /* Limita las etiquetas largas al ancho de su panel. */
+    padding: .12rem .55rem; /* Repite las proporciones de las etiquetas de nivel del portal. */
+    border: 1px solid currentColor; /* Hace que el contorno use el mismo color que el nombre. */
+    border-radius: 999px; /* Mantiene los extremos completamente redondeados. */
+    background: transparent; /* Deja visible la superficie de la tarjeta dentro de la cápsula. */
+    color: #d8b4fe; /* Usa el violeta de la referencia para las vistas sin un nivel curricular. */
+    font-family: var(--git-label-font); /* Comparte el archivo local de Outfit con el título y la descripción. */
+    font-size: .85rem; /* Usa el mismo tamaño de las etiquetas de nivel del portal. */
+    font-weight: 500; /* Separa visualmente el rótulo del título en negrita. */
+    line-height: 1.4; /* Centra el texto dentro del contorno compacto. */
+    text-transform: none; /* Conserva la capitalización natural de los rótulos de la referencia. */
+    letter-spacing: normal; /* Usa el espaciado natural de Outfit en las etiquetas. */
+}
+
+.git-card-label[data-level="fundamentos"] {
+    color: #86efac; /* Identifica el primer tramo con el verde del portal. */
+}
+
+.git-card-label[data-level="intermedio"] {
+    color: #93c5fd; /* Identifica el segundo tramo con el azul del portal. */
+}

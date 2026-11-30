@@ -1,118 +1,82 @@
-/* Interfaz de Laboratorios. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
-/* Tokens de color del tema oscuro y acentos Git/Cian/Éxito */
-:root {
-    --bg:#070a13; /* Centraliza fondo de la página para reutilizar el mismo valor en esta vista. */
-    --card:rgba(15,23,42,.86); /* Centraliza fondo de tarjetas para reutilizar el mismo valor en esta vista. */
-    --border:rgba(255,255,255,.12); /* Centraliza límites de cajas para reutilizar el mismo valor en esta vista. */
-    --git:#f05032; /* Centraliza acento de Git para reutilizar el mismo valor en esta vista. */
-    --cyan:#38bdf8; /* Centraliza enlaces y estados informativos para reutilizar el mismo valor en esta vista. */
-    --ok:#34d399; /* Centraliza estados satisfactorios para reutilizar el mismo valor en esta vista. */
-    --text:#f8fafc; /* Centraliza texto principal para reutilizar el mismo valor en esta vista. */
-    --muted:#94a3b8; /* Centraliza texto complementario para reutilizar el mismo valor en esta vista. */
+/* El laboratorio adopta la presentación de los módulos. Estas reglas organizan sus prácticas. */
+.lab-page .jr-app-shell {
+    font-family: var(--git-label-font); /* Mantiene la tipografía de la referencia en las explicaciones de las prácticas. */
 }
-/* Normaliza box-sizing y reinicia márgenes y rellenos */
-* {
-    box-sizing:border-box; /* Incluye borde y relleno en las dimensiones para calcular el ancho total de manera predecible. */
-    margin:0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-    padding:0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+
+.lab-page .lab-links {
+    display: flex; /* Alinea las acciones del laboratorio como las de la barra del módulo. */
+    flex-wrap: wrap; /* Desplaza un enlace a la siguiente línea cuando el ancho es insuficiente. */
+    gap: .65rem; /* Separa las áreas de toque sin añadir márgenes a cada enlace. */
 }
-/* Fondo general y espaciado inferior para no tapar contenido con el HUD */
-body {
-    background:var(--bg); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-    color:var(--text); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
-    font-family:system-ui,-apple-system,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
-    min-height:100vh; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
-    padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-    line-height:1.55; /* Reserva separación vertical entre renglones para facilitar el seguimiento de texto. */
+
+.lab-page .jr-hero .lab-links {
+    margin-block-start: 1rem; /* Separa las acciones del párrafo introductorio de la portada. */
 }
-/* Contenedor principal centrado */
-.wrap {
-    max-width:1080px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
-    margin:0 auto; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+
+.lab-page .jr-hero .git-card-description {
+    color: #94a3b8; /* Iguala el gris azulado de la descripción del portal frente al panel oscuro. */
 }
-/* Etiqueta superior del módulo */
-.badge {
-    display:inline-block; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
-    font-family:monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
-    font-size:.76rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
-    font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
-    color:#fb923c; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
-    background:rgba(240,80,50,.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-    border:1px solid rgba(240,80,50,.35); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
-    padding:4px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-    border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
-    margin-bottom:10px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+
+.lab-page .lab-index ul {
+    display: grid; /* Distribuye los destinos en filas como un índice de temas. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); /* Ajusta el número de columnas al ancho disponible. */
+    gap: .65rem; /* Deja espacio entre enlaces contiguos para distinguir foco y toque. */
+    list-style: none; /* La cuadrícula aporta la separación que normalmente marca la viñeta. */
 }
-/* Encabezado principal fluido */
-h1 {
-    font-size:clamp(1.7rem,3vw,2.25rem); /* Define la escala del contenido respecto al tamaño base de lectura. */
-    margin-bottom:8px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+
+.lab-page .lab-index .jr-nav-link {
+    display: flex; /* Extiende el enlace común a la celda completa del índice. */
+    align-items: center; /* Centra el texto en el alto del destino. */
+    min-height: 2.75rem; /* Mantiene un área táctil de 44 px con la fuente base. */
+    height: 100%; /* Iguala los destinos de una fila aunque un rótulo necesite dos líneas. */
 }
-/* Subtítulo descriptivo */
-.sub {
-    color:var(--muted); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
-    margin-bottom:22px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+
+.lab-page .lab-step {
+    scroll-margin-block-start: 1rem; /* Deja visible el encabezado al llegar desde el índice o un módulo. */
 }
-/* Rejilla responsive para tarjetas de laboratorio */
-.grid {
-    display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
-    grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
-    gap:16px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+
+.lab-page .lab-step:target {
+    border-color: var(--polish-accent); /* Identifica el panel de destino con la misma paleta de las presentaciones. */
 }
-/* Tarjeta de cada escenario reproducible */
-.card {
-    background:var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-    border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
-    border-radius:16px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
-    padding:18px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-    display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
-    flex-direction:column; /* Elige el eje en el que se disponen los controles de esta fila o columna. */
-    gap:10px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+
+.lab-page .command {
+    display: flex; /* Coloca la orden y su botón dentro del mismo renglón. */
+    flex-wrap: wrap; /* Permite colocar el botón debajo de un comando largo en móvil. */
+    align-items: center; /* Alinea los controles con las órdenes de una sola línea. */
+    gap: .65rem; /* Separa el texto seleccionable de su botón. */
+    padding: .55rem .75rem; /* Deja espacio para leer y seleccionar el comando sin tocar el borde. */
+    border-radius: .55rem; /* Distingue cada renglón sin introducir otro panel principal. */
+    background: var(--bg); /* Usa el fondo profundo de los módulos para distinguir la terminal. */
 }
-/* Título de cada escenario */
-.card h2 {
-    font-size:1.08rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
-    color:var(--cyan); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+
+.lab-page .command code {
+    flex: 1 1 18rem; /* El código ocupa el espacio libre y puede tomar su propia línea. */
+    min-inline-size: 0; /* Permite encoger el código dentro del contenedor flexible. */
+    overflow-wrap: anywhere; /* Evita que rutas largas desplacen toda la página horizontalmente. */
 }
-/* Párrafo explicativo */
-.card p {
-    font-size:.9rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
-    color:#cbd5e1; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+
+.lab-page .copy-btn {
+    min-height: 2.75rem; /* Mantiene el mismo tamaño táctil que los enlaces del índice. */
+    cursor: pointer; /* Aclara que la apariencia común de enlace ejecuta una acción local en este botón. */
 }
-/* Bloque de código PowerShell/Git con desplazamiento horizontal */
-pre {
-    background:#020617; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-    border:1px solid rgba(56,189,248,.22); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
-    border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
-    padding:12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-    overflow-x:auto; /* Controla el exceso horizontal dentro de esta caja. */
-    font-family:ui-monospace,Consolas,monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
-    font-size:.8rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
-    color:#e2e8f0; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+
+.lab-page .lab-result {
+    padding: .75rem 1rem; /* Separa el resultado de los comandos inmediatamente anteriores. */
+    border-inline-start: .2rem solid var(--polish-accent); /* Usa el acento del módulo para señalar la evidencia esperada. */
+    background: var(--polish-bg-tint); /* Aplica el tinte de la paleta activa sin sustituir la etiqueta del resultado. */
+    color: var(--text); /* Conserva el color de lectura del módulo sobre el fondo teñido. */
 }
-/* Botón para copiar el script al portapapeles */
-.copy-btn {
-    align-self:flex-start; /* Permite a este elemento ajustar su alineación transversal sin cambiar la del resto. */
-    background:rgba(56,189,248,.16); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-    color:var(--cyan); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
-    border:1px solid rgba(56,189,248,.35); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
-    border-radius:8px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
-    padding:6px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-    font-size:.82rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
-    font-weight:600; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
-    cursor:pointer; /* Da una pista de interacción al apuntar con ratón; la acción sigue disponible mediante teclado. */
+
+.lab-page :is(a, button):focus-visible {
+    outline: 2px solid var(--polish-accent-2); /* Identifica el foco de teclado usando la paleta seleccionada. */
+    outline-offset: 3px; /* Deja una separación visible entre el borde del control y el foco. */
 }
-/* Realce al pasar el cursor sobre el botón de copia */
-.copy-btn:hover {
-    background:rgba(56,189,248,.28); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-}
-/* Nota de seguridad inferior sobre carpetas temporales */
-.note {
-    margin-top:20px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-    padding:14px 16px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-    border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
-    background:rgba(16,185,129,.1); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-    border:1px solid rgba(16,185,129,.32); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
-    color:#d1fae5; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
-    font-size:.9rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+
+.lab-page .lab-copy-status {
+    position: absolute; /* Mantiene el anuncio disponible sin reservar una fila al final del curso. */
+    width: 1px; /* Reduce la caja porque la confirmación visible aparece en el botón. */
+    height: 1px; /* Impide que el estado ocupe altura en el panel. */
+    overflow: hidden; /* Limita el dibujo del texto a la caja recortada. */
+    clip-path: inset(50%); /* Oculta solo la representación visual y permite el anuncio accesible. */
+    white-space: nowrap; /* Evita que una confirmación larga produzca líneas en la caja recortada. */
 }

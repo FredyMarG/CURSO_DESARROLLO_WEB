@@ -15,6 +15,8 @@
     <script src="../Recursos/JS/git-diagramas.js"></script>
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
+    <!-- Los rótulos del visor cargan la misma fuente local que el índice del curso. -->
+    <link rel="stylesheet" href="../Recursos/CSS/git-label-font.css">
     <link rel="icon" type="image/svg+xml" href="../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Selector rápido entre los 5 centros de documentación del curso -->
     <script src="../../RESOURCES COURSE/plantilla/docs-switcher.js" defer></script>
@@ -24,9 +26,9 @@
 <body>
     <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
     <header class="topbar">
-        <div class="brand">
-            <span class="badge">GIT & GITHUB · DOCUMENTACIÓN</span>
-            <span class="title">🔀 Apuntes Completos de Git y GitHub</span>
+        <div class="brand git-card-heading">
+            <span class="title git-card-title">Apuntes Completos de Git y GitHub</span>
+            <span class="git-card-label">Documentación</span>
         </div>
         <div class="git-flex-row">
             <a class="btn" href="../../index.html?filter=proyectos">🚀 Proyectos</a>
@@ -43,14 +45,14 @@
         <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
         <main class="reader">
             <div class="reader-head">
-                <h1 id="docTitle">Selecciona un apunte</h1>
+                <h1 class="git-card-title" id="docTitle">Selecciona un apunte</h1>
                 <a id="moduleBtn" class="btn" href="../Fundamentos/01-introduccion-y-configuracion/index.html">🎯 Ir al Módulo</a>
             </div>
             <div id="docContent" class="md-body"></div>
         </main>
         <!-- La región aside sitúa herramientas complementarias al contenido principal sin cambiar la jerarquía de encabezados. -->
         <aside class="toc">
-            <div class="toc-title">📑 Índice</div>
+            <h2 class="toc-title git-card-label">Índice</h2>
             <div class="toc-list" id="tocList"></div>
         </aside>
     </div>

@@ -82,22 +82,14 @@
             gap: 12px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
         }
 
-        /* Insignia identificadora del módulo */
-        .badge {
-            font-family: var(--mono); /* Fuente monoespaciada */
-            font-size: 0.72rem; /* Tamaño compacto */
-            font-weight: 600; /* Seminegrita */
-            color: var(--primary); /* Texto verde Node.js */
-            background: rgba(16, 185, 129, 0.12); /* Fondo verde suave */
-            border: 1px solid rgba(16, 185, 129, 0.35); /* Borde verde */
-            padding: 4px 10px; /* Relleno interno */
-            border-radius: 999px; /* Forma de píldora */
-        }
-
         /* Título de la barra superior */
         .title {
             font-weight: 700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
             font-size: 1.05rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
+        }
+
+        .reader {
+            font-family: var(--git-label-font); /* Iguala la tipografía de lectura con la de la ruta y los laboratorios. */
         }
 
         /* Botones de navegación de la barra superior */
@@ -212,12 +204,7 @@
 
         /* Título del panel de índice derecho */
         .toc-title {
-            font-size: 0.78rem; /* Tamaño compacto */
-            font-family: var(--mono); /* Fuente monoespaciada */
-            color: var(--primary); /* Verde Node.js */
-            text-transform: uppercase; /* Mayúsculas */
-            letter-spacing: 0.06em; /* Espaciado entre letras */
-            margin-bottom: 10px; /* Separación inferior */
+            margin-block-end: 10px; /* Separa el rótulo compartido de los enlaces del índice. */
         }
 
         /* Lista vertical de enlaces del índice */
