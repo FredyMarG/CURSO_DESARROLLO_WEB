@@ -632,3 +632,8 @@ Rol: IA auditora y pedagógica. [Chrome en f9ec515](https://github.com/FredyMarG
 ### H-081 — organización HTML de proyectos
 
 Rol: IA pedagógica y técnica. Se ampliaron comentarios y formato de los ocho proyectos, conservando instrucciones y modalidades. Proyectos 01–06: a4f33e4; 07–08: organización de etiquetas y ayudas. Los tres commits de ejercicios 94e9bd6, f385a6a y 983f31b finalizaron CI correctamente. Pendiente validar los nuevos commits, revisar CSS y JS propios y completar laboratorios y evaluaciones. H-081 no se cierra; H-082 y H-083 siguen pendientes.
+
+
+### H-081 — centro de laboratorios y evaluaciones
+
+Rol: IA pedagógica y técnica. Se organizaron bloques de pistas y casos evaluativos en el centro de laboratorios y las tres evaluaciones; se precisaron vínculos semánticos y distinción entre aprobación automática y evidencia manual. Se mantiene la lógica y los comandos. La ronda HTML abarca los módulos, ejercicios, proyectos, centro de laboratorios y evaluaciones, sin certificar inspección exhaustiva. Pendiente validar este commit y completar CSS/JS, H-082, H-083 y rendimiento. Los commits de proyectos estaban en ejecución al consultar.

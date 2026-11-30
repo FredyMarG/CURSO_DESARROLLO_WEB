@@ -37,12 +37,54 @@
         </section>
     
         <!-- Evaluación complementaria: exige producir y justificar respuestas; el resultado automático anterior permanece independiente. -->
-        <section aria-labelledby="evaluacion-practica"><h2 id="evaluacion-practica">Evaluación práctica de dominio</h2><p><strong>Prerrequisitos:</strong> Módulos 01–04. Un compañero prepara un archivo, lo edita después y desea confirmar solo la primera edición. Después necesita publicar una mejora documental desde una rama sin incluir un archivo temporal.</p><p>Resuelve sin consultar soluciones. Usa únicamente repositorios temporales; entrega tus respuestas, comandos, salidas y justificación en un documento propio. Cada caso exige una evidencia; esta parte se revisa manualmente y no altera la puntuación automática.</p>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>1. Predicción</h3><p>¿Qué compara git diff y qué compara git diff --staged?</p><details><summary>Solución de referencia y criterio</summary><p>Disco frente al índice; índice frente a HEAD, respectivamente.</p></details></article>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>2. Producción</h3><p>Escribe una secuencia que prepare únicamente README.md y muestre lo preparado antes de confirmar.</p><details><summary>Solución de referencia y criterio</summary><p>git add README.md; git diff --staged; git commit -m &quot;docs: actualiza manual&quot;. Ejecuta cada orden por separado.</p></details></article>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>3. Diagnóstico</h3><p>¿Por qué un archivo ya rastreado sigue apareciendo después de añadirlo a .gitignore?</p><details><summary>Solución de referencia y criterio</summary><p>La exclusión no cambia el índice. Retira el seguimiento con git rm --cached -- ruta cuando corresponda y confirma la retirada.</p></details></article>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>4. Decisión</h3><p>¿Qué ocurre si merge --ff-only encuentra puntas divergentes?</p><details><summary>Solución de referencia y criterio</summary><p>Rechaza la operación sin integrar. Inspecciona el grafo y selecciona una estrategia enseñada; no fuerces el push.</p></details></article>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>5. Transferencia</h3><p>Crea un remoto bare local, publica main y verifica en un segundo clon el contenido y el historial.</p><details><summary>Solución de referencia y criterio</summary><p>El clon reproduce los commits y excluye los temporales. Demuestra git log --oneline, git ls-files y seguimiento con branch -vv.</p></details></article>
+        <!-- aria-labelledby identifica la región práctica mediante su encabezado; el cuestionario automático se inserta antes y no acredita por sí solo esta evidencia. -->
+        <section aria-labelledby="evaluacion-practica">
+            <h2 id="evaluacion-practica">Evaluación práctica de dominio</h2><p><strong>Prerrequisitos:</strong> Módulos 01–04. Un compañero prepara un archivo, lo edita después y desea confirmar solo la primera edición. Después necesita publicar una mejora documental desde una rama sin incluir un archivo temporal.</p><p>Resuelve sin consultar soluciones. Usa únicamente repositorios temporales; entrega tus respuestas, comandos, salidas y justificación en un documento propio. Cada caso exige una evidencia; esta parte se revisa manualmente y no altera la puntuación automática.</p>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>1. Predicción</h3>
+            <p>¿Qué compara git diff y qué compara git diff --staged?</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>Disco frente al índice; índice frente a HEAD, respectivamente.</p>
+            </details>
+        </article>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>2. Producción</h3>
+            <p>Escribe una secuencia que prepare únicamente README.md y muestre lo preparado antes de confirmar.</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>git add README.md; git diff --staged; git commit -m &quot;docs: actualiza manual&quot;. Ejecuta cada orden por separado.</p>
+            </details>
+        </article>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>3. Diagnóstico</h3>
+            <p>¿Por qué un archivo ya rastreado sigue apareciendo después de añadirlo a .gitignore?</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>La exclusión no cambia el índice. Retira el seguimiento con git rm --cached -- ruta cuando corresponda y confirma la retirada.</p>
+            </details>
+        </article>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>4. Decisión</h3>
+            <p>¿Qué ocurre si merge --ff-only encuentra puntas divergentes?</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>Rechaza la operación sin integrar. Inspecciona el grafo y selecciona una estrategia enseñada; no fuerces el push.</p>
+            </details>
+        </article>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>5. Transferencia</h3>
+            <p>Crea un remoto bare local, publica main y verifica en un segundo clon el contenido y el historial.</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>El clon reproduce los commits y excluye los temporales. Demuestra git log --oneline, git ls-files y seguimiento con branch -vv.</p>
+            </details>
+        </article>
         <p><strong>Aprobación práctica:</strong> demuestra los cinco casos con resultados correctos, explica decisiones y corrige cualquier evidencia faltante. Aprobar el cuestionario automático no acredita por sí solo este dominio.</p></section>
     </main>
 </body>

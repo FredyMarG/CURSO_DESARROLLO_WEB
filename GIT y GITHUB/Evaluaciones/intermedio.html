@@ -37,12 +37,54 @@
         </section>
     
         <!-- Evaluación complementaria: exige producir y justificar respuestas; el resultado automático anterior permanece independiente. -->
-        <section aria-labelledby="evaluacion-practica"><h2 id="evaluacion-practica">Evaluación práctica de dominio</h2><p><strong>Prerrequisitos:</strong> Módulos 05–09. Dos contribuciones de documentación divergen, una contiene un conflicto y otra necesita reorganizar sus commits privados antes de revisión. La entrega añade una capacidad compatible.</p><p>Resuelve sin consultar soluciones. Usa únicamente repositorios temporales; entrega tus respuestas, comandos, salidas y justificación en un documento propio. Cada caso exige una evidencia; esta parte se revisa manualmente y no altera la puntuación automática.</p>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>1. Predicción</h3><p>¿Qué cambia reset --soft en comparación con revert?</p><details><summary>Solución de referencia y criterio</summary><p>Reset --soft mueve HEAD sin modificar índice ni disco; revert crea un nuevo commit inverso. En historial compartido suele preferirse revert.</p></details></article>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>2. Producción</h3><p>Indica cómo conservar un borrador no rastreado y recuperarlo sin eliminar el respaldo.</p><details><summary>Solución de referencia y criterio</summary><p>git stash push -u; git stash list; git stash apply. Ejecuta por separado.</p></details></article>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>3. Diagnóstico</h3><p>¿Cómo comprobar que un conflicto quedó resuelto y no solo oculto?</p><details><summary>Solución de referencia y criterio</summary><p>Inspecciona status y ls-files -u; verifica el contenido final, prepara las rutas resueltas y termina la operación correspondiente.</p></details></article>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>4. Decisión</h3><p>Combina una corrección con el commit privado al que pertenece; ¿qué debes verificar después?</p><details><summary>Solución de referencia y criterio</summary><p>Usa rebase -i con fixup o squash según el mensaje requerido. Conserva respaldo y compara el árbol final; no reescribas historial compartido sin coordinación.</p></details></article>
-        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. --><article><h3>5. Transferencia</h3><p>Desde 2.4.0 prepara una entrega compatible con funcionalidad nueva. Documenta una revisión y el SHA comprobado.</p><details><summary>Solución de referencia y criterio</summary><p>2.5.0, revisión del cambio actual y evidencias de comprobación; etiqueta la revisión validada. El PR real requiere repositorio autorizado.</p></details></article>
+        <!-- aria-labelledby identifica la región práctica mediante su encabezado; el cuestionario automático se inserta antes y no acredita por sí solo esta evidencia. -->
+        <section aria-labelledby="evaluacion-practica">
+            <h2 id="evaluacion-practica">Evaluación práctica de dominio</h2><p><strong>Prerrequisitos:</strong> Módulos 05–09. Dos contribuciones de documentación divergen, una contiene un conflicto y otra necesita reorganizar sus commits privados antes de revisión. La entrega añade una capacidad compatible.</p><p>Resuelve sin consultar soluciones. Usa únicamente repositorios temporales; entrega tus respuestas, comandos, salidas y justificación en un documento propio. Cada caso exige una evidencia; esta parte se revisa manualmente y no altera la puntuación automática.</p>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>1. Predicción</h3>
+            <p>¿Qué cambia reset --soft en comparación con revert?</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>Reset --soft mueve HEAD sin modificar índice ni disco; revert crea un nuevo commit inverso. En historial compartido suele preferirse revert.</p>
+            </details>
+        </article>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>2. Producción</h3>
+            <p>Indica cómo conservar un borrador no rastreado y recuperarlo sin eliminar el respaldo.</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>git stash push -u; git stash list; git stash apply. Ejecuta por separado.</p>
+            </details>
+        </article>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>3. Diagnóstico</h3>
+            <p>¿Cómo comprobar que un conflicto quedó resuelto y no solo oculto?</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>Inspecciona status y ls-files -u; verifica el contenido final, prepara las rutas resueltas y termina la operación correspondiente.</p>
+            </details>
+        </article>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>4. Decisión</h3>
+            <p>Combina una corrección con el commit privado al que pertenece; ¿qué debes verificar después?</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>Usa rebase -i con fixup o squash según el mensaje requerido. Conserva respaldo y compara el árbol final; no reescribas historial compartido sin coordinación.</p>
+            </details>
+        </article>
+        <!-- Cada caso mantiene la solución plegada y separada de la pregunta. -->
+        <article>
+            <h3>5. Transferencia</h3>
+            <p>Desde 2.4.0 prepara una entrega compatible con funcionalidad nueva. Documenta una revisión y el SHA comprobado.</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>2.5.0, revisión del cambio actual y evidencias de comprobación; etiqueta la revisión validada. El PR real requiere repositorio autorizado.</p>
+            </details>
+        </article>
         <p><strong>Aprobación práctica:</strong> demuestra los cinco casos con resultados correctos, explica decisiones y corrige cualquier evidencia faltante. Aprobar el cuestionario automático no acredita por sí solo este dominio.</p></section>
     </main>
 </body>
