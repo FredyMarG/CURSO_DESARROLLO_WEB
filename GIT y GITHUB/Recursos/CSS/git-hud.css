@@ -216,3 +216,88 @@
         transition: none; /* Respeta la preferencia de movimiento reducido. */
     }
 }
+
+/* Modelo de referencia: JS Junior 09, Inscripción de Materias.
+   Cabecera independiente, tarjetas de enunciado y práctica, y acento coral Git.
+   Los selectores no alteran el diseño interno de terminales, diffs ni gráficos. */
+body.git-exercise-ui {
+    --exercise-accent: #f05032; /* Sustituye el amarillo JS por coral Git. */
+    --exercise-line: rgba(240,80,50,.32); /* Equivale al borde neón suave de JS 09. */
+    --exercise-panel: rgba(20,16,20,.88); /* Traslada el cristal oscuro cálido al acento Git. */
+    --exercise-ink: #f8fafc; /* Mantiene el texto principal claro. */
+    background-color: #0b080b; /* Fondo oscuro con matiz coral, equivalente al fondo cálido JS. */
+    background-image: radial-gradient(circle at 14% 12%, rgba(240,80,50,.18), transparent 42%), radial-gradient(circle at 86% 84%, rgba(251,113,133,.12), transparent 44%); /* Halos suaves sin alterar los componentes. */
+    color: var(--exercise-ink); /* Contraste para instrucciones y etiquetas. */
+}
+body.git-exercise-ui main:is(.wrap,.git-practice) {
+    width: min(100%, 75rem); /* Ancho máximo de 1200 px, como la inscripción de materias. */
+    max-width: 75rem; /* Evita que las fichas simples queden más estrechas que el modelo. */
+    margin: 24px auto; /* Centra el área de trabajo con aire exterior. */
+}
+body.git-exercise-ui main.git-practice {
+    background: transparent; /* Las tarjetas se separan en vez de quedar dentro de una gran tarjeta. */
+    border: 0; /* Retira el borde exterior redundante. */
+    box-shadow: none; /* La profundidad se concentra en cada tarjeta. */
+    backdrop-filter: none; /* Evita aplicar un segundo desenfoque al conjunto. */
+    padding: 0; /* Cada tarjeta administra su propio relleno. */
+    width: min(calc(100% - 2rem), 75rem); /* Reserva margen lateral en páginas sin padding de body. */
+}
+.git-exercise-ui .git-exercise-header {
+    margin: 0 0 18px; /* Separa el título de las tarjetas, igual que JS 09. */
+    text-align: left; /* Mantiene el encabezado alineado con el enunciado. */
+}
+.git-exercise-ui .git-exercise-header h1 {
+    margin: 10px 0 0; /* Sitúa el título inmediatamente debajo de la insignia. */
+    color: #fff7f4; /* Blanco cálido como variante del blanco cálido JS. */
+    font-size: clamp(1.65rem,3vw,2.25rem); /* Conserva la escala del modelo. */
+    font-weight: 800; /* Jerarquía fuerte de título. */
+}
+.git-exercise-ui main :is(.hero-badge,.badge,.git-exercise-badge)[hidden] {
+    display: none; /* La insignia original queda oculta si se trasladó su texto. */
+}
+.git-exercise-ui main :is(.git-exercise-intro, .git-practice > section, .wrap > .card, .wrap > .grid > .card, .git-practice > form) {
+    background: var(--exercise-panel); /* Tarjeta glassmorphism de JS 09 con matiz coral. */
+    border: 1px solid var(--exercise-line); /* Delimita enunciado, actividad y entrega. */
+    border-radius: 16px; /* Reproduce el radio del tema neón JS. */
+    padding: clamp(16px, 3vw, 25px); /* Relleno cómodo de escritorio y móvil. */
+    margin-block: 16px; /* Mantiene tarjetas independientes. */
+    box-shadow: 0 0 24px rgba(240,80,50,.08), 0 12px 32px rgba(0,0,0,.45); /* Resplandor tenue y profundidad. */
+    backdrop-filter: blur(12px); /* Conserva el efecto de cristal del modelo. */
+    min-width: 0; /* Evita desbordamientos en columnas de simuladores. */
+}
+.git-exercise-ui .git-exercise-intro p {
+    margin: 0 0 10px; /* Separa instrucciones igual que los párrafos del enunciado JS. */
+    line-height: 1.7; /* Facilita leer el contexto antes de practicar. */
+}
+.git-exercise-ui .git-exercise-intro p:last-child {
+    margin-bottom: 0; /* El último párrafo no agrega espacio redundante. */
+}
+.git-exercise-ui main.git-practice fieldset {
+    background: transparent; /* Evita una tarjeta completa dentro de otra tarjeta. */
+    border-color: rgba(255,255,255,.12); /* Distingue las preguntas sin saturar el coral. */
+    min-width: 0; /* Permite que los controles se adapten a pantallas estrechas. */
+}
+.git-exercise-ui main.git-practice :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+    max-width: 100%; /* No excede el ancho del panel de práctica. */
+    border-radius: 10px; /* Coincide con los campos de JS 09. */
+    padding: 12px 15px; /* Área de edición cómoda. */
+    background: #0b080b; /* Fondo profundo del formulario. */
+}
+.git-exercise-ui main.git-practice form > button:not([type=button]),
+.git-exercise-ui main .btn.primary {
+    background: linear-gradient(135deg,#f05032,#fb923c); /* Reemplaza el degradado amarillo por coral y naranja. */
+    color: #140906; /* Asegura contraste sobre el acento luminoso. */
+    border-radius: 12px; /* Conserva el botón principal de JS 09. */
+    padding: 12px 25px; /* Mantiene el tamaño táctil del modelo. */
+    font-weight: 700; /* Distingue la acción principal. */
+}
+.git-exercise-ui main.git-practice form > button[type=button] {
+    background: rgba(255,255,255,.06); /* Reserva el acento sólido para comprobar. */
+    color: var(--exercise-ink); /* Acción secundaria legible. */
+    border: 1px solid var(--exercise-line); /* Enmarca la acción de reinicio. */
+}
+@media (prefers-reduced-motion: reduce) {
+    .git-exercise-ui main :is(button, .card) {
+        transition: none; /* Reduce movimiento decorativo sin alterar la funcionalidad. */
+    }
+}

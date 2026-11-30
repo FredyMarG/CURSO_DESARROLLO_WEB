@@ -76,26 +76,48 @@
     // Obtiene el descriptor del elemento actual o null si no figura en la lista.
     const current = curIdx !== -1 ? list[curIdx] : null;
 
-    // Activa la presentación común únicamente en ejercicios; los proyectos y evaluaciones conservan su interfaz.
+    // Usa la estructura visual de Inscripción de Materias (JS Junior 09) en los ejercicios Git.
     if (/^Ejercicios\//i.test(relFromGit)) {
-        // La clase limita la cascada de estilos a esta familia de páginas.
+        // El selector acota todos los estilos nuevos a las fichas de ejercicios.
         document.body.classList.add('git-exercise-ui');
-        // Identifica Git como tecnología sin modificar las clases de los simuladores.
+        // Mantiene el coral Git como única variación cromática de identidad.
         document.body.dataset.tech = 'git';
-        // El segmento de carpeta determina el nivel real sin depender del título de la página.
-        const level = relFromGit.split('/')[1];
-        // Localiza el título existente para conservarlo y no duplicar el encabezado.
-        const heading = document.querySelector('main h1');
-        // Los simuladores ya tienen una insignia; las fichas simples reciben una equivalente.
-        if (heading && !document.querySelector('main .hero-badge, main .badge, main .git-exercise-badge')) {
-            // Crea una insignia de texto, sin reconstruir los controles ni ejecutar HTML.
-            const badge = document.createElement('span');
-            // La clase compartida aplica el mismo aspecto que las insignias existentes.
-            badge.className = 'git-exercise-badge';
-            // Comunica el curso y nivel mediante texto, no solamente por color.
-            badge.textContent = 'GIT Y GITHUB · ' + (level || 'PRÁCTICA').toUpperCase();
-            // Inserta la insignia justo antes del título, sin mover ningún elemento interactivo.
-            heading.before(badge);
+        const main = document.querySelector('main'); // Conserva el contenedor original de la actividad.
+        const heading = main?.querySelector('h1'); // Reutiliza el título real, sin duplicarlo.
+        if (main && heading) {
+            const level = relFromGit.split('/')[1] || 'Práctica'; // Obtiene el nivel de la carpeta.
+            const header = document.createElement('header'); // Cabecera independiente como en JS 09.
+            header.className = 'git-exercise-header'; // Identifica el componente visual común.
+            const badge = document.createElement('span'); // Crea la insignia de contexto.
+            badge.className = 'git-exercise-badge'; // Reutiliza la forma de píldora del curso.
+            badge.textContent = 'GIT Y GITHUB · ' + level.toUpperCase(); // Comunica nivel sin depender del color.
+            const oldBadge = heading.previousElementSibling; // Detecta la insignia original contigua al título.
+            if (oldBadge?.matches('.hero-badge, .badge, .git-exercise-badge')) {
+                badge.textContent = oldBadge.textContent; // Conserva el identificador y tema originales.
+                oldBadge.hidden = true; // Evita dos insignias visibles sin eliminar el nodo existente.
+            }
+            header.append(badge); // Sitúa la insignia antes del título.
+            // Mueve solo el título cuando es hijo directo de main; los simuladores con título interno conservan su DOM.
+            if (heading.parentElement === main) {
+                header.append(heading); // Mueve el nodo real sin recrearlo.
+                main.prepend(header); // La cabecera queda fuera de las tarjetas, como en JS 09.
+                const introduction = document.createElement('section'); // Tarjeta equivalente a .enunciado.
+                introduction.className = 'git-exercise-intro'; // Aplica el mismo lenguaje visual.
+                // Agrupa únicamente los párrafos introductorios consecutivos, sin tocar formularios ni simuladores.
+                const paragraphs = [];
+                for (const child of main.children) {
+                    if (child === header || child.matches('nav, [hidden]')) continue;
+                    if (child.tagName !== 'P') break;
+                    paragraphs.push(child);
+                }
+                if (paragraphs.length) {
+                    main.insertBefore(introduction, paragraphs[0]); // Mantiene la posición original de la introducción.
+                    introduction.append(...paragraphs); // Conserva texto, enlaces y nodos originales.
+                }
+            } else {
+                // Las interfaces especiales mantienen sus títulos y controles dentro de su panel original.
+                heading.before(badge); // Incorpora el contexto sin mover el título ni su contenedor.
+            }
         }
     }
 
