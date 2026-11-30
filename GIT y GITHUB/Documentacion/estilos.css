@@ -86,11 +86,11 @@
 
         /* Barra superior fija con efecto desenfoque */
         .topbar {
-            position: sticky; /* Se mantiene fija al hacer scroll */
-            top: 0; /* Anclada al borde superior */
-            z-index: 40; /* Por encima del contenido */
+            position: sticky; /* sticky conserva su espacio original y fija la barra cuando alcanza top dentro de su contenedor. */
+            top: 0; /* top: 0 establece el umbral de fijación en el borde superior del área desplazable. */
+            z-index: 40; /* z-index: 40 mantiene la barra sobre el artículo y los paneles cuando se superponen al desplazar. */
             background: rgba(7, 10, 19, 0.92); /* Fondo semitransparente */
-            backdrop-filter: blur(14px); /* Efecto cristal esmerilado */
+            backdrop-filter: blur(14px); /* Desenfoca el contenido situado detrás de la superficie translúcida; no desenfoca el texto de la barra. */
             border-bottom: 1px solid var(--border); /* Línea divisoria inferior */
             padding: 12px 24px; /* Relleno interno */
             display: flex; /* Distribución horizontal */
@@ -141,12 +141,12 @@
         .layout {
             max-width: 1420px; /* Ancho máximo en pantallas grandes */
             width: 100%; /* Ocupa todo el ancho disponible */
-            margin: 0 auto; /* Centrado horizontal */
-            display: grid; /* Activa CSS Grid */
+            margin: 0 auto; /* Los márgenes laterales automáticos reparten el espacio sobrante al alcanzar max-width. */
+            display: grid; /* Convierte los tres paneles directos en elementos de cuadrícula para distribuir sus columnas. */
             grid-template-columns: 270px minmax(0, 1fr) 240px; /* La columna de lectura puede encogerse ante un ejemplo largo. */
             gap: 20px; /* Separación entre columnas */
             padding: 22px; /* Margen interno */
-            flex: 1; /* Crece para llenar el alto disponible */
+            flex: 1; /* flex: 1 permite que la cuadrícula ocupe el espacio vertical restante del body flex, sin fijar su altura. */
         }
 
         /* Paneles laterales fijos (lista de documentos e índice) */

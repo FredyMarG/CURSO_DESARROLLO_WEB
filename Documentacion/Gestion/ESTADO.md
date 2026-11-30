@@ -310,3 +310,8 @@ Rol: IA auditora y pedagógica. [Chrome en f9ec515](https://github.com/FredyMarG
 ### H-081 — correctores y flujo colaborativo
 
 Rol: IA pedagógica y técnica. Se precisaron comentarios de envío local, persistencia de aprobación, pistas, límites del diario y transiciones rechazadas; se añadió una autoevaluación optativa a la matriz. No se altera la lógica. Pendiente validar el nuevo commit y completar inspección semántica por archivo. H-082 y H-083 continúan abiertos.
+
+
+### H-081 — simulación, recuperación y lector de apuntes
+
+Rol: IA pedagógica y técnica. Se precisan comentarios sobre análisis de comandos, criterios de recuperación y distribución CSS del lector. Se mantiene intacto el comportamiento ejecutable. La CI de f9ec515 finalizó correctamente; las dos revisiones posteriores estaban en curso al consultarlas. No se acredita todavía inspección exhaustiva ni cierre de H-081. H-082, H-083 y métricas de rendimiento siguen pendientes.

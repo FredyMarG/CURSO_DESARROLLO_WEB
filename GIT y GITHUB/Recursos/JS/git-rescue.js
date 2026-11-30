@@ -21,7 +21,7 @@
     function sequence(state, ...commands) {
         // Ejecuta cada comando en orden encadenando el estado resultante.
         for (const command of commands) {
-            // Aplica la operación simulada sobre el estado actual.
+            // execute devuelve una transición del modelo en memoria; la preparación no ejecuta Git ni toca archivos reales.
             const result = git.execute(state, command);
             // Si algún paso de preparación falla, lanza un error explícito para detectarlo en pruebas.
             if (!result.ok) throw new Error(command + ': ' + result.message);
@@ -62,6 +62,7 @@
         branch: {
             // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Commit en rama privada incorrecta',
+            // Comprueba dos referencias: crear el respaldo no basta si main sigue apuntando al commit equivocado.
             goal: 'Conserva c002 en la rama rescate y deja main apuntando a c001.',
             // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Primero fija el commit en una nueva referencia. Solo esta rama privada de prueba puede volver al commit base.',
@@ -73,6 +74,7 @@
         detached: {
             // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Detached HEAD con commit nuevo',
+            // Exige una referencia nombrada al commit creado con HEAD separado; no obliga a cambiar de rama.
             goal: 'Representa el trabajo de c002 con una rama llamada rescate.',
             // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Lee HEAD y su historial. Una rama puede apuntar al commit sin alterar el contenido.',
@@ -84,6 +86,7 @@
         disk: {
             // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Eliminación en el árbol de trabajo',
+            // Exige recuperar el contenido original y que status no muestre cambios pendientes.
             goal: 'Recupera app.js desde su versión preparada y deja el escenario limpio.',
             // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'El archivo faltante existe en el índice; restore sin --staged escribe en el árbol de trabajo.',
@@ -95,6 +98,7 @@
         reset: {
             // Nombra el escenario que el estudiante reconoce en los controles.
             title: 'Reset accidental en una rama privada',
+            // Comprueba que el commit sigue accesible mediante una rama aunque reset haya movido HEAD.
             goal: 'Fija el commit perdido c002 en una referencia llamada rescate.',
             // Ofrece una orientación breve antes de mostrar la respuesta completa.
             hint: 'Consulta el reflog para ver la punta antes del reset.',

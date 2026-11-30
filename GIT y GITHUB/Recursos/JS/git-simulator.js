@@ -180,9 +180,9 @@
      * @returns {{state: object, ok: boolean, message: string}} Transición y explicación.
      */
     function execute(state, raw) {
-        // La coincidencia completa impide aceptar argumentos después del mensaje de commit.
+        // trim elimina espacios exteriores de la entrada sin modificar los espacios internos de un mensaje entre comillas.
         const command = raw.trim();
-        // Captura primero el mensaje entre comillas para conservar sus espacios antes de separar argumentos.
+        // Los anclajes ^ y $ exigen una orden completa; la captura de comillas y su referencia inversa obligan a cerrar con el mismo delimitador.
         const commitMatch = /^git commit -m (["'])([^"'\r\n]+)\1$/.exec(command);
         // Divide el resto en prefijo, subcomando y argumentos posicionales de las operaciones admitidas.
         const [git, verb, ...args] = command.split(/\s+/);
