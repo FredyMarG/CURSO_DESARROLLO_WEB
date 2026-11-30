@@ -1,3 +1,434 @@
-/* Conserva las rutas existentes y delega el diseño en la plantilla común. */
-/* Importa la hoja compartida de layout y componentes de práctica del curso */
+/*
+ * Hoja de estilos unificada para ejercicios, evaluaciones y actividades prácticas de Git y GitHub.
+ * Conserva la base estructural de course-layout.css e incorpora la identidad visual oscura,
+ * tipografía local Outfit Git y acentos naranja rojizo de Git (D-017) coherentes con el portal,
+ * módulos y simuladores CLI del curso (ejercicios 03, 09, 11, 12, 15 y 19).
+ * Comentada línea por línea para mantenimiento y aprendizaje.
+ */
+
+/* Importa la hoja base compartida de superficies, formularios y accesibilidad de la academia. */
 @import url("../../../RESOURCES COURSE/plantilla/course-layout.css");
+/* Importa la fuente local variable Outfit Git para funcionamiento 100% offline. */
+@import url("./git-label-font.css");
+/* Importa los tokens centralizados de identidad por tecnología (D-017). */
+@import url("../../../RESOURCES COURSE/plantilla/tech-themes.css");
+
+/* Tokens locales del tema Git aplicados a todas las páginas con clase .git-course-page. */
+body.git-course-page {
+    /* Fondo azul noche profundo coherente con el portal, índice, guías y ejercicios CLI. */
+    --bg: #070a13;
+    /* Superficie translúcida para la tarjeta principal de práctica. */
+    --card: rgba(16, 24, 42, 0.86);
+    /* Superficie sólida oscura para subtarjetas, opciones y desplegables. */
+    --surface: #111827;
+    /* Borde fino uniforme alrededor de tarjetas y controles. */
+    --border: rgba(255, 255, 255, 0.14);
+    /* Acento principal naranja rojizo característico de Git. */
+    --tech-accent: #f05032;
+    /* Acento secundario ámbar cálido para código en línea y degradados. */
+    --tech-accent-2: #fb923c;
+    /* Tinte coral translúcido para fondos interactivos y etiquetas. */
+    --tech-accent-soft: rgba(240, 80, 50, 0.14);
+    /* Borde coral translúcido para estados de foco o selección. */
+    --tech-accent-border: rgba(240, 80, 50, 0.45);
+    /* Texto principal claro de alto contraste. */
+    --text: #f1f5f9;
+    /* Texto secundario en gris azulado legible sobre superficie oscura. */
+    --muted: #94a3b8;
+    /* Aplica el fondo azul noche profundo. */
+    background-color: var(--bg);
+    /* Añade la cuadrícula sutil de puntos igual que en los simuladores CLI del curso. */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    /* Define el espaciado regular de la cuadrícula decorativa. */
+    background-size: 26px 26px;
+    /* Fija el color de texto base. */
+    color: var(--text);
+    /* Aplica la tipografía local Outfit Git a toda la interfaz de práctica. */
+    font-family: var(--git-label-font, system-ui, sans-serif);
+    /* Conserva el interlineado cómodo de lectura técnica. */
+    line-height: 1.6;
+    /* Garantiza cobertura vertical completa en cualquier tamaño de pantalla. */
+    min-height: 100vh;
+    /* Reserva espacio inferior para el HUD flotante sin tapar controles. */
+    padding-bottom: 5rem;
+}
+
+/* Contenedor principal de práctica (.git-practice) estilizado como tarjeta moderna del curso. */
+.git-course-page .git-practice {
+    /* Ancho fluido centrado hasta 960 píxeles en escritorio. */
+    width: min(calc(100% - 2rem), 60rem);
+    /* Centra horizontalmente con aire arriba y abajo. */
+    margin: 1.75rem auto;
+    /* Relleno interno adaptativo entre móvil y escritorio. */
+    padding: clamp(1.25rem, 3.5vw, 2.25rem);
+    /* Fondo translúcido estilo cristal coherente con el portal. */
+    background: var(--card);
+    /* Borde sutil uniforme alrededor del panel principal. */
+    border: 1px solid var(--border);
+    /* Esquinas redondeadas a 18 píxeles igual que las tarjetas del índice y guías. */
+    border-radius: 18px;
+    /* Desenfoque de fondo para integrar la cuadrícula sutil detrás del panel. */
+    backdrop-filter: blur(12px);
+    /* Sombra proyectada suave para dar profundidad. */
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    /* Color de texto claro heredado por defecto. */
+    color: var(--text);
+}
+
+/* Barra superior de navegación dentro de cada ejercicio o evaluación. */
+.git-course-page .git-practice > nav {
+    /* Organiza los enlaces como fila flexible que salta en móvil. */
+    display: flex;
+    /* Permite envolver botones en pantallas estrechas sin desbordar. */
+    flex-wrap: wrap;
+    /* Separa los botones uniformemente. */
+    gap: 0.6rem;
+    /* Añade línea divisoria inferior para separar navegación y título. */
+    padding-bottom: 1rem;
+    /* Margen inferior antes del encabezado h1. */
+    margin-bottom: 1.25rem;
+    /* Borde inferior fino coherente con el sistema de tarjetas. */
+    border-bottom: 1px solid var(--border);
+}
+
+/* Botones de navegación tipo píldora coherentes con el índice y laboratorios. */
+.git-course-page .git-practice > nav a {
+    /* Fondo translúcido sutil en reposo. */
+    background: rgba(255, 255, 255, 0.06);
+    /* Texto claro de alto contraste. */
+    color: var(--text);
+    /* Borde fino uniforme. */
+    border: 1px solid var(--border);
+    /* Esquinas redondeadas a 10 píxeles. */
+    border-radius: 10px;
+    /* Área táctil cómoda. */
+    padding: 0.45rem 0.9rem;
+    /* Tamaño de texto legible. */
+    font-size: 0.88rem;
+    /* Peso seminegrita para destacar las rutas de navegación. */
+    font-weight: 600;
+    /* Retira el subrayado clásico de enlace. */
+    text-decoration: none;
+    /* Transición suave de borde, fondo y elevación. */
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+/* Estado hover de los enlaces de navegación superior. */
+.git-course-page .git-practice > nav a:hover {
+    /* Resalta el borde en naranja rojizo Git. */
+    border-color: var(--tech-accent);
+    /* Tiñe suavemente el fondo en coral Git. */
+    background: var(--tech-accent-soft);
+    /* Elevación sutil de 1 píxel. */
+    transform: translateY(-1px);
+}
+
+/* Título principal del ejercicio, índice de ejercicios o evaluación. */
+.git-course-page .git-practice h1 {
+    /* Blanco puro de máximo contraste. */
+    color: #ffffff;
+    /* Tipografía geométrica Outfit Git en negrita. */
+    font-family: var(--git-label-font, system-ui, sans-serif);
+    /* Escala fluida entre 1.55 rem en móvil y 2.15 rem en escritorio. */
+    font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    /* Interlineado compacto para títulos largos. */
+    line-height: 1.2;
+    /* Margen inferior antes de los metadatos del ejercicio. */
+    margin: 0 0 0.9rem;
+}
+
+/* Subtítulos de sección dentro del ejercicio. */
+.git-course-page .git-practice h2 {
+    /* Blanco puro para jerarquía clara. */
+    color: #ffffff;
+    /* Tipografía Outfit Git. */
+    font-family: var(--git-label-font, system-ui, sans-serif);
+    /* Tamaño proporcionado para secciones internas. */
+    font-size: 1.2rem;
+    /* Separación vertical superior e inferior. */
+    margin: 1.4rem 0 0.7rem;
+}
+
+/* Párrafos de instrucciones y contexto. */
+.git-course-page .git-practice p {
+    /* Color legible suave sobre superficie oscura. */
+    color: #cbd5e1;
+    /* Espaciado vertical equilibrado. */
+    margin: 0 0 0.85rem;
+}
+
+/* Etiquetas destacadas dentro de los párrafos de metadatos. */
+.git-course-page .git-practice strong {
+    /* Blanco claro para distinguir rótulos de objetivo, criterio y competencia. */
+    color: #f8fafc;
+}
+
+/* Fragmentos de comandos en línea dentro de instrucciones y pistas. */
+.git-course-page .git-practice code {
+    /* Tipografía monoespaciada del sistema disponible offline. */
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    /* Tamaño ligeramente compacto respecto al texto corrido. */
+    font-size: 0.88em;
+    /* Fondo coral Git translúcido coherente con el lector de guías. */
+    background: var(--tech-accent-soft);
+    /* Texto ámbar cálido de alto contraste. */
+    color: var(--tech-accent-2);
+    /* Relleno interno compacto. */
+    padding: 0.12rem 0.42rem;
+    /* Esquinas suavizadas. */
+    border-radius: 6px;
+}
+
+/* Secciones internas (retos autónomos, etapas del índice de ejercicios y bloques de evaluación). */
+.git-course-page .git-practice section {
+    /* Fondo oscuro sólido igual que las tarjetas de módulos del portal. */
+    background: var(--surface);
+    /* Borde fino delimitador. */
+    border: 1px solid var(--border);
+    /* Esquinas redondeadas a 14 píxeles. */
+    border-radius: 14px;
+    /* Relleno cómodo interno. */
+    padding: 1.15rem 1.25rem;
+    /* Separación vertical entre secciones consecutivas. */
+    margin-top: 1.25rem;
+}
+
+/* Grupos de preguntas generados por git-exercises.js y git-evaluaciones.js. */
+.git-course-page .git-practice fieldset {
+    /* Fondo oscuro sólido diferenciado del panel padre. */
+    background: var(--surface);
+    /* Borde fino uniforme. */
+    border: 1px solid var(--border);
+    /* Esquinas redondeadas a 14 píxeles. */
+    border-radius: 14px;
+    /* Relleno interno equilibrado. */
+    padding: 1rem 1.15rem;
+    /* Separación entre decisiones consecutivas. */
+    margin: 0 0 1rem;
+}
+
+/* Enunciado de cada pregunta o decisión dentro del fieldset. */
+.git-course-page .git-practice legend {
+    /* Texto blanco destacado para el enunciado. */
+    color: #ffffff;
+    /* Peso seminegrita legible. */
+    font-weight: 700;
+    /* Relleno horizontal compacto para que no toque el borde del fieldset. */
+    padding: 0 0.45rem;
+}
+
+/* Opciones interactivas (radio/checkbox/texto) dentro de cada pregunta. */
+.git-course-page .git-practice fieldset label {
+    /* Muestra cada opción en bloque flexible alineado. */
+    display: flex;
+    /* Alinea el radio button con la primera línea del texto. */
+    align-items: flex-start;
+    /* Separa el control del texto de la opción. */
+    gap: 0.55rem;
+    /* Relleno táctil amplio para facilitar clic y toque móvil. */
+    padding: 0.55rem 0.75rem;
+    /* Separación entre opciones consecutivas. */
+    margin-top: 0.45rem;
+    /* Fondo sutil translúcido para distinguir cada opción como minitarjeta. */
+    background: rgba(255, 255, 255, 0.03);
+    /* Borde fino que se ilumina al pasar el cursor o seleccionar. */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Esquinas redondeadas. */
+    border-radius: 10px;
+    /* Cursor interactivo. */
+    cursor: pointer;
+    /* Transición suave de borde y fondo. */
+    transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+/* Feedback visual al pasar el ratón sobre una opción. */
+.git-course-page .git-practice fieldset label:hover {
+    /* Ilumina el borde en coral Git. */
+    border-color: var(--tech-accent-border);
+    /* Aplica tinte suave de fondo. */
+    background: rgba(240, 80, 50, 0.08);
+}
+
+/* Alinea los botones de radio/casilla con el color acento del curso. */
+.git-course-page .git-practice input[type="radio"],
+.git-course-page .git-practice input[type="checkbox"] {
+    /* Colorea el control nativo en naranja rojizo Git. */
+    accent-color: var(--tech-accent);
+    /* Ajusta ligeramente el margen superior para alinearse con el texto. */
+    margin-top: 0.2rem;
+    /* Evita compresión del control en textos largos. */
+    flex: 0 0 auto;
+}
+
+/* Campos de entrada de texto, selects y áreas de texto dentro de prácticas. */
+.git-course-page .git-practice :is(input[type="text"], input[type="search"], select, textarea) {
+    /* Fondo azul noche profundo para entrada de comandos o respuestas. */
+    background: #070a13;
+    /* Texto claro de alto contraste. */
+    color: var(--text);
+    /* Borde sutil visible. */
+    border: 1px solid var(--border);
+    /* Esquinas redondeadas a 10 píxeles. */
+    border-radius: 10px;
+    /* Relleno interno cómodo. */
+    padding: 0.55rem 0.75rem;
+}
+
+/* Botones de acción principales (Comprobar, Validar, Reiniciar) dentro del formulario o práctica. */
+.git-course-page .git-practice button {
+    /* Degradado naranja rojizo a ámbar característico de Git. */
+    background: linear-gradient(135deg, var(--tech-accent), var(--tech-accent-2));
+    /* Texto oscuro de alto contraste sobre el degradado cálido. */
+    color: #070a13;
+    /* Sin borde exterior para aspecto sólido moderno. */
+    border: 0;
+    /* Esquinas redondeadas a 10 píxeles. */
+    border-radius: 10px;
+    /* Área táctil amplia. */
+    padding: 0.6rem 1.15rem;
+    /* Hereda la tipografía Outfit Git. */
+    font-family: inherit;
+    /* Tamaño legible. */
+    font-size: 0.94rem;
+    /* Peso negrita para destacar la acción principal. */
+    font-weight: 700;
+    /* Cursor interactivo. */
+    cursor: pointer;
+    /* Separación respecto a botones o mensajes vecinos. */
+    margin: 0.35rem 0.5rem 0.35rem 0;
+    /* Transición suave de elevación y brillo. */
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+/* Efecto hover de los botones principales. */
+.git-course-page .git-practice button:hover {
+    /* Elevación sutil de 1 píxel. */
+    transform: translateY(-1px);
+    /* Aumenta ligeramente la luminosidad al pasar el cursor. */
+    filter: brightness(1.06);
+}
+
+/* Pistas progresivas y solucionarios plegables (<details>) estilizados como tarjetas interactivas. */
+.git-course-page .git-practice details {
+    /* Fondo oscuro profundo dentro de la sección. */
+    background: rgba(7, 10, 19, 0.65);
+    /* Borde fino uniforme. */
+    border: 1px solid var(--border);
+    /* Esquinas redondeadas a 12 píxeles. */
+    border-radius: 12px;
+    /* Relleno interno cómodo. */
+    padding: 0.7rem 1rem;
+    /* Separación entre pistas consecutivas. */
+    margin-top: 0.65rem;
+}
+
+/* Encabezado clicable de cada pista o solucionario (<summary>). */
+.git-course-page .git-practice summary {
+    /* Color blanco azulado destacado. */
+    color: #f8fafc;
+    /* Peso seminegrita. */
+    font-weight: 600;
+    /* Cursor interactivo para indicar que es desplegable. */
+    cursor: pointer;
+}
+
+/* Espaciado superior del contenido desplegado dentro de <details>. */
+.git-course-page .git-practice details[open] > :not(summary) {
+    /* Separa la pista o solución desplegada respecto al título summary. */
+    margin-top: 0.65rem;
+}
+
+/* Mensajes de resultado o retroalimentación de estado ([role="status"]). */
+.git-course-page .git-practice [role="status"] {
+    /* Borde lateral de acento para destacar el veredicto del ejercicio. */
+    border-inline-start: 3px solid var(--tech-accent);
+    /* Fondo tintado sutil. */
+    background: var(--tech-accent-soft);
+    /* Esquinas redondeadas a la derecha. */
+    border-radius: 0 10px 10px 0;
+    /* Relleno cómodo cuando hay texto visible. */
+    padding: 0.65rem 0.95rem;
+    /* Margen superior respecto al botón Comprobar. */
+    margin-top: 0.85rem;
+    /* Texto claro legible. */
+    color: var(--text);
+}
+
+/* Oculta visualmente el cuadro de estado cuando todavía está vacío. */
+.git-course-page .git-practice [role="status"]:empty {
+    /* No ocupa espacio ni muestra caja vacía antes de evaluar. */
+    display: none;
+}
+
+/* Listas de actividades en Ejercicios/index.html convertidas en rejilla de tarjetas uniformes. */
+.git-course-page .course-activity-list {
+    /* Activa CSS Grid responsivo igual que el portal de módulos. */
+    display: grid;
+    /* Crea columnas automáticas de al menos 250 px sin desbordar en móvil. */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    /* Separación uniforme entre tarjetas de ejercicios. */
+    gap: 0.75rem;
+    /* Elimina relleno izquierdo de lista manteniendo la semántica <ol>. */
+    padding-left: 0;
+    /* Quita viñetas externas para mostrar cada ítem como tarjeta limpia. */
+    list-style: none;
+    /* Margen superior respecto al título de etapa. */
+    margin: 0.75rem 0 0;
+}
+
+/* Enlaces de ejercicios dentro de la rejilla de Ejercicios/index.html. */
+.git-course-page .course-activity-list li a {
+    /* Ocupa toda la celda de la rejilla como tarjeta clicable. */
+    display: flex;
+    /* Centra verticalmente el nombre del ejercicio. */
+    align-items: center;
+    /* Iguala el alto de tarjetas en la misma fila. */
+    height: 100%;
+    /* Relleno interno cómodo. */
+    padding: 0.85rem 1rem;
+    /* Fondo azul noche profundo diferenciado del panel de etapa. */
+    background: rgba(7, 10, 19, 0.72);
+    /* Borde fino uniforme. */
+    border: 1px solid var(--border);
+    /* Esquinas redondeadas a 12 píxeles. */
+    border-radius: 12px;
+    /* Texto claro en negrita suave. */
+    color: #f8fafc;
+    /* Peso seminegrita legible. */
+    font-weight: 600;
+    /* Sin subrayado de enlace en reposo. */
+    text-decoration: none;
+    /* Transición suave de borde, fondo y elevación. */
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover sobre las tarjetas de enlace en Ejercicios/index.html. */
+.git-course-page .course-activity-list li a:hover {
+    /* Ilumina el borde en coral Git. */
+    border-color: var(--tech-accent);
+    /* Fondo coral suave. */
+    background: var(--tech-accent-soft);
+    /* Elevación sutil de 2 píxeles. */
+    transform: translateY(-2px);
+}
+
+/* Foco visible de alto contraste para navegación por teclado (Tab). */
+.git-course-page .git-practice :is(a, button, summary, input, select, textarea):focus-visible {
+    /* Contorno cian de 3 píxeles para máxima visibilidad. */
+    outline: 3px solid #67e8f9;
+    /* Separa el contorno del borde del elemento. */
+    outline-offset: 2px;
+}
+
+/* Respeta la preferencia de movimiento reducido del sistema operativo. */
+@media (prefers-reduced-motion: reduce) {
+    .git-course-page .git-practice :is(a, button, fieldset label) {
+        /* Desactiva transiciones animadas. */
+        transition: none;
+    }
+
+    .git-course-page .git-practice :is(a, button):hover {
+        /* Evita desplazamientos verticales en hover. */
+        transform: none;
+    }
+}
