@@ -1,0 +1,68 @@
+/* Interfaz visual compartida de ejercicios HTML, CSS y JavaScript.
+   Solo se activa en body.exercise-ui; no modifica el contenido de las demostraciones.
+   Los colores tecnológicos proceden del sistema central de temas. */
+@import url("../plantilla/tech-themes.css");
+@import url("../../GIT y GITHUB/Recursos/CSS/git-label-font.css");
+
+body.exercise-ui {
+    --exercise-line: var(--tech-accent-border); /* Borde derivado de la tecnología activa. */
+    --exercise-panel: #101827; /* Superficie de lectura consistente con Git. */
+    --exercise-ink: #f1f5f9; /* Texto claro sobre fondo nocturno. */
+    font-family: 'Outfit Git', 'Outfit', system-ui, sans-serif; /* Fuente local con alternativas offline. */
+}
+.exercise-ui :is(.js-hero-header, .wrap, .contenedor-app) {
+    min-width: 0; /* Permite reducir contenedores sin ensanchar la ventana. */
+}
+.exercise-ui :is(.js-hero-header h1, .wrap > h1, .encabezado h1, .enunciado h1) {
+    text-align: left; /* Mantiene el encabezado alineado como en el piloto Git. */
+    font-size: clamp(1.65rem, 3vw, 2.25rem); /* Escala el título según el ancho disponible. */
+    line-height: 1.2; /* Conserva la legibilidad en títulos de varias líneas. */
+    overflow-wrap: anywhere; /* Evita desbordamientos por palabras largas. */
+}
+.exercise-ui :is(.hero-badge, .js-hero-badge, .badge-modulo) {
+    max-width: 100%; /* Permite envolver etiquetas extensas. */
+    box-sizing: border-box; /* Incluye el borde en el ancho máximo. */
+    padding: .3rem .8rem; /* Repite el espaciado del piloto Git. */
+    border: 1px solid var(--exercise-line); /* Acento propio del lenguaje. */
+    border-radius: 999px; /* Forma de píldora común. */
+    background: var(--tech-accent-soft); /* Tinte sin saturar la tarjeta. */
+    color: var(--tech-accent-2); /* Texto de identidad tecnológica. */
+    font: 700 .76rem/1.5 ui-monospace, monospace; /* Jerarquía compacta de metadatos. */
+}
+/* Solo afecta paneles de aprendizaje identificados explícitamente, no elementos de vista previa. */
+.exercise-ui :is(.enunciado, .ask, .sol, .solucion, .editor, .wrap > .card, .wrap > .grid > .card) {
+    border-radius: 16px; /* Igual radio de tarjeta que Git y JavaScript. */
+}
+.exercise-ui :is(.ej-hud, .neon-nav-group) {
+    max-width: calc(100% - 32px); /* Mantiene la barra dentro de la ventana. */
+    box-sizing: border-box; /* Incluye relleno y borde en su ancho. */
+    border-color: var(--exercise-line); /* Distingue HTML, CSS y JS por su acento. */
+}
+.exercise-ui :is(.ej-hud-title, .neon-hud-title) {
+    color: var(--tech-accent-2); /* Refuerza la identidad de la actividad actual. */
+}
+.exercise-ui :is(.ej-hud-btn, .neon-portal-pill):hover {
+    background: var(--tech-accent); /* Resalta el enlace de navegación. */
+    border-color: var(--tech-accent); /* Evita un borde de otro lenguaje. */
+    color: var(--tech-on-accent); /* Mantiene contraste en el estado interactivo. */
+}
+.exercise-ui :is(.ej-hud, .neon-nav-group, .enunciado, .ask, .sol, .editor, .wrap > .card, .wrap > .grid > .card) :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 3px solid #67e8f9; /* El foco no depende del color de éxito o error. */
+    outline-offset: 3px; /* Separa el contorno del control. */
+}
+@media (max-width: 700px) {
+    .exercise-ui :is(.ej-hud, .neon-nav-group) {
+        position: static; /* Evita que la navegación cubra controles en móvil. */
+        max-width: none; /* Aprovecha el ancho disponible en el flujo normal. */
+        margin: 12px 16px 16px; /* Separa la barra del borde de la pantalla. */
+        border-radius: 18px; /* Permite que los enlaces ocupen varias filas. */
+        flex-wrap: wrap; /* Los botones pueden saltar a otra línea. */
+        overflow-wrap: anywhere; /* Impide que un título largo ensanche la página. */
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .exercise-ui :is(.ej-hud-btn, .neon-portal-pill, .enunciado, .ask, .sol) {
+        transition: none; /* Respeta la preferencia del sistema. */
+        animation: none; /* Evita movimiento decorativo innecesario. */
+    }
+}

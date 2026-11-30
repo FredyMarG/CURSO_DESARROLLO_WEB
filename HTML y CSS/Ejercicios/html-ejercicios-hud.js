@@ -28,6 +28,13 @@
 
     const curIdx = HTML_EXERCISES.findIndex(e => e.path.toLowerCase() === relFromHc.toLowerCase()); // Índice actual
     const current = curIdx !== -1 ? HTML_EXERCISES[curIdx] : null; // Ejercicio actual
+    // Solo los nueve ejercicios catalogados reciben la interfaz común.
+    if (current) {
+        // Los ejercicios 02 y 03 se centran en HTML semántico; los restantes en CSS.
+        document.body.dataset.tech = [1, 2].includes(curIdx) ? 'html' : 'css';
+        // Activa los estilos de presentación sin tocar el contenido de la práctica.
+        document.body.classList.add('exercise-ui');
+    }
 
     const prevItem = curIdx > 0
         ? { href: toHcRoot + HTML_EXERCISES[curIdx - 1].path, label: HTML_EXERCISES[curIdx - 1].label }

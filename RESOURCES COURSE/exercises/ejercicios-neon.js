@@ -21,6 +21,14 @@
         link.href = iconUrl; // Aplica el ícono seleccionado
     })();
 
+    // Limita la interfaz nueva a ejercicios de JavaScript, no a proyectos ni Node.js.
+    if (/\/JAVASCRIPT\/[^/]+\/EJERCICIOS\//i.test(decodeURIComponent(window.location.pathname))) {
+        // El amarillo JavaScript se obtiene de los tokens centrales de tecnología.
+        document.body.dataset.tech = 'js';
+        // Activa exclusivamente los estilos compartidos de presentación.
+        document.body.classList.add('exercise-ui');
+    }
+
     // Si la página ya tiene barra superior o HUD de proyectos, evita duplicar navegación
     if (document.querySelector('.top-nav, .ej-hud, .neon-nav-group')) return; // Sale temprano si ya existe HUD
 

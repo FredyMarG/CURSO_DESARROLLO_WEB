@@ -1,3 +1,6 @@
+/* Importa la interfaz compartida de ejercicios sin duplicar sus reglas. */
+@import url("../../RESOURCES COURSE/exercises/exercise-ui.css");
+
 /* ==========================================================================
    HUD FLOTANTE INFERIOR — EJERCICIOS HTML5 Y CSS3
    Cápsula inferior derecha uniforme con Git y JavaScript.
@@ -83,4 +86,14 @@ body {
 
 .card {
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38) !important; /* Profundidad glassmorphism */
+}
+
+/* Prioridad final del piloto: las reglas antiguas no deben cubrir el contenido en móvil. */
+@media (max-width: 700px) {
+    body.exercise-ui :is(.ej-hud, .neon-nav-group) {
+        position: static; /* Mantiene la navegación debajo de la práctica. */
+        max-width: none; /* Permite usar el ancho disponible. */
+        margin: 12px 16px 16px; /* Separa el HUD del contenido. */
+        border-radius: 18px; /* Acomoda varias filas de enlaces. */
+    }
 }
