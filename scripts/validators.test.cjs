@@ -314,17 +314,24 @@ test('H-060 / H-064: diferencia raíz vacía de inexistente/inaccesible y no dev
     assert.equal(links.isInsideRoot(path.join(emptyRoot, 'no-existe.html'), emptyRoot), false);
 
     // En sistemas POSIX prueba un directorio sin permisos de lectura (`0o000`) verificando el registro del error.
-    if (process.platform !== 'win32') {
+    // Se omite con `root` (uid 0), porque el superusuario ignora los permisos y el directorio seguiría siendo legible.
+    const isPosixNonRoot = process.platform !== 'win32' && typeof process.getuid === 'function' && process.getuid() !== 0;
+    if (isPosixNonRoot) {
         const { root, write } = createFixture(t);
         write('visible.html', '<h1>Visible</h1>');
         const locked = path.join(root, 'bloqueada');
         fs.mkdirSync(locked);
         fs.chmodSync(locked, 0o000);
-        t.after(() => fs.chmodSync(locked, 0o755));
-        const files = links.inventory(root);
-        assert.equal(files.has('visible.html'), true);
-        assert.equal(files.accessErrors.some(e => e.includes('bloqueada')), true);
-        assert.equal(links.check(root).errors.some(e => e.includes('bloqueada')), true);
+        // Restaura los permisos en `finally` (no en `t.after`): los hooks `after` se ejecutan en orden de registro,
+        // y el `rmSync` del fixture (registrado antes) fallaría con `EACCES` si el directorio siguiera bloqueado.
+        try {
+            const files = links.inventory(root);
+            assert.equal(files.has('visible.html'), true);
+            assert.equal(files.accessErrors.some(e => e.includes('bloqueada')), true);
+            assert.equal(links.check(root).errors.some(e => e.includes('bloqueada')), true);
+        } finally {
+            fs.chmodSync(locked, 0o755);
+        }
     }
 });
 

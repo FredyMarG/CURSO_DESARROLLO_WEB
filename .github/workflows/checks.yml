@@ -15,7 +15,12 @@ jobs:
       - run: node --test NODE/Proyectos/Tareas/tests/tareas.test.js
 
   frontend:
-    runs-on: ubuntu-latest
+    # Matriz temporal (Auditoría 18, H-066): mismos validadores Python y Node.js en Linux y Windows.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
