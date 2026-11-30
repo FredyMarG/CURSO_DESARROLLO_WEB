@@ -247,3 +247,12 @@ La revisión independiente de `21b3ddd` aprobó H-084 a H-087 técnicamente y ma
 | H-082 | Pendiente de una cuenta y repositorio autorizados para prácticas alojadas; los remotos de todos los escenarios ejecutados son locales. |
 
 H-081 conserva abierta la revisión explicativa exhaustiva. H-082 y H-083 requieren evidencia en su entorno de práctica. La aprobación integral y la etiqueta de lanzamiento siguen pendientes.
+
+
+## Seguimiento de cierre independiente — 30 de noviembre de 2026
+
+**Rol: ChatGPT, IA ejecutora y técnica.** La corrección `5293bb4` trasladó la herramienta temporal de raíz a `scripts/git-pilot-audit.cjs`, con entradas explícitas para las mediciones y auditoría de solo lectura. También precisó comentarios del simulador cherry-pick y del inspector. [CI 46459170524](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46459170524) terminó correctamente en Windows y Linux.
+
+La corrección `cb40352` evita anunciar una copia inexistente en el kit del proyecto 06: espera la promesa del portapapeles y, ante fallo, selecciona el texto para copia manual. La región de respuesta tiene role=status. Se precisaron comentarios de los módulos 08 y 09. La nueva CI se debe comprobar antes de certificar esta revisión; no se ha realizado aquí una prueba de navegador ni lector de pantalla.
+
+H-081 continúa abierto hasta revisar todas las declaraciones y controladores propios. H-082 requiere un repositorio de práctica autorizado. H-083 exige evidencia de anuncios con lector de pantalla real y contraste completo. Las métricas de carga antes/después requieren mediciones reproducibles; el traslado de la herramienta no acredita rendimiento. No se ha aprobado el lanzamiento ni se han cambiado otros cursos.

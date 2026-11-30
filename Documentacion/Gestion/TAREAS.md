@@ -129,3 +129,13 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 - [ ] **H-082:** falta un repositorio de práctica autorizado para una cuenta de estudiante y operaciones de PR, reglas y Release. El CI del propio piloto solo aporta evidencia de su SHA.
 - [ ] **H-083:** teclado, árbol de accesibilidad, reflujo y contraste de títulos verificados en vistas representativas. Falta escuchar y registrar anuncios con lector de pantalla y ampliar el contraste a todos los estados y paletas.
 - [ ] **Aprobación integral:** revisión independiente y decisión del propietario antes de la etiqueta o la réplica a otros cursos.
+
+
+### Seguimiento de cierre — 30 de noviembre de 2026
+
+- [x] Reubicar `.git-pilot-cierre.cjs` fuera de la raíz y eliminar la dependencia de archivos temporales de sesión (`5293bb4`; CI 46459170524 aprobada).
+- [x] Corregir la falsa confirmación de copia del proyecto 06 y precisar comentarios de PR y SemVer (`cb40352`; verificación de CI y navegador pendiente al registrar).
+- [ ] H-081: completar revisión contextual del código propio restante.
+- [ ] H-082: ejecutar práctica alojada únicamente en entorno autorizado.
+- [ ] H-083: verificar lector real y contraste de estados restantes.
+- [ ] Medir carga y rendimiento comparables; emitir informe definitivo solo con evidencia suficiente.
