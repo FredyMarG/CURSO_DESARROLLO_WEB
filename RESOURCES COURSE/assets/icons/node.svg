@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Node.js">
-  <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="#16a34a"/>
-  <text x="19" y="40" fill="#fff" font-family="sans-serif" font-weight="900" font-size="22">JS</text>
+  <!-- Misma base circular, medidas y contraste que github.svg. El pictograma identifica la tecnología. -->
+  <circle cx="32" cy="32" r="28" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M32 13l17 10v19L32 52 15 42V23z" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linejoin="round"/><g fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M29 25v13c0 6-7 6-9 2"/><path d="M43 27c-6-5-12 2-6 5l3 2c7 4 0 12-7 6"/></g>
 </svg>
