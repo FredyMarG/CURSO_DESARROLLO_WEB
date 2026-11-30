@@ -63,12 +63,12 @@ html:root:root body :is(.course-surface, .git-practice > section, .git-guide-her
 }
 
 /* Selecciona controles y tarjetas interactivas, excluyendo estados de evaluación y etiquetas de nivel. */
-html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span) {
+html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span) {
     border: 1px solid var(--academy-edge) !important; /* Reserva exactamente un píxel para evitar saltos en hover. */
 }
 
 /* El degradado recorre el perímetro con tonos de una sola familia tecnológica. */
-html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
+html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
     border-color: transparent !important; /* Permite que la capa inferior dibuje el contorno sin aumentar el grosor. */
     background: linear-gradient(var(--academy-surface), var(--academy-surface)) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-light), var(--academy-accent)) border-box !important; /* Conserva el interior oscuro y anima exclusivamente el perímetro. */
     color: #f8fafc; /* Mantiene el texto legible sobre el interior oscuro. */
@@ -99,7 +99,7 @@ html:root:root body * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
         animation: none; /* Conserva el contorno degradado estático cuando se solicita menos movimiento. */
     }
 }
@@ -137,4 +137,78 @@ html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primar
 }
 html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:is(:hover, :focus-visible) {
     color: #f8fafc !important; /* Mantiene lectura sobre el interior oscuro del borde animado. */
+}
+
+/* Portada de referencia: módulo 01 de Git. El motor reutiliza esta composición en las trece lecciones. */
+html:root:root body.jr-unified[data-tech="git"] {
+    padding: clamp(12px, 2vw, 24px) !important; /* Reserva márgenes laterales visibles incluso en ventanas estrechas. */
+    box-sizing: border-box; /* Incluye el relleno en el ancho disponible. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-app-shell {
+    width: 100%; /* Aprovecha el espacio disponible sin superar la referencia. */
+    max-width: 1220px; /* Comparte el ancho del índice principal y de la guía de ejercicios. */
+    margin: 0 auto; /* Centra la composición. */
+    gap: 20px; /* Separa navegación, introducción y teoría de manera uniforme. */
+}
+html:root:root body.jr-unified[data-tech="git"] :is(.jr-top-nav, .jr-hero, .jr-doc-slides) {
+    box-sizing: border-box; /* Evita que los rellenos provoquen desbordamiento. */
+    border: 1px solid var(--academy-edge) !important; /* Dibuja un contorno cálido continuo. */
+    border-radius: 16px; /* Comparte esquinas de tarjeta entre módulos. */
+    background: linear-gradient(135deg, color-mix(in srgb, var(--academy-light) 5%, var(--academy-surface)), var(--academy-surface)) !important; /* Añade profundidad sin competir con la cuadrícula exterior. */
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .25); /* Distingue los paneles del fondo. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-top-nav {
+    padding: 14px 18px; /* Equilibra el aire alrededor de los accesos. */
+    gap: 12px; /* Mantiene distancia entre la marca y los botones. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-hero {
+    padding: clamp(18px, 3vw, 32px); /* Da protagonismo al título sin perder espacio de lectura. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-hero h1 {
+    margin: 12px 0 8px; /* Separa la cápsula, el título y su descripción. */
+    font-family: var(--git-label-font, system-ui, sans-serif); /* Usa la tipografía de referencia. */
+    font-size: clamp(1.6rem, 3vw, 2.35rem); /* Adapta el título al tamaño de pantalla. */
+    line-height: 1.2; /* Evita alturas innecesarias en títulos largos. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-hero-description {
+    max-width: 78ch; /* Limita la longitud de lectura de la introducción. */
+    margin: 0; /* Evita sumar márgenes del navegador. */
+    color: #cbd5e1; /* Mantiene contraste sin competir con el título. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-hero .course-learning-guide {
+    margin: 18px 0 0; /* Separa requisitos de la introducción sin repetir su contenido. */
+    padding: 12px 16px; /* Convierte la guía plegable en un cuadro legible. */
+    border: 1px solid var(--academy-edge); /* Reutiliza el contorno temático. */
+    border-radius: 12px; /* Mantiene la misma geometría de las tarjetas interiores. */
+    background: color-mix(in srgb, var(--academy-light) 5%, #0b1019); /* Distingue la guía del panel de portada. */
+}
+html:root:root body.jr-unified[data-tech="git"] .course-learning-guide summary {
+    color: var(--academy-light); /* Identifica la acción de desplegar requisitos. */
+    font-weight: 600; /* Facilita reconocer el control. */
+    cursor: pointer; /* Indica que puede abrirse. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-doc-slides {
+    padding: clamp(14px, 2.5vw, 24px); /* Da aire a la navegación de teoría y su contenido. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-slides-bar {
+    border-bottom-color: var(--academy-edge); /* Sustituye la línea neutra por un divisor cálido. */
+    padding-bottom: 14px; /* Separa los controles de las diapositivas. */
+}
+html:root:root body.jr-unified[data-tech="git"] :is(.jr-nav-link, .jr-slide-btn, .jr-slides-apuntes) {
+    display: inline-flex; /* Alinea símbolos y texto sin romper la fila. */
+    align-items: center; /* Centra los controles verticalmente. */
+    justify-content: center; /* Equilibra sus etiquetas. */
+    gap: 6px; /* Mantiene separación entre símbolos y texto. */
+    min-height: 40px; /* Proporciona una altura uniforme a las acciones. */
+    padding: 8px 14px; /* Mejora el área táctil. */
+    box-sizing: border-box; /* Incluye borde y relleno en la altura mínima. */
+    border-radius: 10px; /* Iguala la forma de los botones de teoría. */
+    text-decoration: none !important; /* Conserva el tratamiento de botón en los enlaces. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-slides-apuntes {
+    margin-left: 0; /* Delega la separación al gap de la barra. */
+    color: var(--academy-light); /* Identifica el acceso a los apuntes. */
+}
+html:root:root body.jr-unified[data-tech="git"] .jr-slide-btn:disabled {
+    cursor: not-allowed; /* Conserva la señal de que no hay diapositiva anterior o posterior. */
 }

@@ -362,7 +362,9 @@
     // Extrae datos de la portada (Slide 1)
     const heroSlide = slides[0]; // Declara e inicializa variable local
     const heroTitle = heroSlide.querySelector('h1')?.textContent.trim() || topicFolder; // Declara e inicializa variable local
-    const heroDesc = heroSlide.querySelector('.hero-subtitle, .lead-text, p')?.textContent.trim() || ''; // Declara e inicializa variable local
+    const heroDesc = (fixedGitTheme
+        ? (heroSlide.querySelector('.hero-subtitle, .lead-text') || [...heroSlide.querySelectorAll('p')].find(p => !p.closest('.course-learning-guide')))
+        : heroSlide.querySelector('.hero-subtitle, .lead-text, p'))?.textContent.trim() || ''; // Prioriza la descripción real y evita duplicar los requisitos plegables. // Declara e inicializa variable local
     const heroBadgeText = document.querySelector('.brand-badge')?.textContent.trim() || meta.badge; // Declara e inicializa variable local
 
     // Separa diapositivas de teoría vs Lab y Quiz
@@ -421,9 +423,10 @@
     h1El.textContent = heroTitle; // Actualiza texto plano en el DOM
     const pEl = document.createElement('p'); // Declara e inicializa variable local
     pEl.textContent = heroDesc; // Actualiza texto plano en el DOM
+    if (fixedGitTheme) pEl.className = 'jr-hero-description'; // Permite distinguir la introducción de los requisitos del módulo.
     hero.append(badgeEl, h1El, pEl);
     shell.appendChild(hero);
-    if (courseFolder === 'GIT y GITHUB') {
+    if (fixedGitTheme) {
         // Conserva los requisitos de la portada dentro de la interfaz reconstruida.
         const readingGuide = heroSlide.querySelector('.course-learning-guide');
         if (readingGuide) hero.appendChild(readingGuide);
