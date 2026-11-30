@@ -1,4 +1,4 @@
-﻿# 11. Seguridad, `.gitignore` y Secretos — Git y GitHub
+# 11. Seguridad, `.gitignore` y Secretos — Git y GitHub
 
 > **Nivel:** Avanzado (Módulo 11 de 13)  
 > **Duración estimada:** 60–75 min  
@@ -141,6 +141,14 @@ git commit -m "chore: excluye .env y agrega plantilla segura"
 test -f .env
 git status -s --ignored
 ```
+
+---
+
+## 6B. Práctica guiada en GitHub real: Secret Scanning y rotación de credenciales (requiere internet)
+
+1. En tu repositorio de práctica en `github.com`, abre **Settings → Code security** (o *Security & analysis*).
+2. Revisa el estado de **Secret scanning** y **Push protection** (disponibles en repositorios públicos sin costo adicional y en repositorios privados según plan).
+3. Si alguna vez revocas un **Personal Access Token (PAT)** o una **llave SSH**, hazlo desde tu perfil de GitHub en **Settings → Developer settings → Personal access tokens** o **Settings → SSH and GPG keys**, eliminando la credencial comprometida antes de limpiar cualquier archivo local.
 
 ---
 

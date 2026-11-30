@@ -131,6 +131,14 @@ echo "Código de salida check-frontend-syntax: $?"
 
 ---
 
+## 6B. Práctica guiada en GitHub real: inspeccionar ejecuciones en la pestaña Actions (requiere internet)
+
+1. En un repositorio propio en GitHub con un archivo `.github/workflows/ci.yml`, abre un Pull Request o realiza un `push`.
+2. Entra a la pestaña **Actions** del repositorio en `github.com` y selecciona la ejecución más reciente del workflow.
+3. Abre el job fallido o exitoso, localiza el **primer paso** que devolvió error y compara el log remoto con la salida de ejecutar ese mismo comando en tu terminal local.
+
+---
+
 ## 7. Ejercicios, retos y autoevaluación
 
 1. **Diagnóstico:** Un workflow falla en un job con código de salida `1` tras un PR externo. El paso de `checkout` pasó y falló el paso de `check-links.py` por una ruta rota. ¿Debes dar permisos de escritura al `GITHUB_TOKEN`?

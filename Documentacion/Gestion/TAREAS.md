@@ -18,7 +18,15 @@
 - [x] **`H-045`:** ampliar los `6` proyectos (`01`–`06`) con los `21` apartados completos, autónomos y *offline*.
 - [x] **`H-047` y Módulos `01`–`13`:** comentar línea por línea todo CSS/JS, explicar HTML, revisar módulos `03`–`13`, actualizar `INVENTARIO_GIT.md` y validar íntegramente.
 
-## Fase Fundamentos (`01`–`04`) — SUSPENDIDA TEMPORALMENTE POR AUDITORÍA 08
+## Auditoría 13 — Control de Calidad Final (RESUELTA técnicamente / PENDIENTE DE AUDITORÍA)
+- [x] **`H-049`:** revisar comentarios línea por línea en `git-lesson.js`, `git-recorrido.js` y todo JS/CSS/HTML con `INVENTARIO_GIT.md`, identificando generados y fuentes.
+- [x] **`H-050`:** corregir `--initial-branch=main` en remoto `bare` del módulo 03 y ejecutar literalmente todos los laboratorios (`13` módulos y `6` proyectos) en PowerShell 5.1 y Git Bash verificando códigos de salida.
+- [x] **`H-051`:** definir política de claves históricas en `migrarProgresoGit`, garantizar 0 escrituras en 2.ª ejecución y añadir aserciones objetivas.
+- [x] **`H-052`:** corregir exactitud técnica (tags, `origin`, `main` rama, `fetch`/`merge`/`pull`, alcance de operaciones seguras) en presentaciones, guías, simuladores, ejercicios, proyectos y evaluaciones.
+- [x] **`H-053`:** diferenciar los 4 entornos (Git local, remotos locales *offline*, simuladores, GitHub real) e incluir prácticas guiadas de GitHub real sin exigir programación web.
+- [x] **Validación final por módulo (`01`–`13`) y por proyecto (`01`–`06`):** registrada en `VALIDACION_MODULOS_GIT.md`, actualizado `ESTADO.md` y publicado en `main`.
+
+## Fase Fundamentos (`01`–`04`) — EN VALIDACIÓN INTEGRAL (Auditoría 13)
 - [ ] **Módulo 01 (`01. Introducción y configuración`):** **REABIERTO parcialmente en Auditoría 08** en lo transversal (dependencias compartidas `Recursos/`, rutas históricas, evaluación unificada y observaciones de Auditoría 07).
 - [ ] **Módulo 02 (`02. Primer repositorio y commits`):** **EN REVISIÓN** (`63ecc43`; pendiente de alineación con estructura definitiva tras Auditoría 08).
 - [ ] **Módulo 03 (`03. Repositorios remotos y GitHub`):** pendiente.

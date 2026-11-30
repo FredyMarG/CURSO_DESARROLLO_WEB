@@ -14,6 +14,7 @@
     // Cada paso sigue la tupla: [objetivoParaEstudiante, etiquetaBoton, estadoResultante, retroalimentacion].
     const scenarios = [
         {
+            // Módulo 01: jerarquía de configuración local vs global y origen efectivo.
             title: 'Confirma el origen de la identidad',
             initial: 'Global: Ana · Local: sin valor',
             steps: [
@@ -24,6 +25,7 @@
             distractors: [['Modificar el nombre global', 'Cambiaría la identidad de otros repositorios.'], ['Cambiar la URL de origin', 'La URL del remoto no cambia la identidad de los commits.']]
         },
         {
+            // Módulo 02: preparación selectiva de un archivo en el índice sin incluir el segundo.
             title: 'Prepara únicamente la portada',
             initial: 'Disco: index.html y app.js editados · Índice: vacío · HEAD: base',
             steps: [
@@ -34,6 +36,7 @@
             distractors: [['Preparar todos los archivos', 'Incluiría app.js, que pertenece a otra tarea.'], ['Comparar solo el disco con el índice', 'Eso describe los cambios que seguirán fuera del commit.']]
         },
         {
+            // Módulo 03: separación entre fetch, merge y push cuando el remoto avanzó.
             title: 'Integra un remoto que avanzó',
             initial: 'main: A–B · origin/main local: A · remoto: A–C',
             steps: [
@@ -44,6 +47,7 @@
             distractors: [['Enviar con force', 'Esta operación podría sustituir el trabajo que el remoto guarda en C.'], ['Ejecutar pull --ff-only', 'Las ramas divergen y esta modalidad rechaza la integración.']]
         },
         {
+            // Módulo 04: merge explícito (--no-ff) para conservar el punto de integración con dos padres.
             title: 'Conserva un punto de integración',
             initial: 'main: A · feature: A–B–C',
             steps: [
@@ -54,6 +58,7 @@
             distractors: [['Integrar con --ff-only', 'Avanzaría main a C sin crear un punto de integración.'], ['Integrar con --squash', 'El commit posterior tendría un solo padre.']]
         },
         {
+            // Módulo 05: inspección de etapas 1, 2, 3, preparación de la resolución y cierre del merge.
             title: 'Resuelve un choque de configuración',
             initial: 'conflicto en config.txt · Base: timeout=10 · Ours: timeout=15 · Theirs: timeout=20',
             steps: [
@@ -64,6 +69,7 @@
             distractors: [['Conservar timeout=15', 'Incumple el valor acordado para la integración.'], ['Quitar solo los marcadores', 'Aún debes decidir el contenido y preparar la ruta.']]
         },
         {
+            // Módulo 06: respaldo temporal de archivos rastreados y no rastreados con stash -u y apply.
             title: 'Cambia de tarea y recupera el borrador',
             initial: 'Disco: app.js modificado y notas.txt nuevo · Stash: vacío',
             steps: [
@@ -74,6 +80,7 @@
             distractors: [['Guardar stash sin -u', 'Dejaría notas.txt fuera del respaldo.'], ['Descartar cambios con reset --hard', 'Puede perder el contenido rastreado que aún no se guardó.']]
         },
         {
+            // Módulo 07: limpieza de rama privada con rama de respaldo, rebase con fixup y diff final.
             title: 'Ordena una rama privada',
             initial: 'main: A–D · tema: A–B–C · C corrige B',
             steps: [
@@ -84,6 +91,7 @@
             distractors: [['Descartar C con drop', 'La corrección de B se perdería.'], ['Reescribir directamente una rama compartida', 'Los colaboradores podrían tener el historial anterior en sus copias.']]
         },
         {
+            // Módulo 08: ciclo de revisión en Pull Request diferenciando resolver conversación de aprobar.
             title: 'Atiende una revisión antes de integrar',
             initial: 'PR borrador · Check pendiente · Sin revisión',
             steps: [
@@ -94,6 +102,7 @@
             distractors: [['Fusionar el borrador', 'El cambio no está listo y aún no cumple las verificaciones.'], ['Marcar aprobado como autor', 'El rol de autor no sustituye la revisión requerida.']]
         },
         {
+            // Módulo 09: incremento SemVer PATCH, tag anotado y preparación de Release.
             title: 'Publica una corrección compatible',
             initial: 'Versión estable: v1.2.0 · Contenido: corrección compatible',
             steps: [
@@ -104,6 +113,7 @@
             distractors: [['Incrementar MAJOR', 'El caso no presenta una ruptura de compatibilidad.'], ['Dar por publicado el Release solo por etiquetar', 'El tag no crea automáticamente las notas ni publica los artefactos.']]
         },
         {
+            // Módulo 10: búsqueda binaria con bisect sin culpar a la última edición de blame.
             title: 'Aísla una regresión sin culpar por una línea',
             initial: 'Historial A–B–C–D–E · A pasa · E falla',
             steps: [
@@ -114,6 +124,7 @@
             distractors: [['Atribuir el defecto por el autor de blame', 'La última edición de una línea no demuestra qué introdujo el fallo.'], ['Marcar bueno un commit no evaluable', 'Un skip conserva la incertidumbre; no cambia artificialmente el límite bueno.']]
         },
         {
+            // Módulo 11: contención de credenciales expuestas (revocar primero, auditar y excluir .env).
             title: 'Contén una exposición de credenciales ficticia',
             initial: 'Marcador ficticio detectado en un commit publicado · Credencial simulada activa',
             steps: [
@@ -124,6 +135,7 @@
             distractors: [['Agregar .gitignore y dar por resuelto', 'El historial publicado aún puede contener el valor.'], ['Reescribir el remoto sin coordinación', 'Puede romper clones y dejar otras copias intactas.']]
         },
         {
+            // Módulo 12: diagnóstico de CI leyendo el primer fallo y reproduciendo con permisos mínimos.
             title: 'Diagnostica el primer fallo del pipeline',
             initial: 'PR externo · Checkout correcto · Verificación de enlaces con salida 1',
             steps: [
@@ -134,6 +146,7 @@
             distractors: [['Dar acceso de escritura al token', 'La causa es una ruta y no necesita permisos extra.'], ['Ejecutar el código externo en un job privilegiado', 'Combina entradas no confiables con permisos innecesarios.']]
         },
         {
+            // Módulo 13: trazado interno HEAD -> rama -> commit -> tree -> blob deduplicado.
             title: 'Recorre un snapshot hasta sus blobs',
             initial: 'HEAD → main → C · C apunta al árbol T',
             steps: [

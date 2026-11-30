@@ -102,35 +102,47 @@
 
         // Convierte texto Markdown en HTML estructurado (incluye listas ordenadas, tablas, Mermaid y separadores) y genera el índice lateral
         function renderMd(md) {
+            // Normaliza saltos de línea CRLF a LF y divide el documento línea por línea.
             const lines = md.replace(/\r\n/g, "\n").split("\n");
+            // Acumuladores de HTML resultante, estado de bloque de código, lista activa, tabla activa y tabla de contenidos.
             let html = "", inCode = false, codeLang = "", listTag = "", inTable = false, hIdx = 0, toc = [];
+            // Helpers para cerrar listas o tablas abiertas antes de cambiar de bloque.
             const closeList = () => { if (listTag) { html += `</${listTag}>`; listTag = ""; } };
             const closeTable = () => { if (inTable) { html += "</tbody></table>"; inTable = false; } };
 
+            // Procesa cada línea del documento Markdown secuencialmente.
             for (const line of lines) {
+                // Detecta apertura o cierre de bloque cercado con triple comilla invertida (```).
                 if (line.trim().startsWith("```")) {
                     closeList(); closeTable();
                     if (!inCode) {
+                        // Extrae el lenguaje del bloque para distinguir diagramas Mermaid de código común.
                         codeLang = line.trim().slice(3).trim().toLowerCase();
                         html += codeLang === "mermaid"
                             ? '<div class="mermaid">'
                             : '<div class="code-wrap"><button class="copy-btn">Copiar</button><pre><code>';
                         inCode = true;
                     } else {
+                        // Cierra la etiqueta correspondiente al bloque que estaba abierto.
                         html += codeLang === "mermaid" ? "</div>" : "</code></pre></div>";
                         inCode = false;
                         codeLang = "";
                     }
                     continue;
                 }
+                // Dentro de un bloque de código o Mermaid, escapa HTML literal sin interpretar Markdown interno.
                 if (inCode) { html += esc(line) + "\n"; continue; }
 
+                // Recorta espacios laterales para identificar el tipo de línea Markdown.
                 const tr = line.trim();
+                // Las líneas vacías cierran listas y tablas abiertas.
                 if (!tr) { closeList(); closeTable(); continue; }
 
+                // Detecta filas de tabla Markdown (`| col1 | col2 |`).
                 if (tr.startsWith("|") && tr.endsWith("|")) {
                     closeList();
                     const cells = tr.slice(1, -1).split("|").map(c => c.trim());
+                    // Omite la fila separadora de alineación (`|---|---|`).
                     if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
                     if (!inTable) {
                         inTable = true;
@@ -140,11 +152,14 @@
                     }
                     continue;
                 }
+                // Si la línea ya no es fila de tabla, cierra la tabla si seguía abierta.
                 closeTable();
 
+                // Regla horizontal (`---`).
                 if (/^---+$/.test(tr)) {
                     closeList();
                     html += "<hr>";
+                // Encabezados de nivel 1 a 3 (`#`, `##`, `###`) con ancla generada para el índice lateral.
                 } else if (/^#{1,3}\s+/.test(tr)) {
                     closeList();
                     const lvl = tr.match(/^(#{1,3})/)[1].length;
@@ -152,20 +167,25 @@
                     const id = "s-" + (++hIdx);
                     if (lvl >= 1 && hIdx > 1) toc.push({ id, lvl, text: raw.replace(/`/g, "") });
                     html += `<h${lvl} id="${id}">${fmt(raw)}</h${lvl}>`;
+                // Elementos de lista no ordenada (`- ` o `* `).
                 } else if (/^[-*]\s+/.test(tr)) {
                     if (listTag !== "ul") { closeList(); html += "<ul>"; listTag = "ul"; }
                     html += `<li>${fmt(tr.replace(/^[-*]\s+/, ""))}</li>`;
+                // Elementos de lista ordenada (`1. `).
                 } else if (/^\d+\.\s+/.test(tr)) {
                     if (listTag !== "ol") { closeList(); html += "<ol>"; listTag = "ol"; }
                     html += `<li>${fmt(tr.replace(/^\d+\.\s+/, ""))}</li>`;
+                // Citas en bloque (`> ...`).
                 } else if (tr.startsWith(">")) {
                     closeList();
                     html += `<blockquote>${fmt(tr.replace(/^>\s*/, ""))}</blockquote>`;
+                // Párrafo estándar.
                 } else {
                     closeList();
                     html += `<p>${fmt(tr)}</p>`;
                 }
             }
+            // Cierra cualquier estructura abierta al llegar al final del documento.
             closeList();
             closeTable();
             if (inCode) html += codeLang === "mermaid" ? "</div>" : "</code></pre></div>";

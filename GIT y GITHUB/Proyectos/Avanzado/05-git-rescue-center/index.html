@@ -1,29 +1,37 @@
 <!doctype html>
 <html lang="es">
+<!-- Cabecera: metadatos responsivos, hoja de estilos, simulador compartido y controlador de incidentes -->
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>04. Git Rescue Center</title><link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <!-- Carga diferida de CursoGit (simulador) y git-rescue.js (escenarios de rescate) -->
     <script src="../../../Recursos/JS/git-simulator.js" defer></script><script src="../../../Recursos/JS/git-rescue.js" defer></script>
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-course-page">
+    <!-- Contenedor principal del laboratorio interactivo Git Rescue Center -->
     <main class="git-practice">
         <h1>04. Git Rescue Center</h1>
-        <nav><a href="../../index.html">Proyectos</a>
+        <!-- Navegación hacia el índice de proyectos, apuntes teóricos y guía de construcción -->
+        <nav aria-label="Navegación del proyecto"><a href="../../index.html">Proyectos</a>
             <a href="../../../Documentacion/index.html?doc=DESHACER%20Y%20STASH.md">Apuntes</a>
             <a href="documentacion/01-guia-construccion.md">Guía de construcción</a></nav>
         <p>Investiga incidentes, conserva evidencia y verifica el estado final. Los comandos operan sobre un repositorio simulado.</p>
+        <!-- Guías desplegables de aprendizaje, desafío, pista y solucionario -->
         <details open><summary>Aprendizaje</summary><p>Lee la evidencia inicial. Usa git status -s, git diff --cached, git log o git reflog antes de modificar el escenario. Compara el resultado con el objetivo.</p></details>
         <details><summary>Desafío</summary><p>Completa tres incidentes sin abrir el solucionario y justifica qué se conservó en el índice, el disco y las referencias.</p></details>
         <h2>Demostración y práctica</h2>
+        <!-- Selector de incidente y paneles de meta, historial de logros y ayudas -->
         <label for="incident">Incidente</label><select id="incident"></select>
         <p id="incident-goal"></p>
         <p id="incident-history" role="status"></p>
         <details><summary>Pista</summary><p id="incident-hint"></p></details>
         <details><summary>Solucionario</summary><p id="incident-solution"></p></details>
+        <!-- Comparativa entre evidencia inicial y estado vivo tras cada comando -->
         <h3>Evidencia inicial</h3><pre id="incident-initial"></pre>
         <h3>Estado actual</h3><pre id="incident-current"></pre>
+        <!-- Formulario de ejecución de comandos Git simulados con confirmación explícita para reset --hard -->
         <form id="incident-form">
             <label for="incident-command">Comando Git simulado</label>
             <input id="incident-command" maxlength="512" required autocomplete="off">
@@ -31,11 +39,13 @@
             <button>Ejecutar</button>
             <button type="button" id="incident-reset">Reiniciar incidente</button>
         </form>
+        <!-- Editor simulado para modificar app.js en el árbol de trabajo -->
         <fieldset>
             <legend>Editor de app.js en el árbol de trabajo</legend>
             <label for="incident-file">Nuevo contenido</label><textarea id="incident-file" rows="3" maxlength="4000"></textarea>
             <button type="button" id="incident-edit">Guardar edición simulada</button>
         </fieldset>
+        <!-- Región de estado accesible con la respuesta de cada operación -->
         <pre id="incident-feedback" role="status"></pre>
     </main>
 </body>

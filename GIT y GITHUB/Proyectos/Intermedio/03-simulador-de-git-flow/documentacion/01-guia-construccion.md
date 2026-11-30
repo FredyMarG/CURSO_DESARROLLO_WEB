@@ -71,7 +71,7 @@ git merge --no-ff release/1.1.0 -m "chore: sincroniza release/1.1.0 en develop"
 
 - `--allow-empty`: permite practicar grafos de ramas en laboratorio sin crear archivos adicionales.
 - `--no-ff`: conserva el commit de integración para distinguir el ciclo de cada rama en `git log --graph`.
-- `git tag -a v1.1.0 -m "..."`: crea una etiqueta anotada inmutable asociada al commit de entrega.
+- `git tag -a v1.1.0 -m "..."`: crea una etiqueta anotada (objeto con autor, fecha y mensaje) asociada al commit de entrega; no es inmutable por defecto (puede moverse con `-f` o borrarse con `-d` salvo reglas de protección en el servidor, y requiere firma `-s` para verificación criptográfica).
 
 ## 6. Diagrama del flujo Git Flow
 ```mermaid

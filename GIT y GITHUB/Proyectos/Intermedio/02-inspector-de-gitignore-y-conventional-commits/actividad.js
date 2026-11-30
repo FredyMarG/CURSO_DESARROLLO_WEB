@@ -1,25 +1,35 @@
-/* Interfaz de 01-inspector-de-gitignore-y-conventional-commits. Evalúa reglas de exclusión y transforma la decisión en evidencia que el estudiante puede exportar. */
+/**
+ * Propósito: Controlador de interfaz del proyecto 02 (`Inspector de .gitignore y Conventional Commits`).
+ * Responsabilidades: Evaluar en vivo reglas `.gitignore` de raíz y `src/.gitignore` sobre rutas de ejemplo
+ * (distinguiendo archivos rastreados de ignorados), validar mensajes Conventional Commits y calcular
+ * el incremento SemVer sugerido, además de exportar `.gitignore`, `src.gitignore` y `CHANGELOG.md`.
+ * Dependencias: `window.CursoGitInspector` (`../../../Recursos/JS/git-inspector.js`) y DOM (`#ig*`, `#cc*`).
+ */
 "use strict";
 
-// Modelo compartido compilador de reglas .gitignore y generador de commits
+// Referencia al motor compartido de compilación de reglas `.gitignore` y Conventional Commits.
 const model = window.CursoGitInspector;
+// Textarea de reglas `.gitignore` en la raíz del repositorio simulado.
 const rules = document.getElementById("igRules");
+// Contenedor donde se pintará la tabla de estado por ruta evaluada.
 const results = document.getElementById("igResults");
+// Contenedor accesible donde se muestra el commit generado, bump SemVer y vista previa de CHANGELOG.
 const output = document.getElementById("ccOut");
 
-// Conjunto de rutas de ejemplo (algunas ya rastreadas para demostrar git rm --cached)
+// Conjunto de rutas de ejemplo (algunas ya rastreadas para demostrar git rm --cached).
 const sample = ["index.html", "src/app.js", "src/local.log", "debug.log", "node_modules/x/index.js",
     ".env", "dist/bundle.js", "dist/keep.txt", "README.md"];
+// Conjunto de rutas que ya figuraban en el índice antes de añadir reglas nuevas a `.gitignore`.
 const tracked = new Set(["index.html", "src/app.js", "debug.log", "README.md"]);
 
-// Helper seguro para crear elementos con texto plano sin interpretar HTML
+/** Crea un elemento HTML con texto literal seguro (`textContent`) para evitar inyección HTML. */
 const node = (tag, text) => {
     const element = document.createElement(tag);
     element.textContent = text;
     return element;
 };
 
-// Agrega un segundo campo para probar reglas locales dentro de src/.gitignore
+// Agrega etiqueta accesible al campo raíz y crea un segundo `<textarea>` para reglas locales en `src/.gitignore`.
 rules.setAttribute("aria-label", "Reglas del .gitignore raíz");
 const scoped = node("textarea", "");
 scoped.id = "gitignore-src";
@@ -27,10 +37,11 @@ scoped.rows = 3;
 scoped.style.width = "100%";
 const scopedLabel = node("label", "Reglas adicionales en src/.gitignore");
 scopedLabel.htmlFor = scoped.id;
+// Inserta el campo adicional y una nota de alcance debajo del `<textarea>` principal.
 rules.after(scopedLabel, scoped, node("p",
     "El ejemplo admite *, ?, **, negaciones, reglas ancladas y directorios. Los rangos [] y las fuentes globales se verifican con Git real."));
 
-// Referencias al generador de Conventional Commits y atributos ARIA
+// Referencias a los controles del generador de Conventional Commits y atributos ARIA.
 const type = document.getElementById("ccType");
 const scope = document.getElementById("ccScope");
 const description = document.getElementById("ccDesc");
@@ -39,9 +50,11 @@ scope.setAttribute("aria-label", "Scope opcional del commit");
 description.setAttribute("aria-label", "Descripción del commit");
 output.setAttribute("role", "status");
 
-// Evalúa cada archivo de muestra contra las reglas compiladas de raíz y src/
+/** Evalúa cada archivo de muestra contra las reglas compiladas de raíz y `src/` y actualiza la lista. */
 function inspect() {
+    // Compila las reglas raíz y las reglas acotadas a la subcarpeta `src`.
     const compiled = [...model.compile(rules.value), ...model.compile(scoped.value, "src")];
+    // Construye una fila visual por cada ruta de ejemplo indicando si está rastreada, ignorada o sin rastrear.
     const rows = sample.map(file => {
         const state = model.inspect(file, compiled, tracked.has(file));
         const row = node("div", "");
@@ -53,23 +66,29 @@ function inspect() {
         row.append(node("span", file), node("span", message + " · " + why));
         return row;
     });
+    // Reemplaza el contenido previo de `#igResults` de una sola vez sin usar `innerHTML`.
     results.replaceChildren(...rows);
 }
 
+// Almacena el bloque Markdown generado para exportarlo como `CHANGELOG.md`.
 let changelog = "";
 
-// Valida y construye el mensaje Conventional Commit y su entrada de CHANGELOG
+/** Valida y construye el mensaje Conventional Commit, el bump SemVer y la entrada de CHANGELOG. */
 function commit() {
+    // Detecta si el selector incluye `!` (breaking change) y normaliza el tipo base.
     const info = model.generateCommit(type.value.replace(/!$/, ""), scope.value.trim(),
         description.value, type.value.endsWith("!"));
     changelog = "";
+    // Si la descripción o el tipo no son válidos, muestra el mensaje de orientación.
     if (!info.ok) { output.textContent = info.message; return; }
+    // Construye el fragmento Markdown de notas de versión.
     changelog = "## Sin publicar\n\n- " + info.message + "\n";
+    // Muestra el comando/mensaje, el incremento SemVer y la vista previa del CHANGELOG.
     output.replaceChildren(node("code", info.message), node("p", "Incremento sugerido: " + info.bump),
         node("pre", changelog));
 }
 
-// Descarga un archivo de texto generado en memoria y libera su Object URL
+/** Descarga un archivo de texto generado en memoria mediante Blob y libera su Object URL tras 1 segundo. */
 function download(name, content) {
     if (!content) { output.textContent = "Completa la descripción antes de exportar."; return; }
     const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
@@ -80,12 +99,13 @@ function download(name, content) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// Crea botones de exportación para .gitignore, src/.gitignore y CHANGELOG.md
+// Define los tres botones de exportación para que el estudiante conserve artefactos reales.
 const controls = [
     ["Exportar .gitignore", () => download(".gitignore", rules.value)],
     ["Exportar reglas de src", () => download("src.gitignore", scoped.value)],
     ["Exportar CHANGELOG", () => download("CHANGELOG.md", changelog)]
 ];
+// Crea e inserta cada botón de exportación junto a la salida del generador.
 for (const [title, action] of controls) {
     const button = node("button", title);
     button.type = "button";
@@ -94,8 +114,9 @@ for (const [title, action] of controls) {
     output.parentElement.append(button);
 }
 
-// Escucha cambios en vivo y ejecuta la inspección inicial
+// Conecta eventos `input` para recalcular reglas y commits en tiempo real.
 [rules, scoped].forEach(input => input.addEventListener("input", inspect));
 [type, scope, description].forEach(input => input.addEventListener("input", commit));
+// Ejecuta una primera evaluación al cargar la página.
 inspect();
 commit();

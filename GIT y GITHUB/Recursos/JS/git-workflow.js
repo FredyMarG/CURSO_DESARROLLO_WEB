@@ -65,98 +65,128 @@
             next.repo = result.state;
             return null;
         };
+        // Almacena el primer mensaje de error devuelto por el simulador Git subyacente.
         let error;
         if (action === 'strategy') {
+            // Permite elegir flujo de ramas únicamente antes de inicializar el repositorio.
             if (next.repo.initialized || !['GitHub Flow', 'Git Flow', 'Trunk-Based'].includes(value)) {
                 return fail('Elige una estrategia antes de iniciar el ejercicio.');
             }
+            // Guarda la estrategia seleccionada (`GitHub Flow`, `Git Flow` o `Trunk-Based`).
             next.strategy = value;
         } else if (action === 'init') {
+            // Impide reinicializar si el repositorio ya fue creado.
             if (next.repo.initialized) return fail('El repositorio ya existe.');
+            // Inicializa el repo, prepara archivos base y crea el primer commit `chore: base`.
             error = gitCommand('git init') || gitCommand('git add .') || gitCommand('git commit -m "chore: base"');
+            // Registra la versión inicial `v1.0.0` como entrega activa y etiqueta el commit base.
             next.release = { active: 'v1.0.0', notes: 'Versión base' };
             next.releases.push(next.release);
             next.tags['v1.0.0'] = git.head(next.repo);
         } else if (action === 'issue') {
+            // Exige repositorio iniciado y descripción no vacía para crear un issue.
             if (!next.repo.initialized || !value.trim()) return fail('Inicia el repositorio y describe el criterio del issue.');
+            // Incrementa el número correlativo y agrega el issue a la cola.
             next.issueNumber += 1;
             const issue = { id: next.issueNumber, text: value.trim(), assigned: false, closed: false, base: null };
             next.issues.push(issue);
+            // Si no había ningún issue activo, selecciona este automáticamente.
             if (!next.issue) next.issue = issue;
         } else if (action === 'activate') {
+            // Busca un issue abierto cuyo número coincida con `value` y no sea el actualmente activo.
             const issue = next.issues.find(candidate => String(candidate.id) === value.trim() && !candidate.closed);
             if (!issue || (next.branch && !next.pr?.merged) || next.repo.branch !== 'main' ||
                 issue.id === next.issue?.id) return fail('Selecciona otro issue pendiente y termina primero cualquier rama activa.');
+            // Limpia los campos de rama/PR/revisión del ciclo previo y activa el nuevo issue.
             startIssue(issue);
         } else if (action === 'assign') {
+            // Requiere un issue activo que aún no haya sido asignado al autor.
             if (!next.issue || next.issue.assigned) return fail('No hay issue sin asignar.');
             next.issue.assigned = true;
         } else if (action === 'branch') {
+            // Exige issue asignado y ausencia de rama activa previa para esa tarea.
             if (!next.issue?.assigned || next.branch) return fail('Asigna el issue antes de crear su rama.');
+            // Registra el commit base para calcular luego el rango de commits del PR y el SemVer.
             next.issue.base = git.head(next.repo);
+            // Elige el prefijo de rama según hotfix o estrategia (`feature` en Git Flow, `feat` en el resto).
             const prefix = next.hotfix ? 'hotfix' : next.strategy === 'Git Flow' ? 'feature' : 'feat';
             next.branch = prefix + '/issue-' + next.issue.id;
             error = gitCommand('git switch -c ' + next.branch);
         } else if (action === 'edit') {
+            // Solo permite editar `app.js` mientras el repositorio esté posicionado en la rama de tarea.
             if (!next.branch || next.repo.branch !== next.branch || !value.trim()) return fail('Edita contenido en la rama de tarea activa.');
             next.repo = git.edit(next.repo, 'app.js', value);
         } else if (action === 'stage') {
+            // Prepara `app.js` en el índice si la rama de tarea está activa.
             error = next.repo.branch === next.branch && next.branch ? gitCommand('git add app.js') : 'Activa la rama de tarea.';
         } else if (action === 'commit') {
+            // Exige formato Conventional Commit (`feat:` o `fix:`) en una sola línea sobre la rama de tarea.
             if (!next.branch || next.repo.branch !== next.branch || !/^(feat|fix)(?:\([a-z0-9-]+\))?!?: [^"\r\n]+$/.test(value)) {
                 return fail('Usa un mensaje feat: o fix: de una línea en la rama activa.');
             }
             error = gitCommand('git commit -m "' + value + '"');
         } else if (action === 'push') {
+            // Verifica que exista al menos un commit `feat`/`fix` nuevo respecto a la base y distinto del último push.
             if (!next.branch || next.repo.branch !== next.branch || next.pr?.merged || git.head(next.repo) === next.issue.base
                     || !git.history(next.repo).some(commit => /^(feat|fix)/.test(commit.message)) ||
                     git.head(next.repo) === next.remote) return fail('Confirma un cambio nuevo antes de publicar.');
-            // Los resultados anteriores ya no corresponden a la revisión publicada.
+            // Al publicar un commit nuevo, reinicia revisión y CI porque los resultados previos quedaron obsoletos.
             next.remote = git.head(next.repo);
             next.review = 'pendiente';
             next.check = 'pendiente';
+            // Si ya existía un PR abierto, actualiza su punta al nuevo commit publicado.
             if (next.pr) next.pr.tip = next.remote;
         } else if (action === 'fetch') {
+            // Actualiza la referencia local descargada (`tracking`) solo si ya hay un commit publicado en remoto.
             if (!next.remote) return fail('Todavía no hay una referencia publicada.');
             next.tracking = next.remote;
         } else if (action === 'request') {
+            // Abre un PR sobre el snapshot publicado en `next.remote` si aún no existe uno.
             if (!next.remote || next.pr) return fail('Publica la rama antes de abrir un PR.');
             next.pr = { tip: next.remote, merged: false };
         } else if (action === 'changes') {
+            // El revisor registra una solicitud de cambios vinculada a la punta actual del PR (`next.pr.tip`).
             if (!next.pr || next.pr.merged || !value.trim()) return fail('Comenta un PR abierto y describe el cambio requerido.');
             next.conversation = { text: value.trim(), tip: next.pr.tip, reply: null };
             next.review = 'cambios solicitados';
         } else if (action === 'reply') {
+            // El autor solo puede responder después de publicar un commit más nuevo que el comentado (`tip !== conversation.tip`).
             if (!next.conversation || next.conversation.reply || next.pr.tip === next.conversation.tip || !value.trim()) {
                 return fail('Publica un commit nuevo y explica cómo atendiste la solicitud.');
             }
             next.conversation.reply = value.trim();
         } else if (action === 'approve') {
+            // Impide aprobar si el PR está cerrado o si hay una conversación abierta sin respuesta del autor.
             if (!next.pr || next.pr.merged || (next.conversation && !next.conversation.reply)) return fail('El PR requiere una respuesta y revisión.');
             next.review = 'aprobado';
         } else if (action === 'ci') {
             if (!next.pr || next.pr.merged) return fail('Abre un PR con un snapshot publicado.');
-            // CI lee la revisión publicada del PR y no el texto sin preparar que queda en el editor.
+            // CI lee exclusivamente la revisión publicada del PR y no borradores locales sin subir.
             const content = git.snapshot(next.repo, next.pr.tip)['app.js'] || '';
+            // Exige `const version = 2;` (y además `const estable = true;` en hotfix) y ausencia de `TODO`.
             const required = next.hotfix ? 'const estable = true;' : 'const version = 2;';
             next.check = /\bTODO\b/.test(content) || !content.includes(required) || !content.includes('const version = 2;')
                 ? 'falló: requiere ' + required + ' sin TODO' : 'correcto';
         } else if (action === 'merge') {
+            // Exige rama protegida: punta sincronizada con PR, revisión aprobada, CI correcto y conversación resuelta.
             if (!next.pr || next.pr.merged || next.pr.tip !== git.head(next.repo) || next.review !== 'aprobado' ||
                 next.check !== 'correcto' || (next.conversation && !next.conversation.reply)) {
                 return fail('Main está protegida. Verifica el snapshot publicado, la revisión, la conversación y el check.');
             }
+            // Integra hacia `main` con `--no-ff`, marca el PR como integrado y cierra el issue vinculado.
             error = gitCommand('git switch main') || gitCommand('git merge --no-ff ' + next.branch);
             next.pr.merged = true;
             next.issue.closed = true;
         } else if (action === 'tag') {
             if (!next.pr?.merged || next.tagForIssue) return fail('Integra el PR antes de etiquetar y añade solo un tag por entrega.');
-            // Sigue la cadena de padres entre el PR y su base para decidir el incremento de versión.
+            // Sigue la cadena de padres entre el PR y su base para decidir el incremento SemVer adecuado.
             const changes = [];
             for (let id = next.pr.tip; id && id !== next.issue.base; id = next.repo.commits[id].parent) {
                 changes.push(next.repo.commits[id].message);
             }
+            // Extrae los números MAJOR, MINOR y PATCH de la última entrega publicada.
             const [major, minor, patch] = next.releases.at(-1).active.slice(1).split('.').map(Number);
+            // Calcula la etiqueta esperada: `MAJOR` si hay `!:`, `MINOR` si hay `feat`, `PATCH` si solo hay `fix`.
             const appropriate = changes.some(message => message.includes('!:')) ? 'v' + (major + 1) + '.0.0'
                 : changes.some(message => message.startsWith('feat')) ? 'v' + major + '.' + (minor + 1) + '.0'
                     : 'v' + major + '.' + minor + '.' + (patch + 1);

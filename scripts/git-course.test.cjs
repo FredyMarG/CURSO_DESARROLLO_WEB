@@ -408,32 +408,41 @@ test('H-035 y H-046: migrarProgresoGit ejecuta migración real en localStorage, 
         })],
         ['curso_git_ficha_v1_fundamentos', 'completado']
     ]);
+    let writeCalls = 0;
     const fakeStorage = {
         getItem: (k) => (store.has(k) ? store.get(k) : null),
-        setItem: (k, v) => store.set(k, String(v))
+        setItem: (k, v) => { writeCalls += 1; store.set(k, String(v)); },
+        removeItem: (k) => { writeCalls += 1; store.delete(k); }
     };
 
     const firstRun = recorrido.migrarProgresoGit(fakeStorage);
-    assert.ok(firstRun.migrated > 0);
+    assert.equal(firstRun.migrated, 5);
+    assert.ok(writeCalls > 0);
     assert.equal(fakeStorage.getItem('curso_git_ultimo_modulo'), 'GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html');
     assert.equal(JSON.parse(fakeStorage.getItem('curso_web_last_module')).href, 'GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html');
 
     const progress = JSON.parse(fakeStorage.getItem('curso_web_progress'));
-    // Módulo migrado
+    // Módulo migrado y clave histórica eliminada dentro de curso_web_progress
     assert.equal(progress['GIT y GITHUB/Fundamentos/02-primer-repositorio-y-commits/index.html'].completed, true);
+    assert.equal(Object.hasOwn(progress, 'GIT y GITHUB/02. Primer Repositorio y Commits/index.html'), false);
     // Colisión entre clave antigua (completed: true) y nueva (completed: false) conserva completed: true
     assert.equal(progress['GIT y GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html'].completed, true);
+    assert.equal(Object.hasOwn(progress, 'GIT y GITHUB/Ejercicios/07. Configuración de Git/index.html'), false);
     // Evaluación final migrada a Evaluaciones/avanzado.html
     assert.equal(progress['GIT y GITHUB/Evaluaciones/avanzado.html'].completed, true);
+    assert.equal(Object.hasOwn(progress, 'GIT y GITHUB/Ejercicios/evaluacion-final.html'), false);
     // Progreso de otros cursos y ficha de evaluación intactos
     assert.equal(progress['HTML y CSS/01. HTML/index.html'].completed, true);
     assert.equal(progress['JAVASCRIPT/PROYECTOS/Kanban/index.html'].completed, false);
     assert.equal(fakeStorage.getItem('curso_git_ficha_v1_fundamentos'), 'completado');
 
-    // Idempotencia: segunda ejecución no falla ni duplica
+    // Idempotencia estricta (H-051): la segunda ejecución produce 0 escrituras y almacenamiento idéntico
+    const snapshotBeforeSecond = [...store.entries()];
+    writeCalls = 0;
     const secondRun = recorrido.migrarProgresoGit(fakeStorage);
-    assert.equal(JSON.parse(fakeStorage.getItem('curso_web_progress'))['HTML y CSS/01. HTML/index.html'].completed, true);
-    assert.ok(secondRun.migrated >= 0);
+    assert.equal(secondRun.migrated, 0);
+    assert.equal(writeCalls, 0);
+    assert.deepEqual([...store.entries()], snapshotBeforeSecond);
 
     // Datos inválidos / JSON corrupto no lanzan excepciones
     const corruptStore = new Map([

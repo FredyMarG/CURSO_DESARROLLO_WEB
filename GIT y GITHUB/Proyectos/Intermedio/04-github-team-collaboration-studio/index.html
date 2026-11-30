@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="es">
+<!-- Cabecera: codificación, viewport responsivo, estilos y simulador de colaboración -->
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>03. GitHub Team Collaboration Studio</title>
+    <!-- Estilos base del proyecto y barra de navegación HUD -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
     <script src="../../../Recursos/JS/git-simulator.js" defer></script>
     <script src="../../../Recursos/JS/git-workflow.js" defer></script>
@@ -10,12 +12,15 @@
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-course-page">
+    <!-- Contenedor principal del estudio colaborativo simulado -->
     <main class="git-practice">
         <h1>03. GitHub Team Collaboration Studio</h1>
-        <nav><a href="../../index.html">Proyectos</a>
+        <!-- Enlaces a proyectos, apuntes de Pull Requests y guía de construcción -->
+        <nav aria-label="Navegación del proyecto"><a href="../../index.html">Proyectos</a>
             <a href="../../../Documentacion/index.html?doc=PULL%20REQUESTS.md">Apuntes de PR</a>
             <a href="documentacion/01-guia-construccion.md">Guía de construcción</a></nav>
         <p>Simula roles de autor, revisor y líder dentro del mismo navegador. El trabajo vive en una copia local simulada.</p>
+        <!-- Instrucciones paso a paso por rol y reto de verificación -->
         <details open><summary>Aprendizaje</summary>
             <ol><li>Como líder inicia el repositorio, crea el issue y asígnalo. Puedes crear otros issues y activar por número el siguiente al terminar la rama en curso.</li>
                 <li>Como autor abre la rama, guarda <code>const version = 2;</code>, prepara, confirma como <code>feat: ajusta versión</code>, publica y abre el PR.</li>
@@ -25,6 +30,7 @@
         <details><summary>Desafío</summary>
             <p>Intenta integrar un cambio sin revisión. Después provoca un fallo dejando TODO en el código del primer commit. Corrige y conserva el historial de revisión.</p>
         </details>
+        <!-- Contenedor montado dinámicamente por git-workflow.js en modo equipo (`team`) -->
         <section data-git-workflow="team" aria-label="Demostración del equipo"></section>
     </main>
 </body>

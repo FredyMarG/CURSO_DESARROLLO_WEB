@@ -59,42 +59,64 @@
         'Proyectos/Flujo GitHub Completo/index.html': 'Proyectos/Avanzado/06-flujo-github-completo/index.html'
     };
 
-    // Resuelve cualquier ruta relativa o con prefijo "GIT y GITHUB/" hacia su ruta canónica dentro del curso.
+    /**
+     * Resuelve cualquier ruta relativa o con prefijo "GIT y GITHUB/" hacia su ruta canónica dentro del curso.
+     * @param {string} rutaEntrada Ruta almacenada o proveniente de data-git-module.
+     * @returns {string} Ruta canónica relativa a GIT y GITHUB/ o cadena vacía si la entrada no es válida.
+     */
     function resolverRutaCanonica(rutaEntrada) {
-        // Descarta valores nulos o no textuales sin lanzar excepciones.
+        // Rechaza valores que no sean cadenas de texto o que solo contengan espacios en blanco.
         if (typeof rutaEntrada !== 'string' || !rutaEntrada.trim()) return '';
-        // Retira el prefijo del curso si viene de curso_git_ultimo_modulo o curso_web_progress.
+        // Elimina espacios extremos y retira el prefijo del curso para consultar el mapa de rutas.
         const sinPrefijo = rutaEntrada.trim().replace(/^GIT y GITHUB\//, '');
-        // Devuelve la ruta migrada si coincide en la tabla o la ruta limpia original.
+        // Retorna la ruta canónica si existe en LEGACY_TO_CANONICAL; de lo contrario conserva la ruta ya limpia.
         return LEGACY_TO_CANONICAL[sinPrefijo] || sinPrefijo;
     }
 
-    // Ejecuta la migración idempotente de registros históricos de localStorage hacia rutas canónicas.
+    /**
+     * Ejecuta la migración idempotente de registros históricos en localStorage hacia rutas canónicas.
+     * Política de conservación de claves históricas:
+     * - En `curso_git_ultimo_modulo` y `curso_web_last_module`, sobrescribe el valor solo si difiere de su ruta canónica.
+     * - En `curso_web_progress`, fusiona el estado en la clave canónica (preservando `completed: true` ante colisiones)
+     *   y elimina la clave histórica dentro de `curso_web_progress` para garantizar 0 escrituras en ejecuciones posteriores.
+     * - Nunca modifica entradas de otros cursos (`HTML y CSS`, `JAVASCRIPT`, `NODE`).
+     * @param {Storage} storage Objeto compatible con la interfaz Storage (`getItem`, `setItem`).
+     * @returns {{migrated: number}} Cantidad de registros migrados en esta ejecución (0 si ya estaba migrado).
+     */
     function migrarProgresoGit(storage) {
-        // Si no hay almacenamiento disponible, sale sin efecto secundario.
+        // Verifica que exista un objeto de almacenamiento válido con métodos getItem y setItem.
         if (!storage || typeof storage.getItem !== 'function' || typeof storage.setItem !== 'function') {
             return { migrated: 0 };
         }
+        // Contador de migraciones efectivas realizadas; permanece en 0 si no hubo cambios.
         let migrated = 0;
 
         try {
-            // 1. Migra la clave del último módulo de Git si apunta a una ruta histórica.
+            // 1. Lee la clave dedicada del último módulo visitado en Git y GitHub.
             const ultimoGit = storage.getItem(resumeKey);
+            // Solo procesa cadenas que pertenezcan al curso Git y GitHub.
             if (typeof ultimoGit === 'string' && ultimoGit.startsWith('GIT y GITHUB/')) {
+                // Calcula la ruta canónica completa conservando el prefijo del curso.
                 const canon = 'GIT y GITHUB/' + resolverRutaCanonica(ultimoGit);
+                // Escribe únicamente si la ruta almacenada aún era histórica; en 2.ª ejecución canon === ultimoGit.
                 if (canon !== ultimoGit) {
                     storage.setItem(resumeKey, canon);
                     migrated += 1;
                 }
             }
 
-            // 2. Migra el enlace del último módulo general del portal solo si pertenece a Git y GitHub.
+            // 2. Lee la clave compartida del último módulo general del portal.
             const rawPortalLast = storage.getItem('curso_web_last_module');
+            // Comprueba que parezca un objeto JSON serializado antes de intentar parsearlo.
             if (typeof rawPortalLast === 'string' && rawPortalLast.trim().startsWith('{')) {
                 try {
+                    // Convierte el JSON a objeto JavaScript.
                     const parsed = JSON.parse(rawPortalLast);
+                    // Actúa únicamente si la propiedad href existe y pertenece a GIT y GITHUB/.
                     if (parsed && typeof parsed.href === 'string' && parsed.href.startsWith('GIT y GITHUB/')) {
+                        // Obtiene el href canónico equivalente.
                         const canonHref = 'GIT y GITHUB/' + resolverRutaCanonica(parsed.href);
+                        // Solo actualiza si el href cambió; evita escrituras redundantes en ejecuciones repetidas.
                         if (canonHref !== parsed.href) {
                             storage.setItem('curso_web_last_module', JSON.stringify({ ...parsed, href: canonHref }));
                             migrated += 1;
@@ -105,31 +127,45 @@
                 }
             }
 
-            // 3. Migra entradas históricas de Git dentro de curso_web_progress preservando colisiones y otros cursos.
+            // 3. Lee el mapa general de progreso por página (`curso_web_progress`).
             const rawProgress = storage.getItem('curso_web_progress');
+            // Verifica que sea una cadena JSON de objeto antes de parsear.
             if (typeof rawProgress === 'string' && rawProgress.trim().startsWith('{')) {
                 try {
+                    // Parsea el diccionario `{ ruta: estado }`.
                     const progress = JSON.parse(rawProgress);
+                    // Valida que el resultado sea un objeto plano y no un arreglo ni null.
                     if (progress && typeof progress === 'object' && !Array.isArray(progress)) {
+                        // Bandera que controla si es necesario reescribir `curso_web_progress`.
                         let changed = false;
+                        // Recorre una instantánea de las entradas para mutar `progress` de forma segura.
                         for (const [key, value] of Object.entries(progress)) {
+                            // Omite cualquier entrada de otros cursos (HTML y CSS, JavaScript, Node.js).
                             if (!key.startsWith('GIT y GITHUB/')) continue;
+                            // Calcula la clave canónica equivalente para esta entrada de Git.
                             const canonKey = 'GIT y GITHUB/' + resolverRutaCanonica(key);
+                            // Si la clave ya es canónica, no requiere migración ni escritura.
                             if (canonKey === key) continue;
-                            // En caso de colisión, conserva estado completado si cualquiera de los dos lo estaba.
+                            // Consulta si ya existía un registro bajo la clave canónica (colisión).
                             const existing = progress[canonKey];
+                            // Si no había registro previo válido, mueve el valor tal cual a la clave canónica.
                             if (!existing || typeof existing !== 'object') {
                                 progress[canonKey] = value;
                             } else {
+                                // Ante colisión, conserva las propiedades nuevas y mantiene `completed: true` si alguna lo era.
                                 progress[canonKey] = {
                                     ...value,
                                     ...existing,
                                     completed: Boolean(existing.completed || (value && value.completed))
                                 };
                             }
+                            // Elimina la clave histórica ya migrada para evitar re-procesarla y garantizar 0 escrituras en la 2.ª ejecución.
+                            delete progress[key];
+                            // Marca que el diccionario cambió y suma una migración efectiva.
                             changed = true;
                             migrated += 1;
                         }
+                        // Persiste `curso_web_progress` únicamente si al menos una clave histórica fue migrada.
                         if (changed) {
                             storage.setItem('curso_web_progress', JSON.stringify(progress));
                         }
@@ -142,10 +178,11 @@
             // Protege contra errores de cuota o acceso restringido a storage.
         }
 
+        // Devuelve el total de migraciones aplicadas para verificación programática.
         return { migrated };
     }
 
-    // Expone las funciones puras en Node.js para ejecutar pruebas reales de migración (H-046).
+    // Expone las funciones puras en Node.js para ejecutar pruebas reales de migración (H-046 y H-051).
     if (typeof module === 'object' && module.exports) {
         module.exports = { LEGACY_TO_CANONICAL, resolverRutaCanonica, migrarProgresoGit };
     }
@@ -160,7 +197,7 @@
         // Ejecuta la migración de claves históricas al cargar cualquier página del curso.
         migrarProgresoGit(root.localStorage);
 
-        // Si la página actual pertenece a un módulo del curso, guarda su identificador en localStorage.
+        // Si la página actual pertenece a un módulo del curso, guarda su identificador canónico en localStorage.
         if (moduleId) {
             root.localStorage.setItem(resumeKey, 'GIT y GITHUB/' + resolverRutaCanonica(moduleId + '/index.html'));
         }
@@ -168,24 +205,29 @@
         // Busca el enlace de reanudación en el índice principal del curso Git y GitHub.
         const resume = root.document.querySelector('[data-git-resume]');
         if (resume) {
-            // Lee el último módulo de Git o, como respaldo, el último módulo general del portal.
+            // Inicializa la ruta de respaldo proveniente del portal principal.
             let portalHref = '';
             try {
+                // Lee el último módulo general del portal y extrae su propiedad href si existe.
                 portalHref = JSON.parse(root.localStorage.getItem('curso_web_last_module') || 'null')?.href || '';
             } catch {
+                // Si el JSON del portal está corrupto, continúa sin respaldo.
                 portalHref = '';
             }
+            // Prioriza la clave dedicada de Git; si está vacía, recurre al último enlace del portal.
             const last = root.localStorage.getItem(resumeKey) || portalHref;
-            // Resuelve la ruta canónica para enlazar siempre al destino vigente.
+            // Resuelve la ruta canónica relativa al índice del curso para compararla con las tarjetas.
             const currentPath = resolverRutaCanonica(last);
 
-            // Recorre las tarjetas de progreso y busca coincidencia por clave histórica o enlace canónico.
+            // Convierte la NodeList de tarjetas con progreso en un arreglo estándar.
             const cards = [...root.document.querySelectorAll('[data-course-progress]')];
+            // Localiza la tarjeta cuya clave o enlace `<a>` padre coincida con el último módulo visitado.
             const match = cards.find(card => card.dataset.courseProgress === last ||
                 card.closest('a')?.getAttribute('href') === currentPath);
+            // Obtiene el elemento `<a>` contenedor de la tarjeta encontrada.
             const destination = match?.closest('a');
 
-            // Si encuentra destino válido, actualiza el enlace "Continuar: ..." y lo hace visible.
+            // Si encuentra un destino válido, actualiza texto, href y visibilidad del botón "Continuar".
             if (destination) {
                 resume.href = destination.href;
                 resume.textContent = 'Continuar: ' + destination.querySelector('strong').textContent;
@@ -193,10 +235,13 @@
             }
         }
 
-        // Actualiza los badges de estado de cada evaluación por nivel sin modificar las claves guardadas.
+        // Recorre todos los indicadores de estado de evaluación por nivel en la página.
         for (const result of root.document.querySelectorAll('[data-git-assessment-result]')) {
+            // Lee el nivel asociado al indicador (`fundamentos`, `intermedio`, `avanzado`).
             const level = result.dataset.gitAssessmentResult;
+            // Comprueba en localStorage si la ficha de evaluación fue marcada como `completado`.
             const approved = root.localStorage.getItem('curso_git_ficha_v1_' + level) === 'completado';
+            // Muestra el texto de estado correspondiente sin alterar los datos guardados.
             result.textContent = approved ? 'Aprobada' : 'Pendiente de aprobación';
         }
     } catch {

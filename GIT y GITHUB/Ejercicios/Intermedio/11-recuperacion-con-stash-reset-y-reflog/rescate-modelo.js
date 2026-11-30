@@ -24,16 +24,21 @@
     let state;
     let savedOnce;
 
-    // Ejecuta un comando en el modelo y retorna su mensaje de salida
+    /** Ejecuta un comando en el modelo, actualiza el estado en memoria y retorna su mensaje de salida. */
     const execute = cmd => {
+        // Aplica la transición simulada sobre el estado actual.
         const result = model.execute(state, cmd);
+        // Actualiza la referencia de estado (conserva el anterior si el comando falló).
         state = result.state;
+        // Devuelve el mensaje informativo para el panel de retroalimentación.
         return result.message;
     };
 
-    // Renderiza el estado actual y evalúa si se cumplió la condición de éxito
+    /** Renderiza el estado actual del repositorio y evalúa si se cumplió la condición de éxito del caso activo. */
     function render(message) {
+        // Obtiene la lista ordenada de commits alcanzables desde HEAD.
         const history = model.history(state);
+        // Evalúa la condición de éxito específica según el incidente seleccionado (`stash`, `reset` o `revert`).
         const complete = {
             stash: savedOnce && state.stashes.length > 0
                 && state.disk['app.js'] === 'borrador' && state.disk['notas.txt'] === 'pendiente',
@@ -42,49 +47,62 @@
                 && state.disk['app.js'] === 'const version = 1;'
         }[select.value];
 
+        // Proyecta HEAD, índice, disco, estado corto, stashes e historial en el bloque `<pre>`.
         output.textContent = [
             'HEAD: ' + model.head(state), 'Índice: ' + Object.keys(state.index).join(', '),
             'Disco: ' + Object.keys(state.disk).join(', '), 'Estado: ' + (model.status(state).join(', ') || 'limpio'),
             'Stash: ' + state.stashes.length, 'Historial: ' + history.map(c => c.id + ' ' + c.message).join(' → ')
         ].join('\n');
 
+        // Añade la confirmación visual si se verificó el objetivo.
         feedback.textContent = message + (complete ? ' · Objetivo verificado.' : '');
         if (complete) {
+            // Persiste el logro de este incidente en localStorage tolerando almacenamiento restringido.
             try { localStorage.setItem('curso_git_rescate_v1_' + select.value, 'completado'); } catch {}
         }
     }
 
-    // Inicializa el incidente seleccionado con un estado reproducible
+    /** Inicializa el incidente seleccionado con un estado inicial reproducible. */
     function reset() {
+        // Parte de un repositorio limpio y crea el commit base `c001`.
         state = model.initial();
         savedOnce = false;
         ['git init', 'git add .', 'git commit -m "base"'].forEach(execute);
         if (select.value === 'stash') {
+            // Para el caso stash, deja cambios sin confirmar en `app.js` y un archivo nuevo `notas.txt`.
             state = model.edit(model.edit(state, 'app.js', 'borrador'), 'notas.txt', 'pendiente');
         } else {
+            // Para `reset` y `revert`, crea un segundo commit `c002` con `cambio problemático`.
             state = model.edit(state, 'app.js', 'cambio problemático');
             ['git add app.js', 'git commit -m "cambio"'].forEach(execute);
+            // En `reset`, retrocede `HEAD~1` con `--hard` para que el estudiante rescate `c002` usando `reflog`.
             if (select.value === 'reset') execute('git reset --hard HEAD~1');
         }
+        // Muestra la meta del incidente actual y recuerda si ya se completó antes.
         goal.textContent = goals[select.value];
         try {
             if (localStorage.getItem('curso_git_rescate_v1_' + select.value) === 'completado') {
                 goal.textContent += ' Ya verificaste este objetivo antes.';
             }
         } catch {}
+        // Limpia el campo de comando y pinta el estado inicial.
         command.value = '';
         render('Incidente preparado.');
     }
 
-    // Registra cambio de incidente, reinicio y envío de comandos
+    // Registra cambio de incidente, botón de reinicio y envío del formulario de comandos.
     select.addEventListener('change', reset);
     document.getElementById('rescue-reset').addEventListener('click', reset);
     document.getElementById('rescue-form').addEventListener('submit', event => {
+        // Evita la recarga de la página al enviar el formulario.
         event.preventDefault();
+        // Ejecuta el comando ingresado y registra si en algún momento se usó `stash`.
         const result = execute(command.value);
         savedOnce ||= state.stashes.length > 0;
+        // Limpia la entrada y actualiza la vista.
         command.value = '';
         render(result);
     });
+    // Prepara el primer incidente al cargar el script.
     reset();
 })();

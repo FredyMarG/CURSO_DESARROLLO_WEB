@@ -107,6 +107,23 @@
 | Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores, `0` faltantes)** |
 | Exclusión otros cursos | `git status --short NODE "HTML y CSS" JAVASCRIPT` | Sin cambios (`0` archivos modificados) |
 
+## 2G. Resultados Actuales — Control de Calidad Final de Auditoría 13 (`H-049`–`H-053`)
+
+| Comprobación | Comando / Entorno | Resultado real obtenido |
+|---|---|---|
+| Enlaces locales | `python -B scripts/check-links.py` | `761` archivos, `2813` comprobadas, **`0` errores**, `2` advertencias en plantilla |
+| Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
+| Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `261` JS, `11` JSON, **`0` errores** |
+| Pruebas Python | `python -B -m unittest discover -s scripts` | **`9/9` aprobadas** |
+| Progreso | `node --test scripts/progress.test.cjs` | **`3/3` aprobadas** |
+| Curso Git e idempotencia `H-051` | `node --test scripts/git-course.test.cjs` | **`23/23` aprobadas** (`writeCalls === 0` y almacenamiento idéntico en 2.ª ejecución) |
+| Labs literales (`13` mód. + `6` proy.) | PowerShell 5.1 + Git Bash (`--initial-branch=main`, `defaultBranch=master` aislado) | **`19/19` (`PS=OK \| BASH=OK`)** |
+| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
+| Regresión portal y otros cursos | `node scripts/browser-smoke.cjs` (**fuera de sandbox**) | **`16/16` superadas (`fail: 0`, `0` errores, `0` faltantes)** |
+| Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` superadas (`fail: 0`, `0` errores, `0` faltantes)** |
+| Validación por módulo y proyecto | [VALIDACION_MODULOS_GIT.md](VALIDACION_MODULOS_GIT.md) | `13/13` módulos y `6/6` proyectos documentados |
+| Exclusión otros cursos | `git status --short NODE "HTML y CSS" JAVASCRIPT` | Sin cambios (`0` archivos modificados) |
+
 ---
 
 ## 3. Aclaración Exacta de Conteos Vigentes (`H-011`, `H-012`, `H-034`)
@@ -119,5 +136,5 @@
 | **Total `catalog.json`** | — | Verificado dinámicamente con `python -B scripts/validate-catalog.py` | **`184`** (`90` documentación, `60` ejercicio, `34` proyecto) |
 
 ## 4. Limitaciones Conocidas
-- Dentro de la sandbox restringida de Windows, `git-labs.test.cjs` (`push`/`submodule`/`hook`) y `browser-smoke.cjs` requieren ejecutarse fuera de sandbox; fuera de sandbox ambos pasan al `100%` (`15/15` y `502/502`).
-- Los comentarios línea por línea y la progresión pedagógica individual de `Fundamentos`, `Intermedio` y `Avanzado` (`H-004`, `H-005`, `H-006`) quedan pendientes para sus fases específicas.
+- Dentro de la sandbox restringida de Windows, `git-labs.test.cjs` (`push`/`submodule`/`hook`) y `browser-smoke.cjs` requieren ejecutarse fuera de sandbox; fuera de sandbox ambos pasan al `100%` (`15/15`, `16/16` y `503/503`).
+- Las prácticas con GitHub real en línea (creación de repositorios remotos, Pull Requests web, protección de ramas según plan, GitHub Actions en servidores de GitHub y Releases) requieren cuenta y conexión a internet; todas las prácticas *offline* del curso se verifican localmente sin conexión.

@@ -93,7 +93,7 @@ $ErrorActionPreference = 'Stop'
 $lab = Join-Path $env:TEMP ("lab-git-pr-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $lab | Out-Null
 
-git init --bare (Join-Path $lab "remoto.git")
+git init --bare --initial-branch=main (Join-Path $lab "remoto.git")
 git clone (Join-Path $lab "remoto.git") (Join-Path $lab "autor")
 Set-Location (Join-Path $lab "autor")
 git config --local user.name "Autor"
@@ -130,7 +130,7 @@ git log --oneline --graph
 set -e
 lab="$(mktemp -d)"
 
-git init --bare "$lab/remoto.git"
+git init --bare --initial-branch=main "$lab/remoto.git"
 git clone "$lab/remoto.git" "$lab/autor"
 cd "$lab/autor"
 git config --local user.name "Autor"
@@ -160,6 +160,25 @@ git merge --no-ff origin/feat/issue-35 -m "Merge PR #1: Closes #35"
 git push origin main
 git log --oneline --graph
 ```
+
+---
+
+## 7B. Práctica guiada en GitHub real: Issue, PR, Revisión y Protección de rama (requiere internet)
+
+En tu repositorio real de práctica en GitHub (sin requerir conocimientos de programación web):
+
+1. **Crea un Issue:** entra a la pestaña **Issues → New issue**, escribe un título claro (ej. `docs: mejorar guía de uso`) y anota su número (ej. `#1`).
+2. **Publica una rama desde tu terminal:**
+   ```bash
+   git switch -c feat/issue-1
+   # Edita o crea un archivo de texto / README.md y confirma el cambio
+   git add README.md
+   git commit -m "docs: actualiza README (Closes #1)"
+   git push -u origin feat/issue-1
+   ```
+3. **Abre el Pull Request:** en GitHub pulsa **Compare & pull request**, incluye `Closes #1` en la descripción, verifica la pestaña **Files changed** y, si colaboras con otra cuenta, solicita revisión (*Reviewers*).
+4. **Revisión y protección de rama (según disponibilidad de tu plan/repositorio):** en **Settings → Branches / Rulesets**, puedes activar protección sobre `main` (por ejemplo, requerir Pull Request y aprobaciones antes de fusionar en repositorios públicos o planes compatibles).
+5. **Integra y verifica:** fusiona el PR desde GitHub y confirma que el Issue `#1` pasó automáticamente a estado **Closed**.
 
 ---
 

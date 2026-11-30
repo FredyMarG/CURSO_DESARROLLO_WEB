@@ -124,10 +124,11 @@ git merge feat/timeout-20
 git status -s
 git ls-files -u
 
-# Resolver acordando timeout=20, preparar y concluir
+# Resolver acordando timeout=20, preparar y concluir sin abrir editor (equivalente a git merge --continue)
 Set-Content -Path "config.txt" -Value "timeout=20" -Encoding utf8
 git add config.txt
-git merge --continue --no-edit
+git commit --no-edit
+if ($LASTEXITCODE -ne 0) { throw "Falló git commit --no-edit" }
 git show -s --format=%P HEAD
 ```
 
@@ -162,7 +163,7 @@ git ls-files -u
 
 printf "timeout=20\n" > config.txt
 git add config.txt
-git merge --continue --no-edit
+git commit --no-edit
 git show -s --format=%P HEAD
 ```
 

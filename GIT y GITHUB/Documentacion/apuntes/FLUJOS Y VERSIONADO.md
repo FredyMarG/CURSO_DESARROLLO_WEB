@@ -1,4 +1,4 @@
-﻿# 09. Flujos de Trabajo y Versionado — Git y GitHub
+# 09. Flujos de Trabajo y Versionado — Git y GitHub
 
 > **Nivel:** Intermedio (Módulo 09 de 13)  
 > **Duración estimada:** 60–75 min  
@@ -65,6 +65,7 @@ git push origin v1.0.0
 ```
 
 - **Tag ≠ Release:** `git tag` marca un commit exacto en Git; un **GitHub Release** asocia notas humanas y artefactos descargables a ese tag.
+- **Sobre la mutabilidad de etiquetas:** las etiquetas en Git **no son inmutables por defecto**. Localmente pueden moverse (`git tag -f`) o eliminarse (`git tag -d`), y también en un remoto si se empuja con fuerza (`--force`), a menos que el servidor aplique **reglas de protección de tags**. Si necesitas verificar criptográficamente quién creó la etiqueta, usa etiquetas firmadas (`git tag -s` y `git tag -v`).
 - **Rollback operativo:** puedes volver a desplegar el artefacto de la versión estable anterior (conservando todo el historial y tags) o integrar un `git revert` en `main`.
 
 ---
@@ -162,6 +163,18 @@ git tag -l
 git cat-file -t v1.1.1
 git rev-parse 'v1.1.1^{commit}'
 ```
+
+---
+
+## 7B. Práctica guiada en GitHub real: publicar tag y crear Release (requiere internet)
+
+1. Tras publicar tu rama `main` en tu repositorio real de GitHub, sube explícitamente la etiqueta anotada:
+   ```bash
+   git push origin v1.1.1
+   ```
+2. En la página de tu repositorio en `github.com`, entra a **Releases → Draft a new release**.
+3. En **Choose a tag**, selecciona `v1.1.1` (verás que la etiqueta ya existe gracias al `push` anterior).
+4. Escribe un título (`v1.1.1 — Corrección de formato`), redacta notas claras de cambio y pulsa **Publish release**. Comprueba que el tag y las notas del Release son piezas separadas pero vinculadas.
 
 ---
 

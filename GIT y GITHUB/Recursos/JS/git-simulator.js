@@ -247,73 +247,86 @@
         if (verb === 'add') {
             // Valida todas las rutas antes de preparar cualquiera, incluidas eliminaciones conocidas por el índice.
             const input = args[0] === '--' ? args.slice(1) : args;
+            // Si se pasó `.` o `-A` como único argumento, selecciona la unión de disco, índice y HEAD.
             const selected = ['.', '-A'].includes(input[0]) && input.length === 1
                 ? routes(draft.disk, draft.index, base) : input;
+            // Rechaza rutas vacías, inválidas o inexistentes en disco, índice y HEAD.
             if (!selected.length || selected.some(file => !fileName(file) ||
                     ![draft.disk, draft.index, base].some(map => own(map, file)))) {
                 return fail('Indica rutas existentes o usa git add .');
             }
+            // Si hay conflicto pendiente, impide preparar el archivo mientras conserve marcadores `<<<<<<<`, `=======` o `>>>>>>>`.
             if (draft.merge && selected.some(file => draft.merge.conflicts.includes(file) &&
                     /^(<<<<<<<|=======|>>>>>>>)/m.test(draft.disk[file] || ''))) {
                 return fail('Retira los marcadores del conflicto antes de preparar la resolución.');
             }
+            // Copia la versión actual del disco al índice o elimina la entrada del índice si fue borrada en disco.
             for (const file of selected) {
                 if (own(draft.disk, file)) draft.index[file] = draft.disk[file];
                 else delete draft.index[file];
             }
+            // Quita las rutas recién preparadas de la lista de conflictos sin resolver.
             if (draft.merge) draft.merge.conflicts = draft.merge.conflicts.filter(file => !selected.includes(file));
             return success('Índice actualizado: ' + selected.join(', '));
         }
+        // Soporta `git rm --cached [--] <ruta>` para retirar un archivo del índice sin borrarlo del disco.
         const cached = args[0] === '--cached' && args[1] === '--' ? args.slice(2) : args.slice(1);
         if (verb === 'rm' && args[0] === '--cached' && cached.length === 1 && own(draft.index, cached[0])) {
             const [file] = cached;
+            // Protege al estudiante si el índice tiene cambios distintos tanto de HEAD como del disco.
             if (draft.index[file] !== base[file] && draft.index[file] !== draft.disk[file]) {
                 return fail('La versión preparada difiere de HEAD y del disco; revisa el índice antes de retirarla.');
             }
             delete draft.index[file];
             return success('Ruta retirada del índice; el archivo físico permanece.');
         }
+        // Implementa `git diff` y `git diff --cached` (con o sin `--name-status`).
         if (verb === 'diff' && ['--cached', '--cached --name-status', '--name-status', ''].includes(flags)) {
+            // `--cached` compara HEAD vs índice; sin `--cached` compara índice vs disco.
             const before = flags.includes('--cached') ? base : draft.index;
             const after = flags.includes('--cached') ? draft.index : draft.disk;
             const changes = routes(before, after).flatMap(file => {
                 const mark = change(before, after, file);
+                // Omite archivos sin cambios o archivos nuevos no rastreados (`A`) cuando no se usa `--cached`.
                 return mark === ' ' || (!flags.includes('--cached') && mark === 'A')
                     ? [] : [mark + '\t' + file];
             });
             return success(changes.join('\n') || 'Sin diferencias.');
         }
         if (verb === 'restore') {
-            // Con --staged, el índice se restaura desde HEAD; sin él se copia del índice al disco.
+            // Con `--staged`, el índice se restaura desde HEAD; sin él se copia del índice al disco.
             const staged = args[0] === '--staged';
             const rest = staged || args[0] === '--worktree' ? args.slice(1) : args;
             const paths = rest[0] === '--' ? rest.slice(1) : rest;
             const source = staged ? base : draft.index;
             const dest = staged ? draft.index : draft.disk;
+            // Antes del primer commit no existe HEAD; orienta a usar `git rm --cached`.
             if (staged && !head(draft)) return fail('HEAD aún no existe. Usa git rm --cached ruta para retirar una preparación inicial.');
             if (paths.length !== 1 || !fileName(paths[0])
                 || !(own(source, paths[0]) || (staged && own(dest, paths[0])))) {
                 return fail('Indica una ruta disponible en el índice o en HEAD.');
             }
             const file = paths[0];
+            // Escribe la versión origen en destino o la elimina del destino si no existía en el origen.
             if (own(source, file)) dest[file] = source[file];
             else delete dest[file];
             return success(staged ? 'Índice restaurado desde HEAD. Disco intacto.' : 'Archivo restaurado desde el índice.');
         }
         if (commitMatch) {
+            // Extrae el mensaje del commit y valida que no queden conflictos ni un índice idéntico a HEAD.
             const message = commitMatch[2].trim();
             if (draft.merge?.conflicts.length) return fail('Todavía hay rutas sin resolver.');
             if (!message || (!draft.merge && same(base, draft.index))) return fail('Prepara un cambio y escribe un mensaje de commit.');
             return commit(message);
         }
         if (verb === 'fetch' && flags === 'origin') {
-            // Descargar refleja la referencia remota sin mover main ni realizar integración alguna.
+            // Descargar actualiza únicamente la referencia de seguimiento `origin/main` sin alterar `main`.
             if (!draft.origin) return fail('No existe un remoto origin en este escenario.');
             draft.tracking = draft.origin;
             return success('origin/main local actualizado: ' + draft.tracking);
         }
         if (verb === 'push' && flags === 'origin main') {
-            // Si el remoto no es ancestro del destino, publicar reemplazaría trabajo y se rechaza.
+            // Si el remoto no es ancestro del destino, publicar reemplazaría trabajo ajeno y se rechaza.
             const target = draft.branches.main;
             if (!draft.origin || !target) return fail('Configura origin y prepara una rama main con commits.');
             if (!isAncestor(draft.origin, target)) return fail('Push rechazado (non-fast-forward). Descarga e integra el trabajo remoto.');
@@ -321,6 +334,7 @@
             return success('El remoto simulado avanzó a ' + target);
         }
         if (verb === 'cherry-pick' && args.length === 1) {
+            // Busca el commit origen y exige árbol limpio y commit de un solo padre.
             const target = revision(draft, args[0]);
             const entry = draft.commits[target];
             if (!entry || entry.mergeParent || !head(draft) || status(draft).length) {
@@ -329,7 +343,7 @@
             return integrate(snapshot(draft, entry.parent), target, entry.id, 'cherry-pick', entry.message);
         }
         if (verb === 'rebase' && args.length === 1) {
-            // El caso educativo reproduce un commit privado. Guarda la rama para resolver o abortar.
+            // El caso educativo reproduce un commit privado sobre la base `onto` y guarda la rama para resolver o abortar.
             const onto = revision(draft, args[0]);
             const source = draft.commits[head(draft)];
             if (!onto || !source?.parent || !draft.branch || status(draft).length || source.mergeParent
@@ -337,6 +351,7 @@
                 return fail('El rebase de este laboratorio requiere una rama limpia con un solo commit privado sobre una base común.');
             }
             if (source.parent === onto) return success('La rama ya está sobre esa base.');
+            // Coloca temporalmente HEAD en detached sobre `onto` antes de reaplicar el cambio de `source`.
             draft.rewrite = { branch: draft.branch };
             draft.branch = null;
             draft.detached = onto;
