@@ -90,7 +90,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> El commit contiene la versión preparada. La segunda edición queda en el árbol de trabajo.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Predecir el índice</summary><p>Después de confirmar un README inicial, modifica una línea, prepara el archivo y modifica otra. Predice el estado, confirma la versión preparada y conserva la edición posterior.</p><p><strong>Herramientas:</strong> <code>git status -s; git diff; git diff --staged</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>MM antes de confirmar si el archivo rastreado tiene ambas modificaciones. El commit registra el índice y la edición posterior permanece en disco.</p><p><strong>Verificación:</strong> Compara git show HEAD:README.md con el archivo físico; explica las diferencias.</p></details></details>
+      <details>
+        <summary>Reto adicional · Predecir el índice</summary>
+        <p>Después de confirmar un README inicial, modifica una línea, prepara el archivo y modifica otra. Predice el estado, confirma la versión preparada y conserva la edición posterior.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>Distingue la edición registrada en el índice de la que sigue en disco.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git status -s; git diff; git diff --staged</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Lee las dos columnas de status. Confirma el índice y comprueba la copia con git show HEAD:README.md.</p></details>
+        <details><summary>4. Solución razonada</summary><p>MM antes de confirmar si el archivo rastreado tiene ambas modificaciones. El commit registra el índice y la edición posterior permanece en disco.</p><p><strong>Verificación:</strong> Compara git show HEAD:README.md con el archivo físico; explica las diferencias.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="configuracion">
       <h2 class="git-card-title">Configuración</h2>
@@ -102,7 +110,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> La consulta temporal muestra Temporal; el valor local sigue siendo Estudiante Lab.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Configuración temporal</summary><p>Establece una identidad local ficticia y ejecuta una consulta usando -c con otro nombre. Provoca una consulta de clave inexistente y examina su salida.</p><p><strong>Herramientas:</strong> <code>git config --local --get user.name; git -c user.name=Temporal config --get user.name</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>La consulta temporal muestra Temporal sin alterar la identidad local. Una clave inexistente no devuelve valor y la consulta --get falla.</p><p><strong>Verificación:</strong> Comprueba el valor original, el origen y alcance; no alteres la identidad global.</p></details></details>
+      <details>
+        <summary>Reto adicional · Configuración temporal</summary>
+        <p>Establece una identidad local ficticia y ejecuta una consulta usando -c con otro nombre. Provoca una consulta de clave inexistente y examina su salida.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>La opción -c configura únicamente una invocación.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git config --local --get user.name; git -c user.name=Temporal config --get user.name</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Consulta la clave local, repite con -c y consulta después una clave nueva. Anota el código de salida.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La consulta temporal muestra Temporal sin alterar la identidad local. Una clave inexistente no devuelve valor y la consulta --get falla.</p><p><strong>Verificación:</strong> Comprueba el valor original, el origen y alcance; no alteres la identidad global.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="historial">
       <h2 class="git-card-title">Historial</h2>
@@ -114,7 +130,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> HEAD tiene un padre; diff muestra el cambio entre las revisiones seleccionadas.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Referencia inexistente</summary><p>En un repositorio con dos commits intenta consultar HEAD~2, que no existe. Explica el error y encuentra una referencia válida.</p><p><strong>Herramientas:</strong> <code>git log --oneline; git rev-parse --verify HEAD~1</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>La referencia inválida falla; HEAD~1 existe si hay dos commits lineales. No se cambia el historial.</p><p><strong>Verificación:</strong> Registra el hash válido y compara los dos commits con git diff HEAD~1 HEAD.</p></details></details>
+      <details>
+        <summary>Reto adicional · Referencia inexistente</summary>
+        <p>En un repositorio con dos commits intenta consultar HEAD~2, que no existe. Explica el error y encuentra una referencia válida.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>Cada ~ sigue el primer padre; la raíz del historial carece de padre.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git log --oneline; git rev-parse --verify HEAD~1</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Comprueba HEAD~2 y HEAD~1 con --verify. Compara la punta antes y después.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La referencia inválida falla; HEAD~1 existe si hay dos commits lineales. No se cambia el historial.</p><p><strong>Verificación:</strong> Registra el hash válido y compara los dos commits con git diff HEAD~1 HEAD.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="remotos">
       <h2 class="git-card-title">Remotos</h2>
@@ -128,7 +152,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> La rama main muestra upstream origin/main. El push solo apunta a un directorio local.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Seguimiento ausente</summary><p>Crea un remoto bare temporal y publica main sin -u. Comprueba si se configuró upstream; si no, configúralo explícitamente.</p><p><strong>Herramientas:</strong> <code>git branch -vv; git branch --set-upstream-to=origin/main main</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>Si no hay seguimiento configurado, branch -vv no muestra upstream. La segunda orden lo establece cuando existe origin/main.</p><p><strong>Verificación:</strong> Repite git branch -vv y explica la diferencia entre rama local y referencia remota. Algunas configuraciones modernas pueden establecer upstream automáticamente.</p></details></details>
+      <details>
+        <summary>Reto adicional · Seguimiento ausente</summary>
+        <p>Crea un remoto bare temporal y publica main sin -u. Comprueba si se configuró upstream; si no, configúralo explícitamente.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>Publicar y configurar el seguimiento de una rama son operaciones distintas.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git branch -vv; git branch --set-upstream-to=origin/main main</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Publica sin -u, inspecciona el seguimiento y establece origin/main si falta.</p></details>
+        <details><summary>4. Solución razonada</summary><p>Si no hay seguimiento configurado, branch -vv no muestra upstream. La segunda orden lo establece cuando existe origin/main.</p><p><strong>Verificación:</strong> Repite git branch -vv y explica la diferencia entre rama local y referencia remota. Algunas configuraciones modernas pueden establecer upstream automáticamente.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="ramas">
       <h2 class="git-card-title">Ramas</h2>
@@ -141,7 +173,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> La base común es el commit inicial; la última línea contiene dos padres.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Avance rápido imposible</summary><p>Crea dos ramas divergentes desde una base, con cambios en archivos distintos. Intenta merge --ff-only y registra el rechazo. Integra mediante la estrategia adecuada.</p><p><strong>Herramientas:</strong> <code>git merge --ff-only feature; git log --graph --oneline --all</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>El intento falla sin mover la rama. Merge normal conserva ambos cambios y crea un commit de dos padres.</p><p><strong>Verificación:</strong> Comprueba el contenido y git show -s --format=%P HEAD; no fuerces el avance rápido.</p></details></details>
+      <details>
+        <summary>Reto adicional · Avance rápido imposible</summary>
+        <p>Crea dos ramas divergentes desde una base, con cambios en archivos distintos. Intenta merge --ff-only y registra el rechazo. Integra mediante la estrategia adecuada.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>El avance rápido exige que la punta actual sea ancestro de la otra.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git merge --ff-only feature; git log --graph --oneline --all</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Registra el SHA inicial, prueba --ff-only y comprueba que el rechazo lo conserva. Verifica después ambos padres.</p></details>
+        <details><summary>4. Solución razonada</summary><p>El intento falla sin mover la rama. Merge normal conserva ambos cambios y crea un commit de dos padres.</p><p><strong>Verificación:</strong> Comprueba el contenido y git show -s --format=%P HEAD; no fuerces el avance rápido.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="conflictos">
       <h2 class="git-card-title">Conflictos</h2>
@@ -156,7 +196,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> Antes de preparar hay dos etapas, 2 y 3. Luego desaparecen y el commit conserva la resolución.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Cancelar antes de resolver</summary><p>Crea un conflicto add/add en una copia limpia. Inspecciona etapas y cancela el merge. Repite y resuelve conservando ambas contribuciones.</p><p><strong>Herramientas:</strong> <code>git ls-files -u; git merge --abort</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>Antes de resolver hay etapas no fusionadas. Abort recupera el estado previo si empezaste con el árbol limpio. La resolución posterior elimina las etapas no fusionadas.</p><p><strong>Verificación:</strong> Entrega status antes y después y contenido final; ejecuta add y commit solo cuando el resultado sea correcto.</p></details></details>
+      <details>
+        <summary>Reto adicional · Cancelar antes de resolver</summary>
+        <p>Crea un conflicto add/add en una copia limpia. Inspecciona etapas y cancela el merge. Repite y resuelve conservando ambas contribuciones.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>En add/add no hay una versión de la ruta en el ancestro común.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git ls-files -u; git merge --abort</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Lee las etapas, ejecuta --abort y comprueba el estado. Repite la fusión y conserva ambos aportes.</p></details>
+        <details><summary>4. Solución razonada</summary><p>Antes de resolver hay etapas no fusionadas. Abort recupera el estado previo si empezaste con el árbol limpio. La resolución posterior elimina las etapas no fusionadas.</p><p><strong>Verificación:</strong> Entrega status antes y después y contenido final; ejecuta add y commit solo cuando el resultado sea correcto.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="recuperacion">
       <h2 class="git-card-title">Recuperación</h2>
@@ -169,7 +217,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> La primera salida indica D para app.js. Después de restore, el archivo permanece y la eliminación desaparece.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Preservar una punta perdida</summary><p>En una copia desechable con dos commits guarda una rama respaldo, ejecuta reset --soft HEAD~1 y recupera el commit. Identifica su hash en reflog.</p><p><strong>Herramientas:</strong> <code>git reflog; git reset --soft respaldo</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>El reset mueve la rama, pero conserva índice y disco. La referencia respaldo permite recuperar B. Reflog registra movimientos locales.</p><p><strong>Verificación:</strong> Compara log y status antes y después. No uses reset destructivo sobre el curso.</p></details></details>
+      <details>
+        <summary>Reto adicional · Preservar una punta perdida</summary>
+        <p>En una copia desechable con dos commits guarda una rama respaldo, ejecuta reset --soft HEAD~1 y recupera el commit. Identifica su hash en reflog.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>Reset soft mueve la rama y conserva el índice y el disco.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git reflog; git reset --soft respaldo</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Registra la punta y el estado. Tras el reset compara el diff preparado y recupera la punta guardada.</p></details>
+        <details><summary>4. Solución razonada</summary><p>El reset mueve la rama, pero conserva índice y disco. La referencia respaldo permite recuperar B. Reflog registra movimientos locales.</p><p><strong>Verificación:</strong> Compara log y status antes y después. No uses reset destructivo sobre el curso.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="colaboracion">
       <h2 class="git-card-title">Colaboración</h2>
@@ -182,7 +238,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> Antes de integrar hay commits exclusivos en ambos lados; después se conservan ambos cambios.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Publicación rechazada</summary><p>En dos clones locales confirma cambios diferentes desde una base. Publica uno e intenta publicar el otro. Diagnostica la divergencia e integra sin fuerza.</p><p><strong>Herramientas:</strong> <code>git fetch origin; git log --oneline --graph --all</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>El push no fast-forward se rechaza. Fetch descarga referencias; merge permite integrar si la política lo admite y se resuelven conflictos.</p><p><strong>Verificación:</strong> Entrega el grafo y el contenido de ambos aportes en un clon de comprobación.</p></details></details>
+      <details>
+        <summary>Reto adicional · Publicación rechazada</summary>
+        <p>En dos clones locales confirma cambios diferentes desde una base. Publica uno e intenta publicar el otro. Diagnostica la divergencia e integra sin fuerza.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>Descargar las referencias deja tu commit y el del remoto en dos linajes.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git fetch origin; git log --oneline --graph --all</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Registra el rechazo, inspecciona tras fetch e integra sin perder cambios. Verifica con un segundo clon.</p></details>
+        <details><summary>4. Solución razonada</summary><p>El push no fast-forward se rechaza. Fetch descarga referencias; merge permite integrar si la política lo admite y se resuelven conflictos.</p><p><strong>Verificación:</strong> Entrega el grafo y el contenido de ambos aportes en un clon de comprobación.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="seguridad">
       <h2 class="git-card-title">Seguridad</h2>
@@ -194,7 +258,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> Se muestra la regla; ls-files queda vacío y status puede mostrar !! para .env.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Archivo ignorado pero rastreado</summary><p>Confirma un archivo .env con un marcador ficticio, añade la regla de exclusión y comprueba que sigue rastreado. Retíralo conservando el archivo local.</p><p><strong>Herramientas:</strong> <code>git ls-files -- .env; git rm --cached -- .env</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>La regla no desindexa archivos rastreados. Tras confirmar la retirada, .env permanece en disco e ignorado; el historial anterior conserva el marcador.</p><p><strong>Verificación:</strong> Comprueba git check-ignore -v .env. Ante exposición real, rota o revoca primero; nunca emplees credenciales reales.</p></details></details>
+      <details>
+        <summary>Reto adicional · Archivo ignorado pero rastreado</summary>
+        <p>Confirma un archivo .env con un marcador ficticio, añade la regla de exclusión y comprueba que sigue rastreado. Retíralo conservando el archivo local.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>Coincidir con una regla y estar rastreado son estados independientes.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git ls-files -- .env; git rm --cached -- .env</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Consulta ls-files antes y después. Verifica por separado archivo físico, regla e historial.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La regla no desindexa archivos rastreados. Tras confirmar la retirada, .env permanece en disco e ignorado; el historial anterior conserva el marcador.</p><p><strong>Verificación:</strong> Comprueba git check-ignore -v .env. Ante exposición real, rota o revoca primero; nunca emplees credenciales reales.</p></details>
+      </details>
     </section>
     <!-- El id estable permite vincular esta práctica desde el módulo de CI. -->
     <section class="jr-card lab-step" id="automatizacion">
@@ -206,7 +278,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> El verificador de enlaces identifica la ruta. Tras corregirla, la ejecución vuelve a salir con código 0.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Diagnóstico de salida</summary><p>En la copia temporal del validador preparado, introduce un enlace inexistente. Registra su código de salida, corrige la ruta y repite.</p><p><strong>Herramientas:</strong> <code>node scripts/check-links.cjs</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>La comprobación de enlaces debe fallar ante el destino inexistente y volver a pasar tras corregirlo. PowerShell: $LASTEXITCODE; Bash: echo $? inmediatamente después.</p><p><strong>Verificación:</strong> Conserva la primera salida fallida y la salida posterior. No necesitas entender ni modificar la implementación del validador.</p></details></details>
+      <details>
+        <summary>Reto adicional · Diagnóstico de salida</summary>
+        <p>En la copia temporal del validador preparado, introduce un enlace inexistente. Registra su código de salida, corrige la ruta y repite.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>Compara dos estados que difieran únicamente en el destino del enlace.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>node scripts/check-links.cjs</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Valida la carpeta indicada con --root. Registra el código y la línea de diagnóstico antes de corregir.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La comprobación de enlaces debe fallar ante el destino inexistente y volver a pasar tras corregirlo. PowerShell: $LASTEXITCODE; Bash: echo $? inmediatamente después.</p><p><strong>Verificación:</strong> Conserva la primera salida fallida y la salida posterior. No necesitas entender ni modificar la implementación del validador.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="internos">
       <h2 class="git-card-title">Internos</h2>
@@ -219,7 +299,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> El commit apunta al árbol y ambas rutas comparten el identificador del blob. fsck termina sin fallos de integridad.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Objeto inexistente</summary><p>En un repositorio de práctica consulta un identificador inválido mediante git cat-file -t. Después identifica un blob real desde git ls-tree HEAD y consulta su tipo.</p><p><strong>Herramientas:</strong> <code>git ls-tree HEAD; git cat-file -t HEAD</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>Una referencia u objeto inexistente falla; HEAD es commit. El identificador de un archivo regular normalmente corresponde a un blob.</p><p><strong>Verificación:</strong> Consulta el blob válido con cat-file -t y -p. Nunca edites .git para provocar corrupción.</p></details></details>
+      <details>
+        <summary>Reto adicional · Objeto inexistente</summary>
+        <p>En un repositorio de práctica consulta un identificador inválido mediante git cat-file -t. Después identifica un blob real desde git ls-tree HEAD y consulta su tipo.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>La consulta de un objeto existente indica su tipo, una referencia inexistente produce un fallo.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git ls-tree HEAD; git cat-file -t HEAD</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Prueba primero con nombre inventado. Después copia un identificador de ls-tree HEAD y consulta tipo y contenido.</p></details>
+        <details><summary>4. Solución razonada</summary><p>Una referencia u objeto inexistente falla; HEAD es commit. El identificador de un archivo regular normalmente corresponde a un blob.</p><p><strong>Verificación:</strong> Consulta el blob válido con cat-file -t y -p. Nunca edites .git para provocar corrupción.</p></details>
+      </details>
     </section>
     <section class="jr-card lab-step" id="entrega">
       <h2 class="git-card-title">Entrega</h2>
@@ -231,7 +319,15 @@
       <p class="lab-result"><strong>Resultado esperado</strong> El tipo es tag, y git show permite inspeccionar tanto la etiqueta como su commit.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
-      <details><summary>Reto adicional · Etiqueta en revisión incorrecta</summary><p>En una copia local con dos commits crea una etiqueta de práctica sobre el primero e inspecciona su destino. Si aún no se ha publicado, corrige la etiqueta de ensayo para apuntar al segundo.</p><p><strong>Herramientas:</strong> <code>git show v1.0.0; git rev-list -n 1 v1.0.0</code></p><p>Trabaja en una carpeta desechable; registra la predicción y el resultado antes de consultar la solución.</p><details><summary>Diagnóstico y solución</summary><p>La etiqueta no sigue automáticamente a la rama. Si es estrictamente local puedes borrar y recrear la etiqueta de ensayo; una etiqueta publicada no debe moverse para ocultar un error.</p><p><strong>Verificación:</strong> Verifica el SHA antes y después. Si la entrega ya fue publicada, crea una nueva versión con trazabilidad.</p></details></details>
+      <details>
+        <summary>Reto adicional · Etiqueta en revisión incorrecta</summary>
+        <p>En una copia local con dos commits crea una etiqueta de práctica sobre el primero e inspecciona su destino. Si aún no se ha publicado, corrige la etiqueta de ensayo para apuntar al segundo.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details><summary>1. Pista conceptual</summary><p>La etiqueta apunta a un commit concreto y la rama puede avanzar por separado.</p></details>
+        <details><summary>2. Pista de herramienta</summary><p><code>git show v1.0.0; git rev-list -n 1 v1.0.0</code></p></details>
+        <details><summary>3. Pista de procedimiento</summary><p>Consulta el SHA anotado antes y después. Corrige únicamente la etiqueta desechable que aún es local.</p></details>
+        <details><summary>4. Solución razonada</summary><p>La etiqueta no sigue automáticamente a la rama. Si es estrictamente local puedes borrar y recrear la etiqueta de ensayo; una etiqueta publicada no debe moverse para ocultar un error.</p><p><strong>Verificación:</strong> Verifica el SHA antes y después. Si la entrega ya fue publicada, crea una nueva versión con trazabilidad.</p></details>
+      </details>
     </section>
     <section class="jr-card">
       <h2 class="git-card-title">Verificaciones reproducibles</h2>

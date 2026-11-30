@@ -24,7 +24,7 @@
      * @returns {object} Estado inicial con copias independientes de disco, índice, ramas, reflog y stashes.
      */
     function initial() {
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Separa los mapas desde el inicio para que cambiar el disco no altere el índice ni otras sesiones.
         return { initialized: false, branch: 'main', branches: { main: null }, detached: null,
             disk: { ...original }, index: {}, commits: {}, serial: 0, viewedLog: false,
             reflog: [], stashes: [], merge: null, rewrite: null, origin: null, tracking: null };
@@ -36,7 +36,7 @@
      * @returns {string|null} Hash simbólico del commit actual o `null` si aún no hay commits.
      */
     function head(state) {
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Lee el SHA de la referencia activa o el SHA directo cuando HEAD está separado.
         return state.branch === null ? state.detached : state.branches[state.branch];
     }
 
@@ -47,7 +47,7 @@
      * @returns {object} Mapa `{ ruta: contenido }` del snapshot solicitado.
      */
     function snapshot(state, id = head(state)) {
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Una rama sin commits tiene un árbol vacío. El acceso opcional evita tratar null como un commit.
         return state.commits[id]?.files || {};
     }
 
@@ -57,11 +57,11 @@
      * @returns {object[]} Lista ordenada de commits alcanzables desde `HEAD`.
      */
     function history(state) {
-        // Conserva el orden de los elementos de result para recorrerlos sin alterar su secuencia.
+        // Acumula los commits alcanzables que luego mostrará el historial.
         const result = [];
-        // Conserva el orden de los elementos de pending para recorrerlos sin alterar su secuencia.
+        // Comienza en la punta visible y descubre los padres conforme recorre el grafo.
         const pending = [head(state)];
-        // Calcula seen a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+        // Registra cada SHA visitado porque dos ramas pueden llegar al mismo ancestro tras una fusión.
         const seen = new Set();
         while (pending.length) {
             const id = pending.shift(); // Saca la siguiente referencia pendiente para visitar sus padres.
@@ -71,7 +71,7 @@
             seen.add(id);
             pending.unshift(commit.parent, commit.mergeParent); // Conserva prioridad del primer padre antes del mergeParent.
         }
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Devuelve el recorrido en el orden calculado, con los ancestros compartidos una sola vez.
         return result;
     }
 
@@ -83,9 +83,9 @@
      * @returns {string} Código de estado de un carácter.
      */
     function change(before, after, file) {
-        // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+        // Un espacio indica que los dos estados tienen el mismo contenido para esa ruta.
         if (before[file] === after[file]) return ' ';
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // La ausencia en la base indica alta, la ausencia en el destino indica baja y dos versiones distintas indican modificación.
         return !own(before, file) ? 'A' : !own(after, file) ? 'D' : 'M';
     }
 
@@ -95,15 +95,15 @@
      * @returns {string[]} Lista de líneas de estado corto; vacía si el árbol está limpio.
      */
     function status(state) {
-        // Calcula base a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+        // El árbol del commit actual es la referencia para interpretar la primera columna.
         const base = snapshot(state);
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Recorre la unión de rutas para mostrar también las que desaparecieron de un estado.
         return routes(base, state.index, state.disk).flatMap(file => {
-            // Calcula x a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // X compara el snapshot confirmado con lo que quedaría en el próximo commit.
             const x = change(base, state.index, file);
-            // Calcula y a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Y compara el índice con las ediciones físicas que siguen pendientes.
             const y = change(state.index, state.disk, file);
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Omite rutas iguales en los tres estados y conserva la excepción de un archivo borrado del índice pero presente en disco.
             return x === ' ' && y === ' ' ? [] : [
                 (!own(state.index, file) && own(state.disk, file) ? (x === 'D' ? 'D  ' + file + '\n' : '') + '??'
                     : x + y) + ' ' + file
@@ -118,24 +118,24 @@
      * @returns {string|null} Identificador del commit resuelto o `null` si no existe.
      */
     function revision(state, name) {
-        // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+        // HEAD puede resolverse independientemente de si apunta a una rama o a un SHA directo.
         if (name === 'HEAD') return head(state);
-        // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+        // origin/main es la referencia descargada local, distinta del estado actual del remoto.
         if (name === 'origin/main') return state.tracking;
         // `HEAD~n` recorre exclusivamente el primer padre `n` veces.
         const relative = /^HEAD~([1-9]\d{0,2})$/.exec(name);
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Solo los nombres que coinciden con HEAD~n entran en el recorrido del primer padre.
         if (relative) {
-            // Calcula id a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Cada paso relativo parte de la revisión actual, igual que HEAD.
             let id = head(state);
-            // Avanza por índice porque la posición permite calcular el siguiente elemento.
+            // Sigue el primer padre hasta agotar el número pedido o llegar a la raíz del historial.
             for (let count = 0; id && count < Number(relative[1]); count += 1) id = state.commits[id].parent;
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // El resultado puede ser null si el estudiante pide más antepasados de los disponibles.
             return id;
         }
-        // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+        // Las ramas se resuelven antes que los identificadores de commit explícitos.
         if (own(state.branches, name)) return state.branches[name];
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Una revisión desconocida no tiene un SHA válido en el modelo.
         return own(state.commits, name) ? name : null;
     }
 
@@ -147,14 +147,14 @@
      */
     function updateHead(state, id, action) {
         state.reflog.unshift({ before: head(state), after: id, action });
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Una rama activa recibe el movimiento en su puntero. En detached se actualiza HEAD directamente.
         if (state.branch) state.branches[state.branch] = id;
         else state.detached = id;
     }
 
     /** Valida nombres de rama seguros siguiendo reglas simplificadas de `git check-ref-format`. */
     function branchName(name) {
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Acepta un subconjunto de referencias y excluye rutas ambiguas y claves reservadas del objeto.
         return /^[A-Za-z0-9][A-Za-z0-9./_-]*$/.test(name || '')
             && !name.includes('..') && !name.split('/').some(part =>
                 !part || part.startsWith('.') || part.endsWith('.') || part.endsWith('.lock'))
@@ -163,7 +163,7 @@
 
     /** Valida nombres de archivo permitidos dentro del disco simulado. */
     function fileName(name) {
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // El laboratorio usa rutas planas y evita colisiones con propiedades heredadas.
         return typeof name === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) && !own(Object.prototype, name);
     }
 
@@ -176,60 +176,60 @@
     function execute(state, raw) {
         // La coincidencia completa impide aceptar argumentos después del mensaje de commit.
         const command = raw.trim();
-        // Calcula commitMatch a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+        // Captura primero el mensaje entre comillas para conservar sus espacios antes de separar argumentos.
         const commitMatch = /^git commit -m (["'])([^"'\r\n]+)\1$/.exec(command);
-        // Calcula los valores a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+        // Divide el resto en prefijo, subcomando y argumentos posicionales de las operaciones admitidas.
         const [git, verb, ...args] = command.split(/\s+/);
-        // Calcula flags a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+        // Reúne los argumentos para comparar combinaciones exactas de opciones.
         const flags = args.join(' ');
         // Se edita una copia. Si una precondición falla, el estudiante conserva exactamente su estado anterior.
         const draft = structuredClone(state);
-        // Calcula fail a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+        // Un comando rechazado devuelve la instancia original. Los cambios del borrador quedan aislados.
         const fail = message => ({ state, ok: false, message });
-        // Calcula success a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+        // Un comando aceptado entrega el borrador para que la interfaz pueda guardar el nuevo estado.
         const success = message => ({ state: draft, ok: true, message });
-        // Calcula base a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+        // Conserva como base el snapshot visible al iniciar el comando. Rebase puede cambiar la revisión sobre la que aplica el parche.
         let base = snapshot(draft);
         // Una fusión o un push en avance rápido depende de alcanzabilidad, no del nombre ni del número de commits.
         const isAncestor = (earlier, later) => {
-            // Conserva el orden de los elementos de queue para recorrerlos sin alterar su secuencia.
+            // Busca hacia atrás desde la punta presuntamente más nueva.
             const queue = [later];
-            // Calcula visited a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Controla los dos caminos de un merge con un solo conjunto para evitar recorrerlos dos veces.
             const visited = new Set();
             while (queue.length) {
-                // Calcula id a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+                // Extrae una revisión de la pila de candidatos para visitar también sus padres.
                 const id = queue.pop();
-                // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+                // Ignora referencias vacías y ancestros compartidos ya recorridos.
                 if (!id || visited.has(id)) continue;
-                // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+                // Encontrar el SHA anterior demuestra que existe un camino de ascendencia.
                 if (id === earlier) return true;
                 visited.add(id);
                 queue.push(draft.commits[id].parent, draft.commits[id].mergeParent);
             }
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Si se agotaron los padres, la punta anterior no es alcanzable desde la candidata.
             return false;
         };
         /** Confirma una copia del índice. Las ediciones posteriores en disco quedan fuera del commit. */
         function commit(message) {
-            // Calcula id a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Genera un identificador legible y único en la simulación. Git real calcula el hash del objeto.
             const id = 'c' + String(draft.serial += 1).padStart(3, '0');
-            // Calcula mergeParent a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Solo un merge produce segundo padre. Rebase y cherry-pick reaplican cambios con un solo padre.
             const mergeParent = draft.merge?.kind === 'merge' ? draft.merge.target : null;
             draft.commits[id] = { id, message, parent: head(draft), mergeParent, files: { ...draft.index } };
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // El commit registra el resultado y consume la integración pendiente.
             draft.merge = null;
             updateHead(draft, id, 'commit: ' + message);
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // En rebase, el nuevo commit se creó con HEAD separado y debe quedar accesible desde la rama original.
             if (draft.rewrite) {
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Recupera el nombre de rama guardado al preparar el rebase.
                 draft.branch = draft.rewrite.branch;
                 draft.branches[draft.branch] = id;
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Limpia el puntero directo porque HEAD ha vuelto a una rama.
                 draft.detached = null;
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Descarta los datos transitorios una vez que la rama quedó actualizada.
                 draft.rewrite = null;
             }
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Entrega el SHA abreviado y el mensaje como confirmación de lo que guardó el índice.
             return success(id + ' ' + message);
         }
         /**
@@ -237,11 +237,11 @@
          * Para merge, parent es la base común. Para cherry-pick y rebase es el padre del cambio reproducido.
          */
         function integrate(parent, target, name, kind, message) {
-            // Calcula theirs a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Lee la versión entrante del objetivo de merge o del commit que se reproduce.
             const theirs = snapshot(draft, target);
-            // Conserva el orden de los elementos de conflicts para recorrerlos sin alterar su secuencia.
+            // Conserva las rutas que aún requieren decisión del estudiante antes de confirmar.
             const conflicts = [];
-            // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+            // Incluye rutas de los tres estados para reconocer altas y eliminaciones además de ediciones.
             for (const file of routes(base, parent, theirs)) {
                 if (base[file] === theirs[file] || theirs[file] === parent[file]) continue; // Ours ya contiene el cambio o theirs no aporta uno.
                 if (base[file] !== parent[file]) {
@@ -254,70 +254,70 @@
                     delete draft.index[file];
                 }
             }
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Si un parche reproducido no cambió el índice, no generes un commit vacío.
             if (kind !== 'merge' && !conflicts.length && same(base, draft.index)) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // El rechazo informa de que el cambio ya estaba aplicado y mantiene el estado anterior.
                 return fail('El cambio ya está presente; el commit quedaría vacío.');
             }
             draft.merge = { target, name, kind, message, conflicts }; // Mantiene contexto para --continue y --abort.
             return conflicts.length ? success('Conflictos en ' + conflicts.join(', ') + '. Edita y prepara el resultado, o aborta.')
                 : commit(message);
         }
-        // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+        // El laboratorio interpreta solo órdenes que comienzan con git.
         if (git !== 'git') return fail('Escribe un comando Git completo.');
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // En este modelo init se ofrece sin argumentos y prepara la rama inicial main.
         if (verb === 'init' && !args.length) {
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Repetir init conserva archivos y referencias, como al volver a inicializar el mismo escenario.
             if (state.initialized) return success('Repositorio existente, archivos e historial conservados.');
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Habilita las demás operaciones sin preparar automáticamente los archivos del disco.
             draft.initialized = true;
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Comunica qué rama inicial quedó disponible tras la orden.
             return success('Repositorio inicializado en main.');
         }
-        // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+        // Estado, commits y referencias requieren haber abierto el repositorio simulado.
         if (!state.initialized) return fail('Inicializa este repositorio con git init.');
         // Una vez iniciada una integración, solo su propio comando puede continuarla o abortarla.
         if (draft.merge && verb === draft.merge.kind) {
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Abortar repone el snapshot de partida y limpia el contexto pendiente del comando.
             if (flags === '--abort') {
-                // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+                // El rebase se inició en detached; para abortarlo primero hay que volver a su rama guardada.
                 if (draft.rewrite) {
-                    // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                    // Restaura el nombre de la rama de origen del rebase.
                     draft.branch = draft.rewrite.branch;
-                    // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                    // Retira la referencia temporal que se usó para aplicar el parche sobre otra base.
                     draft.detached = null;
-                    // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                    // Obtiene el snapshot de la rama restaurada, que puede ser distinto a la base temporal del rebase.
                     base = snapshot(draft);
-                    // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                    // Consume el contexto de la reescritura cancelada.
                     draft.rewrite = null;
                 }
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Clona el snapshot inicial para que las operaciones posteriores sobre el índice sean independientes.
                 draft.index = { ...base };
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Restaura la copia del disco desde la misma base y quita los marcadores generados por la integración.
                 draft.disk = { ...base };
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Al quitar la operación pendiente ya no se acepta continuarla.
                 draft.merge = null;
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Confirma la restauración; el escenario solo admite integraciones que empezaron con árbol limpio.
                 return success('Operación abortada. Se conservó el snapshot inicial.');
             }
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Continuar requiere que el índice ya no tenga ninguna ruta pendiente de resolución.
             if (flags === '--continue' && !draft.merge.conflicts.length) return commit(draft.merge.message);
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Informa que la operación sigue abierta y que aún se puede preparar o cancelar.
             return fail('Resuelve los conflictos, prepara los cambios y continúa o aborta.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Durante el conflicto permite inspeccionar y preparar sin perder el contexto de la integración.
         if (draft.merge && !['add', 'status', 'diff', 'commit'].includes(verb)) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // El estado anterior se conserva si se intenta una orden que cambiaría el contexto.
             return fail('Hay una integración pendiente. Resuelve las rutas y prepara el resultado o aborta.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Las dos opciones de estado abreviado comparten la misma salida didáctica.
         if (verb === 'status' && ['', '-s', '--short'].includes(flags)) {
-            // Conserva el orden de los elementos de lines para recorrerlos sin alterar su secuencia.
+            // Añade el indicador de rutas sin fusionar a las diferencias de disco e índice.
             const lines = [...status(draft), ...(draft.merge?.conflicts || []).map(file => 'UU ' + file)];
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Expone la rama activa o el SHA directo y deja explícito el caso de árbol limpio.
             return success('HEAD: ' + (draft.branch || head(draft) + ' (detached)') + '\n' + (lines.join('\n') || 'Árbol limpio.'));
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // El subcomando add elige qué rutas del árbol se copiarán al próximo snapshot.
         if (verb === 'add') {
             // Valida todas las rutas antes de preparar cualquiera, incluidas eliminaciones conocidas por el índice.
             const input = args[0] === '--' ? args.slice(1) : args;
@@ -327,375 +327,375 @@
             // Rechaza rutas vacías, inválidas o inexistentes en disco, índice y HEAD.
             if (!selected.length || selected.some(file => !fileName(file) ||
                     ![draft.disk, draft.index, base].some(map => own(map, file)))) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // El rechazo evita preparar solo parte de una lista de rutas mal escrita.
                 return fail('Indica rutas existentes o usa git add .');
             }
             // Si hay conflicto pendiente, impide preparar el archivo mientras conserve marcadores `<<<<<<<`, `=======` o `>>>>>>>`.
             if (draft.merge && selected.some(file => draft.merge.conflicts.includes(file) &&
                     /^(<<<<<<<|=======|>>>>>>>)/m.test(draft.disk[file] || ''))) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Los marcadores son material de diagnóstico. Resolver el escenario exige editar antes de preparar.
                 return fail('Retira los marcadores del conflicto antes de preparar la resolución.');
             }
             // Copia la versión actual del disco al índice o elimina la entrada del índice si fue borrada en disco.
             for (const file of selected) {
-                // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+                // Una ruta aún presente se copia al índice; una eliminada se representa quitando su entrada.
                 if (own(draft.disk, file)) draft.index[file] = draft.disk[file];
                 else delete draft.index[file];
             }
             // Quita las rutas recién preparadas de la lista de conflictos sin resolver.
             if (draft.merge) draft.merge.conflicts = draft.merge.conflicts.filter(file => !selected.includes(file));
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Enumera las rutas afectadas para que el estudiante contraste el alcance con git diff.
             return success('Índice actualizado: ' + selected.join(', '));
         }
         // Soporta `git rm --cached [--] <ruta>` para retirar un archivo del índice sin borrarlo del disco.
         const cached = args[0] === '--cached' && args[1] === '--' ? args.slice(2) : args.slice(1);
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // La retirada del índice solo procede para una ruta preparada y una opción --cached reconocida.
         if (verb === 'rm' && args[0] === '--cached' && cached.length === 1 && own(draft.index, cached[0])) {
-            // Calcula los valores a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // La desestructuración extrae la única ruta después de validar que existe en el índice.
             const [file] = cached;
             // Protege al estudiante si el índice tiene cambios distintos tanto de HEAD como del disco.
             if (draft.index[file] !== base[file] && draft.index[file] !== draft.disk[file]) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Evita descartar una tercera versión que solo se conserva en el índice.
                 return fail('La versión preparada difiere de HEAD y del disco; revisa el índice antes de retirarla.');
             }
             delete draft.index[file];
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Confirma que esta operación cambió la entrada de seguimiento y dejó intacta la copia de trabajo.
             return success('Ruta retirada del índice; el archivo físico permanece.');
         }
         // Implementa `git diff` y `git diff --cached` (con o sin `--name-status`).
         if (verb === 'diff' && ['--cached', '--cached --name-status', '--name-status', ''].includes(flags)) {
             // `--cached` compara HEAD vs índice; sin `--cached` compara índice vs disco.
             const before = flags.includes('--cached') ? base : draft.index;
-            // Calcula after a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // La comparación termina en el índice con --cached y en el disco sin esa opción.
             const after = flags.includes('--cached') ? draft.index : draft.disk;
-            // Calcula changes a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // La unión de rutas permite listar también los archivos ausentes en el estado de destino.
             const changes = routes(before, after).flatMap(file => {
-                // Calcula mark a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+                // Calcula la letra que describe el cambio según presencia y contenido en los dos estados comparados.
                 const mark = change(before, after, file);
                 // Omite archivos sin cambios o archivos nuevos no rastreados (`A`) cuando no se usa `--cached`.
                 return mark === ' ' || (!flags.includes('--cached') && mark === 'A')
                     ? [] : [mark + '\t' + file];
             });
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Una salida vacía de diferencias se explica de forma explícita en la simulación.
             return success(changes.join('\n') || 'Sin diferencias.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Restore copia una versión entre estados sin crear commits ni mover referencias.
         if (verb === 'restore') {
             // Con `--staged`, el índice se restaura desde HEAD; sin él se copia del índice al disco.
             const staged = args[0] === '--staged';
-            // Calcula rest a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Retira la opción de destino si existe y conserva los argumentos de ruta.
             const rest = staged || args[0] === '--worktree' ? args.slice(1) : args;
-            // Calcula paths a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // El separador -- permite marcar dónde empiezan las rutas.
             const paths = rest[0] === '--' ? rest.slice(1) : rest;
-            // Calcula source a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Para restaurar el índice, toma HEAD como origen. Para restaurar el disco, toma el índice.
             const source = staged ? base : draft.index;
-            // Calcula dest a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Elige el mapa que se va a sustituir y deja intacto el otro estado.
             const dest = staged ? draft.index : draft.disk;
             // Antes del primer commit no existe HEAD; orienta a usar `git rm --cached`.
             if (staged && !head(draft)) return fail('HEAD aún no existe. Usa git rm --cached ruta para retirar una preparación inicial.');
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Valida una ruta exacta y exige que el estado de origen permita identificarla.
             if (paths.length !== 1 || !fileName(paths[0])
                 || !(own(source, paths[0]) || (staged && own(dest, paths[0])))) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // El rechazo conserva tanto la preparación como las ediciones físicas.
                 return fail('Indica una ruta disponible en el índice o en HEAD.');
             }
-            // Calcula file a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Extrae la ruta literal que superó las comprobaciones anteriores.
             const file = paths[0];
             // Escribe la versión origen en destino o la elimina del destino si no existía en el origen.
             if (own(source, file)) dest[file] = source[file];
             else delete dest[file];
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // La salida identifica el único destino modificado para contrastarlo con status.
             return success(staged ? 'Índice restaurado desde HEAD. Disco intacto.' : 'Archivo restaurado desde el índice.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Solo una cabecera completa de commit -m entra en la rama de confirmación.
         if (commitMatch) {
             // Extrae el mensaje del commit y valida que no queden conflictos ni un índice idéntico a HEAD.
             const message = commitMatch[2].trim();
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Un commit de integración requiere terminar todas las resoluciones.
             if (draft.merge?.conflicts.length) return fail('Todavía hay rutas sin resolver.');
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // La práctica exige un mensaje y cambios preparados, excepto al cerrar un merge válido.
             if (!message || (!draft.merge && same(base, draft.index))) return fail('Prepara un cambio y escribe un mensaje de commit.');
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Confirma el snapshot del índice con un padre, o dos si el contexto es un merge.
             return commit(message);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Fetch solo reconoce origin y actualiza la referencia de seguimiento sin integrar.
         if (verb === 'fetch' && flags === 'origin') {
             // Descargar actualiza únicamente la referencia de seguimiento `origin/main` sin alterar `main`.
             if (!draft.origin) return fail('No existe un remoto origin en este escenario.');
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Copia la punta remota en la referencia local para que pueda compararse con main.
             draft.tracking = draft.origin;
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Informa del SHA observado sin cambiar HEAD, disco ni índice.
             return success('origin/main local actualizado: ' + draft.tracking);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // La práctica publica únicamente la rama main en el remoto simulado.
         if (verb === 'push' && flags === 'origin main') {
             // Si el remoto no es ancestro del destino, publicar reemplazaría trabajo ajeno y se rechaza.
             const target = draft.branches.main;
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Una publicación requiere un remoto configurado y un SHA de main que se pueda enviar.
             if (!draft.origin || !target) return fail('Configura origin y prepara una rama main con commits.');
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Rechaza la sustitución de una punta remota que no sea ancestro de la propuesta.
             if (!isAncestor(draft.origin, target)) return fail('Push rechazado (non-fast-forward). Descarga e integra el trabajo remoto.');
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Cuando el remoto acepta, su punta y la referencia observada pasan a coincidir.
             draft.origin = draft.tracking = target;
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Comunica la nueva punta remota una vez aceptado el avance.
             return success('El remoto simulado avanzó a ' + target);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Cherry-pick reproduce el cambio de una sola revisión identificada por el estudiante.
         if (verb === 'cherry-pick' && args.length === 1) {
             // Busca el commit origen y exige árbol limpio y commit de un solo padre.
             const target = revision(draft, args[0]);
-            // Calcula entry a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Consulta el commit completo para comparar su árbol con el de su padre.
             const entry = draft.commits[target];
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Exige un historial y un árbol limpio. Los commits de merge requieren una estrategia que este modelo no cubre.
             if (!entry || entry.mergeParent || !head(draft) || status(draft).length) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Ofrece un requisito reproducible en lugar de intentar aplicar un parche incompleto.
                 return fail('Elige un commit de un solo linaje y parte de un árbol limpio.');
             }
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Calcula el cambio del commit elegido respecto a su primer padre y lo aplica a la rama actual.
             return integrate(snapshot(draft, entry.parent), target, entry.id, 'cherry-pick', entry.message);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Rebase admite una base de destino para reaplicar un solo commit privado en este escenario.
         if (verb === 'rebase' && args.length === 1) {
             // El caso educativo reproduce un commit privado sobre la base `onto` y guarda la rama para resolver o abortar.
             const onto = revision(draft, args[0]);
-            // Calcula source a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // El commit que se reproduce es la punta actual antes de cambiar temporalmente HEAD.
             const source = draft.commits[head(draft)];
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Comprueba los límites de este modelo antes de cambiar referencias o el árbol.
             if (!onto || !source?.parent || !draft.branch || status(draft).length || source.mergeParent
                 || !isAncestor(source.parent, onto) || isAncestor(source.id, onto)) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // El diagnóstico explica que el laboratorio simplifica el rebase de varias revisiones.
                 return fail('El rebase de este laboratorio requiere una rama limpia con un solo commit privado sobre una base común.');
             }
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Ya existe esa base como padre y la operación no necesita recrear el commit.
             if (source.parent === onto) return success('La rama ya está sobre esa base.');
             // Coloca temporalmente HEAD en detached sobre `onto` antes de reaplicar el cambio de `source`.
             draft.rewrite = { branch: draft.branch };
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Deja HEAD separado mientras aplica el parche para conservar la punta original durante el intento.
             draft.branch = null;
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Coloca el puntero directo en la base elegida para que el nuevo commit parta de ella.
             draft.detached = onto;
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // El origen de la comparación ahora es el árbol de la base nueva.
             base = snapshot(draft);
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Prepara una copia de esa base en el índice antes de integrar.
             draft.index = { ...base };
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Usa una copia separada para que resolver cambios en el disco no altere el índice de inmediato.
             draft.disk = { ...base };
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Aplica el cambio del commit privado respecto a su padre anterior.
             return integrate(snapshot(draft, source.parent), source.id, source.id, 'rebase', source.message);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Merge admite una referencia y una opción de estrategia dentro del subconjunto modelado.
         if (verb === 'merge') {
-            // Calcula los valores a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Separa la estrategia opcional del nombre de destino que se tiene que resolver.
             const [mode, name] = args.length === 1 ? ['', args[0]] : args;
-            // Calcula target a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Convierte la rama o referencia entrante en un SHA del grafo simulado.
             const target = revision(draft, name);
-            // Calcula current a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Conserva la punta local antes de comparar parentescos.
             const current = head(draft);
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // La práctica exige dos commits válidos y un árbol limpio para restaurar con facilidad si aparece conflicto.
             if (!current || !target || status(draft).length || args.length > 2
                     || !['', '--no-ff', '--ff-only'].includes(mode)) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Si los argumentos o el contexto son inválidos, deja ambas ramas intactas.
                 return fail('Usa git merge con una referencia existente y un árbol limpio.');
             }
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // La rama actual ya contiene la referencia de destino y no requiere ningún cambio.
             if (isAncestor(target, current)) return success('La referencia indicada ya está integrada.');
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Si la rama local es ancestro, puede avanzar al destino salvo que se pida una fusión explícita.
             if (isAncestor(current, target) && mode !== '--no-ff') {
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // El nuevo índice representa el snapshot al que avanzará la rama.
                 draft.index = { ...snapshot(draft, target) };
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Replica el mismo contenido en disco sin compartir el mapa del índice.
                 draft.disk = { ...draft.index };
                 updateHead(draft, target, 'merge: avance rápido');
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Informa de que solo se movió la punta y no se creó un commit de merge.
                 return success('Avance rápido hasta ' + target);
             }
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Un avance rápido obligatorio se detiene cuando cada rama tiene commits propios.
             if (mode === '--ff-only') return fail('Las ramas divergen; no hay avance rápido.');
-            // Calcula ancestor a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Busca un ancestro compartido para comparar los dos cambios en casos simples de la práctica.
             const ancestor = history(draft).find(entry => isAncestor(entry.id, target));
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Este modelo solo representa historias que se desprenden de un origen común.
             if (!ancestor) return fail('Este simulador requiere un historial común.');
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Compara la base común con ambas puntas y registra la operación con segundo padre.
             return integrate(ancestor.files, target, name, 'merge', 'Merge ' + name);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // El modo de reset determina si se cambian, además de la referencia, el índice y el disco.
         if (verb === 'reset' && args.length === 2 && ['--soft', '--mixed', '--hard'].includes(args[0])) {
             // Soft conserva índice y disco. Mixed cambia índice. Hard también cambia rutas rastreadas en disco.
             const target = revision(draft, args[1]);
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Valida la revisión antes de mover punteros o descartar ediciones.
             if (!target) return fail('Indica un commit o referencia existente.');
-            // Calcula files a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Obtiene el árbol del destino para los modos que cambian archivos o preparación.
             const files = snapshot(draft, target);
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Solo hard sincroniza las rutas rastreadas del directorio de trabajo.
             if (args[0] === '--hard') {
-                // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+                // La unión de caminos detecta tanto archivos reemplazados como salidas del seguimiento.
                 for (const file of routes(base, draft.index, files)) {
-                    // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+                    // Escribe en disco el archivo de destino si está presente; en otro caso descarta la ruta rastreada.
                     if (own(files, file)) draft.disk[file] = files[file];
                     else delete draft.disk[file];
                 }
             }
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Soft conserva el índice. Mixed y hard lo alinean con el árbol destino.
             if (args[0] !== '--soft') draft.index = { ...files };
             updateHead(draft, target, 'reset ' + args[0]);
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Distingue en la salida los dos estados que cada modo cambió o conservó.
             return success(args[0] === '--hard'
                 ? 'Reset simulado: descartaste ediciones de rutas rastreadas. El reflog conserva el commit anterior.'
                 : 'HEAD apunta a ' + target + '. El árbol de trabajo no se modificó.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // El reflog de la práctica muestra movimientos locales del puntero.
         if (verb === 'reflog' && !args.length) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Cada línea convierte un movimiento almacenado en su antes, después y causa.
             return success(draft.reflog.map(entry => (entry.before || '(inicio)') + ' → ' + entry.after + ' ' + entry.action)
                 .join('\n') || 'Todavía no hay movimientos registrados.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Revert aplica la diferencia inversa como otro commit en vez de mover la rama hacia atrás.
         if (verb === 'revert' && args.length === 1) {
-            // Calcula target a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Lee el commit a invertir, para comparar su árbol con el del padre.
             const target = draft.commits[revision(draft, args[0])];
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // La simulación invierte commits de un solo padre a partir de una copia limpia.
             if (!target || target.mergeParent || status(draft).length) return fail('Indica un commit de un solo linaje y parte de un árbol limpio.');
-            // Calcula parent a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Usa como destino de cada cambio la versión previa al commit elegido.
             const parent = snapshot(draft, target.parent);
-            // Calcula changed a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Selecciona únicamente las rutas que ese commit cambió, incluidas altas y bajas.
             const changed = routes(parent, target.files).filter(file => parent[file] !== target.files[file]);
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Comprueba que el cambio sigue presente tal como se registró antes de intentar invertirlo.
             if (!changed.length || changed.some(file => draft.disk[file] !== target.files[file])) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Evita sobrescribir trabajo posterior cuando el inverso no puede aplicarse directamente.
                 return fail('La inversión no se puede aplicar limpiamente al snapshot actual.');
             }
-            // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+            // Aplica el inverso a cada ruta afectada por la revisión original.
             for (const file of changed) {
-                // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+                // Si el padre contenía la ruta, recupera aquella versión en disco.
                 if (own(parent, file)) draft.disk[file] = parent[file];
                 else delete draft.disk[file];
             }
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Prepara el resultado completo tras verificar que el árbol estaba limpio al iniciar.
             draft.index = { ...draft.disk };
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Crea la revisión inversa y conserva el commit que originó el cambio.
             return commit('Revert ' + target.message);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // La opción -u incluye archivos nuevos que aún no tienen entrada en el índice.
         if (verb === 'stash' && ['push', 'push -u'].includes(flags)) {
             // Conserva la versión original de cada ruta para detectar un choque cuando se vuelva a aplicar.
             if (!head(draft)) return fail('El stash necesita un commit inicial.');
-            // Calcula tracked a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Las rutas rastreadas se obtienen de HEAD y del índice.
             const tracked = routes(base, draft.index);
-            // Calcula files a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Con -u la selección considera además el árbol de trabajo para incluir archivos sin seguimiento.
             const files = flags.endsWith('-u') ? routes(draft.disk, base, draft.index) : tracked;
-            // Calcula changes a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Identifica las rutas cuyo índice o disco difiere de la base actual.
             const changes = files.filter(file => draft.disk[file] !== base[file] || draft.index[file] !== base[file]);
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // No registra una entrada vacía si ninguna ruta cambió dentro del alcance solicitado.
             if (!changes.length) return fail('No hay cambios que guardar con estas opciones.');
             draft.stashes.unshift(changes.map(file => ({ file, value: draft.disk[file] ?? null, previous: base[file] ?? null })));
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Repone el índice base una vez guardadas las diferencias en la entrada de stash.
             draft.index = { ...base };
-            // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+            // Devuelve cada ruta guardada a su estado anterior a las modificaciones.
             for (const file of changes) {
-                // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+                // Las rutas del snapshot vuelven con el contenido confirmado; las restantes salen del disco simulado.
                 if (own(base, file)) draft.disk[file] = base[file];
                 else delete draft.disk[file];
             }
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Informa qué rutas se guardaron para comprobar el efecto de -u.
             return success('Guardado en stash simulado: ' + changes.join(', '));
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Listar muestra las entradas sin aplicar ni consumir ninguna.
         if (verb === 'stash' && flags === 'list') {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Las referencias se numeran desde la última entrada guardada.
             return success(draft.stashes.map((entry, index) => 'stash@{' + index + '}: ' + entry.map(change => change.file).join(', '))
                 .join('\n') || 'Sin entradas de stash.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Apply y pop comparten la restauración, pero pop consume una entrada si tuvo éxito.
         if (verb === 'stash' && ['apply', 'pop'].includes(flags)) {
-            // Calcula entry a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Sin selector explícito, ambos comandos usan la entrada más reciente del modelo.
             const entry = draft.stashes[0];
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Evita modificar el árbol cuando no existe un borrador que recuperar.
             if (!entry) return fail('No hay entradas de stash.');
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Compara índice y disco con la versión previa para no mezclar ediciones incompatibles.
             if (entry.some(({ file, previous }) => (draft.disk[file] ?? null) !== previous || (draft.index[file] ?? null) !== previous)) {
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Al rechazar la recuperación deja el borrador disponible para otro intento.
                 return fail('El borrador chocaría con cambios actuales; se conservó el stash sin modificar archivos.');
             }
-            // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+            // Recorre las rutas del borrador en lugar de sustituir todo el árbol.
             for (const { file, value } of entry) {
-                // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+                // Un valor nulo representa una eliminación guardada en esa ruta.
                 if (value === null) delete draft.disk[file];
                 else draft.disk[file] = value;
             }
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Retira la entrada únicamente para pop y después de aplicar todo su contenido.
             if (flags === 'pop') draft.stashes.shift();
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Explica si quedó una copia en el stash tras la recuperación.
             return success(flags === 'pop' ? 'Se aplicó y retiró la entrada.' : 'Se aplicó el borrador y quedó una copia en el stash.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Log y log --oneline comparten el historial abreviado del ejercicio.
         if (verb === 'log' && ['', '--oneline'].includes(flags)) {
-            // Calcula commits a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Obtiene revisiones alcanzables desde la punta actual.
             const commits = history(draft);
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Una rama sin su primer commit todavía no ofrece un historial visible.
             if (!commits.length) return fail('La rama todavía no contiene commits.');
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Registra que el estudiante inspeccionó el historial para evaluar el objetivo de la misión.
             draft.viewedLog = true;
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Une un identificador y su mensaje por cada revisión recorrida.
             return success(commits.map(commit => commit.id + ' ' + commit.message).join('\n'));
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Branch sin argumentos permite observar qué referencias existen.
         if (verb === 'branch' && !args.length) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // El asterisco señala la rama activa y deja todas sin marcar si HEAD está separado.
             return success(Object.keys(draft.branches).map(name => (draft.branch === name ? '* ' : '  ') + name).join('\n'));
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Branch con nombre crea una referencia, con un SHA opcional como punto de inicio.
         if (verb === 'branch' && [1, 2].includes(args.length) && branchName(args[0])) {
-            // Calcula target a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Sin punto de partida explícito, la referencia nace en el commit de HEAD.
             const target = args[1] ? revision(draft, args[1]) : head(draft);
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // Valida el destino y evita sobrescribir una rama existente.
             if (!target || own(draft.branches, args[0])) return fail('Necesitas un commit y un nombre de rama disponible.');
             draft.branches[args[0]] = target;
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Informa que crear el puntero no activa la nueva rama.
             return success('Rama creada sin cambiar HEAD.');
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+        // Switch y checkout comparten el manejo de ramas dentro del subconjunto declarado.
         if (verb === 'switch' || verb === 'checkout') {
-            // Calcula create a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Reconoce las dos opciones equivalentes para crear y activar una rama.
             const create = (verb === 'switch' && args[0] === '-c') || (verb === 'checkout' && args[0] === '-b');
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Comprueba que la creación tenga un solo nombre válido y ningún argumento extra.
             if (create && args.length === 2 && branchName(args[1])) {
-                // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+                // Una nueva rama requiere un commit que señalar y un nombre que no exista.
                 if (own(draft.branches, args[1]) || !head(draft)) return fail('Necesitas un commit y un nombre de rama disponible.');
                 draft.branches[args[1]] = head(draft);
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Activa la nueva referencia después de copiar la punta actual.
                 draft.branch = args[1];
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Deja atrás el puntero directo porque la rama nueva conserva esa revisión.
                 draft.detached = null;
-                // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+                // Confirma que la nueva rama quedó activa.
                 return success('Rama creada: ' + draft.branch);
             }
-            // Calcula detach a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Switch --detach recibe una revisión y evita mover o crear ramas.
             const detach = verb === 'switch' && args[0] === '--detach' && args.length === 2;
-            // Calcula name a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Una revisión separada ocupa la posición posterior a --detach.
             const name = detach ? args[1] : args[0];
-            // Calcula branch a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Sin --detach se exige una rama reconocida.
             const branch = args.length === 1 && own(draft.branches, name);
-            // Calcula target a partir del estado disponible para reutilizar el resultado del repositorio simulado.
+            // Resuelve el destino solo cuando la forma de la orden es válida.
             const target = (branch || detach) && revision(draft, name);
-            // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+            // La instrucción de ayuda distingue activar una rama de visitar un SHA.
             if (!target) return fail('Indica una rama existente o usa git switch --detach c001.');
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+            // Solo sustituye el árbol cuando el destino tiene otro commit.
             if (target !== head(draft)) {
-                // Comprueba este requisito antes de seguir para conservar un estado válido del repositorio simulado.
+                // La práctica exige partir de estados iguales para cambiar el snapshot sin que se pierdan ediciones.
                 if (status(draft).length) return fail('Este simulador exige un árbol limpio para cambiar de snapshot.');
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Prepara una copia del árbol de destino como índice del nuevo contexto.
                 draft.index = { ...snapshot(draft, target) };
-                // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+                // Separa el directorio de trabajo del índice para que las ediciones futuras queden pendientes.
                 draft.disk = { ...draft.index };
             }
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // Para una rama guarda su nombre. Para detached deja la rama vacía y usa el SHA directo.
             draft.branch = branch ? name : null;
-            // Actualiza el estado que leerán los siguientes pasos del repositorio simulado.
+            // El puntero directo se conserva solo cuando ninguna rama proporciona HEAD.
             draft.detached = branch ? null : target;
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // La salida explica cómo conservar futuros commits al trabajar con HEAD separado.
             return success(branch ? 'Rama activa: ' + name : 'Detached HEAD en ' + target + '. Crea una rama para conservar commits nuevos.');
         }
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Enumera formas de ayuda en lugar de aceptar comandos que el modelo no implementa.
         return fail('Operación fuera del conjunto soportado o argumentos incorrectos. Escribe help.');
     }
 
@@ -714,13 +714,13 @@
         // `null` elimina la entrada del disco simulado; cualquier cadena actualiza su contenido.
         if (value === null) delete draft.disk[file];
         else draft.disk[file] = value;
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Devuelve el nuevo estado de práctica; el repositorio anterior queda disponible para comparar o deshacer la simulación.
         return draft;
     }
 
     // Reúne la API pública compartida entre Node.js (pruebas) y navegador (`window.CursoGit`).
     const api = { initial, execute, edit, history, head, status, snapshot };
-    // Resuelve la decisión por separado porque el efecto depende del estado actual del repositorio simulado.
+    // Node recibe el modelo para pruebas y el navegador lo expone a los paneles que lo usan.
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.CursoGit = api;
 })(globalThis);

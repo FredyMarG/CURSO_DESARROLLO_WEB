@@ -1,4 +1,8 @@
-/* Subconjunto de gitignore y Conventional Commits usado por el inspector. */
+/*
+ * Propósito: explicar por qué se ignora una ruta y construir mensajes Conventional Commits para prácticas locales.
+ * Responsabilidades: compilar el subconjunto de patrones documentado, aplicar precedencia y devolver regla y número de línea.
+ * Dependencias: texto del inspector y estado de rastreo declarado. Node importa las funciones para contrastarlas con Git real.
+ */
 (function (root) {
     // El modo estricto ayuda a detectar asignaciones accidentales al ámbito global.
     'use strict';
@@ -11,13 +15,13 @@
     function glob(pattern) {
         // Acumula la expresión a medida que distingue comodines, separadores y caracteres literales.
         let expression = '';
-        // Avanza por índice porque la posición permite calcular el siguiente elemento.
+        // Usa un índice para poder consumir de una vez un escape, un doble asterisco o la barra que sigue a este.
         for (let index = 0; index < pattern.length; index += 1) {
-            // Calcula char a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+            // Lee el carácter actual y conserva su posición para inspeccionar el siguiente cuando el patrón lo requiera.
             const char = pattern[index];
             // Un asterisco se queda dentro de un segmento. Un doble asterisco puede cruzar directorios.
             if (char === '*') {
-                // Resuelve la decisión por separado porque el efecto depende del estado actual de reglas de exclusión y mensajes de commit.
+                // Dos asteriscos seguidos admiten separadores, a diferencia del comodín de un solo segmento.
                 if (pattern[index + 1] === '*') {
                     index += 1;
                     // Una barra después de ** forma parte del grupo opcional para admitir cero niveles.
@@ -29,7 +33,7 @@
                 expression += pattern[++index].replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
             } else expression += char.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
         }
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Los anclajes exigen que coincida toda la parte de la ruta evaluada, incluso con patrones de nombre simple.
         return new RegExp('^' + expression + '$');
     }
 
@@ -40,27 +44,27 @@
      * @returns {object[]} Reglas ordenadas por aparición.
      */
     function compile(text, scope = '') {
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // flatMap conserva los números originales y omite líneas que no producen una regla.
         return text.split(/\r?\n/).flatMap((line, index) => {
             // Los espacios escapados son parte del nombre y los demás espacios finales se descartan.
             const rule = line.replace(/(?<!\\) +$/, '');
-            // Comprueba este requisito antes de seguir para conservar un estado válido de reglas de exclusión y mensajes de commit.
+            // Una línea vacía, un comentario o un operador sin patrón no seleccionan ningún archivo.
             if (!rule || rule.startsWith('#') || rule === '!' || rule === '/') return [];
-            // Calcula negate a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+            // El signo inicial invierte la coincidencia y puede volver a incluir una ruta visible desde su carpeta padre.
             const negate = rule.startsWith('!');
-            // Calcula pattern a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+            // Quita la negación antes de traducir la expresión que se compara con la ruta.
             let pattern = negate ? rule.slice(1) : rule;
-            // Calcula directory a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+            // Una barra final limita la regla a directorios, aunque exista un archivo con el mismo nombre.
             const directory = pattern.endsWith('/');
-            // Resuelve la decisión por separado porque el efecto depende del estado actual de reglas de exclusión y mensajes de commit.
+            // Guarda la información de directorio aparte. El patrón se compara con rutas sin barra final.
             if (directory) pattern = pattern.slice(0, -1);
             // Una barra inicial o intermedia compara contra la ruta completa dentro del alcance.
             const anchored = pattern.startsWith('/') || pattern.includes('/');
-            // Resuelve la decisión por separado porque el efecto depende del estado actual de reglas de exclusión y mensajes de commit.
+            // Conserva el anclaje semántico sin incluir la barra de raíz en el texto del patrón.
             if (pattern.startsWith('/')) pattern = pattern.slice(1);
-            // Comprueba este requisito antes de seguir para conservar un estado válido de reglas de exclusión y mensajes de commit.
+            // Descarta un patrón vacío después de normalizar sus delimitadores.
             if (!pattern) return [];
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Conserva la expresión compilada y los datos que permiten explicar la decisión en la interfaz.
             return [{ rule, index: index + 1, scope, negate, directory, anchored, matches: glob(pattern) }];
         });
     }
@@ -73,35 +77,35 @@
      * @returns {{tracked: boolean, ignored: boolean, rule?: string, line?: number, scope?: string}} Diagnóstico explicable.
      */
     function inspect(file, rules, tracked = false) {
-        // Calcula parts a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+        // Divide en segmentos para evaluar primero los directorios que Git tendría que atravesar.
         const parts = file.split('/');
-        // Establece el valor inicial de decision antes de procesar las decisiones de reglas de exclusión y mensajes de commit.
+        // Mientras ninguna regla coincida, la ruta se considera visible para el índice.
         let decision = null;
         // Git decide primero si entra en cada directorio. Si lo excluye, sus reglas hijas no se visitan.
         for (let length = 1; length <= parts.length; length += 1) {
-            // Calcula name a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+            // Reconstruye cada ruta padre desde la raíz sin saltarse niveles intermedios.
             const name = parts.slice(0, length).join('/');
-            // Calcula isDirectory a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+            // Todos los niveles salvo el último representan directorios en esta consulta de archivo.
             const isDirectory = length < parts.length;
-            // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
+            // Evalúa en precedencia creciente, porque la última coincidencia aplicable gana.
             for (const rule of rules) {
-                // Resuelve la decisión por separado porque el efecto depende del estado actual de reglas de exclusión y mensajes de commit.
+                // Una regla marcada solo para directorios queda fuera al evaluar el archivo final.
                 if (rule.directory && !isDirectory) continue;
-                // Resuelve la decisión por separado porque el efecto depende del estado actual de reglas de exclusión y mensajes de commit.
+                // Una regla de un .gitignore hijo solo alcanza las rutas contenidas en ese directorio.
                 if (rule.scope && !name.startsWith(rule.scope + '/')) continue;
-                // Calcula local a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+                // Quita el directorio de alcance para comparar como si el archivo de exclusiones fuese la raíz.
                 const local = rule.scope ? name.slice(rule.scope.length + 1) : name;
                 // La coincidencia posterior reemplaza la anterior al evaluar la misma ruta.
                 if (rule.matches.test(rule.anchored ? local : parts[length - 1])) decision = rule;
             }
-            // Resuelve la decisión por separado porque el efecto depende del estado actual de reglas de exclusión y mensajes de commit.
+            // Al excluir un directorio, Git deja de recorrer su contenido y las excepciones interiores no se visitan.
             if (isDirectory && decision && !decision.negate) break;
-            // Resuelve la decisión por separado porque el efecto depende del estado actual de reglas de exclusión y mensajes de commit.
+            // Si el directorio sigue visible, vuelve a evaluar las reglas para el siguiente nivel de la ruta.
             if (isDirectory) decision = null;
         }
         // El patrón ayuda a explicar el diagnóstico incluso cuando el índice conserva la ruta.
         const matched = !!decision && !decision.negate;
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Una ruta rastreada conserva su entrada aunque su nombre coincida con la regla informada.
         return { tracked, ignored: matched && !tracked, rule: decision?.rule, line: decision?.index, scope: decision?.scope };
     }
 

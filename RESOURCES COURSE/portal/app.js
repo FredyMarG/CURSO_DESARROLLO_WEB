@@ -2250,10 +2250,11 @@ const modules = [
   },
 ];
 
-// Iconos sólidos de Flaticon con respaldo SVG local para trabajar sin conexión
+// Marcas vectoriales del portal. Node.js conserva su imagen remota y una alternativa local.
 const TECH_ICONS = {
   git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/git.svg" alt=""></span>',
-  github: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/733/733553.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/github.svg&apos;" alt=""></span>',
+  // El portal y el HUD de Git comparten la silueta local; cargarla directamente conserva su tamaño también sin conexión.
+  github: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/github.svg" alt=""></span>',
   html: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/html5.svg" alt=""></span>',
   css: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/css3.svg" alt=""></span>',
   js: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/js.svg" alt=""></span>',

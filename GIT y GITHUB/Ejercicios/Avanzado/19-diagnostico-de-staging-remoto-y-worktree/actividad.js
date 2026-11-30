@@ -15,7 +15,7 @@
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
         hint: "Usa git restore sobre el índice (--staged) indicando la ruta exacta.",
         // Conserva una respuesta de referencia que se muestra después del intento.
-        solution: "git restore --staged -- src/app.js (o git reset HEAD -- src/app.js)",
+        solution: "git restore --staged -- src/app.js o git reset HEAD -- src/app.js reponen la entrada desde HEAD y conservan el archivo en disco. Verifica que la ruta desapareció de git diff --cached --name-status.",
         // Compara las variantes admitidas sin ejecutar texto proporcionado por el estudiante.
         validate: (cmd) => /^git\s+restore\s+--staged\s+(--\s+)?src\/app\.js$/u.test(cmd) || /^git\s+reset\s+(HEAD\s+)?(--\s+)?src\/app\.js$/u.test(cmd)
       },
@@ -27,7 +27,7 @@
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
         hint: "El subcomando de git remote para cambiar la URL existente es set-url.",
         // Conserva una respuesta de referencia que se muestra después del intento.
-        solution: "git remote set-url origin https://github.com/equipo/app.git",
+        solution: "git remote set-url origin https://github.com/equipo/app.git cambia la configuración de origin. Verifica con git remote -v; tus ramas y commits permanecen.",
         // Compara las variantes admitidas sin ejecutar texto proporcionado por el estudiante.
         validate: (cmd) => /^git\s+remote\s+set-url\s+origin\s+https:\/\/github\.com\/equipo\/app\.git$/u.test(cmd)
       },
@@ -39,9 +39,9 @@
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
         hint: "Usa git switch -c o git checkout -b.",
         // Conserva una respuesta de referencia que se muestra después del intento.
-        solution: "git switch -c rescate (o git checkout -b rescate)",
+        solution: "git switch -c rescate o git checkout -b rescate crean una referencia en el commit actual y dejan HEAD unido a ella. Comprueba git branch --show-current y que el SHA se conservó.",
         // Compara las variantes admitidas sin ejecutar texto proporcionado por el estudiante.
-        validate: (cmd) => /^git\s+(switch\s+-c|checkout\s+-b)\s+rescate$/u.test(cmd)
+        validate: (cmd) => /^git (?:switch -c|checkout -b) rescate(?: HEAD)?$/u.test(cmd)
       },
       {
         id: "inc-catfile",
@@ -51,9 +51,9 @@
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
         hint: "Usa el comando de bajo nivel git cat-file con la bandera -p.",
         // Conserva una respuesta de referencia que se muestra después del intento.
-        solution: "git cat-file -p HEAD",
+        solution: "git cat-file -p HEAD o git cat-file commit HEAD muestran el objeto commit. Identifica tree y parent en sus cabeceras. git show HEAD por defecto incluye además un diff y responde a otra consulta.",
         // Compara las variantes admitidas sin ejecutar texto proporcionado por el estudiante.
-        validate: (cmd) => /^git\s+cat-file\s+-p\s+HEAD$/u.test(cmd)
+        validate: (cmd) => /^git cat-file (?:-p HEAD(?:\^\{commit\})?|commit HEAD)$/u.test(cmd)
       },
       {
         id: "inc-worktree",
@@ -63,22 +63,22 @@
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
         hint: "Usa git worktree add -b para crear una rama nueva desde el commit de main.",
         // Conserva una respuesta de referencia que se muestra después del intento.
-        solution: "git worktree add -b hotfix/practica ../hotfix-dir main",
+        solution: "git worktree add -b hotfix/practica ../hotfix-dir main crea un segundo directorio de trabajo. HEAD es un inicio equivalente aquí porque main está activa. Comprueba git worktree list sin cambiar de rama en el original.",
         // Compara las variantes admitidas sin ejecutar texto proporcionado por el estudiante.
-        validate: (cmd) => /^git\s+worktree\s+add\s+-b\s+hotfix\/practica\s+\.\.\/hotfix-dir\s+main$/u.test(cmd)
+        validate: (cmd) => /^git worktree add -b hotfix\/practica \.\.\/hotfix-dir(?: main| HEAD)?$/u.test(cmd)
       }
     ];
 
     // Contenedor de tarjetas de incidentes y línea superior de puntuación.
     const wrap = document.getElementById("incidentsWrap");
-    // Conecta scoreLine con el control scoreLine para leer o actualizar la vista.
+    // El progreso general se actualiza cuando cambia el conjunto de incidentes resueltos.
     const scoreLine = document.getElementById("scoreLine");
     // Conjunto de identificadores de incidentes ya resueltos en la sesión actual.
     const solved = new Set();
 
     /** Actualiza el contador visual de incidentes resueltos sobre el total disponible. */
     function updateScore() {
-      // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+      // El tamaño del conjunto cuenta cada incidente una vez, aunque se compruebe varias veces.
       scoreLine.textContent = `Progreso: ${solved.size} / ${INCIDENTS.length} incidentes resueltos`;
     }
 
@@ -86,7 +86,7 @@
     INCIDENTS.forEach((inc) => {
       // Contenedor semántico `<article>` para cada escenario independiente.
       const box = document.createElement("article");
-      // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+      // scenario delimita las reglas de tarjeta y cada estado de corrección.
       box.className = "scenario";
       // Inserta título, enunciado, campo de comando, botones de acción y cajas colapsables de ayuda.
       box.innerHTML = `
@@ -95,28 +95,24 @@
         <div class="row">
           <input type="text" placeholder="Escribe el comando Git..." aria-label="${inc.title}" />
           <button type="button" class="btn" data-check>Comprobar</button>
-          <button type="button" class="btn btn-ghost" data-hint>💡 Pista</button>
-          <button type="button" class="btn btn-ghost" data-sol>👁️ Solución</button>
+          <button type="button" class="btn btn-ghost" data-hint aria-controls="${inc.id}-pista" aria-expanded="false">💡 Pista</button>
+          <button type="button" class="btn btn-ghost" data-sol aria-controls="${inc.id}-solucion" aria-expanded="false">👁️ Solución</button>
         </div>
         <p class="fb" data-fb role="status"></p>
-        <div class="hint-box" data-hint-box hidden>${inc.hint}</div>
-        <div class="hint-box solution-box" data-sol-box hidden>${inc.solution}</div>
+        <div class="hint-box" id="${inc.id}-pista" hidden>${inc.hint}</div>
+        <div class="hint-box solution-box" id="${inc.id}-solucion" hidden>${inc.solution}</div>
       `;
 
       // Referencias locales a los controles de la tarjeta recién creada.
       const input = box.querySelector("input");
-      // Conecta fb con el control [data-fb] para leer o actualizar la vista.
+      // La región viva anuncia el resultado de la prueba mientras el botón mantiene el foco.
       const fb = box.querySelector("[data-fb]");
-      // Conecta hintBox con el control [data-hint-box] para leer o actualizar la vista.
-      const hintBox = box.querySelector("[data-hint-box]");
-      // Conecta solBox con el control [data-sol-box] para leer o actualizar la vista.
-      const solBox = box.querySelector("[data-sol-box]");
 
       // Valida el comando ingresado contra la expresión regular del incidente.
       box.querySelector("[data-check]").addEventListener("click", () => {
-        // Calcula val a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
-        const val = input.value.trim();
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+        // Simplifica espacios y comillas de argumentos literales en esta ficha; no cambia su ortografía ni ejecuta instrucciones.
+        const val = input.value.trim().replace(/([ \t])(['"])([\w./:%^{}-]+)\2(?=[ \t]|$)/gu, '$1$3').replace(/[ \t]+/gu, ' ');
+        // Comprueba el alcance exacto de la acción y rechaza argumentos adicionales con los patrones anclados.
         if (inc.validate(val)) {
           solved.add(inc.id);
           // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
@@ -134,16 +130,14 @@
         updateScore();
       });
 
-      // Alterna la visibilidad de la pista sin afectar el resto de tarjetas.
-      box.querySelector("[data-hint]").addEventListener("click", () => {
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
-        hintBox.hidden = !hintBox.hidden;
-      });
-      // Alterna la visibilidad de la solución explicada.
-      box.querySelector("[data-sol]").addEventListener("click", () => {
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
-        solBox.hidden = !solBox.hidden;
-      });
+      // Cada botón apunta a la ayuda de esta tarjeta y comunica su estado de apertura.
+      for (const button of box.querySelectorAll('[aria-controls]')) {
+        const help = box.querySelector('#' + button.getAttribute('aria-controls'));
+        button.addEventListener('click', () => {
+          help.hidden = !help.hidden;
+          button.setAttribute('aria-expanded', String(!help.hidden));
+        });
+      }
 
       // Agrega la tarjeta completa al contenedor principal.
       wrap.appendChild(box);

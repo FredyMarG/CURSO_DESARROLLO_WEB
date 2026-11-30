@@ -393,6 +393,35 @@
         : root.CursoGitAssessments;
     Object.assign(cases, assessments);
 
+    // Cada clave de ficha conserva sus dos ayudas intermedias separadas del diagnóstico y del solucionario.
+    const steps = {
+        7: ['Usa las opciones --show-scope y --show-origin de git config.', 'Compara primero el valor efectivo con --get y después su archivo de origen.'],
+        8: ['Contrasta git diff con git diff --staged.', 'Registra qué versión está en cada lado antes de preparar únicamente app.js.'],
+        9: ['Usa git ls-files para el índice y git check-ignore -v para la regla.', 'Comprueba por separado old.log y new.log. Una coincidencia de patrón no basta para saber si un archivo ya está rastreado.'],
+        12: ['Consulta git rev-list --left-right --count HEAD...origin/main.', 'Asocia la primera cantidad con HEAD y la segunda con origin/main. Antes de integrar, comprueba si una punta contiene la otra.'],
+        13: ['Distingue git fetch, git merge y git push.', 'Actualiza las referencias de seguimiento, confirma que main puede avanzar y comprueba el historial antes de publicar.'],
+        14: ['Usa git show -s --format=%P HEAD para contar padres.', 'Dibuja la punta antes y después de cada estrategia. Para squash, cuenta los padres del commit que confirmas después.'],
+        18: ['Consulta git grep -n y git blame -L.', 'Busca TIMEOUT y acota después el historial a las líneas pedidas. Formula una hipótesis que puedas verificar con git show.'],
+        19: ['Compara las formas de git diff con --cached y con tres puntos.', 'Escribe los dos estados que quieres comparar en cada caso. Para la propuesta, parte del ancestro común.'],
+        20: ['Aplica MAJOR, MINOR o PATCH a cada cambio por separado.', 'Parte de 2.4.7 en cada caso. Reinicia los campos menores cuando corresponda y distingue la decisión de versión de la sintaxis del mensaje.'],
+        21: ['Consulta el proveedor de la credencial y distingue revocación, exclusión y limpieza.', 'Rota la credencial primero, registra la exposición sin copiarla y decide con el equipo si corresponde limpiar el historial.'],
+        22: ['Compara el log del paso, el código de salida y permissions.', 'Identifica primero el paso que falló. Reproduce su comando en una copia del SHA y revisa los permisos solo si el mensaje los señala.'],
+        23: ['Distingue git fetch, git merge y git push.', 'Inspecciona ambas puntas antes de integrar. Comprueba que el árbol conserva los dos cambios y solo entonces publica.'],
+        24: ['Usa git cat-file -t para el tipo y git cat-file -p para el contenido.', 'Sigue la referencia desde el commit a su árbol y de cada entrada a los bytes del blob.'],
+        fundamentos: ['Relaciona git diff, git diff --staged, git fetch y git merge con su ámbito.', 'Separa disco, índice e historial. Para avanzar una rama comprueba primero si la punta destino es ancestro.'],
+        intermedio: ['Consulta git add, git revert y git stash apply y distingue revisión de entrega.', 'Identifica las operaciones sobre historia pública y el SHA que se revisó. Calcula la versión a partir de la compatibilidad del cambio.'],
+        final: ['Inspecciona el índice, el grafo, el log del paso y el tipo del objeto Git.', 'Resuelve la exposición primero. Para la integración, descarga referencias, comprueba el conflicto y asocia la validación al SHA que vas a entregar.'],
+    };
+
+    // Acepta tanto argumentos simples entre comillas como los mismos argumentos sin comillas en ambas consolas.
+    function comparableText(text) {
+        // Un control de texto admite una respuesta de una línea; los saltos no deben convertir dos órdenes en una.
+        if (typeof text !== 'string' || /[\r\n]/.test(text)) return null;
+        // Limita la equivalencia a tokens sin expansión ni espacios internos y preserva mayúsculas y rutas.
+        return text.trim().replace(/([ \t])(['"])([a-zA-Z0-9_./:%=,-]+)\2(?=[ \t]|$)/g, '$1$3')
+            .replace(/[ \t]+/g, ' ');
+    }
+
     /**
      * Evalúa las respuestas según el significado del control.
      * @param {Array[]} fields Preguntas con tipo, valor esperado y opciones.
@@ -404,19 +433,22 @@
         return fields.map((field, index) => {
             // Desestructura tipo de control (`kind`), respuesta esperada (`expected`) y variantes alternativas (`options`).
             const [, kind, expected, ...options] = field;
-            // Calcula answer a partir del estado disponible para reutilizar el resultado de la ficha evaluable.
+            // El índice empareja una respuesta con su pregunta aunque falte alguna al final.
             const answer = answers[index];
             // Una secuencia (`order`) exige coincidencia exacta en el orden de sus elementos.
-            if (kind === 'order') return JSON.stringify(answer) === JSON.stringify(expected);
+            if (kind === 'order') return Array.isArray(answer) && answer.length === expected.length &&
+                expected.every((step, position) => answer[position] === step);
             // Una selección múltiple (`checks`) exige el mismo conjunto de valores sin importar el orden.
-            if (kind === 'checks') return Array.isArray(answer) &&
-                JSON.stringify([...answer].sort()) === JSON.stringify([...expected].sort());
-            // En comparaciones de comandos de texto, normaliza espacios repetidos entre argumentos.
-            const value = String(answer ?? '').replace(/\s+/g, ' ').trim();
+            if (kind === 'checks') return Array.isArray(answer) && answer.length === expected.length &&
+                expected.every(choice => answer.includes(choice));
             // Un selector (`select`) compara el valor elegido exactamente contra la opción esperada.
             if (kind === 'select') return answer === expected;
-            // En texto libre o numérico, acepta el valor esperado o cualquiera de las variantes válidas en `options`.
-            return [expected, ...(kind === 'text' ? options : [])].includes(value);
+            // Los conteos son enteros en decimal. 02 y 2.0 expresan la misma cantidad, pero 2e0 o 2.5 quedan fuera.
+            if (kind === 'number') return typeof answer === 'string' && /^\d+(?:\.0+)?$/.test(answer.trim()) &&
+                Number(answer) === Number(expected);
+            // Solo se comparan las alternativas que la pregunta declara equivalentes; el texto nunca se ejecuta.
+            const value = comparableText(answer);
+            return kind === 'text' && value !== null && [expected, ...options].some(option => comparableText(option) === value);
         });
     }
     // Expone `cases` y `evaluate` para las pruebas unitarias en Node.js.
@@ -478,12 +510,17 @@
         wrapper.append(node('legend', label));
         // Este párrafo muestra la corrección junto a la pregunta a la que pertenece.
         const info = node('p');
+        // El identificador une la explicación con el grupo semántico aunque el enfoque esté en uno de sus controles.
+        info.id = 'resultado-' + index;
+        wrapper.setAttribute('aria-describedby', info.id);
         // Cada rama agrega read y reset con la misma interfaz, aunque sus controles HTML sean diferentes.
         const control = { info };
         // En una pregunta de orden, el dato que importa es la secuencia de los elementos.
         if (kind === 'order') {
             // Lista ordenada con botones "Subir" para reordenar pasos sin arrastrar con el ratón.
             const list = node('ol');
+            // Anuncia el nuevo lugar tras mover una fila; el botón enfocado sigue siendo el mismo nodo.
+            info.setAttribute('role', 'status');
             // options[0] contiene la secuencia inicial que se muestra y se recupera al reiniciar.
             for (const item of options[0]) {
                 // El nodo de texto deja un espacio antes del botón y mantiene la instrucción como texto plano.
@@ -499,7 +536,11 @@
                 // El cierre conserva entry y list de esta iteración para mover siempre el paso correspondiente.
                 up.addEventListener('click', () => {
                     // Mover la entrada real actualiza de una vez el orden visual y el que lee el formulario.
-                    if (entry.previousElementSibling) list.insertBefore(entry, entry.previousElementSibling);
+                    if (entry.previousElementSibling) {
+                        list.insertBefore(entry, entry.previousElementSibling);
+                        // El índice visual se cuenta desde uno para coincidir con la lista ordenada.
+                        info.textContent = item + '. Posición ' + ([...list.children].indexOf(entry) + 1) + ' de ' + list.children.length + '.';
+                    }
                     // Mantiene el foco en el botón para facilitar varios desplazamientos seguidos por teclado.
                     up.focus();
                 });
@@ -621,9 +662,13 @@
     const guided = document.createDocumentFragment();
     // El título distingue las respuestas automáticas de las evidencias manuales de Git real.
     guided.append(node('h2', isAssessment ? 'Evaluación automática' : 'Práctica interactiva'));
-    // Mantiene el formulario y sus ayudas en el mismo orden de resolución.
-    guided.append(form, details('Pista', exercise.hint), details('Solución explicada', exercise.solution),
-        details('Variante de práctica', exercise.variant));
+    // Los cuatro bloques empiezan plegados para que la ayuda revele la cantidad de información que el estudiante elija.
+    const [tool, procedure] = steps[id];
+    const solution = details('4. Solución razonada', exercise.solution);
+    // El atributo permite probar y localizar el solucionario aunque cambien los títulos o las ayudas anteriores.
+    solution.dataset.gitSolution = '';
+    guided.append(form, details('1. Pista conceptual', exercise.hint), details('2. Pista de herramienta', tool),
+        details('3. Pista de procedimiento', procedure), solution, details('Variante de práctica', exercise.variant));
     // Busca la ampliación manual dentro de esta ficha; las páginas antiguas pueden no contenerla.
     const manual = host.querySelector('section[aria-labelledby="reto-autonomo"], section[aria-labelledby="evaluacion-practica"]');
     // Inserta antes de la actividad autónoma para respetar la progresión guiada → autónoma.

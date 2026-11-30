@@ -13,6 +13,25 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const overflows = [];
     const pathOf = link => link ? decodeURIComponent(new URL(link.href).pathname) : null;
 
+    await go('index.html?filter=git');
+    const githubMark = get('.card .tech-icon img[src$="/github.svg"]');
+    check('Git: el portal utiliza la imagen local de GitHub', githubMark?.alt === '' &&
+        new URL(githubMark.src).origin === browser().location.origin);
+    for (const name of ['git', 'github', 'html5', 'css3', 'js', 'node']) {
+        const icon = new (browser().Image)();
+        icon.src = 'RESOURCES%20COURSE/assets/icons/' + name + '.svg';
+        await icon.decode();
+        const canvas = page().createElement('canvas');
+        canvas.width = canvas.height = 64;
+        const pixels = canvas.getContext('2d');
+        pixels.drawImage(icon, 0, 0, 64, 64);
+        const alpha = pixels.getImageData(0, 0, 64, 64).data;
+        check('Git: marca local ' + name + ' cuadrada, visible y con margen transparente',
+            icon.naturalWidth === icon.naturalHeight && icon.naturalWidth > 0 &&
+            [3, 255, 16131, 16383].every(index => alpha[index] === 0) &&
+            alpha.some((value, index) => index % 4 === 3 && value === 255));
+    }
+
     /** Comprueba la tarjeta de referencia con los estilos y la fuente realmente resueltos por Chrome. */
     async function checkCourseCard(label) {
         const badge = [...page().querySelectorAll('.git-card-heading > .git-card-label')]
@@ -293,6 +312,18 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     value('.scenario:nth-of-type(4) input', 'git cat-file -p HEAD');
     click('.scenario:nth-of-type(4) [data-check]');
     check('Git: diagnóstico acepta cat-file con la sintaxis de Git', read('.scenario:nth-of-type(4) [data-fb]').includes('Correcto'));
+    for (const [position, command] of [[2, 'git remote set-url origin "https://github.com/equipo/app.git"'],
+        [3, 'git checkout -b rescate HEAD'], [4, 'git cat-file commit HEAD'],
+        [5, 'git worktree add -b hotfix/practica "../hotfix-dir" HEAD']]) {
+        const incident = '.scenario:nth-of-type(' + position + ')';
+        value(incident + ' input', command);
+        click(incident + ' [data-check]');
+        check('Git: el incidente ' + position + ' acepta un comando equivalente', read(incident + ' [data-fb]').includes('Correcto'));
+    }
+    const incidentHelp = get('.scenario [data-sol]');
+    incidentHelp.click();
+    check('Git: la solución de incidente comunica su expansión', incidentHelp.getAttribute('aria-expanded') === 'true' &&
+        !page().getElementById(incidentHelp.getAttribute('aria-controls')).hidden);
 
     await go(course + 'Ejercicios/index.html');
     const groups = [...page().querySelectorAll('main ol')];
@@ -314,14 +345,16 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         checkNeighbors(activityPaths, activityPaths.indexOf(currentPath), 'ejercicio ' + number);
         if (get('[data-git-exercise]')) {
             await waitFor('Falta una ficha en ' + link.textContent, () => get('fieldset'));
-            check('Git: controles y solucionario en ' + link.textContent, Boolean(get('details:nth-of-type(2)')));
+            check('Git: controles, tres pistas y solucionario plegado en ' + link.textContent,
+                get('[data-git-solution]')?.open === false && [...page().querySelectorAll('main form ~ details summary')]
+                    .slice(0, 4).every((summary, index) => summary.textContent.startsWith((index + 1) + '. ')));
             worksheets += 1;
         }
     }
     check('Git: se recorrieron 13 fichas de respuestas', worksheets === 13);
     await go(course + 'Evaluaciones/avanzado.html');
     await waitFor('Falta la evaluación', () => page().querySelectorAll('fieldset').length === 7);
-    check('Git: evaluación integradora con solucionario separado', Boolean(get('details:nth-of-type(2)')));
+    check('Git: evaluación integradora con solucionario separado', get('[data-git-solution]')?.open === false);
     checkNeighbors(activityPaths, activityPaths.length - 1, 'evaluación final');
     const nextCourse = get('.ej-hud a[title^="Siguiente:"]');
     check('Git: la evaluación final continúa a HTML y CSS',
@@ -347,12 +380,15 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         checkNeighbors(activityPaths, assessmentIndex, 'evaluación de ' + level);
         const fields = [...page().querySelectorAll('main form fieldset')];
         check('Git: evaluación de ' + level + ' tiene sus preguntas y un solucionario plegado',
-            fields.length === answers.length && get('main form + details + details')?.open === false);
+            fields.length === answers.length && get('[data-git-solution]')?.open === false);
+        const score = 'main form > [role=status]';
+        check('Git: el estado de ' + level + ' existe antes de enviar',
+            browser().getComputedStyle(get(score)).display !== 'none' && get(score).textContent === '');
         submit('main form');
         const assessmentKey = 'curso_git_ficha_v1_' + level;
         check('Git: abrir o enviar en blanco no acredita ' + level, browser().localStorage.getItem(assessmentKey) === null);
         click('main form > button[type=button]');
-        check('Git: se puede reiniciar la evaluación de ' + level, read('main form [role=status]').includes('Estado inicial'));
+        check('Git: se puede reiniciar la evaluación de ' + level, read(score).includes('Estado inicial'));
         fields.forEach((field, index) => {
             const answer = answers[index];
             const order = field.querySelector('ol');
@@ -366,6 +402,8 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
                     up.click();
                     check('Git: reordenar una decisión conserva el foco', page().activeElement === up);
                 }
+                check('Git: reordenar indica su posición en la región viva',
+                    field.querySelector('[role=status]').textContent.includes('Posición 1 de '));
             } else if (options.length) {
                 for (const option of options) if (answer.includes(option.value)) option.click();
             } else {
@@ -374,11 +412,11 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         });
         click('main form > button[type=submit], main form > button:not([type])');
         check('Git: aprobación objetiva de ' + level,
-            read('main form [role=status]').includes(answers.length + ' / ' + answers.length) &&
+            read(score).includes(answers.length + ' / ' + answers.length) &&
             browser().localStorage.getItem(assessmentKey) === 'completado');
         await navigate(() => browser().location.reload());
         check('Git: persiste la aprobación de ' + level,
-            read('main form [role=status]').includes('aprobado anteriormente'));
+            read(score).includes('aprobado anteriormente'));
     }
 
     await go('index.html?filter=ejercicios');
@@ -500,6 +538,11 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const labLinks = [...page().querySelectorAll('#indice-practicas a[href^="#"]')];
     check('Git: los 12 accesos del laboratorio resuelven a secciones con comandos',
         labLinks.length === 12 && labLinks.every(link => get(link.hash)?.querySelector('.copy-btn')));
+    check('Git: cada reto del laboratorio ofrece cuatro bloques de ayuda plegados', labLinks.every(link => {
+        const hints = [...get(link.hash).querySelectorAll('details details')];
+        return hints.length === 4 && hints.every((hint, index) => !hint.open &&
+            hint.querySelector('summary').textContent.startsWith((index + 1) + '. '));
+    }));
     await responsive('centro de laboratorios');
     // Recoge todas las páginas desbordadas para corregirlas en un mismo lote y conserva el fallo final.
     check('Git: ninguna página del recorrido desborda. ' + overflows.join(' · '), overflows.length === 0);

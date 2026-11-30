@@ -354,10 +354,13 @@ body.git-course-page {
     color: var(--text);
 }
 
-/* Oculta visualmente el cuadro de estado cuando todavía está vacío. */
+/* Recorta un estado vacío sin retirarlo del árbol de accesibilidad; los mensajes se anuncian al actualizarlo. */
 .git-course-page .git-practice [role="status"]:empty {
-    /* No ocupa espacio ni muestra caja vacía antes de evaluar. */
-    display: none;
+    position: absolute; /* Retira el cuadro vacío del flujo sin cambiar display ni perder el canal de anuncios. */
+    inline-size: 1px; /* Limita la superficie recortada a un píxel en la dirección de lectura. */
+    block-size: 1px; /* Hace que la superficie recortada tenga también un píxel de alto. */
+    overflow: hidden; /* Evita que el relleno o una palabra larga aparezcan alrededor del recorte. */
+    clip-path: inset(50%); /* Recorta desde cada lado hasta el centro y conserva el nodo en el DOM. */
 }
 
 /* Listas de actividades en Ejercicios/index.html convertidas en rejilla de tarjetas uniformes. */

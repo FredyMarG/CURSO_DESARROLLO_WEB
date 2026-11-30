@@ -1,4 +1,4 @@
-/* Interfaz de Documentacion. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
+/* Lector Git. Distingue selector de guías, artículo Markdown e índice de contenidos y adapta las tres zonas al ancho disponible. */
         /* ==================================================================
            ESTILOS DEL LECTOR DE DOCUMENTACIÓN DE GIT Y GITHUB (3 COLUMNAS)
            Comentado línea por línea en español
@@ -19,34 +19,34 @@
 
         /* Barras de desplazamiento personalizadas en coral Git */
         * {
-            scrollbar-width: thin; /* Ajusta la barra de desplazamiento de la región sin modificar el contenido que se puede recorrer. */
+            scrollbar-width: thin; /* Reduce el ancho que ocupa la barra de cada panel desplazable. */
             scrollbar-color: rgba(240, 80, 50, 0.45) #070a13; /* Usa el tono coral Git sobre el fondo azul noche. */
         }
         /* Tamaño de barra WebKit */
         ::-webkit-scrollbar {
-            width: 10px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
-            height: 10px; /* Controla la altura de la caja para reservar sitio al contenido o la decoración. */
+            width: 10px; /* Define el grosor de la barra vertical en navegadores que usan este pseudoelemento. */
+            height: 10px; /* Usa el mismo grosor cuando una tabla o un bloque de código necesita barra horizontal. */
         }
         /* Carril oscuro */
         ::-webkit-scrollbar-track {
-            background: #070a13; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: #070a13; /* El carril mantiene el mismo oscuro que rodea al lector, dejando visible el control coral. */
         }
         /* Pulgar redondeado en coral Git */
         ::-webkit-scrollbar-thumb {
             background: rgba(240, 80, 50, 0.45); /* Aplica el tono coral Git coherente con el portal del curso. */
-            border-radius: 999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
-            border: 2px solid #070a13; /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
+            border-radius: 999px; /* Redondea ambos extremos de la manija aunque su longitud cambie con el contenido. */
+            border: 2px solid #070a13; /* Deja una separación del color del carril alrededor del centro coral. */
         }
         /* Pulgar iluminado al pasar el ratón */
         ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: var(--primary); /* El acento opaco hace más visible la parte que se arrastra al pasar el puntero. */
         }
 
         /* Normalización global de márgenes, rellenos y modelo de caja */
         * {
             box-sizing: border-box; /* Incluye borde y relleno en las dimensiones para calcular el ancho total de manera predecible. */
-            margin: 0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-            padding: 0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            margin: 0; /* Quita los márgenes de fábrica para que cada encabezado y lista declare los suyos. */
+            padding: 0; /* Quita el relleno de fábrica antes de definir la sangría de las listas y las superficies del lector. */
         }
 
         /* Configuración base del cuerpo del documento */
@@ -77,9 +77,9 @@
 
         /* Contenedor de insignia y título */
         .brand {
-            display: flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
-            align-items: center; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
-            gap: 12px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
+            display: flex; /* Permite que el nombre del lector y su etiqueta compartan una fila cuando caben. */
+            align-items: center; /* Alinea el centro de la etiqueta compacta con el título de mayor altura. */
+            gap: 12px; /* Mantiene el espacio entre el título y su etiqueta durante la reducción del encabezado. */
         }
 
         /* Título de la barra superior */
@@ -408,19 +408,26 @@
         }
 
         /* Reglas responsivas para tabletas (oculta el índice derecho) */
-        @media (max-width: 1120px) { .layout { grid-template-columns: 260px minmax(0, 1fr); } .toc { display: none; } }
+        @media (max-width: 1120px) {
+            .layout {
+                grid-template-columns: 260px minmax(0, 1fr); /* Conserva el selector de guías y cede el resto al lector, que puede reducirse por debajo del ancho de sus códigos. */
+            }
+            .toc {
+                display: none; /* Retira el índice secundario junto con su columna; los encabezados del apunte siguen disponibles en el lector. */
+            }
+        }
 
         /* Reglas responsivas para móviles (apila las columnas) */
         @media (max-width: 820px) {
             .layout {
-                grid-template-columns: minmax(0, 1fr); /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
+                grid-template-columns: minmax(0, 1fr); /* Apila lista y lector, y permite que los bloques anchos se desplacen dentro del lector. */
             } /* Apila y acota los paneles al ancho disponible. */
             .sidebar {
-                position: static; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
-                max-height: none; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+                position: static; /* Devuelve el selector de guías al desplazamiento normal sobre el apunte. */
+                max-height: none; /* Elimina el tope que en escritorio limita la altura del panel pegado. */
             } /* La lista queda dentro del flujo de lectura móvil. */
             .reader {
-                padding: clamp(12px, 4vw, 28px); /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+                padding: clamp(12px, 4vw, 28px); /* Reduce el espacio interior con el ancho de pantalla y reserva al menos 12 píxeles para el texto. */
             } /* Reduce el margen interior al disminuir el área de texto. */
             .reader-head h1 {
                 overflow-wrap: anywhere; /* Autoriza partir palabras o comandos largos para que no ensanchen la página. */

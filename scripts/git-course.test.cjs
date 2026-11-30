@@ -126,6 +126,37 @@ test('ejercicios y evaluación aceptan el resultado de cada control y rechazan r
     }
 });
 
+test('cada pregunta acepta sus equivalencias y rechaza tipos, secuencias y comandos incorrectos', () => {
+    for (const [id, exercise] of Object.entries(cases)) {
+        for (const field of exercise.fields) {
+            const [label, kind, expected, ...options] = field;
+            const check = (answer, valid) => assert.equal(evaluate([field], [answer])[0], valid, `${id} ${label}: ${JSON.stringify(answer)}`);
+            if (kind === 'select') for (const option of options) check(option, false);
+            if (kind === 'checks' || kind === 'order') {
+                check(JSON.stringify(expected), false);
+                check(expected.slice(1), false);
+                check([...expected, 'extra'], false);
+                check([...expected].reverse(), kind === 'checks');
+            } else if (kind === 'number') {
+                check(`0${expected}.0`, true);
+                check(`${expected}e0`, false);
+                check(`${expected}.1`, false);
+                check([expected], false);
+            } else if (kind === 'text') {
+                for (const option of [expected, ...options]) check(option, true);
+                check([expected], false);
+                check(`${expected}\n`, false);
+                check(`${expected}; git status`, false);
+                if (expected.includes(' ')) {
+                    const last = expected.lastIndexOf(' ');
+                    check(`${expected.slice(0, last)}\t"${expected.slice(last + 1)}"`, true);
+                    check(expected.toUpperCase(), false);
+                }
+            }
+        }
+    }
+});
+
 test('el inspector respeta precedencia, directorios excluidos, alcance y rastreo previo', () => {
     const rules = [...inspector.compile('/dist/\n!dist/keep.txt\n*.log\n!keep.log'),
         ...inspector.compile('!local.log', 'src')];
@@ -142,10 +173,13 @@ test('el inspector respeta precedencia, directorios excluidos, alcance y rastreo
 
 test('el flujo protege la rama, invalida verificaciones al publicar y conserva el historial en rollback', () => {
     let current = workflow.initial();
+    const journal = [];
     const apply = (role, action, value) => {
-        const result = workflow.operate(current, { role, action, value });
+        const entry = { role, action, value };
+        const result = workflow.operate(current, entry);
         assert.ok(result.ok, action + ': ' + result.message);
         current = result.state;
+        journal.push(entry);
     };
     apply('Líder', 'init');
     apply('Líder', 'issue', 'Cambiar la versión');
@@ -153,7 +187,7 @@ test('el flujo protege la rama, invalida verificaciones al publicar y conserva e
     apply('Autor', 'branch');
     apply('Autor', 'edit', 'const version = 2; // TODO');
     apply('Autor', 'stage');
-    apply('Autor', 'commit', 'feat: prepara entrega');
+    apply('Autor', 'commit', 'feat: muestra aviso !: en el ejemplo');
     apply('Autor', 'push');
     apply('Autor', 'request');
     apply('Revisor', 'changes', 'Elimina TODO');
@@ -171,6 +205,13 @@ test('el flujo protege la rama, invalida verificaciones al publicar y conserva e
     apply('Líder', 'ci');
     apply('Líder', 'merge');
     assert.ok(current.issue.closed);
+    const major = { role: 'Responsable de entrega', action: 'tag', value: 'v2.0.0' };
+    assert.equal(workflow.operate(current, major).ok, false);
+    const legacy = workflow.replay(JSON.stringify([...journal, major]));
+    assert.equal(legacy.state.tagForIssue, 'v2.0.0');
+    const breakingJournal = journal.map(entry => entry.value?.startsWith('feat: muestra')
+        ? { ...entry, value: 'feat(api)!: cambia el contrato' } : entry);
+    assert.equal(workflow.operate(workflow.replay(JSON.stringify(breakingJournal)).state, major).ok, true);
     apply('Responsable de entrega', 'tag', 'v1.1.0');
     apply('Responsable de entrega', 'release', 'Cambio compatible');
     const tip = current.repo.branches.main;
