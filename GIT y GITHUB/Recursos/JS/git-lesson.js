@@ -241,7 +241,7 @@
     // Inserta en orden semántico el título, subtítulo, estado, objetivo, acciones, feedback y reinicio.
     const heading = element('header', ''); // Agrupa el título y la descripción del escenario.
     heading.className = 'git-lesson-heading';
-    const related = host.querySelector('a'); // Conserva la ruta original del ejercicio.
+    const related = host.querySelector('a[href*="Ejercicios/"]'); // Selecciona el ejercicio real, no los enlaces de navegación.
     const eyebrow = element('span', 'PRÁCTICA GUIADA'); // Identifica la actividad dentro del módulo.
     eyebrow.className = 'git-lesson-eyebrow';
     heading.append(eyebrow, element('h2', scenario.title), element('p', 'Práctica de decisiones simuladas.'));
@@ -258,7 +258,14 @@
     if (related) { related.classList.add('git-lesson-related'); footer.append(related); } // Mueve el enlace sin cambiar su destino.
     host.append(heading, progress, state, goal, actions, feedback, footer);
     const shell = root.document.querySelector('.jr-app-shell'); // Localiza el contenedor común del módulo.
-    if (shell) shell.append(host); // Alinea la práctica con la portada y las diapositivas.
+    const grid = shell?.querySelector('.jr-main-grid'); // Localiza la rejilla que contiene la evaluación del módulo.
+    const evaluation = Array.from(grid?.children || []).find(card => card.querySelector('.quiz-container, .quiz-box')); // Identifica la tarjeta de evaluación sin modificar sus preguntas.
+    if (grid && evaluation) {
+        grid.classList.add('git-lesson-grid'); // Activa la distribución vertical de tarjetas de ancho completo.
+        grid.insertBefore(host, evaluation); // Coloca la práctica inmediatamente antes de la evaluación.
+    } else if (shell && !shell.contains(host)) {
+        shell.append(host); // Conserva la práctica visible si el módulo no ofrece evaluación.
+    }
 
     /** Guarda la posición actual en `localStorage` tolerando entornos con almacenamiento restringido. */
     function save() {
