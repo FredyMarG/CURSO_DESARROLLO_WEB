@@ -2439,12 +2439,14 @@ function render() { // Define función reutilizable
   order.forEach((cat) => {
     // Permitimos mostrar también la sección de proyectos del nivel cuando el usuario filtra por Git, JS, Node o HTML/CSS
     const isLevelProjects = activeFilter !== "all" && cat === "proyectos" && ["git", "htmlcss", "junior", "mid", "master", "node"].includes(activeFilter); // Declara e inicializa variable local
-    // Si hay un filtro activo distinto de 'all' y no coincide con esta categoría (ni es proyectos del nivel), la omitimos
-    if (activeFilter !== "all" && activeFilter !== cat && !isLevelProjects) return; // Evalúa condición lógica
+    // Git incluye sus ejercicios y evaluaciones entre la teoría y los proyectos; no incorpora prácticas de otros cursos.
+    const isGitPractice = activeFilter === "git" && cat === "ejercicios";
+    // Si la categoría no corresponde al filtro ni a sus prácticas o proyectos, se omite.
+    if (activeFilter !== "all" && activeFilter !== cat && !isLevelProjects && !isGitPractice) return; // Evalúa condición lógica
     // Filtramos los módulos que pertenecen a esta categoría y coinciden con la búsqueda
     const items = modules.filter(
       (m) =>
-        (isLevelProjects ? projectMatchesFilter(m, activeFilter) : (m.cat === cat && (cat !== "proyectos" || projectSubFilter === "all" || projectMatchesFilter(m, projectSubFilter)))) &&
+        (isGitPractice ? m.cat === "ejercicios" && m.href.startsWith("GIT y GITHUB/") : isLevelProjects ? projectMatchesFilter(m, activeFilter) : (m.cat === cat && (cat !== "proyectos" || projectSubFilter === "all" || projectMatchesFilter(m, projectSubFilter)))) &&
         (m.title.toLowerCase().includes(q) ||
           m.desc.toLowerCase().includes(q) ||
           m.tag.toLowerCase().includes(q) ||
@@ -2467,7 +2469,11 @@ function render() { // Define función reutilizable
     sec.className = "course-section";
     const catDone = items.filter((it) => progressMap[it.progressKey || it.href]?.completed).length; // Declara e inicializa variable local
     const catDoneTag = catDone > 0 ? ` <span class="tag">${catDone}/${items.length} ✓</span>` : ""; // Declara e inicializa variable local
-    sec.innerHTML = `<h3 class="course-title">${titles[cat]} <span class="tag">${items.length}</span>${catDoneTag}</h3>`; // Actualiza contenido en el DOM
+    // En el filtro Git, los encabezados describen únicamente los recursos visibles de esta tecnología.
+    const sectionTitle = activeFilter === "git" && cat === "ejercicios" ? "Ejercicios y evaluaciones de Git y GitHub"
+      : activeFilter === "git" && cat === "proyectos" ? "Proyectos de Git y GitHub"
+      : activeFilter === "git" && cat === "git" ? "Documentación y módulos de Git y GitHub" : titles[cat];
+    sec.innerHTML = `<h3 class="course-title">${sectionTitle} <span class="tag">${items.length}</span>${catDoneTag}</h3>`; // Actualiza contenido en el DOM
 
     // Barra de subfiltros exclusiva para la sección de Proyectos (Todos, HTML y CSS, JavaScript, Node.js)
     if (cat === "proyectos" && !isLevelProjects) { // Evalúa condición lógica
@@ -2618,6 +2624,23 @@ function render() { // Define función reutilizable
         { label: "🎨 Ejercicios HTML y CSS", prefix: "HTML y CSS/" },
         { label: "🟨 Ejercicios JavaScript", prefix: "JAVASCRIPT/" },
       ]);
+    } else if (activeFilter === "git" && cat === "git") {
+      // El índice, los apuntes y los laboratorios son accesos generales; los módulos se ordenan por nivel.
+      const general = items.filter(item => !["Fundamentos", "Intermedio", "Avanzado"].includes(item.tag));
+      const levels = ["Fundamentos", "Intermedio", "Avanzado"];
+      if (general.length) sec.appendChild(buildGrid(general));
+      for (const level of levels) {
+        // Los módulos ya están en orden curricular dentro del catálogo; no se alteran sus rutas ni claves.
+        const lessons = items.filter(item => item.tag === level);
+        if (!lessons.length) continue;
+        const divider = document.createElement("div");
+        divider.className = "projects-divider";
+        const label = document.createElement("span");
+        label.textContent = level + " (" + lessons.length + ")";
+        divider.appendChild(label);
+        sec.appendChild(divider);
+        sec.appendChild(buildGrid(lessons));
+      }
     } else {
       sec.appendChild(buildGrid(items)); // Rejilla directa para módulos teóricos
     }
