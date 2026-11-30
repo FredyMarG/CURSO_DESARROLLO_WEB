@@ -36,7 +36,7 @@ body.lab-page {
     font-family: var(--git-label-font); /* Asegura Outfit Git incluso dentro de barras heredadas de módulos. */
     color: #d8b4fe; /* Mantiene el contorno y texto violeta de la tarjeta de referencia. */
     background: transparent; /* Evita rellenos opacos heredados de insignias de módulos. */
-    border: 1px solid currentColor; /* Conserva el contorno fino de cápsula. */
+    border: 1px solid currentColor; /* currentColor reutiliza el color calculado del texto para que el borde cambie con el acento. */
     border-radius: 999px; /* Mantiene la forma de píldora completa. */
 }
 
@@ -71,7 +71,7 @@ body.lab-page {
 
 .lab-page .lab-index ul {
     display: grid; /* Distribuye los destinos en filas como un índice de temas. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); /* Ajusta el número de columnas al ancho disponible. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); /* auto-fit crea las columnas que caben y colapsa las vacías; min(100%, 10rem) evita un mínimo más ancho que el contenedor y 1fr reparte el espacio restante. */
     gap: .65rem; /* Deja espacio entre enlaces contiguos para distinguir foco y toque. */
     list-style: none; /* La cuadrícula aporta la separación que normalmente marca la viñeta. */
 }
@@ -79,7 +79,7 @@ body.lab-page {
 .lab-page .lab-index .jr-nav-link {
     display: flex; /* Extiende el enlace común a la celda completa del índice. */
     align-items: center; /* Centra el texto en el alto del destino. */
-    min-height: 2.75rem; /* Mantiene un área táctil de 44 px con la fuente base. */
+    min-height: 2.75rem; /* 2.75rem equivale a 44px si la fuente raíz es 16px; escala con el tamaño de lectura del usuario. */
     height: 100%; /* Iguala los destinos de una fila aunque un rótulo necesite dos líneas. */
 }
 
@@ -102,7 +102,7 @@ body.lab-page {
 }
 
 .lab-page .command code {
-    flex: 1 1 18rem; /* El código ocupa el espacio libre y puede tomar su propia línea. */
+    flex: 1 1 18rem; /* flex: 1 1 18rem indica que el código puede crecer, encogerse y parte de una base de 18rem antes de distribuir el espacio. */
     min-inline-size: 0; /* Permite encoger el código dentro del contenedor flexible. */
     overflow-wrap: anywhere; /* Evita que rutas largas desplacen toda la página horizontalmente. */
 }
@@ -129,6 +129,6 @@ body.lab-page {
     width: 1px; /* Reduce la caja porque la confirmación visible aparece en el botón. */
     height: 1px; /* Impide que el estado ocupe altura en el panel. */
     overflow: hidden; /* Limita el dibujo del texto a la caja recortada. */
-    clip-path: inset(50%); /* Oculta solo la representación visual y permite el anuncio accesible. */
+    clip-path: inset(50%); /* Recorta la pintura de la caja sin usar display:none, de modo que la región viva pueda permanecer en el árbol accesible. */
     white-space: nowrap; /* Evita que una confirmación larga produzca líneas en la caja recortada. */
 }
