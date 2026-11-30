@@ -172,7 +172,7 @@
     border-radius: 999px; /* Redondea la insignia sin alterar el resto de la página. */
     background: rgba(240, 80, 50, .12); /* Resalta suavemente el contexto del ejercicio. */
     color: #ffab91; /* Coral claro para mantener contraste sobre fondo oscuro. */
-    font: 700 .76rem/1.5 ui-monospace, monospace; /* Distingue los metadatos del título principal. */
+    font-family: var(--git-label-font); /* Comparte Outfit con las cápsulas de nivel. */
 }
 .git-exercise-ui main > section[aria-labelledby="reto-autonomo"] {
     margin-block: 1.4rem; /* Separa la práctica real del simulador anterior. */
@@ -363,7 +363,7 @@ body.git-exercise-ui {
     display: inline-block; /* La insignia ocupa únicamente el ancho de su texto. */
     margin: 0 0 12px; /* Separa el contexto del título, como en JavaScript. */
     padding: 5px 14px; /* Conserva las dimensiones de la píldora de referencia. */
-    font: 700 .74rem/1.5 ui-monospace, monospace; /* Mantiene la escala monoespaciada de los metadatos. */
+    font-family: var(--git-label-font); /* Mantiene la tipografía común de las etiquetas. */
     letter-spacing: .04em; /* Distingue la etiqueta superior del texto corrido. */
     border: 1px solid rgba(240,80,50,.42); /* Cambia únicamente el amarillo del modelo por coral Git. */
     color: #ffab91; /* Garantiza lectura de la insignia sobre fondo oscuro. */

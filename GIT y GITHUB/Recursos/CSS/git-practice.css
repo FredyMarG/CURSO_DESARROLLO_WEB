@@ -464,7 +464,7 @@ body.git-course-page {
     border-radius: 999px; /* Usa la forma de píldora de JavaScript. */
     color: #ffab91; /* Texto coral claro y legible. */
     background: var(--tech-accent-soft); /* Tinte suave de identidad tecnológica. */
-    font: 700 .76rem/1.5 ui-monospace, monospace; /* Jerarquía compacta de metadatos. */
+    font-family: var(--git-label-font); /* Comparte Outfit con las fichas y el índice. */
 }
 .git-exercise-index .course-activity-list a:focus-visible {
     outline: 3px solid #67e8f9; /* Hace visible la tarjeta seleccionada mediante teclado. */

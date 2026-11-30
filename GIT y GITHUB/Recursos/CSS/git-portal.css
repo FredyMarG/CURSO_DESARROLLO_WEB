@@ -135,8 +135,8 @@ body.course-page {
 
 /* Insignia identificadora del curso en la barra superior. */
 .git-badge {
-    /* Usa fuente monoespaciada del sistema para estilo técnico legible offline. */
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    /* Usa la misma fuente local que las cápsulas de nivel. */
+    font-family: var(--git-label-font);
     /* Tamaño compacto de 0.76 rem. */
     font-size: 0.76rem;
     /* Peso seminegrita para legibilidad sobre fondo translúcido. */
