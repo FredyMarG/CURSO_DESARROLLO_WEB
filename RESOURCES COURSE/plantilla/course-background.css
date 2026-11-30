@@ -13,6 +13,11 @@
 
 /* La especificidad y las prioridades sustituyen fondos históricos de las plantillas, no las tarjetas. */
 html:root:root body {
+    --academy-accent: var(--tech-accent, #f05032); /* Acento principal de la tecnología activa. */
+    --academy-light: var(--tech-accent-2, #fb923c); /* Tono claro de la misma familia cromática. */
+    --academy-surface: color-mix(in srgb, var(--academy-light) 6%, #10141d); /* Superficie oscura ligeramente teñida por el fondo. */
+    --academy-edge: color-mix(in srgb, var(--academy-light) 32%, #171a24); /* Contorno discreto en reposo. */
+    --academy-border-light: color-mix(in srgb, var(--academy-light) 58%, white); /* Reflejo claro para el borde animado. */
     --academy-grid-color: rgba(251, 146, 60, .29); /* Alternativa naranja para navegadores sin color-mix. */
     --academy-glow-color: #663a26; /* Alternativa cálida sin mezcla dinámica. */
     --academy-grid-color: color-mix(in srgb, var(--tech-accent-2, #fb923c) 29%, transparent); /* Reutiliza el acento tecnológico con una intensidad discreta. */
@@ -41,5 +46,60 @@ html:root:root body > :is(.bg-grid-pattern, .bg-glow, .glow.glow-1, .glow.glow-2
     html:root:root body {
         animation: none; /* Respeta la configuración de accesibilidad del sistema. */
         --academy-glow-x: 50%; /* Centra el halo cuando no se anima. */
+    }
+}
+
+/* Registra el ángulo del degradado para interpolarlo sin mover ni escalar tarjetas. */
+@property --academy-border-angle {
+    syntax: "<angle>"; /* Admite una vuelta completa interpolada. */
+    inherits: false; /* Cada elemento interactivo conserva su propio ángulo. */
+    initial-value: 0deg; /* Define una posición inicial estable. */
+}
+
+/* Superficies estructurales: conservan su geometría, texto y estados pedagógicos. */
+html:root:root body :is(.course-surface, .git-practice > section, .git-guide-hero, .git-competency-card, .hero-card, .glass-card, .jr-hero, .jr-top-nav, .jr-doc-slide, .jr-card, .lab-panel, .file-card, .sim-panel, .jr-md-panel, .wrap > .card, .grid > .card, .course-module-grid li > a, .course-activity-list li > a) {
+    background-color: var(--academy-surface) !important; /* Unifica el matiz oscuro de paneles y tarjetas. */
+    border-color: var(--academy-edge) !important; /* Sustituye los contornos neutros por el color del tema. */
+}
+
+/* Selecciona controles y tarjetas interactivas, excluyendo estados de evaluación y etiquetas de nivel. */
+html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span) {
+    border: 1px solid var(--academy-edge) !important; /* Reserva exactamente un píxel para evitar saltos en hover. */
+}
+
+/* El degradado recorre el perímetro con tonos de una sola familia tecnológica. */
+html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
+    border-color: transparent !important; /* Permite que la capa inferior dibuje el contorno sin aumentar el grosor. */
+    background: linear-gradient(var(--academy-surface), var(--academy-surface)) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-light), var(--academy-accent)) border-box !important; /* Conserva el interior oscuro y anima exclusivamente el perímetro. */
+    color: #f8fafc; /* Mantiene el texto legible sobre el interior oscuro. */
+    box-shadow: 0 0 16px color-mix(in srgb, var(--academy-light) 16%, transparent); /* Añade un resplandor tenue del mismo color. */
+    animation: academy-border-orbit 3.5s linear infinite; /* Recorre el borde sin desplazar la tarjeta. */
+}
+
+/* Evita superponer el antiguo contorno multicolor del índice Git. */
+html:root:root body .git-competency-card::before {
+    display: none !important; /* La regla compartida ya proporciona el borde de un píxel. */
+}
+
+/* La evaluación conserva su símbolo claro porque el nuevo hover no rellena el botón de naranja sólido. */
+html:root:root body :is(.git-guide-evaluation, #evaluacion) a:is(:hover, :focus-visible) .git-guide-ui-clipboard {
+    stroke: var(--academy-light); /* Mantiene visible el icono sobre el fondo oscuro. */
+}
+
+/* Los indicadores de desplazamiento siguen el mismo acento en toda vista que importe el tema. */
+html:root:root body,
+html:root:root body * {
+    scrollbar-color: var(--academy-accent) #0b1019; /* Combina el pulgar temático y el carril oscuro. */
+    scrollbar-width: thin; /* Mantiene el desplazamiento disponible sin ocupar espacio excesivo. */
+}
+
+@keyframes academy-border-orbit {
+    from { --academy-border-angle: 0deg; } /* Inicia el recorrido. */
+    to { --academy-border-angle: 360deg; } /* Completa la vuelta sin discontinuidad. */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
+        animation: none; /* Conserva el contorno degradado estático cuando se solicita menos movimiento. */
     }
 }
