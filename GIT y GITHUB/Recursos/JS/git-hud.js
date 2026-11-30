@@ -10,11 +10,12 @@
 
     // Listas ordenadas de proyectos y ejercicios de Git y GitHub
     const GIT_PROJECTS = [
-        { path: 'Proyectos/Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html', label: '01. Inspector de .gitignore y Conventional Commits', doc: 'FLUJOS Y VERSIONADO.md' },
-        { path: 'Proyectos/Intermedio/02-simulador-de-git-flow/index.html', label: '02. Simulador de Git Flow', doc: 'FLUJOS Y VERSIONADO.md' },
-        { path: 'Proyectos/Intermedio/03-github-team-collaboration-studio/index.html', label: '03. GitHub Team Collaboration Studio', doc: 'PULL REQUESTS.md' },
-        { path: 'Proyectos/Avanzado/04-git-rescue-center/index.html', label: '04. Git Rescue Center', doc: 'DESHACER Y STASH.md' },
-        { path: 'Proyectos/Avanzado/05-flujo-github-completo/index.html', label: '05. Flujo GitHub Completo', doc: 'GITHUB ACTIONS Y CI.md' },
+        { path: 'Proyectos/Fundamentos/01-repositorio-personal/index.html', label: '01. Repositorio personal', doc: 'PRIMER REPOSITORIO.md' },
+        { path: 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html', label: '02. Inspector de .gitignore y Conventional Commits', doc: 'FLUJOS Y VERSIONADO.md' },
+        { path: 'Proyectos/Intermedio/03-simulador-de-git-flow/index.html', label: '03. Simulador de Git Flow', doc: 'FLUJOS Y VERSIONADO.md' },
+        { path: 'Proyectos/Intermedio/04-github-team-collaboration-studio/index.html', label: '04. GitHub Team Collaboration Studio', doc: 'PULL REQUESTS.md' },
+        { path: 'Proyectos/Avanzado/05-git-rescue-center/index.html', label: '05. Git Rescue Center', doc: 'DESHACER Y STASH.md' },
+        { path: 'Proyectos/Avanzado/06-flujo-github-completo/index.html', label: '06. Flujo GitHub Completo', doc: 'GITHUB ACTIONS Y CI.md' },
     ];
 
     const GIT_EXERCISES = [

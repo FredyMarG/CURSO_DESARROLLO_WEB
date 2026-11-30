@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes y emojis -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto 05: Flujo GitHub Completo | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
+    <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <script src="../../../Recursos/JS/git-hud.js" defer></script>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="wrap">
+        <span class="hero-badge">PROYECTO 05 · GITHUB WORKFLOW STUDIO</span>
+        <h1>🚀 Flujo GitHub Completo</h1>
+        <p style="color:var(--muted);margin-top:6px;">Practica el ciclo profesional de principio a fin con grafo visual de ramas y genera los archivos base listos para tu próximo repositorio en GitHub.</p>
+
+        <div class="grid">
+            <section class="card">
+                <h2 style="font-size:1.15rem;margin-bottom:10px;">Simulador de entrega con GitHub Flow y SemVer</h2>
+                <p>Utiliza una rama corta y revisión antes de integrar. Para comparar políticas, usa el <a href="../../Intermedio/03-simulador-de-git-flow/index.html">Simulador de Git Flow</a>.</p>
+                <p>Ejecuta todo en un escenario local. Desde Liderazgo crea el repo y el issue. Como autor guarda una edición de app.js con la línea <code>const version = 2;</code>, prepara, confirma, publica y abre PR. Completa revisión, CI y merge antes de etiquetar.</p>
+                <div data-git-workflow="delivery"></div>
+                <details>
+                    <summary>Modos de práctica</summary>
+                    <p>En aprendizaje, sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a>. En desafío, intenta publicar una corrección y luego restaurar la versión anterior. El formulario es la demostración y permite reiniciar.</p>
+                </details>
+            </section>
+
+            <section class="card">
+                <h2 style="font-size:1.15rem;margin-bottom:10px;">2. Generador de Kit Inicial de Repositorio</h2>
+                <label style="display:block;font-size:.9rem;margin-bottom:10px;">Nombre del Proyecto
+                    <input id="projName" value="mi-app-fullstack" />
+                </label>
+                <label style="display:block;font-size:.9rem;margin-bottom:10px;">Stack del Curso
+                    <select id="projStack">
+                        <option value="node">Node.js + API HTTP</option>
+                        <option value="web">HTML5 + CSS3 + JavaScript</option>
+                    </select>
+                </label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn primary" id="copyKit">📋 Copiar Kit Completo</button>
+                    <span id="copyMsg" style="color:var(--ok);font-size:.86rem;align-self:center;"></span>
+                </div>
+                <pre id="kitOut" style="max-height:250px;overflow-y:auto;"></pre>
+            </section>
+        </div>
+    </div>
+
+    <script src="../../../Recursos/JS/git-simulator.js"></script>
+    <script src="../../../Recursos/JS/git-workflow.js" defer></script>
+    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <script src="actividad.js"></script>
+</body>
+</html>

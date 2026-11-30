@@ -96,3 +96,19 @@
   4. Verificar accesibilidad, diseño responsivo y funcionamiento *offline*.
   5. Mantener registradas las advertencias de los validadores (`2` advertencias en plantilla de `check-links.py` y `24` rutas de compatibilidad en `validate-catalog.py`).
 - **Nueva fase autorizada:** **Módulo 02 — `02. Primer repositorio y commits`**, aplicando desde el inicio todos los estándares y aprendizajes de las auditorías 01–06.
+
+---
+
+## Auditoría 08 — Revisión Integral y Reestructuración Definitiva de `GIT y GITHUB` (`63ecc43`)
+- **Commit de referencia:** `63ecc43323f4dc62bb108486a5c18653d49428ba`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor de auditoría integral:** Antigravity (`IA ejecutora`)
+- **Prioridad absoluta:** suspender temporalmente el perfeccionamiento individual por módulo para resolver de raíz las inconsistencias estructurales, pedagógicas, documentales y funcionales del curso completo **`GIT y GITHUB`**.
+- **Reapertura de aprobaciones parciales:** se reabre la aprobación parcial de **Módulo 01** (`cf51950`) y queda en revisión **Módulo 02** (`63ecc43`) en todo lo afectado por hallazgos transversales (rutas duplicadas, `Ejercicios/evaluacion-final.html`, comentarios línea por línea en `GIT y GITHUB/Recursos/`, y progresión de proyectos).
+- **Hallazgos transversales principales detectados en la auditoría sin modificaciones:**
+  - `H-028` (**Rutas duplicadas**): **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** — eliminadas las `39` rutas históricas + `6` stubs redundantes + `git-route.js`; migración centralizada en `git-recorrido.js`; `validate-catalog.py` en `0` errores y `0` advertencias.
+  - `H-029` (**Progresión y proyectos**): **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** — separado `Proyectos/Fundamentos/01-repositorio-personal/` con su `rubrica.json` y guía terminal; movido `02-inspector-de-gitignore-y-conventional-commits/` a `Intermedio/` con guía orientada a Git; renumerados `03`–`06`; corregida `Laboratorios/documentacion/01-guia-construccion.md`.
+  - `H-030` (**Estilos inline y laboratorios HTML/JS**): **PENDIENTE (siguiente etapa)** — `15-cherry-pick-y-git-bisect` y `02-inspector` limpiados; quedan `style=` y `#labEditor` en módulos `03`–`09` y vistas restantes.
+  - `H-031` (**Nomenclatura y comentarios**): **EN PROGRESO** — `actividad-2.js` renombrado a `cherry-pick.js` y `git-recorrido.js` comentado línea por línea; pendiente comentar línea por línea el resto de `GIT y GITHUB/Recursos/{CSS,JS}` y módulos `03`–`13`.
+  - `H-032` (**Evaluaciones**): **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** — eliminada `Ejercicios/evaluacion-final.html`; `Evaluaciones/avanzado.html` registrada como ruta oficial en `catalog.json`.
+- **Estado:** **MIGRACIÓN ESTRUCTURAL EJECUTADA (pendiente de auditoría independiente y de fase de pulido de módulos `03`–`13` + `Recursos/`).**

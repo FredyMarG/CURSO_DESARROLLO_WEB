@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** entrega de **Módulo 02 (`02. Primer repositorio y commits`)** sobre `cf51950d8b13deb161f6f292ff1035059462f623` (**Módulo 01 aprobado con observaciones de validación integral**).
+- **Commit de referencia actual:** migración estructural de **Auditoría 08** sobre `63ecc43323f4dc62bb108486a5c18653d49428ba` (**rutas únicas oficiales, `01-repositorio-personal`, reubicación `02`–`06`, `Evaluaciones/` unificada, `cherry-pick.js` y `catalog.json` con `0` advertencias**).
 - **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` — **Fase Fundamentos (`01`–`04`)**, **Módulo 01** `APROBADO (con observaciones pendientes de validación integral)` y **Módulo 02** `EN REVISIÓN / PENDIENTE DE AUDITORÍA INDEPENDIENTE`; **Módulo 03** bloqueado hasta aprobación de ChatGPT.
-- **Responsable actual:** Antigravity (`IA ejecutora`) en la entrega de Módulo 02; **siguiente responsable:** ChatGPT (`IA auditora`) para auditoría independiente de Módulo 02.
-- **Siguiente acción exacta:** auditoría independiente por ChatGPT del commit de **Módulo 02** en `main` antes de iniciar **Módulo 03 (`03. Repositorios remotos y GitHub`)**.
+- **Curso en foco:** `GIT y GITHUB` — **Migración estructural completada (`H-028`, `H-029`, `H-032`)**; pendientes `H-030` y `H-031` (comentarios línea por línea en `Recursos/` y pulido progresivo de módulos `03`–`13`).
+- **Responsable actual:** Antigravity (`IA ejecutora`) en la publicación de la migración; **siguiente responsable:** ChatGPT (`IA auditora`) para validar la migración estructural antes de continuar con `H-030`/`H-031` y módulos `03`–`13`.
+- **Siguiente acción exacta:** auditoría independiente por ChatGPT del commit de migración en `main` y autorización para continuar con el pulido de `Recursos/` y módulos `03`–`13`.
 
 ---
 
@@ -50,7 +50,24 @@
 | Progreso | `node --test scripts/progress.test.cjs` | `3/3` aprobadas |
 | Simulador y Módulo 01 | `node --test scripts/git-course.test.cjs` | **`19/19` aprobadas** (`+3` pruebas de validación, rechazo explícito, escapado PowerShell/Bash y ausencia de `style=`) |
 | Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
-| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`502/502` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
+| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
+| Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
+
+---
+
+## 2D. Resultados Posteriores — Migración Estructural (Auditoría 08)
+
+| Comprobación | Comando / Entorno | Resultado real obtenido |
+|---|---|---|
+| Regeneración guía JS | `node "RESOURCES COURSE/plantilla/docs-data-generator.js" "GIT y GITHUB/Documentacion"` | `docs-data.js` generado (`13` guías `.md`) |
+| Enlaces locales | `python -B scripts/check-links.py` | `755` archivos, `2784` comprobadas, **`0` errores**, `2` advertencias en plantilla |
+| Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
+| Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `261` JS, `11` JSON, **`0` errores** |
+| Pruebas Python | `python -B -m unittest discover -s scripts` | **`9/9` aprobadas** |
+| Progreso | `node --test scripts/progress.test.cjs` | **`3/3` aprobadas** |
+| Simulador, Módulos y Migración | `node --test scripts/git-course.test.cjs` | **`21/21` aprobadas** (`+1` prueba de estructura migrada) |
+| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
+| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
 | Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
 
 ---
@@ -67,7 +84,24 @@
 | Progreso | `node --test scripts/progress.test.cjs` | `3/3` aprobadas |
 | Simulador y Módulos 01–02 | `node --test scripts/git-course.test.cjs` | **`20/20` aprobadas** (incluye prueba de Módulo 02 sin `style=`, enlace `estilos.css`, `git diff --staged` y terminal Git priorizado) |
 | Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
-| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`502/502` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
+| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
+| Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
+
+---
+
+## 2D. Resultados Posteriores — Migración Estructural (Auditoría 08)
+
+| Comprobación | Comando / Entorno | Resultado real obtenido |
+|---|---|---|
+| Regeneración guía JS | `node "RESOURCES COURSE/plantilla/docs-data-generator.js" "GIT y GITHUB/Documentacion"` | `docs-data.js` generado (`13` guías `.md`) |
+| Enlaces locales | `python -B scripts/check-links.py` | `755` archivos, `2784` comprobadas, **`0` errores**, `2` advertencias en plantilla |
+| Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
+| Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `261` JS, `11` JSON, **`0` errores** |
+| Pruebas Python | `python -B -m unittest discover -s scripts` | **`9/9` aprobadas** |
+| Progreso | `node --test scripts/progress.test.cjs` | **`3/3` aprobadas** |
+| Simulador, Módulos y Migración | `node --test scripts/git-course.test.cjs` | **`21/21` aprobadas** (`+1` prueba de estructura migrada) |
+| Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
+| Smoke navegador | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores de consola, `0` recursos faltantes)** |
 | Exclusión `NODE/` | `git status --short NODE` | Sin cambios (`0` archivos modificados) |
 
 ---

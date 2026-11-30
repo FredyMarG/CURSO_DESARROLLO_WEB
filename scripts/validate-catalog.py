@@ -17,7 +17,11 @@ LEVELS = {
     "JavaScript Proyectos": "JAVASCRIPT/PROYECTOS/",
 }
 TYPES = {"documentación": ".md", "ejercicio": ".html", "proyecto": ".html"}
-SECTIONS = {"documentación": "apuntes", "ejercicio": "ejercicios", "proyecto": "proyectos"}
+SECTIONS = {
+    "documentación": {"apuntes"},
+    "ejercicio": {"ejercicios", "evaluaciones"},
+    "proyecto": {"proyectos", "laboratorios"},
+}
 SCHEMA = {
     "id": str, "title": str, "level": str, "type": str, "path": str,
     "topics": list, "prerequisites": list, "difficulty": str,
@@ -61,7 +65,7 @@ def validate(path, root):
             errors.append(f"{label}: nivel desconocido o incompatible con la ruta: {level}.")
         destination = PurePosixPath(target)
         if (kind not in TYPES or destination.suffix.lower() != TYPES[kind]
-                or SECTIONS[kind] not in {part.casefold() for part in destination.parent.parts}):
+                or not (SECTIONS[kind] & {part.casefold() for part in destination.parent.parts})):
             errors.append(f"{label}: tipo desconocido o incompatible con la ruta: {kind}.")
         if target not in files or not files[target].resolve().is_relative_to(root.resolve()):
             errors.append(f"{label}: ruta inexistente o fuera del repositorio: {target}.")

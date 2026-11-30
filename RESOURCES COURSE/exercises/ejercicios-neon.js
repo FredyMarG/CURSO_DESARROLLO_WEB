@@ -31,12 +31,12 @@
 
     // Secuencia ordenada de ejercicios por bloque (Git 01–05, HTML/CSS 01–09, JS 01–18)
     const EXERCISES = [
-        { path: 'GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html', label: '01. Terminal Git' },
-        { path: 'GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html', label: '02. Resuelve Conflicto' },
-        { path: 'GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html', label: '03. Stash y Reset' },
-        { path: 'GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html', label: '04. Rebase y PR' },
-        { path: 'GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html', label: '05. Cherry-Pick y Bisect' },
-        { path: 'GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html', label: '06. Diagnóstico e Internos Git' },
+        { path: 'GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html', label: '01. Terminal Git' },
+        { path: 'GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html', label: '02. Resuelve Conflicto' },
+        { path: 'GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html', label: '03. Stash y Reset' },
+        { path: 'GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html', label: '04. Rebase y PR' },
+        { path: 'GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html', label: '05. Cherry-Pick y Bisect' },
+        { path: 'GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', label: '06. Diagnóstico e Internos Git' },
         { path: 'HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' },
         { path: 'HTML y CSS/Ejercicios/02. Formulario Semantico y Validacion/index.html', label: '02. Formulario Semántico' },
         { path: 'HTML y CSS/Ejercicios/03. HTML Semantico y Accesibilidad/index.html', label: '03. HTML Semántico' },

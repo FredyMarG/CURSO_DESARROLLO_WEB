@@ -45,7 +45,7 @@
                 <h2>2. Caza el bug con <code>git bisect</code></h2>
                 <p class="hint">El commit <code>#1</code> funcionaba (<code>good</code>) y el <code>#7</code> falla (<code>bad</code>). Prueba el punto medio para hallar el primer commit roto en pocos pasos.</p>
                 <div id="bisectList"></div>
-                <div style="display:flex;gap:8px;margin-top:10px;">
+                <div class="bisect-actions">
                     <button class="btn btn-git" id="btnResetBisect">Reiniciar bisect</button>
                 </div>
                 <div class="fb" id="bisectFeedback">Haz clic en el commit medio sugerido (<code>#4</code>) para ejecutar la prueba.</div>
@@ -61,7 +61,7 @@
         <p>El commit c002 cambia app.js en la rama corrección. Main cambió la misma línea en c003. Recupera la corrección y conserva lo que main necesita.</p>
         <button type="button" id="pick-conflict">Aplicar c002 sobre main</button>
         <label for="pick-editor">Resolución de app.js</label>
-        <textarea id="pick-editor" rows="4" maxlength="4000" style="max-width:100%"></textarea>
+        <textarea id="pick-editor" class="pick-editor" rows="4" maxlength="4000"></textarea>
         <button type="button" id="pick-continue">Preparar archivo y continuar</button>
         <button type="button" id="pick-abort">Abortar</button>
         <button type="button" id="pick-restart">Reiniciar</button>
@@ -69,7 +69,7 @@
         <details><summary>Objetivo y pista</summary><p>La salida debe conservar <code>const version = 2;</code> y <code>const permiso = true;</code> sin marcadores. En un cherry-pick el commit nuevo tiene un solo padre.</p></details>
     </section>
     <script src="../../../Recursos/JS/git-simulator.js"></script>
-    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
-    <script src="actividad-2.js"></script>
+    <!-- Este script enlaza los controles del laboratorio de cherry-pick sobre el simulador compartido. -->
+    <script src="cherry-pick.js"></script>
 </body>
 </html>

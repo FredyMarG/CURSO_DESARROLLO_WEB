@@ -1,11 +1,11 @@
-# GUÍA DE ESTUDIO — Módulo 11: Seguridad, Secretos, .gitignore y Licencias
+﻿# GUÍA DE ESTUDIO — Módulo 11: Seguridad, Secretos, .gitignore y Licencias
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Bloque:** 0 · Git y GitHub Profesional  
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Protege repositorios frente a filtraciones de credenciales, corrige archivos rastreados indebidamente y gestiona `.gitignore`, archivos binarios (LFS) y licencias de software.
 
-> Practica la auditoría de reglas en `GIT y GITHUB/Proyectos/Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html`.
+> Practica la auditoría de reglas en `GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html`.
 
 ## Qué debes poder hacer
 

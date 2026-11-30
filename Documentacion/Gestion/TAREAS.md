@@ -8,9 +8,15 @@
 - [x] Corregir inconsistencias en `GIT y GITHUB/README.md` y `README.md`
 - [x] Re-ejecutar batería de validación tras cambios y registrar commit final de fase
 
-## Fase Fundamentos (`01`–`04`) — EN CURSO (Tras aprobación de Auditoría 04 sobre `62dd7b8`)
-- [x] **Módulo 01 (`01. Introducción y configuración`):** **APROBADO en Auditoría 07 (`cf51950`)** con 5 observaciones pendientes para validación integral posterior.
-- [ ] **Módulo 02 (`02. Primer repositorio y commits`):** **EN REVISIÓN / PENDIENTE DE AUDITORÍA INDEPENDIENTE** — guía, HTML/CSS, ejercicio `02-dominio-del-staging-area` y pruebas (`20/20`, `15/15`, `502/502`) completados; pendiente de aprobación de ChatGPT.
+## Auditoría 08 — Reestructuración Integral de `GIT y GITHUB` (PRIORIDAD ABSOLUTA)
+- [x] Auditoría completa de `GIT y GITHUB` sin modificar archivos del curso (informe de 13 puntos).
+- [x] Aprobación del usuario (`"si, migr todo"`) y ejecución de migración estructural (`H-028`, `H-029`, `H-032`, `cherry-pick.js`, `catalog.json` con `0` advertencias).
+- [ ] Completar comentarios línea por línea en `GIT y GITHUB/Recursos/{CSS,JS}` y eliminar `style=` + `#labEditor` obligatorio en módulos `03`–`09` (`H-030`, `H-031`).
+- [ ] Auditoría independiente de la migración por ChatGPT antes de retomar módulos `03`–`13`.
+
+## Fase Fundamentos (`01`–`04`) — SUSPENDIDA TEMPORALMENTE POR AUDITORÍA 08
+- [ ] **Módulo 01 (`01. Introducción y configuración`):** **REABIERTO parcialmente en Auditoría 08** en lo transversal (dependencias compartidas `Recursos/`, rutas históricas, evaluación unificada y observaciones de Auditoría 07).
+- [ ] **Módulo 02 (`02. Primer repositorio y commits`):** **EN REVISIÓN** (`63ecc43`; pendiente de alineación con estructura definitiva tras Auditoría 08).
 - [ ] **Módulo 03 (`03. Repositorios remotos y GitHub`):** pendiente.
 - [ ] **Módulo 04 (`04. Ramas y merge`):** pendiente.
 - [ ] **Evaluación y proyecto de nivel Fundamentos:** pendiente.

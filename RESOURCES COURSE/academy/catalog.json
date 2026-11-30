@@ -332,11 +332,11 @@
     "version": "1.0.0"
   },
   {
-    "id": "git-proj-02-simulador-de-git-flow",
+    "id": "git-proj-03-simulador-de-git-flow",
     "title": "02. Simulador de Git Flow",
     "level": "Git y GitHub",
     "type": "proyecto",
-    "path": "GIT y GITHUB/Proyectos/Intermedio/02-simulador-de-git-flow/index.html",
+    "path": "GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html",
     "topics": [
       "git",
       "github"
@@ -354,25 +354,44 @@
     "title": "01. Inspector de .gitignore y Conventional Commits",
     "level": "Git y GitHub",
     "type": "proyecto",
-    "path": "GIT y GITHUB/Proyectos/Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html",
+    "path": "GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html",
     "topics": [
       "git",
       "github"
     ],
     "prerequisites": [
-      "git-doc-primer repositorio"
+      "git-doc-flujos y versionado"
     ],
-    "difficulty": "Intermedio / Avanzado",
+    "difficulty": "Intermedio",
     "duration": "45 min",
     "offline": true,
     "version": "1.0.0"
   },
   {
-    "id": "git-proj-04-centro-de-laboratorios-git",
-    "title": "04. Centro de Laboratorios Git",
+    "id": "git-proj-01-repositorio-personal",
+    "title": "01. Repositorio personal",
     "level": "Git y GitHub",
     "type": "proyecto",
-    "path": "GIT y GITHUB/Proyectos/04. Centro de Laboratorios Git/index.html",
+    "path": "GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html",
+    "topics": [
+      "git",
+      "repositorio",
+      "ramas"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-04-centro-de-laboratorios-git",
+    "title": "Centro de Laboratorios Git",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Laboratorios/index.html",
     "topics": [
       "git",
       "github"
@@ -390,7 +409,7 @@
     "title": "05. Flujo GitHub Completo",
     "level": "Git y GitHub",
     "type": "proyecto",
-    "path": "GIT y GITHUB/Proyectos/Avanzado/05-flujo-github-completo/index.html",
+    "path": "GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html",
     "topics": [
       "git",
       "github"
@@ -3208,7 +3227,7 @@
     "title": "Evaluación integradora de Git",
     "level": "Git y GitHub",
     "type": "ejercicio",
-    "path": "GIT y GITHUB/Ejercicios/evaluacion-final.html",
+    "path": "GIT y GITHUB/Evaluaciones/avanzado.html",
     "topics": [
       "git",
       "evaluación"
@@ -3228,7 +3247,7 @@
     "title": "03. GitHub Team Collaboration Studio",
     "level": "Git y GitHub",
     "type": "proyecto",
-    "path": "GIT y GITHUB/Proyectos/Intermedio/03-github-team-collaboration-studio/index.html",
+    "path": "GIT y GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html",
     "topics": [
       "issues",
       "pull requests",
@@ -3249,7 +3268,7 @@
     "title": "04. Git Rescue Center",
     "level": "Git y GitHub",
     "type": "proyecto",
-    "path": "GIT y GITHUB/Proyectos/Avanzado/04-git-rescue-center/index.html",
+    "path": "GIT y GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html",
     "topics": [
       "git",
       "estado",

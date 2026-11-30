@@ -44,3 +44,19 @@
         .fb { margin-top:12px; padding:10px 12px; border-radius:10px; font-size:.86rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); }
         /* Variante verde de éxito */
         .fb.ok { background:rgba(16,185,129,.14); border-color:rgba(16,185,129,.45); color:#6ee7b7; }
+
+/* Contenedor de acciones de git bisect sin estilos inline en el HTML. */
+.bisect-actions {
+    /* Alinea los botones en fila horizontal con separación uniforme. */
+    display: flex;
+    /* Mantiene 8 píxeles entre botones. */
+    gap: 8px;
+    /* Separa la botonera 10 píxeles respecto a la lista superior. */
+    margin-top: 10px;
+}
+
+/* Limita el ancho del editor de conflictos de cherry-pick al contenedor padre. */
+.pick-editor {
+    /* Evita desbordamiento horizontal en pantallas pequeñas. */
+    max-width: 100%;
+}

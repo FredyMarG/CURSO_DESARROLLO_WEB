@@ -1,0 +1,28 @@
+{
+  "proyecto": "01-repositorio-personal",
+  "nivel": "Fundamentos",
+  "prerrequisitos": [
+    "01-introduccion-y-configuracion",
+    "02-primer-repositorio-y-commits",
+    "03-repositorios-remotos-y-github",
+    "04-ramas-y-merge"
+  ],
+  "criterios": [
+    {
+      "id": "identidad-local",
+      "descripcion": "Configura user.name y user.email únicamente con --local en una carpeta temporal sin alterar --global."
+    },
+    {
+      "id": "gitignore-efectivo",
+      "descripcion": "Excluye notas.tmp mediante .gitignore y verifica con git status -s antes de confirmar."
+    },
+    {
+      "id": "rama-y-merge",
+      "descripcion": "Crea una rama de trabajo, registra un commit e integra con git merge --ff-only en main."
+    },
+    {
+      "id": "remoto-local-y-clon",
+      "descripcion": "Publica main en un remoto bare local y verifica el historial completo desde un segundo clon."
+    }
+  ]
+}

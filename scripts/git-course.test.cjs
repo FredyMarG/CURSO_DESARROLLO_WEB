@@ -354,3 +354,14 @@ test('el HTML del Módulo 02 no contiene atributos style en línea, enlaza estil
     assert.ok(htmlModulo02.includes('git diff --staged'));
     assert.ok(htmlModulo02.includes('Ampliación opcional: visor técnico interno'));
 });
+
+test('la migración de Auditoría 08 eliminó rutas duplicadas y separó Proyecto 01 Repositorio personal', () => {
+    const repoRoot = path.join(__dirname, '..');
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/01. Introduccion y Configuracion')), false);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Ejercicios/evaluacion-final.html')), false);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Recursos/JS/git-route.js')), false);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/rubrica.json')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/cherry-pick.js')), true);
+});

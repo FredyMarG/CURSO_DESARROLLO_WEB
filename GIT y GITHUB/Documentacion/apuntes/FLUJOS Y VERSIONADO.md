@@ -1,4 +1,4 @@
-# GUÍA DE ESTUDIO — Módulo 09: Flujos de Trabajo y Versionado
+﻿# GUÍA DE ESTUDIO — Módulo 09: Flujos de Trabajo y Versionado
 
 **Curso:** CURSO_DESARROLLO_WEB  
 **Bloque:** 0 · Git y GitHub Profesional  
@@ -113,7 +113,7 @@ flowchart TD
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Proyecto integrador del bloque
-- Practica el ciclo completo (rama, commit, PR, merge y tag SemVer) y genera tu `.gitignore` + `README.md` en **Proyecto 32 — Flujo GitHub Completo (Studio)** (`GIT y GITHUB/Proyectos/Avanzado/05-flujo-github-completo/index.html`).
+- Practica el ciclo completo (rama, commit, PR, merge y tag SemVer) y genera tu `.gitignore` + `README.md` en **Proyecto 32 — Flujo GitHub Completo (Studio)** (`GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html`).
 
 ## Entregar y saber volver
 

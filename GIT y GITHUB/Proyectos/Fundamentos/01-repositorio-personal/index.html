@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Declara HTML5 estándar y define español como idioma principal para accesibilidad. -->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes, eñes y comandos Git. -->
+    <meta charset="utf-8">
+    <!-- Ajuste responsivo para móvil y escritorio. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Título de la pestaña del navegador que identifica el proyecto dentro de Fundamentos. -->
+    <title>Proyecto 01 · Repositorio personal | Git y GitHub</title>
+    <!-- Estilos compartidos de prácticas y proyectos de terminal del curso Git y GitHub. -->
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <!-- Estilos y lógica del HUD inferior de navegación entre proyectos del curso. -->
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
+    <script src="../../../Recursos/JS/git-hud.js" defer></script>
+</head>
+<!-- git-course-page aplica el tema oscuro y tipografía estándar del curso. -->
+<body class="git-course-page">
+    <!-- Contenedor principal semántico del proyecto integrador de Fundamentos. -->
+    <main class="git-practice">
+        <!-- Barra de navegación semántica hacia el índice de proyectos y la evaluación de Fundamentos. -->
+        <nav aria-label="Recursos del proyecto">
+            <a href="../../index.html">Proyectos</a>
+            <a href="../../../Evaluaciones/fundamentos.html">Evaluación de Fundamentos</a>
+            <a href="../../../Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Apuntes</a>
+        </nav>
+        <!-- Título principal del proyecto. -->
+        <h1>Proyecto 01 · Repositorio personal</h1>
+        <p><strong>Fundamentos (tras Módulo 04).</strong> Administra un portafolio de archivos de texto con historial local, exclusiones con <code>.gitignore</code>, una rama de documentación e integración en un remoto local de práctica. Solo requiere Git instalado y una terminal (PowerShell o Git Bash); <strong>no requiere conocimientos de HTML, CSS ni JavaScript</strong>.</p>
+        <section aria-labelledby="requisitos">
+            <h2 id="requisitos">Requisitos del portafolio</h2>
+            <ol>
+                <li>Crea una carpeta temporal única y configura una identidad ficticia exclusivamente con <code>--local</code> e inicializa la rama <code>main</code>.</li>
+                <li>Añade un <code>README.md</code> y un <code>.gitignore</code> que deje fuera <code>notas.tmp</code>; comprueba con <code>git status -s</code> que <code>notas.tmp</code> no es rastreado.</li>
+                <li>Crea una rama de documentación, registra una mejora en un commit y realiza una integración de avance rápido (<code>--ff-only</code>) hacia <code>main</code>.</li>
+                <li>Publica <code>main</code> en un remoto local (<code>--bare</code> en carpeta temporal) y comprueba su historial desde un segundo clon sin necesidad de internet.</li>
+            </ol>
+            <p>Sigue la <a href="documentacion/01-guia-construccion.md">guía paso a paso en PowerShell y Bash</a> y verifica tu entrega con la <a href="rubrica.json">rúbrica del proyecto</a>.</p>
+        </section>
+        <!-- Solucionario separado plegado para fomentar el intento autónomo antes de consultar la referencia. -->
+        <details>
+            <summary>Solución de referencia</summary>
+            <p>Prepara únicamente <code>README.md</code> y <code>.gitignore</code>. Integra la rama de documentación con <code>git merge --ff-only</code>. Publica con <code>git push -u origin main</code> hacia el remoto local. Comprueba en el segundo clon con <code>git log --oneline</code> que el historial contiene ambas revisiones y que <code>notas.tmp</code> se conserva solo en la copia de trabajo original.</p>
+        </details>
+    </main>
+</body>
+</html>

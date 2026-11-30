@@ -45,10 +45,10 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: índice de 13 módulos', pages.length === 13);
     check('Git: ruta separada y niveles coherentes', Boolean(get('#ruta')) &&
         new Set([...page().querySelectorAll('.course-module-grid .course-level')].map(label => label.textContent)).size === 3);
-    await go(course + '01. Introduccion y Configuracion/index.html?ref=marcador#labEditor');
-    await waitFor('La ruta anterior no llegó al módulo canónico', () =>
+    await go(course + 'Fundamentos/01-introduccion-y-configuracion/index.html?ref=marcador#labEditor');
+    await waitFor('No cargó el módulo canónico 01', () =>
         browser().location.pathname.endsWith('/Fundamentos/01-introduccion-y-configuracion/index.html') && get('#labEditor'));
-    check('Git: el marcador anterior conserva parámetros y fragmento',
+    check('Git: el módulo canónico conserva parámetros y fragmento',
         browser().location.search === '?ref=marcador' && browser().location.hash === '#labEditor');
     await go(course + 'index.html');
     await responsive('índice');
@@ -308,8 +308,8 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await go(course + 'Proyectos/index.html');
     const projectCards = [...page().querySelectorAll('a.card')];
     const projectPaths = projectCards.map(pathOf);
-    check('Git: cinco proyectos numerados del 01 al 05',
-        projectCards.length === 5 && projectCards.every((link, index) =>
+    check('Git: seis proyectos numerados del 01 al 06',
+        projectCards.length === 6 && projectCards.every((link, index) =>
             link.querySelector('.card-title').textContent.startsWith('0' + (index + 1) + '. ')));
     await responsive('índice de proyectos');
     for (const [index, link] of projectCards.entries()) {
@@ -322,7 +322,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el portal conserva la secuencia de proyectos',
         JSON.stringify(shownProjects) === JSON.stringify(projectPaths));
 
-    await go(course + 'Proyectos/Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html');
+    await go(course + 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html');
     value('#igRules', '*.log\n!src/local.log');
     check('Git: inspector excluye por regla y conserva rastreo previo', read('#igResults').includes('debug.logRastreado'));
     value('#ccType', 'feat!');
@@ -330,7 +330,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el inspector sugiere MAJOR y genera notas', read('#ccOut').includes('MAJOR') && read('#ccOut').includes('Sin publicar'));
     await responsive('inspector');
 
-    await go(course + 'Proyectos/Intermedio/02-simulador-de-git-flow/index.html');
+    await go(course + 'Proyectos/Intermedio/03-simulador-de-git-flow/index.html');
     click('#btnRelease');
     check('Git: el simulador de flujo rechaza publicar sin integración', read('#gfLog').includes('Integra una funcionalidad'));
     click('#btnFeat');
@@ -374,19 +374,19 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         await responsive(type);
         return action;
     };
-    const deliver = await workflow('Avanzado/05-flujo-github-completo', 'entrega');
+    const deliver = await workflow('Avanzado/06-flujo-github-completo', 'entrega');
     deliver('Responsable de entrega', 'tag', 'v1.1.0');
     deliver('Responsable de entrega', 'release', 'Ajuste compatible');
     check('Git: entrega publica la versión verificada', read('[data-git-workflow] pre').includes('Entrega activa: v1.1.0'));
     deliver('Responsable de entrega', 'hotfix');
     check('Git: entrega inicia un hotfix sin perder la versión publicada',
         read('[data-git-workflow] pre').includes('Ciclo: hotfix') && read('[data-git-workflow] pre').includes('v1.1.0'));
-    await workflow('Intermedio/03-github-team-collaboration-studio', 'colaboración');
+    await workflow('Intermedio/04-github-team-collaboration-studio', 'colaboración');
     await navigate(() => browser().location.reload());
     await waitFor('Falta el historial de colaboración al recargar', () => get('[data-git-workflow] pre'));
     check('Git: colaboración conserva el PR tras recargar', read('[data-git-workflow] pre').includes('PR: integrado'));
 
-    await go(course + 'Proyectos/Avanzado/04-git-rescue-center/index.html');
+    await go(course + 'Proyectos/Avanzado/05-git-rescue-center/index.html');
     const rescueState = read('#incident-current');
     value('#incident-command', 'git  reset --hard HEAD~1');
     submit('#incident-form');
