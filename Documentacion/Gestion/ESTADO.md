@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit auditado:** bbee0c3269ccf5f4914243142bdcd99c90b2b817, base de la Auditoría 19.
-- **Rama activa:** `main`, única rama de trabajo según D-001. Incluye los commits de la Auditoría 19.
-- **Curso en foco:** GIT y GITHUB. Validación local de la retirada completada en Windows, con evidencias individuales de los 13 módulos y seis proyectos en [Auditoría 19](AUDITORIAS.md).
-- **Validación posterior:** la copia limpia con Python fuera del PATH superó los tres validadores y 59 pruebas. La [ejecución 27 sobre 2d56be6](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46351176930) pasó en Linux y Windows.
-- **Responsable:** ChatGPT como IA ejecutora. La Auditoría 19 queda pendiente de aprobación educativa definitiva.
+- **Commit auditado:** `063ea1d90214e3f67caff466f957801f4150e271`, base de la Auditoría 22.
+- **Rama activa:** `main`, única rama de trabajo según D-001.
+- **Curso en foco:** GIT y GITHUB. La migración de Python está aprobada por ChatGPT según la instrucción del propietario. El diagnóstico educativo registra 123 archivos y los hallazgos abiertos H-067 a H-080 en [AUDITORIAS.md](AUDITORIAS.md) e [INVENTARIO_GIT.md](INVENTARIO_GIT.md).
+- **Validación de línea base:** 56 pruebas Node/Git, 522 comprobaciones de navegador por HTTP y 47 aperturas HTML mediante `file://`. Los fallos específicos reproducidos y los límites de cobertura están en Auditoría 22.
+- **Responsables:** Codex como IA ejecutora y ChatGPT como IA auditora. Pendiente la aprobación del plan consolidado antes de aplicar las correcciones importantes.
 
 
 ---

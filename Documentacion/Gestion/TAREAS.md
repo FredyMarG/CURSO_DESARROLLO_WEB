@@ -55,3 +55,22 @@
 - [x] **Auditoría 19:** repetir los tres validadores y las 59 pruebas en una copia limpia con Python fuera del PATH.
 - [x] **Auditoría 19:** verificar GitHub Actions en Windows y Linux para la rama de migración. [Ejecución 27 sobre 2d56be6](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46351176930).
 - [ ] **Auditoría educativa definitiva:** revisar los 13 módulos y los seis proyectos con las evidencias de la Auditoría 19. La etiqueta queda pendiente de aprobación educativa.
+
+## Auditoría 22 — Diagnóstico y plan pendiente de aprobación
+
+- [x] Recuperar antecedentes y contrastar los 123 archivos, 13 módulos, 19 ejercicios y seis proyectos. Codex actúa como IA ejecutora y ChatGPT como IA auditora. [Inventario individual](INVENTARIO_GIT.md) y [diagnóstico con evidencia, correcciones y pruebas](AUDITORIAS.md).
+- [ ] **H-067 · Alta · P1:** corregir el flujo divergente de M03. Git salió 128 con el pull sugerido. Verificar fetch, integración explícita y quiz.
+- [ ] **H-068 · Alta · P1:** fijar HEAD del bare en P01. El segundo clon terminó sin rama activa con el literal publicado. Verificar el historial en PowerShell y Bash.
+- [ ] **H-069 · Media · P2:** alinear exclusión, negación y rastreo previo en P02. El bloque real no aplica la negación que promete la guía. Verificar reglas, índice y casos SemVer.
+- [ ] **H-070 · Alta · P1:** eliminar falsos positivos del corrector de E19. El patrón acepta `CAT-FILE` y Git lo rechaza. Probar variantes válidas, caja y argumentos sobrantes.
+- [ ] **H-071 · Alta · P1:** alinear requisitos de E03, E07, E12 y P02 con ruta, catálogo y matriz. Comprobar las asociaciones en orden de estudio.
+- [ ] **H-072 · Alta · P1:** alinear base real, grafo y comandos del rebase de E12. Verificar el padre resultante y contextualizar los checks simulados.
+- [ ] **H-073 · Alta · P1:** separar criterios de Git de la construcción del simulador. Verificar evidencias y umbrales de las seis rúbricas contra sus guías.
+- [ ] **H-074 · Media · P2:** habilitar Node local y distinguir permisos del ejemplo y del workflow real en M12. Reproducir código 1 y 0 en copia de práctica.
+- [ ] **H-075 · Alta · P1:** completar variantes literales de terminal en P02–P06 y rotular ejemplos dependientes de shell. Ejecutar las etapas obligatorias en PowerShell 5.1 y Git Bash.
+- [ ] **H-076 · Media · P2:** separar pistas y soluciones de E09, E12 y E15 y vincular evidencias del centro y la evaluación integradora. Verificar intentos vacíos, válidos y equivalentes.
+- [ ] **H-077 · Media · P2:** corregir pérdida de foco del visor, dar nombres a los selectores de E12 y completar landmarks. Probar teclado y lector de pantalla.
+- [ ] **H-078 · Baja · P3:** conciliar números en títulos, encabezados y comentarios. Recorrer los seis proyectos y preservar identificadores históricos.
+- [ ] **H-079 · Media · P2:** revisar explicación por línea, datos muertos de E09 y atributos generados de E19 y E12. Validar archivos y DOM en las regresiones.
+- [ ] **H-080 · Baja · P3:** revisar fragmentos duplicados en las vistas de laboratorio, preservar sus casos de edición y reinicio, y comprobar la paridad del paquete generado.
+- [ ] Obtener aprobación de ChatGPT para el plan en [AUDITORIAS.md](AUDITORIAS.md). Después de las correcciones, pedir aprobación educativa con evidencia nueva. La etiqueta queda pendiente.
