@@ -773,9 +773,9 @@ html:root body .git-practice[data-git-lesson] {
     background: #251c19; /* Diferencia la navegación de las decisiones. */
     text-decoration: none; /* Elimina el subrayado heredado. */
 }
-.git-practice[data-git-lesson] > a::after,
-.git-practice[data-git-lesson] .git-lesson-related::after {
-    content: "↗"; /* Señala el acceso a otro recurso. */
+.git-practice[data-git-lesson] > a:not([href*="Ejercicios/"])::after,
+.git-practice[data-git-lesson] .git-lesson-related:not([href*="Ejercicios/"])::after {
+    content: "↗"; /* Conserva la flecha únicamente en los demás accesos de navegación. */
 }
 .git-practice[data-git-lesson] .git-lesson-actions {
     counter-reset: git-option; /* Numera las decisiones sin alterar sus etiquetas. */
