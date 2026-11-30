@@ -68,16 +68,20 @@
     background: rgba(5, 7, 17, 0.92);
     /* Aplica desenfoque de fondo estilo cristal esmerilado. */
     backdrop-filter: blur(14px);
-    /* Borde fino en tono coral Git. */
-    border: 1px solid rgba(240, 80, 50, 0.45);
+    /* Borde naranja con la misma intensidad que la cápsula amarilla de JavaScript. */
+    border: 1px solid rgba(251, 146, 60, 0.45);
     /* Da forma de píldora redondeada al contenedor. */
     border-radius: 999px;
     /* Relleno interno compacto alrededor de los botones. */
     padding: 7px 12px;
-    /* Combina resplandor coral suave con sombra de elevación. */
-    box-shadow: 0 0 24px rgba(240, 80, 50, 0.2), 0 12px 30px rgba(0, 0, 0, 0.55);
-    /* Usa tipografía del sistema sin depender de fuentes externas offline. */
-    font-family: system-ui, -apple-system, sans-serif;
+    /* Reproduce el resplandor y la sombra de JavaScript con el acento naranja de Git. */
+    box-shadow: 0 0 24px rgba(251, 146, 60, 0.18), 0 12px 30px rgba(0, 0, 0, 0.55);
+    /* Hereda la tipografía de la actividad, igual que la barra de JavaScript. */
+    font-family: inherit;
+    /* Incluye relleno y borde en el límite horizontal de la cápsula. */
+    box-sizing: border-box;
+    /* Mantiene los botones dentro de la ventana incluso con nombres largos. */
+    max-width: calc(100% - 32px);
     /* Color de texto claro por defecto. */
     color: #f8fafc;
 }
@@ -99,7 +103,7 @@
     /* Fondo sutil translúcido en reposo. */
     background: rgba(255, 255, 255, 0.07);
     /* Texto blanco azulado de alto contraste. */
-    color: #f8fafc;
+    color: #f8fafc !important;
     /* Borde tenue que delimita cada botón. */
     border: 1px solid rgba(255, 255, 255, 0.16);
     /* Forma de píldora uniforme. */
@@ -111,21 +115,42 @@
     /* Peso seminegrita para legibilidad rápida. */
     font-weight: 600;
     /* Elimina subrayado clásico de enlace. */
-    text-decoration: none;
+    text-decoration: none !important;
     /* Muestra cursor interactivo al apuntar. */
     cursor: pointer;
-    /* Anima suavemente fondo y borde en hover. */
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    /* Anima fondo, borde, texto y resplandor como en la referencia de JavaScript. */
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Estado hover de los botones del HUD. */
-.ej-hud-btn:hover {
-    /* Cambia el fondo a coral sólido Git. */
-    background: #f05032;
-    /* Alinea el borde con el fondo coral. */
-    border-color: #f05032;
-    /* Mantiene texto blanco puro de alto contraste. */
-    color: #ffffff;
+.ej-hud-btn:is(:hover, :focus-visible) {
+    /* Reproduce el relleno luminoso de JavaScript con naranja Git. */
+    background: #fb923c !important;
+    /* Iguala el borde al relleno naranja durante la interacción. */
+    border-color: #fb923c !important;
+    /* Usa texto oscuro para contrastar con el fondo naranja, igual que la referencia. */
+    color: #070a13 !important;
+    /* Añade el resplandor de interacción de la cápsula de JavaScript. */
+    box-shadow: 0 0 18px rgba(251, 146, 60, 0.45);
+}
+
+.ej-hud-btn:focus-visible {
+    /* Distingue el foco de teclado del resplandor decorativo. */
+    outline: 2px solid #fdba74;
+    /* Separa el indicador del borde del botón. */
+    outline-offset: 3px;
+}
+
+.ej-hud-btn:focus-visible > .course-nav-icon:not(.course-tech-mark) {
+    /* Mantiene los iconos oscuros sobre el fondo naranja también con teclado. */
+    filter: brightness(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ej-hud-btn {
+        /* Mantiene la iluminación sin animar sus cambios. */
+        transition: none;
+    }
 }
 
 /* En pantallas estrechas la barra deja de flotar para no tapar formularios ni botones de práctica. */
@@ -135,6 +160,8 @@
         position: static;
         /* Añade márgenes laterales e inferior equilibrados. */
         margin: 12px 16px 16px;
+        /* Al volver al flujo normal, el margen ya limita el espacio horizontal. */
+        max-width: none;
         /* Suaviza el radio a 18 píxeles para alojar múltiples filas de botones. */
         border-radius: 18px;
         /* Permite partir nombres largos de ejercicios sin desbordar a 320 px. */
