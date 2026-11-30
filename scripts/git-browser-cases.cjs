@@ -40,10 +40,10 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         await page().fonts.ready;
         const style = badge && browser().getComputedStyle(badge);
         check('Git: tipografía local y cápsula de ' + label,
-            style?.fontFamily.includes('Outfit Git') && style.borderTopStyle === 'solid' &&
+            (style?.fontFamily.includes('Outfit Git') || style?.fontFamily.includes('Academia Outfit')) && style.borderTopStyle === 'solid' &&
             style.borderTopColor === style.color && Number.parseInt(style.borderRadius, 10) >= 12 &&
             title && browser().getComputedStyle(title).fontFamily.includes('Outfit Git') &&
-            [...page().fonts].some(font => font.family.includes('Outfit Git') && font.status === 'loaded'));
+            [...page().fonts].some(font => (font.family.includes('Outfit Git') || font.family.includes('Academia Outfit')) && font.status === 'loaded'));
     }
 
     /** Verifica que los controles conectan las fichas en el orden que se muestra en los índices. */

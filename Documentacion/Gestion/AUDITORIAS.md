@@ -612,3 +612,8 @@ Rol: IA pedagógica y ejecutora. Se inspeccionaron recorrido y migración, monta
 ### H-081 — navegación, lecciones y demostraciones
 
 Rol: IA pedagógica y ejecutora. Inspección focalizada de montaje HUD, práctica guiada, demostración de staging y montaje del tablero colaborativo. Se precisaron comentarios en git-hud.js, git-lesson.js, git-module-demos.js y git-workflow.js sobre DOM, estado, accesibilidad, límites y persistencia. Se añadió práctica optativa a la matriz. No se cambiaron instrucciones ejecutables ni se ejecutaron validadores en esta intervención. No se acredita la revisión íntegra de los motores.
+
+
+### Consolidación de validación visual y técnica — 30 de noviembre de 2026
+
+Rol: IA auditora, técnica y ejecutora. Las diez ejecuciones más recientes hasta `3a55127` concluyeron correctamente; [CI de referencia](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46467338553). El workflow anterior no ejecutaba Chrome. Se añadieron comprobaciones de las tres secciones del filtro Git, 16 accesos teóricos, 25 actividades, nueve accesos de proyecto y estilos calculados de cápsulas, además de un trabajo Chrome con exportación de evidencia. Las comprobaciones nuevas todavía no se han ejecutado en esta sesión. Se conserva H-081 abierto por revisión semántica incompleta, H-082 por autorización de entorno alojado, H-083 por lector real y contraste, y rendimiento por falta de mediciones comparables. No se modifica NODE ni se aprueba el piloto.

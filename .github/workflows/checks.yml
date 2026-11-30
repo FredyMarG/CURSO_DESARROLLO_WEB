@@ -35,3 +35,24 @@ jobs:
       - run: node --test scripts/git-course.test.cjs
       - run: node --test scripts/git-labs.test.cjs
       - run: node scripts/git-pilot-audit.cjs
+
+  browser:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recorrido Chrome del curso piloto
+        run: node scripts/browser-smoke.cjs --git
+        env:
+          BROWSER_REPORT: ${{ runner.temp }}/git-browser-report.json
+      - name: Conservar evidencia del navegador
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: git-browser-report
+          path: ${{ runner.temp }}/git-browser-report.json
+          if-no-files-found: warn

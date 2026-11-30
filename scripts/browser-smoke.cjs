@@ -172,6 +172,30 @@ async function visitCourse(visitGit) {
       checks.push('Filtro ' + filter);
     }
 
+    // Git debe mostrar una cuadrícula teórica seguida de prácticas y proyectos sin recursos ajenos.
+    const sections = [...page().querySelectorAll('#portalContent .course-section')];
+    check('Filtro Git: tres secciones en orden', sections.length === 3 &&
+      /Documentación y módulos/.test(sections[0].textContent) &&
+      /Ejercicios y evaluaciones/.test(sections[1].querySelector('h3').textContent) &&
+      /Proyectos de Git/.test(sections[2].querySelector('h3').textContent));
+    const cardsIn = section => [...section.querySelectorAll('a.card')];
+    check('Filtro Git: teoría junta en una cuadrícula', sections[0].querySelectorAll('.grid').length === 1 &&
+      cardsIn(sections[0]).length === 16);
+    check('Filtro Git: 22 ejercicios y 3 evaluaciones', cardsIn(sections[1]).length === 25 &&
+      cardsIn(sections[1]).filter(link => linkPath(link).includes('/Evaluaciones/')).length === 3);
+    check('Filtro Git: ocho proyectos e índice', cardsIn(sections[2]).length === 9);
+    await page().fonts.ready;
+    const labels = cardsIn(sections[1]).concat(cardsIn(sections[2])).map(card => card.querySelector('.card-top .tag'));
+    check('Filtro Git: etiquetas de práctica y proyecto con Outfit y contorno transparente', labels.every(label => {
+      if (!label) return false;
+      const style = browser().getComputedStyle(label);
+      return style.fontFamily.includes('Academia Outfit') && style.fontWeight === '500' &&
+        style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.borderTopStyle === 'solid' &&
+        style.borderTopColor === style.color && style.borderTopWidth === '1px';
+    }));
+    check('Filtro Git: fuente local de etiquetas cargada',
+      [...page().fonts].some(font => font.family.includes('Academia Outfit') && font.status === 'loaded'));
+
     await go('HTML y CSS/06. Flexbox/index.html');
     const nav = label => [...page().querySelectorAll('a.jr-nav-link')].find(link => link.textContent.includes(label));
     const next = nav('Siguiente');
