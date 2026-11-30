@@ -85,30 +85,16 @@
     };
     const meta = courseMeta[courseFolder] || { badge: '📘 CURSO WEB', levelLabel: '📘 Curso', filter: 'all', docsHref: `${toPortalRoot}index.html`, portalHref: `${toPortalRoot}index.html` }; // Declara e inicializa variable local
 
-    // Asigna el icono oficial de Flaticon en la pestaña según la tecnología y tema del módulo
+    // Comparte los mismos SVG transparentes del portal con las pestañas de los módulos.
     (function setTopicTabIcon() {
-        const key = `${topicFolder} ${fileBase} ${document.title}`.toLowerCase(); // Declara e inicializa variable local
-        const FLATICON = {
-            git: 'https://cdn-icons-png.flaticon.com/512/4494/4494740.png',
-            github: 'https://cdn-icons-png.flaticon.com/512/733/733553.png',
-            html: 'https://cdn-icons-png.flaticon.com/512/174/174854.png',
-            css: 'https://cdn-icons-png.flaticon.com/512/732/732190.png',
-            js: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png',
-            node: 'https://cdn-icons-png.flaticon.com/512/5968/5968322.png'
-        };
-        let iconUrl = FLATICON.js; // Respaldo por defecto JavaScript
-        if (courseFolder === 'GIT y GITHUB') { // Bloques de Git y GitHub
-            const icon = /remotos|pull request|colaboraci/.test(key) ? 'github' : 'git';
-            iconUrl = `${toPortalRoot}RESOURCES COURSE/assets/icons/${icon}.svg`;
-        } else if (courseFolder === 'NODE') { // Bloques de Node.js
-            iconUrl = FLATICON.node;
-        } else if (courseFolder === 'HTML y CSS') { // Bloques de HTML5 o CSS3
-            iconUrl = (/html/.test(key) && !/css/.test(key)) ? FLATICON.html : FLATICON.css;
-        }
-        // Reutiliza el <link rel="icon"> existente o crea uno nuevo apuntando a Flaticon
-        const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Declara e inicializa variable local
-        link.type = courseFolder === 'GIT y GITHUB' ? 'image/svg+xml' : 'image/png';
-        link.href = iconUrl;
+        const key = `${topicFolder} ${fileBase} ${document.title}`.toLowerCase(); // Identifica el tema de la página.
+        let icon = 'js'; // Los niveles de JavaScript comparten la misma marca.
+        if (courseFolder === 'GIT y GITHUB') icon = /remotos|pull request|colaboraci|github actions/.test(key) ? 'github' : 'git'; // Distingue Git de GitHub.
+        else if (courseFolder === 'NODE') icon = 'node'; // Usa el hexágono de Node.js.
+        else if (courseFolder === 'HTML y CSS') icon = /html/.test(key) && !/css/.test(key) ? 'html5' : 'css3'; // Distingue los escudos HTML y CSS.
+        const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Reutiliza el enlace existente.
+        link.type = 'image/svg+xml'; // Declara el formato vectorial.
+        link.href = encodeURI(`${toPortalRoot}RESOURCES COURSE/assets/icons/${icon}.svg`); // Funciona también sin conexión.
     })();
 
     // Asigna un tema de color distinto por módulo (como en Junior Level)

@@ -203,13 +203,14 @@
     // Usa la marca tecnológica local en lugar del emoji de la cápsula.
     const techMark = document.createElement('img');
     techMark.className = 'course-nav-icon course-tech-mark';
-    // Usa la misma imagen de Flaticon que la pestaña del módulo; conserva respaldo local sin conexión.
+    // Reutiliza el mismo SVG local que la pestaña, sin fondos añadidos ni conexión externa.
     const tabIconName = /github|pull.requests?/i.test(current?.label || '') ? 'github' : 'git';
-    const tabIconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"};
-    const localTechIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg');
-    techMark.addEventListener('error', () => { techMark.src = localTechIcon; }, { once: true });
-    techMark.src = 'https://cdn-icons-png.flaticon.com/512/' + tabIconIds[tabIconName] + '.png';
+    techMark.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg');
     techMark.alt = '';
+    // La pestaña comparte el mismo símbolo que identifica la actividad.
+    const tabLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' });
+    tabLink.type = 'image/svg+xml'; // Identifica el formato del recurso local.
+    tabLink.href = techMark.src; // Evita diferencias entre la pestaña y la barra.
     techMark.setAttribute('aria-hidden', 'true');
     titleEl.append(techMark, document.createTextNode(current ? current.label : document.title));
     // Coloca primero el nombre de la actividad para dar contexto a los enlaces siguientes.

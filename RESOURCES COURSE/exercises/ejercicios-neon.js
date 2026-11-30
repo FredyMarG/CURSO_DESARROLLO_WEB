@@ -8,17 +8,16 @@
 (function () {
     'use strict'; // Activa el modo estricto de JavaScript
 
-    // Asigna el favicon oficial de Flaticon acorde al bloque del ejercicio/proyecto
+    // Usa la misma marca local en la pestaña y en la navegación del ejercicio.
     (function setExerciseTabIcon() {
-        const pathStr = decodeURIComponent(window.location.pathname); // Ruta actual decodificada
-        const iconUrl = pathStr.includes('/NODE/')
-            ? 'https://cdn-icons-png.flaticon.com/512/5968/5968322.png'
-            : pathStr.includes('/JAVASCRIPT/')
-                ? 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png'
-                : 'https://cdn-icons-png.flaticon.com/512/732/732190.png'; // URL del ícono correspondiente
-        const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Reutiliza o crea <link rel="icon">
-        link.type = 'image/png'; // Tipo MIME del favicon
-        link.href = iconUrl; // Aplica el ícono seleccionado
+        const segments = decodeURIComponent(window.location.pathname).split('/').filter(Boolean); // Identifica las carpetas reales de la ruta.
+        const root = segments.findIndex(part => ['NODE','JAVASCRIPT','HTML y CSS','GIT y GITHUB'].includes(part)); // Localiza el curso.
+        if (root < 0) return; // No altera páginas ajenas a los cursos.
+        const prefix = '../'.repeat(segments.length - 1 - root); // Regresa a la raíz general.
+        const name = {NODE:'node', JAVASCRIPT:'js', 'HTML y CSS':'css3', 'GIT y GITHUB':'git'}[segments[root]]; // Selecciona la marca correspondiente.
+        const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Reutiliza el favicon existente.
+        link.type = 'image/svg+xml'; // El recurso local es vectorial.
+        link.href = encodeURI(prefix + 'RESOURCES COURSE/assets/icons/' + name + '.svg'); // Conserva la misma imagen sin conexión.
     })();
 
     // Limita la interfaz nueva a ejercicios de JavaScript, no a proyectos ni Node.js.
@@ -207,12 +206,9 @@
     // Usa la marca tecnológica local en lugar del emoji de la cápsula.
     const techMark = document.createElement('img');
     techMark.className = 'course-nav-icon course-tech-mark';
-    // Usa la misma imagen de Flaticon que la pestaña del módulo; conserva respaldo local sin conexión.
+    // Reutiliza el mismo SVG local que la pestaña, sin fondos añadidos ni conexión externa.
     const tabIconName = 'js';
-    const tabIconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"};
-    const localTechIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg');
-    techMark.addEventListener('error', () => { techMark.src = localTechIcon; }, { once: true });
-    techMark.src = 'https://cdn-icons-png.flaticon.com/512/' + tabIconIds[tabIconName] + '.png';
+    techMark.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg');
     techMark.alt = '';
     techMark.setAttribute('aria-hidden', 'true');
     hudTitle.append(techMark, document.createTextNode(currentTitle));
