@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <!-- El visor presenta los apuntes de Git desde el paquete local docs-data.js. -->
 <html lang="es">
 <head>
@@ -13,10 +13,10 @@
     <script src="docs-data.js"></script>
     <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
     <script src="../Recursos/JS/git-diagramas.js"></script>
+    <!-- Los rótulos del visor cargan la misma fuente local que el índice del curso antes de los estilos locales. -->
+    <link rel="stylesheet" href="../Recursos/CSS/git-label-font.css">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
     <link rel="stylesheet" href="estilos.css">
-    <!-- Los rótulos del visor cargan la misma fuente local que el índice del curso. -->
-    <link rel="stylesheet" href="../Recursos/CSS/git-label-font.css">
     <link rel="icon" type="image/svg+xml" href="../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Selector rápido entre los 5 centros de documentación del curso -->
     <script src="../../RESOURCES COURSE/plantilla/docs-switcher.js" defer></script>
@@ -52,7 +52,7 @@
         </main>
         <!-- La región aside sitúa herramientas complementarias al contenido principal sin cambiar la jerarquía de encabezados. -->
         <aside class="toc">
-            <h2 class="toc-title git-card-label">Índice</h2>
+            <h2 class="toc-title git-card-label" data-level="fundamentos">Índice</h2>
             <div class="toc-list" id="tocList"></div>
         </aside>
     </div>

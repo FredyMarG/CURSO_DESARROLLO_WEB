@@ -7,20 +7,20 @@
         /* Variables globales de color y tipografía */
         :root {
             --bg: #070a13; /* Fondo oscuro principal */
-            --card: rgba(16, 24, 42, 0.85); /* Fondo translúcido para paneles */
-            --border: rgba(255, 255, 255, 0.1); /* Borde fino semitransparente */
-            --primary: #f05032; /* Naranja de Git para resaltar navegación y encabezados. */
+            --card: rgba(16, 24, 42, 0.86); /* Fondo translúcido para paneles coherente con el índice */
+            --border: rgba(255, 255, 255, 0.14); /* Borde fino semitransparente igual que el índice */
+            --primary: #f05032; /* Naranja coral de Git para resaltar navegación y encabezados. */
             --cyan: #38bdf8; /* Azul cian para acentos y subtítulos */
             --text: #f1f5f9; /* Color de texto principal claro */
-            --muted: #94a3b8; /* Color de texto secundario */
-            --sans: 'Outfit', system-ui, sans-serif; /* Tipografía principal */
-            --mono: 'Fira Code', monospace; /* Tipografía monoespaciada */
+            --muted: #94a3b8; /* Color de texto secundario igual que la descripción de tarjeta */
+            --sans: var(--git-label-font, 'Outfit Git', system-ui, sans-serif); /* Tipografía principal local compartida con índice y laboratorio */
+            --mono: ui-monospace, SFMono-Regular, Consolas, monospace; /* Tipografía monoespaciada local offline */
         }
 
-        /* Barras de desplazamiento personalizadas en verde Node.js */
+        /* Barras de desplazamiento personalizadas en coral Git */
         * {
             scrollbar-width: thin; /* Ajusta la barra de desplazamiento de la región sin modificar el contenido que se puede recorrer. */
-            scrollbar-color: rgba(16, 185, 129, 0.45) #070a13; /* Ajusta la barra de desplazamiento de la región sin modificar el contenido que se puede recorrer. */
+            scrollbar-color: rgba(240, 80, 50, 0.45) #070a13; /* Usa el tono coral Git sobre el fondo azul noche. */
         }
         /* Tamaño de barra WebKit */
         ::-webkit-scrollbar {
@@ -31,9 +31,9 @@
         ::-webkit-scrollbar-track {
             background: #070a13; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
         }
-        /* Pulgar redondeado verde Node.js */
+        /* Pulgar redondeado en coral Git */
         ::-webkit-scrollbar-thumb {
-            background: rgba(16, 185, 129, 0.45); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: rgba(240, 80, 50, 0.45); /* Aplica el tono coral Git coherente con el portal del curso. */
             border-radius: 999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             border: 2px solid #070a13; /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
         }
@@ -109,7 +109,7 @@
         /* Resaltado al pasar el ratón sobre los botones */
         .btn:hover {
             border-color: var(--primary); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
-            background: rgba(16, 185, 129, 0.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: rgba(240, 80, 50, 0.16); /* Tiñe el fondo en coral Git al interactuar con el botón. */
         }
 
         /* Rejilla de 3 columnas: lista de apuntes, lector y tabla de contenido */
@@ -128,7 +128,8 @@
         .sidebar, .toc {
             background: var(--card); /* Fondo de tarjeta */
             border: 1px solid var(--border); /* Borde fino */
-            border-radius: 16px; /* Esquinas redondeadas */
+            border-radius: 18px; /* Esquinas redondeadas igual que el índice y laboratorio */
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); /* Sombra suave coherente con el índice */
             padding: 16px; /* Relleno interno */
             height: fit-content; /* Se ajusta a su contenido */
             position: sticky; /* Se mantiene visible al hacer scroll */
@@ -186,7 +187,7 @@
 
         /* Estado activo del apunte seleccionado */
         .doc-item.active {
-            background: rgba(16, 185, 129, 0.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: rgba(240, 80, 50, 0.16); /* Resalta el apunte activo en coral Git igual que los filtros del índice. */
             border-color: var(--primary); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
         }
 
@@ -238,6 +239,7 @@
             background: var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
             border: 1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius: 18px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); /* Sombra suave coherente con el índice */
             padding: 28px 34px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             min-width: 0; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
         }
@@ -300,8 +302,8 @@
         .md-body code {
             font-family: var(--mono); /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
             font-size: 0.84em; /* Define la escala del contenido respecto al tamaño base de lectura. */
-            background: rgba(16, 185, 129, 0.12); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-            color: #34d399; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            background: rgba(240, 80, 50, 0.14); /* Fondo coral Git tenue en lugar del verde previo. */
+            color: #fb923c; /* Ámbar cálido legible sobre fondo oscuro coherente con el índice. */
             padding: 2px 6px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius: 5px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
         }
@@ -345,7 +347,7 @@
         /* Código dentro de <pre> sin fondo duplicado */
         .md-body pre code {
             background: none; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-            color: #34d399; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            color: #f1f5f9; /* Texto claro de alto contraste en bloques de código. */
             padding: 0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             font-size: 0.85rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
         }
@@ -353,7 +355,7 @@
         /* Bloques de cita y notas importantes */
         .md-body blockquote {
             border-left: 4px solid var(--primary); /* Marca el límite señalado sin dibujar contorno en los demás lados. */
-            background: rgba(16, 185, 129, 0.08); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: rgba(240, 80, 50, 0.1); /* Fondo coral Git suave coherente con el curso. */
             padding: 10px 16px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius: 0 10px 10px 0; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             margin: 12px 0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
@@ -374,10 +376,10 @@
             padding: 9px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             text-align: left; /* Alinea el texto dentro de la caja sin mover sus bordes. */
         }
-        /* Cabecera de tabla resaltada en verde Node.js */
+        /* Cabecera de tabla resaltada en coral Git */
         .md-body th {
-            background: rgba(16, 185, 129, 0.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
-            color: var(--primary); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
+            background: rgba(240, 80, 50, 0.14); /* Fondo coral Git coherente con las insignias del índice. */
+            color: #fb923c; /* Ámbar claro de alto contraste sobre el fondo coral. */
             font-weight: 700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
         }
         /* Filas alternas para facilitar la lectura */

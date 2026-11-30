@@ -2449,9 +2449,13 @@ function render() { // Define función reutilizable
         a.className = "card" + (progressMap[item.progressKey || item.href]?.completed ? " card-done" : ""); // Marca completado si aplica
         a.href = encodeURI(item.href); // Codifica espacios y acentos en la URL
         const tagClass = getTagClass(item.tag); // Clase cromática de la píldora
-        // Solo las tres categorías pedagógicas comparten la escala de colores del índice.
-        const levelClass = ["Fundamentos", "Intermedio", "Avanzado"].includes(item.tag)
-          ? ` class="course-level" data-level="${item.tag.toLowerCase()}"`
+        // Las categorías pedagógicas y los accesos principales de Git (Índice, módulos, Guías MD y Laboratorios) comparten la misma cápsula tipográfica uniforme.
+        const isCourseLevel = ["Fundamentos", "Intermedio", "Avanzado"].includes(item.tag);
+        const levelAttr = isCourseLevel
+          ? ` data-level="${item.tag.toLowerCase()}"`
+          : (item.cat === "git" && item.tag === "Índice" ? ` data-level="fundamentos"` : "");
+        const levelClass = (isCourseLevel || item.cat === "git")
+          ? ` class="course-level"${levelAttr}`
           : ` class="tag ${tagClass}"`;
         const doneMark = progressMap[item.progressKey || item.href]?.completed ? ' <span title="Completado">✅</span>' : ''; // Indicador de completado
         const topicIcon = getTopicIcon(item); // Icono temático por proyecto/ejercicio

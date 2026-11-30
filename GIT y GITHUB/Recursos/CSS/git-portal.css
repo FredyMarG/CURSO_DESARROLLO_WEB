@@ -33,6 +33,8 @@ body.course-page {
     background: var(--git-bg);
     /* Fija el color de texto base claro para todos los contenedores. */
     color: var(--git-text);
+    /* Aplica la tipografía local Outfit Git a todo el índice (títulos, ruta, botones y tarjetas). */
+    font-family: var(--git-label-font);
     /* Garantiza que el fondo cubra al menos el 100% de la altura visible. */
     min-height: 100vh;
     /* Evita desplazamiento horizontal por los resplandores decorativos de fondo. */

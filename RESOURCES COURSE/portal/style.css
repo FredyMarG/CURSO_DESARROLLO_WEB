@@ -418,10 +418,30 @@ h1 {
     display: flex;
     /* Separa el título a la izquierda y el badge a la derecha */
     justify-content: space-between;
-    /* Centrado vertical */
-    align-items: center;
+    /* Ubica la etiqueta arriba a la derecha aunque el título ocupe dos líneas */
+    align-items: flex-start;
     /* Espacio mínimo entre ambos */
     gap: 8px;
+}
+
+/* Cápsula uniforme para tarjetas de Git (Índice, niveles, Guías MD y Laboratorios) */
+.card-top .course-level {
+    /* Mantiene la misma tipografía sans del portal que los títulos */
+    font-family: var(--sans);
+    /* Peso medio para equilibrar frente al título en negrita */
+    font-weight: 500;
+    /* Evita que el título largo comprima la cápsula */
+    flex: 0 0 auto;
+    /* Evita saltos de línea dentro de la cápsula en etiquetas de recurso */
+    white-space: nowrap;
+    /* Centra verticalmente el texto dentro de la cápsula */
+    line-height: 1.4;
+}
+
+/* Color lavanda por defecto solo en cápsulas sin nivel curricular (Índice, Guías MD y Laboratorios) */
+.card-top .course-level:not([data-level]) {
+    /* Mantiene el violeta claro de referencia sin sobrescribir Fundamentos ni Intermedio */
+    color: #d8b4fe;
 }
 
 /* Título del módulo dentro de la tarjeta */

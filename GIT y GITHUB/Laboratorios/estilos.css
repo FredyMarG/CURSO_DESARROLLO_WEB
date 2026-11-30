@@ -1,6 +1,58 @@
-/* El laboratorio adopta la presentación de los módulos. Estas reglas organizan sus prácticas. */
+/* El laboratorio adopta la tipografía Outfit Git y el diseño oscuro de tarjeta del índice y las guías. */
+body.lab-page {
+    --bg: #070a13; /* Fija el fondo azul noche profundo igual que el índice y el lector de guías. */
+    --surface: rgba(16, 24, 42, 0.86); /* Aplica la superficie translúcida de las tarjetas principales. */
+    --card: rgba(16, 24, 42, 0.86); /* Sincroniza el fondo de los paneles de práctica con el portal. */
+    --border: rgba(255, 255, 255, 0.14); /* Delimita tarjetas y botones con el mismo borde fino del índice. */
+    --text: #f1f5f9; /* Mantiene texto claro de alto contraste sobre el fondo oscuro. */
+    --muted: #94a3b8; /* Iguala el gris azulado de las descripciones de la referencia visual. */
+    --polish-accent: #f05032; /* Usa el coral característico de Git como acento principal por defecto. */
+    --polish-accent-2: #fb923c; /* Usa ámbar cálido para foco de teclado y degradados secundarios. */
+    --polish-bg-tint: rgba(240, 80, 50, 0.14); /* Tiñe suavemente los bloques de resultado en coral Git. */
+    background: var(--bg); /* Pinta el fondo completo de la página en azul noche profundo. */
+    color: var(--text); /* Hereda el color claro principal en toda la vista del laboratorio. */
+    font-family: var(--git-label-font); /* Aplica Outfit Git a toda la página igual que en el índice y guías. */
+}
+
 .lab-page .jr-app-shell {
     font-family: var(--git-label-font); /* Mantiene la tipografía de la referencia en las explicaciones de las prácticas. */
+}
+
+.lab-page :is(.jr-top-nav, .jr-hero, .jr-doc-slides) {
+    background: var(--card); /* Unifica la superficie translúcida de tarjetas y barras con el índice. */
+    border: 1px solid var(--border); /* Aplica el borde fino uniforme de la referencia visual. */
+    border-radius: 18px; /* Redondea las esquinas con la misma geometría que las tarjetas del portal. */
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); /* Añade profundidad suave sin resplandores neón. */
+}
+
+.lab-page .jr-card {
+    background: #111827; /* Usa el mismo azul oscuro sólido de las tarjetas de módulos del índice. */
+    border: 1px solid var(--border); /* Aplica el borde fino uniforme de la referencia visual. */
+    border-radius: 14px; /* Redondea las esquinas igual que cada tarjeta de módulo del índice. */
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); /* Mantiene la elevación suave del portal. */
+}
+
+.lab-page .git-card-label {
+    font-family: var(--git-label-font); /* Asegura Outfit Git incluso dentro de barras heredadas de módulos. */
+    color: #d8b4fe; /* Mantiene el contorno y texto violeta de la tarjeta de referencia. */
+    background: transparent; /* Evita rellenos opacos heredados de insignias de módulos. */
+    border: 1px solid currentColor; /* Conserva el contorno fino de cápsula. */
+    border-radius: 999px; /* Mantiene la forma de píldora completa. */
+}
+
+.lab-page :is(h1, h2, h3) {
+    font-family: var(--git-label-font); /* Aplica Outfit Git a todos los encabezados de secciones y prácticas. */
+    color: #fff; /* Mantiene el blanco puro de los títulos en la tarjeta de referencia. */
+}
+
+.lab-page p,
+.lab-page li {
+    color: var(--muted); /* Aplica el gris azulado de la referencia a párrafos descriptivos y listas. */
+}
+
+.lab-page .jr-nav-link {
+    font-family: var(--git-label-font); /* Unifica la tipografía de botones de navegación y filtros. */
+    border-radius: 10px; /* Iguala el radio de esquina de las píldoras del índice. */
 }
 
 .lab-page .lab-links {
