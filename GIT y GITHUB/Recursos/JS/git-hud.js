@@ -1,14 +1,18 @@
-/**
- * ============================================================================
- * HUD FLOTANTE INFERIOR DE NAVEGACIÓN — GIT Y GITHUB
- * Inyecta la cápsula inferior derecha uniforme (Anterior / Apuntes /
- * Proyectos o Ejercicios / Portal / Siguiente), conectando con HTML y CSS.
- * ============================================================================
+/*
+ * Módulo compartido: git-hud.js
+ * Propósito: inyectar la barra flotante inferior de navegación (HUD) en ejercicios, evaluaciones
+ *   y proyectos de Git y GitHub, conectando Anterior, Apuntes, Índice, Portal y Siguiente.
+ * Responsabilidades:
+ *   1. Mantener las secuencias ordenadas GIT_PROJECTS (01-06) y GIT_EXERCISES (01-19 + evaluación).
+ *   2. Calcular dinámicamente las rutas relativas hacia GIT y GITHUB/ y la raíz de la academia.
+ *   3. Construir el HUD de forma segura con createElement/textContent sin innerHTML.
+ * Dependencias: window.location.pathname, sessionStorage (cursoProjectScope opcional) y git-hud.css.
  */
 (function () {
-    'use strict'; // Activa el modo estricto de JavaScript
+    // Activa el modo estricto para evitar asignaciones globales implícitas.
+    'use strict';
 
-    // Listas ordenadas de proyectos y ejercicios de Git y GitHub
+    // Catálogo ordenado de los 6 proyectos oficiales del curso y su guía Markdown asociada.
     const GIT_PROJECTS = [
         { path: 'Proyectos/Fundamentos/01-repositorio-personal/index.html', label: '01. Repositorio personal', doc: 'PRIMER REPOSITORIO.md' },
         { path: 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html', label: '02. Inspector de .gitignore y Conventional Commits', doc: 'FLUJOS Y VERSIONADO.md' },
@@ -18,6 +22,7 @@
         { path: 'Proyectos/Avanzado/06-flujo-github-completo/index.html', label: '06. Flujo GitHub Completo', doc: 'GITHUB ACTIONS Y CI.md' },
     ];
 
+    // Catálogo ordenado de los 19 ejercicios canónicos y la evaluación integradora final.
     const GIT_EXERCISES = [
         { path: 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html', label: '01. Configuración de Git', doc: 'INTRODUCCION Y CONFIGURACION.md' },
         { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md' },
@@ -41,62 +46,86 @@
         { path: 'Evaluaciones/avanzado.html', label: 'Evaluación final' },
     ];
 
-    // Detecta la ruta relativa dentro de "GIT y GITHUB/"
-    const parts = decodeURIComponent(window.location.pathname).split('/').filter(Boolean); // Segmentos URL
-    const gitIdx = parts.findIndex(p => p === 'GIT y GITHUB'); // Índice de carpeta raíz Git
-    const relFromGit = gitIdx !== -1 ? parts.slice(gitIdx + 1).join('/') : ''; // Ruta interna
-    const toGitRoot = gitIdx !== -1 ? '../'.repeat(Math.max(1, parts.length - 2 - gitIdx)) : '../../'; // Subida a GIT y GITHUB/
-    const toPortalRoot = `${toGitRoot}../`; // Subida a la raíz del curso
+    // Divide la ruta URL decodificada en segmentos no vacíos para localizar la carpeta del curso.
+    const parts = decodeURIComponent(window.location.pathname).split('/').filter(Boolean);
+    // Busca el índice del segmento "GIT y GITHUB" dentro de la ruta actual.
+    const gitIdx = parts.findIndex(p => p === 'GIT y GITHUB');
+    // Reconstruye la ruta relativa interna a partir de la carpeta del curso.
+    const relFromGit = gitIdx !== -1 ? parts.slice(gitIdx + 1).join('/') : '';
+    // Calcula cuántos niveles '../' hacen falta para regresar a GIT y GITHUB/.
+    const toGitRoot = gitIdx !== -1 ? '../'.repeat(Math.max(1, parts.length - 2 - gitIdx)) : '../../';
+    // Calcula la ruta relativa hacia la raíz general de la academia.
+    const toPortalRoot = `${toGitRoot}../`;
 
-    const isExercise = /^(ejercicios|evaluaciones)\//i.test(relFromGit); // Distingue ejercicio vs proyecto
-    const list = isExercise ? GIT_EXERCISES : GIT_PROJECTS; // Catálogo activo
-    const curIdx = list.findIndex(item => item.path.toLowerCase() === relFromGit.toLowerCase()); // Posición actual
-    const current = curIdx !== -1 ? list[curIdx] : null; // Elemento actual
+    // Determina si la vista actual pertenece a ejercicios/evaluaciones o a proyectos.
+    const isExercise = /^(ejercicios|evaluaciones)\//i.test(relFromGit);
+    // Selecciona la lista de navegación correspondiente al tipo de vista.
+    const list = isExercise ? GIT_EXERCISES : GIT_PROJECTS;
+    // Busca la posición exacta de la página actual comparando sin distinguir mayúsculas/minúsculas.
+    const curIdx = list.findIndex(item => item.path.toLowerCase() === relFromGit.toLowerCase());
+    // Obtiene el descriptor del elemento actual o null si no figura en la lista.
+    const current = curIdx !== -1 ? list[curIdx] : null;
 
-    let isGitOnly = false; // Respeta filtro si el usuario filtró solo Git
+    // Comprueba si el usuario activó el filtro exclusivo de Git en la sesión actual.
+    let isGitOnly = false;
     try { isGitOnly = sessionStorage.getItem('cursoProjectScope') === 'git'; } catch (_) {}
 
-    let prevItem = curIdx > 0 ? list[curIdx - 1] : null; // Elemento anterior
-    let nextItem = curIdx !== -1 && curIdx < list.length - 1 ? list[curIdx + 1] : null; // Elemento siguiente
+    // Calcula el elemento anterior y el siguiente dentro de la secuencia elegida.
+    let prevItem = curIdx > 0 ? list[curIdx - 1] : null;
+    let nextItem = curIdx !== -1 && curIdx < list.length - 1 ? list[curIdx + 1] : null;
 
-    // Conecta el último proyecto de Git con el primero de HTML y CSS cuando no está filtrado
+    // Conecta el último proyecto de Git con el primero de HTML y CSS cuando no hay filtro exclusivo de Git.
     if (!isExercise && curIdx === list.length - 1 && !isGitOnly) {
         nextItem = { path: '../HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html', label: 'HTML/CSS: Accordion' };
     }
-    // La evaluación cierra la secuencia de Git antes de ofrecer el paso a HTML y CSS.
+    // Conecta la evaluación final de Git con el primer ejercicio de HTML y CSS.
     if (isExercise && curIdx === list.length - 1) {
         nextItem = { path: '../HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' };
     }
 
-    // Helper para construir enlaces seguros en el HUD
+    // Construye un enlace seguro del HUD usando textContent para evitar interpretación HTML.
     const makeBtn = (href, text, titleAttr = '') => {
-        const a = document.createElement('a'); // Crea enlace
-        a.className = 'ej-hud-btn'; // Aplica estilo de botón HUD
-        a.href = href; // Asigna destino
-        a.textContent = text; // Texto seguro
-        if (titleAttr) a.title = titleAttr; // Tooltip opcional
-        return a; // Retorna nodo
+        // Crea el elemento <a>.
+        const a = document.createElement('a');
+        // Aplica la clase visual de botón del HUD.
+        a.className = 'ej-hud-btn';
+        // Asigna el destino ya codificado.
+        a.href = href;
+        // Inserta el texto visible de forma segura.
+        a.textContent = text;
+        // Añade atributo title solo cuando se proporciona texto descriptivo.
+        if (titleAttr) a.title = titleAttr;
+        // Devuelve el nodo listo para insertar en el contenedor HUD.
+        return a;
     };
 
-    // Construye la cápsula flotante en la esquina inferior derecha
-    const hud = document.createElement('div'); // Contenedor HUD
+    // Crea la cápsula flotante principal en la esquina inferior derecha.
+    const hud = document.createElement('div');
     hud.className = 'ej-hud';
 
-    const titleEl = document.createElement('span'); // Etiqueta con nombre actual
+    // Crea la etiqueta con el título del ejercicio o proyecto actual.
+    const titleEl = document.createElement('span');
     titleEl.className = 'ej-hud-title';
     titleEl.textContent = `🔀 ${current ? current.label : document.title}`;
     hud.appendChild(titleEl);
 
+    // Inserta el botón "Anterior" si existe un elemento previo en la secuencia.
     if (prevItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + prevItem.path), `⬅ ${prevItem.label}`, `Anterior: ${prevItem.label}`));
+    // Construye el parámetro ?doc=... para abrir directamente la guía asociada en el visor de apuntes.
     const docQuery = current?.doc ? `?doc=${encodeURIComponent(current.doc)}` : '';
+    // Añade el enlace directo a los apuntes del curso.
     hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Documentacion/index.html`) + docQuery, '📘 Apuntes'));
+    // Añade el enlace al índice de Ejercicios o de Proyectos según corresponda.
     if (isExercise) {
         hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
     } else {
         hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Proyectos/index.html`), '🚀 Proyectos'));
     }
+    // Añade el enlace de retorno al portal principal de la academia.
     hud.appendChild(makeBtn(encodeURI(`${toPortalRoot}index.html`), '🏠 Portal'));
+    // Inserta el botón "Siguiente" si existe un paso posterior.
     if (nextItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + nextItem.path), `${nextItem.label} ➡`, `Siguiente: ${nextItem.label}`));
 
-    document.body.appendChild(hud); // Inserta el HUD al final del body
+    // Inserta el HUD al final del <body> una vez construido por completo.
+    document.body.appendChild(hud);
 })();

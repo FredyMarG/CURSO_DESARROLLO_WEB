@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
+    <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body data-git-module="08. Pull Requests y Colaboracion" class="mode-presentation">
@@ -90,7 +91,7 @@
                 <h2 class="slide-title">¿Qué es un Pull Request (PR)?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Un <strong>Pull Request</strong> (en GitHub) es una solicitud para revisar y fusionar los commits de tu rama (ej. <code>feat/login</code>) hacia una rama destino (ej. <code>main</code>). Antes de fusionar, el equipo puede comentar líneas, sugerir cambios y ejecutar pruebas automáticas.</p>
+                <p class="git-slide-intro">Un <strong>Pull Request</strong> (en GitHub) es una solicitud para revisar y fusionar los commits de tu rama (ej. <code>feat/login</code>) hacia una rama destino (ej. <code>main</code>). Antes de fusionar, el equipo puede comentar líneas, sugerir cambios y ejecutar pruebas automáticas.</p>
             </div>
         </section>
 
@@ -101,7 +102,7 @@
                 <h2 class="slide-title">Ciclo de vida de un PR en equipo</h2>
             </div>
             <div class="glass-card">
-                <ol style="line-height:1.85;padding-left:20px;">
+                <ol class="git-slide-list">
           <li>Creas rama desde <code>main</code> actualizada: <code>git switch -c feat/buscador</code>.</li>
           <li>Haces commits claros y ejecutas pruebas locales.</li>
           <li>Subes tu rama: <code>git push -u origin feat/buscador</code>.</li>
@@ -119,7 +120,7 @@
                 <h2 class="slide-title">Fork + Upstream para proyectos externos</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Cuando no tienes permiso de escritura en un repositorio de terceros:</p>
+                <p class="git-slide-intro">Cuando no tienes permiso de escritura en un repositorio de terceros:</p>
         <pre class="code-box"><code># 1. Haces Fork en GitHub (copia en tu cuenta)
 # 2. Clonas TU fork:
 git clone https://github.com/tu-usuario/proyecto.git
@@ -137,7 +138,7 @@ git fetch upstream &amp;&amp; git merge upstream/main</code></pre>
                 <h2 class="slide-title">Issues y palabras clave de cierre</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Si el PR apunta a la rama predeterminada, puedes vincular el issue con una palabra de cierre. GitHub lo cierra cuando el PR se integra en esa rama.</p>
+                <p class="git-slide-intro">Si el PR apunta a la rama predeterminada, puedes vincular el issue con una palabra de cierre. GitHub lo cierra cuando el PR se integra en esa rama.</p>
         <pre class="code-box"><code>Closes #42
 Fixes #18
 Resolves #7</code></pre>
@@ -151,7 +152,7 @@ Resolves #7</code></pre>
                 <h2 class="slide-title">Buenas prácticas en Code Review</h2>
             </div>
             <div class="glass-card">
-                <ul style="line-height:1.8;padding-left:20px;">
+                <ul class="git-slide-list">
           <li>Haz PRs pequeños (más rápidos y fáciles de revisar sin errores).</li>
           <li>Comenta el código, nunca ataques a la persona.</li>
           <li>Explica el "por qué" cuando sugieras una alternativa.</li>
@@ -167,7 +168,7 @@ Resolves #7</code></pre>
                 <h2 class="slide-title">Qué debe incluir la descripción de tu PR</h2>
             </div>
             <div class="glass-card">
-                <ul style="line-height:1.8;padding-left:20px;">
+                <ul class="git-slide-list">
           <li><strong>Resumen:</strong> qué problema resuelve o qué funcionalidad agrega.</li>
           <li><strong>Cómo probarlo:</strong> pasos exactos o comando de tests.</li>
           <li><strong>Capturas:</strong> si hay cambios visuales en HTML/CSS.</li>
@@ -182,14 +183,14 @@ Resolves #7</code></pre>
                 <h2 class="slide-title">Simulador: Constructor de Pull Request Profesional</h2>
             </div>
             <div class="glass-card">
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px;">
+                <div class="git-sim-grid">
       <!-- Las etiquetas identifican los campos sin depender de los ejemplos iniciales. -->
-      <label>Título del PR <input id="prTitle" value="feat: agrega filtro de tareas completadas" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
-      <label>Número de issue <input id="prIssue" type="text" inputmode="numeric" pattern="[1-9][0-9]*" value="14" aria-describedby="prHint" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
+      <label>Título del PR <input id="prTitle" value="feat: agrega filtro de tareas completadas" class="git-sim-control"></label>
+      <label>Número de issue <input id="prIssue" type="text" inputmode="numeric" pattern="[1-9][0-9]*" value="14" aria-describedby="prHint" class="git-sim-control"></label>
       <label><input id="prVerified" type="checkbox"> He revisado y probado el cambio</label>
     </div>
     <p id="prHint" role="status"></p>
-    <pre id="prPreview" class="code-box" style="min-height:130px;white-space:pre-wrap;"></pre>
+    <pre id="prPreview" class="code-box git-sim-state-pre"></pre>
             </div>
         </section>
 
@@ -242,26 +243,33 @@ Resolves #7</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
             </div>
-            <div class="lab-panel">
+            <div class="git-terminal-lab">
+                <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+            </div>
+            <details class="git-optional-box">
+                <summary class="git-optional-summary">Ampliación opcional: visor técnico interno (requiere nociones previas de HTML y JavaScript)</summary>
+                <p class="git-subnote">No necesitas entender ni editar este bloque para dominar Git. Se ejecuta aislado dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code>.</p>
+                <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = [&quot;1. Fork en GitHub&quot;, &quot;2. git clone &lt;tu-fork&gt;&quot;, &quot;3. git remote add upstream &lt;original&gt;&quot;, &quot;4. git switch -c fix/docs&quot;, &quot;5. git push -u origin fix/docs&quot;, &quot;6. Abrir Pull Request&quot;].join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;">Flujo Fork + Upstream</button>
-                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const checks = [&quot;¿El PR es pequeño y enfocado?&quot;, &quot;¿Pasaron las pruebas?&quot;, &quot;¿Sin secretos ni console.log olvidados?&quot;];
   document.getElementById(&quot;out&quot;).innerHTML = checks.map(c =&gt; `&lt;div&gt;☑️ ${c}&lt;/div&gt;`).join(&quot;&quot;);
 &lt;/script&gt;">Checklist Code Review</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = [&quot;1. Fork en GitHub&quot;, &quot;2. git clone &lt;tu-fork&gt;&quot;, &quot;3. git remote add upstream &lt;original&gt;&quot;, &quot;4. git switch -c fix/docs&quot;, &quot;5. git push -u origin fix/docs&quot;, &quot;6. Abrir Pull Request&quot;].join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
+            </details>
         </section>
     </main>
 

@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** migración estructural de **Auditoría 08** sobre `63ecc43323f4dc62bb108486a5c18653d49428ba` (**rutas únicas oficiales, `01-repositorio-personal`, reubicación `02`–`06`, `Evaluaciones/` unificada, `cherry-pick.js` y `catalog.json` con `0` advertencias**).
+- **Commit de referencia actual:** atención a **Auditoría 10** sobre `921bbc854b9f491ddea70990cd38e18a1fa62a8b` (`H-041`–`H-044`, `MATRIZ_PEDAGOGICA_GIT.md`, limpieza de `style=` y `#labEditor` en módulos `03`–`09`, y comentarios línea por línea en `git-portal.css`, `git-slides-extras.css`, `git-diagramas.js`, `git-hud.js`).
 - **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` — **Migración estructural completada (`H-028`, `H-029`, `H-032`)**; pendientes `H-030` y `H-031` (comentarios línea por línea en `Recursos/` y pulido progresivo de módulos `03`–`13`).
-- **Responsable actual:** Antigravity (`IA ejecutora`) en la publicación de la migración; **siguiente responsable:** ChatGPT (`IA auditora`) para validar la migración estructural antes de continuar con `H-030`/`H-031` y módulos `03`–`13`.
-- **Siguiente acción exacta:** auditoría independiente por ChatGPT del commit de migración en `main` y autorización para continuar con el pulido de `Recursos/` y módulos `03`–`13`.
+- **Curso en foco:** `GIT y GITHUB` — **Pendiente de auditoría independiente** (`H-028`, `H-029`, `H-032`, `H-041`–`H-044` resueltos en lo técnico; `H-030` y `H-031` en progreso en `9` vistas restantes y resto de `Recursos/JS`).
+- **Responsable actual:** Antigravity (`IA ejecutora`) en el cierre de este lote; **siguiente responsable:** ChatGPT (`IA auditora`) para revisión integral y detalle de `H-033`–`H-040` si aplica.
+- **Siguiente acción exacta:** completar `H-030` en las `9` vistas restantes y `H-031` en el resto de `GIT y GITHUB/Recursos/` tras revisión de ChatGPT.
 
 ---
 

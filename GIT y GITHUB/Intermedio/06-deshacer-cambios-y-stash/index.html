@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
+    <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body data-git-module="06. Deshacer Cambios y Stash" class="mode-presentation">
@@ -90,7 +91,7 @@
                 <h2 class="slide-title">Guardar trabajo sin terminar con git stash</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Si estás a mitad de una tarea y necesitas cambiar urgente a otra rama sin hacer un commit sucio, usa <code>git stash</code>:</p>
+                <p class="git-slide-intro">Si estás a mitad de una tarea y necesitas cambiar urgente a otra rama sin hacer un commit sucio, usa <code>git stash</code>:</p>
         <pre class="code-box"><code>git stash push -m "wip: estilos del modal"
 git stash list          # Ver pila de stashes
 git stash pop           # Recupera el último y lo borra de la pila
@@ -120,7 +121,7 @@ git restore index.html</code></pre>
                 <h2 class="slide-title">git commit --amend</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">¿Olvidaste un archivo o escribiste mal el mensaje del último commit (que aún no has subido)?</p>
+                <p class="git-slide-intro">¿Olvidaste un archivo o escribiste mal el mensaje del último commit (que aún no has subido)?</p>
         <pre class="code-box"><code>git add archivo-olvidado.js
 git commit --amend -m "feat: mensaje corregido"</code></pre>
             </div>
@@ -151,7 +152,7 @@ git commit --amend -m "feat: mensaje corregido"</code></pre>
                 <h2 class="slide-title">git revert: la forma segura en main</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Si el commit erróneo <strong>ya fue subido a GitHub</strong> y otras personas lo tienen, <strong>no uses reset</strong> (reescribe historia). Usa <code>git revert</code>, que crea un <strong>nuevo commit</strong> haciendo exactamente lo opuesto:</p>
+                <p class="git-slide-intro">Si el commit erróneo <strong>ya fue subido a GitHub</strong> y otras personas lo tienen, <strong>no uses reset</strong> (reescribe historia). Usa <code>git revert</code>, que crea un <strong>nuevo commit</strong> haciendo exactamente lo opuesto:</p>
         <pre class="code-box"><code>git revert &lt;hash-del-commit&gt;
 git push origin main</code></pre>
             </div>
@@ -164,7 +165,7 @@ git push origin main</code></pre>
                 <h2 class="slide-title">git reflog: el salvavidas final</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Incluso después de un <code>reset --hard</code>, Git recuerda dónde estuvo <code>HEAD</code> durante unos días en el <code>reflog</code>:</p>
+                <p class="git-slide-intro">Incluso después de un <code>reset --hard</code>, Git recuerda dónde estuvo <code>HEAD</code> durante unos días en el <code>reflog</code>:</p>
         <pre class="code-box"><code>git reflog
 # Localiza el hash previo y recupera:
 git switch -c rescate &lt;hash&gt;</code></pre>
@@ -177,13 +178,13 @@ git switch -c rescate &lt;hash&gt;</code></pre>
                 <h2 class="slide-title">Simulador: Elige reset (--soft / --mixed / --hard) vs revert</h2>
             </div>
             <div class="glass-card">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <div class="git-sim-actions">
       <button type="button" class="preset-btn" data-undo="soft">reset --soft HEAD~1</button>
       <button type="button" class="preset-btn" data-undo="mixed">reset --mixed HEAD~1</button>
       <button type="button" class="preset-btn" data-undo="hard">reset --hard HEAD~1</button>
       <button type="button" class="preset-btn" data-undo="revert">git revert c002</button>
     </div>
-    <pre id="undoOut" role="status" class="code-box" style="min-height:120px;line-height:1.7;"></pre>
+    <pre id="undoOut" role="status" class="code-box git-sim-state"></pre>
             </div>
         </section>
 
@@ -236,9 +237,15 @@ git switch -c rescate &lt;hash&gt;</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
             </div>
-            <div class="lab-panel">
+            <div class="git-terminal-lab">
+                <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+            </div>
+            <details class="git-optional-box">
+                <summary class="git-optional-summary">Ampliación opcional: visor técnico interno (requiere nociones previas de HTML y JavaScript)</summary>
+                <p class="git-subnote">No necesitas entender ni editar este bloque para dominar Git. Se ejecuta aislado dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code>.</p>
+                <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const casos = [
     &quot;Cambio sin git add -&gt; git restore archivo&quot;,
@@ -248,14 +255,14 @@ git switch -c rescate &lt;hash&gt;</code></pre>
   ];
   document.getElementById(&quot;out&quot;).innerHTML = casos.map(c =&gt; `&lt;div&gt;• ${c}&lt;/div&gt;`).join(&quot;&quot;);
 &lt;/script&gt;">Selector de comando para deshacer</button>
-                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const stack = [&quot;stash@{0}: WIP en feat/auth&quot;, &quot;stash@{1}: WIP en estilos&quot;];
   document.getElementById(&quot;out&quot;).innerHTML = stack.join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;">Pila de git stash</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const casos = [
     &quot;Cambio sin git add -&gt; git restore archivo&quot;,
@@ -268,6 +275,7 @@ git switch -c rescate &lt;hash&gt;</code></pre>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
+            </details>
         </section>
     </main>
 

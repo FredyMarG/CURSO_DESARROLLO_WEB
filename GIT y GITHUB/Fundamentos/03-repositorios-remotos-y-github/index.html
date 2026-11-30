@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
+    <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body data-git-module="03. Repositorios Remotos y GitHub" class="mode-presentation">
@@ -90,7 +91,7 @@
                 <h2 class="slide-title">Conectar un repositorio local con GitHub</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Cuando ya empezaste un proyecto en tu PC y creas un repositorio vacío en GitHub, los conectas con <code>git remote add origin</code>:</p>
+                <p class="git-slide-intro">Cuando ya empezaste un proyecto en tu PC y creas un repositorio vacío en GitHub, los conectas con <code>git remote add origin</code>:</p>
         <pre class="code-box"><code># 1. Ver remotos actuales
 git remote -v
 
@@ -109,11 +110,11 @@ git push -u origin main</code></pre>
                 <h2 class="slide-title">Descargar proyectos existentes con git clone</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Si el repositorio ya existe en GitHub (por ejemplo, al cambiar de computadora o empezar en un equipo), usa <code>git clone</code>:</p>
+                <p class="git-slide-intro">Si el repositorio ya existe en GitHub (por ejemplo, al cambiar de computadora o empezar en un equipo), usa <code>git clone</code>:</p>
         <pre class="code-box"><code>git clone https://github.com/usuario/proyecto.git
 cd proyecto
 npm install   # Recuerda: node_modules NO se sube a GitHub</code></pre>
-        <p style="line-height:1.65;margin-top:10px;"><code>git clone</code> descarga el código, todo el historial <code>.git</code> y configura automáticamente <code>origin</code>.</p>
+        <p class="git-slide-note"><code>git clone</code> descarga el código, todo el historial <code>.git</code> y configura automáticamente <code>origin</code>.</p>
             </div>
         </section>
 
@@ -142,12 +143,12 @@ npm install   # Recuerda: node_modules NO se sube a GitHub</code></pre>
                 <h2 class="slide-title">¿Por qué GitHub rechaza mi push ("non-fast-forward")?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Si alguien más (o tú desde otra PC / desde la web de GitHub) hizo un commit en <code>main</code>, GitHub rechaza tu <code>git push</code> para no borrar historia ajena.</p>
+                <p class="git-slide-intro">Si alguien más (o tú desde otra PC / desde la web de GitHub) hizo un commit en <code>main</code>, GitHub rechaza tu <code>git push</code> para no borrar historia ajena.</p>
         <pre class="code-box"><code># Solución segura: trae e integra primero lo remoto
 git pull origin main
 # Resuelve conflictos si los hubiera, luego sube:
 git push origin main</code></pre>
-        <p style="line-height:1.65;margin-top:10px;"><strong>Evita <code>git push --force</code></strong> en ramas compartidas como <code>main</code>.</p>
+        <p class="git-slide-note"><strong>Evita <code>git push --force</code></strong> en ramas compartidas como <code>main</code>.</p>
             </div>
         </section>
 
@@ -158,8 +159,8 @@ git push origin main</code></pre>
                 <h2 class="slide-title">El poder de un buen README.md</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">GitHub muestra automáticamente el archivo <code>README.md</code> en la portada de tu repositorio. Todo proyecto del curso debería incluir:</p>
-        <ul style="line-height:1.8;padding-left:20px;">
+                <p class="git-slide-intro">GitHub muestra automáticamente el archivo <code>README.md</code> en la portada de tu repositorio. Todo proyecto del curso debería incluir:</p>
+        <ul class="git-slide-list">
           <li>Título y descripción breve de qué resuelve el proyecto.</li>
           <li>Requisitos e instalación (<code>git clone</code>, <code>npm install</code>).</li>
           <li>Cómo ejecutarlo (<code>npm start</code>, <code>npm test</code>).</li>
@@ -175,7 +176,7 @@ git push origin main</code></pre>
                 <h2 class="slide-title">Checklist antes de hacer push</h2>
             </div>
             <div class="glass-card">
-                <ul style="line-height:1.8;padding-left:20px;">
+                <ul class="git-slide-list">
           <li>Ejecuta <code>git status</code> para comprobar que no subes archivos no deseados.</li>
           <li>Revisa que <code>.env</code> y <code>node_modules</code> estén ignorados.</li>
           <li>Haz <code>git pull</code> antes de empezar a trabajar cada día.</li>
@@ -190,13 +191,13 @@ git push origin main</code></pre>
                 <h2 class="slide-title">Simulador: Sincronización Local vs Origin (GitHub)</h2>
             </div>
             <div class="glass-card">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <div class="git-sim-actions">
       <button type="button" class="preset-btn" id="remLocalCommit">+ Commit Local</button>
       <button type="button" class="preset-btn" id="remPush">git push origin main</button>
       <button type="button" class="preset-btn" id="remTeamCommit">+ Commit en GitHub (otro dev)</button>
       <button type="button" class="preset-btn" id="remPull">git pull origin main</button>
     </div>
-    <div id="remStage" class="code-box" style="min-height:130px;line-height:1.7;"></div>
+    <div id="remStage" class="code-box git-sim-state"></div>
             </div>
         </section>
 
@@ -249,9 +250,15 @@ git push origin main</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
             </div>
-            <div class="lab-panel">
+            <div class="git-terminal-lab">
+                <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+            </div>
+            <details class="git-optional-box">
+                <summary class="git-optional-summary">Ampliación opcional: visor técnico interno (requiere nociones previas de HTML y JavaScript)</summary>
+                <p class="git-subnote">No necesitas entender ni editar este bloque para dominar Git. Se ejecuta aislado dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code>.</p>
+                <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const pasos = [
     &quot;git init&quot;,
@@ -269,7 +276,7 @@ git push origin main</code></pre>
 &lt;/script&gt;">Plantilla README.md</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const pasos = [
     &quot;git init&quot;,
@@ -284,6 +291,7 @@ git push origin main</code></pre>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
+            </details>
         </section>
     </main>
 

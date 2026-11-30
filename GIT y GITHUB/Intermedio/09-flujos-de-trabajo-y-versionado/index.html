@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
+    <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body data-git-module="09. Flujos de Trabajo y Versionado" class="mode-presentation">
@@ -90,8 +91,8 @@
                 <h2 class="slide-title">GitHub Flow (ideal para web y despliegue continuo)</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Es el flujo más usado hoy en desarrollo web moderno por su simplicidad:</p>
-        <ol style="line-height:1.85;padding-left:20px;">
+                <p class="git-slide-intro">Es el flujo más usado hoy en desarrollo web moderno por su simplicidad:</p>
+        <ol class="git-slide-list">
           <li><code>main</code> siempre está lista para producción.</li>
           <li>Cada tarea parte de <code>main</code> en una rama descriptiva.</li>
           <li>Se abre Pull Request, se revisa y se ejecutan tests.</li>
@@ -127,8 +128,8 @@
                 <h2 class="slide-title">Versionado Semántico (SemVer): MAJOR.MINOR.PATCH</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Todo proyecto serio (y todo paquete en <code>npm</code>) usa el formato <code>X.Y.Z</code>:</p>
-        <ul style="line-height:1.8;padding-left:20px;">
+                <p class="git-slide-intro">Todo proyecto serio (y todo paquete en <code>npm</code>) usa el formato <code>X.Y.Z</code>:</p>
+        <ul class="git-slide-list">
           <li><strong>MAJOR (1.0.0 → 2.0.0):</strong> cambios incompatibles (<em>breaking changes</em>).</li>
           <li><strong>MINOR (1.0.0 → 1.1.0):</strong> nueva funcionalidad compatible hacia atrás.</li>
           <li><strong>PATCH (1.0.0 → 1.0.1):</strong> corrección de errores compatible.</li>
@@ -151,7 +152,7 @@ git tag
 
 # Publicar el tag en el remoto
 git push origin v1.0.0</code></pre>
-                <p style="line-height:1.65;">La etiqueta fija la revisión publicada. En GitHub puedes crear un Release a partir de esa etiqueta para añadir notas y archivos descargables.</p>
+                <p class="git-slide-text">La etiqueta fija la revisión publicada. En GitHub puedes crear un Release a partir de esa etiqueta para añadir notas y archivos descargables.</p>
             </div>
         </section>
 
@@ -180,8 +181,8 @@ git push origin v1.0.0</code></pre>
                 <h2 class="slide-title">Tu flujo desde hoy en el curso</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Ya tienes la base completa de Git y GitHub. Aplícala mientras avanzas por <strong>HTML y CSS, JavaScript y Node.js</strong>:</p>
-        <ul style="line-height:1.8;padding-left:20px;">
+                <p class="git-slide-intro">Ya tienes la base completa de Git y GitHub. Aplícala mientras avanzas por <strong>HTML y CSS, JavaScript y Node.js</strong>:</p>
+        <ul class="git-slide-list">
           <li>Crea un repositorio por proyecto integrador.</li>
           <li>Usa <code>.gitignore</code> y mensajes claros en cada avance.</li>
           <li>Practica ramas para nuevas pantallas o endpoints.</li>
@@ -195,13 +196,13 @@ git push origin v1.0.0</code></pre>
                 <h2 class="slide-title">Simulador: Calculadora SemVer + Comando git tag</h2>
             </div>
             <div class="glass-card">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <div class="git-sim-actions">
       <button type="button" class="preset-btn" data-bump="patch">fix: corrige bug (PATCH)</button>
       <button type="button" class="preset-btn" data-bump="minor">feat: nueva función (MINOR)</button>
       <button type="button" class="preset-btn" data-bump="major">feat!: cambio incompatible (MAJOR)</button>
       <button type="button" class="preset-btn" id="svReset">Reiniciar v1.0.0</button>
     </div>
-    <div id="svOut" class="code-box" style="min-height:110px;line-height:1.7;"></div>
+    <div id="svOut" class="code-box git-sim-state"></div>
             </div>
         </section>
 
@@ -254,25 +255,32 @@ git push origin v1.0.0</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
             </div>
-            <div class="lab-panel">
+            <div class="git-terminal-lab">
+                <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+            </div>
+            <details class="git-optional-box">
+                <summary class="git-optional-summary">Ampliación opcional: visor técnico interno (requiere nociones previas de HTML y JavaScript)</summary>
+                <p class="git-subnote">No necesitas entender ni editar este bloque para dominar Git. Se ejecuta aislado dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code>.</p>
+                <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = &quot;&lt;strong&gt;GitHub Flow:&lt;/strong&gt; main + feat/* + PR (rápido, web)&lt;br&gt;&lt;strong&gt;Git Flow:&lt;/strong&gt; main + develop + release/* + hotfix/* (versiones programadas)&quot;;
 &lt;/script&gt;">Comparador GitHub Flow vs Git Flow</button>
-                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch main&quot;, &quot;git pull origin main&quot;, &quot;git tag -a v1.0.0 -m \&quot;Release inicial\&quot;&quot;, &quot;git push origin v1.0.0&quot;].join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;">Publicar Release v1.0.0</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&quot;out&quot;).innerHTML = &quot;&lt;strong&gt;GitHub Flow:&lt;/strong&gt; main + feat/* + PR (rápido, web)&lt;br&gt;&lt;strong&gt;Git Flow:&lt;/strong&gt; main + develop + release/* + hotfix/* (versiones programadas)&quot;;
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
+            </details>
         </section>
     </main>
 

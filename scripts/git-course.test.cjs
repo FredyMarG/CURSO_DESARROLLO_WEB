@@ -364,4 +364,8 @@ test('la migración de Auditoría 08 eliminó rutas duplicadas y separó Proyect
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/rubrica.json')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/cherry-pick.js')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/estilos.css')), false);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Recursos/CSS/git-portal.css')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Recursos/CSS/git-slides-extras.css')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'Documentacion/Gestion/MATRIZ_PEDAGOGICA_GIT.md')), true);
 });

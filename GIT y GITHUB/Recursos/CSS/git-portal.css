@@ -1,7 +1,8 @@
 /*
  * Hoja de estilos propia del índice principal de Git y GitHub (GIT y GITHUB/index.html).
- * Eleva la presentación visual al estándar Mega-Portal de la academia (HTML y CSS / Proyectos),
- * manteniendo compatibilidad total con course-layout.css, funcionamiento 100% offline y diseño responsivo.
+ * Ubicada en Recursos/CSS/git-portal.css para mantener limpia la raíz del curso (H-041).
+ * Todas las declaraciones están comentadas línea por línea (H-042).
+ * Compatible con course-layout.css, funcionamiento 100% offline, teclado y movimiento reducido.
  */
 
 /* Variables locales del tema oscuro coral Git para mantener coherencia visual y alto contraste. */
@@ -11,7 +12,7 @@
     /* Superficie translúcida para tarjetas y paneles con efecto cristal. */
     --git-card: rgba(16, 24, 42, 0.86);
     /* Borde sutil para delimitar tarjetas y botones sin saturar la vista. */
-    --git-border: rgba(255, 255, 255, 0.12);
+    --git-border: rgba(255, 255, 255, 0.14);
     /* Acento principal coral característico de Git. */
     --git-primary: #f05032;
     /* Acento secundario ámbar cálido para degradados e insignias. */
@@ -22,8 +23,8 @@
     --git-emerald: #10b981;
     /* Color de texto principal claro de alto contraste. */
     --git-text: #f1f5f9;
-    /* Color secundario para subtítulos y descripciones. */
-    --git-muted: #94a3b8;
+    /* Color secundario con contraste suficiente sobre fondo oscuro (#070a13 / #10182a). */
+    --git-muted: #cbd5e1;
 }
 
 /* Fondo general del portal del curso Git y GitHub sobre la clase compartida course-page. */
@@ -68,7 +69,7 @@ body.course-page {
     left: -120px;
 }
 
-/* Halo inferior derecho en tono índigo/cian para equilibrar el fondo. */
+/* Halo inferior derecho en tono cian profundo para equilibrar el fondo. */
 .bg-glow-2 {
     /* Dimensiona el segundo halo en 400 píxeles de ancho. */
     width: 400px;
@@ -104,7 +105,7 @@ body.course-page {
     margin: 0 0 22px;
     /* Usa la superficie translúcida estilo Mega-Portal. */
     background: var(--git-card);
-    /* Aplica borde fino uniforme coherente con HTML y CSS / Proyectos. */
+    /* Aplica borde fino uniforme coherente con los demás módulos. */
     border: 1px solid var(--git-border);
     /* Redondea las esquinas en 18 píxeles. */
     border-radius: 18px;
@@ -168,9 +169,9 @@ body.course-page {
     color: var(--git-text);
     /* Borde fino coherente con el sistema de tarjetas. */
     border: 1px solid var(--git-border);
-    /* Esquinas redondeadas a 10 píxeles como en HTML y CSS. */
+    /* Esquinas redondeadas a 10 píxeles. */
     border-radius: 10px;
-    /* Relleno táctil amplio (combinado con min-height accesible). */
+    /* Relleno táctil amplio. */
     padding: 8px 14px;
     /* Tamaño de letra legible. */
     font-size: 0.88rem;
@@ -178,11 +179,11 @@ body.course-page {
     font-weight: 600;
     /* Quita el subrayado clásico de enlace para aspecto de botón. */
     text-decoration: none;
-    /* Transición suave de color y borde al interactuar. */
+    /* Transición suave de color, borde y elevación al interactuar. */
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-/* Estado hover/focus de los botones de navegación. */
+/* Estado hover de los botones de navegación. */
 .git-portal-main .git-pill-btn:hover {
     /* Ilumina el borde en coral Git. */
     border-color: var(--git-primary);
@@ -238,7 +239,7 @@ body.course-page {
     line-height: 1.15;
     /* Margen inferior antes del subtítulo. */
     margin: 0 0 12px;
-    /* Degradado de coral a ámbar y cian aplicado al texto. */
+    /* Degradado de blanco a ámbar y cian aplicado al texto. */
     background: linear-gradient(135deg, #ffffff 20%, #fb923c 65%, #38bdf8 100%);
     /* Recorta el fondo a la silueta del texto en Chromium/WebKit. */
     -webkit-background-clip: text;
@@ -254,7 +255,7 @@ body.course-page {
     max-width: 720px;
     /* Centra horizontalmente y deja 16 px debajo. */
     margin: 0 auto 16px;
-    /* Usa el tono gris azulado suave para jerarquía secundaria. */
+    /* Usa tono gris azulado claro con alto contraste sobre fondo oscuro. */
     color: var(--git-muted);
     /* Tamaño levemente superior al texto base. */
     font-size: 1.04rem;
@@ -268,9 +269,11 @@ body.course-page {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     /* Separa las tarjetas por 12 píxeles. */
     gap: 12px;
-    /* Quita viñetas y relleno de lista nativa manteniendo semántica <ul>. */
+    /* Quita viñetas de lista nativa manteniendo semántica <ul>. */
     list-style: none;
+    /* Elimina relleno izquierdo de lista. */
     padding: 0;
+    /* Añade aire vertical arriba y abajo de la rejilla. */
     margin: 12px 0 16px;
 }
 
@@ -312,31 +315,45 @@ body.course-page {
 
 /* Rejilla de tarjetas de módulos sobreescribiendo la lista base de course-layout.css. */
 .git-portal-main .course-module-grid {
-    /* Distribuye tarjetas de al menos 280 píxeles en columnas responsivas. */
+    /* Activa CSS Grid para distribuir las tarjetas uniformemente. */
     display: grid;
+    /* Crea columnas automáticas de al menos 280 px de ancho. */
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     /* Separación uniforme de 16 píxeles entre tarjetas. */
     gap: 16px;
     /* Quita numeración visual externa manteniendo <ol> semántico para lectores y pruebas. */
     list-style: none;
+    /* Elimina sangría izquierda de lista ordenada. */
     padding: 0;
+    /* Deja 14 px de margen inferior debajo del grupo de nivel. */
     margin: 0 0 14px;
 }
 
 /* Tarjeta individual de módulo como enlace completo. */
 .git-portal-main .course-module-grid li a {
-    /* Convierte todo el enlace en tarjeta flexible vertical de altura completa. */
+    /* Convierte todo el enlace en contenedor Flexbox vertical. */
     display: flex;
+    /* Apila título, insignia, descripción y estado en columna. */
     flex-direction: column;
+    /* Mantiene 10 píxeles de aire entre los elementos internos. */
     gap: 10px;
+    /* Iguala la altura de todas las tarjetas de la misma fila. */
     height: 100%;
+    /* Incluye relleno y borde dentro del 100% de altura. */
     box-sizing: border-box;
+    /* Añade 18 píxeles de relleno interno cómodo. */
     padding: 18px;
+    /* Fondo oscuro translúcido para contrastar sobre .course-surface. */
     background: rgba(7, 10, 19, 0.62);
+    /* Borde fino uniforme alrededor de la tarjeta. */
     border: 1px solid var(--git-border);
+    /* Redondea las esquinas de la tarjeta a 14 píxeles. */
     border-radius: 14px;
+    /* Hereda el color de texto claro de alto contraste. */
     color: var(--git-text);
+    /* Quita el subrayado de enlace en toda la tarjeta. */
     text-decoration: none;
+    /* Transición suave para elevación, borde y fondo. */
     transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
@@ -372,62 +389,111 @@ body.course-page {
 
 /* Píldora de nivel (Fundamentos / Intermedio / Avanzado) dentro de la tarjeta. */
 .git-portal-main .course-level {
-    /* Se ajusta al ancho de su texto como insignia. */
+    /* Se ajusta al ancho de su texto como insignia alineada al inicio. */
     align-self: flex-start;
+    /* Tipografía monoespaciada consistente sin dependencias externas. */
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    /* Tamaño compacto de etiqueta. */
     font-size: 0.74rem;
+    /* Peso negrita para destacar el nivel. */
     font-weight: 700;
+    /* Relleno interno horizontal y vertical de cápsula. */
     padding: 3px 10px;
+    /* Forma completamente redondeada. */
     border-radius: 999px;
+    /* Borde cian base por defecto. */
     border: 1px solid rgba(56, 189, 248, 0.35);
+    /* Fondo cian translúcido base. */
     background: rgba(56, 189, 248, 0.12);
+    /* Texto azul claro legible. */
     color: #7dd3fc;
 }
 
 /* Color diferenciado para Fundamentos (esmeralda). */
 .git-portal-main .course-level[data-level="fundamentos"] {
-    border-color: rgba(16, 185, 129, 0.38);
-    background: rgba(16, 185, 129, 0.14);
+    /* Borde verde esmeralda translúcido. */
+    border-color: rgba(16, 185, 129, 0.42);
+    /* Fondo esmeralda tenue. */
+    background: rgba(16, 185, 129, 0.16);
+    /* Texto verde menta claro de alto contraste. */
     color: #6ee7b7;
 }
 
 /* Color diferenciado para Intermedio (ámbar). */
 .git-portal-main .course-level[data-level="intermedio"] {
-    border-color: rgba(251, 146, 60, 0.42);
-    background: rgba(251, 146, 60, 0.14);
+    /* Borde ámbar translúcido. */
+    border-color: rgba(251, 146, 60, 0.45);
+    /* Fondo ámbar tenue. */
+    background: rgba(251, 146, 60, 0.16);
+    /* Texto naranja claro de alto contraste. */
     color: #fdba74;
 }
 
-/* Color diferenciado para Avanzado (coral/púrpura). */
+/* Color diferenciado para Avanzado (coral). */
 .git-portal-main .course-level[data-level="avanzado"] {
-    border-color: rgba(240, 80, 50, 0.45);
-    background: rgba(240, 80, 50, 0.15);
+    /* Borde coral translúcido. */
+    border-color: rgba(240, 80, 50, 0.48);
+    /* Fondo coral tenue. */
+    background: rgba(240, 80, 50, 0.18);
+    /* Texto salmón claro de alto contraste. */
     color: #fca5a5;
 }
 
 /* Texto inferior de estado / progreso de la tarjeta. */
 .git-portal-main .course-module-grid small {
-    /* Alinea el indicador al pie con tono cian claro. */
+    /* Color cian brillante legible sobre el fondo oscuro de la tarjeta. */
     color: #8be8ff;
+    /* Peso seminegrita para distinguir el indicador de avance. */
     font-weight: 600;
+    /* Tamaño compacto de pie de tarjeta. */
     font-size: 0.82rem;
 }
 
 /* Rejilla de 2 columnas para las 6 tarjetas de Matriz de competencias. */
 .git-competency-grid {
-    /* Distribuye artículos de competencias en columnas responsivas. */
+    /* Activa CSS Grid para las tarjetas de competencias. */
     display: grid;
+    /* Crea columnas de al menos 300 píxeles de ancho. */
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* Mantiene 14 píxeles de separación entre tarjetas. */
     gap: 14px;
+    /* Separa la rejilla 14 píxeles del título superior. */
     margin-top: 14px;
 }
 
 /* Tarjeta individual de competencia dentro de la matriz. */
 .git-competency-grid article {
+    /* Fondo oscuro translúcido coherente con los módulos. */
     background: rgba(7, 10, 19, 0.55);
+    /* Borde fino delimitador. */
     border: 1px solid var(--git-border);
+    /* Esquinas redondeadas a 12 píxeles. */
     border-radius: 12px;
+    /* Relleno interno equilibrado. */
     padding: 16px;
+}
+
+/* Foco visible de teclado de alto contraste en toda la página del índice. */
+.git-portal-main :is(a, button, summary):focus-visible {
+    /* Contorno cian de 3 píxeles para navegación con Tab. */
+    outline: 3px solid #67e8f9;
+    /* Separa 3 píxeles el contorno respecto al borde del elemento. */
+    outline-offset: 3px;
+}
+
+/* Respeta la preferencia de movimiento reducido del sistema operativo (H-044). */
+@media (prefers-reduced-motion: reduce) {
+    .git-portal-main .git-pill-btn,
+    .git-portal-main .course-module-grid li a {
+        /* Desactiva transiciones animadas para usuarios sensibles al movimiento. */
+        transition: none;
+    }
+
+    .git-portal-main .git-pill-btn:hover,
+    .git-portal-main .course-module-grid li a:hover {
+        /* Evita desplazamientos verticales en hover cuando se prefiere movimiento reducido. */
+        transform: none;
+    }
 }
 
 /* Ajuste móvil para asegurar 1 columna limpia sin desbordamientos a 320 px. */

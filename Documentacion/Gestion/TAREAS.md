@@ -11,8 +11,9 @@
 ## Auditoría 08 — Reestructuración Integral de `GIT y GITHUB` (PRIORIDAD ABSOLUTA)
 - [x] Auditoría completa de `GIT y GITHUB` sin modificar archivos del curso (informe de 13 puntos).
 - [x] Aprobación del usuario (`"si, migr todo"`) y ejecución de migración estructural (`H-028`, `H-029`, `H-032`, `cherry-pick.js`, `catalog.json` con `0` advertencias).
-- [ ] Completar comentarios línea por línea en `GIT y GITHUB/Recursos/{CSS,JS}` y eliminar `style=` + `#labEditor` obligatorio en módulos `03`–`09` (`H-030`, `H-031`).
-- [ ] Auditoría independiente de la migración por ChatGPT antes de retomar módulos `03`–`13`.
+- [x] **Auditoría 10 (`H-041`–`H-044`) + Módulos `03`–`09` (`H-030`):** trasladado `git-portal.css` a `Recursos/CSS/`, creada `MATRIZ_PEDAGOGICA_GIT.md`, eliminados `style=` y `#labEditor` obligatorio en módulos `03`–`09` y comentados `git-portal.css`, `git-slides-extras.css`, `git-diagramas.js` y `git-hud.js`.
+- [ ] Completar `H-030` en las `9` vistas restantes (`Documentacion/index.html`, `Proyectos/index.html`, `Ejercicios/{03,09,11,12,19}`, `Proyectos/{03,06}`) y `H-031` en el resto de `GIT y GITHUB/Recursos/{CSS,JS}`.
+- [ ] Revisión por ChatGPT (incluyendo confirmación de `H-033`–`H-040`) antes de retomar pulido individual de módulos `03`–`13`.
 
 ## Fase Fundamentos (`01`–`04`) — SUSPENDIDA TEMPORALMENTE POR AUDITORÍA 08
 - [ ] **Módulo 01 (`01. Introducción y configuración`):** **REABIERTO parcialmente en Auditoría 08** en lo transversal (dependencias compartidas `Recursos/`, rutas históricas, evaluación unificada y observaciones de Auditoría 07).

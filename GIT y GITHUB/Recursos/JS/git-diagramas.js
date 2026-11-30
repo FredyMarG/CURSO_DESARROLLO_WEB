@@ -1,9 +1,21 @@
-/* Presenta los diagramas de flujo de los apuntes como relaciones legibles sin red. */
+/*
+ * Módulo compartido: git-diagramas.js
+ * Propósito: interpretar bloques Mermaid (flowchart LR/TD) dentro de los apuntes y convertirlos
+ *   en listas accesibles de relaciones legibles sin depender de red ni librerías externas.
+ * Responsabilidades:
+ *   1. Extraer etiquetas de nodos [texto] y {pregunta} junto con flechas con condición opcional.
+ *   2. Devolver el arreglo de relaciones en texto plano (o vacío si el bloque usa otra sintaxis).
+ *   3. Reemplazar los elementos .mermaid del DOM por listas <ul> con aria-label descriptivo.
+ * Dependencias: elementos .mermaid dentro del contenedor pasado a CursoGitDiagrams(container).
+ */
 (function (root) {
+    // Activa el modo estricto para prevenir errores silenciosos o variables globales accidentales.
     'use strict';
 
-    // El visor admite el subconjunto de los apuntes: A[texto], B{pregunta} y flechas con condición.
+    // Expresión regular que captura nodos con corchetes A[texto] o llaves B{pregunta} y su texto visible.
     const nodeToken = /\b([A-Za-z][A-Za-z0-9]*)\[(.*?)\]|\b([A-Za-z][A-Za-z0-9]*)\{(.*?)\}/g;
+
+    // Expresión regular que analiza cada línea de transición: origen, condición opcional y destino.
     const edgeToken = /^([A-Za-z][A-Za-z0-9]*)(?:\[.*?\]|\{.*?\})?\s*(?:--\s*(.*?)\s*)?-->\s*([A-Za-z][A-Za-z0-9]*)(?:\[.*?\]|\{.*?\})?$/;
 
     /**
@@ -12,33 +24,47 @@
      * @returns {string[]} Relaciones listas para leer. Vacío si el bloque usa otra sintaxis.
      */
     function describe(source) {
+        // Divide el bloque en la primera línea (tipo de diagrama) y el resto de líneas de aristas.
         const [kind, ...lines] = source.trim().split(/\r?\n/);
+        // Solo procesa diagramas de flujo horizontales (LR) o verticales (TD); otros formatos quedan intactos.
         if (!/^flowchart\s+(?:LR|TD)$/.test(kind)) return [];
 
-        // Primero se recopilan las etiquetas, que luego pueden aparecer solo por identificador.
+        // Primero recopila un mapa identificador -> etiqueta legible para reutilizarlo en nodos sin corchetes.
         const labels = new Map(Array.from(source.matchAll(nodeToken), match => [match[1] || match[3], match[2] || match[4]]));
+        // Filtra líneas vacías y evalúa cada línea contra el patrón de arista esperado.
         const edges = lines.filter(line => line.trim()).map(line => edgeToken.exec(line.trim()));
+        // Si alguna línea no coincide con la sintaxis soportada, aborta devolviendo arreglo vacío.
         if (edges.some(edge => !edge)) return [];
 
-        // Los extremos explican la relación aunque el lector no pueda distinguir colores ni formas.
+        // Construye frases "Origen · condición → Destino" comprensibles para lectores de pantalla y sin colores.
         return edges.map(([, from, condition, to]) =>
             (labels.get(from) || from) + (condition ? ' · ' + condition + ' → ' : ' → ') + (labels.get(to) || to));
     }
 
+    // Exporta describe en entornos Node.js/CommonJS para permitir pruebas unitarias automatizadas.
     if (typeof module === 'object' && module.exports) module.exports = describe;
+    // Si no existe document (ejecución fuera del navegador), finaliza después de exportar la función pura.
     if (!root.document) return;
+
+    // Registra la función pública que transforma todos los bloques .mermaid dentro de un contenedor dado.
     root.CursoGitDiagrams = container => {
+        // Recorre cada bloque .mermaid renderizado desde Markdown.
         for (const block of container.querySelectorAll('.mermaid')) {
+            // Calcula las relaciones textuales del bloque actual.
             const relations = describe(block.textContent);
-            // Si una guía agrega sintaxis nueva, su fuente sigue visible.
+            // Si la guía usa otra sintaxis no soportada, deja visible el texto original como respaldo.
             if (!relations.length) continue;
+            // Crea una lista semántica accesible para anunciar las relaciones del flujo.
             const list = root.document.createElement('ul');
+            // Asigna una etiqueta ARIA descriptiva para lectores de pantalla.
             list.setAttribute('aria-label', 'Relaciones del diagrama');
+            // Inserta cada relación como un elemento <li> usando textContent (evita inyección HTML).
             for (const relation of relations) {
                 const row = root.document.createElement('li');
                 row.textContent = relation;
                 list.append(row);
             }
+            // Sustituye el bloque de texto plano por la lista accesible generada.
             block.replaceChildren(list);
         }
     };

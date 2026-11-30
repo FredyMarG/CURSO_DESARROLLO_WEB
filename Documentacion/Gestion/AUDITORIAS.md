@@ -108,7 +108,22 @@
 - **Hallazgos transversales principales detectados en la auditoría sin modificaciones:**
   - `H-028` (**Rutas duplicadas**): **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** — eliminadas las `39` rutas históricas + `6` stubs redundantes + `git-route.js`; migración centralizada en `git-recorrido.js`; `validate-catalog.py` en `0` errores y `0` advertencias.
   - `H-029` (**Progresión y proyectos**): **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** — separado `Proyectos/Fundamentos/01-repositorio-personal/` con su `rubrica.json` y guía terminal; movido `02-inspector-de-gitignore-y-conventional-commits/` a `Intermedio/` con guía orientada a Git; renumerados `03`–`06`; corregida `Laboratorios/documentacion/01-guia-construccion.md`.
-  - `H-030` (**Estilos inline y laboratorios HTML/JS**): **PENDIENTE (siguiente etapa)** — `15-cherry-pick-y-git-bisect` y `02-inspector` limpiados; quedan `style=` y `#labEditor` en módulos `03`–`09` y vistas restantes.
-  - `H-031` (**Nomenclatura y comentarios**): **EN PROGRESO** — `actividad-2.js` renombrado a `cherry-pick.js` y `git-recorrido.js` comentado línea por línea; pendiente comentar línea por línea el resto de `GIT y GITHUB/Recursos/{CSS,JS}` y módulos `03`–`13`.
+  - `H-030` (**Estilos inline y laboratorios HTML/JS**): **EN PROGRESO** — eliminados todos los `style=` y `#labEditor` obligatorio en los módulos `01`–`09` mediante `Recursos/CSS/git-slides-extras.css`; quedan `style=` en `9` archivos (`Documentacion/index.html`, `Proyectos/index.html`, `Ejercicios/{03,09,11,12,19}` y `Proyectos/{03,06}`).
+  - `H-031` (**Nomenclatura y comentarios**): **EN PROGRESO** — `cherry-pick.js`, `git-recorrido.js`, `git-diagramas.js`, `git-hud.js`, `git-portal.css` y `git-slides-extras.css` comentados línea por línea; quedan pendientes los demás archivos compartidos de `GIT y GITHUB/Recursos/{CSS,JS}` y los módulos `03`–`13`.
   - `H-032` (**Evaluaciones**): **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** — eliminada `Ejercicios/evaluacion-final.html`; `Evaluaciones/avanzado.html` registrada como ruta oficial en `catalog.json`.
 - **Estado:** **MIGRACIÓN ESTRUCTURAL EJECUTADA (pendiente de auditoría independiente y de fase de pulido de módulos `03`–`13` + `Recursos/`).**
+
+---
+
+## Auditoría 10 — Control de Alcance y Cumplimiento (`921bbc8`)
+- **Commit auditado:** `921bbc854b9f491ddea70990cd38e18a1fa62a8b`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Nota sobre Auditoría 09 (`H-033`–`H-040`):** los ítems numerados `H-033`–`H-040` de la Auditoría 09 no quedaron transcritos en el historial previo de `AUDITORIAS.md`; se mantiene el registro abierto para incorporar su detalle exacto si difiere de `H-028`–`H-032` y `H-041`–`H-044`.
+
+| ID | Hallazgo | Estado | Evidencia / Archivos |
+|---|---|---|---|
+| `H-041` | Trasladar `GIT y GITHUB/estilos.css` a `Recursos/CSS/git-portal.css` y mantener limpia la raíz del curso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `GIT y GITHUB/Recursos/CSS/git-portal.css`, `GIT y GITHUB/index.html`, prueba en `scripts/git-course.test.cjs` |
+| `H-042` | Completar comentarios individuales de todas las declaraciones del nuevo CSS y revisar HTML del índice | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `GIT y GITHUB/Recursos/CSS/git-portal.css` (cada declaración comentada), `GIT y GITHUB/index.html` |
+| `H-043` | Crear matriz pedagógica oficial de los 13 módulos coherente con la matriz visual del portal | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `Documentacion/Gestion/MATRIZ_PEDAGOGICA_GIT.md` |
+| `H-044` | Validar diseño en `320`, `375`, `768`, `1024` y `1440` px, teclado, foco, contraste, movimiento reducido, offline y progreso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `@media (prefers-reduced-motion: reduce)` y `:focus-visible` en `git-portal.css`, `browser-smoke.cjs --git` (`503/503`) |
