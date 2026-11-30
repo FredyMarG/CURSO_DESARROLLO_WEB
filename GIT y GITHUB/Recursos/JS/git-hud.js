@@ -28,31 +28,31 @@
 
     // Catálogo ordenado de los 22 ejercicios canónicos y la evaluación integradora final.
     const GIT_EXERCISES = [
-        { path: 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html', label: '01. Configuración de Git', doc: 'INTRODUCCION Y CONFIGURACION.md' },
-        { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md' },
-        { path: 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html', label: '03. Simulador Terminal Git', doc: 'PRIMER REPOSITORIO.md' },
-        { path: 'Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html', label: '04. Archivos ignorados y rastreados', doc: 'PRIMER REPOSITORIO.md' },
-        { path: 'Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html', label: '05. Fetch, pull y push', doc: 'REMOTOS Y GITHUB.md' },
-        { path: 'Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html', label: '06. Comparación de versiones', doc: 'RAMAS Y MERGE.md' },
-        { path: 'Ejercicios/Intermedio/07-estrategias-de-merge/index.html', label: '07. Estrategias de merge', doc: 'RAMAS Y MERGE.md' },
-        { path: 'Ejercicios/Intermedio/08-ramas-divergentes/index.html', label: '08. Ramas divergentes', doc: 'RAMAS Y MERGE.md' },
-        { path: 'Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html', label: '09. Resolución de conflictos', doc: 'RESOLUCION DE CONFLICTOS.md' },
-        { path: 'Ejercicios/Intermedio/10-rechazo-de-push/index.html', label: '10. Rechazo de push', doc: 'REMOTOS Y GITHUB.md' },
-        { path: 'Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html', label: '11. Recuperación con stash, reset y reflog', doc: 'DESHACER Y STASH.md' },
-        { path: 'Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html', label: '12. Rebase y preparación de pull requests', doc: 'REBASE E HISTORIAL.md' },
-        { path: 'Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html', label: '13. Conventional Commits y SemVer', doc: 'FLUJOS Y VERSIONADO.md' },
-        { path: 'Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html', label: '14. Investigación con blame y grep', doc: 'GIT AVANZADO.md' },
-        { path: 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html', label: '15. Cherry-pick y Git bisect', doc: 'GIT AVANZADO.md' },
-        { path: 'Ejercicios/Avanzado/16-proteccion-de-secretos/index.html', label: '16. Protección de secretos', doc: 'SEGURIDAD Y BUENAS PRACTICAS.md' },
-        { path: 'Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html', label: '17. Diagnóstico de GitHub Actions', doc: 'GITHUB ACTIONS Y CI.md' },
-        { path: 'Ejercicios/Avanzado/18-objetos-internos-de-git/index.html', label: '18. Objetos internos de Git', doc: 'FUNCIONAMIENTO INTERNO.md' },
-        { path: 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', label: '19. Diagnóstico de staging, remoto y worktree', doc: 'FUNCIONAMIENTO INTERNO.md' },
+        { path: 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html', label: '01. Configuración de Git', doc: 'INTRODUCCION Y CONFIGURACION.md', desc: 'Diagnostica la configuración efectiva de Git, sus ámbitos y el origen de cada ajuste.' },
+        { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md', desc: 'Distingue el directorio de trabajo, el índice y HEAD para preparar cambios de forma selectiva.' },
+        { path: 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html', label: '03. Simulador Terminal Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Practica commits, ramas y estados del repositorio en una terminal Git simulada.' },
+        { path: 'Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html', label: '04. Archivos ignorados y rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Diferencia archivos rastreados, ignorados y pendientes de seguimiento.' },
+        { path: 'Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html', label: '05. Fetch, pull y push', doc: 'REMOTOS Y GITHUB.md', desc: 'Compara las operaciones fetch, pull y push para sincronizar repositorios.' },
+        { path: 'Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html', label: '06. Comparación de versiones', doc: 'RAMAS Y MERGE.md', desc: 'Compara estados y referencias para identificar qué cambios contiene cada versión.' },
+        { path: 'Ejercicios/Intermedio/07-estrategias-de-merge/index.html', label: '07. Estrategias de merge', doc: 'RAMAS Y MERGE.md', desc: 'Selecciona una estrategia de integración según el historial de las ramas.' },
+        { path: 'Ejercicios/Intermedio/08-ramas-divergentes/index.html', label: '08. Ramas divergentes', doc: 'RAMAS Y MERGE.md', desc: 'Interpreta ramas divergentes y decide cómo integrar cambios sin perder trabajo.' },
+        { path: 'Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html', label: '09. Resolución de conflictos', doc: 'RESOLUCION DE CONFLICTOS.md', desc: 'Compara versiones, resuelve conflictos de integración y verifica el resultado.' },
+        { path: 'Ejercicios/Intermedio/10-rechazo-de-push/index.html', label: '10. Rechazo de push', doc: 'REMOTOS Y GITHUB.md', desc: 'Diagnostica rechazos de push y sincroniza cambios sin sobrescribir trabajo ajeno.' },
+        { path: 'Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html', label: '11. Recuperación con stash, reset y reflog', doc: 'DESHACER Y STASH.md', desc: 'Recupera cambios y referencias mediante stash, restore, reset y reflog.' },
+        { path: 'Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html', label: '12. Rebase y preparación de pull requests', doc: 'REBASE E HISTORIAL.md', desc: 'Organiza el historial de una rama privada y prepara una revisión de cambios.' },
+        { path: 'Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html', label: '13. Conventional Commits y SemVer', doc: 'FLUJOS Y VERSIONADO.md', desc: 'Aplica Conventional Commits y determina versiones mediante SemVer.' },
+        { path: 'Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html', label: '14. Investigación con blame y grep', doc: 'GIT AVANZADO.md', desc: 'Investiga el origen de cambios y localiza contenido con blame y grep.' },
+        { path: 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html', label: '15. Cherry-pick y Git bisect', doc: 'GIT AVANZADO.md', desc: 'Selecciona commits y localiza regresiones mediante búsqueda binaria.' },
+        { path: 'Ejercicios/Avanzado/16-proteccion-de-secretos/index.html', label: '16. Protección de secretos', doc: 'SEGURIDAD Y BUENAS PRACTICAS.md', desc: 'Identifica secretos y decide cómo proteger el historial y las credenciales.' },
+        { path: 'Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html', label: '17. Diagnóstico de GitHub Actions', doc: 'GITHUB ACTIONS Y CI.md', desc: 'Diagnostica fallos de integración continua y distingue sus posibles causas.' },
+        { path: 'Ejercicios/Avanzado/18-objetos-internos-de-git/index.html', label: '18. Objetos internos de Git', doc: 'FUNCIONAMIENTO INTERNO.md', desc: 'Inspecciona objetos, referencias e índice para entender el funcionamiento interno de Git.' },
+        { path: 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', label: '19. Diagnóstico de staging, remoto y worktree', doc: 'FUNCIONAMIENTO INTERNO.md', desc: 'Diagnostica incidentes de staging, remotos y worktree sin perder cambios.' },
         // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
-        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '20. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md' },
+        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '20. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones de un archivo mediante selección interactiva de fragmentos.' },
         // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
-        { path: 'Ejercicios/Intermedio/21-revision-de-pull-request/index.html', label: '21. Revisión de cambios y Pull Request', doc: 'PULL REQUESTS.md' },
+        { path: 'Ejercicios/Intermedio/21-revision-de-pull-request/index.html', label: '21. Revisión de cambios y Pull Request', doc: 'PULL REQUESTS.md', desc: 'Revisa cambios de una rama y prepara observaciones justificadas para un pull request.' },
         // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
-        { path: 'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', label: '22. Bisect con revisiones no clasificables', doc: 'GIT AVANZADO.md' },
+        { path: 'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', label: '22. Bisect con revisiones no clasificables', doc: 'GIT AVANZADO.md', desc: 'Investiga regresiones cuando algunas revisiones no pueden clasificarse.' },
         { path: 'Evaluaciones/avanzado.html', label: 'Evaluación final' },
     ];
 
@@ -90,16 +90,20 @@
             header.className = 'git-exercise-header'; // Identifica el componente visual común.
             const badge = document.createElement('span'); // Crea la insignia de contexto.
             badge.className = 'git-exercise-badge'; // Reutiliza la forma de píldora del curso.
-            badge.textContent = 'GIT Y GITHUB · ' + level.toUpperCase(); // Comunica nivel sin depender del color.
-            const oldBadge = heading.previousElementSibling; // Detecta la insignia original contigua al título.
-            if (oldBadge?.matches('.hero-badge, .badge, .git-exercise-badge')) {
-                badge.textContent = oldBadge.textContent; // Conserva el identificador y tema originales.
-                oldBadge.hidden = true; // Evita dos insignias visibles sin eliminar el nodo existente.
-            }
-            header.append(badge); // Sitúa la insignia antes del título.
+            // El número y nivel proceden del catálogo, no de textos particulares de cada simulador.
+            const number = current?.label.match(/^\d{2}/)?.[0];
+            badge.textContent = [number ? 'EJERCICIO ' + number : 'EJERCICIO', 'GIT Y GITHUB', level.toUpperCase()].join(' · ');
+            // Oculta exclusivamente la insignia original contigua para evitar duplicados.
+            const oldBadge = heading.previousElementSibling;
+            if (oldBadge?.matches('.hero-badge, .badge, .git-exercise-badge')) oldBadge.hidden = true;
+            // Conserva el h1 original y añade la descripción específica del catálogo como texto seguro.
+            const description = document.createElement('p');
+            description.className = 'git-exercise-description';
+            description.textContent = current?.desc || '';
+            header.append(badge);
             // Mueve solo el título cuando es hijo directo de main; los simuladores con título interno conservan su DOM.
             if (heading.parentElement === main) {
-                header.append(heading); // Mueve el nodo real sin recrearlo.
+                header.append(heading, description); // Conserva título y descripción en la misma cabecera.
                 main.prepend(header); // La cabecera queda fuera de las tarjetas, como en JS 09.
                 const introduction = document.createElement('section'); // Tarjeta equivalente a .enunciado.
                 introduction.className = 'git-exercise-intro'; // Aplica el mismo lenguaje visual.
@@ -117,7 +121,7 @@
             } else {
                 // El diagnóstico avanzado tiene el título dentro de una tarjeta con otros controles.
                 // Traslada solo el título a la cabecera para igualar JS 09; deja el resto de la tarjeta intacto.
-                header.append(heading);
+                header.append(heading, description); // Iguala la jerarquía de la cabecera en paneles especiales.
                 main.prepend(header);
                 // El panel original sigue conteniendo sus instrucciones, identificadores y controles.
             }

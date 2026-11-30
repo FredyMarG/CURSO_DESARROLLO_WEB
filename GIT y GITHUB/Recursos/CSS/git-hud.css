@@ -357,3 +357,31 @@ body.git-exercise-ui {
         max-width: 100%; /* Mantiene los botones dentro del formulario. */
     }
 }
+
+/* Cabecera uniforme de los 22 ejercicios, con el mismo orden que JavaScript Junior 09. */
+.git-exercise-ui .git-exercise-header .git-exercise-badge {
+    display: inline-block; /* La insignia ocupa únicamente el ancho de su texto. */
+    margin: 0 0 12px; /* Separa el contexto del título, como en JavaScript. */
+    padding: 5px 14px; /* Conserva las dimensiones de la píldora de referencia. */
+    font: 700 .74rem/1.5 ui-monospace, monospace; /* Mantiene la escala monoespaciada de los metadatos. */
+    letter-spacing: .04em; /* Distingue la etiqueta superior del texto corrido. */
+    border: 1px solid rgba(240,80,50,.42); /* Cambia únicamente el amarillo del modelo por coral Git. */
+    color: #ffab91; /* Garantiza lectura de la insignia sobre fondo oscuro. */
+    background: rgba(240,80,50,.14); /* Reproduce el tinte translúcido del modelo. */
+}
+.git-exercise-ui .git-exercise-header h1 {
+    margin: 0; /* Elimina separaciones diferentes entre títulos originales. */
+    font-size: clamp(1.65rem,3vw,2.25rem); /* Usa la misma escala que js-hero-header. */
+    font-weight: 800; /* Mantiene la jerarquía tipográfica del modelo. */
+    font-style: normal; /* Evita cursivas heredadas de ejercicios individuales. */
+    text-align: left; /* Alinea título, insignia y descripción en el mismo eje. */
+    line-height: 1.2; /* Permite títulos de varias líneas en pantallas pequeñas. */
+    text-shadow: none; /* Conserva el acabado limpio de la cabecera JavaScript. */
+}
+.git-exercise-ui .git-exercise-header .git-exercise-description {
+    color: #d4c5c0; /* Neutro cálido legible, equivalente al subtítulo de JavaScript. */
+    font-size: .96rem; /* Mantiene la escala exacta de js-hero-sub. */
+    line-height: 1.55; /* Separa cómodamente las líneas de descripción. */
+    margin: 6px 0 0; /* Sitúa la descripción inmediatamente bajo el título. */
+    text-align: left; /* Conserva el eje de lectura de la cabecera. */
+}
