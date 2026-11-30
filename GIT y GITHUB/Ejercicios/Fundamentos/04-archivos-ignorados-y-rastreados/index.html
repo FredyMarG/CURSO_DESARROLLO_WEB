@@ -14,7 +14,7 @@
     <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
-<body class="git-course-page">
+<body class="git-exercise-ui git-course-page" data-tech="git">
     <!-- El motor conecta esta ficha con su escenario y conserva su identificador de progreso. -->
     <main class="git-practice" data-git-exercise="9">
         <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
@@ -23,7 +23,12 @@
             <a href="../../../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
-        <h1>04. Archivos Ignorados y Rastreados</h1>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 04 · GIT Y GITHUB · FUNDAMENTOS</span>
+            <h1><span aria-hidden="true">📁</span> 04. Archivos Ignorados y Rastreados</h1>
+            <p class="git-exercise-description">Diferencia archivos rastreados, ignorados y pendientes de seguimiento.</p>
+        </header>
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Fundamentos. Estudia antes:</strong> 02.</p>
         <p><strong>Criterio de aprobación:</strong> Clasifica rutas excluidas, nuevas y rastreadas.</p>
@@ -31,6 +36,7 @@
         <p><strong>Competencia</strong> Interpretar exclusión y rastreo.</p>
         <p>.gitignore contiene *.log; se genera new.log y old.log lleva dos commits rastreado. También aparece README.md nuevo.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        </section>
     
         <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
         <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Excepciones en directorios</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>Crea logs/a.log y logs/conservar.log. Diseña una regla que ignore el primero pero permita el segundo. Prueba primero una regla que ignore todo el directorio.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Identifica el estado inicial y qué debe conservarse al resolver el caso.</p></details><details><summary>Pista de herramienta</summary><p><code>git status -s --ignored</code></p></details><details><summary>Pista de procedimiento</summary><p>Compara logs/ con logs/* seguido de !logs/conservar.log en .gitignore.</p></details><details><summary>Solución y criterio de aprobación</summary><p>Git no puede reintroducir un archivo si su directorio padre está excluido. logs/* y !logs/conservar.log permiten la excepción. Un archivo ya rastreado no deja de estarlo por añadir una regla.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>

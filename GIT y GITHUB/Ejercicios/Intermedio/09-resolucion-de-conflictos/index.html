@@ -16,18 +16,23 @@
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
-<body>
+<body class="git-exercise-ui" data-tech="git">
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
     <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
     <main class="wrap">
-        <span class="hero-badge">EJERCICIO 09 · RESOLUCIÓN VISUAL DE MERGE</span>
-        <h1>⚔️ Resuelve el Conflicto de Merge</h1>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 09 · GIT Y GITHUB · INTERMEDIO</span>
+            <h1><span aria-hidden="true">⚔️</span> 09. Resuelve el Conflicto de Merge</h1>
+            <p class="git-exercise-description">Compara versiones, resuelve conflictos de integración y verifica el resultado.</p>
+        </header>
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Intermedio. Estudia antes:</strong> 05.</p>
         <p><strong>Criterio de aprobación:</strong> Resuelve los conflictos y prepara el contenido o la eliminación correspondiente.</p>
         <p class="git-lead-muted">Compara ambas ramas, elige o edita la solución final y elimina los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
+        </section>
 
         <section class="card">
             <div class="git-flex-between">

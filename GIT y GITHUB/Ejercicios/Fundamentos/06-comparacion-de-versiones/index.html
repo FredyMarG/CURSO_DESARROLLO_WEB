@@ -14,7 +14,7 @@
     <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
-<body class="git-course-page">
+<body class="git-exercise-ui git-course-page" data-tech="git">
     <!-- El motor conecta esta ficha con su escenario y conserva su identificador de progreso. -->
     <main class="git-practice" data-git-exercise="19">
         <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
@@ -23,7 +23,12 @@
             <a href="../../../Documentacion/index.html?doc=PULL%20REQUESTS.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
-        <h1>06. Comparación de Versiones</h1>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 06 · GIT Y GITHUB · FUNDAMENTOS</span>
+            <h1><span aria-hidden="true">🔍</span> 06. Comparación de Versiones</h1>
+            <p class="git-exercise-description">Compara estados y referencias para identificar qué cambios contiene cada versión.</p>
+        </header>
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Fundamentos. Estudia antes:</strong> 02 y 04.</p>
         <p><strong>Criterio de aprobación:</strong> Selecciona los extremos correctos de cada comparación.</p>
@@ -31,6 +36,7 @@
         <p><strong>Competencia</strong> Elegir los extremos de una comparación.</p>
         <p>Has preparado una primera edición y después modificaste otra vez el mismo archivo.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
+        </section>
     
         <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
         <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Tres comparaciones</h2><p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p><p>Con dos commits y una edición sin preparar, predice qué muestra git diff, git diff --staged y git diff HEAD~1 HEAD. Prepara la edición y repite.</p><p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p><details><summary>Pista conceptual</summary><p>Identifica el estado inicial y qué debe conservarse al resolver el caso.</p></details><details><summary>Pista de herramienta</summary><p><code>git diff --staged</code></p></details><details><summary>Pista de procedimiento</summary><p>Identifica qué dos estados compara cada invocación.</p></details><details><summary>Solución y criterio de aprobación</summary><p>diff compara índice y disco; --staged compara HEAD e índice; HEAD~1 HEAD compara los dos commits. Preparar la edición cambia los dos primeros resultados, no la comparación de commits.</p><p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p></details></section>

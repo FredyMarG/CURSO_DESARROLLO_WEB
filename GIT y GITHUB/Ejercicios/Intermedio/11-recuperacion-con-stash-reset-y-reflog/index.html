@@ -16,17 +16,22 @@
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
-<body>
+<body class="git-exercise-ui" data-tech="git">
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
     <main class="wrap">
-        <span class="hero-badge">EJERCICIO 11 · RESCATE EN EMERGENCIAS GIT</span>
-        <h1>⏪ Rescate con Stash, Restore, Reset y Revert</h1>
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 11 · GIT Y GITHUB · INTERMEDIO</span>
+            <h1><span aria-hidden="true">⏪</span> 11. Rescate con Stash, Restore, Reset y Revert</h1>
+            <p class="git-exercise-description">Recupera cambios y referencias mediante stash, restore, reset y reflog.</p>
+        </header>
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <p><strong>Intermedio. Estudia antes:</strong> 06.</p>
         <p><strong>Criterio de aprobación:</strong> Verifica el resultado de cada intento de recuperación sin borrar trabajo ajeno al caso.</p>
         <p class="git-lead-muted">Elige el comando exacto para resolver cada situación sin perder código ni romper el historial compartido.</p>
+        </section>
 
         <section class="card" id="quizArea"></section>
     
