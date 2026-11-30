@@ -1,5 +1,5 @@
 /**
- * Propósito: Simulador de planificación de `git rebase -i` y preparación de Pull Request (ejercicio 12).
+ * Propósito: Simulador de planificación de `git rebase -i` y preparación de Pull Request (ejercicio 13).
  * Responsabilidades: Permitir reordenar 4 commits (`c1`–`c4`) y elegir su acción (`pick`, `squash`, `fixup`, `drop`),
  * validar que el historial reescrito conserve el orden y las correcciones requeridas, y verificar
  * el enlace de cierre de issue (`Closes/Fixes/Resolves #35`) y el checklist del Pull Request.

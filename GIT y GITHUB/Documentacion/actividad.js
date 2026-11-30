@@ -91,14 +91,35 @@
         // Escapa caracteres especiales HTML para evitar inyecciones al renderizar texto
         const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+        // Los apuntes se escriben en el subdirectorio apuntes, aunque el visor esté en su carpeta superior.
+        const notesBase = new URL("apuntes/", window.location.href);
+        // El prefijo incluye la ruta de publicación y limita los destinos relativos al propio curso.
+        const courseBase = new URL("../", window.location.href);
+
         // Formatea sintaxis en línea: código, negritas y cursivas
         const fmt = (t) =>
             esc(t)
                 .replace(/`([^`]+)`/g, "<code>$1</code>") // Código en línea
                 .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>") // Negritas
                 .replace(/\*([^*]+)\*/g, "<em>$1</em>") // Cursivas
-                .replace(/\[([^\]]+)\]\((https:\/\/[A-Za-z0-9./?&=_:#%~+;-]+)\)/g,
-                    '<a href="$2" rel="noopener noreferrer">$1</a>');
+                // Reconoce referencias HTTPS y rutas relativas; los demás esquemas conservan su texto literal.
+                .replace(/\[([^\]]+)\]\(((?:https:\/\/|\.{1,2}\/)[^()\s<>"\\]+)\)/g, (match, label, target) => {
+                    try {
+                        // Recupera el ampersand de las consultas escapadas y resuelve la ruta como en el archivo Markdown.
+                        const url = new URL(target.replace(/&amp;/g, "&"), notesBase);
+                        // Los enlaces relativos deben permanecer en el mismo esquema, host y carpeta del curso, incluso en file://.
+                        const insideCourse = url.protocol === courseBase.protocol && url.host === courseBase.host &&
+                            url.pathname.startsWith(courseBase.pathname);
+                        // Solo acepta referencias externas HTTPS explícitas y enlaces internos que satisfacen ese límite.
+                        if (!target.startsWith("https://") && !insideCourse) return match;
+                        // Vuelve a escapar la URL al insertarla en un atributo, donde una comilla podría cerrar el valor.
+                        const href = esc(url.href).replace(/"/g, "&quot;");
+                        return `<a href="${href}" rel="noopener noreferrer">${label}</a>`;
+                    } catch {
+                        // Una URL mal formada queda visible como texto para que pueda diagnosticarse sin interrumpir la lectura.
+                        return match;
+                    }
+                });
 
         // Convierte texto Markdown en HTML estructurado (incluye listas ordenadas, tablas, Mermaid y separadores) y genera el índice lateral
         function renderMd(md) {
@@ -108,7 +129,7 @@
             let html = "", inCode = false, codeLang = "", listTag = "", inTable = false, hIdx = 0, toc = [];
             // Helpers para cerrar listas o tablas abiertas antes de cambiar de bloque.
             const closeList = () => { if (listTag) { html += `</${listTag}>`; listTag = ""; } };
-            // Calcula closeTable a partir del estado disponible para reutilizar el resultado del lector de apuntes.
+            // Cierra tbody y table cuando termina una tabla, y reinicia su estado para que la siguiente tenga su propia cabecera.
             const closeTable = () => { if (inTable) { html += "</tbody></table>"; inTable = false; } };
 
             // Procesa cada línea del documento Markdown secuencialmente.
@@ -116,21 +137,21 @@
                 // Detecta apertura o cierre de bloque cercado con triple comilla invertida (```).
                 if (line.trim().startsWith("```")) {
                     closeList(); closeTable();
-                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
+                    // La misma cerca abre o cierra el bloque según si el recorrido ya está leyendo código.
                     if (!inCode) {
                         // Extrae el lenguaje del bloque para distinguir diagramas Mermaid de código común.
                         codeLang = line.trim().slice(3).trim().toLowerCase();
                         html += codeLang === "mermaid"
                             ? '<div class="mermaid">'
                             : '<div class="code-wrap"><button class="copy-btn">Copiar</button><pre><code>';
-                        // Actualiza el estado que leerán los siguientes pasos del lector de apuntes.
+                        // Mientras inCode sea verdadero, las líneas se muestran literalmente y no se interpretan como Markdown.
                         inCode = true;
                     } else {
                         // Cierra la etiqueta correspondiente al bloque que estaba abierto.
                         html += codeLang === "mermaid" ? "</div>" : "</code></pre></div>";
-                        // Actualiza el estado que leerán los siguientes pasos del lector de apuntes.
+                        // Recupera el tratamiento normal de títulos, párrafos y listas en la siguiente línea.
                         inCode = false;
-                        // Actualiza el estado que leerán los siguientes pasos del lector de apuntes.
+                        // Descarta el lenguaje anterior para que la siguiente cerca parta de un estado independiente.
                         codeLang = "";
                     }
                     continue;
@@ -146,13 +167,13 @@
                 // Detecta filas de tabla Markdown (`| col1 | col2 |`).
                 if (tr.startsWith("|") && tr.endsWith("|")) {
                     closeList();
-                    // Calcula cells a partir del estado disponible para reutilizar el resultado del lector de apuntes.
+                    // Retira las barras exteriores, divide por las barras interiores y quita el relleno de cada celda.
                     const cells = tr.slice(1, -1).split("|").map(c => c.trim());
                     // Omite la fila separadora de alineación (`|---|---|`).
                     if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
-                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
+                    // La primera fila abre la tabla y crea encabezados; las siguientes añaden celdas de datos.
                     if (!inTable) {
-                        // Actualiza el estado que leerán los siguientes pasos del lector de apuntes.
+                        // Conserva el estado hasta que aparezca una línea vacía u otro tipo de bloque.
                         inTable = true;
                         html += "<table><thead><tr>" + cells.map(c => `<th>${fmt(c)}</th>`).join("") + "</tr></thead><tbody>";
                     } else {

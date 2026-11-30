@@ -1,5 +1,5 @@
 /**
- * Propósito: Simulador interactivo de `git cherry-pick` y búsqueda binaria `git bisect` (ejercicio 15).
+ * Propósito: Simulador interactivo de `git cherry-pick` y búsqueda binaria `git bisect` (ejercicio 17).
  * Responsabilidades: Evaluar la selección del commit hotfix para `cherry-pick` y simular una sesión de
  * `git bisect` sobre 7 commits (con soporte para `Probar`, `Omitir` y `Reiniciar`).
  * Dependencias: DOM (`#cpFeedback`, `#bisectList`, `#bisectFeedback`, `#btnResetBisect`, `[data-cp]`).

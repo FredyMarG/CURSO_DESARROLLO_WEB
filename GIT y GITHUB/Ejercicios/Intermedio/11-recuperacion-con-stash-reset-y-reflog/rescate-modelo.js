@@ -1,5 +1,5 @@
 /**
- * Propósito: Simulador interactivo de rescate en terminal para el ejercicio 11 (`stash`, `reset` + `reflog` y `revert`).
+ * Propósito: Simulador interactivo de rescate en terminal para el ejercicio 12 (`stash`, `reset` + `reflog` y `revert`).
  * Responsabilidades: Construir los 3 incidentes reproducibles sobre `window.CursoGit`, ejecutar comandos
  * reales del simulador, evaluar las condiciones de éxito por escenario y persistir logros en `localStorage`.
  * Dependencias: `window.CursoGit` (`../../../Recursos/JS/git-simulator.js`), DOM `#rescue-*` y `localStorage`.

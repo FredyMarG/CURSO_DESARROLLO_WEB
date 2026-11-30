@@ -1,5 +1,5 @@
 /**
- * Propósito: Simulador comparativo de resolución de conflictos (`HEAD` vs entrante vs base común) para el ejercicio 09.
+ * Propósito: Simulador comparativo de resolución de conflictos (`HEAD` vs entrante vs base común) para el ejercicio 10.
  * Responsabilidades: Cargar 5 escenarios de conflicto (modificación/modificación, `add/add`, `modify/delete`),
  * permitir elegir una resolución rápida o editar manualmente, abortar la fusión y validar que no queden
  * marcadores (`<<<<<<<`, `=======`, `>>>>>>>`) ni se incumpla el objetivo acordado.

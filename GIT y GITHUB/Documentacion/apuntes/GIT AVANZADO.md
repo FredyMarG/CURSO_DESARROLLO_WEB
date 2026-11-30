@@ -115,7 +115,7 @@ git init -b main
 git config --local user.name "Estudiante"
 git config --local user.email "estudiante@ejemplo.local"
 
-# Crea 5 commits: 1..2 buenos ("OK"), 3..5 malos ("ERROR")
+# Crea 5 commits: 1..3 buenos ("OK"), 4..5 malos ("ERROR"). El primer fallo esperado es el paso 4.
 foreach ($i in 1..5) {
     $contenido = if ($i -le 3) { "estado=OK paso=$i" } else { "estado=ERROR paso=$i" }
     Set-Content -Path "sistema.txt" -Value $contenido -Encoding utf8
@@ -202,7 +202,7 @@ git worktree remove "$lab/wt-hotfix"
 - [Documentación oficial de `git-bisect`](https://git-scm.com/docs/git-bisect)
 - [Documentación oficial de `git-worktree`](https://git-scm.com/docs/git-worktree)
 - [Documentación oficial de `gitsubmodules`](https://git-scm.com/docs/gitsubmodules)
-- Práctica interactiva asociada: [Ejercicio 15 — Cherry-pick y Git Bisect](../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html)
+- Práctica interactiva asociada: [Ejercicio 17 — Cherry-pick y Git Bisect](../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html)
 
 ## Ampliación de dominio: Investigación de regresiones
 

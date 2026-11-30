@@ -1516,91 +1516,91 @@ const modules = [
   },
   {
     cat: "ejercicios",
-    title: "07. Estrategias de merge",
+    title: "08. Estrategias de merge",
     tag: "Git · Intermedio",
     desc: "Predecir la topología de la integración.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/07-estrategias-de-merge/index.html",
   },
   {
     cat: "ejercicios",
-    title: "08. Ramas divergentes",
+    title: "09. Ramas divergentes",
     tag: "Git · Intermedio",
     desc: "Interpretar ahead y behind.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/08-ramas-divergentes/index.html",
   },
   {
     cat: "ejercicios",
-    title: "09. Resolución de conflictos",
+    title: "10. Resolución de conflictos",
     tag: "Git",
     desc: "Limpia marcadores de conflicto en 3 escenarios reales y verifica git add + commit.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html",
   },
   {
     cat: "ejercicios",
-    title: "10. Rechazo de push",
+    title: "11. Rechazo de push",
     tag: "Git · Intermedio",
     desc: "Proteger cambios ajenos durante la integración.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/10-rechazo-de-push/index.html",
   },
   {
     cat: "ejercicios",
-    title: "11. Recuperación con stash, reset y reflog",
+    title: "12. Recuperación con stash, reset y reflog",
     tag: "Git",
     desc: "Resuelve 4 emergencias reales eligiendo entre stash, restore, reset --soft y revert.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html",
   },
   {
     cat: "ejercicios",
-    title: "12. Rebase y preparación de pull requests",
+    title: "13. Rebase y preparación de pull requests",
     tag: "Git",
     desc: "Compacta commits con squash/drop, cierra Issues con Closes #35 y valida tu PR.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html",
   },
   {
     cat: "ejercicios",
-    title: "13. Conventional Commits y SemVer",
+    title: "14. Conventional Commits y SemVer",
     tag: "Git · Intermedio",
     desc: "Calcular una versión según el contrato.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html",
   },
   {
     cat: "ejercicios",
-    title: "14. Investigación con blame y grep",
+    title: "16. Investigación con blame y grep",
     tag: "Git · Intermedio",
     desc: "Localizar una línea y leer su contexto.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html",
   },
   {
     cat: "ejercicios",
-    title: "15. Cherry-pick y Git bisect",
+    title: "17. Cherry-pick y Git bisect",
     tag: "Git",
     desc: "Rescata commits específicos con cherry-pick y localiza bugs en el historial con búsqueda binaria.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html",
   },
   {
     cat: "ejercicios",
-    title: "16. Protección de secretos",
+    title: "18. Protección de secretos",
     tag: "Git · Avanzado",
     desc: "Responder a una exposición ficticia.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/16-proteccion-de-secretos/index.html",
   },
   {
     cat: "ejercicios",
-    title: "17. Diagnóstico de GitHub Actions",
+    title: "19. Diagnóstico de GitHub Actions",
     tag: "Git · Avanzado",
     desc: "Distinguir errores del pipeline.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html",
   },
   {
     cat: "ejercicios",
-    title: "18. Objetos internos de Git",
+    title: "20. Objetos internos de Git",
     tag: "Git · Avanzado",
     desc: "Vincular objetos y nombres.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/18-objetos-internos-de-git/index.html",
   },
   {
     cat: "ejercicios",
-    title: "19. Diagnóstico de staging, remoto y worktree",
+    title: "21. Diagnóstico de staging, remoto y worktree",
     tag: "Git",
     desc: "Diagnostica el estado del repositorio y reconoce los objetos internos de Git.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
@@ -1608,7 +1608,7 @@ const modules = [
   // Actividad del piloto: la ruta canónica enlaza la práctica y conserva su propia clave de progreso.
   {
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
-    title: "20. Selección de fragmentos con Git", // Identifica la actividad en el portal y buscador.
+    title: "07. Selección de fragmentos con Git", // Identifica la actividad en el portal y buscador.
     tag: "Git · Fundamentos", // Comunica tecnología y nivel.
     desc: "Prepara cambios selectivos con git add -p.", // Resume la competencia que se practica.
     href: "GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html", // Destino relativo válido también sin conexión.
@@ -1616,7 +1616,7 @@ const modules = [
   // Actividad del piloto: la ruta canónica enlaza la práctica y conserva su propia clave de progreso.
   {
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
-    title: "21. Revisión de cambios y Pull Request", // Identifica la actividad en el portal y buscador.
+    title: "15. Revisión de cambios y Pull Request", // Identifica la actividad en el portal y buscador.
     tag: "Git · Intermedio", // Comunica tecnología y nivel.
     desc: "Revisa aportes y comprueba el SHA corregido.", // Resume la competencia que se practica.
     href: "GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html", // Destino relativo válido también sin conexión.
@@ -1630,11 +1630,28 @@ const modules = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html", // Destino relativo válido también sin conexión.
   },
   {
-    cat: "ejercicios",
-    title: "Evaluación integradora de Git",
-    tag: "Evaluación Git",
-    desc: "Diagnostica un incidente de entrega que combina índice, historia, remotos, CI y seguridad.",
-    href: "GIT y GITHUB/Evaluaciones/avanzado.html",
+    cat: "ejercicios", // El filtro de práctica incluye las evaluaciones de cada nivel.
+    title: "Evaluación de Fundamentos de Git", // Identifica el alcance del cuestionario antes de abrirlo.
+    studyOrder: 7.5, // Cierra Fundamentos entre el reto 07 y el primer ejercicio de Intermedio.
+    tag: "Git · Fundamentos", // Asocia la ficha al nivel que acredita el cuestionario.
+    desc: "Comprueba configuración, índice, commits e integración de ramas.", // Resume las competencias requeridas en esta evaluación.
+    href: "GIT y GITHUB/Evaluaciones/fundamentos.html", // Abre la evaluación y conserva su clave de progreso existente.
+  },
+  {
+    cat: "ejercicios", // Mantiene la evaluación junto a las prácticas del portal.
+    title: "Evaluación de Intermedio de Git", // Distingue esta entrada de Fundamentos y Avanzado.
+    studyOrder: 15.5, // Cierra Intermedio entre el reto 15 y el primer ejercicio de Avanzado.
+    tag: "Git · Intermedio", // El nivel indica el tramo que se acaba de estudiar.
+    desc: "Resuelve decisiones de integración, recuperación, colaboración y versionado.", // Explica el alcance de la revisión intermedia.
+    href: "GIT y GITHUB/Evaluaciones/intermedio.html", // Enlace relativo que también funciona con la copia local del portal.
+  },
+  {
+    cat: "ejercicios", // Mantiene visible la evaluación tanto en el portal como en su filtro.
+    title: "Evaluación integradora de Git", // Conserva el título usado por el buscador.
+    studyOrder: 23, // Cierra la ruta Git después del reto 22.
+    tag: "Evaluación Git", // La categoría distingue el examen de un ejercicio individual.
+    desc: "Diagnostica un incidente de entrega que combina índice, historia, remotos, CI y seguridad.", // Describe el caso que integra el nivel avanzado.
+    href: "GIT y GITHUB/Evaluaciones/avanzado.html", // Conserva el destino y la identidad histórica de la evaluación final.
   },
   // 01–08: Ejercicios HTML y CSS
   {
@@ -2409,12 +2426,9 @@ function render() { // Define función reutilizable
     // Si ningún módulo coincide en esta categoría, no creamos sección vacía
     if (items.length === 0) return; // Evalúa condición lógica
 
-    // Ordena los recursos enumerados, deja los exhibidores primero y la evaluación de Git al final.
+    // Deja los exhibidores primero y usa el orden de estudio explícito cuando una ficha mantiene su número histórico.
     if (cat === "ejercicios" || cat === "proyectos") { // Evalúa condición lógica
-      const position = (item) => {
-        if (item.href === "GIT y GITHUB/Evaluaciones/avanzado.html") return Number.MAX_SAFE_INTEGER;
-        return Number.parseInt(item.title, 10) || 0;
-      };
+      const position = (item) => item.studyOrder ?? (Number.parseInt(item.title, 10) || 0); // Los demás recursos conservan su orden numérico por título.
       items.sort((a, b) => {
         return position(a) - position(b);
       });

@@ -124,7 +124,7 @@ async function visitCourse(visitGit) {
     await go('index.html');
     await waitFor('El catálogo del portal no se cargó', () => links().length > 0);
     check('Carga del portal y catálogo', Boolean(page().getElementById('searchInput')));
-    for (const width of [320, 375, 768, 1024, 1440]) {
+    for (const width of [320, 375, 390, 768, 1024, 1366, 1920]) {
       frame.style.width = width + 'px';
       await pending(50);
       check('Portal sin desbordamiento horizontal a ' + width + ' px',

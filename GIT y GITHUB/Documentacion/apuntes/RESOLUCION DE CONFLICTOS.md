@@ -199,7 +199,7 @@ git show -s --format=%P HEAD
 
 - [Documentación oficial de `git-merge` (How conflicts are presented)](https://git-scm.com/docs/git-merge#_how_conflicts_are_presented)
 - [Documentación oficial de `git-ls-files`](https://git-scm.com/docs/git-ls-files)
-- Práctica interactiva asociada: [Ejercicio 09 — Resolución de Conflictos](../../Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html)
+- Práctica interactiva asociada: [Ejercicio 10 — Resolución de Conflictos](../../Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html)
 
 ## Ampliación de dominio: Conflictos de rutas y contenido
 

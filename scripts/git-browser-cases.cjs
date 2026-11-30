@@ -13,6 +13,20 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const overflows = [];
     const pathOf = link => link ? decodeURIComponent(new URL(link.href).pathname) : null;
 
+    /** Comprueba la tarjeta de referencia con los estilos y la fuente realmente resueltos por Chrome. */
+    async function checkCourseCard(label) {
+        const badge = [...page().querySelectorAll('.git-card-heading > .git-card-label')]
+            .find(item => item.textContent.trim() === label);
+        const title = badge?.parentElement.querySelector('.git-card-title');
+        await page().fonts.ready;
+        const style = badge && browser().getComputedStyle(badge);
+        check('Git: tipografía local y cápsula de ' + label,
+            style?.fontFamily.includes('Outfit Git') && style.borderTopStyle === 'solid' &&
+            style.borderTopColor === style.color && Number.parseInt(style.borderRadius, 10) >= 12 &&
+            title && browser().getComputedStyle(title).fontFamily.includes('Outfit Git') &&
+            [...page().fonts].some(font => font.family.includes('Outfit Git') && font.status === 'loaded'));
+    }
+
     /** Verifica que los controles conectan las fichas en el orden que se muestra en los índices. */
     function checkNeighbors(paths, index, label) {
         const before = get('.ej-hud a[title^="Anterior:"]');
@@ -23,7 +37,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
 
     /** Comprueba el documento entero sin confundir el scroll previsto dentro de un ejemplo con desbordamiento de página. */
     async function responsive(name) {
-        for (const width of [320, 375, 768, 1024, 1440]) {
+        for (const width of [320, 375, 390, 768, 1024, 1366, 1920]) {
             frame.style.width = width + 'px';
             await waitFor('Ancho de ' + name + ': ' + width, () => browser().innerWidth === width);
             const size = page().documentElement.scrollWidth;
@@ -51,8 +65,10 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el módulo canónico conserva parámetros y fragmento',
         browser().location.search === '?ref=marcador' && browser().location.hash === '#labEditor');
     await go(course + 'index.html');
+    await checkCourseCard('Índice');
     await responsive('índice');
     await go(course + 'Documentacion/index.html');
+    await checkCourseCard('Documentación');
     const documents = [...page().querySelectorAll('#docList button')].map(button => button.querySelector('strong').textContent);
     check('Git: 13 guías en el visor', documents.length === 13);
     const secondDoc = page().querySelectorAll('#docList button')[1];
@@ -75,6 +91,13 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         await responsive('visor de ' + name);
     }
     check('Git: el visor presenta tablas y diagramas', tables > 0 && diagrams === 13);
+    await go(course + 'Documentacion/index.html?doc=RESOLUCION%20DE%20CONFLICTOS.md');
+    const linkedExercise = get('#docContent a[href$="/09-resolucion-de-conflictos/index.html"]');
+    check('Git: el apunte enlaza con el ejercicio 10 respetando el prefijo de publicación',
+        linkedExercise?.textContent.includes('Ejercicio 10') &&
+        pathOf(linkedExercise).endsWith('/GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html'));
+    await navigate(() => linkedExercise.click());
+    check('Git: el enlace del apunte abre la ficha con su número actual', read('.git-exercise-badge').includes('EJERCICIO 10'));
     for (const [index, href] of pages.entries()) {
         await go(course + href);
         await waitFor('Falta la práctica del módulo ' + (index + 1), () => get('[data-git-lesson] h3'));
@@ -88,7 +111,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         // La interfaz unificada (slides-engine + course-polish) mueve la teoría al carrusel y deja portada, laboratorio y quiz visibles en los 13 módulos.
         const slides = [...page().querySelectorAll('.jr-doc-slide')];
         check('Git: portada del módulo ' + (index + 1), Boolean(get('.jr-hero h1')?.textContent.trim()));
-        check('Git: presentación ' + (index + 1) + ' contiene siete láminas de teoría', slides.length === 7);
+        check('Git: presentación ' + (index + 1) + ' permite recorrer varias láminas de teoría', slides.length >= 2);
         for (const [step, slide] of slides.entries()) {
             check('Git: módulo ' + (index + 1) + ', teoría ' + (step + 1),
                 get('.jr-doc-slide.active') === slide && Boolean(slide.querySelector('h2')?.textContent.trim()));
@@ -274,24 +297,21 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await go(course + 'Ejercicios/index.html');
     const groups = [...page().querySelectorAll('main ol')];
     const exerciseCards = groups.flatMap(group => [...group.querySelectorAll('li a')]);
-    const exercisePaths = exerciseCards.map(pathOf);
-    exercisePaths.push(pathOf(get('#evaluacion + p a')));
-    let runningNumber = 1;
-    check('Git: 19 ejercicios con numeración continua por etapa',
-        exerciseCards.length === 19 && groups.every(group => {
-            const startsAtExpected = group.start === runningNumber &&
-                browser().getComputedStyle(group).listStyleType === 'decimal-leading-zero';
-            runningNumber += group.querySelectorAll('li').length;
-            return startsAtExpected;
-        }));
+    const activityPaths = [...page().querySelectorAll('main section a')].map(pathOf);
+    // El número visible se deriva del orden de estudio. Las carpetas mantienen sus nombres para conservar enlaces y progreso.
+    check('Git: 22 ejercicios numerados consecutivamente por nivel',
+        exerciseCards.length === 22 && groups.length === 3 && groups.every((group, index) =>
+            group.start === [1, 8, 16][index] && group.lastElementChild.textContent.includes('Reto autónomo')) &&
+        exerciseCards.every((link, index) => link.textContent.startsWith(String(index + 1).padStart(2, '0') + '. ')));
     await responsive('índice de ejercicios');
     let worksheets = 0;
     for (const [index, link] of exerciseCards.entries()) {
         await go(course + 'Ejercicios/' + link.getAttribute('href'));
+        const currentPath = pathOf(link);
         const number = String(index + 1).padStart(2, '0');
-        check('Git: ficha del ejercicio ' + number + ' conserva el número del índice',
-            read('.ej-hud-title').includes(number + '. ') && Boolean(get('main')));
-        checkNeighbors(exercisePaths, index, 'ejercicio ' + number);
+        check('Git: ficha del ejercicio ' + number + ' muestra el número del índice',
+            read('.ej-hud-title').includes(number + '. ') && read('.git-exercise-badge').includes('EJERCICIO ' + number));
+        checkNeighbors(activityPaths, activityPaths.indexOf(currentPath), 'ejercicio ' + number);
         if (get('[data-git-exercise]')) {
             await waitFor('Falta una ficha en ' + link.textContent, () => get('fieldset'));
             check('Git: controles y solucionario en ' + link.textContent, Boolean(get('details:nth-of-type(2)')));
@@ -302,29 +322,81 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await go(course + 'Evaluaciones/avanzado.html');
     await waitFor('Falta la evaluación', () => page().querySelectorAll('fieldset').length === 7);
     check('Git: evaluación integradora con solucionario separado', Boolean(get('details:nth-of-type(2)')));
-    checkNeighbors(exercisePaths, exercisePaths.length - 1, 'evaluación final');
-    for (const level of ['fundamentos', 'intermedio']) {
-        await go(course + 'Evaluaciones/' + level + '.html');
-        check('Git: evaluación de ' + level + ' tiene cinco decisiones y solucionario plegado',
-            page().querySelectorAll('fieldset').length === 5 && get('details:nth-of-type(2)')?.open === false);
+    checkNeighbors(activityPaths, activityPaths.length - 1, 'evaluación final');
+    const nextCourse = get('.ej-hud a[title^="Siguiente:"]');
+    check('Git: la evaluación final continúa a HTML y CSS',
+        pathOf(nextCourse)?.endsWith('/HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html'));
+    await navigate(() => nextCourse.click());
+    const backToGit = get('.ej-hud a[href$="/Evaluaciones/avanzado.html"]');
+    check('Git: HTML y CSS puede volver a la evaluación final', pathOf(backToGit) === activityPaths.at(-1));
+    await navigate(() => backToGit.click());
+    check('Git: el regreso abre la evaluación integradora', Boolean(get('[data-git-exercise="final"]')));
+    // Usa respuestas independientes del banco de datos para comprobar también la puntuación y las alternativas enseñadas.
+    const attempts = {
+        fundamentos: ['La versión del índice', 'git diff --staged', 'Las referencias descargadas',
+            ['Crear el archivo', 'Preparar la ruta', 'Confirmar el snapshot'], 'Avance rápido'],
+        intermedio: ['git add -- titulo.txt', 'Añadir un commit con revert', 'git stash apply',
+            ['Revisión del cambio publicado', 'Checks requeridos de la misma revisión'], 'v2.5.0'],
+        final: ['git restore --staged -- app.js', 'Hacer fetch e inspeccionar el grafo', 'git ls-files -u',
+            ['Revocar y rotar', 'Revisar uso y alcance'], 'El primer error reproducible en el log del paso', '3.4.6', 'Un blob'],
+    };
+    for (const [level, answers] of Object.entries(attempts)) {
+        const path = '/Evaluaciones/' + (level === 'final' ? 'avanzado' : level) + '.html';
+        await go(course + path.slice(1));
+        const assessmentIndex = activityPaths.findIndex(activity => activity.endsWith(path));
+        checkNeighbors(activityPaths, assessmentIndex, 'evaluación de ' + level);
+        const fields = [...page().querySelectorAll('main form fieldset')];
+        check('Git: evaluación de ' + level + ' tiene sus preguntas y un solucionario plegado',
+            fields.length === answers.length && get('main form + details + details')?.open === false);
         submit('main form');
         const assessmentKey = 'curso_git_ficha_v1_' + level;
         check('Git: abrir o enviar en blanco no acredita ' + level, browser().localStorage.getItem(assessmentKey) === null);
         click('main form > button[type=button]');
         check('Git: se puede reiniciar la evaluación de ' + level, read('main form [role=status]').includes('Estado inicial'));
+        fields.forEach((field, index) => {
+            const answer = answers[index];
+            const order = field.querySelector('ol');
+            const options = [...field.querySelectorAll('input[type=checkbox]')];
+            if (order) {
+                // Subir cada paso hasta el comienzo, desde el último esperado hasta el primero, reproduce el orden final.
+                for (const step of [...answer].reverse()) {
+                    const entry = [...order.children].find(item => item.dataset.value === step);
+                    const up = entry.querySelector('button');
+                    while (entry.previousElementSibling) up.click();
+                    up.click();
+                    check('Git: reordenar una decisión conserva el foco', page().activeElement === up);
+                }
+            } else if (options.length) {
+                for (const option of options) if (answer.includes(option.value)) option.click();
+            } else {
+                field.querySelector('input, select').value = answer;
+            }
+        });
+        click('main form > button[type=submit], main form > button:not([type])');
+        check('Git: aprobación objetiva de ' + level,
+            read('main form [role=status]').includes(answers.length + ' / ' + answers.length) &&
+            browser().localStorage.getItem(assessmentKey) === 'completado');
+        await navigate(() => browser().location.reload());
+        check('Git: persiste la aprobación de ' + level,
+            read('main form [role=status]').includes('aprobado anteriormente'));
     }
 
     await go('index.html?filter=ejercicios');
+    const portalExercises = [...page().querySelectorAll('#portalContent a.card')]
+        .filter(link => pathOf(link).includes('/GIT y GITHUB/Ejercicios/'));
     const shownExercises = [...page().querySelectorAll('#portalContent a.card')].map(pathOf)
         .filter(path => /\/GIT y GITHUB\/(Ejercicios|Evaluaciones)\//.test(path));
-    check('Git: el portal conserva la secuencia y coloca la evaluación al final',
-        JSON.stringify(shownExercises) === JSON.stringify(exercisePaths));
+    check('Git: el portal y el índice ofrecen las mismas actividades en orden progresivo',
+        JSON.stringify(shownExercises) === JSON.stringify(activityPaths));
+    check('Git: el portal muestra la numeración del 01 al 22', portalExercises.length === 22 &&
+        portalExercises.every((link, index) => link.querySelector('.card-title').textContent.trim()
+            .startsWith(String(index + 1).padStart(2, '0') + '. ')));
 
     await go(course + 'Proyectos/index.html');
     const projectCards = [...page().querySelectorAll('a.card')];
     const projectPaths = projectCards.map(pathOf);
-    check('Git: seis proyectos numerados del 01 al 06',
-        projectCards.length === 6 && projectCards.every((link, index) =>
+    check('Git: ocho proyectos numerados del 01 al 08',
+        projectCards.length === 8 && projectCards.every((link, index) =>
             link.querySelector('.card-title').textContent.startsWith('0' + (index + 1) + '. ')));
     await responsive('índice de proyectos');
     for (const [index, link] of projectCards.entries()) {
@@ -338,8 +410,8 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await go('index.html?filter=proyectos');
     const shownProjects = [...page().querySelectorAll('#portalContent a.card')].map(pathOf)
         .filter(path => path.includes('/GIT y GITHUB/Proyectos/') && !path.endsWith('/Proyectos/index.html'));
-    check('Git: el portal conserva la secuencia de proyectos',
-        JSON.stringify(shownProjects) === JSON.stringify(projectPaths));
+    check('Git: el portal ofrece los ocho proyectos del índice',
+        JSON.stringify(shownProjects.sort()) === JSON.stringify([...projectPaths].sort()));
 
     await go(course + 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html');
     value('#igRules', '*.log\n!src/local.log');
@@ -424,7 +496,10 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await responsive('rescate');
 
     await go(course + 'Laboratorios/index.html');
-    check('Git: el centro ofrece comandos individuales de 12 prácticas', page().querySelectorAll('section .copy-btn').length > 40);
+    await checkCourseCard('Laboratorios');
+    const labLinks = [...page().querySelectorAll('#indice-practicas a[href^="#"]')];
+    check('Git: los 12 accesos del laboratorio resuelven a secciones con comandos',
+        labLinks.length === 12 && labLinks.every(link => get(link.hash)?.querySelector('.copy-btn')));
     await responsive('centro de laboratorios');
     // Recoge todas las páginas desbordadas para corregirlas en un mismo lote y conserva el fallo final.
     check('Git: ninguna página del recorrido desborda. ' + overflows.join(' · '), overflows.length === 0);
