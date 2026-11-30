@@ -587,3 +587,8 @@ H-081 continúa abierto hasta revisar todas las declaraciones y controladores pr
 ## Intervención consolidada de cierre — ChatGPT, IA ejecutora
 
 Se verificó CI de adf0c35 y 825b4f9. Se incorporó la exportación explícita BROWSER_REPORT del recorrido existente (Navigation Timing, Resource Timing, bytes y nodos), su lectura por la herramienta de auditoría, y ejecución del inventario en CI. Se añadió regresión de cambio de apunte con copia pendiente y se ajustaron estado inválido de issue y movimiento reducido. Las pruebas nuevas requieren confirmación en su propio SHA. No se atribuye una mejora cuantitativa de rendimiento sin medirla; la exportación usa reloj virtual del navegador. Las comprobaciones manuales y autorizaciones pendientes figuran en TAREAS.md. No se ha acreditado H-081 completo ni H-082/H-083 en sus entornos reales.
+
+
+## Revisión pedagógica focalizada — 30 de noviembre de 2026
+
+Rol: IA pedagógica y ejecutora. H-081: inspeccionados los controladores de módulos 08/09, Laboratorios, proyecto 06 e índice de proyectos. Se precisaron comentarios de concurrencia, selección manual y validación en tres controladores sin alterar instrucciones ejecutables. Se añadió a la matriz una práctica optativa de reconstrucción con prerrequisitos, pistas, solución y rúbrica. No se ejecutaron pruebas locales ni navegador en esta intervención; H-081 permanece abierto para el resto de archivos. H-082/H-083 y rendimiento conservan sus pendientes.

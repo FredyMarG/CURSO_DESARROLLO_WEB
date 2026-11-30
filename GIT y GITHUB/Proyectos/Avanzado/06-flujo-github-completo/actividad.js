@@ -75,14 +75,20 @@ document.getElementById("copyKit").onclick = async () => {
         if (attempt !== copyAttempt) return;
         // Selecciona exclusivamente el kit, sin copiar encabezados o botones.
         const range = document.createRange();
+        // Limita el rango a los hijos del contenedor del kit, no a toda la página.
         range.selectNodeContents(kitOut);
+        // Recupera la selección visible del documento para ofrecer una alternativa a Clipboard API.
         const selection = window.getSelection();
         // Si no existe selección disponible, indica el procedimiento manual.
         if (selection) {
+            // Elimina selecciones anteriores para que Ctrl+C no incluya otro fragmento.
             selection.removeAllRanges();
+            // Aplica el rango preparado; seleccionar no equivale a escribir en el portapapeles.
             selection.addRange(range);
+            // Comunica el paso manual que aún debe realizar el estudiante.
             message.textContent = "Kit seleccionado. Usa Ctrl+C para copiarlo.";
         } else {
+            // Si no hay objeto Selection, evita afirmar que se seleccionó o copió el texto.
             message.textContent = "No se pudo copiar. Selecciona el kit y cópialo manualmente.";
         }
     }

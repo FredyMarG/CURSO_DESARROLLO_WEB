@@ -33,6 +33,7 @@
         // Muestra aviso no bloqueante si el usuario escribió algo que no es un entero positivo.
         // El atributo informa el mismo error que el mensaje asociado mediante aria-describedby.
         issue.setAttribute('aria-invalid', String(Boolean(number && !validNumber)));
+        // Mantiene el aviso visible sincronizado con aria-invalid; vacío es un valor permitido.
         hint.textContent = number && !validNumber ? 'Escribe un número positivo o deja el campo vacío.' : '';
         // Usa textContent para mantener el borrador como texto plano literal (previene XSS en DOM).
         preview.textContent = '## ' + (title.value.trim() || 'Título del PR') +

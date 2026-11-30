@@ -12,6 +12,7 @@
 const copyTimers = new WeakMap();
 // Cada botón conserva su intento vigente y la región común solo anuncia la última acción solicitada.
 const copyAttempts = new WeakMap();
+// Contador global creciente: permite comparar el orden de solicitudes aunque las promesas terminen desordenadas.
 let latestCopy = 0;
 
 // El botón comunica el resultado donde el estudiante activó la copia, aunque el estado accesible esté fuera del panel.
@@ -56,9 +57,13 @@ document.addEventListener('click', async event => {
 
     // Registra el intento antes de esperar la respuesta asíncrona del navegador.
     const attempt = ++latestCopy;
+    // Guarda el identificador por botón para que una respuesta antigua no cambie su etiqueta.
     copyAttempts.set(button, attempt);
+    // Cancela la restauración de etiqueta de una solicitud anterior antes de mostrar el estado pendiente.
     clearTimeout(copyTimers.get(button));
+    // Indica que la operación aún no tiene resultado confirmado.
     button.textContent = 'Copiando…';
+    // La región viva comunica el estado pendiente sin exigir que el usuario cambie el foco.
     feedback.textContent = 'Copiando comando…';
 
     // Intenta copiar con la API asíncrona del portapapeles (requiere HTTPS o localhost).
@@ -70,6 +75,7 @@ document.addEventListener('click', async event => {
     } catch {
         // Un rechazo antiguo no debe seleccionar texto ni interferir con el comando más reciente.
         if (copyAttempts.get(button) !== attempt) return;
+        // Si otro botón inició una copia después, informa solo en el botón antiguo sin alterar la selección global.
         if (attempt !== latestCopy) {
             showCopyResult(button, feedback, 'No copiado', 'No se pudo copiar.', attempt);
             return;

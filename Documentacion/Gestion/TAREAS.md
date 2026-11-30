@@ -151,3 +151,9 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 - [ ] H-082: autorizar un repositorio aislado de práctica y verificar PR, revisión, reglas, Actions y Release.
 - [ ] H-083: en Windows activar Narrador con Ctrl+Windows+Enter, recorrer con Tab y Mayús+Tab el índice, módulo, visor, ejercicio, proyecto, laboratorio y evaluación, registrar anuncios de foco, error, copia, cambio de versión y aprobación; repetir paletas y estados de contraste. No confundir prueba DOM con lector real.
 - [ ] Obtener métricas comparables y aprobación visual del propietario; emitir aceptación integral solo con evidencia.
+
+
+### Revisión pedagógica focalizada
+
+- [x] Precisar comentarios de validación y concurrencia en M08, Laboratorios y P06; añadir actividad de reconstrucción optativa a la matriz.
+- [ ] H-081: completar inspección semántica del resto de controladores, HTML y declaraciones CSS; validar actividad nueva y registrar resultados reales.

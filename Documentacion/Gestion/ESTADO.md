@@ -265,3 +265,8 @@ Las pruebas de los commits 825b4f9 y adf0c35 terminaron correctamente en Windows
 Para medir, ejecuta tres veces el recorrido en cada revisión con idéntico navegador y condiciones; define BROWSER_REPORT como una ruta absoluta distinta por ejecución. La herramienta git-pilot-audit.cjs --browser antes.json despues.json admite los informes exportados. Los tiempos del recorrido headless con reloj virtual son diagnósticos, no equivalen a tiempos de usuarios reales. No se han obtenido aún mediciones comparables de dispositivos reales.
 
 H-081 permanece abierto: las correcciones contextualizadas no acreditan revisión línea por línea de todo el código. H-082 requiere autorización separada para un repositorio de práctica y operaciones de GitHub alojado. H-083 requiere prueba con lector de pantalla y contraste completo. No se ha creado etiqueta ni aprobado el piloto.
+
+
+## Revisión pedagógica focalizada — 30 de noviembre de 2026
+
+Se revisaron cinco controladores y se ampliaron comentarios en tres de ellos. Se añadió a la matriz una actividad transversal de lectura y reconstrucción, posterior a HTML/CSS/JS y no exigida para aprender Git. La intervención modifica comentarios y Markdown; no se ejecutaron validadores ni pruebas de navegador en esta sesión. No acredita cierre integral de H-081.

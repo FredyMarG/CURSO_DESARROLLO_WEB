@@ -183,3 +183,31 @@ Cada ficha tiene tres pistas graduadas y una solución separada para su reto. La
 | Avanzado | M01–13 · siete comprobaciones y práctica de diagnóstico | Navegador valida el resultado completo y recupera aprobación. Git real contrasta por separado staging, divergencia, conflictos, bisect y objetos. |
 
 Las variantes de los ocho proyectos y los doce retos del centro se registran individualmente en [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). Las decisiones argumentadas y el dominio del estudiante requieren revisar sus propias entregas.
+
+
+## Lectura y reconstrucción del código del curso piloto
+
+**Nivel:** itinerario transversal optativo, después de estudiar HTML, CSS y JavaScript. No es prerrequisito de Git. **Objetivo:** explicar cómo la plataforma representa y comprueba prácticas sin confundir una simulación con Git real.
+
+| Actividad | Qué inspeccionar | Evidencia de comprensión |
+|---|---|---|
+| 1. Estructura | HTML del módulo 08; identificadores prTitle, prIssue, prVerified, prPreview y prHint | Dibuja qué elemento recibe datos, cuál presenta el resultado y cuál comunica errores. |
+| 2. Estado y eventos | Intermedio/08-pull-requests-y-colaboracion/actividad.js | Predice la vista previa con issue vacío, 12 y 0; explica por qué solo 12 genera Closes #12. |
+| 3. Estado numérico | Intermedio/09-flujos-de-trabajo-y-versionado/actividad.js | Desde 1.0.0, aplica PATCH, MINOR, PATCH y MAJOR; explica los reinicios. |
+| 4. Asincronía y accesibilidad | Laboratorios/actividad.js y Proyectos/Avanzado/06-flujo-github-completo/actividad.js | Distingue pendiente, copiado, seleccionado y fallo; explica por qué una promesa antigua no debe reemplazar el aviso actual. |
+| 5. Persistencia | Proyectos/actividad.js | Explica qué ocurre si sessionStorage falla y por qué los enlaces directos siguen funcionando. |
+
+### Laboratorio de reconstrucción
+
+Trabaja en una carpeta desechable, no sobre el curso. Tras completar JavaScript, crea un formulario con título e issue opcional, un bloque de salida y una región de estado. Primero implementa la vista HTML sin lógica; luego vincula los controles por ID; después actualiza el texto mediante eventos. Añade validación de entero positivo y distingue campo vacío de dato inválido. Finalmente incorpora estilos de foco visible y comprueba el resultado con teclado.
+
+**Pistas:** (1) separa entrada, transformación y salida; (2) consulta getElementById, textContent, addEventListener y aria-invalid; (3) calcula primero si el número cumple el patrón y construye la salida solo después. No copies el archivo del piloto hasta completar tu propia versión.
+
+### Solucionario razonado (consultar después del intento)
+
+- El issue vacío no genera enlace ni error; 12 genera Closes #12; 0 muestra un aviso y no genera enlace. La salida textual no interpreta las etiquetas que escriba el usuario.
+- La secuencia de versiones es 1.0.1, 1.1.0, 1.1.1 y 2.0.0. MINOR reinicia PATCH y MAJOR reinicia ambos segmentos inferiores.
+- Seleccionar texto no copia: la confirmación de escritura requiere que la promesa se resuelva. Los identificadores de intento protegen contra respuestas fuera de orden.
+- sessionStorage guarda el ámbito durante la sesión de la pestaña; el acceso por enlace no depende de poder escribirlo.
+
+**Rúbrica:** explica la responsabilidad de cada control, predice los cuatro casos de entrada (incluido texto no numérico), justifica la salida textual, demuestra navegación por teclado y reconstruye sin copiar. Registra por separado estudiado, practicado, evaluado y dominado. Esta actividad es material nuevo no ejecutado en navegador en esta intervención.
