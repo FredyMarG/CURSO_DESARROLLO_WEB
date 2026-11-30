@@ -589,7 +589,7 @@
     // Monta los nodos preparados para que aparezcan en la región correspondiente.
     form.append(submit, reset, feedback);
     // Si ya figuraba como completado en `localStorage`, muestra el recordatorio inicial.
-    if (complete) feedback.textContent = isAssessment ? 'Evaluación aprobada anteriormente.' : 'Ya verificaste este ejercicio.';
+    if (complete) feedback.textContent = isAssessment ? 'Cuestionario automático aprobado anteriormente.' : 'Ya verificaste este ejercicio.';
     // Al enviar el formulario, evalúa todas las preguntas y guarda el logro si todas son correctas.
     form.addEventListener('submit', event => {
         // Evita el efecto predeterminado del evento porque la actividad controla el siguiente paso.
@@ -605,7 +605,7 @@
         // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
         if (score === results.length) {
             // Resuelve la decisión por separado porque el efecto depende del estado actual de la ficha evaluable.
-            if (isAssessment) feedback.textContent += ' Evaluación aprobada. Conserva la evidencia de Git real por separado.';
+            if (isAssessment) feedback.textContent += ' Cuestionario automático aprobado. Conserva la evidencia de Git real por separado.';
             // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
             try { localStorage.setItem(storageKey, 'completado'); } catch {}
         }
@@ -617,8 +617,18 @@
         // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
         feedback.textContent = 'Estado inicial restaurado.';
     });
-    // Inserta el formulario junto con las secciones colapsables de ayuda y práctica adicional.
-    host.append(form, details('Pista', exercise.hint), details('Solución explicada', exercise.solution),
+    // Construye un bloque con el cuestionario y sus ayudas antes de modificar el DOM.
+    const guided = document.createDocumentFragment();
+    // El título distingue las respuestas automáticas de las evidencias manuales de Git real.
+    guided.append(node('h2', isAssessment ? 'Evaluación automática' : 'Práctica interactiva'));
+    // Mantiene el formulario y sus ayudas en el mismo orden de resolución.
+    guided.append(form, details('Pista', exercise.hint), details('Solución explicada', exercise.solution),
         details('Variante de práctica', exercise.variant));
+    // Busca la ampliación manual dentro de esta ficha; las páginas antiguas pueden no contenerla.
+    const manual = host.querySelector('section[aria-labelledby="reto-autonomo"], section[aria-labelledby="evaluacion-practica"]');
+    // Inserta antes de la actividad autónoma para respetar la progresión guiada → autónoma.
+    if (manual && manual.parentNode === host) host.insertBefore(guided, manual);
+    // Si no hay ampliación, conserva el comportamiento anterior al final de la ficha.
+    else host.append(guided);
 })(globalThis);
 
