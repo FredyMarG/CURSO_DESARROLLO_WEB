@@ -27,7 +27,7 @@ function lab(t) {
     };
     const git = (cwd, ...args) => {
         const result = run(cwd, ...args);
-        assert.equal(result.status, 0, args.join(' ') + '\n' + result.stderr);
+        assert.equal(result.status, 0, args.join(' ') + '\n' + result.stdout + '\n' + result.stderr);
         return result.stdout.trim();
     };
     const configure = cwd => {
@@ -319,10 +319,11 @@ test('bisect skip conserva la incertidumbre entre candidatos', t => {
     const { repo, git, run, commit } = lab(t);
     // Construye un historial lineal con un límite conocido y un candidato indeterminado.
     const first = commit(repo, 'estado.txt', 'OK');
-    commit(repo, 'estado.txt', 'OK', 'segunda revision correcta');
+    // Un cambio documental permite crear una segunda revisión buena sin un commit vacío.
+    commit(repo, 'notas.txt', 'segunda revision correcta');
     const unknown = commit(repo, 'estado.txt', 'INDETERMINADO');
     const bad = commit(repo, 'estado.txt', 'ERROR');
-    const tip = commit(repo, 'estado.txt', 'ERROR posterior');
+    const tip = commit(repo, 'notas.txt', 'ultima revision');
     git(repo, 'bisect', 'start', tip, first);
     // Clasifica por contenido real y detén la búsqueda cuando Git informe ambigüedad.
     let ambiguous = false;
