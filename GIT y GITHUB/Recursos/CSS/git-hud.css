@@ -301,3 +301,59 @@ body.git-exercise-ui main.git-practice {
         transition: none; /* Reduce movimiento decorativo sin alterar la funcionalidad. */
     }
 }
+
+/* Ajustes de coherencia con JS 09: misma superficie, separación y lectura en todos los formatos. */
+body.git-exercise-ui {
+    background-size: auto, auto; /* Los halos ocupan la ventana completa; elimina el mosaico de 26px heredado de los simuladores. */
+    font-family: var(--git-label-font, system-ui, sans-serif); /* Usa el archivo Outfit local en todas las fichas. */
+}
+.git-exercise-ui .glow {
+    display: none; /* Evita superponer los orbes antiguos sobre el nuevo fondo compartido. */
+}
+.git-exercise-ui .git-exercise-header .git-exercise-badge {
+    margin-bottom: 0; /* Mantiene la misma distancia entre insignia y título. */
+    color: #ffab91; /* Identifica Git con coral claro, no con color de error. */
+}
+.git-exercise-ui main.git-practice > h2 {
+    margin-block: 24px 10px; /* Distingue el encabezado de práctica de la tarjeta de enunciado. */
+}
+.git-exercise-ui main.git-practice > section > h2:first-child,
+.git-exercise-ui main > section[aria-labelledby="reto-autonomo"] > h2:first-child {
+    margin-top: 0; /* Alinea cada título con el comienzo de su tarjeta. */
+    color: #fff7f4; /* Mantiene el mismo contraste cálido del encabezado. */
+}
+.git-exercise-ui main.git-practice > form fieldset {
+    padding: 12px 0 16px; /* Evita el aspecto de tarjeta anidada en cada pregunta. */
+    border: 0; /* Separa preguntas mediante una línea inferior en lugar de múltiples cajas. */
+    border-bottom: 1px solid rgba(255,255,255,.12); /* Conserva una separación visual discreta. */
+    border-radius: 0; /* Las esquinas redondeadas pertenecen a la tarjeta principal. */
+}
+.git-exercise-ui main.git-practice > form legend {
+    padding: 0; /* Alinea las preguntas con los campos del formulario. */
+    max-width: 100%; /* Evita que una pregunta larga ensanche la tarjeta. */
+    white-space: normal; /* Permite dividir el texto en varias líneas. */
+}
+.git-exercise-ui main.git-practice > form :is(select, input[type="text"], input[type="number"]) {
+    width: min(100%, 640px); /* Reproduce el ancho de formulario de JS 09 sin desbordar. */
+    box-sizing: border-box; /* Incluye relleno y borde en ese ancho. */
+}
+.git-exercise-ui main.git-practice > form > button {
+    min-height: 44px; /* Proporciona un área de acción cómoda también con pantalla táctil. */
+}
+.git-exercise-ui > details.wrap {
+    width: min(100%, 75rem); /* Alinea las soluciones externas con el área principal. */
+    margin: 16px auto; /* Separa la solución de la práctica. */
+    padding: 16px 22px; /* Igual relleno que las tarjetas de ayuda. */
+    box-sizing: border-box; /* Evita que el relleno ensanche el panel. */
+    background: var(--exercise-panel); /* Reutiliza la superficie común. */
+    border: 1px solid var(--exercise-line); /* Marca la solución sin usar el color de error. */
+    border-radius: 16px; /* Conserva el radio de JS 09. */
+}
+@media (max-width: 700px) {
+    body.git-exercise-ui main:is(.wrap,.git-practice) {
+        margin-block: 16px; /* Reduce el espacio vacío en móvil. */
+    }
+    .git-exercise-ui main.git-practice > form > button {
+        max-width: 100%; /* Mantiene los botones dentro del formulario. */
+    }
+}

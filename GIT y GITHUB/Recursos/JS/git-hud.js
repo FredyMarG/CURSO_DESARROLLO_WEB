@@ -115,8 +115,11 @@
                     introduction.append(...paragraphs); // Conserva texto, enlaces y nodos originales.
                 }
             } else {
-                // Las interfaces especiales mantienen sus títulos y controles dentro de su panel original.
-                heading.before(badge); // Incorpora el contexto sin mover el título ni su contenedor.
+                // El diagnóstico avanzado tiene el título dentro de una tarjeta con otros controles.
+                // Traslada solo el título a la cabecera para igualar JS 09; deja el resto de la tarjeta intacto.
+                header.append(heading);
+                main.prepend(header);
+                // El panel original sigue conteniendo sus instrucciones, identificadores y controles.
             }
         }
     }
