@@ -63,3 +63,21 @@
 | `H-018` | Laboratorio real seguro: carpeta temporal única por práctica, comandos PowerShell y Bash, explicación paso a paso, sin tocar `--global` real y advertencia de llaves SSH previas | **RESUELTO (pendiente de auditoría)** |
 | `H-019` | Evaluación: ampliar con aplicación, interpretación, diagnóstico y configuración real, pistas progresivas, criterios objetivos y soluciones explicadas aparte (sin confundir quiz con dominio) | **RESUELTO (pendiente de auditoría)** |
 | `H-020` | Alcance del módulo: clasificar conceptos (Obligatorio / Introducción conceptual / Ampliación opcional / Módulo posterior) y no adelantar `worktree`, objetos internos, alias o ramas avanzadas sin prerrequisitos | **RESUELTO (pendiente de auditoría)** |
+
+---
+
+## Auditoría 06 — Ajustes Finales del Módulo 01 (`b3928e4`)
+- **Commit auditado:** `b3928e4b64ddc7fd938d13230006ef8ae2ee0c4f`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor de correcciones:** Antigravity (`IA ejecutora`)
+- **Dictamen:** Se reconocen las mejoras sustanciales de `H-013`–`H-020`; se solicitan ajustes finales puntuales (`H-021`–`H-027`) para la auditoría de cierre del Módulo 01:
+
+| ID | Hallazgo | Estado |
+|---|---|---|
+| `H-021` | Directorio temporal único con GUID en PowerShell y verificación explícita de creación antes de `git init` | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
+| `H-022` | No generar comandos listos si nombre/correo son inválidos; diferenciar ejemplo pedagógico de comandos personalizados válidos; separar SSH opcional | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
+| `H-023` | Integridad de entradas: no modificar silenciosamente; validar/escapar comillas simples, dobles, tipográficas, Unicode, espacios, saltos de línea y guiones iniciales; pruebas PowerShell y Bash | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
+| `H-024` | Exactitud técnica: remotos locales sin internet, diferencia red/internet/local, rutas de configuración (`~/.gitconfig` / `~/.config/git/config`), clones parciales, identidad y prioridad | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
+| `H-025` | Evaluación: criterios verificables por cada una de las 4 partes, evidencia real del laboratorio, soluciones separadas y distinción lectura/práctica/quiz/dominio | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
+| `H-026` | Registro de calidad: eliminar porcentajes arbitrarios (`100 %`) mientras haya auditoría pendiente; usar estados de `ESTANDARES.md` | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
+| `H-027` | Coordinación: actualizar `ESTADO.md`, `AUDITORIAS.md` y `TAREAS.md` con commit, responsable, pendientes y siguiente acción exacta | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |

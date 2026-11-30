@@ -1,158 +1,216 @@
 /*
  * Módulo 01 — Introducción y configuración (Simulador interactivo de configuración Git)
- * Propósito: generar en vivo comandos seguros de configuración inicial de Git para Bash o PowerShell.
+ * Propósito: validar entradas del estudiante y generar comandos seguros de configuración Git para Bash o PowerShell,
+ *   separando los comandos obligatorios de configuración de la generación opcional de llaves SSH.
  * Responsabilidades:
- *   1. Leer y validar las entradas del usuario (#gitName, #gitEmail, #gitBranch, #gitShell).
- *   2. Sanear caracteres de control o secuencias peligrosas antes de interpolar en comandos de terminal.
- *   3. Diferenciar la seguridad del DOM (textContent evita XSS en el navegador) de la seguridad de terminal
- *      (escapado específico para comillas de Bash o PowerShell al copiar y pegar el comando).
- * Dependencias: elementos #gitName, #gitEmail, #gitBranch, #gitShell (opcional), #gitCfgOut y #gitCfgWarn (opcional).
+ *   1. Validar sin alterar silenciosamente el nombre ni el correo (rechazar vacíos, saltos de línea,
+ *      comillas tipográficas y argumentos iniciados por guion '-', preservando Unicode válido).
+ *   2. Diferenciar ejemplos pedagógicos iniciales de comandos personalizados válidos, y bloquear la
+ *      generación de comandos ejecutables cuando exista algún dato inválido.
+ *   3. Diferenciar seguridad en el navegador (textContent evita XSS en el DOM) de seguridad en terminal
+ *      (validación estricta y escapado literal específico para Bash o PowerShell).
+ * Dependencias: #gitName, #gitEmail, #gitBranch, #gitShell, #gitCfgOut, #gitSshOut y #gitCfgWarn en index.html.
  */
 (function (alcanceGlobal) {
-    // Lista blanca de nombres de rama inicial permitidos para impedir inyección mediante el selector.
+    // Lista blanca estricta de ramas iniciales aceptadas por el simulador.
     const RAMAS_PERMITIDAS = new Set(['main', 'master']);
 
-    // Lista blanca de intérpretes de terminal soportados por el generador de comandos.
+    // Lista blanca estricta de intérpretes de terminal soportados.
     const TERMINALES_PERMITIDAS = new Set(['bash', 'powershell']);
 
-    // Expresión regular básica para comprobar que el correo tiene formato usuario@dominio.extensión.
-    const PATRON_CORREO = /^[^\s@"'`$;|&<>\\]+@[^\s@"'`$;|&<>\\]+\.[^\s@"'`$;|&<>\\]{2,}$/;
+    // Valores iniciales usados como ejemplo pedagógico precargado en el formulario.
+    const EJEMPLO_POR_DEFECTO = {
+        nombre: 'Ana García',
+        correo: 'ana@ejemplo.com'
+    };
 
-    // Elimina caracteres de control, saltos de línea y tabulaciones que romperían una línea de comando.
-    function limpiarCaracteresControl(valorTexto) {
-        // Convierte cualquier valor recibido a cadena y recorta espacios al inicio y al final.
-        const textoSeguro = String(valorTexto ?? '').trim();
-        // Sustituye saltos de línea, retornos de carro, nulos y caracteres de control ASCII por espacios simples.
-        return textoSeguro.replace(/[\r\n\t\0\x00-\x1F\x7F]+/g, ' ').trim();
+    // Detecta caracteres de control ASCII (saltos de línea, retorno de carro, tabulaciones o carácter nulo).
+    const PATRON_CONTROL = /[\r\n\t\0\x00-\x1F\x7F]/;
+
+    // Detecta comillas tipográficas Unicode que PowerShell interpreta como delimitadores de cadena.
+    const PATRON_COMILLAS_TIPOGRAFICAS = /[\u2018-\u201F]/;
+
+    // Valida formato básico de correo electrónico sin espacios, controles, comillas ni metacaracteres de shell.
+    const PATRON_CORREO_VALIDO = /^[^\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]+@[^\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]+\.[^\s"'`$;|&<>\\/\u2018-\u201F\x00-\x1F\x7F]{2,}$/;
+
+    // Valida el nombre del estudiante sin modificarlo silenciosamente.
+    function validarNombreUsuario(nombreBruto) {
+        // Convierte a cadena respetando espacios internos y caracteres Unicode; solo recorta extremos para comprobar vacío.
+        const textoOriginal = String(nombreBruto ?? '');
+        const textoRecortado = textoOriginal.trim();
+
+        // Rechaza campos vacíos o compuestos únicamente por espacios.
+        if (!textoRecortado) {
+            return { valido: false, valor: '', error: 'El nombre no puede estar vacío.' };
+        }
+        // Rechaza saltos de línea, tabulaciones o caracteres de control que partirían un comando en varias líneas.
+        if (PATRON_CONTROL.test(textoOriginal)) {
+            return { valido: false, valor: '', error: 'El nombre no debe incluir saltos de línea ni caracteres de control.' };
+        }
+        // Rechaza argumentos que comiencen con guion '-' para evitar que Git los interprete como opciones/banderas.
+        if (textoRecortado.startsWith('-')) {
+            return { valido: false, valor: '', error: 'El nombre no debe comenzar con un guion ("-") para evitar inyección de opciones.' };
+        }
+        // Rechaza comillas tipográficas (‘ ’ “ ”) porque PowerShell las trata como delimitadores de cadena.
+        if (PATRON_COMILLAS_TIPOGRAFICAS.test(textoOriginal)) {
+            return { valido: false, valor: '', error: 'Usa comillas rectas estándar en lugar de comillas tipográficas en el nombre.' };
+        }
+
+        // Devuelve el nombre recortado en sus extremos conservando íntegros Unicode, espacios internos y comillas rectas.
+        return { valido: true, valor: textoRecortado, error: '' };
     }
 
-    // Valida y sanea el nombre de usuario para que no contenga caracteres ejecutables en shell.
-    function sanearNombreUsuario(nombreBruto) {
-        // Limpia primero saltos de línea y caracteres de control no imprimibles.
-        const sinControl = limpiarCaracteresControl(nombreBruto);
-        // Elimina caracteres especiales de shell (` $ ; | & < > \) para evitar ejecución accidental al pegar.
-        const nombreLimpio = sinControl.replace(/[`$;|&<>\\]/g, '').trim();
-        // Indica si se eliminaron caracteres potencialmente inseguros respecto al texto original limpio.
-        const huboSaneamiento = nombreLimpio !== sinControl;
-        // Usa un marcador pedagógico si el campo quedó vacío tras limpiar.
-        const valorFinal = nombreLimpio || 'Tu Nombre';
-        // Devuelve el valor listo para usar junto con banderas de diagnóstico para mostrar aviso al estudiante.
-        return { valor: valorFinal, vacio: !nombreLimpio, saneado: huboSaneamiento };
+    // Valida el correo electrónico sin alterar ni recortar silenciosamente caracteres no permitidos.
+    function validarCorreoUsuario(correoBruto) {
+        // Convierte a cadena y recorta espacios exteriores para detectar entradas vacías.
+        const textoOriginal = String(correoBruto ?? '');
+        const textoRecortado = textoOriginal.trim();
+
+        // Rechaza correos vacíos.
+        if (!textoRecortado) {
+            return { valido: false, valor: '', error: 'El correo no puede estar vacío.' };
+        }
+        // Rechaza saltos de línea o caracteres de control.
+        if (PATRON_CONTROL.test(textoOriginal)) {
+            return { valido: false, valor: '', error: 'El correo no debe contener saltos de línea ni caracteres de control.' };
+        }
+        // Rechaza correos que empiecen por guion '-' para impedir confusión con banderas de ssh-keygen o git.
+        if (textoRecortado.startsWith('-')) {
+            return { valido: false, valor: '', error: 'El correo no debe comenzar con un guion ("-").' };
+        }
+        // Rechaza espacios internos o formato inválido (incluidas comillas rectas/tipográficas o metacaracteres).
+        if (!PATRON_CORREO_VALIDO.test(textoRecortado)) {
+            return { valido: false, valor: '', error: 'Ingresa un correo válido (ejemplo: nombre@dominio.com) sin espacios ni comillas.' };
+        }
+
+        // Devuelve el correo validado exactamente como lo escribió el estudiante.
+        return { valido: true, valor: textoRecortado, error: '' };
     }
 
-    // Valida el formato del correo electrónico y descarta caracteres que puedan escapar de comillas.
-    function sanearCorreoUsuario(correoBruto) {
-        // Limpia saltos de línea y caracteres de control primero.
-        const sinControl = limpiarCaracteresControl(correoBruto);
-        // Quita espacios internos y caracteres peligrosos para shells o URLs.
-        const correoLimpio = sinControl.replace(/[\s"'`$;|&<>\\]/g, '');
-        // Comprueba si el resultado cumple la estructura esperada de un correo válido.
-        const esValido = PATRON_CORREO.test(correoLimpio);
-        // Si el correo está vacío o es inválido, conserva un texto seguro de respaldo para el ejemplo.
-        const valorFinal = correoLimpio || 'tu@correo.com';
-        // Devuelve el correo tratado junto con su estado de validación.
-        return { valor: valorFinal, valido: esValido, vacio: !correoLimpio };
-    }
-
-    // Escapa una cadena para encerrarla de forma literal y segura en comillas simples de Bash/Git Bash.
+    // Escapa un argumento para encerrarlo literalmente entre comillas simples en Bash / Git Bash.
     function escaparParaBash(textoLiteral) {
-        // En Bash, dentro de '...' nada se expande ($VAR, `cmd`), salvo la propia comilla simple que se cierra y escapa.
+        // Dentro de '...' en Bash no hay expansión de $VAR ni `cmd`; cada comilla simple interna se sustituye por '\''.
         return `'${String(textoLiteral).replace(/'/g, `'\\''`)}'`;
     }
 
-    // Escapa una cadena para encerrarla de forma literal y segura en comillas simples de PowerShell.
+    // Escapa un argumento para encerrarlo literalmente entre comillas simples en Windows PowerShell.
     function escaparParaPowerShell(textoLiteral) {
-        // En PowerShell, '...' es literal (no expande $variables) y una comilla simple interna se duplica ('').
+        // Dentro de '...' en PowerShell no se expanden variables $var y una comilla simple literal se representa como ''.
         return `'${String(textoLiteral).replace(/'/g, "''")}'`;
     }
 
-    // Construye los comandos de configuración Git y verificación SSH según el terminal elegido.
+    // Construye los comandos de configuración y el bloque opcional separado de SSH solo si las entradas son válidas.
     function construirComandosGit(datosEntrada) {
-        // Sanea el nombre de usuario antes de interpolarlo en cualquier comando.
-        const resultadoNombre = sanearNombreUsuario(datosEntrada.nombre);
-        // Sanea y valida el correo electrónico del estudiante.
-        const resultadoCorreo = sanearCorreoUsuario(datosEntrada.correo);
-        // Valida la rama contra la lista blanca; si llega un valor inesperado, usa 'main'.
-        const ramaSegura = RAMAS_PERMITIDAS.has(datosEntrada.rama) ? datosEntrada.rama : 'main';
-        // Valida el terminal contra la lista blanca; por defecto usa 'bash' (Git Bash).
-        const terminalSeguro = TERMINALES_PERMITIDAS.has(datosEntrada.terminal) ? datosEntrada.terminal : 'bash';
-        // Elige la función de escapado literal adecuada al intérprete seleccionado.
+        // Valida nombre y correo de forma estricta sin modificar caracteres silenciosamente.
+        const estadoNombre = validarNombreUsuario(datosEntrada.nombre);
+        const estadoCorreo = validarCorreoUsuario(datosEntrada.correo);
+
+        // Valida la rama contra la lista blanca; si recibe un valor no permitido, registra error explícito.
+        const ramaSolicitada = String(datosEntrada.rama ?? 'main');
+        const ramaValida = RAMAS_PERMITIDAS.has(ramaSolicitada);
+
+        // Valida el intérprete de terminal contra la lista blanca.
+        const terminalSolicitada = String(datosEntrada.terminal ?? 'bash');
+        const terminalSeguro = TERMINALES_PERMITIDAS.has(terminalSolicitada) ? terminalSolicitada : 'bash';
+
+        // Reúne todos los errores de validación encontrados.
+        const errores = [];
+        if (!estadoNombre.valido) {
+            errores.push(estadoNombre.error);
+        }
+        if (!estadoCorreo.valido) {
+            errores.push(estadoCorreo.error);
+        }
+        if (!ramaValida) {
+            errores.push('Selecciona una rama inicial válida (main o master).');
+        }
+
+        // Si existe cualquier error, NO genera comandos ejecutables y devuelve un aviso claro.
+        if (errores.length > 0) {
+            return {
+                valido: false,
+                esEjemplo: false,
+                textoComandos: '# No se generaron comandos porque hay datos inválidos.\n# Corrige los campos señalados arriba antes de copiar o ejecutar en tu terminal.',
+                textoSshOpcional: '# Bloque SSH desactivado hasta que el correo sea válido.',
+                errores,
+                terminal: terminalSeguro
+            };
+        }
+
+        // Determina si los valores coinciden exactamente con el ejemplo pedagógico inicial.
+        const esEjemplo =
+            estadoNombre.valor === EJEMPLO_POR_DEFECTO.nombre &&
+            estadoCorreo.valor === EJEMPLO_POR_DEFECTO.correo;
+
+        // Selecciona la función de escapado literal acorde al intérprete de terminal activo.
         const citar = terminalSeguro === 'powershell' ? escaparParaPowerShell : escaparParaBash;
 
-        // Construye el comando para definir el nombre de autor global con argumento citado literalmente.
-        const cmdNombre = `git config --global user.name ${citar(resultadoNombre.valor)}`;
-        // Construye el comando para definir el correo de autor global con argumento citado literalmente.
-        const cmdCorreo = `git config --global user.email ${citar(resultadoCorreo.valor)}`;
-        // Construye el comando para establecer la rama inicial por defecto (solo valores de lista blanca).
-        const cmdRama = `git config --global init.defaultBranch ${ramaSegura}`;
-        // Construye el comando de comprobación de origen y alcance para auditar la configuración resultante.
+        // Etiqueta explícita para distinguir el ejemplo pedagógico de comandos personalizados válidos.
+        const encabezado = esEjemplo
+            ? '# [Ejemplo pedagógico inicial — sustituye con tus datos reales]'
+            : '# [Comandos personalizados válidos — listos para tu terminal]';
+
+        // Construye cada comando obligatorio de configuración con argumentos escapados literalmente.
+        const cmdNombre = `git config --global user.name ${citar(estadoNombre.valor)}`;
+        const cmdCorreo = `git config --global user.email ${citar(estadoCorreo.valor)}`;
+        const cmdRama = `git config --global init.defaultBranch ${ramaSolicitada}`;
         const cmdVerificar = 'git config --show-scope --show-origin --list';
-        // Construye el comando opcional de generación SSH recordando revisar antes si ya existe una llave.
-        const cmdSsh = `ssh-keygen -t ed25519 -C ${citar(resultadoCorreo.valor)}`;
 
-        // Reúne advertencias pedagógicas no bloqueantes si hubo campos vacíos, saneados o correo inválido.
-        const advertencias = [];
-        // Avisa si el nombre estaba vacío y se usó el marcador por defecto.
-        if (resultadoNombre.vacio) {
-            advertencias.push('Escribe tu nombre completo para personalizar user.name.');
-        }
-        // Avisa si se retiraron caracteres especiales de shell para mantener el comando seguro.
-        if (resultadoNombre.saneado) {
-            advertencias.push('Se retiraron caracteres especiales de shell (` $ ; | & < > \\) del nombre por seguridad.');
-        }
-        // Avisa si el correo está vacío o no tiene formato válido de email.
-        if (resultadoCorreo.vacio || !resultadoCorreo.valido) {
-            advertencias.push('Usa un correo válido (por ejemplo, el mismo correo verificado en tu cuenta de GitHub).');
-        }
+        // Construye por separado el bloque opcional de llave SSH con advertencia previa obligatoria.
+        const comandoListarSsh = terminalSeguro === 'powershell' ? 'Get-ChildItem "$HOME\\.ssh"' : 'ls -la ~/.ssh';
+        const textoSshOpcional = [
+            '# [Opcional — solo si decides usar SSH en Módulo 03]',
+            `# 1. Comprueba antes si ya tienes llaves: ${comandoListarSsh}`,
+            `# 2. Si no existen, genera una nueva: ssh-keygen -t ed25519 -C ${citar(estadoCorreo.valor)}`
+        ].join('\n');
 
-        // Devuelve el bloque completo de comandos en texto plano y la lista de advertencias.
+        // Devuelve ambos bloques por separado para evitar ejecuciones accidentales de ssh-keygen.
         return {
-            textoComandos: [cmdNombre, cmdCorreo, cmdRama, cmdVerificar, `# Opcional (revisa antes si ya tienes llaves en ~/.ssh):\n${cmdSsh}`].join('\n'),
-            advertencias,
-            nombre: resultadoNombre.valor,
-            correo: resultadoCorreo.valor,
-            rama: ramaSegura,
+            valido: true,
+            esEjemplo,
+            textoComandos: [encabezado, cmdNombre, cmdCorreo, cmdRama, cmdVerificar].join('\n'),
+            textoSshOpcional,
+            errores: [],
+            nombre: estadoNombre.valor,
+            correo: estadoCorreo.valor,
+            rama: ramaSolicitada,
             terminal: terminalSeguro
         };
     }
 
-    // Expone construirComandosGit si el archivo se importa desde pruebas Node.js (CommonJS).
+    // Exporta las funciones puras cuando el módulo se carga desde Node.js para pruebas unitarias.
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = {
             construirComandosGit,
-            sanearNombreUsuario,
-            sanearCorreoUsuario,
+            validarNombreUsuario,
+            validarCorreoUsuario,
             escaparParaBash,
             escaparParaPowerShell
         };
     }
 
-    // Si no existe objeto document (por ejemplo al ejecutar pruebas unitarias en Node), termina aquí sin tocar el DOM.
+    // Detiene la inicialización de interfaz si el código se ejecuta fuera del navegador (sin DOM).
     if (typeof document === 'undefined') {
         return;
     }
 
-    // Obtiene el campo de entrada del nombre completo del estudiante.
+    // Referencias a los controles del formulario y bloques de salida en index.html.
     const inputNombre = document.getElementById('gitName');
-    // Obtiene el campo de entrada del correo electrónico.
     const inputCorreo = document.getElementById('gitEmail');
-    // Obtiene el selector de rama inicial (main o master).
     const selectRama = document.getElementById('gitBranch');
-    // Obtiene el selector de terminal (bash o powershell), si está presente en la página.
     const selectTerminal = document.getElementById('gitShell');
-    // Obtiene el elemento <pre> donde se muestran los comandos generados.
     const salidaComandos = document.getElementById('gitCfgOut');
-    // Obtiene el párrafo donde se muestran avisos de validación al estudiante.
+    const salidaSshOpcional = document.getElementById('gitSshOut');
     const alertaValidacion = document.getElementById('gitCfgWarn');
 
-    // Aborta la inicialización DOM si falta alguno de los elementos obligatorios del simulador.
+    // Corta de forma segura si falta algún elemento obligatorio del simulador en el HTML.
     if (!inputNombre || !inputCorreo || !selectRama || !salidaComandos) {
         return;
     }
 
-    // Recalcula los comandos seguros y actualiza el DOM sin interpretar HTML.
+    // Actualiza la vista cada vez que cambia cualquiera de los campos del formulario.
     function actualizarVistaComandos() {
-        // Calcula los comandos escapados para el terminal seleccionado y recoge posibles advertencias.
+        // Evalúa las entradas actuales y construye (o bloquea) los comandos según su validez.
         const resultado = construirComandosGit({
             nombre: inputNombre.value,
             correo: inputCorreo.value,
@@ -160,25 +218,37 @@
             terminal: selectTerminal ? selectTerminal.value : 'bash'
         });
 
-        // Seguridad del DOM: textContent inserta texto plano literal y previene ejecución de HTML/XSS en el navegador.
-        // Seguridad de terminal: construirComandosGit escapa comillas y sanea operadores antes de que el usuario copie el texto.
+        // Seguridad del DOM (navegador): textContent evita interpretar HTML/scripts (previene XSS).
+        // Seguridad de terminal (shell): validarNombreUsuario/validarCorreoUsuario + escaparParaBash/PowerShell
+        // protegen la línea de comando al copiar y pegar en PowerShell o Bash.
         salidaComandos.textContent = resultado.textoComandos;
 
-        // Si existe el contenedor de advertencias, muestra los avisos concatenados o lo deja limpio.
+        // Actualiza por separado el bloque opcional de SSH si existe en el DOM.
+        if (salidaSshOpcional) {
+            salidaSshOpcional.textContent = resultado.textoSshOpcional;
+        }
+
+        // Muestra errores de validación o el estado del bloque generado en #gitCfgWarn.
         if (alertaValidacion) {
-            alertaValidacion.textContent = resultado.advertencias.join(' ');
+            if (!resultado.valido) {
+                alertaValidacion.textContent = resultado.errores.join(' ');
+            } else if (resultado.esEjemplo) {
+                alertaValidacion.textContent = 'Mostrando ejemplo pedagógico inicial. Escribe tu nombre y correo reales para generar tus comandos personalizados.';
+            } else {
+                alertaValidacion.textContent = 'Entradas válidas: comandos personalizados generados con escapado literal.';
+            }
         }
     }
 
-    // Registra el evento 'input' en los controles existentes para refrescar la vista en tiempo real.
+    // Registra el evento 'input' en cada control existente para actualizar la salida en tiempo real.
     [inputNombre, inputCorreo, selectRama, selectTerminal]
         .filter(Boolean)
         .forEach((controlFormulario) => controlFormulario.addEventListener('input', actualizarVistaComandos));
 
-    // Ejecuta una primera renderización al cargar la página para mostrar el ejemplo inicial.
+    // Renderiza el estado inicial al cargar la diapositiva.
     actualizarVistaComandos();
 
-    // Conserva referencia opcional en el ámbito global solo si hace falta depurar en consola.
+    // Expone la función pura en ámbito global únicamente para depuración controlada.
     if (alcanceGlobal) {
         alcanceGlobal.gitModulo01Simulador = { construirComandosGit };
     }

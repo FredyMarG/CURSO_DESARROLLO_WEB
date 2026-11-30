@@ -126,7 +126,7 @@
             <tr><td>Dónde vive</td><td>Local en tu PC (terminal / VS Code)</td><td>Nube (github.com)</td></tr>
             <tr><td>Función principal</td><td>Rastrear historial, ramas y commits</td><td>Alojar repos, Pull Requests, Issues, Actions</td></tr>
             <tr><td>Alternativas</td><td>Mercurial, SVN (histórico)</td><td>GitLab, Bitbucket, Gitea</td></tr>
-            <tr><td>Requiere internet</td><td>No para trabajo local (commits e historial); sí al sincronizar con remotos</td><td>Sí (para subir, clonar o revisar Pull Requests)</td></tr>
+            <tr><td>Requiere internet</td><td>No para trabajo local ni con remotos en el mismo equipo/red local; sí al conectar con servidores en internet</td><td>Sí (alojamiento en la nube)</td></tr>
           </tbody>
         </table>
             </div>
@@ -230,6 +230,11 @@ ssh -T git@github.com</code></pre>
     <!-- aria-live="polite" anuncia cambios sin interrumpir; actividad.js escribe con textContent y escapa comillas según la terminal elegida. -->
     <pre id="gitCfgOut" class="code-box m01-sim-output" aria-live="polite"></pre>
     <p id="gitCfgWarn" class="m01-sim-feedback" role="status" aria-live="polite"></p>
+    <!-- Bloque opcional separado para SSH (H-022): evita copiar ssh-keygen accidentalmente junto a git config. -->
+    <details class="m01-details-box">
+        <summary class="m01-details-summary">Opcional (Módulo 03): comando de llave SSH separado</summary>
+        <pre id="gitSshOut" class="code-box m01-sim-output" aria-live="polite"></pre>
+    </details>
     <p class="m01-sim-note">Consejo: si practicas en una carpeta temporal de prueba, sustituye <code>--global</code> por <code>--local</code> para no sobrescribir tu identidad real.</p>
             </div>
         </section>
@@ -300,20 +305,26 @@ ssh -T git@github.com</code></pre>
             <!-- Bloque principal de terminal: no requiere HTML, CSS ni JavaScript y no altera tu --global real. -->
             <div class="m01-terminal-lab">
                 <p class="m01-intro-text">Crea una <strong>carpeta temporal única</strong>, inicializa un repositorio de prueba y configura <code>--local</code> sin modificar tu identidad global real:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única por fecha/hora)
-$lab = Join-Path $env:TEMP ("lab-git-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
-New-Item -ItemType Directory -Path $lab | Out-Null; Set-Location $lab
-git init -b main
-git config --local user.name "Perfil Practica"
-git config --local user.email "practica@ejemplo.local"
-git config --show-scope --show-origin --list
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID y verificación previa a git init)
+$lab = Join-Path $env:TEMP ("lab-git-" + [guid]::NewGuid().ToString("N"))
+$dirCreado = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
+if (Test-Path -Path $dirCreado.FullName -PathType Container) {
+    Set-Location -Path $dirCreado.FullName
+    git init -b main
+    git config --local user.name "Perfil Practica"
+    git config --local user.email "practica@ejemplo.local"
+    git config --show-scope --show-origin --list
+}
 
-# Git Bash / Linux / macOS (carpeta temporal única con mktemp)
-lab=$(mktemp -d -t lab-git-XXXXXX) && cd "$lab"
-git init -b main
-git config --local user.name "Perfil Practica"
-git config --local user.email "practica@ejemplo.local"
-git config --show-scope --show-origin --list</code></pre>
+# Git Bash / Linux / macOS (carpeta única con mktemp y verificación previa)
+lab=$(mktemp -d -t lab-git-XXXXXX)
+if [ -d "$lab" ]; then
+    cd "$lab"
+    git init -b main
+    git config --local user.name "Perfil Practica"
+    git config --local user.email "practica@ejemplo.local"
+    git config --show-scope --show-origin --list
+fi</code></pre>
                 <p class="m01-sim-note">Resultado esperado: verás <code>local</code> apuntando a <code>.git/config</code> dentro de la carpeta temporal. Al terminar, tu <code>--global</code> permanece intacto.</p>
             </div>
             <!-- Ampliación opcional (H-013, H-016): conservada solo para quienes ya estudiaron HTML/CSS/JS; no es requisito de Git. -->

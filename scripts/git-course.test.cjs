@@ -281,26 +281,58 @@ const fs = require('node:fs');
 const path = require('node:path');
 const modulo01Simulador = require('../GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/actividad.js');
 
-test('el simulador del Módulo 01 sanea metacaracteres y escapa comillas en Bash y PowerShell', () => {
-    const bash = modulo01Simulador.construirComandosGit({
-        nombre: "O'Connor; rm -rf / | $HOME\n",
+test('el simulador del Módulo 01 diferencia ejemplos de personalizados, separa SSH y escapa comillas/Unicode en Bash y PowerShell', () => {
+    const ejemplo = modulo01Simulador.construirComandosGit({
+        nombre: 'Ana García',
         correo: 'ana@ejemplo.com',
-        rama: 'rama-falsa;echo',
+        rama: 'main',
         terminal: 'bash'
     });
-    assert.equal(bash.rama, 'main');
-    assert.ok(bash.textoComandos.includes("user.name 'O'\\''Connor rm -rf /  HOME'"));
-    assert.ok(bash.advertencias.some(msg => msg.includes('caracteres especiales')));
+    assert.equal(ejemplo.valido, true);
+    assert.equal(ejemplo.esEjemplo, true);
+    assert.ok(ejemplo.textoComandos.includes('Ejemplo pedagógico inicial'));
+    assert.equal(ejemplo.textoComandos.includes('ssh-keygen'), false);
+    assert.ok(ejemplo.textoSshOpcional.includes('ssh-keygen'));
+
+    const bash = modulo01Simulador.construirComandosGit({
+        nombre: 'José O\'Connor "Ñoño"',
+        correo: 'jose@ejemplo.com',
+        rama: 'main',
+        terminal: 'bash'
+    });
+    assert.equal(bash.valido, true);
+    assert.equal(bash.esEjemplo, false);
+    assert.ok(bash.textoComandos.includes('Comandos personalizados válidos'));
+    assert.ok(bash.textoComandos.includes(`user.name 'José O'\\''Connor "Ñoño"'`));
 
     const ps = modulo01Simulador.construirComandosGit({
-        nombre: "Ana 'Dev'",
-        correo: 'correo-invalido',
+        nombre: 'José O\'Connor "Ñoño"',
+        correo: 'jose@ejemplo.com',
         rama: 'master',
         terminal: 'powershell'
     });
-    assert.equal(ps.rama, 'master');
-    assert.ok(ps.textoComandos.includes("user.name 'Ana ''Dev'''"));
-    assert.ok(ps.advertencias.some(msg => msg.includes('correo válido')));
+    assert.equal(ps.valido, true);
+    assert.ok(ps.textoComandos.includes(`user.name 'José O''Connor "Ñoño"'`));
+    assert.ok(ps.textoSshOpcional.includes('Get-ChildItem'));
+});
+
+test('el simulador del Módulo 01 rechaza entradas inválidas sin generar comandos listos para ejecutar', () => {
+    const casosInvalidos = [
+        { nombre: '   ', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'bash' },
+        { nombre: '--exec=calc', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'powershell' },
+        { nombre: 'Ana\nrm -rf /', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'bash' },
+        { nombre: 'Ana ‘Tipográfica’', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'powershell' },
+        { nombre: 'Ana García', correo: '-correo@ejemplo.com', rama: 'main', terminal: 'bash' },
+        { nombre: 'Ana García', correo: 'correo-sin-arroba', rama: 'main', terminal: 'powershell' },
+        { nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'rama-invalida', terminal: 'bash' }
+    ];
+    for (const caso of casosInvalidos) {
+        const res = modulo01Simulador.construirComandosGit(caso);
+        assert.equal(res.valido, false);
+        assert.ok(res.errores.length > 0);
+        assert.equal(res.textoComandos.includes('git config'), false);
+        assert.equal(res.textoSshOpcional.includes('ssh-keygen'), false);
+    }
 });
 
 test('el HTML del Módulo 01 no contiene atributos style en línea y enlaza su estilos.css', () => {

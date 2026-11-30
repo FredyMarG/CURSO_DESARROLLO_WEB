@@ -36,7 +36,7 @@ Un **Sistema de Control de Versiones (VCS)** guarda un historial ordenado de cam
 
 ### Git como sistema distribuido y de *snapshots*
 
-- **Distribuido:** En un sistema centralizado necesitas el servidor para confirmar cambios. En Git, cada clon estándar copia el historial del repositorio para que puedas consultar historial, comparar versiones o confirmar localmente **sin conexión a internet** (aunque las operaciones contra remotos como `clone`, `fetch`, `pull` y `push` sí requieren conexión). *Nota técnica:* existen también clones parciales o superficiales (`--depth`, `--filter`) que descargan solo una parte del historial, por lo que no todo clon contiene necesariamente el historial completo.
+- **Distribuido (local, red interna e internet):** En un sistema centralizado dependes de un servidor central para confirmar cada cambio. En Git puedes trabajar **localmente** sin conexión (commits, historial, `git diff`) e incluso sincronizar con **repositorios remotos locales** (otra carpeta en tu mismo equipo o un servidor de red local/intranet) **sin internet**. Solo cuando sincronizas con servicios alojados en internet (como GitHub) necesitas conexión a internet. *Nota técnica:* un `git clone` estándar copia el historial completo, pero existen clones superficiales (`--depth`) y parciales (`--filter`) que no descargan todo el historial ni todos los objetos de inmediato.
 - **Snapshots (instantáneas):** Cada confirmación (*commit*) registra una instantánea del estado del proyecto; los archivos que no cambiaron no se duplican innecesariamente.
 
 > **Analogía:** Es como un álbum de fotos de tu escritorio: cada foto muestra cómo estaba todo en ese momento, sin volver a fabricar las piezas que no moviste.
@@ -50,7 +50,7 @@ Un **Sistema de Control de Versiones (VCS)** guarda un historial ordenado de cam
 | **Dónde vive** | Local en tu PC (terminal / VS Code) | Servicio web en la nube (`github.com`) |
 | **Función principal** | Rastrear historial, ramas y commits locales | Alojar repositorios remotos, Pull Requests, Issues y Actions |
 | **Alternativas** | Mercurial, SVN | GitLab, Bitbucket, Gitea |
-| **Requiere internet** | No para el trabajo local; sí para sincronizar con remotos | Sí |
+| **Requiere internet** | No para trabajo local ni con remotos en tu equipo o red interna; sí al conectar con servidores en internet | Sí |
 
 ---
 
@@ -85,10 +85,12 @@ git --version
 
 Git guarda ajustes en archivos de texto organizados por alcance. Si dos niveles definen la misma clave, **gana el más específico**:
 
-1. **`--system` (menor prioridad):** aplica a todos los usuarios del equipo.
-2. **`--global`:** aplica a tu usuario (`~/.gitconfig`). Es el lugar habitual para tu identidad personal.
+1. **`--system` (menor prioridad):** aplica a todos los usuarios del sistema operativo (por ejemplo `etc/gitconfig` dentro de la instalación de Git).
+2. **`--global`:** aplica a tu usuario (`~/.gitconfig` o, si existe según XDG, `~/.config/git/config`). Es el lugar habitual para tu identidad personal.
 3. **`--local`:** aplica **solo al repositorio actual** (`.git/config`). Ideal para prácticas o proyectos con otro correo.
 4. **`-c clave=valor` en ejecución (mayor prioridad):** sobrescribe temporalmente **solo ese comando**, sin modificar ningún archivo.
+
+> **Nota sobre identidad:** `user.name` y `user.email` son metadatos de autoría editables libremente por quien configura Git; no prueban criptográficamente la identidad del autor. Si dos archivos en distintos niveles definen la misma clave, prevalece el de mayor prioridad (en lectura multi-valor como listas puede haber acumulación, pero para `user.name`/`user.email` gana la última definición).
 
 ### Inspeccionar el origen real
 
@@ -172,23 +174,25 @@ Este laboratorio crea una **carpeta temporal nueva y única** cada vez y usa ún
 
 ### Opción A — Windows PowerShell
 ```powershell
-# 1. Crea una ruta única en TEMP usando fecha y hora (evita chocar con pruebas anteriores)
-$lab = Join-Path $env:TEMP ("lab-git-config-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+# 1. Crea una ruta única usando un GUID real ([guid]::NewGuid()) para evitar colisiones
+$lab = Join-Path $env:TEMP ("lab-git-config-" + [guid]::NewGuid().ToString("N"))
 
-# 2. Crea el directorio (-ItemType Directory) y entra en él con Set-Location
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+# 2. Crea el directorio (-ErrorAction Stop detiene si falla) y verifica su existencia antes de inicializar Git
+$dirCreado = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
+if (Test-Path -Path $dirCreado.FullName -PathType Container) {
+    Set-Location -Path $dirCreado.FullName
 
-# 3. Inicializa un repositorio vacío con rama inicial 'main' (-b main)
-git init -b main
+    # 3. Inicializa un repositorio vacío con rama inicial 'main' (-b main)
+    git init -b main
 
-# 4. Define nombre y correo SOLO en este repositorio (--local escribe en .git/config)
-git config --local user.name "Perfil Practica"
-git config --local user.email "practica@ejemplo.local"
+    # 4. Define nombre y correo SOLO en este repositorio (--local escribe en .git/config)
+    git config --local user.name "Perfil Practica"
+    git config --local user.email "practica@ejemplo.local"
 
-# 5. Verifica alcance, archivo de origen y valor efectivo
-git config --show-scope --show-origin user.name
-git config --show-scope --show-origin user.email
+    # 5. Verifica alcance, archivo de origen y valor efectivo
+    git config --show-scope --show-origin user.name
+    git config --show-scope --show-origin user.email
+}
 ```
 
 ### Opción B — Git Bash / Linux / macOS
@@ -196,19 +200,21 @@ git config --show-scope --show-origin user.email
 # 1. mktemp -d crea un directorio temporal único y devuelve su ruta
 lab=$(mktemp -d -t lab-git-config-XXXXXX)
 
-# 2. Entra en la carpeta recién creada
-cd "$lab"
+# 2. Verifica que el directorio exista (-d) antes de entrar e inicializar Git
+if [ -d "$lab" ]; then
+    cd "$lab" || exit 1
 
-# 3. Inicializa un repositorio vacío con rama inicial 'main'
-git init -b main
+    # 3. Inicializa un repositorio vacío con rama inicial 'main'
+    git init -b main
 
-# 4. Configura identidad únicamente en el ámbito --local (.git/config)
-git config --local user.name "Perfil Practica"
-git config --local user.email "practica@ejemplo.local"
+    # 4. Configura identidad únicamente en el ámbito --local (.git/config)
+    git config --local user.name "Perfil Practica"
+    git config --local user.email "practica@ejemplo.local"
 
-# 5. Comprueba alcance, archivo exacto y valor leído
-git config --show-scope --show-origin user.name
-git config --show-scope --show-origin user.email
+    # 5. Comprueba alcance, archivo exacto y valor leído
+    git config --show-scope --show-origin user.name
+    git config --show-scope --show-origin user.email
+fi
 ```
 
 **Resultado esperado:** ambas consultas imprimen `local`, la ruta `.git/config` dentro de la carpeta temporal y los valores `"Perfil Practica"` y `"practica@ejemplo.local"`. Si abres otra carpeta fuera del laboratorio y ejecutas `git config --global user.name`, tu configuración real seguirá intacta.
@@ -217,12 +223,17 @@ git config --show-scope --show-origin user.email
 
 ## 10. Evaluación del módulo (más allá del quiz)
 
-> **Importante:** Aprobar un quiz de opción múltiple **no equivale a dominar el módulo**; solo verifica recuerdo básico. Para acreditar dominio real debes completar las cuatro partes siguientes con tus propios comandos y razonamiento.
+> **Niveles de aprendizaje (`H-025`):**
+> 1. **Lectura:** recorrer la guía o las diapositivas del módulo.
+> 2. **Práctica:** usar el simulador y ejecutar el laboratorio real en carpeta temporal.
+> 3. **Aprobación del quiz:** responder las preguntas rápidas de repaso (comprobación inicial, no dominio).
+> 4. **Dominio demostrado:** superar con evidencia verificable las **cuatro partes** siguientes y el ejercicio [01. Configuración de Git](../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html).
 
 ### Parte A — Aplicación práctica (Prioridad de ámbitos)
 En tu equipo tienes `user.name = "Ana"` en `--global`. Dentro de un repositorio `repo-empresa`, configuras `user.name = "Ana Empresa"` con `--local`.
 1. ¿Qué nombre quedará registrado si haces un commit dentro de `repo-empresa`?
 2. ¿Qué nombre quedará si creas otro repositorio distinto en tu Escritorio sin tocar `--local`?
+- **Criterio verificable de aprobación (Parte A):** respondes correctamente ambos casos justificando el alcance (`local` vs `global`) antes de consultar el solucionario.
 
 ### Parte B — Interpretación de resultados
 Observas la siguiente salida al ejecutar `git config --show-scope --show-origin --list`:
@@ -231,20 +242,23 @@ global  file:C:/Users/Ana/.gitconfig           user.email=ana.personal@correo.co
 local   file:.git/config                       user.email=ana.trabajo@empresa.com
 ```
 ¿Cuál es el valor efectivo que usará Git en este directorio y por qué aparecen dos líneas?
+- **Criterio verificable de aprobación (Parte B):** identificas el valor ganador (`ana.trabajo@empresa.com`), su archivo de origen (`.git/config`) y explicas por qué `--list` muestra ambos niveles.
 
 ### Parte C — Diagnóstico de errores
 Diagnostica cada situación indicando causa probable y solución:
 1. Instalas Git en Windows, pero al escribir `git --version` en una terminal que ya estaba abierta dice que el comando no existe.
 2. Subiste tus commits a GitHub, pero no aparecen asociados a tu perfil ni suman en tu gráfica de contribuciones.
 3. Quieres configurar SSH, pero no sabes si ya tienes una llave previa en tu equipo.
+- **Criterio verificable de aprobación (Parte C):** propones la causa técnica y el comando concreto de diagnóstico para los **3** casos (`Get-Command git -All` / `command -v git`, verificación de correo y reglas de gráfica, listado previo de `~/.ssh`).
 
-### Parte D — Configuración real verificable
-Completa el **Laboratorio real seguro** (Sección 9) y luego ejecuta dentro de esa misma carpeta:
+### Parte D — Evidencia de ejecución del laboratorio real
+Completa el **Laboratorio real seguro** (Sección 9) en tu carpeta temporal única y ejecuta dentro de ella:
 ```bash
+git config --show-scope --show-origin --list
 git -c user.name="Prueba Puntual" config --get user.name
 git config --local --get user.name
 ```
-Explica qué imprime cada línea.
+- **Criterio verificable de aprobación (Parte D):** conservas la salida real de tu terminal mostrando alcance `local` apuntando a `.git/config` dentro de la carpeta temporal, `Prueba Puntual` en la lectura temporal con `-c`, `"Perfil Practica"` intacto en `--local`, y confirmas que tu `--global` real no fue alterado.
 
 ### Pistas progresivas
 - **Pista 1 (Parte A y B):** En `git config --list`, el alcance más específico (`local`) prevalece sobre `global`, y `global` sobre `system`.
@@ -252,11 +266,10 @@ Explica qué imprime cada línea.
 - **Pista 3 (Parte C2 y C3):** Revisa si el correo de `user.email` coincide con un correo verificado en GitHub (y la rama del repositorio), y lista `~/.ssh` antes de crear llaves nuevas.
 - **Pista 4 (Parte D):** La bandera `-c` vive solo durante la ejecución de ese comando.
 
-### Criterios objetivos de aprobación del Módulo 01
-- [ ] Distingues sin dudar Git (local) de GitHub (remoto) y cuándo se requiere internet.
-- [ ] Sabes verificar `git --version` y localizar el binario en `PATH`.
-- [ ] Interpretas correctamente `git config --show-scope --show-origin --list` y aplicas `--local` vs `--global` sin dañar tu configuración real.
-- [ ] Completaste el ejercicio interactivo [01. Configuración de Git](../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html).
+### Checklist de dominio demostrado del Módulo 01
+- [ ] **Lectura y Práctica:** distingo Git (local), remotos locales/red interna (sin internet) y plataformas en la nube (internet), y ejecuté el laboratorio en carpeta temporal única.
+- [ ] **Diagnóstico:** interpreto `git config --show-scope --show-origin --list` y resolví las Partes A, B, C y D con evidencia real.
+- [ ] **Ejercicio interactivo:** completé [01. Configuración de Git](../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html) sin depender del solucionario.
 
 ---
 
