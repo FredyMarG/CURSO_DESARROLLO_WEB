@@ -413,3 +413,74 @@ body.git-exercise-ui main > nav.git-exercise-menu a:hover {
     border-color: #f05032; /* Resalta el destino en coral Git. */
     background: rgba(240,80,50,.14); /* Añade un tinte suave al pasar el puntero. */
 }
+
+/* Ritmo exterior común: 22 ejercicios y tres evaluaciones.
+   El margen superior pertenece únicamente al body; los contenedores no lo acumulan.
+   Las cuadrículas internas de los simuladores conservan su distribución. */
+body.git-exercise-ui {
+    --exercise-page-top: 24px; /* Distancia desde la ventana hasta el menú superior en escritorio. */
+    --exercise-page-side: 24px; /* Margen lateral simétrico para todas las fichas. */
+    --exercise-page-bottom: 104px; /* Reserva espacio para la navegación flotante inferior. */
+    --exercise-section-gap: 20px; /* Separación entre menú, cabecera y tarjetas principales. */
+    --exercise-card-padding: clamp(16px, 3vw, 24px); /* Relleno interior uniforme y adaptable. */
+    box-sizing: border-box; /* Incluye el relleno en las dimensiones de la página. */
+    margin: 0; /* Elimina el margen por defecto del navegador y los márgenes antiguos. */
+    padding: var(--exercise-page-top) var(--exercise-page-side) var(--exercise-page-bottom); /* Una sola fuente de espaciado exterior. */
+    min-height: 100vh; /* El fondo cubre toda la ventana sin sumar el relleno a su altura mínima. */
+}
+body.git-exercise-ui > main:is(.wrap, .git-practice) {
+    box-sizing: border-box; /* Calcula el ancho con el mismo modelo de caja en ambas familias. */
+    width: 100%; /* Usa todo el ancho interior del body, sin descontar otra vez sus márgenes. */
+    max-width: 75rem; /* Conserva el límite común de 1200 px. */
+    margin: 0 auto; /* Elimina el segundo margen superior y centra el contenido. */
+    padding: 0; /* Evita relleno adicional en la raíz de las fichas. */
+    display: flow-root; /* Neutraliza el grid exterior de ciertos simuladores y evita colapso de márgenes. */
+}
+body.git-exercise-ui > main > nav.git-exercise-menu {
+    margin: 0 0 var(--exercise-section-gap); /* El menú comienza exactamente en el relleno superior de la página. */
+    padding: 0 0 16px; /* Reserva la misma distancia entre los botones y el divisor. */
+}
+body.git-exercise-ui > main > .git-exercise-header {
+    margin: 0 0 var(--exercise-section-gap); /* La cabecera conserva un único espacio respecto al contenido. */
+    padding: 0; /* Impide que estilos de cabeceras locales agreguen otro relleno. */
+}
+body.git-exercise-ui > main > .git-exercise-header > .git-exercise-badge {
+    margin: 0 0 12px; /* Mantiene la misma separación de la insignia al título. */
+    vertical-align: top; /* Evita diferencias por el descenso de la línea base. */
+}
+body.git-exercise-ui > main > .git-exercise-header > h1 {
+    margin: 0; /* El título no introduce márgenes propios adicionales. */
+}
+body.git-exercise-ui > main > .git-exercise-header > .git-exercise-description {
+    margin: 6px 0 0; /* Mantiene la descripción a seis píxeles del título. */
+}
+body.git-exercise-ui > main > :is(section, form, details, .card, .grid) {
+    margin-block: var(--exercise-section-gap) 0; /* Establece un solo espacio entre paneles consecutivos. */
+}
+body.git-exercise-ui > main > .git-exercise-header + :is(section, form, details, .card, .grid) {
+    margin-top: 0; /* Evita sumar dos márgenes al pasar de la cabecera a la primera tarjeta. */
+}
+body.git-exercise-ui > main > :is(section, form, .card),
+body.git-exercise-ui > main > .grid > .card {
+    padding: var(--exercise-card-padding); /* Las tarjetas comparten relleno sin modificar sus controles internos. */
+}
+body.git-exercise-ui > main > .grid > .card {
+    margin-block: 0; /* La separación de columnas depende del gap propio de la cuadrícula. */
+}
+body.git-exercise-ui > details.wrap {
+    width: 100%; /* Alinea soluciones externas con el contenido principal. */
+    max-width: 75rem; /* Respeta el mismo ancho máximo. */
+    margin: var(--exercise-section-gap) auto 0; /* Aplica el mismo ritmo a la solución externa. */
+    padding: var(--exercise-card-padding); /* Conserva el relleno de las tarjetas. */
+}
+@media (max-width: 700px) {
+    body.git-exercise-ui {
+        --exercise-page-top: 16px; /* La distancia superior es idéntica en todas las fichas móviles. */
+        --exercise-page-side: 16px; /* Mantiene márgenes laterales cómodos en móvil. */
+        --exercise-page-bottom: 16px; /* El HUD deja de flotar y no necesita espacio reservado. */
+        --exercise-section-gap: 16px; /* Reduce el espacio vertical sin alterar el orden de lectura. */
+    }
+    body.git-exercise-ui > .ej-hud {
+        margin: var(--exercise-section-gap) 0 0; /* Alinea la navegación inferior con los bordes del contenido. */
+    }
+}
