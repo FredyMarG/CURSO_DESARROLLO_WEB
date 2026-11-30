@@ -1,3 +1,6 @@
+/* Importa el estándar visual de etiquetas identificativas, sin modificar sus colores. */
+@import url("./course-labels.css");
+
 /* Superficies, índice modular y presentación para cualquier curso.
    Los alias Git mantienen operativas las páginas creadas antes del estilo compartido. */
 .course-page, .git-course-page {

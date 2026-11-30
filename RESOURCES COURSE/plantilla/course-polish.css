@@ -1,3 +1,6 @@
+/* Importa el estándar visual de etiquetas identificativas, sin modificar sus colores. */
+@import url("./course-labels.css");
+
 /* ==========================================================================
    ESTRUCTURA UNIFICADA ESTILO JUNIOR LEVEL (ARRAYS) PARA TODO EL CURSO
    Aplica a HTML y CSS, JavaScript Mid Level y JavaScript Master Level:

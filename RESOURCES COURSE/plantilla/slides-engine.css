@@ -1,3 +1,6 @@
+/* Importa el estándar visual de etiquetas identificativas, sin modificar sus colores. */
+@import url("./course-labels.css");
+
 /* ==========================================================================
    MOTOR DE PRESENTACIONES INTERACTIVAS — HTML5 Y CSS3
    Estilos visuales glassmorphism, modo diapositivas, modo guía y laboratorio

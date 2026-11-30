@@ -1,3 +1,6 @@
+/* Importa el estándar visual de etiquetas identificativas, sin modificar sus colores. */
+@import url("../plantilla/course-labels.css");
+
 /* ==========================================================================
    ESTILOS DEL PORTAL INTERACTIVO DEL CURSO DE DESARROLLO WEB
    Comentado línea por línea en español

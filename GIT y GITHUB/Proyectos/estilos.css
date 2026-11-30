@@ -1,3 +1,6 @@
+/* Importa el estándar visual de etiquetas identificativas, sin modificar sus colores. */
+@import url("../../RESOURCES COURSE/plantilla/course-labels.css");
+
 /* Interfaz de Proyectos. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
         /* ==================================================================
            ESTILOS DE LA EXHIBICIÓN DE PROYECTOS GIT Y GITHUB
