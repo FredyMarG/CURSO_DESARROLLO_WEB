@@ -16,18 +16,24 @@
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-ui-utils.css">
 </head>
-<body>
+<body class="git-exercise-ui" data-tech="git">
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
     <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
     <main class="wrap">
-        <span class="hero-badge">EJERCICIO 03 · LABORATORIO CLI INTERACTIVO</span>
-        <h1>🔀 Simulador Terminal Git</h1>
+        <!-- Cabecera estándar visible desde el HTML, incluso sin ejecutar el HUD. -->
+        <header class="git-exercise-header">
+            <span class="git-exercise-badge">EJERCICIO 03 · GIT Y GITHUB · FUNDAMENTOS</span>
+            <h1>🔀 Simulador Terminal Git</h1>
+            <p class="git-exercise-description">Practica commits, ramas y estados del repositorio en una terminal Git simulada.</p>
+        </header>
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
+        <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <p><strong>Fundamentos. Estudia antes:</strong> 01–02 y 04.</p>
         <p><strong>Criterio de aprobación:</strong> Completa las cinco misiones y verifica la rama y el historial resultantes.</p>
         <p class="sub">Practica snapshots, índice y ramas en un modelo local. La terminal interpreta solo las operaciones documentadas. Usa help para verlas y las flechas para recuperar comandos.</p>
+        </section>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
         <div class="grid">

@@ -84,7 +84,8 @@
         document.body.dataset.tech = 'git';
         const main = document.querySelector('main'); // Conserva el contenedor original de la actividad.
         const heading = main?.querySelector('h1'); // Reutiliza el título real, sin duplicarlo.
-        if (main && heading) {
+        // Si la ficha ya declara la cabecera estándar, no la duplica ni mueve sus nodos.
+        if (main && heading && !main.querySelector('.git-exercise-header')) {
             const level = relFromGit.split('/')[1] || 'Práctica'; // Obtiene el nivel de la carpeta.
             const header = document.createElement('header'); // Cabecera independiente como en JS 09.
             header.className = 'git-exercise-header'; // Identifica el componente visual común.
