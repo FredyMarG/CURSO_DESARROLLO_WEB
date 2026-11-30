@@ -1,0 +1,31 @@
+/* Interfaz de 01-inspector-de-gitignore-y-conventional-commits. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
+        /* Variables visuales para Inspector Git */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(255,255,255,.11); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Estilos para body */
+        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; position:relative; overflow-x:hidden; }
+        /* Estilos para .glow */
+        .glow { position:fixed; width:420px; height:420px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        /* Estilos para .glow-1 */
+        .glow-1 { background:var(--git); top:-140px; left:-140px; }
+        /* Estilos para .glow-2 */
+        .glow-2 { background:var(--cyan); bottom:-140px; right:-140px; }
+        /* Estilos para .wrap */
+        .wrap { max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+        /* Estilos para .top */
+        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
+        /* Estilos para .btn */
+        .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; }
+        /* Estilos para .btn:hover */
+        .btn:hover { border-color:var(--git); }
+        /* Estilos para .hero-badge */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para .grid */
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px; }
+        @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+        /* Estilos para .card */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(16px); }
+        /* Estilos para textarea, input, select */
+        textarea, input, select { width:100%; background:#04070f; color:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; font-family:'Fira Code',monospace; font-size:.84rem; margin-top:8px; }
+        /* Estilos para .file-row */
+        .file-row { display:flex; justify-content:space-between; padding:7px 10px; border-radius:8px; margin-top:6px; font-family:'Fira Code',monospace; font-size:.82rem; background:rgba(2,6,23,.5); }

@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores <<<<<<< ======= >>>>>>> y cómo resolverlos paso a paso.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/05. Resolucion de Conflictos/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/05-resolucion-de-conflictos/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
@@ -86,11 +86,11 @@ Revisa `git diff --cached -- package-lock.json` y ejecuta las comprobaciones del
 ## 7. Diagrama de flujo del módulo
 
 ```mermaid
-flowchart LR
-    A[Editar en Working Tree] --> B[git add al Staging Area]
-    B --> C[git commit al Repositorio]
-    C --> D[git push hacia GitHub]
-    D --> E[Pull Request y Merge en main]
+flowchart TD
+    A[Merge en pausa] --> B[Inspecciona base y ambos lados]
+    B --> C[Edita una resolución]
+    C --> D[Prepara la ruta en el índice]
+    D --> E[Verifica las rutas pendientes y confirma]
 ```
 
 ## 8. Práctica guiada paso a paso
@@ -117,7 +117,7 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Resuelve 3 conflictos reales paso a paso en **Ejercicio 09 — Resuelve el Conflicto Git** (`GIT y GITHUB/Ejercicios/02. Resuelve el Conflicto/index.html`).
+- Resuelve 3 conflictos reales paso a paso en **Ejercicio 09 — Resuelve el Conflicto Git** (`GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html`).
 
 ## El índice durante una integración
 

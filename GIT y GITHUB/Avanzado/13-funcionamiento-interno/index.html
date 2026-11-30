@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Funcionamiento interno de Git | Git y GitHub</title>
+    <!-- El estilo y la navegación por láminas son compartidos; los datos de Git son propios del curso. -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-layout.css">
+    <script src="../../../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
+    <!-- Registra solo el último tema de este curso. -->
+    <script src="../../Recursos/JS/git-recorrido.js" defer></script>
+</head>
+<body data-git-module="13. Funcionamiento Interno" class="git-course-page">
+    <main>
+        <header class="git-practice">
+            <p>Git y GitHub · Módulo 13</p>
+            <h1>Funcionamiento interno de Git</h1>
+            <p>Relaciona referencias, commits, árboles, blobs e índice.</p>
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Distinguir archivos, índice y commit; leer HEAD y el grafo.</p>
+                <p><strong>Nuevo:</strong> Relacionar referencias, snapshots, objetos y padres.</p>
+                <p><strong>Al terminar:</strong> Inspeccionar un commit y verificar la reutilización de blobs.</p>
+                <p><a href="../../Ejercicios/Avanzado/18-objetos-internos-de-git/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/04-git-rescue-center/index.html">Aplicación posterior</a>. Esta lección prepara la evaluación acumulativa.</p>
+            </details>
+            <pre aria-label="Diagrama con descripción textual">HEAD → main → commit → tree → blob</pre>
+            <nav aria-label="Navegación del módulo"><a href="../12-github-actions-y-ci/index.html">Anterior</a>
+                <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Apuntes</a>
+                <a href="../../Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio relacionado</a>
+                <a href="../../../index.html?filter=git">Portal Git</a></nav>
+        </header>
+    <!-- Cada artículo funciona como una lámina. El guion avanza de evidencia conocida a práctica real. -->
+    <section class="course-surface course-deck" data-course-deck="GIT y GITHUB/13. Funcionamiento Interno/index.html" aria-labelledby="presentacion">
+        <h2 id="presentacion">Presentación interactiva</h2>
+        <article data-course-slide>
+            <h3 tabindex="-1">Recupera el snapshot</h3>
+            <p>El índice prepara contenido para otro snapshot. Un commit guarda un árbol que registra nombres y modos.</p>
+
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Sigue las referencias</h3>
+            <p>HEAD suele ser una referencia simbólica a la rama actual. El nombre de rama identifica el commit; el árbol lo conecta con los blobs.</p>
+            <pre>HEAD → main → C → árbol T
+T: a.txt → B
+T: b.txt → B</pre>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Inspecciona desde la terminal</h3>
+            <p>Usa órdenes exclusivamente de lectura. ls-tree muestra las entradas del árbol y cat-file identifica o imprime el objeto.</p>
+            <pre>git symbolic-ref HEAD
+git ls-tree HEAD
+git cat-file -p HEAD</pre>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Predice la deduplicación</h3>
+            <p>Dos archivos tienen exactamente los mismos bytes. ¿Git necesita dos blobs?</p>
+            <details><summary>Comprobar mi predicción</summary><p>Un blob puede aparecer bajo dos rutas del mismo árbol. Cambiar un nombre modifica el árbol aunque no cambie el blob.</p></details>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Verifica un cambio</h3>
+            <p>Confirma dos archivos idénticos en una carpeta de práctica. Cambia uno y vuelve a confirmar. Compara qué identificadores cambian y qué relación mantiene el segundo commit con su padre.</p>
+
+        </article>
+        <!-- Los controles se muestran al inicializar JavaScript. Sin él las láminas se leen en orden. -->
+        <nav data-course-controls class="course-deck-controls" aria-label="Controles de la presentación" hidden>
+            <button type="button" data-course-previous>Anterior</button>
+            <span data-course-position role="status"></span>
+            <button type="button" data-course-next>Siguiente</button>
+            <button type="button" data-course-complete>Completar lectura</button>
+        </nav>
+    </section>
+        <section class="git-practice" data-git-lesson="13" aria-label="Práctica del módulo"></section>
+        <section class="git-practice">
+            <h2>Laboratorio con Git real</h2>
+            <p>Confirma dos archivos idénticos en un repositorio de práctica y compara sus identificadores con git ls-tree HEAD.</p>
+            <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Consultar los pasos y el reto del laboratorio</a>
+        </section>
+    </main>
+</body>
+</html>

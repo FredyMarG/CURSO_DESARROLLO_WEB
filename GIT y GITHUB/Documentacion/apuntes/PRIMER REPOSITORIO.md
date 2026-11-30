@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Domina el ciclo de vida de los archivos en Git: Working Directory, Staging Area y Repository con git init, status, add, commit y .gitignore.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/02. Primer Repositorio y Commits/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Fundamentos/02-primer-repositorio-y-commits/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
@@ -120,8 +120,8 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Pon en práctica estos comandos en **Ejercicio 03 — Simulador Terminal Git** (`GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html`).
-- Prueba reglas de `.gitignore` y Conventional Commits en **Proyecto 34 — Inspector .gitignore y Conventional Commits** (`GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html`).
+- Pon en práctica estos comandos en **Ejercicio 03 — Simulador Terminal Git** (`GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html`).
+- Prueba reglas de `.gitignore` y Conventional Commits en **Proyecto 34 — Inspector .gitignore y Conventional Commits** (`GIT y GITHUB/Proyectos/Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html`).
 
 ## Tres fotografías del mismo archivo
 

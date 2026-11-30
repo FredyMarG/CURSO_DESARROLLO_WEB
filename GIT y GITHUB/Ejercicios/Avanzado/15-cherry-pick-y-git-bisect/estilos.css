@@ -1,0 +1,46 @@
+/* Interfaz de 15-cherry-pick-y-git-bisect. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
+        /* Variables visuales del tema oscuro coral Git */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.88); --border:rgba(240,80,50,.32); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --err:#f87171; --text:#f8fafc; --muted:#94a3b8; }
+        /* Reset básico de caja, márgenes y rellenos */
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Fondo oscuro con resplandores coral Git y espacio inferior para el HUD */
+        body {
+            background:radial-gradient(circle at 14% 12%, rgba(240,80,50,.16), transparent 40%),
+                       radial-gradient(circle at 86% 84%, rgba(56,189,248,.12), transparent 42%),
+                       var(--bg);
+            color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px;
+        }
+        /* Contenedor principal centrado */
+        .wrap { max-width:980px; margin:0 auto; }
+        /* Insignia superior en tono coral Git */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Título principal fluido */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Subtítulo descriptivo */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Rejilla responsiva de dos columnas para ambos laboratorios */
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        /* Apila a una sola columna en pantallas menores a 860px */
+        @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+        /* Tarjeta translúcida con efecto cristal */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
+        /* Subtítulo interno de cada tarjeta */
+        .card h2 { font-size:1.12rem; margin-bottom:8px; }
+        /* Texto guía de cada laboratorio */
+        .hint { font-size:.88rem; color:var(--muted); margin-bottom:14px; line-height:1.5; }
+        /* Fila visual para cada commit del historial */
+        .commit { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:#04070f; border:1px solid rgba(255,255,255,.12); margin-bottom:8px; font-family:'Fira Code',monospace; font-size:.8rem; }
+        /* Estado visual de commit con fallo (bad) */
+        .commit.bad { border-color:var(--err); background:rgba(248,113,113,.1); }
+        /* Estado visual de commit funcional (good) */
+        .commit.good { border-color:var(--ok); background:rgba(16,185,129,.1); }
+        /* Botón neutro base */
+        .btn { background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.16); border-radius:9px; padding:6px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+        /* Resalta borde al pasar el ratón */
+        .btn:hover { border-color:var(--git); }
+        /* Botón principal con degradado coral Git */
+        .btn-git { background:linear-gradient(135deg,#f05032,#fb923c); border:none; color:#070a13; }
+        /* Caja de retroalimentación */
+        .fb { margin-top:12px; padding:10px 12px; border-radius:10px; font-size:.86rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); }
+        /* Variante verde de éxito */
+        .fb.ok { background:rgba(16,185,129,.14); border-color:rgba(16,185,129,.45); color:#6ee7b7; }

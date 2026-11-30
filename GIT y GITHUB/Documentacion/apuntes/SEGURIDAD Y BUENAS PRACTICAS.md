@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Protege repositorios frente a filtraciones de credenciales, corrige archivos rastreados indebidamente y gestiona `.gitignore`, archivos binarios (LFS) y licencias de software.
 
-> Practica la auditoría de reglas en `GIT y GITHUB/Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html`.
+> Practica la auditoría de reglas en `GIT y GITHUB/Proyectos/Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html`.
 
 ## Qué debes poder hacer
 
@@ -104,7 +104,30 @@ En un repositorio de práctica escribe un marcador ficticio en `.env` y un ejemp
 
 Antes de que se rastree, y solo para prevenir que se añada por accidente. Un secreto real ya expuesto requiere respuesta aunque desaparezca del último snapshot.
 
+## Controles de administración
+
+### Hooks locales y verificaciones del equipo
+
+Un hook se ejecuta al ocurrir un evento de Git. Un hook `pre-commit` puede impedir un commit si termina con un código de salida distinto de cero. Su efecto depende de la configuración local y de que el archivo sea ejecutable. Un check requerido del servidor ofrece una comprobación común al equipo.
+
+En una copia temporal con Git Bash o Bash, escribe un hook de demostración llamado `pre-commit` dentro de una carpeta de práctica. Haz que imprima un mensaje y devuelva un estado distinto de cero. Usa `git config --local core.hooksPath hooks-practica` para indicar esa carpeta, en lugar de afectar otros repositorios. Revisa el script antes de hacerlo ejecutable con `chmod +x`. Verifica que `git status` todavía muestra el cambio preparado tras el rechazo. Corrige el hook para que termine con éxito y repite.
+
+### Firmas y confianza
+
+La firma vincula una revisión con una clave. Verificar la firma y confiar en su titular son comprobaciones distintas. Para un repositorio temporal con firma ya configurada, `git commit -S` solicita firmar el commit y `git verify-commit HEAD` pide verificarlo. Para esta práctica utiliza claves de prueba fuera de la carpeta del repositorio. Conserva en tus evidencias el resultado del verificador, nunca la clave privada.
+
+### Git LFS y objetos grandes
+
+LFS almacena un puntero en el historial de Git y asocia el contenido con el servicio LFS. En una copia con la extensión instalada, `git lfs install --local` limita la configuración al repositorio. `git lfs track "*.bin"` escribe el patrón en `.gitattributes`. Añade un archivo pequeño de prueba y comprueba con `git show :datos.bin` que se preparó un puntero. Preparar un patrón de LFS no reescribe las revisiones que ya contenían datos binarios. La publicación real requiere un remoto compatible y conexión.
+
+### Publicación bajo reglas de equipo
+
+En el simulador de entrega, comprueba que una revisión publicada necesita su propia aprobación y sus propios checks. En un repositorio de GitHub de práctica, contrasta opcionalmente las reglas que puedes configurar con los permisos disponibles. Registra qué evidencia bloquea una integración, cómo conservar los cambios y quién puede autorizar una excepción.
+
 ### Referencias oficiales
 
 - [Referencia principal](https://git-scm.com/docs/gitignore)
 - [Referencia complementaria](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning)
+- [Hooks de Git](https://git-scm.com/docs/githooks)
+- [Configuración de firma de Git](https://git-scm.com/docs/git-config)
+- [Git LFS](https://git-lfs.com/)

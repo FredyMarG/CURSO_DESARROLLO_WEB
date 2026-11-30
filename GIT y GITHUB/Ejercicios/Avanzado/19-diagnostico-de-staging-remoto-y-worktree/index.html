@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html
+     Título: Ejercicio 19: Diagnóstico, Rescate e Internos de Git
+     Propósito: práctica guiada y autónoma sobre origin erróneo, archivo D en staging,
+                detached HEAD, reflog, worktree, blame, cat-file y CI defectuoso.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ejercicio interactivo de diagnóstico Git: origin, detached HEAD, staging D, reflog, cat-file y GitHub Actions." />
+  <title>Ejercicio 19: Diagnóstico e Internos Git | Curso Desarrollo Web</title>
+  <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+  <script src="../../../Recursos/JS/git-hud.js" defer></script>
+  <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <span class="badge">EJERCICIO 19 · DIAGNÓSTICO, RESCATE E INTERNOS GIT</span>
+      <h1>🔬 Diagnóstico e Internos de Git</h1>
+        <!-- Identifica el requisito y la evidencia que se debe obtener. -->
+        <p><strong>Avanzado. Estudia antes:</strong> 06, 10 y 13.</p>
+        <p><strong>Criterio de aprobación:</strong> Resuelve cinco incidentes y conserva las rutas y referencias solicitadas.</p>
+      <p style="color:var(--muted);">Resuelve 5 incidentes reales escribiendo comandos válidos equivalentes (no evalúa una única cadena rígida). Las pistas y soluciones permanecen ocultas hasta que las solicites.</p>
+      <p id="scoreLine" style="margin-top:10px;color:var(--ok);font-weight:700;">Progreso: 0 / 5 incidentes resueltos</p>
+    </section>
+
+    <section class="card" id="incidentsWrap"></section>
+  </main>
+
+  <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+  <script src="actividad.js"></script>
+</body>
+</html>

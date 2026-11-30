@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Archivo: GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html -->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título de la pestaña del navegador -->
+    <title>Ejercicio 15: Cherry-Pick y Git Bisect | Git y GitHub</title>
+    <!-- Preconexión a Google Fonts para acelerar carga tipográfica -->
+    <!-- Fuentes Outfit (interfaz) y Fira Code (código/comandos) -->
+    <!-- Favicon oficial de Git desde Flaticon -->
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
+    <!-- Estilos y lógica del HUD flotante coral Git -->
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <script src="../../../Recursos/JS/git-hud.js" defer></script>
+    <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- Contenedor principal del ejercicio -->
+    <main class="wrap">
+        <span class="hero-badge">EJERCICIO 15 · GIT &amp; GITHUB · CHERRY-PICK Y BISECT</span>
+        <h1>🍒 Cherry-Pick y Git Bisect</h1>
+        <!-- Identifica el requisito y la evidencia que se debe obtener. -->
+        <p><strong>Avanzado. Estudia antes:</strong> 10.</p>
+        <p><strong>Criterio de aprobación:</strong> Conserva el cambio que se aplica y clasifica las revisiones según la evidencia.</p>
+        <p class="sub">Rescata un commit específico de otra rama con <code>git cherry-pick</code> y encuentra el commit exacto que rompió producción usando búsqueda binaria con <code>git bisect</code>.</p>
+
+        <!-- Cuadrícula con los dos laboratorios interactivos -->
+        <div class="grid">
+            <!-- Laboratorio 1: Selección puntual con Cherry-Pick -->
+            <section class="card">
+                <h2>1. Rescata el hotfix con <code>git cherry-pick</code></h2>
+                <p class="hint">En <code>feature/pagos</code> hay 3 commits, pero en <code>main</code> solo necesitas el parche de seguridad (<code>f4c9a12</code>) sin fusionar funciones incompletas.</p>
+                <div class="commit"><span><code>a10b301</code> feat: nuevo carrito v2</span><button class="btn" data-cp="wrong">cherry-pick</button></div>
+                <div class="commit"><span><code>f4c9a12</code> fix: validar token JWT</span><button class="btn btn-git" data-cp="ok">cherry-pick</button></div>
+                <div class="commit"><span><code>c88d910</code> wip: diseño en progreso</span><button class="btn" data-cp="wrong">cherry-pick</button></div>
+                <div class="fb" id="cpFeedback">Selecciona el commit exacto que debes copiar hacia <code>main</code>.</div>
+            </section>
+
+            <!-- Laboratorio 2: Búsqueda binaria de bugs con Git Bisect -->
+            <section class="card">
+                <h2>2. Caza el bug con <code>git bisect</code></h2>
+                <p class="hint">El commit <code>#1</code> funcionaba (<code>good</code>) y el <code>#7</code> falla (<code>bad</code>). Prueba el punto medio para hallar el primer commit roto en pocos pasos.</p>
+                <div id="bisectList"></div>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                    <button class="btn btn-git" id="btnResetBisect">Reiniciar bisect</button>
+                </div>
+                <div class="fb" id="bisectFeedback">Haz clic en el commit medio sugerido (<code>#4</code>) para ejecutar la prueba.</div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <script src="actividad.js"></script>
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <section class="git-practice">
+        <h2>Cherry-pick con conflicto real en el modelo</h2>
+        <p>El commit c002 cambia app.js en la rama corrección. Main cambió la misma línea en c003. Recupera la corrección y conserva lo que main necesita.</p>
+        <button type="button" id="pick-conflict">Aplicar c002 sobre main</button>
+        <label for="pick-editor">Resolución de app.js</label>
+        <textarea id="pick-editor" rows="4" maxlength="4000" style="max-width:100%"></textarea>
+        <button type="button" id="pick-continue">Preparar archivo y continuar</button>
+        <button type="button" id="pick-abort">Abortar</button>
+        <button type="button" id="pick-restart">Reiniciar</button>
+        <p id="pick-progress" role="status"></p>
+        <details><summary>Objetivo y pista</summary><p>La salida debe conservar <code>const version = 2;</code> y <code>const permiso = true;</code> sin marcadores. En un cherry-pick el commit nuevo tiene un solo padre.</p></details>
+    </section>
+    <script src="../../../Recursos/JS/git-simulator.js"></script>
+    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <script src="actividad-2.js"></script>
+</body>
+</html>

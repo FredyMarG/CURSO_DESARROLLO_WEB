@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const inspector = require('../GIT y GITHUB/git-inspector.js');
+const inspector = require('../GIT y GITHUB/Recursos/JS/git-inspector.js');
 
 function lab(t) {
     const temp = fs.realpathSync(os.tmpdir());
@@ -82,6 +82,67 @@ test('dos clones divergen, el remoto rechaza el push y una integración conserva
     git(repo, 'merge', '--no-edit', 'origin/main');
     git(repo, 'push', 'origin', 'main');
     assert.equal(git(repo, 'ls-tree', '--name-only', 'HEAD'), 'a.txt\nb.txt\nbase.txt');
+});
+
+test('el portafolio personal integra dos commits y conserva el borrador fuera del remoto', t => {
+    const { root, repo, git, file, commit } = lab(t);
+    const verification = path.join(root, 'verificacion');
+    file(repo, '.gitignore', '*.tmp');
+    file(repo, 'notas.tmp', 'borrador');
+    assert.match(git(repo, 'check-ignore', '-v', '--', 'notas.tmp'), /\*\.tmp/);
+    git(repo, 'add', '--', '.gitignore');
+    commit(repo, 'README.md', '# Mi portafolio');
+    git(repo, 'switch', '-c', 'docs/mejora');
+    const expected = commit(repo, 'README.md', '# Mi portafolio\nExplicación del objetivo');
+    git(repo, 'switch', 'main');
+    git(repo, 'merge', '--ff-only', 'docs/mejora');
+    git(repo, 'init', '--bare', '--initial-branch=main', '../central.git');
+    git(repo, 'remote', 'add', 'origin', '../central.git');
+    git(repo, 'push', '-u', 'origin', 'main');
+    git(repo, 'clone', '../central.git', verification);
+    // El clon independiente prueba lo que se publicó y no depende del árbol de trabajo original.
+    assert.equal(git(verification, 'rev-parse', 'HEAD'), expected);
+    assert.equal(git(verification, 'rev-list', '--count', 'HEAD'), '2');
+    assert.equal(git(verification, 'ls-files'), '.gitignore\nREADME.md');
+    assert.equal(fs.existsSync(path.join(repo, 'notas.tmp')), true);
+});
+
+test('el submódulo guarda una revisión exacta en lugar de copiar los archivos', t => {
+    const { root, repo, git, commit, configure } = lab(t);
+    const library = path.join(root, 'biblioteca');
+    fs.mkdirSync(library);
+    git(library, 'init', '-b', 'main');
+    configure(library);
+    const fixed = commit(library, 'manual.txt', 'Versión inicial');
+    commit(repo, 'README.md', 'Aplicación');
+
+    // Solo se permite transporte de archivos para esta dependencia de confianza creada por la prueba.
+    git(repo, '-c', 'protocol.file.allow=always', 'submodule', 'add', '../biblioteca', 'dependencias/biblioteca');
+    assert.equal(git(repo, 'ls-files', '--stage', '--', 'dependencias/biblioteca'),
+        '160000 ' + fixed + ' 0\tdependencias/biblioteca');
+    git(repo, 'commit', '-m', 'fija la dependencia');
+    commit(library, 'manual.txt', 'Versión posterior');
+    assert.match(git(repo, 'submodule', 'status'), new RegExp('^' + fixed + ' '));
+});
+
+test('un hook local que falla conserva el cambio en staging', t => {
+    const { repo, git, run, file, commit } = lab(t);
+    commit(repo, 'README.md', 'base');
+    fs.mkdirSync(path.join(repo, 'hooks-practica'));
+    const hook = path.join(repo, 'hooks-practica', 'pre-commit');
+    const prepare = status => {
+        fs.writeFileSync(hook, '#!/bin/sh\nexit ' + status + '\n', { mode: 0o755 });
+        fs.chmodSync(hook, 0o755);
+    };
+    git(repo, 'config', '--local', 'core.hooksPath', 'hooks-practica');
+    file(repo, 'README.md', 'edición');
+    git(repo, 'add', '--', 'README.md');
+    prepare(1);
+    assert.notEqual(run(repo, 'commit', '-m', 'requiere corregir el control').status, 0);
+    assert.match(git(repo, 'diff', '--cached', '--name-status'), /^M\s+README\.md$/);
+    prepare(0);
+    git(repo, 'commit', '-m', 'controle superado');
+    assert.equal(git(repo, 'diff', '--cached', '--name-only'), '');
 });
 
 test('merge no-ff y squash producen distintos números de padres', t => {

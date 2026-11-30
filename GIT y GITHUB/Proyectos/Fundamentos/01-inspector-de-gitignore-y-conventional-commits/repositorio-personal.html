@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proyecto 01 · Repositorio personal | Git y GitHub</title>
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+</head>
+<body class="git-course-page">
+    <main class="git-practice">
+        <nav aria-label="Recursos del proyecto">
+            <a href="index.html">Inspector de archivos y commits</a>
+            <a href="../../index.html">Proyectos</a>
+            <a href="../../../Evaluaciones/fundamentos.html">Evaluación de Fundamentos</a>
+        </nav>
+        <h1>Proyecto 01 · Repositorio personal</h1>
+        <p><strong>Fundamentos.</strong> Después del módulo 04, administra un portafolio de archivos de texto con historial, una rama de trabajo y un remoto de práctica. Usa Git instalado y una terminal.</p>
+        <section aria-labelledby="requisitos">
+            <h2 id="requisitos">Requisitos del portafolio</h2>
+            <ol>
+                <li>Configura una identidad ficticia exclusivamente en la copia de práctica e inicializa la rama <code>main</code>.</li>
+                <li>Añade un README y una regla que deje fuera <code>notas.tmp</code>. Usa el inspector para predecir el efecto y Git para verificarlo.</li>
+                <li>Crea una rama de documentación, registra una mejora y haz una integración de avance rápido.</li>
+                <li>Publica la rama principal en un remoto local y comprueba su estado desde un segundo clon.</li>
+            </ol>
+            <p>Sigue la <a href="documentacion/repositorio-personal.md">guía paso a paso en PowerShell y Bash</a>. Utiliza la comprobación final de la guía para revisar tu entrega.</p>
+        </section>
+        <!-- El solucionario plegado permite intentar las operaciones antes de consultar la referencia. -->
+        <details>
+            <summary>Solución de referencia</summary>
+            <p>Prepara únicamente README y .gitignore. Integra la rama de documentación con <code>git merge --ff-only</code>. Publica con <code>git push -u origin main</code>. Comprueba en el clon que el historial contiene ambas revisiones y que <code>notas.tmp</code> se conserva solo en la copia de trabajo.</p>
+        </details>
+    </main>
+</body>
+</html>

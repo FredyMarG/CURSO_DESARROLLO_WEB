@@ -143,7 +143,7 @@ async function visitCourse(visitGit) {
     input.dispatchEvent(new (browser().Event)('input', { bubbles: true }));
     await waitFor('El catálogo no se restauró al limpiar el buscador', () => links().length === total);
     for (const [filter, matches] of [
-      ['ejercicios', cards => cards.every(link => /\/ejercicios\//i.test(linkPath(link)))],
+      ['ejercicios', cards => cards.every(link => /\/ejercicios\/|\/GIT y GITHUB\/Evaluaciones\//i.test(linkPath(link)))],
       ['proyectos', cards => page().querySelector('.proj-subfilters')
         && cards.some(link => linkPath(link).includes('/PROYECTOS/Tablero Kanban/'))
         && !cards.some(link => linkPath(link).includes('/EJERCICIOS/1 Helados y Precios/'))],

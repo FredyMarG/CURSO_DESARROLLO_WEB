@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Organiza proyectos reales con GitHub Flow vs Git Flow, aplica Conventional Commits y publica versiones profesionales con Tags y SemVer.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/09-flujos-de-trabajo-y-versionado/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
@@ -82,11 +82,11 @@ Ya tienes la base completa de Git y GitHub. Aplícala mientras avanzas por **HTM
 ## 7. Diagrama de flujo del módulo
 
 ```mermaid
-flowchart LR
-    A[Editar en Working Tree] --> B[git add al Staging Area]
-    B --> C[git commit al Repositorio]
-    C --> D[git push hacia GitHub]
-    D --> E[Pull Request y Merge en main]
+flowchart TD
+    A[Identifica el contrato anterior] --> B[Clasifica el cambio]
+    B --> C[Decide MAJOR, MINOR o PATCH]
+    C --> D[Etiqueta la revisión verificada]
+    D --> E[Publica las notas de la entrega]
 ```
 
 ## 8. Práctica guiada paso a paso
@@ -113,7 +113,7 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Proyecto integrador del bloque
-- Practica el ciclo completo (rama, commit, PR, merge y tag SemVer) y genera tu `.gitignore` + `README.md` en **Proyecto 32 — Flujo GitHub Completo (Studio)** (`GIT y GITHUB/Proyectos/Flujo GitHub Completo/index.html`).
+- Practica el ciclo completo (rama, commit, PR, merge y tag SemVer) y genera tu `.gitignore` + `README.md` en **Proyecto 32 — Flujo GitHub Completo (Studio)** (`GIT y GITHUB/Proyectos/Avanzado/05-flujo-github-completo/index.html`).
 
 ## Entregar y saber volver
 

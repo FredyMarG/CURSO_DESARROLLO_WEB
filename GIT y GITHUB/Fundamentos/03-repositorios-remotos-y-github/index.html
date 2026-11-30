@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="Repositorios Remotos y GitHub — Conecta tu proyecto local con GitHub: crea repositorios, clona proyectos, gestiona origin y domina push, pull y fetch." />
+    <title>Repositorios Remotos y GitHub — Git y GitHub | Curso Desarrollo Web</title>
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <!-- Registra solo el último tema de este curso. -->
+    <script src="../../Recursos/JS/git-recorrido.js" defer></script>
+</head>
+<body data-git-module="03. Repositorios Remotos y GitHub" class="mode-presentation">
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 03</span>
+            <div class="brand-title"><span>☁️</span><span>Repositorios Remotos y GitHub</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Repositorios Remotos y GitHub">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Crear commits y leer su historial local.</p>
+                <p><strong>Nuevo:</strong> Separar Git local, remoto y referencias descargadas.</p>
+                <p><strong>Al terminar:</strong> Diagnosticar qué actualiza fetch y por qué un push se rechaza.</p>
+                <p><a href="../../Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/05-flujo-github-completo/index.html">Aplicación posterior</a>. Esta lección introduce referencias para entender ramas.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 03 · Nube</span><span class="badge badge-cyan">clone & remote</span><span class="badge badge-purple">push, pull y fetch</span>
+                </div>
+                <h1 class="hero-title">Repositorios Remotos y GitHub</h1>
+                <p class="hero-subtitle">Conecta tu proyecto local con GitHub: crea repositorios, clona proyectos, gestiona origin y domina push, pull y fetch.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">🔗</div>
+                        <h3>1. Conectar con GitHub</h3>
+                        <p>Qué es origin y cómo enlazar un repo local existente.</p>
+                    </div>
+                    <div class="hero-card" data-jump="3">
+                        <div class="hero-card-icon">📥</div>
+                        <h3>2. Clone vs Fork</h3>
+                        <p>Descargar un repo tuyo o copiar uno ajeno.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">🔄</div>
+                        <h3>3. Push, Pull y Fetch</h3>
+                        <p>Sincronizar sin sobrescribir ni perder trabajo.</p>
+                    </div>
+                    <div class="hero-card" data-jump="8">
+                        <div class="hero-card-icon">🎛️</div>
+                        <h3>4. Simulador y Lab</h3>
+                        <p>Visualiza sincronización Local vs Remoto (origin).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="Conectar un repositorio local con GitHub">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · ENLAZAR REPO</span>
+                <h2 class="slide-title">Conectar un repositorio local con GitHub</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Cuando ya empezaste un proyecto en tu PC y creas un repositorio vacío en GitHub, los conectas con <code>git remote add origin</code>:</p>
+        <pre class="code-box"><code># 1. Ver remotos actuales
+git remote -v
+
+# 2. Enlazar con GitHub (HTTPS o SSH)
+git remote add origin https://github.com/usuario/mi-curso.git
+
+# 3. Subir la rama main por primera vez (-u guarda el tracking)
+git push -u origin main</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="Descargar proyectos existentes con git clone">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · CLONAR</span>
+                <h2 class="slide-title">Descargar proyectos existentes con git clone</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Si el repositorio ya existe en GitHub (por ejemplo, al cambiar de computadora o empezar en un equipo), usa <code>git clone</code>:</p>
+        <pre class="code-box"><code>git clone https://github.com/usuario/proyecto.git
+cd proyecto
+npm install   # Recuerda: node_modules NO se sube a GitHub</code></pre>
+        <p style="line-height:1.65;margin-top:10px;"><code>git clone</code> descarga el código, todo el historial <code>.git</code> y configura automáticamente <code>origin</code>.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="Diferencia entre fetch, pull y push">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · SINCRONIZACIÓN</span>
+                <h2 class="slide-title">Diferencia entre fetch, pull y push</h2>
+            </div>
+            <div class="glass-card">
+                <table class="compare-table">
+          <thead><tr><th>Comando</th><th>Qué hace exactamente</th><th>¿Modifica tus archivos actuales?</th></tr></thead>
+          <tbody>
+            <tr><td><code>git fetch</code></td><td>Descarga información de commits nuevos del remoto</td><td><strong>No</strong> (solo actualiza referencias <code>origin/main</code>)</td></tr>
+            <tr><td><code>git pull</code></td><td>Equivale a <code>git fetch</code> + <code>git merge</code></td><td><strong>Sí</strong> (integra los cambios en tu rama)</td></tr>
+            <tr><td><code>git push</code></td><td>Sube tus commits locales a GitHub</td><td>Actualiza el remoto si no está adelantado</td></tr>
+          </tbody>
+        </table>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="¿Por qué GitHub rechaza mi push (&quot;non-fast-forward&quot;)?">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · RECHAZO DE PUSH</span>
+                <h2 class="slide-title">¿Por qué GitHub rechaza mi push ("non-fast-forward")?</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Si alguien más (o tú desde otra PC / desde la web de GitHub) hizo un commit en <code>main</code>, GitHub rechaza tu <code>git push</code> para no borrar historia ajena.</p>
+        <pre class="code-box"><code># Solución segura: trae e integra primero lo remoto
+git pull origin main
+# Resuelve conflictos si los hubiera, luego sube:
+git push origin main</code></pre>
+        <p style="line-height:1.65;margin-top:10px;"><strong>Evita <code>git push --force</code></strong> en ramas compartidas como <code>main</code>.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="El poder de un buen README.md">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · DOCUMENTAR TU REPO</span>
+                <h2 class="slide-title">El poder de un buen README.md</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">GitHub muestra automáticamente el archivo <code>README.md</code> en la portada de tu repositorio. Todo proyecto del curso debería incluir:</p>
+        <ul style="line-height:1.8;padding-left:20px;">
+          <li>Título y descripción breve de qué resuelve el proyecto.</li>
+          <li>Requisitos e instalación (<code>git clone</code>, <code>npm install</code>).</li>
+          <li>Cómo ejecutarlo (<code>npm start</code>, <code>npm test</code>).</li>
+          <li>Capturas o tecnologías usadas.</li>
+        </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="Checklist antes de hacer push">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · BUENAS PRÁCTICAS</span>
+                <h2 class="slide-title">Checklist antes de hacer push</h2>
+            </div>
+            <div class="glass-card">
+                <ul style="line-height:1.8;padding-left:20px;">
+          <li>Ejecuta <code>git status</code> para comprobar que no subes archivos no deseados.</li>
+          <li>Revisa que <code>.env</code> y <code>node_modules</code> estén ignorados.</li>
+          <li>Haz <code>git pull</code> antes de empezar a trabajar cada día.</li>
+          <li>Sube avances frecuentes con commits claros, no un megacommit al mes.</li>
+        </ul>
+            </div>
+        </section>
+        <!-- SLIDE 8: SIMULADOR -->
+        <section class="slide" data-slide="8" data-title="Simulador: Sincronización Local vs Origin (GitHub)">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
+                <h2 class="slide-title">Simulador: Sincronización Local vs Origin (GitHub)</h2>
+            </div>
+            <div class="glass-card">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="preset-btn" id="remLocalCommit">+ Commit Local</button>
+      <button type="button" class="preset-btn" id="remPush">git push origin main</button>
+      <button type="button" class="preset-btn" id="remTeamCommit">+ Commit en GitHub (otro dev)</button>
+      <button type="button" class="preset-btn" id="remPull">git pull origin main</button>
+    </div>
+    <div id="remStage" class="code-box" style="min-height:130px;line-height:1.7;"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: Repositorios Remotos y GitHub">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
+
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: git fetch actualiza las referencias remotas sin tocar tu working tree." data-err="git fetch solo descarga la metadata/commits sin hacer merge.">
+                    <div class="quiz-q-title">1. ¿Qué comando descarga cambios del remoto sin modificar tus archivos actuales?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git pull</button>
+                        <button class="quiz-option" data-opt="b">git fetch</button>
+                        <button class="quiz-option" data-opt="c">git push</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: así en el futuro solo escribes git push o git pull." data-err="-u (--set-upstream) asocia tu rama local con origin/main.">
+                    <div class="quiz-q-title">2. ¿Para qué sirve la bandera -u en git push -u origin main?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Para borrar el historial</button>
+                        <button class="quiz-option" data-opt="b">Para vincular la rama local con la remota (upstream)</button>
+                        <button class="quiz-option" data-opt="c">Para forzar la subida</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: traes e integras los cambios remotos antes de volver a hacer push." data-err="Debes ejecutar git pull para integrar los cambios de GitHub.">
+                    <div class="quiz-q-title">3. Si git push es rechazado porque hay commits nuevos en GitHub, ¿qué debes hacer primero?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git pull</button>
+                        <button class="quiz-option" data-opt="b">git init</button>
+                        <button class="quiz-option" data-opt="c">git rm -rf .</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Repositorios Remotos y GitHub">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const pasos = [
+    &quot;git init&quot;,
+    &quot;git add .&quot;,
+    &quot;git commit -m \&quot;chore: estructura inicial\&quot;&quot;,
+    &quot;git branch -M main&quot;,
+    &quot;git remote add origin https://github.com/usuario/repo.git&quot;,
+    &quot;git push -u origin main&quot;
+  ];
+  document.getElementById(&quot;out&quot;).innerHTML = pasos.map((p, i) =&gt; `&lt;div&gt;${i + 1}. ${p}&lt;/div&gt;`).join(&quot;&quot;);
+&lt;/script&gt;">Comandos de primer push</button>
+                    <button class="preset-btn" data-code="&lt;pre id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;white-space:pre-wrap&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+  document.getElementById(&quot;out&quot;).textContent = &quot;# Mi Proyecto Web\n\n## Instalación\n```bash\ngit clone https://github.com/user/app.git\nnpm install\nnpm start\n```&quot;;
+&lt;/script&gt;">Plantilla README.md</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const pasos = [
+    &quot;git init&quot;,
+    &quot;git add .&quot;,
+    &quot;git commit -m \&quot;chore: estructura inicial\&quot;&quot;,
+    &quot;git branch -M main&quot;,
+    &quot;git remote add origin https://github.com/usuario/repo.git&quot;,
+    &quot;git push -u origin main&quot;
+  ];
+  document.getElementById(&quot;out&quot;).innerHTML = pasos.map((p, i) =&gt; `&lt;div&gt;${i + 1}. ${p}&lt;/div&gt;`).join(&quot;&quot;);
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <!-- El modelo calcula el snapshot y la demostración enlaza los controles ya definidos. -->
+    <script src="../../Recursos/JS/git-simulator.js" defer></script>
+    <script src="../../Recursos/JS/git-module-demos.js" defer></script>
+    <section class="git-practice" data-git-lesson="3" aria-label="Práctica del módulo">
+        <a href="../../Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
+</body>
+</html>

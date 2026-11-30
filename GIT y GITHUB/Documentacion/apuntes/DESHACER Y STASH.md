@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Aprende a guardar trabajo a medias con git stash y a deshacer errores de forma segura con restore, reset (--soft, --mixed, --hard) y revert.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/06. Deshacer Cambios y Stash/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/06-deshacer-cambios-y-stash/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
@@ -76,11 +76,10 @@ git switch -c rescate <hash>
 ## 7. Diagrama de flujo del módulo
 
 ```mermaid
-flowchart LR
-    A[Editar en Working Tree] --> B[git add al Staging Area]
-    B --> C[git commit al Repositorio]
-    C --> D[git push hacia GitHub]
-    D --> E[Pull Request y Merge en main]
+flowchart TD
+    A[Identifica dónde vive el cambio] --> B{¿Ya está publicado?}
+    B -- Sí --> C[Evalúa revert para conservar el historial]
+    B -- No --> D[Elige restore, stash o reset según qué conservar]
 ```
 
 ## 8. Práctica guiada paso a paso
@@ -107,7 +106,7 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Pon a prueba estas emergencias en **Ejercicio 11 — Rescate con Stash y Reset** (`GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html`).
+- Pon a prueba estas emergencias en **Ejercicio 11 — Rescate con Stash y Reset** (`GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html`).
 
 ## Recuperar por tipo de estado
 

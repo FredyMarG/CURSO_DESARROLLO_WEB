@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes y emojis -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 09: Resuelve el Conflicto Git | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
+    <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <script src="../../../Recursos/JS/git-hud.js" defer></script>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="wrap">
+        <span class="hero-badge">EJERCICIO 09 · RESOLUCIÓN VISUAL DE MERGE</span>
+        <h1>⚔️ Resuelve el Conflicto de Merge</h1>
+        <!-- Identifica el requisito y la evidencia que se debe obtener. -->
+        <p><strong>Intermedio. Estudia antes:</strong> 05.</p>
+        <p><strong>Criterio de aprobación:</strong> Resuelve los conflictos y prepara el contenido o la eliminación correspondiente.</p>
+        <p style="color:var(--muted);margin-top:6px;">Compara ambas ramas, elige o edita la solución final y elimina los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
+
+        <section class="card">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+                <strong id="caseTitle">Escenario 1 de 3: config.js</strong>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn active" data-case="0">1. config.js</button>
+                    <button type="button" class="btn" data-case="1">2. styles.css</button>
+                    <button type="button" class="btn" data-case="2">3. app.js</button>
+                    <button type="button" class="btn" data-case="3">4. Add/add</button>
+                    <button type="button" class="btn" data-case="4">5. Modify/delete</button>
+                </div>
+            </div>
+
+            <div class="diff-grid">
+                <div class="diff-box" id="baseBox"></div>
+                <div class="diff-box diff-head" id="headBox"></div>
+                <div class="diff-box diff-in" id="inBox"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <button type="button" class="btn" id="pickHead">Aceptar Actual (HEAD)</button>
+                <button type="button" class="btn" id="pickIn">Aceptar Entrante</button>
+                <button type="button" class="btn" id="pickBoth">Combinar Ambas</button>
+            </div>
+
+            <p id="caseGoal"></p>
+            <textarea id="editor" aria-label="Resolución del archivo" spellcheck="false"></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn primary" id="verifyBtn">✅ git add + git commit (Verificar)</button>
+                <button type="button" class="btn" id="resetBtn">↺ Restaurar conflicto</button>
+                <button type="button" class="btn" id="abortBtn">Abortar merge simulado</button>
+            </div>
+            <div id="fb" class="feedback" role="status"></div>
+        </section>
+    </div>
+
+    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <script src="actividad.js"></script>
+</body>
+</html>

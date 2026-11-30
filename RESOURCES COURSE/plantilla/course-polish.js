@@ -12,7 +12,7 @@
     // Detecta curso y tema actual desde la URL (soporta subcarpetas y archivos .html directos)
     const parts = decodeURIComponent(window.location.pathname).split('/').filter(Boolean); // Declara e inicializa variable local
     const fileName = parts[parts.length - 1] || 'index.html'; // Declara e inicializa variable local
-    const rawFolder = parts.length >= 2 ? parts[parts.length - 2] : 'Módulo'; // Declara e inicializa variable local
+    const rawFolder = document.body.dataset.gitModule || (parts.length >= 2 ? parts[parts.length - 2] : 'Módulo'); // Declara e inicializa variable local
     const fileBase = fileName.replace(/\.html?$/i, ''); // Declara e inicializa variable local
     const brandTitleText = document.querySelector('.brand-title')?.textContent.trim(); // Declara e inicializa variable local
     const topicFolder = /^index\.html?$/i.test(fileName) ? rawFolder : (brandTitleText || fileBase); // Declara e inicializa variable local
@@ -57,6 +57,21 @@
         '08. Pull Requests y Colaboracion': 'PULL REQUESTS.md',
         '09. Flujos de Trabajo y Versionado': 'FLUJOS Y VERSIONADO.md'
     };
+    const gitModuleRoutes = {
+        '01. Introduccion y Configuracion': 'Fundamentos/01-introduccion-y-configuracion/index.html',
+        '02. Primer Repositorio y Commits': 'Fundamentos/02-primer-repositorio-y-commits/index.html',
+        '03. Repositorios Remotos y GitHub': 'Fundamentos/03-repositorios-remotos-y-github/index.html',
+        '04. Ramas y Merge': 'Fundamentos/04-ramas-y-merge/index.html',
+        '05. Resolucion de Conflictos': 'Intermedio/05-resolucion-de-conflictos/index.html',
+        '06. Deshacer Cambios y Stash': 'Intermedio/06-deshacer-cambios-y-stash/index.html',
+        '07. Rebase e Historial Limpio': 'Intermedio/07-rebase-e-historial-limpio/index.html',
+        '08. Pull Requests y Colaboracion': 'Intermedio/08-pull-requests-y-colaboracion/index.html',
+        '09. Flujos de Trabajo y Versionado': 'Intermedio/09-flujos-de-trabajo-y-versionado/index.html',
+        '10. Git Avanzado': 'Avanzado/10-git-avanzado/index.html',
+        '11. Seguridad y Buenas Practicas': 'Avanzado/11-seguridad-y-buenas-practicas/index.html',
+        '12. GitHub Actions y CI': 'Avanzado/12-github-actions-y-ci/index.html',
+        '13. Funcionamiento Interno': 'Avanzado/13-funcionamiento-interno/index.html'
+    };
     const gitDocQuery = (courseFolder === 'GIT y GITHUB' && gitDocMap[rawFolder]) ? `?doc=${encodeURIComponent(gitDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
     // Si estamos dentro de NODE/, añadimos ?doc= para abrir directamente el apunte del módulo actual
     const nodeDocQuery = (courseFolder === 'NODE' && nodeDocMap[rawFolder]) ? `?doc=${encodeURIComponent(nodeDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
@@ -83,7 +98,8 @@
         };
         let iconUrl = FLATICON.js; // Respaldo por defecto JavaScript
         if (courseFolder === 'GIT y GITHUB') { // Bloques de Git y GitHub
-            iconUrl = /github|remotos|pull request|colaboraci/.test(key) ? FLATICON.github : FLATICON.git;
+            const icon = /remotos|pull request|colaboraci/.test(key) ? 'github' : 'git';
+            iconUrl = `${toPortalRoot}RESOURCES COURSE/assets/icons/${icon}.svg`;
         } else if (courseFolder === 'NODE') { // Bloques de Node.js
             iconUrl = FLATICON.node;
         } else if (courseFolder === 'HTML y CSS') { // Bloques de HTML5 o CSS3
@@ -91,7 +107,7 @@
         }
         // Reutiliza el <link rel="icon"> existente o crea uno nuevo apuntando a Flaticon
         const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Declara e inicializa variable local
-        link.type = 'image/png';
+        link.type = courseFolder === 'GIT y GITHUB' ? 'image/svg+xml' : 'image/png';
         link.href = iconUrl;
     })();
 
@@ -460,6 +476,17 @@
         const ind = docBox.querySelector('#jrSlideInd'); // Declara e inicializa variable local
         const prevBtn = docBox.querySelector('#jrPrevBtn'); // Declara e inicializa variable local
         const nextBtn = docBox.querySelector('#jrNextBtn'); // Declara e inicializa variable local
+        const gitFinish = courseFolder === 'GIT y GITHUB' ? document.createElement('button') : null;
+        if (gitFinish) {
+            // El final del carrusel ofrece registrar lectura, sin modificar el resultado de evaluación.
+            gitFinish.type = 'button';
+            gitFinish.className = 'jr-slide-btn';
+            gitFinish.textContent = 'Completar lectura';
+            nextBtn.after(gitFinish);
+            gitFinish.addEventListener('click', () => {
+                if (recordGitReading(true)) gitFinish.textContent = 'Lectura completada';
+            });
+        }
         let cur = 0; // Declara e inicializa variable local
 
         function showSlide(idx) { // Define función reutilizable
@@ -468,19 +495,23 @@
             ind.textContent = `Diapositiva ${cur + 1} / ${panes.length}`; // Actualiza contenido en el DOM
             prevBtn.disabled = cur === 0;
             nextBtn.disabled = cur === panes.length - 1;
+            if (gitFinish) gitFinish.hidden = cur !== panes.length - 1;
         }
         /** Registra que el estudiante navegó por la teoría en el mismo historial que usa el cuestionario. */
-        function recordGitReading() {
-            if (courseFolder !== 'GIT y GITHUB') return;
+        function recordGitReading(complete = false) {
+            if (courseFolder !== 'GIT y GITHUB') return false;
             try {
                 // El motor anterior ya usa la ruta corta. Conservarla permite leer también el puntaje existente.
                 const reports = JSON.parse(localStorage.getItem('curso_web_progress') || '{}');
-                if (!reports || typeof reports !== 'object' || Array.isArray(reports)) return;
+                if (!reports || typeof reports !== 'object' || Array.isArray(reports)) return false;
                 const key = rawFolder + '/index.html';
                 reports[key] = { ...reports[key], readingVisited: true };
+                if (complete) reports[key].readingCompleted = true;
                 localStorage.setItem('curso_web_progress', JSON.stringify(reports));
+                return true;
             } catch {
                 // El bloqueo de almacenamiento deja disponibles los controles de lectura.
+                return false;
             }
         }
         prevBtn.addEventListener('click', () => { showSlide(cur - 1); recordGitReading(); logConsole(`⬅ Diapositiva ${cur + 1}/${panes.length}`); });
@@ -929,8 +960,12 @@
                 'NODE': { prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/24. Service Workers/index.html`, label: 'JS Master: Service Workers' } }
             }[courseFolder] : null;
 
-            prevTarget = prevMod ? { href: encodeURI(`../${prevMod}/index.html`), label: prevMod } : (CROSS_COURSE?.prev ? { href: encodeURI(CROSS_COURSE.prev.href), label: CROSS_COURSE.prev.label } : null);
-            nextTarget = nextMod ? { href: encodeURI(`../${nextMod}/index.html`), label: nextMod } : (CROSS_COURSE?.next ? { href: encodeURI(CROSS_COURSE.next.href), label: CROSS_COURSE.next.label } : null);
+            // Git agrupa módulos por nivel y navega desde la raíz del curso.
+            const moduleHref = folder => encodeURI(courseFolder === 'GIT y GITHUB'
+                ? toCourseRoot + gitModuleRoutes[folder]
+                : `../${folder}/index.html`);
+            prevTarget = prevMod ? { href: moduleHref(prevMod), label: prevMod } : (CROSS_COURSE?.prev ? { href: encodeURI(CROSS_COURSE.prev.href), label: CROSS_COURSE.prev.label } : null);
+            nextTarget = nextMod ? { href: moduleHref(nextMod), label: nextMod } : (CROSS_COURSE?.next ? { href: encodeURI(CROSS_COURSE.next.href), label: CROSS_COURSE.next.label } : null);
         }
 
         // Helper reutilizable para crear enlaces de navegación uniformes en barra superior e inferior

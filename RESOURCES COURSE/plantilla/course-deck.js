@@ -117,7 +117,7 @@
         const oldEntry = Object.hasOwn(oldProgress, id) ? oldProgress[id]
             : Object.hasOwn(oldProgress, legacyId) ? oldProgress[legacyId] : null;
         const position = load(storage, id, Number.MAX_SAFE_INTEGER);
-        note.textContent = oldEntry?.completed || position.complete ? 'Lectura completada'
+        note.textContent = oldEntry?.readingCompleted || oldEntry?.completed || position.complete ? 'Lectura completada'
             : oldEntry || position.index > 0 ? 'En progreso' : 'Pendiente';
     });
 })(globalThis);

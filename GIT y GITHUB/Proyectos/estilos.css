@@ -1,0 +1,193 @@
+/* Interfaz de Proyectos. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
+        /* ==================================================================
+           ESTILOS DE LA EXHIBICIÓN DE PROYECTOS GIT Y GITHUB
+           Misma estructura uniforme que HTML/CSS y JavaScript.
+           Comentado línea por línea en español.
+           ================================================================== */
+
+        /* Variables globales de diseño y paleta coral Git */
+        :root {
+            --bg: #070a13; /* Fondo oscuro principal */
+            --card: rgba(16, 24, 42, 0.82); /* Fondo cristal para tarjetas */
+            --border: rgba(255, 255, 255, 0.1); /* Borde fino semitransparente */
+            --git: #f05032; /* Coral oficial de Git */
+            --git-soft: #fb923c; /* Coral claro para textos y píldoras */
+            --cyan: #38bdf8; /* Acento cian para enlaces CTA */
+            --text: #f8fafc; /* Color de texto principal */
+            --muted: #94a3b8; /* Color de texto secundario */
+        }
+
+        /* Barras de desplazamiento personalizadas en tono coral Git */
+        * { scrollbar-width: thin; scrollbar-color: rgba(240, 80, 50, 0.55) #070a13; }
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #070a13; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(240, 80, 50, 0.7), rgba(251, 146, 60, 0.65)); border-radius: 999px; border: 2px solid #070a13; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #f05032, #fb923c); }
+
+        /* Reinicio global de márgenes, rellenos y modelo de caja */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Configuración base del documento */
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', system-ui, sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Halos ambientales decorativos de fondo */
+        .bg-glow {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-1 { background: var(--git); top: -140px; left: -140px; }
+        .glow-2 { background: var(--cyan); bottom: -140px; right: -140px; }
+
+        /* Contenedor principal centrado */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 20px 64px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Barra superior con accesos de navegación */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 34px;
+            padding: 12px 18px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            backdrop-filter: blur(12px);
+        }
+        .nav-badge {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--git-soft);
+        }
+        .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        /* Botones de navegación de la barra superior */
+        .btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 14px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .btn:hover { border-color: var(--git); color: #fff; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--git), #fb7185);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        /* Encabezado hero de la exhibición */
+        header { text-align: center; margin-bottom: 42px; }
+        .hero-badge {
+            display: inline-block;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--git-soft);
+            background: rgba(240, 80, 50, 0.14);
+            border: 1px solid rgba(240, 80, 50, 0.35);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: clamp(2rem, 4.2vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Sección agrupadora de tarjetas */
+        .section { margin-bottom: 36px; }
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .count {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--git-soft);
+            background: rgba(240, 80, 50, 0.14);
+            border: 1px solid rgba(240, 80, 50, 0.35);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        /* Rejilla uniforme idéntica a HTML/CSS y JavaScript */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 18px;
+        }
+
+        /* Tarjeta compacta clicable */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--git);
+            box-shadow: 0 12px 28px rgba(240, 80, 50, 0.16);
+        }
+
+        /* Cabecera de la tarjeta: título a la izquierda y píldora a la derecha */
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .card-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+        .card-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: var(--git-soft);
+            background: rgba(240, 80, 50, 0.14);
+            border: 1px solid rgba(240, 80, 50, 0.35);
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .card-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-top: 8px; }
+        .card-cta { color: var(--cyan); font-size: 0.85rem; font-weight: 600; }

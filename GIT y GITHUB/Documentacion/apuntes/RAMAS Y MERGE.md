@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Trabaja en nuevas funcionalidades sin romper main: domina branch, switch, checkout -b, fast-forward y merge de 3 vías.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/04. Ramas y Merge/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Fundamentos/04-ramas-y-merge/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
@@ -78,11 +78,10 @@ git merge --no-ff feature/carrito
 ## 7. Diagrama de flujo del módulo
 
 ```mermaid
-flowchart LR
-    A[Editar en Working Tree] --> B[git add al Staging Area]
-    B --> C[git commit al Repositorio]
-    C --> D[git push hacia GitHub]
-    D --> E[Pull Request y Merge en main]
+flowchart TD
+    A[Inspecciona la rama destino] --> B{¿Es ancestro de la rama entrante?}
+    B -- Sí --> C[Avance rápido de la referencia]
+    B -- No --> D[Busca una base común para integrar]
 ```
 
 ## 8. Práctica guiada paso a paso

@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Conecta tu proyecto local con GitHub: crea repositorios, clona proyectos, gestiona origin y domina push, pull y fetch.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/03. Repositorios Remotos y GitHub/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Fundamentos/03-repositorios-remotos-y-github/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
@@ -87,11 +87,11 @@ GitHub muestra automáticamente el archivo `README.md` en la portada de tu repos
 ## 7. Diagrama de flujo del módulo
 
 ```mermaid
-flowchart LR
-    A[Editar en Working Tree] --> B[git add al Staging Area]
-    B --> C[git commit al Repositorio]
-    C --> D[git push hacia GitHub]
-    D --> E[Pull Request y Merge en main]
+flowchart TD
+    A[Otro clon publica] --> B[La rama del remoto avanza]
+    B --> C[git fetch actualiza origin/main]
+    C --> D[Compara origin/main con main local]
+    D --> E[Integra según la política]
 ```
 
 ## 8. Práctica guiada paso a paso

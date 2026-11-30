@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Diseño responsivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 03: Simulador Terminal Git | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES COURSE/assets/icons/git.svg">
+    <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css" />
+    <script src="../../../Recursos/JS/git-hud.js" defer></script>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="wrap">
+        <span class="hero-badge">EJERCICIO 03 · LABORATORIO CLI INTERACTIVO</span>
+        <h1>🔀 Simulador Terminal Git</h1>
+        <!-- Identifica el requisito y la evidencia que se debe obtener. -->
+        <p><strong>Fundamentos. Estudia antes:</strong> 01–02 y 04.</p>
+        <p><strong>Criterio de aprobación:</strong> Completa las cinco misiones y verifica la rama y el historial resultantes.</p>
+        <p class="sub">Practica snapshots, índice y ramas en un modelo local. La terminal interpreta solo las operaciones documentadas. Usa help para verlas y las flechas para recuperar comandos.</p>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="grid">
+            <section class="card">
+                <h2 style="font-size:1.1rem;margin-bottom:12px;">🎯 Misiones del Repositorio (<span id="missionCount">0/5</span>)</h2>
+                <div id="missions"></div>
+                <div class="win-banner" id="winBanner">🎉 ¡Todas las misiones completadas! Ya dominas el ciclo inicial de Git.</div>
+                <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                    <strong style="font-size:.86rem;color:var(--muted);">Estado en vivo del repositorio:</strong>
+                    <div id="liveState" style="margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;"></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="term-win">
+                    <div class="term-bar">
+                        <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+                        <span>bash — ~/mi-proyecto</span>
+                    </div>
+                    <div class="term" id="termOut" role="log" aria-label="Salida de la terminal"></div>
+                </div>
+
+                <div class="chips" aria-label="Comandos rápidos">
+                    <button type="button" class="chip" data-cmd="git init">git init</button>
+                    <button type="button" class="chip" data-cmd="git status">git status</button>
+                    <button type="button" class="chip" data-cmd="git add .">git add .</button>
+                    <button type="button" class="chip" data-cmd='git commit -m "feat: portada"'>git commit -m "feat: portada"</button>
+                    <button type="button" class="chip" data-cmd="git switch -c feat/ui">git switch -c feat/ui</button>
+                    <button type="button" class="chip" data-cmd="git log">git log</button>
+                </div>
+
+                <form class="prompt-row" id="cmdForm">
+                    <input id="cmdInput" class="prompt-input" aria-label="Comando Git simulado" placeholder="Escribe git init..." autocomplete="off" maxlength="512" />
+                    <button type="submit" class="btn primary">Ejecutar</button>
+                </form>
+                <fieldset>
+                    <legend>Árbol de trabajo</legend>
+                    <label for="pathEditor">Archivo</label>
+                    <select id="pathEditor">
+                        <option>index.html</option><option>app.js</option><option>notas.txt</option>
+                    </select>
+                    <label for="fileEditor">Nuevo contenido</label>
+                    <textarea id="fileEditor" rows="3" maxlength="4000" style="max-width:100%"></textarea>
+                    <button type="button" class="chip" id="editFile">Guardar cambio en disco</button>
+                    <button type="button" class="chip" id="deleteFile">Eliminar del disco simulado</button>
+                    <button type="button" class="chip" id="resetTerminal">Reiniciar práctica</button>
+                </fieldset>
+            </section>
+        </div>
+    </div>
+
+    <script src="../../../Recursos/JS/git-simulator.js"></script>
+    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <script src="actividad.js"></script>
+</body>
+</html>

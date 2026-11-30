@@ -45,6 +45,12 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: índice de 13 módulos', pages.length === 13);
     check('Git: ruta separada y niveles coherentes', Boolean(get('#ruta')) &&
         new Set([...page().querySelectorAll('.course-module-grid .course-level')].map(label => label.textContent)).size === 3);
+    await go(course + '01. Introduccion y Configuracion/index.html?ref=marcador#labEditor');
+    await waitFor('La ruta anterior no llegó al módulo canónico', () =>
+        browser().location.pathname.endsWith('/Fundamentos/01-introduccion-y-configuracion/index.html') && get('#labEditor'));
+    check('Git: el marcador anterior conserva parámetros y fragmento',
+        browser().location.search === '?ref=marcador' && browser().location.hash === '#labEditor');
+    await go(course + 'index.html');
     await responsive('índice');
     await go(course + 'Documentacion/index.html');
     const documents = [...page().querySelectorAll('#docList button')].map(button => button.querySelector('strong').textContent);
@@ -59,7 +65,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         await waitFor('No se seleccionó ' + name, () => normalized(read('#docTitle')) === normalized(name));
         check('Git: lectura y código de ' + name, Boolean(get('#docContent pre code')));
         tables += get('#docContent table') ? 1 : 0;
-        diagrams += get('#docContent .mermaid') ? 1 : 0;
+        diagrams += get('#docContent .mermaid ul li') ? 1 : 0;
         await responsive('visor de ' + name);
     }
     check('Git: el visor presenta tablas y diagramas', tables > 0 && diagrams === 13);
@@ -125,8 +131,11 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: la ruta refleja lectura anterior y avanzada sin perder los estados',
         progressLabels[0] === 'En progreso' && progressLabels[9] === 'Lectura completada' &&
         progressLabels[12] === 'En progreso');
+    const resume = get('[data-git-resume]');
+    check('Git: el curso continúa en el último módulo visitado',
+        !resume.hidden && pathOf(resume).endsWith('/Avanzado/13-funcionamiento-interno/index.html'));
 
-    await go(course + '02. Primer Repositorio y Commits/index.html');
+    await go(course + 'Fundamentos/02-primer-repositorio-y-commits/index.html');
     click('#simEditBtn');
     click('#simAddBtn');
     click('#simEditBtn');
@@ -134,7 +143,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#simCommitBtn');
     check('Git: confirmar no borra la edición posterior', read('#simRepoState').includes('Estado corto:  M index.html'));
 
-    await go(course + '03. Repositorios Remotos y GitHub/index.html');
+    await go(course + 'Fundamentos/03-repositorios-remotos-y-github/index.html');
     click('#remTeamCommit');
     click('#remLocalCommit');
     click('#remPush');
@@ -143,7 +152,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#remPush');
     check('Git: la demostración remota integra antes de publicar', read('#remStage').includes('El remoto simulado avanzó'));
 
-    await go(course + '08. Pull Requests y Colaboracion/index.html');
+    await go(course + 'Intermedio/08-pull-requests-y-colaboracion/index.html');
     check('Git: el borrador de PR no inventa pruebas aprobadas', read('#prPreview').includes('[ ]'));
     value('#prIssue', '0');
     check('Git: el borrador de PR omite un issue inválido', !read('#prPreview').includes('Closes #'));
@@ -152,13 +161,13 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el borrador distingue un resultado declarado y vincula el issue válido',
         read('#prPreview').includes('[x]') && read('#prPreview').includes('Closes #25'));
 
-    await go(course + '04. Ramas y Merge/index.html');
+    await go(course + 'Fundamentos/04-ramas-y-merge/index.html');
     click('#brCommitFeat');
     click('#brCommitMain');
     click('#brMerge');
     check('Git: la demostración de ramas conserva los dos padres', /Padres de HEAD: c003, c002/.test(read('#brOut')));
 
-    await go(course + '05. Resolucion de Conflictos/index.html');
+    await go(course + 'Intermedio/05-resolucion-de-conflictos/index.html');
     check('Git: la demostración de conflictos abre una fusión en pausa', read('#confPreview').includes('<<<<<<< HEAD'));
     click('[data-pick=both]');
     click('#confFinish');
@@ -169,14 +178,14 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#confRestart');
     check('Git: el laboratorio de conflictos restaura el caso inicial', read('#confPreview').includes('<<<<<<< HEAD'));
 
-    await go(course + '06. Deshacer Cambios y Stash/index.html');
+    await go(course + 'Intermedio/06-deshacer-cambios-y-stash/index.html');
     click('[data-undo=mixed]');
     check('Git: reset mixed conserva el disco y actualiza el índice', read('#undoOut').includes('Disco: contenido del segundo commit') &&
         !read('#undoOut').includes('Índice: contenido del segundo commit'));
     click('[data-undo=revert]');
     check('Git: revert registra un tercer commit', read('#undoOut').includes('Historial: c003 ← c002 ← c001'));
 
-    await go(course + '07. Rebase e Historial Limpio/index.html');
+    await go(course + 'Intermedio/07-rebase-e-historial-limpio/index.html');
     click('#rbMergeBtn');
     check('Git: comparar merge muestra dos padres', read('#rbOut').includes('c004 ← c003 y c002'));
     click('#rbRebaseBtn');
@@ -184,7 +193,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         read('#rbOut').includes('main: c003') && read('#rbOut').includes('feat/api: c004') &&
         read('#rbOut').includes('c004 ← c003\n'));
 
-    await go(course + 'Ejercicios/01. Simulador Terminal Git/index.html');
+    await go(course + 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html');
     const terminal = cmd => { value('#cmdInput', cmd); submit('#cmdForm'); };
     click('#resetTerminal');
     terminal('git init');
@@ -201,7 +210,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#resetTerminal');
     check('Git: reinicio de terminal', read('#missionCount') === '0/5');
 
-    await go(course + 'Ejercicios/02. Resuelve el Conflicto/index.html');
+    await go(course + 'Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html');
     click('[data-case="3"]');
     click('#verifyBtn');
     check('Git: la validación rechaza marcadores', get('#fb').classList.contains('err'));
@@ -215,19 +224,19 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#abortBtn');
     check('Git: abortar restaura ours', get('#editor').value === 'versión=2' && get('#editor').disabled);
 
-    await go(course + 'Ejercicios/03. Rescate con Stash y Reset/index.html');
+    await go(course + 'Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html');
     for (const command of ['git stash push -u', 'git stash apply']) {
         value('#rescue-command', command);
         submit('#rescue-form');
     }
     check('Git: recuperación conserva el stash como respaldo', read('#rescue-feedback').includes('Objetivo verificado'));
 
-    await go(course + 'Ejercicios/04. Rebase y Pull Request/index.html');
+    await go(course + 'Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html');
     for (const [id, action] of [['#c1', 'pick'], ['#c2', 'fixup'], ['#c3', 'squash'], ['#c4', 'drop']]) value(id, action);
     click('#checkRebase');
     check('Git: rebase conserva los cambios requeridos', get('#rbFb').classList.contains('ok') && read('#rebase-graph').includes('a101′'));
 
-    await go(course + 'Ejercicios/05. Cherry-Pick y Git Bisect/index.html');
+    await go(course + 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html');
     const skip = [...page().querySelectorAll('#bisectList button')].find(button => button.textContent === 'Omitir' && !button.disabled);
     skip.click();
     check('Git: bisect registra revisiones omitidas e intentos', read('#bisectFeedback').includes('Intentos: 1'));
@@ -239,7 +248,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#pick-continue');
     check('Git: cherry-pick verificado conserva la corrección y el permiso', read('#pick-progress').includes('Corrección recuperada'));
 
-    await go(course + 'Ejercicios/06. Diagnostico e Internos Git/index.html');
+    await go(course + 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html');
     value('.scenario input', 'git restore --staged -- src/app.js otro.js');
     click('[data-check]');
     check('Git: diagnóstico rechaza argumentos sobrantes', read('[data-fb]').includes('no resuelve'));
@@ -275,14 +284,24 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         }
     }
     check('Git: se recorrieron 13 fichas de respuestas', worksheets === 13);
-    await go(course + 'Ejercicios/evaluacion-final.html');
+    await go(course + 'Evaluaciones/avanzado.html');
     await waitFor('Falta la evaluación', () => page().querySelectorAll('fieldset').length === 7);
     check('Git: evaluación integradora con solucionario separado', Boolean(get('details:nth-of-type(2)')));
     checkNeighbors(exercisePaths, exercisePaths.length - 1, 'evaluación final');
+    for (const level of ['fundamentos', 'intermedio']) {
+        await go(course + 'Evaluaciones/' + level + '.html');
+        check('Git: evaluación de ' + level + ' tiene cinco decisiones y solucionario plegado',
+            page().querySelectorAll('fieldset').length === 5 && get('details:nth-of-type(2)')?.open === false);
+        submit('main form');
+        const assessmentKey = 'curso_git_ficha_v1_' + level;
+        check('Git: abrir o enviar en blanco no acredita ' + level, browser().localStorage.getItem(assessmentKey) === null);
+        click('main form > button[type=button]');
+        check('Git: se puede reiniciar la evaluación de ' + level, read('main form [role=status]').includes('Estado inicial'));
+    }
 
     await go('index.html?filter=ejercicios');
     const shownExercises = [...page().querySelectorAll('#portalContent a.card')].map(pathOf)
-        .filter(path => path.includes('/GIT y GITHUB/Ejercicios/'));
+        .filter(path => /\/GIT y GITHUB\/(Ejercicios|Evaluaciones)\//.test(path));
     check('Git: el portal conserva la secuencia y coloca la evaluación al final',
         JSON.stringify(shownExercises) === JSON.stringify(exercisePaths));
 
@@ -303,7 +322,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el portal conserva la secuencia de proyectos',
         JSON.stringify(shownProjects) === JSON.stringify(projectPaths));
 
-    await go(course + 'Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html');
+    await go(course + 'Proyectos/Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html');
     value('#igRules', '*.log\n!src/local.log');
     check('Git: inspector excluye por regla y conserva rastreo previo', read('#igResults').includes('debug.logRastreado'));
     value('#ccType', 'feat!');
@@ -311,7 +330,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el inspector sugiere MAJOR y genera notas', read('#ccOut').includes('MAJOR') && read('#ccOut').includes('Sin publicar'));
     await responsive('inspector');
 
-    await go(course + 'Proyectos/02. Simulador de Git Flow/index.html');
+    await go(course + 'Proyectos/Intermedio/02-simulador-de-git-flow/index.html');
     click('#btnRelease');
     check('Git: el simulador de flujo rechaza publicar sin integración', read('#gfLog').includes('Integra una funcionalidad'));
     click('#btnFeat');
@@ -355,19 +374,19 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         await responsive(type);
         return action;
     };
-    const deliver = await workflow('Flujo GitHub Completo', 'entrega');
+    const deliver = await workflow('Avanzado/05-flujo-github-completo', 'entrega');
     deliver('Responsable de entrega', 'tag', 'v1.1.0');
     deliver('Responsable de entrega', 'release', 'Ajuste compatible');
     check('Git: entrega publica la versión verificada', read('[data-git-workflow] pre').includes('Entrega activa: v1.1.0'));
     deliver('Responsable de entrega', 'hotfix');
     check('Git: entrega inicia un hotfix sin perder la versión publicada',
         read('[data-git-workflow] pre').includes('Ciclo: hotfix') && read('[data-git-workflow] pre').includes('v1.1.0'));
-    await workflow('05. GitHub Team Collaboration Studio', 'colaboración');
+    await workflow('Intermedio/03-github-team-collaboration-studio', 'colaboración');
     await navigate(() => browser().location.reload());
     await waitFor('Falta el historial de colaboración al recargar', () => get('[data-git-workflow] pre'));
     check('Git: colaboración conserva el PR tras recargar', read('[data-git-workflow] pre').includes('PR: integrado'));
 
-    await go(course + 'Proyectos/06. Git Rescue Center/index.html');
+    await go(course + 'Proyectos/Avanzado/04-git-rescue-center/index.html');
     const rescueState = read('#incident-current');
     value('#incident-command', 'git  reset --hard HEAD~1');
     submit('#incident-form');
@@ -385,7 +404,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: rescate recupera la rama después de un rebase interrumpido', read('#incident-feedback').includes('Objetivo verificado.'));
     await responsive('rescate');
 
-    await go(course + 'Proyectos/04. Centro de Laboratorios Git/index.html');
+    await go(course + 'Laboratorios/index.html');
     check('Git: el centro ofrece comandos individuales de 12 prácticas', page().querySelectorAll('section .copy-btn').length > 40);
     await responsive('centro de laboratorios');
     // Recoge todas las páginas desbordadas para corregirlas en un mismo lote y conserva el fallo final.

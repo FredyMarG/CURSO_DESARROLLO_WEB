@@ -6,204 +6,9 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exhibición de Proyectos — Git y GitHub | Curso Desarrollo Web</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" />
-    <style>
-        /* ==================================================================
-           ESTILOS DE LA EXHIBICIÓN DE PROYECTOS GIT Y GITHUB
-           Misma estructura uniforme que HTML/CSS y JavaScript.
-           Comentado línea por línea en español.
-           ================================================================== */
-
-        /* Variables globales de diseño y paleta coral Git */
-        :root {
-            --bg: #070a13; /* Fondo oscuro principal */
-            --card: rgba(16, 24, 42, 0.82); /* Fondo cristal para tarjetas */
-            --border: rgba(255, 255, 255, 0.1); /* Borde fino semitransparente */
-            --git: #f05032; /* Coral oficial de Git */
-            --git-soft: #fb923c; /* Coral claro para textos y píldoras */
-            --cyan: #38bdf8; /* Acento cian para enlaces CTA */
-            --text: #f8fafc; /* Color de texto principal */
-            --muted: #94a3b8; /* Color de texto secundario */
-        }
-
-        /* Barras de desplazamiento personalizadas en tono coral Git */
-        * { scrollbar-width: thin; scrollbar-color: rgba(240, 80, 50, 0.55) #070a13; }
-        ::-webkit-scrollbar { width: 10px; height: 10px; }
-        ::-webkit-scrollbar-track { background: #070a13; }
-        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(240, 80, 50, 0.7), rgba(251, 146, 60, 0.65)); border-radius: 999px; border: 2px solid #070a13; }
-        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #f05032, #fb923c); }
-
-        /* Reinicio global de márgenes, rellenos y modelo de caja */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        /* Configuración base del documento */
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Outfit', system-ui, sans-serif;
-            min-height: 100vh;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Halos ambientales decorativos de fondo */
-        .bg-glow {
-            position: fixed;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.2;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .glow-1 { background: var(--git); top: -140px; left: -140px; }
-        .glow-2 { background: var(--cyan); bottom: -140px; right: -140px; }
-
-        /* Contenedor principal centrado */
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 28px 20px 64px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Barra superior con accesos de navegación */
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 34px;
-            padding: 12px 18px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            backdrop-filter: blur(12px);
-        }
-        .nav-badge {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--git-soft);
-        }
-        .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-        /* Botones de navegación de la barra superior */
-        .btn {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 7px 14px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
-        }
-        .btn:hover { border-color: var(--git); color: #fff; }
-        .btn-primary {
-            background: linear-gradient(135deg, var(--git), #fb7185);
-            border-color: transparent;
-            color: #fff;
-        }
-
-        /* Encabezado hero de la exhibición */
-        header { text-align: center; margin-bottom: 42px; }
-        .hero-badge {
-            display: inline-block;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--git-soft);
-            background: rgba(240, 80, 50, 0.14);
-            border: 1px solid rgba(240, 80, 50, 0.35);
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 12px;
-        }
-        h1 {
-            font-size: clamp(2rem, 4.2vw, 2.8rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            color: var(--muted);
-            max-width: 640px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        /* Sección agrupadora de tarjetas */
-        .section { margin-bottom: 36px; }
-        .section-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .count {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
-            color: var(--git-soft);
-            background: rgba(240, 80, 50, 0.14);
-            border: 1px solid rgba(240, 80, 50, 0.35);
-            padding: 2px 9px;
-            border-radius: 999px;
-        }
-
-        /* Rejilla uniforme idéntica a HTML/CSS y JavaScript */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-            gap: 18px;
-        }
-
-        /* Tarjeta compacta clicable */
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            text-decoration: none;
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 14px;
-            backdrop-filter: blur(12px);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--git);
-            box-shadow: 0 12px 28px rgba(240, 80, 50, 0.16);
-        }
-
-        /* Cabecera de la tarjeta: título a la izquierda y píldora a la derecha */
-        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-        .card-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
-        .card-tag {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
-            color: var(--git-soft);
-            background: rgba(240, 80, 50, 0.14);
-            border: 1px solid rgba(240, 80, 50, 0.35);
-            padding: 2px 8px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        .card-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-top: 8px; }
-        .card-cta { color: var(--cyan); font-size: 0.85rem; font-weight: 600; }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES COURSE/assets/icons/git.svg">
+    <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
     <div class="bg-glow glow-1"></div>
@@ -244,7 +49,7 @@
             <h2 class="section-title">🔀 Proyectos Integradores (Git y GitHub) <span class="count">5</span></h2>
             <p class="subtitle">Empieza por las reglas del repositorio. Luego integra ramas, coordina revisiones y recupera incidentes antes de preparar una entrega completa.</p>
             <div class="grid">
-                <a class="card" href="03.%20Inspector%20de%20.gitignore%20y%20Conventional%20Commits/index.html">
+                <a class="card" href="Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html">
                     <div>
                         <div class="card-top"><span class="card-title">01. Inspector de .gitignore y Conventional Commits</span><span class="card-tag">SemVer</span></div>
                         <p class="card-desc">Comprueba qué archivos se excluyen y cómo los mensajes de commit se relacionan con el versionado.</p>
@@ -252,7 +57,7 @@
                     <span class="card-cta">Abrir proyecto →</span>
                 </a>
 
-                <a class="card" href="02.%20Simulador%20de%20Git%20Flow/index.html">
+                <a class="card" href="Intermedio/02-simulador-de-git-flow/index.html">
                     <div>
                         <div class="card-top"><span class="card-title">02. Simulador de Git Flow</span><span class="card-tag">Git Flow</span></div>
                         <p class="card-desc">Coordina carriles visuales entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code> con tags SemVer.</p>
@@ -260,17 +65,17 @@
                     <span class="card-cta">Abrir proyecto →</span>
                 </a>
 
-                <a class="card" href="05. GitHub Team Collaboration Studio/index.html">
+                <a class="card" href="Intermedio/03-github-team-collaboration-studio/index.html">
                     <div><div class="card-top"><span class="card-title">03. GitHub Team Collaboration Studio</span></div>
                         <p class="card-desc">Distribuye responsabilidades y completa el ciclo de revisión de un PR simulado.</p></div>
                     <span class="card-cta">Abrir colaboración →</span>
                 </a>
-                <a class="card" href="06. Git Rescue Center/index.html">
+                <a class="card" href="Avanzado/04-git-rescue-center/index.html">
                     <div><div class="card-top"><span class="card-title">04. Git Rescue Center</span></div>
                         <p class="card-desc">Investiga incidentes, compara el estado y recupera el trabajo con Git simulado.</p></div>
                     <span class="card-cta">Abrir centro de recuperación →</span>
                 </a>
-                <a class="card" href="Flujo%20GitHub%20Completo/index.html">
+                <a class="card" href="Avanzado/05-flujo-github-completo/index.html">
                     <div>
                         <div class="card-top"><span class="card-title">05. Flujo GitHub Completo</span><span class="card-tag">Entrega integradora</span></div>
                         <p class="card-desc">Sintetiza ramas, revisión, CI y SemVer para publicar una versión y practicar un hotfix o rollback.</p>
@@ -281,14 +86,12 @@
         </section>
         <section class="section">
             <h2 class="section-title">Laboratorios con Git real</h2>
-            <a class="btn" href="04. Centro de Laboratorios Git/index.html">Centro de Laboratorios Git</a>
-            <a class="btn" href="../Ejercicios/03. Rescate con Stash y Reset/index.html#rescue-title">Terminal de recuperación</a>
+            <a class="btn" href="../Laboratorios/index.html">Centro de Laboratorios Git</a>
+            <a class="btn" href="../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html#rescue-title">Terminal de recuperación</a>
         </section>
     </div>
 
-    <script>
-        /* Marca el ámbito Git y GitHub para respetar el filtro al navegar entre proyectos */
-        try { sessionStorage.setItem('cursoProjectScope', 'git'); } catch (_) {}
-    </script>
+    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <script src="actividad.js"></script>
 </body>
 </html>

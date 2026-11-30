@@ -375,6 +375,12 @@
         solution: 'El índice se restaura desde HEAD sin tocar el disco. Fetch separa diagnóstico e integración. El merge requiere un índice sin conflictos. Revocar y revisar contiene una exposición. Diagnostica el paso de CI, incrementa PATCH para una corrección compatible y reconoce el blob como contenido reutilizable.',
         variant: 'Reproduce las tres primeras evidencias en un repositorio temporal del Centro de Laboratorios.'
     };
+    // El banco por nivel se carga únicamente en evaluaciones. Las fichas conservan sus casos propios.
+    const assessments = typeof module === 'object' && module.exports
+        ? require('../Datos/evaluaciones.js')
+        : root.CursoGitAssessments;
+    Object.assign(cases, assessments);
+
     /**
      * Evalúa las respuestas según el significado del control.
      * @param {Array[]} fields Preguntas con tipo, valor esperado y opciones.
@@ -399,7 +405,7 @@
     if (!root.document) return;
     const host = document.querySelector('[data-git-exercise]');
     const id = host?.dataset.gitExercise;
-    const exercise = cases[id];
+    const exercise = Object.hasOwn(cases, id) ? cases[id] : null;
     if (!exercise) return;
 
     function node(tag, text) {
@@ -417,6 +423,7 @@
     const feedback = node('p');
     feedback.setAttribute('role', 'status');
     const storageKey = 'curso_git_ficha_v1_' + id;
+    const isAssessment = host.hasAttribute('data-git-assessment');
     let complete = false;
     try { complete = localStorage.getItem(storageKey) === 'completado'; } catch {}
     // Cada pregunta aporta el lector y el reinicio que necesita su control nativo.
@@ -466,7 +473,8 @@
             if (kind === 'select') {
                 input.append(new Option('Selecciona una opción', ''));
                 const choices = [expected, ...options];
-                const offset = Number(id) % choices.length;
+                // Las evaluaciones tienen nombres y rotan sus opciones según la posición.
+                const offset = (Number(id) || index) % choices.length;
                 for (const value of [...choices.slice(offset), ...choices.slice(0, offset)].reverse()) {
                     input.append(new Option(value, value));
                 }
@@ -487,7 +495,7 @@
     const reset = node('button', 'Reiniciar');
     reset.type = 'button';
     form.append(submit, reset, feedback);
-    if (complete) feedback.textContent = 'Ya verificaste este ejercicio.';
+    if (complete) feedback.textContent = isAssessment ? 'Evaluación aprobada anteriormente.' : 'Ya verificaste este ejercicio.';
     form.addEventListener('submit', event => {
         event.preventDefault();
         // Los lectores devuelven datos simples. La evaluación no depende del DOM y puede probarse por separado.
@@ -496,6 +504,7 @@
         controls.forEach((control, index) => { control.info.textContent = results[index] ? 'Correcto' : 'Revisa este resultado'; });
         feedback.textContent = score + ' / ' + results.length + ' verificaciones superadas.';
         if (score === results.length) {
+            if (isAssessment) feedback.textContent += ' Evaluación aprobada. Conserva la evidencia de Git real por separado.';
             try { localStorage.setItem(storageKey, 'completado'); } catch {}
         }
     });

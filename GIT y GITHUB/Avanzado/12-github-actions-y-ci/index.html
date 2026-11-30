@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GitHub Actions y CI/CD | Git y GitHub</title>
+    <!-- El estilo y la navegación por láminas son compartidos; los datos de Git son propios del curso. -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-layout.css">
+    <script src="../../../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
+    <!-- Registra solo el último tema de este curso. -->
+    <script src="../../Recursos/JS/git-recorrido.js" defer></script>
+</head>
+<body data-git-module="12. GitHub Actions y CI" class="git-course-page">
+    <main>
+        <header class="git-practice">
+            <p>Git y GitHub · Módulo 12</p>
+            <h1>GitHub Actions y CI/CD</h1>
+            <p>Localiza la causa de una validación fallida y reconoce cuándo hacen falta permisos.</p>
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Entender un PR, status checks y permisos mínimos.</p>
+                <p><strong>Nuevo:</strong> Identificar el primer paso fallido y reproducirlo en una copia.</p>
+                <p><strong>Al terminar:</strong> Distinguir errores de comandos, configuración y permisos.</p>
+                <p><a href="../../Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/05-flujo-github-completo/index.html">Aplicación posterior</a>. Esta lección prepara distinguir herramientas de diagnóstico de Git.</p>
+            </details>
+            <pre aria-label="Diagrama con descripción textual">PR → job → paso → código de salida → check</pre>
+            <nav aria-label="Navegación del módulo"><a href="../11-seguridad-y-buenas-practicas/index.html">Anterior</a>
+                <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Apuntes</a>
+                <a href="../../Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio relacionado</a>
+                <a href="../../../index.html?filter=git">Portal Git</a>
+                <a href="../13-funcionamiento-interno/index.html">Siguiente</a></nav>
+        </header>
+    <!-- Cada artículo funciona como una lámina. El guion avanza de evidencia conocida a práctica real. -->
+    <section class="course-surface course-deck" data-course-deck="GIT y GITHUB/12. GitHub Actions y CI/index.html" aria-labelledby="presentacion">
+        <h2 id="presentacion">Presentación interactiva</h2>
+        <article data-course-slide>
+            <h3 tabindex="-1">Recupera una revisión con checks</h3>
+            <p>El checkout de un PR pasó, pero un validador encontró un enlace roto. Tu primera pregunta es qué paso salió con error.</p>
+
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Dibuja el recorrido</h3>
+            <p>El evento crea un workflow. Cada job corre en su runner. Cada paso produce una salida; una salida distinta de cero suele marcar fallo.</p>
+            <pre>PR → workflow → job → paso → salida → check</pre>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Reproduce el paso localmente</h3>
+            <p>Desde la raíz de una copia del curso ejecuta la misma orden de validación. Un éxito local no garantiza que runner, permisos y configuración sean iguales.</p>
+            <pre>python -B scripts/check-links.py</pre>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Distingue error de permisos y de datos</h3>
+            <p>¿Dar permiso de escritura arregla una ruta inexistente?</p>
+            <details><summary>Comprobar mi predicción</summary><p>El log ya identificó una ruta. Corrige esa referencia y conserva los permisos mínimos.</p></details>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Prepara la práctica</h3>
+            <p>Provoca un enlace roto solo en una copia temporal. Ejecuta el mismo comando tras repararlo y observa el cambio de código de salida.</p>
+
+        </article>
+        <!-- Los controles se muestran al inicializar JavaScript. Sin él las láminas se leen en orden. -->
+        <nav data-course-controls class="course-deck-controls" aria-label="Controles de la presentación" hidden>
+            <button type="button" data-course-previous>Anterior</button>
+            <span data-course-position role="status"></span>
+            <button type="button" data-course-next>Siguiente</button>
+            <button type="button" data-course-complete>Completar lectura</button>
+        </nav>
+    </section>
+        <section class="git-practice" data-git-lesson="12" aria-label="Práctica del módulo"></section>
+        <section class="git-practice">
+            <h2>Laboratorio con Git real</h2>
+            <p>En una copia de práctica, ejecuta el verificador de enlaces antes y después de reparar un vínculo roto.</p>
+            <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Consultar los pasos y el reto del laboratorio</a>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* Interfaz de 19-diagnostico-de-staging-remoto-y-worktree. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
+/* Variables de color del tema oscuro y acentos Git/Cian/Éxito */
+:root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(255,255,255,.12); --git:#f05032; --cyan:#38bdf8; --ok:#34d399; --text:#f8fafc; --muted:#94a3b8; }
+/* Normaliza el modelo de caja y elimina márgenes/rellenos iniciales */
+* { box-sizing:border-box; margin:0; padding:0; }
+/* Configuración del lienzo principal con espacio inferior reservado al HUD */
+body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; min-height:100vh; padding:28px 16px 96px; line-height:1.55; }
+/* Contenedor centrado de la práctica */
+.wrap { max-width:980px; margin:0 auto; display:grid; gap:18px; }
+/* Tarjeta base con superficie translúcida y borde sutil */
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+/* Insignia superior identificadora de categoría */
+.badge { display:inline-block; font-family:monospace; font-size:.75rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:8px; }
+/* Título principal con escala fluida */
+h1 { font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:6px; }
+/* Bloque individual para cada incidente de diagnóstico */
+.scenario { padding:14px; border-radius:12px; background:rgba(2,6,23,.65); border:1px solid var(--border); margin-top:12px; display:grid; gap:8px; }
+/* Estado visual cuando el incidente fue resuelto correctamente */
+.scenario.is-ok { border-color:rgba(52,211,153,.55); background:rgba(16,185,129,.1); }
+/* Fila flexible para campo de comando y botones */
+.row { display:flex; gap:8px; flex-wrap:wrap; }
+/* Campo de entrada monoespaciado para comandos Git */
+input { flex:1; min-width:240px; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:#0b1120; color:#fff; font-family:ui-monospace,Consolas,monospace; font-size:.86rem; }
+/* Botón principal de comprobación */
+.btn { border:0; border-radius:8px; padding:9px 14px; font-weight:700; cursor:pointer; background:var(--cyan); color:#070a13; font-size:.85rem; }
+/* Botón secundario para pistas y solución */
+.btn-ghost { background:rgba(255,255,255,.08); color:#e2e8f0; border:1px solid var(--border); }
+/* Texto de retroalimentación inmediata */
+.fb { font-size:.86rem; color:var(--muted); }
+/* Caja de pistas y notas de solución */
+.hint-box { font-size:.84rem; color:#fde68a; background:rgba(251,191,36,.1); padding:8px 10px; border-radius:8px; }

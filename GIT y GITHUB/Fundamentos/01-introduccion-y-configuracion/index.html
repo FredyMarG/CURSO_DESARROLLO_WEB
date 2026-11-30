@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="Introducción y Configuración — Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y llaves SSH desde el primer día." />
+    <title>Introducción y Configuración — Git y GitHub | Curso Desarrollo Web</title>
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <!-- Registra solo el último tema de este curso. -->
+    <script src="../../Recursos/JS/git-recorrido.js" defer></script>
+</head>
+<body data-git-module="01. Introduccion y Configuracion" class="mode-presentation">
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 01</span>
+            <div class="brand-title"><span>🔀</span><span>Introducción y Configuración</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Introducción y Configuración">
+            <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Abre PowerShell o Bash. Ejecuta <code>Get-Location</code> o <code>pwd</code> para ver la carpeta actual. Usa <code>Set-Location "Mi práctica"</code> en PowerShell o <code>cd "Mi práctica"</code> en Bash para entrar en tu carpeta de ejercicios. Repite la comprobación y ejecuta <code>git --version</code>.</p>
+                <p><strong>Nuevo:</strong> Distinguir Git de GitHub y localizar la configuración efectiva.</p>
+                <p><strong>Al terminar:</strong> Configurar identidad y explicar qué alcance debe cambiar.</p>
+                <p><a href="../../Ejercicios/Fundamentos/03-simulador-terminal-git/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Intermedio/02-simulador-de-git-flow/index.html">Aplicación posterior</a>. Esta lección prepara el repositorio inicial.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 01 · Bloque Inicial</span><span class="badge badge-cyan">Git vs GitHub</span><span class="badge badge-purple">Config & SSH</span>
+                </div>
+                <h1 class="hero-title">Introducción y Configuración</h1>
+                <p class="hero-subtitle">Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y llaves SSH desde el primer día.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">🧠</div>
+                        <h3>1. Control de Versiones</h3>
+                        <p>Por qué no guardar "proyecto_final_v2_ahora_si".</p>
+                    </div>
+                    <div class="hero-card" data-jump="3">
+                        <div class="hero-card-icon">🌐</div>
+                        <h3>2. Git vs GitHub</h3>
+                        <p>Herramienta local frente a plataforma en la nube.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">⚙️</div>
+                        <h3>3. Configuración Inicial</h3>
+                        <p>user.name, user.email, rama main y editor.</p>
+                    </div>
+                    <div class="hero-card" data-jump="8">
+                        <div class="hero-card-icon">🎛️</div>
+                        <h3>4. Simulador y Lab</h3>
+                        <p>Genera tus comandos de configuración y llaves SSH.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="¿Qué es Git y por qué lo necesitas?">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · CONCEPTO BASE</span>
+                <h2 class="slide-title">¿Qué es Git y por qué lo necesitas?</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:14px;"><strong>Git</strong> es un <strong>sistema de control de versiones distribuido</strong> creado por Linus Torvalds en 2005. Registra cada cambio que haces en tu código como una fotografía en el tiempo, permitiéndote volver atrás, comparar versiones y trabajar en equipo sin pisarse el código.</p>
+        <table class="compare-table">
+          <thead><tr><th>Sin Git (carpetas manuales)</th><th>Con Git (profesional)</th></tr></thead>
+          <tbody>
+            <tr><td><code>proyecto_final_v2_real.zip</code></td><td>Historial limpio con mensajes claros</td></tr>
+            <tr><td>Imposible saber qué línea cambió ayer</td><td><code>git diff</code> muestra línea exacta y autor</td></tr>
+            <tr><td>Si algo se rompe, pierdes horas</td><td>Vuelves a un estado funcional en segundos</td></tr>
+            <tr><td>Copiar archivos por USB o correo</td><td>Colaboración ordenada con ramas y PRs</td></tr>
+          </tbody>
+        </table>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="Git no es lo mismo que GitHub">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · DIFERENCIA CLAVE</span>
+                <h2 class="slide-title">Git no es lo mismo que GitHub</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:14px;">Es la confusión más común al empezar: <strong>Git</strong> funciona en tu computadora aunque no tengas internet; <strong>GitHub</strong> es un servicio en la nube que aloja repositorios Git y añade herramientas sociales y de equipo.</p>
+        <table class="compare-table">
+          <thead><tr><th>Aspecto</th><th>Git</th><th>GitHub</th></tr></thead>
+          <tbody>
+            <tr><td>Dónde vive</td><td>Local en tu PC (terminal / VS Code)</td><td>Nube (github.com)</td></tr>
+            <tr><td>Función principal</td><td>Rastrear historial, ramas y commits</td><td>Alojar repos, Pull Requests, Issues, Actions</td></tr>
+            <tr><td>Alternativas</td><td>Mercurial, SVN (histórico)</td><td>GitLab, Bitbucket, Gitea</td></tr>
+            <tr><td>Requiere internet</td><td>No (100% offline)</td><td>Sí (para subir, clonar o revisar PRs)</td></tr>
+          </tbody>
+        </table>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="Instalar Git y comprobar la terminal">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · INSTALACIÓN Y VERIFICACIÓN</span>
+                <h2 class="slide-title">Instalar Git y comprobar la terminal</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Antes de crear tu primer repositorio, verifica que Git esté instalado y conoce los 3 niveles de configuración que maneja.</p>
+        <pre class="code-box"><code># 1. Comprobar versión instalada
+git --version
+
+# 2. Niveles de configuración (de menor a mayor prioridad)
+# --system : todo el sistema operativo
+# --global : tu usuario (~/.gitconfig) -> el más usado
+# --local  : solo el repositorio actual (.git/config)
+
+git config --list --show-origin</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="Configurar nombre, correo y rama inicial">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · IDENTIDAD OBLIGATORIA</span>
+                <h2 class="slide-title">Configurar nombre, correo y rama inicial</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">Cada commit lleva tu firma (nombre y correo). En GitHub, usa el <strong>mismo correo</strong> de tu cuenta para que tus contribuciones aparezcan en tu perfil.</p>
+        <pre class="code-box"><code>git config --global user.name "Tu Nombre"
+git config --global user.email "tu@correo.com"
+
+# Establecer 'main' como nombre de la rama por defecto
+git config --global init.defaultBranch main
+
+# Usar VS Code como editor por defecto para mensajes de commit
+git config --global core.editor "code --wait"</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="HTTPS vs SSH para conectar con GitHub">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · AUTENTICACIÓN</span>
+                <h2 class="slide-title">HTTPS vs SSH para conectar con GitHub</h2>
+            </div>
+            <div class="glass-card">
+                <p style="line-height:1.65;margin-bottom:12px;">GitHub ya no acepta tu contraseña normal de cuenta en la terminal. Tienes dos vías seguras:</p>
+        <table class="compare-table">
+          <thead><tr><th>Método</th><th>Cómo autentica</th><th>Cuándo elegirlo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>HTTPS + Credential Manager / Token</strong></td><td>Inicio de sesión web o Personal Access Token (PAT)</td><td>Rápido al empezar en Windows</td></tr>
+            <tr><td><strong>SSH (Ed25519)</strong></td><td>Par de llaves criptográficas (pública en GitHub, privada en tu PC)</td><td>Estándar profesional diario sin pedir clave cada vez</td></tr>
+          </tbody>
+        </table>
+        <pre class="code-box"><code># Generar llave SSH moderna (Ed25519)
+ssh-keygen -t ed25519 -C "tu@correo.com"
+
+# Probar conexión con GitHub
+ssh -T git@github.com</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="Errores comunes al configurar Git">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · BUENAS PRÁCTICAS DESDE EL DÍA 1</span>
+                <h2 class="slide-title">Errores comunes al configurar Git</h2>
+            </div>
+            <div class="glass-card">
+                <ul style="line-height:1.8;padding-left:20px;">
+          <li><strong>Correo distinto al de GitHub:</strong> tus commits se suben pero no suman en tu gráfica de contribuciones.</li>
+          <li><strong>Subir la llave privada <code>id_ed25519</code>:</strong> nunca la compartas; a GitHub solo se pega la pública (<code>id_ed25519.pub</code>).</li>
+          <li><strong>Saltos de línea Windows vs Linux:</strong> en Windows usa <code>git config --global core.autocrlf true</code> para evitar falsos cambios.</li>
+          <li><strong>Alias útiles:</strong> <code>git config --global alias.st status</code> ahorra tiempo todos los días.</li>
+        </ul>
+            </div>
+        </section>
+        <!-- SLIDE 8: SIMULADOR -->
+        <section class="slide" data-slide="8" data-title="Simulador: Generador de Configuración Git">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
+                <h2 class="slide-title">Simulador: Generador de Configuración Git</h2>
+            </div>
+            <div class="glass-card">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px;">
+      <label style="display:flex;flex-direction:column;gap:6px;">Nombre completo <input id="gitName" value="Ana García" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;">Correo GitHub <input id="gitEmail" value="ana@ejemplo.com" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;">Rama inicial <select id="gitBranch" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f172a;color:#fff;"><option value="main">main (Recomendada)</option><option value="master">master</option></select></label>
+    </div>
+    <pre id="gitCfgOut" class="code-box" style="min-height:130px;"></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: Introducción y Configuración">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box quiz-container">
+                <!-- El marcador anuncia el intento y el boton permite repasar con las mismas preguntas. -->
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
+
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: Git corre en tu equipo y GitHub es la plataforma remota." data-err="Git es local (CLI) y GitHub es un servicio web para alojar repositorios Git.">
+                    <div class="quiz-q-title">1. ¿Cuál es la diferencia principal entre Git y GitHub?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Git es la herramienta local de control de versiones; GitHub aloja repositorios en la nube</button>
+                        <button class="quiz-option" data-opt="b">GitHub funciona sin internet y Git solo en la web</button>
+                        <button class="quiz-option" data-opt="c">Son exactamente el mismo programa</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: --global guarda la identidad en tu usuario (~/.gitconfig)." data-err="Para aplicarlo a todos tus proyectos usa --global.">
+                    <div class="quiz-q-title">2. ¿Qué comando configura tu correo para todos tus proyectos en tu usuario?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git config --local user.email "..."</button>
+                        <button class="quiz-option" data-opt="b">git config --global user.email "..."</button>
+                        <button class="quiz-option" data-opt="c">git init --email "..."</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: solo la llave pública (.pub) se comparte; la privada jamás sale de tu equipo." data-err="Nunca compartas la llave privada; a GitHub solo se sube la terminada en .pub.">
+                    <div class="quiz-q-title">3. ¿Qué archivo debes pegar en tu cuenta de GitHub al configurar SSH?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">id_ed25519 (llave privada)</button>
+                        <button class="quiz-option" data-opt="b">id_ed25519.pub (llave pública)</button>
+                        <button class="quiz-option" data-opt="c">package.json</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Introducción y Configuración">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="lab-panel">
+                <div class="lab-presets">
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const config = {
+    &quot;user.name&quot;: &quot;Fredy Dev&quot;,
+    &quot;user.email&quot;: &quot;fredy@correo.com&quot;,
+    &quot;init.defaultBranch&quot;: &quot;main&quot;,
+    &quot;core.autocrlf&quot;: &quot;true&quot;
+  };
+  document.getElementById(&quot;out&quot;).innerHTML = Object.entries(config)
+    .map(([k, v]) =&gt; `&lt;div&gt;✅ &lt;strong&gt;${k}&lt;/strong&gt; = &quot;${v}&quot;&lt;/div&gt;`).join(&quot;&quot;);
+&lt;/script&gt;">Validador de .gitconfig</button>
+                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const aliases = { st: &quot;status -sb&quot;, co: &quot;checkout&quot;, br: &quot;branch&quot;, lg: &quot;log --oneline --graph -n 10&quot; };
+  document.getElementById(&quot;out&quot;).innerHTML = Object.entries(aliases)
+    .map(([a, cmd]) =&gt; `&lt;div&gt;git config --global alias.${a} &quot;${cmd}&quot;&lt;/div&gt;`).join(&quot;&quot;);
+&lt;/script&gt;">Generador de Alias Git</button>
+                </div>
+                <div class="lab-split">
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const config = {
+    &quot;user.name&quot;: &quot;Fredy Dev&quot;,
+    &quot;user.email&quot;: &quot;fredy@correo.com&quot;,
+    &quot;init.defaultBranch&quot;: &quot;main&quot;,
+    &quot;core.autocrlf&quot;: &quot;true&quot;
+  };
+  document.getElementById(&quot;out&quot;).innerHTML = Object.entries(config)
+    .map(([k, v]) =&gt; `&lt;div&gt;✅ &lt;strong&gt;${k}&lt;/strong&gt; = &quot;${v}&quot;&lt;/div&gt;`).join(&quot;&quot;);
+&lt;/script&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <script src="actividad.js"></script>
+    <section class="git-practice" data-git-lesson="1" aria-label="Práctica del módulo">
+        <a href="../../Ejercicios/Fundamentos/03-simulador-terminal-git/index.html">Ejercicio relacionado</a>
+    </section>
+    <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
+</body>
+</html>

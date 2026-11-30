@@ -126,12 +126,16 @@
         // En modo presentación desplaza suavemente el scroll al inicio de la página
         if (viewMode === 'slides') window.scrollTo({ top: 0, behavior: 'smooth' });
         // Si el usuario alcanza la última diapositiva, marca el módulo como completado
-        if (currentSlide === totalSlides && totalSlides > 0) saveProgress({ completed: true });
+        if (currentSlide === totalSlides && totalSlides > 0) {
+            saveProgress(document.body.dataset.gitModule ? { readingVisited: true } : { completed: true });
+        }
     }
 
     // --- Persistencia de progreso en localStorage ---
     // Construye una clave única basada en la ruta del módulo dentro del curso
     function getModuleKey() {
+        // Git conserva la clave anterior durante la reorganización de niveles.
+        if (document.body.dataset.gitModule) return document.body.dataset.gitModule + '/index.html';
         // Decodifica la URL y separa los segmentos de carpeta no vacíos
         const parts = decodeURIComponent(window.location.pathname).split('/').filter(Boolean);
         // Busca la carpeta raíz del bloque correspondiente
@@ -451,7 +455,9 @@
                     updateScore();
                     // Al completar todas las preguntas guarda el resultado en localStorage
                     if (answeredCount === questions.length) {
-                        saveProgress({ quizScore: correctCount, quizTotal: questions.length, completed: true });
+                        const result = { quizScore: correctCount, quizTotal: questions.length };
+                        if (!document.body.dataset.gitModule) result.completed = true;
+                        saveProgress(result);
                     }
                 });
             });

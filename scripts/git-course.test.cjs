@@ -1,11 +1,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const git = require('../GIT y GITHUB/git-simulator.js');
-const { scenarios, advance } = require('../GIT y GITHUB/git-lesson.js');
-const { cases, evaluate } = require('../GIT y GITHUB/git-exercises.js');
-const inspector = require('../GIT y GITHUB/git-inspector.js');
-const workflow = require('../GIT y GITHUB/git-workflow.js');
-const { cases: incidents } = require('../GIT y GITHUB/git-rescue.js');
+const git = require('../GIT y GITHUB/Recursos/JS/git-simulator.js');
+const { scenarios, advance } = require('../GIT y GITHUB/Recursos/JS/git-lesson.js');
+const { cases, evaluate } = require('../GIT y GITHUB/Recursos/JS/git-exercises.js');
+const inspector = require('../GIT y GITHUB/Recursos/JS/git-inspector.js');
+const workflow = require('../GIT y GITHUB/Recursos/JS/git-workflow.js');
+const { cases: incidents } = require('../GIT y GITHUB/Recursos/JS/git-rescue.js');
 const deck = require('../RESOURCES COURSE/plantilla/course-deck.js');
 
 function commands(state, ...list) {
@@ -117,7 +117,8 @@ test('merge conflictivo requiere una resolución y conserva dos padres al confir
 });
 
 test('ejercicios y evaluación aceptan el resultado de cada control y rechazan respuestas vacías', () => {
-    assert.equal(Object.keys(cases).length, 14);
+    assert.equal(Object.keys(cases).length, 16);
+    assert.deepEqual(['fundamentos', 'intermedio', 'final'].map(level => cases[level].fields.length), [5, 5, 7]);
     for (const exercise of Object.values(cases)) {
         const answers = exercise.fields.map(([, , expected]) => expected);
         assert.ok(evaluate(exercise.fields, answers).every(Boolean));

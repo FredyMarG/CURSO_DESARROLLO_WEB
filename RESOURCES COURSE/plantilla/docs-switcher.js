@@ -18,7 +18,7 @@
 
     // Catálogo ordenado de los 6 centros de documentación del curso con su favicon oficial (Flaticon)
     const DOC_CENTERS = [
-        { id: 'git',     label: '🔀 Git & GitHub', href: `${toRoot}GIT y GITHUB/Documentacion/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/4494/4494740.png', match: /\/GIT y GITHUB\//i },
+        { id: 'git',     label: '🔀 Git & GitHub', href: `${toRoot}GIT y GITHUB/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/git.svg`, match: /\/GIT y GITHUB\//i },
         { id: 'htmlcss', label: '🎨 HTML & CSS', href: `${toRoot}HTML y CSS/Documentacion/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/174/174854.png', match: /\/HTML y CSS\//i },
         { id: 'junior',  label: '🌱 JS Junior',   href: `${toRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png', match: /JAVASCRIPT JUNIOR LEVEL/i },
         { id: 'mid',     label: '⚡ JS Mid',      href: `${toRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png', match: /JAVASCRIPT MID LEVEL/i },
@@ -30,7 +30,7 @@
     const activeCenter = DOC_CENTERS.find((c) => c.match.test(pathNorm)); // Declara e inicializa variable local
     if (activeCenter && activeCenter.icon) { // Evalúa condición lógica
         const iconLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Declara e inicializa variable local
-        iconLink.type = 'image/png';
+        iconLink.type = activeCenter.id === 'git' ? 'image/svg+xml' : 'image/png';
         iconLink.href = activeCenter.icon;
     }
 

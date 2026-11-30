@@ -2,77 +2,15 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Seguridad y buenas prácticas | Git y GitHub</title>
-    <!-- El estilo y la navegación por láminas son compartidos; los datos de Git son propios del curso. -->
-    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-layout.css">
-    <script src="../../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
-    <script src="../git-lesson.js" defer></script>
+    <!-- Esta entrada conserva los marcadores anteriores y lleva al recurso canónico. -->
+    <script src="../Recursos/JS/git-route.js" defer></script>
 </head>
-<body class="git-course-page">
+<body>
     <main>
-        <header class="git-practice">
-            <p>Git y GitHub · Módulo 11</p>
-            <h1>Seguridad y buenas prácticas</h1>
-            <p>Aplica exclusiones y responde a incidentes con valores ficticios.</p>
-            <details class="course-learning-guide">
-                <summary>Qué debes saber y qué practicarás</summary>
-                <p><strong>Antes:</strong> Preparar archivos y distinguir historial local de publicado.</p>
-                <p><strong>Nuevo:</strong> Separar rastreo, exclusión, credenciales y respuesta a incidentes.</p>
-                <p><strong>Al terminar:</strong> Prevenir adiciones accidentales y justificar la revocación.</p>
-                <p><a href="../Ejercicios/21. Protección de Secretos/index.html">Práctica recomendada</a> · <a href="../Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html">Aplicación posterior</a>. Esta lección prepara el uso de permisos mínimos en CI.</p>
-            </details>
-            <pre aria-label="Diagrama con descripción textual">Detección → revocación → análisis de referencias → prevención</pre>
-            <nav aria-label="Navegación del módulo"><a href="../10. Git Avanzado/index.html">Anterior</a>
-                <a href="../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Apuntes</a>
-                <a href="../Ejercicios/06. Diagnostico e Internos Git/index.html">Ejercicio relacionado</a>
-                <a href="../../index.html?filter=git">Portal Git</a>
-                <a href="../12. GitHub Actions y CI/index.html">Siguiente</a></nav>
-        </header>
-    <!-- Cada artículo funciona como una lámina. El guion avanza de evidencia conocida a práctica real. -->
-    <section class="course-surface course-deck" data-course-deck="GIT y GITHUB/11. Seguridad y Buenas Practicas/index.html" aria-labelledby="presentacion">
-        <h2 id="presentacion">Presentación interactiva</h2>
-        <article data-course-slide>
-            <h3 tabindex="-1">Recupera el concepto de índice</h3>
-            <p>Una variable de entorno ficticia aparece en status. Primero averigua si la ruta ya está rastreada. Git puede seguir preparando cambios de una ruta rastreada aunque coincida con una exclusión.</p>
-            
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Distingue dos preguntas</h3>
-            <p>Una regla de exclusión previene una adición futura. El índice identifica rutas preparadas. Imagina una lista de acceso al próximo envío y un inventario independiente de los archivos ya registrados.</p>
-            <pre>Ruta → regla aplicable
-Ruta → entrada en el índice</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Formula el diagnóstico</h3>
-            <p>Usa una orden para explicar la regla y otra para consultar si el archivo está registrado.</p>
-            <pre>git check-ignore -v --no-index -- .env
-git ls-files -- .env</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Predice la respuesta a un incidente</h3>
-            <p>Si un valor activo ya se publicó, ¿qué efecto tiene borrar la última copia del archivo?</p>
-            <details><summary>Comprobar mi predicción</summary><p>La copia del historial puede seguir presente y el valor seguir activo. Revoca y rota primero. Luego revisa el uso y coordina cualquier limpieza.</p></details>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Aplica un límite de confianza</h3>
-            <p>Practica solo con marcadores ficticios. Mantén una plantilla de variables sin valores y evita ejecutar hooks o acciones que no hayas revisado.</p>
-            
-        </article>
-        <!-- Los controles se muestran al inicializar JavaScript. Sin él las láminas se leen en orden. -->
-        <nav data-course-controls class="course-deck-controls" aria-label="Controles de la presentación" hidden>
-            <button type="button" data-course-previous>Anterior</button>
-            <span data-course-position role="status"></span>
-            <button type="button" data-course-next>Siguiente</button>
-            <button type="button" data-course-complete>Completar lectura</button>
-        </nav>
-    </section>
-        <section class="git-practice" data-git-lesson="11" aria-label="Práctica del módulo"></section>
-        <section class="git-practice">
-            <h2>Laboratorio con Git real</h2>
-            <p>Prueba con un .env ficticio. Compara el resultado de check-ignore y ls-files para la misma ruta.</p>
-            <a href="../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Consultar los pasos y el reto del laboratorio</a>
-        </section>
+        <h1>Seguridad y buenas prácticas</h1>
+        <p><a data-git-route href="../Avanzado/11-seguridad-y-buenas-practicas/index.html">Abrir la actividad de Git y GitHub</a></p>
     </main>
 </body>
 </html>

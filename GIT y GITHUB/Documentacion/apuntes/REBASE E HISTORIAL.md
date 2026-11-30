@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Comprende qué hace git rebase frente a git merge, cómo limpiar commits con rebase interactivo (-i) y la regla de oro de no reescribir historia pública.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/07. Rebase e Historial Limpio/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/07-rebase-e-historial-limpio/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
@@ -70,11 +70,10 @@ git cherry-pick <hash-del-commit>
 ## 7. Diagrama de flujo del módulo
 
 ```mermaid
-flowchart LR
-    A[Editar en Working Tree] --> B[git add al Staging Area]
-    B --> C[git commit al Repositorio]
-    C --> D[git push hacia GitHub]
-    D --> E[Pull Request y Merge en main]
+flowchart TD
+    A[Identifica la nueva base] --> B[Guarda referencia de respaldo]
+    B --> C[Reproduce los cambios privados]
+    C --> D[Compara contenido y revisiones]
 ```
 
 ## 8. Práctica guiada paso a paso
@@ -101,7 +100,7 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Practica `squash`, `drop` y limpieza de historial en **Ejercicio 12 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html`).
+- Practica `squash`, `drop` y limpieza de historial en **Ejercicio 12 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html`).
 
 ## Reproducir una serie de cambios
 

@@ -5,23 +5,36 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y llaves SSH desde el primer día.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/01. Introduccion y Configuracion/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
 - **Nivel y dificultad** · Inicial · básica.
-- **Prerrequisitos** · Saber abrir una terminal y entrar en una carpeta.
+- **Prerrequisitos** · Saber abrir el explorador de archivos. La primera práctica enseña a ubicarse en una terminal.
 - **Objetivo y competencia** · Identificar la configuración efectiva de Git y distinguir identidad de autor y autenticación.
 - **Evidencia de aprendizaje** · Usar `git config --show-origin --get user.name` para explicar de dónde viene el nombre de autor. El origen puede ser un archivo global o la configuración del repositorio. La salida no demuestra que tengas acceso a GitHub.
 
+## Antes de Git: terminal y directorio de trabajo
+
+Abre PowerShell o Bash. La terminal ejecuta cada comando desde una carpeta concreta. Un comando de Git puede afectar el repositorio que contiene esa carpeta. Verifica la ubicación antes de preparar archivos o cambiar configuración.
+
+| Tarea | PowerShell | Bash |
+| --- | --- | --- |
+| Mostrar la carpeta actual | `Get-Location` | `pwd` |
+| Listar archivos | `Get-ChildItem` | `ls` |
+| Entrar en una carpeta con espacios | `Set-Location "Mi práctica"` | `cd "Mi práctica"` |
+| Subir un nivel | `Set-Location ..` | `cd ..` |
+
+Abre el menú de terminal del editor, entra en una carpeta personal de práctica y vuelve a imprimir su ruta. Escribe `git --version` al final. Si la terminal no encuentra el comando después de instalarlo, abre una sesión nueva para actualizar el entorno.
+
 ## 1. ¿Qué es Git y por qué lo necesitas?
 
-**Git** es un **sistema de control de versiones distribuido** creado por Linus Torvalds en 2005. Registra cada cambio que haces en tu código como una fotografía en el tiempo, permitiéndote volver atrás, comparar versiones y trabajar en equipo sin pisarse el código.
+**Git** es un **sistema de control de versiones distribuido** creado por Linus Torvalds en 2005. Un commit registra una instantánea del contenido preparado. El historial de esas instantáneas permite comparar versiones y coordinar trabajo en equipo.
         
 | Sin Git (carpetas manuales) | Con Git (profesional) |
 | --- | --- |
 | proyecto_final_v2_real.zip | Historial limpio con mensajes claros |
-| Imposible saber qué línea cambió ayer | git diff muestra línea exacta y autor |
+| Difícil localizar qué línea cambió ayer | `git diff` compara líneas. `git log` muestra los metadatos de las revisiones |
 | Si algo se rompe, pierdes horas | Vuelves a un estado funcional en segundos |
 | Copiar archivos por USB o correo | Colaboración ordenada con ramas y PRs |
 
@@ -98,11 +111,11 @@ ssh -T git@github.com
 ## 7. Diagrama de flujo del módulo
 
 ```mermaid
-flowchart LR
-    A[Editar en Working Tree] --> B[git add al Staging Area]
-    B --> C[git commit al Repositorio]
-    C --> D[git push hacia GitHub]
-    D --> E[Pull Request y Merge en main]
+flowchart TD
+    A[Abre terminal] --> B[Comprueba la carpeta]
+    B --> C[Comprueba la instalación]
+    C --> D[Identifica el alcance de configuración]
+    D --> E[Verifica el origen del valor]
 ```
 
 ## 8. Práctica guiada paso a paso

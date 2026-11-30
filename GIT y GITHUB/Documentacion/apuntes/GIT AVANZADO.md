@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Localiza regresiones mediante búsqueda binaria (`git bisect`), audita líneas con `blame`/`grep`, trabaja múltiples ramas simultáneas con `worktree` y combina commits selectivos con `cherry-pick`.
 
-> Esta guía amplía los módulos previos y se practica en `GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html`.
+> Esta guía amplía los módulos previos y se practica en `GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html`.
 
 ## Qué debes poder hacer
 
@@ -124,7 +124,24 @@ Prepara commits con una prueba que pasa en los dos primeros y falla en los sigui
 
 Informa el conjunto de candidatos y adapta la prueba para reducir las revisiones no evaluables.
 
+## Dependencias versionadas con submódulos
+
+Un submódulo es otro repositorio. El proyecto principal registra una revisión exacta mediante una entrada del árbol de tipo `gitlink`. El archivo `.gitmodules` describe cómo localizar y clonar la dependencia. Esta separación permite repetir una compilación sin asumir que la rama más nueva de la dependencia es compatible.
+
+1. Crea un repositorio pequeño para la biblioteca y otro para la aplicación, ambos independientes. Confirma primero un archivo en cada uno.
+2. Prepara un remoto de práctica controlado para la biblioteca. `git submodule add URL biblioteca` registra la URL y la ruta y prepara los cambios en el repositorio principal. Sustituye `URL` por el remoto del ejercicio. Usa un remoto propio de GitHub si eliges practicar en línea.
+3. Compara `git diff --cached` y `git ls-files --stage -- biblioteca`. La entrada de la biblioteca usa el modo `160000`. Confirma el cambio y comprueba que `git submodule status` muestra la revisión fijada.
+4. En otro clon del proyecto principal, `git submodule update --init --recursive` inicializa y coloca la dependencia en la revisión que registró el proyecto.
+
+Si necesitas actualizar la biblioteca, revisa sus cambios y prepara nuevamente la ruta del submódulo en el proyecto principal. Verifica origen y revisión de cualquier dependencia antes de ejecutar su código.
+
+## Historial de una rama privada
+
+Primero domina el rebase simple del módulo 07. En una copia con tres commits privados, reserva una rama de respaldo. `git rebase -i HEAD~3` permite revisar las tres operaciones que se aplicarán. Con `reword` cambias un mensaje, con `fixup` incorporas una corrección al commit anterior. Compara `git diff respaldo HEAD` para comprobar si el contenido final sigue igual y `git log --oneline` para revisar el historial nuevo.
+
 ### Referencias oficiales
 
 - [Referencia principal](https://git-scm.com/docs/git-bisect)
 - [Referencia complementaria](https://git-scm.com/docs/git-log)
+- [Submódulos de Git](https://git-scm.com/docs/gitsubmodules)
+- [Rebase](https://git-scm.com/docs/git-rebase)

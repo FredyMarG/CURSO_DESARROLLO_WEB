@@ -6,6 +6,7 @@
     <!-- La plantilla común aporta tarjetas, superficies y estilos de navegación en todos los cursos que la adopten. -->
     <link rel="stylesheet" href="../RESOURCES COURSE/plantilla/course-layout.css">
     <script src="../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
+    <script src="Recursos/JS/git-recorrido.js" defer></script>
 </head>
 <body class="course-page">
     <main>
@@ -17,16 +18,17 @@
                 <a href="Documentacion/index.html">Apuntes</a>
                 <a href="Ejercicios/index.html">Ejercicios</a>
                 <a href="Proyectos/index.html">Proyectos</a>
-                <a href="Proyectos/04. Centro de Laboratorios Git/index.html">Laboratorios</a>
-                <a href="Ejercicios/evaluacion-final.html">Evaluación final</a>
+                <a href="Laboratorios/index.html">Laboratorios</a>
+                <a href="Evaluaciones/index.html">Evaluaciones</a>
             </nav>
+            <p><a data-git-resume hidden>Continuar el último módulo</a></p>
         </header>
         <!-- La ruta explica las dependencias antes del inventario numerado de módulos. -->
         <section class="course-surface" aria-labelledby="ruta">
             <h2 id="ruta">Ruta de aprendizaje</h2>
             <ul>
-                <li><strong>Fundamentos · 01–03.</strong> Configura Git, prepara snapshots y compara referencias locales y remotas.</li>
-                <li><strong>Intermedio · 04–09.</strong> Integra ramas, resuelve conflictos, recupera trabajo y publica una versión comprobable.</li>
+                <li><strong>Fundamentos · 01–04.</strong> Configura Git, confirma cambios, compara referencias y practica la integración básica de ramas.</li>
+                <li><strong>Intermedio · 05–09.</strong> Resuelve conflictos, recupera trabajo, colabora y publica una versión comprobable.</li>
                 <li><strong>Avanzado · 10–13.</strong> Investiga regresiones, protege credenciales, diagnostica CI e inspecciona objetos.</li>
             </ul>
             <p>Para aprender Git, puedes completar las actividades sin conocer JavaScript. El código de los simuladores es material opcional para estudiar más adelante.</p>
@@ -36,24 +38,30 @@
                 <p>Antes de abrir cada respuesta, explica qué cambiaría y cómo lo verificarías. Si dudas, empieza por el módulo sugerido.</p>
                 <details>
                     <summary>Editaste un archivo después de prepararlo. ¿Qué versión entra al commit?</summary>
-                    <p>Entra la versión preparada en el índice. Usa <code>git diff --cached</code> para verla. <a href="02. Primer Repositorio y Commits/index.html">Repasar el índice</a>.</p>
+                    <p>Entra la versión preparada en el índice. Usa <code>git diff --cached</code> para verla. <a href="Fundamentos/02-primer-repositorio-y-commits/index.html">Repasar el índice</a>.</p>
                 </details>
                 <details>
                     <summary>Tu rama y la remota tienen commits distintos. ¿Cómo examinas la divergencia?</summary>
-                    <p>Descarga referencias con <code>git fetch</code> y compara el historial y los cambios antes de integrar. <a href="03. Repositorios Remotos y GitHub/index.html">Repasar referencias remotas</a>.</p>
+                    <p>Descarga referencias con <code>git fetch</code> y compara el historial y los cambios antes de integrar. <a href="Fundamentos/03-repositorios-remotos-y-github/index.html">Repasar referencias remotas</a>.</p>
                 </details>
                 <details>
                     <summary>Quedó publicado un commit equivocado. ¿Cómo lo reviertes sin reescribir la rama?</summary>
-                    <p>Usa <code>git revert</code> y comprueba el nuevo commit y sus cambios. <a href="06. Deshacer Cambios y Stash/index.html">Repasar recuperación</a>.</p>
+                    <p>Usa <code>git revert</code> y comprueba el nuevo commit y sus cambios. <a href="Intermedio/06-deshacer-cambios-y-stash/index.html">Repasar recuperación</a>.</p>
                 </details>
             </details>
         </section>
         <section class="course-surface">
             <h2>Módulos</h2>
-            <!-- Cada tarjeta conserva la ruta original y un identificador estable para mostrar el avance. -->
+            <nav aria-label="Elegir nivel">
+                <a href="#fundamentos">Fundamentos</a>
+                <a href="#intermedio">Intermedio</a>
+                <a href="#avanzado">Avanzado</a>
+            </nav>
+            <!-- Cada tarjeta apunta a la ruta actual y conserva la clave del registro histórico. -->
+            <h3 id="fundamentos">Fundamentos</h3>
             <ol class="course-module-grid">
                 <li>
-                    <a href="01. Introduccion y Configuracion/index.html">
+                    <a href="Fundamentos/01-introduccion-y-configuracion/index.html">
                         <strong>01. Introducción y configuración</strong>
                         <span class="course-level" data-level="fundamentos">Fundamentos</span>
                         <p>Distinguir Git de GitHub y localizar la configuración efectiva.</p>
@@ -61,7 +69,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="02. Primer Repositorio y Commits/index.html">
+                    <a href="Fundamentos/02-primer-repositorio-y-commits/index.html">
                         <strong>02. Primer repositorio y commits</strong>
                         <span class="course-level" data-level="fundamentos">Fundamentos</span>
                         <p>Separar disco, índice y commit mediante un snapshot.</p>
@@ -69,7 +77,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="03. Repositorios Remotos y GitHub/index.html">
+                    <a href="Fundamentos/03-repositorios-remotos-y-github/index.html">
                         <strong>03. Repositorios remotos y GitHub</strong>
                         <span class="course-level" data-level="fundamentos">Fundamentos</span>
                         <p>Separar Git local, remoto y referencias descargadas.</p>
@@ -77,15 +85,19 @@
                     </a>
                 </li>
                 <li>
-                    <a href="04. Ramas y Merge/index.html">
+                    <a href="Fundamentos/04-ramas-y-merge/index.html">
                         <strong>04. Ramas y merge</strong>
-                        <span class="course-level" data-level="intermedio">Intermedio</span>
-                        <p>Representar ramas como referencias y comparar grafos de merge.</p>
+                        <span class="course-level" data-level="fundamentos">Fundamentos</span>
+                        <p>Representar ramas como referencias e integrar con avance rápido.</p>
                         <small data-course-progress="GIT y GITHUB/04. Ramas y Merge/index.html">Consultar presentación</small>
                     </a>
                 </li>
+            </ol>
+            <p><a href="Evaluaciones/fundamentos.html">Evaluar Fundamentos</a></p>
+            <h3 id="intermedio">Intermedio</h3>
+            <ol class="course-module-grid" start="5">
                 <li>
-                    <a href="05. Resolucion de Conflictos/index.html">
+                    <a href="Intermedio/05-resolucion-de-conflictos/index.html">
                         <strong>05. Resolución de conflictos</strong>
                         <span class="course-level" data-level="intermedio">Intermedio</span>
                         <p>Distinguir base, ours y theirs cuando ambas ramas cambian una ruta.</p>
@@ -93,7 +105,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="06. Deshacer Cambios y Stash/index.html">
+                    <a href="Intermedio/06-deshacer-cambios-y-stash/index.html">
                         <strong>06. Deshacer cambios y stash</strong>
                         <span class="course-level" data-level="intermedio">Intermedio</span>
                         <p>Elegir restore, reset, revert o stash según qué se debe conservar.</p>
@@ -101,7 +113,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="07. Rebase e Historial Limpio/index.html">
+                    <a href="Intermedio/07-rebase-e-historial-limpio/index.html">
                         <strong>07. Rebase e historial limpio</strong>
                         <span class="course-level" data-level="intermedio">Intermedio</span>
                         <p>Reproducir cambios sobre otra base y comprobar su identidad nueva.</p>
@@ -109,7 +121,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="08. Pull Requests y Colaboracion/index.html">
+                    <a href="Intermedio/08-pull-requests-y-colaboracion/index.html">
                         <strong>08. Pull requests y colaboración</strong>
                         <span class="course-level" data-level="intermedio">Intermedio</span>
                         <p>Coordinar un PR con roles, revisiones y condiciones de integración.</p>
@@ -117,15 +129,19 @@
                     </a>
                 </li>
                 <li>
-                    <a href="09. Flujos de Trabajo y Versionado/index.html">
+                    <a href="Intermedio/09-flujos-de-trabajo-y-versionado/index.html">
                         <strong>09. Flujos de trabajo y versionado</strong>
                         <span class="course-level" data-level="intermedio">Intermedio</span>
                         <p>Distinguir flujo de equipo, SemVer, tags y publicación.</p>
                         <small data-course-progress="GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html">Consultar presentación</small>
                     </a>
                 </li>
+            </ol>
+            <p><a href="Evaluaciones/intermedio.html">Evaluar Intermedio</a></p>
+            <h3 id="avanzado">Avanzado</h3>
+            <ol class="course-module-grid" start="10">
                 <li>
-                    <a href="10. Git Avanzado/index.html">
+                    <a href="Avanzado/10-git-avanzado/index.html">
                         <strong>10. Git avanzado</strong>
                         <span class="course-level" data-level="avanzado">Avanzado</span>
                         <p>Reducir el rango de una regresión y contrastar evidencia de distintos comandos.</p>
@@ -133,7 +149,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="11. Seguridad y Buenas Practicas/index.html">
+                    <a href="Avanzado/11-seguridad-y-buenas-practicas/index.html">
                         <strong>11. Seguridad y buenas prácticas</strong>
                         <span class="course-level" data-level="avanzado">Avanzado</span>
                         <p>Separar rastreo, exclusión, credenciales y respuesta a incidentes.</p>
@@ -141,7 +157,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="12. GitHub Actions y CI/index.html">
+                    <a href="Avanzado/12-github-actions-y-ci/index.html">
                         <strong>12. GitHub Actions y CI/CD</strong>
                         <span class="course-level" data-level="avanzado">Avanzado</span>
                         <p>Identificar el primer paso fallido y reproducirlo en una copia.</p>
@@ -149,7 +165,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="13. Funcionamiento Interno/index.html">
+                    <a href="Avanzado/13-funcionamiento-interno/index.html">
                         <strong>13. Funcionamiento interno de Git</strong>
                         <span class="course-level" data-level="avanzado">Avanzado</span>
                         <p>Relacionar referencias, snapshots, objetos y padres.</p>
@@ -157,44 +173,45 @@
                     </a>
                 </li>
             </ol>
+            <p><a href="Evaluaciones/avanzado.html">Resolver la evaluación integradora</a></p>
         </section>
         <section class="git-practice">
             <h2>Matriz de competencias</h2>
             <article>
                 <h3>Configuración; estados; staging y commits</h3>
                 <p>Guías: <a href="Documentacion/index.html?doc=INTRODUCCION%20Y%20CONFIGURACION.md">Introducción y configuración</a> · <a href="Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Primer repositorio y commits</a></p>
-                <p>Módulos: <a href="01. Introduccion y Configuracion/index.html">Introducción y configuración</a> · <a href="02. Primer Repositorio y Commits/index.html">Primer repositorio y commits</a></p>
-                <p><a href="Proyectos/04. Centro de Laboratorios Git/index.html">Laboratorios de fundamentos y configuración</a> · <a href="Ejercicios/01. Simulador Terminal Git/index.html">Ejercicio 03</a> · <a href="Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html">Proyecto 01</a> · <a href="Ejercicios/evaluacion-final.html">Evaluación integradora</a></p>
+                <p>Módulos: <a href="Fundamentos/01-introduccion-y-configuracion/index.html">Introducción y configuración</a> · <a href="Fundamentos/02-primer-repositorio-y-commits/index.html">Primer repositorio y commits</a></p>
+                <p><a href="Laboratorios/index.html">Laboratorios de fundamentos y configuración</a> · <a href="Ejercicios/Fundamentos/03-simulador-terminal-git/index.html">Ejercicio 03</a> · <a href="Proyectos/Fundamentos/01-inspector-de-gitignore-y-conventional-commits/index.html">Proyecto 01</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
             </article>
             <article>
                 <h3>Remotos, sincronización y colaboración</h3>
                 <p>Guías: <a href="Documentacion/index.html?doc=REMOTOS%20Y%20GITHUB.md">Repositorios remotos y GitHub</a> · <a href="Documentacion/index.html?doc=PULL%20REQUESTS.md">Pull requests y colaboración</a></p>
-                <p>Módulos: <a href="03. Repositorios Remotos y GitHub/index.html">Repositorios remotos y GitHub</a> · <a href="08. Pull Requests y Colaboracion/index.html">Pull requests y colaboración</a></p>
-                <p><a href="Proyectos/04. Centro de Laboratorios Git/index.html">Laboratorios de remotos y colaboración</a> · <a href="Ejercicios/04. Rebase y Pull Request/index.html">Ejercicio 12</a> · <a href="Proyectos/05. GitHub Team Collaboration Studio/index.html">Proyecto 03</a> · <a href="Ejercicios/evaluacion-final.html">Evaluación integradora</a></p>
+                <p>Módulos: <a href="Fundamentos/03-repositorios-remotos-y-github/index.html">Repositorios remotos y GitHub</a> · <a href="Intermedio/08-pull-requests-y-colaboracion/index.html">Pull requests y colaboración</a></p>
+                <p><a href="Laboratorios/index.html">Laboratorios de remotos y colaboración</a> · <a href="Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">Ejercicio 12</a> · <a href="Proyectos/Intermedio/03-github-team-collaboration-studio/index.html">Proyecto 03</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
             </article>
             <article>
                 <h3>Ramas, integración y conflictos</h3>
                 <p>Guías: <a href="Documentacion/index.html?doc=RAMAS%20Y%20MERGE.md">Ramas y merge</a> · <a href="Documentacion/index.html?doc=RESOLUCION%20DE%20CONFLICTOS.md">Resolución de conflictos</a></p>
-                <p>Módulos: <a href="04. Ramas y Merge/index.html">Ramas y merge</a> · <a href="05. Resolucion de Conflictos/index.html">Resolución de conflictos</a></p>
-                <p><a href="Proyectos/04. Centro de Laboratorios Git/index.html">Laboratorios de ramas y conflictos</a> · <a href="Ejercicios/02. Resuelve el Conflicto/index.html">Ejercicio 09</a> · <a href="Proyectos/02. Simulador de Git Flow/index.html">Proyecto 02</a> · <a href="Ejercicios/evaluacion-final.html">Evaluación integradora</a></p>
+                <p>Módulos: <a href="Fundamentos/04-ramas-y-merge/index.html">Ramas y merge</a> · <a href="Intermedio/05-resolucion-de-conflictos/index.html">Resolución de conflictos</a></p>
+                <p><a href="Laboratorios/index.html">Laboratorios de ramas y conflictos</a> · <a href="Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html">Ejercicio 09</a> · <a href="Proyectos/Intermedio/02-simulador-de-git-flow/index.html">Proyecto 02</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
             </article>
             <article>
                 <h3>Recuperación y reescritura responsable</h3>
                 <p>Guías: <a href="Documentacion/index.html?doc=DESHACER%20Y%20STASH.md">Deshacer cambios y stash</a> · <a href="Documentacion/index.html?doc=REBASE%20E%20HISTORIAL.md">Rebase e historial limpio</a></p>
-                <p>Módulos: <a href="06. Deshacer Cambios y Stash/index.html">Deshacer cambios y stash</a> · <a href="07. Rebase e Historial Limpio/index.html">Rebase e historial limpio</a></p>
-                <p><a href="Proyectos/04. Centro de Laboratorios Git/index.html">Laboratorios de recuperación e historial</a> · <a href="Ejercicios/03. Rescate con Stash y Reset/index.html">Ejercicio 11</a> · <a href="Proyectos/06. Git Rescue Center/index.html">Proyecto 04</a> · <a href="Ejercicios/evaluacion-final.html">Evaluación integradora</a></p>
+                <p>Módulos: <a href="Intermedio/06-deshacer-cambios-y-stash/index.html">Deshacer cambios y stash</a> · <a href="Intermedio/07-rebase-e-historial-limpio/index.html">Rebase e historial limpio</a></p>
+                <p><a href="Laboratorios/index.html">Laboratorios de recuperación e historial</a> · <a href="Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html">Ejercicio 11</a> · <a href="Proyectos/Avanzado/04-git-rescue-center/index.html">Proyecto 04</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
             </article>
             <article>
                 <h3>Versionado y diagnóstico de regresiones</h3>
                 <p>Guías: <a href="Documentacion/index.html?doc=FLUJOS%20Y%20VERSIONADO.md">Flujos de trabajo y versionado</a> · <a href="Documentacion/index.html?doc=GIT%20AVANZADO.md">Git avanzado</a></p>
-                <p>Módulos: <a href="09. Flujos de Trabajo y Versionado/index.html">Flujos de trabajo y versionado</a> · <a href="10. Git Avanzado/index.html">Git avanzado</a></p>
-                <p><a href="Proyectos/04. Centro de Laboratorios Git/index.html">Laboratorios de entrega e historial</a> · <a href="Ejercicios/05. Cherry-Pick y Git Bisect/index.html">Ejercicio 15</a> · <a href="Proyectos/02. Simulador de Git Flow/index.html">Proyecto 02</a> · <a href="Ejercicios/evaluacion-final.html">Evaluación integradora</a></p>
+                <p>Módulos: <a href="Intermedio/09-flujos-de-trabajo-y-versionado/index.html">Flujos de trabajo y versionado</a> · <a href="Avanzado/10-git-avanzado/index.html">Git avanzado</a></p>
+                <p><a href="Laboratorios/index.html">Laboratorios de entrega e historial</a> · <a href="Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html">Ejercicio 15</a> · <a href="Proyectos/Intermedio/02-simulador-de-git-flow/index.html">Proyecto 02</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
             </article>
             <article>
                 <h3>Seguridad, automatización e internos</h3>
                 <p>Guías: <a href="Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Seguridad y buenas prácticas</a> · <a href="Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">GitHub Actions y CI/CD</a> · <a href="Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Funcionamiento interno de Git</a></p>
-                <p>Módulos: <a href="11. Seguridad y Buenas Practicas/index.html">Seguridad y buenas prácticas</a> · <a href="12. GitHub Actions y CI/index.html">GitHub Actions y CI/CD</a> · <a href="13. Funcionamiento Interno/index.html">Funcionamiento interno de Git</a></p>
-                <p><a href="Proyectos/04. Centro de Laboratorios Git/index.html">Laboratorios de seguridad, automatización e internos</a> · <a href="Ejercicios/06. Diagnostico e Internos Git/index.html">Ejercicio 19</a> · <a href="Proyectos/Flujo GitHub Completo/index.html">Proyecto 05</a> · <a href="Ejercicios/evaluacion-final.html">Evaluación integradora</a></p>
+                <p>Módulos: <a href="Avanzado/11-seguridad-y-buenas-practicas/index.html">Seguridad y buenas prácticas</a> · <a href="Avanzado/12-github-actions-y-ci/index.html">GitHub Actions y CI/CD</a> · <a href="Avanzado/13-funcionamiento-interno/index.html">Funcionamiento interno de Git</a></p>
+                <p><a href="Laboratorios/index.html">Laboratorios de seguridad, automatización e internos</a> · <a href="Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio 19</a> · <a href="Proyectos/Avanzado/05-flujo-github-completo/index.html">Proyecto 05</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
             </article>
         </section>
         <section class="git-practice">

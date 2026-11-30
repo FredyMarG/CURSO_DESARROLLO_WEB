@@ -4,9 +4,9 @@
     {
       "curso": "Git y GitHub",
       "competencias": [
-        { "id": "git-basics", "tema": "Configuración, índice y commits", "doc": "GIT y GITHUB/Documentacion/apuntes/PRIMER REPOSITORIO.md", "ejercicio": "GIT y GITHUB/Ejercicios/01. Simulador Terminal Git/index.html", "estado": "verificado" },
-        { "id": "git-conflict-rescue", "tema": "Conflictos, stash, reset y reflog", "doc": "GIT y GITHUB/Documentacion/apuntes/DESHACER Y STASH.md", "ejercicio": "GIT y GITHUB/Ejercicios/03. Rescate con Stash y Reset/index.html", "proyecto": "GIT y GITHUB/Proyectos/04. Centro de Laboratorios Git/index.html", "estado": "verificado" },
-        { "id": "git-internals-ci", "tema": "Objetos internos, seguridad y GitHub Actions", "doc": "GIT y GITHUB/Documentacion/apuntes/FUNCIONAMIENTO INTERNO.md", "ejercicio": "GIT y GITHUB/Ejercicios/06. Diagnostico e Internos Git/index.html", "estado": "verificado" }
+        { "id": "git-basics", "tema": "Configuración, índice y commits", "doc": "GIT y GITHUB/Documentacion/apuntes/PRIMER REPOSITORIO.md", "ejercicio": "GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html", "estado": "verificado" },
+        { "id": "git-conflict-rescue", "tema": "Conflictos, stash, reset y reflog", "doc": "GIT y GITHUB/Documentacion/apuntes/DESHACER Y STASH.md", "ejercicio": "GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html", "proyecto": "GIT y GITHUB/Laboratorios/index.html", "estado": "verificado" },
+        { "id": "git-internals-ci", "tema": "Objetos internos, seguridad y GitHub Actions", "doc": "GIT y GITHUB/Documentacion/apuntes/FUNCIONAMIENTO INTERNO.md", "ejercicio": "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html", "estado": "verificado" }
       ]
     },
     {

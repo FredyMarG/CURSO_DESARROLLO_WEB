@@ -5,7 +5,7 @@
 **Modalidad:** Autodidacta y práctica  
 **Objetivo:** Colabora profesionalmente en GitHub: entiende Forks, Pull Requests (PR), Code Review, Issues y cómo contribuir a proyectos reales.
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/08. Pull Requests y Colaboracion/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/08-pull-requests-y-colaboracion/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
 
 ## Qué debes poder hacer
 
@@ -79,11 +79,11 @@ Resolves #7
 ## 7. Diagrama de flujo del módulo
 
 ```mermaid
-flowchart LR
-    A[Editar en Working Tree] --> B[git add al Staging Area]
-    B --> C[git commit al Repositorio]
-    C --> D[git push hacia GitHub]
-    D --> E[Pull Request y Merge en main]
+flowchart TD
+    A[Publica la rama de trabajo] --> B[Abre un PR con evidencia]
+    B --> C[Revisa el cambio publicado]
+    C --> D[Comprueba checks y conversaciones]
+    D --> E[Integra según las reglas]
 ```
 
 ## 8. Práctica guiada paso a paso
@@ -110,7 +110,7 @@ flowchart LR
 - [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
 
 ## 11. Práctica interactiva recomendada
-- Valida el cierre de Issues (`Closes #35`) y el checklist de Code Review en **Ejercicio 12 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/04. Rebase y Pull Request/index.html`).
+- Valida el cierre de Issues (`Closes #35`) y el checklist de Code Review en **Ejercicio 12 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html`).
 
 ## Proponer, revisar e integrar
 

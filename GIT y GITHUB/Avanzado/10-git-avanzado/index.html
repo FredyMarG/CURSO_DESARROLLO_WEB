@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Git avanzado | Git y GitHub</title>
+    <!-- El estilo y la navegación por láminas son compartidos; los datos de Git son propios del curso. -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-layout.css">
+    <script src="../../../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
+    <!-- Registra solo el último tema de este curso. -->
+    <script src="../../Recursos/JS/git-recorrido.js" defer></script>
+</head>
+<body data-git-module="10. Git Avanzado" class="git-course-page">
+    <main>
+        <header class="git-practice">
+            <p>Git y GitHub · Módulo 10</p>
+            <h1>Git avanzado</h1>
+            <p>Diagnostica regresiones e investiga commits con una prueba reproducible.</p>
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Antes:</strong> Interpretar un historial y usar ramas de práctica para recuperar cambios.</p>
+                <p><strong>Nuevo:</strong> Reducir el rango de una regresión y contrastar evidencia de distintos comandos.</p>
+                <p><strong>Al terminar:</strong> Describir un intervalo de bisect y verificar el cambio aislado.</p>
+                <p><a href="../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/04-git-rescue-center/index.html">Aplicación posterior</a>. Esta lección prepara diagnósticos de seguridad y mantenimiento.</p>
+            </details>
+            <pre aria-label="Diagrama con descripción textual">A (pasa) → B → C (pasa) → D (falla) → E (falla)</pre>
+            <nav aria-label="Navegación del módulo"><a href="../../Intermedio/09-flujos-de-trabajo-y-versionado/index.html">Anterior</a>
+                <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a>
+                <a href="../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html">Ejercicio relacionado</a>
+                <a href="../../../index.html?filter=git">Portal Git</a>
+                <a href="../11-seguridad-y-buenas-practicas/index.html">Siguiente</a></nav>
+        </header>
+    <!-- Cada artículo funciona como una lámina. El guion avanza de evidencia conocida a práctica real. -->
+    <section class="course-surface course-deck" data-course-deck="GIT y GITHUB/10. Git Avanzado/index.html" aria-labelledby="presentacion">
+        <h2 id="presentacion">Presentación interactiva</h2>
+        <article data-course-slide>
+            <h3 tabindex="-1">Recupera el mapa del historial</h3>
+            <p>Una regresión aparece después de una entrega. Antes de buscar al autor, identifica una revisión que pasa y otra que falla.</p>
+
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Divide la búsqueda</h3>
+            <p>Bisect usa una revisión intermedia para reducir candidatos. Es como acotar una fecha en un calendario hasta encontrar el primer día con un cambio.</p>
+            <pre>A (bueno) → B → C → D → E (malo)</pre>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Predice antes de probar</h3>
+            <p>Si C pasa, ¿qué queda por verificar?</p>
+            <details><summary>Comprobar mi predicción</summary><p>Entre C y E queda D o E. Si D falla, D es el primer fallo reproducible para esta prueba.</p></details>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Triangula la evidencia</h3>
+            <p>Usa grep para localizar el texto, show para leer el parche y blame para conocer la revisión registrada. La autoría de la última edición de una línea no prueba que introdujo el defecto.</p>
+            <details><summary>Comprobar mi predicción</summary><p>git grep -n TIMEOUT
+git show &lt;commit&gt;
+git log --oneline -- app.js</p></details>
+        </article>
+        <article data-course-slide>
+            <h3 tabindex="-1">Repite en una copia de práctica</h3>
+            <p>Inicia el bisect con límites conocidos. Usa skip si la prueba no es viable en esa revisión. Cierra con reset para recuperar tu rama.</p>
+            <pre>git bisect start
+git bisect bad
+git bisect good &lt;revision-buena&gt;
+git bisect reset</pre>
+        </article>
+        <!-- Los controles se muestran al inicializar JavaScript. Sin él las láminas se leen en orden. -->
+        <nav data-course-controls class="course-deck-controls" aria-label="Controles de la presentación" hidden>
+            <button type="button" data-course-previous>Anterior</button>
+            <span data-course-position role="status"></span>
+            <button type="button" data-course-next>Siguiente</button>
+            <button type="button" data-course-complete>Completar lectura</button>
+        </nav>
+    </section>
+        <section class="git-practice" data-git-lesson="10" aria-label="Práctica del módulo"></section>
+        <section class="git-practice">
+            <h2>Laboratorio con Git real</h2>
+            <p>Marca límites conocidos, prueba un punto intermedio y registra los candidatos antes de inspeccionar el parche.</p>
+            <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Consultar los pasos y el reto del laboratorio</a>
+        </section>
+    </main>
+</body>
+</html>

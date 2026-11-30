@@ -231,7 +231,9 @@
     const reset = element('button', 'Reiniciar escenario');
     reset.type = 'button';
     for (const author of new Set(Object.values(roles))) role.append(new Option(author, author));
-    const hidden = collaboration ? new Set(['strategy', 'tag', 'release', 'rollback', 'hotfix']) : new Set(['activate']);
+    // La comparación de políticas tiene su simulador propio. Se conserva la acción en replay
+    // para poder restaurar los registros creados con la interfaz anterior.
+    const hidden = collaboration ? new Set(['strategy', 'tag', 'release', 'rollback', 'hotfix']) : new Set(['activate', 'strategy']);
     for (const name of Object.keys(roles)) {
         if (!hidden.has(name)) action.append(new Option(titles[name], name));
     }
@@ -249,7 +251,7 @@
             'Conversación: ' + (state.conversation ? state.conversation.text + ' · ' + (state.conversation.reply || 'pendiente') : 'ninguna'),
             'Historial: ' + history.map(commit => commit.id + ' ' + commit.message +
                 ' [' + [commit.parent, commit.mergeParent].filter(Boolean).join(', ') + ']').join(' → '),
-            ...(!collaboration ? ['Estrategia: ' + state.strategy + ' · Tags: ' + Object.keys(state.tags).join(', '),
+            ...(!collaboration ? ['Flujo de entrega: rama corta, revisión y CI · Tags: ' + Object.keys(state.tags).join(', '),
                 'Entrega activa: ' + (state.release ? state.release.active + ' · ' + state.release.notes : 'pendiente'),
                 'Ciclo: ' + (state.hotfix ? 'hotfix. CI exige const estable = true;' : 'entrega. CI exige const version = 2;')] : []),
             'Actividad:', ...state.log.slice(-12)

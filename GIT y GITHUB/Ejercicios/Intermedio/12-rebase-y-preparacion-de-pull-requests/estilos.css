@@ -1,0 +1,39 @@
+/* Interfaz de 12-rebase-y-preparacion-de-pull-requests. Estos estilos se cargan en el mismo lugar de la cascada que los estilos originales. */
+        /* Variables de diseño oscuro para Rebase y PR */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.85); --border:rgba(255,255,255,.11); --git:#f05032; --cyan:#38bdf8; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Estilos para body */
+        body { background:var(--bg); background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size:26px 26px; color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; position:relative; overflow-x:hidden; }
+        /* Estilos para .glow */
+        .glow { position:fixed; width:400px; height:400px; border-radius:50%; filter:blur(130px); opacity:.2; pointer-events:none; z-index:0; }
+        /* Estilos para .glow-1 */
+        .glow-1 { background:var(--git); top:-130px; left:-130px; }
+        /* Estilos para .glow-2 */
+        .glow-2 { background:var(--cyan); bottom:-130px; right:-130px; }
+        /* Estilos para .wrap */
+        .wrap { max-width:1020px; margin:0 auto; position:relative; z-index:1; }
+        /* Estilos para .top */
+        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px; padding:12px 16px; background:rgba(15,23,42,.82); border:1px solid var(--border); border-radius:14px; backdrop-filter:blur(14px); }
+        /* Estilos para .btn */
+        .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:600; font-size:.86rem; cursor:pointer; }
+        /* Estilos para .btn:hover */
+        .btn:hover { border-color:var(--git); }
+        /* Estilos para .btn.primary */
+        .btn.primary { background:linear-gradient(135deg, #f05032, #fb7185); border-color:transparent; color:#fff; }
+        /* Estilos para .hero-badge */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:#fb923c; background:rgba(240,80,50,.14); border:1px solid rgba(240,80,50,.35); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Estilos para .grid */
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px; }
+        @media (max-width:840px){ .grid{ grid-template-columns:1fr; } }
+        /* Estilos para .card */
+        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; backdrop-filter:blur(16px); }
+        /* Estilos para .row */
+        .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px; border:1px solid var(--border); border-radius:10px; margin-top:8px; background:#04070f; font-family:'Fira Code',monospace; font-size:.82rem; }
+        /* Estilos para select, input */
+        select, input { background:#0f172a; color:#fff; border:1px solid var(--border); border-radius:8px; padding:6px 8px; font-family:'Fira Code',monospace; font-size:.8rem; }
+        /* Estilos para .fb */
+        .fb { margin-top:12px; padding:10px 12px; border-radius:10px; display:none; font-size:.9rem; }
+        /* Estilos para .fb.ok */
+        .fb.ok { display:block; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; }
+        /* Estilos para .fb.err */
+        .fb.err { display:block; background:rgba(248,113,113,.15); border:1px solid rgba(248,113,113,.45); color:#fca5a5; }
