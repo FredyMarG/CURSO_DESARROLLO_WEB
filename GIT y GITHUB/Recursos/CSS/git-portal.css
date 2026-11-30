@@ -507,6 +507,43 @@ body.course-page {
     text-align: center;
 }
 
+/* Interacción exclusiva de los destinos de la matriz de competencias. */
+.git-portal-main .git-competency-group a {
+    /* Suaviza solo los cambios de color y superficie, sin alterar las dimensiones de la fila. */
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.git-portal-main .git-competency-group:not(.git-competency-actions) a:is(:hover, :focus-visible) {
+    /* Resalta el destino de lectura con un fondo cian tenue. */
+    background-color: rgba(103, 232, 249, .07);
+    /* Redondea únicamente la superficie resaltada. */
+    border-radius: 6px;
+    /* El contorno interior no modifica el tamaño ni desplaza los enlaces vecinos. */
+    box-shadow: inset 0 0 0 1px rgba(103, 232, 249, .16);
+    /* Conserva una señal textual de interacción además del color. */
+    text-underline-offset: 4px;
+}
+
+.git-portal-main .git-competency-actions a:is(:hover, :focus-visible) {
+    /* Refuerza el contorno cian de cada botón sin cambiar su grosor. */
+    border-color: rgba(103, 232, 249, .75);
+    /* El fondo translúcido distingue el acceso activo sin ocultar la superficie oscura. */
+    background-color: rgba(103, 232, 249, .09);
+    /* El texto claro refuerza el contraste durante la interacción. */
+    color: #c9f5ff;
+    /* Añade una iluminación discreta que no participa en el flujo del documento. */
+    box-shadow: 0 0 12px rgba(103, 232, 249, .10);
+    /* El borde y la superficie resaltados sustituyen el subrayado en botones. */
+    text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .git-portal-main .git-competency-group a {
+        /* Conserva los estados de interacción sin animaciones. */
+        transition: none;
+    }
+}
+
 /* Foco visible de teclado de alto contraste en toda la página del índice. */
 .git-portal-main :is(a, button, summary):focus-visible {
     /* Contorno cian de 3 píxeles para navegación con Tab. */
