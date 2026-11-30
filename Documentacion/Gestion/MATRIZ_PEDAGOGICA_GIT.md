@@ -241,3 +241,11 @@ Después de los módulos 04 y 07, dibuja dos ramas divergentes, predice las refe
 ### Autoevaluación optativa: separar aprobación automática y dominio real
 
 Después de completar una ficha, escribe sin consultar la solución qué comando usarías, qué estado modifica y qué evidencia comprobarías antes y después. Reproduce el caso en un repositorio temporal cuando corresponda. En colaboración, distingue el estado del PR simulado del estado de un PR alojado: el simulador no crea objetos en GitHub. Como ampliación posterior a JavaScript, explica por qué el corrector separa lectura, evaluación pura, actualización del DOM y persistencia. No se exige programar durante el curso Git.
+### Precisión de competencias evaluadas — 2026-11-30
+
+| Nivel y requisito | Competencia contrastada | Evidencia y pendiente |
+|---|---|---|
+| Fundamentos · módulo 02, después de configurar Git en 01 | Explicar que el índice puede guardar una versión diferente de la que está en disco y predecir cuándo se aplica una regla de ignore. | El quiz distingue rastreo de ignore y el laboratorio comprueba estados reales del índice. Falta certificar la correspondencia individual de todos los criterios de dominio del nivel. |
+| Avanzado · módulo 10, después de ramas, historia y recuperación | Clasificar un resultado de prueba como bueno, malo o no evaluable y diagnosticar una prueba que aborta. | Lámina y apunte distinguen `0`, `1`, `125` y la interrupción fuera del intervalo. El quiz verifica `125` y el laboratorio real conserva incertidumbre al omitir una revisión. Queda pendiente una evidencia individual de diagnóstico de la interrupción. |
+
+El contraste de esta ronda usa los manuales oficiales de [git-add](https://git-scm.com/docs/git-add), [gitignore](https://git-scm.com/docs/gitignore) y [git-bisect](https://git-scm.com/docs/git-bisect).

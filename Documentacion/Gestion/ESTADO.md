@@ -360,3 +360,18 @@ Rol: IA pedagógica y técnica. CI satisfactoria en ed3eaa8, f6076bc y d1fd5ec, 
 ### H-081 — segunda revisión de motores compartidos
 
 Rol: IA pedagógica y técnica. CI satisfactoria en 681fc90, 495ad62, 46f6aeb, b44e553 y 135ad9e. Se precisaron comentarios de los seis motores restantes (ejercicios, demostraciones, recorrido, rescate, simulador y workflow), sin alterar deliberadamente el comportamiento. Las diez piezas JS compartidas han recibido mejoras en esta ronda, no una certificación exhaustiva. Pendiente CI del nuevo commit, hojas CSS, banco de datos y revisión de rendimiento, accesibilidad y prácticas GitHub alojadas.
+### Piloto Git — resultados del bloque de evaluaciones (2026-11-30)
+
+| Medición Chrome, 81 navegaciones por ejecución | Base `25cbba5` | Después `6acd85b` |
+|---|---:|---:|
+| Mediana de DOMContentLoaded | 30 ms | 30,1 ms |
+| Mediana de carga | 40 ms | 40,1 ms |
+| Mediana de solicitudes | 17 | 17 |
+| Mediana de bytes transferidos | 228 597 | 228 597 |
+| Mediana de nodos DOM | 137 | 137 |
+| Módulo 02, bytes transferidos | 444 849 | 447 607 |
+| Evaluación Fundamentos, bytes transferidos | 231 728 | 234 230 |
+
+Los informes proceden de `BROWSER_REPORT` y se compararon con `node scripts/git-pilot-audit.cjs --browser antes.json despues.json`. Chrome headless usa reloj virtual y bloqueo de resolución externa. Los resultados muestran solicitudes y nodos medianos estables, y un incremento de bytes en las dos rutas representativas. La diferencia de tiempos de 0,1 ms no acredita mejora de rendimiento en usuarios. En la revisión posterior, el tamaño en disco de los recursos propios del curso fue 667 792 bytes de HTML, 340 362 de CSS y 617 820 de JS, incluido el paquete offline.
+
+La base estaba limpia y alineada con `origin/main`. Los dos commits de implementación son locales. Se conservaron las rutas, respuestas correctas y claves de progreso. El piloto queda en revisión parcial, con pendientes H-081, H-082 y H-083. [Resultados técnicos](AUDITORIAS.md).

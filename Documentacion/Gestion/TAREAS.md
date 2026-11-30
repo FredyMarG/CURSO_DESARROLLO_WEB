@@ -243,3 +243,15 @@ Rol: IA pedagógica y técnica. CI satisfactoria en ed3eaa8, f6076bc y d1fd5ec, 
 ### H-081 — segunda revisión de motores compartidos
 
 Rol: IA pedagógica y técnica. CI satisfactoria en 681fc90, 495ad62, 46f6aeb, b44e553 y 135ad9e. Se precisaron comentarios de los seis motores restantes (ejercicios, demostraciones, recorrido, rescate, simulador y workflow), sin alterar deliberadamente el comportamiento. Las diez piezas JS compartidas han recibido mejoras en esta ronda, no una certificación exhaustiva. Pendiente CI del nuevo commit, hojas CSS, banco de datos y revisión de rendimiento, accesibilidad y prácticas GitHub alojadas.
+### Evaluaciones y precisión de conceptos — 2026-11-30
+
+| Hallazgo | Evidencia, corrección y estado |
+|---|---|
+| H-088 · P1 | Grid vertical en el quiz y las fichas de nivel. Corregido en `c411557` mediante 44 rem de ancho de contenedor. Chrome confirmó una/dos columnas, colocación y comportamiento a 320/1440 px. |
+| H-089 · P2 | Descripción inexacta de índice e ignore en módulo 02. Corregido en `6acd85b`. Suite de Git real verificó copia al índice e ignore de rutas ya rastreadas. |
+| H-090 · P2 | Clasificación incompleta de salidas de bisect en módulo 10. Corregido en `6acd85b` con manual oficial, regeneración del paquete offline y caso real de `skip`. |
+| H-081 | Pendiente la lectura semántica completa por archivo, incluidas 60 coincidencias de comentarios genéricos, evaluación de proyectos y correspondencia individual de competencias/prerrequisitos. |
+| H-082 | Pendiente reproducir en repositorio expresamente autorizado los escenarios que requieren GitHub alojado. |
+| H-083 | Pendiente contraste completo, zoom real al 200 %, cobertura de teclado global y anuncios con lector de pantalla real. La región viva y el reflujo cuentan con comprobación parcial. |
+
+Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).

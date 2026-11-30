@@ -147,3 +147,6 @@ Los escenarios verifican el comportamiento y las evidencias de estado. La explic
 | Entrega | La etiqueta anotada se verificó primero sobre A y luego sobre B tras recrearla en el repositorio temporal que nunca la había publicado. |
 
 En E13 se automatizó la selección en el editor de secuencia para ejecutar `rebase -i` real. Quedaron dos commits desde la base y `git diff respaldo HEAD` quedó vacío. El ensayo de conflicto verificó que `--abort` restaura la punta. E16 contrastó `git grep -n` y `git blame -L` con los separadores admitidos. E20 comprobó los tres identificadores de una ruta modificada en Git real.
+### Validación local del bloque de evaluaciones — 2026-11-30
+
+`node --test scripts/git-labs.test.cjs` ejecutó 42 pruebas en Windows con Git 2.52.0.windows.1 y repositorios desechables. Pasaron las 42 sin omisiones. Para los cambios de contenido, el control de índice e ignore confirma las observaciones del módulo 02 y el caso `bisect skip conserva la incertidumbre entre candidatos` confirma la omisión de una revisión del módulo 10. Esta ejecución acredita los casos automatizados de Git local. H-082 sigue pendiente para las prácticas de GitHub alojado y la reproducción manual literal de cada guía por consola se registra por separado.
