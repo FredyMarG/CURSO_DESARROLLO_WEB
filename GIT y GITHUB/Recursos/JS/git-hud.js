@@ -78,22 +78,22 @@
 
     // Comprueba si el usuario activó el filtro exclusivo de Git en la sesión actual.
     let isGitOnly = false;
-    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+    // sessionStorage puede estar bloqueado en file:// o por políticas de privacidad; en ese caso se conserva el recorrido general.
     try { isGitOnly = sessionStorage.getItem('cursoProjectScope') === 'git'; } catch (_) {}
 
     // Calcula el elemento anterior y el siguiente dentro de la secuencia elegida.
     let prevItem = curIdx > 0 ? list[curIdx - 1] : null;
-    // Calcula nextItem a partir del estado disponible para reutilizar el resultado de los accesos de navegación.
+    // Solo ofrece Siguiente si la página actual pertenece al catálogo y existe otro elemento después.
     let nextItem = curIdx !== -1 && curIdx < list.length - 1 ? list[curIdx + 1] : null;
 
     // Conecta el último proyecto de Git con el primero de HTML y CSS cuando no hay filtro exclusivo de Git.
     if (!isExercise && curIdx === list.length - 1 && !isGitOnly) {
-        // Actualiza el estado que leerán los siguientes pasos de los accesos de navegación.
+        // La ruta relativa sale de la carpeta Git hacia el primer proyecto del curso siguiente.
         nextItem = { path: '../HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html', label: 'HTML/CSS: Accordion' };
     }
     // Conecta la evaluación final de Git con el primer ejercicio de HTML y CSS.
     if (isExercise && curIdx === list.length - 1) {
-        // Actualiza el estado que leerán los siguientes pasos de los accesos de navegación.
+        // La evaluación final precede a la práctica del curso siguiente en el recorrido general.
         nextItem = { path: '../HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' };
     }
 
@@ -113,18 +113,20 @@
         return a;
     };
 
-    // Crea la cápsula flotante principal en la esquina inferior derecha.
-    const hud = document.createElement('div');
-    // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+    // Usa una región de navegación semántica para que el lector de pantalla pueda identificar los accesos.
+    const hud = document.createElement('nav');
+    // La clase conserva el aspecto flotante definido en git-hud.css.
     hud.className = 'ej-hud';
+    // El nombre accesible diferencia esta región de la navegación principal de la página.
+    hud.setAttribute('aria-label', 'Navegación de actividades de Git');
 
     // Crea la etiqueta con el título del ejercicio o proyecto actual.
     const titleEl = document.createElement('span');
-    // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+    // La clase separa visualmente el nombre de la actividad de los enlaces de navegación.
     titleEl.className = 'ej-hud-title';
-    // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+    // textContent evita interpretar etiquetas HTML; document.title sirve de respaldo para páginas no catalogadas.
     titleEl.textContent = `🔀 ${current ? current.label : document.title}`;
-    // Monta los nodos preparados para que aparezcan en la región correspondiente.
+    // Coloca primero el nombre de la actividad para dar contexto a los enlaces siguientes.
     hud.appendChild(titleEl);
 
     // Inserta el botón "Anterior" si existe un elemento previo en la secuencia.
@@ -135,10 +137,10 @@
     hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Documentacion/index.html`) + docQuery, '📘 Apuntes'));
     // Añade el enlace al índice de Ejercicios o de Proyectos según corresponda.
     if (isExercise) {
-        // Monta los nodos preparados para que aparezcan en la región correspondiente.
+        // El índice de ejercicios incluye las prácticas y las evaluaciones del curso.
         hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
     } else {
-        // Monta los nodos preparados para que aparezcan en la región correspondiente.
+        // El índice de proyectos permite regresar al conjunto de entregas sin perder la ruta actual.
         hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Proyectos/index.html`), '🚀 Proyectos'));
     }
     // Añade el enlace de retorno al portal principal de la academia.
