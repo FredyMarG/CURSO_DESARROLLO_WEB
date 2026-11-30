@@ -53,5 +53,5 @@
 - [x] **Auditoría 18 (`7bcafe1`) — `H-064`, `H-065`, `H-066` y `ESTANDARES-MOD`:** blindado `inventory()` frente a symlinks externos, alias de directorio y raíces inaccesibles; ampliado `decodeHtmlEntities()` (`&#X`, sin `;`, diferencias documentadas en `PLAN_MIGRACION_PYTHON.md` §9); activada CI dual temporal en `.github/workflows/checks.yml` y consolidado `ESTANDARES.md` §5 sin retirar `.py` ni etiquetar `git-github-v1.0.0` (**RESUELTO técnico / PENDIENTE DE AUDITORÍA**).
 - [x] **Auditoría 19, H-008 y H-066:** autorización de retirada con CI dual verde. Eliminados los cuatro scripts Python, migradas las referencias activas y el laboratorio del pipeline, y superadas las comprobaciones locales. [Resultados y evidencia individual](AUDITORIAS.md).
 - [x] **Auditoría 19:** repetir los tres validadores y las 59 pruebas en una copia limpia con Python fuera del PATH.
-- [ ] **Auditoría 19:** verificar GitHub Actions en Windows y Linux para la rama de migración.
+- [x] **Auditoría 19:** verificar GitHub Actions en Windows y Linux para la rama de migración. [Ejecución 27 sobre 2d56be6](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46351176930).
 - [ ] **Auditoría educativa definitiva:** revisar los 13 módulos y los seis proyectos con las evidencias de la Auditoría 19. La etiqueta queda pendiente de aprobación educativa.

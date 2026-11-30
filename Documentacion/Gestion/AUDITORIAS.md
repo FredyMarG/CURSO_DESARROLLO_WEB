@@ -253,7 +253,7 @@
 | Navegador con la opción Git | 522 comprobaciones superadas, 0 fallidas, 0 errores de navegador y 0 recursos locales faltantes. Incluye regresión del portal, filtros, navegación HTML/CSS, visor y progreso. |
 | Regresión de los demás cursos | Validaciones compartidas de enlaces, catálogo y sintaxis, flujo del portal y suite del Gestor de Tareas. La cobertura funcional se limita a los recorridos existentes. |
 | Copia limpia con Python fuera del PATH | Copia temporal de los archivos versionados, sin instalar dependencias, con Node.js 25.6.0 y Git 2.52.0. `where.exe` confirmó que `python.exe`, `python3.exe` y `py.exe` no estaban en el PATH limitado. Pasaron los tres validadores y 59/59 pruebas. La comprobación aísla el PATH de los procesos en Windows. |
-| GitHub Actions posterior | Pendiente de verificar la ejecución remota de la rama. |
+| GitHub Actions posterior | [Ejecución 27](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46351176930) sobre `2d56be6`. Los siete pasos de validación frontend con Node.js 22 pasaron en `ubuntu-latest` y `windows-latest`. También pasó el trabajo del Gestor de Tareas. |
 
 ### Evidencia individual de módulos
 

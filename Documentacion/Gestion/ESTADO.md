@@ -3,7 +3,8 @@
 - **Commit auditado:** bbee0c3269ccf5f4914243142bdcd99c90b2b817, base de la Auditoría 19.
 - **Rama activa:** auditoria-19-retirada-python.
 - **Curso en foco:** GIT y GITHUB. Validación local de la retirada completada en Windows, con evidencias individuales de los 13 módulos y seis proyectos en [Auditoría 19](AUDITORIAS.md).
-- **Responsable:** ChatGPT como IA ejecutora. La copia limpia con Python fuera del PATH superó los tres validadores y 59 pruebas. Pendientes la CI posterior y la aprobación educativa definitiva.
+- **Validación posterior:** la copia limpia con Python fuera del PATH superó los tres validadores y 59 pruebas. La [ejecución 27 sobre 2d56be6](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46351176930) pasó en Linux y Windows.
+- **Responsable:** ChatGPT como IA ejecutora. La rama publicada queda pendiente de aprobación educativa definitiva.
 
 
 ---
