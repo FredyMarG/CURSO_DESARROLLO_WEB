@@ -4,7 +4,7 @@
     src: url('../Fuentes/outfit-latin.woff2') format('woff2'); /* Carga la variante latina comprimida, que incluye las tildes del español. */
     font-style: normal; /* Aplica esta cara a los rótulos en letra recta. */
     font-weight: 400 700; /* La misma fuente variable cubre desde texto normal hasta los rótulos en negrita. */
-    font-display: swap; /* Permite leer la etiqueta mientras se carga el archivo local. */
+    font-display: swap; /* Muestra una fuente alternativa durante la carga y la sustituye por Outfit cuando está disponible, evitando texto invisible prolongado. */
 }
 
 :root {
@@ -27,7 +27,7 @@
 }
 
 .git-card-heading > .git-card-title {
-    flex: 1 1 8rem; /* Deja que el título se parta en dos líneas junto a la cápsula, como en la referencia. */
+    flex: 1 1 8rem; /* grow 1 consume espacio sobrante, shrink 1 permite reducirlo y basis 8rem es el tamaño inicial; no impone un número de líneas. */
     min-inline-size: 0; /* Permite reducir el ancho del título al acomodar la etiqueta. */
     overflow-wrap: anywhere; /* Evita que un nombre largo salga de la tarjeta en pantallas estrechas. */
 }
@@ -47,7 +47,7 @@
 
 .git-card-label {
     display: inline-block; /* Ajusta la cápsula al texto incluso fuera de una cuadrícula. */
-    flex: 0 0 auto; /* Impide que la fila comprima la etiqueta en títulos extensos. */
+    flex: 0 0 auto; /* grow y shrink a cero conservan el tamaño basado en contenido; flex-wrap permite mover la cápsula a otra fila. */
     max-inline-size: 100%; /* Limita las etiquetas largas al ancho de su panel. */
     padding: .12rem .55rem; /* Repite las proporciones de las etiquetas de nivel del portal. */
     border: 1px solid currentColor; /* Hace que el contorno use el mismo color que el nombre. */

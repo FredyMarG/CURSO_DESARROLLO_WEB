@@ -30,12 +30,15 @@
     function reset() {
         // Descarta el escenario anterior y crea un repositorio simulado nuevo.
         state = git.initial();
+        // Crea la base común y abre la rama de corrección; forEach ejecuta las órdenes en orden.
         ['git init', 'git add .', 'git commit -m "base"', 'git switch -c correccion'].forEach(execute);
         // Introduce la corrección de versión en la rama correccion antes de crear c002.
         state = git.edit(state, 'app.js', 'const version = 2;');
+        // Confirma el parche en la rama de corrección y vuelve a main para construir la divergencia.
         ['git add app.js', 'git commit -m "fix: corrige versión"', 'git switch main'].forEach(execute);
         // Prepara el cambio independiente de main, conservando versión antigua y permiso nuevo.
         state = git.edit(state, 'app.js', 'const version = 1;\nconst permiso = true;');
+        // Confirma el aporte independiente en main, que será el único padre de la resolución nueva.
         ['git add app.js', 'git commit -m "feat: conserva permiso"'].forEach(execute);
         // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
         editor.value = state.disk['app.js'];
@@ -68,6 +71,7 @@
         state = git.edit(state, 'app.js', editor.value);
         // Prepara la resolución y solo continúa si el primer comando tuvo éxito.
         if (execute('git add app.js') && execute('git cherry-pick --continue')) {
+            // Añade la explicación del nuevo padre al mensaje que devolvió el motor.
             status.textContent += ' · Corrección recuperada. El nuevo commit tiene a c003 como único padre.';
         }
     };
@@ -80,5 +84,6 @@
 
     // Reinicia el ejercicio al estado inicial reproducible
     document.getElementById('pick-restart').onclick = reset;
+    // Inicializa el escenario al cargar la página, antes de recibir la primera interacción.
     reset();
 })();

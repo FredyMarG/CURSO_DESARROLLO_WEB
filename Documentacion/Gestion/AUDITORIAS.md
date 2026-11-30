@@ -592,3 +592,8 @@ Se verificó CI de adf0c35 y 825b4f9. Se incorporó la exportación explícita B
 ## Revisión pedagógica focalizada — 30 de noviembre de 2026
 
 Rol: IA pedagógica y ejecutora. H-081: inspeccionados los controladores de módulos 08/09, Laboratorios, proyecto 06 e índice de proyectos. Se precisaron comentarios de concurrencia, selección manual y validación en tres controladores sin alterar instrucciones ejecutables. Se añadió a la matriz una práctica optativa de reconstrucción con prerrequisitos, pistas, solución y rúbrica. No se ejecutaron pruebas locales ni navegador en esta intervención; H-081 permanece abierto para el resto de archivos. H-082/H-083 y rendimiento conservan sus pendientes.
+
+
+### Revisión focalizada de recursos compartidos (H-081)
+
+Rol: IA pedagógica y ejecutora. Inspección de git-inspector.js, cherry-pick.js, git-diagramas.js, git-label-font.css y git-slides-extras.css. Se ampliaron comentarios en cuatro archivos sobre comodines, secuencia del simulador, flex y grid; git-diagramas.js se leyó sin cambios. Se incorporó actividad optativa con solución en la matriz. No se alteraron instrucciones ejecutables ni declaraciones CSS. No se ejecutaron validadores o navegador; H-081 sigue abierto.

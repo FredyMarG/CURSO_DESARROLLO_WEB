@@ -211,3 +211,8 @@ Trabaja en una carpeta desechable, no sobre el curso. Tras completar JavaScript,
 - sessionStorage guarda el ámbito durante la sesión de la pestaña; el acceso por enlace no depende de poder escribirlo.
 
 **Rúbrica:** explica la responsabilidad de cada control, predice los cuatro casos de entrada (incluido texto no numérico), justifica la salida textual, demuestra navegación por teclado y reconstruye sin copiar. Registra por separado estudiado, practicado, evaluado y dominado. Esta actividad es material nuevo no ejecutado en navegador en esta intervención.
+
+
+### Ampliación optativa: patrones, simulación y diseño adaptable
+
+Después de JavaScript y CSS, reconstruye tres mecanismos sin consultar la implementación: (1) convierte los patrones `*.log`, `a?c` y `**/tmp` en comparaciones de rutas y explica por qué un asterisco simple no cruza `/`; (2) dibuja la base común y las ramas main y correccion del simulador cherry-pick y predice el nuevo padre; (3) crea una fila flexible con título y cápsula y compara el comportamiento a 320 y 768 px. Pistas: separa caracteres literales de comodines; separa estado simulado y DOM; descompón flex en grow, shrink y basis. Solución: el primer patrón admite nombres acabados en .log dentro de un segmento, el segundo exige un carácter entre a y c, y el tercero admite cero o más directorios antes de tmp. Cherry-pick crea un commit nuevo sobre main, no un merge de dos padres. El título crece y puede encoger; la cápsula conserva su tamaño y puede pasar a otra fila. Contrasta el inspector con git check-ignore -v en un repositorio desechable; el inspector no implementa toda la sintaxis Git. Evalúa mediante predicciones, explicación y reconstrucción propia; no se exige para aprobar Git.

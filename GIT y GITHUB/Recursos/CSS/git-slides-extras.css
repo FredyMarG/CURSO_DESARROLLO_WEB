@@ -72,7 +72,7 @@
 .git-sim-grid {
     /* Activa CSS Grid para distribuir controles en columnas adaptables. */
     display: grid;
-    /* Crea columnas de al menos 210 píxeles de ancho según espacio disponible. */
+    /* auto-fit ajusta el número de columnas al espacio; minmax fija un mínimo de 210px y 1fr reparte el sobrante. Si el contenedor es menor que ese mínimo, esta regla por sí sola no evita desbordamiento. */
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     /* Mantiene 10 píxeles de separación entre celdas. */
     gap: 10px;
@@ -106,7 +106,7 @@
 .git-sim-state-pre {
     /* Reserva 130 píxeles mínimos de altura. */
     min-height: 130px;
-    /* Conserva saltos de línea y espacios ajustando líneas largas al ancho. */
+    /* pre-wrap conserva espacios y saltos del texto original y permite envolver donde hay oportunidades de corte; no garantiza partir una palabra larga. */
     white-space: pre-wrap;
 }
 
@@ -116,7 +116,7 @@
     margin-top: 10px;
     /* Usa color cian claro legible sobre fondo oscuro. */
     color: #38bdf8;
-    /* Aplica fuente monoespaciada heredada del tema o del sistema. */
+    /* var usa --mono si está definida; en caso contrario recorre las familias locales para mantener columnas de caracteres de ancho uniforme. */
     font-family: var(--mono, ui-monospace, SFMono-Regular, Consolas, monospace);
 }
 

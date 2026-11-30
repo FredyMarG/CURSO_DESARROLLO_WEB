@@ -270,3 +270,8 @@ H-081 permanece abierto: las correcciones contextualizadas no acreditan revisió
 ## Revisión pedagógica focalizada — 30 de noviembre de 2026
 
 Se revisaron cinco controladores y se ampliaron comentarios en tres de ellos. Se añadió a la matriz una actividad transversal de lectura y reconstrucción, posterior a HTML/CSS/JS y no exigida para aprender Git. La intervención modifica comentarios y Markdown; no se ejecutaron validadores ni pruebas de navegador en esta sesión. No acredita cierre integral de H-081.
+
+
+### Revisión adicional H-081
+
+Cinco recursos inspeccionados, cuatro con comentarios ampliados y una actividad optativa añadida a la matriz. Sin ejecución de pruebas en esta intervención; no se acredita el cierre del piloto.

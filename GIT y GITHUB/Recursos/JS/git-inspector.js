@@ -23,14 +23,20 @@
             if (char === '*') {
                 // Dos asteriscos seguidos admiten separadores, a diferencia del comodín de un solo segmento.
                 if (pattern[index + 1] === '*') {
+                    // Consume el segundo asterisco para no interpretarlo de nuevo en la siguiente iteración.
                     index += 1;
                     // Una barra después de ** forma parte del grupo opcional para admitir cero niveles.
                     if (pattern[index + 1] === '/') { expression += '(?:.*/)?'; index += 1; }
+                    // Sin barra posterior, el doble asterisco admite cualquier secuencia, incluso separadores.
                     else expression += '.*';
+                // Un solo asterisco admite cero o más caracteres que no sean una barra.
                 } else expression += '[^/]*';
+            // La interrogación exige exactamente un carácter dentro del segmento.
             } else if (char === '?') expression += '[^/]';
             else if (char === '\\' && index + 1 < pattern.length) {
+                // Consume el carácter escapado y protege sus metacaracteres para compararlo literalmente.
                 expression += pattern[++index].replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
+            // Un carácter ordinario se añade como literal, no como operador de RegExp.
             } else expression += char.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
         }
         // Los anclajes exigen que coincida toda la parte de la ruta evaluada, incluso con patrones de nombre simple.

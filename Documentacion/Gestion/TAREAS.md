@@ -157,3 +157,7 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 
 - [x] Precisar comentarios de validación y concurrencia en M08, Laboratorios y P06; añadir actividad de reconstrucción optativa a la matriz.
 - [ ] H-081: completar inspección semántica del resto de controladores, HTML y declaraciones CSS; validar actividad nueva y registrar resultados reales.
+
+
+- [x] H-081 (parcial): precisar comentarios de inspector, cherry-pick, tipografía y estilos de diapositivas; revisar conversor de diagramas y añadir práctica transversal.
+- [ ] Contrastar los archivos restantes y ejecutar validadores del commit; mantener abiertos H-081, H-082 y H-083 hasta contar con evidencia suficiente.
