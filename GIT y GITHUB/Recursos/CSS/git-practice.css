@@ -791,6 +791,12 @@ html:root body .git-practice[data-git-lesson] .git-lesson-actions button {
 .git-practice[data-git-lesson] .git-lesson-actions button::before {
     counter-increment: git-option; /* Avanza una posición por opción. */
     content: counter(git-option, decimal-leading-zero); /* Muestra el índice visual. */
+    flex: 0 0 auto; /* Impide que el número se comprima cuando la etiqueta ocupa varias líneas. */
+    white-space: nowrap; /* Mantiene ambos dígitos juntos en una sola línea. */
+    overflow-wrap: normal; /* Evita que la regla de ajuste del texto divida el número. */
+    word-break: normal; /* Conserva la numeración completa incluso en tarjetas estrechas. */
+    min-width: 2ch; /* Reserva el ancho de dos dígitos para alinear las etiquetas. */
+    font-variant-numeric: tabular-nums; /* Mantiene un ancho uniforme para cada dígito. */
     color: #fb923c; /* Distingue la numeración con el acento Git. */
     font-size: .8em; /* Mantiene el índice en segundo plano. */
     font-weight: 700; /* Facilita reconocer la secuencia. */
