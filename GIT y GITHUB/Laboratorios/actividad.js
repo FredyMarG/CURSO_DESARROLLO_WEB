@@ -10,13 +10,19 @@
  */
 // Un temporizador por botón permite reiniciar el aviso al repetir la copia de una misma orden.
 const copyTimers = new WeakMap();
+// Cada botón conserva su intento vigente y la región común solo anuncia la última acción solicitada.
+const copyAttempts = new WeakMap();
+let latestCopy = 0;
 
 // El botón comunica el resultado donde el estudiante activó la copia, aunque el estado accesible esté fuera del panel.
-function showCopyResult(button, feedback, label, message) {
+function showCopyResult(button, feedback, label, message, attempt) {
+    // Ignora resultados de un clic anterior sobre el mismo botón.
+    if (copyAttempts.get(button) !== attempt) return;
     clearTimeout(copyTimers.get(button)); // Evita que el temporizador de una copia anterior borre el aviso nuevo.
     button.textContent = label; // El texto distingue la escritura efectiva de la selección para copiar a mano.
-    feedback.textContent = message; // La región de estado anuncia el resultado sin mover el foco.
+    if (attempt === latestCopy) feedback.textContent = message; // Anuncia solo la última acción solicitada sin mover el foco.
     copyTimers.set(button, setTimeout(() => {
+        if (copyAttempts.get(button) !== attempt) return; // Un aviso anterior no debe borrar el de otro intento.
         button.textContent = 'Copiar'; // Recupera la etiqueta de la acción disponible al terminar el aviso.
         copyTimers.delete(button); // Retira la referencia al temporizador que ya se ejecutó.
     }, 2200));
@@ -27,12 +33,13 @@ document.addEventListener('click', async event => {
     // El atributo del cuerpo activa las variables de color que ya usan los módulos.
     const themeButton = event.target.closest('.theme-dot[data-set-theme]');
     if (themeButton) {
+        // Activa la paleta elegida mediante el atributo que leen las hojas de estilos.
         document.body.dataset.theme = themeButton.dataset.setTheme;
         // Solo el color seleccionado conserva el indicador visible y el estado anunciado.
         for (const option of themeButton.parentElement.querySelectorAll('.theme-dot')) {
-            const selected = option === themeButton;
-            option.classList.toggle('active', selected);
-            option.setAttribute('aria-pressed', String(selected));
+            const selected = option === themeButton; // Distingue el control pulsado de los demás.
+            option.classList.toggle('active', selected); // Actualiza el indicador visual de selección.
+            option.setAttribute('aria-pressed', String(selected)); // Expone el mismo estado a las tecnologías de asistencia.
         }
         return; // Elegir la paleta termina aquí y no activa el portapapeles.
     }
@@ -47,13 +54,26 @@ document.addEventListener('click', async event => {
     // Obtiene la región de estado con role="status" donde se informa el resultado de la copia.
     const feedback = document.getElementById('copy-state');
 
+    // Registra el intento antes de esperar la respuesta asíncrona del navegador.
+    const attempt = ++latestCopy;
+    copyAttempts.set(button, attempt);
+    clearTimeout(copyTimers.get(button));
+    button.textContent = 'Copiando…';
+    feedback.textContent = 'Copiando comando…';
+
     // Intenta copiar con la API asíncrona del portapapeles (requiere HTTPS o localhost).
     try {
         // Escribe el texto plano exacto del guion en el portapapeles del sistema.
         await navigator.clipboard.writeText(code.textContent);
         // Informa al estudiante que la copia tuvo éxito.
-        showCopyResult(button, feedback, 'Copiado', 'Comando copiado.');
+        showCopyResult(button, feedback, 'Copiado', 'Comando copiado.', attempt);
     } catch {
+        // Un rechazo antiguo no debe seleccionar texto ni interferir con el comando más reciente.
+        if (copyAttempts.get(button) !== attempt) return;
+        if (attempt !== latestCopy) {
+            showCopyResult(button, feedback, 'No copiado', 'No se pudo copiar.', attempt);
+            return;
+        }
         // Respaldo accesible cuando se abre en file:// o el navegador restringe el portapapeles:
         // Crea un rango DOM limitado al código para que el atajo manual no copie el panel completo.
         const range = document.createRange();
@@ -61,11 +81,15 @@ document.addEventListener('click', async event => {
         range.selectNodeContents(code);
         // Obtiene la selección activa de la ventana.
         const selection = window.getSelection();
+        if (!selection) {
+            showCopyResult(button, feedback, 'No copiado', 'Selecciona y copia el comando manualmente.', attempt);
+            return;
+        }
         // Limpia selecciones previas para evitar mezclar texto ajeno.
         selection.removeAllRanges();
         // Aplica el rango del comando para que el estudiante pueda copiarlo con Ctrl+C.
         selection.addRange(range);
         // Indica claramente que el texto quedó seleccionado para copia manual.
-        showCopyResult(button, feedback, 'Seleccionado', 'Comando seleccionado. Usa el atajo de copiar del navegador.');
+        showCopyResult(button, feedback, 'Seleccionado', 'Comando seleccionado. Usa el atajo de copiar del navegador.', attempt);
     }
 });

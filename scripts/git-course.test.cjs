@@ -686,3 +686,37 @@ test('P06: confirma copia, ofrece selección manual y descarta resultados anteri
     [...timers.values()][0]();
     assert.equal(fields.copyMsg.textContent, '');
 });
+
+
+// Comprueba que el laboratorio no anuncia ni selecciona una copia rechazada que ya quedó obsoleta.
+test('laboratorios: el último intento controla el anuncio y la selección', async () => {
+    const vm = require('node:vm');
+    const source = fs.readFileSync(path.join(__dirname, '../GIT y GITHUB/Laboratorios/actividad.js'), 'utf8');
+    const feedback = {textContent: ''};
+    const requests = [];
+    const selected = [];
+    let click;
+    const document = {addEventListener(type, fn) {click = fn;}, getElementById: () => feedback, createRange: () => ({selectNodeContents(node) {this.node = node;}})};
+    const selection = {removeAllRanges() {selected.length = 0;}, addRange(range) {selected.push(range.node);}};
+    const navigator = {clipboard: {writeText(text) {return new Promise((resolve, reject) => requests.push({text, resolve, reject}));}}};
+    vm.runInNewContext(source, {document, navigator, window: {getSelection: () => selection}, setTimeout: () => 1, clearTimeout() {}});
+    const button = text => ({textContent: 'Copiar', previousElementSibling: {textContent: text}});
+    const first = button('git status');
+    const second = button('git log');
+    const invoke = node => click({target: {closest: selector => selector === '.copy-btn' ? node : null}});
+    const old = invoke(first);
+    const recent = invoke(second);
+    requests[1].resolve();
+    await recent;
+    requests[0].reject(new Error('permiso'));
+    await old;
+    assert.equal(feedback.textContent, 'Comando copiado.');
+    assert.equal(second.textContent, 'Copiado');
+    assert.equal(first.textContent, 'No copiado');
+    assert.equal(selected.length, 0);
+    const fallback = invoke(second);
+    requests[2].reject(new Error('permiso'));
+    await fallback;
+    assert.equal(selected[0], second.previousElementSibling);
+    assert.match(feedback.textContent, /Comando seleccionado/);
+});
