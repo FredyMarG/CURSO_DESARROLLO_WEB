@@ -138,8 +138,8 @@
       <h2>Automatización</h2>
       <p><strong>Objetivo</strong> Reproduce validaciones en una copia de práctica.</p>
       <p><strong>Preparación</strong> Haz una copia desechable del contenido del curso y altera allí un enlace para provocar un fallo controlado.</p>
-        <div class="command"><code>python -B scripts/check-links.py</code><button type="button" class="copy-btn">Copiar</button></div>
-        <div class="command"><code>python -B scripts/check-frontend-syntax.py</code><button type="button" class="copy-btn">Copiar</button></div>
+        <div class="command"><code>node scripts/check-links.cjs</code><button type="button" class="copy-btn">Copiar</button></div>
+        <div class="command"><code>node scripts/check-frontend-syntax.cjs</code><button type="button" class="copy-btn">Copiar</button></div>
       <p><strong>Resultado esperado</strong> El verificador de enlaces identifica la ruta. Tras corregirla, la ejecución vuelve a salir con código 0.</p>
     </section>
     <section class="git-practice">

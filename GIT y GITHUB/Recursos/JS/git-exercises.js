@@ -291,7 +291,7 @@
       [
         "Comando local del curso",
         "text",
-        "python -B scripts/check-frontend-syntax.py"
+        "node scripts/check-frontend-syntax.cjs"
       ],
       [
         "Permiso suficiente para un checkout de solo lectura",

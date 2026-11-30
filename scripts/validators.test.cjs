@@ -1,6 +1,6 @@
 /**
  * Propósito: Suite de pruebas unitarias para los validadores Node.js (`check-links.cjs`, `validate-catalog.cjs` y `check-frontend-syntax.cjs`).
- * Responsabilidades: Migrar las 9 pruebas equivalentes de `test_validators.py` y añadir pruebas adicionales
+ * Responsabilidades: Cubrir casos de regresión y escenarios adicionales
  * para rutas complejas, caracteres Unicode, enlaces codificados, comentarios HTML, atributos con distintas
  * comillas, recorrido seguro de directorios/junctions/ciclos (`H-060`), decodificación segura de entidades
  * y HTML mal formado (`H-061`), y archivos JS/JSON inválidos.
@@ -17,7 +17,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-// Carga los tres validadores Node.js implementados en paralelo a Python.
+// Carga los tres validadores Node.js compartidos por el repositorio.
 const links = require('./check-links.cjs');
 const catalog = require('./validate-catalog.cjs');
 const syntax = require('./check-frontend-syntax.cjs');

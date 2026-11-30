@@ -1,6 +1,6 @@
 # Plan de Preparación para Migración de Scripts Python a Node.js
 
-> **Estado:** Análisis y preparación completados (Auditoría 15). **Ningún script Python ha sido modificado ni eliminado** hasta recibir autorización explícita.
+> **Estado:** Plan histórico iniciado en la Auditoría 15. El propietario autorizó la retirada en la Auditoría 19. Consulta [AUDITORIAS.md](AUDITORIAS.md) para conocer la validación posterior.
 
 ---
 
@@ -8,10 +8,10 @@
 
 | Script | Líneas | Responsabilidad principal | Dependencias (stdlib Python) |
 |---|---|---|---|
-| [scripts/check-links.py](../../scripts/check-links.py) | `217` | Recorre todo el repositorio (excluyendo `.git`, `NODE`), extrae enlaces/recursos de HTML (`HTMLParser`), CSS (`url(...)`) y Markdown (enlaces e inventarios) y verifica existencia local y anclas `#id`. | `argparse`, `posixpath`, `re`, `collections.Counter`, `html.parser.HTMLParser`, `pathlib.Path`, `urllib.parse` |
-| [scripts/validate-catalog.py](../../scripts/validate-catalog.py) | `129` | Valida `RESOURCES COURSE/academy/catalog.json` (esquema, duplicados, rutas físicas existentes, conteos por categoría `documentación`/`ejercicio`/`proyecto`, coherencia con `check-links.py` si aplica). | `argparse`, `json`, `re`, `collections.Counter`, `importlib`, `pathlib.Path`, `PurePosixPath` |
-| [scripts/check-frontend-syntax.py](../../scripts/check-frontend-syntax.py) | `100` | Valida sintaxis de todos los `.js` mediante `node --check` en paralelo (`ThreadPoolExecutor`) y todos los `.json` del curso con `json.loads`. | `argparse`, `json`, `os`, `posixpath`, `re`, `subprocess`, `concurrent.futures.ThreadPoolExecutor`, `importlib`, `pathlib.Path`, `urllib.parse` |
-| [scripts/test_validators.py](../../scripts/test_validators.py) | `149` | Suite unitaria (`unittest`, `9` pruebas en `LinkTests`, `CatalogTests`, `SyntaxTests`) con repositorios temporales (`tempfile`) para verificar detección de enlaces rotos, errores de catálogo y sintaxis inválida. | `json`, `tempfile`, `unittest`, `importlib`, `pathlib.Path` |
+| [scripts/check-links.py](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/blob/bbee0c3269ccf5f4914243142bdcd99c90b2b817/scripts/check-links.py) | `217` | Recorre todo el repositorio (excluyendo `.git`, `NODE`), extrae enlaces/recursos de HTML (`HTMLParser`), CSS (`url(...)`) y Markdown (enlaces e inventarios) y verifica existencia local y anclas `#id`. | `argparse`, `posixpath`, `re`, `collections.Counter`, `html.parser.HTMLParser`, `pathlib.Path`, `urllib.parse` |
+| [scripts/validate-catalog.py](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/blob/bbee0c3269ccf5f4914243142bdcd99c90b2b817/scripts/validate-catalog.py) | `129` | Valida `RESOURCES COURSE/academy/catalog.json` (esquema, duplicados, rutas físicas existentes, conteos por categoría `documentación`/`ejercicio`/`proyecto`, coherencia con `check-links.py` si aplica). | `argparse`, `json`, `re`, `collections.Counter`, `importlib`, `pathlib.Path`, `PurePosixPath` |
+| [scripts/check-frontend-syntax.py](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/blob/bbee0c3269ccf5f4914243142bdcd99c90b2b817/scripts/check-frontend-syntax.py) | `100` | Valida sintaxis de todos los `.js` mediante `node --check` en paralelo (`ThreadPoolExecutor`) y todos los `.json` del curso con `json.loads`. | `argparse`, `json`, `os`, `posixpath`, `re`, `subprocess`, `concurrent.futures.ThreadPoolExecutor`, `importlib`, `pathlib.Path`, `urllib.parse` |
+| [scripts/test_validators.py](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/blob/bbee0c3269ccf5f4914243142bdcd99c90b2b817/scripts/test_validators.py) | `149` | Suite unitaria (`unittest`, `9` pruebas en `LinkTests`, `CatalogTests`, `SyntaxTests`) con repositorios temporales (`tempfile`) para verificar detección de enlaces rotos, errores de catálogo y sintaxis inválida. | `json`, `tempfile`, `unittest`, `importlib`, `pathlib.Path` |
 
 ---
 

@@ -3,7 +3,7 @@
  * Responsabilidades: Inventariar archivos excluyendo carpetas ocultas y `NODE/` (controlando enlaces simbólicos,
  * junctions de Windows, ciclos, rutas externas y errores de acceso), analizar HTML mediante un tokenizador con estado
  * y decodificación segura de entidades, extraer referencias de CSS (`url()`, `@import`), Markdown y ES modules,
- * comprobar existencia física, sensibilidad a mayúsculas/minúsculas y anclas `#id`, y devolver salidas equivalentes a `check-links.py`.
+ * comprobar existencia física, sensibilidad a mayúsculas/minúsculas y anclas `#id`, y devolver un resumen de enlaces, errores y advertencias.
  * Dependencias: Únicamente módulos nativos de Node.js (`node:fs`, `node:path`) como herramienta de infraestructura
  * del repositorio (no constituyen requisito de aprendizaje para estudiar el curso de Git y GitHub).
  */
@@ -538,7 +538,7 @@ function parseHtml(content, handler) {
 
 /**
  * Analiza una página HTML extrayendo referencias de recursos, anclas `#id`/`a[name]` y bloques `<script>`/`<style>`.
- * Equivalente directo de la clase `Page(HTMLParser)` en `check-links.py`.
+ * Registra los identificadores y las referencias locales de una página.
  */
 class Page {
     /**
@@ -908,7 +908,7 @@ function check(root = ROOT, basePath = '/') {
         }
     }
 
-    // Devuelve el resumen numérico, los errores y las advertencias en el mismo formato que `check-links.py`.
+    // Devuelve el resumen numérico, los errores y las advertencias para la interfaz de línea de comandos.
     return { counts, errors, warnings };
 }
 

@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** atención de **Auditoría 18** sobre `7bcafe17492fbace629df60581f34ed7e13e566a` (seguridad de inventario `H-064`, entidades HTML `H-065`, CI dual temporal `H-066` y consolidación de `ESTANDARES.md`).
-- **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` — **CI dual Python + Node.js activa (`H-064`–`H-066`) y estándares del curso modelo consolidados**.
-- **Responsable actual:** Antigravity (`IA ejecutora`) en la ejecución de Auditoría 18; **siguiente responsable:** ChatGPT (`IA auditora`) y propietario para validar la CI dual y autorizar la retirada definitiva de `scripts/*.py` y posterior etiqueta `git-github-v1.0.0`.
-- **Siguiente acción exacta:** confirmar la ejecución verde de `.github/workflows/checks.yml` (Python + Node.js en `ubuntu-latest`) y esperar autorización definitiva para retirar Python.
+- **Commit auditado:** bbee0c3269ccf5f4914243142bdcd99c90b2b817, base de la Auditoría 19.
+- **Rama activa:** auditoria-19-retirada-python.
+- **Curso en foco:** GIT y GITHUB. Validación local de la retirada completada en Windows, con evidencias individuales de los 13 módulos y seis proyectos en [Auditoría 19](AUDITORIAS.md).
+- **Responsable:** ChatGPT como IA ejecutora. La copia limpia con Python fuera del PATH superó los tres validadores y 59 pruebas. Pendientes la CI posterior y la aprobación educativa definitiva.
+
 
 ---
 
@@ -166,7 +166,7 @@
 | Sintaxis (Python vs Node.js) | `python -B scripts/check-frontend-syntax.py` / `node scripts/check-frontend-syntax.cjs` | Ambos: `265` JS, `11` JSON, **`0` errores** |
 | Pruebas validadores (`H-064`/`H-065`) | `python -B -m unittest discover -s scripts` / `node --test scripts/validators.test.cjs` | Python `9/9 OK` / Node.js **`15/15` aprobadas (`fail: 0`)** (raíz vacía vs inaccesible, symlinks/alias, `&#X`, sin `;`) |
 | Progreso y Curso Git | `node --test scripts/progress.test.cjs` / `scripts/git-course.test.cjs` | **`3/3`** y **`23/23` aprobadas (`fail: 0`)** |
-| CI dual (`H-066`) | `.github/workflows/checks.yml` (`ubuntu-latest`) | Configurada ejecución paralela Python + Node.js (disparo al publicar en `origin/main`; `.py` conservados hasta autorización) |
+| CI dual (`H-066`) | `.github/workflows/checks.yml` (matriz `ubuntu-latest` + `windows-latest`) | Run `#25` (`e70801b`): **falló** `validators.test.cjs` en Linux (restauración de permisos en `t.after` tras `rmSync`). Run `#26` (`bbee0c3`): **`success`** en Linux y Windows para los `4` validadores Python, los `4` Node.js y `progress.test.cjs`. La API solo expone la conclusión por paso (logs requieren permisos de administrador) |
 | Curso modelo (`ESTANDARES.md`) | [ESTANDARES.md](ESTANDARES.md) (§5) | Estándares consolidados para futuros cursos sin modificar otros cursos ni crear etiqueta `git-github-v1.0.0` |
 
 ---

@@ -93,10 +93,6 @@ CURSO_DESARROLLO_WEB/
      ```powershell
      npx serve .
      ```
-   - Con **Python**:
-     ```powershell
-     python -m http.server 8080
-     ```
 4. **Para ejecutar prácticas de Node.js en terminal:**
    ```powershell
    node "NODE/02. Fundamentos/index.js"
@@ -118,21 +114,21 @@ Abre [el gestor local](http://127.0.0.1:3000/). Desde esa pantalla, **Portal** a
 
 ## Validaciones frontend
 
-Ejecuta estos comandos desde la raíz con Python 3.12 o superior y Node.js 22 o superior.
+Ejecuta estos comandos desde la raíz con Node.js 22 o superior.
 
 ```powershell
-python -B scripts/check-links.py
-python -B scripts/validate-catalog.py
-python -B scripts/check-frontend-syntax.py
-python -B -m unittest discover -s scripts
+node scripts/check-links.cjs
+node scripts/validate-catalog.cjs
+node scripts/check-frontend-syntax.cjs
+node --test scripts/validators.test.cjs
 node --test scripts/progress.test.cjs
 ```
 
 El verificador admite `--base-path /nombre-del-sitio/` para rutas absolutas en publicaciones bajo un prefijo. Las referencias externas y los ejemplos dinámicos se registran como omitidos. Los destinos locales rotos generan un código de salida distinto de cero.
 
-El catálogo de Academia (`RESOURCES COURSE/academy/catalog.json`) se verifica en vivo ejecutando `python -B scripts/validate-catalog.py` (en la línea base `b82a582`: `90` guías, `60` prácticas y `34` proyectos). Las lecciones y demostraciones se enlazan desde el portal y los módulos. `offline` indica que la actividad principal puede funcionar sin internet con una copia local servida por HTTP cuando corresponda. Las fuentes, iconos externos y APIs de terceros pueden requerir conexión.
+El catálogo de Academia (`RESOURCES COURSE/academy/catalog.json`) se verifica en vivo ejecutando `node scripts/validate-catalog.cjs` (en la línea base `b82a582`: `90` guías, `60` prácticas y `34` proyectos). Las lecciones y demostraciones se enlazan desde el portal y los módulos. `offline` indica que la actividad principal puede funcionar sin internet con una copia local servida por HTTP cuando corresponda. Las fuentes, iconos externos y APIs de terceros pueden requerir conexión.
 
-GitHub Actions ejecuta estas cinco comprobaciones frontend en un trabajo independiente. El trabajo existente de Node.js conserva su configuración.
+GitHub Actions ejecuta estas cinco comprobaciones y las suites del curso de Git en una matriz de Linux y Windows. El trabajo del Gestor de Tareas se ejecuta en Linux.
 
 ### Prueba funcional en navegador
 

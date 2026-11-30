@@ -49,10 +49,14 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Ejecutar validadores locales del curso
         run: |
-          python -B scripts/check-links.py
-          python -B scripts/validate-catalog.py
+          node scripts/check-links.cjs
+          node scripts/validate-catalog.cjs
 ```
 
 | Clave YAML | Función |
@@ -112,20 +116,20 @@ Puedes practicar el principio de diagnóstico de CI **sin internet** ejecutando 
 ### Opción A — Windows PowerShell 5.1
 ```powershell
 # Ejecuta el verificador de enlaces del curso en tu copia local
-python -B scripts/check-links.py
+node scripts/check-links.cjs
 Write-Host "Código de salida check-links: $LASTEXITCODE"
 
 # Ejecuta el validador de sintaxis frontend
-python -B scripts/check-frontend-syntax.py
+node scripts/check-frontend-syntax.cjs
 Write-Host "Código de salida check-frontend-syntax: $LASTEXITCODE"
 ```
 
 ### Opción B — Git Bash / Linux / macOS
 ```bash
-python -B scripts/check-links.py
+node scripts/check-links.cjs
 echo "Código de salida check-links: $?"
 
-python -B scripts/check-frontend-syntax.py
+node scripts/check-frontend-syntax.cjs
 echo "Código de salida check-frontend-syntax: $?"
 ```
 
@@ -141,7 +145,7 @@ echo "Código de salida check-frontend-syntax: $?"
 
 ## 7. Ejercicios, retos y autoevaluación
 
-1. **Diagnóstico:** Un workflow falla en un job con código de salida `1` tras un PR externo. El paso de `checkout` pasó y falló el paso de `check-links.py` por una ruta rota. ¿Debes dar permisos de escritura al `GITHUB_TOKEN`?
+1. **Diagnóstico:** Un workflow falla en un job con código de salida `1` tras un PR externo. El paso de `checkout` pasó y falló el paso de `check-links.cjs` por una ruta rota. ¿Debes dar permisos de escritura al `GITHUB_TOKEN`?
 2. **Reto práctico:** Inspecciona el workflow real del repositorio en `.github/workflows/` para observar cómo separa permisos, jobs y validaciones.
 3. **Autoevaluación:**
    - ¿Qué diferencia hay entre `uses:` y `run:` dentro de un `step`?
@@ -151,7 +155,7 @@ echo "Código de salida check-frontend-syntax: $?"
 
 ## 8. Solucionario separado
 
-- **Diagnóstico 1:** **No.** El error es una ruta rota detectada por `check-links.py` (código `1`), no falta de permisos. Se reproduce localmente, se corrige la ruta y se mantiene el mínimo privilegio (`contents: read`).
+- **Diagnóstico 1:** **No.** El error es una ruta rota detectada por `check-links.cjs` (código `1`), no falta de permisos. Se reproduce localmente, se corrige la ruta y se mantiene el mínimo privilegio (`contents: read`).
 - **Reto 2:** El workflow real ejecuta validadores reproducibles en local con permisos acotados.
 - **Autoevaluación 3:** `uses:` invoca una acción reutilizable; `run:` ejecuta comandos directos de shell. `pull_request_target` corre en el contexto privilegiado del repositorio base con acceso a secretos; ejecutar código no confiable de un fork allí puede exponer esos secretos.
 

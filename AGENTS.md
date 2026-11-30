@@ -31,14 +31,14 @@ Toda coordinación entre **ChatGPT** y **Antigravity** se registra en `Documenta
 - Nunca incluir credenciales reales, tokens o datos personales.
 - No ejecutar comandos destructivos sobre el repositorio principal; las pruebas destructivas de Git se ejecutan exclusivamente en carpetas temporales desechables (`os.tmpdir()`).
 - Trabajar en rama independiente salvo autorización explícita del propietario para trabajar directamente en `main` (`D-001`).
-- No eliminar archivos ni rutas antiguas sin verificar sus dependencias y referencias (`scripts/check-links.py`, `scripts/validate-catalog.py`).
+- No eliminar archivos ni rutas antiguas sin verificar sus dependencias y referencias (`scripts/check-links.cjs`, `scripts/validate-catalog.cjs`).
 
 ## 6. Protocolo de validación y entrega
 Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y registrar resultados reales por separado (sin marcar como resueltas las pruebas no ejecutadas):
-- `python -B scripts/check-links.py`
-- `python -B scripts/validate-catalog.py`
-- `python -B scripts/check-frontend-syntax.py`
-- `python -B -m unittest discover -s scripts`
+- `node scripts/check-links.cjs`
+- `node scripts/validate-catalog.cjs`
+- `node scripts/check-frontend-syntax.cjs`
+- `node --test scripts/validators.test.cjs`
 - `node --test scripts/progress.test.cjs`
 - `node --test scripts/git-course.test.cjs`
 - `node --test scripts/git-labs.test.cjs` (fuera de sandbox si aplica)

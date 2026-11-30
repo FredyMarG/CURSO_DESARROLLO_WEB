@@ -15,7 +15,6 @@ jobs:
       - run: node --test NODE/Proyectos/Tareas/tests/tareas.test.js
 
   frontend:
-    # Matriz temporal (Auditoría 18, H-066): mismos validadores Python y Node.js en Linux y Windows.
     strategy:
       fail-fast: false
       matrix:
@@ -26,15 +25,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -B scripts/check-links.py
       - run: node scripts/check-links.cjs
-      - run: python -B scripts/validate-catalog.py
       - run: node scripts/validate-catalog.cjs
-      - run: python -B scripts/check-frontend-syntax.py
       - run: node scripts/check-frontend-syntax.cjs
-      - run: python -B -m unittest discover -s scripts
       - run: node --test scripts/validators.test.cjs
       - run: node --test scripts/progress.test.cjs
+      - run: node --test scripts/git-course.test.cjs
+      - run: node --test scripts/git-labs.test.cjs

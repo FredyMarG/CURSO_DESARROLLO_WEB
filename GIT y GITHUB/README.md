@@ -68,4 +68,4 @@ La prueba de navegador usa un perfil temporal y sirve la plataforma bajo un pref
 
 Las normas permanentes de colaboración y calidad ya están activas en [AGENTS.md](../AGENTS.md) y en el sistema centralizado de gestión en [Documentacion/Gestion/](../Documentacion/Gestion/ESTADO.md) (`ESTANDARES.md`, `ESTADO.md`, `DECISIONES.md`, `AUDITORIAS.md`, `TAREAS.md`).
 
-Las herramientas Python globales siguen siendo `scripts/check-links.py`, `scripts/validate-catalog.py`, `scripts/check-frontend-syntax.py` y sus pruebas. La futura migración a Node.js comparará enlaces, advertencias, JSON, módulos JavaScript, códigos de salida y casos de regresión antes de sustituirlas. Tras la migración estructural (`2dac90e`), `validate-catalog.py` valida `185` entradas (`90` guías, `60` ejercicios, `35` proyectos) con `0` errores y `0` advertencias.
+Ejecuta los validadores compartidos desde la raíz del repositorio con Node.js 22 o superior. Los scripts son `scripts/check-links.cjs`, `scripts/validate-catalog.cjs` y `scripts/check-frontend-syntax.cjs`. Ejecuta `node --test scripts/validators.test.cjs` para comprobar los casos de regresión de los validadores.

@@ -108,7 +108,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python -B scripts/check-links.py</code></pre>
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check-links.cjs</code></pre>
             </div>
         </section>
 
@@ -223,10 +226,10 @@ jobs:
                     <div class="quiz-feedback" role="status"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Exacto: primero se lee el log del primer paso fallido y se reproduce localmente." data-err="Aumentar permisos a write no repara un enlace roto o un fallo de datos.">
-                    <div class="quiz-q-title">2. El paso de checkout pasó, pero check-links.py falló con salida 1 por una ruta inexistente. ¿Qué haces?</div>
+                    <div class="quiz-q-title">2. El paso de checkout pasó, pero check-links.cjs falló con salida 1 por una ruta inexistente. ¿Qué haces?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Dar permiso de escritura al GITHUB_TOKEN</button>
-                        <button class="quiz-option" data-opt="b">Reproducir check-links.py en local y corregir la ruta rota</button>
+                        <button class="quiz-option" data-opt="b">Reproducir check-links.cjs en local y corregir la ruta rota</button>
                         <button class="quiz-option" data-opt="c">Cambiar el evento a pull_request_target</button>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
@@ -235,7 +238,7 @@ jobs:
                     <div class="quiz-q-title">3. ¿Cuál es la diferencia entre uses: y run: en un step?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Ninguna, son alias</button>
-                        <button class="quiz-option" data-opt="b">uses ejecuta Python y run ejecuta HTML</button>
+                        <button class="quiz-option" data-opt="b">uses configura los permisos y run selecciona el sistema operativo</button>
                         <button class="quiz-option" data-opt="c">uses invoca una acción reutilizable; run ejecuta comandos de shell</button>
                     </div>
                     <div class="quiz-feedback" role="status"></div>

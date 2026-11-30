@@ -57,3 +57,7 @@
 
 ## D-004 — Conteos dinámicos del catálogo (`H-012`)
 - **Decisión:** Usar `python -B scripts/validate-catalog.py` como fuente viva de conteo de `catalog.json`.
+
+## D-005 — Retirar los validadores Python (Auditoría 19, H-008 y H-066)
+
+El propietario aprobó la retirada tras la CI dual verde del commit auditado en Linux y Windows. Esta decisión sucede a D-003 y actualiza D-004. El comando vigente para el catálogo es **node scripts/validate-catalog.cjs**. Los validadores y laboratorios se ejecutan con Node.js y la matriz conserva ambos sistemas. Los enlaces a archivos de Python retirados apuntan al commit auditado para preservar el inventario histórico.

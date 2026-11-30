@@ -271,8 +271,8 @@ test('el subconjunto del inspector coincide con Git para anclaje, negación y re
 
 test('pipeline local reproduce un enlace roto y comprueba que corregirlo restaura la salida 0', t => {
     const { repo, file } = lab(t);
-    const checker = path.join(__dirname, 'check-links.py');
-    const validate = () => spawnSync(process.env.PYTHON || 'python', ['-B', '-X', 'utf8', checker, '--root', repo],
+    const checker = path.join(__dirname, 'check-links.cjs');
+    const validate = () => spawnSync(process.execPath, [checker, '--root', repo],
         { encoding: 'utf8' });
     file(repo, 'index.html', '<a href="detalle.html">Detalle</a>');
     const failed = validate();

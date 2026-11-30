@@ -235,5 +235,57 @@
 |---|---|---|---|
 | `H-064` | Seguridad y fiabilidad del inventario: impedir lectura de archivos externos por symlink, evitar que alias de directorio oculten rutas reales, diferenciar raíz vacía de inexistente/inaccesible y no devolver éxito con errores de acceso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `inventory()` prioriza entradas reales sobre enlaces, bloquea symlinks de archivo externos, expone `rootAccessible` y `accessErrors` propagados a `errors`; pruebas negativas en `validators.test.cjs` |
 | `H-065` | Entidades HTML: `&#X...;` con `X` mayúscula, numéricas y heredadas sin `;`, contraste con `HTMLParser`/`html.unescape` de Python y documentación de diferencias aceptadas | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `decodeHtmlEntities()` soporta `&#X...`, numéricas/heredadas sin `;` y protección `?a=1&amp=2`; diferencias documentadas en `PLAN_MIGRACION_PYTHON.md` §9 |
-| `H-066` | Compatibilidad multiplataforma y CI dual temporal en `.github/workflows/checks.yml` ejecutando Python y Node.js antes de retirar `.py` | **EN CURSO** | Ejecución real `#25` (`e70801b`, run `46349674633`): job `frontend` en `ubuntu-latest` **falló** en `node --test scripts/validators.test.cjs` (los `3` validadores Python, los `3` Node.js y `unittest` pasaron; `progress.test.cjs` se omitió). Causa identificada: el hook `t.after` que restauraba permisos del directorio `0o000` se ejecutaba después del `rmSync` del fixture (orden de registro). Corregido con `try/finally`; añadida matriz `ubuntu-latest` + `windows-latest`. Pendiente de nueva ejecución verde |
+| `H-066` | Compatibilidad multiplataforma y CI dual temporal en `.github/workflows/checks.yml` ejecutando Python y Node.js antes de retirar `.py` | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Ejecución real `#25` (`e70801b`, run `46349674633`): job `frontend` en `ubuntu-latest` **falló** en `node --test scripts/validators.test.cjs` (los `3` validadores Python, los `3` Node.js y `unittest` pasaron; `progress.test.cjs` se omitió). Causa identificada: el hook `t.after` que restauraba permisos del directorio `0o000` se ejecutaba después del `rmSync` del fixture (orden de registro). Corregido con `try/finally`; añadida matriz `ubuntu-latest` + `windows-latest`. Ejecución real `#26` (`bbee0c3`, run `46349997882`): **`success`** en `checks`, `frontend (ubuntu-latest)` y `frontend (windows-latest)`, con los `8` pasos de validadores (`4` Python + `4` Node.js) y `progress.test.cjs` en `success` en ambos sistemas. **Limitación:** los logs completos exigen permisos de administrador en la API, por lo que la CI solo aporta la conclusión por paso, no los conteos detallados; los conteos comparados proceden de la ejecución local |
 | `ESTANDARES-MOD` | Consolidación de estándares reutilizables del curso modelo en `ESTANDARES.md` sin modificar contenido de otros cursos ni crear la etiqueta `git-github-v1.0.0` | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `ESTANDARES.md` §5 consolidado para `HTML y CSS`, `JavaScript`, `Node.js` y futuros cursos; `.py` conservados hasta autorización |
+
+## Auditoría 19 — Retirada definitiva de Python
+
+- **Rol:** ChatGPT como IA ejecutora. El propietario aprobó técnicamente H-066 y autorizó la retirada sobre el commit bbee0c3269ccf5f4914243142bdcd99c90b2b817. La API de GitHub confirmó `success` para `checks`, `frontend (ubuntu-latest)` y `frontend (windows-latest)` en la [CI dual previa](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46349997882).
+- **H-008 / H-066:** retirados los cuatro validadores y pruebas de Python inventariados en el [plan histórico](PLAN_MIGRACION_PYTHON.md). CI emplea Node.js 22 en Linux y Windows. Actualizadas las guías, el módulo 12, el apunte y su copia interactiva, el centro de laboratorios y los ejercicios. La prueba del pipeline ejecuta el validador con el mismo binario de Node.js que ejecuta la suite.
+- **Correcciones detectadas al validar:** cuatro vínculos del plan histórico apuntaban a archivos retirados. Se enlazaron al commit auditado y se repitió el verificador. Chrome falló al iniciar su proceso GPU dentro del sandbox y completó la misma prueba fuera de él.
+
+| Comprobación posterior | Resultado local en Windows |
+|---|---|
+| Enlaces | 0 errores y 2 advertencias de rutas de ejemplo en la plantilla compartida. |
+| Catálogo | 90 guías, 60 ejercicios y 35 proyectos, con 0 errores y 0 advertencias. |
+| Sintaxis frontend | 265 JavaScript y 11 JSON, con 0 errores. |
+| Suites Node.js | 15/15 validadores, 3/3 progreso, 23/23 curso Git, 15/15 laboratorios y 3/3 Gestor de Tareas. |
+| Navegador con la opción Git | 522 comprobaciones superadas, 0 fallidas, 0 errores de navegador y 0 recursos locales faltantes. Incluye regresión del portal, filtros, navegación HTML/CSS, visor y progreso. |
+| Regresión de los demás cursos | Validaciones compartidas de enlaces, catálogo y sintaxis, flujo del portal y suite del Gestor de Tareas. La cobertura funcional se limita a los recorridos existentes. |
+| Copia limpia con Python fuera del PATH | Copia temporal de los archivos versionados, sin instalar dependencias, con Node.js 25.6.0 y Git 2.52.0. `where.exe` confirmó que `python.exe`, `python3.exe` y `py.exe` no estaban en el PATH limitado. Pasaron los tres validadores y 59/59 pruebas. La comprobación aísla el PATH de los procesos en Windows. |
+| GitHub Actions posterior | Pendiente de verificar la ejecución remota de la rama. |
+
+### Evidencia individual de módulos
+
+El recorrido de navegador verificó para cada fila la lectura y el código del apunte, siete láminas de teoría, una respuesta evaluada y su reinicio, los vínculos con la práctica y la ausencia de desbordamiento a 320, 375, 768, 1024 y 1440 px.
+
+| Módulo | Evidencia |
+|---|---|
+| [01 Introducción y configuración](../../GIT%20y%20GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html) | Recorrido y apunte aprobados. |
+| [02 Primer repositorio y commits](../../GIT%20y%20GITHUB/Fundamentos/02-primer-repositorio-y-commits/index.html) | Recorrido y apunte aprobados. |
+| [03 Repositorios remotos y GitHub](../../GIT%20y%20GITHUB/Fundamentos/03-repositorios-remotos-y-github/index.html) | Recorrido y apunte aprobados. |
+| [04 Ramas y merge](../../GIT%20y%20GITHUB/Fundamentos/04-ramas-y-merge/index.html) | Recorrido y apunte aprobados. |
+| [05 Resolución de conflictos](../../GIT%20y%20GITHUB/Intermedio/05-resolucion-de-conflictos/index.html) | Recorrido y apunte aprobados. |
+| [06 Deshacer cambios y stash](../../GIT%20y%20GITHUB/Intermedio/06-deshacer-cambios-y-stash/index.html) | Recorrido y apunte aprobados. |
+| [07 Rebase e historial limpio](../../GIT%20y%20GITHUB/Intermedio/07-rebase-e-historial-limpio/index.html) | Recorrido y apunte aprobados. |
+| [08 Pull requests y colaboración](../../GIT%20y%20GITHUB/Intermedio/08-pull-requests-y-colaboracion/index.html) | Recorrido y apunte aprobados. |
+| [09 Flujos de trabajo y versionado](../../GIT%20y%20GITHUB/Intermedio/09-flujos-de-trabajo-y-versionado/index.html) | Recorrido y apunte aprobados. |
+| [10 Git avanzado](../../GIT%20y%20GITHUB/Avanzado/10-git-avanzado/index.html) | Recorrido y apunte aprobados. |
+| [11 Seguridad y buenas prácticas](../../GIT%20y%20GITHUB/Avanzado/11-seguridad-y-buenas-practicas/index.html) | Recorrido y apunte aprobados. |
+| [12 GitHub Actions y CI](../../GIT%20y%20GITHUB/Avanzado/12-github-actions-y-ci/index.html) | Recorrido y apunte aprobados. El ejercicio 17 de diagnóstico también pasó los controles y el solucionario, y el laboratorio real reprodujo las salidas 1 y 0 del validador Node.js. |
+| [13 Funcionamiento interno](../../GIT%20y%20GITHUB/Avanzado/13-funcionamiento-interno/index.html) | Recorrido y apunte aprobados. |
+
+### Evidencia individual de proyectos
+
+Cada ficha pasó la navegación en navegador. Los casos de la última columna se observaron en ese recorrido o, para el 01, en la suite de Git real.
+
+| Proyecto | Evidencia |
+|---|---|
+| [01 Repositorio personal](../../GIT%20y%20GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html) | Laboratorio real de portafolio: integra dos commits y mantiene el borrador fuera del remoto. |
+| [02 Inspector de .gitignore y Conventional Commits](../../GIT%20y%20GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html) | Reglas de exclusión, rastreo previo, incremento MAJOR y notas. |
+| [03 Simulador de Git Flow](../../GIT%20y%20GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html) | Bloquea publicación sin integración y verifica release, hotfix y trunk. |
+| [04 GitHub Team Collaboration Studio](../../GIT%20y%20GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html) | Bloquea merge sin aprobación, integra tras revisión y CI, y conserva el PR al recargar. |
+| [05 Git Rescue Center](../../GIT%20y%20GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html) | Exige confirmación, rechaza push divergente, conserva el trabajo remoto y recupera un rebase. |
+| [06 Flujo GitHub Completo](../../GIT%20y%20GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html) | Bloquea merge sin aprobación, publica la versión verificada e inicia hotfix conservando la versión. |
+
+**Estado educativo:** pendiente de la aprobación definitiva. La evidencia anterior acredita el comportamiento observado en las pruebas y servirá para revisar la progresión, las explicaciones, los proyectos, los ejercicios, los solucionarios, las evaluaciones y el alcance offline según ESTANDARES.md.
