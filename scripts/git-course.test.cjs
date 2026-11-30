@@ -530,16 +530,39 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
     const hc = 'HTML y CSS/'; // Prefijo del curso siguiente.
     const source = fs.readFileSync(path.join(root, git, 'Recursos/JS/git-hud.js'), 'utf8');
     const htmlSource = fs.readFileSync(path.join(root, hc, 'Ejercicios/html-ejercicios-hud.js'), 'utf8');
-    const routes = [...source.matchAll(/path: '(Ejercicios\/[^']+\/index\.html)'/g)].map(match => git + match[1]);
-    assert.equal(routes.length, 22);
-    routes.push(...['fundamentos','intermedio','avanzado'].map(level => git + 'Evaluaciones/' + level + '.html'));
+    // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
+    const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
+    const routes = [...exerciseIndex.matchAll(/href="((?:Fundamentos|Intermedio|Avanzado)\/[^"\n]+\/index\.html|\.\.\/Evaluaciones\/(?:fundamentos|intermedio|avanzado)\.html)"/g)]
+        .map(([, href]) => new URL(href, 'https://local.invalid/' + encodeURI(git + 'Ejercicios/index.html')).pathname.slice(1))
+        .map(decodeURIComponent);
+    assert.equal(routes.filter(route => route.includes('/Ejercicios/')).length, 22);
+    assert.deepEqual(routes.filter(route => route.includes('/Evaluaciones/')).map(route => path.basename(route)),
+        ['fundamentos.html', 'intermedio.html', 'avanzado.html']);
     routes.push(hc + 'Ejercicios/01. Reto Flexbox y Grid/index.html');
     // El DOM simulado conserva los enlaces creados por el código real, sin sustituir su lógica.
     function render(page, script) {
         const links = [];
-        const makeNode = () => ({appendChild(node) { return node; }, setAttribute() {}, classList: {add() {}}, dataset: {}});
+        const makeNode = () => {
+            // Los controladores montan nodos y suscriben eventos también en imágenes y enlaces de favicon.
+            const children = [];
+            const events = new EventTarget();
+            return {
+                children,
+                appendChild(node) { children.push(node); return node; },
+                append(...nodes) { children.push(...nodes); },
+                // Registra con EventTarget nativo los escuchadores del HUD de HTML/CSS.
+                addEventListener: events.addEventListener.bind(events),
+                get textContent() { return children.map(child => child.textContent).join(''); },
+                set textContent(text) { children.splice(0, children.length, {textContent: text}); },
+                setAttribute(name, value) { this[name] = value; },
+                classList: {add() {}},
+                dataset: {},
+            };
+        };
         const body = makeNode();
-        const document = {body, title: page, querySelector: () => null, createElement(tag) {
+        const head = makeNode();
+        const document = {body, head, title: page, querySelector: () => null,
+            createTextNode: textContent => ({textContent}), createElement(tag) {
             const node = makeNode();
             if (tag === 'a') links.push(node);
             return node;
@@ -548,7 +571,9 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
         return links.map(link => ({
             text: link.textContent,
             target: decodeURIComponent(new URL(link.href, 'https://local.invalid/' + encodeURI(page)).pathname.slice(1)),
-            doc: new URL(link.href, 'https://local.invalid/' + encodeURI(page)).searchParams.get('doc')
+            doc: new URL(link.href, 'https://local.invalid/' + encodeURI(page)).searchParams.get('doc'),
+            // Las flechas son imágenes decorativas y su dirección ya no forma parte de textContent.
+            icon: link.children.find(child => child.alt === '')?.src
         }));
     }
     // Valida cada acceso generado, incluyendo apuntes, índices, portal, anterior y siguiente.
@@ -557,9 +582,14 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
         for (const link of links) {
             assert.ok(fs.existsSync(path.join(root, link.target)), page + ' -> ' + link.target);
             if (link.doc && page.startsWith(git)) assert.ok(fs.existsSync(path.join(root, git, 'Documentacion/apuntes', link.doc)), link.doc);
+            if (link.icon) {
+                const asset = new URL(link.icon, 'https://local.invalid/' + encodeURI(page));
+                assert.equal(asset.origin, 'https://local.invalid');
+                assert.ok(fs.existsSync(path.join(root, decodeURIComponent(asset.pathname.slice(1)))), asset.pathname);
+            }
         }
-        if (i > 0) assert.equal(links.find(link => link.text.startsWith('⬅'))?.target, routes[i - 1], page + ' anterior');
-        if (i < routes.length - 1) assert.equal(links.find(link => link.text.endsWith('➡'))?.target, routes[i + 1], page + ' siguiente');
+        if (i > 0) assert.equal(links.find(link => link.icon?.endsWith('/ui-left.svg'))?.target, routes[i - 1], page + ' anterior');
+        if (i < routes.length - 1) assert.equal(links.find(link => link.icon?.endsWith('/ui-right.svg'))?.target, routes[i + 1], page + ' siguiente');
     });
 });
 

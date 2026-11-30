@@ -3,7 +3,7 @@
  * Propósito: inyectar la barra flotante inferior de navegación (HUD) en ejercicios, evaluaciones
  *   y proyectos de Git y GitHub, conectando Anterior, Apuntes, Índice, Portal y Siguiente.
  * Responsabilidades:
- *   1. Mantener las secuencias ordenadas GIT_PROJECTS (01-08) y GIT_EXERCISES (01-22 + evaluación).
+ *   1. Mantener la secuencia de ocho proyectos y el itinerario de 22 ejercicios con una evaluación al final de cada nivel.
  *   2. Calcular dinámicamente las rutas relativas hacia GIT y GITHUB/ y la raíz de la academia.
  *   3. Construir el HUD de forma segura con createElement/textContent sin innerHTML.
  * Dependencias: window.location.pathname, sessionStorage (cursoProjectScope opcional) y git-hud.css.
@@ -26,14 +26,16 @@
         { path: 'Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html', label: '08. Mantenimiento de múltiples versiones', doc: 'GIT AVANZADO.md' },
     ];
 
-    // Catálogo ordenado de los 22 ejercicios canónicos; las evaluaciones se agregan después.
-    const GIT_EXERCISES = [
+    // Orden pedagógico: cada reto autónomo cierra la práctica de su nivel antes de la evaluación.
+    const GIT_ACTIVITIES = [
         { path: 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html', label: '01. Configuración de Git', doc: 'INTRODUCCION Y CONFIGURACION.md', desc: 'Diagnostica la configuración efectiva de Git, sus ámbitos y el origen de cada ajuste.' },
         { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md', desc: 'Distingue el directorio de trabajo, el índice y HEAD para preparar cambios de forma selectiva.' },
         { path: 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html', label: '03. Simulador Terminal Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Practica commits, ramas y estados del repositorio en una terminal Git simulada.' },
         { path: 'Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html', label: '04. Archivos ignorados y rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Diferencia archivos rastreados, ignorados y pendientes de seguimiento.' },
         { path: 'Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html', label: '05. Fetch, pull y push', doc: 'REMOTOS Y GITHUB.md', desc: 'Compara las operaciones fetch, pull y push para sincronizar repositorios.' },
         { path: 'Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html', label: '06. Comparación de versiones', doc: 'RAMAS Y MERGE.md', desc: 'Compara estados y referencias para identificar qué cambios contiene cada versión.' },
+        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '20. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones de un archivo mediante selección interactiva de fragmentos.' },
+        { path: 'Evaluaciones/fundamentos.html', label: '01. Evaluación de Fundamentos', doc: 'INTRODUCCION Y CONFIGURACION.md' },
         { path: 'Ejercicios/Intermedio/07-estrategias-de-merge/index.html', label: '07. Estrategias de merge', doc: 'RAMAS Y MERGE.md', desc: 'Selecciona una estrategia de integración según el historial de las ramas.' },
         { path: 'Ejercicios/Intermedio/08-ramas-divergentes/index.html', label: '08. Ramas divergentes', doc: 'RAMAS Y MERGE.md', desc: 'Interpreta ramas divergentes y decide cómo integrar cambios sin perder trabajo.' },
         { path: 'Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html', label: '09. Resolución de conflictos', doc: 'RESOLUCION DE CONFLICTOS.md', desc: 'Compara versiones, resuelve conflictos de integración y verifica el resultado.' },
@@ -41,24 +43,15 @@
         { path: 'Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html', label: '11. Recuperación con stash, reset y reflog', doc: 'DESHACER Y STASH.md', desc: 'Recupera cambios y referencias mediante stash, restore, reset y reflog.' },
         { path: 'Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html', label: '12. Rebase y preparación de pull requests', doc: 'REBASE E HISTORIAL.md', desc: 'Organiza el historial de una rama privada y prepara una revisión de cambios.' },
         { path: 'Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html', label: '13. Conventional Commits y SemVer', doc: 'FLUJOS Y VERSIONADO.md', desc: 'Aplica Conventional Commits y determina versiones mediante SemVer.' },
+        { path: 'Ejercicios/Intermedio/21-revision-de-pull-request/index.html', label: '21. Revisión de cambios y Pull Request', doc: 'PULL REQUESTS.md', desc: 'Revisa cambios de una rama y prepara observaciones justificadas para un pull request.' },
+        { path: 'Evaluaciones/intermedio.html', label: '02. Evaluación de Intermedio', doc: 'RESOLUCION DE CONFLICTOS.md' },
         { path: 'Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html', label: '14. Investigación con blame y grep', doc: 'GIT AVANZADO.md', desc: 'Investiga el origen de cambios y localiza contenido con blame y grep.' },
         { path: 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html', label: '15. Cherry-pick y Git bisect', doc: 'GIT AVANZADO.md', desc: 'Selecciona commits y localiza regresiones mediante búsqueda binaria.' },
         { path: 'Ejercicios/Avanzado/16-proteccion-de-secretos/index.html', label: '16. Protección de secretos', doc: 'SEGURIDAD Y BUENAS PRACTICAS.md', desc: 'Identifica secretos y decide cómo proteger el historial y las credenciales.' },
         { path: 'Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html', label: '17. Diagnóstico de GitHub Actions', doc: 'GITHUB ACTIONS Y CI.md', desc: 'Diagnostica fallos de integración continua y distingue sus posibles causas.' },
         { path: 'Ejercicios/Avanzado/18-objetos-internos-de-git/index.html', label: '18. Objetos internos de Git', doc: 'FUNCIONAMIENTO INTERNO.md', desc: 'Inspecciona objetos, referencias e índice para entender el funcionamiento interno de Git.' },
         { path: 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', label: '19. Diagnóstico de staging, remoto y worktree', doc: 'FUNCIONAMIENTO INTERNO.md', desc: 'Diagnostica incidentes de staging, remotos y worktree sin perder cambios.' },
-        // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
-        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '20. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones de un archivo mediante selección interactiva de fragmentos.' },
-        // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
-        { path: 'Ejercicios/Intermedio/21-revision-de-pull-request/index.html', label: '21. Revisión de cambios y Pull Request', doc: 'PULL REQUESTS.md', desc: 'Revisa cambios de una rama y prepara observaciones justificadas para un pull request.' },
-        // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
         { path: 'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', label: '22. Bisect con revisiones no clasificables', doc: 'GIT AVANZADO.md', desc: 'Investiga regresiones cuando algunas revisiones no pueden clasificarse.' },
-    ];
-
-    // Las evaluaciones tienen su propio itinerario para no intercalar exámenes entre ejercicios.
-    const GIT_ASSESSMENTS = [
-        { path: 'Evaluaciones/fundamentos.html', label: '01. Evaluación de Fundamentos', doc: 'INTRODUCCION Y CONFIGURACION.md' },
-        { path: 'Evaluaciones/intermedio.html', label: '02. Evaluación de Intermedio', doc: 'RESOLUCION DE CONFLICTOS.md' },
         { path: 'Evaluaciones/avanzado.html', label: '03. Evaluación integradora', doc: 'GIT AVANZADO.md' },
     ];
 
@@ -77,7 +70,7 @@
     const isExercise = /^(ejercicios|evaluaciones)\//i.test(relFromGit);
     // Selecciona la lista de navegación correspondiente al tipo de vista.
     const isAssessment = /^Evaluaciones\//i.test(relFromGit); // Distingue el recorrido de las evaluaciones.
-    const list = isExercise ? [...GIT_EXERCISES, ...GIT_ASSESSMENTS] : GIT_PROJECTS; // Un solo itinerario enlaza ejercicios y evaluaciones en ambos sentidos.
+    const list = isExercise ? GIT_ACTIVITIES : GIT_PROJECTS; // Las evaluaciones enlazan el cierre de un nivel con el siguiente.
     // Busca la posición exacta de la página actual comparando sin distinguir mayúsculas/minúsculas.
     const curIdx = list.findIndex(item => item.path.toLowerCase() === relFromGit.toLowerCase());
     // Obtiene el descriptor del elemento actual o null si no figura en la lista.
@@ -199,23 +192,21 @@
     const titleEl = document.createElement('span');
     // La clase separa visualmente el nombre de la actividad de los enlaces de navegación.
     titleEl.className = 'ej-hud-title';
-    // textContent evita interpretar etiquetas HTML; document.title sirve de respaldo para páginas no catalogadas.
-    // Usa la marca tecnológica local en lugar del emoji de la cápsula.
+    // El icono es decorativo porque el nombre de la actividad ya aparece a su lado.
     const techMark = document.createElement('img');
-    techMark.className = 'course-nav-icon course-tech-mark';
-    // Reutiliza la imagen sólida de Flaticon de la pestaña, con respaldo local.
+    techMark.className = 'course-nav-icon course-tech-mark'; // Comparte tamaño y alineación con los otros iconos del HUD.
+    // Reconoce contenidos de colaboración en GitHub por su etiqueta; el resto de actividades usan el rombo de Git.
     const tabIconName = /github|pull.requests?/i.test(current?.label || '') ? 'github' : 'git';
-    const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"528/528257","css3":"528/528255","js":"10868/10868443","node":"5968/5968322"}; // Marcas sólidas de Flaticon.
-    const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg'); // Respaldo local.
-    techMark.addEventListener('error', () => { techMark.src = localIcon; }, { once: true }); // Recupera el SVG cuando no hay conexión.
-    techMark.src = ['git','html5','css3','js'].includes(tabIconName) ? localIcon : 'https://cdn-icons-png.flaticon.com/512/' + iconIds[tabIconName] + '.png'; // Imagen tecnológica sin marco añadido.
-    techMark.alt = '';
-    // La pestaña comparte el mismo símbolo que identifica la actividad.
+    // Resuelve el SVG desde la raíz del portal y codifica los espacios para que funcione también desde disco.
+    const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg');
+    techMark.src = localIcon; // Carga directamente el archivo del curso, sin petición externa ni espera de un fallo de red.
+    techMark.alt = ''; // El texto contiguo ya explica el significado de la marca.
+    // Reutiliza el favicon declarado por el HTML, o crea uno en head si esta actividad carece de él.
     const tabLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' });
-    tabLink.addEventListener('error', () => { tabLink.type = 'image/svg+xml'; tabLink.href = localIcon; }, { once: true }); // Respaldo de la pestaña.
-    tabLink.type = ['git','html5','css3','js'].includes(tabIconName) ? 'image/svg+xml' : 'image/png'; // Formato de la marca de Flaticon.
-    tabLink.href = techMark.src; // Evita diferencias entre la pestaña y la barra.
-    techMark.setAttribute('aria-hidden', 'true');
+    tabLink.type = 'image/svg+xml'; // Actualiza el tipo si el favicon que reemplazamos usaba otro formato.
+    tabLink.href = localIcon; // Comparte el archivo con el HUD para que las dos marcas coincidan.
+    techMark.setAttribute('aria-hidden', 'true'); // Oculta el icono del árbol accesible y deja el nombre de la actividad.
+    // Un nodo de texto evita interpretar el nombre como HTML y admite páginas sin registro mediante document.title.
     titleEl.append(techMark, document.createTextNode(current ? current.label : document.title));
     // Coloca primero el nombre de la actividad para dar contexto a los enlaces siguientes.
     hud.appendChild(titleEl);
