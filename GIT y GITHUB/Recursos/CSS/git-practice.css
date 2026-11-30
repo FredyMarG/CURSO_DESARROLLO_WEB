@@ -842,3 +842,61 @@ html:root body .git-practice[data-git-lesson] .git-lesson-reset {
         transition: none; /* Respeta la preferencia de movimiento reducido. */
     }
 }
+
+/* Distribución compacta inspirada en las opciones horizontales de la evaluación. */
+html:root body .git-practice[data-git-lesson] {
+    padding: clamp(12px, 2vw, 18px); /* Reduce el espacio interior sin apretar los controles. */
+    gap: 10px; /* Elimina separaciones verticales innecesarias. */
+    grid-template-columns: minmax(0, 1fr); /* Mantiene una columna segura en pantallas estrechas. */
+    align-items: start; /* Evita estirar los bloques hasta la altura de otros elementos. */
+}
+[data-git-lesson] .git-lesson-heading {
+    gap: 4px; /* Acerca el título a su descripción. */
+}
+[data-git-lesson] .git-lesson-state {
+    padding: 8px 12px; /* Compacta el estado simulado. */
+}
+html:root body .git-practice[data-git-lesson] .git-lesson-actions {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); /* Coloca las decisiones en filas horizontales cuando caben. */
+    gap: 8px; /* Iguala la separación de las opciones. */
+}
+html:root body .git-practice[data-git-lesson] .git-lesson-actions button {
+    min-height: 44px; /* Mantiene la accesibilidad táctil con menos altura. */
+    padding: 8px 10px; /* Reduce el relleno sin ocultar etiquetas largas. */
+}
+[data-git-lesson] .git-lesson-footer {
+    padding-top: 8px; /* Acerca las acciones secundarias a las decisiones. */
+    align-items: center; /* Alinea el reinicio y el acceso relacionado. */
+}
+[data-git-lesson] .git-lesson-feedback:empty {
+    display: none; /* Evita reservar una fila para mensajes todavía inexistentes. */
+}
+@media (min-width: 900px) {
+    html:root body .git-practice[data-git-lesson] {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* Separa el contexto de las decisiones en escritorio. */
+    }
+    [data-git-lesson] .git-lesson-heading {
+        grid-column: 1; /* Sitúa el título en la columna izquierda. */
+        grid-row: 1; /* Alinea el título con el objetivo. */
+    }
+    [data-git-lesson] .git-lesson-progress {
+        grid-column: 1; /* Mantiene el progreso junto al contexto. */
+        grid-row: 2; /* Coloca el progreso debajo del título. */
+    }
+    [data-git-lesson] .git-lesson-state {
+        grid-column: 1; /* Conserva el estado en la columna informativa. */
+        grid-row: 3; /* Sitúa la evidencia debajo del progreso. */
+    }
+    [data-git-lesson] .git-lesson-goal {
+        grid-column: 2; /* Presenta el objetivo encima de las opciones. */
+        grid-row: 1; /* Alinea ambas cabeceras. */
+    }
+    [data-git-lesson] .git-lesson-actions {
+        grid-column: 2; /* Reserva más ancho para las decisiones. */
+        grid-row: 2 / 4; /* Aprovecha el espacio junto al progreso y al estado. */
+    }
+    [data-git-lesson] .git-lesson-feedback,
+    [data-git-lesson] .git-lesson-footer {
+        grid-column: 1 / -1; /* Extiende los mensajes y controles inferiores por toda la tarjeta. */
+    }
+}
