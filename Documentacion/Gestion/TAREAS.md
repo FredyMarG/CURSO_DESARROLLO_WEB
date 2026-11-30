@@ -203,3 +203,8 @@ Rol: IA pedagógica y técnica. Se precisan comentarios sobre análisis de coman
 ### H-081 — HTML y CSS de Fundamentos 01 y 02
 
 Rol: IA pedagógica y técnica. Se revisaron y precisaron comentarios de los cuatro archivos locales HTML y CSS de los dos primeros módulos: orden de ejecución defer, data-jump, semántica de details/summary, tablas y pre/code, auto-fit, minmax, Flexbox, gap y opacidad. No se modificaron declaraciones ni comportamiento. CI de 232eb6d y d70d61d concluida correctamente; la revisión 02ffa81 estaba en curso al iniciar la intervención. La inspección no certifica la totalidad de H-081; quedan otros módulos, ejercicios, proyectos y laboratorios, pruebas del commit y los pendientes H-082/H-083.
+
+
+### H-081 — módulos 03 a 06
+
+Rol: IA pedagógica y técnica. Se precisaron comentarios HTML sobre idioma, viewport, defer, atributos de datos, navegación, controles de ramas, resolución de conflictos y recuperación. Cambios únicamente documentales. CI de 02ffa81 aprobada; 5e89e63 estaba en ejecución al consultar. Pendiente validar el nuevo commit y continuar la inspección exhaustiva. H-082 y H-083 permanecen abiertos.

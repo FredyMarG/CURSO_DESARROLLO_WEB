@@ -1,20 +1,21 @@
 ﻿<!doctype html>
+<!-- lang declara el idioma del documento para pronunciación, corrección lingüística y tecnologías de asistencia. -->
 <html lang="es">
 <head>
     <!-- Codificación UTF-8 para tildes, ñ y emojis -->
     <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <!-- width=device-width ajusta el viewport CSS al dispositivo; initial-scale=1 establece la escala inicial sin impedir el zoom. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Metadato descriptivo del módulo -->
     <meta name="description" content="Ramas y Merge — Trabaja en nuevas funcionalidades sin romper main: domina branch, switch, checkout -b, fast-forward y merge de 3 vías." />
     <title>Ramas y Merge — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- defer permite descargar el motor mientras se analiza HTML y ejecutarlo cuando el DOM ya contiene las diapositivas y controles. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Los scripts clásicos defer conservan el orden del documento: la capa de mejoras se ejecuta después del motor de diapositivas. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
@@ -23,6 +24,7 @@
     <!-- Carga la hoja de práctica desde la cabecera para descubrir antes sus importaciones locales. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
 </head>
+<!-- data-git-module identifica el módulo para recuperar el último acceso; mode-presentation activa la vista inicial. -->
 <body data-git-module="04. Ramas y Merge" class="mode-presentation">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -34,6 +36,7 @@
             <span class="brand-badge">GIT & GITHUB · MÓDULO 04</span>
             <div class="brand-title"><span>🌿</span><span>Ramas y Merge</span></div>
         </div>
+        <!-- El motor actualiza progressBar como indicador visual y slideIndicator como contador de posición. No representan aprobación del curso. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
             <div class="progress-label" id="slideIndicator">1 / 10</div>
@@ -53,6 +56,7 @@
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Ramas y Merge">
             <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <!-- details y summary proporcionan un desplegable nativo; los enlaces conducen a prácticas relativas al directorio de este módulo. -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Antes:</strong> Leer un commit y reconocer la rama local y la remota.</p>
@@ -66,6 +70,7 @@
                 </div>
                 <h1 class="hero-title">Ramas y Merge</h1>
                 <p class="hero-subtitle">Trabaja en nuevas funcionalidades sin romper main: domina branch, switch, checkout -b, fast-forward y merge de 3 vías.</p>
+                <!-- data-jump identifica el destino numérico que procesa el motor; las clases de la rejilla definen la presentación. -->
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">🌱</div>
@@ -195,11 +200,13 @@ git merge --no-ff feature/carrito</code></pre>
             </div>
             <div class="glass-card">
                 <div class="git-sim-actions">
+      <!-- Los identificadores brCreate, brCommitFeat, brCommitMain y brMerge conectan controles con git-module-demos.js; type=button evita un envío de formulario. -->
       <button type="button" class="preset-btn" id="brCreate">1. switch -c feat/ui</button>
       <button type="button" class="preset-btn" id="brCommitFeat">2. Commit en feat/ui</button>
       <button type="button" class="preset-btn" id="brCommitMain">Commit paralelo en main</button>
       <button type="button" class="preset-btn" id="brMerge">3. switch main + merge</button>
     </div>
+    <!-- brOut recibe la representación textual del grafo simulado; no consulta un repositorio Git real. -->
     <div id="brOut" class="code-box git-sim-state"></div>
             </div>
         </section>

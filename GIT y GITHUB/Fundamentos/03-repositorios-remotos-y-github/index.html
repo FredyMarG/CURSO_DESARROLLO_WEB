@@ -1,20 +1,21 @@
 <!doctype html>
+<!-- lang declara el idioma del documento para pronunciación, corrección lingüística y tecnologías de asistencia. -->
 <html lang="es">
 <head>
     <!-- Codificación UTF-8 para tildes, ñ y emojis -->
     <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <!-- width=device-width ajusta el viewport CSS al dispositivo; initial-scale=1 establece la escala inicial sin impedir el zoom. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Metadato descriptivo del módulo -->
     <meta name="description" content="Repositorios Remotos y GitHub — Conecta tu proyecto local con GitHub: crea repositorios, clona proyectos, gestiona origin y domina push, pull y fetch." />
     <title>Repositorios Remotos y GitHub — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- defer permite descargar el motor mientras se analiza HTML y ejecutarlo cuando el DOM ya contiene las diapositivas y controles. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Los scripts clásicos defer conservan el orden del documento: la capa de mejoras se ejecuta después del motor de diapositivas. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
@@ -23,6 +24,7 @@
     <!-- Carga la hoja de práctica desde la cabecera para descubrir antes sus importaciones locales. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
 </head>
+<!-- data-git-module identifica el módulo para recuperar el último acceso; mode-presentation activa la vista inicial. -->
 <body data-git-module="03. Repositorios Remotos y GitHub" class="mode-presentation">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -34,6 +36,7 @@
             <span class="brand-badge">GIT & GITHUB · MÓDULO 03</span>
             <div class="brand-title"><span>☁️</span><span>Repositorios Remotos y GitHub</span></div>
         </div>
+        <!-- El motor actualiza progressBar como indicador visual y slideIndicator como contador de posición. No representan aprobación del curso. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
             <div class="progress-label" id="slideIndicator">1 / 10</div>
@@ -53,6 +56,7 @@
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Repositorios Remotos y GitHub">
             <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <!-- details y summary proporcionan un desplegable nativo; los enlaces conducen a prácticas relativas al directorio de este módulo. -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Antes:</strong> Crear commits y leer su historial local.</p>
@@ -66,6 +70,7 @@
                 </div>
                 <h1 class="hero-title">Repositorios Remotos y GitHub</h1>
                 <p class="hero-subtitle">Conecta tu proyecto local con GitHub: crea repositorios, clona proyectos, gestiona origin y domina push, pull y fetch.</p>
+                <!-- data-jump identifica el destino numérico que procesa el motor; las clases de la rejilla definen la presentación. -->
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">🔗</div>
@@ -151,6 +156,7 @@ npm install   # Recuerda: node_modules NO se sube a GitHub</code></pre>
             </div>
             <div class="glass-card">
                 <p class="git-slide-intro">Si la rama remota contiene commits que tu rama local no incluye, el remoto rechaza el push. Descarga las referencias y comprueba si solo vas por detrás o si ambos historiales avanzaron.</p>
+        <!-- pre conserva saltos y espacios del ejemplo; code identifica comandos de terminal que se muestran como texto, sin ejecutarse en el navegador. -->
         <pre class="code-box"><code>git fetch origin
 git log --oneline --left-right HEAD...origin/main</code></pre>
         <p><code>--oneline</code> resume cada commit. <code>--left-right</code> marca con <code>&lt;</code> los commits que solo están en tu rama (<code>HEAD</code>) y con <code>&gt;</code> los que solo están en <code>origin/main</code>. Los tres puntos seleccionan los commits exclusivos de ambos lados.</p>

@@ -1,20 +1,21 @@
 ﻿<!doctype html>
+<!-- lang declara el idioma del documento para pronunciación, corrección lingüística y tecnologías de asistencia. -->
 <html lang="es">
 <head>
     <!-- Codificación UTF-8 para tildes, ñ y emojis -->
     <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <!-- width=device-width ajusta el viewport CSS al dispositivo; initial-scale=1 establece la escala inicial sin impedir el zoom. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Metadato descriptivo del módulo -->
     <meta name="description" content="Resolución de Conflictos — Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt; y cómo resolverlos paso a paso." />
     <title>Resolución de Conflictos — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- defer permite descargar el motor mientras se analiza HTML y ejecutarlo cuando el DOM ya contiene las diapositivas y controles. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <!-- El script externo se ejecuta después de analizar el HTML. El orden permite encontrar los controles y sus dependencias. -->
+    <!-- Los scripts clásicos defer conservan el orden del documento: la capa de mejoras se ejecuta después del motor de diapositivas. -->
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Registra solo el último tema de este curso. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
@@ -23,6 +24,7 @@
     <!-- Carga la hoja de práctica desde la cabecera para descubrir antes sus importaciones locales. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
 </head>
+<!-- data-git-module identifica el módulo para recuperar el último acceso; mode-presentation activa la vista inicial. -->
 <body data-git-module="05. Resolucion de Conflictos" class="mode-presentation">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -34,6 +36,7 @@
             <span class="brand-badge">GIT & GITHUB · MÓDULO 05</span>
             <div class="brand-title"><span>⚔️</span><span>Resolución de Conflictos</span></div>
         </div>
+        <!-- El motor actualiza progressBar como indicador visual y slideIndicator como contador de posición. No representan aprobación del curso. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
             <div class="progress-label" id="slideIndicator">1 / 10</div>
@@ -53,6 +56,7 @@
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Resolución de Conflictos">
             <!-- El repaso opcional explicita la dependencia sin alargar la diapositiva inicial. -->
+            <!-- details y summary proporcionan un desplegable nativo; los enlaces conducen a prácticas relativas al directorio de este módulo. -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Antes:</strong> Identificar la base común y entender una fusión.</p>
@@ -66,6 +70,7 @@
                 </div>
                 <h1 class="hero-title">Resolución de Conflictos</h1>
                 <p class="hero-subtitle">Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores <<<<<<< ======= >>>>>>> y cómo resolverlos paso a paso.</p>
+                <!-- data-jump identifica el destino numérico que procesa el motor; las clases de la rejilla definen la presentación. -->
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
                         <div class="hero-card-icon">❓</div>
@@ -190,12 +195,14 @@ git add package-lock.json</code></pre>
             </div>
             <div class="glass-card">
                 <p>La práctica exige retirar los marcadores antes de preparar el archivo. En Git real puedes comprobarlos con <code>git diff --cached --check</code>.</p>
+                <!-- Las entidades &lt; y &gt; permiten representar los marcadores de conflicto como texto literal sin interpretarlos como etiquetas HTML. -->
                 <pre class="code-box" id="confPreview">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 const titulo = "Curso Node.js";
 &#61;======
 const titulo = "Curso Full Stack + Git";
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/git</pre>
     <div class="git-sim-actions-top">
+      <!-- data-pick transporta la decisión al controlador: current, incoming o both; editar y preparar la resolución son acciones distintas. -->
       <button type="button" class="preset-btn" data-pick="current">Aceptar Actual (HEAD)</button>
       <button type="button" class="preset-btn" data-pick="incoming">Aceptar Entrante (feat/git)</button>
       <button type="button" class="preset-btn" data-pick="both">Combinar Ambas</button>
@@ -203,6 +210,7 @@ const titulo = "Curso Full Stack + Git";
       <button type="button" class="preset-btn" id="confFinish">Confirmar merge</button>
       <button type="button" class="preset-btn" id="confRestart">Reiniciar</button>
     </div>
+    <!-- role=status permite comunicar el resultado de la resolución a tecnologías de asistencia sin desplazar el foco. -->
     <div id="confStatus" role="status" class="git-sim-feedback"></div>
             </div>
         </section>
