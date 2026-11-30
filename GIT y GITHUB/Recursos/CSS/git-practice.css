@@ -482,6 +482,59 @@ body.git-course-page {
 }
 
 /* Guía de ejercicios Git: presentación exclusiva de este índice. */
+body.git-course-page.git-exercise-index {
+    margin: 0; /* Elimina el margen exterior predeterminado del navegador. */
+    padding-bottom: 0; /* No reserva espacio para un HUD que este índice no utiliza. */
+}
+.git-course-page.git-exercise-index .git-practice {
+    box-sizing: border-box; /* Incluye borde y relleno dentro del ancho declarado. */
+    width: min(calc(100% - 2rem), 1220px); /* Iguala el ancho máximo y márgenes laterales del portal Git. */
+    margin: 0 auto; /* Centra la página sin sumar márgenes verticales heredados. */
+    padding: 24px 0 48px; /* Mantiene aire superior e inferior sin duplicar el relleno de las tarjetas. */
+    display: grid; /* Organiza los bloques de la guía en una columna. */
+    gap: 1rem; /* Define una separación única y uniforme entre bloques. */
+    background: transparent; /* Deja visible el fondo entre tarjetas independientes. */
+    border: 0; /* Elimina el borde redundante del contenedor exterior. */
+    border-radius: 0; /* Evita una segunda cápsula alrededor de la página. */
+    box-shadow: none; /* Reserva las sombras para los cuadros individuales. */
+    backdrop-filter: none; /* Evita desenfocar una superficie que ahora es transparente. */
+}
+.git-course-page.git-exercise-index .git-practice > :is(nav, section, p) {
+    margin: 0; /* Delega la separación entre bloques al gap del contenedor. */
+}
+.git-course-page.git-exercise-index .git-practice > nav {
+    padding-bottom: 0; /* Evita sumar relleno inferior a la separación de la cuadrícula. */
+    border-bottom: 0; /* Retira el divisor redundante entre barras. */
+}
+.git-course-page.git-exercise-index .git-practice > section > h2 {
+    margin: 0 0 1rem; /* Alinea el encabezado con el borde interior del panel. */
+}
+.git-course-page.git-exercise-index .course-activity-list {
+    margin: 0; /* El encabezado ya establece la separación superior. */
+}
+.git-course-page.git-exercise-index .git-practice .git-guide-evaluation {
+    margin: 1rem 0 0; /* Separa la evaluación de la última fila sin dejar espacio sobrante al pie. */
+}
+.git-exercise-index .git-guide-hero .git-index-badge {
+    margin-bottom: .75rem; /* Separa el rótulo del título sin modificar su tamaño. */
+}
+.git-exercise-index .git-guide-icon,
+.git-exercise-index .git-guide-arrow {
+    width: 1rem; /* Mantiene los SVG al tamaño del texto de navegación. */
+    height: 1rem; /* Conserva la proporción cuadrada de los iconos. */
+    flex: 0 0 auto; /* Evita deformaciones al envolver títulos largos. */
+    object-fit: contain; /* Respeta las proporciones de la marca original. */
+}
+.git-exercise-index .git-practice :is(h1, nav a, .git-guide-evaluation a, #evaluacion a) {
+    display: flex; /* Alinea el icono local y el texto en la misma fila. */
+    align-items: center; /* Centra verticalmente ambas piezas. */
+    gap: .5rem; /* Separa el símbolo del texto sin añadir fondos. */
+}
+.git-exercise-index .git-guide-hero h1 .git-guide-icon {
+    width: 1.5em; /* Escala la marca respecto al título principal. */
+    height: 1.5em; /* Conserva la geometría cuadrada del SVG. */
+}
+
 .git-exercise-index .git-guide-hero {
     padding: clamp(1rem, 3vw, 1.8rem); /* Escala el espacio de la portada según el ancho disponible. */
     border: 1px solid rgba(251, 146, 60, .38); /* Contorno naranja de identidad Git. */
@@ -544,13 +597,6 @@ body.git-course-page {
 .git-exercise-index .git-guide-arrow {
     flex: 0 0 auto; /* Mantiene visible el indicador de navegación. */
     color: #fb923c; /* Repite el acento naranja. */
-}
-.git-exercise-index .git-guide-sr {
-    position: absolute; /* Mantiene el número accesible sin duplicarlo visualmente. */
-    width: 1px; /* Reduce la caja auxiliar. */
-    height: 1px; /* Evita que reserve altura. */
-    overflow: hidden; /* Recorta el texto auxiliar. */
-    clip-path: inset(50%); /* Oculta la pintura sin retirar el nombre accesible. */
 }
 .git-exercise-index .course-activity-list li a:is(:hover, :focus-visible),
 .git-exercise-index .course-activity-list li:target a,

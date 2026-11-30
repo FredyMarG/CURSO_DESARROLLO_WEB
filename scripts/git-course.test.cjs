@@ -573,7 +573,7 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
     const htmlSource = fs.readFileSync(path.join(root, hc, 'Ejercicios/html-ejercicios-hud.js'), 'utf8');
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
     const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
-    const numbers = [...exerciseIndex.matchAll(/href="(?:Fundamentos|Intermedio|Avanzado)\/[^"]+\/index\.html">(\d{2})\. /g)];
+    const numbers = [...exerciseIndex.matchAll(/href="(?:Fundamentos|Intermedio|Avanzado)\/[^"]+\/index\.html"><span class="git-guide-number">(\d{2})\. <\/span>/g)];
     assert.deepEqual(numbers.map(([, number]) => Number(number)), Array.from({length: 22}, (_, index) => index + 1));
     const routes = [...exerciseIndex.matchAll(/href="((?:Fundamentos|Intermedio|Avanzado)\/[^"\n]+\/index\.html|\.\.\/Evaluaciones\/(?:fundamentos|intermedio|avanzado)\.html)"/g)]
         .map(([, href]) => new URL(href, 'https://local.invalid/' + encodeURI(git + 'Ejercicios/index.html')).pathname.slice(1))
