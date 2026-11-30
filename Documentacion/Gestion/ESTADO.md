@@ -285,3 +285,8 @@ Tres archivos revisados y comentados con mayor precisión; actividad de reconstr
 ### H-081 — motores compartidos
 
 Tres archivos con documentación ampliada; práctica transversal incorporada. Pendientes las secciones restantes del simulador, otros controladores y validación del commit.
+
+
+### H-081 — navegación y demostraciones
+
+Cuatro archivos con comentarios contextualizados y actividad transversal añadida. Pruebas y revisión exhaustiva pendientes; no se modificaron otros cursos.

@@ -88,6 +88,7 @@
         };
         // Simula editar `index.html` en el disco sin tocar el índice.
         byId('simEditBtn').onclick = () => {
+            // Incrementa el contador antes de generar el contenido para que cada edición sea distinguible de la anterior.
             edits += 1;
             // Cuenta ediciones para mostrar en el disco una versión distinta de la que ya quedó preparada.
             repo = git.edit(repo, 'index.html', 'Edición ' + edits);
@@ -99,10 +100,12 @@
             const result = run(repo, [command]);
             // Guarda el estado devuelto; el modelo devuelve el mismo repositorio ante un rechazo.
             repo = result.state;
+            // Proyecta el nuevo estado y el resultado de la orden sin ejecutar comandos del sistema.
             show(result.message);
         };
         // Prepara `index.html`, confirma el snapshot o restaura la demo inicial.
         byId('simAddBtn').onclick = () => apply('git add index.html');
+        // Confirma el contenido preparado en el índice, no necesariamente la última edición del disco.
         byId('simCommitBtn').onclick = () => apply('git commit -m "docs: actualiza portada"');
         byId('simResetBtn').onclick = () => {
             // Vuelve al snapshot preparado por la demostración antes de la primera edición.
@@ -197,7 +200,7 @@
     if (branches) {
         // Inicia el escenario de ramas desde el commit `base`.
         let repo = base();
-        // Sincroniza el atributo del elemento con su función o estado en la interfaz.
+        // Declara el panel de ramas como región de estado para anunciar cambios sin trasladar el foco.
         branches.setAttribute('role', 'status');
         // Mantiene el grafo de terminal en líneas separadas sin imponer un ancho fijo.
         branches.style.whiteSpace = 'pre-wrap';

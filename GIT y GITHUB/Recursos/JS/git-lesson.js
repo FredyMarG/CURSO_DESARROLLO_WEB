@@ -190,6 +190,7 @@
     // La plantilla cambia el texto del indicador al avanzar o retroceder. La región comunica
     // la posición nueva sin volver a leer toda la diapositiva ni mover el foco del control.
     const slideIndicator = root.document.getElementById('jrSlideInd');
+    // El encadenamiento opcional evita una excepción en páginas sin indicador de diapositivas.
     slideIndicator?.setAttribute('role', 'status');
     // Convierte el atributo `data-git-lesson` (1..13) en número para indexar el arreglo base cero.
     const number = Number(host.dataset.gitLesson);
@@ -201,7 +202,7 @@
     const key = 'curso_git_leccion_v1_' + number;
     // Inicializa la posición en 0 (ningún paso completado todavía).
     let position = 0;
-    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+    // Aísla la lectura y conversión del dato persistido: un error de acceso o JSON inválido deja position en cero.
     try {
         // Lee y parsea la posición guardada previamente en `localStorage`.
         const saved = JSON.parse(root.localStorage.getItem(key));
@@ -243,6 +244,7 @@
 
     /** Guarda la posición actual en `localStorage` tolerando entornos con almacenamiento restringido. */
     function save() {
+        // Storage guarda cadenas; JSON.stringify conserva el número como dato serializable y el catch mantiene la práctica en memoria.
         try { root.localStorage.setItem(key, JSON.stringify(position)); } catch { /* Mantiene la sesión actual. */ }
     }
 

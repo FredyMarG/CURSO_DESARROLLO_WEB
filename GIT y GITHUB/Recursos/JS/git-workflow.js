@@ -314,7 +314,7 @@
     const collaboration = host.dataset.gitWorkflow === 'team';
     // Clave de almacenamiento local específica para cada variante de vista.
     const key = 'curso_git_workflow_v1_' + host.dataset.gitWorkflow;
-    // Establece el valor inicial de stored antes de procesar las decisiones de la revisión y publicación simuladas.
+    // null representa la ausencia de una sesión persistida y permite reconstruir el estado inicial.
     let stored = null;
     // Lee el historial de acciones persistido sin fallar si el navegador restringe `localStorage`.
     try { stored = localStorage.getItem(key); } catch {}
@@ -355,11 +355,11 @@
     value.autocomplete = 'off';
     // Párrafo de estado accesible para anunciar resultados de acciones.
     const status = element('p', '');
-    // Sincroniza el atributo del elemento con su función o estado en la interfaz.
+    // La región de estado anuncia el resultado de cada acción sin obligar a cambiar el foco del formulario.
     status.setAttribute('role', 'status');
     // Bloque `<pre>` que muestra el resumen completo del tablero y el historial.
     const summary = element('pre', '');
-    // Sincroniza el atributo del elemento con su función o estado en la interfaz.
+    // Identifica el resumen textual para distinguirlo de la retroalimentación de una acción concreta.
     summary.setAttribute('aria-label', 'Estado e historial del proyecto');
     // Botones de envío y reinicio explícito.
     const submit = element('button', 'Aplicar acción');
@@ -427,10 +427,13 @@
         if (!result.ok) return;
         // Aplica el nuevo estado, guarda la acción en el diario, limpia el campo y actualiza vista.
         state = result.state;
+        // Registra exclusivamente acciones aceptadas para reconstruir la sesión validando de nuevo cada transición.
         journal.push(entry);
-        // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+        // Limpia el argumento para evitar reutilizar accidentalmente el dato de la acción anterior.
         value.value = '';
+        // Persiste la bitácora aceptada antes de actualizar el resumen visible del tablero.
         save();
+        // Vuelve a representar el estado resultante; el DOM no es la fuente de verdad del repositorio.
         render();
     });
     // Reinicia el escenario y vacía la bitácora persistida.

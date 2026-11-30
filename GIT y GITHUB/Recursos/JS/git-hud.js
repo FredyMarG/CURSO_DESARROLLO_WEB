@@ -93,14 +93,18 @@
             badge.className = 'git-exercise-badge'; // Reutiliza la forma de píldora del curso.
             // El número y nivel proceden del catálogo, no de textos particulares de cada simulador.
             const number = current?.label.match(/^\d{2}/)?.[0];
+            // Construye una etiqueta de contexto uniendo número, tecnología y nivel; no cambia el título original.
             badge.textContent = [number ? 'EJERCICIO ' + number : 'EJERCICIO', 'GIT Y GITHUB', level.toUpperCase()].join(' · ');
             // Oculta exclusivamente la insignia original contigua para evitar duplicados.
             const oldBadge = heading.previousElementSibling;
             if (oldBadge?.matches('.hero-badge, .badge, .git-exercise-badge')) oldBadge.hidden = true;
             // Conserva el h1 original y añade la descripción específica del catálogo como texto seguro.
             const description = document.createElement('p');
+            // Vincula el párrafo con la tipografía y el espaciado de la descripción común.
             description.className = 'git-exercise-description';
+            // El acceso opcional permite una ficha sin entrada de catálogo y evita mostrar undefined.
             description.textContent = current?.desc || '';
+            // Inserta primero la etiqueta; el título y descripción se añaden según la estructura original.
             header.append(badge);
             // Mueve solo el título cuando es hijo directo de main; los simuladores con título interno conservan su DOM.
             if (heading.parentElement === main) {
@@ -111,8 +115,11 @@
                 // Agrupa únicamente los párrafos introductorios consecutivos, sin tocar formularios ni simuladores.
                 const paragraphs = [];
                 for (const child of main.children) {
+                    // Salta la cabecera nueva, la navegación y elementos ocultos sin trasladarlos a la introducción.
                     if (child === header || child.matches('nav, [hidden]')) continue;
+                    // Detiene la búsqueda al primer elemento que no sea párrafo para preservar el orden de las actividades.
                     if (child.tagName !== 'P') break;
+                    // Guarda referencias a los nodos existentes antes de alterar main.children, que es una colección viva.
                     paragraphs.push(child);
                 }
                 if (paragraphs.length) {
@@ -123,6 +130,7 @@
                 // El diagnóstico avanzado tiene el título dentro de una tarjeta con otros controles.
                 // Traslada solo el título a la cabecera para igualar JS 09; deja el resto de la tarjeta intacto.
                 header.append(heading, description); // Iguala la jerarquía de la cabecera en paneles especiales.
+                // Coloca la cabecera al comienzo de main sin reemplazar los controles del panel.
                 main.prepend(header);
                 // El panel original sigue conteniendo sus instrucciones, identificadores y controles.
             }
@@ -158,9 +166,11 @@
         const symbol = Object.keys(navIcons).find(key => label.startsWith(key + ' ') || label.endsWith(' ' + key));
         if (!symbol) { element.textContent = label; return; } // Conserva etiquetas que no tienen símbolo.
         const icon = document.createElement('img'); // Crea un icono decorativo sin HTML dinámico.
+        // Reutiliza el tamaño y alineación de los iconos definidos por la hoja de navegación.
         icon.className = 'course-nav-icon';
         icon.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/ui-' + navIcons[symbol] + '.svg'); // Archivo local compatible con offline.
         icon.alt = ''; // La etiqueta visible ya comunica el propósito del enlace.
+        // Excluye la imagen decorativa del árbol accesible: el texto contiguo ya nombra el destino.
         icon.setAttribute('aria-hidden', 'true');
         const clean = label.replace(symbol, '').trim(); // Conserva el nombre de destino.
         if (symbol === '➡') element.append(document.createTextNode(clean), icon); // Flecha siguiente al final.

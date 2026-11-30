@@ -169,3 +169,7 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 
 - [x] H-081 parcial: explicar recorrido de ancestros, montaje de correctores y migración de progreso.
 - [ ] Revisar secciones restantes de los motores, explicaciones HTML y ejecutar validadores.
+
+
+- [x] H-081 parcial: ampliar explicaciones del HUD, práctica guiada, staging y montaje de flujo colaborativo.
+- [ ] Revisar lógica restante de demostraciones y transiciones, HTML y CSS pendientes; ejecutar validadores y comprobar evidencias de CI.

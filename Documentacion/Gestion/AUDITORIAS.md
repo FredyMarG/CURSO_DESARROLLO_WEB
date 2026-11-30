@@ -607,3 +607,8 @@ Se revisaron actividad.js y rescate-modelo.js del ejercicio de recuperación, y 
 ### H-081 — motores compartidos
 
 Rol: IA pedagógica y ejecutora. Se inspeccionaron recorrido y migración, montaje de correctores y la sección inicial del simulador (grafo, estados y referencias). Se ampliaron comentarios sobre recorrido de ancestros, referencias DOM, accesibilidad y fusión de datos históricos. Se añadió actividad optativa a la matriz. No se modificaron instrucciones ejecutables. No se ejecutaron pruebas en esta intervención; no se certifica cobertura completa de estos motores ni cierre de H-081.
+
+
+### H-081 — navegación, lecciones y demostraciones
+
+Rol: IA pedagógica y ejecutora. Inspección focalizada de montaje HUD, práctica guiada, demostración de staging y montaje del tablero colaborativo. Se precisaron comentarios en git-hud.js, git-lesson.js, git-module-demos.js y git-workflow.js sobre DOM, estado, accesibilidad, límites y persistencia. Se añadió práctica optativa a la matriz. No se cambiaron instrucciones ejecutables ni se ejecutaron validadores en esta intervención. No se acredita la revisión íntegra de los motores.
