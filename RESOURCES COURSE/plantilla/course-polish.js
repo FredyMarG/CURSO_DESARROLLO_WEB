@@ -85,7 +85,7 @@
     };
     const meta = courseMeta[courseFolder] || { badge: '📘 CURSO WEB', levelLabel: '📘 Curso', filter: 'all', docsHref: `${toPortalRoot}index.html`, portalHref: `${toPortalRoot}index.html` }; // Declara e inicializa variable local
 
-    // Comparte los mismos SVG transparentes del portal con las pestañas de los módulos.
+    // Comparte los iconos sólidos de Flaticon del portal con las pestañas de los módulos.
     (function setTopicTabIcon() {
         const key = `${topicFolder} ${fileBase} ${document.title}`.toLowerCase(); // Identifica el tema de la página.
         let icon = 'js'; // Los niveles de JavaScript comparten la misma marca.
@@ -93,8 +93,11 @@
         else if (courseFolder === 'NODE') icon = 'node'; // Usa el hexágono de Node.js.
         else if (courseFolder === 'HTML y CSS') icon = /html/.test(key) && !/css/.test(key) ? 'html5' : 'css3'; // Distingue los escudos HTML y CSS.
         const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Reutiliza el enlace existente.
-        link.type = 'image/svg+xml'; // Declara el formato vectorial.
-        link.href = encodeURI(`${toPortalRoot}RESOURCES COURSE/assets/icons/${icon}.svg`); // Funciona también sin conexión.
+        const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"}; // Identificadores de las imágenes Flaticon usadas en el portal.
+        const localIcon = encodeURI(`${toPortalRoot}RESOURCES COURSE/assets/icons/${icon}.svg`); // Alternativa local.
+        link.addEventListener('error', () => { link.type = 'image/svg+xml'; link.href = localIcon; }, { once: true }); // Respaldo si la imagen no carga.
+        link.type = 'image/png'; // Las imágenes de Flaticon son PNG.
+        link.href = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[icon] + '.png'; // Misma marca que en el portal.
     })();
 
     // Asigna un tema de color distinto por módulo (como en Junior Level)

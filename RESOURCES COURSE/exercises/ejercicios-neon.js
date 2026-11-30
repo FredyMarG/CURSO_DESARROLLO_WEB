@@ -16,8 +16,11 @@
         const prefix = '../'.repeat(segments.length - 1 - root); // Regresa a la raíz general.
         const name = {NODE:'node', JAVASCRIPT:'js', 'HTML y CSS':'css3', 'GIT y GITHUB':'git'}[segments[root]]; // Selecciona la marca correspondiente.
         const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Reutiliza el favicon existente.
-        link.type = 'image/svg+xml'; // El recurso local es vectorial.
-        link.href = encodeURI(prefix + 'RESOURCES COURSE/assets/icons/' + name + '.svg'); // Conserva la misma imagen sin conexión.
+        const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"}; // Identificadores de las marcas utilizadas en el portal.
+        const fallback = encodeURI(prefix + 'RESOURCES COURSE/assets/icons/' + name + '.svg'); // Ruta de respaldo.
+        link.addEventListener('error', () => { link.type = 'image/svg+xml'; link.href = fallback; }, { once: true }); // Alternativa sin conexión.
+        link.type = 'image/png'; // Formato de Flaticon.
+        link.href = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[name] + '.png'; // Mantiene el mismo icono en la pestaña.
     })();
 
     // Limita la interfaz nueva a ejercicios de JavaScript, no a proyectos ni Node.js.
@@ -206,9 +209,12 @@
     // Usa la marca tecnológica local en lugar del emoji de la cápsula.
     const techMark = document.createElement('img');
     techMark.className = 'course-nav-icon course-tech-mark';
-    // Reutiliza el mismo SVG local que la pestaña, sin fondos añadidos ni conexión externa.
+    // Reutiliza la imagen sólida de Flaticon de la pestaña, con respaldo local.
     const tabIconName = 'js';
-    techMark.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg');
+    const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"}; // Marcas sólidas de Flaticon.
+    const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg'); // Respaldo local.
+    techMark.addEventListener('error', () => { techMark.src = localIcon; }, { once: true }); // Recupera el SVG cuando no hay conexión.
+    techMark.src = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[tabIconName] + '.png'; // Imagen tecnológica sin marco añadido.
     techMark.alt = '';
     techMark.setAttribute('aria-hidden', 'true');
     hudTitle.append(techMark, document.createTextNode(currentTitle));
