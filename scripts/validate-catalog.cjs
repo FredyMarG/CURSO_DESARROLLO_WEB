@@ -77,7 +77,7 @@ function validate(catalogPath, root) {
 
     // Inventario físico actual del repositorio para comprobar que cada ruta exista.
     const files = links.inventory(resolvedRoot);
-    const errors = [];
+    const errors = [...(files.accessErrors || [])];
     const warnings = [];
     const counts = {};
     const ids = new Set();

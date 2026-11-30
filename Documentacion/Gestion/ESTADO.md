@@ -1,10 +1,10 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit de referencia actual:** atención de **Auditoría 17** sobre `e11c4ec3ed70db6f54f7a31b77193eb781867d9b` (endurecimiento de validadores Node.js, evidencias PowerShell contra rúbrica y preparación de retirada de Python, `H-060`–`H-063`).
+- **Commit de referencia actual:** atención de **Auditoría 18** sobre `7bcafe17492fbace629df60581f34ed7e13e566a` (seguridad de inventario `H-064`, entidades HTML `H-065`, CI dual temporal `H-066` y consolidación de `ESTANDARES.md`).
 - **Rama activa:** `main` (autorizado explícitamente por el propietario según `D-001`).
-- **Curso en foco:** `GIT y GITHUB` — **Validación final de migración Python → Node.js lista para autorización de retirada (`H-060`–`H-063`)**.
-- **Responsable actual:** Antigravity (`IA ejecutora`) en la ejecución de Auditoría 17; **siguiente responsable:** ChatGPT (`IA auditora`) y propietario para aprobar `GIT y GITHUB` como modelo oficial y autorizar la retirada de los `.py`.
-- **Siguiente acción exacta:** ejecutar auditoría independiente sobre `H-060`–`H-063` y, tras aprobación definitiva del propietario, aplicar los cambios preparados en `PLAN_MIGRACION_PYTHON.md` §8.
+- **Curso en foco:** `GIT y GITHUB` — **CI dual Python + Node.js activa (`H-064`–`H-066`) y estándares del curso modelo consolidados**.
+- **Responsable actual:** Antigravity (`IA ejecutora`) en la ejecución de Auditoría 18; **siguiente responsable:** ChatGPT (`IA auditora`) y propietario para validar la CI dual y autorizar la retirada definitiva de `scripts/*.py` y posterior etiqueta `git-github-v1.0.0`.
+- **Siguiente acción exacta:** confirmar la ejecución verde de `.github/workflows/checks.yml` (Python + Node.js en `ubuntu-latest`) y esperar autorización definitiva para retirar Python.
 
 ---
 
@@ -156,6 +156,18 @@
 | Progreso y Curso Git | `node --test scripts/progress.test.cjs` / `scripts/git-course.test.cjs` | **`3/3`** y **`23/23` aprobadas (`fail: 0`)** |
 | Evidencias rúbrica PS 5.1 (`H-063`) | [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md) (§3C) | **`6/6` proyectos** con salidas Git reales verificadas contra `rubrica.json` |
 | Preparación retirada Python | [PLAN_MIGRACION_PYTHON.md](PLAN_MIGRACION_PYTHON.md) (§8) | Referencias activas inventariadas (`.github/workflows/checks.yml`, `README.md`, `AGENTS.md`, `git-labs.test.cjs`, Módulo 12) sin borrar `.py` todavía |
+
+## 2K. Resultados Actuales — Auditoría 18: Cierre Controlado (`H-064`–`H-066`)
+
+| Comprobación | Comando / Entorno | Resultado real obtenido |
+|---|---|---|
+| Enlaces (Python vs Node.js) | `python -B scripts/check-links.py` / `node scripts/check-links.cjs` | Ambos: `767` archivos, `2897` comprobadas, **`0` errores**, `2` advertencias idénticas en plantilla |
+| Catálogo (Python vs Node.js) | `python -B scripts/validate-catalog.py` / `node scripts/validate-catalog.cjs` | Ambos: `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
+| Sintaxis (Python vs Node.js) | `python -B scripts/check-frontend-syntax.py` / `node scripts/check-frontend-syntax.cjs` | Ambos: `265` JS, `11` JSON, **`0` errores** |
+| Pruebas validadores (`H-064`/`H-065`) | `python -B -m unittest discover -s scripts` / `node --test scripts/validators.test.cjs` | Python `9/9 OK` / Node.js **`15/15` aprobadas (`fail: 0`)** (raíz vacía vs inaccesible, symlinks/alias, `&#X`, sin `;`) |
+| Progreso y Curso Git | `node --test scripts/progress.test.cjs` / `scripts/git-course.test.cjs` | **`3/3`** y **`23/23` aprobadas (`fail: 0`)** |
+| CI dual (`H-066`) | `.github/workflows/checks.yml` (`ubuntu-latest`) | Configurada ejecución paralela Python + Node.js (disparo al publicar en `origin/main`; `.py` conservados hasta autorización) |
+| Curso modelo (`ESTANDARES.md`) | [ESTANDARES.md](ESTANDARES.md) (§5) | Estándares consolidados para futuros cursos sin modificar otros cursos ni crear etiqueta `git-github-v1.0.0` |
 
 ---
 

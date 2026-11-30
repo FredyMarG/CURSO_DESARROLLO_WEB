@@ -92,23 +92,45 @@ const NAMED_HTML_ENTITIES = Object.freeze({
     uuml: '\u00FC'
 });
 
+// Subconjunto de entidades HTML5 heredadas que pueden aparecer sin punto y coma cuando no van seguidas de `[A-Za-z0-9=]`.
+const LEGACY_UNTERMINATED_ENTITIES = Object.freeze({
+    amp: '&',
+    AMP: '&',
+    lt: '<',
+    LT: '<',
+    gt: '>',
+    GT: '>',
+    quot: '"',
+    QUOT: '"',
+    nbsp: '\u00A0',
+    copy: '\u00A9',
+    reg: '\u00AE',
+    aacute: '\u00E1',
+    eacute: '\u00E9',
+    iacute: '\u00ED',
+    oacute: '\u00F3',
+    uacute: '\u00FA',
+    ntilde: '\u00F1',
+    uuml: '\u00FC'
+});
+
 /**
- * Decodifica entidades HTML nombradas y numéricas (`&#...;`, `&#x...;`) dentro de valores de atributos.
+ * Decodifica entidades HTML nombradas y numéricas (`&#...;`, `&#x...;`, `&#X...;`, y heredadas sin `;`).
  * Controla valores numéricos inválidos, nulos (`0`), sustitutos UTF-16 (`0xD800`–`0xDFFF`) y puntos Unicode
- * fuera de rango (`> 0x10FFFF`) devolviendo `U+FFFD` (`\uFFFD`) igual que `html.unescape` en Python sin lanzar `RangeError`.
+ * fuera de rango (`> 0x10FFFF`) devolviendo `U+FFFD` (`\uFFFD`) igual que `html.unescape` / `HTMLParser` en Python.
  * @param {string} value Valor crudo extraído de un atributo HTML.
  * @returns {string} Valor decodificado de forma segura.
  */
 function decodeHtmlEntities(value) {
     // Si el valor no es texto (p. ej. atributo mal formado), devuelve cadena vacía sin fallar.
     if (typeof value !== 'string') return '';
-    // Busca entidades numéricas hexadecimales, decimales o nombres alfanuméricos terminados en `;`.
-    return value.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*);/g, (full, entity) => {
-        // Rama para entidades numéricas (hexadecimales `&#x...;` o decimales `&#...;`).
+    // Captura entidades numéricas (`#x...`, `#X...`, `#...`) o nombradas con `;` opcional (`;?`).
+    return value.replace(/&(#x[0-9a-fA-F]+|#X[0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*)(;?)/g, (full, entity, semi, offset, source) => {
+        // Rama para entidades numéricas (hexadecimales con `x`/`X` o decimales, con o sin `;`).
         if (entity.startsWith('#')) {
             // Determina si la base numérica es hexadecimal (`16`) o decimal (`10`).
             const isHex = entity[1] === 'x' || entity[1] === 'X';
-            // Extrae únicamente los dígitos posteriores al prefijo `#x` o `#`.
+            // Extrae únicamente los dígitos posteriores al prefijo `#x`/`#X` o `#`.
             const digits = isHex ? entity.slice(2) : entity.slice(1);
             // Convierte la cadena numérica a entero en la base correspondiente.
             const codePoint = Number.parseInt(digits, isHex ? 16 : 10);
@@ -119,37 +141,60 @@ function decodeHtmlEntities(value) {
             // Convierte el punto de código válido a su carácter UTF-16 correspondiente.
             return String.fromCodePoint(codePoint);
         }
-        // Si la entidad nombrada existe en la tabla segura (propiedad propia, sin prototipo), devuelve su carácter; si no, conserva el texto original.
+        // Si la entidad nombrada no termina en `;`, aplica la regla HTML5: no decodificar ante `[A-Za-z0-9=]` (protege `?a=1&copy=2`).
+        if (!semi) {
+            const nextChar = source[offset + full.length] || '';
+            if (/[A-Za-z0-9=]/.test(nextChar) || !Object.hasOwn(LEGACY_UNTERMINATED_ENTITIES, entity)) {
+                return full;
+            }
+            return LEGACY_UNTERMINATED_ENTITIES[entity];
+        }
+        // Si la entidad nombrada con `;` existe en la tabla segura, devuelve su carácter; si no, conserva el texto original.
         return Object.hasOwn(NAMED_HTML_ENTITIES, entity) ? NAMED_HTML_ENTITIES[entity] : full;
     });
 }
 
 /**
  * Construye el inventario recursivo y seguro de archivos válidos del repositorio usando rutas POSIX relativas.
- * Controla enlaces simbólicos, junctions de Windows, referencias circulares, directorios ya visitados,
- * rutas externas a `root` y errores de lectura o permisos sin interrumpir el recorrido.
+ * Controla enlaces simbólicos (bloqueando lectura de archivos externos), junctions de Windows, ciclos,
+ * evita que alias de directorios oculten rutas legítimas, diferencia raíz vacía de inexistente/inaccesible
+ * y registra errores de acceso en `files.accessErrors` sin abortar el proceso.
  * @param {string} root Ruta absoluta de la raíz a inventariar.
- * @returns {Map<string, string>} Mapa `{ rutaPosixRelativa: rutaAbsolutaSistema }`.
+ * @returns {Map<string, string>} Mapa `{ rutaPosixRelativa: rutaAbsolutaSistema }` con propiedades `accessErrors` y `rootAccessible`.
  */
 function inventory(root) {
     // Resuelve la raíz absoluta solicitada.
     const resolvedRoot = path.resolve(root);
     // Mapa ordenado que almacenará cada archivo físico elegible.
     const files = new Map();
-    // Resuelve la ruta canónica real de la raíz para detectar ciclos y escapes mediante enlaces simbólicos o junctions.
+    // Lista de errores de acceso o enlaces simbólicos externos detectados durante el inventario.
+    const accessErrors = [];
+    // Expone diagnósticos de acceso sobre el propio objeto `Map` manteniendo compatibilidad con sus consumidores.
+    files.accessErrors = accessErrors;
+    files.rootAccessible = false;
+
+    // Verifica que la raíz exista, sea un directorio legible y pueda resolverse canónicamente.
     let realRoot;
     try {
+        const rootStat = fs.statSync(resolvedRoot);
+        if (!rootStat.isDirectory()) {
+            accessErrors.push(`La raíz del repositorio no es un directorio válido: ${resolvedRoot}`);
+            return files;
+        }
+        // Comprueba lectura inicial de la raíz para diferenciar carpeta vacía de raíz inaccesible.
+        fs.readdirSync(resolvedRoot);
         realRoot = fs.realpathSync(resolvedRoot);
-    } catch {
-        // Si la raíz no existe o no es accesible, devuelve inventario vacío sin abortar.
+        files.rootAccessible = true;
+    } catch (error) {
+        accessErrors.push(`No se pudo acceder a la raíz del repositorio (${resolvedRoot}): ${error.message}`);
         return files;
     }
     // Conjunto de rutas canónicas de directorios ya visitados para evitar ciclos infinitos y recorridos duplicados.
     const visitedDirs = new Set([realRoot]);
 
     /**
-     * Recorre recursivamente un directorio omitiendo carpetas ocultas (`.git`, etc.), excluidas (`NODE`),
-     * ciclos, objetivos externos al repositorio y directorios inaccesibles.
+     * Recorre recursivamente un directorio priorizando entradas reales sobre enlaces/alias para que ningún alias
+     * oculte rutas legítimas, y omitiendo carpetas ocultas, excluidas, ciclos, rutas externas y errores de acceso.
      * @param {string} currentDir Directorio actual en el recorrido.
      * @param {string} relPrefix Prefijo relativo POSIX acumulado hasta `currentDir`.
      */
@@ -158,22 +203,36 @@ function inventory(root) {
         let entries;
         try {
             entries = fs.readdirSync(currentDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
-        } catch {
+        } catch (error) {
+            const label = relPrefix || '.';
+            accessErrors.push(`${label}: no se pudo leer el directorio (${error.message})`);
             return;
         }
-        // Recorre cada entrada del directorio actual.
+
+        // Clasifica las entradas en reales primero y enlaces simbólicos/junctions después para que un alias no oculte rutas legítimas.
+        const inspected = [];
         for (const entry of entries) {
-            // Calcula la ruta relativa POSIX para esta entrada.
             const relPosix = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
-            // Construye la ruta absoluta del sistema operativo.
             const fullPath = path.join(currentDir, entry.name);
-            // Inspecciona metadatos propios (`lstatSync`) y destino resuelto (`statSync`) tolerando enlaces rotos o sin permisos.
             let lstat;
-            let stat;
             try {
                 lstat = fs.lstatSync(fullPath);
+            } catch (error) {
+                accessErrors.push(`${relPosix}: no se pudo inspeccionar la entrada (${error.message})`);
+                continue;
+            }
+            inspected.push({ entry, relPosix, fullPath, lstat, isSymlink: lstat.isSymbolicLink() });
+        }
+        inspected.sort((a, b) => Number(a.isSymlink) - Number(b.isSymlink));
+
+        // Recorre primero entradas físicas y luego enlaces simbólicos/junctions.
+        for (const { entry, relPosix, fullPath, lstat, isSymlink } of inspected) {
+            let stat;
+            try {
                 stat = fs.statSync(fullPath);
-            } catch {
+            } catch (error) {
+                // Registra enlaces simbólicos rotos o entradas inaccesibles sin detener el recorrido.
+                accessErrors.push(`${relPosix}: entrada o enlace inaccesible (${error.message})`);
                 continue;
             }
             // Si el destino es un directorio, aplica controles de exclusión, frontera del repo y ciclos antes de descender.
@@ -186,7 +245,8 @@ function inventory(root) {
                 let realDir;
                 try {
                     realDir = fs.realpathSync(fullPath);
-                } catch {
+                } catch (error) {
+                    accessErrors.push(`${relPosix}: no se pudo resolver el directorio (${error.message})`);
                     continue;
                 }
                 // Verifica que el directorio real permanezca dentro de `realRoot` y no haya sido visitado previamente.
@@ -196,8 +256,12 @@ function inventory(root) {
                 // Marca el directorio canónico como visitado antes de descender recursivamente.
                 visitedDirs.add(realDir);
                 walk(fullPath, relPosix);
-            // Si es archivo regular (o enlace a archivo, cuya frontera se valida también en `check()`), lo incorpora si no es un enlace roto.
-            } else if (stat.isFile() && (lstat.isFile() || lstat.isSymbolicLink())) {
+            // Si es archivo regular, impide incorporar enlaces simbólicos que apunten fuera de `realRoot`.
+            } else if (stat.isFile() && (lstat.isFile() || isSymlink)) {
+                if (isSymlink && !isInsideRoot(fullPath, realRoot)) {
+                    accessErrors.push(`${relPosix}: enlace simbólico externo rechazado (fuera del repositorio)`);
+                    continue;
+                }
                 files.set(relPosix, fullPath);
             }
         }
@@ -205,7 +269,7 @@ function inventory(root) {
 
     // Inicia el recorrido desde la raíz solicitada.
     walk(resolvedRoot, '');
-    // Devuelve el mapa completo de archivos inventariados.
+    // Devuelve el mapa completo de archivos inventariados con sus diagnósticos de acceso.
     return files;
 }
 
@@ -663,7 +727,8 @@ function check(root = ROOT, basePath = '/') {
     const anchors = new Map();
     const refs = [];
     const counts = { archivos: 0 };
-    const errors = [];
+    // Incorpora cualquier error de acceso a la raíz, directorios o enlaces simbólicos externos detectado por `inventory()`.
+    const errors = [...(files.accessErrors || [])];
     const warnings = [];
     const inc = name => { counts[name] = (counts[name] || 0) + 1; };
 

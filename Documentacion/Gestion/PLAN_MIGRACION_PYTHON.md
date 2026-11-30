@@ -101,3 +101,17 @@ Ejecución comparativa sobre el mismo estado del repositorio (`23282c3` + implem
 ### 8.2 Referencias históricas que deben conservarse
 - Se mantienen intactas las menciones históricas en [ESTADO.md](ESTADO.md) (secciones `1`–`2H`), [AUDITORIAS.md](AUDITORIAS.md) (Auditorías `01`–`16`), [DECISIONES.md](DECISIONES.md) (`D-001`–`D-015`) y [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md) (evidencias de paridad).
 - En la documentación de los validadores `.cjs`, los conceptos avanzados de Node.js (`node:vm`, `node:child_process`, `fs.realpathSync`, `Map`/`Set`) quedan documentados exclusivamente como **herramientas de infraestructura del repositorio**, sin convertirse en requisito para estudiar Git y GitHub.
+
+---
+
+## 9. Seguridad del Inventario y Diferencias Aceptadas en Entidades HTML (Auditoría 18: `H-064`–`H-066`)
+
+1. **Seguridad y fiabilidad de `inventory()` (`H-064`):**
+   - Los enlaces simbólicos de archivo que apunten fuera de `realRoot` se rechazan y se registran en `files.accessErrors` sin leer su contenido.
+   - Las entradas reales de cada directorio se procesan antes que los enlaces simbólicos/junctions, evitando que un alias alfabéticamente anterior oculte rutas legítimas.
+   - Una raíz inexistente o inaccesible fija `files.rootAccessible = false` y registra error en `files.accessErrors` (impidiendo un éxito silencioso en `check()`, `validate-catalog.cjs` y `check-frontend-syntax.cjs`), diferenciándose de un repositorio vacío accesible (`rootAccessible = true`, `0` errores).
+2. **Entidades HTML y diferencias documentadas frente a Python (`H-065`):**
+   - `decodeHtmlEntities()` soporta `&#X...;` (hexadecimal con `X` mayúscula), entidades numéricas sin `;` (`&#65 `, `&#x41 `), entidades nombradas heredadas sin `;` cuando no van seguidas de `[A-Za-z0-9=]` (protegiendo query strings como `?a=1&amp=2&copy=3` igual que `HTMLParser` en Python) y reemplazo por `U+FFFD` ante `0`, sustitutos `0xD800`–`0xDFFF` o valores `> 0x10FFFF`.
+   - **Diferencia aceptada y documentada:** Python `html.unescape()` implementa la tabla completa WHATWG de más de `2000` entidades nombradas y mapeos C1 Windows-1252 (`0x80`–`0x9F`); `check-links.cjs` utiliza un subconjunto acotado de entidades HTML5 frecuentes sin dependencias externas (`NAMED_HTML_ENTITIES` y `LEGACY_UNTERMINATED_ENTITIES`), preservando literalmente entidades desconocidas sin alterar rutas ni generar falsos positivos.
+3. **CI dual temporal (`H-066`):**
+   - `.github/workflows/checks.yml` queda configurado temporalmente para ejecutar **ambos conjuntos** (`*.py` y `*.cjs` + `validators.test.cjs`) en `ubuntu-latest` antes de solicitar autorización final para retirar los `.py`.

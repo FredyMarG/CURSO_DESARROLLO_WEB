@@ -21,4 +21,11 @@
 ## 4. Estándares de Pruebas y Calidad
 - Ningún cambio se declara completo sin evidencia real ejecutada y separada (línea base vs post-cambios).
 - Prohibido marcar como resueltas comprobaciones no ejecutadas o utilizar porcentajes arbitrarios de cumplimiento.
-- Las rutas históricas de compatibilidad en `GIT y GITHUB` se conservan mientras existan marcadores, progreso previo en `localStorage` o referencias activas.
+- **Migración de progreso (`localStorage`):** cuando un curso reordene o consolide rutas, las claves antiguas deben migrarse automáticamente sin pérdida de datos y probarse con casos reales de colisión e invalidez.
+
+## 5. Arquitectura Reutilizable del Curso Modelo (`HTML y CSS`, `JavaScript`, `Node.js` y futuros cursos)
+- **Organización canónica por curso:** niveles `Fundamentos/`, `Intermedio/` y `Avanzado/`, `Documentacion/apuntes/`, `Ejercicios/`, `Proyectos/` (cada proyecto con `documentacion/01-guia-construccion.md` y `rubrica.json`), `Evaluaciones/`, `Laboratorios/`, `Recursos/CSS/` y `Recursos/JS/`, sin archivos sueltos ni carpetas duplicadas.
+- **Catálogo y trazabilidad:** todo recurso publicado se registra en `RESOURCES COURSE/academy/catalog.json` con prerrequisitos acíclicos y se documenta en un inventario verificable (`INVENTARIO_<CURSO>.md`) que contraste 1-a-1 archivos físicos, comentarios y validaciones.
+- **Sin dependencias externas obligatorias ni estilos en línea:** ningún HTML del curso conserva atributos `style=""` en línea ni depende de CDN externos para funcionar *offline*; los estilos propios viven en `Recursos/CSS/` o en el CSS del módulo.
+- **Validadores de infraestructura en Node.js nativo:** las comprobaciones globales del repositorio (`scripts/check-links.cjs`, `scripts/validate-catalog.cjs`, `scripts/check-frontend-syntax.cjs`, `scripts/validators.test.cjs`, `scripts/progress.test.cjs` y `scripts/browser-smoke.cjs`) se mantienen sin dependencias npm externas y documentadas como infraestructura (sin exigir su estudio previo para cursar el módulo).
+- **Evidencias multiplataforma de laboratorios y proyectos:** todo laboratorio o proyecto con comandos de terminal debe validarse en **PowerShell 5.1** y **Git Bash** con entorno temporal aislado (`$env:TEMP` / `os.tmpdir()` y configuración global aislada cuando aplique) y contrastarse contra cada criterio de su `rubrica.json`.

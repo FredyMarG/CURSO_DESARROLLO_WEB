@@ -122,7 +122,7 @@ async function validate(root) {
     const resolvedRoot = path.resolve(root);
     const files = links.inventory(resolvedRoot);
     const tasks = [];
-    const errors = [];
+    const errors = [...(files.accessErrors || [])];
     let jsonCount = 0;
     // Registra para cada `.js` qué modos (`classic` o `module`) declaran sus etiquetas `<script>` en HTML.
     const modes = new Map();

@@ -262,51 +262,85 @@ test('H-060: inventory() controla enlaces circulares, junctions de Windows y dir
     // Crea un directorio hermano externo al repositorio temporal para probar fronteras.
     const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'curso-outside-'));
     t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
-    fs.writeFileSync(path.join(outside, 'secreto.html'), '<h1>Externo</h1>', 'utf8');
-    write('sub/ok.html', '<h1>Ok</h1>');
+    const outsideFile = path.join(outside, 'secreto.html');
+    fs.writeFileSync(outsideFile, '<h1>Externo</h1>', 'utf8');
+    write('z-real/ok.html', '<h1>Ok</h1>');
 
     // En Windows usa `'junction'` (no requiere privilegios de administrador); en Linux/macOS usa `'dir'`.
     const dirLinkType = process.platform === 'win32' ? 'junction' : 'dir';
-    // Crea un ciclo de directorio (`sub/ciclo` -> `sub`) y un enlace externo (`externo` -> `outside`).
-    fs.symlinkSync(path.join(root, 'sub'), path.join(root, 'sub', 'ciclo'), dirLinkType);
+    // Crea un alias alfabéticamente anterior (`a-alias` -> `z-real`), un ciclo (`z-real/ciclo` -> `z-real`) y un enlace externo (`externo` -> `outside`).
+    fs.symlinkSync(path.join(root, 'z-real'), path.join(root, 'a-alias'), dirLinkType);
+    fs.symlinkSync(path.join(root, 'z-real'), path.join(root, 'z-real', 'ciclo'), dirLinkType);
     fs.symlinkSync(outside, path.join(root, 'externo'), dirLinkType);
 
-    // Ejecuta el inventario verificando terminación finita y exclusión del directorio externo.
+    // Si el sistema permite symlinks de archivo (Linux o Windows habilitado), verifica bloqueo de lectura externa.
+    let fileSymlinkCreated = false;
+    try {
+        fs.symlinkSync(outsideFile, path.join(root, 'fuga.html'), 'file');
+        fileSymlinkCreated = true;
+    } catch {
+        // En Windows sin privilegios de symlink de archivo, la prueba continúa con junctions.
+    }
+
+    // Ejecuta el inventario verificando terminación finita, prioridad de la ruta real sobre el alias y exclusión externa.
     const files = links.inventory(root);
-    assert.equal(files.has('sub/ok.html'), true);
+    assert.equal(files.has('z-real/ok.html'), true);
+    assert.equal(files.has('a-alias/ok.html'), false);
     assert.equal(files.has('externo/secreto.html'), false);
     assert.equal([...files.keys()].some(k => k.includes('ciclo/ciclo')), false);
+    if (fileSymlinkCreated) {
+        assert.equal(files.has('fuga.html'), false);
+        assert.equal(files.accessErrors.some(e => e.includes('fuga.html')), true);
+    }
 });
 
-test('H-060: inventory() e isInsideRoot() toleran rutas inexistentes y errores de acceso sin fallar', t => {
-    const { root, write } = createFixture(t);
-    write('visible.html', '<h1>Visible</h1>');
-    // Un directorio raíz inexistente devuelve inventario vacío sin lanzar excepción.
-    const missing = links.inventory(path.join(root, 'carpeta-inexistente'));
-    assert.equal(missing.size, 0);
-    // Un objetivo inexistente nunca se considera dentro del repositorio.
-    assert.equal(links.isInsideRoot(path.join(root, 'no-existe.html'), root), false);
+test('H-060 / H-064: diferencia raíz vacía de inexistente/inaccesible y no devuelve éxito si hay errores de acceso', t => {
+    const emptyRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'curso-empty-'));
+    t.after(() => fs.rmSync(emptyRoot, { recursive: true, force: true }));
+    // Un repositorio vacío es accesible (`rootAccessible === true`) y devuelve 0 errores.
+    const emptyFiles = links.inventory(emptyRoot);
+    assert.equal(emptyFiles.size, 0);
+    assert.equal(emptyFiles.rootAccessible, true);
+    assert.deepEqual(emptyFiles.accessErrors, []);
+    assert.deepEqual(links.check(emptyRoot).errors, []);
 
-    // En sistemas POSIX prueba un directorio sin permisos de lectura (`0o000`) comprobando que el recorrido continúa.
+    // Una raíz inexistente registra error de acceso y hace fallar `check()` (nunca éxito silencioso).
+    const missingPath = path.join(emptyRoot, 'carpeta-inexistente');
+    const missingFiles = links.inventory(missingPath);
+    assert.equal(missingFiles.rootAccessible, false);
+    assert.equal(missingFiles.accessErrors.length > 0, true);
+    assert.equal(links.check(missingPath).errors.length > 0, true);
+    // Un objetivo inexistente nunca se considera dentro del repositorio.
+    assert.equal(links.isInsideRoot(path.join(emptyRoot, 'no-existe.html'), emptyRoot), false);
+
+    // En sistemas POSIX prueba un directorio sin permisos de lectura (`0o000`) verificando el registro del error.
     if (process.platform !== 'win32') {
+        const { root, write } = createFixture(t);
+        write('visible.html', '<h1>Visible</h1>');
         const locked = path.join(root, 'bloqueada');
         fs.mkdirSync(locked);
         fs.chmodSync(locked, 0o000);
         t.after(() => fs.chmodSync(locked, 0o755));
         const files = links.inventory(root);
         assert.equal(files.has('visible.html'), true);
+        assert.equal(files.accessErrors.some(e => e.includes('bloqueada')), true);
+        assert.equal(links.check(root).errors.some(e => e.includes('bloqueada')), true);
     }
 });
 
-test('H-061: decodeHtmlEntities() y Page toleran entidades inválidas, Unicode fuera de rango y HTML mal formado', t => {
+test('H-061 / H-065: decodeHtmlEntities() y Page toleran entidades inválidas, X mayúscula, sin punto y coma y HTML mal formado', t => {
     // Verifica entidades numéricas inválidas (`0`, fuera de rango `> 0x10FFFF`, sustituto `0xD800`) sin lanzar `RangeError`.
     assert.equal(links.decodeHtmlEntities('&#0;&#x0;&#9999999;&#x110000;&#xD800;&#57343;'), '\uFFFD'.repeat(6));
-    // Verifica entidades numéricas válidas, nombradas conocidas y preservación de entidades desconocidas.
+    // Verifica entidades hexadecimales con `X` mayúscula, numéricas sin `;`, nombradas heredadas y preservación en query strings.
     assert.equal(
-        links.decodeHtmlEntities('&#65;&#x42;&amp;&lt;&gt;&quot;&apos;&nbsp;&copy;&desconocida;'),
-        'AB&<>"\'\u00A0\u00A9&desconocida;'
+        links.decodeHtmlEntities('&#X41;&#65 &#x41 &amp=1 &amp &copy &#x42;&desconocida;'),
+        'AA A &amp=1 & \u00A9 B&desconocida;'
     );
-    // Verifica tolerancia ante valores no textuales.
+    // Verifica entidades nombradas habituales y tolerancia ante valores no textuales.
+    assert.equal(
+        links.decodeHtmlEntities('&#65;&#x42;&amp;&lt;&gt;&quot;&apos;&nbsp;&copy;'),
+        'AB&<>"\'\u00A0\u00A9'
+    );
     assert.equal(links.decodeHtmlEntities(null), '');
 
     // Verifica que un HTML mal formado no detiene el validador y continúa reportando el resto del sitio.

@@ -222,3 +222,18 @@
 | `H-062` | Documentación educativa línea por línea en los 4 `.cjs` documentando conceptos avanzados de Node.js como infraestructura y no como requisito de Git/GitHub | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Cabeceras y comentarios línea por línea completados en `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `validators.test.cjs` |
 | `H-063` | Evidencias finales de PowerShell 5.1 de los `6` proyectos verificadas contra cada criterio de `rubrica.json` con resultados reales de operaciones Git | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `EVIDENCIAS_LABS_GIT.md` §3C con salidas reales de `git status`, `git check-ignore`, `git log`, `git tag`, `git show --stat`, `git reflog` y `git ls-remote` en PowerShell 5.1 |
 | `PREP-RET-PY` | Preparación de la retirada de Python (CI, `README.md`, `AGENTS.md`, pruebas y módulo 12) y conciliación de conteos (`2896`), conservando `.py` hasta autorización | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Inventario de cambios preparado en `PLAN_MIGRACION_PYTHON.md` §8; `AUDITORIAS.md` y `ESTADO.md` (`2J`, `2896` refs) conciliados; `scripts/*.py` y CI intactos |
+
+---
+
+## Auditoría 18 — Cierre Controlado de la Migración (`7bcafe1`)
+- **Commit auditado:** `7bcafe17492fbace629df60581f34ed7e13e566a`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Dictamen:** Se reconocen los avances y evidencias de los seis proyectos. Antes de retirar Python definitivamente, se endurece `inventory()`, se amplía la validación de entidades HTML, se configura CI dual temporal en GitHub Actions y se consolidan los estándares del curso modelo en `ESTANDARES.md` sin crear todavía la etiqueta `git-github-v1.0.0`.
+
+| ID | Hallazgo / Objetivo | Estado | Evidencia / Plan |
+|---|---|---|---|
+| `H-064` | Seguridad y fiabilidad del inventario: impedir lectura de archivos externos por symlink, evitar que alias de directorio oculten rutas reales, diferenciar raíz vacía de inexistente/inaccesible y no devolver éxito con errores de acceso | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `inventory()` prioriza entradas reales sobre enlaces, bloquea symlinks de archivo externos, expone `rootAccessible` y `accessErrors` propagados a `errors`; pruebas negativas en `validators.test.cjs` |
+| `H-065` | Entidades HTML: `&#X...;` con `X` mayúscula, numéricas y heredadas sin `;`, contraste con `HTMLParser`/`html.unescape` de Python y documentación de diferencias aceptadas | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `decodeHtmlEntities()` soporta `&#X...`, numéricas/heredadas sin `;` y protección `?a=1&amp=2`; diferencias documentadas en `PLAN_MIGRACION_PYTHON.md` §9 |
+| `H-066` | Compatibilidad multiplataforma y CI dual temporal en `.github/workflows/checks.yml` ejecutando Python y Node.js en `ubuntu-latest` antes de retirar `.py` | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `.github/workflows/checks.yml` actualizado con ambos conjuntos en paralelo; paridad local Windows `100%` y disparo de CI en `main` |
+| `ESTANDARES-MOD` | Consolidación de estándares reutilizables del curso modelo en `ESTANDARES.md` sin modificar contenido de otros cursos ni crear la etiqueta `git-github-v1.0.0` | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `ESTANDARES.md` §5 consolidado para `HTML y CSS`, `JavaScript`, `Node.js` y futuros cursos; `.py` conservados hasta autorización |
