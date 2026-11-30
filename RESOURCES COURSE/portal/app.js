@@ -2624,23 +2624,6 @@ function render() { // Define función reutilizable
         { label: "🎨 Ejercicios HTML y CSS", prefix: "HTML y CSS/" },
         { label: "🟨 Ejercicios JavaScript", prefix: "JAVASCRIPT/" },
       ]);
-    } else if (activeFilter === "git" && cat === "git") {
-      // El índice, los apuntes y los laboratorios son accesos generales; los módulos se ordenan por nivel.
-      const general = items.filter(item => !["Fundamentos", "Intermedio", "Avanzado"].includes(item.tag));
-      const levels = ["Fundamentos", "Intermedio", "Avanzado"];
-      if (general.length) sec.appendChild(buildGrid(general));
-      for (const level of levels) {
-        // Los módulos ya están en orden curricular dentro del catálogo; no se alteran sus rutas ni claves.
-        const lessons = items.filter(item => item.tag === level);
-        if (!lessons.length) continue;
-        const divider = document.createElement("div");
-        divider.className = "projects-divider";
-        const label = document.createElement("span");
-        label.textContent = level + " (" + lessons.length + ")";
-        divider.appendChild(label);
-        sec.appendChild(divider);
-        sec.appendChild(buildGrid(lessons));
-      }
     } else {
       sec.appendChild(buildGrid(items)); // Rejilla directa para módulos teóricos
     }
