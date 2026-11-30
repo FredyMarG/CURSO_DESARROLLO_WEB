@@ -244,6 +244,7 @@
         /* Estilos para .prompt-input */
         .prompt-input {
             flex:1; /* Controla el espacio inicial y cuánto puede crecer o encogerse dentro de un grupo flexible. */
+            min-inline-size:0; /* Permite que el campo ceda espacio al botón Ejecutar cuando ambos comparten una fila estrecha. */
             background:#0b1120; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
             border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */

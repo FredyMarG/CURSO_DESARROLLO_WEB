@@ -128,6 +128,8 @@
             const lines = md.replace(/\r\n/g, "\n").split("\n");
             // Acumuladores de HTML resultante, estado de bloque de código, lista activa, tabla activa y tabla de contenidos.
             let html = "", inCode = false, codeLang = "", listTag = "", inTable = false, hIdx = 0, toc = [];
+            // Mantiene separadas las anclas nuevas de subapartados para conservar los enlaces existentes.
+            let subheadingIndex = 0;
             // Helpers para cerrar listas o tablas abiertas antes de cambiar de bloque.
             const closeList = () => { if (listTag) { html += `</${listTag}>`; listTag = ""; } };
             // Cierra tbody y table cuando termina una tabla, y reinicia su estado para que la siguiente tenga su propia cabecera.
@@ -189,18 +191,20 @@
                 if (/^---+$/.test(tr)) {
                     closeList();
                     html += "<hr>";
-                // Encabezados de nivel 1 a 3 (`#`, `##`, `###`) con ancla generada para el índice lateral.
-                } else if (/^#{1,3}\s+/.test(tr)) {
+                // Reconoce la jerarquía completa de encabezados de Markdown.
+                } else if (/^#{1,6}\s+/.test(tr)) {
                     closeList();
-                    // Cuenta las almohadillas del prefijo para elegir la etiqueta h1, h2 o h3.
-                    const lvl = tr.match(/^(#{1,3})/)[1].length;
+                    // Cuenta las almohadillas para conservar la profundidad del apartado en el apunte.
+                    const lvl = tr.match(/^#{1,6}/)[0].length;
                     // Quita el prefijo Markdown para mostrar solo el texto del encabezado.
-                    const raw = tr.replace(/^#{1,3}\s+/, "");
-                    // Genera un ancla secuencial aun cuando dos títulos tengan el mismo texto.
-                    const id = "s-" + (++hIdx);
-                    // Omite en el índice el título inicial, reiterado en la cabecera del lector.
-                    if (lvl >= 1 && hIdx > 1) toc.push({ id, lvl, text: raw.replace(/`/g, "") });
-                    html += `<h${lvl} id="${id}">${fmt(raw)}</h${lvl}>`;
+                    const raw = tr.replace(/^#{1,6}\s+/, "");
+                    // Conserva las anclas s-N ya asignadas a niveles 1–3 y numera los subapartados por separado.
+                    const id = lvl <= 3 ? "s-" + (++hIdx) : "s-sub-" + (++subheadingIndex);
+                    // La cabecera del visor aporta el h1 principal; el título completo del apunte abre el artículo en h2.
+                    const headingLevel = Math.max(2, lvl);
+                    // Los subapartados quedan disponibles desde el índice de encabezados del lector de pantalla.
+                    if (lvl <= 3 && hIdx > 1) toc.push({ id, lvl, text: raw.replace(/`/g, "") });
+                    html += `<h${headingLevel} id="${id}">${fmt(raw)}</h${headingLevel}>`;
                 // Elementos de lista no ordenada (`- ` o `* `).
                 } else if (/^[-*]\s+/.test(tr)) {
                     // Cambia a una lista sin numerar solo si en el bloque anterior había otro tipo de lista.

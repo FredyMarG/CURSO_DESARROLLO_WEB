@@ -163,6 +163,8 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         button.click();
         await waitFor('No se seleccionó ' + name, () => normalized(read('#docTitle')) === normalized(name));
         check('Git: lectura y código de ' + name, Boolean(get('#docContent pre code')));
+        check('Git: cabecera principal única y ancla histórica en ' + name,
+            page().querySelectorAll('h1').length === 1 && get('#docContent h2#s-1') !== null);
         tables += get('#docContent table') ? 1 : 0;
         diagrams += get('#docContent .mermaid ul li') ? 1 : 0;
         await responsive('visor de ' + name);
@@ -319,6 +321,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         read('#rbOut').includes('c004 ← c003\n'));
 
     await go(course + 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html');
+    await responsive('terminal interactiva');
     const terminal = cmd => { value('#cmdInput', cmd); submit('#cmdForm'); };
     click('#resetTerminal');
     terminal('git init');
@@ -545,6 +548,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         JSON.stringify(shownProjects.sort()) === JSON.stringify([...projectPaths].sort()));
 
     await go(course + 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html');
+    await responsive('inspector antes de editar');
     value('#igRules', '*.log\n!src/local.log');
     check('Git: inspector excluye por regla y conserva rastreo previo', read('#igResults').includes('debug.logRastreado'));
     value('#ccType', 'feat!');

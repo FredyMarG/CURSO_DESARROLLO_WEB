@@ -179,3 +179,8 @@
     /* Interlineado cómodo de 1.6 para leer el commit completo. */
     line-height: 1.6;
 }
+
+.cc-out-box pre {
+    white-space: pre-wrap; /* Preserva los saltos del mensaje exportable y permite nuevas líneas en la vista estrecha. */
+    overflow-wrap: anywhere; /* Divide una descripción larga sin espacios dentro de la tarjeta, conservando intacto el texto copiado. */
+}
