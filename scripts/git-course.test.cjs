@@ -343,3 +343,14 @@ test('el HTML del Módulo 01 no contiene atributos style en línea y enlaza su e
     assert.equal(/\sstyle\s*=/.test(htmlModulo01), false);
     assert.ok(htmlModulo01.includes('href="estilos.css"'));
 });
+
+test('el HTML del Módulo 02 no contiene atributos style en línea, enlaza estilos.css y prioriza terminal Git', () => {
+    const htmlModulo02 = fs.readFileSync(
+        path.join(__dirname, '..', 'GIT y GITHUB', 'Fundamentos', '02-primer-repositorio-y-commits', 'index.html'),
+        'utf8'
+    );
+    assert.equal(/\sstyle\s*=/.test(htmlModulo02), false);
+    assert.ok(htmlModulo02.includes('href="estilos.css"'));
+    assert.ok(htmlModulo02.includes('git diff --staged'));
+    assert.ok(htmlModulo02.includes('Ampliación opcional: visor técnico interno'));
+});

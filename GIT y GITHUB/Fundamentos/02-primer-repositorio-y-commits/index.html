@@ -1,36 +1,44 @@
 <!doctype html>
+<!-- Declara documento HTML5 estándar y define español como idioma principal para accesibilidad y buscadores. -->
 <html lang="es">
 <head>
-    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <!-- Codificación UTF-8 para tildes, eñes, símbolos de terminal y emojis. -->
     <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <!-- Configura el viewport responsivo para móvil y escritorio. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Metadato descriptivo del módulo -->
+    <!-- Metadato descriptivo del módulo. -->
     <meta name="description" content="Primer Repositorio y Commits — Domina el ciclo de vida de los archivos en Git: Working Directory, Staging Area y Repository con git init, status, add, commit y .gitignore." />
     <title>Primer Repositorio y Commits — Git y GitHub | Curso Desarrollo Web</title>
-    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <!-- Motor CSS y JS compartido de diapositivas, quiz y vista general (#progressBar, #overviewModal). -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos. -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <!-- Registra solo el último tema de este curso. -->
+    <!-- Hoja de estilos propia del Módulo 02 (traslada los estilos inline previos y se comenta línea por línea). -->
+    <link rel="stylesheet" href="estilos.css" />
+    <!-- Registra únicamente el último tema visitado de este curso usando data-git-module del <body>. -->
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
+<!-- data-git-module identifica este módulo ante git-recorrido.js; mode-presentation activa la vista de diapositivas. -->
 <body data-git-module="02. Primer Repositorio y Commits" class="mode-presentation">
+    <!-- Capas decorativas de fondo definidas en slides-engine.css. -->
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
 
+    <!-- Barra superior fija con marca del módulo, barra de progreso y botones de control del motor slides-engine.js. -->
     <header class="top-nav">
         <div class="nav-brand">
             <span class="brand-badge">GIT & GITHUB · MÓDULO 02</span>
             <div class="brand-title"><span>📦</span><span>Primer Repositorio y Commits</span></div>
         </div>
+        <!-- Indicador de avance actualizado por slides-engine.js mediante #progressBar y #slideIndicator. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
             <div class="progress-label" id="slideIndicator">1 / 10</div>
         </div>
+        <!-- Botonera superior enlazada por ID desde slides-engine.js. -->
         <div class="nav-actions">
             <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
             <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
@@ -41,6 +49,7 @@
         </div>
     </header>
 
+    <!-- Contenedor principal semántico que agrupa las 10 diapositivas (<section class="slide">). -->
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Primer Repositorio y Commits">
@@ -90,12 +99,12 @@
                 <h2 class="slide-title">Crear un repositorio con git init</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Al ejecutar <code>git init</code> dentro de la carpeta de tu proyecto, Git crea una subcarpeta oculta llamada <code>.git</code> donde guardará todo el historial.</p>
+                <p class="m02-intro-text">Un <strong>repositorio</strong> es una carpeta cuyo historial controla Git. Al ejecutar <code>git init -b main</code>, Git crea la subcarpeta oculta <code>.git</code>, donde guarda commits, configuración local y metadatos del proyecto.</p>
         <pre class="code-box"><code>mkdir mi-portafolio
 cd mi-portafolio
-git init
+git init -b main
 git status</code></pre>
-        <p style="line-height:1.65;margin-top:10px;"><strong>Regla de oro:</strong> nunca hagas <code>git init</code> en tu carpeta de usuario (<code>C:\Users\tu</code>) ni dentro de otro repo Git ya existente.</p>
+        <p class="m02-note-top"><strong>Regla de oro:</strong> nunca hagas <code>git init</code> en tu carpeta de usuario (<code>C:\Users\tu</code> o <code>~</code>) ni dentro de otro repo Git ya existente.</p>
             </div>
         </section>
 
@@ -106,12 +115,13 @@ git status</code></pre>
                 <h2 class="slide-title">Los 3 estados fundamentales de Git</h2>
             </div>
             <div class="glass-card">
+                <p class="m02-intro-text">Git distingue archivos <strong>no rastreados</strong> (nuevos que aún no están en el historial) de archivos <strong>rastreados</strong> (modificados o preparados). Cada archivo recorre tres áreas:</p>
                 <table class="compare-table">
           <thead><tr><th>Área</th><th>Qué contiene</th><th>Comando que la mueve</th></tr></thead>
           <tbody>
-            <tr><td><strong>1. Working Directory</strong></td><td>Archivos modificados o nuevos (sin preparar)</td><td>Editas en VS Code</td></tr>
-            <tr><td><strong>2. Staging Area (Index)</strong></td><td>Cambios seleccionados para la próxima foto</td><td><code>git add archivo</code> / <code>git add .</code></td></tr>
-            <tr><td><strong>3. Repository (.git)</strong></td><td>Historial permanente de commits guardados</td><td><code>git commit -m "mensaje"</code></td></tr>
+            <tr><td><strong>1. Directorio de trabajo (Working Directory)</strong></td><td>Archivos en disco (sin rastrear <code>??</code> o modificados sin preparar <code>M</code>)</td><td>Editas o creas archivos en la carpeta</td></tr>
+            <tr><td><strong>2. Staging Area (Índice)</strong></td><td>Cambios seleccionados y listos para el próximo commit</td><td><code>git add archivo</code> / <code>git add .</code></td></tr>
+            <tr><td><strong>3. Repositorio local (<code>.git</code>)</strong></td><td>Historial permanente de commits guardados localmente</td><td><code>git commit -m "mensaje"</code></td></tr>
           </tbody>
         </table>
             </div>
@@ -124,16 +134,19 @@ git status</code></pre>
                 <h2 class="slide-title">Revisar cambios con status, diff y log</h2>
             </div>
             <div class="glass-card">
-                <pre class="code-box"><code># Ver qué cambió y qué está en staging
+                <pre class="code-box"><code># Ver archivos sin rastrear, modificados y en staging
 git status
-git status -s          # Formato corto
+git status -s          # Formato corto (?? sin rastrear, M modificado, A añadido)
 
-# Ver líneas exactas modificadas antes de git add
+# Ver diferencias en el directorio de trabajo (aún NO en staging)
 git diff
 
-# Ver historial de commits
+# Ver diferencias YA preparadas en staging (lo que entrará en el próximo commit)
+git diff --staged
+
+# Ver historial de commits locales
 git log
-git log --oneline --graph --decorate</code></pre>
+git log --oneline --decorate</code></pre>
             </div>
         </section>
 
@@ -144,7 +157,7 @@ git log --oneline --graph --decorate</code></pre>
                 <h2 class="slide-title">Cómo escribir mensajes de commit profesionales</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Un commit debe representar <strong>una unidad lógica de trabajo</strong> y explicar qué cambia (en imperativo):</p>
+                <p class="m02-intro-text">Un commit debe representar <strong>una unidad lógica de trabajo</strong> y explicar qué cambia (en imperativo y primera línea breve):</p>
         <table class="compare-table">
           <thead><tr><th>Mal mensaje ❌</th><th>Buen mensaje ✅</th></tr></thead>
           <tbody>
@@ -163,45 +176,45 @@ git log --oneline --graph --decorate</code></pre>
                 <h2 class="slide-title">El archivo .gitignore</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;"><code>.gitignore</code> le indica a Git qué archivos o carpetas <strong>jamás</strong> debe rastrear ni subir (dependencias pesadas, secretos, temporales).</p>
-        <pre class="code-box"><code># Ejemplo .gitignore profesional para Web/Node
+                <p class="m02-intro-text"><code>.gitignore</code> le indica a Git qué archivos o carpetas <strong>no rastreados</strong> debe ignorar (dependencias pesadas, secretos locales o archivos temporales):</p>
+        <pre class="code-box"><code># Ejemplo básico de .gitignore
 node_modules/
 .env
 .env.local
 dist/
-coverage/
 *.log
 .DS_Store</code></pre>
             </div>
         </section>
 
         <!-- SLIDE 7 -->
-        <section class="slide" data-slide="7" data-title="¿Qué pasa si ya subí un .env antes del .gitignore?">
+        <section class="slide" data-slide="7" data-title="¿Qué pasa si ya guardé un .env antes del .gitignore?">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 7 · ERROR COMÚN</span>
-                <h2 class="slide-title">¿Qué pasa si ya subí un .env antes del .gitignore?</h2>
+                <h2 class="slide-title">¿Qué pasa si ya guardé un .env antes del .gitignore?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">Añadir un archivo a <code>.gitignore</code> <strong>no</strong> lo deja de rastrear si Git ya lo guardó en un commit previo. Debes sacarlo del índice sin borrarlo de tu disco:</p>
+                <p class="m02-intro-text">Añadir un archivo a <code>.gitignore</code> <strong>no</strong> lo deja de rastrear si Git ya lo guardó en un commit previo. Debes sacarlo del índice sin borrarlo de tu disco:</p>
         <pre class="code-box"><code>git rm --cached .env
 git commit -m "chore: deja de rastrear .env"</code></pre>
-        <p style="line-height:1.65;margin-top:10px;">Y si contenía contraseñas o API keys reales y ya hiciste push, <strong>rótalas inmediatamente</strong>.</p>
+        <p class="m02-note-top">Si contenía contraseñas o claves reales y llegó a compartirse en un repositorio remoto, <strong>rótalas inmediatamente</strong>.</p>
             </div>
         </section>
-        <!-- SLIDE 8: SIMULADOR -->
+        <!-- SLIDE 8: SIMULADOR (los IDs #simEditBtn, #simAddBtn, #simCommitBtn, #simResetBtn y #simRepoState los enlaza git-module-demos.js) -->
         <section class="slide" data-slide="8" data-title="Simulador: Working Directory → Staging → Commit">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
                 <h2 class="slide-title">Simulador: Working Directory → Staging → Commit</h2>
             </div>
             <div class="glass-card">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <div class="m02-sim-actions">
       <button type="button" class="preset-btn" id="simEditBtn">1. Editar index.html</button>
       <button type="button" class="preset-btn" id="simAddBtn">2. git add index.html</button>
       <button type="button" class="preset-btn" id="simCommitBtn">3. git commit -m "feat: portada"</button>
       <button type="button" class="preset-btn" id="simResetBtn">Reiniciar</button>
     </div>
-    <div id="simRepoState" class="code-box" style="min-height:130px;line-height:1.7;"></div>
+    <!-- aria-live="polite" permite anunciar los cambios del estado simulado al avanzar cada paso. -->
+    <div id="simRepoState" class="code-box m02-sim-state" aria-live="polite"></div>
             </div>
         </section>
 
@@ -245,53 +258,123 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto: git diff --staged compara el Staging Area contra el último commit." data-err="git diff sin opciones solo muestra cambios que todavía no están en staging.">
+                    <div class="quiz-q-title">4. Ya ejecutaste git add app.js. ¿Qué comando te permite revisar exactamente lo que preparaste antes de hacer git commit?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git init</button>
+                        <button class="quiz-option" data-opt="b">git diff (sin argumentos)</button>
+                        <button class="quiz-option" data-opt="c">git diff --staged</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <!-- Pista progresiva y diferenciación entre quiz rápido y dominio del módulo. -->
+                <details class="m02-details-box">
+                    <summary class="m02-details-summary">Pista progresiva y criterio real de dominio</summary>
+                    <p class="m02-subnote">Aprobar este quiz comprueba recuerdo inicial, no dominio completo. Para dominar el módulo completa el laboratorio de terminal (Diapositiva 10), la evaluación en 4 partes de los apuntes y el ejercicio <strong>02. Dominio del Staging Area</strong>.</p>
+                </details>
             </div>
         </section>
 
-        <!-- SLIDE 10: LABORATORIO -->
+        <!-- SLIDE 10: LABORATORIO PRIORIZADO DE TERMINAL GIT -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Primer Repositorio y Commits">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
-            <div class="lab-panel">
-                <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+            <!-- Laboratorio principal en carpeta temporal única: no requiere HTML, CSS ni JavaScript. -->
+            <div class="m02-terminal-lab">
+                <p class="m02-intro-text">Crea una <strong>carpeta temporal única</strong>, inicializa un repositorio, practica <code>git status</code>, <code>git add</code>, <code>git diff --staged</code>, <code>git commit</code>, <code>git log --oneline</code> y comprueba <code>.gitignore</code>:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID y verificación previa)
+$lab = Join-Path $env:TEMP ("lab-git-m02-" + [guid]::NewGuid().ToString("N"))
+$dir = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
+if (Test-Path -Path $dir.FullName -PathType Container) {
+    Set-Location -Path $dir.FullName
+    git init -b main
+    Set-Content -Path "notas.txt" -Value "linea 1"
+    Set-Content -Path ".gitignore" -Value "*.log"
+    Set-Content -Path "debug.log" -Value "temporal"
+    git status -s
+    git add notas.txt .gitignore
+    git diff --staged
+    git commit -m "feat: agrega notas iniciales y .gitignore"
+    git log --oneline
+}
+
+# Git Bash / Linux / macOS (carpeta única con mktemp y verificación previa)
+lab=$(mktemp -d -t lab-git-m02-XXXXXX)
+if [ -d "$lab" ]; then
+    cd "$lab"
+    git init -b main
+    printf "linea 1\n" > notas.txt
+    printf "*.log\n" > .gitignore
+    printf "temporal\n" > debug.log
+    git status -s
+    git add notas.txt .gitignore
+    git diff --staged
+    git commit -m "feat: agrega notas iniciales y .gitignore"
+    git log --oneline
+fi</code></pre>
+                <p class="m02-subnote">Resultado esperado: <code>debug.log</code> no aparece en <code>git status -s</code> gracias a <code>.gitignore</code>, <code>git diff --staged</code> muestra las líneas preparadas antes del commit y <code>git log --oneline</code> registra tu primer snapshot.</p>
+            </div>
+            <!-- Ampliación opcional colapsada: no es necesaria para dominar Git y requiere cursos posteriores de HTML/JS. -->
+            <details class="m02-details-box">
+                <summary class="m02-details-summary">Ampliación opcional: visor técnico interno (requiere nociones previas de HTML y JavaScript)</summary>
+                <p class="m02-subnote">No necesitas entender ni editar este bloque para completar el Módulo 02. Se ejecuta aislado dentro de un <code>&lt;iframe sandbox="allow-scripts"&gt;</code>.</p>
+                <div class="lab-panel">
+                    <div class="lab-presets">
+                        <button class="preset-btn active" data-code="&lt;style&gt;.cfg-out{font-family:monospace;padding:14px;line-height:1.7;}&lt;/style&gt;
+&lt;div id=&quot;out&quot; class=&quot;cfg-out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const ignorar = [&quot;node_modules/&quot;, &quot;.env&quot;, &quot;dist/&quot;, &quot;*.log&quot;, &quot;.vscode/&quot;];
-  document.getElementById(&quot;out&quot;).innerHTML = &quot;&lt;strong&gt;# .gitignore sugerido&lt;/strong&gt;&lt;br&gt;&quot; + ignorar.join(&quot;&lt;br&gt;&quot;);
-&lt;/script&gt;">Generador de .gitignore</button>
-                    <button class="preset-btn" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
-&lt;script&gt;
-  const msgs = [&quot;feat: login con JWT&quot;, &quot;arreglos&quot;, &quot;fix: corrige ruta /api/tasks&quot;];
-  const re = /^(feat|fix|docs|style|refactor|test|chore):\s.+/;
-  document.getElementById(&quot;out&quot;).innerHTML = msgs.map(m =&gt; `&lt;div&gt;${re.test(m) ? &quot;✅&quot; : &quot;❌&quot;} ${m}&lt;/div&gt;`).join(&quot;&quot;);
-&lt;/script&gt;">Validador Conventional Commits</button>
-                </div>
-                <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+  const contenedor = document.getElementById(&quot;out&quot;);
+  const titulo = document.createElement(&quot;strong&quot;);
+  titulo.textContent = &quot;# .gitignore sugerido&quot;;
+  contenedor.appendChild(titulo);
+  ignorar.forEach((regla) =&gt; {
+    const linea = document.createElement(&quot;div&quot;);
+    linea.textContent = regla;
+    contenedor.appendChild(linea);
+  });
+&lt;/script&gt;">Ejemplo .gitignore</button>
+                    </div>
+                    <div class="lab-split">
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor opcional de ejemplo HTML y JavaScript" spellcheck="false">&lt;style&gt;.cfg-out{font-family:monospace;padding:14px;line-height:1.7;}&lt;/style&gt;
+&lt;div id=&quot;out&quot; class=&quot;cfg-out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   const ignorar = [&quot;node_modules/&quot;, &quot;.env&quot;, &quot;dist/&quot;, &quot;*.log&quot;, &quot;.vscode/&quot;];
-  document.getElementById(&quot;out&quot;).innerHTML = &quot;&lt;strong&gt;# .gitignore sugerido&lt;/strong&gt;&lt;br&gt;&quot; + ignorar.join(&quot;&lt;br&gt;&quot;);
+  const contenedor = document.getElementById(&quot;out&quot;);
+  const titulo = document.createElement(&quot;strong&quot;);
+  titulo.textContent = &quot;# .gitignore sugerido&quot;;
+  contenedor.appendChild(titulo);
+  ignorar.forEach((regla) =&gt; {
+    const linea = document.createElement(&quot;div&quot;);
+    linea.textContent = regla;
+    contenedor.appendChild(linea);
+  });
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa aislada opcional" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                    </div>
                 </div>
-            </div>
+            </details>
         </section>
     </main>
 
+    <!-- Controles inferiores de navegación entre diapositivas (#btnPrev y #btnNext enlazados por slides-engine.js). -->
     <div class="bottom-controls">
         <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
         <span class="ctrl-hint">Flechas ← → · Tecla O</span>
         <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
     </div>
+    <!-- Modal de vista general de diapositivas (se abre con #btnOverview o la tecla O). -->
     <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <!-- El modelo calcula el snapshot y la demostración enlaza los controles ya definidos. -->
+    <!-- El simulador calcula el snapshot y git-module-demos.js enlaza los controles #simEditBtn..#simRepoState. -->
     <script src="../../Recursos/JS/git-simulator.js" defer></script>
     <script src="../../Recursos/JS/git-module-demos.js" defer></script>
+    <!-- Integración de la tarjeta inferior de práctica mediante data-git-lesson="2" y git-lesson.js. -->
     <section class="git-practice" data-git-lesson="2" aria-label="Práctica del módulo">
         <a href="../../Ejercicios/Fundamentos/03-simulador-terminal-git/index.html">Ejercicio relacionado</a>
     </section>
+    <!-- Estilos y lógica compartida de la tarjeta inferior de práctica. -->
     <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
     <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>

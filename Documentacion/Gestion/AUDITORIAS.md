@@ -81,3 +81,18 @@
 | `H-025` | Evaluación: criterios verificables por cada una de las 4 partes, evidencia real del laboratorio, soluciones separadas y distinción lectura/práctica/quiz/dominio | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
 | `H-026` | Registro de calidad: eliminar porcentajes arbitrarios (`100 %`) mientras haya auditoría pendiente; usar estados de `ESTANDARES.md` | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
 | `H-027` | Coordinación: actualizar `ESTADO.md`, `AUDITORIAS.md` y `TAREAS.md` con commit, responsable, pendientes y siguiente acción exacta | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** |
+
+---
+
+## Auditoría 07 — Aprobación del Módulo 01 e Inicio del Módulo 02 (`cf51950`)
+- **Commit auditado:** `cf51950d8b13deb161f6f292ff1035059462f623`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Dictamen:** **APROBADO el Módulo 01 (`01. Introducción y configuración`)** con observaciones pendientes para validación integral posterior (sin declarar aprobación absoluta sobre pruebas no ejecutadas independientemente por la IA auditora).
+- **Observaciones pendientes del Módulo 01 (para validación integral):**
+  1. Verificar el escapado de argumentos mediante ejecuciones reales en PowerShell y Bash.
+  2. Completar la revisión de dependencias compartidas.
+  3. Revisar la recomendación de sustituir `--global` por `--local`, especialmente para `init.defaultBranch` (que solo aplica al inicializar nuevos repositorios, no dentro de un repo ya inicializado).
+  4. Verificar accesibilidad, diseño responsivo y funcionamiento *offline*.
+  5. Mantener registradas las advertencias de los validadores (`2` advertencias en plantilla de `check-links.py` y `24` rutas de compatibilidad en `validate-catalog.py`).
+- **Nueva fase autorizada:** **Módulo 02 — `02. Primer repositorio y commits`**, aplicando desde el inicio todos los estándares y aprendizajes de las auditorías 01–06.

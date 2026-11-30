@@ -1,0 +1,87 @@
+/*
+ * Hoja de estilos propia del Módulo 02: Primer Repositorio y Commits.
+ * Reutiliza la base visual de slides-engine.css y course-polish.css,
+ * trasladando aquí los estilos propios que antes estaban en atributos style del HTML.
+ */
+
+/* Párrafo introductorio de las tarjetas con interlineado legible y separación inferior. */
+.m02-intro-text {
+    /* Define una altura de línea de 1.65 para evitar que las líneas de texto se vean apretadas. */
+    line-height: 1.65;
+    /* Añade 12 píxeles de margen inferior antes del bloque de código o tabla siguiente. */
+    margin-bottom: 12px;
+}
+
+/* Nota o regla destacada colocada debajo de un bloque de código o tabla. */
+.m02-note-top {
+    /* Mantiene el interlineado en 1.65 para conservar coherencia tipográfica con el párrafo superior. */
+    line-height: 1.65;
+    /* Separa la nota 10 píxeles por debajo del bloque de código anterior. */
+    margin-top: 10px;
+}
+
+/* Barra de botones del simulador interactivo Working Directory -> Staging -> Commit. */
+.m02-sim-actions {
+    /* Activa Flexbox para alinear los botones del flujo en fila horizontal. */
+    display: flex;
+    /* Separa cada botón con 8 píxeles de espacio horizontal y vertical. */
+    gap: 8px;
+    /* Permite que los botones bajen a otra fila en pantallas estrechas sin desbordar. */
+    flex-wrap: wrap;
+    /* Deja 12 píxeles de margen inferior antes del panel de estado del repositorio. */
+    margin-bottom: 12px;
+}
+
+/* Caja de estado del simulador donde git-module-demos.js muestra Working Tree, Staging y HEAD. */
+.m02-sim-state {
+    /* Reserva 130 píxeles mínimos de altura para evitar saltos bruscos del layout al cambiar de paso. */
+    min-height: 130px;
+    /* Aumenta el interlineado a 1.7 para leer con claridad las rutas y estados simulados. */
+    line-height: 1.7;
+}
+
+/* Nota informativa secundaria para aclaraciones pedagógicas y avisos de ampliación opcional. */
+.m02-subnote {
+    /* Añade 8 píxeles de separación superior respecto al elemento previo. */
+    margin-top: 8px;
+    /* Reduce el tamaño de fuente a 0.9 rem para indicar jerarquía secundaria. */
+    font-size: 0.9rem;
+    /* Atenúa levemente la opacidad al 90 % para diferenciarla del contenido principal. */
+    opacity: 0.9;
+}
+
+/* Bloque desplegable para pistas progresivas del quiz o ampliación opcional de código. */
+.m02-details-box {
+    /* Separa el desplegable 14 píxeles por debajo de los bloques principales. */
+    margin-top: 14px;
+    /* Aplica 12 píxeles de relleno interno para dar margen al texto o editor desplegado. */
+    padding: 12px;
+    /* Redondea las esquinas en 10 píxeles en armonía con las tarjetas del módulo. */
+    border-radius: 10px;
+    /* Dibuja un borde sutil semitransparente que delimita la sección opcional. */
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    /* Aplica fondo oscuro translúcido para integrarse dentro de glass-card. */
+    background: rgba(15, 23, 42, 0.55);
+}
+
+/* Título interactivo (<summary>) de los bloques desplegables del Módulo 02. */
+.m02-details-summary {
+    /* Cambia el cursor a mano para indicar que el usuario puede abrir o cerrar la sección. */
+    cursor: pointer;
+    /* Resalta el título con peso seminegrita (600) para facilitar su localización. */
+    font-weight: 600;
+}
+
+/* Contenedor principal del laboratorio real en terminal priorizado en la diapositiva 10. */
+.m02-terminal-lab {
+    /* Deja 14 píxeles de margen inferior antes de la ampliación opcional colapsada. */
+    margin-bottom: 14px;
+    /* Añade 16 píxeles de relleno interno alrededor de las instrucciones y comandos. */
+    padding: 16px;
+    /* Redondea las esquinas a 12 píxeles para destacar la zona de práctica segura. */
+    border-radius: 12px;
+    /* Dibuja un borde verde esmeralda suave que identifica la práctica principal de terminal Git. */
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    /* Usa fondo azul pizarra oscuro translúcido para maximizar el contraste del bloque de comandos. */
+    background: rgba(15, 23, 42, 0.7);
+}

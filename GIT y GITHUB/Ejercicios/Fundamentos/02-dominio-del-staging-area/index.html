@@ -1,30 +1,43 @@
 <!doctype html>
+<!-- Declara HTML5 estándar y establece el idioma español para accesibilidad y lectores de pantalla. -->
 <html lang="es">
 <head>
+    <!-- Codificación UTF-8 para representar tildes, eñes y comandos Git correctamente. -->
     <meta charset="utf-8">
+    <!-- Configura el viewport responsivo para móvil y escritorio. -->
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <!-- Título de pestaña que identifica el ejercicio y el curso. -->
     <title>02. Dominio del Staging Area | Git y GitHub</title>
-    <!-- La hoja común ofrece controles, foco y tarjetas de práctica. -->
+    <!-- La hoja común ofrece controles, foco y tarjetas de práctica compartidas. -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <!-- Motor JS de ejercicios: lee data-git-exercise="8" y monta las decisiones interactivas. -->
     <script src="../../../Recursos/JS/git-exercises.js" defer></script>
+    <!-- Estilos del HUD superior (barra de progreso y estado del ejercicio). -->
     <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
+    <!-- Lógica del HUD: sincroniza el avance en localStorage y controles de navegación. -->
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
+<!-- Clase común que aplica el tema oscuro y tipografía del curso Git y GitHub. -->
 <body class="git-course-page">
-    <!-- El motor conecta esta ficha con su escenario y conserva su identificador de progreso. -->
+    <!-- El motor conecta esta ficha con su escenario (ID 8) y conserva su identificador de progreso. -->
     <main class="git-practice" data-git-exercise="8">
+        <!-- Barra de navegación semántica hacia el índice, los apuntes del módulo y el portal principal. -->
         <nav aria-label="Navegación del ejercicio">
             <a href="../../index.html">Índice de ejercicios</a>
             <a href="../../../Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- Título principal del ejercicio. -->
         <h1>02. Dominio del Staging Area</h1>
-        <!-- Identifica el requisito y la evidencia que se debe obtener. -->
-        <p><strong>Fundamentos. Estudia antes:</strong> 02.</p>
+        <!-- Identifica prerrequisitos, objetivo, criterio de aprobación y pasos sugeridos. -->
+        <p><strong>Fundamentos. Estudia antes:</strong> 02. Primer repositorio y commits.</p>
+        <p><strong>Objetivo:</strong> Separar qué cambios permanecen en el directorio de trabajo, cuáles pasan al Staging Area (<code>git add</code>) y cuáles quedan confirmados en el repositorio local (<code>git commit</code>).</p>
         <p><strong>Criterio de aprobación:</strong> Distingue qué versión está en disco, en el índice y en el commit.</p>
         <p>Principiante · 16 min</p>
-        <p><strong>Competencia</strong> Seleccionar cambios para un commit.</p>
-        <p>app.js añade una validación; docs.md contiene una reescritura que el equipo aún no aprueba. Los dos archivos están rastreados y modificados.</p>
+        <p><strong>Competencia:</strong> Seleccionar cambios para un commit.</p>
+        <!-- Escenario inicial evaluado por git-exercises.js. -->
+        <p><code>app.js</code> añade una validación; <code>docs.md</code> contiene una reescritura que el equipo aún no aprueba. Los dos archivos están rastreados y modificados.</p>
+        <p><strong>Pasos sugeridos:</strong> 1) Identifica qué archivo debe pasar al índice con <code>git add</code>. 2) Verifica con <code>git diff --staged</code> frente a <code>git diff</code>. 3) Contrasta el flujo en una carpeta temporal real usando PowerShell o Git Bash.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
     </main>
 </body>
