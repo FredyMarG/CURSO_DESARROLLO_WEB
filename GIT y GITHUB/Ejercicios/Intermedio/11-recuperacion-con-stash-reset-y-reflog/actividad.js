@@ -78,7 +78,7 @@
             box.style.paddingBottom = "18px";
             // Dibuja un separador solo si existe otra pregunta después; idx comienza en cero.
             box.style.borderBottom = idx < SCENARIOS.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none";
-            // Muestra el título del caso y la caja de estado del repositorio.
+            // Construye el encabezado y estado a partir de constantes del banco; las respuestas del usuario no se insertan como HTML.
             box.innerHTML = `<h2 style="font-size:1.05rem;">${sc.title}</h2><div class="state-box">${sc.state}</div>`;
             // Elemento de retroalimentación debajo de las opciones de respuesta.
             const fb = document.createElement("div");
@@ -98,7 +98,7 @@
                 btn.onclick = () => {
                     // Limpia marcas previas de acierto/error en los botones del mismo caso.
                     box.querySelectorAll(".opt").forEach(b => b.classList.remove("ok", "err"));
-                    // Comprueba si la opción elegida es la esperada.
+                    // Compara índices numéricos con igualdad estricta; la decisión no depende del texto ni ejecuta Git.
                     const right = oIdx === sc.ans;
                     // Marca el botón con clase `ok` (verde) o `err` (rojo).
                     btn.classList.add(right ? "ok" : "err");
@@ -107,11 +107,11 @@
                     // Refuerza visualmente el resultado; el mensaje textual también distingue acierto y error.
                     fb.style.color = right ? "#6ee7b7" : "#fca5a5";
                 };
-                // Monta los nodos preparados para que aparezcan en la región correspondiente.
+                // Añade cada botón al caso en el mismo orden que las opciones del arreglo.
                 box.appendChild(btn);
             });
-            // Monta los nodos preparados para que aparezcan en la región correspondiente.
+            // Coloca el mensaje después de todas las opciones para mantener la secuencia de lectura.
             box.appendChild(fb);
-            // Monta los nodos preparados para que aparezcan en la región correspondiente.
+            // Inserta el caso completo en quizArea una vez construidos sus controles.
             area.appendChild(box);
         });

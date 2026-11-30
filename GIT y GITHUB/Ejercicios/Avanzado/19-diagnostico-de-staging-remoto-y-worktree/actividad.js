@@ -88,7 +88,7 @@
       const box = document.createElement("article");
       // scenario delimita las reglas de tarjeta y cada estado de corrección.
       box.className = "scenario";
-      // Inserta título, enunciado, campo de comando, botones de acción y cajas colapsables de ayuda.
+      // Genera el HTML con datos constantes del banco de incidentes, no con el comando introducido por el estudiante.
       box.innerHTML = `
         <h3>${inc.title}</h3>
         <p class="scenario-prompt">${inc.prompt}</p>
@@ -115,16 +115,16 @@
         // Comprueba el alcance exacto de la acción y rechaza argumentos adicionales con los patrones anclados.
         if (inc.validate(val)) {
           solved.add(inc.id);
-          // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+          // Añade una marca de logro sin eliminar la clase scenario de la tarjeta.
           box.classList.add("is-ok");
           // Confirma que la orden introducida satisface las condiciones del incidente simulado.
           fb.textContent = "✅ Correcto: el comando coincide con la solución del escenario simulado.";
-          // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+          // Sustituye la variante visual anterior por la de respuesta correcta.
           fb.className = "fb answer-ok";
         } else {
           // Orienta al estudiante a revisar las opciones y la ruta sin revelar inmediatamente la solución.
           fb.textContent = "❌ Ese comando no resuelve este incidente exactamente. Revisa banderas y ruta.";
-          // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+          // Conserva la clase base del mensaje y aplica el estilo de error al intento actual.
           fb.className = "fb answer-error";
         }
         updateScore();
@@ -134,7 +134,7 @@
       for (const button of box.querySelectorAll('[aria-controls]')) {
         const help = box.querySelector('#' + button.getAttribute('aria-controls'));
         button.addEventListener('click', () => {
-          help.hidden = !help.hidden;
+          help.hidden = !help.hidden; // Invierte la visibilidad de la ayuda que identifica aria-controls.
           button.setAttribute('aria-expanded', String(!help.hidden));
         });
       }

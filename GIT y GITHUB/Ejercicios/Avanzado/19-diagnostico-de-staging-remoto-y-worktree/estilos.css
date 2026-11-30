@@ -13,23 +13,23 @@
 /* Normaliza el modelo de caja y elimina márgenes/rellenos iniciales */
 * {
     box-sizing:border-box; /* Incluye borde y relleno en las dimensiones para calcular el ancho total de manera predecible. */
-    margin:0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-    padding:0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+    margin:0; /* Elimina los márgenes predeterminados; los componentes definen su separación después. */
+    padding:0; /* Elimina el relleno predeterminado antes de aplicar los espacios propios de cada componente. */
 }
 /* Configuración del lienzo principal con espacio inferior reservado al HUD */
 body {
     background:var(--bg); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
     color:var(--text); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
     font-family:system-ui,-apple-system,sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
-    min-height:100vh; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+    min-height:100vh; /* Establece la altura mínima del viewport, permitiendo crecer si el contenido supera la pantalla. */
     padding:28px 16px 96px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
     line-height:1.55; /* Reserva separación vertical entre renglones para facilitar el seguimiento de texto. */
 }
 /* Contenedor centrado de la práctica */
 .wrap {
     max-width:980px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
-    margin:0 auto; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-    display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+    margin:0 auto; /* Los márgenes horizontales automáticos centran la caja cuando sobra espacio en su contenedor. */
+    display:grid; /* Convierte los hijos directos en elementos de una cuadrícula de filas y columnas. */
     gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
 }
 /* Tarjeta base con superficie translúcida y borde sutil */
@@ -64,7 +64,7 @@ h1 {
     background:rgba(2,6,23,.65); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
     border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
     margin-top:12px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-    display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+    display:grid; /* Convierte los hijos directos en elementos de una cuadrícula de filas y columnas. */
     gap:8px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
 }
 /* Estado visual cuando el incidente fue resuelto correctamente */
@@ -74,7 +74,7 @@ h1 {
 }
 /* Fila flexible para campo de comando y botones */
 .row {
-    display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+    display:flex; /* Organiza los hijos directos en un eje principal y otro transversal mediante Flexbox. */
     gap:8px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
     flex-wrap:wrap; /* Permite reubicar controles en otra fila cuando el ancho es insuficiente. */
 }

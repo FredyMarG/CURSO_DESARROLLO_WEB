@@ -1,5 +1,5 @@
 /**
- * Propósito: Simulador interactivo de `git cherry-pick` y búsqueda binaria `git bisect` (ejercicio 17).
+ * Propósito: Simulador interactivo de `git cherry-pick` y búsqueda binaria `git bisect` (ejercicio de cherry-pick y bisect).
  * Responsabilidades: Evaluar la selección del commit hotfix para `cherry-pick` y simular una sesión de
  * `git bisect` sobre 7 commits (con soporte para `Probar`, `Omitir` y `Reiniciar`).
  * Dependencias: DOM (`#cpFeedback`, `#bisectList`, `#bisectFeedback`, `#btnResetBisect`, `[data-cp]`).
@@ -29,7 +29,7 @@
             let low = 1; // Límite inferior conocido como bueno (good)
             let high = 7; // Límite superior conocido como malo (bad)
             let marks = { 1: 'good', 7: 'bad' }; // Diccionario de commits ya evaluados
-            let attempts = 0;
+            let attempts = 0; // Cuenta tanto las pruebas como las omisiones, no solo los resultados buenos o malos.
 
             // Dibuja los 7 commits y calcula el punto medio recomendado
             const renderBisect = () => {
@@ -40,7 +40,7 @@
                 const mid = available[Math.floor(available.length / 2)];
                 listEl.innerHTML = ''; // Limpia el listado previo antes de re-renderizar
 
-                // Avanza por índice porque la posición permite calcular el siguiente elemento.
+                // Recorre las siete revisiones para mostrar también las descartadas; available determina cuáles se pueden probar.
                 for (let id = 1; id <= 7; id++) {
                     const row = document.createElement('div'); // Crea contenedor de fila
                     row.className = 'commit' + (marks[id] ? ` ${marks[id]}` : ''); // Asigna clase good/bad si existe
@@ -51,7 +51,7 @@
                     act.type = 'button';
                     act.className = id === mid ? 'btn btn-git' : 'btn'; // Destaca el punto medio recomendado
                     act.textContent = 'Probar'; // Texto del botón
-                    act.disabled = !available.includes(id);
+                    act.disabled = !available.includes(id); // Impide probar revisiones fuera del intervalo o ya clasificadas.
 
                     // Evalúa el commit al hacer clic y estrecha el rango binario
                     act.addEventListener('click', () => {
@@ -78,7 +78,7 @@
                     const skip = document.createElement('button');
                     // Evita que omitir un commit envíe accidentalmente un formulario.
                     skip.type = 'button';
-                    // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                    // Reutiliza la clase de botón sin destacar la omisión como prueba recomendada.
                     skip.className = 'btn';
                     // Identifica la operación de omisión sin clasificar el commit como bueno o malo.
                     skip.textContent = 'Omitir';
@@ -87,7 +87,7 @@
                     // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
                     skip.addEventListener('click', () => {
                         attempts += 1;
-                        marks[id] = 'skip';
+                        marks[id] = 'skip'; // Registra una revisión no clasificable sin mover los límites good/bad.
                         // Informa qué revisión se omitió y cuántos intentos lleva el estudiante.
                         biFb.textContent = '#' + id + ' omitido · Intentos: ' + attempts;
                         renderBisect();
@@ -108,7 +108,7 @@
             document.getElementById('btnResetBisect').addEventListener('click', () => {
                 // Restaura los límites conocidos, las marcas iniciales y el contador para repetir la búsqueda.
                 low = 1; high = 7; marks = { 1: 'good', 7: 'bad' }; attempts = 0;
-                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                // Retira la variante de éxito anterior al reiniciar la búsqueda.
                 biFb.className = 'fb';
                 // Explica el punto de partida de la nueva búsqueda binaria.
                 biFb.textContent = 'Bisect reiniciado. Prueba el punto medio #4.';

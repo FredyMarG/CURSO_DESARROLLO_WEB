@@ -11,7 +11,7 @@
     const editor = document.getElementById('pick-editor');
     // Párrafo de estado que informa resultados y validaciones
     const status = document.getElementById('pick-progress');
-    // Estado inmutable vigente del repositorio simulado
+    // Referencia al estado vigente; cada transición del motor proporciona el estado que usará la siguiente orden.
     let state;
 
     // Ejecuta un comando en el simulador, actualiza estado y muestra el mensaje
@@ -40,7 +40,7 @@
         state = git.edit(state, 'app.js', 'const version = 1;\nconst permiso = true;');
         // Confirma el aporte independiente en main, que será el único padre de la resolución nueva.
         ['git add app.js', 'git commit -m "feat: conserva permiso"'].forEach(execute);
-        // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+        // Carga la versión inicial de main en el textarea; su valor no altera el disco simulado hasta ejecutar una edición.
         editor.value = state.disk['app.js'];
         // Identifica la punta actual y el commit que el estudiante debe recuperar.
         status.textContent = 'Estado inicial: main apunta a c003. El commit a recuperar es c002.';

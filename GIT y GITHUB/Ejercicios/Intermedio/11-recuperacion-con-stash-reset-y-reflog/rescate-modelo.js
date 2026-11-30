@@ -32,7 +32,7 @@
 
     /** Ejecuta un comando en el modelo, actualiza el estado en memoria y retorna su mensaje de salida. */
     const execute = cmd => {
-        // Aplica la transición simulada sobre el estado actual.
+        // El motor recibe el estado y el comando, y devuelve una transición sin invocar procesos del sistema.
         const result = model.execute(state, cmd);
         // Actualiza la referencia de estado (conserva el anterior si el comando falló).
         state = result.state;
@@ -44,7 +44,7 @@
     function render(message) {
         // Obtiene la lista ordenada de commits alcanzables desde HEAD.
         const history = model.history(state);
-        // Evalúa la condición de éxito específica según el incidente seleccionado (`stash`, `reset` o `revert`).
+        // Construye un mapa de condiciones booleanas y selecciona la del incidente con la clave select.value.
         const complete = {
             stash: savedOnce && state.stashes.length > 0
                 && state.disk['app.js'] === 'borrador' && state.disk['notas.txt'] === 'pendiente',
@@ -115,7 +115,7 @@
         const result = execute(command.value);
         // ||= conserva true tras el primer stash; no exige que la pila permanezca intacta durante todos los pasos.
         savedOnce ||= state.stashes.length > 0;
-        // Limpia la entrada y actualiza la vista.
+        // Vacía el input para la siguiente orden; el estado resultante permanece en memoria.
         command.value = '';
         // Vuelve a calcular el criterio de éxito desde el estado resultante, no desde el texto del comando.
         render(result);

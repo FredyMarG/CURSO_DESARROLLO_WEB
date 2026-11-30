@@ -14,8 +14,8 @@
         /* Reset básico de caja, márgenes y rellenos */
         * {
             box-sizing:border-box; /* Incluye borde y relleno en las dimensiones para calcular el ancho total de manera predecible. */
-            margin:0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-            padding:0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            margin:0; /* Elimina los márgenes predeterminados; los componentes definen su separación después. */
+            padding:0; /* Elimina el relleno predeterminado antes de aplicar los espacios propios de cada componente. */
         }
         /* Fondo oscuro con resplandores coral Git y espacio inferior para el HUD */
         body {
@@ -27,7 +27,7 @@
         /* Contenedor principal centrado */
         .wrap {
             max-width:980px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
-            margin:0 auto; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            margin:0 auto; /* Los márgenes horizontales automáticos centran la caja cuando sobra espacio en su contenedor. */
         }
         /* Insignia superior en tono coral Git */
         .hero-badge {
@@ -54,7 +54,7 @@
         }
         /* Rejilla responsiva de dos columnas para ambos laboratorios */
         .grid {
-            display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            display:grid; /* Convierte los hijos directos en elementos de una cuadrícula de filas y columnas. */
             grid-template-columns:1fr 1fr; /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
             gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
         }
@@ -82,7 +82,7 @@
         }
         /* Fila visual para cada commit del historial */
         .commit {
-            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            display:flex; /* Organiza los hijos directos en un eje principal y otro transversal mediante Flexbox. */
             justify-content:space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
             align-items:center; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
             gap:10px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
