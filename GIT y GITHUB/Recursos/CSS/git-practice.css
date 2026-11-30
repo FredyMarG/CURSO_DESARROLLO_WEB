@@ -483,6 +483,9 @@ body.git-course-page {
 
 /* Guía de ejercicios Git: presentación exclusiva de este índice. */
 body.git-course-page.git-exercise-index {
+    background-color: #070a13; /* Reproduce el fondo nocturno de los ejercicios individuales. */
+    background-image: radial-gradient(ellipse at 12% 0%, rgba(240, 80, 50, .12), transparent 42%), radial-gradient(ellipse at 90% 75%, rgba(251, 146, 60, .06), transparent 40%); /* Comparte la iluminación ambiental naranja de las fichas. */
+    background-size: auto; /* Sustituye la cuadrícula de puntos heredada por degradados de página completa. */
     margin: 0; /* Elimina el margen exterior predeterminado del navegador. */
     padding-bottom: 0; /* No reserva espacio para un HUD que este índice no utiliza. */
 }
