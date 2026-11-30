@@ -27,6 +27,7 @@
             <a href="../../../Documentacion/index.html?doc=RESOLUCION%20DE%20CONFLICTOS.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 10 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">⚔️</span> 10. Resuelve el Conflicto de Merge</h1>
@@ -75,7 +76,31 @@
         </section>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Resolver modify/delete</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>Desde una base con notas.txt, modifica el archivo en una rama y elimínalo en otra. Fusiona en una copia desechable. El requisito es conservar la información actualizada.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>Conservar el texto actualizado exige que el índice registre una versión de la ruta, aunque la otra rama la haya eliminado.</p></details><details><summary>Pista de herramienta</summary><p><code>git ls-files -u</code></p></details><details><summary>Pista de procedimiento</summary><p>Consulta status, identifica la rama que conserva la modificación y revisa el contenido antes de preparar.</p></details><details><summary>Solución y criterio de aprobación</summary><p>Conserva el contenido actualizado, ejecuta git add notas.txt y completa el merge. Si el requisito fuera eliminarlo, git rm notas.txt resolvería la ruta. No marques resuelto sin comprobar el contenido.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Resolver modify/delete</h2>
+            <p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p>
+            <p>Desde una base con notas.txt, modifica el archivo en una rama y elimínalo en otra. Fusiona en una copia desechable. El requisito es conservar la información actualizada.</p>
+            <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Conservar el texto actualizado exige que el índice registre una versión de la ruta, aunque la otra rama la haya eliminado.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git ls-files -u</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Consulta status, identifica la rama que conserva la modificación y revisa el contenido antes de preparar.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>Conserva el contenido actualizado, ejecuta git add notas.txt y completa el merge. Si el requisito fuera eliminarlo, git rm notas.txt resolvería la ruta. No marques resuelto sin comprobar el contenido.</p>
+                <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            </details>
+        </section>
     </main>
 
     <!-- details reserva la solución explicada para después del intento. -->

@@ -23,6 +23,7 @@
             <a href="../../../Documentacion/index.html?doc=FLUJOS%20Y%20VERSIONADO.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 14 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">🏷️</span> 14. Conventional Commits y SemVer</h1>
@@ -39,7 +40,31 @@
         </section>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Justificar una entrega</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>Desde la versión 2.4.0 clasifica tres cambios independientes: parche compatible, nueva opción compatible y eliminación de una opción pública. Redacta mensajes y etiqueta la versión de uno de ellos en un repositorio temporal.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>Clasifica cada cambio desde 2.4.0 por su efecto sobre quienes usan esa versión. La etiqueta apunta solo a la revisión elegida.</p></details><details><summary>Pista de herramienta</summary><p><code>git tag -a v2.5.0 -m &quot;Nueva opción compatible&quot;</code></p></details><details><summary>Pista de procedimiento</summary><p>Evalúa compatibilidad de la API pública antes de elegir tipo de incremento.</p></details><details><summary>Solución y criterio de aprobación</summary><p>Resultados independientes: 2.4.1, 2.5.0, 3.0.0. Un mensaje feat: no garantiza compatibilidad; usa ! o BREAKING CHANGE cuando corresponda. Comprueba la etiqueta con git show.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Justificar una entrega</h2>
+            <p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p>
+            <p>Desde la versión 2.4.0 clasifica tres cambios independientes: parche compatible, nueva opción compatible y eliminación de una opción pública. Redacta mensajes y etiqueta la versión de uno de ellos en un repositorio temporal.</p>
+            <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Clasifica cada cambio desde 2.4.0 por su efecto sobre quienes usan esa versión. La etiqueta apunta solo a la revisión elegida.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git tag -a v2.5.0 -m &quot;Nueva opción compatible&quot;</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Evalúa compatibilidad de la API pública antes de elegir tipo de incremento.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>Resultados independientes: 2.4.1, 2.5.0, 3.0.0. Un mensaje feat: no garantiza compatibilidad; usa ! o BREAKING CHANGE cuando corresponda. Comprueba la etiqueta con git show.</p>
+                <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            </details>
+        </section>
     </main>
 </body>
 </html>

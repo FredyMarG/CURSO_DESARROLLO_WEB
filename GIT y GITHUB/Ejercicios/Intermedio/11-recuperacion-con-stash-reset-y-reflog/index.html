@@ -26,6 +26,7 @@
             <a href="../../../Documentacion/index.html?doc=DESHACER%20Y%20STASH.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 12 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">⏪</span> 12. Rescate con Stash, Restore, Reset y Revert</h1>
@@ -41,7 +42,31 @@
         <section class="card" id="quizArea"></section>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Recuperación comprobable</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>En un repositorio temporal crea A y B, guarda el hash de B y una rama respaldo. Guarda además una edición no confirmada mediante stash. Mueve la rama a A con reset --hard únicamente en esta copia y recupera B y el borrador.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>El commit B y el borrador son dos piezas distintas. Una rama de respaldo conserva B y un stash conserva la edición sin confirmar.</p></details><details><summary>Pista de herramienta</summary><p><code>git reflog</code></p></details><details><summary>Pista de procedimiento</summary><p>Identifica el hash B; crea otra rama de recuperación antes de mover la rama original.</p></details><details><summary>Solución y criterio de aprobación</summary><p>git branch recuperado con el hash B preserva el commit. Cambia a esa rama, ejecuta git stash apply y comprueba contenido. El stash permanece hasta que decidas retirarlo. No atribuyas al reflog recuperación de archivos nunca guardados.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Recuperación comprobable</h2>
+            <p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p>
+            <p>En un repositorio temporal crea A y B, guarda el hash de B y una rama respaldo. Guarda además una edición no confirmada mediante stash. Mueve la rama a A con reset --hard únicamente en esta copia y recupera B y el borrador.</p>
+            <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>El commit B y el borrador son dos piezas distintas. Una rama de respaldo conserva B y un stash conserva la edición sin confirmar.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git reflog</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Identifica el hash B; crea otra rama de recuperación antes de mover la rama original.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>git branch recuperado con el hash B preserva el commit. Cambia a esa rama, ejecuta git stash apply y comprueba contenido. El stash permanece hasta que decidas retirarlo. No atribuyas al reflog recuperación de archivos nunca guardados.</p>
+                <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            </details>
+        </section>
     </main>
 
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->

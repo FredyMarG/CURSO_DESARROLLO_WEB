@@ -23,6 +23,7 @@
             <a href="../../../Documentacion/index.html?doc=REMOTOS%20Y%20GITHUB.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 09 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">🌿</span> 09. Ramas Divergentes</h1>
@@ -39,7 +40,31 @@
         </section>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Medir antes de integrar</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>Desde dos clones de un remoto local, genera dos commits exclusivos en A y uno en B. Publica A y ejecuta fetch en B. Predice la comparación B frente a origin/main.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>Numera los commits alcanzables desde cada referencia y elimina los compartidos antes de comparar ambas cantidades.</p></details><details><summary>Pista de herramienta</summary><p><code>git rev-list --left-right --count HEAD...origin/main</code></p></details><details><summary>Pista de procedimiento</summary><p>La primera columna cuenta commits exclusivos de HEAD; la segunda de origin/main. Contrasta con log --graph --all.</p></details><details><summary>Solución y criterio de aprobación</summary><p>La salida esperada es 1 y 2 si no existen otros commits exclusivos. Integra mediante merge en B si el ejercicio requiere conservar ambos linajes; verifica ambos cambios.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Medir antes de integrar</h2>
+            <p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p>
+            <p>Desde dos clones de un remoto local, genera dos commits exclusivos en A y uno en B. Publica A y ejecuta fetch en B. Predice la comparación B frente a origin/main.</p>
+            <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Numera los commits alcanzables desde cada referencia y elimina los compartidos antes de comparar ambas cantidades.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git rev-list --left-right --count HEAD...origin/main</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>La primera columna cuenta commits exclusivos de HEAD; la segunda de origin/main. Contrasta con log --graph --all.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>La salida esperada es 1 y 2 si no existen otros commits exclusivos. Integra mediante merge en B si el ejercicio requiere conservar ambos linajes; verifica ambos cambios.</p>
+                <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            </details>
+        </section>
     </main>
 </body>
 </html>

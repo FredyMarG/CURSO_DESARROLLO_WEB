@@ -23,6 +23,7 @@
             <a href="../../../Documentacion/index.html?doc=REMOTOS%20Y%20GITHUB.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 11 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">🚧</span> 11. Rechazo de Push</h1>
@@ -39,7 +40,31 @@
         </section>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Rechazo sin pérdida</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>Dos clones crean commits distintos desde la misma base. Publica A, intenta publicar B y registra el rechazo. Integra ambos aportes preservando sus cambios.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>Si ambos clones avanzaron, publicar uno primero no integra el aporte del otro. Descarga antes de decidir cómo combinar.</p></details><details><summary>Pista de herramienta</summary><p><code>git fetch origin</code></p></details><details><summary>Pista de procedimiento</summary><p>Inspecciona log --graph --all y status antes de decidir. No uses force.</p></details><details><summary>Solución y criterio de aprobación</summary><p>Desde B, fetch y merge origin/main; resuelve si corresponde, verifica contenido y publica. Si la política exige PR, publica una rama nueva en vez de modificar main directamente.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Rechazo sin pérdida</h2>
+            <p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p>
+            <p>Dos clones crean commits distintos desde la misma base. Publica A, intenta publicar B y registra el rechazo. Integra ambos aportes preservando sus cambios.</p>
+            <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Si ambos clones avanzaron, publicar uno primero no integra el aporte del otro. Descarga antes de decidir cómo combinar.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git fetch origin</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Inspecciona log --graph --all y status antes de decidir. No uses force.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>Desde B, fetch y merge origin/main; resuelve si corresponde, verifica contenido y publica. Si la política exige PR, publica una rama nueva en vez de modificar main directamente.</p>
+                <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            </details>
+        </section>
     </main>
 </body>
 </html>

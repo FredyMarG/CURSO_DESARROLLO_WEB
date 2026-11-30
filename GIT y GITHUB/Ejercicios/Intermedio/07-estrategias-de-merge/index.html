@@ -23,6 +23,7 @@
             <a href="../../../Documentacion/index.html?doc=RAMAS%20Y%20MERGE.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 08 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">🔗</span> 08. Estrategias de Merge</h1>
@@ -39,7 +40,31 @@
         </section>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Integración y padres</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>Crea una base A, una rama feature con B y otra revisión C en main sobre una ruta distinta. Compara las consecuencias de --ff-only, --no-ff y --squash usando ramas de ensayo desde C.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>Dibuja las dos puntas divergentes y cuenta los padres de cada resultado. Squash deja cambios preparados para un commit posterior.</p></details><details><summary>Pista de herramienta</summary><p><code>git show -s --format=%P HEAD</code></p></details><details><summary>Pista de procedimiento</summary><p>Crea tres ramas de ensayo desde C antes de empezar; comprueba estado limpio entre ensayos.</p></details><details><summary>Solución y criterio de aprobación</summary><p>--ff-only falla si las puntas divergen; --no-ff crea un commit con dos padres; --squash prepara el contenido sin registrar el segundo padre y requiere commit. Verifica contenido además del grafo.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Integración y padres</h2>
+            <p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p>
+            <p>Crea una base A, una rama feature con B y otra revisión C en main sobre una ruta distinta. Compara las consecuencias de --ff-only, --no-ff y --squash usando ramas de ensayo desde C.</p>
+            <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>Dibuja las dos puntas divergentes y cuenta los padres de cada resultado. Squash deja cambios preparados para un commit posterior.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git show -s --format=%P HEAD</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Crea tres ramas de ensayo desde C antes de empezar; comprueba estado limpio entre ensayos.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>--ff-only falla si las puntas divergen; --no-ff crea un commit con dos padres; --squash prepara el contenido sin registrar el segundo padre y requiere commit. Verifica contenido además del grafo.</p>
+                <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            </details>
+        </section>
     </main>
 </body>
 </html>

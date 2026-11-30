@@ -26,6 +26,7 @@
             <a href="../../../Documentacion/index.html?doc=REBASE%20E%20HISTORIAL.md">Apuntes</a>
             <a href="../../../../index.html?filter=git">Portal Git</a>
         </nav>
+        <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="git-exercise-header">
             <span class="git-exercise-badge">EJERCICIO 13 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">🧬</span> 13. Limpia tu Historial y Prepara tu PR</h1>
@@ -72,7 +73,31 @@ base → a101 → b202 → c303 → d404 (rama privada)</pre>
         <details><summary>Solución explicada</summary><p>Conserva a101 con pick, integra b202 y c303 con squash o fixup después del formulario y omite d404 con drop. El resultado es un commit sobre main. En el PR usa <code>Closes #35</code>, confirma que el check corresponde a esa revisión y verifica que la rama está actualizada y sin secretos.</p></details>
     
         <!-- Reto adicional con Git real: no altera el evaluador existente ni confunde autoevaluación con validación automática. -->
-        <section aria-labelledby="reto-autonomo"><h2 id="reto-autonomo">Reto autónomo · Revisión de historial privado</h2><p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p><p>Crea una serie privada de tres commits sobre una base: función, ajuste y documentación. Conserva un respaldo. Combina ajuste con función y verifica que el contenido final sea igual.</p><p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p><details><summary>Pista conceptual</summary><p>La rama de respaldo conserva los viejos identificadores. El árbol final puede coincidir aunque cambien los SHA.</p></details><details><summary>Pista de herramienta</summary><p><code>git rebase -i HEAD~3</code></p></details><details><summary>Pista de procedimiento</summary><p>Usa pick, fixup, pick en orden. Si surge conflicto, consulta status y decide continuar o cancelar.</p></details><details><summary>Solución y criterio de aprobación</summary><p>El resultado tiene dos commits en la serie y git diff respaldo HEAD no muestra diferencias. Los hashes pueden cambiar. Prepara un borrador de PR con alcance y verificación sin afirmar que creaste un PR real.</p><p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p></details></section>
+        <!-- aria-labelledby vincula el nombre accesible de esta región con el encabezado h2. -->
+        <section aria-labelledby="reto-autonomo">
+            <h2 id="reto-autonomo">Reto autónomo · Revisión de historial privado</h2>
+            <p><strong>Objetivo:</strong> resolver el incidente y justificar la estrategia elegida.</p>
+            <p>Crea una serie privada de tres commits sobre una base: función, ajuste y documentación. Conserva un respaldo. Combina ajuste con función y verifica que el contenido final sea igual.</p>
+            <p><strong>Entrega:</strong> predicción, comandos, salidas y justificación. Practica en una carpeta desechable, nunca en el curso. Verificación manual.</p>
+            <!-- details mantiene las ayudas plegadas por defecto y summary proporciona un control nativo accesible por teclado. -->
+            <details>
+                <summary>Pista conceptual</summary>
+                <p>La rama de respaldo conserva los viejos identificadores. El árbol final puede coincidir aunque cambien los SHA.</p>
+            </details>
+            <details>
+                <summary>Pista de herramienta</summary>
+                <p><code>git rebase -i HEAD~3</code></p>
+            </details>
+            <details>
+                <summary>Pista de procedimiento</summary>
+                <p>Usa pick, fixup, pick en orden. Si surge conflicto, consulta status y decide continuar o cancelar.</p>
+            </details>
+            <details>
+                <summary>Solución y criterio de aprobación</summary>
+                <p>El resultado tiene dos commits en la serie y git diff respaldo HEAD no muestra diferencias. Los hashes pueden cambiar. Prepara un borrador de PR con alcance y verificación sin afirmar que creaste un PR real.</p>
+                <p>Aprueba si las evidencias coinciden y explicas por qué elegiste ese procedimiento.</p>
+            </details>
+        </section>
     </main>
 
     <!-- Este script usa los controles anteriores una vez creados en el documento. -->
