@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CSS3">
-  <polygon points="10,8 54,8 50,50 32,56 14,50" fill="#1572b6"/>
-  <polygon points="32,12 50,12 47,47 32,52" fill="#33a9dc"/>
-  <path d="M19 19h26l-1 5H32l11 4-1 5-2 11-8 3-9-3-1-7h5l1 3 4 1 4-1 1-5H22l-1-5 11-4H19z" fill="#fff"/>
+  <!-- Escudo azul sólido, número blanco y exterior transparente. -->
+  <path d="M7 3h50l-5 49-20 10-20-10z" fill="#1572b6"/>
+  <path d="M32 8h20l-4 41-16 8z" fill="#33a9dc"/>
+  <path d="M17 14h30l-.7 7-15 8h14.3l-1.9 18L32 51l-12-4-1-11h7l.5 6 5.5 1.8 5.6-1.8.7-6H18.9l-.5-6 15-9H17.7z" fill="#fff"/>
 </svg>

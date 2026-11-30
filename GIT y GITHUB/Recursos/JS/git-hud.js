@@ -208,12 +208,12 @@
     const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"528/528257","css3":"528/528255","js":"10868/10868443","node":"5968/5968322"}; // Marcas sólidas de Flaticon.
     const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg'); // Respaldo local.
     techMark.addEventListener('error', () => { techMark.src = localIcon; }, { once: true }); // Recupera el SVG cuando no hay conexión.
-    techMark.src = tabIconName === 'git' ? localIcon : 'https://cdn-icons-png.flaticon.com/512/' + iconIds[tabIconName] + '.png'; // Imagen tecnológica sin marco añadido.
+    techMark.src = ['git','html5','css3','js'].includes(tabIconName) ? localIcon : 'https://cdn-icons-png.flaticon.com/512/' + iconIds[tabIconName] + '.png'; // Imagen tecnológica sin marco añadido.
     techMark.alt = '';
     // La pestaña comparte el mismo símbolo que identifica la actividad.
     const tabLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' });
     tabLink.addEventListener('error', () => { tabLink.type = 'image/svg+xml'; tabLink.href = localIcon; }, { once: true }); // Respaldo de la pestaña.
-    tabLink.type = tabIconName === 'git' ? 'image/svg+xml' : 'image/png'; // Formato de la marca de Flaticon.
+    tabLink.type = ['git','html5','css3','js'].includes(tabIconName) ? 'image/svg+xml' : 'image/png'; // Formato de la marca de Flaticon.
     tabLink.href = techMark.src; // Evita diferencias entre la pestaña y la barra.
     techMark.setAttribute('aria-hidden', 'true');
     titleEl.append(techMark, document.createTextNode(current ? current.label : document.title));
