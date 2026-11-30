@@ -3284,5 +3284,56 @@
     "duration": "65 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-autonomo-20-seleccion-de-fragmentos",
+    "title": "20. Selección de fragmentos con Git",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html",
+    "topics": [
+      "git"
+    ],
+    "prerequisites": [
+      "git-doc-primer repositorio"
+    ],
+    "difficulty": "Principiante",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-autonomo-21-revision-de-pull-request",
+    "title": "21. Revisión de cambios y Pull Request",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html",
+    "topics": [
+      "git"
+    ],
+    "prerequisites": [
+      "git-doc-pull requests"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ej-autonomo-22-investigacion-de-regresiones-no-clasificables",
+    "title": "22. Bisect con revisiones no clasificables",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html",
+    "topics": [
+      "git"
+    ],
+    "prerequisites": [
+      "git-doc-git avanzado"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]

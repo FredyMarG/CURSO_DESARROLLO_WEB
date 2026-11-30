@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- HTML5 y lang permiten interpretar la página y anunciarla en español. -->
+<html lang="es">
+<head>
+    <!-- UTF-8 conserva caracteres españoles y símbolos de terminal. -->
+    <meta charset="utf-8">
+    <!-- El viewport adapta el ancho a la pantalla del estudiante. -->
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>22. Bisect con revisiones no clasificables | Git y GitHub</title>
+    <!-- Reutiliza la hoja de prácticas y el HUD del curso, sin duplicar estilos ni controladores. -->
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-practice.css">
+    <link rel="stylesheet" href="../../../Recursos/CSS/git-hud.css">
+    <!-- defer permite que el controlador encuentre los elementos después de analizar el HTML. -->
+    <script src="../../../Recursos/JS/git-hud.js" defer></script>
+</head>
+<!-- La clase activa la interfaz común; data-tech identifica el acento de Git. -->
+<body class="git-course-page" data-tech="git">
+    <!-- main delimita el contenido principal y la clase git-practice aplica su presentación común. -->
+    <main class="git-practice">
+        <!-- Enlaces relativos conservan la navegación tanto offline como por HTTP. -->
+        <nav aria-label="Navegación de la práctica"><a href="../../index.html">Ejercicios</a><a href="../../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a><a href="../../../index.html">Curso Git</a></nav>
+        <h1>22. Bisect con revisiones no clasificables</h1>
+        <p><strong>Nivel:</strong> Avanzado. Estudia los apuntes vinculados antes de iniciar.</p>
+        <p><strong>Objetivo:</strong> Distinguir regresión confirmada de incertidumbre cuando una revisión no puede probarse.</p>
+        <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
+        <section><h2>Preparación</h2><p>Crea cinco commits lineales de estado.txt cuyos contenidos sean OK, OK, ERROR, ERROR y ERROR. En una segunda práctica cambia el contenido del tercero a INDETERMINADO, conservando el resto.</p><p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en PowerShell o Git Bash. No modifiques el repositorio del curso.</p><p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p></section>
+        <section><h2>Desafío</h2><p>Identifica el primer fallo mediante bisect en el primer historial. Repite en el segundo sin clasificar la revisión indeterminada como buena ni mala. Explica qué afirmaciones están respaldadas por la evidencia.</p><p>Escribe tus predicciones y comandos antes de consultar las pistas. Conserva las salidas reales y explica las decisiones.</p></section>
+        <!-- details y summary proporcionan revelación progresiva nativa y navegación con teclado. -->
+        <section><h2>Ayudas progresivas</h2><details><summary>1. Pista conceptual</summary><p>Identifica qué estado observas, qué debe cambiar y qué necesitas conservar.</p></details><details><summary>2. Pista de herramienta</summary><p><code>git bisect skip</code></p></details><details><summary>3. Pista de procedimiento</summary><p>Usa git bisect start, git bisect bad HEAD y git bisect good con el hash del primer commit. Lee estado.txt en cada revisión y marca good, bad o skip según corresponda.</p></details><details><summary>4. Solución razonada</summary><p>En el primer caso el tercer commit es el primer malo. En el segundo, el primer fallo podría quedar entre las revisiones tercera y cuarta, si el tercero no se puede clasificar; no presentes un candidato ambiguo como causa demostrada. Registra el resultado y termina con git bisect reset en ambos casos.</p></details></section>
+        <section><h2>Evidencias y aprobación</h2><p>Entrega predicción, comandos, resultados y una justificación. La práctica se evalúa manualmente: reproduce el resultado, explica el mecanismo y corrige cualquier diferencia. No se requiere implementar una interfaz ni introducir tecnologías posteriores.</p><p><a href="https://git-scm.com/docs/git-bisect">Referencia oficial de Git</a> (consulta opcional en línea).</p></section>
+    </main>
+</body>
+</html>

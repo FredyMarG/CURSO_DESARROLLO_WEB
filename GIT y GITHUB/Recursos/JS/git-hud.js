@@ -3,7 +3,7 @@
  * Propósito: inyectar la barra flotante inferior de navegación (HUD) en ejercicios, evaluaciones
  *   y proyectos de Git y GitHub, conectando Anterior, Apuntes, Índice, Portal y Siguiente.
  * Responsabilidades:
- *   1. Mantener las secuencias ordenadas GIT_PROJECTS (01-06) y GIT_EXERCISES (01-19 + evaluación).
+ *   1. Mantener las secuencias ordenadas GIT_PROJECTS (01-06) y GIT_EXERCISES (01-22 + evaluación).
  *   2. Calcular dinámicamente las rutas relativas hacia GIT y GITHUB/ y la raíz de la academia.
  *   3. Construir el HUD de forma segura con createElement/textContent sin innerHTML.
  * Dependencias: window.location.pathname, sessionStorage (cursoProjectScope opcional) y git-hud.css.
@@ -22,7 +22,7 @@
         { path: 'Proyectos/Avanzado/06-flujo-github-completo/index.html', label: '06. Flujo GitHub Completo', doc: 'GITHUB ACTIONS Y CI.md' },
     ];
 
-    // Catálogo ordenado de los 19 ejercicios canónicos y la evaluación integradora final.
+    // Catálogo ordenado de los 22 ejercicios canónicos y la evaluación integradora final.
     const GIT_EXERCISES = [
         { path: 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html', label: '01. Configuración de Git', doc: 'INTRODUCCION Y CONFIGURACION.md' },
         { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md' },
@@ -43,6 +43,12 @@
         { path: 'Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html', label: '17. Diagnóstico de GitHub Actions', doc: 'GITHUB ACTIONS Y CI.md' },
         { path: 'Ejercicios/Avanzado/18-objetos-internos-de-git/index.html', label: '18. Objetos internos de Git', doc: 'FUNCIONAMIENTO INTERNO.md' },
         { path: 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', label: '19. Diagnóstico de staging, remoto y worktree', doc: 'FUNCIONAMIENTO INTERNO.md' },
+        // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
+        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '20. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md' },
+        // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
+        { path: 'Ejercicios/Intermedio/21-revision-de-pull-request/index.html', label: '21. Revisión de cambios y Pull Request', doc: 'PULL REQUESTS.md' },
+        // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
+        { path: 'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', label: '22. Bisect con revisiones no clasificables', doc: 'GIT AVANZADO.md' },
         { path: 'Evaluaciones/avanzado.html', label: 'Evaluación final' },
     ];
 
