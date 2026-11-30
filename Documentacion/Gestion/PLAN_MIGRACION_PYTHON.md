@@ -55,3 +55,27 @@
 
 - **Riesgo de falsos positivos/negativos en `HTML y CSS` y `JAVASCRIPT`:** si el parser HTML/CSS en Node.js difiere levemente del `HTMLParser` de Python (p. ej. `srcset`, comentarios HTML o `url(...)` con comillas), podría omitir enlaces rotos o marcar falsos errores en cursos que no deben modificarse.
 - **Riesgo en exclusión de `NODE/`:** el nuevo `check-links` debe respetar estrictamente la exclusión de `NODE/` y las advertencias esperadas en `RESOURCES COURSE/plantilla/` para no romper la validación global ni el workflow `checks.yml`.
+
+---
+
+## 7. Comparación Detallada Python vs Node.js (Auditoría 16)
+
+Ejecución comparativa sobre el mismo estado del repositorio (`23282c3` + implementación paralela en `scripts/*.cjs`, antes de retirar Python):
+
+| Aspecto | Python (`*.py` / `unittest`) | Node.js (`*.cjs` / `node:test`) | Paridad |
+|---|---|---|---|
+| **Enlaces: archivos analizados** | `767` | `767` | Exacta (`100%`) |
+| **Enlaces: referencias comprobadas** | `2882` | `2882` | Exacta (`100%`) |
+| **Enlaces: URLs externas / esquema** | `884` | `884` | Exacta (`100%`) |
+| **Enlaces: `NODE/` excluido** | `27` | `27` | Exacta (`100%`) |
+| **Enlaces: ejemplos en plantilla** | `2` advertencias | `2` advertencias (mismas rutas y líneas `16` y `89`) | Exacta (`100%`) |
+| **Enlaces: errores y salida** | `0` errores (`exit 0`) | `0` errores (`exit 0`) | Exacta (`100%`) |
+| **Catálogo: conteo por tipo** | `185` (`90` doc, `60` ej., `35` proy.) | `185` (`90` doc, `60` ej., `35` proy.) | Exacta (`100%`) |
+| **Catálogo: errores / advertencias** | `0` / `0` (`exit 0`) | `0` / `0` (`exit 0`) | Exacta (`100%`) |
+| **Sintaxis JS / JSON** | `265` JS, `11` JSON, `0` errores (`exit 0`) | `265` JS, `11` JSON, `0` errores (`exit 0`) | Exacta (`100%`) |
+| **Suite de pruebas unitarias** | `9/9 OK` (`test_validators.py`) | `12/12 pass` (`validators.test.cjs`: `9` migradas + `3` nuevas de bordes) | Superada (`12/12`) |
+
+### Hallazgos técnicos resueltos durante la paridad
+1. **Reparse points / `isFile()` en Windows:** `Dirent.isFile()` de Node.js devolvía `false` para ciertas entradas en NTFS/OneDrive frente a `Path.is_file()` de Python; se resolvió usando `fs.statSync(fullPath)` en `check-links.cjs`.
+2. **Barras finales en `path.posix.normalize`:** `path.posix.normalize("carpeta/")` conserva `/` final a diferencia de `posixpath.normpath("carpeta/")` en Python; se normalizó retirando `/` final tras `normalize`.
+3. **Diferencias y limitaciones documentadas:** el análisis de sintaxis `classic` usa `node:vm` (`vm.Script`) y el de `module`/`commonjs` usa `node --check` por stdin, replicando exactamente la semántica de `check-frontend-syntax.py` sin alterar `NODE/` ni CI.

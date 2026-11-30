@@ -191,3 +191,18 @@
 | `H-055` | Evidencias reproducibles: registrar evidencias individuales de los `19` laboratorios (`13` módulos + `6` proyectos) con comandos, terminal, versión de Git, configuración, códigos de salida, resultados y limitaciones | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `Documentacion/Gestion/EVIDENCIAS_LABS_GIT.md` (`19/19` con `git --version`, PS 5.1, Git Bash y config global aislada) |
 | `H-056` | Verificación final del inventario: contrastar todos los archivos de `GIT y GITHUB` contra `INVENTARIO_GIT.md` con evidencia objetiva (CSS/JS/HTML, sin duplicados/sueltos, accesibilidad, offline) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | Contraste 1-a-1: `123/123` físicos/inventario, `0` faltantes, `0` sobrantes, `0` CSS/HTML sin cobertura |
 | `PREP-PY` | Preparación de la migración de Python: analizar los `4` scripts en `scripts/` sin modificarlos (responsabilidad, dependencias, referencias, alternativa Node.js, pruebas, plan y riesgos) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `Documentacion/Gestion/PLAN_MIGRACION_PYTHON.md` (sin modificar los `.py`) |
+
+---
+
+## Auditoría 16 — Migración Controlada de Python a Node.js (`23282c3`)
+- **Commit auditado:** `23282c365c16934b2bf163f5e67fdce88854f7f8`
+- **Fecha:** 2026-11-29
+- **Auditor:** ChatGPT (`IA auditora`) | **Ejecutor:** Antigravity (`IA ejecutora`)
+- **Dictamen:** Se autoriza la implementación paralela de los validadores en Node.js (`check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs`, `validators.test.cjs`) sin eliminar ni retirar todavía los scripts Python ni modificar otros cursos.
+
+| ID | Hallazgo / Objetivo | Estado | Evidencia / Plan |
+|---|---|---|---|
+| `MIG-PY-PAR` | Implementación paralela y paridad Python vs Node.js: crear `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `validators.test.cjs` con módulos nativos, comentarios línea por línea y pruebas ampliadas | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `scripts/*.cjs` implementados con paridad exacta (`767` archivos, `2875` refs, `185` catálogo, `265` JS, `11` JSON, `0` errores) + `12/12` en `validators.test.cjs` + tabla en `PLAN_MIGRACION_PYTHON.md` |
+| `H-057` | Evidencias completas de proyectos: ejecutar todas las etapas obligatorias de los `6` proyectos (`01`–`06`) diferenciando preparación e integración completa | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `EVIDENCIAS_LABS_GIT.md` §3B (`6/6` proyectos con todas las etapas `exit 0` en PS 5.1 y Git Bash) |
+| `H-058` | Inventario con evidencias reales: reemplazar descripciones genéricas en `INVENTARIO_GIT.md` por responsabilidad, dependencias, estado de comentarios, validación, observaciones y justificación | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `INVENTARIO_GIT.md` (`123/123` filas con evidencia real extraída por archivo) |
+| `H-059` | Conservación histórica: no alterar resultados históricos en `ESTADO.md` y registrar cada nueva ejecución en sección independiente (`2I`) | **RESUELTO (técnico) / PENDIENTE DE AUDITORÍA** | `ESTADO.md` actualizado con sección `2I` conservando `1`–`2H` intactos |

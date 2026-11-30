@@ -1,0 +1,222 @@
+/**
+ * Propósito: Validador estático de sintaxis JavaScript (clásico, CommonJS y ES Module) y JSON en Node.js nativo.
+ * Responsabilidades: Recorrer los archivos HTML, JSON, JS, MJS y CJS del repositorio, determinar el modo de cada
+ * script (desde `<script type="...">` o heurística ES module), validar JSON (rechazando constantes no estándar)
+ * y comprobar sintaxis JS usando `node --check` (para `module`/`commonjs`) y `node:vm` (para `classic`),
+ * con ejecución concurrente acotada y reporte exacto de línea.
+ * Dependencias: `./check-links.cjs` (`inventory`, `Page`, `ROOT`) y módulos nativos `node:fs`, `node:path`,
+ * `node:vm`, `node:child_process`, `node:os`.
+ */
+'use strict';
+
+// Módulos nativos para lectura de archivos, rutas, validación sintáctica en VM, subprocesos `node --check` y núcleos CPU.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { spawn } = require('node:child_process');
+const os = require('node:os');
+// Reutiliza el inventario y el analizador HTML de `check-links.cjs`.
+const links = require('./check-links.cjs');
+
+// Tipos MIME de `<script>` considerados JavaScript ejecutable.
+const JS_TYPES = new Set(['', 'module', 'text/javascript', 'application/javascript', 'text/ecmascript', 'application/ecmascript']);
+// Heurística para detectar archivos `.js` que utilizan sintaxis ES Module cuando no se referencian en HTML.
+const MODULE_RE = /^\s*(?:export\s|import\s*(?!\s*[.(])(?:[\w*{'" ]))|\bimport\.meta\b/m;
+// Tipos MIME de `<script>` que contienen datos JSON incrustados.
+const JSON_TYPES = new Set(['application/json', 'application/ld+json', 'importmap', 'speculationrules']);
+
+/** Elimina un posible BOM UTF-8 al inicio del archivo. */
+function stripBom(text) {
+    return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+}
+
+/**
+ * Valida la sintaxis de un fragmento o archivo JavaScript según su modo (`classic`, `module` o `commonjs`).
+ * @param {{filePath: string, offset: number, kind: string, code: string}} task Descriptor de validación.
+ * @returns {Promise<string|null>} Mensaje de error formateado o `null` si la sintaxis es válida.
+ */
+function checkJs(task) {
+    const { filePath, offset, kind, code } = task;
+    // Omite scripts vacíos o con solo espacios en blanco.
+    if (!code.trim()) return Promise.resolve(null);
+
+    // Para scripts `classic` de navegador, compila mediante `vm.Script` sin envoltorio CommonJS.
+    if (kind === 'classic') {
+        try {
+            new vm.Script(code, { filename: '[stdin]' });
+            return Promise.resolve(null);
+        } catch (error) {
+            // Extrae el número de línea desde la pila de error de V8 (`[stdin]:N`).
+            const stackMatch = /^\[stdin\]:(\d+)/m.exec(error.stack || '');
+            const line = offset + (stackMatch ? Number(stackMatch[1]) - 1 : 0);
+            return Promise.resolve(`${filePath}:${line}: SyntaxError: ${error.message}`);
+        }
+    }
+
+    // Para `module` y `commonjs`, ejecuta `node --no-experimental-detect-module --input-type=<kind> --check` por stdin.
+    return new Promise(resolve => {
+        const child = spawn(
+            process.execPath,
+            ['--no-experimental-detect-module', `--input-type=${kind}`, '--check'],
+            { stdio: ['pipe', 'ignore', 'pipe'] }
+        );
+        let stderr = '';
+        child.stderr.setEncoding('utf8');
+        child.stderr.on('data', chunk => { stderr += chunk; });
+        child.on('close', exitCode => {
+            if (exitCode === 0) {
+                resolve(null);
+                return;
+            }
+            const lineMatch = /^\[stdin\]:(\d+)/m.exec(stderr);
+            const line = offset + (lineMatch ? Number(lineMatch[1]) - 1 : 0);
+            const detail = stderr.split(/\r?\n/).find(s => s.includes('SyntaxError:')) || stderr.trim();
+            resolve(`${filePath}:${line}: ${detail}`);
+        });
+        child.stdin.end(code);
+    });
+}
+
+/**
+ * Ejecuta un arreglo de tareas asíncronas con un límite máximo de concurrencia.
+ * @param {Array} items Tareas a ejecutar.
+ * @param {number} concurrency Número máximo de subprocesos simultáneos.
+ * @param {Function} worker Función asíncrona por tarea.
+ * @returns {Promise<Array>} Resultados en el mismo orden.
+ */
+async function mapConcurrent(items, concurrency, worker) {
+    const results = new Array(items.length);
+    let cursor = 0;
+    async function runner() {
+        while (cursor < items.length) {
+            const idx = cursor;
+            cursor += 1;
+            results[idx] = await worker(items[idx]);
+        }
+    }
+    const workers = Array.from({ length: Math.min(concurrency, Math.max(1, items.length)) }, () => runner());
+    await Promise.all(workers);
+    return results;
+}
+
+/**
+ * Valida todos los archivos JS/MJS/CJS, scripts embebidos en HTML y archivos/bloques JSON del repositorio.
+ * @param {string} root Ruta raíz del repositorio a inspeccionar.
+ * @returns {Promise<{jsCount: number, jsonCount: number, errors: string[]}>} Totales y lista de errores.
+ */
+async function validate(root) {
+    const resolvedRoot = path.resolve(root);
+    const files = links.inventory(resolvedRoot);
+    const tasks = [];
+    const errors = [];
+    let jsonCount = 0;
+    // Registra para cada `.js` qué modos (`classic` o `module`) declaran sus etiquetas `<script>` en HTML.
+    const modes = new Map();
+
+    /** Valida una cadena JSON calculando la línea exacta en caso de error de sintaxis. */
+    function readJson(filePath, startLine, content) {
+        try {
+            JSON.parse(content);
+        } catch (error) {
+            // Intenta extraer la posición del carácter erróneo del mensaje de V8 (`at position N` o `line N`).
+            const posMatch = /position\s+(\d+)/i.exec(error.message);
+            const lineOffset = posMatch ? content.slice(0, Number(posMatch[1])).split('\n').length - 1 : 0;
+            errors.push(`${filePath}:${startLine + lineOffset}: JSON inválido: ${error.message}`);
+        }
+    }
+
+    // Primera pasada: analiza archivos `.html` (scripts externos, scripts en línea y bloques JSON) y `.json`.
+    for (const name of [...files.keys()].sort()) {
+        const filePath = files.get(name);
+        const suffix = path.posix.extname(name).toLowerCase();
+        if (suffix === '.html') {
+            const page = new links.Page(stripBom(fs.readFileSync(filePath, 'utf8')));
+            // Registra el modo de carga de cada `<script src="...">` local.
+            for (const { kind, src } of page.scripts) {
+                const isExternalScheme = /^([A-Za-z][A-Za-z0-9+.-]*):/.test(src) || src.startsWith('//');
+                const rawPath = src.split('#', 1)[0].split('?', 1)[0];
+                if (JS_TYPES.has(kind) && !isExternalScheme && rawPath) {
+                    let localPath;
+                    try { localPath = decodeURIComponent(rawPath); } catch { localPath = rawPath; }
+                    const dir = path.posix.dirname(name);
+                    const target = localPath.startsWith('/')
+                        ? path.posix.normalize(localPath.replace(/^\/+/, ''))
+                        : path.posix.normalize(dir === '.' ? localPath : `${dir}/${localPath}`);
+                    if (!modes.has(target)) modes.set(target, new Set());
+                    modes.get(target).add(kind === 'module' ? 'module' : 'classic');
+                }
+            }
+            // Encola `<script>` en línea y valida bloques `<script type="application/json">`.
+            for (const block of page.code) {
+                if (block.external) continue;
+                const cleanKind = block.kind.split(';', 1)[0].trim();
+                if (JS_TYPES.has(cleanKind) && block.code.trim()) {
+                    tasks.push({
+                        filePath: name,
+                        offset: block.line,
+                        kind: cleanKind === 'module' ? 'module' : 'classic',
+                        code: block.code
+                    });
+                } else if (JSON_TYPES.has(cleanKind)) {
+                    readJson(name, block.line, block.code);
+                    jsonCount += 1;
+                }
+            }
+        } else if (suffix === '.json') {
+            readJson(name, 1, stripBom(fs.readFileSync(filePath, 'utf8')));
+            jsonCount += 1;
+        }
+    }
+
+    // Segunda pasada: encola todos los archivos `.js`, `.mjs` y `.cjs` con su(s) modo(s) de validación.
+    for (const name of [...files.keys()].sort()) {
+        const suffix = path.posix.extname(name).toLowerCase();
+        if (!['.js', '.mjs', '.cjs'].includes(suffix)) continue;
+        const code = stripBom(fs.readFileSync(files.get(name), 'utf8'));
+        let kinds;
+        if (suffix === '.mjs') {
+            kinds = ['module'];
+        } else if (suffix === '.cjs') {
+            kinds = ['commonjs'];
+        } else {
+            const declared = modes.get(name);
+            kinds = declared ? [...declared].sort() : [MODULE_RE.test(code) ? 'module' : 'classic'];
+        }
+        for (const kind of kinds) {
+            tasks.push({ filePath: name, offset: 1, kind, code });
+        }
+    }
+
+    // Ejecuta la validación de todas las tareas JS con concurrencia limitada a `min(8, CPUs)`.
+    const concurrency = Math.min(8, os.cpus().length || 1);
+    const taskResults = await mapConcurrent(tasks, concurrency, checkJs);
+    for (const err of taskResults) {
+        if (err) errors.push(err);
+    }
+
+    return { jsCount: tasks.length, jsonCount, errors };
+}
+
+/** Interpreta el argumento opcional `--root` desde la línea de comandos. */
+function parseArgs(argv) {
+    let root = links.ROOT;
+    for (let i = 0; i < argv.length; i += 1) {
+        if (argv[i] === '--root' && argv[i + 1]) {
+            root = path.resolve(argv[i + 1]);
+            i += 1;
+        }
+    }
+    return { root };
+}
+
+// Punto de entrada CLI cuando se ejecuta `node scripts/check-frontend-syntax.cjs`.
+if (require.main === module) {
+    const { root } = parseArgs(process.argv.slice(2));
+    validate(root).then(({ jsCount, jsonCount, errors }) => {
+        for (const error of errors) console.log(error);
+        console.log(`JavaScript: ${jsCount}; JSON: ${jsonCount}; errores: ${errors.length}.`);
+        process.exitCode = errors.length > 0 ? 1 : 0;
+    });
+}
+
+module.exports = { JS_TYPES, JSON_TYPES, MODULE_RE, checkJs, validate };

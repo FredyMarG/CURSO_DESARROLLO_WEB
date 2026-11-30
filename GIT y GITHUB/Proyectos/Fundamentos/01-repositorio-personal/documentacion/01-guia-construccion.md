@@ -37,7 +37,7 @@ if (Test-Path $dir.FullName -PathType Container) {
 base=$(mktemp -d -t proj01-XXXXXX)
 if [ -d "$base" ]; then
     cd "$base" || exit 1
-    git init --bare remoto.git && git init -b main portafolio
+    git init --bare --initial-branch=main remoto.git && git init -b main portafolio
     cd "$base/portafolio" || exit 1
     git config --local user.name "Estudiante Portafolio"
     git config --local user.email "portafolio@ejemplo.local"
@@ -90,7 +90,7 @@ git commit -m "chore: agrega README e ignore de temporales"
 
 ```bash
 git switch -c docs/bio
-# Edita README.md añadiendo una línea de presentación
+printf "Presentación personal en el portafolio\n" >> README.md
 git add README.md
 git commit -m "docs: agrega biografía en README"
 git switch main

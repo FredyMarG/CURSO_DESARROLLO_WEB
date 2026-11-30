@@ -18,6 +18,12 @@
 - [x] **`H-045`:** ampliar los `6` proyectos (`01`–`06`) con los `21` apartados completos, autónomos y *offline*.
 - [x] **`H-047` y Módulos `01`–`13`:** comentar línea por línea todo CSS/JS, explicar HTML, revisar módulos `03`–`13`, actualizar `INVENTARIO_GIT.md` y validar íntegramente.
 
+## Auditoría 16 — Migración Controlada de Python a Node.js (RESUELTA técnicamente / PENDIENTE DE AUDITORÍA)
+- [x] **Implementación paralela Node.js:** crear `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `validators.test.cjs` comentados línea por línea, verificando paridad exacta con Python (sin eliminar `.py` ni cambiar CI aún).
+- [x] **`H-057`:** ejecutar todas las etapas obligatorias de los `6` proyectos (`01`–`06`) y registrar evidencias completas en `EVIDENCIAS_LABS_GIT.md`.
+- [x] **`H-058`:** enriquecer `INVENTARIO_GIT.md` con responsabilidad real, dependencias, estado de comentarios, validación, observaciones y justificación.
+- [x] **`H-059`:** actualizar `ESTADO.md` en sección independiente (`2I`) conservando históricos y publicar en `main`.
+
 ## Auditoría 15 — Preparación del Cierre Definitivo (RESUELTA técnicamente / PENDIENTE DE AUDITORÍA)
 - [x] **`H-054`:** corregir conteos vigentes (`185`), responsable actual, estado y siguiente acción en `ESTADO.md` conservando históricos.
 - [x] **`H-055`:** registrar evidencias reproducibles individuales de los `19` laboratorios (`13` módulos + `6` proyectos) en `EVIDENCIAS_LABS_GIT.md`.

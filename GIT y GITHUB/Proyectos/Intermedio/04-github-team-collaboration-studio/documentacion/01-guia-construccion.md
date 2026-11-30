@@ -22,7 +22,7 @@ $base = Join-Path $env:TEMP ("proj04-" + [guid]::NewGuid().ToString("N"))
 $dir = New-Item -ItemType Directory -Path $base -ErrorAction Stop
 if (Test-Path $dir.FullName -PathType Container) {
     Set-Location $dir.FullName
-    git init --bare remoto.git
+    git init --bare --initial-branch=main remoto.git
     if ($LASTEXITCODE -ne 0) { throw "Error creando remoto bare" }
     git clone remoto.git clon-autor
     git clone remoto.git clon-revisor
@@ -34,7 +34,7 @@ if (Test-Path $dir.FullName -PathType Container) {
 base=$(mktemp -d -t proj04-XXXXXX)
 if [ -d "$base" ]; then
     cd "$base" || exit 1
-    git init --bare remoto.git
+    git init --bare --initial-branch=main remoto.git
     git clone remoto.git clon-autor
     git clone remoto.git clon-revisor
 fi
@@ -56,6 +56,7 @@ proj04-<id>/
 cd clon-autor
 git config --local user.name "Autor Equipo"
 git config --local user.email "autor@ejemplo.local"
+git checkout -b main
 git commit --allow-empty -m "chore: base main" && git push -u origin main
 git switch -c feat/issue-1
 printf "cambio revisado\n" > entrega.txt

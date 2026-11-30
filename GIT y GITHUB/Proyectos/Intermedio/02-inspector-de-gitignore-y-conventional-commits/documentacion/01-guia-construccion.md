@@ -59,6 +59,10 @@ proj02-<id>/
 - `git rm --cached .env`: saca `.env` del índice sin borrarlo de tu carpeta si se confirmó por error antes de `.gitignore`.
 
 ```bash
+printf ".env\n*.log\n" > .gitignore
+printf "TOKEN=COLOCA_TU_TOKEN_LOCAL\n" > .env.example
+printf "TOKEN=DEMO_FICTICIO_000\n" > .env
+printf "app=v1\n" > app.txt
 git add .gitignore .env.example app.txt
 git commit -m "feat: agrega plantilla .env.example y app inicial"
 git check-ignore -v .env
