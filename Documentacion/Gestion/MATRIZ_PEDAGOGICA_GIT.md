@@ -51,3 +51,42 @@
   if ($LASTEXITCODE -ne 0) { throw "Error al inicializar el repositorio" }
   ```
   En Git Bash (o PowerShell 7+), `&&` sí ejecuta el segundo comando únicamente si el primero terminó con código `0`.
+
+---
+
+## 4. Auditoría de Cobertura de los 13 Módulos (`D-018`)
+
+Inspección real sobre el estado actual de los `13` módulos (`GIT y GITHUB/Fundamentos/`, `Intermedio/`, `Avanzado/`) contrastando la profundidad de sus presentaciones (`<section class="slide">`), cuestionarios, bloques de diagnóstico (`<details>`), guías `.md` y ejercicios asociados frente al **Estándar Permanente de Aprendizaje Integral y Dominio Profesional (`D-018`)**:
+
+| ID | Módulo | Láminas / Quiz / `<details>` actuales | Estado de cobertura actual | Brechas detectadas para ampliación (`D-018`) |
+|---|---|---|---|---|
+| `01` | Introducción y configuración | `11` / `1` / `4` | **Parcial (base sólida)** | Ampliar comparativa de precedencia `--system`/`--global`/`--local`/`-c` con ejemplos de error real (`user.email` faltante), SSH `Ed25519` vs HTTPS GCM/PAT y predicción de salidas antes de ejecutar |
+| `02` | Primer repositorio y commits | `11` / `1` / `3` | **Parcial (base sólida)** | Profundizar en estados combinados (`MM`, `AM`), reglas de negación `!` en `.gitignore` cuando una carpeta padre está ignorada y ejercicios de predicción de `git diff` vs `git diff --staged` |
+| `03` | Repositorios remotos y GitHub | `10` / `1` / `2` | **Insuficiente en presentación (tope 10 láminas)** | Separar en más láminas `fetch` vs `pull` (`--ff-only` vs `--rebase`), ramas de seguimiento *upstream* (`-u`, `@{u}`), lectura de `git branch -vv` y errores típicos de `push` rechazado |
+| `04` | Ramas y merge | `10` / `1` / `2` | **Insuficiente en presentación (tope 10 láminas)** | Desdoblar punteros `HEAD`/ramas, *fast-forward* vs *3-way merge*, *detached HEAD* básico y ejercicios de predicción de grafo antes/después del `merge` |
+| `05` | Resolución de conflictos | `10` / `1` / `2` | **Parcial (apoyado en E07–E10)** | Ampliar en la presentación conflictos `add/add`, `modify/delete`, marcadores `diff3` (`|||||||`) y toma de decisiones cuándo usar `--abort` vs editar |
+| `06` | Deshacer cambios y stash | `10` / `1` / `2` | **Insuficiente en presentación (tope 10 láminas)** | Separar claramente `restore` (disco vs índice), `reset` (`--soft`, `--mixed`, `--hard`), `revert` (historial compartido), `stash -u`/`pop`/`apply` y recuperación por `reflog` en láminas dedicadas |
+| `07` | Rebase e historial limpio | `10` / `1` / `2` | **Insuficiente en presentación (tope 10 láminas)** | Ampliar reescritura de hashes, regla de oro en ramas compartidas, `rebase -i` (`squash`, `fixup`, `reword`, `drop`) y resolución de conflictos paso a paso con `--continue`/`--abort` |
+| `08` | Pull requests y colaboración | `10` / `1` / `2` | **Parcial** | Profundizar en diferencias reales *fork* vs rama interna, estrategias *merge commit* vs *squash* vs *rebase and merge*, lectura de checks y revisión constructiva |
+| `09` | Flujos de trabajo y versionado | `10` / `1` / `2` | **Parcial** | Ampliar criterios de decisión *GitHub Flow* vs *Git Flow* vs *Trunk-Based*, alcance real de *Conventional Commits* (`BREAKING CHANGE`, `!`) y etiquetas ligeras vs anotadas |
+| `10` | Git avanzado (`Bisect`, `Worktree`, `Blame`) | `10` / `1` / `1` | **Insuficiente (solo 1 `<details>`, 10 láminas)** | Cada herramienta (`bisect` manual y `bisect run`, `cherry-pick`, `worktree`, `blame`/`grep`) requiere láminas y ejercicios de diagnóstico independientes sin comprimirlas |
+| `11` | Seguridad, `.gitignore` y secretos | `10` / `1` / `1` | **Insuficiente (solo 1 `<details>`, 10 láminas)** | Ampliar rotación obligatoria ante exposición, alcance real de limpieza de historial (`git filter-repo` como referencia), hooks `.git/hooks/` y verificación de firmas SSH/GPG |
+| `12` | GitHub Actions y CI/CD | `10` / `1` / `1` | **Insuficiente (solo 1 `<details>`, 10 láminas)** | Desdoblar anatomía de YAML (`on`, `jobs`, `runs-on`, `steps`, `matrix`), lectura de logs reales, permisos `GITHUB_TOKEN` y reproducción local antes de `push` |
+| `13` | Funcionamiento interno de Git | `10` / `1` / `1` | **Insuficiente (solo 1 `<details>`, 10 láminas)** | Separar modelo DAG, objetos `blob`/`tree`/`commit`/`tag`, formato de `.git/index`, `refs/heads/*`, `refspec` y recolección (`git gc` / *packfiles* básicos) |
+
+> **Conclusión de auditoría:** todos los módulos `01`–`13` presentan actualmente una restricción uniforme de `10`–`11` láminas y `1` solo bloque `quiz-box` por presentación (con solo `1` `<details>` en los módulos `10`–`13`). Según **`D-018`**, se elimina ese tope artificial para ampliar progresivamente cada módulo con láminas, ejemplos reproducibles y actividades de dominio completos.
+
+---
+
+## 5. Auditoría de Cobertura Práctica y Plan Consolidado (`D-019`)
+
+Diagnóstico real de los `19` ejercicios, `12` laboratorios, `6` proyectos y `3` evaluaciones actuales de `GIT y GITHUB`, clasificados según **Conservar**, **Perfeccionar**, **Ampliar**, **Crear**, **Unificar** y **Validar**:
+
+| Área | Inventario actual | Clasificación (`D-019`) | Brechas detectadas en inspección | Plan de ampliación consolidado |
+|---|---|---|---|---|
+| **Ejercicios de consola y diagnóstico (`03`, `09`, `11`, `12`, `15`)** | `5` ejercicios con entrada interactiva (`<input>`/`<textarea>`) | **Conservar + Ampliar** | Faltan variantes de error intencional, pistas escalonadas en `4` niveles y aceptación de comandos alternativos válidos (ej. `switch -c` vs `checkout -b`) | Añadir pistas de 4 niveles, casos negativos de diagnóstico y variantes autónomas sin comandos sugeridos |
+| **Ejercicios basados en selección/casos (`01`, `02`, `04`–`08`, `10`, `13`, `14`, `16`–`19`)** | `14` ejercicios renderizados por `git-exercises.js` sin `<input>` directo | **Perfeccionar + Ampliar** | Predomina la selección guiada; faltan retos de producción de comandos desde cero, predicción de salidas y justificación escrita | Incorporar ejercicios de escritura/corrección de comandos, predicción de `status`/`log`/`diff` y solucionarios razonados ampliados |
+| **Nuevos ejercicios por vacíos detectados** | `0` ejercicios específicos de `rebase -i` completo, `git worktree` práctico autónomo y `git reflog` + `cherry-pick` combinado | **Crear** | Competencias avanzadas con un único escenario guiado | Diseñar (con aporte de ChatGPT) nuevos ejercicios de predicción/diagnóstico para `rebase -i`, `git bisect run`, `worktree` y lectura de errores reales |
+| **Centro de Laboratorios (`Laboratorios/index.html`)** | `12` bloques (`52` comandos copiables) en PS y Bash | **Perfeccionar + Ampliar** | Faltan escenarios de fallo provocado, diagnóstico y recuperación en varios bloques, y distinción visual explícita local vs simulación vs GitHub real | Añadir etapa de error provocado + verificación + recuperación en cada uno de los `12` laboratorios y ampliar nuevos laboratorios si un módulo avanzado lo requiere |
+| **Proyectos (`01`–`06`)** | `6` proyectos con guía paso a paso (`01-guia-construccion.md`) y `rubrica.json` | **Conservar + Ampliar** | Actualmente están enfocados principalmente en modalidad **guiada**; faltan etapas **semiguiada** y **autónoma** dentro de cada proyecto | Agregar en cada proyecto secciones/variantes **Semiguiado** (requisitos + pistas) y **Autónomo** (problema profesional + rúbrica sin pasos) más retos integradores |
+| **Evaluaciones (`fundamentos`, `intermedio`, `avanzado`)** | `3` evaluaciones dinámicas (`5` decisiones por nivel) | **Perfeccionar + Crear** | `5` decisiones por nivel resultan insuficientes para acreditar los `14` criterios de evaluación y dominio de §15 | Ampliar evaluaciones por nivel con bloques de diagnóstico, predicción y producción de comandos, además de **retos integradores finales** distribuidos |

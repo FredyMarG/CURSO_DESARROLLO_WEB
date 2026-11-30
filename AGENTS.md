@@ -46,3 +46,15 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 
 ## 7. Regla permanente de registro de auditorías
 - Toda auditoría de ChatGPT debe registrarse íntegramente en `Documentacion/Gestion/AUDITORIAS.md` y `TAREAS.md` con identificador, descripción, evidencia, corrección, pruebas y estado, sin omitir hallazgos ni sustituir requisitos por resúmenes parciales.
+
+## 8. Estándar permanente — Aprendizaje integral y dominio profesional (`D-018`)
+- **Profundidad sin límites artificiales:** no fijar topes arbitrarios de diapositivas (`7`, `10`, `12`), ejemplos, ejercicios, laboratorios ni proyectos; la extensión la dicta la comprensión y el dominio real del tema.
+- **Progresión y prerrequisitos:** no exigir conceptos no enseñados; ubicar ampliaciones en su nivel correspondiente y adaptar la interfaz al contenido (no reducir el contenido para ajustarlo a la interfaz).
+- **12 criterios de dominio:** explicar con palabras propias, comprender funcionamiento interno, usar correctamente, saber cuándo usar y cuándo no, predecir resultados, diagnosticar y resolver errores, comparar alternativas, justificar decisiones, aplicar en proyecto y resolver situaciones nuevas.
+- **Auditoría de cobertura obligatoria:** ningún módulo se considera completo solo por pasar pruebas técnicas; auditar mediante matriz de conceptos y competencias (`MATRIZ_PEDAGOGICA_GIT.md` §4), contrastar con fuentes oficiales y aplicar primero en `GIT y GITHUB` sin modificar todavía los demás cursos.
+
+## 9. Estándar permanente — Creación, profundización y perfeccionamiento práctico (`D-019`)
+- **Rol activo de las IAs:** ChatGPT (arquitecto pedagógico, creador de diseños/solucionarios y auditor independiente) y Codex/Antigravity (ejecutores técnicos y colaboradores) no se limitan a corregir lo existente: crean nuevos ejercicios, laboratorios, proyectos, evaluaciones y retos integradores cuando falte práctica o profundidad.
+- **Libertad de ampliación y pistas progresivas:** sin topes de actividades ni solucionarios; usar 4 niveles de ayuda (pista conceptual, herramienta, procedimiento y solucionario razonado completo) y aceptar soluciones alternativas técnicamente válidas.
+- **Proyectos y progreso diferenciados:** cada proyecto integra modalidades **guiada**, **semiguiada** y **autónoma** (por etapas/variantes sin duplicar carpetas) y distingue visita, estudio, práctica, evaluación y dominio acreditado.
+- **Aplicación inicial:** presentar diagnóstico y plan consolidado en `MATRIZ_PEDAGOGICA_GIT.md` (§5) para `GIT y GITHUB` antes de ampliar otros cursos y sin crear todavía `git-github-v1.0.0`.

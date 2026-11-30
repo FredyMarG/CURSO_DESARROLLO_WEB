@@ -121,8 +121,7 @@
             });
         }
 
-        // Reproduce un sonido sutil de transición
-        SoundFX.beep(340, 480, 0.12);
+        // La transición entre diapositivas se mantiene silenciosa al avanzar o retroceder.
         // En modo presentación desplaza suavemente el scroll al inicio de la página
         if (viewMode === 'slides') window.scrollTo({ top: 0, behavior: 'smooth' });
         // Si el usuario alcanza la última diapositiva, marca el módulo como completado

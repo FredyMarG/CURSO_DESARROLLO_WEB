@@ -80,3 +80,13 @@ La fase visual comienza con una propuesta de identidad, componentes y reutilizac
 - **Fecha:** 2026-11-30
 - **Decisión:** Conservar la estética oscura y tipografía `Outfit` actuales de `CURSO_DESARROLLO_WEB`, centralizando los acentos cromáticos por tecnología en `RESOURCES COURSE/plantilla/tech-themes.css` (`[data-tech="..."]`) separados de los niveles (`Fundamentos`, `Intermedio`, `Avanzado`) y de los estados semánticos (`ok`, `warn`, `error`).
 - **Piloto:** Se aplica primero en `GIT y GITHUB` (`data-tech="git"`, naranja rojizo `#f05032` + neutros compatibles de GitHub) y en las cápsulas del portal (`RESOURCES COURSE/portal/app.js` y `style.css`), sin modificar contenido educativo de `HTML y CSS`, `JAVASCRIPT` ni `NODE`, ni crear carpetas para tecnologías futuras.
+
+## D-018 — Estándar Permanente de Aprendizaje Integral y Dominio Profesional
+- **Fecha:** 2026-11-30
+- **Decisión:** Eliminar límites artificiales de cantidad de diapositivas, conceptos, ejemplos, ejercicios, laboratorios o proyectos; exigir los `12` criterios de dominio verificables y auditar la cobertura de los `13` módulos de `GIT y GITHUB` frente a fuentes oficiales antes de replicar el modelo en `HTML y CSS`, `JavaScript`, `Node.js` y futuros cursos.
+- **Registro:** Formalizado en `AGENTS.md` (§8), `ESTANDARES.md` (§7), `MATRIZ_PEDAGOGICA_GIT.md` (§4) y `TAREAS.md`.
+
+## D-019 — Estándar Permanente de Creación, Profundización y Perfeccionamiento Práctico
+- **Fecha:** 2026-11-30
+- **Decisión:** Establecer la participación activa de ChatGPT, Codex y Antigravity en la creación y profundización de ejercicios, laboratorios, proyectos (en modalidades guiada, semiguiada y autónoma sin duplicar carpetas), pistas en `4` niveles, solucionarios razonados, evaluaciones y retos integradores. Iniciar en `GIT y GITHUB` mediante diagnóstico y plan consolidado (`MATRIZ_PEDAGOGICA_GIT.md` §5) antes de crear nuevo contenido en otros cursos o emitir la etiqueta `git-github-v1.0.0`.
+- **Registro:** Formalizado en `AGENTS.md` (§9), `ESTANDARES.md` (§8), `MATRIZ_PEDAGOGICA_GIT.md` (§5) y `TAREAS.md`.
