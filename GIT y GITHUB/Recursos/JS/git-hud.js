@@ -76,6 +76,29 @@
     // Obtiene el descriptor del elemento actual o null si no figura en la lista.
     const current = curIdx !== -1 ? list[curIdx] : null;
 
+    // Activa la presentación común únicamente en ejercicios; los proyectos y evaluaciones conservan su interfaz.
+    if (/^Ejercicios\//i.test(relFromGit)) {
+        // La clase limita la cascada de estilos a esta familia de páginas.
+        document.body.classList.add('git-exercise-ui');
+        // Identifica Git como tecnología sin modificar las clases de los simuladores.
+        document.body.dataset.tech = 'git';
+        // El segmento de carpeta determina el nivel real sin depender del título de la página.
+        const level = relFromGit.split('/')[1];
+        // Localiza el título existente para conservarlo y no duplicar el encabezado.
+        const heading = document.querySelector('main h1');
+        // Los simuladores ya tienen una insignia; las fichas simples reciben una equivalente.
+        if (heading && !document.querySelector('main .hero-badge, main .badge, main .git-exercise-badge')) {
+            // Crea una insignia de texto, sin reconstruir los controles ni ejecutar HTML.
+            const badge = document.createElement('span');
+            // La clase compartida aplica el mismo aspecto que las insignias existentes.
+            badge.className = 'git-exercise-badge';
+            // Comunica el curso y nivel mediante texto, no solamente por color.
+            badge.textContent = 'GIT Y GITHUB · ' + (level || 'PRÁCTICA').toUpperCase();
+            // Inserta la insignia justo antes del título, sin mover ningún elemento interactivo.
+            heading.before(badge);
+        }
+    }
+
     // Comprueba si el usuario activó el filtro exclusivo de Git en la sesión actual.
     let isGitOnly = false;
     // sessionStorage puede estar bloqueado en file:// o por políticas de privacidad; en ese caso se conserva el recorrido general.

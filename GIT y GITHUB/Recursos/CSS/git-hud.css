@@ -5,6 +5,9 @@
  * Todas las declaraciones están comentadas línea por línea conforme a ESTANDARES.md.
  */
 
+/* Fuente local compartida; no requiere conexión para la tipografía del piloto. */
+@import url("./git-label-font.css");
+
 /* Personalización de barras de desplazamiento en navegadores Gecko/Firefox. */
 * {
     /* Reduce el grosor de la barra de desplazamiento para no invadir tarjetas estrechas. */
@@ -136,5 +139,80 @@
         border-radius: 18px;
         /* Permite partir nombres largos de ejercicios sin desbordar a 320 px. */
         overflow-wrap: anywhere;
+    }
+}
+
+/* Piloto de interfaz de ejercicios: inspirado en enunciado, práctica y resultado de JavaScript.
+   Se activa solo con git-exercise-ui; las clases internas de cada simulador se mantienen. */
+.git-exercise-ui {
+    --exercise-accent: #f05032; /* Identidad coral de Git, independiente de aciertos y errores. */
+    --exercise-line: rgba(240, 80, 50, .28); /* Borde tenue de tarjetas y ayudas. */
+    --exercise-panel: #101827; /* Superficie oscura neutra para leer código y texto. */
+    --exercise-ink: #f1f5f9; /* Contraste alto sobre las superficies oscuras. */
+    background-color: #070a13; /* Conserva el fondo nocturno del curso. */
+    background-image: radial-gradient(ellipse at 12% 0%, rgba(240, 80, 50, .12), transparent 42%), radial-gradient(ellipse at 90% 75%, rgba(251, 146, 60, .06), transparent 40%); /* Iluminación ambiental estática, sin animaciones costosas. */
+    font-family: 'Outfit Git', 'Outfit', system-ui, sans-serif; /* Reutiliza la fuente local y ofrece alternativas offline. */
+}
+.git-exercise-ui main {
+    min-width: 0; /* Permite que la vista se reduzca sin desbordar por su contenido. */
+    box-sizing: border-box; /* Incluye bordes y relleno en el ancho disponible. */
+}
+.git-exercise-ui main h1 {
+    text-align: left; /* Conserva el encabezado alineado a la izquierda de los ejercicios JS. */
+    font-size: clamp(1.65rem, 3vw, 2.25rem); /* Ajusta la jerarquía a móvil y escritorio. */
+    line-height: 1.2; /* Mantiene legibles los títulos de varias líneas. */
+    overflow-wrap: anywhere; /* Evita que nombres largos provoquen scroll horizontal. */
+}
+.git-exercise-ui main :is(.hero-badge, .badge, .git-exercise-badge) {
+    display: inline-block; /* Ajusta la insignia a su contenido. */
+    max-width: 100%; /* Permite envolver textos extensos en móvil. */
+    box-sizing: border-box; /* Incluye el relleno dentro del ancho máximo. */
+    padding: .3rem .8rem; /* Reproduce la píldora compacta de JavaScript. */
+    border: 1px solid var(--exercise-line); /* Identifica Git mediante su acento. */
+    border-radius: 999px; /* Redondea la insignia sin alterar el resto de la página. */
+    background: rgba(240, 80, 50, .12); /* Resalta suavemente el contexto del ejercicio. */
+    color: #ffab91; /* Coral claro para mantener contraste sobre fondo oscuro. */
+    font: 700 .76rem/1.5 ui-monospace, monospace; /* Distingue los metadatos del título principal. */
+}
+.git-exercise-ui main > section[aria-labelledby="reto-autonomo"] {
+    margin-block: 1.4rem; /* Separa la práctica real del simulador anterior. */
+    padding: clamp(1rem, 3vw, 1.5rem); /* Mantiene comodidad de lectura en diferentes anchos. */
+    background: var(--exercise-panel); /* Tarjeta diferenciada de evidencia manual. */
+    color: var(--exercise-ink); /* Mantiene el contenido legible. */
+    border: 1px solid var(--exercise-line); /* Relaciona el reto con la identidad de Git. */
+    border-radius: 16px; /* Conserva las esquinas de las tarjetas JS. */
+    overflow-wrap: anywhere; /* Evita desbordamientos de comandos largos. */
+}
+.git-exercise-ui main > section[aria-labelledby="reto-autonomo"] h2 {
+    margin-top: 0; /* El título comienza en la parte superior de la tarjeta. */
+    color: #ffab91; /* Distingue la fase autónoma sin confundirla con un error. */
+}
+.git-exercise-ui main > details,
+.git-exercise-ui main > section[aria-labelledby="reto-autonomo"] details {
+    margin-block: .65rem; /* Separa las ayudas para facilitar su selección. */
+    padding: .75rem 1rem; /* Amplía el área interactiva de las ayudas. */
+    border: 1px solid var(--exercise-line); /* Presenta cada pista como un panel plegable. */
+    border-radius: 12px; /* Mantiene coherencia con las tarjetas principales. */
+    background: rgba(255, 255, 255, .035); /* Aporta separación sin ocultar el fondo. */
+}
+.git-exercise-ui main summary {
+    cursor: pointer; /* Comunica que la ayuda se puede desplegar. */
+}
+.git-exercise-ui :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 3px solid #67e8f9; /* Usa cian de alto contraste para el foco, no para el estado de éxito. */
+    outline-offset: 3px; /* Separa el contorno del borde del control. */
+}
+.git-exercise-ui .ej-hud {
+    max-width: calc(100% - 32px); /* Evita que una barra larga salga de la ventana. */
+    box-sizing: border-box; /* Incluye el relleno y borde en el ancho máximo. */
+}
+@media (max-width: 700px) {
+    .git-exercise-ui .ej-hud {
+        max-width: none; /* La barra móvil fluye normalmente al pie de la página. */
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .git-exercise-ui .ej-hud-btn {
+        transition: none; /* Respeta la preferencia de movimiento reducido. */
     }
 }

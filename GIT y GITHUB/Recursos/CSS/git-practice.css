@@ -432,3 +432,18 @@ body.git-course-page {
         transform: none;
     }
 }
+
+/* Índice del piloto: mantiene las listas y rutas existentes, con la misma insignia de contexto. */
+.git-exercise-index .git-index-badge {
+    display: inline-block; /* Ajusta la etiqueta a su contenido. */
+    padding: .3rem .8rem; /* Repite el espaciado de las fichas individuales. */
+    border: 1px solid var(--tech-accent-border); /* Conserva el acento Git. */
+    border-radius: 999px; /* Usa la forma de píldora de JavaScript. */
+    color: #ffab91; /* Texto coral claro y legible. */
+    background: var(--tech-accent-soft); /* Tinte suave de identidad tecnológica. */
+    font: 700 .76rem/1.5 ui-monospace, monospace; /* Jerarquía compacta de metadatos. */
+}
+.git-exercise-index .course-activity-list a:focus-visible {
+    outline: 3px solid #67e8f9; /* Hace visible la tarjeta seleccionada mediante teclado. */
+    outline-offset: 3px; /* Mantiene el foco separado del borde. */
+}
