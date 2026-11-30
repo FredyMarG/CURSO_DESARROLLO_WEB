@@ -97,3 +97,29 @@
 - [ ] **Ampliación de cobertura de los `13` módulos de `GIT y GITHUB` (`D-018`):** eliminar el tope previo de `10`–`11` láminas y `1` quiz por módulo ampliando presentaciones, ejemplos reproducibles, ejercicios de predicción/diagnóstico y criterios de dominio en `Fundamentos`, `Intermedio` y `Avanzado` sin modificar todavía otros cursos.
 - [x] **Estándar Permanente Práctico (`D-019`) — Registro y Plan Consolidado:** registrado en `AGENTS.md` (§9), `ESTANDARES.md` (§8), `DECISIONES.md` (`D-019`) y `MATRIZ_PEDAGOGICA_GIT.md` (§5) con diagnóstico real de los `19` ejercicios, `12` laboratorios, `6` proyectos y `3` evaluaciones de `GIT y GITHUB`.
 - [ ] **Ejecución del Plan Consolidado en `GIT y GITHUB` (`D-019`, §27):** tras revisión del diagnóstico y aportes de diseño de ChatGPT, perfeccionar y crear ejercicios con escritura de comandos y pistas en `4` niveles, ampliar los `12` laboratorios con escenarios de fallo/recuperación, añadir variantes semiguiada y autónoma en los `6` proyectos, crear retos integradores finales y ampliar las evaluaciones sin modificar todavía otros cursos ni etiquetar `git-github-v1.0.0`.
+
+## Seguimiento de ampliaciones — 1ef93b9
+
+Inventario vigente: 13 módulos, 22 ejercicios independientes, 8 proyectos, 12 laboratorios y 3 evaluaciones. Catálogo general: 190 entradas.
+
+| Intervención | Commit | Resultado publicado |
+|---|---|---|
+| Fundamentos | 4be360a | 8 láminas, 4 retos y guías |
+| Intermedio | f38f4a1 | 10 láminas, 5 retos y guías |
+| Avanzado | 0fcd4b2 | 16 láminas, 8 retos y guías |
+| Ejercicios existentes | f77100b, 65c6998, 2e0a09a | 19 variantes prácticas |
+| Proyectos existentes | 6e45fab | 12 variantes y 6 guías |
+| Laboratorios y evaluaciones | e81936f | 12 retos y 15 casos |
+| Ejercicios nuevos | ab8373f | 20–22 |
+| Proyectos nuevos | e4efc74 | 07–08 |
+| Portal | 1ef93b9 | Agrupación por áreas |
+
+CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374007140) y [portal](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374710548), ambas exitosas. Las pruebas existentes no acreditan automáticamente la ejecución de las nuevas prácticas.
+
+### Pendientes de aceptación integral
+
+- Revisar cobertura y prerrequisitos de cada competencia D-018/D-019; las ampliaciones son una primera implementación.
+- Ejecutar las nuevas prácticas en PowerShell y Git Bash, documentar salidas y contrastar rúbricas.
+- H-081: revisar comentarios explicativos por archivo; H-082: prácticas GitHub reales en entorno autorizado; H-083: lector de pantalla.
+- Medir rendimiento, comprobar coherencia visual, navegación, accesibilidad y regresión de recursos compartidos.
+- No etiquetar el piloto ni replicar a otros cursos hasta aprobarlo integralmente.

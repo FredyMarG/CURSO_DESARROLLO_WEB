@@ -1,6 +1,6 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-- **Commit auditado de referencia:** `2eca07868c5c5d80fbbfce16b5868bdc2fe57bea`, diagnóstico aprobado y base de las correcciones de Auditoría 23.
+- **Commit de referencia de ampliaciones:** `1ef93b9` (CI exitosa; auditoría integral pendiente).
 - **Rama activa:** `main`, única rama de trabajo según D-001.
 - **Curso en foco:** Git y GitHub. Los resultados de H-067 a H-080 están en [AUDITORIAS.md](AUDITORIAS.md) y el [inventario](INVENTARIO_GIT.md). La retirada de Python ya cuenta con aprobación técnica.
 - **Línea base educativa:** 56 pruebas Node/Git, 522 comprobaciones de navegador por HTTP y 47 aperturas HTML mediante `file://` en Auditoría 22.
@@ -173,7 +173,7 @@
 
 ---
 
-## 3. Aclaración Exacta de Conteos Vigentes (`H-011`, `H-012`, `H-034`)
+## 3. Conteos históricos previos a las ampliaciones (`H-011`, `H-012`, `H-034`)
 
 | Área | Carpetas físicas | Variantes / Estructura real | Entradas en `catalog.json` |
 |---|---|---|---|
@@ -185,3 +185,29 @@
 ## 4. Limitaciones Conocidas
 - Dentro de la sandbox restringida de Windows, `git-labs.test.cjs` (`push`/`submodule`/`hook`) y `browser-smoke.cjs` requieren ejecutarse fuera de sandbox; fuera de sandbox ambos pasan al `100%` (`15/15`, `16/16` y `522/522`).
 - Las prácticas con GitHub real en línea (creación de repositorios remotos, Pull Requests web, protección de ramas según plan, GitHub Actions en servidores de GitHub y Releases) requieren cuenta y conexión a internet; todas las prácticas *offline* del curso se verifican localmente sin conexión.
+
+## Seguimiento de ampliaciones — 1ef93b9
+
+Inventario vigente: 13 módulos, 22 ejercicios independientes, 8 proyectos, 12 laboratorios y 3 evaluaciones. Catálogo general: 190 entradas.
+
+| Intervención | Commit | Resultado publicado |
+|---|---|---|
+| Fundamentos | 4be360a | 8 láminas, 4 retos y guías |
+| Intermedio | f38f4a1 | 10 láminas, 5 retos y guías |
+| Avanzado | 0fcd4b2 | 16 láminas, 8 retos y guías |
+| Ejercicios existentes | f77100b, 65c6998, 2e0a09a | 19 variantes prácticas |
+| Proyectos existentes | 6e45fab | 12 variantes y 6 guías |
+| Laboratorios y evaluaciones | e81936f | 12 retos y 15 casos |
+| Ejercicios nuevos | ab8373f | 20–22 |
+| Proyectos nuevos | e4efc74 | 07–08 |
+| Portal | 1ef93b9 | Agrupación por áreas |
+
+CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374007140) y [portal](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374710548), ambas exitosas. Las pruebas existentes no acreditan automáticamente la ejecución de las nuevas prácticas.
+
+### Pendientes de aceptación integral
+
+- Revisar cobertura y prerrequisitos de cada competencia D-018/D-019; las ampliaciones son una primera implementación.
+- Ejecutar las nuevas prácticas en PowerShell y Git Bash, documentar salidas y contrastar rúbricas.
+- H-081: revisar comentarios explicativos por archivo; H-082: prácticas GitHub reales en entorno autorizado; H-083: lector de pantalla.
+- Medir rendimiento, comprobar coherencia visual, navegación, accesibilidad y regresión de recursos compartidos.
+- No etiquetar el piloto ni replicar a otros cursos hasta aprobarlo integralmente.

@@ -90,3 +90,29 @@ Diagnóstico real de los `19` ejercicios, `12` laboratorios, `6` proyectos y `3`
 | **Centro de Laboratorios (`Laboratorios/index.html`)** | `12` bloques (`52` comandos copiables) en PS y Bash | **Perfeccionar + Ampliar** | Faltan escenarios de fallo provocado, diagnóstico y recuperación en varios bloques, y distinción visual explícita local vs simulación vs GitHub real | Añadir etapa de error provocado + verificación + recuperación en cada uno de los `12` laboratorios y ampliar nuevos laboratorios si un módulo avanzado lo requiere |
 | **Proyectos (`01`–`06`)** | `6` proyectos con guía paso a paso (`01-guia-construccion.md`) y `rubrica.json` | **Conservar + Ampliar** | Actualmente están enfocados principalmente en modalidad **guiada**; faltan etapas **semiguiada** y **autónoma** dentro de cada proyecto | Agregar en cada proyecto secciones/variantes **Semiguiado** (requisitos + pistas) y **Autónomo** (problema profesional + rúbrica sin pasos) más retos integradores |
 | **Evaluaciones (`fundamentos`, `intermedio`, `avanzado`)** | `3` evaluaciones dinámicas (`5` decisiones por nivel) | **Perfeccionar + Crear** | `5` decisiones por nivel resultan insuficientes para acreditar los `14` criterios de evaluación y dominio de §15 | Ampliar evaluaciones por nivel con bloques de diagnóstico, predicción y producción de comandos, además de **retos integradores finales** distribuidos |
+
+## Seguimiento de ampliaciones — 1ef93b9
+
+Inventario vigente: 13 módulos, 22 ejercicios independientes, 8 proyectos, 12 laboratorios y 3 evaluaciones. Catálogo general: 190 entradas.
+
+| Intervención | Commit | Resultado publicado |
+|---|---|---|
+| Fundamentos | 4be360a | 8 láminas, 4 retos y guías |
+| Intermedio | f38f4a1 | 10 láminas, 5 retos y guías |
+| Avanzado | 0fcd4b2 | 16 láminas, 8 retos y guías |
+| Ejercicios existentes | f77100b, 65c6998, 2e0a09a | 19 variantes prácticas |
+| Proyectos existentes | 6e45fab | 12 variantes y 6 guías |
+| Laboratorios y evaluaciones | e81936f | 12 retos y 15 casos |
+| Ejercicios nuevos | ab8373f | 20–22 |
+| Proyectos nuevos | e4efc74 | 07–08 |
+| Portal | 1ef93b9 | Agrupación por áreas |
+
+CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374007140) y [portal](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374710548), ambas exitosas. Las pruebas existentes no acreditan automáticamente la ejecución de las nuevas prácticas.
+
+### Pendientes de aceptación integral
+
+- Revisar cobertura y prerrequisitos de cada competencia D-018/D-019; las ampliaciones son una primera implementación.
+- Ejecutar las nuevas prácticas en PowerShell y Git Bash, documentar salidas y contrastar rúbricas.
+- H-081: revisar comentarios explicativos por archivo; H-082: prácticas GitHub reales en entorno autorizado; H-083: lector de pantalla.
+- Medir rendimiento, comprobar coherencia visual, navegación, accesibilidad y regresión de recursos compartidos.
+- No etiquetar el piloto ni replicar a otros cursos hasta aprobarlo integralmente.

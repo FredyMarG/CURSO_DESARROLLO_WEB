@@ -508,3 +508,29 @@ En móvil, cada marco pasa a una columna. En documentación, «Guías» e «Índ
 El propietario pidió que el laboratorio siguiera la misma interfaz de los módulos. El centro utiliza las hojas de presentación existentes y sus clases de barra superior, portada, panel y botón. La variante inicial es rosa y el selector ofrece las cinco paletas de los módulos. El índice conserva sus 12 accesos y cada comando comunica si se copió o quedó seleccionado. El ajuste de la interfaz reside en los tres archivos existentes del centro.
 
 Se compararon con la base los 52 textos de comando y se verificaron los 12 accesos. Una prueba aislada de JavaScript comprobó el cambio de paleta, el estado del selector, las dos rutas de copia y la restauración de la etiqueta. Los validadores de enlaces, catálogo y sintaxis terminaron sin errores. Enlaces conserva dos advertencias de rutas de ejemplo. Chrome superó 544 comprobaciones, incluido el reflujo del laboratorio a 320, 375, 768, 1024 y 1440 px. La revisión con lector de pantalla sigue en H-083. La propuesta general permanece abierta.
+
+## Seguimiento de ampliaciones — 1ef93b9
+
+Inventario vigente: 13 módulos, 22 ejercicios independientes, 8 proyectos, 12 laboratorios y 3 evaluaciones. Catálogo general: 190 entradas.
+
+| Intervención | Commit | Resultado publicado |
+|---|---|---|
+| Fundamentos | 4be360a | 8 láminas, 4 retos y guías |
+| Intermedio | f38f4a1 | 10 láminas, 5 retos y guías |
+| Avanzado | 0fcd4b2 | 16 láminas, 8 retos y guías |
+| Ejercicios existentes | f77100b, 65c6998, 2e0a09a | 19 variantes prácticas |
+| Proyectos existentes | 6e45fab | 12 variantes y 6 guías |
+| Laboratorios y evaluaciones | e81936f | 12 retos y 15 casos |
+| Ejercicios nuevos | ab8373f | 20–22 |
+| Proyectos nuevos | e4efc74 | 07–08 |
+| Portal | 1ef93b9 | Agrupación por áreas |
+
+CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374007140) y [portal](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46374710548), ambas exitosas. Las pruebas existentes no acreditan automáticamente la ejecución de las nuevas prácticas.
+
+### Pendientes de aceptación integral
+
+- Revisar cobertura y prerrequisitos de cada competencia D-018/D-019; las ampliaciones son una primera implementación.
+- Ejecutar las nuevas prácticas en PowerShell y Git Bash, documentar salidas y contrastar rúbricas.
+- H-081: revisar comentarios explicativos por archivo; H-082: prácticas GitHub reales en entorno autorizado; H-083: lector de pantalla.
+- Medir rendimiento, comprobar coherencia visual, navegación, accesibilidad y regresión de recursos compartidos.
+- No etiquetar el piloto ni replicar a otros cursos hasta aprobarlo integralmente.
