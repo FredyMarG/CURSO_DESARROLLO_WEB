@@ -132,3 +132,65 @@ body.lab-page {
     clip-path: inset(50%); /* Recorta la pintura de la caja sin usar display:none, de modo que la región viva pueda permanecer en el árbol accesible. */
     white-space: nowrap; /* Evita que una confirmación larga produzca líneas en la caja recortada. */
 }
+
+/* Identidad visual naranja del centro, sin modificar las hojas compartidas de otros cursos. */
+.lab-page .jr-hero,
+.lab-page .lab-index {
+    border-color: rgba(251, 146, 60, .36); /* Delimita las tarjetas principales con un naranja discreto. */
+    background: linear-gradient(135deg, rgba(251, 146, 60, .07), transparent 60%), #111827; /* Conserva la superficie oscura con un matiz cálido. */
+}
+.lab-page .git-card-label {
+    color: #fb923c; /* Vincula las cápsulas del laboratorio con el color de Git. */
+}
+.lab-page .lab-index ul {
+    padding: 0; /* Elimina la sangría de lista para alinear los cuadros con la cabecera. */
+    gap: .8rem; /* Separa visualmente las tarjetas de acceso. */
+}
+.lab-page .lab-index .jr-nav-link {
+    justify-content: center; /* Centra cada nombre dentro de su cuadro. */
+    text-align: center; /* Mantiene centrados los nombres que ocupen varias líneas. */
+    box-sizing: border-box; /* Incluye el borde y relleno en el ancho disponible. */
+    background: #0b1220; /* Distingue los accesos de la superficie del índice. */
+    border: 1px solid rgba(251, 146, 60, .28); /* Dibuja un contorno naranja tenue. */
+    color: #fdba74; /* Mantiene el texto cálido y legible. */
+}
+.lab-page .lab-step {
+    border-color: rgba(251, 146, 60, .22); /* Separa las prácticas con un borde cálido. */
+}
+.lab-page .lab-step h2 {
+    color: #fdba74; /* Identifica los encabezados de cada práctica con naranja claro. */
+}
+.lab-page .lab-step > details {
+    padding: .8rem 1rem; /* Reserva espacio interno para pistas y soluciones. */
+    border: 1px solid rgba(251, 146, 60, .22); /* Agrupa las ayudas en un cuadro independiente. */
+    border-radius: 12px; /* Repite las esquinas redondeadas de las tarjetas. */
+    background: rgba(7, 10, 19, .48); /* Diferencia la ayuda del contenido principal. */
+}
+.lab-page .lab-exercise-action {
+    display: flex; /* Organiza el acceso directo al final de la práctica. */
+    justify-content: flex-end; /* Coloca el siguiente paso al final de la fila. */
+    margin-top: 1rem; /* Separa la navegación de la solución. */
+    padding-top: .8rem; /* Deja espacio interior antes del botón. */
+    border-top: 1px solid rgba(251, 146, 60, .22); /* Distingue la navegación de las instrucciones. */
+}
+.lab-page .lab-exercise-next {
+    background: rgba(251, 146, 60, .14); /* Identifica la acción siguiente con un fondo naranja tenue. */
+    border: 1px solid rgba(251, 146, 60, .65); /* Refuerza el contorno del acceso directo. */
+    color: #fdba74; /* Conserva contraste sobre el fondo oscuro. */
+    text-decoration: none; /* Evita subrayados en botones. */
+}
+.lab-page :is(.lab-index .jr-nav-link, .lab-exercise-next) {
+    transition: background-color .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease; /* Suaviza los estados de interacción sin desplazar elementos. */
+}
+.lab-page :is(.lab-index .jr-nav-link, .lab-exercise-next):is(:hover, :focus-visible) {
+    background: #fb923c; /* Ilumina el cuadro activo con el naranja de Git. */
+    border-color: #fb923c; /* Unifica relleno y contorno. */
+    color: #070a13; /* Contrasta el texto oscuro con la superficie naranja. */
+    box-shadow: 0 0 18px rgba(251, 146, 60, .22); /* Añade un resplandor discreto. */
+    text-decoration: none; /* Mantiene el aspecto de botón durante la interacción. */
+}
+@media (prefers-reduced-motion: reduce) {
+    .lab-page :is(.lab-index .jr-nav-link, .lab-exercise-next) {
+        transition: none; /* Respeta la preferencia de movimiento reducido. */
+    }
+}
