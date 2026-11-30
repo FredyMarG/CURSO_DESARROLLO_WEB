@@ -385,28 +385,126 @@ body.course-page {
     font-size: 0.82rem;
 }
 
-/* Rejilla de 2 columnas para las 6 tarjetas de Matriz de competencias. */
-.git-competency-grid {
-    /* Activa CSS Grid para las tarjetas de competencias. */
+/* La matriz comparte la geometría del catálogo de módulos, pero cada tarjeta contiene varios destinos. */
+.git-portal-main .git-competency-grid {
+    /* Grid reparte todo el ancho sin depender de la longitud de los enlaces. */
     display: grid;
-    /* Crea columnas de al menos 300 píxeles de ancho. */
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    /* Mantiene 14 píxeles de separación entre tarjetas. */
-    gap: 14px;
-    /* Separa la rejilla 14 píxeles del título superior. */
+    /* Tres columnas cuando caben; min(100%, 280px) evita un mínimo mayor que el contenedor. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    /* Repite la separación de las tarjetas de módulos. */
+    gap: 16px;
+    /* Separa el conjunto del título de la matriz. */
     margin-top: 14px;
 }
 
-/* Tarjeta individual de competencia dentro de la matriz. */
-.git-competency-grid article {
-    /* Fondo oscuro translúcido coherente con los módulos. */
-    background: rgba(7, 10, 19, 0.55);
-    /* Borde fino delimitador. */
+/* La superficie replica las tarjetas de módulos sin anidar enlaces interactivos. */
+.git-portal-main .git-competency-card {
+    /* Flex apila cabecera, teoría, módulos y práctica. */
+    display: flex;
+    /* Mantiene el orden vertical de lectura. */
+    flex-direction: column;
+    /* Separa los bloques internos sin márgenes acumulados. */
+    gap: 14px;
+    /* Permite encoger la tarjeta cuando contiene títulos o rutas largos. */
+    min-width: 0;
+    /* Incluye relleno y borde dentro de las dimensiones de la cuadrícula. */
+    box-sizing: border-box;
+    /* Igual relleno que los módulos. */
+    padding: 18px;
+    /* Igual superficie que las tarjetas de módulos. */
+    background: #111827;
+    /* Reutiliza el borde del tema del portal. */
     border: 1px solid var(--git-border);
-    /* Esquinas redondeadas a 12 píxeles. */
-    border-radius: 12px;
-    /* Relleno interno equilibrado. */
-    padding: 16px;
+    /* Igual radio que las tarjetas de módulos. */
+    border-radius: 14px;
+}
+
+/* Resalta la tarjeta cuando el puntero o el foco están en uno de sus destinos. */
+.git-portal-main .git-competency-card:is(:hover, :focus-within) {
+    /* El coral corresponde a la identidad Git y no implica que toda la tarjeta sea clicable. */
+    border-color: rgba(240, 80, 50, 0.55);
+}
+
+.git-portal-main .git-competency-card h3 {
+    /* Elimina el margen nativo para alinear título y cápsula. */
+    margin: 0;
+    /* Repite la escala tipográfica de los módulos. */
+    font-size: 1.05rem;
+}
+
+.git-portal-main .git-competency-group h4 {
+    /* Deja una separación breve antes de los enlaces de la categoría. */
+    margin: 0 0 6px;
+    /* Distingue el rótulo del título de la tarjeta sin reducir demasiado la lectura. */
+    font-size: .9rem;
+    /* Usa el tono secundario del portal para jerarquizar las categorías. */
+    color: var(--git-muted);
+}
+
+.git-portal-main .git-competency-group ul {
+    /* Elimina la sangría nativa; cada destino tiene su propia línea. */
+    padding: 0;
+    /* Evita márgenes de lista adicionales dentro de la tarjeta. */
+    margin: 0;
+    /* Elimina las viñetas visuales sin quitar la estructura de lista del HTML. */
+    list-style: none;
+    /* Distribuye las entradas con separación constante. */
+    display: grid;
+    /* Deja espacio entre enlaces para distinguirlos. */
+    gap: 5px;
+}
+
+.git-portal-main .git-competency-group a {
+    /* Cada enlace ocupa su fila para ofrecer un área de interacción clara. */
+    display: block;
+    /* Usa el mismo color de lectura que las descripciones de los módulos. */
+    color: var(--git-muted);
+    /* Evita una pared de subrayados; el foco y hover resaltan el enlace. */
+    text-decoration: none;
+    /* Mantiene legibilidad en tarjetas de ancho reducido. */
+    font-size: .92rem;
+    /* Permite partir términos largos cuando no caben en la columna. */
+    overflow-wrap: anywhere;
+    /* Da espacio vertical al destino sin inflar la tarjeta. */
+    padding: 3px 0;
+}
+
+.git-portal-main .git-competency-group a:is(:hover, :focus-visible) {
+    /* El cian identifica el destino activo, como en el resto del portal. */
+    color: #8be8ff;
+    /* El subrayado aporta una señal adicional al cambio de color. */
+    text-decoration: underline;
+}
+
+.git-portal-main .git-competency-actions {
+    /* Absorbe el espacio libre vertical para alinear la práctica al pie de cada fila. */
+    margin-top: auto;
+    /* Separa los recursos prácticos de la teoría mediante un borde discreto. */
+    border-top: 1px solid var(--git-border);
+    /* Deja aire entre el borde y el rótulo de práctica. */
+    padding-top: 12px;
+}
+
+.git-portal-main .git-competency-actions ul {
+    /* Reparte accesos cortos en columnas iguales que se adaptan al ancho. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Mantiene espacio horizontal y vertical entre destinos. */
+    gap: 6px;
+}
+
+.git-portal-main .git-competency-actions a {
+    /* Conserva el tamaño exterior de cada acceso incluyendo borde y relleno. */
+    box-sizing: border-box;
+    /* Da a los accesos prácticos la forma de enlace secundario del portal. */
+    border: 1px solid var(--git-border);
+    /* Redondea sin competir con la tarjeta principal. */
+    border-radius: 8px;
+    /* Añade espacio alrededor del texto para facilitar el uso táctil. */
+    padding: 7px 8px;
+    /* Distingue visualmente las acciones de los enlaces de lectura. */
+    color: #8be8ff;
+    /* Centra la etiqueta dentro de su propia celda. */
+    text-align: center;
 }
 
 /* Foco visible de teclado de alto contraste en toda la página del índice. */
@@ -435,7 +533,7 @@ body.course-page {
 /* Ajuste móvil para asegurar 1 columna limpia sin desbordamientos a 320 px. */
 @media (max-width: 600px) {
     .git-portal-main .course-module-grid,
-    .git-competency-grid,
+    .git-portal-main .git-competency-grid,
     .git-route-grid {
         /* Fuerza una sola columna en pantallas muy estrechas. */
         grid-template-columns: 1fr;

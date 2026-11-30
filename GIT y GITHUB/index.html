@@ -252,41 +252,199 @@
         <section class="git-practice">
             <h2>Matriz de competencias</h2>
             <div class="git-competency-grid">
-                <article>
-                    <h3>Configuración, estados, staging y commits</h3>
-                    <p>Guías: <a href="Documentacion/index.html?doc=INTRODUCCION%20Y%20CONFIGURACION.md">Introducción y configuración</a> · <a href="Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Primer repositorio y commits</a></p>
-                    <p>Módulos: <a href="Fundamentos/01-introduccion-y-configuracion/index.html">01. Introducción y configuración</a> · <a href="Fundamentos/02-primer-repositorio-y-commits/index.html">02. Primer repositorio y commits</a></p>
-                    <p><a href="Laboratorios/index.html">Laboratorios</a> · <a href="Ejercicios/Fundamentos/03-simulador-terminal-git/index.html">Ejercicio 03</a> · <a href="Proyectos/Fundamentos/01-repositorio-personal/index.html">Proyecto 01</a> · <a href="Evaluaciones/fundamentos.html">Evaluación Fundamentos</a></p>
+                <article class="git-competency-card">
+                    <!-- La cabecera reutiliza la marca local y la cápsula de las tarjetas de módulos. -->
+                    <div class="git-card-heading">
+                        <h3 class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">Configuración, estados, staging y commits</h3>
+                        <span class="git-card-label" data-level="fundamentos">Fundamentos</span>
+                    </div>
+                    <!-- Las listas separan los destinos sin convertir la tarjeta en un enlace que contenga otros enlaces. -->
+                    <div class="git-competency-group">
+                        <h4>Guías</h4>
+                        <ul>
+                            <li><a href="Documentacion/index.html?doc=INTRODUCCION%20Y%20CONFIGURACION.md">Introducción y configuración</a></li>
+                            <li><a href="Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Primer repositorio y commits</a></li>
+                        </ul>
+                    </div>
+                    <div class="git-competency-group">
+                        <h4>Módulos</h4>
+                        <ul>
+                            <li><a href="Fundamentos/01-introduccion-y-configuracion/index.html">01. Introducción y configuración</a></li>
+                            <li><a href="Fundamentos/02-primer-repositorio-y-commits/index.html">02. Primer repositorio y commits</a></li>
+                        </ul>
+                    </div>
+                    <!-- Los accesos prácticos conservan todas las rutas originales y se mantienen al pie de la tarjeta. -->
+                    <div class="git-competency-group git-competency-actions">
+                        <h4>Práctica y evaluación</h4>
+                        <ul>
+                            <li><a href="Laboratorios/index.html">Laboratorios</a></li>
+                            <li><a href="Ejercicios/Fundamentos/03-simulador-terminal-git/index.html">Ejercicio 03</a></li>
+                            <li><a href="Proyectos/Fundamentos/01-repositorio-personal/index.html">Proyecto 01</a></li>
+                            <li><a href="Evaluaciones/fundamentos.html">Evaluación Fundamentos</a></li>
+                        </ul>
+                    </div>
                 </article>
-                <article>
-                    <h3>Remotos, sincronización y colaboración</h3>
-                    <p>Guías: <a href="Documentacion/index.html?doc=REMOTOS%20Y%20GITHUB.md">Repositorios remotos y GitHub</a> · <a href="Documentacion/index.html?doc=PULL%20REQUESTS.md">Pull requests y colaboración</a></p>
-                    <p>Módulos: <a href="Fundamentos/03-repositorios-remotos-y-github/index.html">03. Repositorios remotos y GitHub</a> · <a href="Intermedio/08-pull-requests-y-colaboracion/index.html">08. Pull requests y colaboración</a></p>
-                    <p><a href="Laboratorios/index.html">Laboratorios</a> · <a href="Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">Ejercicio 13</a> · <a href="Proyectos/Intermedio/04-github-team-collaboration-studio/index.html">Proyecto 04</a> · <a href="Evaluaciones/intermedio.html">Evaluación Intermedio</a></p>
+                <article class="git-competency-card">
+                    <!-- La cabecera reutiliza la marca local y la cápsula de las tarjetas de módulos. -->
+                    <div class="git-card-heading">
+                        <h3 class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">Remotos, sincronización y colaboración</h3>
+                        <span class="git-card-label">Fund. / Interm.</span>
+                    </div>
+                    <!-- Las listas separan los destinos sin convertir la tarjeta en un enlace que contenga otros enlaces. -->
+                    <div class="git-competency-group">
+                        <h4>Guías</h4>
+                        <ul>
+                            <li><a href="Documentacion/index.html?doc=REMOTOS%20Y%20GITHUB.md">Repositorios remotos y GitHub</a></li>
+                            <li><a href="Documentacion/index.html?doc=PULL%20REQUESTS.md">Pull requests y colaboración</a></li>
+                        </ul>
+                    </div>
+                    <div class="git-competency-group">
+                        <h4>Módulos</h4>
+                        <ul>
+                            <li><a href="Fundamentos/03-repositorios-remotos-y-github/index.html">03. Repositorios remotos y GitHub</a></li>
+                            <li><a href="Intermedio/08-pull-requests-y-colaboracion/index.html">08. Pull requests y colaboración</a></li>
+                        </ul>
+                    </div>
+                    <!-- Los accesos prácticos conservan todas las rutas originales y se mantienen al pie de la tarjeta. -->
+                    <div class="git-competency-group git-competency-actions">
+                        <h4>Práctica y evaluación</h4>
+                        <ul>
+                            <li><a href="Laboratorios/index.html">Laboratorios</a></li>
+                            <li><a href="Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html">Ejercicio 13</a></li>
+                            <li><a href="Proyectos/Intermedio/04-github-team-collaboration-studio/index.html">Proyecto 04</a></li>
+                            <li><a href="Evaluaciones/intermedio.html">Evaluación Intermedio</a></li>
+                        </ul>
+                    </div>
                 </article>
-                <article>
-                    <h3>Ramas, integración y conflictos</h3>
-                    <p>Guías: <a href="Documentacion/index.html?doc=RAMAS%20Y%20MERGE.md">Ramas y merge</a> · <a href="Documentacion/index.html?doc=RESOLUCION%20DE%20CONFLICTOS.md">Resolución de conflictos</a></p>
-                    <p>Módulos: <a href="Fundamentos/04-ramas-y-merge/index.html">04. Ramas y merge</a> · <a href="Intermedio/05-resolucion-de-conflictos/index.html">05. Resolución de conflictos</a></p>
-                    <p><a href="Laboratorios/index.html">Laboratorios</a> · <a href="Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html">Ejercicio 10</a> · <a href="Proyectos/Intermedio/03-simulador-de-git-flow/index.html">Proyecto 03</a> · <a href="Evaluaciones/intermedio.html">Evaluación Intermedio</a></p>
+                <article class="git-competency-card">
+                    <!-- La cabecera reutiliza la marca local y la cápsula de las tarjetas de módulos. -->
+                    <div class="git-card-heading">
+                        <h3 class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">Ramas, integración y conflictos</h3>
+                        <span class="git-card-label">Fund. / Interm.</span>
+                    </div>
+                    <!-- Las listas separan los destinos sin convertir la tarjeta en un enlace que contenga otros enlaces. -->
+                    <div class="git-competency-group">
+                        <h4>Guías</h4>
+                        <ul>
+                            <li><a href="Documentacion/index.html?doc=RAMAS%20Y%20MERGE.md">Ramas y merge</a></li>
+                            <li><a href="Documentacion/index.html?doc=RESOLUCION%20DE%20CONFLICTOS.md">Resolución de conflictos</a></li>
+                        </ul>
+                    </div>
+                    <div class="git-competency-group">
+                        <h4>Módulos</h4>
+                        <ul>
+                            <li><a href="Fundamentos/04-ramas-y-merge/index.html">04. Ramas y merge</a></li>
+                            <li><a href="Intermedio/05-resolucion-de-conflictos/index.html">05. Resolución de conflictos</a></li>
+                        </ul>
+                    </div>
+                    <!-- Los accesos prácticos conservan todas las rutas originales y se mantienen al pie de la tarjeta. -->
+                    <div class="git-competency-group git-competency-actions">
+                        <h4>Práctica y evaluación</h4>
+                        <ul>
+                            <li><a href="Laboratorios/index.html">Laboratorios</a></li>
+                            <li><a href="Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html">Ejercicio 10</a></li>
+                            <li><a href="Proyectos/Intermedio/03-simulador-de-git-flow/index.html">Proyecto 03</a></li>
+                            <li><a href="Evaluaciones/intermedio.html">Evaluación Intermedio</a></li>
+                        </ul>
+                    </div>
                 </article>
-                <article>
-                    <h3>Recuperación y reescritura responsable</h3>
-                    <p>Guías: <a href="Documentacion/index.html?doc=DESHACER%20Y%20STASH.md">Deshacer cambios y stash</a> · <a href="Documentacion/index.html?doc=REBASE%20E%20HISTORIAL.md">Rebase e historial limpio</a></p>
-                    <p>Módulos: <a href="Intermedio/06-deshacer-cambios-y-stash/index.html">06. Deshacer cambios y stash</a> · <a href="Intermedio/07-rebase-e-historial-limpio/index.html">07. Rebase e historial limpio</a></p>
-                    <p><a href="Laboratorios/index.html">Laboratorios</a> · <a href="Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html">Ejercicio 12</a> · <a href="Proyectos/Avanzado/05-git-rescue-center/index.html">Proyecto 05</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
+                <article class="git-competency-card">
+                    <!-- La cabecera reutiliza la marca local y la cápsula de las tarjetas de módulos. -->
+                    <div class="git-card-heading">
+                        <h3 class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">Recuperación y reescritura responsable</h3>
+                        <span class="git-card-label" data-level="intermedio">Intermedio</span>
+                    </div>
+                    <!-- Las listas separan los destinos sin convertir la tarjeta en un enlace que contenga otros enlaces. -->
+                    <div class="git-competency-group">
+                        <h4>Guías</h4>
+                        <ul>
+                            <li><a href="Documentacion/index.html?doc=DESHACER%20Y%20STASH.md">Deshacer cambios y stash</a></li>
+                            <li><a href="Documentacion/index.html?doc=REBASE%20E%20HISTORIAL.md">Rebase e historial limpio</a></li>
+                        </ul>
+                    </div>
+                    <div class="git-competency-group">
+                        <h4>Módulos</h4>
+                        <ul>
+                            <li><a href="Intermedio/06-deshacer-cambios-y-stash/index.html">06. Deshacer cambios y stash</a></li>
+                            <li><a href="Intermedio/07-rebase-e-historial-limpio/index.html">07. Rebase e historial limpio</a></li>
+                        </ul>
+                    </div>
+                    <!-- Los accesos prácticos conservan todas las rutas originales y se mantienen al pie de la tarjeta. -->
+                    <div class="git-competency-group git-competency-actions">
+                        <h4>Práctica y evaluación</h4>
+                        <ul>
+                            <li><a href="Laboratorios/index.html">Laboratorios</a></li>
+                            <li><a href="Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html">Ejercicio 12</a></li>
+                            <li><a href="Proyectos/Avanzado/05-git-rescue-center/index.html">Proyecto 05</a></li>
+                            <li><a href="Evaluaciones/avanzado.html">Evaluación integradora</a></li>
+                        </ul>
+                    </div>
                 </article>
-                <article>
-                    <h3>Versionado y diagnóstico de regresiones</h3>
-                    <p>Guías: <a href="Documentacion/index.html?doc=FLUJOS%20Y%20VERSIONADO.md">Flujos de trabajo y versionado</a> · <a href="Documentacion/index.html?doc=GIT%20AVANZADO.md">Git avanzado</a></p>
-                    <p>Módulos: <a href="Intermedio/09-flujos-de-trabajo-y-versionado/index.html">09. Flujos de trabajo y versionado</a> · <a href="Avanzado/10-git-avanzado/index.html">10. Git avanzado</a></p>
-                    <p><a href="Laboratorios/index.html">Laboratorios</a> · <a href="Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html">Ejercicio 17</a> · <a href="Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html">Proyecto 02</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
+                <article class="git-competency-card">
+                    <!-- La cabecera reutiliza la marca local y la cápsula de las tarjetas de módulos. -->
+                    <div class="git-card-heading">
+                        <h3 class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">Versionado y diagnóstico de regresiones</h3>
+                        <span class="git-card-label">Interm. / Avanz.</span>
+                    </div>
+                    <!-- Las listas separan los destinos sin convertir la tarjeta en un enlace que contenga otros enlaces. -->
+                    <div class="git-competency-group">
+                        <h4>Guías</h4>
+                        <ul>
+                            <li><a href="Documentacion/index.html?doc=FLUJOS%20Y%20VERSIONADO.md">Flujos de trabajo y versionado</a></li>
+                            <li><a href="Documentacion/index.html?doc=GIT%20AVANZADO.md">Git avanzado</a></li>
+                        </ul>
+                    </div>
+                    <div class="git-competency-group">
+                        <h4>Módulos</h4>
+                        <ul>
+                            <li><a href="Intermedio/09-flujos-de-trabajo-y-versionado/index.html">09. Flujos de trabajo y versionado</a></li>
+                            <li><a href="Avanzado/10-git-avanzado/index.html">10. Git avanzado</a></li>
+                        </ul>
+                    </div>
+                    <!-- Los accesos prácticos conservan todas las rutas originales y se mantienen al pie de la tarjeta. -->
+                    <div class="git-competency-group git-competency-actions">
+                        <h4>Práctica y evaluación</h4>
+                        <ul>
+                            <li><a href="Laboratorios/index.html">Laboratorios</a></li>
+                            <li><a href="Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html">Ejercicio 17</a></li>
+                            <li><a href="Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html">Proyecto 02</a></li>
+                            <li><a href="Evaluaciones/avanzado.html">Evaluación integradora</a></li>
+                        </ul>
+                    </div>
                 </article>
-                <article>
-                    <h3>Seguridad, automatización e internos</h3>
-                    <p>Guías: <a href="Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Seguridad y buenas prácticas</a> · <a href="Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">GitHub Actions y CI/CD</a> · <a href="Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Funcionamiento interno de Git</a></p>
-                    <p>Módulos: <a href="Avanzado/11-seguridad-y-buenas-practicas/index.html">11. Seguridad y buenas prácticas</a> · <a href="Avanzado/12-github-actions-y-ci/index.html">12. GitHub Actions y CI/CD</a> · <a href="Avanzado/13-funcionamiento-interno/index.html">13. Funcionamiento interno de Git</a></p>
-                    <p><a href="Laboratorios/index.html">Laboratorios</a> · <a href="Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio 21</a> · <a href="Proyectos/Avanzado/06-flujo-github-completo/index.html">Proyecto 06</a> · <a href="Evaluaciones/avanzado.html">Evaluación integradora</a></p>
+                <article class="git-competency-card">
+                    <!-- La cabecera reutiliza la marca local y la cápsula de las tarjetas de módulos. -->
+                    <div class="git-card-heading">
+                        <h3 class="git-card-title"><img class="git-card-icon" src="../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">Seguridad, automatización e internos</h3>
+                        <span class="git-card-label" data-level="avanzado">Avanzado</span>
+                    </div>
+                    <!-- Las listas separan los destinos sin convertir la tarjeta en un enlace que contenga otros enlaces. -->
+                    <div class="git-competency-group">
+                        <h4>Guías</h4>
+                        <ul>
+                            <li><a href="Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Seguridad y buenas prácticas</a></li>
+                            <li><a href="Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">GitHub Actions y CI/CD</a></li>
+                            <li><a href="Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Funcionamiento interno de Git</a></li>
+                        </ul>
+                    </div>
+                    <div class="git-competency-group">
+                        <h4>Módulos</h4>
+                        <ul>
+                            <li><a href="Avanzado/11-seguridad-y-buenas-practicas/index.html">11. Seguridad y buenas prácticas</a></li>
+                            <li><a href="Avanzado/12-github-actions-y-ci/index.html">12. GitHub Actions y CI/CD</a></li>
+                            <li><a href="Avanzado/13-funcionamiento-interno/index.html">13. Funcionamiento interno de Git</a></li>
+                        </ul>
+                    </div>
+                    <!-- Los accesos prácticos conservan todas las rutas originales y se mantienen al pie de la tarjeta. -->
+                    <div class="git-competency-group git-competency-actions">
+                        <h4>Práctica y evaluación</h4>
+                        <ul>
+                            <li><a href="Laboratorios/index.html">Laboratorios</a></li>
+                            <li><a href="Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio 21</a></li>
+                            <li><a href="Proyectos/Avanzado/06-flujo-github-completo/index.html">Proyecto 06</a></li>
+                            <li><a href="Evaluaciones/avanzado.html">Evaluación integradora</a></li>
+                        </ul>
+                    </div>
                 </article>
             </div>
         </section>
