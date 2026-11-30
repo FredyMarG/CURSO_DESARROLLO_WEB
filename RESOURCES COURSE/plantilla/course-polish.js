@@ -103,7 +103,12 @@
     })();
 
     // Asigna un tema de color distinto por módulo (como en Junior Level)
-    const THEMES = ['cyan', 'purple', 'emerald', 'amber', 'rose']; // Declara e inicializa variable local
+    const fixedGitTheme = courseFolder === 'GIT y GITHUB'; // Git usa una identidad única, sin paletas arbitrarias por lección.
+    if (fixedGitTheme) {
+        document.body.dataset.tech = 'git'; // Activa los tokens compartidos de la tecnología.
+        document.body.dataset.theme = 'git'; // Evita que el algoritmo de hash elija otro color.
+    }
+    const THEMES = fixedGitTheme ? [] : ['cyan', 'purple', 'emerald', 'amber', 'rose']; // Declara e inicializa variable local
     if (!document.body.dataset.theme) { // Evalúa condición lógica
         let hash = 0; // Declara e inicializa variable local
         for (let i = 0; i < topicFolder.length; i++) hash += topicFolder.charCodeAt(i);
@@ -383,7 +388,7 @@
     topNav.innerHTML = `
         <span class="jr-nav-badge">${meta.badge} · ${topicFolder}</span>
         <div class="jr-nav-right">
-            <div class="theme-dots" title="Cambiar color del módulo"></div>
+            ${fixedGitTheme ? '' : '<div class="theme-dots" title="Cambiar color del módulo"></div>'}
             <a class="jr-nav-link" href="${meta.portalHref}?filter=${meta.filter}" title="Volver a ${meta.levelLabel}">${meta.levelLabel}</a>
             <a class="jr-nav-link" href="${meta.docsHref}">📘 Apuntes</a>
             <a class="jr-nav-link" href="${meta.portalHref}?filter=proyectos">🚀 Proyectos</a>

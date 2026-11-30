@@ -63,12 +63,12 @@ html:root:root body :is(.course-surface, .git-practice > section, .git-guide-her
 }
 
 /* Selecciona controles y tarjetas interactivas, excluyendo estados de evaluación y etiquetas de nivel. */
-html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span) {
+html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span) {
     border: 1px solid var(--academy-edge) !important; /* Reserva exactamente un píxel para evitar saltos en hover. */
 }
 
 /* El degradado recorre el perímetro con tonos de una sola familia tecnológica. */
-html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
+html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
     border-color: transparent !important; /* Permite que la capa inferior dibuje el contorno sin aumentar el grosor. */
     background: linear-gradient(var(--academy-surface), var(--academy-surface)) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-light), var(--academy-accent)) border-box !important; /* Conserva el interior oscuro y anima exclusivamente el perímetro. */
     color: #f8fafc; /* Mantiene el texto legible sobre el interior oscuro. */
@@ -99,7 +99,42 @@ html:root:root body * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within) {
         animation: none; /* Conserva el contorno degradado estático cuando se solicita menos movimiento. */
     }
+}
+
+/* La interfaz generada por course-polish.js debe heredar la tecnología, no el antiguo tema aleatorio. */
+html:root:root body:is([data-git-module], [data-tech="git"]) {
+    --polish-accent: var(--academy-light) !important; /* Unifica títulos, enlaces y controles con el naranja Git. */
+    --polish-accent-2: var(--academy-border-light) !important; /* Usa el reflejo cálido para acciones principales. */
+    --polish-glow: color-mix(in srgb, var(--academy-light) 24%, transparent) !important; /* Elimina halos morados o azules del tema antiguo. */
+    --polish-bg-tint: color-mix(in srgb, var(--academy-light) 12%, transparent) !important; /* Aplica un tinte coherente a las etiquetas y controles. */
+    --polish-top-glow: var(--academy-glow-color) !important; /* Comparte la iluminación ambiental. */
+    --primary: var(--academy-light) !important; /* Sincroniza el motor anterior de diapositivas. */
+    --indigo: var(--academy-accent) !important; /* Sustituye el segundo tono morado del motor. */
+    --primary-glow: var(--polish-glow) !important; /* Conserva el brillo temático. */
+    --surface: var(--academy-surface) !important; /* Iguala las superficies generadas. */
+    --border: var(--academy-edge) !important; /* Iguala los bordes de la teoría interactiva. */
+    font-family: var(--git-label-font, system-ui, sans-serif) !important; /* Reutiliza Outfit local sin alterar el código monoespaciado. */
+}
+html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-nav-badge, .jr-slides-kicker, .jr-slides-ind, .jr-nav-link, .jr-slide-btn, .jr-md-toggle) {
+    font-family: var(--git-label-font, system-ui, sans-serif) !important; /* Aplica la tipografía común a navegación y rótulos. */
+}
+html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-top-nav, .jr-hero, .jr-doc-slides, .jr-doc-slide, .jr-md-panel, .jr-app-shell > nav) {
+    background: var(--academy-surface) !important; /* Retira paneles azules heredados incluso cuando se crean por JavaScript. */
+    border-color: var(--academy-edge) !important; /* Mantiene el contorno cálido uniforme. */
+}
+html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-nav-badge, .jr-slides-kicker, .jr-md-body h2, .jr-md-body h3) {
+    color: var(--academy-light) !important; /* Elimina rótulos morados o cian que no son estados semánticos. */
+}
+html:root:root body:is([data-git-module], [data-tech="git"]) .theme-dots {
+    display: none !important; /* El curso ya no ofrece cambiar arbitrariamente su color. */
+}
+html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:not(:hover):not(:focus-visible) {
+    background: var(--academy-light) !important; /* Conserva el botón principal naranja sólido. */
+    color: #0b1019 !important; /* Contraste sobre el fondo naranja. */
+}
+html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:is(:hover, :focus-visible) {
+    color: #f8fafc !important; /* Mantiene lectura sobre el interior oscuro del borde animado. */
 }
