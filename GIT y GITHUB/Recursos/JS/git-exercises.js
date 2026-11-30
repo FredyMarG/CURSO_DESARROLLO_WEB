@@ -637,7 +637,7 @@
     if (complete) feedback.textContent = isAssessment ? 'Cuestionario automático aprobado anteriormente.' : 'Ya verificaste este ejercicio.';
     // Al enviar el formulario, evalúa todas las preguntas y guarda el logro si todas son correctas.
     form.addEventListener('submit', event => {
-        // Evita el efecto predeterminado del evento porque la actividad controla el siguiente paso.
+        // Impide el envío HTTP y la recarga: el corrector trabaja localmente con las respuestas de esta ficha.
         event.preventDefault();
         // Los lectores devuelven datos simples; la evaluación no depende del DOM y puede probarse por separado.
         const results = evaluate(exercise.fields, controls.map(control => control.read()));
@@ -651,7 +651,7 @@
         if (score === results.length) {
             // Distingue la acreditación automática de la evidencia práctica que revisa una persona.
             if (isAssessment) feedback.textContent += ' Cuestionario automático aprobado. Conserva la evidencia de Git real por separado.';
-            // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+            // Guarda solo la aprobación completa; si storage está bloqueado, el resultado sigue visible pero no se promete persistencia.
             try { localStorage.setItem(storageKey, 'completado'); } catch {}
         }
     });
@@ -666,7 +666,7 @@
     const guided = document.createDocumentFragment();
     // El título distingue las respuestas automáticas de las evidencias manuales de Git real.
     guided.append(node('h2', isAssessment ? 'Evaluación automática' : 'Práctica interactiva'));
-    // Los cuatro bloques empiezan plegados para que la ayuda revele la cantidad de información que el estudiante elija.
+    // Desestructura las pistas de herramienta y procedimiento en dos variables para insertarlas después de la pista conceptual.
     const [tool, procedure] = steps[id];
     // La solución es un desplegable separado de las pistas; abrirlo no cambia la puntuación.
     const solution = details('4. Solución razonada', exercise.solution);

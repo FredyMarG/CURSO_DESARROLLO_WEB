@@ -305,3 +305,8 @@ Rol: IA técnica y auditora. [Primera ejecución de Chrome](https://github.com/F
 ### Verificación posterior a f9ec515 — 30 de noviembre de 2026
 
 Rol: IA auditora y pedagógica. [Chrome en f9ec515](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46468151147/job/142022435826): 729 comprobaciones correctas, cero fallos, cero errores de navegador y cero recursos locales faltantes. Confirma el arreglo de selección y el recorrido cubierto. Se precisan comentarios de demostraciones de ramas y migración de progreso y se añade práctica optativa de comparación de historias. No se han ejecutado las nuevas instrucciones de práctica en esta intervención. H-081 continúa abierto para revisión exhaustiva, H-082 requiere autorización de repositorio alojado, H-083 lector real y contraste completo; rendimiento y aprobación integral pendientes. La evidencia Chrome corresponde a f9ec515, no al nuevo commit.
+
+
+### H-081 — correctores y flujo colaborativo
+
+Rol: IA pedagógica y técnica. Se precisaron comentarios de envío local, persistencia de aprobación, pistas, límites del diario y transiciones rechazadas; se añadió una autoevaluación optativa a la matriz. No se altera la lógica. Pendiente validar el nuevo commit y completar inspección semántica por archivo. H-082 y H-083 continúan abiertos.

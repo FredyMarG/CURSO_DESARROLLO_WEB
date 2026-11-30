@@ -236,3 +236,8 @@ Prerrequisitos: HTML semántico, DOM, eventos, arrays, objetos y almacenamiento 
 ### Práctica optativa de reconstrucción: comparar historias sin alterar el repositorio
 
 Después de los módulos 04 y 07, dibuja dos ramas divergentes, predice las referencias y padres tras merge y rebase y contrasta ambas alternativas en las demostraciones de los módulos. Repite en dos repositorios temporales separados con Git real, usando archivos distintos para evitar conflictos. Evidencia: `git log --graph --oneline --all`, identificación de los padres y explicación de por qué rebase puede cambiar identificadores. No reescribas ramas compartidas. Como ampliación posterior a JavaScript, reconstruye un panel que muestre las puntas y los padres a partir de datos de prueba, sin ejecutar comandos reales desde el navegador. La actividad es optativa y no presupone JavaScript durante Git.
+
+
+### Autoevaluación optativa: separar aprobación automática y dominio real
+
+Después de completar una ficha, escribe sin consultar la solución qué comando usarías, qué estado modifica y qué evidencia comprobarías antes y después. Reproduce el caso en un repositorio temporal cuando corresponda. En colaboración, distingue el estado del PR simulado del estado de un PR alojado: el simulador no crea objetos en GitHub. Como ampliación posterior a JavaScript, explica por qué el corrector separa lectura, evaluación pura, actualización del DOM y persistencia. No se exige programar durante el curso Git.

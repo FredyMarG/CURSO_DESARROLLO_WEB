@@ -413,17 +413,17 @@
     host.append(form, summary, status);
     // Maneja cada transición enviada desde el formulario.
     form.addEventListener('submit', event => {
-        // Evita recargar la página.
+        // Cancela el envío HTML: las transiciones del tablero se calculan localmente sin enviar datos a GitHub.
         event.preventDefault();
-        // Protege el límite de 100 acciones por sesión.
+        // Acota el diario a 100 operaciones aceptadas para limitar el tamaño persistido y el trabajo de reconstrucción al recargar.
         if (journal.length >= 100) { status.textContent = 'Escenario lleno. Reinicia para repetir la práctica.'; return; }
         // Construye la entrada con rol, acción y dato opcional.
         const entry = { role: role.value, action: action.value, value: value.value };
-        // Evalúa las reglas de negocio y de Git sobre el estado actual.
+        // operate valida el permiso del rol, los prerrequisitos del flujo y la transición Git antes de devolver un nuevo estado.
         const result = operate(state, entry);
         // Informa al usuario el resultado de la operación.
         status.textContent = result.message;
-        // Si falló, conserva el estado anterior sin registrar la acción.
+        // Una acción rechazada solo comunica el motivo; no entra al diario ni altera las referencias del repositorio simulado.
         if (!result.ok) return;
         // Aplica el nuevo estado, guarda la acción en el diario, limpia el campo y actualiza vista.
         state = result.state;
