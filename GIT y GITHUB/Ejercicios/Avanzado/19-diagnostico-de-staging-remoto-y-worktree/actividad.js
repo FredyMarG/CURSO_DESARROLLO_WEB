@@ -117,12 +117,12 @@
           solved.add(inc.id);
           // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
           box.classList.add("is-ok");
-          // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+          // Confirma que la orden introducida satisface las condiciones del incidente simulado.
           fb.textContent = "✅ Correcto: el comando coincide con la solución del escenario simulado.";
           // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
           fb.className = "fb answer-ok";
         } else {
-          // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+          // Orienta al estudiante a revisar las opciones y la ruta sin revelar inmediatamente la solución.
           fb.textContent = "❌ Ese comando no resuelve este incidente exactamente. Revisa banderas y ruta.";
           // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
           fb.className = "fb answer-error";

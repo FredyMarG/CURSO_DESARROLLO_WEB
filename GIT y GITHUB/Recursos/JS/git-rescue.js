@@ -187,7 +187,7 @@
     const solved = new Set();
     // Clave de `localStorage` dedicada al proyecto Git Rescue Center.
     const key = 'curso_git_rescue_center_v1';
-    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+    // Aísla el acceso al almacenamiento del navegador para que una restricción de permisos no interrumpa la práctica.
     try {
         // Recupera la lista persistida de incidentes resueltos.
         const saved = JSON.parse(root.localStorage.getItem(key));
@@ -255,9 +255,9 @@
         repo = active.init();
         // Muestra objetivo, pista y solución de referencia en sus respectivos contenedores.
         goal.textContent = active.goal;
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Presenta la pista del incidente seleccionado sin mostrar automáticamente su solución.
         document.getElementById('incident-hint').textContent = active.hint;
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Prepara la solución específica del incidente en el panel correspondiente.
         document.getElementById('incident-solution').textContent = active.solution;
         // Muestra la instantánea inicial para que el estudiante pueda compararla durante el rescate.
         initialState.textContent = describe(repo);
@@ -290,7 +290,7 @@
         const command = text.value;
         // El simulador admite espacios entre tokens; exige confirmación explícita antes de `reset --hard`.
         if (/^(?:git\s+)?reset\s+--hard(?:\s|$)/.test(command.trim()) && !discard.checked) {
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Solicita confirmación explícita antes de simular la pérdida de cambios rastreados.
             feedback.textContent = 'Confirma que aceptas descartar los cambios rastreados del escenario.';
             // Termina esta ruta porque la condición previa impide continuar.
             return;
@@ -301,7 +301,7 @@
         repo = result.state;
         // Limpia el campo de texto y reinicia la casilla de confirmación.
         text.value = '';
-        // Actualiza el estado que leerán los siguientes pasos del escenario de recuperación.
+        // Retira la autorización de descarte tras utilizarla, evitando reutilizarla en otra operación.
         discard.checked = false;
         // Vuelve a pintar el estado y comprueba si se alcanzó la meta del incidente.
         render(result.message);

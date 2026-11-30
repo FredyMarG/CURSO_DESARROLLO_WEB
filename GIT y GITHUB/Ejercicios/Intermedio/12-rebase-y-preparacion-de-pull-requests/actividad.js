@@ -42,7 +42,7 @@
             up.type = "button";
             // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
             up.className = "btn";
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Etiqueta la acción que adelanta el commit una posición en la secuencia de rebase.
             up.textContent = "Subir";
             // Sincroniza el atributo del elemento con su función o estado en la interfaz.
             up.setAttribute("aria-label", "Subir " + row.querySelector("label").textContent);
@@ -56,7 +56,7 @@
                 // Devuelve el foco al control desde el que continúa la interacción.
                 up.focus();
             });
-            // Monta los nodos preparados para que aparezcan en la región correspondiente.
+            // Coloca el control de reordenamiento junto al commit al que afecta.
             row.append(up);
         }
         // Restaura todas las filas a `pick` y su orden original antes del botón `checkButton`.
@@ -90,20 +90,20 @@
             // Verifica acciones y que `c2`/`c3` sigan ubicados después del commit base `c1`.
             rewritten = v1 === "pick" && squashOrFixup(v2) && squashOrFixup(v3) && v4 === "drop"
                 && [rows[1], rows[2]].every(row => order.indexOf(row) > order.indexOf(rows[0]));
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+            // Solo representa el historial reescrito si la secuencia elegida conserva los cambios exigidos.
             if (rewritten) {
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Muestra el resultado de combinar los cambios requeridos sobre la punta actualizada de main.
                 graph.textContent = "base → main: cambios publicados → a101′: formulario, estilos y etiqueta";
                 // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                 fb.className = "fb ok";
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Confirma que el commit combinado satisface la condición de contenido de esta simulación.
                 fb.textContent = "Resultado verificado: un commit sobre main conserva los tres cambios requeridos.";
             } else {
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Restaura la representación del historial de partida cuando la secuencia no es válida.
                 graph.textContent = originalGraph;
                 // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                 fb.className = "fb err";
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Explica las dependencias entre cambios y la necesidad de excluir el registro temporal.
                 fb.textContent = "Revisa las dependencias: conserva el formulario antes de sus correcciones y omite el registro temporal.";
             }
         };
@@ -118,16 +118,16 @@
             const okIssue = /^(closes|fixes|resolves)\s+#35$/i.test(txt);
             // Caja de retroalimentación de la sección de Pull Request.
             const fb = document.getElementById("prFb");
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+            // Exige conjuntamente historial válido, issue correcto y comprobaciones declaradas antes de aprobar el PR simulado.
             if (okIssue && okChecks && rewritten) {
                 // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                 fb.className = "fb ok";
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Comunica la preparación del PR sin afirmar que se publicó o integró en GitHub real.
                 fb.textContent = "PR simulado listo para revisión. GitHub cierra el issue al integrar hacia la rama predeterminada si aplican las palabras clave.";
             } else {
                 // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                 fb.className = "fb err";
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Identifica las condiciones pendientes de la entrega simulada.
                 fb.textContent = "Verifica primero el historial, enlaza el issue #35 y marca las tres comprobaciones.";
             }
         };

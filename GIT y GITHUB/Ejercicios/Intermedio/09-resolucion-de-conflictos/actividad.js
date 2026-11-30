@@ -61,11 +61,11 @@
 
         /** Carga el escenario elegido en la vista comparativa, base común y editor. */
         function loadCase(idx) {
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Registra qué conflicto se está resolviendo para usar su objetivo al verificar el editor.
             active = idx;
             // Selecciona los datos del conflicto indicado para llenar los paneles con sus versiones.
             const c = CASES[idx];
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Identifica el conflicto seleccionado en la cabecera del laboratorio.
             title.textContent = c.title;
             // Textos de base común y objetivo para los primeros 3 escenarios.
             const bases = ["const PORT = 5000;", ":root { --primary: #667085; }", "// Operaciones compartidas"];
@@ -73,22 +73,22 @@
             const goals = ["Permite la variable de entorno y conserva 3000 como valor por defecto.",
                 "Conserva el color entrante o combínalo como acento sin sustituir el color actual.",
                 "Conserva ambas funciones sin cambiar su comportamiento."];
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Muestra el ancestro común utilizado para comparar los dos cambios divergentes.
             document.getElementById("baseBox").textContent = "Base:\n" + (c.base ?? bases[idx]);
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Presenta el criterio de resolución específico del conflicto seleccionado.
             document.getElementById("caseGoal").textContent = c.goal ?? goals[idx];
             // Habilita nuevamente el editor y el botón de verificación (por si se había abortado antes).
             editor.disabled = false;
             document.getElementById("verifyBtn").disabled = false;
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Muestra la versión de la rama actual antes de integrar la otra.
             headBox.textContent = c.head;
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Muestra la versión entrante para distinguir sus cambios de los de HEAD.
             inBox.textContent = c.incoming;
             // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
             editor.value = c.code;
             // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
             fb.className = "feedback";
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Elimina la retroalimentación del caso anterior al preparar el nuevo conflicto.
             fb.textContent = "";
             // Resalta únicamente la pestaña del escenario activo.
             document.querySelectorAll("[data-case]").forEach((b, i) => b.classList.toggle("active", i === idx));
@@ -102,12 +102,12 @@
         document.getElementById("abortBtn").onclick = () => {
             // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
             editor.value = CASES[active].optHead;
-            // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+            // Bloquea la edición del conflicto que acaba de abortarse.
             editor.disabled = true;
             document.getElementById("verifyBtn").disabled = true;
             // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
             fb.className = "feedback";
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Confirma la restauración de la versión actual al cancelar la integración simulada.
             fb.textContent = "Fusión abortada. Se restauró el contenido de la rama actual.";
         };
         // Botones rápidos para cargar en el editor la versión local, entrante o combinada.
@@ -123,11 +123,11 @@
             const val = editor.value;
             // Detecta si aún existen líneas iniciadas por marcadores estándar de Git (`<<<<<<<`, `=======`, `>>>>>>>`).
             const hasMarkers = /^(<<<<<<<|=======|>>>>>>>)/m.test(val);
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+            // Rechaza una resolución que conserva delimitadores de conflicto pendientes.
             if (hasMarkers) {
                 // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                 fb.className = "feedback err";
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Identifica los marcadores que deben retirarse antes de confirmar la resolución.
                 fb.textContent = "❌ Aún quedan marcadores de conflicto (<<<<<<<, ======= o >>>>>>>). Bórralos antes de hacer commit.";
                 // Termina esta ruta porque la condición previa impide continuar.
                 return;
@@ -142,14 +142,14 @@
             if (!answers.some(answer => normalize(answer) === normalize(val))) {
                 // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                 fb.className = "feedback err";
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Informa que el contenido no satisface el objetivo concreto, aunque no tenga marcadores.
                 fb.textContent = "Ajusta la resolución al objetivo del caso y verifica de nuevo.";
                 // Termina esta ruta porque la condición previa impide continuar.
                 return;
             }
             // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
             fb.className = "feedback ok";
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Distingue una resolución con contenido de una eliminación aceptada y orienta el siguiente paso en Git real.
             fb.textContent = val.trim() ? "Resultado verificado. En Git, prepara la ruta, comprueba las pruebas y continúa."
                 : "Eliminación verificada. En Git, prepara la eliminación y continúa.";
         };

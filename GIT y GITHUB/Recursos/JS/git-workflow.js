@@ -275,7 +275,7 @@
         let state = initial();
         // Bitácora depurada con las acciones que superaron la validación al reproducirse.
         const journal = [];
-        // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+        // Aísla el acceso al almacenamiento local para conservar el funcionamiento aunque el navegador lo bloquee.
         try {
             // Parsea el JSON guardado en `localStorage`.
             const saved = JSON.parse(raw);
@@ -323,9 +323,9 @@
 
     /** Crea un elemento HTML con contenido de texto plano (`textContent`). */
     function element(tag, text) {
-        // Crea node en memoria antes de añadirlo al DOM.
+        // Construye el tipo de elemento solicitado por el renderizador sin interpretar HTML.
         const node = document.createElement(tag);
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Asigna la etiqueta al nodo como texto literal, incluso si contiene caracteres de marcado.
         node.textContent = text;
         // Devuelve el control antes de insertarlo para asociarle atributos o acciones.
         return node;
@@ -343,11 +343,11 @@
 
     // Construye los controles del formulario del simulador.
     const form = document.createElement('form');
-    // Crea role en memoria antes de añadirlo al DOM.
+    // Crea el selector del participante que realizará la siguiente operación simulada.
     const role = document.createElement('select');
-    // Crea action en memoria antes de añadirlo al DOM.
+    // Crea el selector de la acción que se incorporará al flujo colaborativo.
     const action = document.createElement('select');
-    // Crea value en memoria antes de añadirlo al DOM.
+    // Crea el campo que permite indicar el argumento de la acción elegida.
     const value = document.createElement('input');
     // Limita la longitud en el DOM en coherencia con la validación de `operate`.
     value.maxLength = 500;
@@ -403,7 +403,7 @@
 
     /** Persiste la bitácora de acciones válidas en `localStorage`. */
     function save() {
-        // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+        // Guarda el diario de acciones y avisa si el navegador solo permite conservarlo durante la sesión.
         try { localStorage.setItem(key, JSON.stringify(journal)); } catch { status.textContent += ' El progreso solo quedó en esta sesión.'; }
     }
 
@@ -439,7 +439,7 @@
         state = initial();
         // Vacía el historial en el mismo arreglo que se utiliza al preparar la persistencia.
         journal.length = 0;
-        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+        // Confirma que el tablero volvió al estado inicial, sin presentar el reinicio como una entrega aprobada.
         status.textContent = 'Escenario reiniciado.';
         save();
         render();

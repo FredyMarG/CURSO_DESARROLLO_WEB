@@ -63,42 +63,42 @@
 
                         if (low + 1 >= high) { // Condición de término: ya se aisló el culpable
                             biFb.className = 'fb ok';
-                            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                            // Comunica el primer commit defectuoso cuando el intervalo de búsqueda identifica un único candidato.
                             biFb.textContent = `🎯 ¡Culpable encontrado! git bisect señala al Commit #${high} como el primero que introdujo el error.`;
                         } else { // Continúa acotando el rango
                             biFb.className = 'fb';
-                            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                            // Explica cómo la clasificación del commit acorta el intervalo de revisiones sospechosas.
                             biFb.textContent = `Commit #${id} marcado como ${marks[id]}. Nuevo rango sospechoso: #${low} .. #${high}.`;
                         }
                         biFb.textContent += ' · Intentos: ' + attempts;
                         renderBisect(); // Actualiza la interfaz
                     });
 
-                    // Crea skip en memoria antes de añadirlo al DOM.
+                    // Crea el control para excluir de la clasificación una revisión que no se puede comprobar.
                     const skip = document.createElement('button');
-                    // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+                    // Evita que omitir un commit envíe accidentalmente un formulario.
                     skip.type = 'button';
                     // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                     skip.className = 'btn';
-                    // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                    // Identifica la operación de omisión sin clasificar el commit como bueno o malo.
                     skip.textContent = 'Omitir';
-                    // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+                    // Impide omitir revisiones que tampoco están disponibles para clasificación.
                     skip.disabled = act.disabled;
                     // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
                     skip.addEventListener('click', () => {
                         attempts += 1;
                         marks[id] = 'skip';
-                        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                        // Informa qué revisión se omitió y cuántos intentos lleva el estudiante.
                         biFb.textContent = '#' + id + ' omitido · Intentos: ' + attempts;
                         renderBisect();
                     });
-                    // Monta los nodos preparados para que aparezcan en la región correspondiente.
+                    // Agrupa la identificación del commit y sus dos acciones en una misma fila.
                     row.append(label, act, skip);
                     listEl.appendChild(row); // Agrega la fila al listado
                 }
-                // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio simulado.
+                // Detecta un intervalo ambiguo sin revisiones disponibles para seguir reduciéndolo.
                 if (!available.length && high - low > 1) {
-                    // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                    // Expone todos los candidatos restantes en lugar de inventar un único commit culpable.
                     biFb.textContent = 'Las revisiones omitidas impiden identificar un único resultado. Candidatos: #' +
                         (low + 1) + ' a #' + high + ' · Intentos: ' + attempts;
                 }
@@ -106,11 +106,11 @@
 
             // Reinicia el rango de búsqueda binaria al estado inicial
             document.getElementById('btnResetBisect').addEventListener('click', () => {
-                // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
+                // Restaura los límites conocidos, las marcas iniciales y el contador para repetir la búsqueda.
                 low = 1; high = 7; marks = { 1: 'good', 7: 'bad' }; attempts = 0;
                 // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
                 biFb.className = 'fb';
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Explica el punto de partida de la nueva búsqueda binaria.
                 biFb.textContent = 'Bisect reiniciado. Prueba el punto medio #4.';
                 renderBisect(); // Re-renderiza
             });
