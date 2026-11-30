@@ -2235,12 +2235,12 @@ const modules = [
 
 // Iconos SVG locales para garantizar funcionamiento 100% offline sin depender de CDNs externos
 const TECH_ICONS = {
-  git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/git.svg" alt=""></span>',
-  github: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/github.svg" alt=""></span>',
-  html: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/html5.svg" alt=""></span>',
-  css: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/css3.svg" alt=""></span>',
-  js: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/js.svg" alt=""></span>',
-  node: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="RESOURCES%20COURSE/assets/icons/node.svg" alt=""></span>',
+  git: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/4494/4494740.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/git.svg&apos;" alt=""></span>',
+  github: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/733/733553.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/github.svg&apos;" alt=""></span>',
+  html: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/174/174854.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/html5.svg&apos;" alt=""></span>',
+  css: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/732/732190.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/css3.svg&apos;" alt=""></span>',
+  js: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/js.svg&apos;" alt=""></span>',
+  node: '<span class="tech-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/5968/5968322.png" onerror="this.onerror=null;this.src=&apos;RESOURCES%20COURSE/assets/icons/node.svg&apos;" alt=""></span>',
 };
 
 // Función auxiliar que determina qué icono de tecnología corresponde a cada tarjeta del portal

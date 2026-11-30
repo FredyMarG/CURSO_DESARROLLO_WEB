@@ -76,7 +76,12 @@
     // Usa la marca tecnológica local en lugar del emoji de la cápsula.
     const techMark = document.createElement('img');
     techMark.className = 'course-nav-icon course-tech-mark';
-    techMark.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + ([1,2].includes(curIdx) ? 'html5' : 'css3') + '.svg');
+    // Usa la misma imagen de Flaticon que la pestaña del módulo; conserva respaldo local sin conexión.
+    const tabIconName = [1,2].includes(curIdx) ? 'html5' : 'css3';
+    const tabIconIds = {"git":"4494/4494740","github":"733/733553","html5":"174/174854","css3":"732/732190","js":"5968/5968292","node":"5968/5968322"};
+    const localTechIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg');
+    techMark.addEventListener('error', () => { techMark.src = localTechIcon; }, { once: true });
+    techMark.src = 'https://cdn-icons-png.flaticon.com/512/' + tabIconIds[tabIconName] + '.png';
     techMark.alt = '';
     techMark.setAttribute('aria-hidden', 'true');
     titleEl.append(techMark, document.createTextNode(current ? current.label : document.title));
