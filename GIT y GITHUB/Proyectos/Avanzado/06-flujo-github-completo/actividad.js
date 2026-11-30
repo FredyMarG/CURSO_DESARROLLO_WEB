@@ -49,10 +49,16 @@ git push -u origin main`;
 [projName, projStack].forEach(el => el.addEventListener("input", updateKit));
 // Conserva un solo temporizador para que una copia anterior no borre el aviso de la siguiente.
 let copyTimer;
+// Identifica el intento más reciente para descartar resultados asíncronos que lleguen tarde.
+let copyAttempt = 0;
 // Espera el resultado real del portapapeles antes de anunciar éxito.
 document.getElementById("copyKit").onclick = async () => {
     // Localiza la región que recibe el resultado sin desplazar el foco del botón.
     const message = document.getElementById("copyMsg");
+    // Cada clic invalida los avisos pendientes de las solicitudes anteriores.
+    const attempt = ++copyAttempt;
+    // Retira la confirmación anterior mientras el nuevo intento está pendiente.
+    message.textContent = "Copiando kit…";
     // Cancela el borrado pendiente de un intento previo.
     clearTimeout(copyTimer);
     try {
@@ -60,9 +66,13 @@ document.getElementById("copyKit").onclick = async () => {
         if (!navigator.clipboard?.writeText) throw new Error("Portapapeles no disponible");
         // La promesa solo se resuelve cuando el navegador confirma la escritura.
         await navigator.clipboard.writeText(kitOut.textContent);
+        // Una promesa anterior puede resolverse después de una copia más reciente.
+        if (attempt !== copyAttempt) return;
         // Anuncia éxito únicamente después de esa confirmación.
         message.textContent = "Kit copiado al portapapeles.";
     } catch {
+        // Un rechazo antiguo no debe reemplazar el mensaje ni la selección del intento vigente.
+        if (attempt !== copyAttempt) return;
         // Selecciona exclusivamente el kit, sin copiar encabezados o botones.
         const range = document.createRange();
         range.selectNodeContents(kitOut);
@@ -77,7 +87,10 @@ document.getElementById("copyKit").onclick = async () => {
         }
     }
     // Mantiene visible el resultado el tiempo suficiente para leer la instrucción.
-    copyTimer = setTimeout(() => { message.textContent = ""; }, 5000);
+    copyTimer = setTimeout(() => {
+        // Solo el temporizador del intento vigente puede borrar su aviso.
+        if (attempt === copyAttempt) message.textContent = "";
+    }, 5000);
 };
 // Ejecuta una primera generación al cargar el proyecto.
 updateKit();

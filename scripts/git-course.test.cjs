@@ -648,3 +648,41 @@ test('evaluación final ofrece un enlace HTML directo al primer ejercicio HTML/C
     assert.equal(target, 'HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html');
     assert.ok(fs.existsSync(path.join(root, target)));
 });
+
+
+// Ejecuta el controlador real del kit con un portapapeles controlable, sin permisos del sistema.
+test('P06: confirma copia, ofrece selección manual y descarta resultados anteriores', async () => {
+    const vm = require('node:vm');
+    const source = fs.readFileSync(path.join(__dirname, '../GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/actividad.js'), 'utf8');
+    const fields = Object.fromEntries(['projName','projStack','kitOut','copyKit','copyMsg'].map(id => [id, {value: '', textContent: '', addEventListener() {}}]));
+    const requests = [];
+    const timers = new Map();
+    let timerId = 0;
+    let selected = null;
+    const selection = { removeAllRanges() { selected = null; }, addRange(range) { selected = range.node; } };
+    const navigator = {clipboard: {writeText(text) { return new Promise((resolve, reject) => requests.push({text, resolve, reject})); }}};
+    const document = {getElementById: id => fields[id], createRange: () => ({selectNodeContents(node) {this.node = node;}})};
+    vm.runInNewContext(source, {document, navigator, window: {getSelection: () => selection}, setTimeout(fn) {timers.set(++timerId, fn); return timerId;}, clearTimeout(id) {timers.delete(id);}});
+    const first = fields.copyKit.onclick();
+    assert.match(fields.copyMsg.textContent, /Copiando/);
+    assert.equal(requests[0].text, fields.kitOut.textContent);
+    const second = fields.copyKit.onclick();
+    requests[1].resolve();
+    await second;
+    assert.match(fields.copyMsg.textContent, /copiado al portapapeles/);
+    requests[0].reject(new Error('permiso denegado'));
+    await first;
+    assert.match(fields.copyMsg.textContent, /copiado al portapapeles/);
+    assert.equal(selected, null);
+    const third = fields.copyKit.onclick();
+    requests[2].reject(new Error('permiso denegado'));
+    await third;
+    assert.equal(selected, fields.kitOut);
+    assert.match(fields.copyMsg.textContent, /seleccionado/);
+    delete navigator.clipboard;
+    await fields.copyKit.onclick();
+    assert.match(fields.copyMsg.textContent, /seleccionado/);
+    assert.equal(timers.size, 1);
+    [...timers.values()][0]();
+    assert.equal(fields.copyMsg.textContent, '');
+});

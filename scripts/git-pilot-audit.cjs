@@ -8,6 +8,7 @@ const crypto = require('node:crypto');
 const path = require('node:path');
 
 // Ejecutar desde cualquier directorio; las rutas se resuelven desde la raíz del repositorio.
+const callerDirectory = process.cwd(); // Conserva la ubicación desde la que se proporcionan informes externos.
 process.chdir(path.resolve(__dirname, '..'));
 const root = 'GIT y GITHUB/';
 const files = fs.readdirSync(root, { recursive: true }).map(name => root + name.split(path.sep).join('/'))
@@ -16,7 +17,8 @@ const inventory = 'Documentacion/Gestion/INVENTARIO_GIT.md';
 const resources = new Map(files.map(file => [file, fs.readFileSync(file)]));
 const implementation = files.filter(file => /\.(html|css|js)$/.test(file));
 const generic = /\b(?:Actualiza el texto visible como texto plano|Actualiza el estado que leerán|Entrega al llamador el resultado de esta rama|Aplica la clase asociada al estado actual|Resuelve la decisión por separado|Protege el recorrido de operaciones del navegador|Mont[a-z]+ los nodos preparados|Calcula \S+ a partir del estado disponible)\b/g;
-const counts = new Map(implementation.map(file => [file, (resources.get(file).toString().match(generic) || []).length]));
+// Excluye el paquete de apuntes generado: sus textos no son comentarios del código propio.
+const counts = new Map(implementation.filter(file => !file.endsWith('/docs-data.js')).map(file => [file, (resources.get(file).toString().match(generic) || []).length]));
 const hashCount = new Set([...resources.values()].map(bytes => crypto.createHash('sha256').update(bytes).digest('hex'))).size;
 const checked = new Set();
 
@@ -24,7 +26,7 @@ if (process.argv.includes('--browser')) {
     // Las mediciones son entradas explícitas, no archivos de una sesión anterior.
     const args = process.argv.slice(process.argv.indexOf('--browser') + 1);
     if (args.length !== 2) throw new Error('Uso: node scripts/git-pilot-audit.cjs --browser antes.json despues.json');
-    const load = name => JSON.parse(fs.readFileSync(path.resolve(args[name === 'before' ? 0 : 1]), 'utf8'));
+    const load = name => JSON.parse(fs.readFileSync(path.resolve(callerDirectory, args[name === 'before' ? 0 : 1]), 'utf8'));
     for (const name of ['before', 'after']) {
         const data = load(name);
         const records = Object.entries(data);
