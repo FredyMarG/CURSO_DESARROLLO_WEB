@@ -3,6 +3,7 @@
  * Responsabilidades: Definir 13 escenarios progresivos (uno por módulo), evaluar cada acción elegida
  * mediante la función pura `advance`, persistir el avance por módulo en `localStorage` y renderizar
  * controles accesibles en el contenedor `[data-git-lesson]`.
+ * También anuncia la posición del carrusel de lectura cuando la plantilla lo presenta.
  * Dependencias: DOM del módulo (`[data-git-lesson]` y atributo `data-git-lesson="1..13"`),
  * `localStorage` opcional (con tolerancia a fallos) y entorno Node opcional para pruebas unitarias.
  * Nota: Escenarios acotados; las acciones son operaciones simuladas, sin acceso a Git real.
@@ -186,6 +187,10 @@
     const host = root.document.querySelector('[data-git-lesson]');
     // Si la página no declara el contenedor `[data-git-lesson]`, sale sin modificar el DOM.
     if (!host) return;
+    // La plantilla cambia el texto del indicador al avanzar o retroceder. La región comunica
+    // la posición nueva sin volver a leer toda la diapositiva ni mover el foco del control.
+    const slideIndicator = root.document.getElementById('jrSlideInd');
+    slideIndicator?.setAttribute('role', 'status');
     // Convierte el atributo `data-git-lesson` (1..13) en número para indexar el arreglo base cero.
     const number = Number(host.dataset.gitLesson);
     // Selecciona el escenario correspondiente al módulo actual.

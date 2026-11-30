@@ -19,7 +19,7 @@
     <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
     <main class="container">
         <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
-        <nav class="topbar">
+        <nav class="topbar" aria-label="Recursos del curso">
             <span class="nav-badge">🔀 GIT &amp; GITHUB · EXHIBICIÓN DE PROYECTOS</span>
             <div class="nav-actions">
                 <a class="btn" href="../Documentacion/index.html">📘 Documentación</a>
@@ -30,7 +30,7 @@
         </nav>
 
         <!-- Navegación directa entre los 4 exhibidores de proyectos del curso -->
-        <nav class="topbar" aria-label="Navegación entre exhibidores" class="git-doc-portal-btn">
+        <nav class="topbar" aria-label="Navegación entre exhibidores">
             <span class="nav-badge git-txt-muted">EXHIBIDORES:</span>
             <div class="nav-actions">
                 <span class="btn btn-primary git-cursor-default">🔀 Git y GitHub</span>
@@ -43,7 +43,7 @@
 
         <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
         <header>
-            <span class="hero-badge">6 PROYECTOS · FLUJOS Y CALIDAD GIT</span>
+            <span class="hero-badge">8 PROYECTOS · FLUJOS Y CALIDAD GIT</span>
             <h1>Exhibición de Proyectos Git y GitHub</h1>
             <p class="subtitle">
                 Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas <code>.gitignore</code> y Conventional Commits con SemVer.
@@ -51,7 +51,7 @@
         </header>
 
         <section class="section">
-            <h2 class="section-title">🔀 Proyectos Integradores (Git y GitHub) <span class="count">6</span></h2>
+            <h2 class="section-title">🔀 Proyectos Integradores (Git y GitHub) <span class="count">8</span></h2>
             <p class="subtitle">Empieza por tu repositorio personal en Fundamentos. Luego aplica exclusiones, Git Flow, revisión colaborativa y recuperación de incidentes antes de una entrega completa.</p>
             <div class="grid">
                 <a class="card" href="Fundamentos/01-repositorio-personal/index.html">
@@ -108,7 +108,7 @@
         </section>
     </main>
 
-    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
+    <!-- Fija el ámbito Git en esta pestaña antes de que el HUD de la ficha elegida lea la sesión. -->
     <script src="actividad.js"></script>
 </body>
 </html>

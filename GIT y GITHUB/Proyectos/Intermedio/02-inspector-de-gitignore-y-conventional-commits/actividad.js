@@ -34,7 +34,7 @@ const node = (tag, text) => {
 
 // Agrega etiqueta accesible al campo raíz y crea un segundo `<textarea>` para reglas locales en `src/.gitignore`.
 rules.setAttribute("aria-label", "Reglas del .gitignore raíz");
-// Calcula scoped a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+// Crea el área editable que permite probar reglas dentro de src, separadas de las reglas de la raíz.
 const scoped = node("textarea", "");
 // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
 scoped.id = "gitignore-src";
@@ -42,7 +42,7 @@ scoped.id = "gitignore-src";
 scoped.rows = 3;
 // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
 scoped.style.width = "100%";
-// Calcula scopedLabel a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+// Identifica el ámbito del segundo campo antes de enlazar explícitamente la etiqueta con su id.
 const scopedLabel = node("label", "Reglas adicionales en src/.gitignore");
 // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
 scopedLabel.htmlFor = scoped.id;
@@ -71,15 +71,15 @@ function inspect() {
     const compiled = [...model.compile(rules.value), ...model.compile(scoped.value, "src")];
     // Construye una fila visual por cada ruta de ejemplo indicando si está rastreada, ignorada o sin rastrear.
     const rows = sample.map(file => {
-        // Calcula state a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Evalúa las reglas compiladas para cada ruta y pasa su condición de rastreo como dato independiente.
         const state = model.inspect(file, compiled, tracked.has(file));
-        // Calcula row a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Crea un renglón por ruta para publicar juntos el nombre, el estado y su regla efectiva.
         const row = node("div", "");
         // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
         row.className = "file-row";
-        // Calcula message a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Prioriza el estado rastreado sobre la exclusión, tal como ocurre con rutas registradas en Git.
         const message = state.tracked ? "Rastreado" : state.ignored ? "Ignorado" : "Sin rastrear";
-        // Calcula why a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Explica el patrón y la ubicación de la regla que tomó la decisión cuando existe una coincidencia.
         const why = state.rule
             ? (state.scope ? state.scope + "/" : "") + ".gitignore:" + state.line + " " + state.rule
             : "Sin regla aplicable";
@@ -115,7 +115,7 @@ function commit() {
 function download(name, content) {
     // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del proyecto.
     if (!content) { output.textContent = "Completa la descripción antes de exportar."; return; }
-    // Calcula url a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+    // Envuelve el texto en un Blob y genera una dirección temporal para descargarlo en memoria.
     const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
     // Crea link en memoria antes de añadirlo al DOM.
     const link = document.createElement("a");
@@ -135,7 +135,7 @@ const controls = [
 ];
 // Crea e inserta cada botón de exportación junto a la salida del generador.
 for (const [title, action] of controls) {
-    // Calcula button a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+    // Crea un botón nativo por ejemplo para que también se pueda cargar con Enter o Espacio.
     const button = node("button", title);
     // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
     button.type = "button";

@@ -37,7 +37,7 @@
     function validarNombreUsuario(nombreBruto) {
         // Convierte a cadena respetando espacios internos y caracteres Unicode; solo recorta extremos para comprobar vacío.
         const textoOriginal = String(nombreBruto ?? '');
-        // Calcula textoRecortado a partir del estado disponible para reutilizar el resultado del módulo de aprendizaje.
+        // Quita espacios accidentales en los extremos antes de comprobar y reutilizar el valor de identidad.
         const textoRecortado = textoOriginal.trim();
 
         // Rechaza campos vacíos o compuestos únicamente por espacios.
@@ -69,7 +69,7 @@
     function validarCorreoUsuario(correoBruto) {
         // Convierte a cadena y recorta espacios exteriores para detectar entradas vacías.
         const textoOriginal = String(correoBruto ?? '');
-        // Calcula textoRecortado a partir del estado disponible para reutilizar el resultado del módulo de aprendizaje.
+        // Quita el relleno que suele quedar al pegar una identidad y conserva los caracteres del interior.
         const textoRecortado = textoOriginal.trim();
 
         // Rechaza correos vacíos.
@@ -113,17 +113,17 @@
     function construirComandosGit(datosEntrada) {
         // Valida nombre y correo de forma estricta sin modificar caracteres silenciosamente.
         const estadoNombre = validarNombreUsuario(datosEntrada.nombre);
-        // Calcula estadoCorreo a partir del estado disponible para reutilizar el resultado del módulo de aprendizaje.
+        // Valida el correo por separado para reutilizar su diagnóstico y el valor normalizado.
         const estadoCorreo = validarCorreoUsuario(datosEntrada.correo);
 
         // Valida la rama contra la lista blanca; si recibe un valor no permitido, registra error explícito.
         const ramaSolicitada = String(datosEntrada.rama ?? 'main');
-        // Calcula ramaValida a partir del estado disponible para reutilizar el resultado del módulo de aprendizaje.
+        // Consulta el conjunto de nombres admitidos antes de componer init.defaultBranch.
         const ramaValida = RAMAS_PERMITIDAS.has(ramaSolicitada);
 
         // Valida el intérprete de terminal contra la lista blanca.
         const terminalSolicitada = String(datosEntrada.terminal ?? 'bash');
-        // Calcula terminalSeguro a partir del estado disponible para reutilizar el resultado del módulo de aprendizaje.
+        // Selecciona la sintaxis de la terminal admitida y utiliza Bash como valor predeterminado.
         const terminalSeguro = TERMINALES_PERMITIDAS.has(terminalSolicitada) ? terminalSolicitada : 'bash';
 
         // Reúne todos los errores de validación encontrados.
@@ -169,16 +169,16 @@
 
         // Construye cada comando obligatorio de configuración con argumentos escapados literalmente.
         const cmdNombre = `git config --global user.name ${citar(estadoNombre.valor)}`;
-        // Calcula cmdCorreo a partir del estado disponible para reutilizar el resultado del módulo de aprendizaje.
+        // Construye la orden de identidad entrecomillando el valor según la terminal elegida.
         const cmdCorreo = `git config --global user.email ${citar(estadoCorreo.valor)}`;
-        // Calcula cmdRama a partir del estado disponible para reutilizar el resultado del módulo de aprendizaje.
+        // Genera la orden global que define el nombre inicial de los repositorios creados después.
         const cmdRama = `git config --global init.defaultBranch ${ramaSolicitada}`;
         // Establece el valor inicial de cmdVerificar antes de procesar las decisiones del módulo de aprendizaje.
         const cmdVerificar = 'git config --show-scope --show-origin --list';
 
         // Construye por separado el bloque opcional de llave SSH con advertencia previa obligatoria.
         const comandoListarSsh = terminalSeguro === 'powershell' ? 'Get-ChildItem "$HOME\\.ssh"' : 'ls -la ~/.ssh';
-        // Calcula textoSshOpcional a partir del estado disponible para reutilizar el resultado del módulo de aprendizaje.
+        // Agrupa los pasos SSH aparte de la configuración requerida para que el estudiante pueda posponerlos.
         const textoSshOpcional = [
             '# [Opcional — solo si decides usar SSH en Módulo 03]',
             `# 1. Comprueba antes si ya tienes llaves: ${comandoListarSsh}`,

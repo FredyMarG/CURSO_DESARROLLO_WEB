@@ -84,6 +84,7 @@
         const docContent = document.getElementById("docContent"); // Contenedor del contenido renderizado
         const tocList = document.getElementById("tocList"); // Contenedor del índice derecho
         const moduleBtn = document.getElementById("moduleBtn"); // Botón dinámico hacia el módulo interactivo
+        const docCopyStatus = document.getElementById("docCopyStatus"); // Región persistente que recibe confirmaciones de copia.
 
         // Almacena el nombre del archivo actualmente seleccionado
         let activeFile = DOCS[0].file;
@@ -191,23 +192,23 @@
                 // Encabezados de nivel 1 a 3 (`#`, `##`, `###`) con ancla generada para el índice lateral.
                 } else if (/^#{1,3}\s+/.test(tr)) {
                     closeList();
-                    // Calcula lvl a partir del estado disponible para reutilizar el resultado del lector de apuntes.
+                    // Cuenta las almohadillas del prefijo para elegir la etiqueta h1, h2 o h3.
                     const lvl = tr.match(/^(#{1,3})/)[1].length;
-                    // Calcula raw a partir del estado disponible para reutilizar el resultado del lector de apuntes.
+                    // Quita el prefijo Markdown para mostrar solo el texto del encabezado.
                     const raw = tr.replace(/^#{1,3}\s+/, "");
-                    // Calcula id a partir del estado disponible para reutilizar el resultado del lector de apuntes.
+                    // Genera un ancla secuencial aun cuando dos títulos tengan el mismo texto.
                     const id = "s-" + (++hIdx);
-                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
+                    // Omite en el índice el título inicial, reiterado en la cabecera del lector.
                     if (lvl >= 1 && hIdx > 1) toc.push({ id, lvl, text: raw.replace(/`/g, "") });
                     html += `<h${lvl} id="${id}">${fmt(raw)}</h${lvl}>`;
                 // Elementos de lista no ordenada (`- ` o `* `).
                 } else if (/^[-*]\s+/.test(tr)) {
-                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
+                    // Cambia a una lista sin numerar solo si en el bloque anterior había otro tipo de lista.
                     if (listTag !== "ul") { closeList(); html += "<ul>"; listTag = "ul"; }
                     html += `<li>${fmt(tr.replace(/^[-*]\s+/, ""))}</li>`;
                 // Elementos de lista ordenada (`1. `).
                 } else if (/^\d+\.\s+/.test(tr)) {
-                    // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
+                    // Abre una lista ordenada cuando comienza una secuencia nueva de pasos.
                     if (listTag !== "ol") { closeList(); html += "<ol>"; listTag = "ol"; }
                     html += `<li>${fmt(tr.replace(/^\d+\.\s+/, ""))}</li>`;
                 // Citas en bloque (`> ...`).
@@ -223,9 +224,9 @@
             // Cierra cualquier estructura abierta al llegar al final del documento.
             closeList();
             closeTable();
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del lector de apuntes.
+            // Si falta la cerca final, completa las etiquetas HTML según el bloque que quedó abierto.
             if (inCode) html += codeLang === "mermaid" ? "</div>" : "</code></pre></div>";
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Conserva el artículo y el índice como salidas separadas para sus dos regiones del visor.
             return { html, toc };
         }
 
@@ -235,10 +236,10 @@
             docTitle.textContent = doc.title; // Actualiza título en cabecera
             if (moduleBtn && doc.module) moduleBtn.href = encodeURI(doc.module); // Enlaza al módulo interactivo del apunte
             try {
-                // Calcula u a partir del estado disponible para reutilizar el resultado del lector de apuntes.
+                // Crea una URL editable para compartir el apunte sin perder otros parámetros.
                 const u = new URL(window.location.href);
-                u.searchParams.set("doc", doc.file);
-                history.replaceState(null, "", u.toString());
+                u.searchParams.set("doc", doc.file); // Codifica espacios y tildes en el parámetro de la guía.
+                history.replaceState(null, "", u.toString()); // Cambia el enlace sin recargar ni llenar el historial.
             } catch (_) {}
             renderSidebar(docSearch.value); // Actualiza estado activo en la barra lateral
 
@@ -258,27 +259,28 @@
             // Activa los botones "Copiar" en todos los bloques de código
             docContent.querySelectorAll(".copy-btn").forEach((b) =>
                 b.addEventListener("click", async () => {
-                    // Solo confirmamos la copia después de que el navegador acepte la escritura.
+                    // El hermano siguiente contiene el ejemplo, separado del texto del botón.
                     const code = b.nextElementSibling;
-                    // Comprueba este requisito antes de seguir para conservar un estado válido del lector de apuntes.
+                    // Si falta el bloque de código, evita intentar copiar una referencia inexistente.
                     if (!code) return;
-                    // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+                    docCopyStatus.textContent = ""; // Separa intentos sucesivos que terminan con el mismo mensaje.
+                    // La escritura asíncrona puede fallar por el protocolo o los permisos del navegador.
                     try {
                         await navigator.clipboard.writeText(code.textContent);
-                        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
-                        b.textContent = "¡Copiado!";
+                        b.textContent = "¡Copiado!"; // Confirma de forma visual en el control que el estudiante activó.
+                        docCopyStatus.textContent = "Código copiado."; // Comunica el resultado sin mover el foco.
                     } catch {
                         // Fuera de un servidor local, el estudiante puede copiar manualmente la selección.
                         const selection = window.getSelection();
-                        // Calcula range a partir del estado disponible para reutilizar el resultado del lector de apuntes.
+                        // Limita la selección a los nodos del ejemplo para facilitar la copia manual.
                         const range = document.createRange();
                         range.selectNodeContents(code);
                         selection.removeAllRanges();
                         selection.addRange(range);
-                        // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
-                        b.textContent = "Seleccionado";
+                        b.textContent = "Seleccionado"; // Distingue la selección del éxito de Clipboard API.
+                        docCopyStatus.textContent = "Código seleccionado. Usa el atajo de copiar del navegador.";
                     }
-                    // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                    // Recupera el nombre de la acción cuando termina la confirmación visual.
                     setTimeout(() => (b.textContent = "Copiar"), 1400);
                 })
             );

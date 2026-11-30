@@ -27,7 +27,7 @@
 
     // Estado del repositorio simulado y bandera de uso de stash
     let state;
-    // Calcula savedOnce a partir del estado disponible para reutilizar el resultado del ejercicio de recuperación.
+    // Guarda el estado de si el estudiante llegó a preservar el trabajo antes de ejecutar una recuperación.
     let savedOnce;
 
     /** Ejecuta un comando en el modelo, actualiza el estado en memoria y retorna su mensaje de salida. */

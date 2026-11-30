@@ -18,7 +18,7 @@
     function run(draft, commands) {
         // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
         for (const command of commands) {
-            // Calcula result a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+            // Aplica cada orden sobre el borrador de la simulación para detener la secuencia si falla algún paso.
             const result = git.execute(draft, command);
             // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del proyecto.
             if (!result.ok || result.state.merge) throw new Error(result.message);
@@ -36,9 +36,9 @@
     function render(message) {
         // Helper local para pintar el commit y padres de una rama en su tarjeta correspondiente.
         const show = (id, name) => {
-            // Calcula commit a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+            // Lee el identificador al que apunta esta rama antes de mostrar el detalle de su último commit.
             const commit = state.branches[name];
-            // Calcula entry a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+            // Busca en el mapa de commits el objeto referenciado por la rama y así puede mostrar su mensaje.
             const entry = state.commits[commit];
             // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
             document.getElementById(id).textContent = entry
@@ -87,7 +87,7 @@
         if (feature || ready) throw new Error('Termina la integración o la entrega anterior.');
         // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del proyecto.
         if (policy.value === 'trunk') {
-            // Calcula next a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+            // Cambia primero a la rama principal para controlar la base de la siguiente operación.
             let next = run(state, ['git switch main']);
             // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
             next = git.edit(next, 'pagos.txt', 'Cambio pequeño ' + (version[1] + 1));
@@ -98,9 +98,9 @@
             // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
             return 'Cambio pequeño integrado en trunk tras la revisión simulada.';
         }
-        // Calcula name a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Deriva la rama de funcionalidad de la versión menor siguiente para distinguir recorridos sucesivos.
         const name = 'feature/pagos-' + (version[1] + 1);
-        // Calcula next a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Parte de develop y crea la rama de funcionalidad apuntando al mismo commit inicial.
         let next = run(state, ['git switch ' + develop(), 'git switch -c ' + name]);
         // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
         next = git.edit(next, 'pagos.txt', 'Capacidad ' + (version[1] + 1));
@@ -132,11 +132,11 @@
         if (!ready) throw new Error('Integra una funcionalidad antes de subir MINOR.');
         // Conserva el orden de los elementos de nextVersion para recorrerlos sin alterar su secuencia.
         const nextVersion = [version[0], version[1] + 1, 0];
-        // Calcula tag a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Compone la etiqueta SemVer completa a partir de los tres números de la versión de entrega.
         const tag = 'v' + nextVersion.join('.');
         // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del proyecto.
         if (develop() === 'develop') {
-            // Calcula candidate a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+            // Usa el nombre de la versión como sufijo para identificar su rama temporal de preparación.
             const candidate = 'release/' + tag;
             // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
             state = run(state, ['git switch develop', 'git branch ' + candidate,
@@ -158,11 +158,11 @@
         if (feature || ready) throw new Error('Finaliza la feature pendiente antes de este incidente guiado.');
         // Conserva el orden de los elementos de nextVersion para recorrerlos sin alterar su secuencia.
         const nextVersion = [version[0], version[1], version[2] + 1];
-        // Calcula tag a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Convierte los números de la nueva versión de parche en la etiqueta que identificará el hotfix.
         const tag = 'v' + nextVersion.join('.');
-        // Calcula name a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Usa la versión corregida en el nombre de la rama para distinguirla de otro arreglo.
         const name = 'hotfix/' + tag;
-        // Calcula next a partir del estado disponible para reutilizar el resultado de la demostración del proyecto.
+        // Crea el hotfix a partir de main para ensayar la corrección sobre la línea publicada.
         let next = run(state, ['git switch main', 'git switch -c ' + name]);
         // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
         next = git.edit(next, 'hotfix.txt', 'Corrección ' + tag);

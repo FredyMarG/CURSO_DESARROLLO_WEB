@@ -33,10 +33,10 @@
 
             // Dibuja los 7 commits y calcula el punto medio recomendado
             const renderBisect = () => {
-                // Calcula available a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+                // Enumera los índices entre los límites y descarta las revisiones que no pudieron clasificarse.
                 const available = Array.from({ length: high - low - 1 }, (_, i) => low + i + 1)
                     .filter(id => !marks[id]);
-                // Calcula mid a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+                // Elige el candidato central por su posición en los índices disponibles para dividir el rango restante.
                 const mid = available[Math.floor(available.length / 2)];
                 listEl.innerHTML = ''; // Limpia el listado previo antes de re-renderizar
 

@@ -88,6 +88,22 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await responsive('índice');
     await go(course + 'Documentacion/index.html');
     await checkCourseCard('Documentación');
+    // El navegador headless no presenta el diálogo de permisos. Simula ambos resultados del portapapeles.
+    const writeClipboard = () => Promise.resolve();
+    Object.defineProperty(browser().navigator, 'clipboard', { configurable: true, value: { writeText: writeClipboard } });
+    const copyExample = get('#docContent .copy-btn');
+    copyExample.focus();
+    copyExample.click();
+    await waitFor('El visor no publicó el resultado de copia', () =>
+        read('#docCopyStatus') === 'Código copiado.');
+    check('Git: el visor anuncia el resultado de copia sin desplazar el foco',
+        get('#docCopyStatus').getAttribute('role') === 'status' && page().activeElement === copyExample);
+    Object.defineProperty(browser().navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject() } });
+    copyExample.click();
+    await waitFor('El visor no ofreció copiar manualmente', () => read('#docCopyStatus').startsWith('Código seleccionado.'));
+    check('Git: el respaldo selecciona solo el código del ejemplo',
+        browser().getSelection().toString() === copyExample.nextElementSibling.textContent);
+    delete browser().navigator.clipboard;
     const documents = [...page().querySelectorAll('#docList button')].map(button => button.querySelector('strong').textContent);
     check('Git: 13 guías en el visor', documents.length === 13);
     const secondDoc = page().querySelectorAll('#docList button')[1];
@@ -129,6 +145,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
             read('[data-git-lesson] h3') !== before && Boolean(read('[data-git-lesson] [role=status]')));
         // La interfaz unificada (slides-engine + course-polish) mueve la teoría al carrusel y deja portada, laboratorio y quiz visibles en los 13 módulos.
         const slides = [...page().querySelectorAll('.jr-doc-slide')];
+        check('Git: posición del carrusel anunciable en el módulo ' + (index + 1),
+            get('#jrSlideInd')?.getAttribute('role') === 'status' &&
+            read('#jrSlideInd').startsWith('Diapositiva '));
         check('Git: portada del módulo ' + (index + 1), Boolean(get('.jr-hero h1')?.textContent.trim()));
         check('Git: presentación ' + (index + 1) + ' permite recorrer varias láminas de teoría', slides.length >= 2);
         for (const [step, slide] of slides.entries()) {
@@ -433,6 +452,8 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await go(course + 'Proyectos/index.html');
     const projectCards = [...page().querySelectorAll('a.card')];
     const projectPaths = projectCards.map(pathOf);
+    check('Git: el contador público coincide con el catálogo de proyectos',
+        Number(read('.section-title .count')) === projectCards.length);
     check('Git: ocho proyectos numerados del 01 al 08',
         projectCards.length === 8 && projectCards.every((link, index) =>
             link.querySelector('.card-title').textContent.startsWith('0' + (index + 1) + '. ')));
@@ -535,6 +556,14 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
 
     await go(course + 'Laboratorios/index.html');
     await checkCourseCard('Laboratorios');
+    const palettes = [...page().querySelectorAll('[data-set-theme]')];
+    for (const palette of palettes) {
+        palette.click();
+        check('Git: la paleta ' + palette.dataset.setTheme + ' conserva un único botón seleccionado',
+            page().body.dataset.theme === palette.dataset.setTheme &&
+            palette.getAttribute('aria-pressed') === 'true' &&
+            palettes.filter(option => option.getAttribute('aria-pressed') === 'true').length === 1);
+    }
     const labLinks = [...page().querySelectorAll('#indice-practicas a[href^="#"]')];
     check('Git: los 12 accesos del laboratorio resuelven a secciones con comandos',
         labLinks.length === 12 && labLinks.every(link => get(link.hash)?.querySelector('.copy-btn')));

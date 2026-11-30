@@ -140,7 +140,11 @@
             grid-template-columns:1fr 1.25fr; /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
             gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
         }
-        @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+        @media (max-width:860px) {
+            .grid {
+                grid-template-columns: minmax(0, 1fr); /* Deja que la consola y el panel de misiones compartan una sola columna que pueda encogerse. */
+            }
+        }
         /* Tarjetas Glassmorphism */
         .card {
             background:var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
@@ -289,7 +293,7 @@
             margin-bottom:14px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
         }
         .dict-search {
-            min-width:240px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
+            min-width:min(240px, 100%); /* Mantiene un campo cómodo mientras quepa y cede espacio en una tarjeta estrecha. */
             flex:1; /* Controla el espacio inicial y cuánto puede crecer o encogerse dentro de un grupo flexible. */
             max-width:360px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
             background:#0b1120; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
@@ -301,7 +305,7 @@
         }
         .dict-grid {
             display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
-            grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
+            grid-template-columns:repeat(auto-fit, minmax(min(250px, 100%), 1fr)); /* Las tarjetas comparten fila cuando hay sitio. Una sola se reduce al ancho disponible. */
             gap:12px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
         }
         .dict-item {

@@ -16,7 +16,7 @@
 
     // Ejecuta un comando en el simulador, actualiza estado y muestra el mensaje
     function execute(command) {
-        // Calcula result a partir del estado disponible para reutilizar el resultado del ejercicio de aplicación selectiva.
+        // Entrega la orden al repositorio simulado y conserva por separado el nuevo estado y su salida.
         const result = git.execute(state, command);
         // Actualiza el estado que leerán los siguientes pasos del ejercicio de aplicación selectiva.
         state = result.state;
@@ -55,7 +55,7 @@
     document.getElementById('pick-continue').onclick = () => {
         // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de aplicación selectiva.
         if (state.merge?.kind !== 'cherry-pick') { status.textContent = 'Aplica c002 primero.'; return; }
-        // Calcula lines a partir del estado disponible para reutilizar el resultado del ejercicio de aplicación selectiva.
+        // Normaliza saltos de Windows y Unix, recorta las líneas y las ordena para comparar el contenido resuelto sin depender del orden.
         const lines = editor.value.trim().split(/\r?\n/).map(line => line.trim()).sort();
         // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de aplicación selectiva.
         if (lines.join('\n') !== 'const permiso = true;\nconst version = 2;') {

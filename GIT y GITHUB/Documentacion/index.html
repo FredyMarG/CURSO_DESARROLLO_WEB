@@ -9,10 +9,12 @@
     <!-- La descripción identifica el contenido de Git al compartir o indexar la página. -->
     <meta name="description" content="Centro de apuntes y guías Markdown de Git y GitHub: Configuración, Commits, Remotos, Ramas, Conflictos, Stash, Rebase, Pull Requests y SemVer." />
     <title>🔀 Apuntes Completos de Git y GitHub | Curso Desarrollo Web</title>
-    <!-- Carga las fuentes locales antes del controlador del lector. -->
-    <script src="docs-data.js"></script>
-    <!-- El script externo conecta la vista con su controlador o con los datos locales que usa. -->
-    <script src="../Recursos/JS/git-diagramas.js"></script>
+    <!-- defer descarga los apuntes mientras se analiza el HTML y conserva el orden entre scripts. -->
+    <script src="docs-data.js" defer></script>
+    <!-- El renderizador de diagramas se registra antes de abrir el primer apunte. -->
+    <script src="../Recursos/JS/git-diagramas.js" defer></script>
+    <!-- Arranca después de ambos recursos, cuando ya existen docList, docTitle y docContent. -->
+    <script src="actividad.js" defer></script>
     <!-- Los rótulos del visor cargan la misma fuente local que el índice del curso antes de los estilos locales. -->
     <link rel="stylesheet" href="../Recursos/CSS/git-label-font.css">
     <!-- Tokens centralizados de identidad cromática por tecnología (curso piloto Git). -->
@@ -26,7 +28,7 @@
     <link rel="stylesheet" href="../Recursos/CSS/git-ui-utils.css">
 </head>
 <body data-tech="git">
-    <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
+    <!-- La cabecera identifica el visor y ofrece navegación hacia el catálogo general. -->
     <header class="topbar">
         <div class="brand git-card-heading">
             <span class="title git-card-title">Apuntes Completos de Git y GitHub</span>
@@ -38,9 +40,9 @@
         </div>
     </header>
     <div class="layout">
-        <!-- La región aside sitúa herramientas complementarias al contenido principal sin cambiar la jerarquía de encabezados. -->
-        <aside class="sidebar">
-            <!-- El control nativo admite foco y teclado. El tipo determina su comportamiento y el id vincula la etiqueta o el script. -->
+        <!-- La búsqueda y el listado forman un punto de navegación independiente del artículo y su índice. -->
+        <aside class="sidebar" aria-label="Apuntes disponibles">
+            <!-- El campo search permite borrar el filtro nativamente. El nombre accesible se conserva al escribir. -->
             <input type="search" id="docSearch" class="search-box" aria-label="Buscar en apuntes" placeholder="Buscar en apuntes..." />
             <div class="doc-list" id="docList"></div>
         </aside>
@@ -52,13 +54,13 @@
             </div>
             <div id="docContent" class="md-body"></div>
         </main>
-        <!-- La región aside sitúa herramientas complementarias al contenido principal sin cambiar la jerarquía de encabezados. -->
-        <aside class="toc">
-            <h2 class="toc-title git-card-label" data-level="fundamentos">Índice</h2>
+        <!-- Los enlaces del índice apuntan a encabezados del artículo actual y quedan en una región con nombre propio. -->
+        <aside class="toc" aria-labelledby="tocTitle">
+            <h2 id="tocTitle" class="toc-title git-card-label" data-level="fundamentos">Índice</h2>
             <div class="toc-list" id="tocList"></div>
         </aside>
     </div>
-    <!-- Este script usa los controles anteriores una vez creados en el documento. -->
-    <script src="actividad.js"></script>
+    <!-- La región viva comunica el resultado de copiar sin trasladar el foco del botón. -->
+    <p id="docCopyStatus" class="doc-copy-status" role="status"></p>
 </body>
 </html>

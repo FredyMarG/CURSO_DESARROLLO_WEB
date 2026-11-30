@@ -17,6 +17,31 @@
             --mono: ui-monospace, SFMono-Regular, Consolas, monospace; /* Tipografía monoespaciada local offline */
         }
 
+        body[data-tech="git"] .docs-switch-pill.active {
+            color: #070a13; /* El texto oscuro alcanza contraste AA sobre el coral sólido de la pestaña activa. */
+        }
+
+        body[data-tech="git"] .doc-item.active strong .doc-item-num {
+            color: #070a13 !important; /* Iguala el contraste del número y la pestaña. La plantilla compartida declara su color como importante. */
+        }
+
+        .layout a:not([class]) {
+            color: #fcb59e; /* Da contraste a los enlaces de los apuntes sobre la superficie azul del lector. */
+            text-underline-offset: .18em; /* Separa el subrayado de las letras para leer rutas y títulos con claridad. */
+        }
+
+        .layout a:not([class]):hover {
+            color: #ffe0d6; /* Aclara el enlace al señalarlo, conservando su distinción dentro del párrafo. */
+        }
+
+        .doc-copy-status {
+            position: fixed; /* Saca la confirmación del flujo para que no añada espacio al lector de tres columnas. */
+            inline-size: 1px; /* Reduce el área visual sin ocultar el nodo del árbol de accesibilidad. */
+            block-size: 1px; /* Limita la región al mismo píxel en el eje vertical. */
+            overflow: hidden; /* Evita que el texto desborde su caja durante la actualización. */
+            clip-path: inset(50%); /* Oculta el píxel manteniendo activa la región role=status. */
+        }
+
         /* Barras de desplazamiento personalizadas en coral Git */
         * {
             scrollbar-width: thin; /* Reduce el ancho que ocupa la barra de cada panel desplazable. */

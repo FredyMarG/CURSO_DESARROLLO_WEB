@@ -13,6 +13,26 @@
 /* Importa los tokens centralizados de identidad por tecnología (D-017). */
 @import url("../../../RESOURCES COURSE/plantilla/tech-themes.css");
 
+/* En las presentaciones Git, los enlaces en prosa necesitan contraste sobre las tarjetas oscuras. */
+body[data-git-module] :is(.course-learning-guide, .jr-doc-slide, .git-terminal-lab) a:not([class]) {
+    color: #fcb59e; /* Usa un coral claro sobre fondos oscuros y deja a los botones sus propios estilos. */
+    text-decoration: underline; /* Añade una señal que se distingue del texto adyacente sin depender del color. */
+    text-underline-offset: .18em; /* Separa el trazo de las letras para que las palabras largas sigan legibles. */
+}
+
+body[data-git-module] :is(.course-learning-guide, .jr-doc-slide, .git-terminal-lab) a:not([class]):hover {
+    color: #ffe0d6; /* Aclara el enlace en hover sin perder el subrayado ni el contraste. */
+}
+
+body[data-git-module] .jr-hero-badge {
+    color: #fcb59e; /* Mantiene el rótulo en la gama Git y lo distingue del fondo tintado en todas las paletas. */
+}
+
+body[data-git-module] :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid #fff; /* La línea blanca hace visible el foco sobre las superficies oscuras. */
+    outline-offset: 3px; /* Sitúa el indicador fuera del borde para distinguirlo de la selección o del hover. */
+}
+
 /* Tokens locales del tema Git aplicados a todas las páginas con clase .git-course-page. */
 body.git-course-page {
     /* Fondo azul noche profundo coherente con el portal, índice, guías y ejercicios CLI. */

@@ -107,7 +107,11 @@
             gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
             margin-top:16px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
         }
-        @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+        @media (max-width:860px) {
+            .grid {
+                grid-template-columns: minmax(0, 1fr); /* Mantiene una sola columna y permite que las rutas largas se ajusten dentro de ella. */
+            }
+        }
         /* Estilos para .card */
         .card {
             background:var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
@@ -130,7 +134,9 @@
         }
         /* Estilos para .file-row */
         .file-row {
-            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            display:flex; /* Permite colocar el nombre de la ruta y su diagnóstico juntos cuando caben. */
+            flex-wrap:wrap; /* Da una nueva línea al diagnóstico cuando el renglón ya está ocupado. */
+            overflow-wrap:anywhere; /* Divide una ruta larga aunque no tenga espacios ni guiones. */
             justify-content:space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
             padding:7px 10px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius:8px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */

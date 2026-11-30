@@ -63,7 +63,7 @@
         function loadCase(idx) {
             // Actualiza el estado que leerán los siguientes pasos del ejercicio simulado.
             active = idx;
-            // Calcula c a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Selecciona los datos del conflicto indicado para llenar los paneles con sus versiones.
             const c = CASES[idx];
             // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
             title.textContent = c.title;
@@ -119,7 +119,7 @@
 
         // Verifica que no queden marcadores de conflicto y se cumpla el resultado esperado.
         document.getElementById("verifyBtn").onclick = () => {
-            // Calcula val a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Lee exactamente lo que quedó en el editor para detectar marcadores sin resolver.
             const val = editor.value;
             // Detecta si aún existen líneas iniciadas por marcadores estándar de Git (`<<<<<<<`, `=======`, `>>>>>>>`).
             const hasMarkers = /^(<<<<<<<|=======|>>>>>>>)/m.test(val);
@@ -132,7 +132,7 @@
                 // Termina esta ruta porque la condición previa impide continuar.
                 return;
             }
-            // Calcula c a partir del estado disponible para reutilizar el resultado del ejercicio simulado.
+            // Recupera la solución del caso que se abrió, aunque el estudiante haya cambiado el texto.
             const c = CASES[active];
             // Ignora sangría y líneas vacías. Cada línea con contenido conserva sus separadores y espacios internos.
             const normalize = text => text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).join("\n");

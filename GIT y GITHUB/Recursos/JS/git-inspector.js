@@ -118,7 +118,7 @@
      * @returns {{ok: boolean, message: string, bump?: string}} Resultado para el panel del inspector.
      */
     function generateCommit(type, scope, description, breaking) {
-        // Calcula validType a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+        // Comprueba el tipo completo contra la lista permitida para evitar aceptar prefijos por coincidencia parcial.
         const validType = /^(feat|fix|docs|chore|refactor|test|ci|build|perf|style|revert)$/.test(type);
         // Resuelve la decisión por separado porque el efecto depende del estado actual de reglas de exclusión y mensajes de commit.
         if (!validType || (scope && !/^[A-Za-z0-9-]+$/.test(scope)) || !description.trim() || /[\r\n]/.test(description)) {
@@ -127,7 +127,7 @@
         }
         // Los paréntesis solo aparecen si declaraste ámbito. Una incompatibilidad prima sobre el tipo.
         const message = type + (scope ? '(' + scope + ')' : '') + (breaking ? '!' : '') + ': ' + description.trim();
-        // Calcula bump a partir del estado disponible para reutilizar el resultado de reglas de exclusión y mensajes de commit.
+        // Da prioridad a una ruptura de compatibilidad y luego distingue una funcionalidad de una corrección.
         const bump = breaking ? 'MAJOR' : type === 'feat' ? 'MINOR' : type === 'fix' ? 'PATCH' : 'Sin incremento automático';
         // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
         return { ok: true, message, bump };
