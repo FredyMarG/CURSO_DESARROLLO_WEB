@@ -26,6 +26,8 @@ Repositorio integral e interactivo de aprendizaje y práctica progresiva de desa
 CURSO_DESARROLLO_WEB/
 ├── index.html                    # Portal principal con catálogo, iconos locales y navegación global
 ├── README.md                     # Documentación general del repositorio
+├── AGENTS.md                     # Normas permanentes de colaboración (ChatGPT y Antigravity)
+├── Documentacion/Gestion/        # Estado, estándares, decisiones, auditorías y backlog por fases
 ├── RESOURCES COURSE/             # Motor visual, catálogo, temas neón, iconos locales y navegación
 │   ├── assets/icons/             # Iconos SVG locales para soporte offline (Git, HTML, CSS, JS, Node)
 │   ├── portal/                   # app.js y style.css del portal principal
@@ -128,7 +130,7 @@ node --test scripts/progress.test.cjs
 
 El verificador admite `--base-path /nombre-del-sitio/` para rutas absolutas en publicaciones bajo un prefijo. Las referencias externas y los ejemplos dinámicos se registran como omitidos. Los destinos locales rotos generan un código de salida distinto de cero.
 
-El catálogo de Academia contiene 90 guías, 60 entradas de práctica (incluida una evaluación) y 34 entradas de proyectos (incluido un registro histórico del Centro de Laboratorios Git). Las lecciones y demostraciones se enlazan desde el portal y los módulos. `offline` indica que la actividad principal puede funcionar sin internet con una copia local servida por HTTP cuando corresponda. Las fuentes, iconos externos y APIs de terceros pueden requerir conexión.
+El catálogo de Academia (`RESOURCES COURSE/academy/catalog.json`) se verifica en vivo ejecutando `python -B scripts/validate-catalog.py` (en la línea base `b82a582`: `90` guías, `60` prácticas y `34` proyectos). Las lecciones y demostraciones se enlazan desde el portal y los módulos. `offline` indica que la actividad principal puede funcionar sin internet con una copia local servida por HTTP cuando corresponda. Las fuentes, iconos externos y APIs de terceros pueden requerir conexión.
 
 GitHub Actions ejecuta estas cinco comprobaciones frontend en un trabajo independiente. El trabajo existente de Node.js conserva su configuración.
 

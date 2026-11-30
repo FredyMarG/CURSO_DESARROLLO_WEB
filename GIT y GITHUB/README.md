@@ -64,8 +64,8 @@ node scripts/browser-smoke.cjs --git
 
 La prueba de navegador usa un perfil temporal y sirve la plataforma bajo un prefijo local. El modelo de rebase de recuperación reproduce un commit privado a la vez. Practica rebase interactivo con Git real. El inspector documenta el subconjunto de reglas que admite.
 
-## Propuesta para el estándar de la academia
+## Estándar y gestión compartida
 
-Un futuro `AGENTS.md` raíz debería exigir rutas estables, organización por nivel y pruebas de navegación antes de reorganizar. Cada tema incluye requisitos previos, una explicación guiada y práctica verificable. HTML, CSS y JavaScript explican las decisiones del código. Las soluciones se mantienen separadas, el progreso de lectura y evaluación se distingue, la navegación funciona con teclado y las actividades indican qué requieren conexión.
+Las normas permanentes de colaboración y calidad ya están activas en [AGENTS.md](../AGENTS.md) y en el sistema centralizado de gestión en [Documentacion/Gestion/](../Documentacion/Gestion/ESTADO.md) (`ESTANDARES.md`, `ESTADO.md`, `DECISIONES.md`, `AUDITORIAS.md`, `TAREAS.md`).
 
-Las herramientas Python globales siguen siendo `scripts/check-links.py`, `scripts/validate-catalog.py`, `scripts/check-frontend-syntax.py` y sus pruebas. La futura migración a Node.js debe comparar enlaces, advertencias, JSON, módulos JavaScript, códigos de salida y casos de regresión antes de sustituirlas. El esquema anterior clasifica el centro y la evaluación avanzada con sus rutas históricas. El verificador señala como no registrados los accesos de compatibilidad que ocupan el lugar de antiguos ejercicios y proyectos.
+Las herramientas Python globales siguen siendo `scripts/check-links.py`, `scripts/validate-catalog.py`, `scripts/check-frontend-syntax.py` y sus pruebas. La futura migración a Node.js comparará enlaces, advertencias, JSON, módulos JavaScript, códigos de salida y casos de regresión antes de sustituirlas. El verificador señala como advertencias de compatibilidad los accesos de transición que conservan rutas históricas de antiguos ejercicios y proyectos.
