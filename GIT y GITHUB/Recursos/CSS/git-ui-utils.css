@@ -1,3 +1,6 @@
+/* Importa el único fondo ambiental reutilizable del curso. */
+@import url("../../../RESOURCES COURSE/plantilla/course-background.css");
+
 /*
  * Hoja de utilidades visuales compartidas para vistas de Documentación, Ejercicios y Proyectos de Git y GitHub.
  * Centraliza los estilos que antes estaban en atributos style="" dentro del HTML (H-030).

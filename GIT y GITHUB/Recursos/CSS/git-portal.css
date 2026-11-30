@@ -29,14 +29,7 @@
 
 /* Fondo general del portal del curso Git y GitHub sobre la clase compartida course-page. */
 body.course-page {
-    /* Base azul noche de la opción Cuadrícula premium, exclusiva del índice Git. */
-    background-color: #0b1019;
-    /* Dos trazos perpendiculares dibujan cuadros amplios; la capa superior los desvanece sobre una iluminación cálida centrada. */
-    background-image: linear-gradient(180deg, transparent, rgba(11, 16, 25, .95)), linear-gradient(90deg, rgba(251, 146, 60, .20) 1px, transparent 1px), linear-gradient(0deg, rgba(251, 146, 60, .20) 1px, transparent 1px), radial-gradient(ellipse at 50% 20%, #5b2a15, #0b1019 100%);
-    /* Las líneas se repiten cada 40 píxeles, mientras la iluminación ocupa toda la ventana. */
-    background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100%;
-    /* Mantiene la iluminación y la cuadrícula estables durante el desplazamiento. */
-    background-attachment: fixed;
+    /* El fondo ambiental se define en course-background.css. */
     /* Fija el color de texto base claro para todos los contenedores. */
     color: var(--git-text);
     /* Aplica la tipografía local Outfit Git a todo el índice (títulos, ruta, botones y tarjetas). */

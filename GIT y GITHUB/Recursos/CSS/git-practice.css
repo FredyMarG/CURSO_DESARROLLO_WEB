@@ -55,12 +55,7 @@ body.git-course-page {
     --text: #f1f5f9;
     /* Texto secundario en gris azulado legible sobre superficie oscura. */
     --muted: #94a3b8;
-    /* Aplica el fondo azul noche profundo. */
-    background-color: var(--bg);
-    /* Añade la cuadrícula sutil de puntos igual que en los simuladores CLI del curso. */
-    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    /* Define el espaciado regular de la cuadrícula decorativa. */
-    background-size: 26px 26px;
+    /* El fondo ambiental se hereda de la hoja compartida importada por git-label-font.css. */
     /* Fija el color de texto base. */
     color: var(--text);
     /* Aplica la tipografía local Outfit Git a toda la interfaz de práctica. */
@@ -483,10 +478,6 @@ body.git-course-page {
 
 /* Guía de ejercicios Git: presentación exclusiva de este índice. */
 body.git-course-page.git-exercise-index {
-    background-color: #0b080b; /* Base oscura de la opción Naranja ambiental. */
-    background-image: linear-gradient(180deg, transparent, rgba(11, 8, 11, .93)), linear-gradient(90deg, rgba(251, 146, 60, .16) 1px, transparent 1px), linear-gradient(0deg, rgba(251, 146, 60, .16) 1px, transparent 1px), radial-gradient(ellipse at 0% 35%, #813b16, #0b080b 100%); /* Cuadrícula naranja fina que se desvanece hacia abajo e iluminación lateral cálida. */
-    background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%; /* Cuadros de 32 píxeles, como en la opción elegida. */
-    background-attachment: fixed; /* Conserva la iluminación ambiental al recorrer la guía. */
     margin: 0; /* Elimina el margen exterior predeterminado del navegador. */
     padding-bottom: 0; /* No reserva espacio para un HUD que este índice no utiliza. */
 }

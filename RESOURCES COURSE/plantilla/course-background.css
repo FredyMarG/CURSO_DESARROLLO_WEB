@@ -1,0 +1,42 @@
+/*
+ * Fondo ambiental único de la academia. Importar desde las hojas de entrada de cada curso.
+ * La geometría no depende de la tecnología; data-tech selecciona su acento en tech-themes.css.
+ */
+@import url("./tech-themes.css");
+
+/* Registra una coordenada interpolable para animar solo la iluminación, no la cuadrícula. */
+@property --academy-glow-x {
+    syntax: "<percentage>"; /* Permite interpolar posiciones porcentuales. */
+    inherits: false; /* Evita propagar el estado animado a todos los descendientes. */
+    initial-value: 24%; /* Sitúa el halo inicialmente a la izquierda. */
+}
+
+/* La especificidad y las prioridades sustituyen fondos históricos de las plantillas, no las tarjetas. */
+html:root body {
+    --academy-grid-color: color-mix(in srgb, var(--tech-accent-2, #fb923c) 16%, transparent); /* Reutiliza el acento tecnológico con una intensidad discreta. */
+    --academy-glow-color: color-mix(in srgb, var(--tech-accent-2, #fb923c) 24%, #0b1019); /* Mezcla la luz con la base oscura sin perder contraste. */
+    background-color: #0b1019 !important; /* Fija la misma base oscura en todas las vistas que importan esta hoja. */
+    background-image: linear-gradient(180deg, transparent, rgba(11, 16, 25, .94)), linear-gradient(90deg, var(--academy-grid-color) 1px, transparent 1px), linear-gradient(0deg, var(--academy-grid-color) 1px, transparent 1px), radial-gradient(ellipse at var(--academy-glow-x) 20%, var(--academy-glow-color), #0b1019 85%) !important; /* Combina cuadrícula fija y halo cálido o frío según el curso. */
+    background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100% !important; /* Mantiene una geometría única de cuadros de 40 píxeles. */
+    background-attachment: fixed !important; /* Conserva el patrón durante el desplazamiento. */
+    animation: academy-ambient-drift 36s ease-in-out infinite alternate; /* Desplaza lentamente la luz ambiental sin mover el contenido. */
+}
+
+/* Sustituye únicamente los halos decorativos heredados de las vistas anteriores. */
+html:root body > :is(.bg-glow, .glow.glow-1, .glow.glow-2) {
+    display: none !important; /* Evita sumar colores o filtros antiguos al fondo compartido. */
+}
+
+/* Solo cambia la posición horizontal del halo. */
+@keyframes academy-ambient-drift {
+    from { --academy-glow-x: 24%; } /* Inicio de la trayectoria. */
+    to { --academy-glow-x: 76%; } /* Extremo derecho del movimiento suave. */
+}
+
+/* Mantiene exactamente el mismo fondo estático si el usuario evita animaciones. */
+@media (prefers-reduced-motion: reduce) {
+    html:root body {
+        animation: none; /* Respeta la configuración de accesibilidad del sistema. */
+        --academy-glow-x: 50%; /* Centra el halo cuando no se anima. */
+    }
+}

@@ -1,3 +1,6 @@
+/* Importa el único fondo ambiental reutilizable del curso. */
+@import url("../../../RESOURCES COURSE/plantilla/course-background.css");
+
 /* Outfit local para los rótulos del curso. La licencia está junto al archivo de fuente. */
 @font-face {
     font-family: 'Outfit Git'; /* Da un nombre propio a la copia local para evitar resolver la fuente remota del portal. */
