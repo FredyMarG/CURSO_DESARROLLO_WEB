@@ -484,3 +484,25 @@ body.git-exercise-ui > details.wrap {
         margin: var(--exercise-section-gap) 0 0; /* Alinea la navegación inferior con los bordes del contenido. */
     }
 }
+
+
+/* Transición explícita entre cursos, independiente del controlador de navegación. */
+.git-exercise-ui main > .git-assessment-next {
+    display: flex; /* Alinea los destinos anterior y siguiente. */
+    flex-wrap: wrap; /* Permite una segunda fila en móvil. */
+    justify-content: space-between; /* Separa retorno y continuación. */
+    gap: 12px; /* Mantiene una distancia táctil entre destinos. */
+    margin: var(--exercise-section-gap,20px) 0 0; /* Respeta el ritmo común. */
+    padding: 0; /* Evita heredar el divisor del menú superior. */
+    border: 0; /* El pie de navegación no necesita línea adicional. */
+}
+.git-exercise-ui main > .git-assessment-next a {
+    display: inline-flex; /* Centra la etiqueta del enlace. */
+    align-items: center; /* Mantiene alineación vertical. */
+    min-height: 44px; /* Facilita el acceso táctil. */
+}
+.git-exercise-ui main > .git-assessment-next a.git-assessment-next-primary {
+    background: linear-gradient(135deg,#f05032,#fb923c); /* Acento Git de la acción de avance. */
+    color: #140906; /* Contraste oscuro sobre el degradado. */
+    font-weight: 700; /* Distingue el siguiente paso. */
+}

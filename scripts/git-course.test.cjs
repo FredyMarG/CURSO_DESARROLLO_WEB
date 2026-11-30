@@ -562,3 +562,16 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
         if (i < routes.length - 1) assert.equal(links.find(link => link.text.endsWith('➡'))?.target, routes[i + 1], page + ' siguiente');
     });
 });
+
+
+// Verifica también el enlace estático de respaldo, sin depender de que se ejecute el HUD.
+test('evaluación final ofrece un enlace HTML directo al primer ejercicio HTML/CSS', () => {
+    const root = path.join(__dirname, '..'); // Raíz de la academia.
+    const page = 'GIT y GITHUB/Evaluaciones/avanzado.html'; // Evaluación integradora.
+    const source = fs.readFileSync(path.join(root, page), 'utf8'); // Lee su marcado real.
+    const link = source.match(/class="git-assessment-next-primary" href="([^"]+)"/); // Captura la acción de continuación.
+    assert.ok(link, 'Falta el enlace de continuación estático');
+    const target = decodeURIComponent(new URL(link[1], 'https://local.invalid/' + encodeURI(page)).pathname.slice(1));
+    assert.equal(target, 'HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html');
+    assert.ok(fs.existsSync(path.join(root, target)));
+});
