@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * HUD FLOTANTE INFERIOR — EJERCICIOS HTML5 Y CSS3
- * Conecta en cadena: Git (04. Rebase y PR) <-> HTML/CSS (05–06) <-> JS (07).
+ * Conecta la evaluación final de Git con los ejercicios de HTML/CSS y JavaScript.
  * ============================================================================
  */
 (function () {
@@ -38,7 +38,7 @@
 
     const prevItem = curIdx > 0
         ? { href: toHcRoot + HTML_EXERCISES[curIdx - 1].path, label: HTML_EXERCISES[curIdx - 1].label }
-        : { href: `${toPortalRoot}GIT y GITHUB/Ejercicios/05. Cherry-Pick y Git Bisect/index.html`, label: '05. Cherry-Pick y Bisect' };
+        : { href: `${toPortalRoot}GIT y GITHUB/Evaluaciones/avanzado.html`, label: '03. Evaluación integradora de Git' };
 
     const nextItem = curIdx !== -1 && curIdx < HTML_EXERCISES.length - 1
         ? { href: toHcRoot + HTML_EXERCISES[curIdx + 1].path, label: HTML_EXERCISES[curIdx + 1].label }

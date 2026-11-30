@@ -520,3 +520,45 @@ test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => 
         }
     }
 });
+
+
+// Ejecuta los controladores reales del HUD con un DOM mínimo y verifica los destinos que producen.
+test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversible a HTML/CSS', () => {
+    const vm = require('node:vm'); // Ejecuta los scripts de navegación sin dependencias externas.
+    const root = path.join(__dirname, '..'); // Raíz física de los destinos.
+    const git = 'GIT y GITHUB/'; // Prefijo de las páginas Git.
+    const hc = 'HTML y CSS/'; // Prefijo del curso siguiente.
+    const source = fs.readFileSync(path.join(root, git, 'Recursos/JS/git-hud.js'), 'utf8');
+    const htmlSource = fs.readFileSync(path.join(root, hc, 'Ejercicios/html-ejercicios-hud.js'), 'utf8');
+    const routes = [...source.matchAll(/path: '(Ejercicios\/[^']+\/index\.html)'/g)].map(match => git + match[1]);
+    assert.equal(routes.length, 22);
+    routes.push(...['fundamentos','intermedio','avanzado'].map(level => git + 'Evaluaciones/' + level + '.html'));
+    routes.push(hc + 'Ejercicios/01. Reto Flexbox y Grid/index.html');
+    // El DOM simulado conserva los enlaces creados por el código real, sin sustituir su lógica.
+    function render(page, script) {
+        const links = [];
+        const makeNode = () => ({appendChild(node) { return node; }, setAttribute() {}, classList: {add() {}}, dataset: {}});
+        const body = makeNode();
+        const document = {body, title: page, querySelector: () => null, createElement(tag) {
+            const node = makeNode();
+            if (tag === 'a') links.push(node);
+            return node;
+        }};
+        vm.runInNewContext(script, {document, window: {location: {pathname: '/' + encodeURI(page)}}, sessionStorage: {getItem: () => null}});
+        return links.map(link => ({
+            text: link.textContent,
+            target: decodeURIComponent(new URL(link.href, 'https://local.invalid/' + encodeURI(page)).pathname.slice(1)),
+            doc: new URL(link.href, 'https://local.invalid/' + encodeURI(page)).searchParams.get('doc')
+        }));
+    }
+    // Valida cada acceso generado, incluyendo apuntes, índices, portal, anterior y siguiente.
+    routes.forEach((page, i) => {
+        const links = render(page, i === routes.length - 1 ? htmlSource : source);
+        for (const link of links) {
+            assert.ok(fs.existsSync(path.join(root, link.target)), page + ' -> ' + link.target);
+            if (link.doc && page.startsWith(git)) assert.ok(fs.existsSync(path.join(root, git, 'Documentacion/apuntes', link.doc)), link.doc);
+        }
+        if (i > 0) assert.equal(links.find(link => link.text.startsWith('⬅'))?.target, routes[i - 1], page + ' anterior');
+        if (i < routes.length - 1) assert.equal(links.find(link => link.text.endsWith('➡'))?.target, routes[i + 1], page + ' siguiente');
+    });
+});

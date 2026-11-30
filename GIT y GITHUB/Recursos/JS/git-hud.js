@@ -26,7 +26,7 @@
         { path: 'Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html', label: '08. Mantenimiento de múltiples versiones', doc: 'GIT AVANZADO.md' },
     ];
 
-    // Catálogo ordenado de los 22 ejercicios canónicos y la evaluación integradora final.
+    // Catálogo ordenado de los 22 ejercicios canónicos; las evaluaciones se agregan después.
     const GIT_EXERCISES = [
         { path: 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html', label: '01. Configuración de Git', doc: 'INTRODUCCION Y CONFIGURACION.md', desc: 'Diagnostica la configuración efectiva de Git, sus ámbitos y el origen de cada ajuste.' },
         { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md', desc: 'Distingue el directorio de trabajo, el índice y HEAD para preparar cambios de forma selectiva.' },
@@ -53,7 +53,6 @@
         { path: 'Ejercicios/Intermedio/21-revision-de-pull-request/index.html', label: '21. Revisión de cambios y Pull Request', doc: 'PULL REQUESTS.md', desc: 'Revisa cambios de una rama y prepara observaciones justificadas para un pull request.' },
         // Práctica autónoma adicional: conserva acceso a los apuntes de su competencia.
         { path: 'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', label: '22. Bisect con revisiones no clasificables', doc: 'GIT AVANZADO.md', desc: 'Investiga regresiones cuando algunas revisiones no pueden clasificarse.' },
-        { path: 'Evaluaciones/avanzado.html', label: 'Evaluación final', doc: 'GIT AVANZADO.md' },
     ];
 
     // Las evaluaciones tienen su propio itinerario para no intercalar exámenes entre ejercicios.
@@ -78,7 +77,7 @@
     const isExercise = /^(ejercicios|evaluaciones)\//i.test(relFromGit);
     // Selecciona la lista de navegación correspondiente al tipo de vista.
     const isAssessment = /^Evaluaciones\//i.test(relFromGit); // Distingue el recorrido de las evaluaciones.
-    const list = isAssessment ? GIT_ASSESSMENTS : isExercise ? GIT_EXERCISES : GIT_PROJECTS;
+    const list = isExercise ? [...GIT_EXERCISES, ...GIT_ASSESSMENTS] : GIT_PROJECTS; // Un solo itinerario enlaza ejercicios y evaluaciones en ambos sentidos.
     // Busca la posición exacta de la página actual comparando sin distinguir mayúsculas/minúsculas.
     const curIdx = list.findIndex(item => item.path.toLowerCase() === relFromGit.toLowerCase());
     // Obtiene el descriptor del elemento actual o null si no figura en la lista.
