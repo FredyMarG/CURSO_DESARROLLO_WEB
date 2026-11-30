@@ -757,7 +757,7 @@ html:root body .git-practice[data-git-lesson] {
     --academy-surface: #19191e; /* Superficie uniforme de la práctica. */
     --academy-border-light: #fed7aa; /* Reflejo del borde animado. */
     display: grid; /* Ordena el contenido incluso sin el motor de diapositivas. */
-    gap: 16px; /* Separa título, evidencia, opciones y pie. */
+    gap: 10px; /* Separa título, evidencia, opciones y pie sin dejar huecos entre bloques breves. */
 }
 .git-practice[data-git-lesson] > a,
 .git-practice[data-git-lesson] .git-lesson-related {
@@ -785,7 +785,10 @@ html:root body .git-practice[data-git-lesson] .git-lesson-actions button {
     align-items: center; /* Centra los elementos verticalmente. */
     gap: 12px; /* Separa el número de la decisión. */
     width: 100%; /* Iguala el ancho de las opciones. */
-    min-height: 52px; /* Mantiene una zona táctil cómoda. */
+    min-height: 44px; /* Conserva un área táctil suficiente incluso cuando el texto cabe en una línea. */
+    padding: 8px 10px; /* Deja aire alrededor de la etiqueta cuando el botón se divide en varias líneas. */
+    border-color: var(--academy-edge); /* Reutiliza el contorno cálido definido para la práctica. */
+    overflow-wrap: anywhere; /* Ajusta comandos largos en tarjetas estrechas sin dividir el contador. */
     cursor: pointer; /* Identifica el control interactivo. */
 }
 .git-practice[data-git-lesson] .git-lesson-actions button::before {
@@ -813,10 +816,10 @@ html:root body .git-practice[data-git-lesson] {
 }
 html:root body .git-practice[data-git-lesson] > a[href*="Ejercicios/"],
 html:root body .git-practice[data-git-lesson] a.git-lesson-related[href*="Ejercicios/"] {
-    display: inline-flex; /* Alinea el texto con el indicador de navegación. */
+    display: inline-flex; /* Centra la etiqueta dentro del área interactiva del enlace. */
     align-items: center; /* Centra el contenido verticalmente. */
-    justify-content: space-between; /* Separa el texto de la flecha. */
-    gap: 12px; /* Mantiene una separación uniforme. */
+    justify-content: center; /* Usa el espacio libre para centrar la única etiqueta. */
+    gap: 0; /* El enlace al ejercicio consta de una sola etiqueta. */
     min-height: 44px; /* Garantiza una zona táctil cómoda. */
     max-width: 100%; /* Evita desbordamientos en pantallas pequeñas. */
     box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
@@ -836,10 +839,6 @@ html:root body .git-practice[data-git-lesson] a.git-lesson-related[href*="Ejerci
     color: #19191e; /* Mantiene contraste sobre el naranja claro. */
     animation: none; /* Evita competir con la práctica. */
 }
-html:root body .git-practice[data-git-lesson] .git-lesson-actions button {
-    border-color: #70452e; /* Unifica el contorno de las decisiones. */
-    overflow-wrap: anywhere; /* Permite ajustar textos extensos en móvil. */
-}
 html:root body .git-practice[data-git-lesson] .git-lesson-reset {
     color: #fdba74; /* Distingue el reinicio como acción secundaria. */
 }
@@ -852,7 +851,6 @@ html:root body .git-practice[data-git-lesson] .git-lesson-reset {
 /* Distribución compacta inspirada en las opciones horizontales de la evaluación. */
 html:root body .git-practice[data-git-lesson] {
     padding: clamp(12px, 2vw, 18px); /* Reduce el espacio interior sin apretar los controles. */
-    gap: 10px; /* Elimina separaciones verticales innecesarias. */
     grid-template-columns: minmax(0, 1fr); /* Mantiene una columna segura en pantallas estrechas. */
     align-items: start; /* Evita estirar los bloques hasta la altura de otros elementos. */
 }
@@ -866,16 +864,12 @@ html:root body .git-practice[data-git-lesson] .git-lesson-actions {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); /* Coloca las decisiones en filas horizontales cuando caben. */
     gap: 8px; /* Iguala la separación de las opciones. */
 }
-html:root body .git-practice[data-git-lesson] .git-lesson-actions button {
-    min-height: 44px; /* Mantiene la accesibilidad táctil con menos altura. */
-    padding: 8px 10px; /* Reduce el relleno sin ocultar etiquetas largas. */
-}
 [data-git-lesson] .git-lesson-footer {
     padding-top: 8px; /* Acerca las acciones secundarias a las decisiones. */
     align-items: center; /* Alinea el reinicio y el acceso relacionado. */
 }
 [data-git-lesson] .git-lesson-feedback:empty {
-    display: none; /* Evita reservar una fila para mensajes todavía inexistentes. */
+    position: absolute; /* Saca el estado vacío de la cuadrícula y mantiene la región viva disponible antes del primer mensaje. */
 }
 @media (min-width: 900px) {
     html:root body .git-practice[data-git-lesson] {
@@ -913,10 +907,6 @@ html:root body .git-practice[data-git-lesson] a[href*="Ejercicios/"]::after {
     content: none !important; /* Impide que se genere una flecha mediante pseudoelementos. */
     display: none !important; /* Evita reservar espacio para el icono eliminado. */
 }
-html:root body .git-practice[data-git-lesson] a[href*="Ejercicios/"] {
-    justify-content: center; /* Centra la etiqueta sin el indicador decorativo. */
-    gap: 0; /* Elimina la separación que ocupaba la flecha. */
-}
 
 /* La práctica y la evaluación ocupan filas completas del mismo contenedor. */
 html:root body .jr-main-grid.git-lesson-grid {
@@ -930,4 +920,44 @@ html:root body .git-lesson-grid > :is(.git-practice, .jr-card) {
 }
 html:root body .git-practice[data-git-lesson] > a:not([href*="Ejercicios/"]) {
     grid-column: 1 / -1; /* Mantiene la navegación auxiliar fuera de las columnas de decisiones. */
+}
+
+/* Las preguntas comparten un patrón de dos tarjetas condicionado al espacio de la evaluación. */
+.git-lesson-grid .quiz-container,
+[data-git-assessment] > form {
+    container: git-assessment / inline-size; /* Mide el contenido disponible dentro del quiz o formulario, en vez de medir la ventana. */
+    display: grid; /* Permite que las preguntas se alineen sin cambiar el orden del DOM ni el del teclado. */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Prepara dos pistas iguales que pueden encogerse aunque haya texto largo. */
+    gap: 1rem; /* Separa preguntas y controles según el tamaño base de letra. */
+    align-items: start; /* Cada tarjeta acaba al terminar su contenido, incluida su propia retroalimentación. */
+}
+.git-lesson-grid .quiz-container > *,
+[data-git-assessment] > form > * {
+    grid-column: 1 / -1; /* En espacios estrechos, cada bloque ocupa el ancho completo, incluidas las preguntas. */
+    min-inline-size: 0; /* Permite que fieldset y texto largo se ajusten al ancho de su pista. */
+    overflow-wrap: anywhere; /* Admite saltos en comandos o rutas más largos que la tarjeta. */
+}
+.git-lesson-grid .quiz-options {
+    grid-template-columns: minmax(0, 1fr); /* Apila las respuestas en el orden de lectura y libera el mínimo fijo de la plantilla. */
+}
+.git-lesson-grid .quiz-toolbar {
+    display: flex; /* Agrupa marcador y reinicio en la fila superior de ancho completo. */
+    flex-wrap: wrap; /* Permite que el botón baje a otra línea cuando el marcador y el botón no caben juntos. */
+    justify-content: space-between; /* Mantiene el marcador al inicio y el reinicio al extremo opuesto cuando caben. */
+    gap: .5rem; /* Separa el marcador del botón incluso cuando pasan a líneas distintas. */
+    align-items: center; /* Alinea ambos controles aunque el botón tenga relleno y el marcador sea texto. */
+}
+@container git-assessment (min-width: 44rem) {
+    .git-lesson-grid .quiz-container > .quiz-question,
+    [data-git-assessment] > form > fieldset {
+        grid-column: auto; /* Con al menos 44 rem de contenido, cada tarjeta ocupa una de las dos pistas. */
+    }
+    .git-lesson-grid .quiz-container > .quiz-question:nth-child(odd of .quiz-question):nth-last-child(1 of .quiz-question),
+    [data-git-assessment] > form > fieldset:nth-child(odd of fieldset):last-of-type {
+        grid-column: 1 / -1; /* La última pregunta impar aprovecha ambas pistas, aunque después haya pistas o botones. */
+    }
+    [data-git-assessment] > form > button {
+        grid-column: auto; /* Comparte la fila final entre comprobación y reinicio, antes del marcador global. */
+        justify-self: start; /* Conserva el ancho propio de cada botón en su columna. */
+    }
 }

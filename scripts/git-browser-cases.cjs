@@ -13,6 +13,23 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const overflows = [];
     const pathOf = link => link ? decodeURIComponent(new URL(link.href).pathname) : null;
 
+    /** Comprueba las posiciones reales sin depender de cómo Chrome serializa las pistas CSS. */
+    function checkAssessmentColumns(label, container, selector, columns) {
+        const cards = [...container.querySelectorAll(selector)].map(node => node.getBoundingClientRect());
+        const nextRow = (first, second) => second.top >= first.bottom - 1;
+        const correct = cards.every((card, index) => {
+            if (!index) return true;
+            const previous = cards[index - 1];
+            return columns === 2 && index % 2 === 1
+                ? Math.abs(card.top - previous.top) < 1 && card.left >= previous.right
+                : nextRow(previous, card);
+        });
+        const oddFillsRow = columns === 1 || cards.length % 2 === 0 ||
+            Math.abs(cards.at(-1).width - cards[0].width - cards[1].width -
+                (cards[1].left - cards[0].right)) < 1;
+        check('Git: ' + label + ' tiene ' + columns + ' columna(s) de preguntas', cards.length >= 3 && correct && oddFillsRow);
+    }
+
     await go('index.html?filter=git');
     const githubMark = get('.card .tech-icon img[src$="/github.svg"]');
     check('Git: el portal utiliza la imagen local de GitHub', githubMark?.alt === '' &&
@@ -61,7 +78,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
             ambient.backgroundColor === 'rgb(11, 16, 25)' &&
             ambient.backgroundSize === '100% 100%, 40px 40px, 40px 40px, 100% 100%' &&
             ambient.backgroundImage.includes('linear-gradient') && ambient.backgroundImage.includes('radial-gradient'));
-        for (const width of [320, 375, 390, 768, 1024, 1366, 1920]) {
+        for (const width of [320, 375, 390, 768, 1024, 1366, 1440, 1920]) {
             frame.style.width = width + 'px';
             await waitFor('Ancho de ' + name + ': ' + width, () => browser().innerWidth === width);
             const size = page().documentElement.scrollWidth;
@@ -161,6 +178,29 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     for (const [index, href] of pages.entries()) {
         await go(course + href);
         await waitFor('Falta la práctica del módulo ' + (index + 1), () => get('[data-git-lesson] h3'));
+        const practice = get('[data-git-lesson]');
+        const quiz = get('.jr-main-grid .quiz-container');
+        const related = get('[data-git-lesson] .git-lesson-related');
+        check('Git: práctica inmediatamente antes de la evaluación del módulo ' + (index + 1),
+            practice.nextElementSibling?.contains(quiz));
+        check('Git: acceso al ejercicio real sin flecha en el módulo ' + (index + 1),
+            pathOf(related)?.includes('/Ejercicios/') &&
+            ['::before', '::after'].every(pseudo => browser().getComputedStyle(related, pseudo).content === 'none'));
+        const number = browser().getComputedStyle(get('.git-lesson-actions button'), '::before');
+        check('Git: numeración de dos dígitos indivisible del módulo ' + (index + 1),
+            number.content.includes('decimal-leading-zero') && number.whiteSpace === 'nowrap' && number.flexShrink === '0');
+        for (const [width, columns] of [[320, 1], [1440, 2]]) {
+            frame.style.width = width + 'px';
+            await waitFor('Disposición del módulo ' + (index + 1), () => browser().innerWidth === width);
+            checkAssessmentColumns('evaluación del módulo ' + (index + 1) + ' a ' + width + ' px', quiz, ':scope > .quiz-question', columns);
+            const heading = practice.querySelector('.git-lesson-heading').getBoundingClientRect();
+            const goal = practice.querySelector('.git-lesson-goal').getBoundingClientRect();
+            check('Git: disposición de práctica del módulo ' + (index + 1) + ' a ' + width + ' px',
+                columns === 2 ? goal.left >= heading.right && Math.abs(goal.top - heading.top) < 1 : goal.top >= heading.bottom);
+            const options = [...quiz.querySelector('.quiz-options').children].map(node => node.getBoundingClientRect());
+            check('Git: respuestas verticales del módulo ' + (index + 1) + ' a ' + width + ' px',
+                options.slice(1).every((option, index) => option.top >= options[index].bottom));
+        }
         check('Git: el módulo ' + (index + 1) + ' expone requisitos y práctica asociada',
             Boolean(get('.course-learning-guide a')) && get('.course-learning-guide').getClientRects().length > 0 &&
             read('.course-learning-guide').includes('Antes:'));
@@ -425,6 +465,13 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const fields = [...page().querySelectorAll('main form fieldset')];
         check('Git: evaluación de ' + level + ' tiene sus preguntas y un solucionario plegado',
             fields.length === answers.length && get('[data-git-solution]')?.open === false);
+        for (const [width, columns] of [[320, 1], [1440, 2]]) {
+            frame.style.width = width + 'px';
+            await waitFor('Ancho de la evaluación de ' + level, () => browser().innerWidth === width);
+            checkAssessmentColumns('evaluación de ' + level + ' a ' + width + ' px', get('main form'), ':scope > fieldset', columns);
+            check('Git: evaluación de ' + level + ' sin desbordamiento a ' + width + ' px',
+                page().documentElement.scrollWidth <= width + 1);
+        }
         const score = 'main form > [role=status]';
         check('Git: el estado de ' + level + ' existe antes de enviar',
             browser().getComputedStyle(get(score)).display !== 'none' && get(score).textContent === '');
