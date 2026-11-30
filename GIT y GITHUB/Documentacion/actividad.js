@@ -8,72 +8,72 @@
         // Activamos el modo estricto de JavaScript
         "use strict";
 
-        // Catálogo completo de las 15 guías Markdown en orden progresivo de aprendizaje
+        // Catálogo completo de las 13 guías Markdown en orden progresivo de aprendizaje con rutas canónicas hacia cada módulo
         const DOCS = [
           {
                     "file": "INTRODUCCION Y CONFIGURACION.md",
                     "title": "01. Introducción y Configuración",
-                    "module": "../01. Introduccion y Configuracion/index.html"
+                    "module": "../Fundamentos/01-introduccion-y-configuracion/index.html"
           },
           {
                     "file": "PRIMER REPOSITORIO.md",
                     "title": "02. Primer Repositorio y Commits",
-                    "module": "../02. Primer Repositorio y Commits/index.html"
+                    "module": "../Fundamentos/02-primer-repositorio-y-commits/index.html"
           },
           {
                     "file": "REMOTOS Y GITHUB.md",
                     "title": "03. Repositorios Remotos y GitHub",
-                    "module": "../03. Repositorios Remotos y GitHub/index.html"
+                    "module": "../Fundamentos/03-repositorios-remotos-y-github/index.html"
           },
           {
                     "file": "RAMAS Y MERGE.md",
                     "title": "04. Ramas y Merge",
-                    "module": "../04. Ramas y Merge/index.html"
+                    "module": "../Fundamentos/04-ramas-y-merge/index.html"
           },
           {
                     "file": "RESOLUCION DE CONFLICTOS.md",
                     "title": "05. Resolución de Conflictos",
-                    "module": "../05. Resolucion de Conflictos/index.html"
+                    "module": "../Intermedio/05-resolucion-de-conflictos/index.html"
           },
           {
                     "file": "DESHACER Y STASH.md",
                     "title": "06. Deshacer Cambios y Stash",
-                    "module": "../06. Deshacer Cambios y Stash/index.html"
+                    "module": "../Intermedio/06-deshacer-cambios-y-stash/index.html"
           },
           {
                     "file": "REBASE E HISTORIAL.md",
                     "title": "07. Rebase e Historial Limpio",
-                    "module": "../07. Rebase e Historial Limpio/index.html"
+                    "module": "../Intermedio/07-rebase-e-historial-limpio/index.html"
           },
           {
                     "file": "PULL REQUESTS.md",
                     "title": "08. Pull Requests y Colaboración",
-                    "module": "../08. Pull Requests y Colaboracion/index.html"
+                    "module": "../Intermedio/08-pull-requests-y-colaboracion/index.html"
           },
           {
                     "file": "FLUJOS Y VERSIONADO.md",
                     "title": "09. Flujos de Trabajo y Versionado",
-                    "module": "../09. Flujos de Trabajo y Versionado/index.html"
+                    "module": "../Intermedio/09-flujos-de-trabajo-y-versionado/index.html"
           },
           {
                     "file": "GIT AVANZADO.md",
                     "title": "10. Git Avanzado (Bisect, Worktree, Blame)",
-                    "module": "../10. Git Avanzado/index.html"
+                    "module": "../Avanzado/10-git-avanzado/index.html"
           },
           {
                     "file": "SEGURIDAD Y BUENAS PRACTICAS.md",
                     "title": "11. Seguridad, .gitignore y Secretos",
-                    "module": "../11. Seguridad y Buenas Practicas/index.html"
+                    "module": "../Avanzado/11-seguridad-y-buenas-practicas/index.html"
           },
           {
                     "file": "GITHUB ACTIONS Y CI.md",
                     "title": "12. GitHub Actions y CI/CD",
-                    "module": "../12. GitHub Actions y CI/index.html"
+                    "module": "../Avanzado/12-github-actions-y-ci/index.html"
           },
           {
                     "file": "FUNCIONAMIENTO INTERNO.md",
                     "title": "13. Funcionamiento Interno (Blobs, Trees, Refs)",
-                    "module": "../13. Funcionamiento Interno/index.html"
+                    "module": "../Avanzado/13-funcionamiento-interno/index.html"
           }
 ];
 

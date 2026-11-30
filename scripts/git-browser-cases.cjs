@@ -79,57 +79,35 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         click('[data-git-lesson] > div button');
         check('Git: transición del módulo ' + (index + 1),
             read('[data-git-lesson] h3') !== before && Boolean(read('[data-git-lesson] [role=status]')));
-        if (index >= 9) {
-            // Verifica la correspondencia entre cada botón, el artículo visible y su título.
-            const slides = [...page().querySelectorAll('[data-course-slide]')];
-            check('Git: presentación avanzada ' + (index + 1) + ' contiene cinco láminas', slides.length === 5);
-            for (const [step, slide] of slides.entries()) {
-                check('Git: módulo ' + (index + 1) + ', lámina ' + (step + 1),
-                    get('[data-course-slide]:not([hidden])') === slide && Boolean(slide.querySelector('h3').textContent.trim()));
-                if (step < slides.length - 1) click('[data-course-next]');
-            }
-            if (index === 9) {
-                await navigate(() => browser().location.reload());
-                check('Git: presentación avanzada conserva la lámina tras recargar',
-                    read('[data-course-position]').includes('5 de 5'));
-                click('[data-course-complete]');
-                check('Git: completar lectura es explícito', read('[data-course-position]').includes('lectura completada'));
-            } else {
-                click('[data-course-previous]');
-                check('Git: presentación avanzada ' + (index + 1) + ' recupera la lámina anterior',
-                    get('[data-course-slide]:not([hidden])') === slides.at(-2));
-            }
-        } else {
-            // La interfaz unificada mueve la teoría al carrusel y deja portada, laboratorio y quiz visibles en sus secciones.
-            const slides = [...page().querySelectorAll('.jr-doc-slide')];
-            check('Git: portada del módulo ' + (index + 1), Boolean(get('.jr-hero h1')?.textContent.trim()));
-            check('Git: presentación ' + (index + 1) + ' contiene siete láminas de teoría', slides.length === 7);
-            for (const [step, slide] of slides.entries()) {
-                check('Git: módulo ' + (index + 1) + ', teoría ' + (step + 1),
-                    get('.jr-doc-slide.active') === slide && Boolean(slide.querySelector('h2')?.textContent.trim()));
-                if (step < slides.length - 1) click('#jrNextBtn');
-            }
-            click('#jrPrevBtn');
-            check('Git: módulo ' + (index + 1) + ' vuelve a la lámina anterior',
-                get('.jr-doc-slide.active') === slides.at(-2));
-            const question = get('.jr-main-grid .quiz-question');
-            const answer = question.querySelector('[data-opt="' + question.dataset.answer + '"]');
-            answer.click();
-            check('Git: módulo ' + (index + 1) + ' corrige su pregunta interactiva',
-                question.querySelector('.quiz-feedback').textContent.includes(question.dataset.ok));
-            click('.jr-main-grid .quiz-reset-btn');
-            check('Git: módulo ' + (index + 1) + ' permite repetir su evaluación',
-                !answer.disabled && !question.querySelector('.quiz-feedback').textContent);
-            const preview = get('#labPreview');
-            if (preview) check('Git: vista previa del módulo ' + (index + 1) + ' queda en un origen aislado',
-                preview.sandbox.contains('allow-scripts') && !preview.sandbox.contains('allow-same-origin'));
+        // La interfaz unificada (slides-engine + course-polish) mueve la teoría al carrusel y deja portada, laboratorio y quiz visibles en los 13 módulos.
+        const slides = [...page().querySelectorAll('.jr-doc-slide')];
+        check('Git: portada del módulo ' + (index + 1), Boolean(get('.jr-hero h1')?.textContent.trim()));
+        check('Git: presentación ' + (index + 1) + ' contiene siete láminas de teoría', slides.length === 7);
+        for (const [step, slide] of slides.entries()) {
+            check('Git: módulo ' + (index + 1) + ', teoría ' + (step + 1),
+                get('.jr-doc-slide.active') === slide && Boolean(slide.querySelector('h2')?.textContent.trim()));
+            if (step < slides.length - 1) click('#jrNextBtn');
         }
+        click('#jrPrevBtn');
+        check('Git: módulo ' + (index + 1) + ' vuelve a la lámina anterior',
+            get('.jr-doc-slide.active') === slides.at(-2));
+        const question = get('.jr-main-grid .quiz-question');
+        const answer = question.querySelector('[data-opt="' + question.dataset.answer + '"]');
+        answer.click();
+        check('Git: módulo ' + (index + 1) + ' corrige su pregunta interactiva',
+            question.querySelector('.quiz-feedback').textContent.includes(question.dataset.ok));
+        click('.jr-main-grid .quiz-reset-btn');
+        check('Git: módulo ' + (index + 1) + ' permite repetir su evaluación',
+            !answer.disabled && !question.querySelector('.quiz-feedback').textContent);
+        const preview = get('#labPreview');
+        if (preview) check('Git: vista previa del módulo ' + (index + 1) + ' queda en un origen aislado',
+            preview.sandbox.contains('allow-scripts') && !preview.sandbox.contains('allow-same-origin'));
         await responsive('módulo ' + (index + 1));
     }
     await go(course + 'index.html');
     const progressLabels = [...page().querySelectorAll('[data-course-progress]')].map(label => label.textContent);
-    check('Git: la ruta refleja lectura anterior y avanzada sin perder los estados',
-        progressLabels[0] === 'En progreso' && progressLabels[9] === 'Lectura completada' &&
+    check('Git: la ruta refleja lectura en progreso en módulos unificados',
+        progressLabels[0] === 'En progreso' && progressLabels[9] === 'En progreso' &&
         progressLabels[12] === 'En progreso');
     const resume = get('[data-git-resume]');
     check('Git: el curso continúa en el último módulo visitado',

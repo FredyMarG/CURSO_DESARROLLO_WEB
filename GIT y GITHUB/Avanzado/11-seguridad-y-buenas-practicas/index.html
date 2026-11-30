@@ -1,84 +1,271 @@
 <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Seguridad y buenas prácticas | Git y GitHub</title>
-    <!-- El estilo y la navegación por láminas son compartidos; los datos de Git son propios del curso. -->
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-layout.css">
-    <script src="../../../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
-    <script src="../../Recursos/JS/git-lesson.js" defer></script>
-    <!-- Registra solo el último tema de este curso. -->
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="Seguridad, .gitignore y Secretos — Previene filtraciones, retira archivos con git rm --cached y aplica el protocolo de revocación y rotación." />
+    <title>Seguridad y Buenas Prácticas — Git y GitHub | Curso Desarrollo Web</title>
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <!-- Estilos complementarios y registro de recorrido del curso Git -->
+    <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
-<body data-git-module="11. Seguridad y Buenas Practicas" class="git-course-page">
-    <!-- Contenido principal del módulo 11: cabecera, presentación de láminas, práctica y laboratorio -->
-    <main>
-        <!-- Cabecera del módulo con guía de prerrequisitos, diagrama textual y navegación por nivel -->
-        <header class="git-practice">
-            <p>Git y GitHub · Módulo 11</p>
-            <h1>Seguridad y buenas prácticas</h1>
-            <p>Aplica exclusiones y responde a incidentes con valores ficticios.</p>
+<body data-git-module="11. Seguridad y Buenas Practicas" class="mode-presentation">
+    <!-- Halos ambientales decorativos del tema visual -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <!-- Barra superior fija con marca, barra de progreso y controles de vista -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 11</span>
+            <div class="brand-title"><span>🛡️</span><span>Seguridad y Buenas Prácticas</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <!-- Contenedor principal de las 10 diapositivas interactivas -->
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Seguridad y Buenas Prácticas">
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
-                <p><strong>Antes:</strong> Preparar archivos y distinguir historial local de publicado.</p>
-                <p><strong>Nuevo:</strong> Separar rastreo, exclusión, credenciales y respuesta a incidentes.</p>
-                <p><strong>Al terminar:</strong> Prevenir adiciones accidentales y justificar la revocación.</p>
+                <p><strong>Antes:</strong> Preparar archivos, usar .gitignore y distinguir historial local de publicado.</p>
+                <p><strong>Nuevo:</strong> Separar rastreo de exclusión, contener credenciales expuestas y verificar autoría.</p>
+                <p><strong>Al terminar:</strong> Prevenir adiciones accidentales y justificar por qué se revoca antes de limpiar.</p>
                 <p><a href="../../Ejercicios/Avanzado/16-proteccion-de-secretos/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html">Aplicación posterior</a>. Esta lección prepara el uso de permisos mínimos en CI.</p>
             </details>
-            <pre aria-label="Diagrama con descripción textual">Detección → revocación → análisis de referencias → prevención</pre>
-            <nav aria-label="Navegación del módulo"><a href="../10-git-avanzado/index.html">Anterior</a>
-                <a href="../../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Apuntes</a>
-                <a href="../../Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio relacionado</a>
-                <a href="../../../index.html?filter=git">Portal Git</a>
-                <a href="../12-github-actions-y-ci/index.html">Siguiente</a></nav>
-        </header>
-    <!-- Cada artículo funciona como una lámina. El guion avanza de evidencia conocida a práctica real. -->
-    <section class="course-surface course-deck" data-course-deck="GIT y GITHUB/11. Seguridad y Buenas Practicas/index.html" aria-labelledby="presentacion">
-        <h2 id="presentacion">Presentación interactiva</h2>
-        <article data-course-slide>
-            <h3 tabindex="-1">Recupera el concepto de índice</h3>
-            <p>Una variable de entorno ficticia aparece en status. Primero averigua si la ruta ya está rastreada. Git puede seguir preparando cambios de una ruta rastreada aunque coincida con una exclusión.</p>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 11 · Seguridad</span><span class="badge badge-cyan">.gitignore &amp; rm --cached</span><span class="badge badge-purple">Revocación &amp; Firma</span>
+                </div>
+                <h1 class="hero-title">Seguridad y Buenas Prácticas</h1>
+                <p class="hero-subtitle">Evita filtrar claves y archivos locales, diagnostica reglas de exclusión y responde correctamente ante incidentes.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">🚫</div>
+                        <h3>1. Rastreo vs .gitignore</h3>
+                        <p>Por qué .gitignore no oculta archivos ya confirmados.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">🚨</div>
+                        <h3>2. Protocolo ante secretos</h3>
+                        <p>Revocar y rotar primero antes de limpiar el historial.</p>
+                    </div>
+                    <div class="hero-card" data-jump="6">
+                        <div class="hero-card-icon">🔐</div>
+                        <h3>3. Autenticación y Firma</h3>
+                        <p>GCM/SSH sin tokens en URL y firma criptográfica (-S).</p>
+                    </div>
+                    <div class="hero-card" data-jump="9">
+                        <div class="hero-card-icon">✅</div>
+                        <h3>4. Quiz y Lab</h3>
+                        <p>Practica con marcadores ficticios inocuos en local.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Distingue dos preguntas</h3>
-            <p>Una regla de exclusión previene una adición futura. El índice identifica rutas preparadas. Imagina una lista de acceso al próximo envío y un inventario independiente de los archivos ya registrados.</p>
-            <pre>Ruta → regla aplicable
-Ruta → entrada en el índice</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Formula el diagnóstico</h3>
-            <p>Usa una orden para explicar la regla y otra para consultar si el archivo está registrado.</p>
-            <pre>git check-ignore -v --no-index -- .env
-git ls-files -- .env</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Predice la respuesta a un incidente</h3>
-            <p>Si un valor activo ya se publicó, ¿qué efecto tiene borrar la última copia del archivo?</p>
-            <details><summary>Comprobar mi predicción</summary><p>La copia del historial puede seguir presente y el valor seguir activo. Revoca y rota primero. Luego revisa el uso y coordina cualquier limpieza.</p></details>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Aplica un límite de confianza</h3>
-            <p>Practica solo con marcadores ficticios. Mantén una plantilla de variables sin valores y evita ejecutar hooks o acciones que no hayas revisado.</p>
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="Exclusión (.gitignore) vs Índice">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · DIAGNÓSTICO</span>
+                <h2 class="slide-title">Exclusión (.gitignore) vs Índice</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro">Una regla en <code>.gitignore</code> previene agregar archivos <strong>no rastreados</strong>, pero no retira archivos que ya están en el índice:</p>
+                <pre class="code-box"><code># Averiguar qué regla de .gitignore coincide con una ruta
+git check-ignore -v --no-index -- .env
 
-        </article>
-        <!-- Los controles se muestran al inicializar JavaScript. Sin él las láminas se leen en orden. -->
-        <nav data-course-controls class="course-deck-controls" aria-label="Controles de la presentación" hidden>
-            <button type="button" data-course-previous>Anterior</button>
-            <span data-course-position role="status"></span>
-            <button type="button" data-course-next>Siguiente</button>
-            <button type="button" data-course-complete>Completar lectura</button>
-        </nav>
-    </section>
-        <!-- Contenedor donde git-lesson.js monta la práctica guiada de decisiones del módulo 11 -->
-        <section class="git-practice" data-git-lesson="11" aria-label="Práctica del módulo"></section>
-        <!-- Bloque de enlace directo al laboratorio real en la guía Markdown del módulo -->
-        <section class="git-practice">
-            <h2>Laboratorio con Git real</h2>
-            <p>Prueba con un .env ficticio. Compara el resultado de check-ignore y ls-files para la misma ruta.</p>
-            <a href="../../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Consultar los pasos y el reto del laboratorio</a>
+# Comprobar si el archivo ya está rastreado en el índice
+git ls-files -- .env
+
+# Retirarlo del índice conservando el archivo físico en disco
+git rm --cached .env</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="Plantillas seguras (.env.example)">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · PREVENCIÓN</span>
+                <h2 class="slide-title">Plantillas seguras (.env.example)</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li>Versiona un archivo <code>.env.example</code> con nombres de variables y valores ficticios (<code>TOKEN=COLOCA_TU_TOKEN_LOCAL</code>).</li>
+                    <li>Verifica siempre <code>git status -s</code> y <code>git diff --cached</code> antes de confirmar.</li>
+                    <li>En equipos multiplataforma, añade <code>.gitattributes</code> (<code>* text=auto</code>) para evitar cambios falsos entre <code>CRLF</code> y <code>LF</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="Protocolo ante un secreto publicado">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · RESPUESTA A INCIDENTES</span>
+                <h2 class="slide-title">Protocolo ante un secreto publicado</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro">Si una credencial real salió en un <code>push</code>, borrar el archivo en un commit nuevo <strong>no la protege</strong> (sigue en el historial y en posibles clones):</p>
+                <ol class="git-slide-list">
+                    <li><strong>Revocar y rotar primero:</strong> invalida el token/clave en el proveedor inmediatamente.</li>
+                    <li><strong>Auditar alcance:</strong> revisa historial (<code>git log -S</code>) y registros de acceso del servicio.</li>
+                    <li><strong>Corregir el flujo:</strong> excluye <code>.env</code>, añade plantilla segura y coordina <code>git filter-repo</code> si procede limpiar historial.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="Errores falsamente tranquilizadores">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · QUÉ NO FUNCIONA</span>
+                <h2 class="slide-title">Errores falsamente tranquilizadores</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li><strong>"Hice git commit --amend después del push":</strong> el commit antiguo puede seguir accesible en el servidor, en forks o en cachés.</li>
+                    <li><strong>"Agregué .env a .gitignore y ya":</strong> si ya se había confirmado antes, sigue en los commits históricos y en el índice.</li>
+                    <li><strong>"Puse el PAT en la URL del remoto":</strong> queda guardado en texto plano dentro de <code>.git/config</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="Autoría vs Firma criptográfica">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · VERIFICACIÓN</span>
+                <h2 class="slide-title">Autoría vs Firma criptográfica</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro"><code>user.name</code> y <code>user.email</code> son metadatos editables libremente. Para probar criptográficamente quién creó un commit o etiqueta se usan firmas SSH o GPG:</p>
+                <pre class="code-box"><code># Firmar un commit o una etiqueta anotada
+git commit -S -m "feat: cambio firmado"
+git tag -s v1.0.0 -m "Etiqueta firmada"
+
+# Verificar firma
+git tag -v v1.0.0</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="Protecciones reales en GitHub">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · GITHUB REAL</span>
+                <h2 class="slide-title">Protecciones reales en GitHub</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li><strong>Secret Scanning y Push Protection:</strong> bloquean el <code>push</code> en línea cuando detectan patrones conocidos de tokens reales.</li>
+                    <li><strong>Límite de confianza:</strong> no ejecutes hooks locales (<code>.git/hooks</code>) ni acciones de terceros sin revisar primero su código fuente.</li>
+                    <li><strong>Entorno de práctica:</strong> usa siempre marcadores ficticios inocuos como <code>DEMO_TOKEN_FICTICIO_000</code> en laboratorios.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section class="slide" data-slide="8" data-title="Diagrama de contención">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · FLUJO DE RESPUESTA</span>
+                <h2 class="slide-title">Detección → Revocación → Prevención</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code>Credencial detectada
+  ├─ Solo local (sin push) ─▶ git rm --cached + .gitignore + enmendar privado
+  └─ Ya publicada          ─▶ 1) Revocar y rotar  2) Auditar  3) .gitignore / filter-repo</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: Seguridad">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: revocar y rotar vuelve inútil el valor filtrado antes de cualquier limpieza." data-err="Borrar o reescribir el historial no invalida una clave que ya pudo copiarse.">
+                    <div class="quiz-q-title">1. ¿Cuál es la primera acción obligatoria si subiste una clave real a GitHub?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Agregar .env a .gitignore</button>
+                        <button class="quiz-option" data-opt="b">Revocar y rotar la credencial en el proveedor</button>
+                        <button class="quiz-option" data-opt="c">Borrar el archivo en un nuevo commit</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Exacto: git rm --cached retira el archivo del índice pero conserva el archivo en disco." data-err="git rm --cached solo saca la ruta del seguimiento de Git sin borrarla del disco.">
+                    <div class="quiz-q-title">2. ¿Qué comando saca un .env ya rastreado del índice sin borrarlo de tu carpeta?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git rm --cached .env</button>
+                        <button class="quiz-option" data-opt="b">git clean -fd</button>
+                        <button class="quiz-option" data-opt="c">git reset --hard</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto: user.name/email son metadatos editables; la firma criptográfica se verifica con -S/-s." data-err="user.name y user.email no prueban criptográficamente la autoría.">
+                    <div class="quiz-q-title">3. ¿Qué diferencia hay entre user.name y una firma con git commit -S?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Ninguna, ambos son firmas criptográficas</button>
+                        <button class="quiz-option" data-opt="b">-S solo cambia el nombre mostrado en git log</button>
+                        <button class="quiz-option" data-opt="c">user.name es un metadato editable; -S firma criptográficamente el commit</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Seguridad">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="git-terminal-lab">
+                <p class="git-slide-intro">Practica con un <code>.env</code> ficticio en una <strong>carpeta temporal única</strong> siguiendo <a href="../../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Apuntes: Seguridad y Buenas Prácticas</a> o desde el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+            </div>
         </section>
     </main>
+
+    <!-- Controles inferiores de navegación entre diapositivas -->
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+
+    <!-- Sección de práctica guiada y navegación entre módulos del bloque Avanzado -->
+    <section class="git-practice" data-git-lesson="11" aria-label="Práctica del módulo">
+        <a href="../10-git-avanzado/index.html">Anterior: Git avanzado</a>
+        <a href="../../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Apuntes</a>
+        <a href="../../Ejercicios/Avanzado/16-proteccion-de-secretos/index.html">Ejercicio relacionado</a>
+        <a href="../../index.html">Portal Git</a>
+        <a href="../12-github-actions-y-ci/index.html">Siguiente: GitHub Actions y CI/CD</a>
+    </section>
+    <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

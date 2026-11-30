@@ -1,85 +1,269 @@
 <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Funcionamiento interno de Git | Git y GitHub</title>
-    <!-- El estilo y la navegación por láminas son compartidos; los datos de Git son propios del curso. -->
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-layout.css">
-    <script src="../../../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
-    <script src="../../Recursos/JS/git-lesson.js" defer></script>
-    <!-- Registra solo el último tema de este curso. -->
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="Funcionamiento Interno de Git — Comprende objetos blob, tree, commit y tag, referencias HEAD/refs y comandos plumbing como cat-file y ls-tree." />
+    <title>Funcionamiento Interno de Git — Git y GitHub | Curso Desarrollo Web</title>
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <!-- Estilos complementarios y registro de recorrido del curso Git -->
+    <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
-<body data-git-module="13. Funcionamiento Interno" class="git-course-page">
-    <!-- Contenido principal del módulo 13: cabecera, presentación de láminas, práctica y laboratorio -->
-    <main>
-        <!-- Cabecera del módulo con guía de prerrequisitos, diagrama textual y navegación por nivel -->
-        <header class="git-practice">
-            <p>Git y GitHub · Módulo 13</p>
-            <h1>Funcionamiento interno de Git</h1>
-            <p>Relaciona referencias, commits, árboles, blobs e índice.</p>
+<body data-git-module="13. Funcionamiento Interno" class="mode-presentation">
+    <!-- Halos ambientales decorativos del tema visual -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <!-- Barra superior fija con marca, barra de progreso y controles de vista -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 13</span>
+            <div class="brand-title"><span>🧬</span><span>Funcionamiento Interno de Git</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <!-- Contenedor principal de las 10 diapositivas interactivas -->
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Funcionamiento Interno">
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Antes:</strong> Distinguir archivos, índice y commit; leer HEAD y el grafo.</p>
-                <p><strong>Nuevo:</strong> Relacionar referencias, snapshots, objetos y padres.</p>
-                <p><strong>Al terminar:</strong> Inspeccionar un commit y verificar la reutilización de blobs.</p>
-                <p><a href="../../Ejercicios/Avanzado/18-objetos-internos-de-git/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/05-git-rescue-center/index.html">Aplicación posterior</a>. Esta lección prepara la evaluación acumulativa.</p>
+                <p><strong>Nuevo:</strong> Relacionar referencias, árboles, blobs deduplicados y comandos plumbing.</p>
+                <p><strong>Al terminar:</strong> Inspeccionar un commit y verificar por qué dos rutas comparten un blob.</p>
+                <p><a href="../../Ejercicios/Avanzado/18-objetos-internos-de-git/index.html">Práctica recomendada</a> · <a href="../../Evaluaciones/index.html">Evaluación integradora</a>. Con este módulo cierras el bloque Avanzado.</p>
             </details>
-            <pre aria-label="Diagrama con descripción textual">HEAD → main → commit → tree → blob</pre>
-            <nav aria-label="Navegación del módulo"><a href="../12-github-actions-y-ci/index.html">Anterior</a>
-                <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Apuntes</a>
-                <a href="../../Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio relacionado</a>
-                <a href="../../../index.html?filter=git">Portal Git</a></nav>
-        </header>
-    <!-- Cada artículo funciona como una lámina. El guion avanza de evidencia conocida a práctica real. -->
-    <section class="course-surface course-deck" data-course-deck="GIT y GITHUB/13. Funcionamiento Interno/index.html" aria-labelledby="presentacion">
-        <h2 id="presentacion">Presentación interactiva</h2>
-        <article data-course-slide>
-            <h3 tabindex="-1">Recupera el snapshot</h3>
-            <p>El índice prepara contenido para otro snapshot. Un commit guarda un árbol que registra nombres y modos.</p>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 13 · Internos</span><span class="badge badge-cyan">blob, tree y commit</span><span class="badge badge-purple">plumbing &amp; refs</span>
+                </div>
+                <h1 class="hero-title">Funcionamiento Interno de Git</h1>
+                <p class="hero-subtitle">Descubre qué guarda realmente .git/objects, cómo se conectan HEAD → rama → commit → tree → blob y cómo inspeccionarlos.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">📦</div>
+                        <h3>1. Los 4 objetos</h3>
+                        <p>Blob, tree, commit y tag anotado por contenido.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">♻️</div>
+                        <h3>2. Deduplicación</h3>
+                        <p>Por qué dos archivos idénticos comparten un solo blob.</p>
+                    </div>
+                    <div class="hero-card" data-jump="5">
+                        <div class="hero-card-icon">🔧</div>
+                        <h3>3. Plumbing vs Porcelain</h3>
+                        <p>cat-file, ls-tree, symbolic-ref y ls-files --stage.</p>
+                    </div>
+                    <div class="hero-card" data-jump="9">
+                        <div class="hero-card-icon">✅</div>
+                        <h3>4. Quiz y Lab</h3>
+                        <p>Comprueba los hashes reales en tu carpeta de práctica.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Sigue las referencias</h3>
-            <p>HEAD suele ser una referencia simbólica a la rama actual. El nombre de rama identifica el commit; el árbol lo conecta con los blobs.</p>
-            <pre>HEAD → main → C → árbol T
-T: a.txt → B
-T: b.txt → B</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Inspecciona desde la terminal</h3>
-            <p>Usa órdenes exclusivamente de lectura. ls-tree muestra las entradas del árbol y cat-file identifica o imprime el objeto.</p>
-            <pre>git symbolic-ref HEAD
-git ls-tree HEAD
-git cat-file -p HEAD</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Predice la deduplicación</h3>
-            <p>Dos archivos tienen exactamente los mismos bytes. ¿Git necesita dos blobs?</p>
-            <details><summary>Comprobar mi predicción</summary><p>Un blob puede aparecer bajo dos rutas del mismo árbol. Cambiar un nombre modifica el árbol aunque no cambie el blob.</p></details>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Verifica un cambio</h3>
-            <p>Confirma dos archivos idénticos en una carpeta de práctica. Cambia uno y vuelve a confirmar. Compara qué identificadores cambian y qué relación mantiene el segundo commit con su padre.</p>
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="Base de datos direccionable por contenido">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · OBJETOS</span>
+                <h2 class="slide-title">Base de datos direccionable por contenido</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro">Cada objeto en <code>.git/objects/</code> se identifica por un hash criptográfico calculado sobre su tipo, tamaño y contenido:</p>
+                <ul class="git-slide-list">
+                    <li><strong><code>blob</code>:</strong> únicamente los bytes del archivo (no guarda el nombre ni la ruta).</li>
+                    <li><strong><code>tree</code>:</strong> directorio con entradas de modo/permisos, tipo, hash y nombre de archivo o subcarpeta.</li>
+                    <li><strong><code>commit</code>:</strong> apunta a un <code>tree</code> raíz, commit(s) padre(s), autor y mensaje.</li>
+                    <li><strong><code>tag</code> anotado:</strong> apunta a un objeto (normalmente un commit) con autor, fecha y mensaje.</li>
+                </ul>
+            </div>
+        </section>
 
-        </article>
-        <!-- Los controles se muestran al inicializar JavaScript. Sin él las láminas se leen en orden. -->
-        <nav data-course-controls class="course-deck-controls" aria-label="Controles de la presentación" hidden>
-            <button type="button" data-course-previous>Anterior</button>
-            <span data-course-position role="status"></span>
-            <button type="button" data-course-next>Siguiente</button>
-            <button type="button" data-course-complete>Completar lectura</button>
-        </nav>
-    </section>
-        <!-- Contenedor donde git-lesson.js monta la práctica guiada de decisiones del módulo 13 -->
-        <section class="git-practice" data-git-lesson="13" aria-label="Práctica del módulo"></section>
-        <!-- Bloque de enlace directo al laboratorio real en la guía Markdown del módulo -->
-        <section class="git-practice">
-            <h2>Laboratorio con Git real</h2>
-            <p>Confirma dos archivos idénticos en un repositorio de práctica y compara sus identificadores con git ls-tree HEAD.</p>
-            <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Consultar los pasos y el reto del laboratorio</a>
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="HEAD simbólico vs Detached HEAD">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · REFERENCIAS</span>
+                <h2 class="slide-title">HEAD simbólico vs Detached HEAD</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li><strong>En una rama normal:</strong> <code>HEAD</code> es una referencia simbólica (<code>ref: refs/heads/main</code>). Al hacer commit, avanza la rama.</li>
+                    <li><strong>En Detached HEAD:</strong> <code>HEAD</code> apunta directamente al hash de un commit. Un commit nuevo queda sin rama hasta crear una con <code>git switch -c</code>.</li>
+                </ul>
+                <pre class="code-box"><code>git symbolic-ref HEAD   # Devuelve refs/heads/main (falla en Detached HEAD)
+git show-ref            # Lista ramas y tags con sus hashes</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="Por qué dos archivos idénticos comparten blob">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · DEDUPLICACIÓN</span>
+                <h2 class="slide-title">Por qué dos archivos idénticos comparten blob</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code>HEAD ─▶ refs/heads/main ─▶ Commit C ─▶ Tree T
+                                          ├─ 100644 blob H1  a.txt
+                                          └─ 100644 blob H1  b.txt</code></pre>
+                <p class="git-subnote">Como el nombre vive en el <code>tree</code> y el contenido vive en el <code>blob</code>, renombrar un archivo cambia el <code>tree</code> pero reutiliza exactamente el mismo <code>blob</code>.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="Comandos plumbing vs porcelain">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · BAJO NIVEL</span>
+                <h2 class="slide-title">Comandos plumbing vs porcelain</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li><strong>Porcelain (<code>status</code>, <code>log</code>):</strong> pensados para lectura humana; su salida puede variar según idioma o configuración.</li>
+                    <li><strong>Plumbing (<code>cat-file</code>, <code>ls-tree</code>, <code>rev-parse</code>, <code>ls-files</code>):</strong> salida estable ideal para scripts y diagnóstico interno.</li>
+                </ul>
+                <pre class="code-box"><code>git cat-file -t HEAD      # Tipo: commit
+git cat-file -p HEAD      # Contenido completo del commit
+git ls-tree HEAD          # Entradas del tree raíz</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="Índice (Staging) vs Tree de HEAD">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · ÍNDICE INTERNO</span>
+                <h2 class="slide-title">Índice (Staging) vs Tree de HEAD</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code># Ver qué entradas tiene preparadas el próximo commit en el índice
+git ls-files --stage
+
+# Calcular el hash de un archivo sin guardarlo (-w lo escribe en .git/objects)
+git hash-object a.txt</code></pre>
+                <p class="git-subnote"><code>git ls-files --stage</code> lee el área de preparación; <code>git ls-tree HEAD</code> lee el último commit confirmado.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="Alcanzabilidad e integridad (fsck y gc)">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · INTEGRIDAD</span>
+                <h2 class="slide-title">Alcanzabilidad e integridad (fsck y gc)</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li>Un objeto es <strong>alcanzable</strong> si existe un camino desde una rama, tag o reflog hacia él.</li>
+                    <li><code>git fsck --unreachable</code> diagnostica objetos huérfanos (por ejemplo, tras un reset o amend), sin borrarlos automáticamente.</li>
+                    <li>El recolector de basura (<code>git gc</code>) empaqueta objetos (<em>packfiles</em>) y retira huérfanos antiguos tras expirar su retención.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section class="slide" data-slide="8" data-title="Resumen visual del grafo">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · MAPA COMPLETO</span>
+                <h2 class="slide-title">Del símbolo HEAD a los bytes del disco</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code>HEAD ──▶ refs/heads/main ──▶ Commit ──▶ parent (Commit anterior)
+                                 │
+                                 └──▶ Tree raíz ──▶ Blobs / Sub-trees</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: Funcionamiento Interno">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: el blob guarda únicamente bytes; los nombres viven en el tree." data-err="El objeto blob solo almacena los bytes del archivo.">
+                    <div class="quiz-q-title">1. ¿Qué objeto de Git almacena únicamente los bytes de un archivo sin su nombre?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">blob</button>
+                        <button class="quiz-option" data-opt="b">tree</button>
+                        <button class="quiz-option" data-opt="c">commit</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: el nombre se guarda en el objeto tree; ambos apuntan al mismo hash de blob." data-err="Los nombres de archivo y permisos se registran en las entradas del tree.">
+                    <div class="quiz-q-title">2. Si a.txt y b.txt tienen exactamente los mismos bytes, ¿dónde guarda Git sus nombres?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Dentro de cada blob</button>
+                        <button class="quiz-option" data-opt="b">En las entradas del objeto tree</button>
+                        <button class="quiz-option" data-opt="c">En .git/HEAD</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto: git cat-file -p inspecciona el contenido legible de un objeto." data-err="git cat-file -p imprime el contenido de commits, trees, blobs y tags.">
+                    <div class="quiz-q-title">3. ¿Qué comando plumbing imprime el contenido legible del commit apuntado por HEAD?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git status -s</button>
+                        <button class="quiz-option" data-opt="b">git symbolic-ref HEAD</button>
+                        <button class="quiz-option" data-opt="c">git cat-file -p HEAD</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Funcionamiento Interno">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="git-terminal-lab">
+                <p class="git-slide-intro">Confirma dos archivos con los mismos bytes y verifica la reutilización de blobs con <code>git ls-tree HEAD</code> siguiendo <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Apuntes: Funcionamiento Interno</a> o el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+            </div>
         </section>
     </main>
+
+    <!-- Controles inferiores de navegación entre diapositivas -->
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+
+    <!-- Sección de práctica guiada y navegación final hacia evaluaciones -->
+    <section class="git-practice" data-git-lesson="13" aria-label="Práctica del módulo">
+        <a href="../12-github-actions-y-ci/index.html">Anterior: GitHub Actions y CI/CD</a>
+        <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Apuntes</a>
+        <a href="../../Ejercicios/Avanzado/18-objetos-internos-de-git/index.html">Ejercicio relacionado</a>
+        <a href="../../index.html">Portal Git</a>
+        <a href="../../Evaluaciones/index.html">Evaluaciones del curso</a>
+    </section>
+    <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

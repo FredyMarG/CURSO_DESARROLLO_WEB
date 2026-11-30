@@ -1,87 +1,286 @@
 <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Git avanzado | Git y GitHub</title>
-    <!-- El estilo y la navegación por láminas son compartidos; los datos de Git son propios del curso. -->
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-layout.css">
-    <script src="../../../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
-    <script src="../../Recursos/JS/git-lesson.js" defer></script>
-    <!-- Registra solo el último tema de este curso. -->
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="Git Avanzado — Diagnostica regresiones con git bisect, trabaja ramas paralelas con worktree, audita con grep/blame y copia commits con cherry-pick." />
+    <title>Git Avanzado — Git y GitHub | Curso Desarrollo Web</title>
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <!-- Estilos complementarios y registro de recorrido del curso Git -->
+    <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
-<body data-git-module="10. Git Avanzado" class="git-course-page">
-    <!-- Contenido principal del módulo 10: cabecera, presentación de láminas, práctica y laboratorio -->
-    <main>
-        <!-- Cabecera del módulo con guía de prerrequisitos, diagrama textual y navegación por nivel -->
-        <header class="git-practice">
-            <p>Git y GitHub · Módulo 10</p>
-            <h1>Git avanzado</h1>
-            <p>Diagnostica regresiones e investiga commits con una prueba reproducible.</p>
+<body data-git-module="10. Git Avanzado" class="mode-presentation">
+    <!-- Halos ambientales decorativos del tema visual -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <!-- Barra superior fija con marca, barra de progreso y controles de vista -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 10</span>
+            <div class="brand-title"><span>🔬</span><span>Git Avanzado</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <!-- Contenedor principal de las 10 diapositivas interactivas -->
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Git Avanzado">
+            <!-- Guía rápida de prerrequisitos, competencias y enlaces a práctica/proyecto -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
-                <p><strong>Antes:</strong> Interpretar un historial y usar ramas de práctica para recuperar cambios.</p>
-                <p><strong>Nuevo:</strong> Reducir el rango de una regresión y contrastar evidencia de distintos comandos.</p>
-                <p><strong>Al terminar:</strong> Describir un intervalo de bisect y verificar el cambio aislado.</p>
+                <p><strong>Antes:</strong> Interpretar un historial, usar ramas y recuperar cambios con reflog.</p>
+                <p><strong>Nuevo:</strong> Aislar regresiones con bisect, usar worktree, grep/blame, cherry-pick y submódulos.</p>
+                <p><strong>Al terminar:</strong> Describir un intervalo de bisect y verificar el cambio aislado sin culpar por una línea.</p>
                 <p><a href="../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/05-git-rescue-center/index.html">Aplicación posterior</a>. Esta lección prepara diagnósticos de seguridad y mantenimiento.</p>
             </details>
-            <pre aria-label="Diagrama con descripción textual">A (pasa) → B → C (pasa) → D (falla) → E (falla)</pre>
-            <nav aria-label="Navegación del módulo"><a href="../../Intermedio/09-flujos-de-trabajo-y-versionado/index.html">Anterior</a>
-                <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a>
-                <a href="../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html">Ejercicio relacionado</a>
-                <a href="../../../index.html?filter=git">Portal Git</a>
-                <a href="../11-seguridad-y-buenas-practicas/index.html">Siguiente</a></nav>
-        </header>
-    <!-- Cada artículo funciona como una lámina. El guion avanza de evidencia conocida a práctica real. -->
-    <section class="course-surface course-deck" data-course-deck="GIT y GITHUB/10. Git Avanzado/index.html" aria-labelledby="presentacion">
-        <h2 id="presentacion">Presentación interactiva</h2>
-        <article data-course-slide>
-            <h3 tabindex="-1">Recupera el mapa del historial</h3>
-            <p>Una regresión aparece después de una entrega. Antes de buscar al autor, identifica una revisión que pasa y otra que falla.</p>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 10 · Diagnóstico</span><span class="badge badge-cyan">bisect &amp; worktree</span><span class="badge badge-purple">grep, blame &amp; cherry-pick</span>
+                </div>
+                <h1 class="hero-title">Git Avanzado</h1>
+                <p class="hero-subtitle">Diagnostica regresiones en tiempo logarítmico, trabaja dos ramas a la vez sin stash y triangula evidencia en el historial.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">🧭</div>
+                        <h3>1. git bisect</h3>
+                        <p>Búsqueda binaria para aislar el primer commit defectuoso.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">🔎</div>
+                        <h3>2. grep y blame</h3>
+                        <p>Triangular texto y parches sin atribuir culpa prematura.</p>
+                    </div>
+                    <div class="hero-card" data-jump="5">
+                        <div class="hero-card-icon">🌳</div>
+                        <h3>3. worktree y cherry-pick</h3>
+                        <p>Dos ramas abiertas en carpetas distintas y parches puntuales.</p>
+                    </div>
+                    <div class="hero-card" data-jump="9">
+                        <div class="hero-card-icon">✅</div>
+                        <h3>4. Quiz y Lab</h3>
+                        <p>Comprueba tu criterio y practica con Git real offline.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Divide la búsqueda</h3>
-            <p>Bisect usa una revisión intermedia para reducir candidatos. Es como acotar una fecha en un calendario hasta encontrar el primer día con un cambio.</p>
-            <pre>A (bueno) → B → C → D → E (malo)</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Predice antes de probar</h3>
-            <p>Si C pasa, ¿qué queda por verificar?</p>
-            <details><summary>Comprobar mi predicción</summary><p>Entre C y E queda D o E. Si D falla, D es el primer fallo reproducible para esta prueba.</p></details>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Triangula la evidencia</h3>
-            <p>Usa grep para localizar el texto, show para leer el parche y blame para conocer la revisión registrada. La autoría de la última edición de una línea no prueba que introdujo el defecto.</p>
-            <details><summary>Comprobar mi predicción</summary><p>git grep -n TIMEOUT
-git show &lt;commit&gt;
-git log --oneline -- app.js</p></details>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Repite en una copia de práctica</h3>
-            <p>Inicia el bisect con límites conocidos. Usa skip si la prueba no es viable en esa revisión. Cierra con reset para recuperar tu rama.</p>
-            <pre>git bisect start
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="Búsqueda binaria con git bisect">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · REGRESIONES</span>
+                <h2 class="slide-title">Búsqueda binaria con git bisect</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro">Cuando una prueba falla hoy (`bad`) pero funcionaba hace 64 commits (`good`), `git bisect` divide el rango por la mitad en cada paso ($O(\log_2 n)$):</p>
+                <pre class="code-box"><code># 1. Inicia la sesión de búsqueda binaria
+git bisect start
 git bisect bad
 git bisect good &lt;revision-buena&gt;
-git bisect reset</pre>
-        </article>
-        <!-- Los controles se muestran al inicializar JavaScript. Sin él las láminas se leen en orden. -->
-        <nav data-course-controls class="course-deck-controls" aria-label="Controles de la presentación" hidden>
-            <button type="button" data-course-previous>Anterior</button>
-            <span data-course-position role="status"></span>
-            <button type="button" data-course-next>Siguiente</button>
-            <button type="button" data-course-complete>Completar lectura</button>
-        </nav>
-    </section>
-        <!-- Contenedor donde git-lesson.js monta la práctica guiada de decisiones del módulo 10 -->
-        <section class="git-practice" data-git-lesson="10" aria-label="Práctica del módulo"></section>
-        <!-- Bloque de enlace directo al laboratorio real en la guía Markdown del módulo -->
-        <section class="git-practice">
-            <h2>Laboratorio con Git real</h2>
-            <p>Marca límites conocidos, prueba un punto intermedio y registra los candidatos antes de inspeccionar el parche.</p>
-            <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Consultar los pasos y el reto del laboratorio</a>
+
+# 2. Evalúa cada punto medio y responde
+git bisect good   # si la prueba pasa
+git bisect bad    # si la prueba falla
+git bisect skip   # si la revisión no es evaluable
+
+# 3. Al terminar, regresa siempre a tu rama original
+git bisect reset</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="Automatizar con git bisect run">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · AUTOMATIZACIÓN</span>
+                <h2 class="slide-title">Automatizar con git bisect run</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro">Si tienes un comando reproducible que verifique el fallo, Git puede probar automáticamente cada revisión intermedia según su código de salida:</p>
+                <ul class="git-slide-list">
+                    <li><strong>Salida `0`:</strong> Git marca el commit como <code>good</code>.</li>
+                    <li><strong>Salida `125`:</strong> Git marca el commit como <code>skip</code> (revisión no evaluable, por ejemplo no compila).</li>
+                    <li><strong>Cualquier otra salida (`1..127`):</strong> Git marca el commit como <code>bad</code>.</li>
+                </ul>
+                <p class="git-subnote">Precaución: si omites muchas revisiones con <code>skip</code>, el resultado puede señalar varios candidatos posibles.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="Triangular evidencia: grep, blame y log">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · AUDITORÍA</span>
+                <h2 class="slide-title">Triangular evidencia: grep, blame y log</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro">La última edición de una línea en <code>git blame</code> <strong>no demuestra</strong> quién introdujo un defecto (pudo ser un cambio de formato). Cruza varias fuentes:</p>
+                <pre class="code-box"><code># Buscar texto exacto en archivos rastreados con número de línea
+git grep -n "TIMEOUT"
+
+# Ver última revisión de líneas 10 a 35 ignorando cambios de espacios
+git blame -w -L 10,35 -- app.txt
+
+# Buscar commits que cambiaron el número de apariciones (-S) o líneas (-G)
+git log -S "TIMEOUT" --oneline
+git log --follow -- ruta.txt</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="Dos ramas a la vez con git worktree">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · PARALELISMO</span>
+                <h2 class="slide-title">Dos ramas a la vez con git worktree</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro">Si trabajas en una rama y necesitas revisar o corregir otra rama en paralelo sin usar <code>stash</code> ni clonar de nuevo, crea otro directorio de trabajo vinculado al mismo <code>.git</code>:</p>
+                <pre class="code-box"><code># Crea una carpeta hermana con rama nueva basada en main
+git worktree add -b hotfix/practica ../curso-hotfix main
+
+# Lista los worktrees activos y sus ramas
+git worktree list
+
+# Elimina la carpeta temporal al terminar
+git worktree remove ../curso-hotfix</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="Copiar commits puntuales con cherry-pick">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · CHERRY-PICK</span>
+                <h2 class="slide-title">Copiar commits puntuales con cherry-pick</h2>
+            </div>
+            <div class="glass-card">
+                <p class="git-slide-intro"><code>git cherry-pick &lt;hash&gt;</code> toma el parche de un commit específico de otra rama y lo reaplica sobre tu rama actual creando un <strong>nuevo commit</strong> con nuevo hash.</p>
+                <pre class="code-box"><code>git switch main
+git cherry-pick &lt;hash-del-parche&gt;
+# Si hay conflicto: edita, ejecuta git add y luego:
+git cherry-pick --continue   # o git cherry-pick --abort</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="Submódulos y limpieza segura">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · SUBMÓDULOS Y CLEAN</span>
+                <h2 class="slide-title">Submódulos y limpieza segura</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li><strong>Submódulos:</strong> enlazan otro repositorio fijando un commit exacto mediante una entrada <code>gitlink</code> (modo <code>160000</code>) y <code>.gitmodules</code>. Al clonar, se inicializan con <code>git submodule update --init --recursive</code>.</li>
+                    <li><strong>Vista previa con <code>git clean -n</code>:</strong> muestra qué archivos no rastreados se borrarían antes de limpiar; úsalo siempre antes de cualquier limpieza destructiva.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section class="slide" data-slide="8" data-title="Diagrama de diagnóstico">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · FLUJO DE DECISIÓN</span>
+                <h2 class="slide-title">Del síntoma al commit verificado</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code>A (pasa) ── B ── C (pasa) ── D (falla) ── E (falla)
+                     │
+       git bisect acota el intervalo entre C y E
+       → Prueba D → D falla → Primer defecto reproducible: D
+       → git show D para leer el parche completo → git bisect reset</code></pre>
+                <p class="git-subnote">También puedes practicar la decisión interactiva en la sección de práctica al pie de esta página.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: Git Avanzado">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: git bisect reset te devuelve a tu rama original." data-err="Recuerda cerrar la sesión con git bisect reset para salir de Detached HEAD.">
+                    <div class="quiz-q-title">1. ¿Qué comando debes ejecutar al finalizar una búsqueda con git bisect?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">git bisect close</button>
+                        <button class="quiz-option" data-opt="b">git bisect reset</button>
+                        <button class="quiz-option" data-opt="c">git reset --hard</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Exacto: el código 125 indica revisión no evaluable (skip)." data-err="En git bisect run, 0 es bueno, 125 es skip y otros distintos de 0 son malos.">
+                    <div class="quiz-q-title">2. En git bisect run, ¿qué código de salida indica que un commit debe omitirse (skip)?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">0</button>
+                        <button class="quiz-option" data-opt="b">1</button>
+                        <button class="quiz-option" data-opt="c">125</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: blame solo muestra la última revisión registrada de esa línea; hay que leer el parche." data-err="Una refactorización de espacios cambia el autor en blame sin haber introducido el defecto.">
+                    <div class="quiz-q-title">3. ¿Por qué git blame no basta por sí solo para señalar al culpable de un fallo?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Solo muestra la última edición de la línea, no qué cambio rompió la lógica</button>
+                        <button class="quiz-option" data-opt="b">Porque solo funciona conectado a GitHub</button>
+                        <button class="quiz-option" data-opt="c">Porque borra el historial antiguo</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Git Avanzado">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="git-terminal-lab">
+                <p class="git-slide-intro">Ejecuta el laboratorio real de <code>bisect run</code> y <code>worktree</code> en una <strong>carpeta temporal única</strong> siguiendo los pasos de la guía en <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes: Git Avanzado</a> o copia comandos desde el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+            </div>
         </section>
     </main>
+
+    <!-- Controles inferiores de navegación entre diapositivas y vista general -->
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+
+    <!-- Sección de práctica guiada y navegación entre módulos del bloque Avanzado -->
+    <section class="git-practice" data-git-lesson="10" aria-label="Práctica del módulo">
+        <a href="../../Intermedio/09-flujos-de-trabajo-y-versionado/index.html">Anterior: Flujos y versionado</a>
+        <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes</a>
+        <a href="../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html">Ejercicio relacionado</a>
+        <a href="../../index.html">Portal Git</a>
+        <a href="../11-seguridad-y-buenas-practicas/index.html">Siguiente: Seguridad y buenas prácticas</a>
+    </section>
+    <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>

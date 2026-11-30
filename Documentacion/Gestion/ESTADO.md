@@ -111,7 +111,7 @@
 
 | Comprobación | Comando / Entorno | Resultado real obtenido |
 |---|---|---|
-| Enlaces locales | `python -B scripts/check-links.py` | `761` archivos, `2813` comprobadas, **`0` errores**, `2` advertencias en plantilla |
+| Enlaces locales | `python -B scripts/check-links.py` | `761` archivos, `2839` comprobadas, **`0` errores**, `2` advertencias en plantilla |
 | Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
 | Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `261` JS, `11` JSON, **`0` errores** |
 | Pruebas Python | `python -B -m unittest discover -s scripts` | **`9/9` aprobadas** |
@@ -120,7 +120,7 @@
 | Labs literales (`13` mód. + `6` proy.) | PowerShell 5.1 + Git Bash (`--initial-branch=main`, `defaultBranch=master` aislado) | **`19/19` (`PS=OK \| BASH=OK`)** |
 | Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
 | Regresión portal y otros cursos | `node scripts/browser-smoke.cjs` (**fuera de sandbox**) | **`16/16` superadas (`fail: 0`, `0` errores, `0` faltantes)** |
-| Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` superadas (`fail: 0`, `0` errores, `0` faltantes)** |
+| Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`522/522` superadas (`fail: 0`, `0` errores, `0` faltantes; 13 módulos unificados)** |
 | Validación por módulo y proyecto | [VALIDACION_MODULOS_GIT.md](VALIDACION_MODULOS_GIT.md) | `13/13` módulos y `6/6` proyectos documentados |
 | Exclusión otros cursos | `git status --short NODE "HTML y CSS" JAVASCRIPT` | Sin cambios (`0` archivos modificados) |
 

@@ -1,82 +1,277 @@
 <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>GitHub Actions y CI/CD | Git y GitHub</title>
-    <!-- El estilo y la navegación por láminas son compartidos; los datos de Git son propios del curso. -->
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-layout.css">
-    <script src="../../../RESOURCES COURSE/plantilla/course-deck.js" defer></script>
-    <script src="../../Recursos/JS/git-lesson.js" defer></script>
-    <!-- Registra solo el último tema de este curso. -->
+    <!-- Codificación UTF-8 para tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo -->
+    <meta name="description" content="GitHub Actions y CI/CD — Lee workflows YAML, aplica mínimo privilegio en GITHUB_TOKEN y diagnostica fallos por código de salida." />
+    <title>GitHub Actions y CI/CD — Git y GitHub | Curso Desarrollo Web</title>
+    <!-- Motor CSS y JS compartido de diapositivas y laboratorio -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos -->
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <!-- Estilos complementarios y registro de recorrido del curso Git -->
+    <link rel="stylesheet" href="../../Recursos/CSS/git-slides-extras.css" />
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
 </head>
-<body data-git-module="12. GitHub Actions y CI" class="git-course-page">
-    <!-- Contenido principal del módulo 12: cabecera, presentación de láminas, práctica y laboratorio -->
-    <main>
-        <!-- Cabecera del módulo con guía de prerrequisitos, diagrama textual y navegación por nivel -->
-        <header class="git-practice">
-            <p>Git y GitHub · Módulo 12</p>
-            <h1>GitHub Actions y CI/CD</h1>
-            <p>Localiza la causa de una validación fallida y reconoce cuándo hacen falta permisos.</p>
+<body data-git-module="12. GitHub Actions y CI" class="mode-presentation">
+    <!-- Halos ambientales decorativos del tema visual -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <!-- Barra superior fija con marca, barra de progreso y controles de vista -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">GIT & GITHUB · MÓDULO 12</span>
+            <div class="brand-title"><span>⚙️</span><span>GitHub Actions y CI/CD</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 10</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <!-- Contenedor principal de las 10 diapositivas interactivas -->
+    <main class="presentation-wrapper">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" data-slide="1" data-title="Inicio: GitHub Actions y CI/CD">
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
-                <p><strong>Antes:</strong> Entender un PR, status checks y permisos mínimos.</p>
-                <p><strong>Nuevo:</strong> Identificar el primer paso fallido y reproducirlo en una copia.</p>
-                <p><strong>Al terminar:</strong> Distinguir errores de comandos, configuración y permisos.</p>
-                <p><a href="../../Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/06-flujo-github-completo/index.html">Aplicación posterior</a>. Esta lección prepara distinguir herramientas de diagnóstico de Git.</p>
+                <p><strong>Antes:</strong> Entender Pull Requests, checks de estado y permisos mínimos.</p>
+                <p><strong>Nuevo:</strong> Leer un workflow YAML, distinguir CI/CD y localizar el primer paso fallido.</p>
+                <p><strong>Al terminar:</strong> Diferenciar errores de datos/comandos de fallos de permisos o configuración.</p>
+                <p><a href="../../Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Avanzado/06-flujo-github-completo/index.html">Aplicación posterior</a>. Esta lección prepara el cierre interno de Git.</p>
             </details>
-            <pre aria-label="Diagrama con descripción textual">PR → job → paso → código de salida → check</pre>
-            <nav aria-label="Navegación del módulo"><a href="../11-seguridad-y-buenas-practicas/index.html">Anterior</a>
-                <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Apuntes</a>
-                <a href="../../Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html">Ejercicio relacionado</a>
-                <a href="../../../index.html?filter=git">Portal Git</a>
-                <a href="../13-funcionamiento-interno/index.html">Siguiente</a></nav>
-        </header>
-    <!-- Cada artículo funciona como una lámina. El guion avanza de evidencia conocida a práctica real. -->
-    <section class="course-surface course-deck" data-course-deck="GIT y GITHUB/12. GitHub Actions y CI/index.html" aria-labelledby="presentacion">
-        <h2 id="presentacion">Presentación interactiva</h2>
-        <article data-course-slide>
-            <h3 tabindex="-1">Recupera una revisión con checks</h3>
-            <p>El checkout de un PR pasó, pero un validador encontró un enlace roto. Tu primera pregunta es qué paso salió con error.</p>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 12 · Automatización</span><span class="badge badge-cyan">Workflows YAML</span><span class="badge badge-purple">Mínimo Privilegio</span>
+                </div>
+                <h1 class="hero-title">GitHub Actions y CI/CD</h1>
+                <p class="hero-subtitle">Automatiza validaciones en servidores limpios, protege tus secretos y diagnostica checks fallidos desde el primer log.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2">
+                        <div class="hero-card-icon">📄</div>
+                        <h3>1. Anatomía YAML</h3>
+                        <p>Eventos, permisos, jobs, steps, uses y run.</p>
+                    </div>
+                    <div class="hero-card" data-jump="4">
+                        <div class="hero-card-icon">🔍</div>
+                        <h3>2. Diagnóstico de fallos</h3>
+                        <p>Leer el primer paso fallido y reproducir en local.</p>
+                    </div>
+                    <div class="hero-card" data-jump="6">
+                        <div class="hero-card-icon">🔒</div>
+                        <h3>3. Seguridad en CI</h3>
+                        <p>Mínimo privilegio y límites ante código de forks.</p>
+                    </div>
+                    <div class="hero-card" data-jump="9">
+                        <div class="hero-card-icon">✅</div>
+                        <h3>4. Quiz y Lab</h3>
+                        <p>Reproduce validaciones locales por código de salida.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Dibuja el recorrido</h3>
-            <p>El evento crea un workflow. Cada job corre en su runner. Cada paso produce una salida; una salida distinta de cero suele marcar fallo.</p>
-            <pre>PR → workflow → job → paso → salida → check</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Reproduce el paso localmente</h3>
-            <p>Desde la raíz de una copia del curso ejecuta la misma orden de validación. Un éxito local no garantiza que runner, permisos y configuración sean iguales.</p>
-            <pre>python -B scripts/check-links.py</pre>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Distingue error de permisos y de datos</h3>
-            <p>¿Dar permiso de escritura arregla una ruta inexistente?</p>
-            <details><summary>Comprobar mi predicción</summary><p>El log ya identificó una ruta. Corrige esa referencia y conserva los permisos mínimos.</p></details>
-        </article>
-        <article data-course-slide>
-            <h3 tabindex="-1">Prepara la práctica</h3>
-            <p>Provoca un enlace roto solo en una copia temporal. Ejecuta el mismo comando tras repararlo y observa el cambio de código de salida.</p>
+        <!-- SLIDE 2 -->
+        <section class="slide" data-slide="2" data-title="Anatomía de .github/workflows/ci.yml">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · WORKFLOWS</span>
+                <h2 class="slide-title">Anatomía de .github/workflows/ci.yml</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code>name: Validacion Continua
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
-        </article>
-        <!-- Los controles se muestran al inicializar JavaScript. Sin él las láminas se leen en orden. -->
-        <nav data-course-controls class="course-deck-controls" aria-label="Controles de la presentación" hidden>
-            <button type="button" data-course-previous>Anterior</button>
-            <span data-course-position role="status"></span>
-            <button type="button" data-course-next>Siguiente</button>
-            <button type="button" data-course-complete>Completar lectura</button>
-        </nav>
-    </section>
-        <!-- Contenedor donde git-lesson.js monta la práctica guiada de decisiones del módulo 12 -->
-        <section class="git-practice" data-git-lesson="12" aria-label="Práctica del módulo"></section>
-        <!-- Bloque de enlace directo al laboratorio real en la guía Markdown del módulo -->
-        <section class="git-practice">
-            <h2>Laboratorio con Git real</h2>
-            <p>En una copia de práctica, ejecuta el verificador de enlaces antes y después de reparar un vínculo roto.</p>
-            <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Consultar los pasos y el reto del laboratorio</a>
+permissions:
+  contents: read   # Principio de mínimo privilegio
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -B scripts/check-links.py</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide" data-slide="3" data-title="CI vs Entrega vs Despliegue Continuo">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 3 · CONCEPTOS</span>
+                <h2 class="slide-title">CI vs Entrega vs Despliegue Continuo</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li><strong>Integración Continua (CI):</strong> valida cada cambio automáticamente con pruebas y verificadores.</li>
+                    <li><strong>Entrega Continua:</strong> mantiene siempre un artefacto listo para desplegar (con posible aprobación manual).</li>
+                    <li><strong>Despliegue Continuo (CD):</strong> publica automáticamente en producción tras superar todas las comprobaciones.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide" data-slide="4" data-title="Diagnosticar el primer paso fallido">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · DEPURACIÓN EN CI</span>
+                <h2 class="slide-title">Diagnosticar el primer paso fallido</h2>
+            </div>
+            <div class="glass-card">
+                <ol class="git-slide-list">
+                    <li>Localiza en la pestaña <strong>Actions</strong> el <strong>primer paso</strong> que terminó con código de salida distinto de <code>0</code>.</li>
+                    <li>Distingue si falló la <strong>instalación/entorno</strong>, un <strong>permiso</strong> o los <strong>datos</strong> de tu código.</li>
+                    <li><strong>Reproduce el comando localmente</strong> antes de modificar el archivo <code>.yml</code>.</li>
+                </ol>
+                <p class="git-subnote">Un éxito local no garantiza por sí solo que el runner de GitHub tenga la misma configuración o variables.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide="5" data-title="Claves avanzadas del YAML">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · CONTROL DE FLUJO</span>
+                <h2 class="slide-title">Claves útiles en workflows reales</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li><code>needs:</code> encadena jobs dependientes (por ejemplo, publicar solo si <code>verificar</code> pasó).</li>
+                    <li><code>if:</code> ejecuta un paso o job únicamente bajo cierta condición.</li>
+                    <li><code>strategy.matrix:</code> prueba en paralelo distintas versiones o sistemas operativos.</li>
+                    <li><strong>Artefacto vs Caché:</strong> un artefacto conserva entregables de esa ejecución; la caché solo acelera dependencias.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide="6" data-title="Seguridad y mínimo privilegio">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · SEGURIDAD EN ACTIONS</span>
+                <h2 class="slide-title">Seguridad y mínimo privilegio</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li>Declara <code>permissions: contents: read</code> en el nivel superior y eleva permisos solo en el job que publique (p. ej. Pages).</li>
+                    <li><strong>Cuidado con <code>pull_request_target</code>:</strong> nunca hagas checkout ni ejecutes código de un PR externo no confiable dentro de un job privilegiado.</li>
+                    <li>Fija acciones de terceros a versiones revisadas o a su <strong>SHA completo de commit</strong>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide="7" data-title="Variables vs Secrets">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · CONFIGURACIÓN</span>
+                <h2 class="slide-title">Variables (vars) vs Secretos (secrets)</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="git-slide-list">
+                    <li><code>vars.*</code> guarda configuración no sensible (rutas, nombres de entorno, flags).</li>
+                    <li><code>secrets.*</code> guarda credenciales cifradas; nunca deben imprimirse en logs ni exponerse a forks no confiables.</li>
+                    <li>Los logs de GitHub Actions en repositorios públicos son visibles para cualquiera en internet.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section class="slide" data-slide="8" data-title="Pipeline del curso">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · FLUJO</span>
+                <h2 class="slide-title">PR → Workflow → Runner → Check</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-box"><code>Push / PR ─▶ Runner limpio ─▶ checkout ─▶ validadores (run)
+                                              ├─ salida 0  ─▶ Check verde
+                                              └─ salida != 0 ─▶ Leer 1.er log y reproducir en local</code></pre>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: QUIZ -->
+        <section class="slide" data-slide="9" data-title="Quiz: GitHub Actions">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · EVALUACIÓN RÁPIDA</span>
+                <h2 class="slide-title">Comprueba lo aprendido</h2>
+            </div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar">
+                    <p class="quiz-score" aria-live="polite"></p>
+                    <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: aplica el principio de mínimo privilegio sobre GITHUB_TOKEN." data-err="permissions: contents: read limita el token temporal a solo lectura.">
+                    <div class="quiz-q-title">1. ¿Por qué conviene declarar permissions: contents: read en un workflow de validación?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Para aplicar el principio de mínimo privilegio</button>
+                        <button class="quiz-option" data-opt="b">Para acelerar la velocidad de descarga</button>
+                        <button class="quiz-option" data-opt="c">Para omitir los errores de sintaxis</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: primero se lee el log del primer paso fallido y se reproduce localmente." data-err="Aumentar permisos a write no repara un enlace roto o un fallo de datos.">
+                    <div class="quiz-q-title">2. El paso de checkout pasó, pero check-links.py falló con salida 1 por una ruta inexistente. ¿Qué haces?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Dar permiso de escritura al GITHUB_TOKEN</button>
+                        <button class="quiz-option" data-opt="b">Reproducir check-links.py en local y corregir la ruta rota</button>
+                        <button class="quiz-option" data-opt="c">Cambiar el evento a pull_request_target</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto: uses invoca una acción reutilizable y run ejecuta comandos de shell." data-err="uses: llama a acciones del ecosistema; run: ejecuta comandos en el runner.">
+                    <div class="quiz-q-title">3. ¿Cuál es la diferencia entre uses: y run: en un step?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Ninguna, son alias</button>
+                        <button class="quiz-option" data-opt="b">uses ejecuta Python y run ejecuta HTML</button>
+                        <button class="quiz-option" data-opt="c">uses invoca una acción reutilizable; run ejecuta comandos de shell</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: LABORATORIO -->
+        <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: GitHub Actions">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
+                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+            </div>
+            <div class="git-terminal-lab">
+                <p class="git-slide-intro">Reproduce los validadores reales del curso y observa su código de salida en <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Apuntes: GitHub Actions y CI/CD</a> o practica con el simulador de entregas del <a href="../../Proyectos/Avanzado/06-flujo-github-completo/index.html">Proyecto 06</a>.</p>
+            </div>
         </section>
     </main>
+
+    <!-- Controles inferiores de navegación entre diapositivas -->
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+
+    <!-- Sección de práctica guiada y navegación entre módulos del bloque Avanzado -->
+    <section class="git-practice" data-git-lesson="12" aria-label="Práctica del módulo">
+        <a href="../11-seguridad-y-buenas-practicas/index.html">Anterior: Seguridad y buenas prácticas</a>
+        <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Apuntes</a>
+        <a href="../../Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html">Ejercicio relacionado</a>
+        <a href="../../index.html">Portal Git</a>
+        <a href="../13-funcionamiento-interno/index.html">Siguiente: Funcionamiento interno</a>
+    </section>
+    <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
+    <script src="../../Recursos/JS/git-lesson.js" defer></script>
 </body>
 </html>
