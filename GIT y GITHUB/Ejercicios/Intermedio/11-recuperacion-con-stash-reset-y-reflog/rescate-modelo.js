@@ -7,15 +7,15 @@
 (() => {
     // Referencia al motor de simulación Git y elementos del DOM
     const model = window.CursoGit;
-    // Conecta select con el control rescue-case para leer o actualizar la vista.
+    // Lee el incidente elegido para preparar el repositorio y evaluar su objetivo particular.
     const select = document.getElementById('rescue-case');
-    // Conecta command con el control rescue-command para leer o actualizar la vista.
+    // Identifica el campo donde se escribe la orden que procesará el motor Git simulado.
     const command = document.getElementById('rescue-command');
-    // Conecta feedback con el control rescue-feedback para leer o actualizar la vista.
+    // Localiza la región que comunica el resultado de la orden y el cumplimiento del objetivo.
     const feedback = document.getElementById('rescue-feedback');
-    // Conecta goal con el control rescue-goal para leer o actualizar la vista.
+    // Localiza el texto que explica qué debe recuperar el estudiante en el incidente activo.
     const goal = document.getElementById('rescue-goal');
-    // Conecta output con el control rescue-state para leer o actualizar la vista.
+    // Localiza el bloque que muestra HEAD, índice, disco, stash e historial del modelo.
     const output = document.getElementById('rescue-state');
 
     // Objetivos esperados para cada incidente de rescate
@@ -62,9 +62,9 @@
 
         // Añade la confirmación visual si se verificó el objetivo.
         feedback.textContent = message + (complete ? ' · Objetivo verificado.' : '');
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de recuperación.
+        // Guarda el logro únicamente cuando el estado cumple la condición concreta del incidente.
         if (complete) {
-            // Persiste el logro de este incidente en localStorage tolerando almacenamiento restringido.
+            // Consulta el logro anterior sin impedir la práctica si el navegador restringe el almacenamiento.
             try { localStorage.setItem('curso_git_rescate_v1_' + select.value, 'completado'); } catch {}
         }
     }
@@ -73,10 +73,10 @@
     function reset() {
         // Parte de un repositorio limpio y crea el commit base `c001`.
         state = model.initial();
-        // Actualiza el estado que leerán los siguientes pasos del ejercicio de recuperación.
+        // Reinicia la evidencia de haber guardado el borrador; un intento anterior no acredita el nuevo.
         savedOnce = false;
         ['git init', 'git add .', 'git commit -m "base"'].forEach(execute);
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de recuperación.
+        // Prepara un borrador sin confirmar para practicar stash; los otros casos requieren un commit problemático.
         if (select.value === 'stash') {
             // Para el caso stash, deja cambios sin confirmar en `app.js` y un archivo nuevo `notas.txt`.
             state = model.edit(model.edit(state, 'app.js', 'borrador'), 'notas.txt', 'pendiente');
@@ -89,9 +89,9 @@
         }
         // Muestra la meta del incidente actual y recuerda si ya se completó antes.
         goal.textContent = goals[select.value];
-        // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+        // Consulta el logro anterior sin impedir la práctica si el navegador restringe el almacenamiento.
         try {
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del ejercicio de recuperación.
+            // Añade la nota histórica solo si el incidente seleccionado ya fue verificado.
             if (localStorage.getItem('curso_git_rescate_v1_' + select.value) === 'completado') {
                 goal.textContent += ' Ya verificaste este objetivo antes.';
             }
@@ -103,9 +103,9 @@
 
     // Registra cambio de incidente, botón de reinicio y envío del formulario de comandos.
     select.addEventListener('change', reset);
-    // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
+    // Recrea el incidente elegido sin conservar cambios parciales del intento actual.
     document.getElementById('rescue-reset').addEventListener('click', reset);
-    // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
+    // Intercepta el envío del formulario para procesar la orden dentro de la simulación.
     document.getElementById('rescue-form').addEventListener('submit', event => {
         // Evita la recarga de la página al enviar el formulario.
         event.preventDefault();

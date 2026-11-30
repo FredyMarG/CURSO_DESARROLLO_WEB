@@ -230,9 +230,19 @@
             return { html, toc };
         }
 
+        // Identifica la última copia incluso al cambiar de apunte mientras el navegador responde.
+        let copyAttempt = 0;
+        // Conserva un temporizador por botón sin retener referencias a apuntes descartados.
+        const copyTimers = new WeakMap();
+        // Recuerda qué clic pertenece a cada botón para distinguir solicitudes simultáneas.
+        const buttonAttempts = new WeakMap();
+
         // Carga y renderiza el apunte seleccionado en el lector central
         function loadDoc(doc) {
-            activeFile = doc.file; // Actualiza archivo activo
+            // Invalida cualquier copia pendiente del apunte que está por desaparecer.
+            copyAttempt++;
+            docCopyStatus.textContent = "";
+            activeFile = doc.file; // Identifica la guía que la barra lateral debe marcar como activa.
             docTitle.textContent = doc.title; // Actualiza título en cabecera
             if (moduleBtn && doc.module) moduleBtn.href = encodeURI(doc.module); // Enlaza al módulo interactivo del apunte
             try {
@@ -263,25 +273,43 @@
                     const code = b.nextElementSibling;
                     // Si falta el bloque de código, evita intentar copiar una referencia inexistente.
                     if (!code) return;
-                    docCopyStatus.textContent = ""; // Separa intentos sucesivos que terminan con el mismo mensaje.
+                    // Distingue este clic de otros intentos y cancela su aviso anterior.
+                    const attempt = ++copyAttempt;
+                    buttonAttempts.set(b, attempt);
+                    clearTimeout(copyTimers.get(b));
+                    b.textContent = "Copiando…";
+                    docCopyStatus.textContent = "Copiando código…";
                     // La escritura asíncrona puede fallar por el protocolo o los permisos del navegador.
                     try {
                         await navigator.clipboard.writeText(code.textContent);
+                        // No anuncia una operación perteneciente a otro intento o apunte.
+                        if (attempt !== copyAttempt) { if (b.isConnected && buttonAttempts.get(b) === attempt) b.textContent = "Copiar"; return; }
                         b.textContent = "¡Copiado!"; // Confirma de forma visual en el control que el estudiante activó.
                         docCopyStatus.textContent = "Código copiado."; // Comunica el resultado sin mover el foco.
                     } catch {
+                        // No altera la selección si la solicitud ya no corresponde al apunte activo.
+                        if (attempt !== copyAttempt) { if (b.isConnected && buttonAttempts.get(b) === attempt) b.textContent = "Copiar"; return; }
                         // Fuera de un servidor local, el estudiante puede copiar manualmente la selección.
                         const selection = window.getSelection();
                         // Limita la selección a los nodos del ejemplo para facilitar la copia manual.
                         const range = document.createRange();
                         range.selectNodeContents(code);
+                        if (!selection) {
+                            b.textContent = "Copiar";
+                            docCopyStatus.textContent = "No se pudo copiar. Selecciona el código manualmente.";
+                            return;
+                        }
                         selection.removeAllRanges();
                         selection.addRange(range);
                         b.textContent = "Seleccionado"; // Distingue la selección del éxito de Clipboard API.
                         docCopyStatus.textContent = "Código seleccionado. Usa el atajo de copiar del navegador.";
                     }
                     // Recupera el nombre de la acción cuando termina la confirmación visual.
-                    setTimeout(() => (b.textContent = "Copiar"), 1400);
+                    copyTimers.set(b, setTimeout(() => {
+                        // No borra la etiqueta de una nueva operación pendiente en este botón.
+                        if (buttonAttempts.get(b) === attempt) b.textContent = "Copiar";
+                        copyTimers.delete(b);
+                    }, 1400));
                 })
             );
         }
@@ -312,7 +340,7 @@
                     // Evita que el foco se pierda en el body al cambiar de apunte con teclado.
                     if (hadFocus) docList.querySelector("[aria-current]")?.focus();
                 });
-                // Monta los nodos preparados para que aparezcan en la región correspondiente.
+                // Agrega la guía coincidente al listado lateral, respetando el orden del temario.
                 docList.appendChild(b);
             });
         }
