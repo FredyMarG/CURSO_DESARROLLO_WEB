@@ -50,13 +50,13 @@
         );
         // Referencias a los elementos de edición, encabezados comparativos y retroalimentación.
         const editor = document.getElementById("editor");
-        // Conecta title con el control caseTitle para leer o actualizar la vista.
+        // Referencia el encabezado donde se muestra el nombre del conflicto elegido.
         const title = document.getElementById("caseTitle");
-        // Conecta headBox con el control headBox para leer o actualizar la vista.
+        // Referencia el panel que presenta la versión de HEAD antes de integrar.
         const headBox = document.getElementById("headBox");
-        // Conecta inBox con el control inBox para leer o actualizar la vista.
+        // Referencia el panel que presenta la contribución entrante para compararla con HEAD.
         const inBox = document.getElementById("inBox");
-        // Conecta fb con el control fb para leer o actualizar la vista.
+        // Referencia la región de retroalimentación que comunica el resultado de la validación.
         const fb = document.getElementById("fb");
 
         /** Carga el escenario elegido en la vista comparativa, base común y editor. */
@@ -84,9 +84,9 @@
             headBox.textContent = c.head;
             // Muestra la versión entrante para distinguir sus cambios de los de HEAD.
             inBox.textContent = c.incoming;
-            // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+            // Carga el texto conflictivo inicial, incluidos los delimitadores que el estudiante debe resolver.
             editor.value = c.code;
-            // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+            // Restablece la clase base y elimina las variantes de error o éxito anteriores.
             fb.className = "feedback";
             // Elimina la retroalimentación del caso anterior al preparar el nuevo conflicto.
             fb.textContent = "";
@@ -100,21 +100,21 @@
         document.getElementById("resetBtn").onclick = () => loadCase(active);
         // Simula `git merge --abort`: restaura `HEAD` y deshabilita la verificación hasta reiniciar.
         document.getElementById("abortBtn").onclick = () => {
-            // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+            // Restaura la versión de HEAD del caso activo al cancelar la integración simulada.
             editor.value = CASES[active].optHead;
             // Bloquea la edición del conflicto que acaba de abortarse.
             editor.disabled = true;
             document.getElementById("verifyBtn").disabled = true;
-            // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+            // Restablece la clase base y elimina las variantes de error o éxito anteriores.
             fb.className = "feedback";
             // Confirma la restauración de la versión actual al cancelar la integración simulada.
             fb.textContent = "Fusión abortada. Se restauró el contenido de la rama actual.";
         };
         // Botones rápidos para cargar en el editor la versión local, entrante o combinada.
         document.getElementById("pickHead").onclick = () => { editor.value = CASES[active].optHead; };
-        // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+        // Copia la versión entrante al editor; todavía no acredita que satisfaga el objetivo.
         document.getElementById("pickIn").onclick = () => { editor.value = CASES[active].optIn; };
-        // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+        // Carga la combinación prevista; la verificación posterior comprueba el resultado.
         document.getElementById("pickBoth").onclick = () => { editor.value = CASES[active].optBoth; };
 
         // Verifica que no queden marcadores de conflicto y se cumpla el resultado esperado.
@@ -125,7 +125,7 @@
             const hasMarkers = /^(<<<<<<<|=======|>>>>>>>)/m.test(val);
             // Rechaza una resolución que conserva delimitadores de conflicto pendientes.
             if (hasMarkers) {
-                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                // Conserva la clase base y añade err para indicar visualmente el rechazo; el mensaje textual explica la causa.
                 fb.className = "feedback err";
                 // Identifica los marcadores que deben retirarse antes de confirmar la resolución.
                 fb.textContent = "❌ Aún quedan marcadores de conflicto (<<<<<<<, ======= o >>>>>>>). Bórralos antes de hacer commit.";
@@ -140,14 +140,14 @@
             const answers = c.answers || (active === 1 ? [c.optIn, c.optBoth] : [c.optBoth]);
             // Rechaza resultados que cambien tokens o junten dos variables en una misma línea.
             if (!answers.some(answer => normalize(answer) === normalize(val))) {
-                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                // Conserva la clase base y añade err para indicar visualmente el rechazo; el mensaje textual explica la causa.
                 fb.className = "feedback err";
                 // Informa que el contenido no satisface el objetivo concreto, aunque no tenga marcadores.
                 fb.textContent = "Ajusta la resolución al objetivo del caso y verifica de nuevo.";
                 // Termina esta ruta porque la condición previa impide continuar.
                 return;
             }
-            // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+            // Añade ok a la clase base únicamente después de superar ambas comprobaciones de contenido.
             fb.className = "feedback ok";
             // Distingue una resolución con contenido de una eliminación aceptada y orienta el siguiente paso en Git real.
             fb.textContent = val.trim() ? "Resultado verificado. En Git, prepara la ruta, comprueba las pruebas y continúa."

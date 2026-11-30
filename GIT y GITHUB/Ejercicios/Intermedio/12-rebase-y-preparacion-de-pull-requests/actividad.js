@@ -40,7 +40,7 @@
             const up = document.createElement("button");
             // Mover una fila es una acción del plan y no un envío.
             up.type = "button";
-            // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+            // Asigna la clase reutilizable btn al botón creado en memoria para compartir los estilos de los controles.
             up.className = "btn";
             // Etiqueta la acción que adelanta el commit una posición en la secuencia de rebase.
             up.textContent = "Subir";
@@ -63,7 +63,7 @@
         document.getElementById("reset-rebase").onclick = () => {
             // Procesa cada elemento de la colección en orden para mantener las asociaciones del escenario.
             for (const row of rows) {
-                // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+                // Restablece la acción de cada commit a pick; querySelector busca el selector dentro de su fila, no en todo el documento.
                 row.querySelector("select").value = "pick";
                 checkButton.before(row);
             }
@@ -75,11 +75,11 @@
         document.getElementById("checkRebase").onclick = () => {
             // Lee la acción elegida para cada uno de los 4 commits (`c1` base, `c2`/`c3` correcciones, `c4` temporal).
             const v1 = document.getElementById("c1").value;
-            // Conecta v2 con el control c2 para leer o actualizar la vista.
+            // Lee la acción elegida para la primera corrección del plan de rebase.
             const v2 = document.getElementById("c2").value;
-            // Conecta v3 con el control c3 para leer o actualizar la vista.
+            // Lee la acción elegida para la segunda corrección del plan de rebase.
             const v3 = document.getElementById("c3").value;
-            // Conecta v4 con el control c4 para leer o actualizar la vista.
+            // Lee la acción elegida para el commit temporal que debe excluirse de la entrega.
             const v4 = document.getElementById("c4").value;
             // Contenedor de retroalimentación del bloque de rebase.
             const fb = document.getElementById("rbFb");
@@ -94,14 +94,14 @@
             if (rewritten) {
                 // Muestra el resultado de combinar los cambios requeridos sobre la punta actualizada de main.
                 graph.textContent = "base → main: cambios publicados → a101′: formulario, estilos y etiqueta";
-                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                // Mantiene la clase de retroalimentación y añade ok para representar la comprobación superada.
                 fb.className = "fb ok";
                 // Confirma que el commit combinado satisface la condición de contenido de esta simulación.
                 fb.textContent = "Resultado verificado: un commit sobre main conserva los tres cambios requeridos.";
             } else {
                 // Restaura la representación del historial de partida cuando la secuencia no es válida.
                 graph.textContent = originalGraph;
-                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                // Añade err para señalar la condición pendiente; el mensaje siguiente explica cómo corregirla.
                 fb.className = "fb err";
                 // Explica las dependencias entre cambios y la necesidad de excluir el registro temporal.
                 fb.textContent = "Revisa las dependencias: conserva el formulario antes de sus correcciones y omite el registro temporal.";
@@ -120,12 +120,12 @@
             const fb = document.getElementById("prFb");
             // Exige conjuntamente historial válido, issue correcto y comprobaciones declaradas antes de aprobar el PR simulado.
             if (okIssue && okChecks && rewritten) {
-                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                // Mantiene la clase de retroalimentación y añade ok para representar la comprobación superada.
                 fb.className = "fb ok";
                 // Comunica la preparación del PR sin afirmar que se publicó o integró en GitHub real.
                 fb.textContent = "PR simulado listo para revisión. GitHub cierra el issue al integrar hacia la rama predeterminada si aplican las palabras clave.";
             } else {
-                // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+                // Añade err para señalar la condición pendiente; el mensaje siguiente explica cómo corregirla.
                 fb.className = "fb err";
                 // Identifica las condiciones pendientes de la entrega simulada.
                 fb.textContent = "Verifica primero el historial, enlaza el issue #35 y marca las tres comprobaciones.";

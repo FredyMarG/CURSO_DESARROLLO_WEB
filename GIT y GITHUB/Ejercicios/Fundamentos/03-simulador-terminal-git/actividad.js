@@ -15,7 +15,7 @@
         const storageKey = 'curso_git_terminal_journal_v1';
         // Bitácora en memoria con las operaciones aceptadas para re-ejecutarlas al recargar.
         const journal = [];
-        // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+        // try/catch permite iniciar una sesión nueva si localStorage está bloqueado o JSON.parse encuentra un diario inválido.
         try {
             // Lee el historial persistido y lo valida paso a paso contra el simulador.
             const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -51,15 +51,15 @@
         ];
         // Referencias a los contenedores de salida, entrada, lista de misiones y estado en vivo.
         const termOut = document.getElementById('termOut');
-        // Conecta cmdInput con el control cmdInput para leer o actualizar la vista.
+        // Obtiene el input una sola vez; su propiedad value contiene el comando escrito, no el atributo HTML inicial.
         const cmdInput = document.getElementById('cmdInput');
-        // Conecta missionsEl con el control missions para leer o actualizar la vista.
+        // Conserva la referencia al contenedor donde replaceChildren reconstruye las cinco misiones.
         const missionsEl = document.getElementById('missions');
-        // Conecta liveState con el control liveState para leer o actualizar la vista.
+        // Referencia el panel cuyo textContent mostrará disco, índice, HEAD y estado sin interpretar HTML.
         const liveState = document.getElementById('liveState');
         // Historial en memoria para navegar comandos anteriores con ArrowUp / ArrowDown.
         const commandHistory = [];
-        // Establece el valor inicial de cursor antes de procesar las decisiones del ejercicio simulado.
+        // El cursor empieza en cero porque todavía no existen comandos en el historial de teclado.
         let cursor = 0;
 
         /** Agrega una entrada opcional al diario y lo guarda en `localStorage` respetando el tope de 150. */
@@ -77,7 +77,7 @@
 
         /** Imprime una línea de texto seguro en la consola simulada y desplaza el scroll al final. */
         function printLine(text, color = '#e2e8f0') {
-            // Crea line en memoria antes de añadirlo al DOM.
+            // createElement crea un div desconectado; se configura antes de insertarlo con append.
             const line = document.createElement('div');
             // Usa el color asociado a una salida correcta, una explicación o un rechazo.
             line.style.color = color;
@@ -97,7 +97,7 @@
             const progress = missions.map(([, check]) => check());
             // Reemplaza los indicadores a la vez para que todas las misiones reflejen el mismo estado.
             missionsEl.replaceChildren(...missions.map(([label], index) => {
-                // Crea row en memoria antes de añadirlo al DOM.
+                // Crea un párrafo independiente para cada misión; map devuelve esos nodos en el orden del arreglo.
                 const row = document.createElement('p');
                 // Añade una palabra de estado que se puede leer aunque no se distinga el color.
                 row.textContent = (progress[index] ? 'Completada: ' : 'Pendiente: ') + label;
@@ -151,13 +151,13 @@
 
         // Envía el comando escrito al pulsar Enter o el botón de envío.
         document.getElementById('cmdForm').addEventListener('submit', event => {
-            // Evita el efecto predeterminado del evento porque la actividad controla el siguiente paso.
+            // Impide que submit navegue o recargue la página, conservando el repositorio simulado en memoria.
             event.preventDefault();
             // Quita el relleno exterior de la entrada sin cambiar los argumentos interiores.
             const command = cmdInput.value.trim();
             // Una entrada vacía no genera una orden ni añade ruido al historial.
             if (!command) return;
-            // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+            // Vacía el campo después de conservar o descartar la entrada según la acción; no altera el árbol Git.
             cmdInput.value = '';
             runCommand(command);
         });
@@ -167,11 +167,11 @@
             if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
             // Al empezar la sesión no hay una orden anterior que mostrar.
             if (!commandHistory.length) return;
-            // Evita el efecto predeterminado del evento porque la actividad controla el siguiente paso.
+            // Impide el movimiento normal del cursor de texto al usar flechas reservadas para recorrer el historial.
             event.preventDefault();
             // Acota la posición a una orden existente o al espacio vacío tras la última.
             cursor = Math.max(0, Math.min(commandHistory.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
-            // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+            // Recupera la orden en esa posición; si el cursor está después de la última, muestra un campo vacío.
             cmdInput.value = commandHistory[cursor] || '';
         });
         // Conecta los botones rápidos de sugerencia de comandos (`.chip[data-cmd]`).
@@ -181,9 +181,9 @@
         });
         // Aplica ediciones manuales del editor de archivo al árbol de trabajo simulado.
         document.getElementById('editFile').addEventListener('click', () => {
-            // Conecta file con el control pathEditor para leer o actualizar la vista.
+            // Lee el nombre de archivo seleccionado; el modelo lo usa como clave del árbol de trabajo.
             const file = document.getElementById('pathEditor').value;
-            // Conecta value con el control fileEditor para leer o actualizar la vista.
+            // Lee el contenido actual del textarea, incluidas las líneas nuevas, para simular una edición.
             const value = document.getElementById('fileEditor').value;
             // Representa el cambio del editor en el disco y deja al estudiante decidir cuándo preparar.
             state = model.edit(state, file, value);
@@ -193,7 +193,7 @@
         });
         // Simula la eliminación física del archivo seleccionado en el árbol de trabajo.
         document.getElementById('deleteFile').addEventListener('click', () => {
-            // Conecta file con el control pathEditor para leer o actualizar la vista.
+            // Lee el nombre de archivo seleccionado; el modelo lo usa como clave del árbol de trabajo.
             const file = document.getElementById('pathEditor').value;
             // Null representa una eliminación física que todavía hay que registrar en el índice.
             state = model.edit(state, file, null);
@@ -214,7 +214,7 @@
             cursor = 0;
             // Quita la salida de la sesión anterior para empezar con una terminal legible.
             termOut.replaceChildren();
-            // Sincroniza el valor del control con el escenario mostrado antes del siguiente intento.
+            // Vacía el campo después de conservar o descartar la entrada según la acción; no altera el árbol Git.
             cmdInput.value = '';
             printLine('Repositorio de práctica reiniciado.');
             renderUI();
@@ -254,7 +254,7 @@
 
         // Referencias al campo de filtrado y la rejilla del diccionario.
         const dictSearch = document.getElementById("dictSearch");
-        // Conecta dictGrid con el control dictGrid para leer o actualizar la vista.
+        // Referencia el contenedor del diccionario donde se muestran los comandos que coinciden con la búsqueda.
         const dictGrid = document.getElementById("dictGrid");
 
         /** Filtra y renderiza las tarjetas del diccionario según el texto buscado. */

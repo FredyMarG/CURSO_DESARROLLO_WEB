@@ -637,3 +637,8 @@ Rol: IA pedagógica y técnica. Se ampliaron comentarios y formato de los ocho p
 ### H-081 — centro de laboratorios y evaluaciones
 
 Rol: IA pedagógica y técnica. Se organizaron bloques de pistas y casos evaluativos en el centro de laboratorios y las tres evaluaciones; se precisaron vínculos semánticos y distinción entre aprobación automática y evidencia manual. Se mantiene la lógica y los comandos. La ronda HTML abarca los módulos, ejercicios, proyectos, centro de laboratorios y evaluaciones, sin certificar inspección exhaustiva. Pendiente validar este commit y completar CSS/JS, H-082, H-083 y rendimiento. Los commits de proyectos estaban en ejecución al consultar.
+
+
+### H-081 — precisión de comentarios en simuladores de ejercicios
+
+Rol: IA pedagógica y técnica. Se precisaron comentarios en los controladores de terminal, conflictos y rebase y en el CSS de la terminal. Se explican DOM, eventos, persistencia, validación, reset CSS, unidades y distribución. Sin cambios intencionales en instrucciones ejecutables. CI de 5564beb y de los commits de proyectos aprobada; pendiente validar esta revisión y completar archivos locales restantes. H-081 continúa abierto.
