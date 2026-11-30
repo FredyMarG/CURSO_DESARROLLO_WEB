@@ -12,18 +12,21 @@
 }
 
 /* La especificidad y las prioridades sustituyen fondos históricos de las plantillas, no las tarjetas. */
-html:root body {
-    --academy-grid-color: color-mix(in srgb, var(--tech-accent-2, #fb923c) 16%, transparent); /* Reutiliza el acento tecnológico con una intensidad discreta. */
-    --academy-glow-color: color-mix(in srgb, var(--tech-accent-2, #fb923c) 24%, #0b1019); /* Mezcla la luz con la base oscura sin perder contraste. */
+html:root:root body {
+    --academy-grid-color: rgba(251, 146, 60, .29); /* Alternativa naranja para navegadores sin color-mix. */
+    --academy-glow-color: #663a26; /* Alternativa cálida sin mezcla dinámica. */
+    --academy-grid-color: color-mix(in srgb, var(--tech-accent-2, #fb923c) 29%, transparent); /* Reutiliza el acento tecnológico con una intensidad discreta. */
+    --academy-glow-color: color-mix(in srgb, var(--tech-accent-2, #fb923c) 38%, #0b1019); /* Mezcla la luz con la base oscura sin perder contraste. */
+    min-height: 100vh; /* Garantiza que incluso las páginas cortas cubran la ventana. */
     background-color: #0b1019 !important; /* Fija la misma base oscura en todas las vistas que importan esta hoja. */
-    background-image: linear-gradient(180deg, transparent, rgba(11, 16, 25, .94)), linear-gradient(90deg, var(--academy-grid-color) 1px, transparent 1px), linear-gradient(0deg, var(--academy-grid-color) 1px, transparent 1px), radial-gradient(ellipse at var(--academy-glow-x) 20%, var(--academy-glow-color), #0b1019 85%) !important; /* Combina cuadrícula fija y halo cálido o frío según el curso. */
+    background-image: linear-gradient(180deg, transparent, rgba(11, 16, 25, .62)), linear-gradient(90deg, var(--academy-grid-color) 1px, transparent 1px), linear-gradient(0deg, var(--academy-grid-color) 1px, transparent 1px), radial-gradient(ellipse at var(--academy-glow-x, 24%) 20%, var(--academy-glow-color), #0b1019 85%) !important; /* Combina cuadrícula fija y halo cálido o frío según el curso. */
     background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100% !important; /* Mantiene una geometría única de cuadros de 40 píxeles. */
     background-attachment: fixed !important; /* Conserva el patrón durante el desplazamiento. */
     animation: academy-ambient-drift 36s ease-in-out infinite alternate; /* Desplaza lentamente la luz ambiental sin mover el contenido. */
 }
 
 /* Sustituye únicamente los halos decorativos heredados de las vistas anteriores. */
-html:root body > :is(.bg-glow, .glow.glow-1, .glow.glow-2) {
+html:root:root body > :is(.bg-grid-pattern, .bg-glow, .glow.glow-1, .glow.glow-2) {
     display: none !important; /* Evita sumar colores o filtros antiguos al fondo compartido. */
 }
 
@@ -35,7 +38,7 @@ html:root body > :is(.bg-glow, .glow.glow-1, .glow.glow-2) {
 
 /* Mantiene exactamente el mismo fondo estático si el usuario evita animaciones. */
 @media (prefers-reduced-motion: reduce) {
-    html:root body {
+    html:root:root body {
         animation: none; /* Respeta la configuración de accesibilidad del sistema. */
         --academy-glow-x: 50%; /* Centra el halo cuando no se anima. */
     }

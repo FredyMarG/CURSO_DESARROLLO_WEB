@@ -56,6 +56,11 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
 
     /** Comprueba el documento entero sin confundir el scroll previsto dentro de un ejemplo con desbordamiento de página. */
     async function responsive(name) {
+        const ambient = browser().getComputedStyle(page().body); // Comprueba la cascada efectiva del documento real.
+        check('Git: fondo ambiental uniforme en ' + name,
+            ambient.backgroundColor === 'rgb(11, 16, 25)' &&
+            ambient.backgroundSize === '100% 100%, 40px 40px, 40px 40px, 100% 100%' &&
+            ambient.backgroundImage.includes('linear-gradient') && ambient.backgroundImage.includes('radial-gradient'));
         for (const width of [320, 375, 390, 768, 1024, 1366, 1920]) {
             frame.style.width = width + 'px';
             await waitFor('Ancho de ' + name + ': ' + width, () => browser().innerWidth === width);
