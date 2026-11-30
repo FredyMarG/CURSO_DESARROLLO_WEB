@@ -900,3 +900,14 @@ html:root body .git-practice[data-git-lesson] .git-lesson-actions button {
         grid-column: 1 / -1; /* Extiende los mensajes y controles inferiores por toda la tarjeta. */
     }
 }
+
+/* Suprime explícitamente los iconos decorativos del acceso al ejercicio, incluso si otra plantilla los genera. */
+html:root body .git-practice[data-git-lesson] a[href*="Ejercicios/"]::before,
+html:root body .git-practice[data-git-lesson] a[href*="Ejercicios/"]::after {
+    content: none !important; /* Impide que se genere una flecha mediante pseudoelementos. */
+    display: none !important; /* Evita reservar espacio para el icono eliminado. */
+}
+html:root body .git-practice[data-git-lesson] a[href*="Ejercicios/"] {
+    justify-content: center; /* Centra la etiqueta sin el indicador decorativo. */
+    gap: 0; /* Elimina la separación que ocupaba la flecha. */
+}
