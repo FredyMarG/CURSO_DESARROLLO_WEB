@@ -26,9 +26,9 @@ const tracked = new Set(["index.html", "src/app.js", "debug.log", "README.md"]);
 const node = (tag, text) => {
     // createElement recibe el nombre de etiqueta y devuelve un nodo todavía desconectado del documento.
     const element = document.createElement(tag);
-    // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+    // Inserta el resultado como texto para que los patrones y rutas no se interpreten como etiquetas HTML.
     element.textContent = text;
-    // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+    // Devuelve el nodo preparado para que cada llamador elija su ubicación en la interfaz.
     return element;
 };
 
@@ -85,7 +85,7 @@ function inspect() {
             : "Sin regla aplicable";
         // append incorpora los dos spans en orden: ruta y explicación del resultado.
         row.append(node("span", file), node("span", message + " · " + why));
-        // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+        // Entrega la fila con el patrón y su origen a la función que construye la lista de coincidencias.
         return row;
     });
     // Reemplaza el contenido previo de `#igResults` de una sola vez sin usar `innerHTML`.
@@ -113,7 +113,7 @@ function commit() {
 
 /** Descarga un archivo de texto generado en memoria mediante Blob y libera su Object URL tras 1 segundo. */
 function download(name, content) {
-    // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del proyecto.
+    // Detiene la descarga si falta la descripción exigida por el generador de Conventional Commits.
     if (!content) { output.textContent = "Completa la descripción antes de exportar."; return; }
     // Envuelve el texto en un Blob y genera una dirección temporal para descargarlo en memoria.
     const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
@@ -138,13 +138,13 @@ const controls = [
 for (const [title, action] of controls) {
     // Crea un botón nativo por ejemplo para que también se pueda cargar con Enter o Espacio.
     const button = node("button", title);
-    // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
+    // Define una acción independiente para que descargar no envíe el formulario.
     button.type = "button";
-    // Aplica la clase asociada al estado actual para que la vista refleje la decisión.
+    // Reutiliza la clase de los controles del proyecto para mostrar el mismo foco y dimensiones.
     button.className = "btn";
     // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
     button.addEventListener("click", action);
-    // Monta los nodos preparados para que aparezcan en la región correspondiente.
+    // Inserta la descarga junto al resultado que se exportará.
     output.parentElement.append(button);
 }
 

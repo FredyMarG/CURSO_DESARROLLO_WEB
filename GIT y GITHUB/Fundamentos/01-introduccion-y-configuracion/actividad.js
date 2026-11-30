@@ -42,22 +42,22 @@
 
         // Rechaza campos vacíos o compuestos únicamente por espacios.
         if (!textoRecortado) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Devuelve un error de campo obligatorio para que la vista pueda distinguir un nombre vacío de un formato inválido.
             return { valido: false, valor: '', error: 'El nombre no puede estar vacío.' };
         }
         // Rechaza saltos de línea, tabulaciones o caracteres de control que partirían un comando en varias líneas.
         if (PATRON_CONTROL.test(textoOriginal)) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Rechaza controles que podrían partir una instrucción copiada en varias líneas.
             return { valido: false, valor: '', error: 'El nombre no debe incluir saltos de línea ni caracteres de control.' };
         }
         // Rechaza argumentos que comiencen con guion '-' para evitar que Git los interprete como opciones/banderas.
         if (textoRecortado.startsWith('-')) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Devuelve el fallo de nombre para que el generador descarte una cadena que Git podría interpretar como opción.
             return { valido: false, valor: '', error: 'El nombre no debe comenzar con un guion ("-") para evitar inyección de opciones.' };
         }
         // Rechaza comillas tipográficas (‘ ’ “ ”) porque PowerShell las trata como delimitadores de cadena.
         if (PATRON_COMILLAS_TIPOGRAFICAS.test(textoOriginal)) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Orienta hacia delimitadores que las dos consolas del simulador interpretan de forma predecible.
             return { valido: false, valor: '', error: 'Usa comillas rectas estándar en lugar de comillas tipográficas en el nombre.' };
         }
 
@@ -74,22 +74,22 @@
 
         // Rechaza correos vacíos.
         if (!textoRecortado) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Pide completar el correo antes de producir comandos personalizados.
             return { valido: false, valor: '', error: 'El correo no puede estar vacío.' };
         }
         // Rechaza saltos de línea o caracteres de control.
         if (PATRON_CONTROL.test(textoOriginal)) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Impide que el correo introduzca caracteres de control en el bloque de terminal.
             return { valido: false, valor: '', error: 'El correo no debe contener saltos de línea ni caracteres de control.' };
         }
         // Rechaza correos que empiecen por guion '-' para impedir confusión con banderas de ssh-keygen o git.
         if (textoRecortado.startsWith('-')) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Evita generar un argumento que Git pueda leer como una opción.
             return { valido: false, valor: '', error: 'El correo no debe comenzar con un guion ("-").' };
         }
         // Rechaza espacios internos o formato inválido (incluidas comillas rectas/tipográficas o metacaracteres).
         if (!PATRON_CORREO_VALIDO.test(textoRecortado)) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Devuelve un ejemplo de formato aceptado por el simulador para orientar la corrección.
             return { valido: false, valor: '', error: 'Ingresa un correo válido (ejemplo: nombre@dominio.com) sin espacios ni comillas.' };
         }
 
@@ -128,22 +128,22 @@
 
         // Reúne todos los errores de validación encontrados.
         const errores = [];
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del módulo de aprendizaje.
+        // Acumula el error de nombre sin interrumpir la revisión de los demás campos.
         if (!estadoNombre.valido) {
             errores.push(estadoNombre.error);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del módulo de aprendizaje.
+        // Añade el diagnóstico de correo aunque también haya un problema en el nombre.
         if (!estadoCorreo.valido) {
             errores.push(estadoCorreo.error);
         }
-        // Resuelve la decisión por separado porque el efecto depende del estado actual del módulo de aprendizaje.
+        // Comprueba la referencia por separado para mostrar los tres errores en un solo intento.
         if (!ramaValida) {
             errores.push('Selecciona una rama inicial válida (main o master).');
         }
 
         // Si existe cualquier error, NO genera comandos ejecutables y devuelve un aviso claro.
         if (errores.length > 0) {
-            // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
+            // Entrega el resultado inválido al controlador antes de interpolar cualquier valor en los comandos.
             return {
                 valido: false,
                 esEjemplo: false,
@@ -201,7 +201,7 @@
 
     // Exporta las funciones puras cuando el módulo se carga desde Node.js para pruebas unitarias.
     if (typeof module !== 'undefined' && module.exports) {
-        // Actualiza el estado que leerán los siguientes pasos del módulo de aprendizaje.
+        // Expone las funciones puras a Node para probarlas sin construir el DOM.
         module.exports = {
             construirComandosGit,
             validarNombreUsuario,
@@ -255,21 +255,21 @@
 
         // Actualiza por separado el bloque opcional de SSH si existe en el DOM.
         if (salidaSshOpcional) {
-            // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+            // Renderiza el ejemplo de SSH como texto para mostrar las comillas literalmente.
             salidaSshOpcional.textContent = resultado.textoSshOpcional;
         }
 
         // Muestra errores de validación o el estado del bloque generado en #gitCfgWarn.
         if (alertaValidacion) {
-            // Resuelve la decisión por separado porque el efecto depende del estado actual del módulo de aprendizaje.
+            // Selecciona el mensaje de error cuando algún campo impide generar instrucciones personalizadas.
             if (!resultado.valido) {
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Une los diagnósticos de los campos en el orden de validación para mostrar un mensaje completo.
                 alertaValidacion.textContent = resultado.errores.join(' ');
             } else if (resultado.esEjemplo) {
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Anuncia que el ejemplo usa datos de muestra hasta que el estudiante personalice la configuración.
                 alertaValidacion.textContent = 'Mostrando ejemplo pedagógico inicial. Escribe tu nombre y correo reales para generar tus comandos personalizados.';
             } else {
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Confirma que la vista contiene comandos personalizados con argumentos escapados.
                 alertaValidacion.textContent = 'Entradas válidas: comandos personalizados generados con escapado literal.';
             }
         }
@@ -285,7 +285,7 @@
 
     // Expone la función pura en ámbito global únicamente para depuración controlada.
     if (alcanceGlobal) {
-        // Actualiza el estado que leerán los siguientes pasos del módulo de aprendizaje.
+        // Publica el generador en el navegador para que otros controles del módulo puedan reutilizarlo.
         alcanceGlobal.gitModulo01Simulador = { construirComandosGit };
     }
 })(typeof window !== 'undefined' ? window : globalThis);

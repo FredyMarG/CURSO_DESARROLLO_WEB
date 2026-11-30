@@ -92,7 +92,7 @@
                 btn.type = "button";
                 // Asigna la clase común que permite estilizar y localizar las opciones de este caso.
                 btn.className = "opt";
-                // Actualiza el texto visible como texto plano, manteniendo los controles que lo rodean.
+                // Asigna la descripción de la decisión al botón que ejecutará esa alternativa de recuperación.
                 btn.textContent = optText;
                 // Evalúa si el índice pulsado coincide con la respuesta correcta `sc.ans`.
                 btn.onclick = () => {
