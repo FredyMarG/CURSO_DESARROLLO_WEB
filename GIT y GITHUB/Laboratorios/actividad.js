@@ -8,7 +8,7 @@
  *   3. Mostrar el resultado en el botón y anunciarlo en #copy-state.
  * Dependencias: una fila .command con código, botón .copy-btn y la región #copy-state.
  */
-// Un temporizador por botón permite reiniciar el aviso al repetir la copia de una misma orden.
+// WeakMap usa elementos DOM como claves sin impedir que el navegador libere un botón retirado; cada valor identifica su temporizador.
 const copyTimers = new WeakMap();
 // Cada botón conserva su intento vigente y la región común solo anuncia la última acción solicitada.
 const copyAttempts = new WeakMap();
@@ -45,7 +45,7 @@ document.addEventListener('click', async event => {
         return; // Elegir la paleta termina aquí y no activa el portapapeles.
     }
 
-    // Busca si el clic ocurrió dentro de un botón .copy-btn; si no, sale sin hacer nada.
+    // closest busca el botón desde el elemento pulsado y sus ancestros, permitiendo delegar clics incluso sobre un icono interior.
     const button = event.target.closest('.copy-btn');
     // Corta la ejecución cuando el usuario hace clic fuera de los botones de copia.
     if (!button) return;
@@ -66,7 +66,7 @@ document.addEventListener('click', async event => {
     // La región viva comunica el estado pendiente sin exigir que el usuario cambie el foco.
     feedback.textContent = 'Copiando comando…';
 
-    // Intenta copiar con la API asíncrona del portapapeles (requiere HTTPS o localhost).
+    // Intenta Clipboard API; necesita un contexto seguro y puede fallar por permisos o restricciones del navegador.
     try {
         // Escribe el texto plano exacto del guion en el portapapeles del sistema.
         await navigator.clipboard.writeText(code.textContent);

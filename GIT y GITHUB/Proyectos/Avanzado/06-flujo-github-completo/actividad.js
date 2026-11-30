@@ -20,7 +20,7 @@ const kitOut = document.getElementById("kitOut");
 
 // Recalcula el contenido de .gitignore, README.md y los comandos iniciales al cambiar cualquier campo.
 function updateKit() {
-    // Convierte el nombre en slug alfanumérico seguro eliminando caracteres inválidos y guiones extremos.
+    // trim elimina espacios exteriores; toLowerCase normaliza mayúsculas; las expresiones regulares sustituyen caracteres no admitidos y recortan guiones extremos. || aporta un nombre si queda vacío.
     const name = projName.value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "mi-proyecto";
     // Selecciona reglas de exclusión acordes al stack elegido (Node incluye node_modules/ y dist/).
     const ignore = projStack.value === "node"
@@ -45,11 +45,11 @@ git remote add origin https://github.com/tu-usuario/${name}.git
 git push -u origin main`;
 }
 
-// Actualiza la salida en tiempo real cada vez que cambia el nombre o el stack.
+// forEach registra la misma función en ambos controles; input actualiza la vista sin enviar formularios ni crear repositorios.
 [projName, projStack].forEach(el => el.addEventListener("input", updateKit));
 // Conserva un solo temporizador para que una copia anterior no borre el aviso de la siguiente.
 let copyTimer;
-// Identifica el intento más reciente para descartar resultados asíncronos que lleguen tarde.
+// Un contador creciente permite distinguir promesas concurrentes: terminar después no significa haber comenzado después.
 let copyAttempt = 0;
 // Espera el resultado real del portapapeles antes de anunciar éxito.
 document.getElementById("copyKit").onclick = async () => {

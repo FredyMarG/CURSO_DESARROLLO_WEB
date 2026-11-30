@@ -44,8 +44,8 @@
         /* Reinicio global de márgenes, rellenos y modelo de caja */
         * {
             box-sizing: border-box; /* Incluye borde y relleno en las dimensiones para calcular el ancho total de manera predecible. */
-            margin: 0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-            padding: 0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            margin: 0; /* Elimina el margen predeterminado; los componentes establecen después sus separaciones. */
+            padding: 0; /* Elimina el relleno inicial antes de aplicar espacios específicos. */
         }
 
         /* Configuración base del documento */
@@ -114,7 +114,7 @@
         }
         /* Contenedor de botones de acción de la barra superior */
         .nav-actions {
-            display: flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            display: flex; /* Convierte los hijos directos en elementos flexibles distribuidos sobre dos ejes. */
             gap: 10px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
             flex-wrap: wrap; /* Permite reubicar controles en otra fila cuando el ancho es insuficiente. */
         }
@@ -231,7 +231,7 @@
 
         /* Cabecera de la tarjeta: título a la izquierda y píldora a la derecha */
         .card-top {
-            display: flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            display: flex; /* Convierte los hijos directos en elementos flexibles distribuidos sobre dos ejes. */
             justify-content: space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
             align-items: flex-start; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
             gap: 8px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */

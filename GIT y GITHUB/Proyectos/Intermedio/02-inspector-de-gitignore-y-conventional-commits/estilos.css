@@ -12,8 +12,8 @@
         }
         * {
             box-sizing:border-box; /* Incluye borde y relleno en las dimensiones para calcular el ancho total de manera predecible. */
-            margin:0; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
-            padding:0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
+            margin:0; /* Elimina el margen predeterminado; los componentes establecen después sus separaciones. */
+            padding:0; /* Elimina el relleno inicial antes de aplicar espacios específicos. */
         }
         /* Estilos para body */
         body {
@@ -29,7 +29,7 @@
         }
         /* Estilos para .glow */
         .glow {
-            position:fixed; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
+            position:fixed; /* Retira la caja del flujo normal y la fija respecto a su bloque de contención, normalmente el viewport. */
             width:420px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
             height:420px; /* Controla la altura de la caja para reservar sitio al contenido o la decoración. */
             border-radius:50%; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
@@ -53,13 +53,13 @@
         /* Estilos para .wrap */
         .wrap {
             max-width:1100px; /* Acota esta dimensión para que el componente se adapte al espacio disponible y mantenga su proporción. */
-            margin:0 auto; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
+            margin:0 auto; /* Centra horizontalmente la caja con márgenes automáticos cuando hay espacio libre. */
             position:relative; /* Selecciona el contexto de colocación para esta caja y sus desplazamientos. */
             z-index:1; /* Establece el orden de pintado dentro del contexto para situar controles delante de fondos. */
         }
         /* Estilos para .top */
         .top {
-            display:flex; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            display:flex; /* Convierte los hijos directos en elementos flexibles distribuidos sobre dos ejes. */
             justify-content:space-between; /* Reparte el espacio libre en el eje principal del contenedor. */
             align-items:center; /* Alinea los hijos en el eje transversal para que las diferencias de altura no descuadren el grupo. */
             flex-wrap:wrap; /* Permite reubicar controles en otra fila cuando el ancho es insuficiente. */
@@ -102,7 +102,7 @@
         }
         /* Estilos para .grid */
         .grid {
-            display:grid; /* Determina cómo participa la caja y cómo se organizan sus hijos. */
+            display:grid; /* Establece una cuadrícula para organizar los hijos directos en filas y columnas. */
             grid-template-columns:1fr 1fr; /* Reparte el ancho entre columnas y determina cuándo puede reducirse una pista. */
             gap:18px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
             margin-top:16px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */

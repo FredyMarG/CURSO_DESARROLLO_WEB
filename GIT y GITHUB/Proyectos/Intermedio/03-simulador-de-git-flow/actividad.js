@@ -59,11 +59,11 @@
         state = run(git.initial(), ['git init', 'git add .', 'git commit -m "base"']);
         // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del proyecto.
         if (develop() === 'develop') state = run(state, ['git branch develop']);
-        // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
+        // Marca la feature como cerrada en el controlador sin borrar su referencia Git.
         feature = null;
         // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
         hotfix = null;
-        // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
+        // Exige integrar otra funcionalidad antes de generar una nueva publicación MINOR.
         ready = false;
         // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
         version = [1, 0, 0];
@@ -76,7 +76,7 @@
     function operate(id, action) {
         // Registra una reacción al evento del control sin ejecutar la acción durante la carga.
         document.getElementById(id).addEventListener('click', () => {
-            // Protege el recorrido de operaciones del navegador que pueden fallar por permisos o disponibilidad.
+            // Captura errores de precondición o del motor de simulación y los convierte en retroalimentación visible.
             try { render(action()); } catch (error) { render(error.message); }
         });
     }
@@ -118,9 +118,9 @@
         if (!feature) throw new Error('Esta estrategia necesita una feature abierta o ya integró el cambio en trunk.');
         // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
         state = run(state, ['git switch ' + develop(), 'git merge --no-ff ' + feature]);
-        // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
+        // Marca la feature como cerrada en el controlador sin borrar su referencia Git.
         feature = null;
-        // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
+        // Habilita la entrega simulada porque el cambio ya fue integrado.
         ready = true;
         // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
         return 'Feature integrada y lista para preparar la publicación.';
@@ -130,7 +130,7 @@
     operate('btnRelease', () => {
         // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del proyecto.
         if (!ready) throw new Error('Integra una funcionalidad antes de subir MINOR.');
-        // Conserva el orden de los elementos de nextVersion para recorrerlos sin alterar su secuencia.
+        // Incrementa MINOR y reinicia PATCH a cero; MAJOR conserva su valor.
         const nextVersion = [version[0], version[1] + 1, 0];
         // Compone la etiqueta SemVer completa a partir de los tres números de la versión de entrega.
         const tag = 'v' + nextVersion.join('.');
@@ -143,10 +143,10 @@
                 'git switch main', 'git merge --no-ff ' + candidate, 'git switch develop', 'git merge main',
                 'git switch main']);
         }
-        // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
+        // Adopta la versión nueva únicamente después de completar las operaciones previstas.
         version = nextVersion;
-        tags[tag] = state.branches.main;
-        // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
+        tags[tag] = state.branches.main; // Registra la etiqueta simulada asociada al identificador de la punta publicada.
+        // Exige integrar otra funcionalidad antes de generar una nueva publicación MINOR.
         ready = false;
         // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
         return 'Publicación simulada: ' + tag + '.';
@@ -156,7 +156,7 @@
     operate('btnHotfix', () => {
         // Resuelve la decisión por separado porque el efecto depende del estado actual de la demostración del proyecto.
         if (feature || ready) throw new Error('Finaliza la feature pendiente antes de este incidente guiado.');
-        // Conserva el orden de los elementos de nextVersion para recorrerlos sin alterar su secuencia.
+        // Incrementa solo PATCH porque el incidente corrige una versión existente.
         const nextVersion = [version[0], version[1], version[2] + 1];
         // Convierte los números de la nueva versión de parche en la etiqueta que identificará el hotfix.
         const tag = 'v' + nextVersion.join('.');
@@ -174,9 +174,9 @@
         state = run(next, commands);
         // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
         hotfix = name;
-        // Actualiza el estado que leerán los siguientes pasos de la demostración del proyecto.
+        // Adopta la versión nueva únicamente después de completar las operaciones previstas.
         version = nextVersion;
-        tags[tag] = state.branches.main;
+        tags[tag] = state.branches.main; // Registra la etiqueta simulada asociada al identificador de la punta publicada.
         // Entrega al llamador el resultado de esta rama para que pueda actualizar el recorrido.
         return 'Corrección integrada y etiquetada como ' + tag + '.';
     });
