@@ -11,7 +11,7 @@ function lab(t) {
     const root = fs.mkdtempSync(path.join(temp, 'curso-git-lab-'));
     const env = {
         ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: path.join(root, 'config-vacia'),
-        GIT_TERMINAL_PROMPT: '0', GIT_EDITOR: 'true', GIT_CONFIG_COUNT: '0'
+        GIT_TERMINAL_PROMPT: '0', GIT_EDITOR: 'true', GIT_CONFIG_COUNT: '0', GIT_ALLOW_PROTOCOL: 'file', LC_ALL: 'C'
     };
     for (const key of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR', 'GIT_CONFIG',
         'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES']) delete env[key];
@@ -374,4 +374,422 @@ test('worktree y cherry-pick mantienen dos versiones con correcciones selectivas
     assert.equal(git(repo, 'show', 'v2.0.1:novedades.txt'), 'capacidad exclusiva');
     // Retira exclusivamente el árbol temporal tras comprobar que está limpio.
     git(repo, 'worktree', 'remove', maintenance);
+});
+
+// Cada prueba crea un escenario distinto del guion. Los cambios de rama, historial o remoto ocurren en el recinto de lab().
+const modes = ['semiguiada', 'autónoma'];
+
+function localRemote(labState) {
+    const { root, repo, git } = labState;
+    const remote = path.join(root, 'central.git');
+    // El remoto bare guarda referencias sin tener un árbol de trabajo que pueda recibir ediciones accidentales.
+    git(root, 'init', '--bare', '-b', 'main', remote);
+    git(repo, 'remote', 'add', 'origin', remote);
+    git(repo, 'push', '-u', 'origin', 'main');
+    return remote;
+}
+
+function validateLinks(repo) {
+    return spawnSync(process.execPath, [path.join(__dirname, 'check-links.cjs'), '--root', repo], { encoding: 'utf8' });
+}
+
+for (const mode of modes) {
+    const autonomous = mode === 'autónoma';
+
+    test('P01 variante ' + mode + ': separa aportes y verifica el clon', t => {
+        const fixture = lab(t);
+        const { root, repo, git, file, commit } = fixture;
+        file(repo, '.gitignore', '*.tmp');
+        file(repo, 'borrador.tmp', 'anotaciones privadas de la práctica');
+        git(repo, 'add', '.gitignore');
+        commit(repo, 'README.md', '# Manual incompleto');
+        const remote = localRemote(fixture);
+        git(repo, 'switch', '-c', 'docs/bienvenida');
+        const welcome = commit(repo, 'README.md', '# Manual\nBienvenida al equipo', 'docs: completa la bienvenida');
+        git(repo, 'switch', 'main');
+        git(repo, 'merge', '--ff-only', 'docs/bienvenida');
+        assert.equal(git(repo, 'rev-parse', 'HEAD'), welcome);
+        if (autonomous) {
+            git(repo, 'switch', '-c', 'docs/contactos');
+            commit(repo, 'contactos.md', 'Canal general del equipo', 'docs: agrega contactos');
+            git(repo, 'switch', 'main');
+            git(repo, 'merge', '--ff-only', 'docs/contactos');
+        }
+        git(repo, 'push', 'origin', 'main');
+        const clone = path.join(root, 'revisor');
+        git(root, 'clone', remote, clone);
+        assert.equal(git(clone, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'HEAD'));
+        assert.match(git(clone, 'show', 'HEAD:README.md'), /Bienvenida/);
+        assert.equal(git(clone, 'rev-list', '--count', 'HEAD'), autonomous ? '3' : '2');
+        assert.equal(git(clone, 'ls-files', '--', 'borrador.tmp'), '');
+        assert.ok(fs.existsSync(path.join(repo, 'borrador.tmp')));
+    });
+
+    test('P02 variante ' + mode + ': conserva el log local y aplica excepciones', t => {
+        const { repo, git, file, commit } = lab(t);
+        fs.mkdirSync(path.join(repo, 'logs'));
+        const tracked = autonomous ? 'logs/privado.log' : 'logs/antiguo.log';
+        commit(repo, tracked, 'registro ficticio inicialmente rastreado');
+        file(repo, '.gitignore', autonomous ? 'logs/\n!logs/conservar.log' : 'logs/*.log\n!logs/conservar.log');
+        file(repo, 'logs/ruido.log', 'temporal');
+        file(repo, 'logs/conservar.log', 'bitácora de muestra');
+        assert.match(git(repo, 'ls-files', '--', tracked), /\.log$/);
+        // Git no evalúa una excepción dentro de una carpeta excluida: hay que excluir su contenido.
+        if (autonomous) {
+            assert.match(git(repo, 'check-ignore', '-v', 'logs/conservar.log'), /^\.gitignore:1:logs\//);
+            file(repo, '.gitignore', 'logs/*\n!logs/conservar.log');
+        }
+        git(repo, 'rm', '--cached', '--', tracked);
+        git(repo, 'add', '.gitignore', 'logs/conservar.log');
+        git(repo, 'commit', '-m', 'fix: ajusta la politica de registros');
+        assert.equal(git(repo, 'ls-files', '--', 'logs'), 'logs/conservar.log');
+        assert.match(git(repo, 'status', '--short', '--ignored'), /!! logs\/ruido\.log/);
+        assert.ok(fs.existsSync(path.join(repo, tracked)));
+        for (const [type, breaking, message, bump] of [
+            ['fix', false, 'fix: corrige salida', 'PATCH'],
+            ['feat', false, 'feat: agrega informe', 'MINOR'],
+            ['feat', true, 'feat!: retira una opcion publica', 'MAJOR'],
+        ]) {
+            const result = inspector.generateCommit(type, '', message.split(': ')[1], breaking);
+            assert.deepEqual(result, { ok: true, message, bump });
+        }
+    });
+
+    test('P03 variante ' + mode + ': propaga la corrección por las líneas correctas', t => {
+        const fixture = lab(t);
+        const { root, repo, git, commit } = fixture;
+        commit(repo, 'manual.txt', 'manual inicial');
+        git(repo, 'tag', '-a', 'v1.0.0', '-m', 'primera entrega');
+        if (autonomous) localRemote(fixture);
+        git(repo, 'switch', '-c', 'develop');
+        git(repo, 'switch', '-c', 'feature/manual');
+        const improvement = commit(repo, 'ejemplos.txt', 'ejemplo compatible', 'feat: agrega ejemplos');
+        git(repo, 'switch', 'develop');
+        git(repo, 'merge', '--no-ff', '--no-edit', 'feature/manual');
+        if (!autonomous) {
+            git(repo, 'switch', '-c', 'release/1.1.0');
+            commit(repo, 'version.txt', '1.1.0', 'chore: prepara entrega');
+            git(repo, 'switch', 'main');
+            git(repo, 'merge', '--no-ff', '--no-edit', 'release/1.1.0');
+            git(repo, 'tag', '-a', 'v1.1.0', '-m', 'entrega compatible');
+        }
+        git(repo, 'switch', 'main');
+        git(repo, 'switch', '-c', 'hotfix/manual');
+        const fix = commit(repo, 'manual.txt', 'manual corregido', 'fix: corrige el manual');
+        git(repo, 'switch', 'main');
+        git(repo, 'merge', '--no-ff', '--no-edit', 'hotfix/manual');
+        const version = autonomous ? 'v1.0.1' : 'v1.1.1';
+        git(repo, 'tag', '-a', version, '-m', 'parche urgente');
+        if (autonomous) {
+            git(repo, 'push', 'origin', 'main', version);
+            assert.match(git(repo, 'ls-remote', '--tags', 'origin'), /refs\/tags\/v1\.0\.1/);
+            assert.equal(git(repo, 'ls-tree', '--name-only', version, '--', 'ejemplos.txt'), '');
+        }
+        git(repo, 'switch', 'develop');
+        git(repo, 'merge', '--no-ff', '--no-edit', 'main');
+        assert.equal(git(repo, 'show', 'HEAD:manual.txt'), 'manual corregido');
+        git(repo, 'merge-base', '--is-ancestor', improvement, 'develop');
+        git(repo, 'merge-base', '--is-ancestor', fix, version);
+    });
+
+    test('P04 variante ' + mode + ': la integración corresponde al cambio revisado', t => {
+        const fixture = lab(t);
+        const { root, repo, git, run, commit, configure } = fixture;
+        commit(repo, 'README.md', 'Instalación: pendiente\nSeguridad: mantener');
+        const remote = localRemote(fixture);
+        const reviewer = path.join(root, 'revisor');
+        git(root, 'clone', remote, reviewer);
+        configure(reviewer);
+        git(repo, 'switch', '-c', 'docs/propuesta');
+        const first = commit(repo, 'README.md', 'Instalacion: git --version', 'docs: propone instrucciones');
+        git(repo, 'push', 'origin', 'docs/propuesta');
+        git(reviewer, 'fetch', 'origin');
+        assert.match(git(reviewer, 'diff', 'origin/main...origin/docs/propuesta'), /^-Seguridad/m);
+        const reviewed = commit(repo, 'README.md', 'Instalacion: git --version\nSeguridad: mantener', 'docs: reincorpora la seccion observada');
+        git(repo, 'push', 'origin', 'docs/propuesta');
+        git(reviewer, 'fetch', 'origin');
+        assert.notEqual(first, reviewed);
+        assert.equal(git(reviewer, 'rev-parse', 'origin/docs/propuesta'), reviewed);
+        if (autonomous) {
+            commit(reviewer, 'README.md', 'Instalacion: comprueba la terminal\nSeguridad: mantener', 'docs: aclara la terminal');
+            assert.equal(run(reviewer, 'merge', '--no-ff', 'origin/docs/propuesta').status, 1);
+            assert.match(git(reviewer, 'ls-files', '-u'), /README\.md/);
+            commit(reviewer, 'README.md', 'Instalacion: comprueba la terminal y ejecuta git --version\nSeguridad: mantener', 'merge: conserva las dos instrucciones');
+        } else {
+            git(reviewer, 'merge', '--no-ff', '--no-edit', 'origin/docs/propuesta');
+        }
+        assert.equal(git(reviewer, 'rev-parse', 'HEAD^2'), reviewed);
+        assert.match(git(reviewer, 'show', 'HEAD:README.md'), /git --version\nSeguridad: mantener/);
+        git(reviewer, 'push', 'origin', 'main');
+        assert.equal(git(reviewer, 'status', '--short'), '');
+    });
+
+    test('P05 variante ' + mode + ': rescata referencias y localiza la regresión', t => {
+        const { repo, git, file, commit } = lab(t);
+        const good = commit(repo, 'estado.txt', 'OK inicial');
+        commit(repo, 'estado.txt', 'OK antes de la regresion');
+        const bad = commit(repo, 'estado.txt', 'ERROR primer fallo');
+        commit(repo, 'estado.txt', 'ERROR segundo fallo');
+        const last = commit(repo, 'estado.txt', 'ERROR actual');
+        git(repo, 'branch', 'respaldo');
+        if (autonomous) {
+            git(repo, 'switch', '-c', 'hotfix', good);
+            commit(repo, 'correccion.txt', 'mitigacion puntual', 'fix: prepara mitigacion');
+            git(repo, 'switch', 'main');
+        }
+        file(repo, 'borrador.txt', 'borrador sin seguimiento');
+        git(repo, 'stash', 'push', '-u', '-m', 'borrador de rescate');
+        git(repo, 'reset', '--hard', 'HEAD~1');
+        assert.equal(git(repo, 'rev-parse', 'HEAD@{1}'), last);
+        git(repo, 'branch', 'rescate', 'HEAD@{1}');
+        git(repo, 'switch', 'rescate');
+        git(repo, 'bisect', 'start', last, good);
+        let report = '';
+        for (let probe = 0; probe < 4 && !report.includes('first bad commit'); probe++) {
+            report = git(repo, 'bisect', git(repo, 'show', 'HEAD:estado.txt').startsWith('OK') ? 'good' : 'bad');
+        }
+        assert.match(report, new RegExp(bad + ' is the first bad commit'));
+        git(repo, 'bisect', 'reset');
+        git(repo, 'stash', 'apply', 'stash@{0}');
+        assert.equal(fs.readFileSync(path.join(repo, 'borrador.txt'), 'utf8').trim(), 'borrador sin seguimiento');
+        assert.match(git(repo, 'stash', 'list'), /borrador de rescate/);
+        if (autonomous) {
+            git(repo, 'cherry-pick', 'hotfix');
+            assert.equal(git(repo, 'show', 'HEAD:correccion.txt'), 'mitigacion puntual');
+        }
+        assert.equal(git(repo, 'rev-parse', 'respaldo'), last);
+    });
+
+    test('P06 variante ' + mode + ': valida la revisión que etiqueta', t => {
+        const fixture = lab(t);
+        const { repo, git, file, commit } = fixture;
+        file(repo, '.gitignore', '.env.ficticio');
+        file(repo, '.env.ficticio', 'TOKEN=DEMO_SIN_VALOR');
+        git(repo, 'add', '.gitignore');
+        commit(repo, 'index.html', '<a href="index.html">Inicio</a>');
+        const remote = localRemote(fixture);
+        git(repo, 'switch', '-c', 'docs/entrega');
+        const failed = commit(repo, 'index.html', '<a href="manual.html">Manual</a>', 'docs: agrega acceso al manual');
+        assert.equal(validateLinks(repo).status, 1);
+        const repaired = commit(repo, 'manual.html', '<title>Manual</title>', 'fix: incorpora el destino');
+        assert.notEqual(repaired, failed);
+        git(repo, 'switch', 'main');
+        if (autonomous) commit(repo, 'FAQ.md', '# Preguntas independientes');
+        git(repo, 'merge', '--no-ff', '--no-edit', 'docs/entrega');
+        assert.equal(validateLinks(repo).status, 0);
+        git(repo, 'tag', '-a', 'v1.1.0', '-m', 'publica el manual compatible');
+        const released = git(repo, 'rev-parse', 'HEAD');
+        git(repo, 'push', 'origin', 'main', 'v1.1.0');
+        assert.equal(git(remote, 'rev-parse', 'v1.1.0^{commit}'), released);
+        assert.equal(git(repo, 'ls-files', '--', '.env.ficticio'), '');
+        if (autonomous) {
+            commit(repo, 'manual.html', '<title>Manual revisado</title>', 'fix: corrige titulo');
+            assert.equal(validateLinks(repo).status, 0);
+            git(repo, 'tag', '-a', 'v1.1.1', '-m', 'parche de documentacion');
+            assert.equal(git(repo, 'rev-parse', 'v1.1.0^{commit}'), released);
+            assert.notEqual(git(repo, 'rev-parse', 'v1.1.1^{commit}'), released);
+        }
+    });
+
+    test('P07 variante ' + mode + ': distingue los fallos por causa y SHA', t => {
+        const { root, repo, git, commit } = lab(t);
+        const baseline = commit(repo, 'portal.html', '<a href="portal.html">Portal</a>');
+        assert.equal(validateLinks(repo).status, 0);
+        const defective = commit(repo, 'portal.html', '<a href="guia-omitida.html">Guia</a>');
+        const failure = validateLinks(repo);
+        assert.equal(failure.status, 1);
+        assert.match(failure.stdout, /portal\.html:1: guia-omitida\.html/);
+        if (!autonomous) {
+            assert.notEqual(validateLinks(path.join(root, 'no-es-la-raiz')).status, 0);
+            assert.equal(spawnSync(path.join(root, 'node-inexistente'), []).error?.code, 'ENOENT');
+        }
+        const fixed = autonomous
+            ? commit(repo, 'guia-omitida.html', '<title>Guia de la entrega</title>', 'fix: incorpora recurso omitido')
+            : commit(repo, 'portal.html', '<a href="portal.html">Portal</a>', 'fix: restablece el destino');
+        assert.equal(new Set([baseline, defective, fixed]).size, 3);
+        assert.equal(validateLinks(repo).status, 0);
+        assert.equal(git(repo, 'rev-parse', 'HEAD'), fixed);
+    });
+
+    test('P08 variante ' + mode + ': verificación remota del parche selectivo', t => {
+        const fixture = lab(t);
+        const { root, repo, git, commit } = fixture;
+        const old = commit(repo, 'manual.txt', autonomous ? 'Instalador: omite paso esencial' : 'Manual: instalcion');
+        git(repo, 'branch', 'mantenimiento', old);
+        git(repo, 'tag', '-a', 'v1.0.0', '-m', 'version anterior');
+        const exclusive = autonomous ? 'instalador-nuevo.txt' : 'novedades.txt';
+        commit(repo, exclusive, 'mejora exclusiva de la linea 2');
+        git(repo, 'tag', '-a', 'v2.0.0', '-m', 'version nueva');
+        const remote = localRemote(fixture);
+        const worktree = path.join(root, 'mantenimiento');
+        git(repo, 'worktree', 'add', worktree, 'mantenimiento');
+        const text = autonomous ? 'Instalador: documenta el paso esencial' : 'Manual: instalacion';
+        const fix = commit(repo, 'manual.txt', text, 'fix: corrige las instrucciones');
+        git(worktree, 'cherry-pick', fix);
+        git(repo, 'tag', '-a', 'v2.0.1', '-m', 'correccion nueva');
+        git(worktree, 'tag', '-a', 'v1.0.1', '-m', 'correccion anterior');
+        git(repo, 'push', 'origin', 'main', 'mantenimiento', 'v1.0.0', 'v1.0.1', 'v2.0.0', 'v2.0.1');
+        const clone = path.join(root, 'verificacion');
+        git(root, 'clone', remote, clone);
+        assert.equal(git(clone, 'show', 'v1.0.1:manual.txt'), text);
+        assert.equal(git(clone, 'show', 'v2.0.1:manual.txt'), text);
+        assert.equal(git(clone, 'ls-tree', '--name-only', 'v1.0.1', '--', exclusive), '');
+        assert.equal(git(clone, 'ls-tree', '--name-only', 'v2.0.1', '--', exclusive), exclusive);
+        assert.equal(git(clone, 'rev-parse', 'v1.0.0^{commit}'), old);
+        assert.notEqual(git(clone, 'rev-parse', 'origin/mantenimiento'), git(clone, 'rev-parse', 'origin/main'));
+        git(repo, 'worktree', 'remove', worktree);
+    });
+}
+
+test('retos de Fundamentos, Configuración e Historial: estados del índice, error de clave y referencia', t => {
+    const { repo, git, run, commit, file } = lab(t);
+    const first = commit(repo, 'README.md', 'original');
+    file(repo, 'README.md', 'version preparada');
+    git(repo, 'add', 'README.md');
+    file(repo, 'README.md', 'version pendiente');
+    assert.match(git(repo, 'status', '--short'), /^MM README\.md$/);
+    git(repo, 'commit', '-m', 'docs: registra la version preparada');
+    const after = git(repo, 'rev-parse', 'HEAD');
+    assert.equal(git(repo, 'show', 'HEAD:README.md'), 'version preparada');
+    assert.match(git(repo, 'diff', '--', 'README.md'), /\+version pendiente/);
+    assert.equal(git(repo, '-c', 'user.name=Temporal', 'config', '--get', 'user.name'), 'Temporal');
+    assert.equal(git(repo, 'config', '--local', '--get', 'user.name'), 'Estudiante del laboratorio');
+    const missing = run(repo, 'config', '--get', 'curso.clave-inexistente');
+    assert.equal(missing.status, 1);
+    assert.equal(missing.stdout, '');
+    assert.notEqual(run(repo, 'rev-parse', '--verify', 'HEAD~2').status, 0);
+    assert.equal(git(repo, 'rev-parse', '--verify', 'HEAD~1'), first);
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), after);
+});
+
+test('reto Remotos: publica sin configurar upstream y restablece el seguimiento', t => {
+    const { root, repo, git, run, commit } = lab(t);
+    const sha = commit(repo, 'README.md', 'manual');
+    const bare = path.join(root, 'sin-seguimiento.git');
+    git(root, 'init', '--bare', '-b', 'main', bare);
+    git(repo, 'remote', 'add', 'origin', bare);
+    git(repo, '-c', 'push.autoSetupRemote=false', 'push', 'origin', 'main');
+    assert.notEqual(run(repo, 'rev-parse', '--verify', '@{upstream}').status, 0);
+    git(repo, 'branch', '--set-upstream-to=origin/main', 'main');
+    assert.equal(git(repo, 'rev-parse', '@{upstream}'), sha);
+    assert.match(git(repo, 'branch', '-vv'), /\[origin\/main\]/);
+});
+
+test('reto Ramas: el rechazo ff-only preserva la punta y el merge conserva ambos padres', t => {
+    const { repo, git, run, commit } = lab(t);
+    commit(repo, 'base.txt', 'base común');
+    git(repo, 'switch', '-c', 'feature');
+    const feature = commit(repo, 'manual.txt', 'manual');
+    git(repo, 'switch', 'main');
+    const main = commit(repo, 'indice.txt', 'índice');
+    assert.notEqual(run(repo, 'merge', '--ff-only', 'feature').status, 0);
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), main);
+    git(repo, 'merge', '--no-edit', 'feature');
+    assert.equal(git(repo, 'show', '-s', '--format=%P', 'HEAD'), main + ' ' + feature);
+    assert.equal(git(repo, 'ls-tree', '--name-only', 'HEAD'), 'base.txt\nindice.txt\nmanual.txt');
+});
+
+test('reto Conflictos: aborta un add/add y después integra conservando ambas aportaciones', t => {
+    const { repo, git, run, commit } = lab(t);
+    commit(repo, 'base.txt', 'base');
+    git(repo, 'switch', '-c', 'feature');
+    const incoming = commit(repo, 'config.txt', 'cache=on');
+    git(repo, 'switch', 'main');
+    const before = commit(repo, 'config.txt', 'tema=oscuro');
+    assert.equal(run(repo, 'merge', 'feature').status, 1);
+    assert.deepEqual(git(repo, 'ls-files', '-u').split('\n').map(line => line.split(/\s+/)[2]), ['2', '3']);
+    git(repo, 'merge', '--abort');
+    assert.equal(git(repo, 'status', '--short'), '');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), before);
+    assert.equal(run(repo, 'merge', 'feature').status, 1);
+    commit(repo, 'config.txt', 'tema=oscuro\ncache=on', 'merge: conserva ambas preferencias');
+    assert.equal(git(repo, 'ls-files', '-u'), '');
+    assert.equal(git(repo, 'rev-parse', 'HEAD^2'), incoming);
+    assert.equal(git(repo, 'show', 'HEAD:config.txt'), 'tema=oscuro\ncache=on');
+});
+
+test('reto Recuperación: reset soft conserva el árbol y reflog identifica la punta', t => {
+    const { repo, git, commit } = lab(t);
+    const before = commit(repo, 'app.txt', 'A');
+    const restored = commit(repo, 'app.txt', 'B');
+    git(repo, 'branch', 'respaldo');
+    git(repo, 'reset', '--soft', 'HEAD~1');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), before);
+    assert.equal(git(repo, 'rev-parse', 'HEAD@{1}'), restored);
+    assert.equal(git(repo, 'show', ':app.txt'), 'B');
+    assert.equal(fs.readFileSync(path.join(repo, 'app.txt'), 'utf8').trim(), 'B');
+    git(repo, 'reset', '--soft', 'respaldo');
+    assert.equal(git(repo, 'status', '--short'), '');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), restored);
+});
+
+test('retos Internos y Entrega: objeto inválido y etiqueta de prueba corregida', t => {
+    const { repo, git, run, commit } = lab(t);
+    const first = commit(repo, 'manual.txt', 'contenido inicial');
+    const next = commit(repo, 'manual.txt', 'contenido revisado');
+    assert.notEqual(run(repo, 'cat-file', '-t', 'referencia-inexistente').status, 0);
+    const blob = git(repo, 'rev-parse', 'HEAD:manual.txt');
+    assert.equal(git(repo, 'cat-file', '-t', blob), 'blob');
+    assert.equal(git(repo, 'cat-file', '-p', blob), 'contenido revisado');
+    git(repo, 'tag', '-a', 'v1.0.0', '-m', 'ensayo', first);
+    assert.equal(git(repo, 'rev-list', '-n', '1', 'v1.0.0'), first);
+    git(repo, 'tag', '-d', 'v1.0.0');
+    git(repo, 'tag', '-a', 'v1.0.0', '-m', 'ensayo corregido', next);
+    assert.equal(git(repo, 'cat-file', '-t', 'v1.0.0'), 'tag');
+    assert.equal(git(repo, 'rev-list', '-n', '1', 'v1.0.0'), next);
+});
+
+test('E13: combina dos commits privados y aborta otro rebase conservando su punta', t => {
+    const {root, repo, git, run, commit} = lab(t);
+    const base = commit(repo, 'manual.txt', 'base de práctica');
+    git(repo, 'switch', '-c', 'docs/serie');
+    commit(repo, 'manual.txt', 'primera mejora', 'docs: agrega la sección');
+    commit(repo, 'manual.txt', 'mejora corregida', 'docs: ajusta la sección');
+    commit(repo, 'referencia.md', '# Referencia', 'docs: agrega referencia');
+    git(repo, 'branch', 'respaldo');
+    const editor = path.join(root, 'orden-de-practica.cjs');
+    // Automatiza solo el gesto del estudiante en el editor del plan para probar Git real sin abrir una ventana.
+    fs.writeFileSync(editor, [
+        "const fs = require('node:fs');",
+        "const plan = process.argv[2];",
+        "let pick = 0;",
+        "const source = fs.readFileSync(plan, 'utf8').replace(/^pick /gm, command => ++pick === 2 ? 'fixup ' : command);",
+        "fs.writeFileSync(plan, source);",
+    ].join('\n'));
+    const command = '"' + process.execPath.replaceAll('\\', '/') + '" "' + editor.replaceAll('\\', '/') + '"';
+    git(repo, '-c', 'sequence.editor=' + command, 'rebase', '-i', 'HEAD~3');
+    assert.equal(git(repo, 'rev-list', '--count', base + '..HEAD'), '2');
+    assert.equal(git(repo, 'diff', 'respaldo', 'HEAD'), '');
+    assert.notEqual(git(repo, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'respaldo'));
+    git(repo, 'switch', 'main');
+    commit(repo, 'manual.txt', 'redacción incompatible de main');
+    git(repo, 'switch', 'docs/serie');
+    const before = git(repo, 'rev-parse', 'HEAD');
+    assert.equal(run(repo, 'rebase', 'main').status, 1);
+    assert.match(git(repo, 'ls-files', '-u'), /manual\.txt/);
+    git(repo, 'rebase', '--abort');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), before);
+    assert.equal(git(repo, 'status', '--short'), '');
+});
+
+test('E16 y E20: contrasta comandos equivalentes y separa tres contenidos de una misma ruta', t => {
+    const {repo, git, file, commit} = lab(t);
+    const lines = Array.from({length: 15}, (_, index) => index === 9 ? 'TIMEOUT=10' : 'línea ' + (index + 1));
+    commit(repo, 'config.txt', lines.join('\n'));
+    commit(repo, 'copia.txt', lines.join('\n'));
+    const confirmed = git(repo, 'rev-parse', 'HEAD:config.txt');
+    assert.equal(confirmed, git(repo, 'rev-parse', 'HEAD:copia.txt'));
+    assert.equal(git(repo, 'grep', '-n', 'TIMEOUT'), git(repo, 'grep', '-n', '--', 'TIMEOUT'));
+    assert.equal(git(repo, 'blame', '-L', '10,12', 'config.txt'), git(repo, 'blame', '-L', '10,12', '--', 'config.txt'));
+    lines[9] = 'TIMEOUT=20';
+    file(repo, 'config.txt', lines.join('\n'));
+    git(repo, 'add', '--', 'config.txt');
+    const staged = git(repo, 'rev-parse', ':config.txt');
+    lines[9] = 'TIMEOUT=30';
+    file(repo, 'config.txt', lines.join('\n'));
+    const disk = git(repo, 'hash-object', 'config.txt');
+    assert.equal(new Set([confirmed, staged, disk]).size, 3);
+    assert.match(git(repo, 'diff', '--staged'), /\+TIMEOUT=20/);
+    assert.match(git(repo, 'diff'), /\+TIMEOUT=30/);
+    git(repo, 'fsck');
 });
