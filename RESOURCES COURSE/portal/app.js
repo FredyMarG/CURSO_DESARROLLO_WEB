@@ -1605,6 +1605,30 @@ const modules = [
     desc: "Diagnostica el estado del repositorio y reconoce los objetos internos de Git.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
   },
+  // Actividad del piloto: la ruta canónica enlaza la práctica y conserva su propia clave de progreso.
+  {
+    cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
+    title: "20. Selección de fragmentos con Git", // Identifica la actividad en el portal y buscador.
+    tag: "Git · Fundamentos", // Comunica tecnología y nivel.
+    desc: "Prepara cambios selectivos con git add -p.", // Resume la competencia que se practica.
+    href: "GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html", // Destino relativo válido también sin conexión.
+  },
+  // Actividad del piloto: la ruta canónica enlaza la práctica y conserva su propia clave de progreso.
+  {
+    cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
+    title: "21. Revisión de cambios y Pull Request", // Identifica la actividad en el portal y buscador.
+    tag: "Git · Intermedio", // Comunica tecnología y nivel.
+    desc: "Revisa aportes y comprueba el SHA corregido.", // Resume la competencia que se practica.
+    href: "GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html", // Destino relativo válido también sin conexión.
+  },
+  // Actividad del piloto: la ruta canónica enlaza la práctica y conserva su propia clave de progreso.
+  {
+    cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
+    title: "22. Bisect con revisiones no clasificables", // Identifica la actividad en el portal y buscador.
+    tag: "Git · Avanzado", // Comunica tecnología y nivel.
+    desc: "Investiga regresiones y reconoce resultados ambiguos.", // Resume la competencia que se practica.
+    href: "GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html", // Destino relativo válido también sin conexión.
+  },
   {
     cat: "ejercicios",
     title: "Evaluación integradora de Git",
@@ -1877,6 +1901,22 @@ const modules = [
     tag: "Proyecto Git",
     desc: "Simulador GitHub Flow + SemVer y generador de .gitignore + README.md para tus repos.",
     href: "GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html",
+  },
+  // Actividad del piloto: la ruta canónica enlaza la práctica y conserva su propia clave de progreso.
+  {
+    cat: "proyectos", // Determina el filtro que muestra la tarjeta.
+    title: "07. Auditoría de integración continua", // Identifica la actividad en el portal y buscador.
+    tag: "Proyecto Git", // Comunica tecnología y nivel.
+    desc: "Reproduce y corrige fallos de validación por commit.", // Resume la competencia que se practica.
+    href: "GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html", // Destino relativo válido también sin conexión.
+  },
+  // Actividad del piloto: la ruta canónica enlaza la práctica y conserva su propia clave de progreso.
+  {
+    cat: "proyectos", // Determina el filtro que muestra la tarjeta.
+    title: "08. Mantenimiento de múltiples versiones", // Identifica la actividad en el portal y buscador.
+    tag: "Proyecto Git", // Comunica tecnología y nivel.
+    desc: "Conserva ramas de mantenimiento y traslada correcciones selectivas.", // Resume la competencia que se practica.
+    href: "GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html", // Destino relativo válido también sin conexión.
   },
   {
     cat: "git",
