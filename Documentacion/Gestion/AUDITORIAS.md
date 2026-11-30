@@ -668,3 +668,61 @@ Línea base Chrome: 764 comprobaciones, cero fallos, errores de navegador y recu
 En una prueba adicional con Chrome DevTools Protocol y resolución externa bloqueada, el módulo 02 y la evaluación de Fundamentos abrieron por `file://` con dos columnas a 1440 px y una a 390 px. El visor local del apunte mostró 11 bloques de código a 1440 px. Ninguna de las cinco aperturas registró recursos HTTP(S) en Resource Timing. Las capturas se guardaron en el directorio temporal del equipo y se enlazaron en la entrega.
 
 H-081 permanece abierto por inspección semántica y pedagógica incompleta de archivos propios. H-082 requiere cuenta y repositorio de práctica autorizados. H-083 conserva pendientes los anuncios en lector real, el contraste completo y el zoom real al 200 %. El alcance de la revisión individual y las tareas restantes constan en [INVENTARIO_GIT.md](INVENTARIO_GIT.md) y [TAREAS.md](TAREAS.md). [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+
+## Continuación de la misión integral del piloto — 2026-11-30
+
+Roles de ChatGPT/Codex: IA auditora, técnica, pedagógica, de experiencia de usuario y ejecutora. Inicio de la continuación en `b48026f`, con `main` limpia y tres commits locales sobre `origin/main`. Se conservó el alcance de 135 rutas, incluidas 52 entradas HTML, 20 CSS y 29 JS.
+
+| Hallazgo | Evidencia anterior | Corrección y evidencia |
+|---|---|---|
+| H-081 · P2 | Cuatro controladores concentraban 60 comentarios detectados por el patrón de contenido genérico. | `65d298e` reemplaza los 60 por explicaciones contextuales del código. El diff solo cambia comentarios y el auditor automático pasó de 60 a 0. Queda abierta la acreditación semántica de cada declaración propia. |
+| H-091 · P1 · Reflujo | A 320 px la terminal del E03 alcanzaba 341 px por el ancho mínimo implícito del input. P02 alcanzaba 370 px por una línea extensa del resultado inicial. | `891a3c4` deja encoger el input en Flexbox y permite saltos en el resultado monoespaciado sin cambiar su texto. El barrido posterior pasó 52/52 vistas por `file://` a 320 px. |
+| H-092 · P2 · Visor | El encabezado del visor y el título Markdown competían como `h1`. El renderizador dejaba los niveles 4–6 como sintaxis visible. | `891a3c4` conserva un solo `h1`, interpreta los seis niveles y mantiene las anclas históricas `s-N`. El recorrido verifica `h2#s-1` en los 13 apuntes. |
+| H-093 · P2 · Prerrequisitos | El M03 mostraba `npm install`, `npm start` y `npm test` para clonar y documentar un repositorio. | `d4e8d0a` muestra inspección de remoto e historial con Git y convierte la plantilla a una bitácora de práctica. El flujo de remotos locales forma parte de la suite. |
+| H-094 · P2 · Bisect | Los cuerpos del clasificador tomaban una lectura fallida como prueba de defecto. Faltaba practicar la interrupción con `128`. | `d4e8d0a` devuelve `125` ante lectura fallida e incorpora una variante semiguiada. PowerShell y Git Bash devolvieron 125/0/1 sobre archivos ausente/bueno/malo. Git real conservó el log ante el fallo 128 y `reset` restauró la rama. |
+| H-095 · P2 · Foco | Al resolver la última decisión de la práctica, se deshabilitaba el botón que tenía el foco. | El foco pasa al ejercicio relacionado o al reinicio cuando no existe enlace. Chrome comprueba el foco, recarga y reinicio en M02. |
+| H-096 · P2 · Contraste | Los enlaces del texto en P02/P03/P06 conservaban el azul predeterminado o quedaban sobre una zona ambiental cálida. El texto blanco de acciones sobre coral quedó bajo 4,5:1 en muestras. | Se aclararon los enlaces y subtítulos de Git y se usó texto oscuro para las acciones sobre coral. Se ajustó también la acción Comprobar en E21, sobre fondo cian oscuro con texto claro. |
+| H-097 · P2 · Progreso | Cuando fallaba el acceso a almacenamiento, el índice dejaba el estado de evaluación en blanco. El README no describía el alcance de la exportación del panel. | El HTML incluye un estado inicial legible y el README documenta los cinco estados y las claves independientes. Chrome compara las tres fichas pendientes y luego aprobadas a través del índice. |
+
+El barrido de accesibilidad sobre las 52 páginas verificó un `h1` visible, idioma, destinos de referencias ARIA, IDs duplicados y nombres de controles en el árbol de Chrome. Repitió el reflujo con zoom nativo al 200 %, con densidad del dispositivo forzada a 1 y comprobación de `devicePixelRatio=2` y 321 píxeles CSS de viewport. En las mismas 52 páginas se hicieron 416 avances reales con Tab y un retroceso por vista con Mayús+Tab, a 390 px. Todos los focos observados tenían contorno y estaban dentro del viewport. La muestra cubre los ocho primeros avances por página. Sigue pendiente escuchar anuncios en un lector de pantalla real. [Preferencias de zoom de Chromium](https://chromium.googlesource.com/chromium/src/%2B/lkgr/chrome/browser/ui/zoom/chrome_zoom_level_prefs.cc) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+
+H-095, H-096 y H-097 se implementaron en `a94c7e1`. Se comparó el color calculado del texto con muestras del fondo renderizado en la primera pantalla a 1366 × 900 px, después de desactivar la pintura de texto. En el último barrido las 1 759 muestras visibles de las 52 páginas quedaron sin alertas. Las muestras aplican 4,5:1 a texto normal y 3:1 a texto grande. La prueba deja pendientes controles no textuales, estados alternativos y contenido fuera de la primera pantalla. Los casos de reflujo no requieren el uso de un lector de pantalla para su reproducción.
+
+La versión final del código pasó 964 comprobaciones en Chrome sobre HTTP local con resolución externa bloqueada, sin fallos, errores de navegador ni recursos locales faltantes. Pasaron 15 pruebas de validadores, 3 de progreso, 30 del curso y 43 laboratorios de Git real. Catálogo, sintaxis y enlaces quedaron sin errores, con dos avisos históricos de rutas de plantilla. En dos aperturas por `file://` se inyectó un `SecurityError` al solicitar `localStorage`. El índice conservó «Estado local sin consultar» y M02 avanzó al primer paso correcto en memoria.
+
+### Estado de los apartados de la misión
+
+| Apartado | Resultado comprobado o condición pendiente |
+|---|---|
+| 1. Objetivo | Interfaz y práctica del piloto mejoradas. La aceptación integral sigue abierta. |
+| 2. Autonomía | Implementación, pruebas y commits locales realizados en el alcance autorizado. |
+| 3. Contexto | Documentos de gestión revisados y dos líneas base registradas. |
+| 4. Alcance | Inventario de 13 módulos, 22 ejercicios, 8 proyectos, 12 laboratorios y 3 evaluaciones. Los cambios del curso se concentran en el piloto. |
+| 5. Auditoría por archivo | 135 rutas en el inventario. Verificación estructural de 52 vistas y revisión focalizada de controladores. Pendiente lectura semántica exhaustiva. |
+| 6. Diseño | Cuadrícula, color de acciones, enlaces y fondos revisados en las superficies corregidas. Queda pendiente contraste de todos los estados. |
+| 7. Práctica guiada | Posición, opciones, numeración, acceso relacionado y transiciones comprobadas en los 13 módulos. Foco, persistencia y reinicio adicionales en M02. |
+| 8. Evaluaciones | Una o dos columnas verificadas en los 13 módulos y tres niveles. |
+| 9. CSS | Reglas de práctica consolidadas, reflujo y contraste corregidos en vistas puntuales. Auditoría completa de la cascada pendiente. |
+| 10. Comentarios CSS | Nuevas declaraciones y cambios explicados. Pendiente acreditar la calidad de cada comentario previo. |
+| 11. JavaScript | Montaje, migración, controladores y correctores cubiertos por regresiones seleccionadas. Revisión integral de complejidad y rendimiento pendiente. |
+| 12. Comentarios JavaScript | 60 reemplazos verificados en cuatro archivos. Pendiente revisión de toda línea propia. |
+| 13. HTML | 52 vistas renderizadas y verificadas estructuralmente. Pendiente acreditación manual de toda la semántica y documentación. |
+| 14. Progresión | M03 ajustado a Git y M10 amplía diagnóstico con sus propios prerrequisitos. La relación con cada competencia aún requiere revisión completa. |
+| 15. Cobertura oficial | Contraste de índice, ignore, bisect y PR/Actions. Pendiente revalidar todos los temas del inventario contra sus respectivas fuentes. |
+| 16. Markdown | 13 guías y su paquete local en paridad. Guía avanzada corregida. Pendiente auditoría del formato completo de cada apunte. |
+| 17. Ejercicios | Correctores, equivalencias y persistencia cubiertos en automatización. Revisión de calidad y alternativas por actividad pendiente de completar. |
+| 18. Proyectos | Ocho guías con tres modalidades y rúbricas. Evidencia local de variantes en el registro de laboratorios. Falta la parte alojada. |
+| 19. Laboratorios | 43 casos de Git real y clasificadores nuevos reproducidos en dos consolas. Pendiente cotejar literalmente todos los escenarios por consola. |
+| 20. Simuladores | Suites de estado, historial, conflictos, recuperación y flujos. La fidelidad de cada límite requiere revisión manual. |
+| 21. Organización | 135 rutas, enlaces, catálogo y migración verificados. |
+| 22. Rendimiento | Dos líneas base Chrome registradas. Pendiente medición de coste de animaciones y rendimiento en usuarios. |
+| 23. Accesibilidad | 52 vistas a 320 px y zoom 200 %, muestras de teclado y contraste. Pendiente prueba con lector real y recorrido completo de estados. |
+| 24. Offline | HTTP local con resolución exterior bloqueada y 52 vistas abiertas por `file://`. Las prácticas alojadas requieren conexión y cuenta. |
+| 25. Progreso | Guardado, recarga, reinicio, migración y respaldo del panel verificados en su alcance. Las marcas locales específicas de Git siguen fuera del respaldo del panel. |
+| 26. Hallazgos históricos | H-081 y H-083 avanzaron y siguen abiertos. H-082 cuenta con una secuencia de ejecución y espera autorización. |
+| 27. Pruebas | Validadores y suites locales ejecutados, incluido navegador. |
+| 28. Fases | Se realizaron diagnóstico, intervención, validación e informe de las correcciones. La validación integral del piloto sigue abierta. |
+| 29. Git | Commits locales por bloques en `main`. |
+| 30. Gestión | Evidencia y pendientes registrados en los documentos existentes. |
+| 31. Informe | Estado y cifras documentados, con resultados locales reproducibles. La fase pendiente conserva su detalle. |
+| 32. Ejecución | Se aplicaron y verificaron las correcciones identificadas en esta continuación. |

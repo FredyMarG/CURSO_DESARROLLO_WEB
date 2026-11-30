@@ -255,3 +255,20 @@ Rol: IA pedagógica y técnica. CI satisfactoria en 681fc90, 495ad62, 46f6aeb, b
 | H-083 | Pendiente contraste completo, zoom real al 200 %, cobertura de teclado global y anuncios con lector de pantalla real. La región viva y el reflujo cuentan con comprobación parcial. |
 
 Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
+
+### Continuación de la misión integral — 2026-11-30
+
+| Hallazgo | Evidencia, corrección y estado |
+|---|---|
+| H-081 | Cuatro controladores revisados y 60 comentarios corregidos en `65d298e`; el patrón auditado queda en cero. Pendiente la revisión semántica completa de todos los archivos propios. |
+| H-091 | Reflujo de la terminal E03 y el inspector P02 corregido en `891a3c4`. Barrido de 52 vistas y regresión de los dos casos en Chrome. |
+| H-092 | Encabezados y anclas del visor corregidos en `891a3c4`. Prueba de los 13 apuntes. |
+| H-093 | M03 sustituye referencias de npm en el ejemplo guiado por verificación de Git en `d4e8d0a`. |
+| H-094 | `d4e8d0a` corrige los clasificadores y añade una variante de interrupción. Se comprobaron ambas consolas y el escenario con Git real. |
+| H-095 | El último botón de la práctica transfiere foco al ejercicio relacionado o al control de reinicio. Validación de foco y persistencia en M02. |
+| H-096 | Corregidos enlaces y acciones de bajo contraste en las muestras. Pendiente cubrir la totalidad de estados de interacción y los componentes gráficos. |
+| H-097 | El índice conserva estados legibles cuando falla el almacenamiento. Se documentó el alcance del respaldo. Pendiente la posibilidad de respaldo de todas las claves específicas de Git si se decide como ampliación. |
+| H-082 | Falta un repositorio de práctica aislado y el alcance de operaciones autorizado. Pasos, roles y evidencias preparados en [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). |
+| H-083 | Reflujo al 200 %, barrido estructural y muestreo de teclado completados en 52 vistas. Sigue pendiente el recorrido con lector de pantalla real y la revisión de contraste de todos los estados. |
+
+[Informe por apartado de la misión](AUDITORIAS.md).

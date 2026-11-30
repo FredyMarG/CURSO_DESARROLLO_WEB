@@ -150,3 +150,23 @@ En E13 se automatizó la selección en el editor de secuencia para ejecutar `reb
 ### Validación local del bloque de evaluaciones — 2026-11-30
 
 `node --test scripts/git-labs.test.cjs` ejecutó 42 pruebas en Windows con Git 2.52.0.windows.1 y repositorios desechables. Pasaron las 42 sin omisiones. Para los cambios de contenido, el control de índice e ignore confirma las observaciones del módulo 02 y el caso `bisect skip conserva la incertidumbre entre candidatos` confirma la omisión de una revisión del módulo 10. Esta ejecución acredita los casos automatizados de Git local. H-082 sigue pendiente para las prácticas de GitHub alojado y la reproducción manual literal de cada guía por consola se registra por separado.
+
+### Clasificación y fallo de bisect en Git real — 2026-11-30
+
+La suite pasó 43 pruebas. En el caso nuevo, con tres commits y límites bueno y malo ya registrados, la revisión intermedia era `HEAD`. El programa de prueba devolvió `128`; Git lo informó, conservó esa revisión y dejó `git bisect log` igual. `git bisect reset` restauró `main` y el SHA que tenía antes de empezar.
+
+También se ejecutaron literalmente los cuerpos de los clasificadores del apunte `GIT AVANZADO.md` en Windows PowerShell y Git Bash. Con `sistema.txt` ausente, bien formado con `estado=OK` y bien formado con `estado=ERROR`, ambas consolas devolvieron respectivamente `125`, `0` y `1`. Bash mostró el diagnóstico de archivo ausente. El ensayo se realizó en un directorio temporal y los programas solo leyeron datos de ejemplo.
+
+### H-082 — secuencia de comprobación alojada pendiente de autorización
+
+La cuenta y el repositorio de práctica deben estar autorizados antes de iniciar. Usar un repositorio aislado, datos ficticios, una rama de trabajo y los roles de autor, revisor y administrador que autorice el propietario. El estado actual de todas las filas es **pendiente**.
+
+| Paso | Acción en el entorno autorizado | Resultado y evidencia que registrar |
+|---|---|---|
+| 1. Autenticación | Clonar el repositorio aislado con la URL autorizada. Consultar `git remote -v` para confirmar destino. Crear una rama de práctica y publicar su primer commit. | Protocolo utilizado, alias del remoto, rama publicada y SHA. Omitir URL privada, claves y datos de cuenta del registro público. |
+| 2. PR y revisión | Abrir un pull request de la rama de práctica hacia la rama base autorizada. Hacer que el revisor autorizado deje una observación. Corregirla y publicar de nuevo en la misma rama. | Número o referencia saneada de PR, SHA revisado, SHA corregido y resumen del cambio. Comprobar que el PR sigue la rama publicada. |
+| 3. Acciones | Activar y ejecutar únicamente el flujo autorizado del repositorio aislado. Usar un cambio de ejemplo que haga fallar la comprobación y una corrección posterior que la haga pasar. | SHA de cada ejecución, nombre del trabajo, primer paso fallido y resultado de la corrección. |
+| 4. Regla y merge | Si el alcance lo permite, aplicar en la rama de práctica la regla de revisión y comprobaciones acordada. Intentar la integración con un requisito pendiente y repetir tras completarlo. | Requisito que bloqueó la integración, revisión y comprobación del mismo cambio, estrategia e identificador de merge si se autorizó. |
+| 5. Entrega | Si el alcance lo permite, preparar un borrador de release del repositorio aislado sobre una etiqueta de práctica y comprobar el SHA de destino. La publicación requiere autorización expresa. | Identificador de borrador, etiqueta y commit de destino. Registrar el estado que se observó. |
+
+[Revisiones y reglas de PR](https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests) · [Configuración de GitHub Actions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)

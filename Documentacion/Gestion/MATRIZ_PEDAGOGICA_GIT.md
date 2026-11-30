@@ -249,3 +249,7 @@ Después de completar una ficha, escribe sin consultar la solución qué comando
 | Avanzado · módulo 10, después de ramas, historia y recuperación | Clasificar un resultado de prueba como bueno, malo o no evaluable y diagnosticar una prueba que aborta. | Lámina y apunte distinguen `0`, `1`, `125` y la interrupción fuera del intervalo. El quiz verifica `125` y el laboratorio real conserva incertidumbre al omitir una revisión. Queda pendiente una evidencia individual de diagnóstico de la interrupción. |
 
 El contraste de esta ronda usa los manuales oficiales de [git-add](https://git-scm.com/docs/git-add), [gitignore](https://git-scm.com/docs/gitignore) y [git-bisect](https://git-scm.com/docs/git-bisect).
+
+En M03, el clon se verifica con `git remote -v` y `git log --oneline -5`, después del historial local de M02. La plantilla README describe una bitácora dentro del alcance de Fundamentos.
+
+En M10, la variante semiguiada acredita predicción, diagnóstico, justificación y recuperación ante fallos de la prueba de bisect. El estudiante debe distinguir un archivo ausente (`125`) de un resultado fallido (`1`) y de una interrupción de la automatización (`128`). El ejercicio conserva la comparación de hipótesis y pide verificar el retorno a la rama inicial. [Pruebas en dos consolas y salida observada](EVIDENCIAS_LABS_GIT.md).

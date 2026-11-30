@@ -375,3 +375,21 @@ Rol: IA pedagógica y técnica. CI satisfactoria en 681fc90, 495ad62, 46f6aeb, b
 Los informes proceden de `BROWSER_REPORT` y se compararon con `node scripts/git-pilot-audit.cjs --browser antes.json despues.json`. Chrome headless usa reloj virtual y bloqueo de resolución externa. Los resultados muestran solicitudes y nodos medianos estables, y un incremento de bytes en las dos rutas representativas. La diferencia de tiempos de 0,1 ms no acredita mejora de rendimiento en usuarios. En la revisión posterior, el tamaño en disco de los recursos propios del curso fue 667 792 bytes de HTML, 340 362 de CSS y 617 820 de JS, incluido el paquete offline.
 
 La base estaba limpia y alineada con `origin/main`. Los dos commits de implementación son locales. Se conservaron las rutas, respuestas correctas y claves de progreso. El piloto queda en revisión parcial, con pendientes H-081, H-082 y H-083. [Resultados técnicos](AUDITORIAS.md).
+
+### Continuación de la misión integral — 2026-11-30
+
+La continuación empezó en `b48026f` con árbol limpio. El código verificado termina en `a94c7e1`, después de cuatro commits de comentarios, práctica, reflujo y accesibilidad. Chrome pasó 964 comprobaciones y Node pasó 91 pruebas, de las cuales 43 ejecutan Git real. El inventario conserva 135 rutas. El auditor detecta cero coincidencias de los patrones de comentarios genéricos que antes sumaban 60.
+
+| Indicador en las 81 navegaciones comunes | Base `25cbba5` | Código `a94c7e1` |
+|---|---:|---:|
+| Mediana DOMContentLoaded | 30 ms | 30,1 ms |
+| Mediana de carga | 40 ms | 40,1 ms |
+| Mediana de solicitudes | 17 | 17 |
+| Mediana de bytes transferidos | 228 597 | 228 597 |
+| Mediana de nodos | 137 | 137 |
+| Módulo 02, bytes transferidos | 444 849 | 447 808 |
+| Evaluación de Fundamentos, bytes transferidos | 231 728 | 234 230 |
+
+Se excluyeron de la comparación las dos navegaciones nuevas al índice de evaluaciones. Ambos recorridos usaron Chrome headless con reloj virtual y resolución externa bloqueada. Las medianas de solicitudes y nodos son estables. Los dos ejemplos transfieren más bytes y los tiempos observados no acreditan una mejora de velocidad.
+
+El seguimiento por apartado, el alcance de las muestras y las condiciones de H-081 a H-083 constan en [AUDITORIAS.md](AUDITORIAS.md) y [TAREAS.md](TAREAS.md).

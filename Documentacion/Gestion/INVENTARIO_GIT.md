@@ -174,3 +174,23 @@ El inventario automático recorrió las 135 rutas y comprobó que sus contenidos
 | `Evaluaciones/fundamentos.html`, `Evaluaciones/intermedio.html` y `Evaluaciones/avanzado.html` | Entradas de las fichas de nivel. Enlazan la misma hoja y motor. Chrome verificó por separado el grid, el solucionario plegado y el reinicio de cada ficha. |
 
 Se amplió `scripts/git-browser-cases.cjs` como soporte de verificación. Esta ronda conservó las 135 rutas del piloto.
+
+### Archivos con inspección focalizada adicional — 2026-11-30
+
+| Archivo o componente | Responsabilidad, dependencia y resultado de esta ronda |
+|---|---|
+| `Fundamentos/01-introduccion-y-configuracion/actividad.js` | Genera y valida comandos de identidad. Se revisaron 19 comentarios de validación, escapado y montaje. No cambió el código ejecutable. |
+| `Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/actividad.js` | Presenta alternativas del modelo de recuperación. Se precisó el vínculo del texto con el botón local. |
+| `Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/actividad.js` | Presenta resultados del inspector y descarga notas. Se revisaron siete comentarios de DOM, salida y exportación. |
+| `Proyectos/Intermedio/03-simulador-de-git-flow/actividad.js` | Coordina políticas y ramas en el motor simulado. Se revisaron 33 comentarios de transiciones, tags, versiones y mensajes. |
+| `Documentacion/actividad.js` | Lee el paquete generado y produce encabezados, tabla de contenidos y anclas. Verificado en Chrome con los 13 apuntes. |
+| `Ejercicios/Fundamentos/03-simulador-terminal-git/estilos.css` | Ajusta el input flexible y preserva el acceso al botón ejecutar a 320 px. |
+| `Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/estilos.css` | Ajusta la apariencia de la tarjeta inicial, los enlaces y la representación visual de los mensajes que exporta el controlador. |
+| `Fundamentos/03-repositorios-remotos-y-github/index.html` | Enseña clonación e inspección con Git y proporciona una plantilla de bitácora. Se revisaron ejemplos, prerrequisitos y recursos locales. |
+| `Documentacion/apuntes/GIT AVANZADO.md` y `Documentacion/docs-data.js` | Guía y paquete de distribución. Se precisaron clasificadores, se añadió variante de interrupción y se comprobó paridad con el paquete. |
+| `Proyectos/estilos.css`, P03/P06 `estilos.css` y `Recursos/CSS/git-ui-utils.css` | Estilos del índice y de proyectos, más utilidad de subtítulo. Se corrigió contraste de etiquetas y enlaces detectado en la muestra. |
+| E21 `estilos.css` | Botón del comprobador de diagnósticos. Se ajustaron borde, fondo y texto tras medir la muestra. |
+| `Recursos/JS/git-lesson.js` | Coordina decisiones, persistencia y feedback. La última decisión transfiere foco al siguiente control activo. |
+| `Evaluaciones/index.html` y `README.md` | Entradas y estados de nivel, descripción de persistencia. Se inspeccionó el estado de respaldo ante almacenamiento denegado. |
+
+El barrido estructural de las 52 entradas HTML verificó idioma, un encabezado principal, referencias ARIA, nombres de controles, imágenes e IDs. Las 135 rutas siguen disponibles y las entradas permanecen en sus niveles.
