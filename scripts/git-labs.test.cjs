@@ -544,11 +544,15 @@ for (const mode of modes) {
         git(repo, 'branch', 'rescate', 'HEAD@{1}');
         git(repo, 'switch', 'rescate');
         git(repo, 'bisect', 'start', last, good);
-        let report = '';
-        for (let probe = 0; probe < 4 && !report.includes('first bad commit'); probe++) {
-            report = git(repo, 'bisect', git(repo, 'show', 'HEAD:estado.txt').startsWith('OK') ? 'good' : 'bad');
+        let candidates = [];
+        for (let probe = 0; probe < 4; probe++) {
+            git(repo, 'bisect', git(repo, 'show', 'HEAD:estado.txt').startsWith('OK') ? 'good' : 'bad');
+            // Las referencias conservan las revisiones comprobadas y permiten ignorar variaciones del mensaje de Git.
+            const passed = git(repo, 'for-each-ref', '--format=%(objectname)', 'refs/bisect/good-*').split(/\r?\n/);
+            candidates = git(repo, 'rev-list', 'refs/bisect/bad', '--not', ...passed).split(/\r?\n/);
+            if (candidates.length === 1) break;
         }
-        assert.match(report, new RegExp(bad + ' is the first bad commit'));
+        assert.deepEqual(candidates, [bad]);
         git(repo, 'bisect', 'reset');
         git(repo, 'stash', 'apply', 'stash@{0}');
         assert.equal(fs.readFileSync(path.join(repo, 'borrador.txt'), 'utf8').trim(), 'borrador sin seguimiento');
