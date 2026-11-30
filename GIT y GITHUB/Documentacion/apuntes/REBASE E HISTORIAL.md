@@ -1,132 +1,192 @@
-# GUÍA DE ESTUDIO — Módulo 07: Rebase e Historial Limpio
+# 07. Rebase e Historial Limpio — Git y GitHub
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Comprende qué hace git rebase frente a git merge, cómo limpiar commits con rebase interactivo (-i) y la regla de oro de no reescribir historia pública.
+> **Nivel:** Intermedio (Módulo 07 de 13)  
+> **Duración estimada:** 60–75 min  
+> **Prerrequisitos:** Haber completado los **Módulos 01–06** (ramas, `merge`, conflictos y recuperación con `reflog`). **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/07-rebase-e-historial-limpio/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+---
 
-## Qué debes poder hacer
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-- **Nivel y dificultad** · Intermedio · alta.
-- **Prerrequisitos** · Ramas divergentes, merges y conflictos.
-- **Objetivo y competencia** · Explicar cómo cambian los commits al reproducir una serie sobre otra base.
-- **Evidencia de aprendizaje** · Anota el identificador de `HEAD` antes del rebase de una rama privada de práctica. Al terminar, `git log --graph --oneline --all` debe mostrar la nueva base. Comprueba el contenido final y compara los identificadores cuando Git haya tenido que recrear commits.
+Al terminar este módulo serás capaz de:
+1. Explicar qué hace `git rebase` internamente (reaplica commits privados sobre una nueva base, generando **nuevos hashes**) y en qué se diferencia de `git merge`.
+2. Aplicar la **regla de oro del rebase**: nunca reescribir commits ya publicados en ramas compartidas (`main` o ramas de equipo).
+3. Ordenar y limpiar commits privados antes de abrir un Pull Request mediante `git rebase -i` (`pick`, `reword`, `squash`, `fixup`, `drop`) y comparar la equivalencia final con `git diff`.
+4. Usar `git push --force-with-lease` con seguridad cuando necesites actualizar una rama **propia** tras un rebase privado.
 
-## 1. ¿Qué hace git rebase?
+### Clasificación de alcance del módulo
 
-`git rebase main` toma los commits de tu rama actual y los **reaplica uno por uno** encima del último commit de `main`, dejando un historial totalmente lineal.
-        
-```bash
-git switch feat/perfil
-git rebase main
-# Si hay conflictos: resuelve, git add ., git rebase --continue
-```
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | Qué es `git rebase <base>`, por qué cambian los hashes, `merge` vs `rebase`, regla de no reescribir historia compartida, rebase interactivo (`pick`, `reword`, `squash`, `fixup`, `drop`), `git rebase --continue` / `--abort`, rama de respaldo previa |
+| **Introducción conceptual** | `git push --force-with-lease` vs `--force`, inversión de *ours* y *theirs* durante un conflicto de rebase, `git range-diff` |
+| **Ampliación opcional** | `git commit --fixup <hash>` + `git rebase -i --autosquash` |
+| **Contenido de módulos posteriores** | Pull Requests y revisión de equipo (Módulo 08), rebase interactivo avanzado y submódulos (Módulo 10) |
 
-## 2. Merge vs Rebase: ¿cuál elegir?
+---
 
-| Criterio | git merge | git rebase |
-| --- | --- | --- |
-| Historial | Conserva bifurcaciones y merge commits | Lineal, limpio, sin merge commits |
-| Hashes de commits | No los modifica | Crea hashes nuevos para los commits movidos |
-| Seguridad en ramas compartidas | Alta | Peligrosa si otros ya bajaron esa rama |
+## 2. ¿Qué es `git rebase` y cómo cambia el grafo?
 
-## 3. La regla de oro del Rebase
+Cuando tu rama `feat/api` nació de `A` y `main` avanzó a `D`, tienes dos formas de actualizar `feat/api`:
+- **`git merge main`:** conserva el punto de bifurcación `A` y crea un commit de fusión con dos padres (`B` y `D`).
+- **`git rebase main`:** toma tus commits privados (`B`, `C`), los **recalcula uno por uno encima de `D`** creando nuevos commits (`B′`, `C′`) con nuevo hash, logrando un historial lineal.
 
-**Nunca hagas rebase sobre una rama pública/compartida (como `main`)** que otras personas ya clonaron o de la que sacaron ramas.
-        Úsalo únicamente sobre **tu rama local personal** antes de abrir un Pull Request.
+> **Analogía:** `merge` es añadir un apéndice al libro explicando cómo se unieron dos borradores; `rebase` es pasar en limpio tus páginas nuevas colocándolas al final de la edición más reciente del libro.
 
-## 4. Rebase interactivo: squash y reword
+---
 
-Si hiciste 4 commits pequeños ("wip", "fix typo", "casi listo"), puedes unirlos en uno solo antes del PR:
-        
-```bash
-git rebase -i HEAD~3
-# En el editor:
-# pick   a1b2c3d feat: crea formulario
-# squash d4e5f60 fix typo
-# squash 071829a ajuste css
-```
+## 3. Regla de oro y seguridad en ramas compartidas
 
-## 5. Evitar merge commits innecesarios al hacer pull
+**Nunca hagas rebase de commits que ya compartiste en `main` o en una rama donde otros trabajan.** Al cambiar los hashes (`B` → `B′`), el historial de tus compañeros queda divergente respecto al tuyo.
 
-```bash
-# Descarga lo remoto y coloca tus commits locales encima
-git pull --rebase origin main
-```
+- Si necesitas actualizar **tu propia rama privada** ya subida a tu fork o rama personal de PR después de limpiarla, usa **`git push --force-with-lease`**: verifica que nadie haya subido commits nuevos encima antes de actualizar la referencia remota.
+- Antes de reescribir una rama importante, crea una referencia temporal de respaldo: `git branch respaldo-antes-rebase`.
 
-        Es muy usado para mantener limpio tu historial antes de hacer push.
+---
 
-## 6. Bonus: copiar un commit puntual con cherry-pick
+## 4. Rebase interactivo (`git rebase -i`): limpiar antes de entregar
 
-¿Necesitas traer un solo fix de otra rama sin fusionar toda la rama?
-        
-```bash
-git switch main
-git cherry-pick <hash-del-commit>
-```
+`git rebase -i HEAD~3` abre tu editor con la lista de los últimos 3 commits (del más antiguo arriba al más reciente abajo) para asignarles una acción:
 
-## 7. Diagrama de flujo del módulo
+| Acción | Qué hace |
+|---|---|
+| `pick` (`p`) | Conserva el commit tal como está |
+| `reword` (`r`) | Conserva los cambios pero te permite editar el mensaje |
+| `squash` (`s`) | Fusiona el commit con el anterior y te deja combinar ambos mensajes |
+| `fixup` (`f`) | Fusiona el commit con el anterior y **descarta** su mensaje (ideal para correcciones menores) |
+| `drop` (`d`) | Elimina por completo ese commit del historial |
+
+---
+
+## 5. Diagrama de decisión: `merge` vs `rebase`
 
 ```mermaid
 flowchart TD
-    A[Identifica la nueva base] --> B[Guarda referencia de respaldo]
-    B --> C[Reproduce los cambios privados]
-    C --> D[Compara contenido y revisiones]
+    A["Tu rama feat/api divergió de main"] --> B{"¿La rama es privada (solo tuya)?"}
+    B -- "No (compartida / main)" --> C["Usa git merge o git revert. Prohibido rebase."]
+    B -- "Sí (privada)" --> D["Crea respaldo: git branch respaldo"]
+    D --> E["git rebase main (o git rebase -i HEAD~n)"]
+    E --> F{"¿Conflicto al reaplicar?"}
+    F -- "Sí" --> G["Editar -> git add -> git rebase --continue (o --abort)"]
+    F -- "No" --> H["Verificar equivalencia con git diff respaldo HEAD"]
 ```
 
-## 8. Práctica guiada paso a paso
+---
 
-1. Abre la terminal integrada de VS Code dentro de una carpeta de práctica.
-2. Ejecuta `git status` antes y después de cada comando para observar cómo cambia el estado.
-3. Prueba los ejemplos de este módulo en una rama temporal antes de aplicarlos a tu repositorio principal.
-4. Verifica los resultados en el **Simulador Interactivo** y en el **Quiz** del módulo.
+## 6. Errores frecuentes y buenas prácticas
 
-## 9. Autoevaluación rápida
+### Errores frecuentes
+1. **Confundir `ours` y `theirs` durante un rebase:** al hacer `git rebase main` estando en `feat/api`, Git coloca primero `HEAD` en `main` (ese es `ours`) y reaplica tus commits encima (`theirs`).
+2. **Hacer `drop` de un commit que contenía código necesario:** verifica siempre el resultado final con `git diff respaldo HEAD`.
+3. **Ejecutar `git rebase` con cambios sin confirmar:** limpia o guarda en `stash` antes de iniciar.
 
-- **1. ¿Qué efecto visual tiene git rebase sobre el historial?**
-  - Respuesta correcta: **Crea un historial lineal reubicando tus commits encima de la rama base** — Correcto: rebase reaplica tus commits sobre la punta de la rama base.
-- **2. ¿Por qué NO debes hacer rebase de main después de que otros ya hicieron pull?**
-  - Respuesta correcta: **Porque cambia los hashes y desincroniza el historial del equipo** — Exacto: reescribir historia pública rompe la sincronía de los demás.
-- **3. En git rebase -i, ¿qué acción une un commit con el anterior?**
-  - Respuesta correcta: **squash** — Correcto: squash fusiona el commit con el previo.
+### Buenas prácticas
+- Crea `git branch respaldo` antes de un `rebase -i` complejo y bórrala con `git branch -D respaldo` solo después de comprobar `git diff respaldo HEAD`.
+- Mantén tus commits atómicos desde el inicio para reducir la necesidad de reescribir.
 
-## 10. Checklist de finalización
+---
 
-- [ ] Comprendí los conceptos clave de **Rebase e Historial Limpio**.
-- [ ] Ejecuté los comandos en terminal sin errores.
-- [ ] Completé el Quiz y el Laboratorio interactivo del módulo.
-- [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
+## 7. Laboratorio real seguro paso a paso (*offline*)
 
-## 11. Práctica interactiva recomendada
-- Practica `squash`, `drop` y limpieza de historial en **Ejercicio 12 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html`).
+### Opción A — Windows PowerShell 5.1
+```powershell
+$ErrorActionPreference = 'Stop'
+$lab = Join-Path $env:TEMP ("lab-git-rebase-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab | Out-Null
+Set-Location $lab
 
-## Reproducir una serie de cambios
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-Un rebase cambia los padres de los commits recreados; cambia por ello su identidad. `git rebase --onto nueva antigua tema` reproduce lo seleccionado tras `antigua` sobre `nueva`. Guarda una rama de respaldo local para comparar y recuperar.
+Set-Content -Path "base.txt" -Value "inicio" -Encoding utf8
+git add base.txt
+git commit -m "chore: base"
 
-### Operaciones y diagnóstico
+# 1. Crea rama privada feat/api con un commit
+git switch -c feat/api
+Set-Content -Path "api.txt" -Value "endpoint v1" -Encoding utf8
+git add api.txt
+git commit -m "feat: agrega endpoint"
 
-En `git rebase -i HEAD~3`, `pick` conserva; `reword` edita el mensaje; `edit` pausa; `squash` combina cambios y permite ajustar mensajes; `fixup` absorbe descartando el mensaje; `drop` quita la entrada. Reordenar puede alterar dependencias. `git commit --fixup <id>` junto a `rebase -i --autosquash` coloca una corrección junto al commit objetivo.
+# 2. Mientras tanto, main avanza con otro archivo
+git switch main
+Set-Content -Path "docs.txt" -Value "guia" -Encoding utf8
+git add docs.txt
+git commit -m "docs: agrega guia"
 
-### Criterio profesional
+# 3. Vuelve a feat/api, crea respaldo y ejecuta rebase sobre main
+git switch feat/api
+git branch respaldo
+git rebase main
+if ($LASTEXITCODE -ne 0) { throw "Falló git rebase" }
 
-Ante un conflicto, inspecciona los archivos, prepara la resolución y usa `--continue`. `--skip` omite el commit actual y puede perder su cambio; `--abort` vuelve al estado previo. Usa `git range-diff` para revisar series equivalentes y sigue las reglas de coordinación si la rama ya fue compartida.
+# 4. Comprueba historial lineal y equivalencia de contenido en api.txt
+git log --oneline --graph --all
+git diff respaldo..HEAD -- api.txt
+```
 
-### Laboratorio y comprobación
+### Opción B — Git Bash / Linux / macOS
+```bash
+set -e
+lab="$(mktemp -d)"
+cd "$lab"
 
-En una rama privada de práctica crea tres commits con contenidos diferenciados. Guarda una rama de respaldo y reordena solo dos independientes. Une una corrección con fixup y compara `git diff respaldo HEAD`, el número de commits y los mensajes. Explica cualquier diferencia en el árbol final.
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-### Reto
+printf "inicio\n" > base.txt
+git add base.txt
+git commit -m "chore: base"
 
-¿Por qué un parche equivalente puede tener otro hash?
+git switch -c feat/api
+printf "endpoint v1\n" > api.txt
+git add api.txt
+git commit -m "feat: agrega endpoint"
 
-### Solucionario del reto
+git switch main
+printf "guia\n" > docs.txt
+git add docs.txt
+git commit -m "docs: agrega guia"
 
-Un commit registra padres, árbol y metadatos. Un padre distinto basta para cambiar la identidad.
+git switch feat/api
+git branch respaldo
+git rebase main
 
-### Referencias oficiales
+git log --oneline --graph --all
+git diff respaldo..HEAD -- api.txt
+```
 
-- [Referencia principal](https://git-scm.com/docs/git-rebase)
-- [Referencia complementaria](https://git-scm.com/docs/git-range-diff)
+---
+
+## 8. Ejercicios, retos y autoevaluación
+
+1. **Predicción:** Tienes 4 commits privados: `c1: formulario base`, `c2: corrige margen`, `c3: agrega etiqueta` y `c4: log temporal de depuración`. ¿Qué acciones de `rebase -i` aplicas para dejar **un solo commit limpio** sin el log temporal?
+2. **Reto práctico:** En el laboratorio anterior, haz un nuevo commit en `feat/api` y practica `git rebase --abort` si provocas un conflicto editando `docs.txt` en ambas ramas.
+3. **Autoevaluación:**
+   - ¿Por qué el hash de un commit cambia después de un `rebase` aunque el archivo editado sea idéntico?
+   - ¿Qué ventaja tiene `git push --force-with-lease` sobre `git push --force`?
+
+---
+
+## 9. Solucionario separado
+
+- **Pregunta 1:** `pick` en `c1`, `fixup` (o `squash`) en `c2` y `c3`, y `drop` en `c4`. Así `c2` y `c3` se absorben en `c1` y `c4` desaparece.
+- **Reto 2:** `git rebase --abort` devuelve `feat/api` y `HEAD` exactamente al estado previo a iniciar el rebase.
+- **Autoevaluación 3:** El hash de un commit incluye su **commit padre** (y marca temporal de commit); al cambiar de padre durante el rebase, el hash cambia necesariamente. `--force-with-lease` protege contra sobrescribir commits ajenos que se hayan subido al remoto después de tu último `fetch`.
+
+---
+
+## 10. Resumen, hoja de referencia y referencias oficiales
+
+| Comando | Uso |
+|---|---|
+| `git rebase main` | Reaplica los commits de la rama actual encima de `main` |
+| `git rebase -i HEAD~n` | Abre el plan interactivo para `pick`, `reword`, `squash`, `fixup`, `drop` |
+| `git rebase --continue` / `--abort` | Continúa tras resolver conflictos o cancela limpiamente |
+| `git push --force-with-lease` | Actualiza una rama propia reescrita verificando el remoto |
+
+- [Documentación oficial de `git-rebase`](https://git-scm.com/docs/git-rebase)
+- [Pro Git — Rewriting History](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History)
+- Práctica interactiva asociada: [Ejercicio 12 — Rebase y Preparación de Pull Requests](../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html)

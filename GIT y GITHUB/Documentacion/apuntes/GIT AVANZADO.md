@@ -1,147 +1,205 @@
-# GUÍA DE ESTUDIO — Módulo 10: Git Avanzado (Bisect, Worktree, Blame y Grep)
+# 10. Git Avanzado (`bisect`, `worktree`, `blame`, `grep`, `cherry-pick` y submódulos)
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Localiza regresiones mediante búsqueda binaria (`git bisect`), audita líneas con `blame`/`grep`, trabaja múltiples ramas simultáneas con `worktree` y combina commits selectivos con `cherry-pick`.
+> **Nivel:** Avanzado (Módulo 10 de 13)  
+> **Duración estimada:** 75–90 min  
+> **Prerrequisitos:** Haber completado **Fundamentos e Intermedio (Módulos 01–09)**: ramas, `merge`, `rebase`, `reflog` y lectura del grafo de commits. **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
-> Esta guía amplía los módulos previos y se practica en `GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html`.
+---
 
-## Qué debes poder hacer
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-- **Nivel y dificultad** · Avanzado.
-- **Prerrequisitos** · Rebase, reflog y lectura de un grafo de commits.
-- **Objetivo y competencia** · Elegir una herramienta de diagnóstico según si buscas un texto, la historia de una línea o el primer cambio defectuoso.
-- **Evidencia de aprendizaje** · Usa `git grep -n` para identificar el archivo afectado. Si conoces una revisión buena y otra defectuosa, usa `git bisect` con una prueba estable y registra el primer commit que satisface el criterio de defecto.
+Al terminar este módulo serás capaz de:
+1. Aislar regresiones en tiempo logarítmico ($O(\log_2 n)$) mediante **búsqueda binaria con `git bisect`** (`start`, `bad`, `good`, `skip`, `run`, `reset`).
+2. Trianguiar evidencia antes de atribuir fallos usando `git grep -n`, `git blame -w -L`, `git show` y `git log -S` / `-G` / `--follow`.
+3. Trabajar dos ramas simultáneamente en carpetas separadas con **`git worktree`**, y copiar commits puntuales entre ramas con **`git cherry-pick`**.
+4. Integrar dependencias fijadas a una revisión exacta mediante **submódulos** (`git submodule add`, `git submodule update --init --recursive`) y limpiar un historial privado con `git rebase -i HEAD~3`.
 
-## 1. Diagnóstico rápido: `git bisect` (búsqueda binaria)
+### Clasificación de alcance del módulo
 
-Cuando una funcionalidad dejó de funcionar entre hace 64 commits y hoy, revisar uno por uno toma 64 pruebas. `git bisect` divide el rango por la mitad en cada paso ($O(\log_2 n)$: máximo ~6 pruebas).
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | `git bisect` (`start`, `bad`, `good`, `skip`, `reset`), `git worktree` (`add`, `list`, `remove`), `git grep -n`, `git blame` (sin confundir última edición con causa), `git cherry-pick` |
+| **Introducción conceptual** | `git bisect run` (código `0` bueno, `125` no evaluable), `git log -S` vs `-G`, `git clean -n`, `git submodule` (`gitlink` modo `160000` y `.gitmodules`), `sparse-checkout` y clones `shallow` |
+| **Ampliación opcional** | `git format-patch`, `git am`, `git archive` |
+| **Contenido de módulos posteriores** | Seguridad y secretos en historial (Módulo 11), CI con GitHub Actions (Módulo 12), objetos internos `blob`/`tree`/`commit` (Módulo 13) |
+
+---
+
+## 2. `git bisect`: búsqueda binaria para localizar regresiones
+
+Si un fallo apareció en algún punto entre hace 64 commits y hoy, revisar uno por uno toma hasta 64 intentos; `git bisect` divide el rango por la mitad en cada paso (**~6 pruebas**):
 
 ```bash
-# 1. Inicia la sesión de búsqueda binaria
 git bisect start
-
-# 2. Marca el estado actual como defectuoso
-git bisect bad
-
-# 3. Marca un commit antiguo donde todo funcionaba
-git bisect good v1.0.0
-
-# 4. Prueba cada commit intermedio y responde:
-git bisect good   # si funciona
-git bisect bad    # si falla
-
-# 5. Al encontrar el primer commit culpable, vuelve a tu rama normal:
+git bisect bad                 # El estado actual falla
+git bisect good <hash-bueno>   # Revisión antigua donde la prueba pasaba
+# Prueba cada punto medio sugerido y responde:
+git bisect good                # o: git bisect bad  (o: git bisect skip si no es evaluable)
+# Al terminar, vuelve siempre a tu rama original:
 git bisect reset
 ```
 
-| Estrategia | Commits a probar (en 128 commits) | Cuándo usarla |
-| --- | --- | --- |
-| Revisión secuencial | Hasta 128 pruebas | Solo si hay 2–4 commits recientes |
-| `git bisect` | Máximo 7–8 pruebas | Historiales medianos o largos |
-| `git bisect run npm test` | Automático | Cuando existe una prueba reproducible |
+- Con **`git bisect run <comando>`**, Git automatiza el proceso: código de salida `0` = *good*, `125` = *skip* (revisión no evaluable), cualquier otro código (`1..127`) = *bad*.
+- **Precaución:** si usas `skip` en varias revisiones seguidas, Git puede devolver un conjunto de candidatos en lugar de un único culpable.
 
-## 2. `git worktree`: dos ramas abiertas sin `stash`
+---
 
-Si estás programando en `feat/ui` y necesitas revisar un bug urgente en `main` sin hacer commits sucios ni `stash`, `worktree` crea una segunda carpeta de trabajo vinculada al mismo `.git`:
+## 3. Triangulación: `grep`, `blame` y `log -S` / `-G`
 
+- **`git grep -n "TEXTO"`:** busca texto exacto con número de línea en archivos rastreados (ignora archivos no rastreados/ignorados).
+- **`git blame -w -L 10,35 app.txt`:** muestra qué commit y autor editaron por última vez cada línea. **No demuestra quién causó el defecto**; es solo un punto de partida para leer el parche completo con `git show <hash>`.
+- **`git log -S "texto"`** busca commits donde cambió el número de apariciones de `"texto"`; **`git log -G "regex"`** busca commits cuyo diff contenga líneas coincidentes con `"regex"`.
+- **`git log --follow -- ruta`** sigue el historial incluso si el archivo fue renombrado.
+
+---
+
+## 4. `git worktree`, `git cherry-pick` y submódulos
+
+### `git worktree`: dos ramas abiertas sin `stash`
 ```bash
-# Desde un repositorio de práctica, crea una rama nueva con base en main
 git worktree add -b hotfix/practica ../curso-hotfix main
-
-# Lista worktrees activos
 git worktree list
-
-# Elimina el worktree al terminar
 git worktree remove ../curso-hotfix
 ```
 
-## 3. `git blame` y `git grep`: auditoría precisa
+### `git cherry-pick <hash>`: copiar un commit puntual
+Aplica el parche de un commit específico sobre la rama actual creando un commit nuevo. Si produce conflicto, resuélvelo igual que en un merge, ejecuta `git add` y termina con `git cherry-pick --continue` (o cancela con `--abort`).
 
-```bash
-# Ver qué commit y autor modificó cada línea de app.js (ignorando espacios)
-git blame -w -L 10,35 app.js
+### Submódulos (dependencias fijadas a un commit exacto)
+Un submódulo enlaza otro repositorio registrando una entrada `gitlink` (modo `160000`) en el árbol y su origen en `.gitmodules`. Para inicializarlo en otro clon se usa `git submodule update --init --recursive`.
 
-# Buscar texto exacto en archivos rastreados por Git (mucho más rápido que buscar en node_modules)
-git grep -n "AbortController"
-```
+---
 
-## 4. `git cherry-pick` y `git reflog`
-
-- `git cherry-pick <hash>` copia un único commit desde otra rama creando un nuevo commit con nuevo hash.
-- `git reflog` registra cada movimiento de `HEAD` localmente (útil para rescatar commits tras un `reset` o `rebase` equivocado).
-
-## 5. Diagrama del flujo de diagnóstico
+## 5. Diagrama de flujo de diagnóstico con `bisect`
 
 ```mermaid
 flowchart TD
-    A[Bug detectado en HEAD] --> B[git bisect start + bad + good]
-    B --> C{¿El commit medio falla?}
-    C -- Sí --> D[git bisect bad]
-    C -- No --> E[git bisect good]
-    D --> F[Primer commit culpable localizado]
-    E --> F
-    F --> G[git bisect reset y corregir]
+    A["Regresión detectada en HEAD"] --> B["git bisect start -> bad HEAD + good <base>"]
+    B --> C["Git sitúa HEAD en el punto medio"]
+    C --> D{"¿Pasa la prueba reproducible?"}
+    D -- "Sí (salida 0)" --> E["git bisect good"]
+    D -- "No evaluable (125)" --> F["git bisect skip"]
+    D -- "Falla" --> G["git bisect bad"]
+    E --> H{"¿Intervalo reducido a 1?"}
+    F --> H
+    G --> H
+    H -- "No" --> C
+    H -- "Sí" --> I["Inspeccionar commit con git show y cerrar con git bisect reset"]
 ```
 
-## 6. Autoevaluación rápida
+---
 
-- **1. ¿Por qué `git bisect` es más rápido que revisar commits uno por uno?**
-  - Porque aplica búsqueda binaria, descartando la mitad del historial en cada comprobación.
-- **2. ¿Qué ventaja ofrece `git worktree` frente a `git stash`?**
-  - Permite tener dos ramas abiertas en carpetas distintas al mismo tiempo sin interrumpir servidores ni editores.
-- **3. ¿Qué debes ejecutar siempre al finalizar una sesión de `git bisect`?**
-  - `git bisect reset` para salir del estado *detached HEAD* y regresar a tu rama.
+## 6. Errores frecuentes y buenas prácticas
 
-## 7. Checklist de finalización
+### Errores frecuentes
+1. **Olvidar `git bisect reset`:** te deja en *Detached HEAD* tras encontrar el culpable.
+2. **Culpar directamente al autor mostrado por `git blame`:** una refactorización de formato o movimiento de línea cambia el autor visible sin introducir el bug.
+3. **Ejecutar `git clean -fd` sin vista previa (`git clean -n`):** borra archivos no rastreados de forma permanente.
 
-- [ ] Probé `git bisect` en una carpeta de práctica desechable.
-- [ ] Listé y eliminé un `worktree` sin errores.
-- [ ] Practiqué `cherry-pick` y `bisect` en el Ejercicio 15 de Git.
+### Buenas prácticas
+- Define primero una prueba reproducible antes de iniciar `git bisect`.
+- Usa `git worktree` en lugar de clonar todo el repositorio cuando necesites comparar o corregir dos ramas en paralelo.
 
-## Investigar antes de corregir
+---
 
-`blame` indica la revisión registrada para una línea, no quién causó un problema. Cruza `git grep -n`, `git show`, `git log --follow -- ruta` y `git diff A B -- ruta`. `log -S` filtra variaciones en el número de apariciones de texto; `log -G` busca líneas cambiadas que coincidan con una expresión.
+## 7. Laboratorio real seguro paso a paso (*offline*)
 
-### Operaciones y diagnóstico
+### Opción A — Windows PowerShell 5.1
+```powershell
+$ErrorActionPreference = 'Stop'
+$lab = Join-Path $env:TEMP ("lab-git-avanzado-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab | Out-Null
+Set-Location $lab
 
-`bisect run` automatiza un veredicto reproducible: 0 indica bueno, 125 indica revisión no evaluable. Con demasiados skips pueden quedar varios candidatos. `cherry-pick` reproduce un cambio en otro linaje; si se detiene, resuelve y continúa o aborta.
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-### Criterio profesional
+# Crea 5 commits: 1..2 buenos ("OK"), 3..5 malos ("ERROR")
+foreach ($i in 1..5) {
+    $contenido = if ($i -le 3) { "estado=OK paso=$i" } else { "estado=ERROR paso=$i" }
+    Set-Content -Path "sistema.txt" -Value $contenido -Encoding utf8
+    git add sistema.txt
+    git commit -m "chore: paso $i"
+}
 
-Usa `git clean -n` como vista previa en una práctica; no presupongas que los archivos mostrados están recuperables. `git archive` empaqueta un snapshot. `format-patch` y `am` transportan cambios con metadatos de commits. Submodules enlazan otra revisión; sparse-checkout limita las rutas materializadas; un clon shallow limita historial y puede impedir análisis profundos.
+$bueno = (git rev-list --max-parents=0 HEAD)
+git bisect start
+git bisect bad HEAD
+git bisect good $bueno
+# Prueba automatizada en PowerShell (0 si contiene estado=OK, 1 si no)
+git bisect run powershell -NoProfile -Command "if ((Get-Content sistema.txt -Raw) -match 'estado=OK') { exit 0 } else { exit 1 }"
+git bisect reset
 
-### Laboratorio y comprobación
+# Worktree temporal y limpieza
+git worktree add -b hotfix/aislado (Join-Path $lab "wt-hotfix") main
+git worktree list
+git worktree remove (Join-Path $lab "wt-hotfix")
+```
 
-Prepara commits con una prueba que pasa en los dos primeros y falla en los siguientes. Localiza la regresión con bisect, prueba un skip intermedio y termina con `git bisect reset`. Usa un worktree con rama nueva para reproducir una corrección aislada y tráela a otra rama mediante cherry-pick. Comprueba qué commits y archivos cambiaron.
+### Opción B — Git Bash / Linux / macOS
+```bash
+set -e
+lab="$(mktemp -d)"
+cd "$lab"
 
-### Reto
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-¿Qué haces si no hay un único culpable tras saltar revisiones?
+for i in 1 2 3 4 5; do
+    if [ "$i" -le 3 ]; then
+        printf "estado=OK paso=%s\n" "$i" > sistema.txt
+    else
+        printf "estado=ERROR paso=%s\n" "$i" > sistema.txt
+    fi
+    git add sistema.txt
+    git commit -m "chore: paso $i"
+done
 
-### Solucionario del reto
+bueno="$(git rev-list --max-parents=0 HEAD)"
+git bisect start
+git bisect bad HEAD
+git bisect good "$bueno"
+git bisect run grep -q "estado=OK" sistema.txt
+git bisect reset
 
-Informa el conjunto de candidatos y adapta la prueba para reducir las revisiones no evaluables.
+git worktree add -b hotfix/aislado "$lab/wt-hotfix" main
+git worktree list
+git worktree remove "$lab/wt-hotfix"
+```
 
-## Dependencias versionadas con submódulos
+---
 
-Un submódulo es otro repositorio. El proyecto principal registra una revisión exacta mediante una entrada del árbol de tipo `gitlink`. El archivo `.gitmodules` describe cómo localizar y clonar la dependencia. Esta separación permite repetir una compilación sin asumir que la rama más nueva de la dependencia es compatible.
+## 8. Ejercicios, retos y autoevaluación
 
-1. Crea un repositorio pequeño para la biblioteca y otro para la aplicación, ambos independientes. Confirma primero un archivo en cada uno.
-2. Prepara un remoto de práctica controlado para la biblioteca. `git submodule add URL biblioteca` registra la URL y la ruta y prepara los cambios en el repositorio principal. Sustituye `URL` por el remoto del ejercicio. Usa un remoto propio de GitHub si eliges practicar en línea.
-3. Compara `git diff --cached` y `git ls-files --stage -- biblioteca`. La entrada de la biblioteca usa el modo `160000`. Confirma el cambio y comprueba que `git submodule status` muestra la revisión fijada.
-4. En otro clon del proyecto principal, `git submodule update --init --recursive` inicializa y coloca la dependencia en la revisión que registró el proyecto.
+1. **Análisis:** Durante un `git bisect`, usas `git bisect skip` en dos commits que no compilaban y al final no queda un único culpable sino dos candidatos. ¿Cómo procedes?
+2. **Reto práctico:** En el laboratorio, crea una rama `parche` con dos commits y usa `git cherry-pick` para traer **solo el segundo commit** a `main`.
+3. **Autoevaluación:**
+   - ¿Qué código de salida debe devolver un script de `git bisect run` para indicar que un commit no es evaluable (*skip*)?
+   - ¿Qué ventaja ofrece `git worktree` frente a `git stash`?
 
-Si necesitas actualizar la biblioteca, revisa sus cambios y prepara nuevamente la ruta del submódulo en el proyecto principal. Verifica origen y revisión de cualquier dependencia antes de ejecutar su código.
+---
 
-## Historial de una rama privada
+## 9. Solucionario separado
 
-Primero domina el rebase simple del módulo 07. En una copia con tres commits privados, reserva una rama de respaldo. `git rebase -i HEAD~3` permite revisar las tres operaciones que se aplicarán. Con `reword` cambias un mensaje, con `fixup` incorporas una corrección al commit anterior. Compara `git diff respaldo HEAD` para comprobar si el contenido final sigue igual y `git log --oneline` para revisar el historial nuevo.
+- **Pregunta 1:** Documentas el intervalo de candidatos restantes (`#a..#b`), revisas manualmente con `git show` qué cambió en cada uno o ajustas el script de prueba para evaluar solo el módulo afectado.
+- **Reto 2:** `git cherry-pick <hash-del-segundo-commit>` crea un nuevo commit en `main` con únicamente esos cambios.
+- **Autoevaluación 3:** El código **`125`** indica *skip*. `git worktree` permite tener dos ramas abiertas simultáneamente en carpetas distintas sin interrumpir tu editor ni guardar borradores en el stash.
 
-### Referencias oficiales
+---
 
-- [Referencia principal](https://git-scm.com/docs/git-bisect)
-- [Referencia complementaria](https://git-scm.com/docs/git-log)
-- [Submódulos de Git](https://git-scm.com/docs/gitsubmodules)
-- [Rebase](https://git-scm.com/docs/git-rebase)
+## 10. Resumen, hoja de referencia y referencias oficiales
+
+| Comando | Uso |
+|---|---|
+| `git bisect start / bad / good / reset` | Búsqueda binaria de regresiones |
+| `git worktree add / list / remove` | Múltiples directorios de trabajo en un mismo repo |
+| `git grep -n` / `git blame -w -L` | Búsqueda rápida y trazado por línea |
+| `git cherry-pick <hash>` | Reaplica un commit específico en la rama actual |
+| `git submodule update --init --recursive` | Inicializa dependencias fijadas como `gitlink` |
+
+- [Documentación oficial de `git-bisect`](https://git-scm.com/docs/git-bisect)
+- [Documentación oficial de `git-worktree`](https://git-scm.com/docs/git-worktree)
+- [Documentación oficial de `gitsubmodules`](https://git-scm.com/docs/gitsubmodules)
+- Práctica interactiva asociada: [Ejercicio 15 — Cherry-pick y Git Bisect](../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html)

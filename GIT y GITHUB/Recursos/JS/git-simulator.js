@@ -1,56 +1,90 @@
-/* Modelo didáctico de snapshots completos por ruta. No ejecuta procesos. */
+/**
+ * Propósito: Motor didáctico compartido de simulación de Git en memoria (`CursoGit`).
+ * Responsabilidades: Modelar working directory (`disk`), staging (`index`), commits (`commits`),
+ * ramas (`branches`), `HEAD` (simbólico o `detached`), `reflog`, `stashes`, conflictos de `merge`/`rebase`/`cherry-pick`
+ * y remoto simulado (`origin` / `tracking`), validando nombres de ramas/archivos e interpretando comandos
+ * explícitamente soportados sin ejecutar procesos del sistema operativo.
+ * Dependencias: Ninguna externa; funciona tanto en el navegador (`window.CursoGit`) como en Node.js (`module.exports`).
+ */
 (function (root) {
+    // Activa el modo estricto para detectar errores de alcance y asignaciones inválidas.
     'use strict';
 
-    // Estas rutas son material de práctica. El disco simulado nunca lee archivos del equipo.
+    // Estas rutas son material de práctica inicial; el disco simulado nunca lee archivos reales del equipo.
     const original = { 'index.html': '<h1>Portada</h1>', 'app.js': 'const version = 1;' };
-    // Una propiedad heredada no representa un archivo ni una rama.
+    // Verifica propiedad propia para evitar colisiones con claves heredadas de `Object.prototype` (p. ej. `toString`).
     const own = (files, name) => Object.hasOwn(files, name);
-    // Ordenar las entradas evita que el orden en que se prepararon las rutas cambie la comparación del snapshot.
+    // Ordenar las entradas evita que el orden de inserción altere la comparación entre dos snapshots.
     const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
-    // La unión de rutas permite descubrir eliminaciones, que no aparecen en el mapa de destino.
+    // La unión ordenada de claves permite detectar archivos eliminados que ya no existen en el mapa destino.
     const routes = (...maps) => [...new Set(maps.flatMap(map => Object.keys(map)))].sort();
 
-    /** Crea un escenario nuevo. Las copias de disco y de índice evolucionan de forma independiente. */
+    /**
+     * Crea un escenario nuevo sin inicializar (`git init` pendiente).
+     * @returns {object} Estado inicial con copias independientes de disco, índice, ramas, reflog y stashes.
+     */
     function initial() {
         return { initialized: false, branch: 'main', branches: { main: null }, detached: null,
             disk: { ...original }, index: {}, commits: {}, serial: 0, viewedLog: false,
             reflog: [], stashes: [], merge: null, rewrite: null, origin: null, tracking: null };
     }
 
-    /** Resuelve HEAD mediante la rama activa o mediante el commit directo en estado detached. */
+    /**
+     * Resuelve el identificador de commit al que apunta `HEAD` (por rama activa o en modo detached).
+     * @param {object} state Estado del repositorio simulado.
+     * @returns {string|null} Hash simbólico del commit actual o `null` si aún no hay commits.
+     */
     function head(state) {
         return state.branch === null ? state.detached : state.branches[state.branch];
     }
 
-    /** Devuelve los archivos del commit elegido. Antes del primer commit no hay snapshot base. */
+    /**
+     * Devuelve el mapa de archivos del commit elegido (o un objeto vacío antes del primer commit).
+     * @param {object} state Estado del repositorio simulado.
+     * @param {string|null} [id=head(state)] Identificador del commit a inspeccionar.
+     * @returns {object} Mapa `{ ruta: contenido }` del snapshot solicitado.
+     */
     function snapshot(state, id = head(state)) {
         return state.commits[id]?.files || {};
     }
 
-    /** Recorre los padres visibles desde HEAD. El conjunto visited evita mostrar dos veces un ancestro común. */
+    /**
+     * Recorre los padres visibles desde `HEAD` en orden preorden, evitando visitar dos veces ancestros comunes.
+     * @param {object} state Estado del repositorio simulado.
+     * @returns {object[]} Lista ordenada de commits alcanzables desde `HEAD`.
+     */
     function history(state) {
         const result = [];
         const pending = [head(state)];
         const seen = new Set();
         while (pending.length) {
-            const id = pending.shift(); // Saca una referencia pendiente para poder visitar luego sus padres.
-            if (!id || seen.has(id)) continue;
+            const id = pending.shift(); // Saca la siguiente referencia pendiente para visitar sus padres.
+            if (!id || seen.has(id)) continue; // Omite referencias vacías o commits ya visitados en merges.
             const commit = state.commits[id];
             result.push(commit);
             seen.add(id);
-            pending.unshift(commit.parent, commit.mergeParent); // Conserva el orden de padre principal y padre integrado.
+            pending.unshift(commit.parent, commit.mergeParent); // Conserva prioridad del primer padre antes del mergeParent.
         }
         return result;
     }
 
-    /** Clasifica una comparación de archivo usando los códigos breves que presenta Git. */
+    /**
+     * Clasifica el estado de una ruta entre dos snapshots usando códigos abreviados de Git (` `, `A`, `D`, `M`).
+     * @param {object} before Snapshot base.
+     * @param {object} after Snapshot posterior.
+     * @param {string} file Ruta a comparar.
+     * @returns {string} Código de estado de un carácter.
+     */
     function change(before, after, file) {
         if (before[file] === after[file]) return ' ';
         return !own(before, file) ? 'A' : !own(after, file) ? 'D' : 'M';
     }
 
-    /** Calcula X para HEAD frente a índice y Y para índice frente al árbol de trabajo. */
+    /**
+     * Calcula las líneas de `git status --short`: columna X (`HEAD` vs índice) y columna Y (índice vs disco).
+     * @param {object} state Estado actual del repositorio.
+     * @returns {string[]} Lista de líneas de estado corto; vacía si el árbol está limpio.
+     */
     function status(state) {
         const base = snapshot(state);
         return routes(base, state.index, state.disk).flatMap(file => {
@@ -63,10 +97,16 @@
         });
     }
 
-    /** Resuelve nombres conocidos. HEAD~n recorre el primer padre, que difiere de recorrer todo el grafo. */
+    /**
+     * Resuelve referencias conocidas (`HEAD`, `origin/main`, `HEAD~n`, ramas o hashes explícitos).
+     * @param {object} state Estado del repositorio.
+     * @param {string} name Referencia o revisión a resolver.
+     * @returns {string|null} Identificador del commit resuelto o `null` si no existe.
+     */
     function revision(state, name) {
         if (name === 'HEAD') return head(state);
         if (name === 'origin/main') return state.tracking;
+        // `HEAD~n` recorre exclusivamente el primer padre `n` veces.
         const relative = /^HEAD~([1-9]\d{0,2})$/.exec(name);
         if (relative) {
             let id = head(state);
@@ -77,13 +117,19 @@
         return own(state.commits, name) ? name : null;
     }
 
-    /** Mueve la referencia activa y deja una evidencia previa en el reflog local. */
+    /**
+     * Mueve `HEAD` (o la rama activa) al commit `id` y registra la transición en `reflog`.
+     * @param {object} state Borrador mutable del estado.
+     * @param {string} id Nuevo commit destino.
+     * @param {string} action Descripción corta del movimiento para el reflog.
+     */
     function updateHead(state, id, action) {
         state.reflog.unshift({ before: head(state), after: id, action });
         if (state.branch) state.branches[state.branch] = id;
         else state.detached = id;
     }
 
+    /** Valida nombres de rama seguros siguiendo reglas simplificadas de `git check-ref-format`. */
     function branchName(name) {
         return /^[A-Za-z0-9][A-Za-z0-9./_-]*$/.test(name || '')
             && !name.includes('..') && !name.split('/').some(part =>
@@ -91,13 +137,14 @@
             && name !== 'HEAD' && !own(Object.prototype, name);
     }
 
+    /** Valida nombres de archivo permitidos dentro del disco simulado. */
     function fileName(name) {
         return typeof name === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) && !own(Object.prototype, name);
     }
 
     /**
-     * Interpreta un comando explícitamente soportado. Nunca entrega el texto a una terminal.
-     * @param {object} state Estado validado por el modelo o creado mediante initial.
+     * Interpreta un comando explícitamente soportado. Nunca entrega el texto a una terminal del sistema.
+     * @param {object} state Estado validado por el modelo o creado mediante `initial`.
      * @param {string} raw Texto escrito en la terminal didáctica.
      * @returns {{state: object, ok: boolean, message: string}} Transición y explicación.
      */
@@ -428,20 +475,24 @@
     }
 
     /**
-     * Actualiza solo el árbol de trabajo. null simula una eliminación y no borra la copia preparada.
+     * Actualiza solo el árbol de trabajo. `null` simula una eliminación y no borra la copia preparada.
      * @param {object} state Estado actual.
      * @param {string} file Ruta del archivo de práctica.
      * @param {string|null} value Contenido nuevo o ausencia deliberada.
      * @returns {object} Copia actualizada o entrada intacta si los argumentos son inválidos.
      */
     function edit(state, file, value) {
+        // Rechaza nombres de archivo inválidos o valores que no sean texto ni `null`.
         if (!fileName(file) || (value !== null && typeof value !== 'string')) return state;
+        // Trabaja sobre una copia profunda para mantener inmutabilidad del estado recibido.
         const draft = structuredClone(state);
+        // `null` elimina la entrada del disco simulado; cualquier cadena actualiza su contenido.
         if (value === null) delete draft.disk[file];
         else draft.disk[file] = value;
         return draft;
     }
 
+    // Reúne la API pública compartida entre Node.js (pruebas) y navegador (`window.CursoGit`).
     const api = { initial, execute, edit, history, head, status, snapshot };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.CursoGit = api;

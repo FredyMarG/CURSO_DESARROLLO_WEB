@@ -1,7 +1,17 @@
-/* Dos vistas del mismo ciclo simulado: colaboración y entrega. */
+/**
+ * Propósito: Simulador de flujo de trabajo colaborativo y de entrega continua para los proyectos 04 y 06.
+ * Responsabilidades: Modelar transiciones con control de roles (`Líder`, `Autor`, `Revisor`,
+ * `Responsable de entrega`), validar precondiciones de ramas/PR/CI/tags/releases/hotfix, reconstruir
+ * sesiones desde `localStorage` (`replay`) y renderizar el tablero interactivo en `[data-git-workflow]`.
+ * Dependencias: `CursoGit` (`./git-simulator.js`), DOM (`[data-git-workflow]`) y `localStorage`.
+ * Nota: Dos vistas del mismo ciclo simulado: colaboración (`team`) y entrega.
+ */
 (function (root) {
+    // Activa el modo estricto para evitar variables implícitas.
     'use strict';
+    // Carga el simulador base de Git desde Node (pruebas) o desde `window.CursoGit` (navegador).
     const git = typeof module === 'object' && module.exports ? require('./git-simulator.js') : root.CursoGit;
+    /** Crea el estado inicial limpio del tablero de flujo de trabajo y su repositorio interno. */
     const initial = () => ({
         repo: git.initial(), issue: null, branch: null, remote: null, tracking: null, pr: null,
         check: 'pendiente', review: 'pendiente', conversation: null, release: null, tags: {}, log: [],
@@ -15,6 +25,7 @@
         merge: 'Líder', tag: 'Responsable de entrega', release: 'Responsable de entrega',
         rollback: 'Responsable de entrega', hotfix: 'Responsable de entrega'
     };
+    // Etiquetas legibles que se muestran en el `<select>` de acciones y en el historial de actividad.
     const titles = {
         strategy: 'Elegir estrategia de ramas', init: 'Inicializar repositorio', issue: 'Crear issue',
         activate: 'Activar issue pendiente por número',
@@ -32,18 +43,22 @@
      * @returns {{ok: boolean, state: object, message: string}} Resultado de la transición.
      */
     function operate(state, { role, action, value = '' }) {
+        // Helper local para devolver el estado intacto junto con un mensaje de error claro.
         const fail = message => ({ ok: false, state, message });
+        // Verifica que la acción exista en `titles` y que el rol seleccionado tenga permiso para ejecutarla.
         if (roles[action] !== role || !Object.hasOwn(titles, action)) return fail('Selecciona la acción y el rol que tiene autoridad para ella.');
+        // Limita la entrada opcional a cadenas de hasta 500 caracteres para evitar abusos en memoria/DOM.
         if (typeof value !== 'string' || value.length > 500) return fail('La entrada debe tener como máximo 500 caracteres.');
-        // Las operaciones construyen una copia. Si falla un requisito, el llamador conserva el original.
+        // Las operaciones construyen una copia profunda; si falla un requisito, el llamador conserva el original.
         const next = structuredClone(state);
+        /** Reinicia los campos del ciclo activo al cambiar o iniciar un issue. */
         function startIssue(issue) {
             Object.assign(next, {
                 issue, branch: null, remote: null, tracking: null, pr: null,
                 check: 'pendiente', review: 'pendiente', conversation: null, tagForIssue: null
             });
         }
-        // El modelo Git calcula el efecto. El flujo decide en qué momento y con qué rol permite pedirlo.
+        // El modelo Git calcula el efecto; el flujo decide en qué momento y con qué rol permite pedirlo.
         const gitCommand = command => {
             const result = git.execute(next.repo, command);
             if (!result.ok) return result.message;
@@ -179,14 +194,20 @@
      * @returns {{state: object, journal: object[]}} Estado reconstruido y acciones aceptadas.
      */
     function replay(raw) {
+        // Parte siempre desde un estado limpio inicial.
         let state = initial();
+        // Bitácora depurada con las acciones que superaron la validación al reproducirse.
         const journal = [];
         try {
+            // Parsea el JSON guardado en `localStorage`.
             const saved = JSON.parse(raw);
+            // Acepta solo arreglos de hasta 100 comandos para evitar bloqueos por registros alterados.
             if (Array.isArray(saved) && saved.length <= 100) {
                 for (const command of saved) {
+                    // Ignora entradas nulas o que no sean objetos.
                     if (!command || typeof command !== 'object') continue;
                     const { role, action, value } = command;
+                    // Exige tipos válidos en rol y acción antes de intentar aplicar la transición.
                     if (typeof action !== 'string' || typeof role !== 'string') continue;
                     const entry = { role, action, value };
                     // Se usan las mismas reglas que en pantalla en lugar de confiar en el estado almacenado.
@@ -195,51 +216,73 @@
                 }
             }
         } catch { /* Recupera el estado inicial ante JSON corrupto. */ }
+        // Devuelve el estado reconstruido y la bitácora válida resultante.
         return { state, journal };
     }
 
+    // Expone las funciones puras en CommonJS para pruebas unitarias en Node.js.
     if (typeof module === 'object' && module.exports) module.exports = { initial, operate, replay };
+    // Si no existe `document` (entorno Node), finaliza antes de inicializar la interfaz.
     if (!root.document) return;
+    // Busca el contenedor del simulador de flujo de trabajo en la página.
     const host = document.querySelector('[data-git-workflow]');
     if (!host) return;
+    // Determina si la vista corresponde al modo de colaboración en equipo (`team`) o al flujo de entrega.
     const collaboration = host.dataset.gitWorkflow === 'team';
+    // Clave de almacenamiento local específica para cada variante de vista.
     const key = 'curso_git_workflow_v1_' + host.dataset.gitWorkflow;
     let stored = null;
+    // Lee el historial de acciones persistido sin fallar si el navegador restringe `localStorage`.
     try { stored = localStorage.getItem(key); } catch {}
+    // Reconstruye el estado actual validando cada entrada guardada.
     let { state, journal } = replay(stored);
+
+    /** Crea un elemento HTML con contenido de texto plano (`textContent`). */
     function element(tag, text) {
         const node = document.createElement(tag);
         node.textContent = text;
         return node;
     }
+
+    /** Envuelve un control de formulario dentro de su `<label>` accesible. */
     function field(label, control) {
         const wrapper = element('label', label + ' ');
         wrapper.append(control);
         return wrapper;
     }
+
+    // Construye los controles del formulario del simulador.
     const form = document.createElement('form');
     const role = document.createElement('select');
     const action = document.createElement('select');
     const value = document.createElement('input');
+    // Limita la longitud en el DOM en coherencia con la validación de `operate`.
     value.maxLength = 500;
     value.autocomplete = 'off';
+    // Párrafo de estado accesible para anunciar resultados de acciones.
     const status = element('p', '');
     status.setAttribute('role', 'status');
+    // Bloque `<pre>` que muestra el resumen completo del tablero y el historial.
     const summary = element('pre', '');
     summary.setAttribute('aria-label', 'Estado e historial del proyecto');
+    // Botones de envío y reinicio explícito.
     const submit = element('button', 'Aplicar acción');
     const reset = element('button', 'Reiniciar escenario');
     reset.type = 'button';
+    // Puebla el selector de roles únicos a partir del mapa `roles`.
     for (const author of new Set(Object.values(roles))) role.append(new Option(author, author));
-    // La comparación de políticas tiene su simulador propio. Se conserva la acción en replay
+    // La comparación de políticas tiene su simulador propio; se conserva la acción en `replay`
     // para poder restaurar los registros creados con la interfaz anterior.
     const hidden = collaboration ? new Set(['strategy', 'tag', 'release', 'rollback', 'hotfix']) : new Set(['activate', 'strategy']);
+    // Agrega al `<select>` únicamente las acciones visibles en la vista activa.
     for (const name of Object.keys(roles)) {
         if (!hidden.has(name)) action.append(new Option(titles[name], name));
     }
+
+    /** Renderiza el resumen textual del repositorio, PR, CI, tags, entrega y últimas acciones. */
     function render() {
         const history = git.history(state.repo);
-        // Los datos de issues, conversaciones y commits pueden contener texto escrito por el estudiante.
+        // Los datos de issues, conversaciones y commits pueden contener texto escrito por el estudiante; `textContent` lo mantiene seguro.
         summary.textContent = [
             ...(collaboration ? ['Tablero de issues: ' + (state.issues.map(issue => '#' + issue.id + ' ' + issue.text + ' [' +
                 (issue.closed ? 'cerrado' : issue.id === state.issue?.id ? 'activo' : 'pendiente') + ']').join(' · ') || '(vacío)')] : []),
@@ -257,24 +300,37 @@
             'Actividad:', ...state.log.slice(-12)
         ].join('\n');
     }
+
+    /** Persiste la bitácora de acciones válidas en `localStorage`. */
     function save() {
         try { localStorage.setItem(key, JSON.stringify(journal)); } catch { status.textContent += ' El progreso solo quedó en esta sesión.'; }
     }
+
+    // Ensambla el formulario y lo inserta junto con el resumen y el estado en el contenedor principal.
     form.append(field('Rol', role), field('Acción', action), field('Dato opcional', value), submit, reset);
     host.append(form, summary, status);
+    // Maneja cada transición enviada desde el formulario.
     form.addEventListener('submit', event => {
+        // Evita recargar la página.
         event.preventDefault();
+        // Protege el límite de 100 acciones por sesión.
         if (journal.length >= 100) { status.textContent = 'Escenario lleno. Reinicia para repetir la práctica.'; return; }
+        // Construye la entrada con rol, acción y dato opcional.
         const entry = { role: role.value, action: action.value, value: value.value };
+        // Evalúa las reglas de negocio y de Git sobre el estado actual.
         const result = operate(state, entry);
+        // Informa al usuario el resultado de la operación.
         status.textContent = result.message;
+        // Si falló, conserva el estado anterior sin registrar la acción.
         if (!result.ok) return;
+        // Aplica el nuevo estado, guarda la acción en el diario, limpia el campo y actualiza vista.
         state = result.state;
         journal.push(entry);
         value.value = '';
         save();
         render();
     });
+    // Reinicia el escenario y vacía la bitácora persistida.
     reset.addEventListener('click', () => {
         state = initial();
         journal.length = 0;
@@ -282,5 +338,6 @@
         save();
         render();
     });
+    // Pinta el estado inicial o restaurado al cargar el script.
     render();
 })(globalThis);

@@ -1,133 +1,176 @@
-﻿# GUÍA DE ESTUDIO — Módulo 11: Seguridad, Secretos, .gitignore y Licencias
+﻿# 11. Seguridad, `.gitignore` y Secretos — Git y GitHub
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Protege repositorios frente a filtraciones de credenciales, corrige archivos rastreados indebidamente y gestiona `.gitignore`, archivos binarios (LFS) y licencias de software.
+> **Nivel:** Avanzado (Módulo 11 de 13)  
+> **Duración estimada:** 60–75 min  
+> **Prerrequisitos:** Haber completado los **Módulos 01–10** (`.gitignore`, `git rm --cached`, remotos y reescritura de historial). **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
-> Practica la auditoría de reglas en `GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html`.
+---
 
-## Qué debes poder hacer
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-- **Nivel y dificultad** · Avanzado.
-- **Prerrequisitos** · Índice, referencias remotas e historial publicado.
-- **Objetivo y competencia** · Distinguir una regla de exclusión, un archivo rastreado y una credencial comprometida.
-- **Evidencia de aprendizaje** · Con un `.env` ficticio, usa `git check-ignore -v --no-index -- .env` para ver la regla aplicable y `git ls-files -- .env` para comprobar por separado si está rastreado. Que exista una regla no implica que el archivo haya salido del historial.
+Al terminar este módulo serás capaz de:
+1. Prevenir la exposición de credenciales usando `.gitignore`, plantillas seguras (`.env.example`) y verificación previa (`git status -s`, `git diff --cached`).
+2. Retirar archivos sensibles rastreados por error antes de publicar (`git rm --cached`) sin borrarlos del disco local.
+3. Ejecutar el protocolo correcto de **contención ante una credencial publicada**: **1) revocar y rotar primero**, **2) auditar alcance e historial**, **3) corregir `.gitignore` y limpiar historial solo de forma coordinada** (`git filter-repo` / BFG).
+4. Comprender la diferencia entre verificación de autoría (`user.name`/`user.email`, editables) y **firma criptográfica de commits/tags** (`commit.gpgsign`, SSH/GPG) más reglas `.gitattributes` contra fin de línea (`CRLF`/`LF`).
 
-## 1. Qué nunca debe entrar al historial de Git
+### Clasificación de alcance del módulo
 
-| Recurso | Riesgo | Solución correcta |
-| --- | --- | --- |
-| Claves API, tokens, `.env` reales | Exposición permanente en el historial | `.gitignore` + variables de entorno + `.env.example` |
-| `node_modules/`, `dist/`, temporales | Repositorio pesado y conflictos innecesarios | Ignorar carpetas generadas y conservar `package-lock.json` |
-| Binarios grandes (>50–100 MB) | Clones lentos y rechazo de GitHub | Git LFS (`git lfs track`) o almacenamiento externo |
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | Prevención con `.gitignore` + `.env.example`, por qué `.gitignore` no oculta archivos ya rastreados, `git rm --cached`, protocolo ante secreto publicado (**revocar/rotar primero**, luego auditar y limpiar), `git push` seguro sin tokens en URLs |
+| **Introducción conceptual** | Reescritura coordinada de historial con `git filter-repo`, caché de secretos en forks/clones, firma criptográfica de commits y tags (`git commit -S`, `git tag -s`), `.gitattributes` para equipo multiplataforma |
+| **Ampliación opcional** | *Hooks* locales `pre-commit` y *Secret Scanning* / *Push Protection* en GitHub |
+| **Contenido de módulos posteriores** | Permisos mínimos de `GITHUB_TOKEN` en Workflows (Módulo 12) |
 
-## 2. Caso práctico: archivo aparece `D` en `git diff --cached` o fue rastreado por error
+---
 
-Si un archivo ya fue confirmado antes, añadirlo a `.gitignore` **no** lo deja de rastrear.
+## 2. Regla de oro ante un secreto publicado: ¡Revoca primero!
 
-```bash
-# Ver qué archivo sigue rastreado aunque esté en .gitignore
-git check-ignore -v .env
-git ls-files .env
+Si subiste una clave API o contraseña a GitHub (aunque sea por 10 segundos y aunque luego hagas un commit borrando el archivo):
+- **Borrar el archivo en un commit nuevo NO elimina el secreto del historial.**
+- **Añadir `.env` a `.gitignore` después NO lo borra ni deja de rastrearlo si ya estaba en el índice.**
+- **Reescribir el historial tampoco invalida una clave que ya pudo copiarse en clones, cachés o logs.**
 
-# Dejar de rastrearlo en Git SIN borrarlo del disco local
-git rm --cached .env
-git commit -m "chore: deja de rastrear .env local"
-```
+### Protocolo oficial de respuesta en 4 pasos
+1. **Revoca y rota inmediatamente** la credencial en el proveedor (GitHub, nube, base de datos). Eso vuelve inútil el valor filtrado.
+2. **Audita alcance y registros** (`git log -S` o logs de acceso del servicio) para saber quién o qué pudo usarla.
+3. **Corrige el flujo:** agrega `.env` a `.gitignore`, retíralo del índice con `git rm --cached .env` y entrega un `.env.example` con marcadores ficticios (`API_KEY=CAMBIAR_EN_LOCAL`).
+4. **Si el repositorio requiere limpieza del historial:** coordina con todo el equipo el uso de `git filter-repo`, fuerza actualización coordinada y pide reclonar copias antiguas.
 
-Si por error preparaste una eliminación (`D` en `git diff --cached --name-status`) pero el archivo existe en disco y quieres conservarlo en el repositorio:
+---
 
-```bash
-# Cancela únicamente la eliminación preparada sin tocar otros archivos en staging
-git restore --staged -- ruta/al/archivo.js
-```
+## 3. Prevención en capas y firma criptográfica
 
-## 3. Qué hacer si ya subiste un secreto ficticio o real
+| Capa | Herramienta / Práctica | Qué protege |
+|---|---|---|
+| **Antes de preparar** | `.gitignore` + `.env.example` | Evita que archivos locales sensibles aparezcan como `??` |
+| **Antes de confirmar** | `git status -s` + `git diff --cached` | Detecta archivos inesperados o claves pegadas por descuido |
+| **Autenticación** | GCM / SSH con frase de paso (nunca tokens en `remote url`) | Evita guardar secretos dentro de `.git/config` |
+| **Autoría verificable** | Firma SSH/GPG (`git commit -S`, `git tag -s`) | Demuestra criptográficamente quién firmó un commit o tag |
 
-1. **Rota o revoca la credencial de inmediato** en el proveedor (borrar el commit posterior NO borra el commit anterior del historial público).
-2. Audita permisos del token (principio de mínimo privilegio).
-3. En repositorios nuevos o autorizados, limpia el historial con herramientas dedicadas (`git filter-repo`) y fuerza actualización coordinada.
+---
 
-## 4. Licencias y archivos comunitarios
-
-- **`LICENSE`:** define qué pueden hacer terceros con tu código (ej. MIT, Apache-2.0, GPL-3.0). Sin licencia explícita, por defecto todos los derechos quedan reservados.
-- **`SECURITY.md`:** indica cómo reportar vulnerabilidades de forma privada sin abrir Issues públicos.
-
-## 5. Diagrama de verificación previa al `push`
+## 4. Diagrama de decisión ante exposición de secreto
 
 ```mermaid
-flowchart LR
-    A[git status] --> B[git diff --cached]
-    B --> C{¿Hay .env o tokens?}
-    C -- Sí --> D[git restore --staged -- archivo]
-    D --> E[Agregar a .gitignore]
-    C -- No --> F[git commit y git push]
+flowchart TD
+    A["Se detecta credencial en el repositorio"] --> B{"¿El commit ya salió a un remoto?"}
+    B -- "No (solo local sin push)" --> C["git rm --cached + .gitignore + enmendar/reescribir commit privado"]
+    B -- "Sí (ya publicado)" --> D["1. REVOCAR y ROTAR credencial de inmediato"]
+    D --> E["2. Auditar historial y accesos"]
+    E --> F["3. Actualizar .gitignore + .env.example"]
+    F --> G["4. Limpiar historial coordinadamente (git filter-repo) si aplica"]
 ```
 
-## 6. Autoevaluación rápida
+---
 
-- **1. Si subiste una API key real en un commit anterior y luego la borras en un nuevo commit, ¿ya es segura?**
-  - No: sigue visible en el historial de Git. Debes revocar/rotar la clave inmediatamente.
-- **2. ¿Qué comando quita un archivo del Staging Area sin borrar tus cambios en disco?**
-  - `git restore --staged -- <archivo>` (o `git rm --cached` si ya estaba rastreado y pasa a `.gitignore`).
-- **3. ¿Qué comando explica exactamente qué regla de `.gitignore` está ignorando un archivo?**
-  - `git check-ignore -v <ruta>`.
+## 5. Errores frecuentes y buenas prácticas
 
-## 7. Checklist de finalización
+### Errores frecuentes
+1. **Confiar en que añadir `.env` a `.gitignore` protege un `.env` ya confirmado:** `.gitignore` solo ignora archivos **no rastreados**.
+2. **Incrustar un PAT en la URL del remoto (`https://TOKEN@github.com/...`):** queda guardado en texto plano dentro de `.git/config`.
+3. **Hacer `git commit --amend` tras haber hecho `push` creyendo que desapareció el secreto del servidor:** el commit antiguo puede seguir accesible por hash o en forks.
 
-- [ ] Verifiqué que no existan secretos reales en mis repositorios de práctica.
-- [ ] Probé `git check-ignore -v` y `git rm --cached` en un repositorio temporal.
-- [ ] Añadí `.env.example` sin valores sensibles.
+### Buenas prácticas
+- Usa `.env.example` versionado con valores ficticios documentados.
+- Configura `.gitattributes` (`* text=auto`) para evitar falsos diffs por `CRLF` vs `LF` entre Windows y Linux.
+- Activa la protección contra *push* de secretos (*Push Protection*) en GitHub en tus repositorios públicos y privados.
 
-## Prevenir, verificar y responder
+---
 
-Separa las variables reales de `.env.example`. Comprueba `git check-ignore -v --no-index -- .env` y `git ls-files -- .env`. Rastrear y excluir son estados distintos. Protege llaves con permisos y frase de paso; utiliza tokens de alcance mínimo. Verifica firmas y su confianza, además de las protecciones de la rama.
+## 6. Laboratorio real seguro paso a paso (*offline*)
 
-### Operaciones y diagnóstico
+Practicarás con un **marcador ficticio inocuo** (`DEMO_TOKEN_FICTICIO_000`) cómo diagnosticar un `.env` rastreado por error y corregirlo sin perder tu archivo físico.
 
-Una credencial real publicada exige revocación, rotación y revisión del uso. Eliminar el archivo de la versión actual deja los commits previos. La limpieza de historial con una herramienta especializada, como git-filter-repo, necesita coordinación, respaldo y gestión de clones y referencias antiguas.
+### Opción A — Windows PowerShell 5.1
+```powershell
+$ErrorActionPreference = 'Stop'
+$lab = Join-Path $env:TEMP ("lab-git-seguridad-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab | Out-Null
+Set-Location $lab
 
-### Criterio profesional
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-Audita hooks, dependencias y acciones antes de ejecutarlos. Aplica revisiones y checks obligatorios, secret scanning cuando esté disponible y permisos mínimos de workflows, especialmente con contribuciones externas. Conserva respaldos recuperables y prueba cómo restaurarlos.
+# 1. Simula olvido: se confirma .env junto con app.txt
+Set-Content -Path ".env" -Value "TOKEN=DEMO_TOKEN_FICTICIO_000" -Encoding utf8
+Set-Content -Path "app.txt" -Value "inicio" -Encoding utf8
+git add .env app.txt
+git commit -m "chore: inicio (con .env por descuido)"
 
-### Laboratorio y comprobación
+# 2. Agrega .gitignore después -> observa que .env SIGUE rastreado
+Set-Content -Path ".gitignore" -Value ".env" -Encoding utf8
+git ls-files -- .env   # Imprime '.env' porque sigue en el índice
 
-En un repositorio de práctica escribe un marcador ficticio en `.env` y un ejemplo sin valor sensible. Verifica la exclusión antes de preparar. Si necesitas estudiar un incidente, confirma solo el marcador ficticio en otra rama del laboratorio, comprueba que el historial aún lo contiene tras retirar el archivo, y documenta revocación, investigación y coordinación.
+# 3. Retira .env del índice sin borrarlo del disco y añade .env.example
+git rm --cached .env
+Set-Content -Path ".env.example" -Value "TOKEN=COLOCA_TU_TOKEN_LOCAL" -Encoding utf8
+git add .gitignore .env.example
+git commit -m "chore: excluye .env y agrega plantilla segura"
 
-### Reto
+# 4. Verifica que .env sigue en tu carpeta pero ya es ignorado
+Test-Path ".env"
+git status -s --ignored
+```
 
-¿Cuándo basta ignorar el archivo?
+### Opción B — Git Bash / Linux / macOS
+```bash
+set -e
+lab="$(mktemp -d)"
+cd "$lab"
 
-### Solucionario del reto
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-Antes de que se rastree, y solo para prevenir que se añada por accidente. Un secreto real ya expuesto requiere respuesta aunque desaparezca del último snapshot.
+printf "TOKEN=DEMO_TOKEN_FICTICIO_000\n" > .env
+printf "inicio\n" > app.txt
+git add .env app.txt
+git commit -m "chore: inicio (con .env por descuido)"
 
-## Controles de administración
+printf ".env\n" > .gitignore
+git ls-files -- .env
 
-### Hooks locales y verificaciones del equipo
+git rm --cached .env
+printf "TOKEN=COLOCA_TU_TOKEN_LOCAL\n" > .env.example
+git add .gitignore .env.example
+git commit -m "chore: excluye .env y agrega plantilla segura"
 
-Un hook se ejecuta al ocurrir un evento de Git. Un hook `pre-commit` puede impedir un commit si termina con un código de salida distinto de cero. Su efecto depende de la configuración local y de que el archivo sea ejecutable. Un check requerido del servidor ofrece una comprobación común al equipo.
+test -f .env
+git status -s --ignored
+```
 
-En una copia temporal con Git Bash o Bash, escribe un hook de demostración llamado `pre-commit` dentro de una carpeta de práctica. Haz que imprima un mensaje y devuelva un estado distinto de cero. Usa `git config --local core.hooksPath hooks-practica` para indicar esa carpeta, en lugar de afectar otros repositorios. Revisa el script antes de hacerlo ejecutable con `chmod +x`. Verifica que `git status` todavía muestra el cambio preparado tras el rechazo. Corrige el hook para que termine con éxito y repite.
+---
 
-### Firmas y confianza
+## 7. Ejercicios, retos y autoevaluación
 
-La firma vincula una revisión con una clave. Verificar la firma y confiar en su titular son comprobaciones distintas. Para un repositorio temporal con firma ya configurada, `git commit -S` solicita firmar el commit y `git verify-commit HEAD` pide verificarlo. Para esta práctica utiliza claves de prueba fuera de la carpeta del repositorio. Conserva en tus evidencias el resultado del verificador, nunca la clave privada.
+1. **Caso de respuesta:** Un colaborador subió accidentalmente una clave de base de datos a `main` en GitHub hace 15 minutos. Enumera en orden exacto las **3 primeras acciones** que deben ejecutarse.
+2. **Reto práctico:** En el laboratorio, comprueba con `git log -p -- .env` que el commit inicial todavía guarda el texto `DEMO_TOKEN_FICTICIO_000` en el historial, demostrando por qué `git rm --cached` por sí solo no reemplaza la revocación.
+3. **Autoevaluación:**
+   - ¿Por qué `.gitignore` no oculta un archivo que ya fue confirmado en un commit anterior?
+   - ¿Qué diferencia hay entre `user.name`/`user.email` y un commit firmado con `-S`?
 
-### Git LFS y objetos grandes
+---
 
-LFS almacena un puntero en el historial de Git y asocia el contenido con el servicio LFS. En una copia con la extensión instalada, `git lfs install --local` limita la configuración al repositorio. `git lfs track "*.bin"` escribe el patrón en `.gitattributes`. Añade un archivo pequeño de prueba y comprueba con `git show :datos.bin` que se preparó un puntero. Preparar un patrón de LFS no reescribe las revisiones que ya contenían datos binarios. La publicación real requiere un remoto compatible y conexión.
+## 8. Solucionario separado
 
-### Publicación bajo reglas de equipo
+- **Caso 1:** 1) **Revocar y rotar** la credencial en la base de datos inmediatamente; 2) **auditar** logs de acceso e historial para medir exposición; 3) **actualizar `.gitignore`** + plantilla segura y, si la política lo requiere, coordinar limpieza de historial con `git filter-repo`.
+- **Reto 2:** `git log -p -- .env` muestra el parche del primer commit con el valor ficticio completo, confirmando que el historial conserva versiones pasadas hasta que se reescribe coordinadamente.
+- **Autoevaluación 3:** `.gitignore` solo aplica a archivos **no rastreados**; si ya están en el índice o en `HEAD`, Git continúa rastreándolos hasta retirarlos con `git rm --cached`. `user.name`/`user.email` son metadatos editables; `-S` añade una firma criptográfica verificable con clave pública.
 
-En el simulador de entrega, comprueba que una revisión publicada necesita su propia aprobación y sus propios checks. En un repositorio de GitHub de práctica, contrasta opcionalmente las reglas que puedes configurar con los permisos disponibles. Registra qué evidencia bloquea una integración, cómo conservar los cambios y quién puede autorizar una excepción.
+---
 
-### Referencias oficiales
+## 9. Resumen, hoja de referencia y referencias oficiales
 
-- [Referencia principal](https://git-scm.com/docs/gitignore)
-- [Referencia complementaria](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning)
-- [Hooks de Git](https://git-scm.com/docs/githooks)
-- [Configuración de firma de Git](https://git-scm.com/docs/git-config)
-- [Git LFS](https://git-lfs.com/)
+| Comando / Archivo | Finalidad |
+|---|---|
+| `git rm --cached <archivo>` | Saca un archivo del seguimiento de Git conservándolo en disco |
+| `git ls-files -- <archivo>` | Verifica si una ruta sigue rastreada por el índice |
+| `git status -s --ignored` | Muestra archivos ignorados (`!!`) por `.gitignore` |
+| `.env.example` | Plantilla segura versionada sin valores reales |
+
+- [Documentación oficial de `gitignore`](https://git-scm.com/docs/gitignore)
+- [Documentación oficial de GitHub — Removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+- Práctica interactiva asociada: [Módulo 11 — Seguridad y Buenas Prácticas](../../Avanzado/11-seguridad-y-buenas-practicas/index.html)

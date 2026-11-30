@@ -1,7 +1,16 @@
-/* Banco de incidentes reproducibles para el proyecto Git Rescue Center. */
+/**
+ * Propósito: Banco de incidentes reproducibles y controlador de interfaz para el proyecto Git Rescue Center.
+ * Responsabilidades: Construir escenarios iniciales mediante secuencias del simulador (`sequence`),
+ * evaluar si el repositorio cumple la condición de éxito (`check`) y conectar el selector, editor
+ * simulado, confirmación de `reset --hard` y persistencia en `localStorage`.
+ * Dependencias: `CursoGit` (`./git-simulator.js`), DOM de Git Rescue Center (`#incident*`) y `localStorage`.
+ */
 (function (root) {
+    // Activa el modo estricto para evitar fugas al ámbito global y detectar asignaciones inválidas.
     'use strict';
+    // Carga el motor compartido de simulación desde Node (pruebas) o desde `window.CursoGit` (navegador).
     const git = typeof module === 'object' && module.exports ? require('./git-simulator.js') : root.CursoGit;
+
     /**
      * Prepara un incidente conocido a partir de comandos del simulador.
      * @param {object} state Snapshot inicial en memoria.
@@ -10,28 +19,45 @@
      * @throws {Error} Una secuencia inválida indica que el escenario debe corregirse.
      */
     function sequence(state, ...commands) {
+        // Ejecuta cada comando en orden encadenando el estado resultante.
         for (const command of commands) {
+            // Aplica la operación simulada sobre el estado actual.
             const result = git.execute(state, command);
+            // Si algún paso de preparación falla, lanza un error explícito para detectarlo en pruebas.
             if (!result.ok) throw new Error(command + ': ' + result.message);
+            // Avanza el acumulador de estado para el siguiente comando.
             state = result.state;
         }
+        // Devuelve el estado final listo para entregarse al estudiante.
         return state;
     }
 
+    // Crea un repositorio base con un primer commit (`c001`) llamado `base`.
     const base = () => sequence(git.initial(), 'git init', 'git add .', 'git commit -m "base"');
+    // Edita `app.js` con el texto indicado y genera un segundo commit (`cambio`).
     const changed = (repo, text = 'cambio recuperable') =>
         sequence(git.edit(repo, 'app.js', text), 'git add app.js', 'git commit -m "cambio"');
-    /** Fabrica dos historiales desde el mismo padre, con cambios que pueden competir por la misma ruta. */
+
+    /**
+     * Fabrica dos historiales divergentes desde el mismo padre (`c001`), simulando trabajo en paralelo.
+     * @param {boolean} conflicting Si es `true`, ambos lados modifican `app.js` para provocar conflicto.
+     * @returns {object} Estado con `origin` apuntando al commit remoto simulado y `tracking` en la base común.
+     */
     function split(conflicting) {
+        // Crea una rama `companero` desde `c001` para simular el historial remoto.
         let repo = sequence(base(), 'git switch -c companero');
+        // Si es conflictivo edita `app.js`; si no, crea `notas.txt` sin colisión de rutas.
         repo = conflicting ? changed(repo, 'cambio del compañero')
             : sequence(git.edit(repo, 'notas.txt', 'notas del compañero'), 'git add notas.txt', 'git commit -m "notas"');
+        // Guarda el identificador del commit remoto antes de volver a `main`.
         const origin = git.head(repo);
+        // Regresa a `main` y registra un commit local divergente en `app.js`.
         repo = changed(sequence(repo, 'git switch main'), 'mi cambio local');
-        // El remoto tiene el commit del compañero. La referencia descargada sigue en el ancestro común.
+        // El remoto tiene el commit del compañero; la referencia `origin/main` sigue en el ancestro común `c001`.
         return { ...repo, origin, tracking: 'c001' };
     }
 
+    // Diccionario de incidentes evaluables; cada entrada define título, meta, pista, solución, `init` y `check`.
     const cases = {
         branch: {
             title: 'Commit en rama privada incorrecta',
@@ -110,26 +136,45 @@
         }
     };
 
+    // Expone el catálogo de incidentes en CommonJS para validar escenarios desde pruebas automatizadas.
     if (typeof module === 'object' && module.exports) module.exports = { cases };
+    // Si no hay documento DOM (entorno Node), finaliza antes de consultar elementos HTML.
     if (!root.document) return;
+    // Selector desplegable de incidentes disponibles.
     const select = document.getElementById('incident');
+    // Si la vista no contiene el selector `#incident`, no inicializa el panel.
     if (!select) return;
+    // Referencias a los elementos de salida, retroalimentación y entrada de comandos.
     const goal = document.getElementById('incident-goal');
     const initialState = document.getElementById('incident-initial');
     const currentState = document.getElementById('incident-current');
     const feedback = document.getElementById('incident-feedback');
     const history = document.getElementById('incident-history');
     const text = document.getElementById('incident-command');
+    // Conjunto en memoria que almacena los identificadores de incidentes ya verificados.
     const solved = new Set();
+    // Clave de `localStorage` dedicada al proyecto Git Rescue Center.
     const key = 'curso_git_rescue_center_v1';
     try {
-        const saved = JSON.parse(localStorage.getItem(key));
+        // Recupera la lista persistida de incidentes resueltos.
+        const saved = JSON.parse(root.localStorage.getItem(key));
+        // Filtra únicamente cadenas que correspondan a claves reales dentro de `cases`.
         if (Array.isArray(saved)) saved.filter(id => typeof id === 'string' && Object.hasOwn(cases, id)).forEach(id => solved.add(id));
-    } catch { /* Se comienza sin incidentes marcados. */ }
+    } catch { /* Se comienza sin incidentes marcados si el almacenamiento falla o es inválido. */ }
+    // Puebla el `<select>` con una `<option>` por cada incidente registrado.
     for (const [id, scenario] of Object.entries(cases)) select.append(new Option(scenario.title, id));
+    // Variable mutable que mantiene el estado actual del repositorio simulado en pantalla.
     let repo;
+
+    /**
+     * Formatea un resumen legible de todas las áreas internas del repositorio simulado.
+     * @param {object} state Estado actual del simulador.
+     * @returns {string} Reporte multilínea con HEAD, ramas, remoto, disco, índice, conflictos, stash, reflog e historial.
+     */
     const describe = state => {
+        // Convierte un mapa `{ archivo: contenido }` en una cadena compacta `archivo: contenido`.
         const entries = files => Object.entries(files).map(([name, value]) => name + ': ' + value).join(', ');
+        // Construye cada línea informativa para mostrarla en bloques `<pre>` / texto plano.
         return [
             'HEAD: ' + (state.branch || '(detached)') + ' → ' + git.head(state),
             'Referencias: ' + Object.entries(state.branches).map(([name, id]) => name + '→' + id).join(', '),
@@ -143,51 +188,85 @@
                 [commit.parent, commit.mergeParent].filter(Boolean).join(' y ')).join(' · ')
         ].join('\n');
     };
-    /** Resume las áreas del repositorio y marca el caso al comprobar su condición de éxito. */
+
+    /**
+     * Resume las áreas del repositorio y marca el caso al comprobar su condición de éxito.
+     * @param {string} message Mensaje de salida del último comando o acción ejecutada.
+     */
     function render(message) {
+        // Actualiza el panel del estado actual del repositorio.
         currentState.textContent = describe(repo);
+        // Comprueba si el estado actual satisface la condición `check` del incidente seleccionado.
         if (cases[select.value].check(repo)) {
+            // Registra el identificador como resuelto en el conjunto en memoria.
             solved.add(select.value);
+            // Persiste la lista de incidentes resueltos tolerando almacenamiento bloqueado.
             try { localStorage.setItem(key, JSON.stringify([...solved])); } catch {}
+            // Añade la confirmación visual al mensaje mostrado.
             message += '\nObjetivo verificado.';
         }
+        // Actualiza el contador global de incidentes completados.
         history.textContent = solved.size + ' de ' + Object.keys(cases).length + ' incidentes verificados.';
+        // Muestra el mensaje resultante al estudiante.
         feedback.textContent = message;
     }
+
+    // Casilla de confirmación obligatoria antes de ejecutar `git reset --hard`.
     const discard = document.getElementById('incident-discard');
 
     /** Reinicia el incidente actual sin borrar el registro de otros incidentes ya superados. */
     function reset() {
+        // Obtiene la definición del incidente seleccionado actualmente.
         const active = cases[select.value];
+        // Genera una copia limpia del estado inicial del incidente.
         repo = active.init();
+        // Muestra objetivo, pista y solución de referencia en sus respectivos contenedores.
         goal.textContent = active.goal;
         document.getElementById('incident-hint').textContent = active.hint;
         document.getElementById('incident-solution').textContent = active.solution;
+        // Muestra la instantánea inicial para que el estudiante pueda compararla durante el rescate.
         initialState.textContent = describe(repo);
+        // Limpia el campo de comando y el editor de texto de `app.js`.
         text.value = '';
         document.getElementById('incident-file').value = '';
+        // Desmarca la casilla de confirmación destructiva por seguridad.
         discard.checked = false;
+        // Renderiza el estado recién inicializado.
         render('Escenario listo. Observa la evidencia inicial.');
     }
+
+    // Cambia el escenario activo cada vez que el estudiante elige otro incidente.
     select.addEventListener('change', reset);
+    // Permite reiniciar manualmente el incidente actual mediante su botón.
     document.getElementById('incident-reset').addEventListener('click', reset);
+    // Simula la edición manual de `app.js` en el disco del árbol de trabajo.
     document.getElementById('incident-edit').addEventListener('click', () => {
+        // Aplica el texto del campo `#incident-file` sobre `app.js` en disco.
         repo = git.edit(repo, 'app.js', document.getElementById('incident-file').value);
+        // Refresca los paneles indicando que el cambio quedó en el árbol de trabajo.
         render('app.js editado en el árbol de trabajo.');
     });
+    // Procesa el envío de comandos Git escritos en el formulario de rescate.
     document.getElementById('incident-form').addEventListener('submit', event => {
+        // Evita la recarga de la página al enviar el formulario.
         event.preventDefault();
+        // Toma el texto tal como lo escribió el usuario.
         const command = text.value;
-        // El simulador admite espacios entre tokens. La confirmación debe reconocer la misma sintaxis.
+        // El simulador admite espacios entre tokens; exige confirmación explícita antes de `reset --hard`.
         if (/^(?:git\s+)?reset\s+--hard(?:\s|$)/.test(command.trim()) && !discard.checked) {
             feedback.textContent = 'Confirma que aceptas descartar los cambios rastreados del escenario.';
             return;
         }
+        // Ejecuta el comando sobre el estado actual del repositorio simulado.
         const result = git.execute(repo, command);
+        // Actualiza la referencia de estado (permanece sin cambios si el comando falló).
         repo = result.state;
+        // Limpia el campo de texto y reinicia la casilla de confirmación.
         text.value = '';
         discard.checked = false;
+        // Vuelve a pintar el estado y comprueba si se alcanzó la meta del incidente.
         render(result.message);
     });
+    // Inicializa el primer incidente al cargar la página.
     reset();
 })(globalThis);

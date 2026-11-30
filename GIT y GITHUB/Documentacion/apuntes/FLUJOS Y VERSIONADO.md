@@ -1,145 +1,197 @@
-﻿# GUÍA DE ESTUDIO — Módulo 09: Flujos de Trabajo y Versionado
+﻿# 09. Flujos de Trabajo y Versionado — Git y GitHub
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Organiza proyectos reales con GitHub Flow vs Git Flow, aplica Conventional Commits y publica versiones profesionales con Tags y SemVer.
+> **Nivel:** Intermedio (Módulo 09 de 13)  
+> **Duración estimada:** 60–75 min  
+> **Prerrequisitos:** Haber completado los **Módulos 01–08** (ramas, remotos, conflictos, `rebase` y Pull Requests). **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/09-flujos-de-trabajo-y-versionado/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+---
 
-## Qué debes poder hacer
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-- **Nivel y dificultad** · Intermedio · alta.
-- **Prerrequisitos** · Ramas, pull requests y actualización desde el remoto.
-- **Objetivo y competencia** · Elegir un flujo según el ritmo de entrega y etiquetar un commit reproducible.
-- **Evidencia de aprendizaje** · Después de crear una etiqueta anotada en el laboratorio, contrasta `git cat-file -t v1.0.0` con `git rev-parse 'v1.0.0^{commit}'`. El primero devuelve `tag` y el segundo identifica el commit que debe coincidir con la entrega.
+Al terminar este módulo serás capaz de:
+1. Comparar **GitHub Flow**, **Git Flow** y **Trunk-Based Development** para elegir el flujo adecuado según la cadencia de entregas y tamaño del equipo.
+2. Aplicar **Versionado Semántico (`SemVer`: `MAJOR.MINOR.PATCH`)** con criterio de compatibilidad de contrato público (incluyendo pre-releases como `-rc.1` y metadatos `+build`).
+3. Relacionar **Conventional Commits** (`fix:`, `feat:`, `feat!:`) con el incremento de versión y la redacción de un `CHANGELOG.md`.
+4. Crear etiquetas ligeras vs **etiquetas anotadas (`git tag -a`)**, publicarlas explícitamente y distinguir un `tag` de Git de un **Release** de GitHub.
 
-## 1. GitHub Flow (ideal para web y despliegue continuo)
+### Clasificación de alcance del módulo
 
-Es el flujo más usado hoy en desarrollo web moderno por su simplicidad:
-        
-          - `main` siempre está lista para producción.
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | GitHub Flow vs Git Flow vs Trunk-Based, SemVer (`MAJOR.MINOR.PATCH`), Conventional Commits (`fix:`, `feat:`, `!:`), `git tag -a vX.Y.Z -m "..."`, `git push origin vX.Y.Z`, diferencia entre `tag` y Release, rollback operativo |
+| **Introducción conceptual** | Etiquetas ligeras vs anotadas (`git cat-file -t`), etiquetas firmadas (`git tag -s`), pre-releases (`1.2.0-rc.1`) vs build metadata (`+build.8`), `CHANGELOG.md` |
+| **Ampliación opcional** | Automatización de versiones y changelogs en CI |
+| **Contenido de módulos posteriores** | Inspección interna del objeto `tag` con `git cat-file` (Módulo 13) |
 
-          - Cada tarea parte de `main` en una rama descriptiva.
+---
 
-          - Se abre Pull Request, se revisa y se ejecutan tests.
+## 2. Tres modelos de flujo de ramas
 
-          - Se fusiona a `main` y se despliega.
+| Flujo | Estructura principal | Ideal para |
+|---|---|---|
+| **GitHub Flow** | `main` siempre desplegable + ramas cortas por tarea + PR | Aplicaciones web y despliegue continuo |
+| **Git Flow** | `main` (producción) + `develop` (integración) + `feature/*`, `release/*`, `hotfix/*` | Software con versiones planificadas o mantenimiento paralelo |
+| **Trunk-Based Development** | Ramas muy cortas (o commits pequeños revisados) integrados varias veces al día en `trunk`/`main` con CI rápida | Equipos con alta automatización de pruebas y feature flags |
 
-## 2. Git Flow (entregas planificadas)
+---
 
-| Rama | Propósito en Git Flow |
-| --- | --- |
-| main | Código en producción (cada merge lleva un tag de versión) |
-| develop | Integración de nuevas funcionalidades |
-| feature/* | Nuevas características (salen de develop) |
-| release/* | Preparación y QA antes de pasar a main |
-| hotfix/* | Urgencias en producción (salen de main y vuelven a main + develop) |
+## 3. Versionado Semántico (`SemVer`) y Conventional Commits
 
-## 3. Versionado Semántico (SemVer): MAJOR.MINOR.PATCH
+El formato `MAJOR.MINOR.PATCH` comunica qué cambió respecto a la API o contrato público anterior:
 
-Todo proyecto serio (y todo paquete en `npm`) usa el formato `X.Y.Z`:
-        
-          - **MAJOR (1.0.0 → 2.0.0):** cambios incompatibles (*breaking changes*).
+| Tipo de cambio | Prefijo Conventional Commit | Incremento SemVer | Ejemplo |
+|---|---|---|---|
+| Corrección compatible | `fix: ...` | **PATCH** (`+0.0.1`) | `1.2.0` → `1.2.1` |
+| Nueva capacidad compatible | `feat: ...` | **MINOR** (`+0.1.0`) | `1.2.1` → `1.3.0` |
+| Cambio incompatible (*breaking*) | `feat!: ...` o `BREAKING CHANGE:` | **MAJOR** (`+1.0.0`) | `1.3.0` → `2.0.0` |
 
-          - **MINOR (1.0.0 → 1.1.0):** nueva funcionalidad compatible hacia atrás.
+- **Pre-releases:** `1.2.0-rc.1` precede a `1.2.0`.
+- **Metadatos de compilación:** `1.2.0+build.8` no altera la precedencia de la versión.
 
-          - **PATCH (1.0.0 → 1.0.1):** corrección de errores compatible.
+---
 
-## 4. Publicar versiones con git tag
+## 4. Etiquetas (`git tag`) vs Releases y Rollback
 
 ```bash
-# Crear tag anotado para marcar una versión
-git tag -a v1.0.0 -m "Primera versión estable"
+# Crear una etiqueta anotada (crea un objeto Git con autor, fecha y mensaje)
+git tag -a v1.0.0 -m "Primera entrega estable"
 
-# Listar tags
-git tag
+# Comprobar el tipo del objeto (devuelve 'tag') y el commit al que apunta
+git cat-file -t v1.0.0
+git rev-parse 'v1.0.0^{commit}'
 
-# Publicar un tag en el remoto del laboratorio
+# Publicar una etiqueta específica (git push normal NO sube tags automáticamente)
 git push origin v1.0.0
 ```
 
-El tag publicado identifica la revisión. Para crear un GitHub Release, selecciona ese tag y publica por separado sus notas y, si corresponde, sus artefactos.
+- **Tag ≠ Release:** `git tag` marca un commit exacto en Git; un **GitHub Release** asocia notas humanas y artefactos descargables a ese tag.
+- **Rollback operativo:** puedes volver a desplegar el artefacto de la versión estable anterior (conservando todo el historial y tags) o integrar un `git revert` en `main`.
 
-## 5. Conectar Conventional Commits con SemVer
+---
 
-| Prefijo de commit | Impacto SemVer |
-| --- | --- |
-| fix: ... | Incrementa PATCH |
-| feat: ... | Incrementa MINOR |
-| feat!: ... / BREAKING CHANGE: | Incrementa MAJOR |
-
-## 6. Tu flujo desde hoy en el curso
-
-Ya tienes la base completa de Git y GitHub. Aplícala mientras avanzas por **HTML y CSS, JavaScript y Node.js**:
-        
-          - Crea un repositorio por proyecto integrador.
-
-          - Usa `.gitignore` y mensajes claros en cada avance.
-
-          - Practica ramas para nuevas pantallas o endpoints.
-
-## 7. Diagrama de flujo del módulo
+## 5. Diagrama de decisión SemVer y entrega
 
 ```mermaid
 flowchart TD
-    A[Identifica el contrato anterior] --> B[Clasifica el cambio]
-    B --> C[Decide MAJOR, MINOR o PATCH]
-    C --> D[Etiqueta la revisión verificada]
-    D --> E[Publica las notas de la entrega]
+    A["Cambios listos e integrados en main"] --> B{"¿Rompe compatibilidad pública?"}
+    B -- "Sí" --> C["Incrementar MAJOR (vX.0.0)"]
+    B -- "No" --> D{"¿Agrega capacidad nueva compatible?"}
+    D -- "Sí" --> E["Incrementar MINOR (vX.Y.0)"]
+    D -- "No (solo corrige)" --> F["Incrementar PATCH (vX.Y.Z)"]
+    C --> G["git tag -a + git push origin <tag> + Release"]
+    E --> G
+    F --> G
 ```
 
-## 8. Práctica guiada paso a paso
+---
 
-1. Abre la terminal integrada de VS Code dentro de una carpeta de práctica.
-2. Ejecuta `git status` antes y después de cada comando para observar cómo cambia el estado.
-3. Prueba los ejemplos de este módulo en una rama temporal antes de aplicarlos a tu repositorio principal.
-4. Verifica los resultados en el **Simulador Interactivo** y en el **Quiz** del módulo.
+## 6. Errores frecuentes y buenas prácticas
 
-## 9. Autoevaluación rápida
+### Errores frecuentes
+1. **Creer que `git push` sube los tags:** sin `git push origin <tag>` (o `--tags`), la etiqueta queda solo en local.
+2. **Clasificar una corrección que rompe compatibilidad como `PATCH`:** si rompe el contrato público previo, sigue siendo `MAJOR` aunque su motivo sea corregir un bug.
+3. **Mover un tag ya publicado a otro commit:** rompe la reproducibilidad de quienes ya descargaron esa versión.
 
-- **1. Si estás en v1.2.3 y lanzas una nueva funcionalidad sin romper compatibilidad, ¿qué versión sigue?**
-  - Respuesta correcta: **v1.3.0** — Correcto: nueva funcionalidad compatible sube MINOR y reinicia PATCH a 0.
-- **2. ¿En qué flujo de trabajo todas las ramas salen directamente de main y se integran vía Pull Request?**
-  - Respuesta correcta: **GitHub Flow** — Exacto: GitHub Flow usa main + ramas cortas + Pull Requests.
-- **3. ¿Qué comando sube un tag específico llamado v1.0.0 a GitHub?**
-  - Respuesta correcta: **git push origin v1.0.0** — Correcto: git push no sube tags automáticamente; debes indicarlo explícitamente o usar --tags.
+### Buenas prácticas
+- Usa siempre **tags anotados (`-a`)** para lanzamientos formales.
+- Entrecomilla `'v1.0.0^{commit}'` en PowerShell para evitar interpretación de llaves `{}`.
 
-## 10. Checklist de finalización
+---
 
-- [ ] Comprendí los conceptos clave de **Flujos de Trabajo y Versionado**.
-- [ ] Ejecuté los comandos en terminal sin errores.
-- [ ] Completé el Quiz y el Laboratorio interactivo del módulo.
-- [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
+## 7. Laboratorio real seguro paso a paso (*offline*)
 
-## 11. Proyecto integrador del bloque
-- Practica el ciclo completo (rama, commit, PR, merge y tag SemVer) y genera tu `.gitignore` + `README.md` en **Proyecto 32 — Flujo GitHub Completo (Studio)** (`GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html`).
+### Opción A — Windows PowerShell 5.1
+```powershell
+$ErrorActionPreference = 'Stop'
+$lab = Join-Path $env:TEMP ("lab-git-semver-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab | Out-Null
+Set-Location $lab
 
-## Entregar y saber volver
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-GitHub Flow favorece ramas cortas y revisión; Git Flow separa desarrollo, estabilización y correcciones según el calendario; Trunk-Based Development reduce el tiempo fuera de trunk, apoyándose en CI rápida y cambios pequeños. Elige según frecuencia de entrega, mantenimiento paralelo y coste de integración.
+Set-Content -Path "app.txt" -Value "version=1.0.0" -Encoding utf8
+git add app.txt
+git commit -m "feat: lanzamiento inicial"
+git tag -a v1.0.0 -m "Entrega inicial v1.0.0"
 
-### Operaciones y diagnóstico
+# Nueva funcionalidad compatible -> MINOR (v1.1.0)
+Add-Content -Path "app.txt" -Value "`nmodulo=reportes" -Encoding utf8
+git add app.txt
+git commit -m "feat: agrega modulo de reportes"
+git tag -a v1.1.0 -m "Agrega reportes"
 
-SemVer depende del contrato público: MAJOR rompe compatibilidad, MINOR agrega capacidad compatible, PATCH corrige sin romper. `1.2.0-rc.1` precede a `1.2.0`; `+build.8` no cambia precedencia. Una etiqueta ligera es una referencia; una anotada crea un objeto y puede firmarse con `git tag -s`. Publicar el tag y crear un GitHub Release son acciones separadas.
+# Corrección compatible -> PATCH (v1.1.1)
+Add-Content -Path "app.txt" -Value "`nfix=formato" -Encoding utf8
+git add app.txt
+git commit -m "fix: corrige formato de salida"
+git tag -a v1.1.1 -m "Corrige formato"
 
-### Criterio profesional
+git tag -l
+git cat-file -t v1.1.1
+git rev-parse 'v1.1.1^{commit}'
+```
 
-Un CHANGELOG explica impacto para usuarios. Conserva los artefactos de versiones anteriores. Para rollback operativo puedes volver a desplegar un artefacto anterior o integrar un revert, según el incidente y la compatibilidad de los datos.
+### Opción B — Git Bash / Linux / macOS
+```bash
+set -e
+lab="$(mktemp -d)"
+cd "$lab"
 
-### Laboratorio y comprobación
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-En un repositorio de práctica crea una versión inicial y la etiqueta anotada `v1.0.0`. Añade una funcionalidad compatible y etiqueta `v1.1.0`. Corrige un fallo preservando la interfaz y etiqueta `v1.1.1`. Verifica destinos con `git show` y escribe notas para cada versión.
+printf "version=1.0.0\n" > app.txt
+git add app.txt
+git commit -m "feat: lanzamiento inicial"
+git tag -a v1.0.0 -m "Entrega inicial v1.0.0"
 
-### Reto
+printf "modulo=reportes\n" >> app.txt
+git add app.txt
+git commit -m "feat: agrega modulo de reportes"
+git tag -a v1.1.0 -m "Agrega reportes"
 
-Una corrección cambia un comportamiento previamente garantizado. ¿PATCH?
+printf "fix=formato\n" >> app.txt
+git add app.txt
+git commit -m "fix: corrige formato de salida"
+git tag -a v1.1.1 -m "Corrige formato"
 
-### Solucionario del reto
+git tag -l
+git cat-file -t v1.1.1
+git rev-parse 'v1.1.1^{commit}'
+```
 
-Si rompe el contrato público, es MAJOR aunque su motivación sea corregir un error.
+---
 
-### Referencias oficiales
+## 8. Ejercicios, retos y autoevaluación
 
-- [Referencia principal](https://semver.org/spec/v2.0.0.html)
-- [Referencia complementaria](https://git-scm.com/docs/git-tag)
+1. **Predicción:** Estás en `v1.4.2`. Publicas un commit `fix!: cambia el formato obligatorio de fecha para corregir un error`. ¿Cuál es la versión SemVer correcta?
+2. **Reto práctico:** En el laboratorio, crea un tag ligero `git tag prueba-ligera` y compáralo con `git cat-file -t prueba-ligera` frente a `git cat-file -t v1.1.1`.
+3. **Autoevaluación:**
+   - ¿Qué diferencia práctica existe entre GitHub Flow y Git Flow?
+   - ¿Qué comando sube una etiqueta específica `v1.1.1` al remoto `origin`?
+
+---
+
+## 9. Solucionario separado
+
+- **Pregunta 1:** **`v2.0.0` (`MAJOR`)**, porque cambia el contrato público de forma incompatible aunque la motivación haya sido corregir un error.
+- **Reto 2:** `git cat-file -t prueba-ligera` devuelve **`commit`** (es solo un puntero directo), mientras que `git cat-file -t v1.1.1` devuelve **`tag`** (es un objeto etiqueta independiente con mensaje y autor).
+- **Autoevaluación 3:** GitHub Flow usa `main` + ramas cortas + PR para despliegue continuo; Git Flow separa `main`, `develop`, `release/*` y `hotfix/*` para lanzamientos planificados. Para subir un tag: `git push origin v1.1.1`.
+
+---
+
+## 10. Resumen, hoja de referencia y referencias oficiales
+
+| Herramienta / Norma | Propósito |
+|---|---|
+| `SemVer` (`MAJOR.MINOR.PATCH`) | Comunica impacto de compatibilidad de cada versión |
+| `Conventional Commits` | Estandariza `feat:`, `fix:`, `feat!:` para historial legible |
+| `git tag -a vX.Y.Z -m "..."` | Crea una etiqueta anotada reproducible |
+| `git push origin vX.Y.Z` | Publica la etiqueta en el remoto |
+
+- [Especificación oficial de SemVer 2.0.0](https://semver.org/spec/v2.0.0.html)
+- [Documentación oficial de `git-tag`](https://git-scm.com/docs/git-tag)
+- Prácticas integradoras asociadas: [Proyecto 03 — Simulador de Git Flow](../../Proyectos/Intermedio/03-simulador-de-git-flow/index.html) y [Proyecto 06 — Flujo GitHub Completo](../../Proyectos/Avanzado/06-flujo-github-completo/index.html)

@@ -1,20 +1,33 @@
-# GUÍA DE ESTUDIO — Módulo 12: GitHub Actions y CI/CD
+# 12. GitHub Actions y CI/CD — Git y GitHub
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Automatiza validaciones HTML, pruebas en JavaScript y despliegues estáticos con workflows YAML seguros y permisos mínimos en GitHub Actions.
+> **Nivel:** Avanzado (Módulo 12 de 13)  
+> **Duración estimada:** 60–75 min  
+> **Prerrequisitos:** Haber completado los **Módulos 01–11** (Pull Requests, ramas protegidas, seguridad y comandos de validación). **No requiere conocimientos previos de HTML, CSS ni JavaScript** (el YAML describe qué comandos ejecutar en un servidor limpio).
 
-## Qué debes poder hacer
+---
 
-- **Nivel y dificultad** · Avanzado.
-- **Prerrequisitos** · Pull requests, comandos de validación y estructura básica de YAML.
-- **Objetivo y competencia** · Leer el resultado de un workflow y localizar el primer paso que falla.
-- **Evidencia de aprendizaje** · Ejecuta el comando de validación en un repositorio de práctica y compara su código de salida con el resultado del paso en CI. Si falla, reproduce primero ese comando y su contexto antes de cambiar el workflow.
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-## 1. Anatomía de un Workflow (`.github/workflows/ci.yml`)
+Al terminar este módulo serás capaz de:
+1. Explicar la diferencia entre **Integración Continua (CI)**, **Entrega Continua** y **Despliegue Continuo (CD)**.
+2. Leer y estructurar un workflow YAML en `.github/workflows/` (`on`, `permissions`, `jobs`, `steps`, `uses`, `run`, `needs`, `if`, `strategy.matrix`).
+3. Aplicar el **principio de mínimo privilegio** (`permissions: contents: read`), evitar riesgos de `pull_request_target` con código externo no confiable y distinguir `variables` de `secrets`.
+4. Diagnosticar un fallo en CI identificando el **primer paso fallido**, su código de salida y reproduciendo el comando localmente antes de editar el workflow.
 
-Un *workflow* es un archivo YAML que GitHub ejecuta automáticamente ante eventos (`push`, `pull_request`, `workflow_dispatch`):
+### Clasificación de alcance del módulo
+
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | Qué es CI/CD, anatomía de `.github/workflows/ci.yml` (`on`, `permissions`, `jobs`, `steps`, `uses` vs `run`), mínimo privilegio (`contents: read`), diagnóstico del primer paso fallido por código de salida y reproducción local |
+| **Introducción conceptual** | `needs`, `if`, `strategy.matrix`, `secrets.*` vs `vars.*`, artefactos vs caché, riesgo de `pull_request_target`, publicación estática en GitHub Pages |
+| **Ampliación opcional** | Fijar acciones de terceros a un SHA completo revisado y diseñar matrices multi-SO |
+| **Contenido de módulos posteriores** | Modelo interno de objetos de Git (Módulo 13) |
+
+---
+
+## 2. Anatomía de un Workflow (`.github/workflows/ci.yml`)
+
+Un *workflow* es un archivo YAML que GitHub ejecuta automáticamente en un *runner* (máquina virtual limpia) ante eventos como `push` o `pull_request`:
 
 ```yaml
 name: Validacion Continua
@@ -25,7 +38,7 @@ on:
   pull_request:
     branches: [main]
 
-# Principio de mínimo privilegio: solo lectura del código
+# Mínimo privilegio global: el token solo puede leer el repositorio
 permissions:
   contents: read
 
@@ -36,90 +49,115 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Validar sintaxis JS y enlaces del curso
+      - name: Ejecutar validadores locales del curso
         run: |
-          python scripts/check-links.py
-          node --check "RESOURCES COURSE/academy/academy-panel.js"
+          python -B scripts/check-links.py
+          python -B scripts/validate-catalog.py
 ```
 
-## 2. Conceptos clave
+| Clave YAML | Función |
+|---|---|
+| `on` | Eventos que disparan el workflow (`push`, `pull_request`, `workflow_dispatch`) |
+| `permissions` | Limita qué puede hacer `GITHUB_TOKEN`; declara `contents: read` por defecto |
+| `jobs` | Trabajos independientes (corren en paralelo salvo que uses `needs:`) |
+| `steps` | Pasos secuenciales dentro de un job: `uses:` (acción) o `run:` (comando de shell) |
+| `secrets.*` | Credenciales cifradas; nunca deben imprimirse en logs |
 
-| Concepto | Significado |
-| --- | --- |
-| `on` | Eventos que disparan el workflow (`push`, `pull_request`). |
-| `permissions` | Permisos del `GITHUB_TOKEN`; restringir siempre a lo mínimo necesario. |
-| `jobs` | Trabajos independientes que corren en paralelo por defecto. |
-| `steps` | Pasos secuenciales dentro de un job (`uses:` acciones o `run:` comandos). |
-| `secrets.*` | Variables cifradas del repositorio; nunca imprimirlas en logs. |
+---
 
-## 3. Seguridad en GitHub Actions
+## 3. Seguridad y diagnóstico real de fallos
 
-- **No uses `pull_request_target` con checkout de código de forks no confiables**, porque expondría secretos del repositorio base.
-- Fija versiones de acciones oficiales (`@v4` o SHA completo en entornos críticos).
-- Usa `permissions: contents: read` arriba del todo y eleva permisos solo en el job que publique (por ejemplo, GitHub Pages).
+### Reglas de seguridad esenciales
+- **Mínimo privilegio:** declara `permissions: contents: read` arriba del workflow y otorga `pages: write` / `id-token: write` **únicamente** en el job que publique.
+- **Cuidado con `pull_request_target`:** se ejecuta con permisos y secretos del repositorio base; **nunca** hagas `checkout` y ejecutes código arbitrario de un PR externo en ese contexto privilegiado.
+- **Fijar versiones:** usa versiones mayores estables o el **SHA completo del commit** en acciones de terceros revisadas.
 
-## 4. Despliegue estático opcional en GitHub Pages
+### Cómo diagnosticar un check rojo
+1. Abre el **primer paso que falló** (los pasos posteriores suelen cancelarse o fallar en cascada).
+2. Distingue si el fallo fue de **instalación/entorno**, de **permisos** o del **código de salida** (`exit code != 0`) de tu validador.
+3. **Reproduce el mismo comando localmente** antes de tocar el `.yml`.
 
-Para cursos o portafolios HTML/CSS/JS estáticos:
-1. Job `build`: valida enlaces y sintaxis.
-2. Job `deploy`: usa `actions/upload-pages-artifact` y `actions/deploy-pages` con `pages: write` e `id-token: write`.
+---
 
-## 5. Diagrama de pipeline CI/CD
+## 4. Diagrama del pipeline CI/CD
 
 ```mermaid
 flowchart LR
-    A[Push / Pull Request] --> B[Checkout + Setup]
-    B --> C[Validar sintaxis y enlaces]
-    C --> D{¿Todo pasa?}
-    D -- No --> E[Bloquear Merge y revisar Logs]
-    D -- Sí --> F[Aprobar PR / Desplegar Pages]
+    A["Push o Pull Request"] --> B["Runner limpio + actions/checkout"]
+    B --> C["Ejecutar validaciones y pruebas (run)"]
+    C --> D{"¿Código de salida 0?"}
+    D -- "No (!= 0)" --> E["Bloquear Merge · Leer primer log fallido y reproducir en local"]
+    D -- "Sí (0)" --> F["Check verde · Aprobar PR o publicar artefacto"]
 ```
 
-## 6. Autoevaluación rápida
+---
 
-- **1. ¿Dónde deben guardarse los archivos de configuración de GitHub Actions?**
-  - En la carpeta `.github/workflows/` con extensión `.yml` o `.yaml`.
-- **2. ¿Por qué conviene declarar `permissions: contents: read` en el workflow?**
-  - Para aplicar el principio de mínimo privilegio y limitar el alcance del token temporal.
-- **3. ¿Cuál es la diferencia entre `uses:` y `run:` dentro de un step?**
-  - `uses:` invoca una acción reutilizable del ecosistema; `run:` ejecuta comandos de shell directamente.
+## 5. Errores frecuentes y buenas prácticas
 
-## 7. Checklist de finalización
+### Errores frecuentes
+1. **Aumentar permisos a `write-all` para "quitar un error":** abre brechas de seguridad; identifica primero qué actor y recurso fallaron.
+2. **Cambiar el workflow a ciegas haciendo commits de prueba:** reproduce el comando en tu terminal local para iterar en segundos.
+3. **Confundir caché con artefacto:** la caché acelera dependencias entre ejecuciones (puede expirar); un artefacto guarda resultados entregables de esa ejecución.
 
-- [ ] Comprendí la estructura `on`, `permissions`, `jobs` y `steps`.
-- [ ] Identifiqué cómo leer logs ante un fallo deliberado de sintaxis.
-- [ ] Verifiqué que el workflow usa permisos mínimos.
+### Buenas prácticas
+- Mantén el workflow en local-reproducible: todo comando en `run:` debería poder ejecutarse fácilmente en tu terminal.
+- Separa el job de verificación (`contents: read`) del job de despliegue (Pages/release) usando `needs: verificar`.
 
-## Leer el pipeline de este curso
+---
 
-CI verifica cambios con frecuencia. Entrega continua mantiene un artefacto desplegable con posible aprobación manual. Despliegue continuo automatiza el paso a producción tras las verificaciones. El workflow real `checks.yml` combina suites de Tareas y frontend en jobs distintos.
+## 6. Laboratorio real seguro paso a paso (*offline*)
 
-### Operaciones y diagnóstico
+Puedes practicar el principio de diagnóstico de CI **sin internet** ejecutando los mismos validadores reales del curso y observando su código de salida (`$LASTEXITCODE` en PowerShell / `$?` en Bash).
 
-Un runner ejecuta jobs. `uses` selecciona una acción; `run` ejecuta órdenes. `needs` une dependencias; `if` condiciona pasos; `strategy.matrix` multiplica variantes. Variables son configuración; secrets son credenciales protegidas; expressions combinan contextos. Un artefacto conserva resultados; una caché acelera pasos sin sustituir una salida verificable.
+### Opción A — Windows PowerShell 5.1
+```powershell
+# Ejecuta el verificador de enlaces del curso en tu copia local
+python -B scripts/check-links.py
+Write-Host "Código de salida check-links: $LASTEXITCODE"
 
-### Criterio profesional
+# Ejecuta el validador de sintaxis frontend
+python -B scripts/check-frontend-syntax.py
+Write-Host "Código de salida check-frontend-syntax: $LASTEXITCODE"
+```
 
-Usa `permissions: contents: read` cuando sea suficiente, limita GITHUB_TOKEN y fija acciones de terceros a un SHA completo previamente revisado. Con `pull_request_target` evita comprobar y ejecutar código no confiable del PR en contexto privilegiado. Pages corresponde a otro flujo de publicación. Consulta el primer log fallido y diferencia instalación, permisos y salida del comando.
+### Opción B — Git Bash / Linux / macOS
+```bash
+python -B scripts/check-links.py
+echo "Código de salida check-links: $?"
 
-### Laboratorio y comprobación
+python -B scripts/check-frontend-syntax.py
+echo "Código de salida check-frontend-syntax: $?"
+```
 
-En una copia de práctica ejecuta `python -B scripts/check-links.py` y `python -B scripts/check-frontend-syntax.py`. Añade una referencia inexistente en esa copia, registra el fallo del primer comando y corrígelo. Para CSS, valida el fragmento y revisa el resultado en navegador; el verificador de enlaces no actúa como linter CSS. Opcionalmente replica el job bajo `pull_request` en un repositorio de práctica de GitHub.
+---
 
-### Reto
+## 7. Ejercicios, retos y autoevaluación
 
-¿Se diagnostica un fallo de permisos aumentando privilegios de inmediato?
+1. **Diagnóstico:** Un workflow falla en un job con código de salida `1` tras un PR externo. El paso de `checkout` pasó y falló el paso de `check-links.py` por una ruta rota. ¿Debes dar permisos de escritura al `GITHUB_TOKEN`?
+2. **Reto práctico:** Inspecciona el workflow real del repositorio en `.github/workflows/` para observar cómo separa permisos, jobs y validaciones.
+3. **Autoevaluación:**
+   - ¿Qué diferencia hay entre `uses:` y `run:` dentro de un `step`?
+   - ¿Por qué `pull_request_target` es peligroso si hace checkout y ejecuta código de un fork externo?
 
-### Solucionario del reto
+---
 
-Identifica el paso, su actor y el recurso. Ajusta solo el permiso necesario para una operación prevista.
+## 8. Solucionario separado
 
-### Referencias oficiales
+- **Diagnóstico 1:** **No.** El error es una ruta rota detectada por `check-links.py` (código `1`), no falta de permisos. Se reproduce localmente, se corrige la ruta y se mantiene el mínimo privilegio (`contents: read`).
+- **Reto 2:** El workflow real ejecuta validadores reproducibles en local con permisos acotados.
+- **Autoevaluación 3:** `uses:` invoca una acción reutilizable; `run:` ejecuta comandos directos de shell. `pull_request_target` corre en el contexto privilegiado del repositorio base con acceso a secretos; ejecutar código no confiable de un fork allí puede exponer esos secretos.
 
-- [Referencia principal](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
-- [Referencia complementaria](https://docs.github.com/en/actions/reference/security/secure-use)
+---
+
+## 9. Resumen, hoja de referencia y referencias oficiales
+
+| Elemento | Propósito |
+|---|---|
+| `permissions: contents: read` | Principio de mínimo privilegio para CI |
+| `needs: [job]` | Encadena jobs dependientes (p. ej. `deploy` tras `test`) |
+| `strategy.matrix` | Ejecuta un job sobre múltiples versiones o sistemas |
+| `exit code != 0` | Indica a GitHub Actions que el paso falló |
+
+- [Documentación oficial de GitHub Actions — Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [Documentación oficial de GitHub Actions — Security hardening](https://docs.github.com/en/actions/reference/security/secure-use)
+- Práctica interactiva asociada: [Módulo 12 — GitHub Actions y CI/CD](../../Avanzado/12-github-actions-y-ci/index.html)

@@ -1,17 +1,31 @@
-/* Interfaz de 03-simulador-terminal-git. Conecta la terminal simulada con el modelo y registra las misiones completadas. */
+/**
+ * Propósito: Controlador de la terminal interactiva simulada del ejercicio 03 (`Simulador de Terminal Git`).
+ * Responsabilidades: Restaurar el diario de comandos y ediciones desde `localStorage`, evaluar las
+ * 5 misiones progresivas, gestionar el historial navegable con flechas arriba/abajo, permitir editar
+ * o eliminar archivos simulados y renderizar el diccionario buscable de comandos Git.
+ * Dependencias: `window.CursoGit` (`../../Recursos/JS/git-simulator.js`), DOM de la terminal y `localStorage`.
+ */
         "use strict"; // Activa el modo estricto de JavaScript
 
+        // Referencia al motor compartido de simulación Git en memoria.
         const model = window.CursoGit;
+        // Crea un repositorio limpio sin inicializar al iniciar la sesión.
         let state = model.initial();
+        // Clave de `localStorage` para conservar el diario de comandos y ediciones válidas.
         const storageKey = 'curso_git_terminal_journal_v1';
+        // Bitácora en memoria con las operaciones aceptadas para re-ejecutarlas al recargar.
         const journal = [];
         try {
+            // Lee el historial persistido y lo valida paso a paso contra el simulador.
             const saved = JSON.parse(localStorage.getItem(storageKey));
+            // Acepta arreglos de hasta 150 entradas para evitar bloqueos de memoria.
             if (Array.isArray(saved) && saved.length <= 150) {
                 for (const entry of saved) {
+                    // Si es una cadena de comando dentro del límite, la ejecuta en el simulador.
                     if (typeof entry === 'string' && entry.length <= 512) {
                         const result = model.execute(state, entry);
                         if (result.ok) { state = result.state; journal.push(entry); }
+                    // Si es una edición/eliminación de archivo permitido, la aplica al árbol de trabajo simulado.
                     } else if (entry && ['index.html', 'app.js', 'notas.txt'].includes(entry.file)
                         && (entry.value === null || (typeof entry.value === 'string' && entry.value.length <= 4000))) {
                         state = model.edit(state, entry.file, entry.value);
@@ -20,6 +34,8 @@
                 }
             }
         } catch { /* Conserva un escenario utilizable si el almacenamiento no está disponible. */ }
+
+        // Lista ordenada de las 5 misiones prácticas que evalúan el progreso del estudiante.
         const missions = [
             ['Inicializa el repositorio', () => state.initialized],
             ['Prepara index.html y app.js', () => ['index.html', 'app.js'].every(file =>
@@ -28,13 +44,16 @@
             ['Crea y activa otra rama', () => Object.keys(state.branches).length > 1 && !!state.branch && state.branch !== 'main'],
             ['Consulta el historial de la rama', () => state.viewedLog]
         ];
+        // Referencias a los contenedores de salida, entrada, lista de misiones y estado en vivo.
         const termOut = document.getElementById('termOut');
         const cmdInput = document.getElementById('cmdInput');
         const missionsEl = document.getElementById('missions');
         const liveState = document.getElementById('liveState');
+        // Historial en memoria para navegar comandos anteriores con ArrowUp / ArrowDown.
         const commandHistory = [];
         let cursor = 0;
 
+        /** Agrega una entrada opcional al diario y lo guarda en `localStorage` respetando el tope de 150. */
         function save(entry) {
             if (entry !== undefined) journal.push(entry);
             if (journal.length > 150) {
@@ -44,6 +63,7 @@
             try { localStorage.setItem(storageKey, JSON.stringify(journal)); } catch { /* La terminal sigue disponible. */ }
         }
 
+        /** Imprime una línea de texto seguro en la consola simulada y desplaza el scroll al final. */
         function printLine(text, color = '#e2e8f0') {
             const line = document.createElement('div');
             line.style.color = color;
@@ -53,6 +73,7 @@
             termOut.scrollTop = termOut.scrollHeight;
         }
 
+        /** Actualiza la lista de misiones, barra de progreso, banner de logro y resumen de áreas de Git. */
         function renderUI() {
             const progress = missions.map(([, check]) => check());
             missionsEl.replaceChildren(...missions.map(([label], index) => {
@@ -73,6 +94,7 @@
             ].join('\n');
         }
 
+        /** Procesa un comando ingresado, actualiza el historial y refleja la salida en consola y panel lateral. */
         function runCommand(command) {
             commandHistory.push(command);
             cursor = commandHistory.length;
@@ -92,6 +114,7 @@
             renderUI();
         }
 
+        // Envía el comando escrito al pulsar Enter o el botón de envío.
         document.getElementById('cmdForm').addEventListener('submit', event => {
             event.preventDefault();
             const command = cmdInput.value.trim();
@@ -99,6 +122,7 @@
             cmdInput.value = '';
             runCommand(command);
         });
+        // Permite recorrer comandos previos con las flechas arriba y abajo dentro del campo de entrada.
         cmdInput.addEventListener('keydown', event => {
             if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
             if (!commandHistory.length) return;
@@ -106,9 +130,11 @@
             cursor = Math.max(0, Math.min(commandHistory.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
             cmdInput.value = commandHistory[cursor] || '';
         });
+        // Conecta los botones rápidos de sugerencia de comandos (`.chip[data-cmd]`).
         document.querySelectorAll('.chip[data-cmd]').forEach(button => {
             button.addEventListener('click', () => runCommand(button.dataset.cmd));
         });
+        // Aplica ediciones manuales del editor de archivo al árbol de trabajo simulado.
         document.getElementById('editFile').addEventListener('click', () => {
             const file = document.getElementById('pathEditor').value;
             const value = document.getElementById('fileEditor').value;
@@ -117,6 +143,7 @@
             printLine('Edición en el árbol de trabajo: ' + file);
             renderUI();
         });
+        // Simula la eliminación física del archivo seleccionado en el árbol de trabajo.
         document.getElementById('deleteFile').addEventListener('click', () => {
             const file = document.getElementById('pathEditor').value;
             state = model.edit(state, file, null);
@@ -124,6 +151,7 @@
             printLine('Eliminación simulada en disco: ' + file);
             renderUI();
         });
+        // Reinicia el repositorio simulado, la bitácora y la consola manteniendo el foco en la entrada.
         document.getElementById('resetTerminal').addEventListener('click', () => {
             state = model.initial();
             journal.length = 0;
@@ -137,7 +165,7 @@
             cmdInput.focus();
         });
 
-        // Diccionario buscable de comandos Git esenciales
+        // Diccionario buscable de comandos Git esenciales con nivel de impacto y riesgo.
         const GIT_DICTIONARY = [
             { cmd: "git status -s", impact: "Solo lectura", risk: "low", desc: "Muestra estado compacto de Working Tree y Staging Area.", ex: "git status -s" },
             { cmd: "git restore --staged -- <ruta>", impact: "Staging Area", risk: "low", desc: "Saca un archivo o eliminación preparada del índice sin tocar el disco.", ex: "git restore --staged -- app.js" },
@@ -150,6 +178,7 @@
             { cmd: "git cat-file -p HEAD", impact: "Solo lectura", risk: "low", desc: "Inspecciona objetos internos (commit, tree, blob) en .git/objects.", ex: "git cat-file -p HEAD" }
         ];
 
+        // Crea e inserta la tarjeta del diccionario de comandos al final del contenedor `.wrap`.
         const dictWrap = document.createElement("section");
         dictWrap.className = "card dict-card";
         dictWrap.setAttribute("aria-label", "Diccionario de comandos Git");
@@ -162,9 +191,11 @@
         `;
         document.querySelector(".wrap").appendChild(dictWrap);
 
+        // Referencias al campo de filtrado y la rejilla del diccionario.
         const dictSearch = document.getElementById("dictSearch");
         const dictGrid = document.getElementById("dictGrid");
 
+        /** Filtra y renderiza las tarjetas del diccionario según el texto buscado. */
         function renderDictionary(q = "") {
             const term = q.trim().toLowerCase();
             const items = GIT_DICTIONARY.filter(item =>
@@ -180,8 +211,11 @@
             `).join("");
         }
 
+        // Filtra en vivo al escribir en el buscador del diccionario.
         dictSearch.addEventListener("input", () => renderDictionary(dictSearch.value));
+        // Renderiza el diccionario completo al cargar la página.
         renderDictionary();
 
+        // Muestra el mensaje inicial de bienvenida y pinta el estado inicial de misiones.
         printLine("Bienvenido al simulador Git. Escribe 'git init' o pulsa un comando sugerido.", "#94a3b8");
         renderUI();

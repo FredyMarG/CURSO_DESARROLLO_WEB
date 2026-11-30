@@ -1,107 +1,188 @@
-# GUÍA DE ESTUDIO — Módulo 13: Funcionamiento Interno de Git
+# 13. Funcionamiento Interno (`blob`, `tree`, `commit`, `refs` e índice) — Git y GitHub
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Comprende cómo almacena Git la información internamente mediante objetos (`blob`, `tree`, `commit`), referencias (`refs`, `HEAD`) e índice, verificándolo con `git cat-file`.
+> **Nivel:** Avanzado (Módulo 13 de 13)  
+> **Duración estimada:** 60–75 min  
+> **Prerrequisitos:** Haber completado los **Módulos 01–12** (commits, índice, ramas, `HEAD`, `reflog` y tags). **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
-## Qué debes poder hacer
+---
 
-- **Nivel y dificultad** · Avanzado.
-- **Prerrequisitos** · Leer el grafo de commits y reconocer el índice.
-- **Objetivo y competencia** · Relacionar una referencia con un commit, su árbol y los blobs que representan el contenido.
-- **Evidencia de aprendizaje** · `git cat-file -t HEAD` devuelve `commit`. Después, `git ls-tree HEAD` muestra modo, tipo, identificador y ruta de las entradas del árbol raíz. Inspecciona un blob con `git cat-file -p` y explica por qué el nombre del archivo aparece en el árbol.
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-## 1. Git es una base de datos de objetos direccionable por contenido
+Al terminar este módulo serás capaz de:
+1. Explicar por qué Git es una **base de datos de objetos direccionable por contenido** y distinguir los cuatro tipos de objetos (`blob`, `tree`, `commit` y `tag` anotado).
+2. Comprender por qué dos archivos con el mismo contenido comparten **un único `blob`** (el nombre y permisos viven en el `tree`, no en el `blob`).
+3. Distinguir comandos de usuario (*porcelain*, como `status` o `log`) de comandos de bajo nivel (*plumbing*, como `git cat-file`, `git ls-tree`, `git rev-parse`, `git symbolic-ref`, `git hash-object` y `git ls-files --stage`).
+4. Trazar el camino completo **`HEAD` → rama (`refs/heads/...`) → `commit` → `tree` → `blob`** e identificar qué objetos son alcanzables frente a huérfanos (`git fsck --unreachable`).
 
-Cada objeto dentro de `.git/objects/` se identifica por un hash criptográfico (SHA-1/SHA-256) calculado sobre su tipo, tamaño y contenido:
+### Clasificación de alcance del módulo
 
-| Objeto | Qué representa | Qué contiene |
-| --- | --- | --- |
-| **Blob** | El contenido de un archivo | Solo bytes del archivo (no guarda el nombre ni la ruta) |
-| **Tree** | Una carpeta / directorio | Lista de permisos, nombres y punteros a blobs u otros trees |
-| **Commit** | Una fotografía en el tiempo | Puntero al `tree` raíz, commit(s) padre(s), autor y mensaje |
-| **Tag anotado (`-a`)** | Una etiqueta versionada con metadatos | Puntero a un commit, autor, fecha y mensaje (no implica firma criptográfica) |
-| **Tag firmado (`-s`)** | Una etiqueta verificada criptográficamente | Igual que el tag anotado, más firma GPG/SSH verificable con `git tag -v` |
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | Objetos `blob`, `tree`, `commit` y `tag` anotado; por qué el `blob` solo guarda bytes (no el nombre); `git cat-file -t` y `-p`; `git ls-tree HEAD`; `git symbolic-ref HEAD`; `HEAD` simbólico vs *Detached HEAD*; `git ls-files --stage` |
+| **Introducción conceptual** | Comandos *porcelain* vs *plumbing*, `git show-ref`, `git rev-parse`, `git hash-object`, `git fsck --unreachable` y recolección de basura (`gc`), objetos *loose* vs *packfiles* |
+| **Ampliación opcional** | Formatos de hash SHA-1 vs SHA-256 en repositorios nuevos |
+| **Cierre del curso** | Con este módulo completas la ruta integral de **Fundamentos → Intermedio → Avanzado** de Git y GitHub |
 
-## 2. Inspeccionar objetos reales con `git cat-file`
+---
+
+## 2. Los 4 objetos internos de `.git/objects/`
+
+Cada objeto en Git se identifica por un hash criptográfico calculado sobre su **tipo, tamaño y contenido**:
+
+| Objeto | Qué representa | Qué guarda exactamente |
+|---|---|---|
+| **`blob`** | Contenido de un archivo | **Únicamente los bytes** del archivo (no guarda ni nombre, ni ruta, ni fecha) |
+| **`tree`** | Un directorio / carpeta | Entradas con **modo/permisos** (ej. `100644`), tipo (`blob`/`tree`), hash y **nombre** |
+| **`commit`** | Una instantánea en la historia | Puntero al `tree` raíz, hash de commit(s) padre(s), autor, *committer* y mensaje |
+| **`tag` anotado (`-a`)** | Etiqueta versionada | Puntero al objeto destino (normalmente un `commit`), autor, fecha y mensaje |
+
+> **Analogía:** Un `blob` es una hoja escrita sin título; el `tree` es la carpeta etiquetada que dice "esta hoja se llama `a.txt` y aquella copia idéntica se llama `b.txt`"; el `commit` es el acta fechada que fotografía esa carpeta y señala al acta anterior.
+
+---
+
+## 3. Comandos *plumbing* para inspeccionar Git por dentro
 
 ```bash
-# Ver el tipo de objeto al que apunta HEAD (commit)
-git cat-file -t HEAD
+# 1. Ver a qué rama apunta simbólicamente HEAD (falla en Detached HEAD)
+git symbolic-ref HEAD
 
-# Imprimir el contenido exacto del objeto commit (tree, parent, author, message)
+# 2. Ver el tipo de objeto ('commit') y su contenido completo
+git cat-file -t HEAD
 git cat-file -p HEAD
 
-# Listar los archivos del tree raíz del último commit
-git cat-file -p HEAD^{tree}
+# 3. Listar entradas del árbol raíz (modo, tipo, hash de blob/tree y ruta)
+git ls-tree HEAD
 
-# Ver dónde apunta HEAD actualmente
-git symbolic-ref HEAD   # ej: refs/heads/main (falla en detached HEAD)
+# 4. Inspeccionar un blob concreto por su hash o ruta en revisión
+git cat-file -p HEAD:a.txt
 
-# Inspeccionar entradas del Staging Area (índice): modo, hash de blob y ruta
+# 5. Ver las entradas actuales del Staging Area (índice)
 git ls-files --stage
 
-# Detectar objetos huérfanos (inalcanzables) antes de que los limpie el recolector (gc)
-git fsck --unreachable
+# 6. Calcular el hash de un archivo sin guardarlo (-w lo escribe en .git/objects)
+git hash-object a.txt
 ```
 
-## 3. ¿Por qué dos archivos idénticos no duplican espacio?
+---
 
-Como un **blob** se identifica únicamente por el hash de su contenido, si copias el mismo icono en 5 carpetas distintas, Git guarda **un solo blob** y los 5 `tree` apuntan al mismo hash.
-
-## 4. Diagrama de relaciones internas
+## 4. Diagrama de relaciones internas (`HEAD` → `blob`)
 
 ```mermaid
 flowchart TD
-    H[HEAD -> refs/heads/main] --> C[Commit 8f3a1c]
-    C --> P[Parent Commit]
-    C --> T[Tree raíz]
-    T --> B1[Blob index.html]
-    T --> T2[Tree src/]
-    T2 --> B2[Blob app.js]
+    H["HEAD -> refs/heads/main"] --> C["Commit (tree + parent + autor + mensaje)"]
+    C --> P["Commit padre"]
+    C --> T["Tree raíz"]
+    T --> B1["100644 blob H1 -> a.txt"]
+    T --> B2["100644 blob H1 -> b.txt (mismo contenido = mismo blob H1)"]
+    T --> T2["040000 tree -> subcarpeta/"]
 ```
 
-## 5. Autoevaluación rápida
+---
 
-- **1. ¿Qué objeto de Git almacena únicamente el contenido de un archivo sin su nombre?**
-  - El objeto `blob`.
-- **2. ¿Qué comando permite inspeccionar el `tree` raíz y los padres de un `commit`?**
-  - `git cat-file -p <hash-o-HEAD>`.
-- **3. ¿Qué diferencia hay entre `HEAD -> refs/heads/main` y *Detached HEAD*?**
-  - En estado normal `HEAD` apunta simbólicamente a una rama; en *Detached HEAD* apunta directamente al hash de un commit.
+## 5. Errores frecuentes y buenas prácticas
 
-## 6. Checklist de finalización
+### Errores frecuentes
+1. **Buscar el nombre del archivo dentro del `blob`:** si renombras `a.txt` a `renombrado.txt` sin cambiar sus bytes, cambia el `tree` pero el hash del `blob` sigue siendo exactamente el mismo.
+2. **Suponer que `git fsck --unreachable` borra objetos:** solo diagnostica objetos inalcanzables; la limpieza real depende de la retención de reflogs y de `git gc`.
+3. **Confundir el índice con el `tree` de `HEAD`:** `git ls-files --stage` lee lo que está preparado para el **próximo** commit; `git ls-tree HEAD` lee lo ya confirmado.
 
-- [ ] Inspeccioné un `commit`, su `tree` y un `blob` con `git cat-file -p`.
-- [ ] Verifiqué `.git/HEAD` y `.git/refs/heads/`.
-- [ ] Comprendí por qué un cambio en el nombre del archivo modifica el `tree` pero no el `blob`.
+### Buenas prácticas
+- Usa comandos *plumbing* (`cat-file`, `ls-tree`, `rev-parse`) para scripts o auditorías exactas en lugar de parsear salidas *porcelain* (`status`, `log`) que pueden cambiar de formato según idioma o configuración.
+- Conserva siempre una rama o tag antes de experimentar con objetos huérfanos.
 
-## Del nombre del archivo al objeto
+---
 
-Un blob contiene bytes; un árbol registra nombres, modos e identificadores; un commit apunta a un árbol y a sus padres. Un tag anotado puede apuntar a otro objeto. El identificador depende de la representación del objeto y del formato de hash, SHA-1 o SHA-256. La disposición física puede variar entre objetos loose, packfiles y formatos de referencias.
+## 6. Laboratorio real seguro paso a paso (*offline*)
 
-### Operaciones y diagnóstico
+Comprobarás en tu propia terminal que dos archivos con contenido idéntico reutilizan **el mismo hash de `blob`**.
 
-`git symbolic-ref HEAD` identifica la rama si HEAD es simbólica. `git show-ref` enumera referencias; `git rev-parse HEAD` resuelve un nombre. `git hash-object archivo` calcula el identificador sin guardarlo salvo con `-w`. `git ls-files --stage` lee el índice y `git cat-file` inspecciona objetos. `status` es porcelain; `cat-file` es plumbing.
+### Opción A — Windows PowerShell 5.1
+```powershell
+$ErrorActionPreference = 'Stop'
+$lab = Join-Path $env:TEMP ("lab-git-interno-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab | Out-Null
+Set-Location $lab
 
-### Criterio profesional
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-Un objeto es alcanzable si hay un camino desde una raíz considerada por Git. Las referencias y los reflogs pueden mantener objetos vivos. `git fsck` comprueba integridad y ofrece diagnóstico; el recolector puede retirar objetos antiguos según política y configuración. Conserva una referencia antes de experimentar.
+# 1. Crea dos archivos con los MISMOS bytes exactos
+Set-Content -Path "a.txt" -Value "contenido compartido" -Encoding utf8 -NoNewline
+Set-Content -Path "b.txt" -Value "contenido compartido" -Encoding utf8 -NoNewline
+git add a.txt b.txt
+git commit -m "chore: dos archivos identicos"
 
-### Laboratorio y comprobación
+# 2. Inspecciona HEAD, su commit y su árbol raíz
+git symbolic-ref HEAD
+git cat-file -t HEAD
+git cat-file -p HEAD
+git ls-tree HEAD   # Verás que a.txt y b.txt apuntan EXACTAMENTE al mismo hash de blob
 
-En un repositorio de práctica confirma dos archivos con exactamente los mismos bytes. Usa `git ls-tree HEAD` y compara sus identificadores. Cambia uno, crea otro commit y comprueba que el blob del archivo intacto se reutiliza. Dibuja el camino `HEAD → rama → commit → árbol → blob` y comprueba padres con `git cat-file -p HEAD`.
+# 3. Modifica solo b.txt y confirma de nuevo
+Set-Content -Path "b.txt" -Value "contenido distinto" -Encoding utf8 -NoNewline
+git add b.txt
+git commit -m "chore: modifica b.txt"
+git ls-tree HEAD   # a.txt conserva exactamente el hash anterior del blob
+```
 
-### Reto
+### Opción B — Git Bash / Linux / macOS
+```bash
+set -e
+lab="$(mktemp -d)"
+cd "$lab"
 
-Si dos archivos comparten blob, ¿dónde están sus nombres?
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-### Solucionario del reto
+printf "contenido compartido" > a.txt
+printf "contenido compartido" > b.txt
+git add a.txt b.txt
+git commit -m "chore: dos archivos identicos"
 
-En las entradas del árbol. Un mismo blob puede aparecer bajo nombres distintos.
+git symbolic-ref HEAD
+git cat-file -t HEAD
+git cat-file -p HEAD
+git ls-tree HEAD
 
-### Referencias oficiales
+printf "contenido distinto" > b.txt
+git add b.txt
+git commit -m "chore: modifica b.txt"
+git ls-tree HEAD
+```
 
-- [Referencia principal](https://git-scm.com/docs/git-cat-file)
-- [Referencia complementaria](https://git-scm.com/docs/gitrepository-layout)
+---
+
+## 7. Ejercicios, retos y autoevaluación
+
+1. **Predicción:** Si dos archivos `a.txt` y `b.txt` tienen exactamente los mismos bytes, `git ls-tree HEAD` muestra el mismo hash de `blob` para ambos. ¿Dónde guarda Git los nombres `a.txt` y `b.txt`?
+2. **Reto práctico:** En el laboratorio, pasa a *Detached HEAD* con `git switch --detach HEAD~1` y ejecuta `git symbolic-ref HEAD` para comprobar por qué falla, luego vuelve con `git switch main`.
+3. **Autoevaluación:**
+   - ¿Cuál es la diferencia entre `git ls-files --stage` y `git ls-tree HEAD`?
+   - ¿Por qué `git status` se considera *porcelain* y `git cat-file` *plumbing*?
+
+---
+
+## 8. Solucionario separado
+
+- **Pregunta 1:** En las entradas del objeto **`tree`**. Un mismo `blob` puede estar referenciado bajo múltiples nombres y rutas simultáneamente.
+- **Reto 2:** En *Detached HEAD*, `HEAD` contiene directamente un hash de commit y **no** una referencia simbólica (`ref: refs/heads/...`), por eso `git symbolic-ref HEAD` devuelve error hasta que regresas a `main`.
+- **Autoevaluación 3:** `git ls-files --stage` inspecciona el **índice (Staging Area)** actual; `git ls-tree HEAD` inspecciona el **árbol del último commit**. *Porcelain* son comandos diseñados para lectura humana; *plumbing* son comandos de bajo nivel con salida estable para automatización y diagnóstico interno.
+
+---
+
+## 9. Resumen, hoja de referencia y referencias oficiales
+
+| Comando *plumbing* | Qué inspecciona |
+|---|---|
+| `git cat-file -t <obj>` / `-p <obj>` | Tipo (`blob`/`tree`/`commit`/`tag`) y contenido legible |
+| `git ls-tree HEAD` | Entradas del árbol raíz del commit actual |
+| `git symbolic-ref HEAD` | Rama simbólica a la que apunta `HEAD` |
+| `git ls-files --stage` | Estado crudo del índice (modo, hash de blob, etapa, ruta) |
+| `git rev-parse HEAD` | Resuelve una referencia a su hash completo |
+| `git fsck --unreachable` | Detecta objetos inalcanzables en `.git/objects` |
+
+- [Documentación oficial de `git-cat-file`](https://git-scm.com/docs/git-cat-file)
+- [Documentación oficial de `gitrepository-layout`](https://git-scm.com/docs/gitrepository-layout)
+- Práctica interactiva asociada: [Módulo 13 — Funcionamiento Interno](../../Avanzado/13-funcionamiento-interno/index.html)

@@ -1,137 +1,219 @@
-# GUÍA DE ESTUDIO — Módulo 04: Ramas y Merge
+# 04. Ramas y Merge — Git y GitHub
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Trabaja en nuevas funcionalidades sin romper main: domina branch, switch, checkout -b, fast-forward y merge de 3 vías.
+> **Nivel:** Fundamentos (Módulo 04 de 13)  
+> **Duración estimada:** 60–75 min  
+> **Prerrequisitos:** Haber completado los **Módulos 01, 02 y 03** (commits, historial `git log`, `HEAD` y sincronización básica). **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Fundamentos/04-ramas-y-merge/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+---
 
-## Qué debes poder hacer
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-- **Nivel y dificultad** · Intermedio.
-- **Prerrequisitos** · Primer repositorio y lectura de historial.
-- **Objetivo y competencia** · Reconocer un avance rápido y una fusión de ramas divergentes en el grafo.
-- **Evidencia de aprendizaje** · Tras fusionar en una rama de práctica, usa `git log --graph --oneline --all`. En un avance rápido, la rama de destino se mueve al commit que ya existía. Un commit de fusión ordinario tiene dos padres.
+Al terminar este módulo serás capaz de:
+1. Explicar qué es una **rama** en Git (un puntero ligero y móvil hacia un commit) y cómo se relaciona con `HEAD`.
+2. Crear, listar, cambiar y eliminar ramas de forma segura usando `git branch`, `git switch` y `git switch -c`.
+3. Integrar cambios entre ramas distinguiendo **Fast-Forward** (`--ff-only`) de un **commit de fusión explícito** (`--no-ff`, con dos padres).
+4. Inspeccionar la base común (`git merge-base`) y verificar el número de padres de un commit con `git show -s --format=%P HEAD`.
 
-## 1. ¿Por qué usar ramas en lugar de programar directo en main?
+### Clasificación de alcance del módulo
 
-Una **rama (branch)** es simplemente un puntero móvil hacia un commit. Crear ramas en Git es instantáneo y te permite aislar cada funcionalidad o corrección sin dañar `main` (la rama estable).
-        
-          - `main`: siempre debe compilar y funcionar.
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | Qué es una rama y `HEAD`, `git branch`, `git switch <rama>`, `git switch -c <rama>`, `git merge <rama>`, diferencia entre *Fast-Forward* y *3-Way Merge* (`--no-ff` vs `--ff-only`), eliminar ramas integradas (`git branch -d`) |
+| **Introducción conceptual** | `git merge-base`, `git merge --squash` (una sola instantánea sin conservar dos padres), `git show -s --format=%P HEAD`, grafo ASCII con `git log --graph --oneline --all` |
+| **Ampliación opcional** | `git checkout -b` como sintaxis heredada equivalente a `git switch -c` |
+| **Contenido de módulos posteriores** | Resolución de conflictos cuando dos ramas editan la misma línea (Módulo 05), `stash` y `reset` (Módulo 06), `rebase` (Módulo 07) |
 
-          - `feature/login`: desarrollas el login con libertad.
+---
 
-          - `fix/navbar-movil`: corriges un bug puntual sin mezclar trabajo a medias.
+## 2. ¿Qué es una rama en Git?
 
-## 2. Crear, listar y cambiar de rama (switch)
+Una **rama** no es una copia física de toda tu carpeta: es simplemente un **puntero (una etiqueta móvil) que apunta a un commit específico**.
+
+- **`HEAD`** es el puntero que indica en qué rama (o commit directo en *Detached HEAD*) estás trabajando ahora.
+- Al hacer un nuevo `git commit`, **solo avanza el puntero de la rama activa**; las demás ramas conservan intacto su commit anterior.
+
+> **Analogía:** Las ramas son marcadores de página en un libro editable. Crear una rama es poner un nuevo separador para probar un capítulo alternativo sin arrancar ni rayar las páginas de la versión principal (`main`).
+
+---
+
+## 3. Comandos esenciales para crear y cambiar de rama
 
 ```bash
-# Listar ramas locales (* indica en cuál estás)
+# 1. Listar ramas locales (el asterisco * marca la rama activa)
 git branch
 
-# Crear y cambiar a una nueva rama (forma moderna recomendada)
-git switch -c feature/contacto
+# 2. Crear una rama y cambiar a ella en un solo paso (forma moderna)
+git switch -c feat/portada
 
-# Cambiar entre ramas existentes
+# 3. Cambiar entre ramas existentes (exige árbol compatible/limpio)
 git switch main
 
-# Borrar una rama ya fusionada
-git branch -d feature/contacto
+# 4. Eliminar una rama ya integrada (-d protege contra pérdida de commits)
+git branch -d feat/portada
 ```
 
-## 3. Merge Fast-Forward
+---
 
-Ocurre cuando `main` no recibió nuevos commits mientras trabajabas en tu rama. Git simplemente adelanta el puntero `main` hasta el último commit de la rama.
-        
+## 4. Tres estrategias de integración: Fast-Forward, `--no-ff` y `--squash`
+
+Cuando regresas a `main` y ejecutas `git merge feat/portada`, el resultado depende de si `main` recibió commits nuevos mientras trabajabas en `feat/portada`:
+
+| Estrategia | Cuándo ocurre | Qué hace sobre el grafo | Padres del commit resultante |
+|---|---|---|---|
+| **Fast-Forward** (`--ff-only`) | `main` es ancestro directo de `feat/portada` (no hubo commits en `main`) | Mueve el puntero `main` hacia adelante sin crear commit nuevo | `1` padre (conserva el commit original de la rama) |
+| **Merge explícito** (`--no-ff` o ramas divergentes) | Ambas ramas divergieron o se fuerza con `--no-ff` | Crea un **nuevo commit de mezcla** que une ambas historias | **`2` padres** (punta previa de `main` + punta de `feat/portada`) |
+| **Squash** (`--squash`) | Cuando quieres compactar varios commits experimentales en uno | Aplica los cambios en el índice de `main` para que hagas un commit ordinario | **`1` padre** (no registra `feat/portada` como segundo padre) |
+
+### Verificar padres y base común
 ```bash
-git switch main
-git merge feature/contacto
-# Resultado: Fast-forward (sin commit extra de merge)
+# Ver el ancestro común entre main y feat/portada
+git merge-base main feat/portada
+
+# Comprobar cuántos hashes padres tiene HEAD (1 = normal, 2 = merge)
+git show -s --format=%P HEAD
+
+# Visualizar el árbol de ramas completo en consola
+git log --oneline --graph --decorate --all
 ```
 
-## 4. Merge de 3 vías (3-Way Merge)
+---
 
-Si `main` avanzó con otros commits mientras tu rama también avanzaba, los historiales divergen. Git compara el ancestro común + punta de `main` + punta de `feature` y crea un **merge commit** nuevo.
-        
-```bash
-git switch main
-git merge feature/carrito
-# Si quieres forzar merge commit aunque sea lineal:
-git merge --no-ff feature/carrito
-```
-
-## 5. ¿Qué es HEAD y qué significa Detached HEAD?
-
-`HEAD` es el puntero que indica **dónde estás parado ahora mismo**. Normalmente apunta al nombre de una rama (ej. `HEAD -> main`).
-        Si haces `git checkout <hash-antiguo>`, entras en **Detached HEAD** (estás mirando un commit del pasado sin rama). Si quieres trabajar desde ahí, crea una rama: `git switch -c rescate`.
-
-## 6. Convenciones para nombrar ramas
-
-| Prefijo | Uso | Ejemplo |
-| --- | --- | --- |
-| feature/ o feat/ | Nueva funcionalidad | feat/carrito-compras |
-| fix/ | Corrección de error | fix/error-404-rutas |
-| docs/ | Documentación | docs/guia-instalacion |
-| refactor/ | Mejora interna sin cambiar conducta | refactor/servicio-tareas |
-
-## 7. Diagrama de flujo del módulo
+## 5. Diagrama de flujo: Fast-Forward vs Merge explícito
 
 ```mermaid
 flowchart TD
-    A[Inspecciona la rama destino] --> B{¿Es ancestro de la rama entrante?}
-    B -- Sí --> C[Avance rápido de la referencia]
-    B -- No --> D[Busca una base común para integrar]
+    A["main y feat/ui parten de A"] --> B{"¿main avanzó mientras trabajabas en feat/ui?"}
+    B -- "No (historia lineal)" --> C["git merge feat/ui -> Fast-Forward (mueve main a C)"]
+    B -- "Sí (ramas divergen) o --no-ff" --> D["git merge --no-ff feat/ui -> Crea commit M con 2 padres"]
+    C --> E["git branch -d feat/ui -> Limpia rama integrada"]
+    D --> E
 ```
 
-## 8. Práctica guiada paso a paso
+---
 
-1. Abre la terminal integrada de VS Code dentro de una carpeta de práctica.
-2. Ejecuta `git status` antes y después de cada comando para observar cómo cambia el estado.
-3. Prueba los ejemplos de este módulo en una rama temporal antes de aplicarlos a tu repositorio principal.
-4. Verifica los resultados en el **Simulador Interactivo** y en el **Quiz** del módulo.
+## 6. Errores frecuentes y buenas prácticas
 
-## 9. Autoevaluación rápida
+### Errores frecuentes
+1. **Crear commits directamente en `main` para cambios experimentales:** dificulta aislar pruebas y revertir.
+2. **Cambiar de rama con archivos modificados que colisionan:** Git detendrá `git switch` para proteger tu trabajo; confirma o usa `stash` (Módulo 06).
+3. **Borrar una rama no integrada con `git branch -D` sin revisar:** `-D` fuerza el borrado incluso si sus commits no están en `main`. Prefiere `-d`.
 
-- **1. ¿Qué comando moderno crea una rama nueva y te cambia a ella en un solo paso?**
-  - Respuesta correcta: **git switch -c nombre** — Correcto: git switch -c crea y cambia de rama.
-- **2. ¿Cuándo ocurre un Merge Fast-Forward?**
-  - Respuesta correcta: **Cuando la rama destino no tiene commits nuevos desde que creaste tu rama** — Exacto: Git solo mueve el puntero hacia adelante.
-- **3. ¿Qué es HEAD en Git?**
-  - Respuesta correcta: **El puntero que indica la rama o commit actual** — Correcto: HEAD señala dónde estás trabajando ahora.
+### Buenas prácticas
+- Usa nombres descriptivos con prefijo: `feat/login`, `fix/enlace-roto`, `docs/guia-ramas`.
+- Verifica en qué rama estás con `git status -s` o `git branch` antes de confirmar.
+- Mantén ramas cortas y enfocadas en una sola tarea.
 
-## 10. Checklist de finalización
+---
 
-- [ ] Comprendí los conceptos clave de **Ramas y Merge**.
-- [ ] Ejecuté los comandos en terminal sin errores.
-- [ ] Completé el Quiz y el Laboratorio interactivo del módulo.
-- [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
+## 7. Laboratorio real seguro paso a paso (*offline*)
 
-## Mover una referencia o crear un commit
+### Opción A — Windows PowerShell 5.1
+```powershell
+$ErrorActionPreference = 'Stop'
+$lab = Join-Path $env:TEMP ("lab-git-ramas-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab | Out-Null
+Set-Location $lab
 
-Una rama es un nombre para un commit. HEAD normalmente apunta al nombre; en detached HEAD apunta al commit directamente. `git branch nombre <commit>` fija un punto de partida; `git switch nombre` cambia el contexto. `git checkout` también puede cambiar ramas o restaurar archivos, según sus argumentos.
+git init -b main
+if ($LASTEXITCODE -ne 0) { throw "Falló git init" }
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-### Operaciones y diagnóstico
+Set-Content -Path "app.txt" -Value "base v1" -Encoding utf8
+git add app.txt
+git commit -m "chore: base v1"
 
-`git merge-base main feature` encuentra un ancestro para comparar. `merge --ff-only` mueve la referencia si es posible; `--no-ff` registra explícitamente el punto de integración. `--squash` prepara el resultado combinado sin agregar un padre de merge al commit posterior.
+# 1. Rama con avance rápido (Fast-Forward)
+git switch -c feat/rapida
+Set-Content -Path "rapida.txt" -Value "cambio lineal" -Encoding utf8
+git add rapida.txt
+git commit -m "feat: agrega rapida.txt"
 
-### Criterio profesional
+git switch main
+git merge --ff-only feat/rapida
+git show -s --format=%P HEAD   # Debe mostrar 1 padre
+git branch -d feat/rapida
 
-Usa `branch -d` para una rama integrada cuando ya no haga falta. Tras un trabajo en detached HEAD, crea primero una rama con `git switch -c rescate` antes de moverte. Los nombres feature y hotfix expresan intención; la topología depende de cómo se integran.
+# 2. Rama con merge explícito (--no-ff)
+git switch -c feat/integrada
+Set-Content -Path "ui.txt" -Value "modulo ui" -Encoding utf8
+git add ui.txt
+git commit -m "feat: agrega ui.txt"
 
-### Laboratorio y comprobación
+git switch main
+git merge --no-ff feat/integrada -m "merge: integra feat/integrada"
+git show -s --format=%P HEAD   # Debe mostrar 2 padres
+git log --oneline --graph --decorate --all
+```
 
-En un repo de práctica con base común crea tres ramas destino desde el mismo commit. Integra la misma rama feature en cada una con `--ff-only`, `--no-ff` y `--squash` más commit. Mira `git log --graph --all --oneline` y compara `git show -s --format=%P HEAD` en cada destino.
+### Opción B — Git Bash / Linux / macOS
+```bash
+set -e
+lab="$(mktemp -d)"
+cd "$lab"
 
-### Reto
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-¿Qué comprobación distingue merge commit de squash?
+printf "base v1\n" > app.txt
+git add app.txt
+git commit -m "chore: base v1"
 
-### Solucionario del reto
+# 1. Fast-Forward
+git switch -c feat/rapida
+printf "cambio lineal\n" > rapida.txt
+git add rapida.txt
+git commit -m "feat: agrega rapida.txt"
+git switch main
+git merge --ff-only feat/rapida
+git show -s --format=%P HEAD
+git branch -d feat/rapida
 
-El número de padres. Un merge ordinario de dos ramas tiene dos; el commit de squash tiene uno.
+# 2. Merge explícito (--no-ff)
+git switch -c feat/integrada
+printf "modulo ui\n" > ui.txt
+git add ui.txt
+git commit -m "feat: agrega ui.txt"
+git switch main
+git merge --no-ff feat/integrada -m "merge: integra feat/integrada"
+git show -s --format=%P HEAD
+git log --oneline --graph --decorate --all
+```
 
-### Referencias oficiales
+---
 
-- [Referencia principal](https://git-scm.com/docs/git-merge)
-- [Referencia complementaria](https://git-scm.com/docs/git-merge-base)
+## 8. Ejercicios, retos y autoevaluación
+
+1. **Predicción:** Tienes `main` en el commit `A` y una rama `feat/api` con commits `A–B–C`. ¿Cuántos padres tendrá `HEAD` en `main` si ejecutas `git merge --ff-only feat/api` vs `git merge --no-ff feat/api`?
+2. **Reto práctico:** Repite el laboratorio creando además un commit en `main` (`docs.txt`) mientras existe `feat/api` (`api.txt`). Comprueba con `git merge-base main feat/api` cuál es el ancestro común y por qué `--ff-only` falla en ese escenario.
+3. **Autoevaluación:**
+   - ¿Qué diferencia hay entre `git branch nueva` y `git switch -c nueva`?
+   - ¿Por qué `git branch -d` es más seguro que `git branch -D`?
+
+---
+
+## 9. Solucionario separado
+
+- **Pregunta 1:** Con `--ff-only`, `main` apunta directamente a `C` y `HEAD` tiene **1 padre** (`B`). Con `--no-ff`, se crea un commit de fusión nuevo con **2 padres** (`A` y `C`).
+- **Reto 2:** `git merge-base main feat/api` devuelve el commit inicial común (`chore: base v1`). Como `main` avanzó con `docs.txt`, ya no es ancestro directo de `feat/api` y `--ff-only` aborta sin alterar `main`.
+- **Autoevaluación 3:** `git branch nueva` solo crea el puntero sin cambiar `HEAD`; `git switch -c nueva` crea la rama y cambia a ella inmediatamente. `git branch -d` impide borrar una rama con commits no integrados, mientras `-D` fuerza su eliminación.
+
+---
+
+## 10. Resumen, hoja de referencia y referencias oficiales
+
+| Comando | Acción |
+|---|---|
+| `git branch` | Lista las ramas locales |
+| `git switch -c <rama>` | Crea una rama nueva y se mueve a ella |
+| `git switch <rama>` | Cambia a una rama existente |
+| `git merge --ff-only <rama>` | Integra solo si es posible un avance rápido |
+| `git merge --no-ff <rama>` | Fuerza un commit de fusión con dos padres |
+| `git merge-base <r1> <r2>` | Muestra el ancestro común entre dos ramas |
+| `git show -s --format=%P HEAD` | Lista los padres del commit actual |
+
+- [Documentación oficial de `git-branch`](https://git-scm.com/docs/git-branch)
+- [Documentación oficial de `git-switch`](https://git-scm.com/docs/git-switch)
+- [Documentación oficial de `git-merge`](https://git-scm.com/docs/git-merge)
+- Práctica interactiva asociada: [Ejercicio 07 — Estrategias de Merge](../../Ejercicios/Intermedio/07-estrategias-de-merge/index.html)

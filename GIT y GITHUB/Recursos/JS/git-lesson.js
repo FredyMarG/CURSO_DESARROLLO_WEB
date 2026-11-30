@@ -1,6 +1,17 @@
-/* Escenarios acotados: las acciones son operaciones simuladas, sin acceso a Git real. */
+/**
+ * Propósito: Motor de práctica guiada por decisiones simuladas para los 13 módulos de Git y GitHub.
+ * Responsabilidades: Definir 13 escenarios progresivos (uno por módulo), evaluar cada acción elegida
+ * mediante la función pura `advance`, persistir el avance por módulo en `localStorage` y renderizar
+ * controles accesibles en el contenedor `[data-git-lesson]`.
+ * Dependencias: DOM del módulo (`[data-git-lesson]` y atributo `data-git-lesson="1..13"`),
+ * `localStorage` opcional (con tolerancia a fallos) y entorno Node opcional para pruebas unitarias.
+ * Nota: Escenarios acotados; las acciones son operaciones simuladas, sin acceso a Git real.
+ */
 (function (root) {
+    // Activa el modo estricto para evitar variables globales implícitas y errores silenciosos.
     'use strict';
+    // Catálogo ordenado de 13 escenarios; cada entrada corresponde al número de módulo (índice = módulo - 1).
+    // Cada paso sigue la tupla: [objetivoParaEstudiante, etiquetaBoton, estadoResultante, retroalimentacion].
     const scenarios = [
         {
             title: 'Confirma el origen de la identidad',
@@ -137,78 +148,133 @@
     /**
      * Evalúa una decisión y devuelve el paso que debe mostrarse después.
      * @param {object} scenario Secuencia de comprobaciones y alternativas.
-     * @param {number} position Pasos ya verificados.
-     * @param {string} action Etiqueta de la decisión seleccionada.
-     * @returns {{position: number, message: string}} Posición y retroalimentación contextual.
+     * @param {number} position Pasos ya verificados (índice actual dentro de `scenario.steps`).
+     * @param {string} action Etiqueta de la decisión seleccionada por el estudiante.
+     * @returns {{position: number, message: string}} Nueva posición y retroalimentación contextual.
      */
     function advance(scenario, position, action) {
+        // Obtiene el paso actual según el contador de pasos ya superados.
         const step = scenario.steps[position];
+        // Si no existe paso pendiente, la práctica ya finalizó y se mantiene la posición actual.
         if (!step) return { position, message: 'La práctica ya está completada. Puedes reiniciarla.' };
-        // Una decisión apropiada descubre evidencia nueva. Las alternativas permiten volver a intentar.
+        // Si la acción coincide con la esperada (índice 1), avanza un paso y devuelve la explicación (índice 3).
         if (step[1] === action) return { position: position + 1, message: step[3] };
+        // Busca si la acción corresponde a un distractor conocido para dar una pista específica.
         const distractor = scenario.distractors.find(option => option[0] === action);
+        // Mantiene la posición actual y muestra la razón del distractor o un mensaje genérico de guía.
         return { position, message: distractor ? distractor[1] : 'Esta operación no satisface la comprobación actual. Revisa el estado anterior.' };
     }
 
+    // Expone `scenarios` y `advance` en CommonJS para ejecutar pruebas unitarias en Node.js.
     if (typeof module === 'object' && module.exports) module.exports = { scenarios, advance };
+    // Si se ejecuta fuera del navegador (por ejemplo en Node.js), detiene aquí la inicialización del DOM.
     if (!root.document) return;
+    // Localiza el contenedor de la práctica guiada en la página del módulo actual.
     const host = root.document.querySelector('[data-git-lesson]');
+    // Si la página no declara el contenedor `[data-git-lesson]`, sale sin modificar el DOM.
     if (!host) return;
-    // data-git-lesson usa la numeración del curso. El array de JavaScript empieza en cero.
+    // Convierte el atributo `data-git-lesson` (1..13) en número para indexar el arreglo base cero.
     const number = Number(host.dataset.gitLesson);
+    // Selecciona el escenario correspondiente al módulo actual.
     const scenario = scenarios[number - 1];
+    // Si el número no corresponde a ningún escenario válido, evita errores de referencia.
     if (!scenario) return;
+    // Construye la clave única de almacenamiento local para conservar el avance de esta lección.
     const key = 'curso_git_leccion_v1_' + number;
+    // Inicializa la posición en 0 (ningún paso completado todavía).
     let position = 0;
     try {
+        // Lee y parsea la posición guardada previamente en `localStorage`.
         const saved = JSON.parse(root.localStorage.getItem(key));
+        // Valida que el dato recuperado sea un entero dentro del rango válido de pasos del escenario.
         if (Number.isInteger(saved) && saved >= 0 && saved <= scenario.steps.length) position = saved;
-    } catch { /* El ejercicio puede completarse con almacenamiento bloqueado. */ }
+    } catch { /* El ejercicio puede completarse con almacenamiento bloqueado o JSON inválido. */ }
 
+    /**
+     * Crea un elemento HTML con texto plano seguro (`textContent`) para evitar inyección HTML.
+     * @param {string} tag Nombre de la etiqueta HTML a crear.
+     * @param {string} text Texto visible inicial del elemento.
+     * @returns {HTMLElement} Nodo DOM creado.
+     */
     function element(tag, text) {
+        // Crea el nodo en el documento del navegador.
         const node = root.document.createElement(tag);
+        // Asigna el contenido como texto literal, sin interpretarlo como HTML.
         node.textContent = text;
+        // Devuelve el elemento listo para insertarse en el DOM.
         return node;
     }
+    // Párrafo que muestra el estado simulado actual del repositorio.
     const state = element('p', '');
+    // Encabezado que indica el objetivo actual que debe resolver el estudiante.
     const goal = element('h3', '');
+    // Párrafo de retroalimentación tras cada intento del estudiante.
     const feedback = element('p', '');
+    // Marca la región como `role="status"` para que lectores de pantalla anuncien cambios de estado.
     feedback.setAttribute('role', 'status');
+    // Contenedor que agrupará los botones de acciones y distractores.
     const actions = element('div', '');
+    // Botón para reiniciar la práctica desde el estado inicial.
     const reset = element('button', 'Reiniciar práctica');
+    // Define `type="button"` para evitar envíos accidentales si estuviera dentro de un formulario.
     reset.type = 'button';
+    // Inserta en orden semántico el título, subtítulo, estado, objetivo, acciones, feedback y reinicio.
     host.append(element('h2', scenario.title), element('p', 'Práctica de decisiones simuladas.'),
         state, goal, actions, feedback, reset);
+
+    /** Guarda la posición actual en `localStorage` tolerando entornos con almacenamiento restringido. */
     function save() {
         try { root.localStorage.setItem(key, JSON.stringify(position)); } catch { /* Mantiene la sesión actual. */ }
     }
+
     /** Muestra la evidencia del último paso superado junto con el objetivo del siguiente. */
     function render() {
+        // Si hay pasos superados muestra el estado del último paso; en caso contrario muestra el estado inicial.
         state.textContent = 'Estado: ' + (position ? scenario.steps[position - 1][2] : scenario.initial);
+        // Obtiene el siguiente paso pendiente (o `undefined` si ya se completó todo).
         const step = scenario.steps[position];
+        // Actualiza el objetivo visible o declara la competencia verificada al completar los 3 pasos.
         goal.textContent = step ? step[0] : 'Competencia verificada: práctica completada.';
+        // Deshabilita los botones de decisión cuando la práctica ya terminó para evitar clics redundantes.
         actions.querySelectorAll('button').forEach(button => { button.disabled = !step; });
     }
-    // Un conjunto permite que una operación se proponga en varios pasos mediante un solo botón.
+
+    // Usa un `Set` para deduplicar etiquetas si una misma operación aparece en varios pasos.
     const labels = new Set([...scenario.steps.map(step => step[1]), ...scenario.distractors.map(option => option[0])]);
+    // Crea un botón interactivo por cada decisión disponible en el escenario.
     for (const label of labels) {
+        // Crea el botón con la etiqueta textual de la operación.
         const button = element('button', label);
+        // Evita comportamiento de submit por defecto.
         button.type = 'button';
+        // Al hacer clic, evalúa la decisión, actualiza estado, guarda progreso y re-renderiza la interfaz.
         button.addEventListener('click', () => {
+            // Calcula la nueva posición y mensaje usando la función pura `advance`.
             const result = advance(scenario, position, label);
+            // Actualiza el contador de progreso en memoria.
             position = result.position;
+            // Muestra la retroalimentación pedagógica del intento.
             feedback.textContent = result.message;
+            // Persiste el nuevo avance en `localStorage`.
             save();
+            // Refresca el estado, objetivo y estado habilitado de los botones.
             render();
         });
+        // Añade el botón al contenedor de acciones.
         actions.append(button);
     }
+    // Permite reiniciar la práctica a cero en cualquier momento.
     reset.addEventListener('click', () => {
+        // Restablece el índice de pasos completados a 0.
         position = 0;
+        // Informa al estudiante que el escenario volvió al punto de partida.
         feedback.textContent = 'Estado inicial restaurado.';
+        // Persiste el reinicio en `localStorage`.
         save();
+        // Actualiza la vista con el estado inicial y habilita nuevamente los botones.
         render();
     });
+    // Renderiza la vista inicial al cargar la página.
     render();
 })(globalThis);
 

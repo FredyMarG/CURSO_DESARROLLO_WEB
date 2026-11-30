@@ -1,4 +1,9 @@
-/* Interfaz de 15-cherry-pick-y-git-bisect. Practica la reproducción de un cambio seleccionado y el descarte de revisiones por evidencia. */
+/**
+ * Propósito: Simulador interactivo de `git cherry-pick` y búsqueda binaria `git bisect` (ejercicio 15).
+ * Responsabilidades: Evaluar la selección del commit hotfix para `cherry-pick` y simular una sesión de
+ * `git bisect` sobre 7 commits (con soporte para `Probar`, `Omitir` y `Reiniciar`).
+ * Dependencias: DOM (`#cpFeedback`, `#bisectList`, `#bisectFeedback`, `#btnResetBisect`, `[data-cp]`).
+ */
         /* Lógica interactiva para practicar git cherry-pick y git bisect */
         (() => {
             const cpFb = document.getElementById('cpFeedback'); // Caja de mensaje para cherry-pick

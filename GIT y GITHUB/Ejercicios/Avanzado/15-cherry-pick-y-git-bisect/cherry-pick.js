@@ -1,4 +1,9 @@
-/* Interfaz de 15-cherry-pick-y-git-bisect. Practica la reproducción de un cambio seleccionado y el descarte de revisiones por evidencia. */
+/**
+ * Propósito: Práctica interactiva de `git cherry-pick` con resolución de conflictos sobre el simulador compartido.
+ * Responsabilidades: Inicializar dos ramas divergentes (`main` y `correccion`), disparar `cherry-pick c002`,
+ * validar la resolución manual en el editor y permitir continuar (`--continue`), abortar (`--abort`) o reiniciar.
+ * Dependencias: `window.CursoGit` (`../../../Recursos/JS/git-simulator.js`) y DOM `#pick-*`.
+ */
 (() => {
     // Motor compartido de simulación Git
     const git = window.CursoGit;

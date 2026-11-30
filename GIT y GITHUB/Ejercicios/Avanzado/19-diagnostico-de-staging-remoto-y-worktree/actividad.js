@@ -1,4 +1,9 @@
-/* Interfaz de 19-diagnostico-de-staging-remoto-y-worktree. Verifica el subcomando y los argumentos necesarios para cada diagnóstico. */
+/**
+ * Propósito: Evaluador interactivo de diagnóstico de Staging, Remotos, Detached HEAD, `cat-file` y `worktree`.
+ * Responsabilidades: Presentar 5 incidentes reales de diagnóstico Git, validar los comandos escritos mediante
+ * expresiones regulares tolerantes a variantes equivalentes, mostrar pistas/soluciones y llevar el marcador.
+ * Dependencias: DOM `#incidentsWrap` y `#scoreLine`.
+ */
     "use strict";
     // Incidentes de diagnóstico con múltiples respuestas válidas por comportamiento
     const INCIDENTS = [
@@ -44,17 +49,23 @@
       }
     ];
 
+    // Contenedor de tarjetas de incidentes y línea superior de puntuación.
     const wrap = document.getElementById("incidentsWrap");
     const scoreLine = document.getElementById("scoreLine");
+    // Conjunto de identificadores de incidentes ya resueltos en la sesión actual.
     const solved = new Set();
 
+    /** Actualiza el contador visual de incidentes resueltos sobre el total disponible. */
     function updateScore() {
       scoreLine.textContent = `Progreso: ${solved.size} / ${INCIDENTS.length} incidentes resueltos`;
     }
 
+    // Genera dinámicamente la tarjeta interactiva y sus manejadores para cada incidente.
     INCIDENTS.forEach((inc) => {
+      // Contenedor semántico `<article>` para cada escenario independiente.
       const box = document.createElement("article");
       box.className = "scenario";
+      // Inserta título, enunciado, campo de comando, botones de acción y cajas colapsables de ayuda.
       box.innerHTML = `
         <h3>${inc.title}</h3>
         <p style="font-size:.9rem;color:#cbd5e1;">${inc.prompt}</p>
@@ -69,11 +80,13 @@
         <div class="hint-box" data-sol-box hidden style="border-left:3px solid var(--ok);color:#d1fae5;">${inc.solution}</div>
       `;
 
+      // Referencias locales a los controles de la tarjeta recién creada.
       const input = box.querySelector("input");
       const fb = box.querySelector("[data-fb]");
       const hintBox = box.querySelector("[data-hint-box]");
       const solBox = box.querySelector("[data-sol-box]");
 
+      // Valida el comando ingresado contra la expresión regular del incidente.
       box.querySelector("[data-check]").addEventListener("click", () => {
         const val = input.value.trim();
         if (inc.validate(val)) {
@@ -88,12 +101,15 @@
         updateScore();
       });
 
+      // Alterna la visibilidad de la pista sin afectar el resto de tarjetas.
       box.querySelector("[data-hint]").addEventListener("click", () => {
         hintBox.hidden = !hintBox.hidden;
       });
+      // Alterna la visibilidad de la solución explicada.
       box.querySelector("[data-sol]").addEventListener("click", () => {
         solBox.hidden = !solBox.hidden;
       });
 
+      // Agrega la tarjeta completa al contenedor principal.
       wrap.appendChild(box);
     });

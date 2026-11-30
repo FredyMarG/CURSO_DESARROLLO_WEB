@@ -92,18 +92,20 @@
 | Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores, `0` faltantes)** |
 | Exclusión otros cursos | `git status --short NODE "HTML y CSS" JAVASCRIPT` | Sin cambios (`0` archivos modificados) |
 
-## 2F. Resultados Actuales — Hito parcial de Auditoría 12 (`H-045`, `H-046`, `H-048` y avance `H-047`)
+## 2F. Resultados Actuales — Atención Integral de Auditoría 12 (`H-045`–`H-048` y Módulos `03`–`13`)
 
 | Comprobación | Comando / Entorno | Resultado real obtenido |
 |---|---|---|
-| Enlaces locales | `python -B scripts/check-links.py` | `760` archivos, `2801` comprobadas, **`0` errores**, `2` advertencias en plantilla |
+| Enlaces locales | `python -B scripts/check-links.py` | `760` archivos, `2813` comprobadas, **`0` errores**, `2` advertencias en plantilla |
 | Catálogo | `python -B scripts/validate-catalog.py` | `185` (`90` doc, `60` ej., `35` proy.), **`0` errores y `0` advertencias** |
 | Sintaxis JS/JSON | `python -B scripts/check-frontend-syntax.py` | `261` JS, `11` JSON, **`0` errores** |
 | Pruebas Python | `python -B -m unittest discover -s scripts` | **`9/9` aprobadas** |
 | Progreso | `node --test scripts/progress.test.cjs` | **`3/3` aprobadas** |
 | Curso Git y migración real `H-046` | `node --test scripts/git-course.test.cjs` | **`23/23` aprobadas** (`migrarProgresoGit` verificado con colisiones, inválidos, idempotencia y otros cursos) |
 | Labs Git reales | `node --test scripts/git-labs.test.cjs` (**fuera de sandbox**) | **`15/15` aprobadas (`pass: 15`, `fail: 0`)** |
+| Regresión portal y otros cursos | `node scripts/browser-smoke.cjs` (**fuera de sandbox**) | **`16/16` comprobaciones superadas (`fail: 0`, `0` errores, `0` faltantes)** |
 | Smoke navegador Git completo | `node scripts/browser-smoke.cjs --git` (**fuera de sandbox**) | **`503/503` comprobaciones superadas (`fail: 0`, `0` errores, `0` faltantes)** |
+| Exclusión otros cursos | `git status --short NODE "HTML y CSS" JAVASCRIPT` | Sin cambios (`0` archivos modificados) |
 
 ---
 

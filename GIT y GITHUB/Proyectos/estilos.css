@@ -29,165 +29,181 @@
 
         /* Configuración base del documento */
         body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Outfit', system-ui, sans-serif;
-            min-height: 100vh;
-            position: relative;
-            overflow-x: hidden;
+            background: var(--bg); /* Fondo oscuro principal del portal de proyectos */
+            color: var(--text); /* Color de texto claro de alto contraste */
+            font-family: 'Outfit', system-ui, sans-serif; /* Tipografía principal con respaldo del sistema */
+            min-height: 100vh; /* Ocupa al menos toda la altura visible de la ventana */
+            position: relative; /* Sirve como referencia de posicionamiento para elementos internos */
+            overflow-x: hidden; /* Evita desbordamiento horizontal causado por halos decorativos */
         }
 
         /* Halos ambientales decorativos de fondo */
         .bg-glow {
-            position: fixed;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.2;
-            pointer-events: none;
-            z-index: 0;
+            position: fixed; /* Permanece fijo respecto al viewport durante el desplazamiento */
+            width: 420px; /* Ancho del círculo difuminado */
+            height: 420px; /* Alto igual al ancho para formar un círculo */
+            border-radius: 50%; /* Convierte el bloque en círculo perfecto */
+            filter: blur(120px); /* Difumina el borde para crear brillo ambiental suave */
+            opacity: 0.2; /* Baja opacidad para no competir con la legibilidad del texto */
+            pointer-events: none; /* No intercepta clics ni eventos de puntero */
+            z-index: 0; /* Se ubica detrás del contenido principal */
         }
+        /* Halo superior izquierdo en color coral Git */
         .glow-1 { background: var(--git); top: -140px; left: -140px; }
+        /* Halo inferior derecho en tono cian */
         .glow-2 { background: var(--cyan); bottom: -140px; right: -140px; }
 
         /* Contenedor principal centrado */
         .container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 28px 20px 64px;
-            position: relative;
-            z-index: 1;
+            max-width: 1120px; /* Limita el ancho máximo de lectura y tarjetas */
+            margin: 0 auto; /* Centra horizontalmente el bloque */
+            padding: 28px 20px 64px; /* Espaciado interno superior, lateral e inferior */
+            position: relative; /* Crea contexto de apilamiento propio */
+            z-index: 1; /* Se sitúa por encima de los halos `.bg-glow` */
         }
 
         /* Barra superior con accesos de navegación */
         .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 34px;
-            padding: 12px 18px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            backdrop-filter: blur(12px);
+            display: flex; /* Distribuye marca y acciones en fila flexible */
+            justify-content: space-between; /* Separa ambos extremos horizontalmente */
+            align-items: center; /* Alinea verticalmente al centro */
+            flex-wrap: wrap; /* Permite salto de línea en pantallas estrechas */
+            gap: 12px; /* Espacio mínimo entre elementos */
+            margin-bottom: 34px; /* Separación respecto al encabezado hero */
+            padding: 12px 18px; /* Relleno interno de la barra */
+            background: rgba(15, 23, 42, 0.85); /* Fondo oscuro semitransparente */
+            border: 1px solid var(--border); /* Borde fino translúcido */
+            border-radius: 14px; /* Esquinas redondeadas */
+            backdrop-filter: blur(12px); /* Desenfoque tipo vidrio esmerilado */
         }
+        /* Insignia tipográfica de navegación */
         .nav-badge {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--git-soft);
+            font-family: 'Fira Code', monospace; /* Fuente monoespaciada técnica */
+            font-size: 0.78rem; /* Tamaño compacto de etiqueta */
+            font-weight: 700; /* Peso negrita */
+            color: var(--git-soft); /* Tono coral claro */
         }
+        /* Contenedor de botones de acción de la barra superior */
         .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
         /* Botones de navegación de la barra superior */
         .btn {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 7px 14px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.06); /* Fondo sutil semitransparente */
+            color: var(--text); /* Texto claro */
+            border: 1px solid var(--border); /* Borde fino */
+            border-radius: 999px; /* Forma de píldora */
+            padding: 7px 14px; /* Relleno interno cómodo para clic/táctil */
+            text-decoration: none; /* Elimina el subrayado de enlace */
+            font-weight: 600; /* Peso seminegrita */
+            font-size: 0.85rem; /* Tamaño de letra legible */
+            transition: all 0.2s ease; /* Suaviza cambios visuales al interactuar */
         }
+        /* Resalte del borde y texto al pasar el cursor sobre el botón */
         .btn:hover { border-color: var(--git); color: #fff; }
+        /* Variante principal destacada con degradado coral */
         .btn-primary {
-            background: linear-gradient(135deg, var(--git), #fb7185);
-            border-color: transparent;
-            color: #fff;
+            background: linear-gradient(135deg, var(--git), #fb7185); /* Degradado diagonal coral-rosa */
+            border-color: transparent; /* Oculta el borde para priorizar el degradado */
+            color: #fff; /* Texto blanco puro para máximo contraste */
         }
 
         /* Encabezado hero de la exhibición */
         header { text-align: center; margin-bottom: 42px; }
+        /* Píldora superior sobre el título principal */
         .hero-badge {
-            display: inline-block;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--git-soft);
-            background: rgba(240, 80, 50, 0.14);
-            border: 1px solid rgba(240, 80, 50, 0.35);
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 12px;
+            display: inline-block; /* Permite padding y márgenes manteniendo flujo en línea */
+            font-family: 'Fira Code', monospace; /* Tipografía monoespaciada */
+            font-size: 0.75rem; /* Tamaño de insignia */
+            font-weight: 700; /* Negrita */
+            color: var(--git-soft); /* Coral claro */
+            background: rgba(240, 80, 50, 0.14); /* Fondo coral translúcido */
+            border: 1px solid rgba(240, 80, 50, 0.35); /* Borde coral semitransparente */
+            padding: 5px 14px; /* Relleno interno */
+            border-radius: 999px; /* Bordes completamente redondeados */
+            margin-bottom: 12px; /* Separación inferior respecto al h1 */
         }
+        /* Título principal adaptable al ancho de pantalla */
         h1 {
-            font-size: clamp(2rem, 4.2vw, 2.8rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 10px;
+            font-size: clamp(2rem, 4.2vw, 2.8rem); /* Escala fluida entre móvil y escritorio */
+            font-weight: 800; /* Extranegrita para jerarquía visual */
+            letter-spacing: -0.02em; /* Ajuste ligero de espaciado entre letras */
+            margin-bottom: 10px; /* Separación inferior */
         }
+        /* Subtítulo descriptivo centrado */
         .subtitle {
-            color: var(--muted);
-            max-width: 640px;
-            margin: 0 auto;
-            line-height: 1.6;
+            color: var(--muted); /* Tono gris azulado secundario */
+            max-width: 640px; /* Limita el ancho de línea para lectura cómoda */
+            margin: 0 auto; /* Centra el párrafo bajo el título */
+            line-height: 1.6; /* Altura de línea amplia */
         }
 
-        /* Sección agrupadora de tarjetas */
+        /* Sección agrupadora de tarjetas por nivel */
         .section { margin-bottom: 36px; }
+        /* Encabezado de sección con título y contador */
         .section-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-size: 1.15rem; /* Tamaño de subtítulo de nivel */
+            font-weight: 700; /* Negrita */
+            margin-bottom: 16px; /* Espacio antes de la rejilla */
+            display: flex; /* Alinea título y píldora de conteo */
+            align-items: center; /* Centrado vertical */
+            gap: 10px; /* Separación entre texto y contador */
         }
+        /* Píldora numérica que indica cuántos proyectos pertenecen al nivel */
         .count {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
-            color: var(--git-soft);
-            background: rgba(240, 80, 50, 0.14);
-            border: 1px solid rgba(240, 80, 50, 0.35);
-            padding: 2px 9px;
-            border-radius: 999px;
+            font-family: 'Fira Code', monospace; /* Fuente monoespaciada */
+            font-size: 0.75rem; /* Tamaño compacto */
+            color: var(--git-soft); /* Coral claro */
+            background: rgba(240, 80, 50, 0.14); /* Fondo coral translúcido */
+            border: 1px solid rgba(240, 80, 50, 0.35); /* Borde coral sutil */
+            padding: 2px 9px; /* Relleno interno */
+            border-radius: 999px; /* Forma de píldora */
         }
 
         /* Rejilla uniforme idéntica a HTML/CSS y JavaScript */
         .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-            gap: 18px;
+            display: grid; /* Activa CSS Grid */
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); /* Columnas responsivas mínimas de 255px */
+            gap: 18px; /* Separación uniforme entre tarjetas */
         }
 
         /* Tarjeta compacta clicable */
         .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            text-decoration: none;
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 14px;
-            backdrop-filter: blur(12px);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            background: var(--card); /* Fondo translúcido */
+            border: 1px solid var(--border); /* Borde sutil */
+            border-radius: 16px; /* Esquinas redondeadas */
+            padding: 20px; /* Relleno interno */
+            text-decoration: none; /* Sin subrayado al ser un enlace `<a>` */
+            color: var(--text); /* Texto claro */
+            display: flex; /* Disposición vertical flexible */
+            flex-direction: column; /* Apila cabecera, descripción y CTA */
+            justify-content: space-between; /* Empuja el CTA hacia la parte inferior */
+            gap: 14px; /* Espacio mínimo entre bloques */
+            backdrop-filter: blur(12px); /* Efecto cristal sobre el fondo */
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; /* Transiciones suaves en hover */
         }
+        /* Elevación ligera y borde coral al pasar el ratón sobre la tarjeta */
         .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--git);
-            box-shadow: 0 12px 28px rgba(240, 80, 50, 0.16);
+            transform: translateY(-4px); /* Eleva visualmente la tarjeta 4px */
+            border-color: var(--git); /* Resalta el borde con color Git */
+            box-shadow: 0 12px 28px rgba(240, 80, 50, 0.16); /* Sombra coral difuminada */
         }
 
         /* Cabecera de la tarjeta: título a la izquierda y píldora a la derecha */
         .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        /* Título del proyecto dentro de la tarjeta */
         .card-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+        /* Etiqueta de nivel o categoría en la esquina superior derecha */
         .card-tag {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72rem;
-            color: var(--git-soft);
-            background: rgba(240, 80, 50, 0.14);
-            border: 1px solid rgba(240, 80, 50, 0.35);
-            padding: 2px 8px;
-            border-radius: 999px;
-            white-space: nowrap;
+            font-family: 'Fira Code', monospace; /* Fuente monoespaciada */
+            font-size: 0.72rem; /* Tamaño compacto */
+            color: var(--git-soft); /* Coral claro */
+            background: rgba(240, 80, 50, 0.14); /* Fondo coral suave */
+            border: 1px solid rgba(240, 80, 50, 0.35); /* Borde coral */
+            padding: 2px 8px; /* Relleno interno */
+            border-radius: 999px; /* Forma de píldora */
+            white-space: nowrap; /* Evita que la etiqueta se parta en dos líneas */
         }
+        /* Descripción resumida del proyecto */
         .card-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-top: 8px; }
+        /* Llamado a la acción inferior en tono cian */
         .card-cta { color: var(--cyan); font-size: 0.85rem; font-weight: 600; }

@@ -1,7 +1,12 @@
-/* Interfaz de 11-recuperacion-con-stash-reset-y-reflog. Conecta las decisiones de recuperación con la evidencia inicial y final de cada incidente. */
+/**
+ * Propósito: Cuestionario interactivo de decisiones de recuperación en Git (`stash`, `restore --staged`, `reset --soft` y `revert`).
+ * Responsabilidades: Renderizar 4 escenarios clínicos de error frecuente, evaluar la opción seleccionada
+ * por el estudiante y mostrar retroalimentación inmediata explicando el impacto de cada comando.
+ * Dependencias: DOM `#quizArea`.
+ */
         "use strict"; // Activa el modo estricto de JavaScript
 
-        // Casos reales de rescate en Git
+        // Casos reales de rescate en Git con su estado inicial, opciones y retroalimentación pedagógica.
         const SCENARIOS = [
             {
                 title: "Caso 1: Debes cambiar urgente a otra rama, pero tienes cambios a medias sin commit.",
@@ -37,31 +42,36 @@
             }
         ];
 
-        // Referencia o variable de estado local
+        // Contenedor principal donde se insertarán los bloques de cada escenario.
         const area = document.getElementById("quizArea");
-        // Renderiza todos los escenarios interactivos
+        // Renderiza todos los escenarios interactivos en orden.
         SCENARIOS.forEach((sc, idx) => {
-            // Referencia o variable de estado local
+            // Bloque contenedor de un caso individual con separador visual excepto en el último.
             const box = document.createElement("div");
             box.style.marginBottom = "22px";
             box.style.paddingBottom = "18px";
             box.style.borderBottom = idx < SCENARIOS.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none";
+            // Muestra el título del caso y la caja de estado del repositorio.
             box.innerHTML = `<h2 style="font-size:1.05rem;">${sc.title}</h2><div class="state-box">${sc.state}</div>`;
-            // Referencia o variable de estado local
+            // Elemento de retroalimentación debajo de las opciones de respuesta.
             const fb = document.createElement("div");
             fb.className = "fb";
+            // Crea un botón por cada comando candidato definido en `sc.opts`.
             sc.opts.forEach((optText, oIdx) => {
-                // Referencia o variable de estado local
+                // Botón de opción sin envío de formulario.
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.className = "opt";
                 btn.textContent = optText;
-                // Registra manejador de evento interactivo
+                // Evalúa si el índice pulsado coincide con la respuesta correcta `sc.ans`.
                 btn.onclick = () => {
+                    // Limpia marcas previas de acierto/error en los botones del mismo caso.
                     box.querySelectorAll(".opt").forEach(b => b.classList.remove("ok", "err"));
-                    // Referencia o variable de estado local
+                    // Comprueba si la opción elegida es la esperada.
                     const right = oIdx === sc.ans;
+                    // Marca el botón con clase `ok` (verde) o `err` (rojo).
                     btn.classList.add(right ? "ok" : "err");
+                    // Muestra la explicación correspondiente y ajusta el color del mensaje.
                     fb.textContent = right ? sc.ok : sc.err;
                     fb.style.color = right ? "#6ee7b7" : "#fca5a5";
                 };

@@ -1,4 +1,10 @@
-/* Interfaz de Documentacion. Renderiza las guías locales y conecta el índice, la búsqueda, los diagramas y la copia. */
+/**
+ * Propósito: Renderizador interactivo del visor de documentación Markdown (`Documentacion/index.html`).
+ * Responsabilidades: Cargar las 13 guías desde `window.DOCS_CONTENT` (`docs-data.js`), convertir Markdown
+ * (encabezados, listas, tablas, citas, bloques de código y diagramas Mermaid) a HTML seguro, generar
+ * la tabla de contenidos lateral, filtrar guías en tiempo real y habilitar el botón "Copiar".
+ * Dependencias: `docs-data.js` (`window.DOCS_CONTENT`), `CursoGitDiagrams` opcional y DOM de `Documentacion/index.html`.
+ */
         // Activamos el modo estricto de JavaScript
         "use strict";
 

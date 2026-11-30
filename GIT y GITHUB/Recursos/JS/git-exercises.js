@@ -1,6 +1,15 @@
-/* Casos independientes de lectura, comparación, orden y diagnóstico. */
+/**
+ * Propósito: Motor de evaluación y renderizado interactivo para las fichas de ejercicios y evaluaciones por nivel.
+ * Responsabilidades: Definir los casos de lectura/diagnóstico (`cases`), combinarlos con el banco
+ * de evaluaciones (`../Datos/evaluaciones.js` / `CursoGitAssessments`), evaluar respuestas (`evaluate`)
+ * y construir formularios accesibles con pistas, solución explicada, variante y guardado en `localStorage`.
+ * Dependencias: `../Datos/evaluaciones.js` (en Node) o `window.CursoGitAssessments` (en navegador),
+ * DOM (`[data-git-exercise]`) y `localStorage`.
+ */
 (function (root) {
+    // Activa el modo estricto para evitar fugas al ámbito global.
     'use strict';
+    // Diccionario de casos independientes indexados por el identificador numérico de la ficha (`7`, `8`, `9`, etc.).
     const cases = {
   "7": {
     "hint": "En repositorios con varios valores, consulta alcance y origen antes de cambiarlo.",
@@ -388,52 +397,70 @@
      * @returns {boolean[]} Resultado independiente por pregunta.
      */
     function evaluate(fields, answers) {
+        // Recorre cada pregunta definida en `fields` y la compara contra la respuesta en el mismo índice.
         return fields.map((field, index) => {
+            // Desestructura tipo de control (`kind`), respuesta esperada (`expected`) y variantes alternativas (`options`).
             const [, kind, expected, ...options] = field;
             const answer = answers[index];
-            // Una secuencia exige el mismo orden. Una selección múltiple solo exige el mismo conjunto.
+            // Una secuencia (`order`) exige coincidencia exacta en el orden de sus elementos.
             if (kind === 'order') return JSON.stringify(answer) === JSON.stringify(expected);
+            // Una selección múltiple (`checks`) exige el mismo conjunto de valores sin importar el orden.
             if (kind === 'checks') return Array.isArray(answer) &&
                 JSON.stringify([...answer].sort()) === JSON.stringify([...expected].sort());
-            // En comparaciones de comandos, se aceptan espacios adicionales entre argumentos.
+            // En comparaciones de comandos de texto, normaliza espacios repetidos entre argumentos.
             const value = String(answer ?? '').replace(/\s+/g, ' ').trim();
+            // Un selector (`select`) compara el valor elegido exactamente contra la opción esperada.
             if (kind === 'select') return answer === expected;
+            // En texto libre o numérico, acepta el valor esperado o cualquiera de las variantes válidas en `options`.
             return [expected, ...(kind === 'text' ? options : [])].includes(value);
         });
     }
+    // Expone `cases` y `evaluate` para las pruebas unitarias en Node.js.
     if (typeof module === 'object' && module.exports) module.exports = { cases, evaluate };
+    // Si no hay DOM (ejecución en Node), termina aquí.
     if (!root.document) return;
+    // Busca el contenedor del ejercicio o evaluación en la página actual.
     const host = document.querySelector('[data-git-exercise]');
     const id = host?.dataset.gitExercise;
+    // Verifica con `Object.hasOwn` que el identificador pertenezca al catálogo propio de `cases`.
     const exercise = Object.hasOwn(cases, id) ? cases[id] : null;
     if (!exercise) return;
 
+    /** Crea un elemento HTML y asigna texto plano seguro mediante `textContent`. */
     function node(tag, text) {
         const element = document.createElement(tag);
         if (text !== undefined) element.textContent = text;
         return element;
     }
+
+    /** Construye un bloque `<details>` colapsable para pista, solución o variante de práctica. */
     function details(title, text) {
         const element = node('details');
         element.append(node('summary', title), node('p', text));
         return element;
     }
+
+    // Crea el formulario principal, la lista de lectores/reiniciadores de controles y el mensaje de estado.
     const form = node('form');
     const controls = [];
     const feedback = node('p');
     feedback.setAttribute('role', 'status');
+    // Clave única en `localStorage` para recordar si la ficha o evaluación ya fue superada.
     const storageKey = 'curso_git_ficha_v1_' + id;
+    // Distingue las evaluaciones por nivel (`data-git-assessment`) de las fichas de práctica.
     const isAssessment = host.hasAttribute('data-git-assessment');
     let complete = false;
     try { complete = localStorage.getItem(storageKey) === 'completado'; } catch {}
-    // Cada pregunta aporta el lector y el reinicio que necesita su control nativo.
+    // Cada pregunta aporta el lector (`read`) y el reinicio (`reset`) que necesita su control nativo.
     for (const [index, field] of exercise.fields.entries()) {
         const [label, kind, expected, ...options] = field;
+        // Agrupa cada pregunta dentro de `<fieldset>` con su `<legend>` para accesibilidad de teclado y lectores.
         const wrapper = node('fieldset');
         wrapper.append(node('legend', label));
         const info = node('p');
         const control = { info };
         if (kind === 'order') {
+            // Lista ordenada con botones "Subir" para reordenar pasos sin arrastrar con el ratón.
             const list = node('ol');
             for (const item of options[0]) {
                 const entry = node('li', item + ' ');
@@ -444,6 +471,7 @@
                 up.addEventListener('click', () => {
                     // Mover la entrada real actualiza de una vez el orden visual y el que lee el formulario.
                     if (entry.previousElementSibling) list.insertBefore(entry, entry.previousElementSibling);
+                    // Mantiene el foco en el botón para facilitar varios desplazamientos seguidos por teclado.
                     up.focus();
                 });
                 entry.append(up);
@@ -453,6 +481,7 @@
             control.read = () => [...list.children].map(entry => entry.dataset.value);
             control.reset = () => options[0].forEach(item => list.append([...list.children].find(entry => entry.dataset.value === item)));
         } else if (kind === 'checks') {
+            // Casillas de verificación múltiple en orden invertido para no mostrar siempre primero las correctas.
             const inputs = [];
             for (const value of [...expected, ...options].reverse()) {
                 const choice = node('label');
@@ -466,6 +495,7 @@
             control.read = () => inputs.filter(input => input.checked).map(input => input.value);
             control.reset = () => inputs.forEach(input => { input.checked = false; });
         } else {
+            // Selector `<select>` o campo `<input>` (texto/número) con validación nativa obligatoria.
             const input = node(kind === 'select' ? 'select' : 'input');
             input.id = 'respuesta-' + index;
             input.setAttribute('aria-label', label);
@@ -473,7 +503,7 @@
             if (kind === 'select') {
                 input.append(new Option('Selecciona una opción', ''));
                 const choices = [expected, ...options];
-                // Las evaluaciones tienen nombres y rotan sus opciones según la posición.
+                // Rota las opciones según el identificador o índice para evitar patrones predecibles.
                 const offset = (Number(id) || index) % choices.length;
                 for (const value of [...choices.slice(offset), ...choices.slice(0, offset)].reverse()) {
                     input.append(new Option(value, value));
@@ -491,14 +521,17 @@
         controls.push(control);
         form.append(wrapper);
     }
+    // Botones de comprobación y reinicio del formulario.
     const submit = node('button', 'Comprobar');
     const reset = node('button', 'Reiniciar');
     reset.type = 'button';
     form.append(submit, reset, feedback);
+    // Si ya figuraba como completado en `localStorage`, muestra el recordatorio inicial.
     if (complete) feedback.textContent = isAssessment ? 'Evaluación aprobada anteriormente.' : 'Ya verificaste este ejercicio.';
+    // Al enviar el formulario, evalúa todas las preguntas y guarda el logro si todas son correctas.
     form.addEventListener('submit', event => {
         event.preventDefault();
-        // Los lectores devuelven datos simples. La evaluación no depende del DOM y puede probarse por separado.
+        // Los lectores devuelven datos simples; la evaluación no depende del DOM y puede probarse por separado.
         const results = evaluate(exercise.fields, controls.map(control => control.read()));
         const score = results.filter(Boolean).length;
         controls.forEach((control, index) => { control.info.textContent = results[index] ? 'Correcto' : 'Revisa este resultado'; });
@@ -508,10 +541,12 @@
             try { localStorage.setItem(storageKey, 'completado'); } catch {}
         }
     });
+    // Limpia las respuestas y mensajes individuales al reiniciar.
     reset.addEventListener('click', () => {
         for (const control of controls) { control.reset(); control.info.textContent = ''; }
         feedback.textContent = 'Estado inicial restaurado.';
     });
+    // Inserta el formulario junto con las secciones colapsables de ayuda y práctica adicional.
     host.append(form, details('Pista', exercise.hint), details('Solución explicada', exercise.solution),
         details('Variante de práctica', exercise.variant));
 })(globalThis);

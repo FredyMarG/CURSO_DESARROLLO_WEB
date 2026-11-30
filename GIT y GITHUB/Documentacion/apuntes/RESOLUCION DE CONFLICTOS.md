@@ -1,151 +1,201 @@
-# GUÍA DE ESTUDIO — Módulo 05: Resolución de Conflictos
+# 05. Resolución de Conflictos — Git y GitHub
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Pierde el miedo a los conflictos de merge: aprende por qué ocurren, cómo leer los marcadores <<<<<<< ======= >>>>>>> y cómo resolverlos paso a paso.
+> **Nivel:** Intermedio (Módulo 05 de 13)  
+> **Duración estimada:** 60–75 min  
+> **Prerrequisitos:** Haber completado **Fundamentos (Módulos 01–04)**: commits, `git status -s`, ramas y `git merge`. **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/05-resolucion-de-conflictos/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+---
 
-## Qué debes poder hacer
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-- **Nivel y dificultad** · Intermedio.
-- **Prerrequisitos** · Ramas, ancestro común y merge.
-- **Objetivo y competencia** · Distinguir un conflicto sin resolver de una resolución preparada y verificable.
-- **Evidencia de aprendizaje** · Antes de editar, `git diff --name-only --diff-filter=U` enumera rutas sin resolver. Después de preparar la resolución, verifica que la lista quede vacía y examina el resultado con `git diff --cached` antes de confirmar.
+Al terminar este módulo serás capaz de:
+1. Explicar por qué ocurre un **conflicto de fusión** (ambas ramas modificaron la misma región respecto a su ancestro común, o una modificó un archivo que la otra eliminó).
+2. Interpretar con precisión los marcadores `<<<<<<<`, `=======` y `>>>>>>>`, así como las 3 etapas del índice (`1` base, `2` *ours/HEAD*, `3` *theirs/entrante*).
+3. Resolver conflictos de forma limpia y segura: editar el archivo, verificar con `git diff`, marcar como resuelto con `git add <ruta>` y concluir con `git merge --continue` (o `git commit`).
+4. Abortar una fusión conflictiva sin pérdida usando `git merge --abort`.
 
-## 1. ¿Por qué ocurre un conflicto en Git?
+### Clasificación de alcance del módulo
 
-Git fusiona automáticamente casi todo, excepto cuando **dos ramas modifican las mismas líneas del mismo archivo** (o una borra un archivo que otra editó). En ese caso, Git se detiene y te pide que decidas como humano qué versión debe quedar.
-        **Importante:** un conflicto **no rompe nada**; es una pausa controlada.
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | Causa de un conflicto (base común vs dos cambios incompatibles), marcadores `<<<<<<<` / `=======` / `>>>>>>>`, flujo completo (`editar` → `git add` → `git merge --continue`), `git merge --abort`, estado `UU` en `git status -s` |
+| **Introducción conceptual** | Etapas del índice `1` (base), `2` (*ours*), `3` (*theirs*) con `git ls-files -u`, conflictos `add/add` (`AA`) y `modify/delete` (`UD`/`DU`) |
+| **Ampliación opcional** | `git checkout --ours` / `--theirs` en casos puntuales, `merge.conflictStyle diff3` para ver también la versión base |
+| **Contenido de módulos posteriores** | Conflictos durante `git rebase` o `git cherry-pick` (Módulos 07 y 10) |
 
-## 2. Cómo leer los marcadores de conflicto
+---
 
-```bash
+## 2. ¿Por qué Git detiene un `merge` y pide ayuda?
+
+Git combina automáticamente cambios en archivos distintos o en líneas separadas del mismo archivo. Un conflicto ocurre **únicamente** cuando:
+- Dos ramas editaron las **mismas líneas** (o líneas adyacentes) de forma diferente respecto a su **ancestro común** (`base`).
+- Ambas ramas crearon un archivo nuevo con la **misma ruta** (`add/add`).
+- Una rama modificó un archivo y la otra lo eliminó (`modify/delete`).
+
+> **Analogía:** Si dos editores corrigen el mismo párrafo de un documento partiendo de un borrador base, la imprenta se detiene y coloca ambas propuestas una encima de otra para que tú decidas el texto final antes de imprimir.
+
+---
+
+## 3. Anatomía de los marcadores y las 3 etapas del índice
+
+```text
 <<<<<<< HEAD
-const puerto = 3000; // Tu rama actual (main)
+timeout=15
 =======
-const puerto = 8080; // Rama entrante (feat/deploy)
->>>>>>> feat/deploy
+timeout=20
+>>>>>>> feat/config
 ```
 
-        
-          - `<<<<<<< HEAD` a `=======`: lo que tienes en tu rama actual.
+- **`<<<<<<< HEAD` hasta `=======`:** versión de tu rama actual (*ours*, etapa `2` del índice).
+- **`=======` hasta `>>>>>>> feat/config`:** versión de la rama entrante (*theirs*, etapa `3` del índice).
+- **Etapa `1` (base):** versión original del ancestro común (puedes consultarla con `git show :1:config.txt`, `:2:config.txt` y `:3:config.txt` o activando `git config --local merge.conflictStyle diff3`).
 
-          - `=======` a `>>>>>>> rama`: lo que viene de la otra rama.
+---
 
-## 3. Pasos exactos para resolver un conflicto
+## 4. Protocolo seguro de resolución paso a paso
 
-- Ejecuta `git status` para ver qué archivos están en *both modified*.
+1. **Inspecciona:** `git status -s` muestra `UU config.txt` (*unmerged, both modified*) y `git ls-files -u` muestra las etapas `1`, `2`, `3`.
+2. **Edita el archivo:** decide conservar `HEAD`, la rama entrante o combinar ambas, y **borra por completo** las líneas `<<<<<<<`, `=======` y `>>>>>>>`.
+3. **Marca como resuelto:** ejecuta `git add config.txt`. Esto sustituye las 3 etapas de conflicto del índice por tu versión final.
+4. **Verifica y concluye:** confirma que no queden rutas pendientes en `git status -s` y ejecuta `git merge --continue` (o `git commit`).
+5. **Si prefieres cancelar:** ejecuta `git merge --abort` para regresar exactamente al estado previo al intento de fusión.
 
-          - Abre el archivo (en VS Code puedes pulsar *Accept Current*, *Accept Incoming*, *Accept Both* o editar manualmente).
+---
 
-          - **Borra por completo** los marcadores `<<<<<<<`, `=======` y `>>>>>>>`.
-
-          - Marca como resuelto y finaliza el merge:
-
-        
-        
-```bash
-git add archivo.js
-git commit   # Crea el merge commit final
-```
-
-## 4. Cómo abortar un merge conflictivo
-
-Si empezaste un merge, ves demasiados conflictos y prefieres volver exactamente a como estabas antes de intentarlo:
-        
-```bash
-git merge --abort
-```
-
-        Este comando cancela la fusión de forma segura y restaura tu rama al estado previo.
-
-## 5. Cómo manejar conflictos en package-lock.json
-
-Este caso es opcional para cuando trabajes con npm. Resuelve primero el manifiesto `package.json`, donde el equipo expresa qué dependencias necesita. Si ambos lados editaron el archivo de bloqueo, usa el de uno de ellos como punto de partida y regenera con la versión de npm que usa el equipo. En el ejemplo de un merge se parte del archivo de la rama actual:
-        
-```bash
-git checkout --ours package-lock.json
-npm install
-git add package-lock.json
-```
-
-Revisa `git diff --cached -- package-lock.json` y ejecuta las comprobaciones del proyecto. Confirma especialmente los cambios inesperados en versiones o registros. En el laboratorio de texto de este módulo los comandos de npm son opcionales.
-
-## 6. Cómo reducir conflictos en equipo
-
-- Haz ramas pequeñas y de corta duración.
-
-          - Sincroniza con `main` frecuentemente (`git pull`).
-
-          - Evita formatear todo un archivo que no estás tocando.
-
-          - Divide el código en módulos pequeños por responsabilidad.
-
-## 7. Diagrama de flujo del módulo
+## 5. Diagrama de flujo del módulo
 
 ```mermaid
 flowchart TD
-    A[Merge en pausa] --> B[Inspecciona base y ambos lados]
-    B --> C[Edita una resolución]
-    C --> D[Prepara la ruta en el índice]
-    D --> E[Verifica las rutas pendientes y confirma]
+    A["git merge feat/config"] --> B{"¿Choque en la misma ruta?"}
+    B -- "No" --> C["Fusión automática completada"]
+    B -- "Sí (estado UU)" --> D{"¿Continuar o cancelar?"}
+    D -- "Cancelar" --> E["git merge --abort -> Restaura estado previo"]
+    D -- "Resolver" --> F["Editar archivo y quitar marcadores <<<<<<< ======= >>>>>>>"]
+    F --> G["git add <archivo> -> Limpia etapas 1, 2 y 3 del índice"]
+    G --> H["git merge --continue -> Crea commit de integración"]
 ```
 
-## 8. Práctica guiada paso a paso
+---
 
-1. Abre la terminal integrada de VS Code dentro de una carpeta de práctica.
-2. Ejecuta `git status` antes y después de cada comando para observar cómo cambia el estado.
-3. Prueba los ejemplos de este módulo en una rama temporal antes de aplicarlos a tu repositorio principal.
-4. Verifica los resultados en el **Simulador Interactivo** y en el **Quiz** del módulo.
+## 6. Errores frecuentes y buenas prácticas
 
-## 9. Autoevaluación rápida
+### Errores frecuentes
+1. **Hacer `git add` sin borrar los marcadores:** Git aceptará el archivo como "resuelto" y guardará `<<<<<<< HEAD` dentro de tu proyecto.
+2. **Olvidar `git add` tras editar:** `git merge --continue` fallará indicando que aún hay archivos sin resolver (`unmerged files`).
+3. **Confundir `HEAD` y entrante durante un `rebase`:** en `merge`, `HEAD` es tu rama destino; en `rebase` (Módulo 07), los roles de *ours* y *theirs* se invierten.
 
-- **1. ¿Qué comando cancela un merge con conflictos y te devuelve al estado anterior?**
-  - Respuesta correcta: **git merge --abort** — Correcto: git merge --abort revierte la fusión en curso.
-- **2. Después de editar un archivo con conflicto y borrar los marcadores, ¿qué debes ejecutar?**
-  - Respuesta correcta: **git add <archivo> y git commit** — Exacto: git add marca el conflicto como resuelto y git commit cierra el merge.
-- **3. ¿Qué representa el bloque entre <<<<<<< HEAD y =======?**
-  - Respuesta correcta: **Los cambios de la rama actual** — Correcto: HEAD siempre representa tu rama actual.
+### Buenas prácticas
+- Ejecuta `git diff --check` antes de concluir un merge para detectar marcadores olvidados o espacios sobrantes.
+- Activa `git config --local merge.conflictStyle diff3` (o `zdiff3`) si quieres ver también el bloque original de la base común (`|||||||`).
 
-## 10. Checklist de finalización
+---
 
-- [ ] Comprendí los conceptos clave de **Resolución de Conflictos**.
-- [ ] Ejecuté los comandos en terminal sin errores.
-- [ ] Completé el Quiz y el Laboratorio interactivo del módulo.
-- [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
+## 7. Laboratorio real seguro paso a paso (*offline*)
 
-## 11. Práctica interactiva recomendada
-- Resuelve 3 conflictos reales paso a paso en **Ejercicio 09 — Resuelve el Conflicto Git** (`GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html`).
+### Opción A — Windows PowerShell 5.1
+```powershell
+$ErrorActionPreference = 'Stop'
+$lab = Join-Path $env:TEMP ("lab-git-conflicto-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab | Out-Null
+Set-Location $lab
 
-## El índice durante una integración
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-`git ls-files -u` muestra las versiones del índice en etapas 1 (base), 2 (ours) y 3 (theirs). En add/add falta base; en modify/delete falta la versión de la parte que borró. `git show :2:ruta` e `:3:ruta` inspeccionan las versiones presentes.
+Set-Content -Path "config.txt" -Value "timeout=10" -Encoding utf8
+git add config.txt
+git commit -m "chore: timeout base 10"
 
-### Operaciones y diagnóstico
+# Rama entrante cambia timeout a 20
+git switch -c feat/timeout-20
+Set-Content -Path "config.txt" -Value "timeout=20" -Encoding utf8
+git add config.txt
+git commit -m "feat: sube timeout a 20"
 
-Durante merge, ours es tu rama actual. Durante rebase, ours corresponde al historial ya reconstruido sobre la nueva base, y theirs al commit que se reproduce. El editor de combinación de VS Code y `git mergetool` ayudan a editar, pero la intención del cambio se valida con pruebas.
+# main cambia timeout a 15
+git switch main
+Set-Content -Path "config.txt" -Value "timeout=15" -Encoding utf8
+git add config.txt
+git commit -m "fix: ajusta timeout a 15"
 
-### Criterio profesional
+# Provocar conflicto controlado (git merge devolverá salida distinta de 0)
+git merge feat/timeout-20
+git status -s
+git ls-files -u
 
-Prepara una resolución conservada con `git add -- ruta` o registra la eliminación con `git rm -- ruta` en la práctica. Continúa con el comando del flujo abierto: `git merge --continue`, `git rebase --continue` o `git cherry-pick --continue`. Si eliges abandonar, usa el `--abort` de ese flujo y confirma el estado. Comienza con un árbol limpio.
+# Resolver acordando timeout=20, preparar y concluir
+Set-Content -Path "config.txt" -Value "timeout=20" -Encoding utf8
+git add config.txt
+git merge --continue --no-edit
+git show -s --format=%P HEAD
+```
 
-### Laboratorio y comprobación
+### Opción B — Git Bash / Linux / macOS
+```bash
+set -e
+lab="$(mktemp -d)"
+cd "$lab"
 
-Crea tres pares de ramas en repositorios de práctica. En el primero cambia la misma línea de un archivo confirmado; en el segundo añade la misma ruta con contenido distinto en ambas ramas; en el tercero borra la ruta en una rama y edítala en otra. Integra por separado, inspecciona las etapas y elige un resultado justificable. `git ls-files -u` debe quedar vacío antes de continuar.
+git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@ejemplo.local"
 
-### Reto
+printf "timeout=10\n" > config.txt
+git add config.txt
+git commit -m "chore: timeout base 10"
 
-¿Basta con quitar los marcadores visibles?
+git switch -c feat/timeout-20
+printf "timeout=20\n" > config.txt
+git add config.txt
+git commit -m "feat: sube timeout a 20"
 
-### Solucionario del reto
+git switch main
+printf "timeout=15\n" > config.txt
+git add config.txt
+git commit -m "fix: ajusta timeout a 15"
 
-Hay que preparar la resolución y comprobar el comportamiento resultante. Un archivo sin marcadores puede seguir sin resolver en el índice.
+# Esperamos conflicto (no abortar el script en esta línea)
+git merge feat/timeout-20 || true
+git status -s
+git ls-files -u
 
-Git permite preparar un archivo que todavía contiene marcadores. La práctica introduce una comprobación adicional para que distingas el texto del archivo del estado del índice. Con Git real, revisa `git diff --cached --check` y el diff de la resolución antes de confirmar.
+printf "timeout=20\n" > config.txt
+git add config.txt
+git merge --continue --no-edit
+git show -s --format=%P HEAD
+```
 
-### Referencias oficiales
+---
 
-- [Referencia principal](https://git-scm.com/docs/git-merge)
-- [Referencia complementaria](https://git-scm.com/docs/git-ls-files)
+## 8. Ejercicios, retos y autoevaluación
+
+1. **Diagnóstico:** En un conflicto, `git ls-files -u` muestra tres líneas para `config.txt` con números `1`, `2` y `3`. ¿Qué representa cada número?
+2. **Reto práctico:** Repite el laboratorio hasta el punto de conflicto y prueba `git merge --abort`. Comprueba con `git status -s` y `Get-Content config.txt` / `cat config.txt` que el archivo volvió intacto a `timeout=15`.
+3. **Autoevaluación:**
+   - ¿Qué comando marca un archivo conflictivo como resuelto en el índice?
+   - Si en `git status -s` aparece `DU compat.txt` (*deleted by us, updated by them*), ¿qué tipo de conflicto ocurrió?
+
+---
+
+## 9. Solucionario separado
+
+- **Pregunta 1:** `1` es el **ancestro común** (*base*), `2` es la versión de tu rama actual (**ours / `HEAD`**) y `3` es la versión de la rama entrante (**theirs**).
+- **Reto 2:** `git merge --abort` limpia el estado de fusión pendiente (`MERGE_HEAD`), restaura `config.txt` a `timeout=15` y deja el árbol limpio.
+- **Autoevaluación 3:** `git add <archivo>` marca la ruta como resuelta en el índice. `DU` indica un conflicto **`modify/delete`**: tu rama eliminó el archivo mientras la otra rama lo modificó.
+
+---
+
+## 10. Resumen, hoja de referencia y referencias oficiales
+
+| Comando | Finalidad |
+|---|---|
+| `git status -s` | Identifica archivos en conflicto (`UU`, `AA`, `DU`, `UD`) |
+| `git ls-files -u` | Muestra las etapas `1` (base), `2` (*ours*) y `3` (*theirs*) |
+| `git add <archivo>` | Registra la resolución final en el índice |
+| `git merge --continue` | Finaliza la integración creando el commit de mezcla |
+| `git merge --abort` | Cancela la fusión y restaura el estado previo |
+
+- [Documentación oficial de `git-merge` (How conflicts are presented)](https://git-scm.com/docs/git-merge#_how_conflicts_are_presented)
+- [Documentación oficial de `git-ls-files`](https://git-scm.com/docs/git-ls-files)
+- Práctica interactiva asociada: [Ejercicio 09 — Resolución de Conflictos](../../Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html)

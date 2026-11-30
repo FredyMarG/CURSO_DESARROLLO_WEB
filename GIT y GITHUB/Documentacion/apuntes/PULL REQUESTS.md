@@ -1,142 +1,195 @@
-# GUÍA DE ESTUDIO — Módulo 08: Pull Requests y Colaboración
+# 08. Pull Requests y Colaboración — Git y GitHub
 
-**Curso:** CURSO_DESARROLLO_WEB  
-**Bloque:** 0 · Git y GitHub Profesional  
-**Modalidad:** Autodidacta y práctica  
-**Objetivo:** Colabora profesionalmente en GitHub: entiende Forks, Pull Requests (PR), Code Review, Issues y cómo contribuir a proyectos reales.
+> **Nivel:** Intermedio (Módulo 08 de 13)  
+> **Duración estimada:** 60–75 min  
+> **Prerrequisitos:** Haber completado los **Módulos 01–07** (ramas, remotos, conflictos, `rebase` privado). **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
-> Esta guía acompaña al módulo interactivo `GIT y GITHUB/Intermedio/08-pull-requests-y-colaboracion/index.html`. Practica cada comando directamente en tu terminal o en los simuladores del curso.
+---
 
-## Qué debes poder hacer
+## 1. Objetivos de aprendizaje y mapa de alcance
 
-- **Nivel y dificultad** · Intermedio.
-- **Prerrequisitos** · Ramas, remotos y cambios preparados en commits.
-- **Objetivo y competencia** · Preparar un cambio revisable y comprobar que el PR compara las ramas correctas.
-- **Evidencia de aprendizaje** · Antes de abrir el PR, revisa `git diff origin/main...HEAD`. La comparación parte del ancestro común y muestra lo que tu rama propone sobre esa base. En la plataforma, confirma también la rama de destino antes de solicitar revisión.
+Al terminar este módulo serás capaz de:
+1. Explicar qué es un **Pull Request (PR)** como espacio de revisión técnica, trazabilidad de Issues y validación de pruebas antes de integrar a `main`.
+2. Abrir un PR limpio (rama enfocada, descripción con evidencia, enlace automático de cierre `Closes #N` y checklist de verificación).
+3. Distinguir entre **resolver una conversación** (atender un comentario con código nuevo), **aprobar la revisión** (decisión de otro revisor) y **cumplir los checks de CI**.
+4. Elegir entre **Merge commit**, **Squash and merge** y **Rebase and merge** según la política del equipo.
 
-## 1. ¿Qué es un Pull Request (PR)?
+### Clasificación de alcance del módulo
 
-Un **Pull Request** (en GitHub) es una solicitud para revisar y fusionar los commits de tu rama (ej. `feat/login`) hacia una rama destino (ej. `main`). Antes de fusionar, el equipo puede comentar líneas, sugerir cambios y ejecutar pruebas automáticas.
+| Categoría | Conceptos en este módulo |
+|---|---|
+| **Obligatorio** | Ciclo Rama → Commit → Push → PR → Revisión → Merge, `Draft PR`, enlace a Issues (`Closes #N`, `Fixes #N`, `Resolves #N`), protección de rama (`main`), roles (`Autor` vs `Revisor`), diferencia entre resolver comentario y aprobar PR |
+| **Introducción conceptual** | Estrategias de integración en GitHub (*Merge commit*, *Squash and merge*, *Rebase and merge*), `CODEOWNERS` y colaboración mediante *Fork* (`upstream`) |
+| **Ampliación opcional** | Plantillas `.github/PULL_REQUEST_TEMPLATE.md` y GitHub CLI (`gh pr create`) |
+| **Contenido de módulos posteriores** | Flujos de versionado y SemVer (Módulo 09), automatización de checks con GitHub Actions (Módulo 12) |
 
-## 2. Ciclo de vida de un PR en equipo
+---
 
-- Creas rama desde `main` actualizada: `git switch -c feat/buscador`.
+## 2. ¿Qué es un Pull Request y por qué protege `main`?
 
-          - Haces commits claros y ejecutas pruebas locales.
+Un **Pull Request (PR)** es una solicitud formal para integrar los commits de una rama de trabajo (`feat/login`) hacia una rama destino (`main`). Permite:
+- Revisar línea por línea el `diff` antes de que llegue a `main`.
+- Ejecutar verificaciones automáticas (CI).
+- Conectar el cambio con el problema que resuelve mediante palabras clave (`Closes #35`, `Fixes #35`, `Resolves #35`), cerrando el Issue automáticamente cuando el PR se integra en la rama predeterminada.
 
-          - Subes tu rama: `git push -u origin feat/buscador`.
+> **Analogía:** Un PR es la sala de revisión previa a publicar un artículo: el autor entrega su borrador, los revisores dejan comentarios específicos y las pruebas verifican ortografía antes de pasarlo a imprenta (`main`).
 
-          - Abres el PR en GitHub describiendo qué cambia y cómo probarlo.
+---
 
-          - Si piden cambios, haces nuevos commits en la **misma rama** y `git push` (el PR se actualiza solo).
+## 3. Reglas clave de revisión y estados de un PR
 
-          - Tras aprobación, haces Merge (Merge / Squash / Rebase) y borras la rama.
+- **Resolver conversación ≠ Aprobar:** Cuando el revisor solicita cambios, el autor realiza un commit nuevo, responde explicando cómo atendió la observación y marca la conversación como resuelta. Aun así, **el revisor debe aprobar explícitamente** la nueva revisión.
+- **Un commit nuevo reinicia la confianza:** Al hacer `push` de cambios nuevos al PR, las comprobaciones de CI deben volver a pasar sobre el commit más reciente.
+- **Draft PR (Borrador):** Útil para pedir orientación temprana cuando el trabajo aún no está listo para integrarse.
 
-## 3. Fork + Upstream para proyectos externos
+---
 
-Cuando no tienes permiso de escritura en un repositorio de terceros:
-        
-```bash
-# 1. Haces Fork en GitHub (copia en tu cuenta)
-# 2. Clonas TU fork:
-git clone https://github.com/tu-usuario/proyecto.git
-# 3. Registras el repo original como 'upstream':
-git remote add upstream https://github.com/autor/proyecto.git
-# 4. Mantienes tu fork al día:
-git fetch upstream && git merge upstream/main
-```
+## 4. Tres formas de integrar un Pull Request en GitHub
 
-## 4. Issues y palabras clave de cierre
+| Método | Qué deja en `main` | Cuándo conviene |
+|---|---|---|
+| **Create a merge commit** (`--no-ff`) | Conserva todos los commits de la rama y añade un commit de mezcla | Cuando interesa conservar el detalle histórico completo de cada paso |
+| **Squash and merge** | Compacta todos los commits del PR en **un solo commit** en `main` | Ideal cuando la rama tuvo muchos commits pequeños y se busca un `main` limpio |
+| **Rebase and merge** | Reaplica los commits del PR linealmente sobre `main` | Cuando cada commit del PR ya es limpio, atómico y se desea historia lineal |
 
-En la descripción de tu PR puedes enlazar el Issue correspondiente para que GitHub lo cierre automáticamente al hacer merge:
-        
-```bash
-Closes #42
-Fixes #18
-Resolves #7
-```
+---
 
-## 5. Buenas prácticas en Code Review
-
-- Haz PRs pequeños (más rápidos y fáciles de revisar sin errores).
-
-          - Comenta el código, nunca ataques a la persona.
-
-          - Explica el "por qué" cuando sugieras una alternativa.
-
-          - Protege `main` en Settings → Branches para exigir al menos 1 revisión.
-
-## 6. Qué debe incluir la descripción de tu PR
-
-- **Resumen:** qué problema resuelve o qué funcionalidad agrega.
-
-          - **Cómo probarlo:** pasos exactos o comando de tests.
-
-          - **Capturas:** si hay cambios visuales en HTML/CSS.
-
-          - **Issue relacionado:** `Closes #...`.
-
-## 7. Diagrama de flujo del módulo
+## 5. Diagrama del ciclo de Pull Request
 
 ```mermaid
 flowchart TD
-    A[Publica la rama de trabajo] --> B[Abre un PR con evidencia]
-    B --> C[Revisa el cambio publicado]
-    C --> D[Comprueba checks y conversaciones]
-    D --> E[Integra según las reglas]
+    A["Issue #35 asignado"] --> B["Rama corta feat/issue-35 desde main"]
+    B --> C["Commits + Push + Abrir PR (Closes #35)"]
+    C --> D["Checks automáticos (CI) + Revisión"]
+    D --> E{"¿Cambios solicitados?"}
+    E -- "Sí" --> F["Autor corrige, hace push y responde comentario"]
+    F --> D
+    E -- "No (aprobado + CI verde)" --> G["Integrar a main y borrar rama"]
 ```
 
-## 8. Práctica guiada paso a paso
+---
 
-1. Abre la terminal integrada de VS Code dentro de una carpeta de práctica.
-2. Ejecuta `git status` antes y después de cada comando para observar cómo cambia el estado.
-3. Prueba los ejemplos de este módulo en una rama temporal antes de aplicarlos a tu repositorio principal.
-4. Verifica los resultados en el **Simulador Interactivo** y en el **Quiz** del módulo.
+## 6. Errores frecuentes y buenas prácticas
 
-## 9. Autoevaluación rápida
+### Errores frecuentes
+1. **Abrir PRs gigantes con 40 archivos de 5 tareas distintas:** dificulta la revisión y oculta errores.
+2. **Suponer que `Closes #35` cierra el issue en cualquier rama:** GitHub solo cierra automáticamente cuando el PR se integra en la **rama predeterminada** (habitualmente `main`).
+3. **Auto-aprobarse o desactivar checks para acelerar:** rompe la trazabilidad y el control de calidad.
 
-- **1. ¿Qué ocurre si haces un nuevo commit y push en tu rama mientras tienes un Pull Request abierto?**
-  - Respuesta correcta: **El PR abierto se actualiza automáticamente con el nuevo commit** — Correcto: el PR sigue tu rama hasta que se cierre o fusione.
-- **2. ¿Para qué sirve un Fork en GitHub?**
-  - Respuesta correcta: **Para copiar un repositorio ajeno a tu propia cuenta y poder proponer cambios vía PR** — Exacto: es la base de la colaboración Open Source.
-- **3. ¿Qué palabra clave en un PR cierra automáticamente el issue #25 al fusionarse?**
-  - Respuesta correcta: **Closes #25** — Correcto: Closes #25 (o Fixes #25) enlaza y cierra el issue.
+### Buenas prácticas
+- Mantén PRs pequeños, enfocados en un solo Issue o objetivo.
+- Incluye en la descripción: **qué cambia**, **por qué**, **cómo se verificó** y **`Closes #N`**.
+- Borra la rama remota después de integrar para mantener limpio el repositorio.
 
-## 10. Checklist de finalización
+---
 
-- [ ] Comprendí los conceptos clave de **Pull Requests y Colaboración**.
-- [ ] Ejecuté los comandos en terminal sin errores.
-- [ ] Completé el Quiz y el Laboratorio interactivo del módulo.
-- [ ] Estoy listo para avanzar al siguiente módulo del bloque Git y GitHub.
+## 7. Laboratorio real seguro paso a paso (*offline* con `--bare`)
 
-## 11. Práctica interactiva recomendada
-- Valida el cierre de Issues (`Closes #35`) y el checklist de Code Review en **Ejercicio 12 — Rebase Interactivo y Pull Request** (`GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html`).
+Puedes practicar la preparación completa de un PR y la simulación de revisión entre dos clones locales (`autor` y `revisor`) sin internet:
 
-## Proponer, revisar e integrar
+### Opción A — Windows PowerShell 5.1
+```powershell
+$ErrorActionPreference = 'Stop'
+$lab = Join-Path $env:TEMP ("lab-git-pr-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab | Out-Null
 
-Un draft comunica que el cambio aún no está listo. El autor enlaza el issue y aporta evidencia; el revisor comenta, aprueba o solicita cambios. Resolver una conversación refleja que se atendió, y no reemplaza una aprobación exigida.
+git init --bare (Join-Path $lab "remoto.git")
+git clone (Join-Path $lab "remoto.git") (Join-Path $lab "autor")
+Set-Location (Join-Path $lab "autor")
+git config --local user.name "Autor"
+git config --local user.email "autor@ejemplo.local"
+git checkout -b main
+Set-Content -Path "README.md" -Value "# App" -Encoding utf8
+git add README.md
+git commit -m "chore: base"
+git push -u origin main
 
-### Operaciones y diagnóstico
+# 1. Autor abre rama de tarea, hace commit y publica
+git switch -c feat/issue-35
+Set-Content -Path "estado.txt" -Value "listo" -Encoding utf8
+git add estado.txt
+git commit -m "feat: agrega estado (Closes #35)"
+git push -u origin feat/issue-35
 
-Compara `git diff origin/main...HEAD` antes de publicar. Merge commit conserva la historia y los padres; squash integra un commit; rebase and merge reproduce los commits sobre la base. Rulesets, protecciones y status checks pueden exigir revisiones o validaciones. CODEOWNERS identifica responsables según patrones; su obligatoriedad depende de reglas activas.
+# 2. Revisor clona en otra carpeta, hace fetch e inspecciona el diff antes de aprobar
+Set-Location $lab
+git clone (Join-Path $lab "remoto.git") (Join-Path $lab "revisor")
+Set-Location (Join-Path $lab "revisor")
+git config --local user.name "Revisor"
+git config --local user.email "revisor@ejemplo.local"
+git fetch origin
+git diff origin/main..origin/feat/issue-35
+git switch main
+git merge --no-ff origin/feat/issue-35 -m "Merge PR #1: Closes #35"
+git push origin main
+git log --oneline --graph
+```
 
-### Criterio profesional
+### Opción B — Git Bash / Linux / macOS
+```bash
+set -e
+lab="$(mktemp -d)"
 
-Incluye contexto, prueba reproducible y riesgo de rollback en la plantilla del PR. Usa plantillas de issues para el criterio de aceptación. En una contribución sincroniza el fork con upstream y ten en cuenta que lectura, revisión y escritura dependen de permisos. Gestiona conflictos en la rama propuesta y vuelve a ejecutar pruebas.
+git init --bare "$lab/remoto.git"
+git clone "$lab/remoto.git" "$lab/autor"
+cd "$lab/autor"
+git config --local user.name "Autor"
+git config --local user.email "autor@ejemplo.local"
+git checkout -b main
+printf "# App\n" > README.md
+git add README.md
+git commit -m "chore: base"
+git push -u origin main
 
-### Laboratorio y comprobación
+# 1. Rama de PR
+git switch -c feat/issue-35
+printf "listo\n" > estado.txt
+git add estado.txt
+git commit -m "feat: agrega estado (Closes #35)"
+git push -u origin feat/issue-35
 
-Offline: crea un branch con una corrección y guarda el diff para que otra persona actúe como revisor. Registra una solicitud de cambio, responde con otro commit y prueba el resultado. Opcional en GitHub: usa un repositorio de práctica autorizado, abre un draft, solicita revisión, resuelve conversaciones y verifica los checks antes de integrar.
+# 2. Revisión e integración por el mantenedor
+git clone "$lab/remoto.git" "$lab/revisor"
+cd "$lab/revisor"
+git config --local user.name "Revisor"
+git config --local user.email "revisor@ejemplo.local"
+git fetch origin
+git diff origin/main..origin/feat/issue-35
+git switch main
+git merge --no-ff origin/feat/issue-35 -m "Merge PR #1: Closes #35"
+git push origin main
+git log --oneline --graph
+```
 
-### Reto
+---
 
-¿Qué debe revisar el autor si un check sigue pendiente tras recibir aprobación?
+## 8. Ejercicios, retos y autoevaluación
 
-### Solucionario del reto
+1. **Verificación:** Un revisor pidió cambios en tu PR. Subiste un commit nuevo y marcaste la conversación como resuelta. ¿Ya puedes fusionar el PR aunque la aprobación previa haya quedado obsoleta o pendiente?
+2. **Reto práctico:** En el módulo interactivo 08, practica en el simulador el flujo completo con los roles `Líder` → `Autor` → `Revisor` → `Líder` pasando por una solicitud de cambios.
+3. **Autoevaluación:**
+   - Menciona tres palabras clave válidas en GitHub para cerrar automáticamente el Issue `#42` al fusionar un PR.
+   - ¿Qué diferencia hay entre *Squash and merge* y *Merge commit*?
 
-El detalle del check y la regla de la rama que lo exige; una aprobación no sustituye el resultado de CI.
+---
 
-### Referencias oficiales
+## 9. Solucionario separado
 
-- [Referencia principal](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests)
-- [Referencia complementaria](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+- **Pregunta 1:** No. Marcar una conversación como resuelta no sustituye la **aprobación** del revisor ni los checks de CI sobre el nuevo commit publicado.
+- **Reto 2:** El flujo exige `issue` → `assign` → `branch` → `edit`/`stage`/`commit`/`push` → `request` → `changes` → nuevo commit + `push` + `reply` → `approve` + `ci` → `merge`.
+- **Autoevaluación 3:** `Closes #42`, `Fixes #42` y `Resolves #42`. *Squash and merge* agrupa todos los commits del PR en uno solo en `main`; *Merge commit* preserva el historial individual de la rama y añade un commit de fusión de dos padres.
+
+---
+
+## 10. Resumen, hoja de referencia y referencias oficiales
+
+| Concepto / Comando | Finalidad |
+|---|---|
+| `git diff origin/main..origin/feat/x` | Revisa el cambio completo que introduce un PR |
+| `Closes #N` / `Fixes #N` / `Resolves #N` | Enlaza y cierra un Issue al integrar en la rama por defecto |
+| `Squash and merge` | Compacta commits de la rama en un solo commit limpio |
+| `Draft PR` | Comparte avance temprano sin habilitar integración final |
+
+- [Documentación oficial de GitHub — About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
+- [Documentación oficial de GitHub — Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+- Práctica interactiva asociada: [Proyecto 04 — GitHub Team Collaboration Studio](../../Proyectos/Intermedio/04-github-team-collaboration-studio/index.html)
