@@ -800,6 +800,22 @@ Rol de ChatGPT como IA ejecutora y auditora. El árbol comenzó limpio en `main`
 - **Corrección en `577a0cc`.** El esquema versión 1 admite la extensión opcional `gitLocal`. Se exportan los datos reconocidos del mismo origen. La importación valida antes de escribir, restaura las claves ausentes y conserva cualquier clave ya presente. Si una escritura falla, el informe indica restauración parcial y la misma copia permite completar el reintento. El README explica el alcance.
 - **Resultado.** Cinco pruebas del gestor de progreso pasaron. Cubren respaldo anterior, exportación e importación de las familias de Git, preservación de valores locales, rechazo de claves ajenas y reintento por cuota. La ejecución final pasó 50 pruebas de validadores, progreso y curso más 43 de Git real. Chrome pasó 1052 comprobaciones del piloto y 24 del recorrido general. H-097 corregido y verificado para el respaldo en el mismo origen.
 
+### H-107 — exclusión y revisión del índice en el kit del Proyecto 06
+
+Roles de ChatGPT como IA auditora, pedagógica y ejecutora. Revisión del piloto en `main` sobre `91892dd`.
+
+- **Evidencia.** La rúbrica pide comprobar la exclusión de `.env`. La plantilla web de `actividad.js` omitía esa regla y ambos kits sugerían `git add .`, lo que permitía preparar archivos ajenos al ejercicio.
+- **Corrección.** Ambos kits generan las reglas `.env` y `.env.local`. El procedimiento prepara explícitamente `.gitignore` y `README.md` y muestra el diff del índice antes de confirmar. La interfaz explica dónde guardar los bloques y acota la publicación al repositorio de práctica autorizado. Se corrigieron dos comentarios sobre el etiquetado implícito del formulario.
+- **Pruebas y estado.** Corregido. La prueba existente del Proyecto 06 cambia el selector entre web y Node y comprueba las reglas compartidas, las exclusiones específicas y la secuencia antes del commit. Pasaron 50 pruebas de validadores, progreso y curso. Chrome pasó 1052 comprobaciones del piloto, con cero fallos, errores del navegador y recursos locales faltantes. El primer arranque dentro del aislamiento falló en el proceso de GPU y la prueba se repitió fuera.
+
+[Proyecto y evidencia pedagógica](MATRIZ_PEDAGOGICA_GIT.md#proyectos)
+
+### H-108 — trazabilidad de la práctica de diagnóstico en M10
+
+La matriz aún daba por pendiente la evidencia de diagnóstico de una interrupción de bisect. El apunte ya incluía un caso con salida `128`, comparación con `125`, inspección del log y retorno a la rama. La suite de Git real incluye `bisect run conserva los límites tras un fallo fatal de la prueba` y el registro de laboratorios conserva la salida observada. Se alineó la fila de cobertura con ambos recursos y con los entregables que debe producir individualmente el estudiante. Corregido en la matriz. [Evidencias de Git real](EVIDENCIAS_LABS_GIT.md)
+
+En esta ronda también pasaron los 43 escenarios de Git local, incluidos los dos de P06 y el caso de interrupción de bisect. El catálogo validó 192 entradas, la sintaxis validó 266 archivos JavaScript y 13 JSON, y el comprobador de enlaces registró cero errores y los dos avisos conocidos de la plantilla.
+
 ### H-083 — evidencia adicional de estructura y zoom
 
 Chrome examinó el árbol inicial de accesibilidad de 52 vistas. Todas expusieron una región principal y un encabezado de nivel 1, con nombres en los controles inspeccionados y sin identificadores duplicados. En un perfil temporal de Chrome, se configuró zoom de página al 200 % con escala del dispositivo base de 1 y ventana de 1366 px. Chrome reportó `devicePixelRatio=2` y `visualViewport.scale=1` en las 52 vistas. Ninguna mostró desbordamiento horizontal del documento. La prueba acredita reflujo inicial en ese tamaño. Quedan por comprobar la lectura de errores y cambios de estado en una sesión interactiva con Narrador o NVDA, y las composiciones complejas y estados no incluidos en la muestra de contraste. [Preferencia de zoom de Chromium](https://chromium.googlesource.com/chromium/src/%2B/lkgr/chrome/browser/ui/zoom/chrome_zoom_level_prefs.cc)

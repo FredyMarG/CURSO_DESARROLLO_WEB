@@ -405,3 +405,7 @@ La ronda continuó en `main` sobre `999039d`. Las validaciones pasan con 48 prue
 La rama activa era `main` y el árbol de partida estaba limpio. La línea base falló en sintaxis y en el arranque de Chrome. La revisión técnica `13a5205` registra la reparación. Pasaron 91 pruebas de proyecto, 3 de regresión de Node, 1052 comprobaciones Chrome del piloto y 24 del recorrido general. Los indicadores de rendimiento de 83 navegaciones y las limitaciones de la comparación constan en [AUDITORIAS.md](AUDITORIAS.md).
 
 El respaldo de progreso se amplió en `577a0cc`. La ejecución final conserva 1052 comprobaciones de Chrome del piloto y suma 93 pruebas de validadores, progreso, curso y Git real. El recorrido de zoom real verificó 52 vistas. El estado de aceptación del piloto sigue parcial.
+
+### Continuación de la revisión local sobre `91892dd`
+
+El Proyecto 06 prepara archivos explícitos y revisa el índice en ambos kits. La matriz vincula el diagnóstico de interrupciones de M10 con la práctica existente y su evidencia. Se aprobaron 50 pruebas de validadores, progreso y curso, 43 de Git real y 1052 comprobaciones Chrome. El catálogo tiene 192 entradas y la sintaxis de 266 archivos JavaScript y 13 JSON pasó. Enlaces conserva los dos avisos de rutas de ejemplo. La aceptación integral sigue pendiente por H-081 y H-083. [Auditoría](AUDITORIAS.md#h-107--exclusión-y-revisión-del-índice-en-el-kit-del-proyecto-06)

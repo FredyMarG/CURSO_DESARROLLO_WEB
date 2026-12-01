@@ -22,10 +22,12 @@ const kitOut = document.getElementById("kitOut");
 function updateKit() {
     // trim elimina espacios exteriores; toLowerCase normaliza mayúsculas; las expresiones regulares sustituyen caracteres no admitidos y recortan guiones extremos. || aporta un nombre si queda vacío.
     const name = projName.value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "mi-proyecto";
-    // Selecciona reglas de exclusión acordes al stack elegido (Node incluye node_modules/ y dist/).
-    const ignore = projStack.value === "node"
-        ? "node_modules/\n.env\n.env.local\ndist/\n*.log"
-        : ".DS_Store\n*.log\n.vscode/";
+    // Separa las exclusiones propias de cada entorno: dependencias y compilación en Node, metadatos y ajustes locales en web.
+    const stackIgnore = projStack.value === "node"
+        ? "node_modules/\ndist/"
+        : ".DS_Store\n.vscode/";
+    // Ambos entornos pueden tener configuración privada y registros locales. Cada salto de línea separa un patrón.
+    const ignore = `.env\n.env.local\n*.log\n${stackIgnore}`;
     // Escribe el kit como texto plano literal con textContent para evitar interpretación HTML.
     kitOut.textContent =
 `=== .gitignore ===
@@ -38,7 +40,8 @@ Proyecto desarrollado en CURSO_DESARROLLO_WEB.
 
 ## Comandos Git iniciales
 git init
-git add .
+git add -- .gitignore README.md
+git diff --cached
 git commit -m "chore: estructura inicial de ${name}"
 git branch -M main
 git remote add origin https://github.com/tu-usuario/${name}.git

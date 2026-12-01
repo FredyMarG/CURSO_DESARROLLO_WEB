@@ -308,3 +308,11 @@ Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
 - H-082 · Las operaciones alojadas están fuera del alcance autorizado de la misión. Se conservaron las 43 pruebas de Git local y la guía de prácticas alojadas.
 
 [Auditoría de integración](AUDITORIAS.md#h-106--regresión-de-integración-en-evaluaciones-y-navegador)
+
+### Continuación del piloto en `91892dd`
+
+- [x] H-107 · El kit web omitía la exclusión de `.env` exigida en la rúbrica y ambos kits preparaban todos los archivos. Se añadieron las reglas comunes y la preparación explícita con revisión del índice. La prueba del curso verifica ambas configuraciones y Chrome pasó 1052 comprobaciones. [Auditoría](AUDITORIAS.md#h-107--exclusión-y-revisión-del-índice-en-el-kit-del-proyecto-06)
+- [x] H-108 · Se vinculó la competencia de diagnóstico del M10 con la variante semiguiada, sus entregables y el caso de salida `128` ejecutado con Git real. [Auditoría](AUDITORIAS.md#h-108--trazabilidad-de-la-práctica-de-diagnóstico-en-m10)
+- [ ] H-081 · Completar la revisión individual de archivos propios y contrastar las competencias y prácticas restantes.
+- [ ] H-083 · Verificar teclado y contraste en los estados restantes y los anuncios con lector de pantalla.
+- H-082 · Se mantiene el alcance local autorizado. Las prácticas alojadas quedan fuera de esta ronda.

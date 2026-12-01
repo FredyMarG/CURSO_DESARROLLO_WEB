@@ -654,7 +654,7 @@ test('evaluación final ofrece un enlace HTML directo al primer ejercicio HTML/C
 test('P06: confirma copia, ofrece selección manual y descarta resultados anteriores', async () => {
     const vm = require('node:vm');
     const source = fs.readFileSync(path.join(__dirname, '../GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/actividad.js'), 'utf8');
-    const fields = Object.fromEntries(['projName','projStack','kitOut','copyKit','copyMsg'].map(id => [id, {value: '', textContent: '', addEventListener() {}}]));
+    const fields = Object.fromEntries(['projName','projStack','kitOut','copyKit','copyMsg'].map(id => [id, {value: '', textContent: '', addEventListener(type, handler) { this[type] = handler; }}]));
     const requests = [];
     const timers = new Map();
     let timerId = 0;
@@ -663,6 +663,17 @@ test('P06: confirma copia, ofrece selección manual y descarta resultados anteri
     const navigator = {clipboard: {writeText(text) { return new Promise((resolve, reject) => requests.push({text, resolve, reject})); }}};
     const document = {getElementById: id => fields[id], createRange: () => ({selectNodeContents(node) {this.node = node;}})};
     vm.runInNewContext(source, {document, navigator, window: {getSelection: () => selection}, setTimeout(fn) {timers.set(++timerId, fn); return timerId;}, clearTimeout(id) {timers.delete(id);}});
+    for (const [stack, expected, excluded] of [['web', '.vscode/', 'node_modules/'], ['node', 'node_modules/', '.vscode/']]) {
+        fields.projStack.value = stack;
+        // Evalúa el resultado de cambiar el selector antes de probar el flujo de copia.
+        fields.projStack.input();
+        const [ignore] = fields.kitOut.textContent.split('=== README.md ===');
+        assert.ok(ignore.split('\n').includes('.env'));
+        assert.ok(ignore.split('\n').includes('.env.local'));
+        assert.ok(ignore.split('\n').includes(expected));
+        assert.ok(!ignore.split('\n').includes(excluded));
+        assert.match(fields.kitOut.textContent, /git add -- \.gitignore README\.md\ngit diff --cached\ngit commit/);
+    }
     const first = fields.copyKit.onclick();
     assert.match(fields.copyMsg.textContent, /Copiando/);
     assert.equal(requests[0].text, fields.kitOut.textContent);

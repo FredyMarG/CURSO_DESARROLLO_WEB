@@ -264,7 +264,7 @@ Después de completar una ficha, escribe sin consultar la solución qué comando
 | Nivel y requisito | Competencia contrastada | Evidencia y pendiente |
 |---|---|---|
 | Fundamentos · módulo 02, después de configurar Git en 01 | Explicar que el índice puede guardar una versión diferente de la que está en disco y predecir cuándo se aplica una regla de ignore. | El quiz distingue rastreo de ignore y el laboratorio comprueba estados reales del índice. Falta certificar la correspondencia individual de todos los criterios de dominio del nivel. |
-| Avanzado · módulo 10, después de ramas, historia y recuperación | Clasificar un resultado de prueba como bueno, malo o no evaluable y diagnosticar una prueba que aborta. | Lámina y apunte distinguen `0`, `1`, `125` y la interrupción fuera del intervalo. El quiz verifica `125` y el laboratorio real conserva incertidumbre al omitir una revisión. Queda pendiente una evidencia individual de diagnóstico de la interrupción. |
+| Avanzado · módulo 10, después de ramas, historia y recuperación | Clasificar un resultado de prueba como bueno, malo o no evaluable y diagnosticar una prueba que aborta. | El quiz verifica `125`. La variante semiguiada pide comparar omisión e interrupción y entregar el mensaje, el log de bisect y el estado de la rama recuperada. La suite de Git real comprueba que `128` conserva el log y que `reset` vuelve a la punta inicial. [Evidencias de ejecución](EVIDENCIAS_LABS_GIT.md). |
 
 El contraste de esta ronda usa los manuales oficiales de [git-add](https://git-scm.com/docs/git-add), [gitignore](https://git-scm.com/docs/gitignore) y [git-bisect](https://git-scm.com/docs/git-bisect).
 
@@ -333,7 +333,7 @@ Los prerrequisitos, competencias y evidencias de Git real se conservan en las ta
 | [03 · simulador de git flow](../../GIT%20y%20GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
 | [04 · github team collaboration studio](../../GIT%20y%20GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
 | [05 · git rescue center](../../GIT%20y%20GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
-| [06 · flujo github completo](../../GIT%20y%20GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+| [06 · flujo github completo](../../GIT%20y%20GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html) | M02 prepara la selección explícita para el índice y M11 prepara la verificación de ignorados. La prueba del generador cambia el entorno y comprueba en ambos la regla `.env` y la revisión del índice antes del commit. | El kit web y el kit Node permiten practicar la exclusión exigida por la rúbrica. |
 | [07 · auditoria de integracion continua](../../GIT%20y%20GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
 | [08 · mantenimiento de multiples versiones](../../GIT%20y%20GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
 
