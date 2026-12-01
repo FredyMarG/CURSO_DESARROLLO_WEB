@@ -399,3 +399,11 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Cierre explícito de módulos locales (`8/13`):** `M01`, `M02`, `M04`, `M05`, `M06`, `M07`, `M10` y `M13` cerrados bajo el Estándar Maestro V1.0.
 - [ ] **Módulos con dependencia externa (`M03`, `M08`, `M09`, `M11`, `M12` — `H-082`):** completos en Git local/`--bare`/simulador; pendientes únicamente de validación en repositorio alojado autorizado de GitHub.
 - [ ] **H-083 (Manual del propietario):** ejecutar recorrido auditivo con Narrador (`Ctrl+Win+Enter`) o NVDA y registrar los anuncios reales de foco, error, copia, cambio de versión y aprobación.
+
+
+### Unificación visual de diapositivas (`M01`–`M13`) — 2026-12-01
+
+- [x] **Unificación visual (`M01`–`M13`):** alineadas las láminas `11`–`14` con el formato visual de las láminas `1`–`2` reutilizando `code-box`, `git-slide-intro`/`m01-intro-text`/`m02-intro-text` y `git-optional-box`/`m01-details-box`/`m02-details-box` sin duplicar CSS.
+- [x] **Verificación Chrome post-unificación:** `52/52` vistas con `0` incidencias de contraste/accesibilidad, `1364/1364` en `browser-smoke.cjs --git` y `24/24` en `browser-smoke.cjs`.
+- [ ] **H-082 (`LABORATORIO_GIT_GITHUB` — bloqueo externo):** repositorio aún inexistente (`404`), sin `gh` CLI ni TLS confiable en este entorno; protocolo de `M03`, `M08`, `M09`, `M11` y `M12` listo para ejecutar por el propietario.
+- [ ] **H-083 (manual del propietario):** verificación auditiva interactiva con Narrador (`Ctrl+Win+Enter`) o NVDA pendiente de ejecución manual.

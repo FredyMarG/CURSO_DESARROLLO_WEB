@@ -926,3 +926,16 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
 - **Tabla de contraste y cierre individual (`M01`–`M13`):**
   - **Cerrados (`8`):** `M01`, `M02`, `M04`, `M05`, `M06`, `M07`, `M10`, `M13` (cumplen Estándar Maestro V1.0 en todo su alcance local y simulado).
   - **Completos localmente, pendientes de `H-082` (`5`):** `M03` (SSH/HTTPS web), `M08` (PR/reglas web), `M09` (Releases web), `M11` (Push Protection/rotación web), `M12` (Actions en *runners* de GitHub).
+
+
+### Unificación visual de diapositivas (`M01`–`M13`) y verificación final (2026-12-01)
+
+- **Rol:** IA ejecutora, técnica y de experiencia de usuario.
+- **Referencia:** `9edff53adab0a9d9516df3c41aa0ee621df48c00` (`main`, CI `46716313956` `success`).
+- **Correcciones visuales aplicadas por módulo (sin duplicar CSS ni alterar contenido educativo):**
+  - `M01` (`12` láminas; `1`–`10` conformes, `11`–`12` corregidas con `m01-intro-text`, `code-box`, `m01-details-box`, `m01-details-summary`).
+  - `M02` (`12` láminas; `1`–`10` conformes, `11`–`12` corregidas con `m02-intro-text`, `code-box`, `m02-details-box`, `m02-details-summary`).
+  - `M03`, `M05`, `M06`, `M07`, `M08`, `M09` (`12` láminas c/u; `1`–`10` conformes, `11`–`12` corregidas con `git-slide-intro`, `code-box`, `git-optional-box`, `git-optional-summary`).
+  - `M04` (`13` láminas; `1`–`10` y `12` conformes en estructura base salvo clases en `11`–`13`, corregidas `11`–`13` con `git-slide-intro`, `code-box`, `git-optional-box`, `git-optional-summary`).
+  - `M10`–`M13` (`14` láminas c/u; `1`–`10` conformes, `11`–`14` corregidas con `git-slide-intro`, `code-box`, `git-optional-box`, `git-optional-summary`).
+- **Bloqueos externos vigentes:** `H-082` (`LABORATORIO_GIT_GITHUB` devuelve `404` en GitHub; sin `gh` CLI ni TLS confiable para crear/subir desde este entorno) y `H-083` (lectura auditiva manual con Narrador/NVDA).

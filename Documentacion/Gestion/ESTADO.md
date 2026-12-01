@@ -461,3 +461,11 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - **Cerrados integralmente (alcance local/*offline* completo):** `M01`, `M02`, `M04`, `M05`, `M06`, `M07`, `M10`, `M13`.
   - **Completos en entorno local/simulado, pendientes de H-082 (bloqueo externo GitHub alojado):** `M03`, `M08`, `M09`, `M11`, `M12`.
 - **Estado del curso:** técnicamente y pedagógicamente completo en todo el alcance local y simulado; la declaración de cierre definitivo con etiqueta queda condicionada únicamente a la prueba auditiva manual con lector de pantalla (`H-083`), el entorno autorizado de GitHub (`H-082`) y la confirmación de GitHub Actions sobre el SHA final.
+
+
+### Unificación visual de diapositivas y cierre de ronda sobre `9edff53` (2026-12-01)
+
+- **Referencia:** `9edff53adab0a9d9516df3c41aa0ee621df48c00` (`main`, CI `46716313956` `success`).
+- **Unificación visual (`M01`–`M13`, láminas `11`–`14`):** usando las diapositivas `1` y `2` de cada módulo y los estilos ya definidos en `estilos.css` (`M01`, `M02`) y `Recursos/CSS/git-slides-extras.css` (`M03`–`M13`), se aplicaron las clases `code-box`, `m01-intro-text`/`m02-intro-text`/`git-slide-intro`, `m01-details-box`/`m02-details-box`/`git-optional-box` y `m01-details-summary`/`m02-details-summary`/`git-optional-summary` en todas las láminas de profundización y práctica autónoma (`13` archivos HTML modificados, `0` CSS duplicado).
+- **Verificación visual y accesibilidad (`H-083`):** `52/52` vistas auditadas en Chrome con `0` fallos de contraste WCAG 2.1 AA, `0` controles sin nombre accesible, `0` `tabindex > 0` y `0` desbordamientos. La prueba auditiva manual con Narrador/NVDA sigue documentada para el propietario.
+- **H-082 (`LABORATORIO_GIT_GITHUB`):** autorizado por el propietario; el repositorio devuelve `404` en GitHub, `gh` no está instalado y `git` por HTTPS en este entorno reporta `SEC_E_UNTRUSTED_ROOT`, manteniéndose como bloqueo externo documentado con protocolo listo para ejecutar.
