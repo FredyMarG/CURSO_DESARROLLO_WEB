@@ -432,3 +432,11 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **H-083 (Cerrado):** `52/52` vistas en Chrome (`0` incidencias) + **`7/7` comprobaciones manuales con Narrador de Windows** realizadas personalmente por el propietario el 2026-12-01 (`0` observaciones).
 - [x] **Cierre de los 13 módulos (`13/13`):** `M01`–`M13` cerrados integralmente bajo el Estándar Maestro V1.0.
 - [x] **Declaración final:** curso Git y GitHub completado, optimizado, verificado y cerrado; sin pendientes obligatorios abiertos.
+
+
+### Auditoría global previa a `HTML y CSS` — 2026-12-01
+
+- [x] **Inventario y hashes (`9d97f04`):** `945` archivos versionados (`661.35 MiB`), `29` grupos duplicados SHA-256, `0` carpetas vacías, `0` archivos temporales.
+- [x] **Eliminación segura (`307.84 MiB` recuperados):** retirados `10. Responsive Design/06. Multimedia Flexible/video.mp4`, `02. HTML avanzado/04. audio y video/MyOnlyOne.mp3`, `PROYECTOS/ONE VIEW PAGE/img/fondo.png` y `10. Responsive Design/06. Multimedia Flexible/fredy.jpg` (todos con `0` referencias).
+- [ ] **Pendientes diferidos a fase `HTML y CSS`:** optimización de `fondo.gif` (`13.55 MiB`) y `world.png` (`1.87 MiB`) en `ONE VIEW PAGE`; evaluación/consolidación de las `45` variantes `Montserrat-*.ttf` no referenciadas (`~14.5 MiB`) y su licencia `OFL`; revisión de imágenes en `07. Picture`, `08. Srcset`, `06. Flexbox`, `07. Grid`, `CHATBOX` y `SIDEBAR MENU`; unificación de convenciones de nombres y estructura canónica.
+- [ ] **Pendientes diferidos a fase `JAVASCRIPT`:** evaluación de `style.css` duplicados (`MID` `12`/`13`/`15` y `MASTER` `07`/`17`), `informacion.txt` e imágenes `Ejemplo.png`/`llave.jpg`.

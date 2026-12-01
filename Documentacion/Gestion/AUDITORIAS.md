@@ -972,3 +972,12 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
   - *Automatizado (Chrome):* `52/52` vistas con `0` incidencias de contraste WCAG 2.1 AA, nombres accesibles y foco; `165/165` diapositivas verificadas sin desbordamiento (`1280` px y `320` px).
   - *Manual (propietario, 2026-12-01, Windows + Narrador + servidor HTTP local):* `7/7` vistas aprobadas (Página principal de Git, M01, Documentación, Ejercicios, Proyectos, Laboratorios, Evaluaciones; `0` observaciones).
 - **Cierre de módulos (`13/13`):** `M01`, `M02`, `M03`, `M04`, `M05`, `M06`, `M07`, `M08`, `M09`, `M10`, `M11`, `M12`, `M13` — todos cerrados sin incumplimientos pendientes.
+
+
+### Auditoría global de organización, limpieza y arquitectura (2026-12-01)
+
+- **Alcance:** revisión estructural de `CURSO_DESARROLLO_WEB` previa al inicio de `HTML y CSS`, conservando intactos `GIT y GITHUB` (cerrado) y `NODE/` (excluido).
+- **Clasificación de hallazgos:**
+  - *Eliminación segura (ejecutada):* `4` archivos huérfanos sin referencias (`06. Multimedia Flexible/video.mp4`, `04. audio y video/MyOnlyOne.mp3`, `ONE VIEW PAGE/img/fondo.png`, `06. Multimedia Flexible/fredy.jpg`), recuperando **`322,795,375` B (`307.84 MiB`)**.
+  - *Archivo necesario que debe conservarse:* `GIT y GITHUB` íntegro (`135` archivos + `OFL-Outfit.txt`), `RESOURCES COURSE/` (motor, portal, `ATRIBUCIONES.md`, `ui-*.svg`), `scripts/` (validadores Node.js nativos), `04. audio y video/video.mp4` (referenciado por `audio y video.html`), `ONE VIEW PAGE/img/fondo.gif` y `world.png` (referenciados por el proyecto), y `Montserrat-{Regular,ExtraBold,ExtraLight}.ttf` (referenciados por `fonts.css`).
+  - *Consolidación / optimización diferida al curso correspondiente:* `Montserrat-*.ttf` no referenciados (`45` archivos), compresión de `fondo.gif` y `world.png` en `HTML y CSS`; `style.css` y `informacion.txt` duplicados en `JAVASCRIPT`; homologación de convenciones de nombres y estructura canónica por curso al iniciar cada fase.

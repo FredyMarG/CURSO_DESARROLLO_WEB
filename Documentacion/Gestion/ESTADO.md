@@ -507,3 +507,18 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 - **H-083 (Cerrado):** conciliada la auditoría automatizada en Chrome (`52/52` vistas con `0` incidencias de contraste WCAG 2.1 AA, nombres accesibles y foco; `165/165` diapositivas verificadas) con la **prueba auditiva manual ejecutada personalmente por el propietario** (2026-12-01, Windows, Narrador de Windows y servidor HTTP local): **`7/7` vistas satisfactorias** (Página principal de Git, M01, Documentación, Ejercicios, Proyectos, Laboratorios y Evaluaciones; `0` observaciones).
 - **Cierre individual de los 13 módulos (`13/13` cerrados):** `M01`, `M02`, `M03`, `M04`, `M05`, `M06`, `M07`, `M08`, `M09`, `M10`, `M11`, `M12`, `M13`.
 - **Modelo de referencia:** queda establecido como curso piloto aprobado para los futuros cursos de `HTML y CSS`, `JavaScript`, `Node.js` y demás tecnologías de `CURSO_DESARROLLO_WEB`.
+
+
+### Auditoría global de organización, limpieza y arquitectura (2026-12-01)
+
+- **Línea base previa a limpieza (`9d97f04`):** `945` archivos versionados (`661.35 MiB` / `693,477,604` B), `29` grupos de duplicados exactos por SHA-256 (`323,255.03 KiB` / `~315.68 MiB` duplicados), `0` carpetas vacías y `0` temporales `.tmp`/`.bak`.
+- **Eliminación segura ejecutada (`4` archivos huérfanos sin ninguna referencia en HTML/CSS/JS/JSON/MD):**
+  1. `HTML y CSS/10. Responsive Design/06. Multimedia Flexible/video.mp4` (`317,784,656` B — duplicado exacto de `02. HTML avanzado/04. audio y video/video.mp4` y sin uso en `multimedia.html`).
+  2. `HTML y CSS/02. HTML avanzado/04. audio y video/MyOnlyOne.mp3` (`4,060,006` B — `0` referencias).
+  3. `HTML y CSS/PROYECTOS/ONE VIEW PAGE/img/fondo.png` (`746,149` B — `0` referencias).
+  4. `HTML y CSS/10. Responsive Design/06. Multimedia Flexible/fredy.jpg` (`204,564` B — duplicado y `0` referencias en `multimedia.html`).
+- **Espacio recuperado:** **`322,795,375` B (`307.84 MiB` / `~46.5%` del peso versionado)**. Archivos versionados tras limpieza: `941`.
+- **Diferido a la fase de perfeccionamiento de cada curso (sin modificar sus códigos ahora):**
+  - `HTML y CSS`: optimizar `fondo.gif` (`13.55 MiB`) y `world.png` (`1.87 MiB`) en `PROYECTOS/ONE VIEW PAGE/img/` (actualmente referenciados); depurar/consolidar las `45` variantes no referenciadas de `Montserrat-*.ttf` (`3` carpetas × `15` pesos, `~14.5 MiB`) y documentar licencia `OFL`; revisar imágenes sin referencia en `07. Picture,Source,Media`, `08. Srcset y Sizes`, `06. Flexbox/07. Layout`, `07. Grid/05. Row-Column` y `CHATBOX`/`SIDEBAR MENU`.
+  - `JAVASCRIPT`: consolidar o evaluar `style.css` duplicados (`MID LEVEL` `12`/`13`/`15` y `MASTER LEVEL` `07`/`17`), `informacion.txt` (`16. Ajax`/`18. Libreria Axios`) e imágenes huérfanas (`Ejemplo.png`, `llave.jpg`).
+  - `NODE/`: estrictamente excluido por `AGENTS.md`.
