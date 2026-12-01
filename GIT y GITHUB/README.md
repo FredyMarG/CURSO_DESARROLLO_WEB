@@ -24,7 +24,7 @@ Termina cada nivel con su [evaluación](Evaluaciones/index.html) y reúne eviden
 | Evaluado | La ficha de nivel guarda la aprobación cuando todas las verificaciones del cuestionario son correctas. |
 | Dominio acreditado | Presenta una solución en Git real, explica tus decisiones y contrasta el resultado con la rúbrica del proyecto. La acreditación se conserva con esas evidencias. |
 
-El avance se guarda por navegador y origen. El respaldo JSON del panel de academia contiene sus propios registros. Las posiciones de las prácticas Git, la última visita y las aprobaciones de fichas usan otras claves locales. Conserva por separado tus bitácoras y evidencias si vas a cambiar de navegador.
+El avance se guarda por navegador y origen. El respaldo JSON del panel de academia incluye los estados académicos y puede incluir las posiciones, aprobaciones y bitácoras de Git guardadas en ese mismo origen. Al importar, las claves de Git que ya existan en el navegador conservan sus valores. Los respaldos anteriores siguen siendo compatibles. Las bitácoras pueden incluir el texto introducido en un simulador. Guarda también tus evidencias de Git real por separado.
 
 ## Estructura
 
