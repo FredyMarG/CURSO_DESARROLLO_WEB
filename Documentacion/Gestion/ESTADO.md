@@ -413,3 +413,7 @@ El Proyecto 06 prepara archivos explícitos y revisa el índice en ambos kits. L
 ### Consolidación funcional sobre `1b83c4f`
 
 La línea base en `main` coincidió con el remoto y Chrome pasó 1052 comprobaciones. En `e3af8d2`, Chrome pasó 1358 comprobaciones del piloto y 24 del recorrido general. Pasaron 50 pruebas de validadores, progreso y curso y 43 de Git local. Se mantuvieron 135 archivos del piloto y 192 entradas del catálogo. La ronda amplió la cobertura de práctica y reflujo y dejó registrados los pendientes de la auditoría posterior. [Resultados y alcance](AUDITORIAS.md#h-109--consolidación-funcional-práctica-guiada-e-inventario)
+
+### Perfeccionamiento focal sobre `b4bd607`
+
+La línea base local y remota coincidió en `main` y GitHub Actions aprobó los cuatro trabajos. Se corrigieron H-110 a H-112 en M05, M07 y M12, y se regeneró el paquete offline. Las 1358 comprobaciones de Chrome y las 50 pruebas de validadores, progreso y curso pasaron. El cumplimiento integral del Estándar Maestro V1.0 sigue pendiente de H-081 y H-083. [Hallazgos y alcance](AUDITORIAS.md#h-110-h-111-y-h-112--perfeccionamiento-focal-de-teoría)

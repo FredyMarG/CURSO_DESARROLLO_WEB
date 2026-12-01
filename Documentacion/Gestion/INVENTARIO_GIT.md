@@ -4,6 +4,16 @@
 
 Se confirmaron 135 rutas físicas y 135 hashes distintos. Las dos filas siguientes registran la revisión funcional de los recursos afectados por el merge. El inventario anterior conserva el propósito y la evidencia individual de las demás rutas. H-081 sigue abierto para la revisión semántica exhaustiva.
 
+| Ruta revisada en el bloque de teoría | Responsabilidad y dependencia | Cambio y estado |
+| --- | --- | --- |
+| `Intermedio/05-resolucion-de-conflictos/index.html` | Láminas, laboratorio y evaluación con el motor de módulos | La introducción relaciona la base común con conflictos de contenido y rutas. Corrección focal. |
+| `Intermedio/07-rebase-e-historial-limpio/index.html` | Demostración aislada con comandos mostrados en un iframe | La secuencia termina con la inspección del rango. Corrección focal. |
+| `Avanzado/12-github-actions-y-ci/index.html` | Diagnóstico de CI, ejemplos YAML y evaluación modular | La lámina distingue el entorno del runner y su posible estado previo. Corrección focal. |
+| `Documentacion/apuntes/RESOLUCION DE CONFLICTOS.md` | Teoría, prácticas y solucionario de M05 | Añade un caso de renombrado y su diagnóstico con el índice. Corrección focal. |
+| `Documentacion/apuntes/REBASE E HISTORIAL.md` | Guía de M07, laboratorio local y autoevaluación | Aclara el SHA esperado y el efecto de un fetch en segundo plano. Corrección focal. |
+| `Documentacion/apuntes/GITHUB ACTIONS Y CI.md` | Guía de M12 y prácticas de diagnóstico | Distingue el workflow, sus jobs y los entornos hospedados y autohospedados. Corrección focal. |
+| `Documentacion/docs-data.js` | Artefacto generado desde los 13 apuntes para el visor | Regenerado con el generador existente. La prueba de paridad compara los apuntes completos. |
+
 | Ruta | Tipo y propósito | Dependencias | Revisión, cambio y evidencia |
 | --- | --- | --- | --- |
 | `Recursos/CSS/git-practice.css` | CSS de práctica y evaluación del piloto | Marca del formulario `data-git-assessment`, tarjetas `.quiz-container` y montaje de `git-lesson.js` | Se revisaron la cascada y el diseño de evaluación. Se restauró una cuadrícula común comentada. Chrome verificó dos columnas en tarjetas anchas y una en tarjetas estrechas. H-106 corregido. |

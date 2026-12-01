@@ -810,6 +810,18 @@ Roles de ChatGPT como IA auditora, pedagógica y ejecutora. Revisión del piloto
 
 [Proyecto y evidencia pedagógica](MATRIZ_PEDAGOGICA_GIT.md#proyectos)
 
+### H-110, H-111 y H-112 — perfeccionamiento focal de teoría
+
+Codex actuó como IA pedagógica, técnica y ejecutora. El árbol inicial estaba limpio y `main` local coincidía con el remoto en `b4bd607`. Los cuatro trabajos de la ejecución de esa revisión habían concluido con éxito. [Línea base de GitHub Actions](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46684726170)
+
+| Hallazgo | Evidencia y causa | Corrección y verificación |
+| --- | --- | --- |
+| H-110 · P1 · M05 | La guía presentaba tres ejemplos como lista exhaustiva y la primera lámina omitía conflictos de rutas. | Se alinearon ambos materiales y se añadió el diagnóstico por estado e índice. Los casos locales existentes reproducen los tres casos centrales. Corregido. [Manual de estrategias de Git](https://git-scm.com/docs/merge-strategies) |
+| H-111 · P1 · M07 | La guía atribuía a la forma abreviada de `--force-with-lease` protección basada en haber revisado los commits. La demostración sugería actualizar la rama tras descargar y reescribir. | El apunte precisa el SHA esperado y el efecto de fetch automático. La demostración termina inspeccionando el rango del historial. La validación local cubre el rebase y la restauración, y el mecanismo remoto se contrastó con el manual. Corregido. [Manual de git push](https://git-scm.com/docs/git-push) |
+| H-112 · P2 · M12 | El apunte equiparaba cualquier runner con una máquina virtual limpia. | La lámina y el apunte distinguen workflow, job y runner, y explican por qué el estado del entorno importa al reproducir un fallo. Corregido mediante contraste documental. [Runners hospedados](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners) · [Runners autohospedados](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners) |
+
+Se regeneró el paquete offline y las 50 pruebas de validadores, progreso y curso aprobaron, incluida la paridad de las 13 guías. Pasaron los 43 escenarios de Git real y la reproducción adicional de renombrado en PowerShell y Git Bash. Chrome completó 1358 comprobaciones, con cero errores, fallos o recursos locales faltantes. Catálogo y sintaxis quedaron sin errores. Enlaces conservó dos avisos de rutas de ejemplo. H-081 sigue abierto para la inspección exhaustiva individual. H-083 conserva pendientes los estados interactivos, composiciones complejas y anuncios en lector de pantalla. H-082 conserva la evidencia local y requiere un entorno autorizado para prácticas alojadas. [Evidencias de laboratorio](EVIDENCIAS_LABS_GIT.md#alcance-de-los-ejemplos-corregidos-en-m05-m07-y-m12)
+
 ### H-109 — consolidación funcional, práctica guiada e inventario
 
 Codex actuó como IA ejecutora, técnica y pedagógica. La línea base local y remota fue `1b83c4f`, con el árbol limpio. `b9a8cbf` eliminó las declaraciones duplicadas de la prueba. Su ejecución alojada dejó en rojo el trabajo de navegador y pasó sintaxis. La ejecución de `1b83c4f` aprobó. [Ejecución de b9a8cbf](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46682565151) · [Ejecución de la línea base](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46682907209)

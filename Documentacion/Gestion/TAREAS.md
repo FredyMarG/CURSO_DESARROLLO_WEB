@@ -324,3 +324,14 @@ Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
 - P2 · H-083. Contraste de composiciones y estados restantes, teclado y anuncios con un lector de pantalla en una sesión interactiva.
 - P2 · H-082. Reproducir operaciones alojadas cuando haya un repositorio de práctica autorizado. Los escenarios locales de integración, revisión y entrega ya cuentan con evidencia.
 - P3 · H-081. Completar la revisión semántica y el contraste de cobertura individual en la auditoría de perfeccionamiento.
+
+### Perfeccionamiento sobre `b4bd607`
+
+- [x] H-110 · P1 · M05. Alinear la introducción y el apunte con los conflictos de contenido y rutas.
+- [x] H-111 · P1 · M07. Corregir el alcance de `--force-with-lease` y cerrar la demostración con inspección del historial.
+- [x] H-112 · P2 · M12. Enseñar la relación entre workflow, trabajo y entorno del runner.
+- [ ] H-081 · P2 · Completar la inspección individual de los archivos y la cobertura pedagógica de los recursos restantes con el estándar vigente.
+- [ ] H-083 · P2 · Completar contraste de estados y composiciones pendientes, teclado y anuncios con lector de pantalla.
+- H-082 · Prácticas alojadas sujetas a entorno expresamente autorizado. La evidencia de Git local se conserva.
+
+La trazabilidad individual de este bloque queda en el inventario y en la matriz pedagógica.

@@ -194,3 +194,7 @@ La validación posterior al merge `9da474f` volvió a ejecutar los 43 casos de G
 | Git Bash | `bc2f068` | `d6c858f` | `a025bf6` |
 
 Ambos laboratorios se reprodujeron en repositorios temporales. Antes del reto, `git status --short --branch` indicó `main` sin cambios. Después indicó `rescate` sin cambios. `git ls-tree --name-only HEAD` devolvió solo `app.txt`, con contenido `v1`, y el historial conservó el commit rescatado. `git diff --exit-code main HEAD` devolvió 0.
+
+### Alcance de los ejemplos corregidos en M05, M07 y M12
+
+Pasaron los 43 escenarios de la suite local. En PowerShell y Git Bash se reprodujo además el ejemplo de renombrado en repositorios desechables. Un mismo archivo se movió a destinos distintos en cada rama. `git merge` informó `rename/rename`, `git status --short` mostró `UA derecha.txt`, `AU izquierda.txt` y `DD original.txt`, y `git ls-files -u` devolvió tres entradas. La cancelación dejó el árbol limpio en ambas consolas. La expectativa de publicación de M07 y la comparación de tipos de runner se contrastaron con las guías oficiales. Su ejecución alojada queda pendiente. [Auditoría](AUDITORIAS.md#h-110-h-111-y-h-112--perfeccionamiento-focal-de-teoría)

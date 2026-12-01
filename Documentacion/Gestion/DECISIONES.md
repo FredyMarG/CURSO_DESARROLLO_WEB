@@ -103,3 +103,7 @@ La fase visual comienza con una propuesta de identidad, componentes y reutilizac
 - La preparación para adoptar el modelo incluye contraste individual de contenidos, reproducción literal de guías, evaluación de dominio, accesibilidad, identidad, validación local sin red y regresión. Codex actúa como IA ejecutora y ChatGPT como IA auditora independiente.
 - Se evaluará `CURSO_DESARROLLO_WEB_GESTION` después de perfeccionar y aprobar todos los cursos. Hasta entonces, se preservan la historia, las evidencias y las herramientas de mantenimiento en las rutas actuales.
 - Criterios en [ESTANDARES.md](ESTANDARES.md) y estados actuales en [AUDITORIAS.md](AUDITORIAS.md).
+
+### Aplicación de D-020 en el perfeccionamiento de Git
+
+La demostración de M07 concluye con la inspección del historial local. El apunte explica la expectativa de una actualización remota y sus límites como análisis, mientras el laboratorio evalúa la reconstrucción y recuperación de la historia privada. Esta aplicación mantiene los criterios del Estándar Maestro V1.0. [Matriz pedagógica](MATRIZ_PEDAGOGICA_GIT.md)
