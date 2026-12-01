@@ -423,3 +423,7 @@ El segundo bloque corrigió la publicación de etiquetas en M09 y la lectura de 
 ### Sesión B · M01 a M07
 
 La sesión partió de `ddbf4f1`. Cerró H-115 a H-119. La integración de los clones quedó en M04 y M03 conserva el diagnóstico. M06 incorporó una práctica guiada con una prueba adicional de Git real. Las 50 pruebas de validadores, progreso y curso, los 44 escenarios de Git real y las 1359 comprobaciones de Chrome aprobaron. [Resultados y pendientes](AUDITORIAS.md#sesión-b--corrección-de-m01-a-m07)
+
+### M01 — revisión focal del módulo modelo (2026-12-01)
+
+M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendiente al registrar). Cinco casos directos del simulador y laboratorio de configuración aislada con Git 2.47.3 en Linux aprobados. Continúa en validación individual; no se declara cierre integral. [Tareas](TAREAS.md) · [Auditorías](AUDITORIAS.md).

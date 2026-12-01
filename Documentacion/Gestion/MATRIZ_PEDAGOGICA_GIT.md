@@ -399,3 +399,7 @@ Los prerrequisitos, competencias y evidencias de Git real se conservan en las ta
 | [01 · fundamentos](../../GIT%20y%20GITHUB/Evaluaciones/fundamentos.html) | Cuadrícula, corrección del formulario y aprobación persistente en Chrome. | Cuadrícula recuperada. |
 | [02 · intermedio](../../GIT%20y%20GITHUB/Evaluaciones/intermedio.html) | Cuadrícula, corrección del formulario y aprobación persistente en Chrome. | Cuadrícula recuperada. |
 | [03 · avanzado](../../GIT%20y%20GITHUB/Evaluaciones/avanzado.html) | Cuadrícula, corrección del formulario y aprobación persistente en Chrome. | Cuadrícula recuperada. |
+
+### M01 — revisión focal del módulo modelo (2026-12-01)
+
+M01: el laboratorio de configuración aislada acredita la lectura de identidad local y global, el alcance `command` de `-c`, el nombre de rama inicial y la conservación del archivo global en dos repositorios temporales (Git 2.47.3, Linux). La presentación y el apunte se alinearon en `cd28236`, y el simulador rechaza terminales desconocidas en `303fe22`. La evidencia de ejecución del estudiante sigue siendo individual; las pruebas de mantenimiento no acreditan su dominio. P01 completo queda tras M04.

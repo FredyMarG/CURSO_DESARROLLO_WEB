@@ -372,3 +372,10 @@ La trazabilidad individual de este bloque queda en el inventario y en la matriz 
 | 14 | Validación integral y auditorías transversales del piloto. | Pendiente. |
 
 H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conservan la prioridad P3.
+
+### M01 — revisión focal del módulo modelo (2026-12-01)
+
+- [x] H-125 · M01. Corrección de la secuencia de laboratorio, interpretación del solucionario, comentarios HTML y ajuste adaptable de los controles (`cd28236`). CI aprobada.
+- [x] H-126 · M01. Rechazo de intérprete no admitido, aclaración de alcance global del generador y comentarios de actividad.js (`303fe22`). Cinco comprobaciones directas del generador aprobadas; CI del commit pendiente al registrar.
+- [x] Laboratorio de configuración: Git 2.47.3 en Linux, dos repositorios temporales y configuración global aislada. Comprobadas identidad, precedencia, `-c`, rama inicial y conservación de la configuración global.
+- [ ] Cierre individual M01: confirmar CI del último código y completar evidencia de contraste de estados, teclado y lector de pantalla, revisión semántica exhaustiva y ejecución literal en PowerShell/Git Bash cuando estén disponibles. No se declara aprobación integral.

@@ -217,3 +217,14 @@ Se amplió `scripts/git-browser-cases.cjs` como soporte de verificación. Esta r
 | `Evaluaciones/index.html` y `README.md` | Entradas y estados de nivel, descripción de persistencia. Se inspeccionó el estado de respaldo ante almacenamiento denegado. |
 
 El barrido estructural de las 52 entradas HTML verificó idioma, un encabezado principal, referencias ARIA, nombres de controles, imágenes e IDs. Las 135 rutas siguen disponibles y las entradas permanecen en sus niveles.
+
+### M01 — revisión focal del módulo modelo (2026-12-01)
+
+| Ruta | Revisión y evidencia |
+| --- | --- |
+| `Fundamentos/01-introduccion-y-configuracion/index.html` | Correcciones focales de laboratorio, evaluación, numeración y comentarios de asociación implícita de etiquetas. CI cd28236 aprobada. |
+| `Fundamentos/01-introduccion-y-configuracion/estilos.css` | Mínimo adaptable de la cuadrícula y límites de ancho de controles; comentarios de las declaraciones añadidas. CI cd28236 aprobada. |
+| `Fundamentos/01-introduccion-y-configuracion/actividad.js` | Revisión de generador, rechazo de intérprete desconocido, advertencia global y precisión de comentarios. Cinco casos directos aprobados; CI 303fe22 pendiente al registrar. |
+| `Documentacion/apuntes/INTRODUCCION Y CONFIGURACION.md` y `Documentacion/docs-data.js` | Corrección de laboratorio y solucionario, sincronización offline. CI cd28236 aprobada. |
+
+Revisión focal, no certificación exhaustiva de H-081.
