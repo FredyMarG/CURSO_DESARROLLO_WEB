@@ -1,0 +1,230 @@
+/*
+ * Hoja de estilos unificada para los índices y portadas de HTML y CSS.
+ * Reutiliza tokens de tech-themes.css (naranja #f97316 para HTML y azul #38bdf8 para CSS)
+ * y replica la estructura visual aprobada del curso piloto Git y GitHub.
+ */
+
+:root {
+    --hc-bg: #070a13; /* Fondo azul noche profundo compartido con toda la academia. */
+    --hc-card: rgba(16, 24, 42, 0.86); /* Superficie translúcida para tarjetas y paneles. */
+    --hc-border: rgba(255, 255, 255, 0.14); /* Borde sutil de 1 px para delimitar paneles. */
+    --hc-primary: var(--tech-accent, #f97316); /* Acento principal según data-tech (HTML naranja o CSS azul). */
+    --hc-secondary: var(--tech-accent-2, #fb923c); /* Acento secundario de alto contraste. */
+    --hc-text: #f1f5f9; /* Texto principal claro de alto contraste. */
+    --hc-muted: #cbd5e1; /* Texto secundario legible sobre fondo oscuro. */
+}
+
+/* Base del cuerpo en índices y portadas del curso HTML y CSS. */
+body.course-page {
+    color: var(--hc-text); /* Fija texto claro predeterminado. */
+    font-family: var(--hc-label-font); /* Aplica Outfit local en toda la página. */
+    min-height: 100vh; /* Cubre al menos toda la altura visible. */
+    overflow-x: hidden; /* Previene desplazamiento horizontal accidental. */
+}
+
+/* Contenedor principal centrado de los índices del curso. */
+.hc-portal-main {
+    position: relative; /* Crea contexto de apilamiento sobre el fondo ambiental. */
+    z-index: 1; /* Asegura prioridad visual sobre capas de fondo. */
+    max-width: 1180px; /* Ancho máximo cómodo en escritorio igual que el piloto Git. */
+    margin: 0 auto; /* Centra horizontalmente la columna de contenido. */
+    padding: 28px 20px 64px; /* Espaciado exterior equilibrado. */
+    display: grid; /* Organiza las secciones en columna uniforme. */
+    gap: 22px; /* Separación vertical constante entre bloques. */
+}
+
+/* Superficie oscura de banner y secciones de contenido. */
+.hc-portal-main .course-surface {
+    background: var(--hc-card); /* Fondo oscuro translúcido del sistema visual. */
+    border: 1px solid var(--hc-border); /* Borde fino de 1 px. */
+    border-radius: 18px; /* Esquinas redondeadas uniformes. */
+    padding: 24px; /* Relleno interior cómodo. */
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); /* Sombra moderada para separar del fondo. */
+    backdrop-filter: blur(12px); /* Efecto cristal suave. */
+}
+
+/* Barra superior dentro del banner: insignia a la izquierda y navegación a la derecha. */
+.hc-topbar {
+    display: flex; /* Coloca insignia y botonera en la misma fila. */
+    flex-wrap: wrap; /* Permite envolver limpiamente en pantallas estrechas. */
+    justify-content: space-between; /* Empuja los botones hacia el borde derecho. */
+    align-items: center; /* Centra verticalmente insignia y botones. */
+    gap: 12px; /* Espacio mínimo entre elementos. */
+    margin-bottom: 16px; /* Separa la barra superior del título del bloque. */
+}
+
+.hc-topbar h2 {
+    margin: 0; /* Evita márgenes extra que rompan la alineación con los botones. */
+    font-size: 1.35rem; /* Jerarquía clara de subtítulo de sección. */
+    color: #ffffff; /* Blanco puro legible. */
+}
+
+/* Contenedor de botones de navegación superior. */
+.hc-pill-nav {
+    display: flex; /* Distribuye los enlaces en fila. */
+    flex-wrap: wrap; /* Ajusta en múltiples líneas en móvil sin desbordar. */
+    gap: 8px; /* Separación uniforme entre botones. */
+}
+
+/* Botón tipo píldora homologado con .git-pill-btn. */
+.hc-portal-main .hc-pill-btn {
+    display: inline-flex; /* Alinea icono y texto en la misma línea. */
+    align-items: center; /* Centra verticalmente. */
+    gap: 6px; /* Espacio entre icono y etiqueta. */
+    background: rgba(255, 255, 255, 0.06); /* Fondo translúcido en reposo. */
+    color: var(--hc-text); /* Texto claro legible. */
+    border: 1px solid var(--hc-border); /* Borde de 1 px. */
+    border-radius: 10px; /* Esquinas redondeadas a 10 px. */
+    padding: 8px 14px; /* Área táctil cómoda. */
+    font-size: 0.88rem; /* Tamaño legible. */
+    font-weight: 600; /* Seminegrita para controles de navegación. */
+    text-decoration: none; /* Sin subrayado clásico de enlace. */
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease; /* Suaviza hover. */
+}
+
+.hc-portal-main .hc-pill-btn:hover {
+    border-color: var(--hc-primary); /* Ilumina el borde con el color de HTML o CSS. */
+    background: var(--tech-accent-soft, rgba(249, 115, 22, 0.14)); /* Tinte suave de acento. */
+    transform: translateY(-1px); /* Elevación sutil de 1 px. */
+}
+
+/* Cabecera principal del héroe de portada. */
+.hc-hero h1 {
+    font-size: clamp(1.9rem, 4vw, 2.7rem); /* Escala fluida entre móvil y escritorio. */
+    font-weight: 800; /* Máxima jerarquía tipográfica. */
+    margin: 0; /* El espaciado lo controla el contenedor padre. */
+    color: #ffffff; /* Alto contraste. */
+}
+
+.hc-hero-lead {
+    margin: 10px 0 0; /* Separación debajo del título principal. */
+    max-width: 72ch; /* Longitud óptima de lectura. */
+    line-height: 1.6; /* Interlineado cómodo. */
+}
+
+/* Botón destacado para reanudar el último módulo visitado de HTML y CSS. */
+.hc-portal-main .hc-resume-btn {
+    display: inline-flex; /* Se muestra cuando se retira hidden. */
+    align-items: center; /* Centra verticalmente icono y texto. */
+    gap: 8px; /* Separa icono de etiqueta. */
+    margin-top: 16px; /* Separa del párrafo introductorio. */
+    padding: 10px 16px; /* Área cómoda de clic. */
+    border-radius: 12px; /* Esquinas redondeadas. */
+    background: linear-gradient(135deg, var(--hc-primary), var(--hc-secondary)); /* Degradado del acento activo. */
+    color: #070a13; /* Texto oscuro de alto contraste sobre el degradado claro. */
+    font-weight: 700; /* Negrita para destacar la acción principal. */
+    text-decoration: none; /* Sin subrayado. */
+}
+
+.hc-portal-main .hc-resume-btn[hidden] {
+    display: none; /* Oculto cuando no existe progreso guardado todavía. */
+}
+
+/* Cabeceras de nivel (Fundamentos / Intermedio / Avanzado) dentro de índices. */
+.hc-level-heading {
+    display: flex; /* Alinea el título de etapa y su botón de evaluación. */
+    flex-wrap: wrap; /* Envuelve en pantallas estrechas. */
+    justify-content: space-between; /* Separa título y acción. */
+    align-items: center; /* Centra verticalmente. */
+    gap: 10px; /* Separación mínima. */
+    margin: 18px 0 12px; /* Ritmo vertical uniforme entre bloques de nivel. */
+}
+
+.hc-level-heading h3 {
+    margin: 0; /* Evita márgenes duplicados. */
+    font-size: 1.12rem; /* Tamaño de subsección de nivel. */
+    color: #ffffff; /* Alto contraste. */
+}
+
+/* Cuadrícula homologada de tarjetas de módulos, ejercicios y proyectos. */
+.hc-portal-main .course-module-grid {
+    display: grid; /* Rejilla fluida automática. */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Columnas mínimas de 280 px. */
+    gap: 16px; /* Separación constante de 16 px. */
+    list-style: none; /* Oculta viñetas manteniendo lista semántica. */
+    padding: 0; /* Sin sangría izquierda. */
+    margin: 0; /* El margen lo gestionan las cabeceras contiguas. */
+}
+
+.hc-portal-main .course-module-grid li {
+    scroll-margin-top: 1rem; /* Deja respiro superior al navegar por ancla. */
+    min-width: 0; /* Evita desbordamiento horizontal en columnas Grid de móvil. */
+}
+
+/* Tarjeta interactiva completa dentro de cada celda de cuadrícula. */
+.hc-portal-main .course-module-grid li a,
+.hc-portal-main .course-module-grid li article.hc-planned-card {
+    display: grid; /* Organiza cabecera, descripción y pie manteniendo alturas iguales en la fila. */
+    grid-template-rows: auto 1fr auto; /* La descripción absorbe el espacio sobrante. */
+    gap: 10px; /* Separación vertical uniforme. */
+    height: 100%; /* Iguala la altura de todas las tarjetas de una fila. */
+    padding: 16px; /* Relleno interno homogéneo. */
+    border-radius: 14px; /* Esquinas redondeadas. */
+    background: rgba(15, 23, 42, 0.72); /* Fondo oscuro de tarjeta. */
+    border: 1px solid rgba(255, 255, 255, 0.12); /* Borde de 1 px en reposo. */
+    color: var(--hc-text); /* Texto claro. */
+    text-decoration: none; /* Sin subrayado por defecto. */
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; /* Suaviza hover. */
+}
+
+.hc-portal-main .course-module-grid li a:hover {
+    border-color: var(--hc-primary); /* Borde iluminado en naranja HTML o azul CSS. */
+    background: rgba(20, 30, 54, 0.9); /* Realce sutil de fondo. */
+    transform: translateY(-2px); /* Elevación sutil. */
+}
+
+.hc-portal-main .course-module-grid li article.hc-planned-card {
+    opacity: 0.86; /* Diferencia visualmente módulos en construcción sin perder legibilidad. */
+    border-style: dashed; /* Contorno discontinuo indica contenido planificado no cerrado. */
+}
+
+/* Tarjeta numerada en índice de ejercicios. */
+.hc-portal-main .course-module-grid li a.hc-exercise-card {
+    grid-template-columns: auto 1fr; /* Número a la izquierda y cabecera a la derecha. */
+    column-gap: 6px; /* Separación horizontal entre número y título. */
+}
+
+.hc-portal-main .course-module-grid li a.hc-exercise-card .hc-guide-number {
+    font-size: 1.05rem; /* Mismo tamaño que el título. */
+    font-weight: 700; /* Peso negrita consistente. */
+    color: #ffffff; /* Alto contraste. */
+    line-height: 1.3; /* Alineación con la primera línea. */
+}
+
+.hc-portal-main .course-module-grid li a.hc-exercise-card :is(.hc-card-description, small) {
+    grid-column: 1 / -1; /* Descripción y pie ocupan todo el ancho de la tarjeta. */
+}
+
+.hc-portal-main .course-module-grid li small {
+    color: var(--hc-secondary); /* Pie de tarjeta legible con color secundario de tecnología. */
+    font-size: 0.82rem; /* Tamaño compacto. */
+    font-weight: 600; /* Seminegrita discreta. */
+}
+
+/* Foco visible de alto contraste para navegación por teclado. */
+.hc-portal-main :is(a, button, summary):focus-visible {
+    outline: 3px solid #67e8f9; /* Contorno cian visible sobre cualquier tarjeta. */
+    outline-offset: 3px; /* Separado del borde para no tapar contenido. */
+}
+
+/* Ajuste móvil para asegurar 1 columna sin desbordamiento a 320 px. */
+@media (max-width: 600px) {
+    .hc-portal-main .course-module-grid {
+        grid-template-columns: minmax(0, 1fr); /* Fuerza una columna segura sin ensanchar por código largo. */
+    }
+    .hc-portal-main .course-surface {
+        padding: 18px 16px; /* Aprovecha mejor el ancho útil en pantallas de 320 px. */
+    }
+}
+
+/* Respeta preferencia de movimiento reducido del sistema operativo. */
+@media (prefers-reduced-motion: reduce) {
+    .hc-portal-main .hc-pill-btn,
+    .hc-portal-main .course-module-grid li a {
+        transition: none; /* Desactiva transiciones animadas. */
+    }
+    .hc-portal-main .hc-pill-btn:hover,
+    .hc-portal-main .course-module-grid li a:hover {
+        transform: none; /* Evita desplazamientos verticales en hover. */
+    }
+}

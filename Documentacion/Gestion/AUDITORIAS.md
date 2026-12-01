@@ -1060,3 +1060,22 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
 #### 3. Elementos aprobados y 4. Comprobaciones no ejecutadas
 - **Aprobados:** `0` archivos vacíos (`251` archivos íntegros); `0` errores en `check-links.cjs`, `validate-catalog.cjs` y `check-frontend-syntax.cjs`; `0` errores de consola JS y `0` desbordamientos horizontales (`1920`–`320` px) en las `13` rutas muestreadas en Chrome.
 - **No ejecutadas / pendientes de fase siguiente:** prueba auditiva manual con Narrador/NVDA sobre `HTML y CSS`, inspección manual de contraste en las `140` diapositivas y `11` proyectos, y verificación integral automatizada de los `124` HTML tras construir `browser-smoke.cjs --htmlcss`.
+
+---
+
+## Implementación — HTML y CSS V1.0: Etapa A (Infraestructura común) + Etapa B (M01: Introducción al desarrollo web) (2026-12-01)
+
+- **Rol:** IA ejecutora y técnica.
+- **Alcance ejecutado:** exclusivamente `HTML y CSS/` (Etapa A + M01), `RESOURCES COURSE/academy/catalog.json`, `scripts/html-course.test.cjs`, `scripts/html-browser-cases.cjs`, `scripts/browser-smoke.cjs` (`--htmlcss`), `.github/workflows/checks.yml` y `Documentacion/Gestion/`. Sin modificar `GIT y GITHUB/`, `JAVASCRIPT/` ni `NODE/`. M02–M18 permanecen marcados explícitamente como **En construcción**.
+- **Fuentes oficiales consultadas (2026-12-01):**
+  - MDN Web Docs: *How the Web works*, *What is a URL?*, *An overview of HTTP*, *HTTP response status codes*, *How browsers work*.
+  - web.dev: *Critical Rendering Path*, *Learn Web Fundamentals*.
+  - WHATWG: *HTML Living Standard*.
+- **Avance sobre hallazgos `HC-001`–`HC-014`:**
+  - `HC-001` (**PARCIAL — resuelto en Etapa A + M01**): `0` CDN externos y `0` estilos inline en `HTML y CSS/index.html`, `Documentacion/index.html`, `PROYECTOS/index.html`, `Ejercicios/index.html`, `Laboratorios/index.html`, `Evaluaciones/`, `Fundamentos/01-introduccion-al-desarrollo-web/` y `PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/`.
+  - `HC-002` y `HC-013` (**RESUELTO en Etapa A + M01**): creados `Ejercicios/index.html`, `Laboratorios/{index.html, actividad.js}` (6 laboratorios horizontales M01) y `Evaluaciones/{index.html, fundamentos.html, evaluaciones.js}` (evaluación acreditable en `localStorage` `hc_assessments` con solucionario separado).
+  - `HC-003` (**PARCIAL — resuelto en Etapa A + M01**): tokens oficiales naranja HTML (`#f97316`) y azul CSS (`#38bdf8`) aplicados mediante `tech-themes.css` y `hc-portal.css` en la matriz de 18 módulos.
+  - `HC-008` y `HC-009` (**PARCIAL — resuelto en Etapa A + M01**): ejercicios iniciales `01` y `02` sin requisitos de CSS/JS y HUD progresivo centralizado (`Recursos/JS/hc-hud.js`, `Recursos/JS/hc-recorrido.js`).
+  - `HC-012` (**PARCIAL — resuelto en Etapa A + M01**): corregido `<h1>` múltiple (`22` -> `1`) en `Documentacion/index.html`, añadido `<main class="container">` en `PROYECTOS/index.html` y `aria-label` en botones de icono de M01.
+  - `HC-014` (**RESUELTO**): creada `scripts/html-course.test.cjs` (`4/4` aprobadas), `scripts/html-browser-cases.cjs` con soporte `--htmlcss` en `scripts/browser-smoke.cjs` e integración en `.github/workflows/checks.yml`.
+  - **Pendientes para fases M02–M18:** `HC-001`..`HC-012` en carpetas heredadas (`01..10`, `Ejercicios/03..11`, `PROYECTOS` heredados), `HC-004`/`HC-005` (consolidación de 54 TTF y multimedia pesado) y prueba auditiva manual con Narrador/NVDA sobre las nuevas vistas de HTML y CSS.

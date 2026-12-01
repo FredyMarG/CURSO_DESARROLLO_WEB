@@ -1,0 +1,254 @@
+<!doctype html>
+<!-- Módulo 01 de HTML y CSS: Introducción al desarrollo web (modelo completo V1.0). -->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para representar tildes, eñes, símbolos técnicos y emojis. -->
+    <meta charset="UTF-8" />
+    <!-- Configura el viewport para diseño responsivo desde 320 px hasta escritorio. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Metadato descriptivo del módulo para buscadores y lectores de pantalla. -->
+    <meta name="description" content="Módulo 01: Internet, World Wide Web, cliente-servidor, DNS, URL, HTTP/HTTPS, navegador, renderizado, VS Code y DevTools." />
+    <title>01. Introducción al desarrollo web — HTML5 y CSS3 | Curso Desarrollo Web</title>
+    <!-- Icono local SVG de HTML5 para funcionamiento 100 % sin conexión. -->
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <!-- Motor compartido de diapositivas y navegación por teclado. -->
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/slides-engine.css" />
+    <script src="../../../RESOURCES%20COURSE/plantilla/slides-engine.js" defer></script>
+    <!-- Estilos y lógica compartida de temas y modos de lectura. -->
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/course-polish.css" />
+    <script src="../../../RESOURCES%20COURSE/plantilla/course-polish.js" defer></script>
+    <!-- Tokens de color oficiales (naranja HTML) y tipografía local Outfit HC. -->
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
+    <link rel="stylesheet" href="../../Recursos/CSS/hc-label-font.css" />
+    <!-- Estilos propios del Módulo 01 comentados línea por línea. -->
+    <link rel="stylesheet" href="estilos.css" />
+    <!-- Actividad interactiva local, progreso y HUD de navegación progresiva. -->
+    <script src="actividad.js" defer></script>
+    <script src="../../Recursos/JS/hc-recorrido.js" defer></script>
+</head>
+<!-- data-tech="html" activa el acento naranja HTML; mode-presentation inicia en vista de diapositivas. -->
+<body class="mode-presentation" data-tech="html" data-hc-module="01. Introducción al desarrollo web" data-hc-path="Fundamentos/01-introduccion-al-desarrollo-web/index.html" data-hc-route="Fundamentos/01-introduccion-al-desarrollo-web/index.html">
+    <!-- Capas ambientales decorativas definidas en slides-engine.css (ocultas para lectores de pantalla). -->
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <!-- Barra superior fija con marca del módulo, barra de progreso y botones accesibles. -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML &amp; CSS · MÓDULO 01</span>
+            <div class="brand-title"><img class="hc-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="18" height="18"><span>Introducción al desarrollo web</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">📘 <span class="btn-text">Curso</span></a>
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab" type="button">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode" type="button"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound" type="button" aria-label="Alternar sonido"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview" type="button" aria-label="Vista general de diapositivas">▦</button>
+            <button class="nav-btn" id="btnFullscreen" type="button" aria-label="Pantalla completa">⛶</button>
+        </div>
+    </header>
+
+    <!-- Contenedor principal semántico que agrupa las 14 diapositivas del módulo. -->
+    <main class="presentation-wrapper">
+        <!-- DIAPOSITIVA 1: PORTADA Y OBJETIVOS -->
+        <section class="slide active" data-slide="1" data-title="Inicio: Introducción al desarrollo web">
+            <span class="hc-badge" data-level="fundamentos">FUNDAMENTOS · MÓDULO 01 DE 18</span>
+            <h1>Introducción al desarrollo web</h1>
+            <p class="slide-subtitle">Comprende cómo funciona la Web antes de escribir código: desde Internet, DNS, URL y HTTP hasta el renderizado del navegador, VS Code y DevTools.</p>
+            <div class="m01-flow">
+                <div class="m01-box"><strong>Prerrequisitos</strong><p>Manejo básico de carpetas y archivos. No necesitas conocimientos previos de HTML, CSS ni JavaScript.</p></div>
+                <div class="m01-box"><strong>Objetivo general</strong><p>Explicar el viaje completo desde que escribes una URL hasta que el navegador dibuja tu primera página web.</p></div>
+                <div class="m01-box"><strong>Entregables M01</strong><p>Laboratorios de URL/HTTP/DevTools, 2 ejercicios prácticos, Evaluación M01 y entorno inicial del Portafolio.</p></div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 2: INTERNET VS WORLD WIDE WEB -->
+        <section class="slide" data-slide="2" data-title="Internet vs World Wide Web">
+            <h2>Internet vs World Wide Web</h2>
+            <p>Aunque suelen usarse como sinónimos, representan capas diferentes de la tecnología:</p>
+            <div class="m01-flow">
+                <div class="m01-box">
+                    <strong>Internet (la infraestructura)</strong>
+                    <p>Red mundial de redes conectadas mediante cables submarinos, fibra, routers y protocolos <strong>TCP/IP</strong>. Transporta correo, videollamadas, FTP y páginas web.</p>
+                </div>
+                <div class="m01-box">
+                    <strong>World Wide Web (el servicio)</strong>
+                    <p>Sistema de documentos hipertexto y aplicaciones conectados por enlaces y <strong>URLs</strong>, que se transmiten usando <strong>HTTP/HTTPS</strong> sobre Internet.</p>
+                </div>
+            </div>
+            <p><strong>Analogía:</strong> Internet es la red nacional de carreteras; la Web es el servicio de mensajería que usa direcciones postales (URLs) sobre esas carreteras.</p>
+        </section>
+
+        <!-- DIAPOSITIVA 3: FRONTEND, BACKEND Y CLIENTE-SERVIDOR -->
+        <section class="slide" data-slide="3" data-title="Frontend, Backend y Cliente-Servidor">
+            <h2>Frontend, Backend y Arquitectura Cliente-Servidor</h2>
+            <div class="m01-flow">
+                <div class="m01-box">
+                    <strong>Cliente (Frontend)</strong>
+                    <p>Tu navegador inicia la petición y ejecuta la interfaz visual (HTML, CSS y JavaScript) en el dispositivo del usuario.</p>
+                </div>
+                <div class="m01-box">
+                    <strong>Servidor (Backend)</strong>
+                    <p>Equipo remoto que escucha peticiones, valida permisos, consulta bases de datos y responde con documentos o datos.</p>
+                </div>
+            </div>
+            <p><strong>Regla clave:</strong> el cliente siempre inicia el diálogo enviando una <em>petición</em>; el servidor procesa y devuelve una <em>respuesta</em>.</p>
+        </section>
+
+        <!-- DIAPOSITIVA 4: DOMINIOS, DNS Y DIRECCIONES IP -->
+        <section class="slide" data-slide="4" data-title="Dominios, DNS y Direcciones IP">
+            <h2>Dominios, DNS y Direcciones IP</h2>
+            <p>Las computadoras se localizan mediante números llamados <strong>direcciones IP</strong> (por ejemplo, <code>93.184.216.34</code> en IPv4). Como recordar números es difícil, usamos <strong>nombres de dominio</strong> como <code>developer.mozilla.org</code>.</p>
+            <div class="m01-flow">
+                <div class="m01-box"><strong>1. Escribes dominio</strong><p><code>developer.mozilla.org</code></p></div>
+                <div class="m01-box"><strong>2. Consulta DNS</strong><p>El Sistema de Nombres de Dominio busca la IP correspondiente (como una agenda telefónica).</p></div>
+                <div class="m01-box"><strong>3. Conexión IP</strong><p>El navegador abre conexión hacia esa IP exacta.</p></div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 5: ANATOMÍA DE UNA URL -->
+        <section class="slide" data-slide="5" data-title="Estructura de una URL">
+            <h2>Estructura de una URL</h2>
+            <p>Una <strong>URL (Uniform Resource Locator)</strong> señala dónde está un recurso y cómo solicitarlo:</p>
+            <pre class="code-box"><code>https://academia.ejemplo:443/curso/m01.html?nivel=1#http
+└─┬─┘   └───────┬──────┘ └┬┘└──────┬──────┘└───┬───┘└─┬─┘
+esquema       host      puerto   ruta        query  fragmento</code></pre>
+            <ul>
+                <li><strong>Esquema:</strong> protocolo (<code>http://</code> o <code>https://</code>).</li>
+                <li><strong>Host y Puerto:</strong> servidor destino y puerta lógica (<code>80</code> HTTP, <code>443</code> HTTPS por defecto).</li>
+                <li><strong>Ruta y Query:</strong> archivo solicitado y parámetros opcionales (<code>?clave=valor</code>).</li>
+                <li><strong>Fragmento (<code>#http</code>):</strong> marcador interno que usa el navegador localmente (no se envía al servidor).</li>
+            </ul>
+        </section>
+
+        <!-- DIAPOSITIVA 6: HTTP Y HTTPS -->
+        <section class="slide" data-slide="6" data-title="HTTP y HTTPS">
+            <h2>HTTP y HTTPS</h2>
+            <div class="m01-flow">
+                <div class="m01-box">
+                    <strong>HTTP</strong>
+                    <p><em>Hypertext Transfer Protocol</em>. Define las reglas de petición y respuesta en texto plano entre cliente y servidor.</p>
+                </div>
+                <div class="m01-box">
+                    <strong>HTTPS (HTTP + TLS)</strong>
+                    <p>Cifra la comunicación mediante <strong>TLS</strong> y certificados digitales, evitando que terceros lean o alteren los datos en tránsito.</p>
+                </div>
+            </div>
+            <p><strong>Buena práctica:</strong> en producción toda web moderna debe publicarse bajo <strong>HTTPS</strong>.</p>
+        </section>
+
+        <!-- DIAPOSITIVA 7: PETICIONES, MÉTODOS Y CÓDIGOS DE ESTADO -->
+        <section class="slide" data-slide="7" data-title="Peticiones, Métodos y Códigos de Estado">
+            <h2>Peticiones, Métodos y Códigos de Estado</h2>
+            <div class="m01-flow">
+                <div class="m01-box">
+                    <strong>Métodos principales</strong>
+                    <p><code>GET</code> (pedir recurso), <code>POST</code> (enviar datos/formularios), <code>PUT</code>/<code>PATCH</code> (actualizar), <code>DELETE</code> (eliminar).</p>
+                </div>
+                <div class="m01-box">
+                    <strong>Familias de estado</strong>
+                    <p><code>2xx</code> éxito (<code>200 OK</code>) · <code>3xx</code> redirección (<code>301</code>) · <code>4xx</code> error del cliente (<code>404 Not Found</code>) · <code>5xx</code> error del servidor (<code>500</code>).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 8: NAVEGADOR Y RENDERIZADO -->
+        <section class="slide" data-slide="8" data-title="Funcionamiento del navegador y renderizado">
+            <h2>Funcionamiento del navegador y renderizado</h2>
+            <p>Al recibir la respuesta HTML, el navegador ejecuta el <strong>Critical Rendering Path</strong>:</p>
+            <div class="m01-flow">
+                <div class="m01-box"><strong>1. DOM</strong><p>Parsea HTML en árbol de nodos.</p></div>
+                <div class="m01-box"><strong>2. CSSOM</strong><p>Parsea CSS en árbol de estilos.</p></div>
+                <div class="m01-box"><strong>3. Render Tree</strong><p>Combina nodos visibles y estilos.</p></div>
+                <div class="m01-box"><strong>4. Layout y Paint</strong><p>Calcula coordenadas y pinta píxeles.</p></div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 9: HTML, CSS Y JAVASCRIPT -->
+        <section class="slide" data-slide="9" data-title="Responsabilidades de HTML, CSS y JavaScript">
+            <h2>Responsabilidades de HTML, CSS y JavaScript</h2>
+            <div class="m01-flow">
+                <div class="m01-box"><strong>HTML (Estructura)</strong><p>Define qué es cada contenido: encabezados, párrafos, listas, enlaces, formularios.</p></div>
+                <div class="m01-box"><strong>CSS (Presentación)</strong><p>Define cómo se ve: colores, tipografías, márgenes, cuadrículas y adaptación móvil.</p></div>
+                <div class="m01-box"><strong>JavaScript (Comportamiento)</strong><p>Define cómo responde: interacciones, validaciones dinámicas y peticiones.</p></div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 10: ORGANIZACIÓN, VS CODE, DEVTOOLS Y FILE:// VS HTTP -->
+        <section class="slide" data-slide="10" data-title="Organización, VS Code, DevTools y HTTP local">
+            <h2>Organización, VS Code, DevTools y <code>file://</code> vs HTTP</h2>
+            <ul>
+                <li><strong>Carpeta limpia:</strong> <code>index.html</code> en la raíz + <code>css/</code>, <code>js/</code>, <code>img/</code> en minúsculas y sin espacios.</li>
+                <li><strong>VS Code + DevTools (<code>F12</code>):</strong> edita con Auto Save e inspecciona <em>Elements</em>, <em>Network</em> (códigos <code>200</code>/<code>404</code>) y <em>Console</em>.</li>
+                <li><strong><code>file://</code> vs HTTP local:</strong> abrir con doble clic no devuelve códigos HTTP ni resuelve rutas desde raíz <code>/</code>. Usa un servidor local:</li>
+            </ul>
+            <pre class="code-box"><code># PowerShell 5.1 o Git Bash dentro de la carpeta del sitio:
+python -m http.server 8080
+# Abre http://127.0.0.1:8080/ en tu navegador</code></pre>
+        </section>
+
+        <!-- DIAPOSITIVA 11: LABORATORIO INTERACTIVO INTEGRADO -->
+        <section class="slide" id="lab" data-slide="11" data-title="Laboratorio: Inspector de URL">
+            <h2>Laboratorio M01: Inspector de URL</h2>
+            <p>Prueba distintas URLs (por ejemplo cambia el puerto, la ruta, <code>?clave=valor</code> o <code>#seccion</code>) y observa cómo las separa el navegador:</p>
+            <div class="m01-mini-sim">
+                <label for="m01UrlInput">URL de prueba</label>
+                <input id="m01UrlInput" type="url" value="https://developer.mozilla.org:443/es/docs/Web?tema=http#estado" />
+                <button id="m01UrlBtn" type="button">Analizar URL</button>
+                <div id="m01UrlOutput" class="code-box" role="status" aria-live="polite"></div>
+            </div>
+            <p>Continúa con los 6 laboratorios completos en el <a href="../../Laboratorios/index.html">Centro de Laboratorios HTML y CSS</a>.</p>
+        </section>
+
+        <!-- DIAPOSITIVA 12: ERRORES FRECUENTES Y BUENAS PRÁCTICAS -->
+        <section class="slide" data-slide="12" data-title="Errores frecuentes y buenas prácticas">
+            <h2>Errores frecuentes y buenas prácticas</h2>
+            <div class="m01-flow">
+                <div class="m01-box">
+                    <strong>Errores frecuentes</strong>
+                    <p>Confundir <code>404</code> (ruta incorrecta) con <code>500</code> (fallo de servidor); nombrar archivos con espacios/tildes; probar rutas <code>/</code> bajo <code>file://</code>.</p>
+                </div>
+                <div class="m01-box">
+                    <strong>Buenas prácticas</strong>
+                    <p>Usar <code>index.html</code> como entrada, nombres en minúsculas con guiones, rutas relativas limpias y comprobar siempre la pestaña Network.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 13: PRÁCTICA, PROYECTO ACUMULATIVO Y EVALUACIÓN -->
+        <section class="slide" data-slide="13" data-title="Ejercicios, Proyecto M01 y Evaluación">
+            <h2>Ejercicios, Proyecto M01 y Evaluación</h2>
+            <p>Consolida las competencias de este módulo antes de pasar a M02 (HTML básico):</p>
+            <ul>
+                <li><a href="../../Ejercicios/Fundamentos/01-introduccion-web/index.html">Ejercicio 01 · Internet, Web, URL y Roles</a></li>
+                <li><a href="../../Ejercicios/Fundamentos/02-url-http-y-devtools/index.html">Ejercicio 02 · HTTP, HTTPS, DevTools y Local vs Servidor</a></li>
+                <li><a href="../../PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html">Proyecto 01 · Portafolio acumulativo (Entorno inicial)</a></li>
+                <li><a href="../../Evaluaciones/fundamentos.html">Evaluación M01 · Fundamentos</a></li>
+            </ul>
+        </section>
+
+        <!-- DIAPOSITIVA 14: RESUMEN Y REFERENCIAS OFICIALES -->
+        <section class="slide" data-slide="14" data-title="Resumen y referencias oficiales">
+            <h2>Resumen y referencias oficiales</h2>
+            <p><strong>Resumen:</strong> Internet conecta redes (IP/DNS); la Web intercambia recursos mediante URLs y HTTP/HTTPS; el navegador transforma HTML+CSS en píxeles (DOM → CSSOM → Render Tree → Layout → Paint).</p>
+            <details class="m01-details-box">
+                <summary>Referencias oficiales verificadas (consulta: 2026-12-01)</summary>
+                <ul>
+                    <li>MDN Web Docs — How the Web works, What is a URL, Overview of HTTP, Status codes y How browsers work.</li>
+                    <li>web.dev — Critical Rendering Path y Learn Web Fundamentals.</li>
+                    <li>WHATWG — HTML Living Standard.</li>
+                </ul>
+            </details>
+        </section>
+    </main>
+
+    <!-- HUD progresivo inferior cargado por hc-hud.js. -->
+    <script src="../../Recursos/JS/hc-hud.js" defer></script>
+</body>
+</html>

@@ -44,6 +44,8 @@ jobs:
       - run: node --test scripts/progress.test.cjs
       # Pruebas unitarias de simuladores y navegación de Git y GitHub.
       - run: node --test scripts/git-course.test.cjs
+      # Pruebas unitarias de estructura, identidad cromática y contenido M01 de HTML y CSS.
+      - run: node --test scripts/html-course.test.cjs
       # Pruebas reales con Git en carpetas temporales desechables.
       - run: node --test scripts/git-labs.test.cjs
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
@@ -59,8 +61,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Recorrido Chrome del curso piloto
-        run: node scripts/browser-smoke.cjs --git
+      - name: Recorrido Chrome del curso piloto y HTML/CSS M01
+        run: node scripts/browser-smoke.cjs --git --htmlcss
         env:
           BROWSER_REPORT: ${{ runner.temp }}/git-browser-report.json
       # Conserva el informe JSON del navegador como artefacto descargable incluso si hay fallos.

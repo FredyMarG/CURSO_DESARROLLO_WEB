@@ -6,10 +6,9 @@
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exhibición de Proyectos — HTML5 y CSS3 | Curso Desarrollo Web</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
+    <link rel="stylesheet" href="../Recursos/CSS/hc-label-font.css" />
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" />
     <style>
         /* ==================================================================
            ESTILOS DE LA EXHIBICIÓN DE PROYECTOS HTML5 Y CSS3
@@ -231,12 +230,13 @@
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
 
-    <div class="container">
-        <nav class="topbar">
+    <!-- Contenedor principal semántico con landmark <main> (HC-012). -->
+    <main class="container">
+        <nav class="topbar" aria-label="Navegación del curso HTML y CSS">
             <span class="nav-badge">🎨 HTML5 &amp; CSS3 · EXHIBICIÓN DE PROYECTOS</span>
             <div class="nav-actions">
-                <a class="btn" href="../Documentacion/index.html">📘 Documentación</a>
-                <a class="btn" href="../../index.html?filter=htmlcss">🎨 Módulos HTML/CSS</a>
+                <a class="btn" href="../index.html">📘 Curso HTML y CSS</a>
+                <a class="btn" href="../Documentacion/index.html">📖 Documentación</a>
                 <a class="btn" href="../../index.html?filter=proyectos">🚀 Todos los Proyectos</a>
                 <a class="btn btn-primary" href="../../index.html">🏠 Portal Principal</a>
             </div>
@@ -255,12 +255,25 @@
         </nav>
 
         <header>
-            <span class="hero-badge">12 PROYECTOS REALES · CSS PURO Y MAQUETACIÓN</span>
+            <span class="hero-badge">13 PROYECTOS · PORTAFOLIO ACUMULATIVO Y MAQUETACIÓN</span>
             <h1>Exhibición de Proyectos HTML y CSS</h1>
             <p class="subtitle">
-                Explora cada componente interactivo y página completa construida con HTML semántico, Flexbox, Grid, transiciones y animaciones CSS.
+                Inicia el portafolio acumulativo en M01 y explora los componentes y páginas conservadas durante la transición.
             </p>
         </header>
+
+        <section class="section" aria-labelledby="titulo-portafolio-m01">
+            <h2 class="section-title" id="titulo-portafolio-m01">🧱 Portafolio acumulativo (M01–M18) <span class="count">1</span></h2>
+            <div class="grid">
+                <a class="card" href="Fundamentos/01-portafolio-entorno-inicial/index.html">
+                    <div>
+                        <div class="card-top"><span class="card-title"><img class="hc-card-icon" src="../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">01. Portafolio · Entorno inicial (M01)</span><span class="card-tag">Fundamentos</span></div>
+                        <p class="card-desc">Prepara la carpeta del portafolio, configura VS Code y publica una primera página mínima explicada en servidor HTTP local.</p>
+                    </div>
+                    <span class="card-cta">Abrir proyecto M01 →</span>
+                </a>
+            </div>
+        </section>
 
         <section class="section">
             <h2 class="section-title">🧩 Componentes UI <span class="count">8</span></h2>
@@ -368,7 +381,7 @@
             </div>
         </section>
         <footer style="display:none;"></footer>
-    </div>
+    </main>
     <script>
         // Marca el ámbito HTML/CSS para que el botón Siguiente de Holy Grail no salte a JS desde esta exhibición
         try { sessionStorage.setItem('cursoProjectScope', 'htmlcss'); } catch (_) {}

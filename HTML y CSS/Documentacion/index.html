@@ -6,9 +6,9 @@
     <!-- Ajuste responsivo al ancho real de la pantalla -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Documentación Completa HTML5 y CSS3 | Curso Desarrollo Web</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
+    <link rel="stylesheet" href="../Recursos/CSS/hc-label-font.css" />
     <script src="docs-data.js"></script>
     <style>
         :root {
@@ -179,7 +179,8 @@
 
     <script>
         const DOCS = [
-            { file: 'HTML.md', title: '01–02. HTML5 Completo (Básico y Avanzado)', desc: 'Qué es HTML5, para qué sirve, etiquetas, semántica y formularios', module: '../01. HTML BASICO/index.html' },
+            { file: '01-introduccion-al-desarrollo-web.md', title: '01. Introducción al Desarrollo Web', desc: 'Internet, Web, cliente-servidor, DNS, URL, HTTP/HTTPS, renderizado, VS Code y DevTools', module: '../Fundamentos/01-introduccion-al-desarrollo-web/index.html' },
+            { file: 'HTML.md', title: '02–04. HTML5 Completo (Previo)', desc: 'Qué es HTML5, para qué sirve, etiquetas, semántica y formularios', module: '../01. HTML BASICO/index.html' },
             { file: 'CSS.md', title: '03–04. CSS3 Completo (Básico y Avanzado)', desc: 'Qué es CSS3, para qué sirve, selectores, box model y CSS moderno', module: '../03. CSS BASICO/index.html' },
             { file: 'FORMULARIOS.md', title: '05. Formularios y Validación', desc: 'Etiquetas <form>, <label>, validación HTML5, :valid/:invalid y FormData', module: '../05. Formularios/index.html' },
             { file: 'FLEXBOX.md', title: '06. Flexbox', desc: 'Ejes, alineación, flex-grow, shrink y layouts 1D', module: '../06. Flexbox/index.html' },
@@ -265,10 +266,11 @@
                 } else if (/^#{1,3}\s+/.test(trimmed)) {
                     closeList();
                     const level = trimmed.match(/^(#{1,3})/)[1].length;
+                    const outLevel = Math.min(6, level + 1); // Mantiene un único <h1> en .reader-head y degrada # del Markdown a <h2>..<h4>.
                     const rawText = trimmed.replace(/^#{1,3}\s+/, '');
                     const id = 'sec-' + (++headingIdx);
                     if (level >= 1 && headingIdx > 1) toc.push({ id, level, text: rawText.replace(/`/g, '') });
-                    html += `<h${level} id="${id}">${formatInline(rawText)}</h${level}>`;
+                    html += `<h${outLevel} id="${id}">${formatInline(rawText)}</h${outLevel}>`;
                 } else if (/^[-*]\s+/.test(trimmed)) {
                     if (listTag !== 'ul') { closeList(); html += '<ul>'; listTag = 'ul'; }
                     html += `<li>${formatInline(trimmed.replace(/^[-*]\s+/, ''))}</li>`;

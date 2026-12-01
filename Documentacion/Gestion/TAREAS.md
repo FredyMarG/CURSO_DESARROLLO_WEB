@@ -476,3 +476,14 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [ ] **`HC-006`, `HC-007` y `HC-011` (Alta/Media):** completar comentarios en `16` HTML y `11` CSS sin cobertura total, extraer `<script>`/`style=` inline, corregir `3` IDs duplicados y corregir `font-weight: 500` (`medium`).
 - [ ] **`HC-008`, `HC-009` y `HC-010` (Alta/Media):** reordenar progresión (`01. Reto Flexbox y Grid`), derivar rutas del HUD desde catálogo y retirar eventos JS en `04. Position`.
 - [ ] **`HC-012` y `HC-014` (Alta):** corregir hallazgos WCAG 2.2 AA (`h1`, `aria-label`, `alt`, `<main>`) e implementar `html-course.test.cjs` + `browser-smoke.cjs --htmlcss`.
+
+---
+
+### Implementación — HTML y CSS V1.0: Etapa A + M01 (2026-12-01)
+
+- [x] **Etapa A — Infraestructura común:** homologados `HTML y CSS/index.html` (18 módulos: `M01` disponible, `M02`–`M18` marcados `En construcción`, rutas heredadas preservadas), `Documentacion/index.html` (sin CDN y con un único `<h1>`), `PROYECTOS/index.html` (sin CDN y con `<main>`), `Ejercicios/index.html`, `Laboratorios/{index.html, actividad.js}`, `Evaluaciones/{index.html, fundamentos.html, evaluaciones.js}`, `Recursos/CSS/{hc-label-font.css, hc-portal.css, hc-practice.css}` y `Recursos/JS/{hc-recorrido.js, hc-hud.js}`.
+- [x] **Etapa B — M01: Introducción al desarrollo web:** apunte `01-introduccion-al-desarrollo-web.md` + `docs-data.js` regenerado, módulo de 14 diapositivas con inspector de URL interactivo, 6 laboratorios horizontales, 2 ejercicios sin requisitos previos de CSS/JS (4 niveles de pistas + solucionario separado), evaluación acreditable M01 y entrega acumulativa `PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/` (`index.html`, guía en PS 5.1/Git Bash y `rubrica.json`).
+- [x] **Etapa C — Validación automatizada:** creados `scripts/html-course.test.cjs` (`4/4`), `scripts/html-browser-cases.cjs` (`--htmlcss` en `browser-smoke.cjs`) e integración en `.github/workflows/checks.yml`.
+- [ ] **Auditoría independiente de Etapa A + M01:** pendiente de revisión por ChatGPT antes de iniciar `M02`.
+- [ ] **M02–M18 y limpieza heredada (`HC-004`, `HC-005`, `HC-006`, `HC-007`, `HC-010`, `HC-011`, `HC-012` en carpetas previas):** diferidos a sus respectivas fases tras aprobar M01.
+- [ ] **Accesibilidad auditiva manual (Narrador/NVDA):** pendiente de ejecución manual por el propietario en Windows sobre M01, Laboratorios, Ejercicios, Evaluación y Portafolio.

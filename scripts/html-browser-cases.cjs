@@ -1,0 +1,115 @@
+/**
+ * Recorrido automatizado en navegador real para HTML y CSS (Etapa A + M01).
+ * Verifica diseño responsivo (320-1920 px), identidad cromática HTML/CSS,
+ * laboratorio URL en M01, visor Markdown con un único <h1>, centro de laboratorios,
+ * ejercicios, evaluación acreditable en localStorage, HUD y portafolio acumulativo.
+ */
+module.exports = async function visitHtmlCss({ go, page, browser, frame, check, waitFor, navigate }) {
+    const get = selector => page().querySelector(selector);
+    const getAll = selector => [...page().querySelectorAll(selector)];
+    const widths = [320, 375, 390, 768, 1024, 1366, 1920];
+
+    // 1. Portal del curso HTML y CSS: 18 módulos, identidad naranja/azul y cero desbordamiento.
+    await go('HTML y CSS/index.html');
+    await waitFor('No se cargó el portal de HTML y CSS', () => getAll('.hc-planned-card').length >= 17);
+    const orangeCard = get('[data-tech="html"]');
+    const blueCard = get('[data-tech="css"]');
+    check('HTML/CSS: el portal distingue tarjetas HTML naranja y CSS azul', Boolean(orangeCard && blueCard));
+    check('HTML/CSS: el portal conserva los 18 módulos planificados',
+        Boolean(get('.course-module-grid a[href*="01-introduccion-al-desarrollo-web"]')) &&
+        getAll('.hc-planned-card').length === 17);
+
+    const overflows = [];
+    for (const width of widths) {
+        frame.style.width = width + 'px';
+        await new Promise(resolve => setTimeout(resolve, 60));
+        const docEl = page().documentElement;
+        if (docEl.scrollWidth > docEl.clientWidth + 2) {
+            overflows.push(width + 'px (' + docEl.scrollWidth + '>' + docEl.clientWidth + ')');
+        }
+    }
+    frame.style.width = '1366px';
+    check('HTML/CSS: portal sin desbordamiento horizontal en 320-1920 px', overflows.length === 0);
+
+    // 2. Módulo 01 (diapositivas + laboratorio URL + HUD + reanudación de recorrido).
+    await go('HTML y CSS/Fundamentos/01-introduccion-al-desarrollo-web/index.html');
+    await waitFor('No se cargó M01', () => getAll('.slide').length === 14);
+    const slideH1Count = getAll('.slide h1').length;
+    const slideCount = getAll('.slide').length;
+    if (slideH1Count !== 1 || slideCount !== 14) {
+        throw new Error(`M01 inesperado: slideH1=${slideH1Count}, slides=${slideCount}`);
+    }
+    check('HTML/CSS: M01 tiene exactamente un <h1> de diapositiva y 14 diapositivas', true);
+    check('HTML/CSS: M01 incluye HUD progresivo centralizado', Boolean(get('.hc-hud')));
+
+    const urlInput = get('#m01UrlInput');
+    const urlBtn = get('#m01UrlBtn');
+    const urlOut = get('#m01UrlOutput');
+    if (!urlInput || !urlBtn || !urlOut) throw new Error('Falta el inspector de URL en M01');
+    urlInput.value = 'https://developer.mozilla.org:443/es/docs/Web?tema=http#estado';
+    urlBtn.click();
+    await waitFor('El inspector URL de M01 no respondió', () => urlOut.textContent.includes('developer.mozilla.org'));
+    check('HTML/CSS: el inspector URL interactivo de M01 descompone esquema, host y ruta',
+        urlOut.textContent.includes('https:') && urlOut.textContent.includes('/es/docs/Web'));
+
+    // Verifica que hc-recorrido.js haya guardado M01 y habilitado el enlace "Continuar".
+    await go('HTML y CSS/index.html');
+    await waitFor('No se activó el enlace de reanudación en el portal HTML/CSS', () => {
+        const resume = get('#hcResumeLink');
+        return resume && !resume.hidden && resume.getAttribute('href')?.includes('01-introduccion-al-desarrollo-web');
+    });
+    check('HTML/CSS: hc-recorrido.js activa el enlace para continuar en M01', true);
+
+    // 3. Visor de Documentación: apunte M01 con un único <h1> (HC-012).
+    await go('HTML y CSS/Documentacion/index.html?doc=01-introduccion-al-desarrollo-web.md');
+    await waitFor('No se cargó el apunte M01 en el visor Markdown', () => get('#docContent h2'));
+    check('HTML/CSS: Documentacion/index.html mantiene un único <h1> tras renderizar Markdown',
+        getAll('h1').length === 1 && get('#docTitle')?.textContent.includes('01'));
+
+    // 4. Centro de Laboratorios: distribución horizontal y simuladores.
+    await go('HTML y CSS/Laboratorios/index.html');
+    await waitFor('No se cargó el centro de laboratorios', () => getAll('.hc-horizontal-grid .hc-card-panel').length === 6);
+    get('#labDomainInput').value = 'curso.local';
+    get('#labClientServerBtn').click();
+    await waitFor('El laboratorio 1 no generó salida', () => get('#labClientServerOut').textContent.includes('curso.local'));
+    get('#labUrlBtn').click();
+    await waitFor('El laboratorio 2 no generó salida', () => get('#labUrlOut').textContent.includes('Esquema'));
+    check('HTML/CSS: 6 laboratorios horizontales y simuladores interactivos operativos', true);
+
+    // 5. Ejercicios M01: índice, 4 niveles de pistas, solución separada y verificación.
+    await go('HTML y CSS/Ejercicios/index.html');
+    check('HTML/CSS: índice de ejercicios incluye los 2 de M01',
+        Boolean(get('a[href="Fundamentos/01-introduccion-web/index.html"]')) &&
+        Boolean(get('a[href="Fundamentos/02-url-http-y-devtools/index.html"]')));
+
+    await go('HTML y CSS/Ejercicios/Fundamentos/01-introduccion-web/index.html');
+    check('HTML/CSS: Ejercicio 01 M01 tiene pistas y solucionario separado',
+        getAll('.hc-hints-list details').length >= 4 && Boolean(get('[data-hc-solution]')));
+
+    // 6. Evaluación acreditable M01 y persistencia en localStorage.
+    await go('HTML y CSS/Evaluaciones/fundamentos.html');
+    const answers = { q1: 'a', q2: 'a', q3: 'b', q4: 'b', q5: 'a', q6: 'a' };
+    for (const [name, value] of Object.entries(answers)) {
+        const radio = get(`input[name="${name}"][value="${value}"]`);
+        if (!radio) throw new Error('Falta opción ' + name + '=' + value);
+        radio.checked = true;
+    }
+    get('#hcEvalForm').dispatchEvent(new (browser().Event)('submit', { bubbles: true, cancelable: true }));
+    await waitFor('La evaluación M01 no mostró resultado aprobado', () =>
+        get('#hcEvalFeedback')?.textContent.includes('6/6'));
+    check('HTML/CSS: evaluación M01 califica 6/6 y guarda estado acreditado',
+        browser().localStorage.getItem('hc_assessments')?.includes('"passed":true'));
+
+    await navigate(() => get('a[href="index.html"]').click());
+    await waitFor('El índice de evaluaciones no reflejó la acreditación guardada', () =>
+        get('[data-hc-assessment-result="m01-fundamentos"]')?.textContent.includes('Aprobada (6/6)'));
+    check('HTML/CSS: Evaluaciones/index.html muestra la acreditación persistida', true);
+
+    // 7. Proyectos y entrega acumulativa M01.
+    await go('HTML y CSS/PROYECTOS/index.html');
+    check('HTML/CSS: PROYECTOS/index.html usa <main> y enlaza el portafolio M01',
+        Boolean(get('main.container')) && Boolean(get('a[href*="01-portafolio-entorno-inicial"]')));
+    await go('HTML y CSS/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html');
+    check('HTML/CSS: ficha del proyecto acumulativo M01 accesible',
+        Boolean(get('h1')) && Boolean(get('a[href="rubrica.json"]')));
+};

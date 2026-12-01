@@ -564,3 +564,18 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 - **Inventario verificado:** `251` archivos (`356,003,294` B), `124` HTML, `31` CSS, `4` JS, `54` TTF (`45` sin referencia), `11` MD, `1` JSON, `10` módulos (`140` diapositivas), `9` ejercicios, `11` proyectos, `25` grupos duplicados (`12,828,030` B), `0` archivos vacíos.
 - **Comprobación Chrome (`13` vistas representativas, red externa bloqueada, `1920`–`320` px):** `21` peticiones externas bloqueadas, `0` fallos locales, `0` errores de consola, `0` desbordamientos horizontales; detectadas incidencias WCAG 2.2 AA (`h1` múltiple en `Documentacion/index.html` y módulos, `5` botones sin nombre accesible en módulos, `1` `img` sin `alt` en M01, ausencia de `<main>` en `5` vistas e imágenes rotas de `picsum.photos` en `SIDEBAR MENU` sin conexión).
 - **Siguiente paso autorizado:** investigación curricular mediante documentación oficial, definición del temario definitivo e implementación progresiva.
+
+
+### Implementación — HTML y CSS V1.0: Etapa A + M01 (2026-12-01)
+
+- **Estado del curso `HTML y CSS`:** **Etapa A (infraestructura común de 18 módulos) y Etapa B (`M01: Introducción al desarrollo web`) implementadas y validadas técnicamente; `M02`–`M18` marcados explícitamente como `En construcción`.**
+- **Catálogo general (`RESOURCES COURSE/academy/catalog.json`):** `196` entradas (`91` documentación, `67` ejercicio, `38` proyecto) incorporando las 4 entradas de `M01` (`hc-doc-m01-introduccion-web`, `hc-ej-m01-01-introduccion-web`, `hc-ej-m01-02-url-http-y-devtools`, `hc-proy-m01-01-portafolio-entorno-inicial`).
+- **Validaciones locales ejecutadas:**
+  - `node scripts/check-links.cjs`: `804` archivos, `3560` comprobadas, **`0` errores**, `2` advertencias históricas de plantilla.
+  - `node scripts/validate-catalog.cjs`: `196` entradas, **`0` errores**, `4` advertencias de dificultad (`Fundamentos` en los 4 registros M01).
+  - `node scripts/check-frontend-syntax.cjs`: `274` JS, `14` JSON, **`0` errores**.
+  - Suites Node.js: `validators.test.cjs` (`15/15`), `progress.test.cjs` (`5/5`), `git-course.test.cjs` (`30/30`), `html-course.test.cjs` (`4/4`) y `git-labs.test.cjs` (`46/46` fuera de sandbox).
+  - `node scripts/git-pilot-audit.cjs`: `52` HTML, `19` CSS, `29` JS, `0` comentarios genéricos en `GIT y GITHUB/`.
+  - `node scripts/browser-smoke.cjs --htmlcss`: `46/46` comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes, reflujo `320`–`1920` px).
+  - `node scripts/browser-smoke.cjs --git --htmlcss`: `1386/1386` comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes).
+- **Limitaciones registradas:** las comprobaciones automatizadas en Chrome acreditan estructura DOM, reflujo, carga sin conexión, `<h1>` único en visor/M01 y flujo interactivo; no sustituyen la prueba auditiva manual con Narrador/NVDA ni la revisión de contraste de las carpetas heredadas pendientes de reconstrucción (`M02`–`M18`).
