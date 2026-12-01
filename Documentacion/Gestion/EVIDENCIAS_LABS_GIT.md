@@ -184,6 +184,8 @@ El propietario indicó trabajar en el proyecto local. La suite `node --test scri
 
 [Casos ejecutables](../../scripts/git-labs.test.cjs) · [Auditoría](AUDITORIAS.md)
 
+La validación posterior al merge `9da474f` volvió a ejecutar los 43 casos de Git real. La reconciliación de la cuadrícula y las pruebas de navegador quedó registrada en `13a5205`. Los procedimientos y resultados de consola se conservan arriba. Las operaciones alojadas permanecen fuera del alcance autorizado.
+
 ### M06 — reversión en rama de rescate
 
 | Consola | Base en `main` | Commit rescatado | Reversión |

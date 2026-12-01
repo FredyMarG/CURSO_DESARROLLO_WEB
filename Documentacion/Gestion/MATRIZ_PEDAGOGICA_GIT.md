@@ -274,3 +274,90 @@ En M10, la variante semiguiada acredita predicción, diagnóstico, justificació
 ### M05 — condición inicial de la práctica de cancelación
 
 La evidencia de M05 parte de un árbol limpio. El estudiante comprueba `git status --short`, provoca el conflicto y explica qué muestran el archivo, el índice y la rama tras abortar. El guardado temporal con `stash` se estudia en M06. [Manual de git merge](https://git-scm.com/docs/git-merge).
+
+## Cobertura individual de la integración
+
+Los prerrequisitos, competencias y evidencias de Git real se conservan en las tablas anteriores y en [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). Esta matriz registra la cobertura técnica de la revisión de integración. Las pruebas de interfaz acreditan las acciones indicadas en cada fila.
+
+### Módulos
+
+| Recurso | Evidencia | Corrección |
+| --- | --- | --- |
+| [01 · introduccion y configuracion](../../GIT%20y%20GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [02 · primer repositorio y commits](../../GIT%20y%20GITHUB/Fundamentos/02-primer-repositorio-y-commits/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [03 · repositorios remotos y github](../../GIT%20y%20GITHUB/Fundamentos/03-repositorios-remotos-y-github/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [04 · ramas y merge](../../GIT%20y%20GITHUB/Fundamentos/04-ramas-y-merge/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [05 · resolucion de conflictos](../../GIT%20y%20GITHUB/Intermedio/05-resolucion-de-conflictos/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [06 · deshacer cambios y stash](../../GIT%20y%20GITHUB/Intermedio/06-deshacer-cambios-y-stash/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [07 · rebase e historial limpio](../../GIT%20y%20GITHUB/Intermedio/07-rebase-e-historial-limpio/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [08 · pull requests y colaboracion](../../GIT%20y%20GITHUB/Intermedio/08-pull-requests-y-colaboracion/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [09 · flujos de trabajo y versionado](../../GIT%20y%20GITHUB/Intermedio/09-flujos-de-trabajo-y-versionado/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [10 · git avanzado](../../GIT%20y%20GITHUB/Avanzado/10-git-avanzado/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [11 · seguridad y buenas practicas](../../GIT%20y%20GITHUB/Avanzado/11-seguridad-y-buenas-practicas/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [12 · github actions y ci](../../GIT%20y%20GITHUB/Avanzado/12-github-actions-y-ci/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+| [13 · funcionamiento interno](../../GIT%20y%20GITHUB/Avanzado/13-funcionamiento-interno/index.html) | Práctica, carrusel y evaluación de módulo en Chrome. | Cuadrícula recuperada. Se comprobó a 320, 390, 1366 y 1440 px. |
+
+### Ejercicios
+
+| Recurso | Evidencia | Corrección |
+| --- | --- | --- |
+| [01 · configuracion de git](../../GIT%20y%20GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [02 · dominio del staging area](../../GIT%20y%20GITHUB/Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [03 · simulador terminal git](../../GIT%20y%20GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [04 · archivos ignorados y rastreados](../../GIT%20y%20GITHUB/Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [05 · fetch pull y push](../../GIT%20y%20GITHUB/Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [06 · comparacion de versiones](../../GIT%20y%20GITHUB/Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [07 · seleccion de fragmentos](../../GIT%20y%20GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [08 · estrategias de merge](../../GIT%20y%20GITHUB/Ejercicios/Intermedio/07-estrategias-de-merge/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [09 · ramas divergentes](../../GIT%20y%20GITHUB/Ejercicios/Intermedio/08-ramas-divergentes/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [10 · resolucion de conflictos](../../GIT%20y%20GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [11 · rechazo de push](../../GIT%20y%20GITHUB/Ejercicios/Intermedio/10-rechazo-de-push/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [12 · recuperacion con stash reset y reflog](../../GIT%20y%20GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [13 · rebase y preparacion de pull requests](../../GIT%20y%20GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [14 · conventional commits y semver](../../GIT%20y%20GITHUB/Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [15 · revision de pull request](../../GIT%20y%20GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [16 · investigacion con blame y grep](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [17 · cherry pick y git bisect](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [18 · proteccion de secretos](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/16-proteccion-de-secretos/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [19 · diagnostico de github actions](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [20 · objetos internos de git](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/18-objetos-internos-de-git/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [21 · diagnostico de staging remoto y worktree](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+| [22 · investigacion de regresiones no clasificables](../../GIT%20y%20GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html) | Apertura, número y navegación anterior/siguiente en Chrome. | Ficha conservada. |
+
+### Proyectos
+
+| Recurso | Evidencia | Corrección |
+| --- | --- | --- |
+| [01 · repositorio personal](../../GIT%20y%20GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+| [02 · inspector de gitignore y conventional commits](../../GIT%20y%20GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+| [03 · simulador de git flow](../../GIT%20y%20GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+| [04 · github team collaboration studio](../../GIT%20y%20GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+| [05 · git rescue center](../../GIT%20y%20GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+| [06 · flujo github completo](../../GIT%20y%20GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+| [07 · auditoria de integracion continua](../../GIT%20y%20GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+| [08 · mantenimiento de multiples versiones](../../GIT%20y%20GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html) | Apertura, título, navegación y enlace a rúbrica en Chrome. | Guía y rúbrica conservadas. |
+
+### Laboratorios
+
+| Recurso | Evidencia | Corrección |
+| --- | --- | --- |
+| [01 · fundamentos](../../GIT%20y%20GITHUB/Laboratorios/index.html#fundamentos) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [02 · configuracion](../../GIT%20y%20GITHUB/Laboratorios/index.html#configuracion) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [03 · historial](../../GIT%20y%20GITHUB/Laboratorios/index.html#historial) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [04 · remotos](../../GIT%20y%20GITHUB/Laboratorios/index.html#remotos) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [05 · ramas](../../GIT%20y%20GITHUB/Laboratorios/index.html#ramas) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [06 · conflictos](../../GIT%20y%20GITHUB/Laboratorios/index.html#conflictos) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [07 · recuperacion](../../GIT%20y%20GITHUB/Laboratorios/index.html#recuperacion) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [08 · colaboracion](../../GIT%20y%20GITHUB/Laboratorios/index.html#colaboracion) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [09 · seguridad](../../GIT%20y%20GITHUB/Laboratorios/index.html#seguridad) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [10 · automatizacion](../../GIT%20y%20GITHUB/Laboratorios/index.html#automatizacion) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [11 · internos](../../GIT%20y%20GITHUB/Laboratorios/index.html#internos) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+| [12 · entrega](../../GIT%20y%20GITHUB/Laboratorios/index.html#entrega) | Enlace a la sección, controles de comando y ayudas plegadas en Chrome. | Comandos conservados. |
+
+### Evaluaciones
+
+| Recurso | Evidencia | Corrección |
+| --- | --- | --- |
+| [01 · fundamentos](../../GIT%20y%20GITHUB/Evaluaciones/fundamentos.html) | Cuadrícula, corrección del formulario y aprobación persistente en Chrome. | Cuadrícula recuperada. |
+| [02 · intermedio](../../GIT%20y%20GITHUB/Evaluaciones/intermedio.html) | Cuadrícula, corrección del formulario y aprobación persistente en Chrome. | Cuadrícula recuperada. |
+| [03 · avanzado](../../GIT%20y%20GITHUB/Evaluaciones/avanzado.html) | Cuadrícula, corrección del formulario y aprobación persistente en Chrome. | Cuadrícula recuperada. |

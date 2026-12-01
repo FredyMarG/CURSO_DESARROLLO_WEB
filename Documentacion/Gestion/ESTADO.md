@@ -399,3 +399,9 @@ El seguimiento por apartado, el alcance de las muestras y las condiciones de H-0
 La ronda continuó en `main` sobre `999039d`. Las validaciones pasan con 48 pruebas de validadores, progreso y curso, 43 escenarios de Git real y 974 comprobaciones de Chrome. El contraste de las 499 muestras iniciales con fondo resoluble y la estructura del árbol de accesibilidad de las 52 vistas pasaron en los casos medidos. El visor, la terminal y el constructor de PR recibieron las correcciones H-102 a H-105. La revisión de H-082 se acotó al proyecto local por indicación del propietario. H-081 y H-083 conservan las verificaciones pendientes especificadas en la auditoría.
 
 [Auditoría](AUDITORIAS.md) · [Estado de tareas](TAREAS.md)
+
+### Integración de evaluaciones sobre `9da474f`
+
+La rama activa era `main` y el árbol de partida estaba limpio. La línea base falló en sintaxis y en el arranque de Chrome. La revisión técnica `13a5205` registra la reparación. Pasaron 91 pruebas de proyecto, 3 de regresión de Node, 1052 comprobaciones Chrome del piloto y 24 del recorrido general. Los indicadores de rendimiento de 83 navegaciones y las limitaciones de la comparación constan en [AUDITORIAS.md](AUDITORIAS.md).
+
+El respaldo de progreso se amplió en `577a0cc`. La ejecución final conserva 1052 comprobaciones de Chrome del piloto y suma 93 pruebas de validadores, progreso, curso y Git real. El recorrido de zoom real verificó 52 vistas. El estado de aceptación del piloto sigue parcial.

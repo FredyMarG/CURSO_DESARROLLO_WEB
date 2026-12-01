@@ -297,3 +297,14 @@ Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
 - [ ] H-083 · El barrido inicial del árbol de accesibilidad cubrió 52 vistas. Las 499 muestras comparables pasaron el criterio de contraste. Quedan las composiciones complejas, otros estados interactivos y los anuncios con lector de pantalla real.
 
 [Auditoría y resultados de las pruebas](AUDITORIAS.md)
+
+### Estado vigente tras la reparación de la integración
+
+- [x] H-106 · El merge eliminó la cuadrícula y duplicó las constantes del recorrido Chrome. Se recuperó una implementación compartida, se unificaron las pruebas y pasaron 1052 comprobaciones de Chrome.
+- [x] Inventario · Se contrastaron 135 rutas, con 13 módulos, 22 ejercicios, 8 proyectos, 12 laboratorios, 3 evaluaciones de nivel y 13 apuntes. La matriz registra la cobertura individual de la integración.
+- [ ] H-081 · Completar la revisión semántica individual de HTML, CSS y JavaScript y el contraste pedagógico de las guías y actividades restantes.
+- [ ] H-083 · Chrome aprobó el reflujo a zoom real del 200 % en 52 vistas. Quedan composiciones complejas, estados interactivos y lectura de anuncios y errores con lector de pantalla.
+- [x] H-097 · El respaldo general incorpora las claves específicas reconocidas de Git y restaura solo las ausentes. Pasaron cinco pruebas de progreso, incluidas compatibilidad y restauración parcial.
+- H-082 · Las operaciones alojadas están fuera del alcance autorizado de la misión. Se conservaron las 43 pruebas de Git local y la guía de prácticas alojadas.
+
+[Auditoría de integración](AUDITORIAS.md#h-106--regresión-de-integración-en-evaluaciones-y-navegador)

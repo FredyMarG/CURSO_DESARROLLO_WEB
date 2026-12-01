@@ -1,5 +1,14 @@
 # Inventario Integral de Archivos con Evidencias Reales — `GIT y GITHUB` (`H-031`, `H-039`, `H-047`, `H-056`, `H-058`)
 
+### Contraste de integración
+
+Se confirmaron 135 rutas físicas y 135 hashes distintos. Las dos filas siguientes registran la revisión funcional de los recursos afectados por el merge. El inventario anterior conserva el propósito y la evidencia individual de las demás rutas. H-081 sigue abierto para la revisión semántica exhaustiva.
+
+| Ruta | Tipo y propósito | Dependencias | Revisión, cambio y evidencia |
+| --- | --- | --- | --- |
+| `Recursos/CSS/git-practice.css` | CSS de práctica y evaluación del piloto | Marca del formulario `data-git-assessment`, tarjetas `.quiz-container` y montaje de `git-lesson.js` | Se revisaron la cascada y el diseño de evaluación. Se restauró una cuadrícula común comentada. Chrome verificó dos columnas en tarjetas anchas y una en tarjetas estrechas. H-106 corregido. |
+| `scripts/git-browser-cases.cjs` | Prueba de navegador del piloto | Servidor y perfil de `browser-smoke.cjs`, Chrome y las rutas del inventario | Se retiró la redeclaración de constantes y se conservó la cobertura de ambos padres en una sola iteración. Sintaxis y Chrome pasaron. H-106 corregido. |
+
 > **Propósito:** Trazabilidad individual y verificable de los archivos de `GIT y GITHUB/`, detallando responsabilidad, dependencias, documentación y evidencias.
 > **Línea base histórica (`H-056`):** `123` archivos físicos = `123` registros. El contraste vigente incluye los recursos añadidos desde esa auditoría.
 

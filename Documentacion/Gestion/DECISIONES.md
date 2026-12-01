@@ -1,5 +1,11 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+### Resolución de la integración `9da474f`
+
+Se recupera la cuadrícula común de evaluación con consulta de contenedor de 44 rem. Las comprobaciones de ambos padres forman un recorrido único por módulo. El umbral corresponde al ancho disponible para las preguntas y conserva una columna al reducirse la tarjeta. [Evidencia de la decisión](AUDITORIAS.md#h-106--regresión-de-integración-en-evaluaciones-y-navegador)
+
+La copia versionada conserva `schemaVersion: 1` y añade `gitLocal` como extensión opcional. Las claves Git carecen de un criterio común de antigüedad y se restauran solo cuando están ausentes. La importación conserva así las prácticas existentes y admite reintentos. [Pruebas del respaldo](AUDITORIAS.md#h-097--respaldo-del-progreso-específico-de-git)
+
 ## D-001 — Trabajo exclusivo en `main`
 - **Fecha:** 2026-11-29
 - **Decisión:** Trabajar exclusivamente en `main`. Integrar los commits de las ramas existentes antes de eliminar esas ramas.
