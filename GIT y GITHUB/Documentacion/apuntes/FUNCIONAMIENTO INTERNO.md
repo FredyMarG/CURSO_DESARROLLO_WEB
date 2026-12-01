@@ -246,3 +246,19 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 El identificador preparado corresponde al contenido del momento de add; HEAD conserva el contenido confirmado y hash-object calcula el contenido actual según sus opciones. No modifiques manualmente .git/index ni fuerces gc para aprender recuperación: perderías objetos que podrían ser necesarios.
 
 Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-ls-files).
+
+## Reto de alcanzabilidad: predicción y evidencia individual
+
+En un repositorio temporal con un commit, crea un archivo nuevo `alcance.txt` con contenido único. Prepáralo con `git add -- alcance.txt` y registra su identificador mediante `git ls-files --stage -- alcance.txt`. Ejecuta `git fsck --unreachable` y predice si aparecerá ese blob. Retira la entrada con `git restore --staged -- alcance.txt`, sin borrar el archivo del disco. Repite fsck. No ejecutes gc ni prune.
+
+**Predicción:** un blob A pertenece al árbol de HEAD; B solo aparece en el índice; C existe pero ninguna raíz llega a él. ¿Cuáles considera alcanzables fsck? ¿Qué cambia si un commit está retenido únicamente por un reflog?
+
+### Pistas progresivas
+
+1. **Conceptual:** existir en la base de objetos no equivale a ser alcanzable.
+2. **Herramienta:** compara `git ls-files --stage`, `git fsck --unreachable` y `git cat-file -t` con el identificador observado.
+3. **Procedimiento:** registra ambos resultados de fsck y verifica que el archivo continúa en disco. Una ruta sin preparar no constituye una raíz.
+
+### Solución razonada y criterio de aprobación
+
+Sin objetos explícitos como argumentos, fsck utiliza por defecto el índice, las referencias y los reflogs como raíces. A y B son alcanzables; C es inalcanzable si ninguna raíz lo referencia directa o indirectamente. Al retirar la entrada del índice, el blob nuevo puede quedar inalcanzable, aunque siga existiendo en Git y su contenido permanezca en disco. `--no-reflogs` excluye los reflogs de las raíces; no elimina objetos. Entrega la predicción, el identificador, las dos salidas y tu explicación. [Manual oficial](https://git-scm.com/docs/git-fsck).

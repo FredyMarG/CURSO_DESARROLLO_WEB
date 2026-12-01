@@ -174,7 +174,7 @@ git worktree remove "$lab/wt-hotfix"
 ## 8. Ejercicios, retos y autoevaluación
 
 1. **Análisis:** Durante un `git bisect`, usas `git bisect skip` en dos commits que no compilaban y al final no queda un único culpable sino dos candidatos. ¿Cómo procedes?
-2. **Reto práctico:** En un repositorio temporal con árbol limpio, crea `parche` desde `main`. En el primer commit añade `notas.txt`; en el segundo añade `arreglo.txt`. Vuelve a `main`, aplica solo el SHA del segundo commit y comprueba qué archivo aparece. Para el caso dependiente, crea otra rama de práctica desde ese mismo `main`: añade `dependencia.txt` en un commit y modifícalo en el siguiente. Vuelve a `main` y prueba a aplicar solo el segundo SHA. Inspecciona el estado y cancela con `git cherry-pick --abort` si el cambio requiere el archivo que falta.
+2. **Reto práctico:** En un repositorio temporal con `main` limpio y un commit base, crea `parche`. Confirma primero `notas.txt` y después el archivo independiente `arreglo.txt`, preparando cada ruta por separado. Anota el SHA del segundo commit con `git rev-parse HEAD`. Vuelve a `main`, aplica solo ese SHA y comprueba qué archivo aparece. Para el caso dependiente, crea otra rama desde ese `main`. Añade `dependencia.txt` en un commit y modifícalo en el siguiente. Antes de aplicar solo el segundo SHA en `main`, inspecciona ambos commits con `git show` y guarda la punta de `main`. Si la operación se detiene, diagnostica el estado y cancela con `git cherry-pick --abort`.
 3. **Autoevaluación:**
    - ¿Qué código de salida debe devolver un script de `git bisect run` para indicar que un commit no es evaluable (*skip*)?
    - ¿Qué ventaja ofrece `git worktree` frente a `git stash`?
@@ -184,7 +184,7 @@ git worktree remove "$lab/wt-hotfix"
 ## 9. Solucionario separado
 
 - **Pregunta 1:** Documentas el intervalo de candidatos restantes (`#a..#b`), revisas manualmente con `git show` qué cambió en cada uno o ajustas el script de prueba para evaluar solo el módulo afectado.
-- **Reto 2:** En el caso independiente, `git show --name-only --format= HEAD` muestra solo `arreglo.txt`. En el caso dependiente, el parche intenta modificar un archivo que no existe en `main`. `git status --short` permite diagnosticar el conflicto. Guarda el SHA de `main` antes del intento y comprueba que `git cherry-pick --abort` restaura la punta y el árbol limpio. Si el arreglo requiere el primer cambio, decide si procede integrar ambos en orden antes de repetir.
+- **Reto 2:** En el caso independiente, `git show --name-only --format= HEAD` muestra solo `arreglo.txt`. En el dependiente, el parche intenta modificar un archivo ausente. `git status --short` permite diagnosticar el conflicto y `git cherry-pick --abort` restaura la punta y el árbol limpio. Una dependencia también puede causar un fallo de comportamiento aunque Git aplique el parche. Examina el contenido y decide si corresponde integrar los dos cambios en orden o resolver y verificar la adaptación.
 - **Autoevaluación 3:** El código **`125`** indica *skip*. `git worktree` permite tener dos ramas abiertas simultáneamente en carpetas distintas sin interrumpir tu editor ni guardar borradores en el stash.
 
 ---
