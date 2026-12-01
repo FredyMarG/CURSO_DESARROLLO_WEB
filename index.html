@@ -15,78 +15,101 @@
     <link rel="stylesheet" href="RESOURCES COURSE/plantilla/course-layout.css">
     <!-- Favicon local SVG del portal principal sin dependencia de CDN externo -->
     <link rel="icon" type="image/svg+xml" href="RESOURCES COURSE/assets/icons/html5.svg" />
+    <!-- Restaura el estado guardado del menú lateral antes del primer pintado para evitar saltos visuales. -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("curso_web_sidebar_collapsed");
+                var isTablet = window.innerWidth <= 1024 && window.innerWidth > 768;
+                var collapsed = saved !== null ? saved === "true" : isTablet;
+                if (collapsed) document.documentElement.dataset.sidebarCollapsed = "true";
+            } catch (_) {}
+        })();
+    </script>
 </head>
 <body>
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
 
-    <div class="container">
-        <header>
-            <span class="badge">CURSO DESARROLLO WEB — RUTA COMPLETA</span>
-            <h1>Portal Interactivo de Aprendizaje</h1>
-            <p class="subtitle">
-                Aprende desarrollo web paso a paso: elige tu nivel abajo, prueba los laboratorios interactivos y refuerza con los ejercicios prácticos.
-            </p>
-        </header>
+    <!-- Estructura principal de dos columnas: menú lateral retráctil + área de contenido adaptable. -->
+    <div class="portal-shell">
+        <!-- Menú lateral izquierdo retráctil generado y sincronizado desde app.js (catálogo escalable). -->
+        <aside id="portalSidebar" class="portal-sidebar" aria-label="Ruta de aprendizaje y accesos del portal">
+            <!-- Cabecera del menú lateral: identidad de la academia y botón de expansión/contracción. -->
+            <div class="sidebar-header">
+                <a class="sidebar-brand" href="index.html" aria-label="Inicio del Portal Interactivo">
+                    <span class="sidebar-brand-mark" aria-hidden="true">
+                        <img src="RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="20" height="20">
+                    </span>
+                    <span class="sidebar-brand-text">
+                        <strong>Academia Web</strong>
+                        <small>Ruta completa</small>
+                    </span>
+                </a>
+                <button
+                    type="button"
+                    id="sidebarToggleBtn"
+                    class="sidebar-toggle-btn"
+                    aria-expanded="true"
+                    aria-controls="portalSidebarNav"
+                    aria-label="Contraer menú lateral"
+                    title="Contraer menú lateral"
+                >
+                    <span class="btn-icon sidebar-toggle-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                    </span>
+                </button>
+            </div>
 
-        <!-- Ruta visual guiada para principiantes -->
-        <section class="learning-path" aria-label="Ruta recomendada de estudio">
-            <button class="path-step" data-jump="git">
-                <span class="step-num">Paso 0</span>
-                <strong>
-                    <span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/git.svg" alt=""></span>
-                    <span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/github.svg" alt=""></span>
-                    Git y GitHub
-                </strong>
-                <small>Repos, ramas y PRs</small>
-            </button>
-            <span class="path-arrow" aria-hidden="true"><span class="btn-icon"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <button class="path-step" data-jump="htmlcss">
-                <span class="step-num">Paso 1</span>
-                <strong>
-                    <span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/html5.svg" alt=""></span>
-                    <span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/css3.svg" alt=""></span>
-                    HTML y CSS
-                </strong>
-                <small>Estructura y diseño visual</small>
-            </button>
-            <span class="path-arrow" aria-hidden="true"><span class="btn-icon"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <button class="path-step" data-jump="junior">
-                <span class="step-num">Paso 2</span>
-                <strong><span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/js.svg" alt=""></span> JS Junior</strong>
-                <small>Lógica, variables, DOM y POO</small>
-            </button>
-            <span class="path-arrow" aria-hidden="true"><span class="btn-icon"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <button class="path-step" data-jump="mid">
-                <span class="step-num">Paso 3</span>
-                <strong><span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/js.svg" alt=""></span> JS Mid</strong>
-                <small>Eventos, Promesas y Fetch</small>
-            </button>
-            <span class="path-arrow" aria-hidden="true"><span class="btn-icon"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <button class="path-step" data-jump="master">
-                <span class="step-num">Paso 4</span>
-                <strong><span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/js.svg" alt=""></span> JS Master</strong>
-                <small>APIs modernas y rendimiento</small>
-            </button>
-            <span class="path-arrow" aria-hidden="true"><span class="btn-icon"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <button class="path-step" data-jump="node">
-                <span class="step-num">Paso 5</span>
-                <strong><span class="tech-icon tech-icon-sm" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/node.svg" alt=""></span> Node.js</strong>
-                <small>Backend, HTTP y APIs</small>
-            </button>
-            <span class="path-arrow" aria-hidden="true"><span class="btn-icon"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <button class="path-step" data-jump="ejercicios">
-                <span class="step-num">Práctica</span>
-                <strong><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7.5 15h9"/></svg></span> Ejercicios</strong>
-                <small>Retos reales paso a paso</small>
-            </button>
-            <span class="path-arrow" aria-hidden="true"><span class="btn-icon"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <button class="path-step" data-jump="proyectos">
-                <span class="step-num">Portafolio</span>
-                <strong><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span> Proyectos</strong>
-                <small>Componentes y webs reales</small>
-            </button>
-        </section>
+            <!-- Contenedor con desplazamiento vertical independiente para cursos y accesos generales. -->
+            <nav id="portalSidebarNav" class="sidebar-nav" aria-label="Cursos y secciones del portal">
+                <!-- Zona 1: Ruta de aprendizaje progresiva (rellenada dinámicamente desde app.js). -->
+                <div class="sidebar-group" role="group" aria-labelledby="sidebarCoursesHeading">
+                    <p id="sidebarCoursesHeading" class="sidebar-group-title">Ruta de aprendizaje</p>
+                    <div id="sidebarCoursesList" class="sidebar-list"></div>
+                </div>
+
+                <!-- Separador discreto entre la ruta progresiva y los accesos transversales. -->
+                <hr class="sidebar-divider" aria-hidden="true">
+
+                <!-- Zona 2: Accesos generales (Ejercicios y Proyectos). -->
+                <div class="sidebar-group" role="group" aria-labelledby="sidebarGeneralHeading">
+                    <p id="sidebarGeneralHeading" class="sidebar-group-title">Accesos generales</p>
+                    <div id="sidebarGeneralList" class="sidebar-list"></div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Fondo de superposición discreto para el cajón móvil. -->
+        <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+        <!-- Área principal adaptable al ancho restante del menú lateral. -->
+        <div class="portal-main-area">
+            <!-- Barra superior compacta visible solo en móviles para abrir el menú lateral. -->
+            <div class="portal-mobile-bar">
+                <button
+                    type="button"
+                    id="mobileMenuBtn"
+                    class="mobile-menu-btn"
+                    aria-expanded="false"
+                    aria-controls="portalSidebar"
+                    aria-label="Abrir menú de cursos"
+                >
+                    <span class="btn-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    </span>
+                    <span>Ruta de cursos</span>
+                </button>
+            </div>
+
+            <div class="container">
+                <header>
+                    <span class="badge">CURSO DESARROLLO WEB — RUTA COMPLETA</span>
+                    <h1>Portal Interactivo de Aprendizaje</h1>
+                    <p class="subtitle">
+                        Aprende desarrollo web paso a paso: elige tu nivel abajo, prueba los laboratorios interactivos y refuerza con los ejercicios prácticos.
+                    </p>
+                </header>
 
         <!-- Barra de progreso global (localStorage) y acceso rápido al último módulo -->
         <section id="globalProgressBar" class="global-progress-bar" aria-label="Progreso del curso"></section>
@@ -144,8 +167,10 @@
             </button>
         </div>
 
-        <!-- Contenedor principal donde app.js inyecta las secciones y tarjetas -->
-        <main id="portalContent"></main>
+                <!-- Contenedor principal donde app.js inyecta las secciones y tarjetas -->
+                <main id="portalContent"></main>
+            </div>
+        </div>
     </div>
 
     <!-- Script principal del portal con defer para ejecutarse tras analizar el HTML -->

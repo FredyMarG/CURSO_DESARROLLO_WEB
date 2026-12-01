@@ -2735,13 +2735,254 @@ portal.addEventListener("click", (e) => {
   }
 });
 
+// Configuración centralizada y escalable de la ruta lateral y accesos generales del portal.
+// Para incorporar futuros cursos (TypeScript, React, Next.js, Docker, etc.) basta añadir un objeto aquí.
+const PORTAL_NAV_ITEMS = [
+  { id: "git", group: "courses", step: "Paso 0", title: "Git y GitHub", desc: "Repos, ramas y PRs", icons: ["git.svg", "github.svg"] },
+  { id: "htmlcss", group: "courses", step: "Paso 1", title: "HTML y CSS", desc: "Estructura y diseño visual", icons: ["html5.svg", "css3.svg"] },
+  { id: "junior", group: "courses", step: "Paso 2", title: "JS Junior", desc: "Lógica, variables, DOM y POO", icons: ["js.svg"], miniBadge: "JR" },
+  { id: "mid", group: "courses", step: "Paso 3", title: "JS Mid", desc: "Eventos, Promesas y Fetch", icons: ["js.svg"], miniBadge: "MID" },
+  { id: "master", group: "courses", step: "Paso 4", title: "JS Master", desc: "APIs modernas y rendimiento", icons: ["js.svg"], miniBadge: "MASTER" },
+  { id: "node", group: "courses", step: "Paso 5", title: "Node.js", desc: "Backend, HTTP y APIs", icons: ["node.svg"] },
+  { id: "ejercicios", group: "general", step: "Práctica", title: "Ejercicios", desc: "Retos reales paso a paso", uiSvg: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7.5 15h9"/></svg>' },
+  { id: "proyectos", group: "general", step: "Portafolio", title: "Proyectos", desc: "Componentes y webs reales", uiSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>' },
+];
+
+// Referencias a los controles del menú lateral retráctil y su cajón móvil
+const portalSidebar = document.getElementById("portalSidebar"); // Contenedor lateral izquierdo
+const sidebarToggleBtn = document.getElementById("sidebarToggleBtn"); // Botón para expandir o contraer
+const mobileMenuBtn = document.getElementById("mobileMenuBtn"); // Botón móvil para abrir el cajón
+const sidebarBackdrop = document.getElementById("sidebarBackdrop"); // Fondo oscuro del cajón móvil
+const sidebarCoursesList = document.getElementById("sidebarCoursesList"); // Lista de cursos progresivos
+const sidebarGeneralList = document.getElementById("sidebarGeneralList"); // Lista de accesos generales
+const SIDEBAR_STORAGE_KEY = "curso_web_sidebar_collapsed"; // Clave persistente de preferencia en localStorage
+
+// Crea un único tooltip flotante accesible para mostrar nombres completos cuando el menú está contraído
+const sidebarTooltip = document.createElement("div"); // Elemento flotante reutilizable
+sidebarTooltip.className = "sidebar-tooltip"; // Clase de estilo oscuro coherente con el portal
+sidebarTooltip.setAttribute("role", "tooltip"); // Rol semántico para tecnologías de asistencia
+sidebarTooltip.setAttribute("aria-hidden", "true"); // Oculto por defecto hasta que reciba hover o foco
+document.body.appendChild(sidebarTooltip); // Se monta en body para no recortarse con el scroll interno
+
+// Determina si la ventana actual corresponde al diseño de cajón móvil
+function isMobileDrawerViewport() {
+  return window.innerWidth <= 768; // Coincide exactamente con el punto de quiebre móvil en style.css
+}
+
+// Oculta el tooltip flotante del menú lateral
+function hideSidebarTooltip() {
+  sidebarTooltip.classList.remove("is-visible"); // Retira la visibilidad visual
+  sidebarTooltip.setAttribute("aria-hidden", "true"); // Marca como oculto
+}
+
+// Posiciona y muestra el tooltip a la derecha de una mini tarjeta cuando el menú está contraído
+function showSidebarTooltip(cardBtn) {
+  if (isMobileDrawerViewport()) return; // En móvil el cajón abierto ya muestra las tarjetas completas
+  if (document.documentElement.dataset.sidebarCollapsed !== "true") return; // Solo aplica en modo contraído
+  const stepText = cardBtn.dataset.step || ""; // Etiqueta del paso (Paso 0, Práctica, etc.)
+  const titleText = cardBtn.dataset.title || ""; // Nombre completo del curso o sección
+  const descText = cardBtn.dataset.desc || ""; // Descripción breve del objetivo
+  sidebarTooltip.textContent = ""; // Limpia contenido anterior de forma segura
+  const strong = document.createElement("strong"); // Título del tooltip
+  strong.textContent = stepText ? `${stepText} — ${titleText}` : titleText; // Combina paso y nombre
+  const detail = document.createElement("span"); // Subtítulo descriptivo
+  detail.textContent = descText; // Muestra el resumen del curso
+  sidebarTooltip.append(strong, detail); // Inserta ambos nodos
+  const rect = cardBtn.getBoundingClientRect(); // Obtiene coordenadas reales respecto al viewport
+  sidebarTooltip.style.left = `${Math.round(rect.right + 12)}px`; // Coloca el tooltip 12 px a la derecha
+  sidebarTooltip.style.top = `${Math.round(rect.top + rect.height / 2)}px`; // Centra verticalmente con la caja
+  sidebarTooltip.style.transform = "translateY(-50%)"; // Ajusta el centro exacto
+  sidebarTooltip.classList.add("is-visible"); // Activa la opacidad visible
+  sidebarTooltip.setAttribute("aria-hidden", "false"); // Expone el tooltip visible
+}
+
+// Sincroniza el estado visual y accesible del botón de alternancia (expandido vs contraído)
+function syncSidebarToggleUI() {
+  if (!sidebarToggleBtn) return; // Evita errores si no existe el control
+  if (isMobileDrawerViewport()) {
+    const open = Boolean(portalSidebar?.classList.contains("is-mobile-open")); // Estado del cajón móvil
+    sidebarToggleBtn.setAttribute("aria-expanded", String(open)); // Refleja estado del cajón
+    sidebarToggleBtn.setAttribute("aria-label", "Cerrar menú de cursos"); // Acción clara en móvil
+    sidebarToggleBtn.title = "Cerrar menú de cursos"; // Ayuda contextual al pasar el cursor
+    return;
+  }
+  const collapsed = document.documentElement.dataset.sidebarCollapsed === "true"; // Lee estado actual
+  const label = collapsed ? "Expandir menú lateral" : "Contraer menú lateral"; // Etiqueta según estado
+  sidebarToggleBtn.setAttribute("aria-expanded", String(!collapsed)); // Indica estado accesible real
+  sidebarToggleBtn.setAttribute("aria-label", label); // Nombre accesible actualizado
+  sidebarToggleBtn.title = label; // Texto informativo al pasar el puntero
+}
+
+// Abre o cierra el cajón lateral en dispositivos móviles y gestiona el foco
+function setMobileDrawerOpen(open) {
+  if (!portalSidebar || !sidebarBackdrop || !mobileMenuBtn) return; // Comprueba nodos requeridos
+  portalSidebar.classList.toggle("is-mobile-open", open); // Desliza el cajón hacia adentro o afuera
+  sidebarBackdrop.hidden = !open; // Muestra u oculta el fondo oscuro discreto
+  mobileMenuBtn.setAttribute("aria-expanded", String(open)); // Actualiza estado accesible del disparador
+  syncSidebarToggleUI(); // Sincroniza botón interior
+  if (open) {
+    hideSidebarTooltip(); // Garantiza que no quede tooltip flotante abierto
+    const activeCard = portalSidebar.querySelector(".path-step.is-active") || portalSidebar.querySelector(".path-step"); // Primer destino enfocable
+    activeCard?.focus(); // Traslada el foco al menú recién abierto
+  } else {
+    mobileMenuBtn.focus(); // Devuelve el foco al botón de apertura al cerrar
+  }
+}
+
+// Construye una tarjeta lateral conservando la estética original (.path-step) y soporte contraído
+function createSidebarCard(item) {
+  const btn = document.createElement("button"); // Control nativo accesible por teclado
+  btn.type = "button"; // Evita envíos accidentales
+  btn.className = "path-step" + (item.miniBadge ? " has-mini-badge" : ""); // Mantiene clase y diseño original
+  btn.dataset.jump = item.id; // Identificador de filtro compatible con style.css
+  btn.dataset.step = item.step; // Almacena paso para el tooltip contraído
+  btn.dataset.title = item.title; // Almacena título para el tooltip contraído
+  btn.dataset.desc = item.desc; // Almacena descripción para el tooltip contraído
+  btn.setAttribute("aria-label", `${item.step}: ${item.title}. ${item.desc}`); // Nombre accesible completo incluso contraído
+  btn.setAttribute("aria-pressed", "false"); // Estado de selección sincronizado con el filtro activo
+
+  const stepBadge = document.createElement("span"); // Píldora superior de paso
+  stepBadge.className = "step-num"; // Estilo técnico existente
+  stepBadge.textContent = item.step; // Texto del paso (Paso 0..5, Práctica, Portafolio)
+
+  const heading = document.createElement("strong"); // Contenedor de iconos y título
+  const iconsWrap = document.createElement("span"); // Agrupa iconos SVG locales
+  iconsWrap.className = "sidebar-card-icons" + (item.icons && item.icons.length > 1 ? " has-pair" : ""); // Marca pares de iconos
+  iconsWrap.setAttribute("aria-hidden", "true"); // Decorativo: aria-label ya describe la tarjeta
+
+  if (item.icons) {
+    item.icons.forEach((file) => {
+      const iconSpan = document.createElement("span"); // Envoltorio de icono tecnológico
+      iconSpan.className = "tech-icon tech-icon-sm"; // Tamaño compacto original
+      const img = document.createElement("img"); // Imagen SVG local sin conexión
+      img.src = `RESOURCES%20COURSE/assets/icons/${file}`; // Ruta local autorizada
+      img.alt = ""; // Decorativo
+      iconSpan.appendChild(img); // Inserta imagen
+      iconsWrap.appendChild(iconSpan); // Agrega al grupo de iconos
+    });
+  } else if (item.uiSvg) {
+    const svgWrap = document.createElement("span"); // Envoltorio de icono lineal de interfaz
+    svgWrap.className = "btn-icon"; // Reutiliza tamaño y trazos del sistema
+    svgWrap.innerHTML = item.uiSvg; // SVG estático interno del portal
+    iconsWrap.appendChild(svgWrap); // Inserta icono
+  }
+
+  heading.appendChild(iconsWrap); // Coloca los iconos al inicio
+
+  if (item.miniBadge) {
+    const mini = document.createElement("span"); // Indicador JR / MID / MASTER para estado contraído
+    mini.className = "sidebar-mini-badge"; // Visible solo cuando el menú está contraído
+    mini.setAttribute("aria-hidden", "true"); // El título completo ya figura en aria-label
+    mini.textContent = item.miniBadge; // Etiqueta corta del nivel JS
+    heading.appendChild(mini); // Ubica debajo del icono en modo contraído
+  }
+
+  const titleSpan = document.createElement("span"); // Texto del nombre del curso
+  titleSpan.className = "sidebar-card-title-text"; // Se oculta en modo contraído
+  titleSpan.textContent = item.title; // Nombre legible del curso
+  heading.appendChild(titleSpan); // Agrega al encabezado
+
+  const descEl = document.createElement("small"); // Descripción corta inferior
+  descEl.textContent = item.desc; // Texto descriptivo
+
+  btn.append(stepBadge, heading, descEl); // Ensambla la tarjeta completa
+  btn.addEventListener("mouseenter", () => showSidebarTooltip(btn)); // Tooltip al pasar el puntero en modo contraído
+  btn.addEventListener("mouseleave", hideSidebarTooltip); // Oculta tooltip al salir
+  btn.addEventListener("focus", () => showSidebarTooltip(btn)); // Tooltip accesible al navegar con Tab
+  btn.addEventListener("blur", hideSidebarTooltip); // Oculta tooltip al perder el foco
+  btn.addEventListener("click", () => {
+    applyPortalFilter(item.id, { scrollToPortal: true }); // Reutiliza exactamente la lógica de filtrado existente
+    if (isMobileDrawerViewport()) setMobileDrawerOpen(false); // Cierra el cajón tras seleccionar en móvil
+  });
+  return btn; // Devuelve la tarjeta lista para montar
+}
+
+// Renderiza las tarjetas laterales en sus dos zonas (Ruta de aprendizaje y Accesos generales)
+function renderSidebarNavigation() {
+  if (!sidebarCoursesList || !sidebarGeneralList) return; // Verifica contenedores
+  sidebarCoursesList.textContent = ""; // Limpia antes de poblar
+  sidebarGeneralList.textContent = ""; // Limpia antes de poblar
+  PORTAL_NAV_ITEMS.forEach((item) => {
+    const card = createSidebarCard(item); // Construye tarjeta desde la configuración escalable
+    if (item.group === "general") sidebarGeneralList.appendChild(card); // Ubica en Accesos generales
+    else sidebarCoursesList.appendChild(card); // Ubica en Ruta de aprendizaje
+  });
+}
+
+// Mantiene sincronizados los botones superiores de filtro y las tarjetas del menú lateral
+function syncPortalNavigationState() {
+  filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === activeFilter)); // Barra superior de filtros
+  document.querySelectorAll(".portal-sidebar .path-step").forEach((stepBtn) => {
+    const isActive = stepBtn.dataset.jump === activeFilter; // Coincide con el filtro activo
+    stepBtn.classList.toggle("is-active", isActive); // Resalta tarjeta lateral activa
+    stepBtn.setAttribute("aria-pressed", String(isActive)); // Comunica estado activo a lectores de pantalla
+  });
+}
+
+// Aplica un filtro de categoría mediante la lógica existente del portal y sincroniza la navegación
+function applyPortalFilter(targetCat, { scrollToPortal = false } = {}) {
+  activeFilter = targetCat; // Actualiza categoría activa
+  syncPortalNavigationState(); // Sincroniza barra de filtros y menú lateral
+  render(); // Ejecuta el renderizado existente del catálogo
+  if (scrollToPortal) portal.scrollIntoView({ behavior: "smooth", block: "start" }); // Desplaza suavemente al catálogo
+}
+
+// Alterna el estado expandido/contraído en escritorio y tablet o cierra el cajón en móvil
+sidebarToggleBtn?.addEventListener("click", () => {
+  if (isMobileDrawerViewport()) {
+    setMobileDrawerOpen(false); // En móvil el botón interior cierra el cajón
+    return;
+  }
+  const nextCollapsed = document.documentElement.dataset.sidebarCollapsed !== "true"; // Invierte estado actual
+  if (nextCollapsed) document.documentElement.dataset.sidebarCollapsed = "true"; // Aplica clase de estado contraído
+  else delete document.documentElement.dataset.sidebarCollapsed; // Restaura estado expandido
+  try {
+    localStorage.setItem(SIDEBAR_STORAGE_KEY, String(nextCollapsed)); // Persiste preferencia para próximas recargas
+  } catch (_) {}
+  hideSidebarTooltip(); // Limpia cualquier tooltip previo
+  syncSidebarToggleUI(); // Actualiza icono, aria-expanded y etiqueta accesible
+});
+
+// Abre el cajón lateral en móvil desde el botón superior
+mobileMenuBtn?.addEventListener("click", () => {
+  const isOpen = portalSidebar?.classList.contains("is-mobile-open"); // Comprueba estado actual
+  setMobileDrawerOpen(!isOpen); // Alterna apertura del cajón móvil
+});
+
+// Cierra el cajón móvil al hacer clic fuera del menú (sobre el fondo discreto)
+sidebarBackdrop?.addEventListener("click", () => setMobileDrawerOpen(false));
+
+// Cierra el cajón móvil o el tooltip flotante con la tecla Escape
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return; // Solo responde a Escape
+  hideSidebarTooltip(); // Oculta tooltip si estaba visible
+  if (portalSidebar?.classList.contains("is-mobile-open")) {
+    setMobileDrawerOpen(false); // Cierra el cajón y devuelve foco al botón móvil
+  }
+});
+
+// Ajusta el estado en tablet/escritorio al redimensionar la ventana sin pisar preferencia manual
+window.addEventListener("resize", () => {
+  hideSidebarTooltip(); // Evita tooltips desalineados al cambiar tamaño
+  if (!isMobileDrawerViewport() && portalSidebar?.classList.contains("is-mobile-open")) {
+    portalSidebar.classList.remove("is-mobile-open"); // Limpia estado de cajón al pasar a tablet/escritorio
+    if (sidebarBackdrop) sidebarBackdrop.hidden = true; // Oculta fondo móvil
+  }
+  try {
+    const saved = localStorage.getItem(SIDEBAR_STORAGE_KEY); // Consulta preferencia guardada
+    if (saved === null) {
+      const isTablet = window.innerWidth <= 1024 && window.innerWidth > 768; // Tablet contraída por defecto
+      if (isTablet) document.documentElement.dataset.sidebarCollapsed = "true";
+      else delete document.documentElement.dataset.sidebarCollapsed;
+    }
+  } catch (_) {}
+  syncSidebarToggleUI(); // Actualiza atributos accesibles del botón
+});
+
 // Registramos el evento clic en cada botón de filtro para cambiar la categoría activa
 filterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    filterBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    activeFilter = btn.dataset.filter;
-    render();
+    applyPortalFilter(btn.dataset.filter); // Sincroniza barra de filtros y menú lateral
   });
 });
 
@@ -2750,19 +2991,6 @@ let searchTimer;
 searchInput.addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(render, 80);
-});
-
-// Conecta los pasos de la ruta visual para activar su filtro y hacer scroll suave al catálogo
-document.querySelectorAll(".path-step").forEach((stepBtn) => {
-  stepBtn.addEventListener("click", () => {
-    const targetCat = stepBtn.dataset.jump;
-    filterBtns.forEach((b) =>
-      b.classList.toggle("active", b.dataset.filter === targetCat),
-    );
-    activeFilter = targetCat;
-    render();
-    portal.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
 });
 
 // Botón flotante para volver arriba suavemente al explorar el portal largo
@@ -2775,7 +3003,10 @@ topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smoo
 document.body.appendChild(topBtn);
 window.addEventListener("scroll", () => topBtn.classList.toggle("visible", window.scrollY > 420), { passive: true });
 
-// Ejecutamos el renderizado inicial al cargar la página
+// Construye el menú lateral, sincroniza filtro inicial (?filter=...) y renderiza el catálogo
+renderSidebarNavigation();
+syncSidebarToggleUI();
+syncPortalNavigationState();
 render();
 
 

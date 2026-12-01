@@ -107,3 +107,9 @@ La fase visual comienza con una propuesta de identidad, componentes y reutilizac
 ### Aplicación de D-020 en el perfeccionamiento de Git
 
 La demostración de M07 concluye con la inspección del historial local. El apunte explica la expectativa de una actualización remota y sus límites como análisis, mientras el laboratorio evalúa la reconstrucción y recuperación de la historia privada. Esta aplicación mantiene los criterios del Estándar Maestro V1.0. [Matriz pedagógica](MATRIZ_PEDAGOGICA_GIT.md)
+
+
+## D-020 — Menú lateral retráctil y escalable del portal principal (2026-12-01)
+
+- **Decisión:** sustituir la ruta de aprendizaje horizontal (`.learning-path`) de `index.html` por un menú lateral izquierdo retráctil (`#portalSidebar`) alimentado desde la configuración centralizada `PORTAL_NAV_ITEMS` en `RESOURCES COURSE/portal/app.js`, conservando la estética de tarjetas `.path-step` (`280 px` expandido, `76 px` contraído en mini tarjetas `48 × 48 px` con indicadores `JR`/`MID`/`MASTER` y *tooltip* accesible) y reutilizando el sistema único de filtrado del portal.
+- **Justificación:** libera espacio vertical en el portal principal, aprovecha el ancho recuperado en escritorio/tablet, evita duplicar tarjetas manualmente en HTML cuando se incorporen futuros cursos y mantiene compatibilidad con `localStorage` (`curso_web_sidebar_collapsed`), teclado, `prefers-reduced-motion` y cajón móvil (`<= 768 px`).

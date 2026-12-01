@@ -991,3 +991,10 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
   - Homologación visual de `Ejercicios/index.html` (`22` tarjetas), `Proyectos/index.html` (`8` tarjetas, retirando `Proyectos/estilos.css`), `Evaluaciones/index.html` (corregido solapamiento de texto) y `Laboratorios/index.html` + `estilos.css` (identidad naranja unificada con `.theme-dot` funcional).
   - Sustitución de dependencias externas en `index.html`, `RESOURCES COURSE/portal/style.css` y `RESOURCES COURSE/portal/app.js` por recursos locales (`outfit-latin.woff2`, `html5.svg`, `node.svg`).
   - Verificación visual comparativa en Chrome (`1366×900` y `375×812`) y regresión completa sobre el commit final.
+
+
+### Mejora arquitectónica — Menú lateral retráctil del portal principal (2026-12-01)
+
+- **Rol:** IA ejecutora y de experiencia de usuario.
+- **Resumen:** reemplazada la ruta horizontal del portal principal por un menú lateral izquierdo retráctil (`280 px` / `76 px` con mini tarjetas `48 × 48 px`), sincronizado con el sistema de filtros y URL (`?filter=...`), con configuración escalable (`PORTAL_NAV_ITEMS`) en `RESOURCES COURSE/portal/app.js` y cajón accesible en móvil.
+- **Pruebas:** `check-links.cjs` (`0` errores), `validate-catalog.cjs` (`0` errores), `check-frontend-syntax.cjs` (`0` errores), `progress.test.cjs` (`5/5`), `git-course.test.cjs` (`30/30`), `browser-smoke.cjs` (`31/31`) y `browser-smoke.cjs --git` (`1371/1371`).

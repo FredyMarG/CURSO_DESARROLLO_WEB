@@ -449,3 +449,11 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Índice de evaluaciones (`GIT y GITHUB/Evaluaciones/index.html`):** resuelto el solapamiento de texto en tarjetas y alineado con `course-module-grid`.
 - [x] **Laboratorios (`GIT y GITHUB/Laboratorios/index.html` + `estilos.css`):** unificado fondo naranja Git con `course-background.css` conservando los controles `.theme-dot`.
 - [x] **Portal principal (`index.html`, `portal/style.css`, `portal/app.js`):** sustituidos Google Fonts, favicon Flaticon e icono externo de Node por recursos locales (`outfit-latin.woff2`, `html5.svg`, `node.svg`).
+
+
+### Rediseño del portal principal — Menú lateral retráctil y escalable (2026-12-01)
+
+- [x] **Menú lateral expandido (`280 px`) y contraído (`76 px`):** migradas las `8` tarjetas originales a `#portalSidebar` con mini tarjetas de `48 × 48 px`, indicadores `JR`/`MID`/`MASTER` y *tooltip* accesible.
+- [x] **Escalabilidad (`PORTAL_NAV_ITEMS`):** generación dinámica desde configuración centralizada en `RESOURCES COURSE/portal/app.js` sin duplicar tarjetas en HTML.
+- [x] **Persistencia y responsive:** restauración previa al primer pintado (`curso_web_sidebar_collapsed`), tablet contraída por defecto y cajón móvil (`<= 768 px`) con gestión de foco y `Escape`.
+- [x] **Pruebas en navegador (`browser-smoke.cjs` y `--git`):** `31/31` y `1371/1371` aprobadas sin desbordamientos (`320`–`1920` px).

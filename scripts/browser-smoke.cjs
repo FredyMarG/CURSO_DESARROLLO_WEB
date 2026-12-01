@@ -196,6 +196,61 @@ async function visitCourse(visitGit) {
     check('Filtro Git: fuente local de etiquetas cargada',
       [...page().fonts].some(font => font.family.includes('Academia Outfit') && font.status === 'loaded'));
 
+    // Verifica sincronización de menú lateral, estado contraído (48x48), persistencia y cajón móvil.
+    const sidebar = page().getElementById('portalSidebar');
+    const toggleBtn = page().getElementById('sidebarToggleBtn');
+    const sidebarCards = [...page().querySelectorAll('.portal-sidebar .path-step')];
+    check('Menú lateral: 8 tarjetas en orden y Git sincronizado',
+      sidebarCards.length === 8 &&
+      sidebarCards[0].dataset.jump === 'git' &&
+      sidebarCards[0].classList.contains('is-active') &&
+      sidebarCards[0].getAttribute('aria-pressed') === 'true');
+
+    // Al pulsar el botón de alternancia, actualiza estado accesible y preferencia persistente.
+    toggleBtn.click();
+    check('Menú lateral: botón contrae estado, aria-expanded=false y guarda preferencia',
+      page().documentElement.dataset.sidebarCollapsed === 'true' &&
+      toggleBtn.getAttribute('aria-expanded') === 'false' &&
+      browser().localStorage.getItem('curso_web_sidebar_collapsed') === 'true');
+
+    // Recarga con ?filter=htmlcss para comprobar dimensiones reales (76 px y 48x48) sin salto visual y filtro por URL.
+    await go('index.html?filter=htmlcss');
+    await waitFor('No restauró filtro URL ni estado contraído al recargar', () =>
+      page().documentElement.dataset.sidebarCollapsed === 'true' &&
+      Math.round(page().getElementById('portalSidebar').getBoundingClientRect().width) === 76 &&
+      page().querySelector('.portal-sidebar .path-step[data-jump="htmlcss"]')?.classList.contains('is-active') &&
+      page().querySelector('.filter-btn[data-filter="htmlcss"]')?.classList.contains('active'));
+    const miniCardRect = page().querySelector('.portal-sidebar .path-step').getBoundingClientRect();
+    check('Menú lateral contraído: ancho 76 px, mini tarjetas 48x48 y ?filter=htmlcss sincronizado',
+      Math.round(miniCardRect.width) === 48 && Math.round(miniCardRect.height) === 48);
+
+    // Expande nuevamente el menú y verifica restauración a 280 px al recargar.
+    page().getElementById('sidebarToggleBtn').click();
+    check('Menú lateral: botón expande estado y actualiza preferencia',
+      page().documentElement.dataset.sidebarCollapsed !== 'true' &&
+      page().getElementById('sidebarToggleBtn').getAttribute('aria-expanded') === 'true' &&
+      browser().localStorage.getItem('curso_web_sidebar_collapsed') === 'false');
+    await go('index.html');
+    await waitFor('El menú lateral no volvió a 280 px', () =>
+      page().documentElement.dataset.sidebarCollapsed !== 'true' &&
+      Math.round(page().getElementById('portalSidebar').getBoundingClientRect().width) === 280);
+    checks.push('Menú lateral: restaura estado expandido de 280 px');
+
+    frame.style.width = '375px';
+    await pending(100);
+    page().getElementById('mobileMenuBtn').click();
+    await pending(350);
+    check('Menú móvil: abre el cajón lateral con fondo discreto',
+      page().getElementById('portalSidebar').classList.contains('is-mobile-open') &&
+      page().getElementById('sidebarBackdrop').hidden === false);
+    page().dispatchEvent(new (browser().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+    await pending(350);
+    check('Menú móvil: cierra con Escape y restaura el foco',
+      !page().getElementById('portalSidebar').classList.contains('is-mobile-open') &&
+      page().activeElement === page().getElementById('mobileMenuBtn'));
+    frame.style.width = '1366px';
+    await pending(100);
+
     await go('HTML y CSS/06. Flexbox/index.html');
     const nav = label => [...page().querySelectorAll('a.jr-nav-link')].find(link => link.textContent.includes(label));
     const next = nav('Siguiente');

@@ -535,3 +535,13 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - `GIT y GITHUB/Laboratorios/index.html` + `estilos.css`: incorporado `course-background.css` y bloqueada la identidad naranja de Git (`body.lab-page[data-tech="git"][data-theme]`) conservando funcionales los botones `.theme-dot` (`data-theme` y `aria-pressed`).
   - `index.html`, `RESOURCES COURSE/portal/style.css` y `RESOURCES COURSE/portal/app.js`: sustituidos Google Fonts, favicon Flaticon e icono externo de Node por `GIT y GITHUB/Recursos/Fuentes/outfit-latin.woff2` (`@font-face`), `RESOURCES COURSE/assets/icons/html5.svg` y `RESOURCES COURSE/assets/icons/node.svg`.
 - **Verificación visual (Chrome antes/después):** inspeccionadas las capturas desktop (`1366×900`) y móvil (`375×812`) confirmando eliminación del solapamiento en Evaluaciones, homologación de Ejercicios y Proyectos, fondo naranja unificado en Laboratorios e integración visual en el portal `?filter=git`.
+
+
+### Rediseño del portal principal — Menú lateral retráctil y escalable (2026-12-01)
+
+- **Alcance:** mejora arquitectónica de navegación y escalabilidad sobre [index.html](../../index.html), [style.css](../../RESOURCES%20COURSE/portal/style.css), [app.js](../../RESOURCES%20COURSE/portal/app.js) y [browser-smoke.cjs](../../scripts/browser-smoke.cjs), sin modificar el interior de los cursos ni iniciar `HTML y CSS`.
+- **Cambios principales:**
+  - Sustituida la ruta horizontal (`.learning-path`) por un menú lateral izquierdo retráctil (`#portalSidebar`) dividido en **Cabecera** (marca + botón `#sidebarToggleBtn`), **Ruta de aprendizaje** (`Paso 0`–`Paso 5`) y **Accesos generales** (`Ejercicios`, `Proyectos`), generado dinámicamente desde `PORTAL_NAV_ITEMS` en `app.js`.
+  - Estado expandido (`280 px`) conservando las tarjetas originales (fondo oscuro, barra superior de color, `.step-num`, iconos SVG locales y descripción, sin flechas) y estado contraído (`76 px`) con mini tarjetas cuadradas de `48 × 48 px`, indicadores `JR`/`MID`/`MASTER` y *tooltip* flotante accesible.
+  - Persistencia sin saltos visuales mediante `localStorage` (`curso_web_sidebar_collapsed`) restaurada en `<head>`, tablet contraída por defecto (`769–1024 px`) y cajón móvil (`<= 768 px`) con fondo discreto, cierre por `Escape`/clic externo/selección y restauración de foco.
+- **Validación:** `check-links.cjs` (`0` errores), `validate-catalog.cjs` (`0` errores, `0` advertencias), `check-frontend-syntax.cjs` (`267` JS, `13` JSON, `0` errores), `progress.test.cjs` (`5/5`), `git-course.test.cjs` (`30/30`), `browser-smoke.cjs` (`31/31` en Chrome) y `browser-smoke.cjs --git` (`1371/1371` en Chrome).

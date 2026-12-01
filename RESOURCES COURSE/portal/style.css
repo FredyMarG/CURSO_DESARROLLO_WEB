@@ -132,12 +132,14 @@ body {
 
 /* Contenedor principal centrado que agrupa el portal */
 .container {
-    /* Ancho máximo ideal para escritorios */
-    max-width: 1180px;
+    /* Ancho máximo flexible que aprovecha el espacio recuperado al contraer el menú */
+    max-width: 1320px;
+    /* Asegura que ocupe el ancho disponible dentro de .portal-main-area */
+    width: 100%;
     /* Centrado horizontal automático */
     margin: 0 auto;
     /* Espaciado interno superior, lateral e inferior */
-    padding: 40px 20px 70px;
+    padding: 36px 24px 70px;
     /* Posición relativa sobre el fondo */
     position: relative;
     /* Nivel superior a las luces ambientales */
@@ -829,95 +831,384 @@ h1 {
 }
 
 /* ==========================================================================
-   RUTA VISUAL DE APRENDIZAJE PASO A PASO (.learning-path)
+   ESTRUCTURA DE DOS COLUMNAS Y MENÚ LATERAL RETRÁCTIL (.portal-shell)
    ========================================================================== */
 
-/* Contenedor horizontal de los 5 pasos recomendados del curso */
-.learning-path {
+/* Contenedor principal que ubica el menú lateral a la izquierda y el contenido adaptable a la derecha */
+.portal-shell {
+    /* Ancho expandido del menú lateral por defecto en escritorio */
+    --sidebar-width: 280px;
+    /* Usa Flexbox para que el contenido recupere todo el ancho disponible al contraer */
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 28px;
+    /* Alinea menú y área principal desde la parte superior */
+    align-items: flex-start;
+    /* Cubre al menos toda la altura de la ventana */
+    min-height: 100vh;
+    /* Posición relativa sobre los halos ambientales */
+    position: relative;
+    /* Nivel superior a las luces de fondo */
+    z-index: 1;
 }
 
-/* Tarjeta-botón individual de cada paso en la ruta */
-.path-step {
-    /* Color de acento por defecto; cada paso lo redefine según su tecnología */
-    --accent: var(--cyan);
-    /* Contexto de posicionamiento para la barra de color superior */
-    position: relative;
-    /* Recorta la barra de color a las esquinas redondeadas */
+/* Estado contraído activado antes del primer pintado o por el botón de alternancia */
+html[data-sidebar-collapsed="true"] .portal-shell {
+    /* Reduce el ancho del menú lateral a 76 px para mostrar las mini tarjetas cuadradas */
+    --sidebar-width: 76px;
+}
+
+/* Panel lateral izquierdo fijo en escritorio con transición suave */
+.portal-sidebar {
+    /* Ancho controlado por la variable compartida */
+    width: var(--sidebar-width);
+    /* Impide que el contenido interno fuerce un ancho mayor al contraer */
+    min-width: 0;
+    /* Impide que el menú se comprima cuando las tarjetas del catálogo crecen */
+    flex: 0 0 var(--sidebar-width);
+    /* Recorta cualquier desbordamiento durante la transición de ancho */
     overflow: hidden;
-    /* Fondo con degradado vertical oscuro que da volumen */
+    /* Permanece visible durante el desplazamiento del contenido principal */
+    position: sticky;
+    /* Se ancla en el borde superior de la ventana */
+    top: 0;
+    /* Ocupa exactamente el alto visible para habilitar scroll interno independiente */
+    height: 100vh;
+    /* Fondo oscuro translúcido coherente con el portal */
+    background: rgba(10, 15, 29, 0.92);
+    /* Desenfoque discreto tipo cristal */
+    backdrop-filter: blur(14px);
+    /* Borde derecho fino de 1 px */
+    border-right: 1px solid var(--border-light);
+    /* Organiza cabecera arriba y lista navegable debajo */
+    display: flex;
+    /* Apila cabecera y zona desplazable verticalmente */
+    flex-direction: column;
+    /* Transición suave de 250 ms al expandir y contraer */
+    transition: width 0.25s ease, flex-basis 0.25s ease, transform 0.25s ease;
+    /* Nivel por encima del contenido principal */
+    z-index: 30;
+}
+
+/* Cabecera del menú lateral: identidad de la academia y botón de expansión/contracción */
+.sidebar-header {
+    /* Coloca marca a la izquierda y botón de alternancia a la derecha */
+    display: flex;
+    /* Centra verticalmente */
+    align-items: center;
+    /* Separa marca y botón hacia los extremos */
+    justify-content: space-between;
+    /* Espacio entre marca y botón */
+    gap: 10px;
+    /* Relleno cómodo dentro de la cabecera */
+    padding: 16px 14px;
+    /* Separador discreto respecto a la ruta de aprendizaje */
+    border-bottom: 1px solid var(--border-light);
+    /* Evita que la cabecera se encoja al hacer scroll */
+    flex-shrink: 0;
+}
+
+/* Enlace de identidad de la academia dentro del menú */
+.sidebar-brand {
+    /* Coloca el icono de marca y los textos en fila */
+    display: inline-flex;
+    /* Centra verticalmente */
+    align-items: center;
+    /* Separación entre el logotipo y el nombre */
+    gap: 10px;
+    /* Sin subrayado de enlace */
+    text-decoration: none;
+    /* Texto claro principal */
+    color: var(--text-main);
+    /* Permite ocultar suavemente el texto cuando el menú se contrae */
+    min-width: 0;
+    /* Evita desbordamientos horizontales */
+    overflow: hidden;
+}
+
+/* Contenedor cuadrado del logotipo en la cabecera del menú */
+.sidebar-brand-mark {
+    /* Caja compacta centrada */
+    display: inline-flex;
+    /* Centra horizontalmente */
+    align-items: center;
+    /* Centra verticalmente */
+    justify-content: center;
+    /* Tamaño fijo para conservar simetría */
+    width: 34px;
+    /* Tamaño fijo para conservar simetría */
+    height: 34px;
+    /* No se deforma al contraer */
+    flex-shrink: 0;
+    /* Esquinas redondeadas */
+    border-radius: 10px;
+    /* Fondo sutil del portal */
+    background: rgba(255, 255, 255, 0.06);
+    /* Borde fino de 1 px */
+    border: 1px solid var(--border-light);
+}
+
+/* Imagen SVG del logotipo en cabecera */
+.sidebar-brand-mark img {
+    /* Tamaño nítido dentro del recuadro */
+    width: 20px;
+    /* Tamaño nítido dentro del recuadro */
+    height: 20px;
+    /* Bloque para evitar espacio inferior */
+    display: block;
+}
+
+/* Textos de la marca (título y subtítulo) */
+.sidebar-brand-text {
+    /* Apila título y subtítulo */
+    display: flex;
+    /* Dirección vertical */
+    flex-direction: column;
+    /* Evita saltos de línea mientras se contrae */
+    white-space: nowrap;
+    /* Transición suave de opacidad */
+    transition: opacity 0.2s ease;
+}
+
+/* Nombre principal de la academia */
+.sidebar-brand-text strong {
+    /* Tamaño legible y compacto */
+    font-size: 0.94rem;
+    /* Peso destacado */
+    font-weight: 700;
+    /* Color blanco principal */
+    color: var(--text-main);
+    /* Altura de línea compacta */
+    line-height: 1.2;
+}
+
+/* Subtítulo descriptivo de la marca */
+.sidebar-brand-text small {
+    /* Tamaño secundario */
+    font-size: 0.72rem;
+    /* Tono atenuado */
+    color: var(--text-muted);
+    /* Tipografía técnica */
+    font-family: 'Fira Code', monospace;
+}
+
+/* Botón para expandir y contraer el menú lateral */
+.sidebar-toggle-btn {
+    /* Caja centrada de 34 × 34 px */
+    display: inline-flex;
+    /* Centra horizontalmente el icono */
+    align-items: center;
+    /* Centra verticalmente el icono */
+    justify-content: center;
+    /* Ancho fijo */
+    width: 34px;
+    /* Alto fijo */
+    height: 34px;
+    /* No se comprime */
+    flex-shrink: 0;
+    /* Esquinas redondeadas */
+    border-radius: 10px;
+    /* Fondo translúcido coherente con los botones del portal */
+    background: rgba(255, 255, 255, 0.06);
+    /* Borde fino de 1 px */
+    border: 1px solid var(--border-light);
+    /* Color claro del icono */
+    color: var(--text-main);
+    /* Cursor interactivo */
+    cursor: pointer;
+    /* Transición suave de borde, fondo y rotación */
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+/* Estado hover del botón de alternancia */
+.sidebar-toggle-btn:hover {
+    /* Resalta en cian */
+    border-color: var(--cyan);
+    /* Fondo cian muy suave */
+    background: rgba(56, 189, 248, 0.14);
+    /* Icono cian brillante */
+    color: var(--cyan);
+}
+
+/* Rotación del icono de flecha según estado expandido o contraído */
+.sidebar-toggle-icon svg {
+    /* Transición suave de giro */
+    transition: transform 0.25s ease;
+}
+
+/* Al contraer el menú en escritorio, la cabecera centra el botón */
+html[data-sidebar-collapsed="true"] .sidebar-header {
+    /* Centra el botón de expansión dentro de los 76 px */
+    justify-content: center;
+    /* Ajusta el relleno lateral */
+    padding: 16px 12px;
+}
+
+/* Oculta visualmente la marca al contraer en escritorio/tablet */
+html[data-sidebar-collapsed="true"] .sidebar-brand {
+    /* Retira del flujo visual manteniendo espacio para el botón */
+    display: none;
+}
+
+/* Gira el icono hacia la derecha cuando el menú está contraído */
+html[data-sidebar-collapsed="true"] .sidebar-toggle-icon svg {
+    /* Apunta a la derecha para indicar expansión */
+    transform: rotate(180deg);
+}
+
+/* Zona navegable con desplazamiento vertical independiente */
+.sidebar-nav {
+    /* Ocupa todo el alto restante debajo de la cabecera */
+    flex: 1;
+    /* Permite desplazamiento vertical si se agregan muchos cursos futuros */
+    overflow-y: auto;
+    /* Evita desplazamiento horizontal interno */
+    overflow-x: hidden;
+    /* Relleno interior cómodo */
+    padding: 14px 12px 24px;
+    /* Barra de desplazamiento fina heredada del tema oscuro */
+    scrollbar-width: thin;
+}
+
+/* Título de cada sección del menú lateral (Ruta de aprendizaje / Accesos generales) */
+.sidebar-group-title {
+    /* Tipografía técnica compacta */
+    font-family: 'Fira Code', monospace;
+    /* Tamaño pequeño */
+    font-size: 0.68rem;
+    /* Mayúsculas discretas */
+    text-transform: uppercase;
+    /* Espaciado entre letras */
+    letter-spacing: 0.9px;
+    /* Color secundario legible */
+    color: var(--text-muted);
+    /* Margen inferior antes de las tarjetas */
+    margin: 2px 6px 10px;
+    /* Evita saltos de línea */
+    white-space: nowrap;
+}
+
+/* Oculta los encabezados de grupo cuando el menú está contraído en mini tarjetas */
+html[data-sidebar-collapsed="true"] .sidebar-group-title {
+    /* Mantiene el nodo en el árbol accesible pero sin ocupar ancho ni alto visual */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Lista vertical de tarjetas dentro de cada grupo */
+.sidebar-list {
+    /* Apila las tarjetas verticalmente */
+    display: flex;
+    /* Dirección vertical */
+    flex-direction: column;
+    /* Separación uniforme entre tarjetas */
+    gap: 10px;
+}
+
+/* Separador discreto entre la ruta progresiva y los accesos generales */
+.sidebar-divider {
+    /* Sin borde por defecto del navegador */
+    border: 0;
+    /* Línea fina de 1 px coherente con el diseño */
+    border-top: 1px solid var(--border-light);
+    /* Margen vertical equilibrado */
+    margin: 14px 4px;
+}
+
+/* ==========================================================================
+   TARJETAS DEL MENÚ LATERAL (.path-step / .sidebar-card)
+   Conserva íntegramente la estética original de la ruta horizontal
+   ========================================================================== */
+
+/* Tarjeta individual dentro del menú lateral */
+.path-step {
+    /* Color de acento por defecto; cada curso lo redefine por data-jump */
+    --accent: var(--cyan);
+    /* Contexto de posicionamiento para la barra superior de 3 px */
+    position: relative;
+    /* Recorta la barra superior a las esquinas redondeadas */
+    overflow: hidden;
+    /* Ocupa todo el ancho disponible de la columna lateral */
+    width: 100%;
+    /* Fondo oscuro con degradado vertical original */
     background: linear-gradient(180deg, rgba(22, 32, 56, 0.92), rgba(12, 18, 33, 0.92));
-    /* Borde fino claro */
+    /* Borde fino de 1 px */
     border: 1px solid var(--border-light);
     /* Esquinas redondeadas */
     border-radius: 14px;
-    /* Relleno interno; más arriba para dejar sitio a la barra de color */
-    padding: 14px 16px 12px;
+    /* Relleno interno; más arriba para la barra superior de color */
+    padding: 13px 14px 11px;
     /* Texto claro */
     color: var(--text-main);
     /* Tipografía principal */
     font-family: 'Outfit', sans-serif;
-    /* Columna: número, título y descripción */
+    /* Columna: etiqueta de paso, título con iconos y descripción */
     display: flex;
     /* Apila verticalmente */
     flex-direction: column;
     /* Alinea el contenido a la izquierda */
     align-items: flex-start;
-    /* Separación entre líneas de texto */
+    /* Separación entre bloques */
     gap: 4px;
     /* Cursor de botón */
     cursor: pointer;
     /* Sombra suave de reposo */
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-    /* Transiciones de elevación, borde y sombra */
-    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    /* Ancho mínimo para que todos los pasos se vean equilibrados */
-    min-width: 160px;
-    /* Texto alineado a la izquierda (los botones lo centran por defecto) */
+    /* Transiciones suaves de 250 ms compatibles con expansión/contracción */
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, width 0.25s ease, height 0.25s ease, padding 0.25s ease;
+    /* Texto alineado a la izquierda */
     text-align: left;
 }
 
 /* Barra de color superior que identifica la tecnología del paso */
 .path-step::before {
-    /* Pseudo-elemento sin texto */
+    /* Pseudo-elemento decorativo */
     content: "";
-    /* Se coloca sobre el borde superior */
+    /* Ubicado en el borde superior */
     position: absolute;
-    /* Pegada arriba */
+    /* Pegado arriba */
     top: 0;
-    /* Ocupa todo el ancho */
+    /* De izquierda a derecha */
     left: 0;
-    /* Ocupa todo el ancho */
+    /* De izquierda a derecha */
     right: 0;
-    /* Grosor de la barra */
+    /* Grosor de 3 px */
     height: 3px;
-    /* Degradado del color de acento hacia transparente */
+    /* Degradado con el color de acento del curso */
     background: linear-gradient(90deg, var(--accent), transparent);
     /* Semitransparente en reposo */
-    opacity: 0.55;
-    /* Se intensifica en hover */
+    opacity: 0.6;
+    /* Transición suave en hover y selección */
     transition: opacity 0.22s ease;
 }
 
-/* Efecto hover para resaltar el paso interactivo */
+/* Efecto hover de la tarjeta en menú expandido y contraído */
 .path-step:hover {
-    /* Eleva el paso */
-    transform: translateY(-3px);
-    /* Borde del color de acento */
-    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
-    /* Sombra con brillo del color de acento */
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px color-mix(in srgb, var(--accent) 22%, transparent);
+    /* Elevación discreta */
+    transform: translateY(-2px);
+    /* Borde teñido con el color del curso */
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+    /* Sombra con resplandor sutil del curso */
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), 0 0 20px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
-/* La barra superior se ve completa en hover */
-.path-step:hover::before {
-    /* Opacidad total */
+/* Intensifica la barra superior al pasar el cursor o al estar activa */
+.path-step:hover::before,
+.path-step.is-active::before {
+    /* Barra sólida visible al 100 % */
     opacity: 1;
+}
+
+/* Estado activo sincronizado con el filtro actual del portal */
+.path-step.is-active {
+    /* Fondo degradado teñido con el color del curso */
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, rgba(22, 32, 56, 0.94)), color-mix(in srgb, var(--accent) 10%, rgba(12, 18, 33, 0.94)));
+    /* Borde sólido del color del curso */
+    border-color: var(--accent);
+    /* Brillo sutil para identificar el curso activo más allá del color */
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 /* Título del paso: icono(s) + nombre alineados */
@@ -928,14 +1219,30 @@ h1 {
     align-items: center;
     /* Separación entre iconos y texto */
     gap: 6px;
-    /* Tamaño algo mayor que la descripción */
-    font-size: 0.98rem;
+    /* Tamaño legible */
+    font-size: 0.95rem;
+    /* Peso destacado */
+    font-weight: 700;
+    /* Evita desbordamientos en textos largos */
+    min-width: 0;
+}
+
+/* Contenedor de iconos dentro de la tarjeta lateral */
+.sidebar-card-icons {
+    /* Alinea iconos en fila sin envolver */
+    display: inline-flex;
+    /* Centra verticalmente */
+    align-items: center;
+    /* Separación entre pares (Git+GitHub, HTML+CSS) */
+    gap: 4px;
+    /* No se comprime */
+    flex-shrink: 0;
 }
 
 /* Etiqueta superior del número de paso */
 .step-num {
     font-family: 'Fira Code', monospace; /* Tipografía técnica */
-    font-size: 0.66rem; /* Tamaño pequeño */
+    font-size: 0.64rem; /* Tamaño compacto */
     color: var(--accent); /* Usa el color de la tecnología del paso */
     text-transform: uppercase; /* Mayúsculas */
     letter-spacing: 0.8px; /* Espaciado entre letras */
@@ -948,6 +1255,229 @@ h1 {
 .path-step small {
     font-size: 0.76rem;
     color: var(--text-muted);
+    line-height: 1.35;
+}
+
+/* Indicador compacto (JR / MID / MASTER) visible solo en estado contraído */
+.sidebar-mini-badge {
+    /* Oculto cuando el menú está expandido porque el título ya indica el nivel */
+    display: none;
+    /* Tipografía monoespaciada nítida */
+    font-family: 'Fira Code', monospace;
+    /* Tamaño compacto dentro de la caja de 48 × 48 px */
+    font-size: 0.56rem;
+    /* Negrita para legibilidad */
+    font-weight: 700;
+    /* Letras juntas para que MASTER quepa limpio */
+    letter-spacing: 0.2px;
+    /* Usa el color del curso */
+    color: var(--accent);
+    /* Línea compacta */
+    line-height: 1;
+}
+
+/* ==========================================================================
+   MODO CONTRAÍDO: MINI TARJETAS CUADRADAS DE 48 × 48 PX
+   ========================================================================== */
+
+/* Transforma cada tarjeta en una caja cuadrada de 48 × 48 px con icono centrado */
+html[data-sidebar-collapsed="true"] .path-step {
+    /* Dimensiones uniformes exactas de 48 × 48 px */
+    width: 48px;
+    /* Dimensiones uniformes exactas de 48 × 48 px */
+    height: 48px;
+    /* Centra la mini tarjeta dentro de los 76 px de columna */
+    margin: 0 auto;
+    /* Sin relleno lateral extra */
+    padding: 4px 0 0;
+    /* Centra el icono dentro de la caja */
+    align-items: center;
+    /* Centra verticalmente */
+    justify-content: center;
+    /* Esquinas redondeadas proporcionadas */
+    border-radius: 12px;
+    /* Barra superior sólida en todo el ancho de la mini tarjeta */
+    gap: 2px;
+}
+
+/* En modo contraído la barra superior cubre todo el borde superior de la mini tarjeta */
+html[data-sidebar-collapsed="true"] .path-step::before {
+    /* Gradiente uniforme en todo el ancho de la mini caja */
+    background: var(--accent);
+}
+
+/* Oculta visualmente etiqueta de paso, nombre y descripción en modo contraído */
+html[data-sidebar-collapsed="true"] .path-step .step-num,
+html[data-sidebar-collapsed="true"] .path-step .sidebar-card-title-text,
+html[data-sidebar-collapsed="true"] .path-step small {
+    /* Ocultamiento visual manteniendo accesibilidad por aria-label */
+    display: none;
+}
+
+/* Centra el bloque de iconos dentro de la mini tarjeta */
+html[data-sidebar-collapsed="true"] .path-step strong {
+    /* Apila icono e indicador JR/MID/MASTER cuando existe */
+    flex-direction: column;
+    /* Centra horizontalmente */
+    justify-content: center;
+    /* Separación mínima entre icono e indicador */
+    gap: 2px;
+    /* Ocupa solo lo necesario */
+    line-height: 1;
+}
+
+/* Tamaño de icono entre 22 y 26 px para tarjetas de un solo icono en modo contraído */
+html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm,
+html[data-sidebar-collapsed="true"] .path-step .btn-icon {
+    /* Tamaño de 22 px equilibrado dentro de 48 × 48 px */
+    width: 22px;
+    /* Altura proporcional */
+    height: 22px;
+}
+
+/* Ajusta la imagen SVG interior al contenedor de 22 px */
+html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm img,
+html[data-sidebar-collapsed="true"] .path-step .btn-icon svg {
+    /* Ocupa todo el tamaño del contenedor */
+    width: 22px;
+    /* Ocupa todo el tamaño del contenedor */
+    height: 22px;
+}
+
+/* Cuando una mini tarjeta tiene dos iconos (Git+GitHub o HTML+CSS), ambos caben lado a lado */
+html[data-sidebar-collapsed="true"] .path-step .sidebar-card-icons.has-pair {
+    /* Dos iconos compactos centrados dentro de la caja de 48 × 48 px */
+    gap: 3px;
+}
+html[data-sidebar-collapsed="true"] .path-step .sidebar-card-icons.has-pair .tech-icon-sm,
+html[data-sidebar-collapsed="true"] .path-step .sidebar-card-icons.has-pair .tech-icon-sm img {
+    /* 18 px por icono para conservar margen dentro de los 48 px */
+    width: 18px;
+    height: 18px;
+}
+
+/* Cuando la mini tarjeta tiene indicador JR/MID/MASTER, reduce ligeramente el icono para mantener uniformidad */
+html[data-sidebar-collapsed="true"] .path-step.has-mini-badge .tech-icon-sm,
+html[data-sidebar-collapsed="true"] .path-step.has-mini-badge .tech-icon-sm img {
+    /* Deja espacio para el texto inferior sin alterar los 48 × 48 px */
+    width: 19px;
+    height: 19px;
+}
+
+/* Muestra el indicador JR / MID / MASTER solo cuando el menú está contraído */
+html[data-sidebar-collapsed="true"] .path-step .sidebar-mini-badge {
+    /* Visible debajo del icono de JavaScript */
+    display: block;
+}
+
+/* Tooltip flotante accesible para el menú contraído */
+.sidebar-tooltip {
+    /* Posicionado sobre toda la interfaz sin recortes del scroll interno */
+    position: fixed;
+    /* Por encima del menú lateral */
+    z-index: 90;
+    /* No intercepta el puntero */
+    pointer-events: none;
+    /* Fondo oscuro nítido */
+    background: rgba(10, 15, 29, 0.96);
+    /* Borde fino claro */
+    border: 1px solid var(--border-light);
+    /* Esquinas redondeadas */
+    border-radius: 10px;
+    /* Relleno cómodo */
+    padding: 8px 12px;
+    /* Sombra moderada */
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    /* Color de texto claro */
+    color: var(--text-main);
+    /* Tamaño legible */
+    font-size: 0.82rem;
+    /* Evita saltos innecesarios */
+    white-space: nowrap;
+    /* Oculto por defecto */
+    opacity: 0;
+    /* Transición rápida y discreta */
+    transition: opacity 0.15s ease;
+}
+
+/* Estado visible del tooltip flotante */
+.sidebar-tooltip.is-visible {
+    /* Opacidad completa */
+    opacity: 1;
+}
+
+/* Nombre y subtítulo dentro del tooltip */
+.sidebar-tooltip strong {
+    /* Bloque para separar título y detalle */
+    display: block;
+    /* Peso destacado */
+    font-weight: 700;
+}
+.sidebar-tooltip span {
+    /* Subtítulo en color atenuado */
+    color: var(--text-muted);
+    /* Tamaño ligeramente menor */
+    font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   ÁREA PRINCIPAL ADAPTABLE (.portal-main-area) Y BARRA MÓVIL
+   ========================================================================== */
+
+/* Ocupa automáticamente todo el espacio restante a la derecha del menú lateral */
+.portal-main-area {
+    /* Crece para aprovechar todo el ancho libre */
+    flex: 1;
+    /* Imprescindible en Flexbox para evitar desbordamientos horizontales de cuadrículas */
+    min-width: 0;
+}
+
+/* Barra superior exclusiva para pantallas móviles (oculta en escritorio y tablet) */
+.portal-mobile-bar {
+    /* Oculta por defecto en escritorio */
+    display: none;
+}
+
+/* Botón visible en móvil para desplegar el cajón lateral de cursos */
+.mobile-menu-btn {
+    /* Flexbox en línea para alinear icono hamburguesa y etiqueta */
+    display: inline-flex;
+    /* Centra verticalmente */
+    align-items: center;
+    /* Separación entre icono y texto */
+    gap: 8px;
+    /* Relleno táctil cómodo */
+    padding: 9px 14px;
+    /* Esquinas redondeadas */
+    border-radius: 12px;
+    /* Fondo oscuro translúcido coherente con el portal */
+    background: rgba(16, 24, 42, 0.88);
+    /* Borde fino */
+    border: 1px solid var(--border-light);
+    /* Texto claro */
+    color: var(--text-main);
+    /* Tipografía principal */
+    font-family: 'Outfit', sans-serif;
+    /* Tamaño legible */
+    font-size: 0.88rem;
+    /* Seminegrita */
+    font-weight: 600;
+    /* Cursor de botón */
+    cursor: pointer;
+}
+
+/* Fondo de superposición discreto detrás del cajón móvil */
+.sidebar-backdrop {
+    /* Cubre toda la ventana */
+    position: fixed;
+    /* Anclado a los cuatro bordes */
+    inset: 0;
+    /* Oscurece discretamente el fondo */
+    background: rgba(4, 7, 15, 0.68);
+    /* Desenfoque suave */
+    backdrop-filter: blur(3px);
+    /* Debajo del cajón lateral y encima del contenido */
+    z-index: 190;
 }
 
 /* Iconos SVG inline en la ruta guiada */
@@ -1177,6 +1707,9 @@ h1 {
 /* Contorno de foco visible y uniforme para navegación con teclado */
 .filter-btn:focus-visible,
 .path-step:focus-visible,
+.sidebar-toggle-btn:focus-visible,
+.sidebar-brand:focus-visible,
+.mobile-menu-btn:focus-visible,
 .continue-btn:focus-visible,
 .reset-progress-btn:focus-visible,
 .portal-top-btn:focus-visible,
@@ -1185,7 +1718,94 @@ h1 {
     outline-offset: 3px; /* Separado del borde para no tapar el contenido */
 }
 
-/* Pantallas estrechas: buscador a todo el ancho y ruta en rejilla fluida */
+/* Dispositivos móviles (<= 768 px): el menú lateral se convierte en cajón desplegable */
+@media (max-width: 768px) {
+    .portal-mobile-bar {
+        /* Muestra el botón superior para abrir el menú en móvil */
+        display: flex;
+        /* Alinea el botón a la izquierda */
+        align-items: center;
+        /* Margen superior y lateral equivalente al contenedor */
+        padding: 16px 16px 0;
+    }
+    .container {
+        /* Ajusta el relleno superior porque ya existe la barra móvil */
+        padding: 20px 16px 64px;
+    }
+    .portal-sidebar {
+        /* Posiciona el cajón fijo fuera de pantalla */
+        position: fixed;
+        /* Anclado arriba, abajo y a la izquierda */
+        top: 0;
+        bottom: 0;
+        left: 0;
+        /* Ancho expandido cómodo en móvil */
+        width: min(290px, 86vw);
+        /* Oculto inicialmente fuera del borde izquierdo */
+        transform: translateX(-105%);
+        /* Por encima del fondo de superposición */
+        z-index: 200;
+        /* Sombra lateral cuando se abre */
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.55);
+    }
+    /* Cajón móvil abierto */
+    .portal-sidebar.is-mobile-open {
+        /* Desliza el menú dentro de la pantalla */
+        transform: translateX(0);
+    }
+    /* En móvil el cajón abierto siempre muestra tarjetas completas, nunca mini tarjetas */
+    html[data-sidebar-collapsed="true"] .portal-sidebar {
+        width: min(290px, 86vw);
+    }
+    html[data-sidebar-collapsed="true"] .sidebar-header {
+        justify-content: space-between;
+        padding: 16px 14px;
+    }
+    html[data-sidebar-collapsed="true"] .sidebar-brand {
+        display: inline-flex;
+    }
+    html[data-sidebar-collapsed="true"] .sidebar-group-title {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+    }
+    html[data-sidebar-collapsed="true"] .path-step {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 13px 14px 11px;
+        align-items: flex-start;
+        justify-content: flex-start;
+        border-radius: 14px;
+        gap: 4px;
+    }
+    html[data-sidebar-collapsed="true"] .path-step::before {
+        background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    html[data-sidebar-collapsed="true"] .path-step .step-num,
+    html[data-sidebar-collapsed="true"] .path-step .sidebar-card-title-text,
+    html[data-sidebar-collapsed="true"] .path-step small {
+        display: block;
+    }
+    html[data-sidebar-collapsed="true"] .path-step strong {
+        flex-direction: row;
+        gap: 6px;
+    }
+    html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm,
+    html[data-sidebar-collapsed="true"] .path-step .btn-icon,
+    html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm img,
+    html[data-sidebar-collapsed="true"] .path-step .btn-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+    html[data-sidebar-collapsed="true"] .path-step .sidebar-mini-badge {
+        display: none;
+    }
+}
+
+/* Pantallas estrechas: buscador a todo el ancho */
 @media (max-width: 640px) {
     .toolbar {
         justify-content: flex-start; /* Los filtros se alinean a la izquierda para una lectura más natural */
@@ -1199,17 +1819,15 @@ h1 {
     .search-input {
         padding-right: 18px; /* Recupera el espacio reservado al atajo */
     }
-    .path-arrow {
-        display: none; /* En móvil los pasos se apilan y las flechas sobran */
-    }
-    .path-step {
-        flex: 1 1 140px; /* Los pasos se reparten el ancho en rejilla fluida */
-        min-width: 0; /* Permite que se estrechen por debajo de 160px */
-    }
 }
 
 /* Respeta la preferencia del sistema de reducir animaciones */
 @media (prefers-reduced-motion: reduce) {
+    .portal-sidebar,
+    .sidebar-toggle-btn,
+    .sidebar-toggle-icon svg,
+    .sidebar-brand-text,
+    .sidebar-tooltip,
     .filter-btn,
     .path-step,
     .card,
