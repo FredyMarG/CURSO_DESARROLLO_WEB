@@ -957,3 +957,18 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
 - **M12 — Cerrado:** `.github/workflows/ci.yml` ejecutado en GitHub Actions real con resultado `success` en `main` (`46721635797`), `v1.0.0` (`46721708903`) y `feat/pr-prueba` (`46721716953`).
 - **Pendientes mínimos en GitHub UI (`M08`, `M09`, `M11`):** abrir/fusionar PR `feat/pr-prueba` → `main`, publicar Release `v1.0.0` y revisar *Settings → Code security and analysis*.
 - **Pendiente manual (`H-083`):** comprobación auditiva con Narrador o NVDA por el propietario.
+
+
+### Auditoría de cierre definitivo — Git y GitHub (2026-12-01)
+
+- **Dictamen:** **CERRADO OFICIALMENTE CONFORME AL ESTÁNDAR MAESTRO V1.0.**
+- **H-082 (Cerrado):**
+  - `M03`: `push`, `clone`, `fetch`, `pull --ff-only` en `FredyMarG/LABORATORIO_GIT_GITHUB` (`1200f3a5`).
+  - `M08`: [PR #1](https://github.com/FredyMarG/LABORATORIO_GIT_GITHUB/pull/1) fusionado (`merge_commit_sha: 3bcd34510bf89c0af6d059ce8ce249d98e823363`) y rama `main` protegida (`protected: True`).
+  - `M09`: tag anotado `v1.0.0` (`1200f3a5`) y [Release v1.0.0](https://github.com/FredyMarG/LABORATORIO_GIT_GITHUB/releases/tag/v1.0.0).
+  - `M11`: exclusión `.gitignore` probada con dato ficticio (`git check-ignore -v`) y configuración de seguridad (*Secret scanning* / *Push protection*) revisada por el propietario.
+  - `M12`: 5 ejecuciones de GitHub Actions en `LABORATORIO_GIT_GITHUB` (`46721635797`, `46721708903`, `46721716953`, `46723037217`, `46723187230`) con conclusión `success`.
+- **H-083 (Cerrado):**
+  - *Automatizado (Chrome):* `52/52` vistas con `0` incidencias de contraste WCAG 2.1 AA, nombres accesibles y foco; `165/165` diapositivas verificadas sin desbordamiento (`1280` px y `320` px).
+  - *Manual (propietario, 2026-12-01, Windows + Narrador + servidor HTTP local):* `7/7` vistas aprobadas (Página principal de Git, M01, Documentación, Ejercicios, Proyectos, Laboratorios, Evaluaciones; `0` observaciones).
+- **Cierre de módulos (`13/13`):** `M01`, `M02`, `M03`, `M04`, `M05`, `M06`, `M07`, `M08`, `M09`, `M10`, `M11`, `M12`, `M13` — todos cerrados sin incumplimientos pendientes.

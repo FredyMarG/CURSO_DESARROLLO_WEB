@@ -424,3 +424,11 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **M08/M09/M11 (parte CLI/Git):** rama `feat/pr-prueba` (`4433cd18`) y tag `v1.0.0` publicados; `.env` ficticio excluido con `git check-ignore -v`.
 - [ ] **H-082 (3 clics pendientes en GitHub UI):** abrir/integrar PR `feat/pr-prueba` → `main` (`M08`), crear Release `v1.0.0` (`M09`) y verificar *Secret scanning / Push protection* en *Settings* (`M11`).
 - [ ] **H-083 (manual del propietario):** recorrido auditivo con Narrador (`Ctrl+Win+Enter`) o NVDA.
+
+
+### Cierre oficial del curso Git y GitHub — 2026-12-01
+
+- [x] **H-082 (Cerrado):** acreditados `M03`, `M08` (PR #1 `merged` + `main` `protected: True`), `M09` (tag + Release `v1.0.0`), `M11` (`.gitignore` + revisión de seguridad) y `M12` (5 ejecuciones reales de GitHub Actions en verde en `LABORATORIO_GIT_GITHUB`).
+- [x] **H-083 (Cerrado):** `52/52` vistas en Chrome (`0` incidencias) + **`7/7` comprobaciones manuales con Narrador de Windows** realizadas personalmente por el propietario el 2026-12-01 (`0` observaciones).
+- [x] **Cierre de los 13 módulos (`13/13`):** `M01`–`M13` cerrados integralmente bajo el Estándar Maestro V1.0.
+- [x] **Declaración final:** curso Git y GitHub completado, optimizado, verificado y cerrado; sin pendientes obligatorios abiertos.

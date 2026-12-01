@@ -492,3 +492,18 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - `M09`: etiqueta anotada `v1.0.0` publicada en GitHub (`* [new tag] v1.0.0 -> v1.0.0`); pendiente crear *Release* `v1.0.0` en UI web.
   - `M11`: exclusión local verificada (`git check-ignore -v --no-index -- .env` con `SECRET=FICTICIO_SIN_VALOR`, nunca publicado); pendiente verificar *Secret scanning / Push protection* en *Settings* de GitHub UI.
 - **Cierre acumulado de módulos (`10/13` cerrados):** `M01`, `M02`, `M03`, `M04`, `M05`, `M06`, `M07`, `M10`, `M12`, `M13`. Quedan `M08`, `M09` y `M11` pendientes únicamente de las 3 acciones en GitHub UI, además de `H-083` manual con Narrador/NVDA.
+
+
+### Cierre oficial del curso Git y GitHub — Estándar Maestro V1.0 (2026-12-01)
+
+- **Estado:** **CURSO GIT Y GITHUB — COMPLETADO, OPTIMIZADO, VERIFICADO Y CERRADO CONFORME AL ESTÁNDAR MAESTRO DE CALIDAD V1.0.**
+- **Referencia previa:** `5d5b9884b32fc5f947971789dc95f3c7f186ef3e` (GitHub Actions Run `46721959617` `completed` / `success`).
+- **H-082 (Cerrado):** acreditado en el repositorio independiente `https://github.com/FredyMarG/LABORATORIO_GIT_GITHUB`:
+  - `M03`: `push`, `clone`, `fetch`, `pull --ff-only` reales (`1200f3a5`).
+  - `M08`: [Pull Request #1](https://github.com/FredyMarG/LABORATORIO_GIT_GITHUB/pull/1) (`merged: True`, `merge_commit_sha: 3bcd34510bf89c0af6d059ce8ce249d98e823363`), rama `main` con `protected: True`.
+  - `M09`: etiqueta anotada `v1.0.0` (`1200f3a5`) y [Release v1.0.0](https://github.com/FredyMarG/LABORATORIO_GIT_GITHUB/releases/tag/v1.0.0) publicados.
+  - `M11`: exclusión `.gitignore` verificada (`git check-ignore -v --no-index -- .env` con dato ficticio) y configuración de seguridad (*Secret scanning* / *Push protection*) revisada por el propietario en GitHub.
+  - `M12`: GitHub Actions real en `ubuntu-latest` (`46721635797`, `46721708903`, `46721716953`, `46723037217`, `46723187230` — todos `completed` / `success`).
+- **H-083 (Cerrado):** conciliada la auditoría automatizada en Chrome (`52/52` vistas con `0` incidencias de contraste WCAG 2.1 AA, nombres accesibles y foco; `165/165` diapositivas verificadas) con la **prueba auditiva manual ejecutada personalmente por el propietario** (2026-12-01, Windows, Narrador de Windows y servidor HTTP local): **`7/7` vistas satisfactorias** (Página principal de Git, M01, Documentación, Ejercicios, Proyectos, Laboratorios y Evaluaciones; `0` observaciones).
+- **Cierre individual de los 13 módulos (`13/13` cerrados):** `M01`, `M02`, `M03`, `M04`, `M05`, `M06`, `M07`, `M08`, `M09`, `M10`, `M11`, `M12`, `M13`.
+- **Modelo de referencia:** queda establecido como curso piloto aprobado para los futuros cursos de `HTML y CSS`, `JavaScript`, `Node.js` y demás tecnologías de `CURSO_DESARROLLO_WEB`.
