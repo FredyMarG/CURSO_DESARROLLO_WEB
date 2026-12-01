@@ -17,7 +17,7 @@
         }
         /* Estilos para body */
         body {
-            background:var(--bg); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:var(--bg); /* Aplica el fondo oscuro de la paleta antes de pintar los halos decorativos y las tarjetas. */
             background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); /* Añade una capa visual sin añadir elementos al árbol del documento. */
             background-size:26px 26px; /* Controla el tamaño del patrón para que su repetición no compita con el texto. */
             color:var(--text); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
@@ -40,13 +40,13 @@
         }
         /* Estilos para .glow-1 */
         .glow-1 {
-            background:var(--git); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:var(--git); /* Usa el coral de Git como color del primer halo que difumina .glow. */
             top:-140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
             left:-140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
         }
         /* Estilos para .glow-2 */
         .glow-2 {
-            background:var(--cyan); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:var(--cyan); /* Contrapone un halo cian al del acento coral para distinguir ambos extremos de la p?gina. */
             bottom:-140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
             right:-140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
         }
@@ -66,14 +66,14 @@
             gap:10px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
             margin-bottom:22px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
             padding:12px 16px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-            background:rgba(15,23,42,.82); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(15,23,42,.82); /* La capa azul oscura al 82 % mantiene legible la barra y deja ver parte del fondo. */
             border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius:14px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             backdrop-filter:blur(14px); /* Suaviza el contenido detrás de una superficie translúcida sin difuminar sus controles. */
         }
         /* Estilos para .btn */
         .btn {
-            background:rgba(255,255,255,.06); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(255,255,255,.06); /* Aclara ligeramente la superficie del bot?n neutro sobre el panel oscuro. */
             color:var(--text); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
             border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
@@ -93,7 +93,7 @@
         }
         /* Estilos para .btn.primary */
         .btn.primary {
-            background:linear-gradient(135deg, #f05032, #fb7185); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:linear-gradient(135deg, #f05032, #fb7185); /* El degradado diagonal de coral a rosa distingue la acci?n principal de los botones neutros. */
             border-color:transparent; /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
             color:#070a13; /* Mantiene legible la etiqueta en ambos extremos claros del degradado. */
         }
@@ -104,7 +104,7 @@
             font-size:.74rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
             font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
             color:#fb923c; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
-            background:rgba(240,80,50,.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(240,80,50,.14); /* A?ade un matiz coral tenue detr?s de la etiqueta del ejercicio o proyecto. */
             border:1px solid rgba(240,80,50,.35); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             padding:4px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
@@ -120,7 +120,7 @@
         @media (max-width:880px){ .grid{ grid-template-columns:1fr; } }
         /* Estilos para .card */
         .card {
-            background:var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:var(--card); /* Aplica la superficie de tarjeta de la paleta para separar esta unidad del fondo ambiental. */
             border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius:18px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             padding:22px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
@@ -133,7 +133,7 @@
             padding:9px 11px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
-            background:#0b1120; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:#0b1120; /* Aplica azul oscuro uniforme a los campos de nombre y selecci?n del escenario. */
             color:#fff; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
             font-family:'Outfit',sans-serif; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
             margin-top:6px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
@@ -145,7 +145,7 @@
             gap:8px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
             flex-wrap:wrap; /* Permite reubicar controles en otra fila cuando el ancho es insuficiente. */
             padding:10px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
-            background:#04070f; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:#04070f; /* Coloca las referencias del grafo sobre un fondo casi negro uniforme. */
             border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             margin-top:10px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
@@ -156,25 +156,25 @@
             font-size:.75rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
             padding:4px 10px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
-            background:rgba(56,189,248,.16); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(56,189,248,.16); /* Ti?e de cian los nodos base para separarlos del carril. */
             border:1px solid rgba(56,189,248,.4); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             color:var(--cyan); /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
         }
         /* Estilos para .node.feat */
         .node.feat {
-            background:rgba(240,80,50,.16); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(240,80,50,.16); /* Distingue con coral el nodo de una contribuci?n de funcionalidad. */
             border-color:rgba(240,80,50,.45); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
             color:#fb923c; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
         }
         /* Estilos para .node.tag */
         .node.tag {
-            background:rgba(16,185,129,.16); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(16,185,129,.16); /* Distingue con esmeralda el nodo que representa una etiqueta de entrega. */
             border-color:rgba(16,185,129,.45); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
             color:#6ee7b7; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
         }
         /* Estilos para pre */
         pre {
-            background:#04070f; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:#04070f; /* Separa la salida del simulador en una superficie casi negra para leerla junto al grafo. */
             border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             padding:14px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */

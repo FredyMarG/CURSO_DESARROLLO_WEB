@@ -170,6 +170,20 @@ La cuenta y el repositorio de práctica deben estar autorizados antes de iniciar
 | 5. Entrega | Si el alcance lo permite, preparar un borrador de release del repositorio aislado sobre una etiqueta de práctica y comprobar el SHA de destino. La publicación requiere autorización expresa. | Identificador de borrador, etiqueta y commit de destino. Registrar el estado que se observó. |
 
 [Revisiones y reglas de PR](https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests) · [Configuración de GitHub Actions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)
+
+#### Verificación local de H-082 — 2026-12-01
+
+El propietario indicó trabajar en el proyecto local. La suite `node --test scripts/git-labs.test.cjs` pasó 43 casos con repositorios desechables. La evidencia se limita a Git local y a la lógica comprobada de los validadores.
+
+| Competencia | Escenario local y evidencia |
+| --- | --- |
+| Publicación y seguimiento | Dos clones divergieron. El remoto local rechazó el avance que habría omitido cambios y aceptó la integración que preservó ambos aportes. |
+| Revisión de contribuciones | P04 comparó el SHA publicado antes y después de corregir la observación. La integración incluyó el SHA revisado. |
+| Comprobación de la revisión | P07 asoció el fallo y la reparación a SHA distintos y comprobó el código de salida de cada estado. |
+| Etiquetado de la entrega | P06 publicó en el remoto local una etiqueta que apunta al SHA validado. La variante autónoma añadió una entrega correctiva y conservó la referencia anterior. |
+
+[Casos ejecutables](../../scripts/git-labs.test.cjs) · [Auditoría](AUDITORIAS.md)
+
 ### M06 — reversión en rama de rescate
 
 | Consola | Base en `main` | Commit rescatado | Reversión |

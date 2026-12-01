@@ -735,3 +735,48 @@ Roles de ChatGPT/Codex: IA pedagógica, técnica y ejecutora. La presentación 0
 El laboratorio del módulo 06 termina en `main`, pero el reto pedía revertir en `rescate` sin indicar el cambio de rama. Se incorporó la comprobación de estado, el cambio explícito y `--no-edit`. La presentación aclara que revertir un commit puede causar conflictos. En PowerShell y Git Bash, el recorrido literal restauró `app.txt` a `v1`, eliminó `notas.txt` y conservó el commit original bajo el nuevo commit de reversión. `git diff --exit-code main HEAD` devolvió 0 en ambos recorridos. [Manual de git revert](https://git-scm.com/docs/git-revert.html).
 
 H-098 y H-099 quedan corregidos y verificados. Los 43 escenarios de Git real pasaron e incluyen el aborto de un conflicto `add/add` desde un árbol limpio. El bloque final pasó 48 pruebas de validadores, progreso y curso, y 964 comprobaciones de Chrome sin fallos. Sintaxis, enlaces y catálogo quedaron sin errores, con dos avisos conocidos de enlaces de ejemplo.
+
+### H-100 — prerrequisitos y comprobación local del Proyecto 06 (2026-12-01)
+
+Rol de ChatGPT: IA auditora y pedagógica. Revisión sobre `main`, con base `999039d`.
+
+- **Descripción y evidencia.** La ficha y el cierre de la guía pedían los módulos 01–13. La cabecera de la misma guía pedía 01–12. La rúbrica exige exclusión del archivo ficticio, revisión, publicación por etiqueta y recuperación. La práctica complementaria pedía un validador existente sin indicar el comando ni la raíz que debía comprobar.
+- **Corrección.** La ficha y la guía fijan 01–12. La guía indica cómo dirigir el comprobador del módulo 12 a la copia temporal y registrar el fallo y la reparación junto al SHA. La [matriz pedagógica](MATRIZ_PEDAGOGICA_GIT.md) vincula los cuatro criterios con los módulos y entregables.
+- **Pruebas y estado.** En PowerShell y Git Bash, el comando detectó `index.html:1` con destino `manual.html` inexistente y devolvió 1. Tras crear el destino devolvió 0. Pasaron las dos variantes de P06 con Git real, que comprueban el SHA etiquetado, la exclusión y la validación posterior a la integración. Corregido. La revisión exhaustiva H-081, las operaciones alojadas H-082 y la cobertura completa H-083 siguen pendientes.
+
+### H-101 — prerrequisitos de los proyectos 07 y 08 (2026-12-01)
+
+- **Descripción y evidencia.** Las secciones de preparación de ambas fichas y guías indicaban herramientas y entorno. P07 exigía diagnosticar por SHA y leer el workflow. P08 exigía mover un parche entre árboles y verificar contenido por etiqueta, sin indicar en qué módulos se estudian esas técnicas.
+- **Corrección.** Las fichas y guías indican los módulos aplicados. La matriz incorpora los ocho proyectos y vincula sus competencias con los entregables observables. Se contrastaron las rúbricas de P07 y P08 y las evidencias locales por variante de los ocho proyectos.
+- **Pruebas y estado.** Pasaron las cuatro variantes de P07 y P08 con Git real. Las dos variantes de P06 pasaron en la misma ejecución focalizada. Corregido. Las rúbricas siguen exigiendo verificar los entregables del estudiante.
+
+#### Validación de la ronda
+
+| Comprobación | Resultado observado |
+| --- | --- |
+| Enlaces | 3 201 comprobados, 0 errores y 2 avisos de rutas de ejemplo en la plantilla. |
+| Catálogo | 192 entradas, 0 errores y 0 avisos. |
+| Sintaxis | 266 archivos JavaScript y 13 JSON, 0 errores. |
+| Validadores, progreso y curso | 48 pruebas aprobadas. |
+| Git real local | 43 pruebas aprobadas fuera del aislamiento. |
+| Chrome en el piloto | 964 comprobaciones aprobadas fuera del aislamiento, 0 fallos, 0 errores del navegador y 0 recursos locales faltantes. |
+| Comando publicado en P06 | PowerShell y Git Bash detectaron el destino ausente con código 1 y validaron el destino reparado con código 0. |
+
+H-081 conserva pendiente la revisión semántica integral de los archivos. H-082 requiere un repositorio alojado de práctica con operaciones autorizadas. H-083 conserva pendiente la verificación de anuncios con lector de pantalla en una sesión interactiva, además de contraste y teclado en los estados pendientes. La ronda deja el piloto en revisión parcial.
+
+### Accesibilidad, práctica y comentarios del piloto — 2026-12-01
+
+Rol de ChatGPT como IA auditora, pedagógica y ejecutora. La revisión partió de `main` en `999039d` y conservó los cambios locales de los proyectos 06–08.
+
+| Hallazgo | Evidencia, corrección, prueba y estado |
+| --- | --- |
+| H-102 · Foco y texto de ejemplo | Chrome reprodujo la ausencia del contorno visible en el buscador de apuntes. Se añadió un anillo de foco de 2 px y se fijó el color del texto de ejemplo del buscador y de los dos campos de la terminal. La terminal reutiliza el anillo compartido de 3 px. Con Tab nativo y resolución externa bloqueada se alcanzaron `docSearch` en la posición 9, `cmdInput` en la 10 y `dictSearch` en la 21 al abrir los archivos locales. El contraste de los textos de ejemplo sobre sus fondos fue 7,75:1 y 7,34:1, respectivamente. Corregido en los tres campos revisados. |
+| H-103 · Resultado de la terminal | El aviso de cinco misiones atribuyó dominio al estudiante sin evidencia de Git real. El aviso ahora identifica el logro simulado y enlaza al reto autónomo. Chrome alcanzó 5/5, verificó el enlace subrayado y su destino, conservó el resultado al recargar y confirmó el reinicio a 0/5. Corregido. |
+| H-104 · Número de issue en el constructor de PR | El controlador recortaba espacios y aceptaba ` 25 ` aunque el patrón HTML lo consideraba inválido. El borrador consulta la validación nativa, sincroniza el aviso y `aria-invalid` y deja vacío el issue opcional. Chrome verificó `0`, ` 25 `, entrada vacía y `25` con la casilla marcada. Corregido. |
+| H-105 · Explicaciones de fondos y terminal | Se contextualizaron 125 comentarios repetidos de fondos en 11 hojas CSS y se verificó que la frase auditada quedó sin coincidencias. En la terminal se detallaron el cálculo de progreso, el historial con flechas y la salida. La presentación de los ejemplos del diccionario pasó del atributo en línea a una clase con las mismas declaraciones. Corregido en este conjunto. La revisión semántica integral H-081 sigue abierta. |
+
+Chrome inspeccionó el árbol de accesibilidad inicial de 52 vistas abiertas desde archivos locales. Cada vista expuso una región principal y un encabezado de nivel 1. Los controles examinados tenían nombre en el árbol y el DOM carecía de identificadores duplicados. En los 13 módulos, la presentación de respaldo se conserva en el DOM y queda oculta cuando se monta la presentación unificada. El barrido de contraste evaluó 499 muestras de texto con un fondo resoluble desde los estilos calculados y todas alcanzaron el umbral aplicable. Otras 3 163 muestras quedaron fuera de ese cálculo por fondos o composiciones no modelados. H-083 sigue abierto para esos casos, los estados de interacción restantes y los anuncios con lector de pantalla real. [Criterio de contraste mínimo del W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+Por indicación del propietario, H-082 se trabajó dentro del proyecto local. Se repitieron las 43 pruebas con Git real. Los casos de dos clones mostraron rechazo de publicación, recuperación del seguimiento e integración de ambos cambios. P04 verificó el SHA revisado e integrado. P06 verificó que la etiqueta apunta a la revisión validada. P07 comprobó la salida fallida y la reparación por SHA. La ejecución de operaciones alojadas queda fuera del alcance autorizado de esta ronda. [Evidencias locales](EVIDENCIAS_LABS_GIT.md)
+
+Los validadores de enlaces, catálogo y sintaxis finalizaron sin errores. Se mantuvieron los dos avisos de rutas de ejemplo. Pasaron 48 pruebas de validadores, progreso y curso, y 43 pruebas de Git real en repositorios desechables fuera del aislamiento. Chrome pasó 974 comprobaciones, con 0 fallos, 0 errores del navegador y 0 recursos locales faltantes.

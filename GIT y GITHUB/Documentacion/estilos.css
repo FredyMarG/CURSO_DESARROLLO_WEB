@@ -174,12 +174,17 @@
             font-family: var(--sans); /* Fuente principal */
             font-size: 0.88rem; /* Tamaño cómodo */
             margin-bottom: 12px; /* Separación inferior */
-            outline: none; /* Quita contorno nativo */
         }
 
-        /* Resalta el borde al enfocar el buscador */
-        .search-box:focus {
-            border-color: var(--primary); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
+        /* Identifica el buscador al navegar por teclado. */
+        .search-box:focus-visible {
+            outline: 2px solid #7dd3fc; /* El trazo celeste destaca sobre el panel oscuro sin ocupar espacio de la cuadrícula. */
+            outline-offset: 2px; /* El espacio revela el borde del campo y separa el anillo de su contorno. */
+        }
+
+        .search-box::placeholder {
+            color: #94a3b8; /* El gris azulado conserva la legibilidad sobre el fondo sólido del buscador. */
+            opacity: 1; /* Conserva el contraste elegido aunque el navegador atenúe el texto de ejemplo por defecto. */
         }
 
         /* Contenedor vertical de la lista de documentos */
@@ -206,7 +211,7 @@
 
         /* Efecto hover en los botones de la lista */
         .doc-item:hover {
-            background: rgba(255, 255, 255, 0.04); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: rgba(255, 255, 255, 0.04); /* Aclara ligeramente la fila de la lista para señalar el apunte situado bajo el puntero. */
             border-color: var(--border); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
         }
 
@@ -261,7 +266,7 @@
 
         /* Panel central de lectura Markdown */
         .reader {
-            background: var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: var(--card); /* Usa la misma superficie azul translúcida de los paneles laterales bajo el artículo. */
             border: 1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius: 18px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); /* Sombra suave coherente con el índice */
@@ -356,13 +361,13 @@
 
         /* Hover del botón copiar */
         .copy-btn:hover {
-            background: var(--primary); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: var(--primary); /* Aplica el coral sólido al botón Copiar cuando se apunta a la acción. */
             color: #070a13; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
         }
 
         /* Bloques <pre> de código multilínea */
         .md-body pre {
-            background: #050811; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: #050811; /* Separa el ejemplo multilínea del artículo con un fondo casi negro y sólido. */
             border: 1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius: 12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             padding: 16px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
@@ -371,7 +376,7 @@
 
         /* Código dentro de <pre> sin fondo duplicado */
         .md-body pre code {
-            background: none; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: none; /* Deja visible el fondo del pre padre para evitar una segunda caja dentro del ejemplo. */
             color: #f1f5f9; /* Texto claro de alto contraste en bloques de código. */
             padding: 0; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             font-size: 0.85rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
@@ -409,7 +414,7 @@
         }
         /* Filas alternas para facilitar la lectura */
         .md-body tr:nth-child(even) td {
-            background: rgba(255, 255, 255, 0.02); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: rgba(255, 255, 255, 0.02); /* Aclara solo filas pares para seguir una misma fila de izquierda a derecha. */
         }
         /* Separador horizontal Markdown (---) */
         .md-body hr {

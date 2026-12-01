@@ -36,7 +36,7 @@
             font-size:.74rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
             font-weight:700; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
             color:#fb923c; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
-            background:rgba(240,80,50,.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(240,80,50,.14); /* A?ade un matiz coral tenue detr?s de la etiqueta del ejercicio o proyecto. */
             border:1px solid rgba(240,80,50,.38); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             padding:4px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius:999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
@@ -62,7 +62,7 @@
         @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
         /* Tarjeta translúcida con efecto cristal */
         .card {
-            background:var(--card); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:var(--card); /* Aplica la superficie de tarjeta de la paleta para separar esta unidad del fondo ambiental. */
             border:1px solid var(--border); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius:18px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             padding:22px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
@@ -88,7 +88,7 @@
             gap:10px; /* Introduce separación entre hijos del layout sin añadir margen en los extremos. */
             padding:10px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius:12px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
-            background:#04070f; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:#04070f; /* Dibuja cada commit neutro sobre un fondo casi negro para que destaque al clasificarlo. */
             border:1px solid rgba(255,255,255,.12); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             margin-bottom:8px; /* Reserva separación exterior respecto a los bloques vecinos sin aumentar su relleno. */
             font-family:'Fira Code',monospace; /* Establece la tipografía y sus alternativas locales para mantener legible la interfaz sin red. */
@@ -97,16 +97,16 @@
         /* Estado visual de commit con fallo (bad) */
         .commit.bad {
             border-color:var(--err); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
-            background:rgba(248,113,113,.1); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(248,113,113,.1); /* Ti?e de coral la revisi?n que conserva el fallo reproducido. */
         }
         /* Estado visual de commit funcional (good) */
         .commit.good {
             border-color:var(--ok); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
-            background:rgba(16,185,129,.1); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(16,185,129,.1); /* Ti?e de esmeralda la revisi?n en la que la prueba pasa. */
         }
         /* Botón neutro base */
         .btn {
-            background:rgba(255,255,255,.08); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(255,255,255,.08); /* Aclara al 8 % la superficie de las acciones neutras del laboratorio. */
             color:#fff; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
             border:1px solid rgba(255,255,255,.16); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             border-radius:9px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
@@ -121,7 +121,7 @@
         }
         /* Botón principal con degradado coral Git */
         .btn-git {
-            background:linear-gradient(135deg,#f05032,#fb923c); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:linear-gradient(135deg,#f05032,#fb923c); /* Une coral y naranja en diagonal para distinguir la acci?n principal. */
             border:none; /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
             color:#070a13; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
         }
@@ -131,12 +131,12 @@
             padding:10px 12px; /* Separa contenido y borde de la caja para mantener cómoda la lectura o la interacción. */
             border-radius:10px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             font-size:.86rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
-            background:rgba(255,255,255,.05); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(255,255,255,.05); /* Aclara ligeramente el panel de retroalimentaci?n en su estado inicial. */
             border:1px solid rgba(255,255,255,.12); /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
         }
         /* Variante verde de éxito */
         .fb.ok {
-            background:rgba(16,185,129,.14); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background:rgba(16,185,129,.14); /* A?ade esmeralda al panel cuando se satisface el criterio de clasificaci?n o traslado. */
             border-color:rgba(16,185,129,.45); /* Actualiza la señal visual del contorno sin cambiar el tamaño de la caja. */
             color:#6ee7b7; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
         }

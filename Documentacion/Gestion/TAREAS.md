@@ -277,3 +277,23 @@ Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
 - H-098 · M05: corregida la promesa de restauración exacta de `git merge --abort`. El laboratorio conserva un árbol limpio como condición inicial. El estado del caso se registra en [AUDITORIAS.md](AUDITORIAS.md).
 - H-099 · M06: corregida la transición de `main` a `rescate` antes de revertir. Verificado en PowerShell y Git Bash con historial, contenido y estado final. [Evidencia](EVIDENCIAS_LABS_GIT.md).
 - Orden de trabajo: primero discrepancias comprobables entre diapositivas, apuntes y retroalimentación. Después, revisión de requisitos y ejercicios por nivel. Al final, auditoría semántica exhaustiva y pruebas en entornos externos o con lector de pantalla.
+
+### Continuación del piloto Git — 2026-12-01
+
+- [x] H-100 · Proyecto 06. La ficha y la guía discrepaban entre M01–12 y M01–13 y faltaba el comando de comprobación del enlace. Se unificó en M01–12, se añadió el comando con la raíz de la copia temporal y se trazaron los criterios a la matriz. PowerShell y Git Bash devolvieron 1 con el destino ausente y 0 al repararlo. Las dos variantes con Git real pasaron. [Auditoría y evidencia](AUDITORIAS.md#h-100--prerrequisitos-y-comprobación-local-del-proyecto-06-2026-12-01)
+- [x] H-101 · Las fichas y guías de P07 y P08 omitían los módulos que preparan sus técnicas. Se añadieron los prerrequisitos y se contrastaron las rúbricas y evidencias por variante. Pasaron las cuatro variantes con Git real y la comprobación de Chrome. La [matriz](MATRIZ_PEDAGOGICA_GIT.md) registra módulos y entregables para los ocho proyectos.
+- [ ] H-081 · Completar la revisión semántica de los archivos pendientes.
+- [ ] H-082 · Ejecutar los casos alojados en un repositorio de práctica con operaciones expresamente autorizadas.
+- [ ] H-083 · Verificar anuncios con lector de pantalla y completar contraste y teclado en los estados pendientes.
+
+### Continuación local del piloto — 2026-12-01
+
+- [x] H-102 · El buscador carecía de anillo visible. Se añadió un contorno de foco y se ajustó el texto de ejemplo en el visor y la terminal. Tab nativo alcanzó los tres campos con contorno visible. Chrome verificó el contraste sobre sus fondos.
+- [x] H-103 · Completar cinco misiones simuladas se presentaba como dominio. El aviso ahora identifica el logro y enlaza al reto de Git real. Pasaron las comprobaciones de 5/5, destino, persistencia y reinicio.
+- [x] H-104 · El borrador aceptaba espacios que el patrón HTML rechazaba. Se unificaron la validación nativa, el aviso y el borrador. Chrome verificó cero, espacios, opcional vacío y número válido.
+- [x] H-105 · Se precisaron 125 comentarios de fondos y las explicaciones del controlador de terminal. Se trasladaron los estilos de ejemplo del diccionario a su hoja CSS. El patrón de comentarios auditado quedó en cero.
+- [x] H-082 · Verificación local autorizada. Pasaron 43 escenarios de Git real, incluidos dos clones, revisión por SHA, integración, validación y etiqueta. Las operaciones alojadas quedan fuera del alcance autorizado de esta ronda.
+- [ ] H-081 · Continúa la revisión semántica integral más allá de los fondos y controladores revisados.
+- [ ] H-083 · El barrido inicial del árbol de accesibilidad cubrió 52 vistas. Las 499 muestras comparables pasaron el criterio de contraste. Quedan las composiciones complejas, otros estados interactivos y los anuncios con lector de pantalla real.
+
+[Auditoría y resultados de las pruebas](AUDITORIAS.md)

@@ -13,6 +13,32 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const overflows = [];
     const pathOf = link => link ? decodeURIComponent(new URL(link.href).pathname) : null;
 
+    /** Calcula el contraste de dos colores RGB opacos serializados por Chrome. */
+    function contrast(foreground, background) {
+        const luminance = color => {
+            const channels = color.match(/\d+(?:\.\d+)?/g).slice(0, 3).map(value => Number(value) / 255);
+            const linear = channels.map(value => value <= 0.04045
+                ? value / 12.92
+                : ((value + 0.055) / 1.055) ** 2.4);
+            return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+        };
+        const colors = [luminance(foreground), luminance(background)];
+        return (Math.max(...colors) + 0.05) / (Math.min(...colors) + 0.05);
+    }
+
+    /** Comprueba los estilos calculados de los campos de entrada sobre sus fondos sólidos. */
+    function checkTextField(label, selector) {
+        const input = get(selector);
+        input.focus();
+        const style = browser().getComputedStyle(input);
+        const placeholder = browser().getComputedStyle(input, '::placeholder');
+        check('Git: ' + label + ' tiene foco visible', page().activeElement === input &&
+            style.outlineStyle === 'solid' && Number.parseFloat(style.outlineWidth) >= 2 &&
+            contrast(style.outlineColor, style.backgroundColor) >= 3);
+        check('Git: ' + label + ' tiene texto de ejemplo legible', placeholder.opacity === '1' &&
+            contrast(placeholder.color, style.backgroundColor) >= 4.5);
+    }
+
     /** Comprueba las posiciones reales sin depender de cómo Chrome serializa las pistas CSS. */
     function checkAssessmentColumns(label, container, selector, columns) {
         const cards = [...container.querySelectorAll(selector)].map(node => node.getBoundingClientRect());
@@ -148,6 +174,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     delete browser().navigator.clipboard;
     const documents = [...page().querySelectorAll('#docList button')].map(button => button.querySelector('strong').textContent);
     check('Git: 13 guías en el visor', documents.length === 13);
+    checkTextField('buscador de apuntes', '#docSearch');
     const secondDoc = page().querySelectorAll('#docList button')[1];
     secondDoc.focus();
     secondDoc.click();
@@ -304,7 +331,16 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await go(course + 'Intermedio/08-pull-requests-y-colaboracion/index.html');
     check('Git: el borrador de PR no inventa pruebas aprobadas', read('#prPreview').includes('[ ]'));
     value('#prIssue', '0');
-    check('Git: el borrador de PR omite un issue inválido', !read('#prPreview').includes('Closes #'));
+    check('Git: el borrador de PR omite un issue inválido',
+        !read('#prPreview').includes('Closes #') && get('#prIssue').getAttribute('aria-invalid') === 'true');
+    value('#prIssue', ' 25 ');
+    check('Git: la validación del issue con espacios coincide con el patrón del campo',
+        get('#prIssue').validity.patternMismatch && get('#prIssue').getAttribute('aria-invalid') === 'true' &&
+        read('#prHint').includes('sin espacios') && !read('#prPreview').includes('Closes #'));
+    value('#prIssue', '');
+    check('Git: dejar vacío el issue opcional limpia el aviso sin añadir un cierre',
+        !get('#prIssue').validity.patternMismatch && get('#prIssue').getAttribute('aria-invalid') === 'false' &&
+        read('#prHint') === '' && !read('#prPreview').includes('Closes #'));
     value('#prIssue', '25');
     click('#prVerified');
     check('Git: el borrador distingue un resultado declarado y vincula el issue válido',
@@ -344,6 +380,12 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
 
     await go(course + 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html');
     await responsive('terminal interactiva');
+    checkTextField('comando de la terminal simulada', '#cmdInput');
+    checkTextField('filtro del diccionario de comandos', '#dictSearch');
+    const runButton = browser().getComputedStyle(get('#cmdForm button[type="submit"]'));
+    const gradientStops = runButton.backgroundImage.match(/rgb\([^)]*\)/g) || [];
+    check('Git: Ejecutar conserva contraste en los extremos del degradado',
+        gradientStops.length === 2 && gradientStops.every(stop => contrast(runButton.color, stop) >= 4.5));
     const terminal = cmd => { value('#cmdInput', cmd); submit('#cmdForm'); };
     click('#resetTerminal');
     terminal('git init');
@@ -355,6 +397,13 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     terminal('git switch -c feat/ui');
     terminal('git log');
     check('Git: la terminal completa cinco misiones', read('#missionCount') === '5/5');
+    const resultLink = get('#winBanner a');
+    check('Git: el resultado de la simulación dirige al reto con Git real',
+        browser().getComputedStyle(get('#winBanner')).display !== 'none' &&
+        read('#winBanner').includes('misiones del simulador') &&
+        resultLink?.hash === '#reto-autonomo' && get('#reto-autonomo') !== null &&
+        browser().getComputedStyle(resultLink).textDecorationLine.includes('underline') &&
+        browser().getComputedStyle(resultLink).color === browser().getComputedStyle(get('#winBanner')).color);
     await navigate(() => browser().location.reload());
     check('Git: terminal conserva el progreso tras recargar', read('#missionCount') === '5/5');
     click('#resetTerminal');

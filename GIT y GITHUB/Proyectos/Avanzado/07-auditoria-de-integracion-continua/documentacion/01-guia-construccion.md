@@ -4,6 +4,8 @@
 
 ## Preparación
 
+**Prerrequisitos:** Módulos 02, 04, 08 y 12. Practicarás commits, ramas, revisión y diagnóstico de CI por SHA.
+
 En una copia temporal del curso, verifica Git y Node.js 22. Usa el validador preparado, sin programarlo. No modifiques el original.
 
 Ejecuta cada comando individualmente en PowerShell o Git Bash. Usa carpetas desechables y datos ficticios. [Preparación segura](../../../../Laboratorios/index.html#preparacion).

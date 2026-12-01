@@ -22,19 +22,20 @@
 
     // Construye un borrador Markdown seguro a partir de los controles locales del formulario.
     function renderPreview() {
-        // Recorta espacios del número de issue; un campo vacío significa PR sin issue enlazado.
-        const number = issue.value.trim();
-        // Verifica mediante expresión regular que el número sea entero positivo (1 o mayor).
-        const validNumber = /^[1-9][0-9]*$/.test(number);
+        // Lee el texto exacto. El campo vacío significa que el borrador no enlaza un issue.
+        const number = issue.value;
+        // Consulta el mismo patrón HTML que usa el navegador para evaluar la validez nativa del campo.
+        const invalidNumber = issue.validity.patternMismatch;
         // Traduce el estado de la casilla en una tarea Markdown marcada o pendiente.
         const evidence = verified.checked ? '[x] Cambio revisado y probado' : '[ ] Revisar y probar el cambio';
-        // Añade la cláusula Closes #N únicamente cuando el número es válido.
-        const closes = validNumber ? '\n\nCloses #' + number : '';
-        // Muestra aviso no bloqueante si el usuario escribió algo que no es un entero positivo.
-        // El atributo informa el mismo error que el mensaje asociado mediante aria-describedby.
-        issue.setAttribute('aria-invalid', String(Boolean(number && !validNumber)));
-        // Mantiene el aviso visible sincronizado con aria-invalid; vacío es un valor permitido.
-        hint.textContent = number && !validNumber ? 'Escribe un número positivo o deja el campo vacío.' : '';
+        // Añade Closes #N solo si hay un número y cumple el patrón.
+        const closes = number && !invalidNumber ? '\n\nCloses #' + number : '';
+        // Refleja el mismo error que el mensaje asociado mediante aria-describedby.
+        issue.setAttribute('aria-invalid', String(invalidNumber));
+        // Explica cómo resolver el error en la región de estado sin bloquear la edición del resto del borrador.
+        const hintText = invalidNumber ? 'Escribe un número entero positivo sin espacios o deja el campo vacío.' : '';
+        // Escribe solo cuando cambia el mensaje para evitar anuncios repetidos al editar otros campos.
+        if (hint.textContent !== hintText) hint.textContent = hintText;
         // Usa textContent para mantener el borrador como texto plano literal (previene XSS en DOM).
         preview.textContent = '## ' + (title.value.trim() || 'Título del PR') +
             '\n\n### Resumen\n- Describe el cambio y por qué se propone.\n\n### Pruebas\n- ' + evidence + closes;

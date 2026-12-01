@@ -108,7 +108,9 @@
             const done = progress.filter(Boolean).length;
             // Muestra el numerador y el total para que el progreso tenga una escala comprensible.
             document.getElementById('missionCount').textContent = done + '/' + missions.length;
+            // Convierte la proporción de misiones satisfechas en el ancho porcentual del relleno.
             document.getElementById('progressFill').style.width = (100 * done / missions.length) + '%';
+            // Revela el enlace al reto de terminal real cuando las cinco condiciones del simulador se cumplen.
             document.getElementById('winBanner').style.display = done === missions.length ? 'block' : 'none';
             // Agrupa los datos del repositorio necesarios para predecir el efecto del siguiente comando.
             liveState.textContent = [
@@ -122,6 +124,7 @@
 
         /** Procesa un comando ingresado, actualiza el historial y refleja la salida en consola y panel lateral. */
         function runCommand(command) {
+            // Recuerda incluso órdenes rechazadas para que el estudiante pueda recuperarlas y corregirlas con las flechas.
             commandHistory.push(command);
             // Deja el cursor después de la última entrada para que la primera flecha hacia arriba recupere la más reciente.
             cursor = commandHistory.length;
@@ -129,14 +132,15 @@
             if (command === 'clear') {
                 // Elimina las líneas de la consola sin modificar commits, índice o historial de teclas.
                 termOut.replaceChildren();
-                // Termina esta ruta porque la condición previa impide continuar.
+                // Evita pasar clear al modelo porque solo limpia la presentación.
                 return;
             }
+            // Hace visible la orden antes del resultado para poder comparar causa y efecto en la salida.
             printLine('$ ' + command, '#38bdf8');
             // Help responde desde los comandos de esta práctica sin escribir en el índice.
             if (command === 'help') {
                 printLine('Comandos: git init; git status -s; git add . o ruta; git diff --cached; git rm --cached ruta; git restore --staged -- ruta; git commit -m "mensaje"; git log; git branch; git switch -c rama; git switch rama; git switch --detach c001.');
-                // Termina esta ruta porque la condición previa impide continuar.
+                // Help termina aquí porque la ayuda pertenece a la interfaz y no al repositorio simulado.
                 return;
             }
             // Envía la orden solo al simulador y recibe el estado y la explicación del intento.
@@ -145,7 +149,9 @@
             state = result.state;
             // Los intentos rechazados se muestran en la terminal sin guardarlos como decisiones de la práctica.
             if (result.ok) save(command);
+            // El mensaje explica el resultado en texto y el tono rosado destaca el rechazo.
             printLine(result.message, result.ok ? '#e2e8f0' : '#fca5a5');
+            // Vuelve a calcular las misiones y el estado visible a partir del modelo resultante.
             renderUI();
         }
 
@@ -271,7 +277,7 @@
                     <code>${item.cmd}</code>
                     <span class="dict-risk risk-${item.risk}">Impacto: ${item.impact} · Riesgo ${item.risk === "low" ? "Bajo" : item.risk === "med" ? "Medio" : "Alto"}</span>
                     <p>${item.desc}</p>
-                    <p style="color:#94a3b8;font-family:'Fira Code',monospace;font-size:.78rem;">Ej: ${item.ex}</p>
+                    <p class="dict-example">Ej: ${item.ex}</p>
                 </article>
             `).join("");
         }

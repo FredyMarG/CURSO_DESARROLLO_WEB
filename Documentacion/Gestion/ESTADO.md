@@ -393,3 +393,9 @@ La continuación empezó en `b48026f` con árbol limpio. El código verificado t
 Se excluyeron de la comparación las dos navegaciones nuevas al índice de evaluaciones. Ambos recorridos usaron Chrome headless con reloj virtual y resolución externa bloqueada. Las medianas de solicitudes y nodos son estables. Los dos ejemplos transfieren más bytes y los tiempos observados no acreditan una mejora de velocidad.
 
 El seguimiento por apartado, el alcance de las muestras y las condiciones de H-081 a H-083 constan en [AUDITORIAS.md](AUDITORIAS.md) y [TAREAS.md](TAREAS.md).
+
+### Piloto Git — revisión local del 1 de diciembre de 2026
+
+La ronda continuó en `main` sobre `999039d`. Las validaciones pasan con 48 pruebas de validadores, progreso y curso, 43 escenarios de Git real y 974 comprobaciones de Chrome. El contraste de las 499 muestras iniciales con fondo resoluble y la estructura del árbol de accesibilidad de las 52 vistas pasaron en los casos medidos. El visor, la terminal y el constructor de PR recibieron las correcciones H-102 a H-105. La revisión de H-082 se acotó al proyecto local por indicación del propietario. H-081 y H-083 conservan las verificaciones pendientes especificadas en la auditoría.
+
+[Auditoría](AUDITORIAS.md) · [Estado de tareas](TAREAS.md)

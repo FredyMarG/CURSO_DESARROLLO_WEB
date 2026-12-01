@@ -199,10 +199,9 @@ Resolves #7</code></pre>
                 <div class="git-sim-grid">
       <!-- Las etiquetas identifican los campos sin depender de los ejemplos iniciales. -->
       <label>Título del PR <input id="prTitle" value="feat: agrega filtro de tareas completadas" class="git-sim-control"></label>
-      <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
-      <!-- label envuelve el input y proporciona su nombre accesible; inputmode sugiere teclado numérico, pattern define la forma válida y aria-describedby enlaza la explicación de prHint. -->
-      <label>Número de issue <input id="prIssue" type="text" inputmode="numeric" pattern="[1-9][0-9]*" value="14" aria-describedby="prHint" class="git-sim-control"></label>
-      <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
+      <!-- label envuelve el campo para darle nombre. inputmode sugiere un teclado numérico y pattern define la sintaxis que consulta el controlador. aria-describedby vincula el aviso al campo. -->
+      <label>Número de issue (opcional) <input id="prIssue" type="text" inputmode="numeric" pattern="[1-9][0-9]*" value="14" aria-describedby="prHint" class="git-sim-control"></label>
+      <!-- El texto de la etiqueta se puede pulsar para activar la casilla y queda disponible como nombre accesible. -->
       <label><input id="prVerified" type="checkbox"> He revisado y probado el cambio</label>
     </div>
     <p id="prHint" role="status"></p>

@@ -30,15 +30,15 @@
             height: 10px; /* Controla la altura de la caja para reservar sitio al contenido o la decoración. */
         }
         ::-webkit-scrollbar-track {
-            background: #070a13; /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: #070a13; /* Iguala el carril al fondo oscuro para que se distinga el control desplazable. */
         }
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, rgba(240, 80, 50, 0.7), rgba(251, 146, 60, 0.65)); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: linear-gradient(180deg, rgba(240, 80, 50, 0.7), rgba(251, 146, 60, 0.65)); /* Pinta el control desplazable de coral a naranja a lo largo del eje vertical. */
             border-radius: 999px; /* Redondea el contorno y relaciona la pieza con otras del mismo tipo. */
             border: 2px solid #070a13; /* Delimita el área con un contorno que ayuda a distinguirla de sus vecinas. */
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, #f05032, #fb923c); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: linear-gradient(180deg, #f05032, #fb923c); /* Aumenta a opacos ambos extremos del degradado al apuntar al control desplazable. */
         }
 
         /* Reinicio global de márgenes, rellenos y modelo de caja */
@@ -71,13 +71,13 @@
         }
         /* Halo superior izquierdo en color coral Git */
         .glow-1 {
-            background: var(--git); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: var(--git); /* Usa el coral de Git como color del primer halo que difumina .glow. */
             top: -140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
             left: -140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
         }
         /* Halo inferior derecho en tono cian */
         .glow-2 {
-            background: var(--cyan); /* Dibuja la superficie sobre la que se leen los controles o estados del componente. */
+            background: var(--cyan); /* Contrapone un halo cian al del acento coral para distinguir ambos extremos de la p?gina. */
             bottom: -140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
             right: -140px; /* Fija la distancia respecto al borde correspondiente del contexto de posicionamiento. */
         }

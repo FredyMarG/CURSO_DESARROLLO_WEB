@@ -154,7 +154,7 @@ flowchart LR
 
 ## Modalidades semiguiada y autónoma — Entrega profesional y auditoría de CI
 
-**Prerrequisitos:** Módulos 01–13. Usa validadores preparados; no se exige programarlos.
+**Prerrequisitos:** Módulos 01–12. Para comprobar enlaces en las modalidades semiguiada y autónoma, usa Node.js y el comprobador del módulo 12.
 
 **Contexto profesional:** Un equipo publica un manual versionado. Una propuesta rompe un enlace, aparece un archivo sensible ficticio y una corrección urgente debe llegar después de la entrega.
 
@@ -165,6 +165,14 @@ Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica o
 ### Modalidad semiguiada
 
 En una copia temporal prepara un cambio, comprueba archivos rastreados y ejecuta un validador existente. Provoca un enlace roto, registra el fallo y corrígelo. Clasifica el incremento de versión, revisa el cambio y etiqueta la revisión validada.
+
+Desde la raíz de `CURSO_DESARROLLO_WEB`, ejecuta este comando en PowerShell o en Git Bash. Sustituye `RUTA_ABSOLUTA_DE_LA_COPIA_TEMPORAL` por la ruta de la práctica.
+
+```text
+node scripts/check-links.cjs --root "RUTA_ABSOLUTA_DE_LA_COPIA_TEMPORAL"
+```
+
+Para reproducir el fallo, incluye en `index.html` un enlace local a `manual.html` antes de crear ese destino. Conserva la salida que identifica el enlace roto y el código 1. Tras reparar e integrar el cambio, vuelve a ejecutar el comando y conserva el código 0 junto con el SHA de esa revisión.
 
 ### Pistas progresivas
 

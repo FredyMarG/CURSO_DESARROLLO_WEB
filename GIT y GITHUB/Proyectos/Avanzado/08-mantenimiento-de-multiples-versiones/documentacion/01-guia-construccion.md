@@ -4,6 +4,8 @@
 
 ## Preparación
 
+**Prerrequisitos:** Módulos 03–05, 09–10 y 13. Practicarás publicación, ramas, conflictos, etiquetas, `worktree`, `cherry-pick` e inspección de árboles.
+
 Crea un repositorio temporal con git init -b main e identidad local ficticia. Crea manual.txt con una errata y version.txt con 1.0.0; confirma ambos.
 
 Ejecuta cada comando individualmente en PowerShell o Git Bash. Usa carpetas desechables y datos ficticios. [Preparación segura](../../../../Laboratorios/index.html#preparacion).

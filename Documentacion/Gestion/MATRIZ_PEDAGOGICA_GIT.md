@@ -184,6 +184,24 @@ Cada ficha tiene tres pistas graduadas y una solución separada para su reto. La
 
 Las variantes de los ocho proyectos y los doce retos del centro se registran individualmente en [EVIDENCIAS_LABS_GIT.md](EVIDENCIAS_LABS_GIT.md). Las decisiones argumentadas y el dominio del estudiante requieren revisar sus propias entregas.
 
+| Proyecto | Módulos aplicados | Evidencia que entrega el estudiante |
+| --- | --- | --- |
+| 01 · Repositorio personal | M01–04 · configuración, commits, remoto y fusión | La copia inicial y el segundo clon coinciden en la revisión entregada. El borrador queda fuera del historial. |
+| 02 · Inspector de reglas y mensajes | M02 y M09 · exclusión, índice, mensajes y SemVer | Identifica el patrón efectivo, comprueba el archivo retirado del índice y justifica tres incrementos de versión. |
+| 03 · Flujos | M04–05 y M09 · ramas, integración y versiones | Ambas ramas incorporan el parche. La entrega urgente excluye la mejora pendiente y su etiqueta verifica el contenido. |
+| 04 · Colaboración | M03–05 y M08 · remotos, conflictos y revisión | Compara los SHA publicados antes y después de la corrección. El merge incorpora la revisión comprobada. |
+| 05 · Recuperación | M06–07 y M10 · recuperación, historia y diagnóstico | Identifica el primer fallo, conserva la referencia de respaldo y demuestra la recuperación del borrador o el traslado del parche. |
+| 06 · Flujo GitHub completo | M01–12 · detalle por criterio en la tabla siguiente | Integra ambos aportes, verifica la entrega por SHA y publica una corrección trazable. |
+| 07 · Auditoría de CI | M02, M04, M08 y M12 · commits, ramas, checks y diagnóstico de CI | Identifica los SHA de línea base, fallo y reparación. Conserva los códigos de salida, el diff y el diagnóstico. |
+| 08 · Mantenimiento de versiones | M03–05, M09–10 y M13 · remotos, ramas, etiquetas, árboles de trabajo y objetos de árbol | Los dos árboles reciben la corrección. Un clon verifica las cuatro etiquetas y que la novedad pertenece a 2.x. |
+
+| Proyecto 06 · Flujo GitHub completo | Módulo que prepara la competencia | Evidencia que entrega el estudiante |
+| --- | --- | --- |
+| Preparación y exclusión | M02 y M11 · índice, reglas de exclusión y archivos sensibles | La regla se identifica con `git check-ignore -v` y la ruta ficticia está ausente de `git ls-files`. |
+| Revisión e integración | M03–05 y M08 · remotos, ramas, conflictos y revisión | El historial conserva ambos aportes y el informe justifica la estrategia de integración. |
+| Publicación y recuperación | M06 y M09 · revert, versiones y etiquetas | Las etiquetas publicadas resuelven a revisiones distintas. El commit inverso recupera el contenido y conserva el historial. |
+| Verificación de la entrega | M12 · ejecución local de validadores y evidencia de CI por SHA | El comprobador detecta el enlace roto. La revisión integrada pasa la misma comprobación y el SHA coincide con la revisión etiquetada. |
+
 
 ## Lectura y reconstrucción del código del curso piloto
 
