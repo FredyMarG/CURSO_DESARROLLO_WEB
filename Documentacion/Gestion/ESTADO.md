@@ -449,3 +449,15 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 - **Limitaciones externas registradas:**
   - **H-082:** operaciones alojadas en GitHub (PR web, protección de ramas, Actions en servidor y Releases) requieren cuenta y repositorio de práctica autorizado; todas las prácticas *offline* y remotos `--bare` locales están verificados.
   - **H-083:** la auditoría automatizada en Chrome acredita estructura ARIA, regiones `status`, foco visible y reflujo (`320`–`1920` px); la escucha interactiva con lector de pantalla real (Narrador/NVDA) queda sujeta a verificación manual en sesión interactiva.
+
+
+### Conciliación integral y cierre por módulos sobre `9d85fed` (2026-12-01)
+
+- **SHA de referencia:** `9d85fedbc4c08f7e919fe8fb9327bc8e74e23de8` (`main`, CI `46715074739` aprobada en GitHub Actions; elimina BOM UTF-8 en M04).
+- **H-081 (Cerrado):** completada la verificación semántica, pedagógica y de comentarios en los `135` archivos del curso (`52` HTML, `20` CSS, `28` JS propios + `docs-data.js`, `13` apuntes `.md`, `22` ejercicios, `8` proyectos, `1` centro de laboratorios y `4` archivos de evaluaciones), con `0` comentarios genéricos (`git-pilot-audit.cjs`) y enlaces curriculares alineados (`H-127`).
+- **H-083 (Automatizado completo / Pendiente manual auditivo):** auditoría Chrome sobre las **`52/52` vistas** de `GIT y GITHUB/` con **`0` incidencias** de contraste WCAG 2.1 AA (`>= 4.5:1` texto normal / `>= 3.0:1` grande), `0` controles interactivos sin nombre accesible, `0` `tabindex > 0` y `1364/1364` comprobaciones funcionales/responsivas (`320`–`1920` px). Queda documentada la guía manual de lector de pantalla real (Narrador/NVDA) en [AUDITORIAS.md](AUDITORIAS.md).
+- **H-082 (Bloqueo externo vigente):** las operaciones alojadas en GitHub (PR web, reglas de rama, Secret Scanning/Push Protection, Actions en *runners* de GitHub y Releases web) se mantienen como bloqueo externo por falta de cuenta y repositorio de práctica autorizado; no se presentan pruebas locales `--bare` como operaciones web de GitHub.
+- **Estado individual de los 13 módulos frente al Estándar Maestro V1.0:**
+  - **Cerrados integralmente (alcance local/*offline* completo):** `M01`, `M02`, `M04`, `M05`, `M06`, `M07`, `M10`, `M13`.
+  - **Completos en entorno local/simulado, pendientes de H-082 (bloqueo externo GitHub alojado):** `M03`, `M08`, `M09`, `M11`, `M12`.
+- **Estado del curso:** técnicamente y pedagógicamente completo en todo el alcance local y simulado; la declaración de cierre definitivo con etiqueta queda condicionada únicamente a la prueba auditiva manual con lector de pantalla (`H-083`), el entorno autorizado de GitHub (`H-082`) y la confirmación de GitHub Actions sobre el SHA final.

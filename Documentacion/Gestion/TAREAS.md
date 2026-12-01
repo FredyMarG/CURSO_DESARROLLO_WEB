@@ -389,3 +389,13 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Batería completa de validación:** `check-links` (`0` errores), `validate-catalog` (`192` entradas, `0` errores), `check-frontend-syntax` (`0` errores), `validators.test.cjs` (`15/15`), `progress.test.cjs` (`5/5`), `git-course.test.cjs` (`30/30`), `git-labs.test.cjs` (`46/46`), `browser-smoke --git` (`1364/1364`), `browser-smoke` (`24/24`).
 - [ ] **H-082 (bloqueo externo):** prácticas en repositorio alojado de GitHub pendientes de cuenta/repositorio de práctica autorizado.
 - [ ] **H-083 (limitación de entorno):** escucha interactiva con lector de pantalla real (Narrador/NVDA) pendiente de prueba manual por el propietario.
+
+
+### Conciliación y cierre por módulos sobre `9d85fed` — 2026-12-01
+
+- [x] **Conciliación `9d85fed`:** incorporado `9d85fedbc4c08f7e919fe8fb9327bc8e74e23de8` (CI `46715074739` aprobada) en `ESTADO.md`, `TAREAS.md` y `AUDITORIAS.md`.
+- [x] **H-081 (Cerrado):** verificación semántica, pedagógica y de comentarios completada en `135/135` archivos (`0` comentarios genéricos, `52` HTML, `20` CSS, `28` JS propios, `13` apuntes, `22` ejercicios, `8` proyectos).
+- [x] **H-083 (Automatizado `52/52` vistas):** `0` fallos de contraste WCAG 2.1 AA, `0` controles sin nombre accesible, `0` `tabindex > 0`, `1364/1364` en `browser-smoke.cjs --git` sobre `9d85fed`.
+- [x] **Cierre explícito de módulos locales (`8/13`):** `M01`, `M02`, `M04`, `M05`, `M06`, `M07`, `M10` y `M13` cerrados bajo el Estándar Maestro V1.0.
+- [ ] **Módulos con dependencia externa (`M03`, `M08`, `M09`, `M11`, `M12` — `H-082`):** completos en Git local/`--bare`/simulador; pendientes únicamente de validación en repositorio alojado autorizado de GitHub.
+- [ ] **H-083 (Manual del propietario):** ejecutar recorrido auditivo con Narrador (`Ctrl+Win+Enter`) o NVDA y registrar los anuncios reales de foco, error, copia, cambio de versión y aprobación.
