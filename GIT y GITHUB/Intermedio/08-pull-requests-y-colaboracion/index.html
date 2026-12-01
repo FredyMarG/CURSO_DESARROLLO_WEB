@@ -255,11 +255,31 @@ Resolves #7</code></pre>
         <!-- SLIDE 10: LABORATORIO -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Pull Requests y Colaboración">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+                <p class="git-slide-intro">Simula una revisión colaborativa entre dos clones y un remoto <code>--bare</code> en una <strong>carpeta temporal única</strong> antes de integrar un PR:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
+$lab = Join-Path $env:TEMP ("lab-git-m08-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
+Set-Location $lab; git init --bare --initial-branch=main origin.git
+git clone origin.git autor; Set-Location "$lab\autor"
+git config --local user.name "Autor"; git config --local user.email "autor@ejemplo.local"
+Set-Content README.md "base"; git add README.md; git commit -m "chore: base"; git push -u origin main
+git switch -c feat/pr-docs; Set-Content guia.md "guia pr"; git add guia.md; git commit -m "docs: guia pr"; git push -u origin feat/pr-docs
+Set-Location $lab; git clone origin.git revisor; Set-Location "$lab\revisor"
+git fetch origin feat/pr-docs; git log --oneline main..origin/feat/pr-docs
+
+# Git Bash / Linux / macOS (carpeta única con mktemp)
+lab=$(mktemp -d -t lab-git-m08-XXXXXX)
+cd "$lab" &amp;&amp; git init --bare --initial-branch=main origin.git &amp;&amp; git clone origin.git autor
+cd "$lab/autor" &amp;&amp; git config --local user.name "Autor" &amp;&amp; git config --local user.email "autor@ejemplo.local"
+printf "base\n" > README.md &amp;&amp; git add README.md &amp;&amp; git commit -m "chore: base" &amp;&amp; git push -u origin main
+git switch -c feat/pr-docs &amp;&amp; printf "guia pr\n" > guia.md &amp;&amp; git add guia.md &amp;&amp; git commit -m "docs: guia pr" &amp;&amp; git push -u origin feat/pr-docs
+cd "$lab" &amp;&amp; git clone origin.git revisor &amp;&amp; cd "$lab/revisor"
+git fetch origin feat/pr-docs &amp;&amp; git log --oneline main..origin/feat/pr-docs</code></pre>
+                <p class="git-subnote">Resultado esperado: el clon <code>revisor</code> inspecciona exactamente los commits exclusivos de <code>origin/feat/pr-docs</code> sin alterar <code>main</code>. Más bloques en el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
             <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
             <details class="git-optional-box">

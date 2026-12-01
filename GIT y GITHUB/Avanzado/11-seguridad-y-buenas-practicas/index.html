@@ -251,11 +251,30 @@ git tag -v v1.0.0</code></pre>
         <!-- SLIDE 10: LABORATORIO -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Seguridad">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Practica con un <code>.env</code> ficticio en una <strong>carpeta temporal única</strong> siguiendo <a href="../../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Apuntes: Seguridad y Buenas Prácticas</a> o desde el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+                <p class="git-slide-intro">Comprueba exclusión de un <code>.env</code> ficticio con <code>git check-ignore</code> y retiro del índice con <code>git rm --cached</code> en una <strong>carpeta temporal única</strong>:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
+$lab = Join-Path $env:TEMP ("lab-git-m11-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
+Set-Location $lab; git init -b main
+git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
+Set-Content .env "TOKEN=FICTICIO_SIN_VALOR"; git add .env; git commit -m "oops: archivo temporal"
+Set-Content .gitignore ".env"; git add .gitignore; git check-ignore -v --no-index -- .env
+git rm --cached -- .env; git commit -m "chore: deja de rastrear .env"
+git status -s; git log --oneline -- .env
+
+# Git Bash / Linux / macOS (carpeta única con mktemp)
+lab=$(mktemp -d -t lab-git-m11-XXXXXX)
+cd "$lab" &amp;&amp; git init -b main
+git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"
+printf "TOKEN=FICTICIO_SIN_VALOR\n" > .env &amp;&amp; git add .env &amp;&amp; git commit -m "oops: archivo temporal"
+printf ".env\n" > .gitignore &amp;&amp; git add .gitignore &amp;&amp; git check-ignore -v --no-index -- .env
+git rm --cached -- .env &amp;&amp; git commit -m "chore: deja de rastrear .env"
+git status -s &amp;&amp; git log --oneline -- .env</code></pre>
+                <p class="git-subnote">Resultado esperado: <code>.env</code> sigue en disco sin estar en <code>HEAD</code>, pero <code>git log --oneline -- .env</code> demuestra que el commit previo aún lo conserva en el historial (por eso en incidentes reales se revoca/rota primero). Más en <a href="../../Documentacion/index.html?doc=SEGURIDAD%20Y%20BUENAS%20PRACTICAS.md">Apuntes: Seguridad</a> y <a href="../../Laboratorios/index.html">Laboratorios</a>.</p>
             </div>
         </section>
     

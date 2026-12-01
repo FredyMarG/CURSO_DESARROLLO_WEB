@@ -257,11 +257,32 @@ git merge --no-ff feature/carrito</code></pre>
         <!-- SLIDE 10: LABORATORIO -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Ramas y Merge">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+                <p class="git-slide-intro">Crea una <strong>carpeta temporal única</strong>, abre una rama aislada y compara <em>Fast-Forward</em> frente a <code>git merge --no-ff</code> inspeccionando los padres del commit:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
+$lab = Join-Path $env:TEMP ("lab-git-m04-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
+Set-Location $lab; git init -b main
+git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
+Set-Content app.txt "v1"; git add app.txt; git commit -m "chore: base"
+git switch -c feat/cabecera
+Set-Content cabecera.txt "header"; git add cabecera.txt; git commit -m "feat: cabecera"
+git switch main; git merge --no-ff feat/cabecera -m "merge: integra cabecera"
+git log --graph --oneline --all; git show -s --format="%H %P" HEAD
+
+# Git Bash / Linux / macOS (carpeta única con mktemp)
+lab=$(mktemp -d -t lab-git-m04-XXXXXX)
+cd "$lab" &amp;&amp; git init -b main
+git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"
+printf "v1\n" > app.txt &amp;&amp; git add app.txt &amp;&amp; git commit -m "chore: base"
+git switch -c feat/cabecera &amp;&amp; printf "header\n" > cabecera.txt
+git add cabecera.txt &amp;&amp; git commit -m "feat: cabecera"
+git switch main &amp;&amp; git merge --no-ff feat/cabecera -m "merge: integra cabecera"
+git log --graph --oneline --all &amp;&amp; git show -s --format="%H %P" HEAD</code></pre>
+                <p class="git-subnote">Resultado esperado: <code>git show -s --format="%H %P" HEAD</code> muestra dos hashes padres en el commit de merge. Más bloques en el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
             <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
             <details class="git-optional-box">

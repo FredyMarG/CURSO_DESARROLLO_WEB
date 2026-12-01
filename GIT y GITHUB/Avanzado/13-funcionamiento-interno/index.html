@@ -249,11 +249,28 @@ git hash-object a.txt</code></pre>
         <!-- SLIDE 10: LABORATORIO -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Funcionamiento Interno">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Confirma dos archivos con los mismos bytes y verifica la reutilización de blobs con <code>git ls-tree HEAD</code> siguiendo <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Apuntes: Funcionamiento Interno</a> o el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+                <p class="git-slide-intro">Inspecciona <code>HEAD</code>, el árbol del commit y la deduplicación de <em>blobs</em> con comandos <em>plumbing</em> en una <strong>carpeta temporal única</strong>:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
+$lab = Join-Path $env:TEMP ("lab-git-m13-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
+Set-Location $lab; git init -b main
+git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
+Set-Content a.txt "mismo contenido"; Set-Content b.txt "mismo contenido"
+git add a.txt b.txt; git commit -m "chore: dos rutas, un blob"
+git symbolic-ref HEAD; git cat-file -t HEAD; git ls-tree HEAD
+
+# Git Bash / Linux / macOS (carpeta única con mktemp)
+lab=$(mktemp -d -t lab-git-m13-XXXXXX)
+cd "$lab" &amp;&amp; git init -b main
+git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"
+printf "mismo contenido\n" > a.txt &amp;&amp; cp a.txt b.txt
+git add a.txt b.txt &amp;&amp; git commit -m "chore: dos rutas, un blob"
+git symbolic-ref HEAD &amp;&amp; git cat-file -t HEAD &amp;&amp; git ls-tree HEAD</code></pre>
+                <p class="git-subnote">Resultado esperado: <code>git ls-tree HEAD</code> muestra el mismo hash de <em>blob</em> para <code>a.txt</code> y <code>b.txt</code> al tener bytes idénticos. Más detalles en <a href="../../Documentacion/index.html?doc=FUNCIONAMIENTO%20INTERNO.md">Apuntes: Funcionamiento Interno</a> y el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
         </section>
     

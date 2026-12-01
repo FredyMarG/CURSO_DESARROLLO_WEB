@@ -249,11 +249,32 @@ git switch -c rescate &lt;hash&gt;</code></pre>
         <!-- SLIDE 10: LABORATORIO -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Deshacer Cambios y Stash">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+                <p class="git-slide-intro">Practica <code>git stash -u</code>, <code>git reset --hard</code> y recuperación por <code>git reflog</code> en una <strong>carpeta temporal única</strong> sin riesgo:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
+$lab = Join-Path $env:TEMP ("lab-git-m06-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
+Set-Location $lab; git init -b main
+git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
+Set-Content app.txt "v1"; git add app.txt; git commit -m "chore: v1"
+Set-Content app.txt "v2"; git commit -am "feat: v2"
+Set-Content borrador.txt "wip"; git stash -u -m "wip borrador"; git stash list
+git reset --hard HEAD~1; git reflog -n 3
+git reset --hard "HEAD@{1}"; git stash pop; git log --oneline
+
+# Git Bash / Linux / macOS (carpeta única con mktemp)
+lab=$(mktemp -d -t lab-git-m06-XXXXXX)
+cd "$lab" &amp;&amp; git init -b main
+git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"
+printf "v1\n" > app.txt &amp;&amp; git add app.txt &amp;&amp; git commit -m "chore: v1"
+printf "v2\n" > app.txt &amp;&amp; git commit -am "feat: v2"
+printf "wip\n" > borrador.txt &amp;&amp; git stash -u -m "wip borrador" &amp;&amp; git stash list
+git reset --hard HEAD~1 &amp;&amp; git reflog -n 3
+git reset --hard "HEAD@{1}" &amp;&amp; git stash pop &amp;&amp; git log --oneline</code></pre>
+                <p class="git-subnote">Resultado esperado: <code>git reflog</code> conserva el hash previo al reset y <code>git stash pop</code> restaura <code>borrador.txt</code>. Más bloques en el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
             <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
             <details class="git-optional-box">

@@ -260,11 +260,26 @@ jobs:
         <!-- SLIDE 10: LABORATORIO -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: GitHub Actions">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Reproduce los validadores reales del curso y observa su código de salida en <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Apuntes: GitHub Actions y CI/CD</a> o practica con el simulador de entregas del <a href="../../Proyectos/Avanzado/06-flujo-github-completo/index.html">Proyecto 06</a>.</p>
+                <p class="git-slide-intro">Reproduce localmente el validador de enlaces del curso sobre una <strong>carpeta temporal única</strong> (requiere Node.js 22+) para observar el código de salida <code>1</code> al fallar y <code>0</code> al corregir:</p>
+                <pre class="code-box"><code># Windows PowerShell (desde la raíz del curso)
+$tmp = Join-Path $env:TEMP ("lab-ci-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $tmp -ErrorAction Stop | Out-Null
+Set-Content "$tmp\index.html" '&lt;a href="detalle.html"&gt;Detalle&lt;/a&gt;'
+node scripts/check-links.cjs --root $tmp; Write-Output "Codigo fallo: $LASTEXITCODE"
+Set-Content "$tmp\detalle.html" '&lt;p&gt;OK&lt;/p&gt;'
+node scripts/check-links.cjs --root $tmp; Write-Output "Codigo ok: $LASTEXITCODE"
+
+# Git Bash / Linux / macOS (desde la raíz del curso)
+tmp=$(mktemp -d -t lab-ci-XXXXXX)
+printf '&lt;a href="detalle.html"&gt;Detalle&lt;/a&gt;\n' > "$tmp/index.html"
+node scripts/check-links.cjs --root "$tmp" || echo "Codigo fallo: $?"
+printf '&lt;p&gt;OK&lt;/p&gt;\n' > "$tmp/detalle.html"
+node scripts/check-links.cjs --root "$tmp" &amp;&amp; echo "Codigo ok: $?"</code></pre>
+                <p class="git-subnote">Resultado esperado: el primer análisis devuelve código distinto de cero por enlace roto y el segundo devuelve <code>0</code> al crear <code>detalle.html</code>. Más en <a href="../../Documentacion/index.html?doc=GITHUB%20ACTIONS%20Y%20CI.md">Apuntes: GitHub Actions y CI/CD</a> y el <a href="../../Proyectos/Avanzado/06-flujo-github-completo/index.html">Proyecto 06</a>.</p>
             </div>
         </section>
     

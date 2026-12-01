@@ -266,11 +266,36 @@ git cherry-pick --continue   # o git cherry-pick --abort</code></pre>
         <!-- SLIDE 10: LABORATORIO -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Git Avanzado">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Ejecuta el laboratorio real de <code>bisect run</code> y <code>worktree</code> en una <strong>carpeta temporal única</strong> siguiendo los pasos de la guía en <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes: Git Avanzado</a> o copia comandos desde el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+                <p class="git-slide-intro">Aísla una regresión con <code>git bisect</code> y abre un segundo árbol con <code>git worktree</code> en una <strong>carpeta temporal única</strong>:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
+$lab = Join-Path $env:TEMP ("lab-git-m10-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
+Set-Location $lab; git init -b main
+git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
+Set-Content estado.txt "OK"; git add estado.txt; git commit -m "c1: ok"
+$good = git rev-parse HEAD
+Set-Content estado.txt "OK2"; git commit -am "c2: ok"
+Set-Content estado.txt "ERROR"; git commit -am "c3: fallo"
+Set-Content estado.txt "ERROR2"; git commit -am "c4: sigue fallo"
+git bisect start HEAD $good; Get-Content estado.txt; git bisect reset
+git worktree add ../hotfix-m10 -b hotfix; git worktree list; git worktree remove ../hotfix-m10
+
+# Git Bash / Linux / macOS (carpeta única con mktemp)
+lab=$(mktemp -d -t lab-git-m10-XXXXXX)
+cd "$lab" &amp;&amp; git init -b main
+git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"
+printf "OK\n" > estado.txt &amp;&amp; git add estado.txt &amp;&amp; git commit -m "c1: ok"
+good=$(git rev-parse HEAD)
+printf "OK2\n" > estado.txt &amp;&amp; git commit -am "c2: ok"
+printf "ERROR\n" > estado.txt &amp;&amp; git commit -am "c3: fallo"
+printf "ERROR2\n" > estado.txt &amp;&amp; git commit -am "c4: sigue fallo"
+git bisect start HEAD "$good" &amp;&amp; cat estado.txt &amp;&amp; git bisect reset
+git worktree add ../hotfix-m10 -b hotfix &amp;&amp; git worktree list &amp;&amp; git worktree remove ../hotfix-m10</code></pre>
+                <p class="git-subnote">Resultado esperado: <code>git bisect reset</code> devuelve a <code>main</code> tras inspeccionar el commit candidato y <code>git worktree list</code> muestra ambos árboles antes de retirar <code>hotfix-m10</code>. Más detalles en <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes: Git Avanzado</a> y el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
         </section>
     

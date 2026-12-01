@@ -261,11 +261,35 @@ git log --oneline --left-right HEAD...origin/main</code></pre>
         <!-- SLIDE 10: LABORATORIO -->
         <section class="slide" data-slide="10" data-lab="true" data-title="Laboratorio: Repositorios Remotos y GitHub">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA INMEDIATA</span>
-                <h2 class="slide-title">🧪 Laboratorio Interactivo</h2>
+                <span class="slide-kicker">DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL</span>
+                <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Practica los comandos de este módulo en una <strong>carpeta temporal única</strong> (sin alterar el repositorio principal ni tu configuración global). Puedes copiar los comandos del <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
+                <p class="git-slide-intro">Crea un remoto <code>--bare</code> y dos clones en una <strong>carpeta temporal única</strong> para practicar <code>push</code>, <code>fetch</code> y <code>--left-right</code> sin conexión ni afectar tu configuración global:</p>
+                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
+$lab = Join-Path $env:TEMP ("lab-git-m03-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
+Set-Location $lab
+git init --bare --initial-branch=main origin.git
+git clone origin.git clon-a
+Set-Location "$lab\clon-a"
+git config --local user.name "Dev A"; git config --local user.email "a@ejemplo.local"
+Set-Content README.md "base"; git add README.md; git commit -m "chore: base"; git push -u origin main
+Set-Location $lab; git clone origin.git clon-b; Set-Location "$lab\clon-b"
+git config --local user.name "Dev B"; git config --local user.email "b@ejemplo.local"
+Add-Content README.md "avance b"; git commit -am "feat: avance b"; git push origin main
+Set-Location "$lab\clon-a"; git fetch origin; git rev-list --left-right --count HEAD...origin/main
+
+# Git Bash / Linux / macOS (carpeta única con mktemp)
+lab=$(mktemp -d -t lab-git-m03-XXXXXX)
+cd "$lab" &amp;&amp; git init --bare --initial-branch=main origin.git &amp;&amp; git clone origin.git clon-a
+cd "$lab/clon-a" &amp;&amp; git config --local user.name "Dev A" &amp;&amp; git config --local user.email "a@ejemplo.local"
+printf "base\n" > README.md &amp;&amp; git add README.md &amp;&amp; git commit -m "chore: base" &amp;&amp; git push -u origin main
+cd "$lab" &amp;&amp; git clone origin.git clon-b &amp;&amp; cd "$lab/clon-b"
+git config --local user.name "Dev B" &amp;&amp; git config --local user.email "b@ejemplo.local"
+printf "avance b\n" >> README.md &amp;&amp; git commit -am "feat: avance b" &amp;&amp; git push origin main
+cd "$lab/clon-a" &amp;&amp; git fetch origin &amp;&amp; git rev-list --left-right --count HEAD...origin/main</code></pre>
+                <p class="git-subnote">Resultado esperado: <code>clon-b</code> hereda <code>main</code> del remoto <code>--bare</code> y <code>clon-a</code> observa <code>0	1</code> (1 commit por integrar desde <code>origin/main</code>). Más bloques en el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
             <!-- El desplegable nativo permite consultar ayuda o solución sin mostrarla durante el intento inicial. -->
             <details class="git-optional-box">
