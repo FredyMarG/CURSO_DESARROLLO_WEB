@@ -409,3 +409,7 @@ El respaldo de progreso se amplió en `577a0cc`. La ejecución final conserva 10
 ### Continuación de la revisión local sobre `91892dd`
 
 El Proyecto 06 prepara archivos explícitos y revisa el índice en ambos kits. La matriz vincula el diagnóstico de interrupciones de M10 con la práctica existente y su evidencia. Se aprobaron 50 pruebas de validadores, progreso y curso, 43 de Git real y 1052 comprobaciones Chrome. El catálogo tiene 192 entradas y la sintaxis de 266 archivos JavaScript y 13 JSON pasó. Enlaces conserva los dos avisos de rutas de ejemplo. La aceptación integral sigue pendiente por H-081 y H-083. [Auditoría](AUDITORIAS.md#h-107--exclusión-y-revisión-del-índice-en-el-kit-del-proyecto-06)
+
+### Consolidación funcional sobre `1b83c4f`
+
+La línea base en `main` coincidió con el remoto y Chrome pasó 1052 comprobaciones. En `e3af8d2`, Chrome pasó 1358 comprobaciones del piloto y 24 del recorrido general. Pasaron 50 pruebas de validadores, progreso y curso y 43 de Git local. Se mantuvieron 135 archivos del piloto y 192 entradas del catálogo. La ronda amplió la cobertura de práctica y reflujo y dejó registrados los pendientes de la auditoría posterior. [Resultados y alcance](AUDITORIAS.md#h-109--consolidación-funcional-práctica-guiada-e-inventario)

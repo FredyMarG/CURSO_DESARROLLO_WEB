@@ -316,3 +316,11 @@ Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
 - [ ] H-081 · Completar la revisión individual de archivos propios y contrastar las competencias y prácticas restantes.
 - [ ] H-083 · Verificar teclado y contraste en los estados restantes y los anuncios con lector de pantalla.
 - H-082 · Se mantiene el alcance local autorizado. Las prácticas alojadas quedan fuera de esta ronda.
+
+### Consolidación funcional del piloto
+
+- [x] H-109 · Cifras del README, aviso de práctica guiada y ciclo de cierre, recarga y reinicio en los 13 módulos. Chrome verifica los 22 ejercicios y 8 proyectos en los ocho tamaños acordados. [Auditoría](AUDITORIAS.md#h-109--consolidación-funcional-práctica-guiada-e-inventario)
+- P0 y P1 · Sin fallos abiertos en los recorridos locales ejecutados.
+- P2 · H-083. Contraste de composiciones y estados restantes, teclado y anuncios con un lector de pantalla en una sesión interactiva.
+- P2 · H-082. Reproducir operaciones alojadas cuando haya un repositorio de práctica autorizado. Los escenarios locales de integración, revisión y entrega ya cuentan con evidencia.
+- P3 · H-081. Completar la revisión semántica y el contraste de cobertura individual en la auditoría de perfeccionamiento.

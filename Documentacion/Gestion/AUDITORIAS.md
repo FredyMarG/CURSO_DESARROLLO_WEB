@@ -810,6 +810,27 @@ Roles de ChatGPT como IA auditora, pedagógica y ejecutora. Revisión del piloto
 
 [Proyecto y evidencia pedagógica](MATRIZ_PEDAGOGICA_GIT.md#proyectos)
 
+### H-109 — consolidación funcional, práctica guiada e inventario
+
+Codex actuó como IA ejecutora, técnica y pedagógica. La línea base local y remota fue `1b83c4f`, con el árbol limpio. `b9a8cbf` eliminó las declaraciones duplicadas de la prueba. Su ejecución alojada dejó en rojo el trabajo de navegador y pasó sintaxis. La ejecución de `1b83c4f` aprobó. [Ejecución de b9a8cbf](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46682565151) · [Ejecución de la línea base](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46682907209)
+
+El README raíz todavía enumeraba 19 ejercicios y 6 proyectos. El controlador común atribuía competencia verificada al concluir una simulación. El recorrido de Chrome solo completaba, recargaba y reiniciaba la práctica de M02. El commit `e3af8d2` alinea las cifras, registra el logro como práctica guiada completada y comprueba el ciclo entero en los 13 módulos. Reutiliza el recorrido adaptable para los 22 ejercicios y los 8 proyectos, con fondo común y medición del documento a 320, 375, 390, 768, 1024, 1366, 1440 y 1920 px. Afecta a `README.md`, `Recursos/JS/git-lesson.js` del curso y `scripts/git-browser-cases.cjs`.
+
+| Comprobación | Línea base | Resultado de la consolidación |
+| --- | --- | --- |
+| Chrome del piloto por HTTP local con resolución externa bloqueada | 1052 aprobadas | 1358 aprobadas, cero fallos, errores de navegador o recursos locales faltantes |
+| Validadores, progreso y curso | 50 aprobadas | 50 aprobadas |
+| Git real en carpetas temporales | 43 aprobadas | 43 aprobadas para la lógica de Git, 16 de ellas cubren variantes semiguiadas y autónomas de los ocho proyectos |
+| Catálogo y sintaxis | 192 entradas, 266 JavaScript y 13 JSON | Sin errores, mismas cantidades |
+| Enlaces | Cero errores, dos avisos de ejemplos | Cero errores, mismos avisos |
+| Chrome general | Evidencia histórica | 24 aprobadas, con retorno entre Git y HTML/CSS cubierto también por el piloto |
+
+Se abrieron ocho vistas representativas mediante `file://` con resolución externa bloqueada. Se comprobó el portal de Git, la práctica montada del módulo 01, el apunte del visor, el HUD y las cuatro ayudas del reto de fragmentos, el formulario de configuración, el kit generado de P06, la sección de entrega del laboratorio y las preguntas de la evaluación avanzada. El reto de fragmentos usa `details` y una entrega de terminal, por lo que se verificaron sus controles propios.
+
+El cambio funcional se publicó en `main`. [Commit](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/commit/e3af8d2eb164186589536d5be73f0d32c5d3a551) · [Ejecución de GitHub Actions](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46684421056)
+
+El inventario contabilizó 135 archivos del piloto, con 52 HTML, 20 CSS y 29 JS. El contenido operativo cubierto por las suites incluye 13 módulos y sus prácticas, 22 ejercicios, 8 proyectos, 12 laboratorios, 3 evaluaciones de nivel y 13 apuntes. H-109 queda corregido. El contraste de composiciones complejas, el lector de pantalla real y la revisión semántica exhaustiva se mantienen como pendientes de perfeccionamiento. Las prácticas alojadas conservan la evidencia local y requieren un entorno de práctica autorizado.
+
 ### H-108 — trazabilidad de la práctica de diagnóstico en M10
 
 La matriz aún daba por pendiente la evidencia de diagnóstico de una interrupción de bisect. El apunte ya incluía un caso con salida `128`, comparación con `125`, inspección del log y retorno a la rama. La suite de Git real incluye `bisect run conserva los límites tras un fallo fatal de la prueba` y el registro de laboratorios conserva la salida observada. Se alineó la fila de cobertura con ambos recursos y con los entregables que debe producir individualmente el estudiante. Corregido en la matriz. [Evidencias de Git real](EVIDENCIAS_LABS_GIT.md)
