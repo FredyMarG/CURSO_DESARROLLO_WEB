@@ -47,7 +47,9 @@ Cuando tu rama `feat/api` nació de `A` y `main` avanzó a `D`, tienes dos forma
 
 ## 4. Rebase interactivo (`git rebase -i`): limpiar antes de entregar
 
-`git rebase -i HEAD~3` abre tu editor con la lista de los últimos 3 commits (del más antiguo arriba al más reciente abajo) para asignarles una acción:
+Parte de una rama privada con este historial lineal: `A ← B ← C ← D (HEAD)`. `A` es el commit base y `B`, `C` y `D` son los tres que vas a editar. Comprueba el orden con `git log --oneline -4` y que `git rev-parse HEAD~3` identifica a `A`. Con solo tres commits en todo el repositorio, ese tercer antepasado no existe.
+
+En ese estado, `git rebase -i HEAD~3` abre tu editor con `B`, `C` y `D` para asignarles acciones. La lista va del más antiguo al más reciente y deja fuera el commit base:
 
 | Acción | Qué hace |
 |---|---|

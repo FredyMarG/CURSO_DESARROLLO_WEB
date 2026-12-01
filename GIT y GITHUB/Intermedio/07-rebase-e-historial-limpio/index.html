@@ -146,12 +146,12 @@ git rebase main
                 <h2 class="slide-title">Rebase interactivo: squash y reword</h2>
             </div>
             <div class="glass-card">
-                <p class="git-slide-intro">Si hiciste 4 commits pequeños ("wip", "fix typo", "casi listo"), puedes unirlos en uno solo antes del PR:</p>
+                <p class="git-slide-intro">En una rama privada con historial lineal, parte de un commit base y tres commits de trabajo encima. Confirma el orden con <code>git log --oneline -4</code>. <code>HEAD~3</code> señala la base y el editor muestra los tres commits posteriores del más antiguo al más reciente.</p>
         <pre class="code-box"><code>git rebase -i HEAD~3
 # En el editor:
 # pick   a1b2c3d feat: crea formulario
-# squash d4e5f6g fix typo
-# squash h7i8j9k ajuste css</code></pre>
+# squash d4e5f60 fix typo
+# squash a7b8c90 ajuste css</code></pre>
             </div>
         </section>
 
