@@ -161,7 +161,7 @@ git log --oneline -5</code></pre>
         <pre class="code-box"><code>git fetch origin
 git log --oneline --left-right HEAD...origin/main</code></pre>
         <p><code>--oneline</code> resume cada commit. <code>--left-right</code> marca con <code>&lt;</code> los commits que solo están en tu rama (<code>HEAD</code>) y con <code>&gt;</code> los que solo están en <code>origin/main</code>. Los tres puntos seleccionan los commits exclusivos de ambos lados.</p>
-        <p>Si solo estás por detrás, usa <code>git merge --ff-only origin/main</code> para adelantar tu rama sin crear un commit. Si aparecen marcas de ambos lados y el equipo usa fusiones, ejecuta <code>git merge origin/main</code>. Si se detiene por un conflicto, consulta el Módulo 05 antes de continuar. Tras verificar el resultado con <code>git status</code>, publica con <code>git push origin main</code>. El Módulo 04 explica la fusión con más detalle.</p>
+        <p>Si solo estás por detrás, usa <code>git merge --ff-only origin/main</code> para adelantar tu rama sin crear un commit. Si aparecen marcas de ambos lados, registra los commits exclusivos y conserva los clones de práctica. En el <a href="../04-ramas-y-merge/index.html">Módulo 04</a> integrarás esas puntas y verificarás el resultado antes de publicar.</p>
         <p class="git-slide-note"><strong>Evita <code>git push --force</code></strong> en ramas compartidas como <code>main</code>.</p>
             </div>
         </section>

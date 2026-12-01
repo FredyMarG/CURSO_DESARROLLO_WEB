@@ -238,7 +238,7 @@ Cuando quieras dar el salto del remoto local `--bare` a **GitHub real** (no requ
 ## 8. Ejercicios, retos y autoevaluación
 
 1. **Predicción:** Si `git log --oneline --left-right HEAD...origin/main` imprime dos líneas con `<` y una línea con `>`, ¿cuántos commits exclusivos tiene tu rama local y cuántos tiene el remoto?
-2. **Reto práctico:** En `clon-a` crea un archivo `local.txt` y confírmalo sin hacer `push`; en `clon-b` crea `equipo.txt`, confírmalo y haz `push`. Vuelve a `clon-a`, intenta `git push origin main` y observa el rechazo. Resuélvelo con `git fetch origin`, `git merge origin/main` y `git push origin main`.
+2. **Reto práctico:** En `clon-a` crea un archivo `local.txt` y confírmalo sin hacer `push`; en `clon-b` crea `equipo.txt`, confírmalo y haz `push`. Vuelve a `clon-a`, intenta `git push origin main` y registra el rechazo. Ejecuta `git fetch origin` y `git log --oneline --left-right HEAD...origin/main`. Identifica un commit exclusivo de cada lado y conserva los clones en ese estado. La integración continúa en el [apunte de M04](RAMAS%20Y%20MERGE.md).
 3. **Autoevaluación rápida:**
    - ¿Qué comando actualiza `origin/main` sin tocar tu directorio de trabajo ni tus commits?
    - ¿Qué opción de `git push` registra la rama remota por defecto para futuros `push`/`pull`?
@@ -248,7 +248,7 @@ Cuando quieras dar el salto del remoto local `--bare` a **GitHub real** (no requ
 ## 9. Solucionario separado
 
 - **Pregunta 1:** `<` indica **2 commits exclusivos en tu `HEAD` local** y `>` indica **1 commit exclusivo en `origin/main`**. Como ambos lados avanzaron, no es posible un *fast-forward*; debes integrar con `merge` (o coordinar `rebase` en ramas privadas).
-- **Reto 2:** `git push` falla con `(non-fast-forward)` porque `clon-a` no contiene el commit de `clon-b`. Al ejecutar `git fetch origin` y `git merge origin/main`, se crea un commit de integración con ambos archivos (`local.txt` y `equipo.txt`), y el `git push origin main` posterior avanza `remoto.git` limpiamente.
+- **Reto 2:** El remoto rechaza la publicación porque `clon-a` no contiene el commit de `clon-b`. Después de `fetch`, el log muestra `<` para el commit de `local.txt` y `>` para el de `equipo.txt`. `HEAD` sigue en la punta local. Ese es el estado inicial de la integración de M04.
 - **Autoevaluación 3:** `git fetch` (o `git fetch origin`); la opción de seguimiento es `-u` (`--set-upstream`).
 
 ---
