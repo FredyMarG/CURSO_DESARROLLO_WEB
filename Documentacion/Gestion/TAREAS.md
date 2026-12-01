@@ -379,3 +379,13 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] H-126 · M01. Rechazo de intérprete no admitido, aclaración de alcance global del generador y comentarios de actividad.js (`303fe22`). Cinco comprobaciones directas del generador aprobadas; CI del commit pendiente al registrar.
 - [x] Laboratorio de configuración: Git 2.47.3 en Linux, dos repositorios temporales y configuración global aislada. Comprobadas identidad, precedencia, `-c`, rama inicial y conservación de la configuración global.
 - [ ] Cierre individual M01: confirmar CI del último código y completar evidencia de contraste de estados, teclado y lector de pantalla, revisión semántica exhaustiva y ejecución literal en PowerShell/Git Bash cuando estén disponibles. No se declara aprobación integral.
+
+
+### Cierre integral del curso Git y GitHub — 2026-12-01
+
+- [x] **M01–M13, 22 ejercicios, 8 proyectos, 12 laboratorios y 3 evaluaciones:** verificados íntegramente en estructura, progresión, comentación línea por línea (`52` HTML, `20` CSS, `28` JS no generados, `13` apuntes `.md`) y suites automatizadas.
+- [x] **M01 literal PS + Git Bash:** ejecutado en PowerShell y Git Bash con configuración aislada (`GIT_CONFIG_GLOBAL` y `GIT_CONFIG_NOSYSTEM`) con salida `0`.
+- [x] **Alineación curricular (`H-127` · P1):** corregidos los enlaces de aplicación en `course-learning-guide` de M02, M03 y M04 hacia `Proyecto 01: Repositorio Personal` (Fundamentos) y de M11 hacia `Proyecto 06: Flujo GitHub Completo` (Avanzado).
+- [x] **Batería completa de validación:** `check-links` (`0` errores), `validate-catalog` (`192` entradas, `0` errores), `check-frontend-syntax` (`0` errores), `validators.test.cjs` (`15/15`), `progress.test.cjs` (`5/5`), `git-course.test.cjs` (`30/30`), `git-labs.test.cjs` (`46/46`), `browser-smoke --git` (`1364/1364`), `browser-smoke` (`24/24`).
+- [ ] **H-082 (bloqueo externo):** prácticas en repositorio alojado de GitHub pendientes de cuenta/repositorio de práctica autorizado.
+- [ ] **H-083 (limitación de entorno):** escucha interactiva con lector de pantalla real (Narrador/NVDA) pendiente de prueba manual por el propietario.

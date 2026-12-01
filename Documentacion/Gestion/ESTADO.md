@@ -427,3 +427,25 @@ La sesión partió de `ddbf4f1`. Cerró H-115 a H-119. La integración de los cl
 ### M01 — revisión focal del módulo modelo (2026-12-01)
 
 M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendiente al registrar). Cinco casos directos del simulador y laboratorio de configuración aislada con Git 2.47.3 en Linux aprobados. Continúa en validación individual; no se declara cierre integral. [Tareas](TAREAS.md) · [Auditorías](AUDITORIAS.md).
+
+
+### Cierre integral de verificación y alineación curricular (2026-12-01)
+
+- **Rol:** IA ejecutora, auditora, técnica y pedagógica.
+- **Estado base:** `32ed675ac1a535535a86558b38468ed69d479efe` (`main`, CI `46710092086` aprobada).
+- **Correcciones aplicadas:** alineados los enlaces de aplicación en `course-learning-guide` de M02, M03 y M04 hacia `Proyectos/Fundamentos/01-repositorio-personal/index.html` y de M11 hacia `Proyectos/Avanzado/06-flujo-github-completo/index.html`, eliminando saltos prematuros de nivel y manteniendo la progresión `Fundamentos -> Intermedio -> Avanzado`.
+- **Verificación técnica y pedagógica:**
+  - `node scripts/check-links.cjs`: `782` archivos, `3316` comprobaciones, `0` errores, `2` advertencias históricas de plantilla.
+  - `node scripts/validate-catalog.cjs`: `192` entradas (`90` documentación, `65` ejercicio, `37` proyecto), `0` errores, `0` advertencias.
+  - `node scripts/check-frontend-syntax.cjs`: `266` JS, `13` JSON, `0` errores.
+  - `node --test scripts/validators.test.cjs`: `15/15` aprobadas (fuera de sandbox en Windows para enlaces simbólicos).
+  - `node --test scripts/progress.test.cjs`: `5/5` aprobadas.
+  - `node --test scripts/git-course.test.cjs`: `30/30` aprobadas.
+  - `node --test scripts/git-labs.test.cjs`: `46/46` aprobadas (fuera de sandbox en Windows).
+  - `node scripts/browser-smoke.cjs --git`: `1364/1364` comprobaciones en Chrome (`0` errores de consola, `0` recursos faltantes, `84` mediciones de navegación).
+  - `node scripts/browser-smoke.cjs`: `24/24` comprobaciones de portal y otros cursos (`0` errores).
+  - `node scripts/git-pilot-audit.cjs`: `135` archivos, `135` hashes distintos, `0` comentarios genéricos; auditoría estructural de `52` HTML, `20` CSS, `28` JS propios, `13` apuntes `.md`, `22` ejercicios y `8` proyectos sin faltantes.
+  - M01 laboratorio literal aislado en Windows PowerShell y Git Bash: ambos ejecutados con salida `0` y resultados esperados (`local file:.git/config Perfil Practica`, `command command line: Prueba Puntual`).
+- **Limitaciones externas registradas:**
+  - **H-082:** operaciones alojadas en GitHub (PR web, protección de ramas, Actions en servidor y Releases) requieren cuenta y repositorio de práctica autorizado; todas las prácticas *offline* y remotos `--bare` locales están verificados.
+  - **H-083:** la auditoría automatizada en Chrome acredita estructura ARIA, regiones `status`, foco visible y reflujo (`320`–`1920` px); la escucha interactiva con lector de pantalla real (Narrador/NVDA) queda sujeta a verificación manual en sesión interactiva.
