@@ -365,7 +365,8 @@ test('el simulador del Módulo 01 rechaza entradas inválidas sin generar comand
         { nombre: 'Ana ‘Tipográfica’', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'powershell' },
         { nombre: 'Ana García', correo: '-correo@ejemplo.com', rama: 'main', terminal: 'bash' },
         { nombre: 'Ana García', correo: 'correo-sin-arroba', rama: 'main', terminal: 'powershell' },
-        { nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'rama-invalida', terminal: 'bash' }
+        { nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'rama-invalida', terminal: 'bash' },
+        { nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'terminal-desconocida' }
     ];
     for (const caso of casosInvalidos) {
         const res = modulo01Simulador.construirComandosGit(caso);

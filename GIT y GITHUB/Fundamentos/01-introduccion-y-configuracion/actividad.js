@@ -9,6 +9,9 @@
  *      generación de comandos ejecutables cuando exista algún dato inválido.
  *   3. Diferenciar seguridad en el navegador (textContent evita XSS en el DOM) de seguridad en terminal
  *      (validación estricta y escapado literal específico para Bash o PowerShell).
+ * Entradas: identidad, rama inicial y terminal seleccionada; salidas: texto de comandos y diagnósticos.
+ * Flujo: validar, elegir el escapado, construir cadenas y actualizar el DOM en cada evento input.
+ * Límites: no ejecuta Git, no verifica cuentas de correo ni cambia archivos de configuración.
  * Dependencias: #gitName, #gitEmail, #gitBranch, #gitShell, #gitCfgOut, #gitSshOut y #gitCfgWarn en index.html.
  */
 (function (alcanceGlobal) {
@@ -93,7 +96,7 @@
             return { valido: false, valor: '', error: 'Ingresa un correo válido (ejemplo: nombre@dominio.com) sin espacios ni comillas.' };
         }
 
-        // Devuelve el correo validado exactamente como lo escribió el estudiante.
+        // Devuelve el correo validado sin el relleno exterior; conserva los caracteres internos.
         return { valido: true, valor: textoRecortado, error: '' };
     }
 
@@ -123,7 +126,7 @@
 
         // Valida el intérprete de terminal contra la lista blanca.
         const terminalSolicitada = String(datosEntrada.terminal ?? 'bash');
-        // Selecciona la sintaxis de la terminal admitida y utiliza Bash como valor predeterminado.
+        // Conserva Bash para informar errores; un intérprete desconocido se rechaza antes de generar comandos.
         const terminalSeguro = TERMINALES_PERMITIDAS.has(terminalSolicitada) ? terminalSolicitada : 'bash';
 
         // Reúne todos los errores de validación encontrados.
@@ -136,9 +139,15 @@
         if (!estadoCorreo.valido) {
             errores.push(estadoCorreo.error);
         }
-        // Comprueba la referencia por separado para mostrar los tres errores en un solo intento.
+        // Comprueba la rama por separado para acumular errores sin ocultar los de otros campos.
         if (!ramaValida) {
             errores.push('Selecciona una rama inicial válida (main o master).');
+        }
+
+        // El escapado depende del intérprete: no se puede asumir Bash ante un valor desconocido.
+        if (!TERMINALES_PERMITIDAS.has(terminalSolicitada)) {
+            // Añade el diagnóstico a la misma colección que los demás errores del formulario.
+            errores.push('Selecciona una terminal válida (Git Bash o Windows PowerShell).');
         }
 
         // Si existe cualquier error, NO genera comandos ejecutables y devuelve un aviso claro.
@@ -148,7 +157,7 @@
                 valido: false,
                 esEjemplo: false,
                 textoComandos: '# No se generaron comandos porque hay datos inválidos.\n# Corrige los campos señalados arriba antes de copiar o ejecutar en tu terminal.',
-                textoSshOpcional: '# Bloque SSH desactivado hasta que el correo sea válido.',
+                textoSshOpcional: '# Bloque SSH desactivado hasta corregir los datos inválidos.',
                 errores,
                 terminal: terminalSeguro
             };
@@ -165,7 +174,7 @@
         // Etiqueta explícita para distinguir el ejemplo pedagógico de comandos personalizados válidos.
         const encabezado = esEjemplo
             ? '# [Ejemplo pedagógico inicial — sustituye con tus datos reales]'
-            : '# [Comandos personalizados válidos — listos para tu terminal]';
+            : '# [Comandos personalizados válidos — configuración global de tu equipo real]';
 
         // Construye cada comando obligatorio de configuración con argumentos escapados literalmente.
         const cmdNombre = `git config --global user.name ${citar(estadoNombre.valor)}`;
@@ -173,7 +182,7 @@
         const cmdCorreo = `git config --global user.email ${citar(estadoCorreo.valor)}`;
         // Genera la orden global que define el nombre inicial de los repositorios creados después.
         const cmdRama = `git config --global init.defaultBranch ${ramaSolicitada}`;
-        // Establece el valor inicial de cmdVerificar antes de procesar las decisiones del módulo de aprendizaje.
+        // Lista todos los ajustes leídos con su alcance y origen; la consulta no escribe configuración.
         const cmdVerificar = 'git config --show-scope --show-origin --list';
 
         // Construye por separado el bloque opcional de llave SSH con advertencia previa obligatoria.
@@ -213,7 +222,7 @@
 
     // Detiene la inicialización de interfaz si el código se ejecuta fuera del navegador (sin DOM).
     if (typeof document === 'undefined') {
-        // Termina esta ruta porque la condición previa impide continuar.
+        // En Node.js basta con exportar las funciones puras; no existe una interfaz DOM que montar.
         return;
     }
 
@@ -234,7 +243,7 @@
 
     // Corta de forma segura si falta algún elemento obligatorio del simulador en el HTML.
     if (!inputNombre || !inputCorreo || !selectRama || !salidaComandos) {
-        // Termina esta ruta porque la condición previa impide continuar.
+        // Evita acceder a .value o textContent si falta un control obligatorio.
         return;
     }
 
@@ -270,7 +279,7 @@
                 alertaValidacion.textContent = 'Mostrando ejemplo pedagógico inicial. Escribe tu nombre y correo reales para generar tus comandos personalizados.';
             } else {
                 // Confirma que la vista contiene comandos personalizados con argumentos escapados.
-                alertaValidacion.textContent = 'Entradas válidas: comandos personalizados generados con escapado literal.';
+                alertaValidacion.textContent = 'Entradas válidas: comandos personalizados generados con escapado literal. Modifican la configuración global; practica solo en un repositorio temporal.';
             }
         }
     }
