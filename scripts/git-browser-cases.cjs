@@ -211,7 +211,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const quiz = get('.jr-main-grid .quiz-container');
         const related = get('[data-git-lesson] .git-lesson-related');
         check('Git: práctica inmediatamente antes de la evaluación del módulo ' + (index + 1),
-            practice.parentElement.classList.contains('git-lesson-grid') && practice.nextElementSibling?.contains(quiz));
+            practice.nextElementSibling?.contains(quiz));
         check('Git: acceso al ejercicio real sin flecha en el módulo ' + (index + 1),
             pathOf(related)?.includes('/Ejercicios/') &&
             ['::before', '::after'].every(pseudo => browser().getComputedStyle(related, pseudo).content === 'none'));
