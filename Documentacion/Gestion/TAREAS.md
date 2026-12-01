@@ -407,3 +407,11 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Verificación Chrome post-unificación:** `52/52` vistas con `0` incidencias de contraste/accesibilidad, `1364/1364` en `browser-smoke.cjs --git` y `24/24` en `browser-smoke.cjs`.
 - [ ] **H-082 (`LABORATORIO_GIT_GITHUB` — bloqueo externo):** repositorio aún inexistente (`404`), sin `gh` CLI ni TLS confiable en este entorno; protocolo de `M03`, `M08`, `M09`, `M11` y `M12` listo para ejecutar por el propietario.
 - [ ] **H-083 (manual del propietario):** verificación auditiva interactiva con Narrador (`Ctrl+Win+Enter`) o NVDA pendiente de ejecución manual.
+
+
+### Verificación de las 165 diapositivas y Diapositiva 10 (`256c0f2`) — 2026-12-01
+
+- [x] **Diapositiva 10 unificada (`M03`–`M13`):** incorporados comandos literales en PowerShell y Git Bash y `Resultado esperado:` en `256c0f28f8679719b7c7c66e2687988b7d466670`.
+- [x] **Verificación Chrome (`165/165` diapositivas):** `0` incidencias visuales ni de desbordamiento (`1280` px y `320` px) en los `13` módulos.
+- [ ] **H-082 (`LABORATORIO_GIT_GITHUB` — bloqueo externo):** pendiente de creación por el propietario en GitHub y ejecución del protocolo entregado (`M03`, `M08`, `M09`, `M11`, `M12`).
+- [ ] **H-083 (manual del propietario):** pendiente de recorrido auditivo con Narrador (`Ctrl+Win+Enter`) o NVDA.

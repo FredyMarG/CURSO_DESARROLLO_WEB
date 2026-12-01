@@ -469,3 +469,11 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 - **Unificación visual (`M01`–`M13`, láminas `11`–`14`):** usando las diapositivas `1` y `2` de cada módulo y los estilos ya definidos en `estilos.css` (`M01`, `M02`) y `Recursos/CSS/git-slides-extras.css` (`M03`–`M13`), se aplicaron las clases `code-box`, `m01-intro-text`/`m02-intro-text`/`git-slide-intro`, `m01-details-box`/`m02-details-box`/`git-optional-box` y `m01-details-summary`/`m02-details-summary`/`git-optional-summary` en todas las láminas de profundización y práctica autónoma (`13` archivos HTML modificados, `0` CSS duplicado).
 - **Verificación visual y accesibilidad (`H-083`):** `52/52` vistas auditadas en Chrome con `0` fallos de contraste WCAG 2.1 AA, `0` controles sin nombre accesible, `0` `tabindex > 0` y `0` desbordamientos. La prueba auditiva manual con Narrador/NVDA sigue documentada para el propietario.
 - **H-082 (`LABORATORIO_GIT_GITHUB`):** autorizado por el propietario; el repositorio devuelve `404` en GitHub, `gh` no está instalado y `git` por HTTPS en este entorno reporta `SEC_E_UNTRUSTED_ROOT`, manteniéndose como bloqueo externo documentado con protocolo listo para ejecutar.
+
+
+### Verificación visual de las 165 diapositivas y laboratorios de Diapositiva 10 (`256c0f2`, 2026-12-01)
+
+- **Commit base de la verificación:** `256c0f28f8679719b7c7c66e2687988b7d466670` (`fix(git): unifica laboratorio de terminal en diapositiva 10 de M03-M13`).
+- **Unificación de Diapositiva 10 (`M03`–`M13`):** los 11 módulos restantes recibieron el formato completo de `M01`/`M02` (`DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL`, `🧪 Laboratorio de Terminal Git`, `<pre class="code-box"><code>` con variantes ejecutables en PowerShell y Git Bash en carpeta temporal única, y `Resultado esperado:`).
+- **Inspección Chrome de las `165/165` diapositivas (`M01`–`M13`):** `0` incidencias en carrusel unificado, encabezados, `code-box`, `details`, laboratorio de Diapositiva 10 y reflujo a `1280` px y `320` px.
+- **Bloqueos externos vigentes:** `H-082` (`LABORATORIO_GIT_GITHUB` en `404`; sin `gh` CLI ni TLS confiable en este entorno para crear/subir desde aquí) y `H-083` (lectura auditiva manual con Narrador/NVDA por el propietario).

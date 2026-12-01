@@ -939,3 +939,11 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
   - `M04` (`13` láminas; `1`–`10` y `12` conformes en estructura base salvo clases en `11`–`13`, corregidas `11`–`13` con `git-slide-intro`, `code-box`, `git-optional-box`, `git-optional-summary`).
   - `M10`–`M13` (`14` láminas c/u; `1`–`10` conformes, `11`–`14` corregidas con `git-slide-intro`, `code-box`, `git-optional-box`, `git-optional-summary`).
 - **Bloqueos externos vigentes:** `H-082` (`LABORATORIO_GIT_GITHUB` devuelve `404` en GitHub; sin `gh` CLI ni TLS confiable para crear/subir desde este entorno) y `H-083` (lectura auditiva manual con Narrador/NVDA).
+
+
+### Verificación visual de las 165 diapositivas (`256c0f2`, 2026-12-01)
+
+- **Rol:** IA ejecutora, técnica y de experiencia de usuario.
+- **Referencia:** `256c0f28f8679719b7c7c66e2687988b7d466670`.
+- **Cobertura visual (`165/165` diapositivas en Chrome):** `M01` (`12`), `M02` (`12`), `M03` (`12`), `M04` (`13`), `M05` (`12`), `M06` (`12`), `M07` (`12`), `M08` (`12`), `M09` (`12`), `M10` (`14`), `M11` (`14`), `M12` (`14`), `M13` (`14`) — `0` incidencias de estructura, `code-box`, laboratorio de terminal en Diapositiva 10 ni desbordamiento (`1280` px y `320` px).
+- **Bloqueos externos conservados:** `H-082` (`LABORATORIO_GIT_GITHUB` devuelve `404` en GitHub; sin `gh` CLI ni TLS confiable en esta sesión) y `H-083` (prueba auditiva manual con Narrador/NVDA).
