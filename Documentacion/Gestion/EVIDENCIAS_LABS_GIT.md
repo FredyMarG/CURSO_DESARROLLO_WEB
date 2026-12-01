@@ -203,3 +203,10 @@ Pasaron los 43 escenarios de la suite local. En PowerShell y Git Bash se reprodu
 
 - **M01.** En PowerShell y un repositorio temporal, después de preparar un archivo CRLF con `core.autocrlf=true`, `git ls-files --eol` mostró `i/lf w/crlf`. Una vez declarada la regla `*.txt text eol=lf`, al extraer de nuevo el archivo ausente mostró `i/lf w/lf attr/text eol=lf`. El contraste comprueba la nueva extracción. Cambiar atributos no implica reescribir en el acto un archivo presente.
 - **M06.** La prueba nueva confirma `padre` y `actual`, prepara `borrador` y compara las fuentes. `reset HEAD~1 -- texto.txt` deja `padre` preparado. Tanto `restore --staged -- texto.txt` como `reset HEAD -- texto.txt` restauran `actual` al índice. La punta sigue en el segundo commit y el disco conserva `borrador`. [Prueba automatizada](../../scripts/git-labs.test.cjs)
+
+### Etapa 00 · diagnóstico de parches y raíces de alcanzabilidad
+
+- **M10 · Git local.** El cherry-pick independiente incorporó solo `arreglo.txt`. El parche dependiente terminó con salida 1 y el estado `DU dependencia.txt`. Al cancelar, la punta y el árbol limpio coincidieron con el estado de partida.
+- **M13 · Git local.** `fsck --unreachable` listó un blob escrito sin referencia. Tras añadirlo al índice, el ID permaneció igual y dejó de aparecer con y sin reflogs. HEAD conservó el mismo commit.
+
+[Pruebas ejecutables](../../scripts/git-labs.test.cjs)

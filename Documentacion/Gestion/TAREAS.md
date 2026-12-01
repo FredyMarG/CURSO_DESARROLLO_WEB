@@ -361,3 +361,14 @@ La trazabilidad individual de este bloque queda en el inventario y en la matriz 
 - H-122 a H-124 permanecen registrados como P3.
 
 [Hallazgos y verificación](AUDITORIAS.md#sesión-b--corrección-de-m01-a-m07)
+
+### Misión Maestra · seguimiento progresivo
+
+| Etapa | Alcance | Estado |
+| --- | --- | --- |
+| 00 | Validación del portal y de los recursos transversales por los recorridos existentes. H-115 a H-119 se recibieron de la Sesión B. H-120 y H-121 se corrigieron en las láminas, los apuntes y Git real. | Validado técnicamente. Pasaron 46 escenarios de Git real y los recorridos de Chrome. |
+| 01 | Módulo modelo. Presentación, CSS propio, simulador, apunte, ejercicio de configuración, práctica de consola y preparación de P01. | En revisión. Se detectó un destino pedagógico avanzado en el enlace de aplicación posterior. |
+| 02–13 | Perfeccionamiento individual en orden, con los cierres por nivel indicados en la misión. | Pendiente. |
+| 14 | Validación integral y auditorías transversales del piloto. | Pendiente. |
+
+H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conservan la prioridad P3.

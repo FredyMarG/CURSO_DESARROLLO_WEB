@@ -148,6 +148,13 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 | H-118 · M06 | La práctica guiada compara la revisión fuente de tres comandos y exige comprobar índice, disco y HEAD. El escenario 44 reproduce el recorrido. |
 | H-119 · M07 | La lámina y el ejemplo breve muestran una base y tres commits posteriores. El estudiante comprueba qué commit designa `HEAD~3` antes de iniciar el rebase. |
 
+### Etapa 00 · aplicación de H-120 y H-121
+
+| Hallazgo | Evidencia que entrega el estudiante |
+| --- | --- |
+| H-120 · M10 | Resultado del parche independiente, diagnóstico del dependiente y comparación de HEAD y el árbol antes y después de cancelar. La práctica conserva el prerrequisito de resolución de conflictos de M05. |
+| H-121 · M13 | Dos predicciones de alcanzabilidad, ID del mismo blob antes y después de añadirlo al índice y explicación de las raíces por defecto. El solucionario distingue el efecto de `--no-reflogs`. |
+
 ### Secuencia ajustada y evidencia de competencias
 
 | Nivel | Cierre práctico y evaluación | Prerrequisito contrastado |

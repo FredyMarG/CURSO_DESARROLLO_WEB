@@ -92,6 +92,48 @@ test('M06: reset por ruta y restore staged respetan la fuente sin mover HEAD ni 
     assert.equal(fs.readFileSync(path.join(repo, 'texto.txt'), 'utf8'), 'borrador\n');
 });
 
+test('M10: cherry-pick independiente aplica y un parche dependiente permite volver al estado inicial', t => {
+    // Prepara una rama donante cuyos cambios independientes tienen rutas distintas.
+    const { repo, git, run, commit } = lab(t);
+    commit(repo, 'base.txt', 'base');
+    git(repo, 'switch', '-c', 'parche');
+    commit(repo, 'notas.txt', 'primero');
+    const independent = commit(repo, 'arreglo.txt', 'segundo');
+    git(repo, 'switch', 'main');
+    git(repo, 'cherry-pick', independent);
+    assert.equal(git(repo, 'show', '--name-only', '--format=', 'HEAD'), 'arreglo.txt');
+
+    // El segundo parche necesita un archivo que la rama de destino carece.
+    const before = git(repo, 'rev-parse', 'HEAD');
+    git(repo, 'switch', '-c', 'dependiente');
+    commit(repo, 'dependencia.txt', 'primero');
+    const dependent = commit(repo, 'dependencia.txt', 'segundo');
+    git(repo, 'switch', 'main');
+    assert.equal(run(repo, 'cherry-pick', dependent).status, 1);
+    assert.match(git(repo, 'status', '--short'), /^DU dependencia\.txt$/);
+    git(repo, 'cherry-pick', '--abort');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), before);
+    assert.equal(git(repo, 'status', '--short'), '');
+});
+
+test('M13: fsck deja de listar un blob inalcanzable cuando el índice lo referencia', t => {
+    // Escribe un blob en la base de objetos sin indexarlo ni confirmarlo.
+    const { repo, git, file, commit } = lab(t);
+    commit(repo, 'base.txt', 'base');
+    const head = git(repo, 'rev-parse', 'HEAD');
+    file(repo, 'prueba.txt', 'objeto nuevo');
+    const object = git(repo, 'hash-object', '-w', '--', 'prueba.txt');
+    const unreachable = 'unreachable blob ' + object;
+    assert.ok(git(repo, 'fsck', '--unreachable').split(/\r?\n/).includes(unreachable));
+
+    // Repite la misma inspección tras preparar el blob y comprueba que sigue protegido sin reflogs.
+    git(repo, 'add', '--', 'prueba.txt');
+    assert.equal(git(repo, 'rev-parse', ':prueba.txt'), object);
+    assert.ok(!git(repo, 'fsck', '--unreachable').split(/\r?\n/).includes(unreachable));
+    assert.ok(!git(repo, 'fsck', '--unreachable', '--no-reflogs').split(/\r?\n/).includes(unreachable));
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), head);
+});
+
 test('dos clones divergen, el remoto rechaza el push y una integración conserva ambos cambios', t => {
     const { root, repo, git, run, commit, configure } = lab(t);
     const remote = path.join(root, 'origin.git');

@@ -183,7 +183,7 @@ git worktree remove ../curso-hotfix</code></pre>
                 <h2 class="slide-title">Copiar commits puntuales con cherry-pick</h2>
             </div>
             <div class="glass-card">
-                <p class="git-slide-intro"><code>git cherry-pick &lt;hash&gt;</code> toma el parche de un commit específico de otra rama y lo reaplica sobre tu rama actual creando un <strong>nuevo commit</strong> con nuevo hash.</p>
+                <p class="git-slide-intro"><code>git cherry-pick &lt;hash&gt;</code> intenta reaplicar en tu rama el cambio que introdujo el commit. Un parche independiente puede crear un commit nuevo. Si el parche modifica un archivo que otro commit introdujo y tu rama carece de ese archivo, puede haber conflicto. Comprueba <code>git status --short</code> y cancela con <code>git cherry-pick --abort</code> cuando falte el cambio del que depende.</p>
                 <pre class="code-box"><code>git switch main
 git cherry-pick &lt;hash-del-parche&gt;
 # Si hay conflicto: edita, ejecuta git add y luego:

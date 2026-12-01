@@ -174,7 +174,7 @@ git worktree remove "$lab/wt-hotfix"
 ## 8. Ejercicios, retos y autoevaluación
 
 1. **Análisis:** Durante un `git bisect`, usas `git bisect skip` en dos commits que no compilaban y al final no queda un único culpable sino dos candidatos. ¿Cómo procedes?
-2. **Reto práctico:** En el laboratorio, crea una rama `parche` con dos commits y usa `git cherry-pick` para traer **solo el segundo commit** a `main`.
+2. **Reto práctico:** En un repositorio temporal con árbol limpio, crea `parche` desde `main`. En el primer commit añade `notas.txt`; en el segundo añade `arreglo.txt`. Vuelve a `main`, aplica solo el SHA del segundo commit y comprueba qué archivo aparece. Para el caso dependiente, crea otra rama de práctica desde ese mismo `main`: añade `dependencia.txt` en un commit y modifícalo en el siguiente. Vuelve a `main` y prueba a aplicar solo el segundo SHA. Inspecciona el estado y cancela con `git cherry-pick --abort` si el cambio requiere el archivo que falta.
 3. **Autoevaluación:**
    - ¿Qué código de salida debe devolver un script de `git bisect run` para indicar que un commit no es evaluable (*skip*)?
    - ¿Qué ventaja ofrece `git worktree` frente a `git stash`?
@@ -184,7 +184,7 @@ git worktree remove "$lab/wt-hotfix"
 ## 9. Solucionario separado
 
 - **Pregunta 1:** Documentas el intervalo de candidatos restantes (`#a..#b`), revisas manualmente con `git show` qué cambió en cada uno o ajustas el script de prueba para evaluar solo el módulo afectado.
-- **Reto 2:** `git cherry-pick <hash-del-segundo-commit>` crea un nuevo commit en `main` con únicamente esos cambios.
+- **Reto 2:** En el caso independiente, `git show --name-only --format= HEAD` muestra solo `arreglo.txt`. En el caso dependiente, el parche intenta modificar un archivo que no existe en `main`. `git status --short` permite diagnosticar el conflicto. Guarda el SHA de `main` antes del intento y comprueba que `git cherry-pick --abort` restaura la punta y el árbol limpio. Si el arreglo requiere el primer cambio, decide si procede integrar ambos en orden antes de repetir.
 - **Autoevaluación 3:** El código **`125`** indica *skip*. `git worktree` permite tener dos ramas abiertas simultáneamente en carpetas distintas sin interrumpir tu editor ni guardar borradores en el stash.
 
 ---

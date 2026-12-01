@@ -822,6 +822,17 @@ Codex actuó como IA pedagógica, técnica y ejecutora. El árbol inicial estaba
 
 Se regeneró el paquete offline y las 50 pruebas de validadores, progreso y curso aprobaron, incluida la paridad de las 13 guías. Pasaron los 43 escenarios de Git real y la reproducción adicional de renombrado en PowerShell y Git Bash. Chrome completó 1358 comprobaciones, con cero errores, fallos o recursos locales faltantes. Catálogo y sintaxis quedaron sin errores. Enlaces conservó dos avisos de rutas de ejemplo. H-081 sigue abierto para la inspección exhaustiva individual. H-083 conserva pendientes los estados interactivos, composiciones complejas y anuncios en lector de pantalla. H-082 conserva la evidencia local y requiere un entorno autorizado para prácticas alojadas. [Evidencias de laboratorio](EVIDENCIAS_LABS_GIT.md#alcance-de-los-ejemplos-corregidos-en-m05-m07-y-m12)
 
+### Etapa 00 — estabilización del piloto
+
+Codex actuó como IA ejecutora, técnica y pedagógica. La etapa recibió los cinco hallazgos corregidos en la Sesión B y su registro publicado en `f28d9eb`. La ejecución alojada de referencia para `ddbf4f1` aprobó sus cuatro trabajos. El inventario de la etapa mantuvo 135 archivos, con 52 HTML, 20 CSS y 29 JS. El catálogo mantuvo 192 entradas. [CI de referencia](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46687916923)
+
+| Hallazgo | Causa y archivos | Corrección y evidencia |
+| --- | --- | --- |
+| H-120 · P1 | El apunte de M10 no distinguía un parche independiente de uno que necesita un cambio previo. La lámina sugería un resultado incondicional. | El apunte y la lámina comparan ambos casos. En Git real el independiente agregó solo `arreglo.txt`, el dependiente quedó en `DU` y cancelar restauró la punta y el árbol limpio. |
+| H-121 · P2 | El apunte y la lámina de M13 no evaluaban individualmente la alcanzabilidad. | La práctica guía dos predicciones y entrega por ID. Git real verificó que el mismo blob pasó de inalcanzable a estar referenciado por el índice, con y sin reflogs, manteniendo HEAD. |
+
+Se regeneró el paquete offline. Los recorridos de Chrome comprobaron el portal, navegación, progreso y componentes compartidos sin errores de navegador ni recursos locales faltantes. Pasaron 1359 comprobaciones del piloto y 24 generales. Pasaron 50 pruebas de validadores, progreso y curso y 46 escenarios de Git real, con verificación focal adicional de los dos casos nuevos. Enlaces, catálogo y sintaxis quedaron sin errores. Enlaces mantiene dos avisos de plantilla. H-120 y H-121 quedan corregidos y la etapa queda validada técnicamente. [Evidencias de la etapa 00](EVIDENCIAS_LABS_GIT.md#etapa-00--diagnóstico-de-parches-y-raíces-de-alcanzabilidad)
+
 ### Sesión B — corrección de M01 a M07
 
 Codex actuó como IA ejecutora, pedagógica y técnica. La sesión partió de `ddbf4f1` con el árbol limpio en `main`. El remoto seguía en ese SHA al verificar la base de publicación. Se interpretó la indicación de continuar como autorización para mover la integración de M03 a M04.

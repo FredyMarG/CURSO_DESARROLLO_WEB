@@ -67,6 +67,14 @@ git hash-object a.txt
 
 ---
 
+### Práctica evaluable: raíces y alcanzabilidad
+
+En un repositorio temporal con al menos un commit, crea `prueba.txt` con un texto nuevo. Ejecuta `git hash-object -w -- prueba.txt` y conserva el ID que imprime. El objeto existe, pero todavía no se incluyó en un árbol confirmado ni en el índice. Predice si lo listará `git fsck --unreachable`. Luego ejecuta `git add -- prueba.txt` y vuelve a predecir y repetir la inspección. Comprueba con `git ls-files --stage -- prueba.txt` que el índice contiene el mismo ID.
+
+Entrega ambas predicciones, la evidencia de cada ejecución y una explicación de por qué el resultado cambia sin haber creado un commit. Consulta qué ocurriría con un commit retenido solo por un reflog al añadir `--no-reflogs`.
+
+[Manual de git fsck](https://git-scm.com/docs/git-fsck)
+
 ## 4. Diagrama de relaciones internas (`HEAD` → `blob`)
 
 ```mermaid
@@ -167,6 +175,8 @@ git ls-tree HEAD
 ---
 
 ## 8. Solucionario separado
+
+**Raíces y alcanzabilidad.** Sin objetos de partida explícitos, `git fsck` toma como raíces las referencias, el índice y los reflogs. Al principio imprime `unreachable blob` seguido del ID de la prueba. Al preparar el archivo, el índice referencia ese blob y deja de aparecer como inalcanzable. `--no-reflogs` excluye los reflogs. Para que el commit retenido por un reflog aparezca como inalcanzable, ninguna de las raíces restantes debe permitir llegar a él.
 
 - **Pregunta 1:** En las entradas del objeto **`tree`**. Un mismo `blob` puede estar referenciado bajo múltiples nombres y rutas simultáneamente.
 - **Reto 2:** En *Detached HEAD*, `HEAD` contiene directamente un hash de commit y **no** una referencia simbólica (`ref: refs/heads/...`), por eso `git symbolic-ref HEAD` devuelve error hasta que regresas a `main`.

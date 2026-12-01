@@ -186,7 +186,7 @@ git hash-object a.txt</code></pre>
             <div class="glass-card">
                 <ul class="git-slide-list">
                     <li>Un objeto es <strong>alcanzable</strong> si existe un camino desde una rama, tag o reflog hacia él.</li>
-                    <li><code>git fsck --unreachable</code> diagnostica objetos huérfanos (por ejemplo, tras un reset o amend), sin borrarlos automáticamente.</li>
+                    <li>Sin objetos de partida explícitos, <code>git fsck --unreachable</code> usa el índice, las referencias y los reflogs. <code>--no-reflogs</code> excluye los reflogs. En la práctica de la guía, predice qué cambia cuando un blob almacenado pasa a estar en el índice.</li>
                     <li>El recolector de basura (<code>git gc</code>) empaqueta objetos (<em>packfiles</em>) y retira huérfanos antiguos tras expirar su retención.</li>
                 </ul>
             </div>
