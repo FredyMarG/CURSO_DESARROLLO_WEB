@@ -13,7 +13,7 @@ Repositorio integral e interactivo de aprendizaje y práctica progresiva de desa
   - **Carrusel de teoría interactiva + Laboratorio en vivo + Reto Práctico + Quiz + Consola integrada**.
 - **Visores de documentación**: Git y GitHub, HTML y CSS, JavaScript Junior, Mid y Master, y Node.js.
 - **4 Exhibiciones de Proyectos conectadas entre sí**:
-  - `GIT y GITHUB/Proyectos/` (**6 proyectos oficiales** y **1 centro de laboratorios con Git real**)
+  - `GIT y GITHUB/Proyectos/` (**8 proyectos** y acceso a **12 laboratorios**)
   - `HTML y CSS/PROYECTOS/` (**12 entradas**, incluidas dos variantes del acordeón)
   - `JAVASCRIPT/PROYECTOS/` (**16 proyectos integradores**)
   - `NODE/Proyectos/` (**1 proyecto full-stack**)
@@ -34,7 +34,7 @@ CURSO_DESARROLLO_WEB/
 │   ├── academy/                  # Inventario educativo, prerrequisitos, rúbricas y progreso
 │   ├── plantilla/                # Motor de lecciones y plantillas reutilizables
 │   └── exercises/                # ejercicios-neon.js/.css para ejercicios y proyectos JS
-├── GIT y GITHUB/                 # 13 módulos, 13 guías, 19 ejercicios, 6 proyectos, laboratorios y 3 evaluaciones
+├── GIT y GITHUB/                 # 13 módulos, 13 guías, 22 ejercicios, 8 proyectos, 12 laboratorios y 3 evaluaciones
 ├── HTML y CSS/                   # 10 módulos + 9 guías .md + 9 ejercicios + 12 proyectos
 ├── JAVASCRIPT/
 │   ├── JAVASCRIPT JUNIOR LEVEL/  # 13 módulos + 15 guías + 12 ejercicios
@@ -55,7 +55,7 @@ CURSO_DESARROLLO_WEB/
 
 ### 0. [Git y GitHub](./GIT%20y%20GITHUB/index.html)
 - **Documentación:** 13 guías técnicas, incluidas las de Git interno, seguridad y CI.
-- **Práctica:** 13 módulos, 19 ejercicios y evaluaciones por nivel (`Fundamentos`, `Intermedio`, `Avanzado`). La [galería](./GIT%20y%20GITHUB/Proyectos/index.html) reúne los seis proyectos oficiales (`01`–`06`) separados del Centro de Laboratorios. Los retos de eliminación preparada, remotos, detached HEAD, reflog y worktree se integran en ejercicios existentes.
+- **Práctica:** 13 módulos, 22 ejercicios y 3 evaluaciones de nivel (`Fundamentos`, `Intermedio`, `Avanzado`). La galería reúne los ocho proyectos (`01`–`08`) y conduce al centro con doce laboratorios. [Galería de proyectos](./GIT%20y%20GITHUB/Proyectos/index.html)
 - **Verificaciones del bloque:** `node --test scripts/git-course.test.cjs` comprueba los modelos simulados, `node --test scripts/git-labs.test.cjs` ejecuta Git real en repositorios temporales y `node scripts/browser-smoke.cjs --git` comprueba los recorridos en el navegador.
 
 ### 1. [HTML y CSS](./HTML%20y%20CSS/index.html)

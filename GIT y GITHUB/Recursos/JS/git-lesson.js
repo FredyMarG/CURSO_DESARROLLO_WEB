@@ -280,8 +280,8 @@
         state.textContent = 'Estado: ' + (position ? scenario.steps[position - 1][2] : scenario.initial);
         // Obtiene el siguiente paso pendiente (o `undefined` si ya se completó todo).
         const step = scenario.steps[position];
-        // Actualiza el objetivo visible o declara la competencia verificada al completar los 3 pasos.
-        goal.textContent = step ? step[0] : 'Competencia verificada: práctica completada.';
+        // Muestra el próximo objetivo o registra la finalización de la práctica simulada.
+        goal.textContent = step ? step[0] : 'Práctica guiada completada.';
         // Deshabilita los botones de decisión cuando la práctica ya terminó para evitar clics redundantes.
         actions.querySelectorAll('button').forEach(button => { button.disabled = !step; });
     }

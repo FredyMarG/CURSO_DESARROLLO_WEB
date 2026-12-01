@@ -237,28 +237,29 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         click('[data-git-lesson] > div button');
         check('Git: transición del módulo ' + (index + 1),
             read('[data-git-lesson] h3') !== before && Boolean(read('[data-git-lesson] [role=status]')));
-        if (index === 1) {
-            // Prueba los distractores y decisiones en el orden visual hasta completar esta práctica.
-            const options = [...practice.querySelectorAll('.git-lesson-actions button')];
-            for (let attempt = 0; attempt < options.length && options.some(option => !option.disabled); attempt++) {
-                const current = read('.git-lesson-progress');
-                for (const option of options) {
-                    if (option.disabled) continue;
-                    option.focus();
-                    option.click();
-                    if (read('.git-lesson-progress') !== current) break;
-                }
+        // Recorre las decisiones de cada paso hasta que avance el contador o se agoten las opciones.
+        const options = [...practice.querySelectorAll('.git-lesson-actions button')];
+        const totalSteps = Number(read('.git-lesson-progress').split(' de ')[1]?.split(' ')[0]);
+        for (let attempt = 0; attempt < totalSteps && options.some(option => !option.disabled); attempt++) {
+            const current = read('.git-lesson-progress');
+            for (const option of options) {
+                option.focus();
+                option.click();
+                if (read('.git-lesson-progress') !== current) break;
             }
-            check('Git: al finalizar la práctica el foco pasa al ejercicio relacionado',
-                options.every(option => option.disabled) && page().activeElement === related);
-            await navigate(() => browser().location.reload());
-            check('Git: la finalización de la práctica se conserva tras recargar',
-                [...page().querySelectorAll('.git-lesson-actions button')].every(option => option.disabled));
-            click('.git-lesson-reset');
-            check('Git: reiniciar restaura el progreso y anuncia el estado',
-                read('.git-lesson-progress').startsWith('0 de') &&
-                read('.git-lesson-feedback').includes('Estado inicial restaurado.'));
         }
+        check('Git: práctica completada y foco en el ejercicio del módulo ' + (index + 1),
+            options.length > 0 && options.every(option => option.disabled) && page().activeElement === related &&
+            read('.git-lesson-goal') === 'Práctica guiada completada.');
+        await navigate(() => browser().location.reload());
+        const refreshedOptions = [...page().querySelectorAll('.git-lesson-actions button')];
+        check('Git: la práctica completada persiste en el módulo ' + (index + 1),
+            refreshedOptions.length === options.length && refreshedOptions.every(option => option.disabled));
+        click('.git-lesson-reset');
+        check('Git: reinicio y anuncio de la práctica del módulo ' + (index + 1),
+            read('.git-lesson-progress').startsWith('0 de') &&
+            read('.git-lesson-feedback').includes('Estado inicial restaurado.') &&
+            refreshedOptions.every(option => !option.disabled));
         // La interfaz unificada (slides-engine + course-polish) mueve la teoría al carrusel y deja portada, laboratorio y quiz visibles en los 13 módulos.
         const slides = [...page().querySelectorAll('.jr-doc-slide')];
         check('Git: posición del carrusel anunciable en el módulo ' + (index + 1),
@@ -508,6 +509,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
                     .slice(0, 4).every((summary, index) => summary.textContent.startsWith((index + 1) + '. ')));
             worksheets += 1;
         }
+        await responsive('ejercicio ' + number);
     }
     check('Git: se recorrieron 13 fichas de respuestas', worksheets === 13);
     await go(course + 'Evaluaciones/avanzado.html');
@@ -619,6 +621,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         check('Git: proyecto ' + number + ' alinea título, encabezado y rúbrica',
             page().title.includes(number) && read('main h1').includes(number) &&
             Boolean(get('main a[href="rubrica.json"]')));
+        await responsive('proyecto ' + number);
     }
     await go('index.html?filter=proyectos');
     const shownProjects = [...page().querySelectorAll('#portalContent a.card')].map(pathOf)
