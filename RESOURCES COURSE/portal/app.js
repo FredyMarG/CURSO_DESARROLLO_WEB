@@ -2962,16 +2962,16 @@ function applyPortalFilter(targetCat, { scrollToPortal = false } = {}) {
 
 // Alterna el estado expandido/contraído en escritorio y tablet o cierra el cajón en móvil
 sidebarToggleBtn?.addEventListener("click", () => {
-  if (isMobileDrawerViewport()) {
+  if (isMobileDrawerViewport()) { // Distingue el cajón móvil del menú fijo de escritorio.
     setMobileDrawerOpen(false); // En móvil el botón interior cierra el cajón
-    return;
+    return; // Evita modificar la preferencia de escritorio al cerrar el cajón móvil.
   }
   const nextCollapsed = document.documentElement.dataset.sidebarCollapsed !== "true"; // Invierte estado actual
   if (nextCollapsed) document.documentElement.dataset.sidebarCollapsed = "true"; // Aplica clase de estado contraído
   else delete document.documentElement.dataset.sidebarCollapsed; // Restaura estado expandido
-  try {
+  try { // Protege la navegación si el navegador restringe el almacenamiento local.
     localStorage.setItem(SIDEBAR_STORAGE_KEY, String(nextCollapsed)); // Persiste preferencia para próximas recargas
-  } catch (_) {}
+  } catch (_) {} // Continúa sin persistencia si el almacenamiento no está disponible.
   hideSidebarTooltip(); // Limpia cualquier tooltip previo
   syncSidebarToggleUI(); // Actualiza icono, aria-expanded y etiqueta accesible
 });
@@ -2989,7 +2989,7 @@ sidebarBackdrop?.addEventListener("click", () => setMobileDrawerOpen(false));
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return; // Solo responde a Escape
   hideSidebarTooltip(); // Oculta tooltip si estaba visible
-  if (portalSidebar?.classList.contains("is-mobile-open")) {
+  if (portalSidebar?.classList.contains("is-mobile-open")) { // Comprueba si el cajón está abierto antes de cerrarlo.
     setMobileDrawerOpen(false); // Cierra el cajón y devuelve foco al botón móvil
   }
 });
@@ -2997,49 +2997,49 @@ document.addEventListener("keydown", (e) => {
 // Ajusta el estado en tablet/escritorio al redimensionar la ventana sin pisar preferencia manual
 window.addEventListener("resize", () => {
   hideSidebarTooltip(); // Evita tooltips desalineados al cambiar tamaño
-  if (!isMobileDrawerViewport() && portalSidebar?.classList.contains("is-mobile-open")) {
+  if (!isMobileDrawerViewport() && portalSidebar?.classList.contains("is-mobile-open")) { // Detecta el cambio de móvil a una vista con menú fijo.
     portalSidebar.classList.remove("is-mobile-open"); // Limpia estado de cajón al pasar a tablet/escritorio
     if (sidebarBackdrop) sidebarBackdrop.hidden = true; // Oculta fondo móvil
   }
-  try {
+  try { // Protege la navegación si el navegador restringe el almacenamiento local.
     const saved = localStorage.getItem(SIDEBAR_STORAGE_KEY); // Consulta preferencia guardada
-    if (saved === null) {
+    if (saved === null) { // Aplica el valor responsive únicamente si no existe preferencia guardada.
       const isTablet = window.innerWidth <= 1024 && window.innerWidth > 768; // Tablet contraída por defecto
-      if (isTablet) document.documentElement.dataset.sidebarCollapsed = "true";
-      else delete document.documentElement.dataset.sidebarCollapsed;
+      if (isTablet) document.documentElement.dataset.sidebarCollapsed = "true"; // Activa el menú compacto para liberar espacio en tablet.
+      else delete document.documentElement.dataset.sidebarCollapsed; // Recupera el menú expandido fuera del rango de tablet.
     }
-  } catch (_) {}
+  } catch (_) {} // Continúa sin persistencia si el almacenamiento no está disponible.
   syncSidebarToggleUI(); // Actualiza atributos accesibles del botón
 });
 
 // Registramos el evento clic en cada botón de filtro para cambiar la categoría activa
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
+filterBtns.forEach((btn) => { // Recorre los controles de filtro existentes.
+  btn.addEventListener("click", () => { // Registra la selección de categoría de cada botón.
     applyPortalFilter(btn.dataset.filter); // Sincroniza barra de filtros y menú lateral
   });
 });
 
 // Búsqueda en vivo con debounce de 80ms para evitar repintados excesivos al escribir rápido
-let searchTimer;
-searchInput.addEventListener("input", () => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(render, 80);
+let searchTimer; // Conserva el identificador del temporizador pendiente de búsqueda.
+searchInput.addEventListener("input", () => { // Detecta cambios en el texto de búsqueda.
+  clearTimeout(searchTimer); // Cancela el renderizado pendiente cuando llega otra pulsación.
+  searchTimer = setTimeout(render, 80); // Programa el filtrado tras 80 ms sin nuevas pulsaciones.
 });
 
 // Botón flotante para volver arriba suavemente al explorar el portal largo
 const topBtn = document.createElement("button"); // Botón flotante superior
-topBtn.type = "button";
-topBtn.className = "portal-top-btn";
-topBtn.setAttribute("aria-label", "Volver arriba");
+topBtn.type = "button"; // Evita que el botón actúe como control de envío de formularios.
+topBtn.className = "portal-top-btn"; // Vincula el botón con sus estilos de posición, apariencia y visibilidad.
+topBtn.setAttribute("aria-label", "Volver arriba"); // Proporciona un nombre accesible que describe la acción.
 topBtn.innerHTML = `${uiIcon("arrowUp")}<span>Subir</span>`; // Icono decorativo + texto visible
-topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-document.body.appendChild(topBtn);
-window.addEventListener("scroll", () => topBtn.classList.toggle("visible", window.scrollY > 420), { passive: true });
+topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" })); // Desplaza la ventana hasta el inicio mediante una transición suave.
+document.body.appendChild(topBtn); // Inserta el botón creado en el documento para hacerlo disponible.
+window.addEventListener("scroll", () => topBtn.classList.toggle("visible", window.scrollY > 420), { passive: true }); // Muestra el botón tras 420 px de desplazamiento; el listener no cancela el scroll.
 
 // Construye el menú lateral, sincroniza filtro inicial (?filter=...) y renderiza el catálogo
-renderSidebarNavigation();
-syncSidebarToggleUI();
-syncPortalNavigationState();
-render();
+renderSidebarNavigation(); // Construye las tarjetas del menú desde la configuración central.
+syncSidebarToggleUI(); // Inicializa el icono y los atributos accesibles del control lateral.
+syncPortalNavigationState(); // Refleja el filtro inicial en los controles de navegación.
+render(); // Presenta el catálogo inicial con el filtro y la búsqueda vigentes.
 
 
