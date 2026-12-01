@@ -199,6 +199,21 @@ git log --oneline --graph --decorate --all
 - **Reto 2:** `git merge-base main feat/api` devuelve el commit inicial común (`chore: base v1`). Como `main` avanzó con `docs.txt`, ya no es ancestro directo de `feat/api` y `--ff-only` aborta sin alterar `main`.
 - **Autoevaluación 3:** `git branch nueva` solo crea el puntero sin cambiar `HEAD`; `git switch -c nueva` crea la rama y cambia a ella inmediatamente. `git branch -d` impide borrar una rama con commits no integrados, mientras `-D` fuerza su eliminación.
 
+## Práctica guiada: continuar el reto de M03
+
+Retoma `clon-a` del [reto de remotos](REMOTOS%20Y%20GITHUB.md). Comprueba con `git status --short --branch` que estás en `main` y que el árbol está limpio. `git remote -v` debe apuntar al remoto local desechable. El log de M03 debe mostrar un commit exclusivo de cada lado. Predice cuántos padres tendrá el resultado y qué archivos conservará.
+
+Ejecuta estos comandos uno por uno. Si la fusión se detiene, mira `git status` y consulta M05 antes de publicar.
+
+```bash
+git merge --no-edit origin/main
+git show -s --format=%P HEAD
+git ls-tree --name-only HEAD
+git status --short --branch
+```
+
+`--no-edit` conserva el mensaje de integración generado. Si observas dos padres y las rutas `local.txt` y `equipo.txt`, y el estado está limpio, ejecuta `git push origin main`. Compara `git rev-parse HEAD` con el SHA de `git ls-remote origin refs/heads/main`. Entrega el log previo, los dos padres, el listado de archivos y la coincidencia de las puntas.
+
 ---
 
 ## 10. Resumen, hoja de referencia y referencias oficiales

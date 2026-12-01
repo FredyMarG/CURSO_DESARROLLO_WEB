@@ -300,6 +300,17 @@ git merge --no-ff feature/carrito</code></pre>
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Predicción de grafos</h2></div>
             <div class="glass-card"><p>Desde A crea B en main y C en feature cambiando archivos distintos. Predice git merge --ff-only feature y luego ejecuta git merge feature.</p><p>Usa una carpeta desechable. Entrega predicción, comandos y salidas reales.</p><details><summary>Pista conceptual</summary><p>Una rama apunta a un commit; HEAD normalmente apunta a una rama. Fast-forward mueve una referencia si su punta es antepasado de la otra. Un merge de tres vías considera la base común y las dos puntas.</p></details><details><summary>Pista de herramienta</summary><p><code>git log --oneline --graph --all</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y compara el estado final.</p></details><details><summary>Solución razonada</summary><p>Fast-forward falla sin mover main. El merge normal crea un commit con dos padres si no hay conflictos. Comprueba con git show -s --format=%P HEAD. Dibuja el grafo antes y después.</p></details></div>
         </section>
+        <!-- Esta lámina enlaza la evidencia de remotos con la verificación del commit de integración. -->
+        <section class="slide" data-slide="13" data-title="Integrar los clones de M03">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA</span><h2 class="slide-title">Integrar los clones de M03</h2></div>
+            <div class="glass-card">
+                <p>Retoma el clon con un commit exclusivo por lado. Comprueba que estás en <code>main</code>, con árbol limpio y un remoto local de práctica. Predice qué archivos y padres tendrá el commit de integración.</p>
+                <pre><code>git merge --no-edit origin/main
+git show -s --format=%P HEAD
+git ls-tree --name-only HEAD</code></pre>
+                <p>Comprueba con <code>git status --short --branch</code> que la fusión terminó. Verifica dos padres y los archivos <code>local.txt</code> y <code>equipo.txt</code>. Publica con <code>git push origin main</code> y compara las puntas con la guía de M04.</p>
+            </div>
+        </section>
     </main>
 
     <div class="bottom-controls">
