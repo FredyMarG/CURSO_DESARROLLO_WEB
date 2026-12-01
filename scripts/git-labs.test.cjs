@@ -63,6 +63,35 @@ test('Configuración local, índice independiente y restauración de staging', t
     assert.match(git(repo, 'diff', '--name-status'), /^M\s+app\.txt$/);
 });
 
+test('M06: reset por ruta y restore staged respetan la fuente sin mover HEAD ni modificar el disco', t => {
+    // Aísla la práctica de la configuración y los archivos reales del estudiante.
+    const { repo, git, file, commit } = lab(t);
+    // Confirma contenidos distintos para poder identificar la revisión que alimenta el índice.
+    commit(repo, 'texto.txt', 'padre');
+    const head = commit(repo, 'texto.txt', 'actual');
+    // Prepara una tercera versión para que el disco difiera de los dos commits.
+    file(repo, 'texto.txt', 'borrador');
+    git(repo, 'add', '--', 'texto.txt');
+
+    // La fuente explícita HEAD~1 deja una diferencia preparada contra el commit actual.
+    git(repo, 'reset', 'HEAD~1', '--', 'texto.txt');
+    assert.equal(git(repo, 'show', ':texto.txt'), 'padre');
+    assert.equal(git(repo, 'diff', '--staged', '--name-only'), 'texto.txt');
+
+    // Restore toma HEAD por defecto. Vuelve a preparar el borrador para probar reset desde un estado equivalente.
+    git(repo, 'restore', '--staged', '--', 'texto.txt');
+    assert.equal(git(repo, 'show', ':texto.txt'), 'actual');
+    assert.equal(git(repo, 'diff', '--staged', '--name-only'), '');
+    git(repo, 'add', '--', 'texto.txt');
+    git(repo, 'reset', 'HEAD', '--', 'texto.txt');
+
+    // La versión de HEAD coincide con el índice, y el borrador queda únicamente en el disco.
+    assert.equal(git(repo, 'show', ':texto.txt'), 'actual');
+    assert.equal(git(repo, 'status', '--porcelain').trimEnd(), 'M texto.txt');
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), head);
+    assert.equal(fs.readFileSync(path.join(repo, 'texto.txt'), 'utf8'), 'borrador\n');
+});
+
 test('dos clones divergen, el remoto rechaza el push y una integración conserva ambos cambios', t => {
     const { root, repo, git, run, commit, configure } = lab(t);
     const remote = path.join(root, 'origin.git');

@@ -21,7 +21,7 @@ Al terminar este módulo serás capaz de:
 |---|---|
 | **Obligatorio** | `git stash push -u`, `git stash list`, `git stash apply` vs `pop`, `git restore --staged -- <ruta>`, `git restore --worktree -- <ruta>`, `git commit --amend` (solo privado), `git reset --soft / --mixed / --hard`, `git revert`, `git reflog` |
 | **Introducción conceptual** | `git stash show -p 'stash@{0}'`, `git stash branch <nombre> 'stash@{0}'`, caducidad local del `reflog` |
-| **Ampliación opcional** | `git reset HEAD~1 -- <ruta>` como sintaxis clásica anterior a `git restore --staged` |
+| **Ampliación opcional** | `git reset HEAD -- <ruta>` como forma clásica de copiar al índice la versión de `HEAD`, equivalente a `git restore --staged -- <ruta>` para esa ruta |
 | **Contenido de módulos posteriores** | Reescritura lineal con `git rebase` (Módulo 07), selección puntual con `git cherry-pick` (Módulo 10) |
 
 ---
@@ -38,6 +38,20 @@ Al terminar este módulo serás capaz de:
 | Commit **ya publicado y compartido** | **Sí** | `git revert <hash>` | **No** (crea un commit inverso nuevo) |
 
 ---
+
+### Práctica guiada: elegir la versión que se copia al índice
+
+En un repositorio temporal, con identidad ficticia local, confirma `texto.txt` con el contenido `padre` y vuelve a confirmarlo con `actual`. Luego guarda `borrador` en el disco y prepáralo con `git add -- texto.txt`. Estos pasos funcionan en PowerShell y Git Bash. Usa un editor para escribir los tres contenidos.
+
+Antes de ejecutar cada comando, predice qué contenido se leerá con `git show :texto.txt`. Esa sintaxis lee el índice. Compara también `git diff --staged -- texto.txt` y abre el archivo en el editor para comprobar el disco.
+
+| Comando | Contenido esperado en el índice | Por qué |
+| --- | --- | --- |
+| `git reset HEAD~1 -- texto.txt` | `padre` | Usa como fuente el padre de HEAD. El cambio contra HEAD sigue preparado. |
+| `git restore --staged -- texto.txt` | `actual` | Con `--staged` y sin `--source`, la fuente predeterminada es HEAD. |
+| `git reset HEAD -- texto.txt` | `actual` | Usa la misma fuente que el restore de la fila anterior. |
+
+Los tres comandos apuntan a una ruta. El disco conserva `borrador` y HEAD permanece en el segundo commit. Entrega las tres lecturas del índice y comprueba que al final `git diff --staged -- texto.txt` no muestra cambios, mientras `git diff -- texto.txt` sí muestra el borrador.
 
 ## 3. `git stash`: guardar borradores sin ensuciar commits
 

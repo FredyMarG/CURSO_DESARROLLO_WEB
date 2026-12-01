@@ -123,6 +123,7 @@ git restore --staged index.html
 
 # Descartar cambios locales no guardados (¡cuidado, irreversible!)
 git restore index.html</code></pre>
+                <p><code>git reset HEAD -- texto.txt</code> y <code>git restore --staged -- texto.txt</code> copian al índice desde HEAD. Si eliges <code>HEAD~1</code> como fuente del reset, el índice recibe la versión anterior. En los tres casos el archivo del disco se conserva. En la práctica guiada del apunte, predice y verifica las tres lecturas con <code>git show :texto.txt</code>.</p>
             </div>
         </section>
 
