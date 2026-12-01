@@ -32,11 +32,13 @@ Cada objeto en Git se identifica por un hash criptográfico calculado sobre su *
 | Objeto | Qué representa | Qué guarda exactamente |
 |---|---|---|
 | **`blob`** | Contenido de un archivo | **Únicamente los bytes** del archivo (no guarda ni nombre, ni ruta, ni fecha) |
-| **`tree`** | Un directorio / carpeta | Entradas con **modo/permisos** (ej. `100644`), tipo (`blob`/`tree`), hash y **nombre** |
+| **`tree`** | Un directorio / carpeta | Entradas con modo de Git (ej. `100644` para archivo normal), **nombre** e ID del objeto. `git ls-tree` muestra además el tipo asociado al modo. |
 | **`commit`** | Una instantánea en la historia | Puntero al `tree` raíz, hash de commit(s) padre(s), autor, *committer* y mensaje |
 | **`tag` anotado (`-a`)** | Etiqueta versionada | Puntero al objeto destino (normalmente un `commit`), autor, fecha y mensaje |
 
 > **Analogía:** Un `blob` es una hoja escrita sin título; el `tree` es la carpeta etiquetada que dice "esta hoja se llama `a.txt` y aquella copia idéntica se llama `b.txt`"; el `commit` es el acta fechada que fotografía esa carpeta y señala al acta anterior.
+
+Para interpretar `git ls-tree HEAD`, lee las columnas como modo, tipo mostrado, identificador y nombre. El modo `100755` marca un archivo ejecutable. Una entrada de submódulo usa modo `160000` y se muestra como `commit`, el tipo que se introdujo en M10 para una revisión fijada. [Manual de git ls-tree](https://git-scm.com/docs/git-ls-tree)
 
 ---
 

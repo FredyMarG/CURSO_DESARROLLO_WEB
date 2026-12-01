@@ -330,6 +330,8 @@ Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
 - [x] H-110 · P1 · M05. Alinear la introducción y el apunte con los conflictos de contenido y rutas.
 - [x] H-111 · P1 · M07. Corregir el alcance de `--force-with-lease` y cerrar la demostración con inspección del historial.
 - [x] H-112 · P2 · M12. Enseñar la relación entre workflow, trabajo y entorno del runner.
+- [x] H-113 · P2 · M09. Separar publicación de rama, seguimiento automático de etiquetas anotadas y publicación explícita.
+- [x] H-114 · P2 · M13. Separar los campos del árbol del tipo que imprime `git ls-tree`.
 - [ ] H-081 · P2 · Completar la inspección individual de los archivos y la cobertura pedagógica de los recursos restantes con el estándar vigente.
 - [ ] H-083 · P2 · Completar contraste de estados y composiciones pendientes, teclado y anuncios con lector de pantalla.
 - H-082 · Prácticas alojadas sujetas a entorno expresamente autorizado. La evidencia de Git local se conserva.

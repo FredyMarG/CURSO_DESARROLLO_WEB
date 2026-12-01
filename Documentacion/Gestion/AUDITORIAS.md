@@ -822,6 +822,13 @@ Codex actuó como IA pedagógica, técnica y ejecutora. El árbol inicial estaba
 
 Se regeneró el paquete offline y las 50 pruebas de validadores, progreso y curso aprobaron, incluida la paridad de las 13 guías. Pasaron los 43 escenarios de Git real y la reproducción adicional de renombrado en PowerShell y Git Bash. Chrome completó 1358 comprobaciones, con cero errores, fallos o recursos locales faltantes. Catálogo y sintaxis quedaron sin errores. Enlaces conservó dos avisos de rutas de ejemplo. H-081 sigue abierto para la inspección exhaustiva individual. H-083 conserva pendientes los estados interactivos, composiciones complejas y anuncios en lector de pantalla. H-082 conserva la evidencia local y requiere un entorno autorizado para prácticas alojadas. [Evidencias de laboratorio](EVIDENCIAS_LABS_GIT.md#alcance-de-los-ejemplos-corregidos-en-m05-m07-y-m12)
 
+### H-113 y H-114 — publicación de etiquetas y lectura de árboles
+
+- **H-113 · P2 · M09.** El comentario de la guía afirmaba que un push de rama nunca publica etiquetas automáticamente. Se explicó la configuración `push.followTags` y se mantuvo la publicación explícita en el ejemplo. Un remoto local desechable confirmó que el envío con el ajuste desactivado publicó solo la rama, que el ajuste activado añadió la etiqueta anotada y que la etiqueta ligera se publicó al nombrarla. Corregido. [Manual de git push](https://git-scm.com/docs/git-push)
+- **H-114 · P2 · M13.** La guía y la lámina daban el tipo mostrado por `ls-tree` como campo separado almacenado en la entrada. Se distinguió el dato guardado del tipo mostrado y se añadió la lectura del modo `160000` con el prerrequisito de submódulos de M10. La suite existente comprueba que el submódulo fija la revisión exacta. Corregido. [Manual de git ls-tree](https://git-scm.com/docs/git-ls-tree)
+
+Se conservaron las 135 rutas físicas. El paquete offline pasó de 189 766 a 192 190 bytes con saltos LF por las explicaciones añadidas en ambos bloques. Esa comparación mide tamaño de archivo. No se midieron tiempos de usuario en esta intervención.
+
 ### H-109 — consolidación funcional, práctica guiada e inventario
 
 Codex actuó como IA ejecutora, técnica y pedagógica. La línea base local y remota fue `1b83c4f`, con el árbol limpio. `b9a8cbf` eliminó las declaraciones duplicadas de la prueba. Su ejecución alojada dejó en rojo el trabajo de navegador y pasó sintaxis. La ejecución de `1b83c4f` aprobó. [Ejecución de b9a8cbf](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46682565151) · [Ejecución de la línea base](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46682907209)

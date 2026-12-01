@@ -13,6 +13,10 @@ Se confirmaron 135 rutas físicas y 135 hashes distintos. Las dos filas siguient
 | `Documentacion/apuntes/REBASE E HISTORIAL.md` | Guía de M07, laboratorio local y autoevaluación | Aclara el SHA esperado y el efecto de un fetch en segundo plano. Corrección focal. |
 | `Documentacion/apuntes/GITHUB ACTIONS Y CI.md` | Guía de M12 y prácticas de diagnóstico | Distingue el workflow, sus jobs y los entornos hospedados y autohospedados. Corrección focal. |
 | `Documentacion/docs-data.js` | Artefacto generado desde los 13 apuntes para el visor | Regenerado con el generador existente. La prueba de paridad compara los apuntes completos. |
+| `Intermedio/09-flujos-de-trabajo-y-versionado/index.html` | Láminas de versionado y práctica con etiquetas | El ejemplo identifica que el comando publica la etiqueta nombrada. Corrección focal. |
+| `Documentacion/apuntes/FLUJOS Y VERSIONADO.md` | Guía de M09 con laboratorio y solucionario | Explica el ajuste de publicación. La reproducción en un remoto local confirma su efecto. |
+| `Avanzado/13-funcionamiento-interno/index.html` | Presentación de objetos con el motor de módulos | Separa campos del árbol del tipo mostrado por el comando. Corrección focal. |
+| `Documentacion/apuntes/FUNCIONAMIENTO INTERNO.md` | Guía de M13 con ejemplos de inspección | Explica el modo `160000` y conecta con M10. La suite local comprueba el SHA fijado. |
 
 | Ruta | Tipo y propósito | Dependencias | Revisión, cambio y evidencia |
 | --- | --- | --- | --- |

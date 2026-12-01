@@ -60,11 +60,12 @@ git tag -a v1.0.0 -m "Primera entrega estable"
 git cat-file -t v1.0.0
 git rev-parse 'v1.0.0^{commit}'
 
-# Publicar una etiqueta específica (git push normal NO sube tags automáticamente)
+# Publicar una etiqueta específica sin depender de la configuración push.followTags
 git push origin v1.0.0
 ```
 
 - **Tag ≠ Release:** `git tag` marca un commit exacto en Git; un **GitHub Release** asocia notas humanas y artefactos descargables a ese tag.
+- **Publicación:** `git push` no incluye todas las etiquetas por defecto. `--follow-tags` o la configuración `push.followTags` también pueden publicar etiquetas anotadas alcanzables desde las referencias que se publican. Para entregar una versión concreta, comprueba primero su commit y publica su etiqueta por nombre. [Manual de git push](https://git-scm.com/docs/git-push)
 - **Sobre la mutabilidad de etiquetas:** las etiquetas en Git **no son inmutables por defecto**. Localmente pueden moverse (`git tag -f`) o eliminarse (`git tag -d`), y también en un remoto si se empuja con fuerza (`--force`), a menos que el servidor aplique **reglas de protección de tags**. Si necesitas verificar criptográficamente quién creó la etiqueta, usa etiquetas firmadas (`git tag -s` y `git tag -v`).
 - **Rollback operativo:** puedes volver a desplegar el artefacto de la versión estable anterior (conservando todo el historial y tags) o integrar un `git revert` en `main`.
 

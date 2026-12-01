@@ -106,7 +106,7 @@
                 <p class="git-slide-intro">Cada objeto en <code>.git/objects/</code> se identifica por un hash criptográfico calculado sobre su tipo, tamaño y contenido:</p>
                 <ul class="git-slide-list">
                     <li><strong><code>blob</code>:</strong> únicamente los bytes del archivo (no guarda el nombre ni la ruta).</li>
-                    <li><strong><code>tree</code>:</strong> directorio con entradas de modo/permisos, tipo, hash y nombre de archivo o subcarpeta.</li>
+                    <li><strong><code>tree</code>:</strong> directorio con entradas que asocian modo de Git, nombre e ID. <code>git ls-tree</code> muestra también el tipo asociado al modo.</li>
                     <li><strong><code>commit</code>:</strong> apunta a un <code>tree</code> raíz, commit(s) padre(s), autor y mensaje.</li>
                     <li><strong><code>tag</code> anotado:</strong> apunta a un objeto (normalmente un commit) con autor, fecha y mensaje.</li>
                 </ul>
