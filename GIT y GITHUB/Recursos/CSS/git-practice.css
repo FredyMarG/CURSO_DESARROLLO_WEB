@@ -931,3 +931,39 @@ html:root body .git-lesson-grid > :is(.git-practice, .jr-card) {
 html:root body .git-practice[data-git-lesson] > a:not([href*="Ejercicios/"]) {
     grid-column: 1 / -1; /* Mantiene la navegación auxiliar fuera de las columnas de decisiones. */
 }
+
+/* Evaluación de cada módulo: dos preguntas por fila según el ancho real de la tarjeta. */
+body[data-git-module] .git-lesson-grid > .jr-card {
+    container-type: inline-size; /* Permite decidir las columnas usando el ancho útil de la tarjeta. */
+}
+body[data-git-module] .git-lesson-grid .quiz-container {
+    display: grid; /* Organiza preguntas y controles en una misma cuadrícula. */
+    grid-template-columns: minmax(0, 1fr); /* Una columna evita recortes en pantallas pequeñas. */
+    gap: 12px; /* Mantiene una separación uniforme entre preguntas. */
+    align-items: stretch; /* Iguala la altura de las tarjetas de una misma fila. */
+}
+body[data-git-module] .git-lesson-grid .quiz-container > :not(.quiz-question) {
+    grid-column: 1 / -1; /* El marcador, reinicio y ayudas ocupan todo el ancho. */
+    min-width: 0; /* Permite que las ayudas extensas se ajusten al espacio disponible. */
+}
+body[data-git-module] .git-lesson-grid .quiz-container > .quiz-question {
+    min-width: 0; /* Evita que comandos extensos ensanchen las columnas. */
+    margin: 0; /* Delega la separación entre preguntas a la cuadrícula. */
+    overflow-wrap: anywhere; /* Ajusta comandos largos sin ocultar información. */
+}
+body[data-git-module] .git-lesson-grid .quiz-question .quiz-options {
+    grid-template-columns: minmax(0, 1fr); /* Presenta las respuestas verticalmente dentro de cada pregunta. */
+}
+body[data-git-module] .git-lesson-grid .quiz-question .quiz-option {
+    min-width: 0; /* Permite reducir cada opción sin desbordar su tarjeta. */
+    white-space: normal; /* Admite respuestas de varias líneas. */
+    overflow-wrap: anywhere; /* Conserva legibles los comandos extensos. */
+}
+@container (min-width: 720px) {
+    body[data-git-module] .git-lesson-grid .quiz-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Distribuye dos preguntas cuando ambas disponen de espacio suficiente. */
+    }
+    body[data-git-module] .git-lesson-grid .quiz-container > .quiz-question:nth-child(odd of .quiz-question):nth-last-child(1 of .quiz-question) {
+        grid-column: 1 / -1; /* Si queda una pregunta sin pareja, aprovecha toda la fila. */
+    }
+}
