@@ -183,6 +183,36 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         click('#jrPrevBtn');
         check('Git: módulo ' + (index + 1) + ' vuelve a la lámina anterior',
             get('.jr-doc-slide.active') === slides.at(-2));
+        // Comprueba la geometría real, no solo la presencia de las clases de diseño.
+        const practice = get('[data-git-lesson]');
+        const quiz = get('.jr-main-grid .quiz-container');
+        const quizCard = quiz.closest('.jr-card');
+        const relatedLink = practice.querySelector('.git-lesson-related');
+        check('Git: práctica inmediatamente antes de evaluación ' + (index + 1),
+            practice.nextElementSibling === quizCard && practice.parentElement.classList.contains('git-lesson-grid'));
+        check('Git: enlace de ejercicio sin flecha ' + (index + 1),
+            relatedLink && relatedLink.getAttribute('href').includes('Ejercicios/') &&
+            browser().getComputedStyle(relatedLink, '::after').content === 'none' &&
+            browser().getComputedStyle(relatedLink, '::before').content === 'none');
+        const numberStyle = browser().getComputedStyle(practice.querySelector('.git-lesson-actions button'), '::before');
+        check('Git: número indivisible ' + (index + 1),
+            numberStyle.whiteSpace === 'nowrap' && numberStyle.flexShrink === '0');
+        const questions = [...quiz.querySelectorAll(':scope > .quiz-question')];
+        for (const width of [390, 1366]) {
+            frame.style.width = width + 'px';
+            await waitFor('Ancho de evaluación ' + width, () => browser().innerWidth === width);
+            // La lectura de rectángulos fuerza el cálculo del layout actualizado.
+            const first = questions[0].getBoundingClientRect();
+            const second = questions[1]?.getBoundingClientRect();
+            if (second) check('Git: distribución de evaluación ' + (index + 1) + ' a ' + width,
+                width === 390 ? second.top >= first.bottom - 1 :
+                    Math.abs(first.top - second.top) <= 1 && second.left >= first.right - 1);
+            const context = practice.querySelector('.git-lesson-heading').getBoundingClientRect();
+            const objective = practice.querySelector('.git-lesson-goal').getBoundingClientRect();
+            check('Git: distribución de práctica ' + (index + 1) + ' a ' + width,
+                width === 390 ? objective.top >= context.bottom - 1 :
+                    Math.abs(context.top - objective.top) <= 1 && objective.left >= context.right - 1);
+        }
         const question = get('.jr-main-grid .quiz-question');
         const answer = question.querySelector('[data-opt="' + question.dataset.answer + '"]');
         answer.click();
