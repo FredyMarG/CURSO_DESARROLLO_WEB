@@ -477,3 +477,18 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 - **Unificación de Diapositiva 10 (`M03`–`M13`):** los 11 módulos restantes recibieron el formato completo de `M01`/`M02` (`DIAPOSITIVA 10 · PRÁCTICA SEGURA EN TERMINAL`, `🧪 Laboratorio de Terminal Git`, `<pre class="code-box"><code>` con variantes ejecutables en PowerShell y Git Bash en carpeta temporal única, y `Resultado esperado:`).
 - **Inspección Chrome de las `165/165` diapositivas (`M01`–`M13`):** `0` incidencias en carrusel unificado, encabezados, `code-box`, `details`, laboratorio de Diapositiva 10 y reflujo a `1280` px y `320` px.
 - **Bloqueos externos vigentes:** `H-082` (`LABORATORIO_GIT_GITHUB` en `404`; sin `gh` CLI ni TLS confiable en este entorno para crear/subir desde aquí) y `H-083` (lectura auditiva manual con Narrador/NVDA por el propietario).
+
+
+### Evidencias reales `H-082` en `FredyMarG/LABORATORIO_GIT_GITHUB` (2026-12-01)
+
+- **Repositorio independiente:** `https://github.com/FredyMarG/LABORATORIO_GIT_GITHUB` (conectado mediante `git -c http.sslBackend=openssl`, verificación TLS activa).
+- **M03 (Cerrado):** ejecutados `git push -u origin main` (`1200f3a585b1152d5c92878b1b2cd1710b8a2b6d`), `git clone`, `git fetch origin` y `git pull --ff-only origin main` contra GitHub real con salida `0`.
+- **M12 (Cerrado):** workflow `.github/workflows/ci.yml` ejecutado en *runners* reales de GitHub Actions (`ubuntu-latest`):
+  - Run `46721635797` (`main`, `1200f3a5`): `completed` / **`success`**
+  - Run `46721708903` (`v1.0.0`, `1200f3a5`): `completed` / **`success`**
+  - Run `46721716953` (`feat/pr-prueba`, `4433cd18`): `completed` / **`success`**
+- **M08, M09, M11 (avance real verificado / pendiente UI web):**
+  - `M08`: rama `feat/pr-prueba` (`4433cd189c42e57ed6f8566797670ac3aebfcfe2`) publicada en GitHub; pendiente abrir e integrar PR en UI web y activar protección de rama si aplica.
+  - `M09`: etiqueta anotada `v1.0.0` publicada en GitHub (`* [new tag] v1.0.0 -> v1.0.0`); pendiente crear *Release* `v1.0.0` en UI web.
+  - `M11`: exclusión local verificada (`git check-ignore -v --no-index -- .env` con `SECRET=FICTICIO_SIN_VALOR`, nunca publicado); pendiente verificar *Secret scanning / Push protection* en *Settings* de GitHub UI.
+- **Cierre acumulado de módulos (`10/13` cerrados):** `M01`, `M02`, `M03`, `M04`, `M05`, `M06`, `M07`, `M10`, `M12`, `M13`. Quedan `M08`, `M09` y `M11` pendientes únicamente de las 3 acciones en GitHub UI, además de `H-083` manual con Narrador/NVDA.

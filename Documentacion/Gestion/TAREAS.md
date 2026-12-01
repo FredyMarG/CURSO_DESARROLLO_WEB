@@ -415,3 +415,12 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Verificación Chrome (`165/165` diapositivas):** `0` incidencias visuales ni de desbordamiento (`1280` px y `320` px) en los `13` módulos.
 - [ ] **H-082 (`LABORATORIO_GIT_GITHUB` — bloqueo externo):** pendiente de creación por el propietario en GitHub y ejecución del protocolo entregado (`M03`, `M08`, `M09`, `M11`, `M12`).
 - [ ] **H-083 (manual del propietario):** pendiente de recorrido auditivo con Narrador (`Ctrl+Win+Enter`) o NVDA.
+
+
+### Ejecución real `H-082` en `LABORATORIO_GIT_GITHUB` — 2026-12-01
+
+- [x] **M03 (Cerrado):** `push -u origin main` (`1200f3a5`), `clone`, `fetch` y `pull --ff-only` verificados contra `FredyMarG/LABORATORIO_GIT_GITHUB`.
+- [x] **M12 (Cerrado):** GitHub Actions real ejecutado en verde en `LABORATORIO_GIT_GITHUB` (Runs `46721635797`, `46721708903`, `46721716953` `success`).
+- [x] **M08/M09/M11 (parte CLI/Git):** rama `feat/pr-prueba` (`4433cd18`) y tag `v1.0.0` publicados; `.env` ficticio excluido con `git check-ignore -v`.
+- [ ] **H-082 (3 clics pendientes en GitHub UI):** abrir/integrar PR `feat/pr-prueba` → `main` (`M08`), crear Release `v1.0.0` (`M09`) y verificar *Secret scanning / Push protection* en *Settings* (`M11`).
+- [ ] **H-083 (manual del propietario):** recorrido auditivo con Narrador (`Ctrl+Win+Enter`) o NVDA.

@@ -947,3 +947,13 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
 - **Referencia:** `256c0f28f8679719b7c7c66e2687988b7d466670`.
 - **Cobertura visual (`165/165` diapositivas en Chrome):** `M01` (`12`), `M02` (`12`), `M03` (`12`), `M04` (`13`), `M05` (`12`), `M06` (`12`), `M07` (`12`), `M08` (`12`), `M09` (`12`), `M10` (`14`), `M11` (`14`), `M12` (`14`), `M13` (`14`) — `0` incidencias de estructura, `code-box`, laboratorio de terminal en Diapositiva 10 ni desbordamiento (`1280` px y `320` px).
 - **Bloqueos externos conservados:** `H-082` (`LABORATORIO_GIT_GITHUB` devuelve `404` en GitHub; sin `gh` CLI ni TLS confiable en esta sesión) y `H-083` (prueba auditiva manual con Narrador/NVDA).
+
+
+### Evidencias reales `H-082` y cierre de `M03` y `M12` (2026-12-01)
+
+- **Rol:** IA ejecutora y técnica.
+- **Repositorio de práctica:** `https://github.com/FredyMarG/LABORATORIO_GIT_GITHUB` (TLS verificado con `http.sslBackend=openssl`).
+- **M03 — Cerrado:** `git push -u origin main` (`1200f3a585b1152d5c92878b1b2cd1710b8a2b6d`), `git clone`, `git fetch origin` y `git pull --ff-only origin main` ejecutados con éxito.
+- **M12 — Cerrado:** `.github/workflows/ci.yml` ejecutado en GitHub Actions real con resultado `success` en `main` (`46721635797`), `v1.0.0` (`46721708903`) y `feat/pr-prueba` (`46721716953`).
+- **Pendientes mínimos en GitHub UI (`M08`, `M09`, `M11`):** abrir/fusionar PR `feat/pr-prueba` → `main`, publicar Release `v1.0.0` y revisar *Settings → Code security and analysis*.
+- **Pendiente manual (`H-083`):** comprobación auditiva con Narrador o NVDA por el propietario.
