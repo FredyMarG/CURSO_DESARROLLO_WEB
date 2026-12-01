@@ -177,6 +177,7 @@ git config --global init.defaultBranch main
 
 # Usar VS Code como editor por defecto cuando Git pida redactar mensajes
 git config --global core.editor "code --wait"</code></pre>
+                <p>Antes de configurar VS Code, ejecuta <code>code --version</code> para comprobar que el lanzador está en el <code>PATH</code>. Con <code>--wait</code>, Git espera a que cierres el archivo que te pidió editar. Consulta el editor efectivo con <code>git var GIT_EDITOR</code>.</p>
             </div>
         </section>
 
@@ -216,7 +217,7 @@ ssh -T git@github.com</code></pre>
                 <ul class="m01-list">
           <li><strong>Correo distinto al verificado en GitHub:</strong> los commits se registran y pueden subirse, pero no se asocian a tu usuario ni cumplen el requisito base para tu gráfica de contribuciones.</li>
           <li><strong>Subir la llave privada <code>id_ed25519</code> o sobrescribirla:</strong> comprueba antes si ya existe en <code>~/.ssh</code>; nunca la compartas, a GitHub solo se sube <code>id_ed25519.pub</code> y debes verificar la huella del servidor.</li>
-          <li><strong>Saltos de línea Windows (CRLF) vs Linux/macOS (LF):</strong> en Windows usa <code>git config --global core.autocrlf true</code> y en proyectos compartidos acompáñalo con <code>.gitattributes</code> (<code>* text=auto</code>).</li>
+          <li><strong>Saltos de línea:</strong> para texto, <code>core.autocrlf=true</code> normaliza a LF al preparar y escribe CRLF al extraer el archivo. <code>.gitattributes</code> define la política por ruta. Si un diff parece cambiar todas las líneas, compara el índice y el disco con <code>git ls-files --eol -- ruta.txt</code>.</li>
           <li><strong>Sobrescribir tu configuración global al practicar:</strong> usa <code>--local</code> dentro de una carpeta temporal de pruebas y audita el origen real con <code>git config --show-scope --show-origin --list</code>.</li>
         </ul>
             </div>
