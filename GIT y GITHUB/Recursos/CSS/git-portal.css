@@ -164,6 +164,12 @@ body.course-page {
 
 /* Estilo de botón/píldora reutilizado en cabecera y saltos de nivel. */
 .git-portal-main .git-pill-btn {
+    /* Alinea iconos SVG locales y texto en una sola fila centrada. */
+    display: inline-flex;
+    /* Centra verticalmente el icono y la etiqueta del botón. */
+    align-items: center;
+    /* Separa el icono del texto de navegación. */
+    gap: 6px;
     /* Fondo translúcido sutil en reposo. */
     background: rgba(255, 255, 255, 0.06);
     /* Texto blanco azulado de alto contraste. */

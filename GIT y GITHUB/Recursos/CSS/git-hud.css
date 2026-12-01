@@ -417,30 +417,33 @@ body.git-exercise-ui {
 
 
 /* Menú superior idéntico para fichas simples y simuladores, independiente del HUD inferior. */
-body.git-exercise-ui main > nav.git-exercise-menu {
+body.git-exercise-ui main nav.git-exercise-menu {
     display: flex; /* Alinea los tres destinos en una fila flexible. */
     flex-wrap: wrap; /* Permite varias filas en pantallas estrechas. */
     gap: .6rem; /* Mantiene la misma separación entre botones. */
-    margin: 0 0 1.25rem; /* Sitúa el menú encima de la cabecera. */
+    margin: 0 0 1.25rem; /* Sitúa el menú encima de la cabecera cuando está fuera del banner. */
     padding: 0 0 1rem; /* Separa visualmente navegación y título. */
     border-bottom: 1px solid rgba(255,255,255,.14); /* Delimita la región sin añadir otra tarjeta. */
 }
-body.git-exercise-ui main > nav.git-exercise-menu a {
-    display: inline-flex; /* Centra el texto dentro de cada destino. */
-    align-items: center; /* Alinea verticalmente el texto. */
-    min-height: 44px; /* Facilita el acceso táctil. */
+body.git-exercise-ui main nav.git-exercise-menu a {
+    display: inline-flex; /* Centra icono y texto dentro de cada destino. */
+    align-items: center; /* Alinea verticalmente el icono y el texto. */
+    gap: .4rem; /* Separa el icono de la etiqueta del botón. */
+    min-height: 40px; /* Facilita el acceso táctil manteniendo altura compacta en el banner. */
     box-sizing: border-box; /* Incluye el relleno en el tamaño final. */
-    padding: .45rem .9rem; /* Reproduce el espaciado del menú original de las fichas. */
+    padding: 8px 14px; /* Iguala el relleno de los botones del banner principal (.git-pill-btn). */
     border: 1px solid rgba(255,255,255,.14); /* Mantiene el borde discreto en reposo. */
-    border-radius: 10px; /* Conserva el radio del menú de referencia. */
+    border-radius: 10px; /* Conserva el radio del menú de referencia y del banner principal. */
     background: rgba(255,255,255,.06); /* Superficie neutra sobre el fondo oscuro. */
     color: #f8fafc; /* Texto de alto contraste. */
     font: 600 .88rem/1.4 var(--git-label-font, system-ui, sans-serif); /* Unifica la tipografía y el peso. */
     text-decoration: none; /* Presenta enlaces como controles de navegación. */
+    transition: border-color .2s ease, background .2s ease, transform .2s ease; /* Suaviza el estado hover igual que el banner principal. */
 }
-body.git-exercise-ui main > nav.git-exercise-menu a:hover {
+body.git-exercise-ui main nav.git-exercise-menu a:hover {
     border-color: #f05032; /* Resalta el destino en coral Git. */
-    background: rgba(240,80,50,.14); /* Añade un tinte suave al pasar el puntero. */
+    background: rgba(240,80,50,.16); /* Añade un tinte suave al pasar el puntero. */
+    transform: translateY(-1px); /* Eleva levemente el botón para feedback táctil. */
 }
 
 /* Ritmo exterior común: 22 ejercicios y tres evaluaciones.
@@ -466,28 +469,51 @@ body.git-exercise-ui > main:is(.wrap, .git-practice) {
     display: flow-root; /* Neutraliza el grid exterior de ciertos simuladores y evita colapso de márgenes. */
 }
 body.git-exercise-ui > main > nav.git-exercise-menu {
-    margin: 0 0 var(--exercise-section-gap); /* El menú comienza exactamente en el relleno superior de la página. */
-    padding: 0 0 16px; /* Reserva la misma distancia entre los botones y el divisor. */
+    margin: 0 0 var(--exercise-section-gap); /* Conserva separación si alguna vista deja el menú fuera de la cabecera. */
+    padding: 0 0 16px; /* Reserva distancia entre los botones y el divisor cuando el menú es externo. */
 }
 body.git-exercise-ui > main > .git-exercise-header {
-    margin: 0 0 var(--exercise-section-gap); /* La cabecera conserva un único espacio respecto al contenido. */
-    padding: 0; /* Impide que estilos de cabeceras locales agreguen otro relleno. */
+    display: grid; /* Organiza insignia a la izquierda, navegación a la derecha y título abajo. */
+    grid-template-columns: auto minmax(0, 1fr); /* Ajusta la insignia al texto y cede el resto a la botonera superior. */
+    align-items: center; /* Alinea verticalmente la insignia y los botones superiores. */
+    gap: 12px 16px; /* Separa filas y columnas dentro del banner oscuro. */
+    margin: 0 0 var(--exercise-section-gap); /* Mantiene la separación estándar respecto a la siguiente tarjeta. */
+    padding: var(--exercise-card-padding); /* Iguala el relleno interior al resto de tarjetas y banners del curso. */
+    background: var(--exercise-panel); /* Aplica el fondo oscuro translúcido unificado del banner. */
+    border: 1px solid var(--exercise-line); /* Delimita el banner con el borde coral sutil del tema Git. */
+    border-radius: 16px; /* Mantiene el radio redondeado de los paneles del curso. */
+    box-shadow: 0 0 24px rgba(240, 80, 50, .08), 0 12px 32px rgba(0, 0, 0, .45); /* Conserva profundidad y halo tenue. */
+    backdrop-filter: blur(12px); /* Mantiene el efecto cristal coherente con las demás tarjetas. */
+}
+body.git-exercise-ui > main > .git-exercise-header > nav.git-exercise-menu {
+    grid-column: 2; /* Ubica la barra de botones en la columna derecha del banner. */
+    grid-row: 1; /* Coloca los botones en la fila superior junto a la insignia. */
+    justify-self: end; /* Alinea los botones de navegación al borde derecho del banner. */
+    justify-content: flex-end; /* Mantiene los enlaces pegados a la derecha cuando hay varias líneas. */
+    margin: 0; /* Evita márgenes externos dentro del banner. */
+    padding: 0; /* Elimina el relleno inferior heredado del menú independiente. */
+    border: 0; /* Retira la línea divisoria porque el banner ya delimita el bloque. */
 }
 body.git-exercise-ui > main > .git-exercise-header > .git-exercise-badge {
-    margin: 0 0 12px; /* Mantiene la misma separación de la insignia al título. */
+    grid-column: 1; /* Ubica la insignia identificativa en la esquina superior izquierda. */
+    grid-row: 1; /* Comparte la fila superior con los botones de navegación. */
+    justify-self: start; /* Ajusta la cápsula exactamente a su contenido sin estirarla. */
+    margin: 0; /* El espaciado respecto al título lo controla el gap del grid. */
     vertical-align: top; /* Evita diferencias por el descenso de la línea base. */
 }
 body.git-exercise-ui > main > .git-exercise-header > h1 {
-    margin: 0; /* El título no introduce márgenes propios adicionales. */
+    grid-column: 1 / -1; /* Extiende el título principal a todo el ancho del banner debajo de la barra superior. */
+    margin: 4px 0 0; /* Deja un respiro sutil debajo de la fila superior. */
 }
 body.git-exercise-ui > main > .git-exercise-header > .git-exercise-description {
-    margin: 6px 0 0; /* Mantiene la descripción a seis píxeles del título. */
+    grid-column: 1 / -1; /* Extiende la descripción del ejercicio a todo el ancho del banner. */
+    margin: 0; /* Usa el gap vertical del grid para mantener distancia uniforme con el título. */
 }
 body.git-exercise-ui > main > :is(section, form, details, .card, .grid) {
     margin-block: var(--exercise-section-gap) 0; /* Establece un solo espacio entre paneles consecutivos. */
 }
 body.git-exercise-ui > main > .git-exercise-header + :is(section, form, details, .card, .grid) {
-    margin-top: 0; /* Evita sumar dos márgenes al pasar de la cabecera a la primera tarjeta. */
+    margin-top: var(--exercise-section-gap); /* Separa el banner oscuro de la primera tarjeta igual que en los índices. */
 }
 body.git-exercise-ui > main > :is(section, form, .card),
 body.git-exercise-ui > main > .grid > .card {
@@ -508,6 +534,15 @@ body.git-exercise-ui > details.wrap {
         --exercise-page-side: 16px; /* Mantiene márgenes laterales cómodos en móvil. */
         --exercise-page-bottom: 16px; /* El HUD deja de flotar y no necesita espacio reservado. */
         --exercise-section-gap: 16px; /* Reduce el espacio vertical sin alterar el orden de lectura. */
+    }
+    body.git-exercise-ui > main > .git-exercise-header {
+        grid-template-columns: 1fr; /* Apila insignia, navegación y título en una sola columna en móvil. */
+    }
+    body.git-exercise-ui > main > .git-exercise-header > nav.git-exercise-menu {
+        grid-column: 1; /* Coloca los botones debajo de la insignia en pantallas estrechas. */
+        grid-row: 2; /* Ubica la botonera entre la insignia y el título principal. */
+        justify-self: start; /* Alinea los botones a la izquierda en móvil. */
+        justify-content: flex-start; /* Mantiene orden de lectura natural de izquierda a derecha. */
     }
     body.git-exercise-ui > .ej-hud {
         margin: var(--exercise-section-gap) 0 0; /* Alinea la navegación inferior con los bordes del contenido. */
