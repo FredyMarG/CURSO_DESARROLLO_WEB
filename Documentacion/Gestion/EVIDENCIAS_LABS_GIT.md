@@ -198,3 +198,8 @@ Ambos laboratorios se reprodujeron en repositorios temporales. Antes del reto, `
 ### Alcance de los ejemplos corregidos en M05, M07 y M12
 
 Pasaron los 43 escenarios de la suite local. En PowerShell y Git Bash se reprodujo además el ejemplo de renombrado en repositorios desechables. Un mismo archivo se movió a destinos distintos en cada rama. `git merge` informó `rename/rename`, `git status --short` mostró `UA derecha.txt`, `AU izquierda.txt` y `DD original.txt`, y `git ls-files -u` devolvió tres entradas. La cancelación dejó el árbol limpio en ambas consolas. La expectativa de publicación de M07 y la comparación de tipos de runner se contrastaron con las guías oficiales. Su ejecución alojada queda pendiente. [Auditoría](AUDITORIAS.md#h-110-h-111-y-h-112--perfeccionamiento-focal-de-teoría)
+
+### Sesión B · finales de línea y revisión fuente del índice
+
+- **M01.** En PowerShell y un repositorio temporal, después de preparar un archivo CRLF con `core.autocrlf=true`, `git ls-files --eol` mostró `i/lf w/crlf`. Una vez declarada la regla `*.txt text eol=lf`, al extraer de nuevo el archivo ausente mostró `i/lf w/lf attr/text eol=lf`. El contraste comprueba la nueva extracción. Cambiar atributos no implica reescribir en el acto un archivo presente.
+- **M06.** La prueba nueva confirma `padre` y `actual`, prepara `borrador` y compara las fuentes. `reset HEAD~1 -- texto.txt` deja `padre` preparado. Tanto `restore --staged -- texto.txt` como `reset HEAD -- texto.txt` restauran `actual` al índice. La punta sigue en el segundo commit y el disco conserva `borrador`. [Prueba automatizada](../../scripts/git-labs.test.cjs)

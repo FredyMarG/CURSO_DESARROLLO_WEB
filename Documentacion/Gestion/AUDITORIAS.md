@@ -822,6 +822,22 @@ Codex actuó como IA pedagógica, técnica y ejecutora. El árbol inicial estaba
 
 Se regeneró el paquete offline y las 50 pruebas de validadores, progreso y curso aprobaron, incluida la paridad de las 13 guías. Pasaron los 43 escenarios de Git real y la reproducción adicional de renombrado en PowerShell y Git Bash. Chrome completó 1358 comprobaciones, con cero errores, fallos o recursos locales faltantes. Catálogo y sintaxis quedaron sin errores. Enlaces conservó dos avisos de rutas de ejemplo. H-081 sigue abierto para la inspección exhaustiva individual. H-083 conserva pendientes los estados interactivos, composiciones complejas y anuncios en lector de pantalla. H-082 conserva la evidencia local y requiere un entorno autorizado para prácticas alojadas. [Evidencias de laboratorio](EVIDENCIAS_LABS_GIT.md#alcance-de-los-ejemplos-corregidos-en-m05-m07-y-m12)
 
+### Sesión B — corrección de M01 a M07
+
+Codex actuó como IA ejecutora, pedagógica y técnica. La sesión partió de `ddbf4f1` con el árbol limpio en `main`. El remoto seguía en ese SHA al verificar la base de publicación. Se interpretó la indicación de continuar como autorización para mover la integración de M03 a M04.
+
+| Hallazgo | Evidencia y corrección | Verificación |
+| --- | --- | --- |
+| H-115 · P2 | El apunte y la lámina generalizaban la política de finales de línea por sistema operativo. Se diferenciaron índice, extracción y reglas por ruta. | Se observó `i/lf w/crlf` y luego `i/lf w/lf` al extraer con `eol=lf`. |
+| H-116 · P2 | La configuración de `code --wait` omite el requisito del lanzador en el PATH. La guía y la lámina explican cómo comprobarlo, qué espera Git y cómo consultar su editor efectivo. | Contraste entre apunte y presentación. El procedimiento permite comprobar la instalación antes de configurar el editor. |
+| H-117 · P1 | M03 exigía terminar la fusión antes de desarrollar el commit de integración. M03 conserva el rechazo y la inspección. M04 retoma los clones y guía la fusión, la revisión de padres y archivos, y la publicación local. | El caso de dos clones reproduce rechazo, divergencia e integración con ambas aportaciones. |
+| H-118 · P1 | El apunte equiparaba fuentes distintas. La práctica y la lámina diferencian `HEAD~1` y `HEAD`. | El escenario 44 observa ambos contenidos del índice, conserva el borrador y comprueba HEAD. |
+| H-119 · P2 | El ejemplo de rebase interactivo omitía el commit base. La presentación y el apunte establecen una base más tres commits lineales y cómo verificarla. | La suite de Git real conserva la prueba de rebase interactivo y cancelación, y el paquete offline incluye el ejemplo corregido. |
+
+Los cinco hallazgos se corrigieron en `f438e4b`, `7350745`, `badeb48`, `6729dc2` y `6ca3dd3`. Cada commit de módulo regeneró y comprobó la paridad del paquete offline. H-120 y H-121 permanecen abiertos para la Sesión C. H-122 a H-124 se conservan como P3. [Matriz pedagógica](MATRIZ_PEDAGOGICA_GIT.md) · [Evidencias de Git local](EVIDENCIAS_LABS_GIT.md)
+
+La regresión aprobó las 50 pruebas de validadores, progreso y curso, los 44 escenarios de Git real y las 1359 comprobaciones de Chrome. Las cinco presentaciones cambiadas se comprobaron además por `file://` con la resolución externa bloqueada. Catálogo, sintaxis y enlaces quedaron sin errores. Enlaces conservó dos avisos de la plantilla.
+
 ### Sesión A — diagnóstico pedagógico sobre `0d6e59c`
 
 Codex actuó como IA auditora y pedagógica. El diagnóstico de los 13 módulos reúne los hallazgos abiertos H-115 a H-124 con prioridad, ruta vinculada, líneas, contraste, causa y propuesta. La matriz registra las brechas de práctica, evaluación y secuencia. El alcance de la sesión fue documental. La evidencia previa de 93 pruebas, incluidos 43 escenarios de Git real, se conserva como referencia. El contenido del curso se reserva para las sesiones de corrección tras la revisión del diagnóstico. [Diagnóstico y registro individual](DIAGNOSTICO_PEDAGOGICO_GIT.md) · [Matriz pedagógica](MATRIZ_PEDAGOGICA_GIT.md)

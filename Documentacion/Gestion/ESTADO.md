@@ -419,3 +419,7 @@ La línea base en `main` coincidió con el remoto y Chrome pasó 1052 comprobaci
 La línea base local y remota coincidió en `main` y GitHub Actions aprobó los cuatro trabajos. Se corrigieron H-110 a H-112 en M05, M07 y M12, y se regeneró el paquete offline. Las 1358 comprobaciones de Chrome y las 50 pruebas de validadores, progreso y curso pasaron. El cumplimiento integral del Estándar Maestro V1.0 sigue pendiente de H-081 y H-083. [Hallazgos y alcance](AUDITORIAS.md#h-110-h-111-y-h-112--perfeccionamiento-focal-de-teoría)
 
 El segundo bloque corrigió la publicación de etiquetas en M09 y la lectura de árboles en M13. Se mantuvieron 135 archivos inventariados y se comprobó la paridad del paquete offline con los 13 apuntes. [Resultados de M09 y M13](AUDITORIAS.md#h-113-y-h-114--publicación-de-etiquetas-y-lectura-de-árboles)
+
+### Sesión B · M01 a M07
+
+La sesión partió de `ddbf4f1`. Cerró H-115 a H-119. La integración de los clones quedó en M04 y M03 conserva el diagnóstico. M06 incorporó una práctica guiada con una prueba adicional de Git real. Las 50 pruebas de validadores, progreso y curso, los 44 escenarios de Git real y las 1359 comprobaciones de Chrome aprobaron. [Resultados y pendientes](AUDITORIAS.md#sesión-b--corrección-de-m01-a-m07)

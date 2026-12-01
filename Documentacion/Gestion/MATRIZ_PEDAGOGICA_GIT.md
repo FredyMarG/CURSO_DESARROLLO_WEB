@@ -139,6 +139,15 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 
 [Diagnóstico por módulo y evidencia](DIAGNOSTICO_PEDAGOGICO_GIT.md)
 
+### Cambios de cobertura · Sesión B
+
+| Hallazgo | Actividad y evidencia esperada |
+| --- | --- |
+| H-115, H-116 · M01 | La guía y la presentación explican la conversión de texto y el requisito del lanzador del editor. El diagnóstico compara índice, disco y atributos. |
+| H-117 · M03 → M04 | M03 entrega el rechazo y los commits exclusivos sin ejecutar la integración. M04 se sirve de los mismos clones para verificar el commit de dos padres, ambos archivos y el SHA publicado. Se conserva el número de ejercicios independientes. |
+| H-118 · M06 | La práctica guiada compara la revisión fuente de tres comandos y exige comprobar índice, disco y HEAD. El escenario 44 reproduce el recorrido. |
+| H-119 · M07 | La lámina y el ejemplo breve muestran una base y tres commits posteriores. El estudiante comprueba qué commit designa `HEAD~3` antes de iniciar el rebase. |
+
 ### Secuencia ajustada y evidencia de competencias
 
 | Nivel | Cierre práctico y evaluación | Prerrequisito contrastado |

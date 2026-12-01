@@ -350,3 +350,14 @@ La trazabilidad individual de este bloque queda en el inventario y en la matriz 
 - H-122 a H-124 · P3. Transición al índice, práctica complementaria de renombrado y verificación en entorno autorizado.
 
 [Descripción, evidencia y propuestas](DIAGNOSTICO_PEDAGOGICO_GIT.md)
+
+### Cierre de la Sesión B · M01–M07
+
+- [x] H-115 y H-116 · M01. Se precisaron la normalización versus extracción por ruta y el requisito del lanzador de VS Code.
+- [x] H-117 · M03–M04. El diagnóstico de divergencia y la integración se verifican en dos momentos con los mismos clones.
+- [x] H-118 · M06. La práctica guiada y el escenario 44 distinguen la fuente y verifican disco, índice y HEAD.
+- [x] H-119 · M07. Se aclaró el estado inicial del rebase interactivo.
+- [ ] H-120 y H-121 · Sesión C. Quedan el caso de cherry-pick de M10 y la evidencia de alcanzabilidad de M13.
+- H-122 a H-124 permanecen registrados como P3.
+
+[Hallazgos y verificación](AUDITORIAS.md#sesión-b--corrección-de-m01-a-m07)
