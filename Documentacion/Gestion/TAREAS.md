@@ -337,3 +337,16 @@ Evidencia y alcance en [AUDITORIAS.md](AUDITORIAS.md).
 - H-082 · Prácticas alojadas sujetas a entorno expresamente autorizado. La evidencia de Git local se conserva.
 
 La trazabilidad individual de este bloque queda en el inventario y en la matriz pedagógica.
+
+### Diagnóstico pedagógico · Sesión A
+
+- [ ] H-115 · P2 · M01. Precisar la normalización de texto y la política del archivo de trabajo.
+- [ ] H-116 · P2 · M01. Indicar el prerrequisito de `code --wait` y la comprobación del editor efectivo.
+- [ ] H-117 · P1 · M03. Ajustar la secuencia del reto que exige integrar ramas divergentes.
+- [ ] H-118 · P1 · M06. Comparar las formas de restaurar el índice con una revisión fuente equivalente.
+- [ ] H-119 · P2 · M07. Indicar la historia inicial que necesita `HEAD~3`.
+- [ ] H-120 · P1 · M10. Fijar el estado inicial del ejercicio de cherry-pick y tratar la dependencia entre parches.
+- [ ] H-121 · P2 · M13. Evaluar la alcanzabilidad con evidencia individual.
+- H-122 a H-124 · P3. Transición al índice, práctica complementaria de renombrado y verificación en entorno autorizado.
+
+[Descripción, evidencia y propuestas](DIAGNOSTICO_PEDAGOGICO_GIT.md)

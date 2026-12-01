@@ -822,6 +822,10 @@ Codex actuó como IA pedagógica, técnica y ejecutora. El árbol inicial estaba
 
 Se regeneró el paquete offline y las 50 pruebas de validadores, progreso y curso aprobaron, incluida la paridad de las 13 guías. Pasaron los 43 escenarios de Git real y la reproducción adicional de renombrado en PowerShell y Git Bash. Chrome completó 1358 comprobaciones, con cero errores, fallos o recursos locales faltantes. Catálogo y sintaxis quedaron sin errores. Enlaces conservó dos avisos de rutas de ejemplo. H-081 sigue abierto para la inspección exhaustiva individual. H-083 conserva pendientes los estados interactivos, composiciones complejas y anuncios en lector de pantalla. H-082 conserva la evidencia local y requiere un entorno autorizado para prácticas alojadas. [Evidencias de laboratorio](EVIDENCIAS_LABS_GIT.md#alcance-de-los-ejemplos-corregidos-en-m05-m07-y-m12)
 
+### Sesión A — diagnóstico pedagógico sobre `0d6e59c`
+
+Codex actuó como IA auditora y pedagógica. El diagnóstico de los 13 módulos reúne los hallazgos abiertos H-115 a H-124 con prioridad, ruta vinculada, líneas, contraste, causa y propuesta. La matriz registra las brechas de práctica, evaluación y secuencia. El alcance de la sesión fue documental. La evidencia previa de 93 pruebas, incluidos 43 escenarios de Git real, se conserva como referencia. El contenido del curso se reserva para las sesiones de corrección tras la revisión del diagnóstico. [Diagnóstico y registro individual](DIAGNOSTICO_PEDAGOGICO_GIT.md) · [Matriz pedagógica](MATRIZ_PEDAGOGICA_GIT.md)
+
 ### H-113 y H-114 — publicación de etiquetas y lectura de árboles
 
 - **H-113 · P2 · M09.** El comentario de la guía afirmaba que un push de rama nunca publica etiquetas automáticamente. Se explicó la configuración `push.followTags` y se mantuvo la publicación explícita en el ejemplo. Un remoto local desechable confirmó que el envío con el ajuste desactivado publicó solo la rama, que el ajuste activado añadió la etiqueta anotada y que la etiqueta ligera se publicó al nombrarla. Corregido. [Manual de git push](https://git-scm.com/docs/git-push)

@@ -127,6 +127,18 @@ CI confirmada: [proyectos](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/act
 | M09 · seguimiento remoto de M03 | Lámina 5 y apunte vinculan la etiqueta concreta con el commit de entrega. | P06 valida el SHA antes de publicar la etiqueta en un remoto local. | La reproducción focal comprueba la diferencia entre etiqueta anotada alcanzable y ligera con `push.followTags`. |
 | M13 · instantáneas de M02 y submódulos de M10 | Lámina inicial y apunte distinguen campos del árbol y presentación de `ls-tree`. | El reto del módulo pide predecir y comparar los IDs al modificar una de dos rutas con el mismo blob. | La suite local verifica blobs compartidos y la revisión fija del submódulo. |
 
+### Diagnóstico de cobertura · Sesión A sobre `0d6e59c`
+
+| Estado | Competencia y evidencia | Hallazgo |
+| --- | --- | --- |
+| Explicado sin práctica individual identificada | M01 presenta la conversión de saltos de línea. El reto de configuración verifica ámbitos y precedencia; no produce evidencia de diagnóstico de conversión. | H-115 |
+| Explicado sin práctica individual identificada | M05 describe el caso de renombrado divergente. La reproducción previa es evidencia de mantenimiento. | H-123 |
+| Practicado sin evaluación específica | M13 ejecuta `git fsck` para comprobar integridad. La evidencia de esa práctica no distingue por sí misma objetos alcanzables e inalcanzables. | H-121 |
+| Exigido antes de desarrollar el prerrequisito | M03 introduce `merge` y exige terminar una integración divergente. M04 desarrolla el commit de integración. | H-117 |
+| Práctica documentada y ejecución pendiente | M08, M09, M11 y M12 incluyen tareas que requieren un entorno autorizado. Las simulaciones y Git local aportan evidencia de sus propias competencias. | H-124 y H-082 |
+
+[Diagnóstico por módulo y evidencia](DIAGNOSTICO_PEDAGOGICO_GIT.md)
+
 ### Secuencia ajustada y evidencia de competencias
 
 | Nivel | Cierre práctico y evaluación | Prerrequisito contrastado |
