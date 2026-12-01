@@ -556,3 +556,11 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - `index.html`: añadidos comentarios línea por línea en el `<script>` inline de restauración temprana en `<head>`.
   - `.github/workflows/checks.yml`: documentados disparadores, trabajos (`checks`, `frontend`, `browser`), matriz y pasos.
 - **Exclusiones justificadas:** `NODE/` (excluido por `AGENTS.md`), archivos generados (`docs-data.js`) y binarios/licencias de terceros (`outfit-latin.woff2`, `OFL-Outfit.txt`), sin editar manualmente su contenido serializado.
+
+
+### Auditoría técnica definitiva — HTML y CSS (`3b0c671`, 2026-12-01)
+
+- **Estado del curso:** **AUDITADO TÉCNICAMENTE (pendiente de investigación curricular y reconstrucción por fases; no iniciar edición aún).**
+- **Inventario verificado:** `251` archivos (`356,003,294` B), `124` HTML, `31` CSS, `4` JS, `54` TTF (`45` sin referencia), `11` MD, `1` JSON, `10` módulos (`140` diapositivas), `9` ejercicios, `11` proyectos, `25` grupos duplicados (`12,828,030` B), `0` archivos vacíos.
+- **Comprobación Chrome (`13` vistas representativas, red externa bloqueada, `1920`–`320` px):** `21` peticiones externas bloqueadas, `0` fallos locales, `0` errores de consola, `0` desbordamientos horizontales; detectadas incidencias WCAG 2.2 AA (`h1` múltiple en `Documentacion/index.html` y módulos, `5` botones sin nombre accesible en módulos, `1` `img` sin `alt` en M01, ausencia de `<main>` en `5` vistas e imágenes rotas de `picsum.photos` en `SIDEBAR MENU` sin conexión).
+- **Siguiente paso autorizado:** investigación curricular mediante documentación oficial, definición del temario definitivo e implementación progresiva.

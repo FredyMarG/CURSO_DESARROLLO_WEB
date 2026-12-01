@@ -464,3 +464,15 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Inventario `GIT y GITHUB/` (`134/134`):** verificado sin comentarios genéricos (`git-pilot-audit.cjs`: `0` genéricos, `0` afectados).
 - [x] **Portal principal (`index.html`, `portal/style.css`, `portal/app.js`):** cabecera arquitectónica añadida en `app.js`, `32` comentarios genéricos eliminados (`0` restantes) y comentarios línea por línea completados en `style.css` e inline `<script>`.
 - [x] **Configuración CI (`.github/workflows/checks.yml`) e inventario (`INVENTARIO_GIT.md`):** comentarios y tabla ampliada registrados sin alterar comportamiento ni comenzar `HTML y CSS`.
+
+
+### Auditoría Técnica Definitiva — HTML y CSS (`HC-001`–`HC-016`, 2026-12-01)
+
+- [x] **Ejecución de los 14 bloques (`T01`–`T14`)** sobre `3b0c671` y contraste de inventario (`251` archivos, `124` HTML, `31` CSS, `4` JS, `54` TTF, `11` MD, `1` JSON, `10` módulos, `140` diapositivas, `9` ejercicios, `11` proyectos, `25` grupos duplicados).
+- [ ] **`HC-001` (Alta):** migrar `409` líneas con dependencias externas (Google Fonts, Flaticon, Picsum) a recursos locales offline.
+- [ ] **`HC-002` y `HC-013` (Alta):** crear índices propios (`Ejercicios/index.html`, `Laboratorios/`, `Evaluaciones/`) y evaluaciones acreditables por nivel.
+- [ ] **`HC-003` (Media):** diferenciar identidad naranja (HTML) y azul (CSS) sustituyendo `data-theme="amber"` en módulos CSS.
+- [ ] **`HC-004` y `HC-005` (Media):** consolidar `54` TTF Montserrat (`45` sin uso) y optimizar multimedia pesado (`fondo.gif`, `world.png`, `video.mp4`, `25` duplicados).
+- [ ] **`HC-006`, `HC-007` y `HC-011` (Alta/Media):** completar comentarios en `16` HTML y `11` CSS sin cobertura total, extraer `<script>`/`style=` inline, corregir `3` IDs duplicados y corregir `font-weight: 500` (`medium`).
+- [ ] **`HC-008`, `HC-009` y `HC-010` (Alta/Media):** reordenar progresión (`01. Reto Flexbox y Grid`), derivar rutas del HUD desde catálogo y retirar eventos JS en `04. Position`.
+- [ ] **`HC-012` y `HC-014` (Alta):** corregir hallazgos WCAG 2.2 AA (`h1`, `aria-label`, `alt`, `<main>`) e implementar `html-course.test.cjs` + `browser-smoke.cjs --htmlcss`.
