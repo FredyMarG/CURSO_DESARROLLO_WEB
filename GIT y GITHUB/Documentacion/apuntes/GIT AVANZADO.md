@@ -174,7 +174,7 @@ git worktree remove "$lab/wt-hotfix"
 ## 8. Ejercicios, retos y autoevaluación
 
 1. **Análisis:** Durante un `git bisect`, usas `git bisect skip` en dos commits que no compilaban y al final no queda un único culpable sino dos candidatos. ¿Cómo procedes?
-2. **Reto práctico:** En el laboratorio, crea una rama `parche` con dos commits y usa `git cherry-pick` para traer **solo el segundo commit** a `main`.
+2. **Reto práctico:** En un repositorio temporal con `main` limpio y un commit base, crea la rama `parche`. Confirma primero un archivo nuevo `nota.txt` y después otro archivo independiente `correccion.txt`, preparando cada ruta por separado. Anota el SHA del segundo commit con `git rev-parse HEAD`. Vuelve a `main` y usa `git cherry-pick` para traer **solo el segundo commit**. Comprueba que aparece `correccion.txt`, no `nota.txt`. Como variante de razonamiento, imagina que el segundo parche modifica una línea creada por el primero: ¿qué debes inspeccionar antes de integrarlo?
 3. **Autoevaluación:**
    - ¿Qué código de salida debe devolver un script de `git bisect run` para indicar que un commit no es evaluable (*skip*)?
    - ¿Qué ventaja ofrece `git worktree` frente a `git stash`?
@@ -184,7 +184,7 @@ git worktree remove "$lab/wt-hotfix"
 ## 9. Solucionario separado
 
 - **Pregunta 1:** Documentas el intervalo de candidatos restantes (`#a..#b`), revisas manualmente con `git show` qué cambió en cada uno o ajustas el script de prueba para evaluar solo el módulo afectado.
-- **Reto 2:** `git cherry-pick <hash-del-segundo-commit>` crea un nuevo commit en `main` con únicamente esos cambios.
+- **Reto 2:** En el escenario independiente, `git cherry-pick <hash-del-segundo-commit>` aplica el segundo cambio y crea un commit en `main`. Comprueba `git status`, `git log -1 --stat` y los archivos. Si el parche depende del primero, inspecciona ambos con `git show`: puede producir un conflicto o aplicar un cambio que no funciona sin su dependencia. Decide si necesitas integrar ambos cambios, resolver y verificar, o cancelar una operación en curso con `git cherry-pick --abort`.
 - **Autoevaluación 3:** El código **`125`** indica *skip*. `git worktree` permite tener dos ramas abiertas simultáneamente en carpetas distintas sin interrumpir tu editor ni guardar borradores en el stash.
 
 ---
