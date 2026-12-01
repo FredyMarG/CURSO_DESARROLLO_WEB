@@ -153,7 +153,7 @@ jobs:
                     <li>Distingue si falló la <strong>instalación/entorno</strong>, un <strong>permiso</strong> o los <strong>datos</strong> de tu código.</li>
                     <li><strong>Reproduce el comando localmente</strong> antes de modificar el archivo <code>.yml</code>.</li>
                 </ol>
-                <p class="git-subnote">Un éxito local no garantiza por sí solo que el runner de GitHub tenga la misma configuración o variables.</p>
+                <p class="git-subnote">El runner ejecuta los pasos del trabajo. En este ejemplo, <code>ubuntu-latest</code> selecciona un entorno hospedado por GitHub con herramientas preinstaladas. Un runner administrado por tu equipo puede conservar estado entre trabajos. Compara la versión y el entorno que aparecen en el log con los de tu prueba local.</p>
             </div>
         </section>
 

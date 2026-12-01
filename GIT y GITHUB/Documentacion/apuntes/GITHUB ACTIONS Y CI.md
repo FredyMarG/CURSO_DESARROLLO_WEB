@@ -27,7 +27,7 @@ Al terminar este módulo serás capaz de:
 
 ## 2. Anatomía de un Workflow (`.github/workflows/ci.yml`)
 
-Un *workflow* es un archivo YAML que GitHub ejecuta automáticamente en un *runner* (máquina virtual limpia) ante eventos como `push` o `pull_request`:
+Un *workflow* es una definición YAML que GitHub activa ante eventos configurados, como `push` o `pull_request`. Cada trabajo (*job*) se asigna a un *runner*, el entorno que ejecuta sus pasos. Con el runner estándar de Ubuntu del ejemplo, GitHub proporciona una instancia nueva con herramientas preinstaladas. Un runner administrado por tu equipo puede conservar archivos o configuración entre ejecuciones. Al diagnosticar un fallo, contrasta la imagen, la versión de herramientas y el entorno con los del log del trabajo. [Runners de GitHub](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners) · [Runners autohospedados](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners)
 
 ```yaml
 name: Validacion Continua

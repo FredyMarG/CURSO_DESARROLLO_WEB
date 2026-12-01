@@ -27,10 +27,12 @@ Al terminar este módulo serás capaz de:
 
 ## 2. ¿Por qué Git detiene un `merge` y pide ayuda?
 
-Git combina automáticamente cambios en archivos distintos o en líneas separadas del mismo archivo. Un conflicto ocurre **únicamente** cuando:
+Git compara cada rama con su ancestro común e intenta combinar sus cambios. Puede detenerse si no logra decidir cómo integrar el contenido o las rutas. Estos son tres casos que puedes reproducir con el laboratorio:
 - Dos ramas editaron las **mismas líneas** (o líneas adyacentes) de forma diferente respecto a su **ancestro común** (`base`).
-- Ambas ramas crearon un archivo nuevo con la **misma ruta** (`add/add`).
+- Ambas ramas crearon un archivo nuevo con la **misma ruta y contenido diferente** (`add/add`).
 - Una rama modificó un archivo y la otra lo eliminó (`modify/delete`).
+
+También puede haber conflictos de rutas, por ejemplo, al renombrar el mismo archivo a destinos distintos. Empieza con `git status` para saber qué rutas requieren atención y con `git ls-files -u` para ver las versiones que existen en el índice. Una ruta en conflicto puede carecer de marcadores dentro del archivo. [Estrategias de fusión de Git](https://git-scm.com/docs/merge-strategies)
 
 > **Analogía:** Si dos editores corrigen el mismo párrafo de un documento partiendo de un borrador base, la imprenta se detiene y coloca ambas propuestas una encima de otra para que tú decidas el texto final antes de imprimir.
 

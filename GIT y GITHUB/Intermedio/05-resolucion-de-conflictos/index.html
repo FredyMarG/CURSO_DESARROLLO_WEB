@@ -103,7 +103,7 @@
                 <h2 class="slide-title">¿Por qué ocurre un conflicto en Git?</h2>
             </div>
             <div class="glass-card">
-                <p class="git-slide-intro">Git fusiona automáticamente casi todo, excepto cuando <strong>dos ramas modifican las mismas líneas del mismo archivo</strong> (o una borra un archivo que otra editó). En ese caso, Git se detiene y te pide que decidas como humano qué versión debe quedar.</p>
+                <p class="git-slide-intro">Git compara los cambios de las ramas con una base común. Si no puede combinarlos, detiene la fusión. Por ejemplo, dos ramas pueden editar líneas incompatibles, crear contenido distinto en la misma ruta o discrepar sobre si conservar un archivo. Consulta <code>git status</code> para identificar el caso antes de editar.</p>
         <p class="git-slide-text"><strong>Importante:</strong> un conflicto <strong>no rompe nada</strong>; es una pausa controlada.</p>
             </div>
         </section>

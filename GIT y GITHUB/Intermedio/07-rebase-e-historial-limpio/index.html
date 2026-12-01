@@ -264,7 +264,7 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
                     <!-- El campo multilínea se usa para editar un ejemplo o una resolución. El id conecta la etiqueta y el controlador. -->
                     <textarea id="labEditor" class="lab-editor" aria-label="Editor del ejemplo interactivo" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch feat/api&quot;, &quot;git fetch origin&quot;, &quot;git rebase origin/main&quot;, &quot;git push --force-with-lease origin feat/api&quot;].join(&quot;&lt;br&gt;&quot;);
+  document.getElementById(&quot;out&quot;).innerHTML = [&quot;git switch feat/api&quot;, &quot;git fetch origin&quot;, &quot;git rebase origin/main&quot;, &quot;git log --oneline origin/main..HEAD&quot;].join(&quot;&lt;br&gt;&quot;);
 &lt;/script&gt;</textarea>
                     <!-- La vista previa se ejecuta en un documento independiente. sandbox limita los permisos y title le da nombre accesible. -->
                     <iframe id="labPreview" class="lab-preview" title="Vista previa aislada" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>

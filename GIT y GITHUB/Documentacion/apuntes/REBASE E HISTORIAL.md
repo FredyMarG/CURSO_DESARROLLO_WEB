@@ -39,7 +39,8 @@ Cuando tu rama `feat/api` nació de `A` y `main` avanzó a `D`, tienes dos forma
 
 **Nunca hagas rebase de commits que ya compartiste en `main` o en una rama donde otros trabajan.** Al cambiar los hashes (`B` → `B′`), el historial de tus compañeros queda divergente respecto al tuyo.
 
-- Si necesitas actualizar **tu propia rama privada** ya subida a tu fork o rama personal de PR después de limpiarla, usa **`git push --force-with-lease`**: verifica que nadie haya subido commits nuevos encima antes de actualizar la referencia remota.
+- Si tu propia rama ya está publicada y acordaste reescribirla, `git push --force-with-lease` exige que la punta remota coincida con el valor esperado. En la forma abreviada, ese valor sale de tu referencia de seguimiento local, como `origin/feat/api`. Un `fetch` automático puede actualizarla antes de que revises los commits recibidos.
+- Si el equipo autoriza reescribir una rama personal, captura y revisa su SHA remoto antes del rebase. La forma explícita `--force-with-lease=refs/heads/feat/api:SHA_REVISADO` fija la expectativa en ese SHA. Si la rama remota cambió, inspecciona el historial entrante antes de decidir. Para practicar sin reescribir el remoto, compara ambos historiales en local. [Manual de git push](https://git-scm.com/docs/git-push)
 - Antes de reescribir una rama importante, crea una referencia temporal de respaldo: `git branch respaldo-antes-rebase`.
 
 ---
@@ -174,7 +175,7 @@ git diff respaldo..HEAD -- api.txt
 
 - **Pregunta 1:** `pick` en `c1`, `fixup` (o `squash`) en `c2` y `c3`, y `drop` en `c4`. Así `c2` y `c3` se absorben en `c1` y `c4` desaparece.
 - **Reto 2:** `git rebase --abort` devuelve `feat/api` y `HEAD` exactamente al estado previo a iniciar el rebase.
-- **Autoevaluación 3:** El hash de un commit incluye su **commit padre** (y marca temporal de commit); al cambiar de padre durante el rebase, el hash cambia necesariamente. `--force-with-lease` protege contra sobrescribir commits ajenos que se hayan subido al remoto después de tu último `fetch`.
+- **Autoevaluación 3:** El ID se calcula a partir del objeto commit, que incluye sus padres cuando los hay. Un commit recreado con otro padre tiene otro ID. La protección de `--force-with-lease` depende de la punta esperada. Si un `fetch` en segundo plano actualiza `origin/feat/api`, la forma abreviada puede aceptar una punta que todavía no revisaste.
 
 ---
 
