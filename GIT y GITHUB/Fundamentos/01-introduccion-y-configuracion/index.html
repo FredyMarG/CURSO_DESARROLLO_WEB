@@ -64,7 +64,7 @@
                 <p><strong>Antes:</strong> Abre PowerShell o Bash. Ejecuta <code>Get-Location</code> o <code>pwd</code> para ver la carpeta actual. Usa <code>Set-Location "Mi práctica"</code> en PowerShell o <code>cd "Mi práctica"</code> en Bash para entrar en tu carpeta de ejercicios. Repite la comprobación y ejecuta <code>git --version</code>.</p>
                 <p><strong>Nuevo:</strong> Distinguir Git de GitHub y localizar la configuración efectiva.</p>
                 <p><strong>Al terminar:</strong> Configurar identidad y explicar qué alcance debe cambiar.</p>
-                <p><a href="../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Intermedio/03-simulador-de-git-flow/index.html">Aplicación posterior</a>. Esta lección prepara el repositorio inicial.</p>
+                <p><a href="../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Fundamentos/01-repositorio-personal/index.html">Proyecto 01: Repositorio Personal</a>. Aquí puedes practicar su preparación local. Completa el proyecto después de los módulos 01–04.</p>
             </details>
             <div class="hero-slide">
                 <div class="hero-badges">
@@ -156,6 +156,7 @@ git --version
 # --system : todo el sistema operativo
 # --global : tu usuario (~/.gitconfig) -> el más usado
 # --local  : solo el repositorio actual (.git/config)
+# git -c clave=valor ... : valor temporal para una sola invocación
 
 git config --show-scope --show-origin --list</code></pre>
             </div>
@@ -177,6 +178,7 @@ git config --global init.defaultBranch main
 
 # Usar VS Code como editor por defecto cuando Git pida redactar mensajes
 git config --global core.editor "code --wait"</code></pre>
+                <p><code>main</code> es un nombre convencional. <code>init.defaultBranch</code> se aplica al inicializar repositorios sin un nombre de rama explícito. En una práctica, <code>git init -b main</code> elige el nombre para esa carpeta sin cambiar preferencias ni renombrar ramas existentes.</p>
                 <p>Antes de configurar VS Code, ejecuta <code>code --version</code> para comprobar que el lanzador está en el <code>PATH</code>. Con <code>--wait</code>, Git espera a que cierres el archivo que te pidió editar. Consulta el editor efectivo con <code>git var GIT_EDITOR</code>.</p>
             </div>
         </section>
@@ -248,7 +250,7 @@ ssh -T git@github.com</code></pre>
         <summary class="m01-details-summary">Opcional (Módulo 03): comando de llave SSH separado</summary>
         <pre id="gitSshOut" class="code-box m01-sim-output" aria-live="polite"></pre>
     </details>
-    <p class="m01-sim-note">Consejo: si practicas en una carpeta temporal de prueba, sustituye <code>--global</code> por <code>--local</code> para no sobrescribir tu identidad real.</p>
+    <p class="m01-sim-note">Para practicar, inicializa una carpeta temporal con <code>git init -b main</code> y configura solo <code>user.name</code> y <code>user.email</code> con <code>--local</code>. El ajuste global <code>init.defaultBranch</code> es una preferencia para futuras inicializaciones.</p>
             </div>
         </section>
 

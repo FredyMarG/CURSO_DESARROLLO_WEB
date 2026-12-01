@@ -32,7 +32,11 @@
         "Comando para comprobar origen",
         "text",
         "git config --show-origin --get user.name",
-        "git config --get --show-origin user.name"
+        "git config --get --show-origin user.name",
+        // Mostrar el ámbito añade una columna y conserva la consulta del origen y del valor.
+        "git config --show-scope --show-origin --get user.name",
+        "git config --show-origin --show-scope --get user.name",
+        "git config --show-origin --show-scope user.name"
       ]
     ],
     "solution": "La configuración local prevalece sobre la global para este valor. --show-origin identifica el archivo.",

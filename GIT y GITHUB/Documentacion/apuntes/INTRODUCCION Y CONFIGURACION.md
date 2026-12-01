@@ -98,7 +98,7 @@ Git guarda ajustes en archivos de texto organizados por alcance. Si dos niveles 
 git config --show-scope --show-origin --list
 ```
 
-Muestra el **alcance** (`system`, `global`, `local`) y el **archivo exacto** de cada variable activa.
+Muestra el **alcance** y el **origen** de cada entrada leída. Una clave puede aparecer varias veces en el listado. Para consultar el valor efectivo de `user.name` y su procedencia usa `git config --show-scope --show-origin --get user.name`. Un valor dado con `git -c` aparece con alcance `command` y un origen de línea de comandos.
 
 ---
 
@@ -124,6 +124,7 @@ git config --global core.autocrlf true
 ### Aclaraciones técnicas clave
 - **Gráfica de contribuciones en GitHub:** usar un correo verificado en tu cuenta de GitHub es **necesario** para asociar tus commits, pero **no garantiza por sí solo** que todos aparezcan en la gráfica (GitHub exige además condiciones como que el commit esté en la rama por defecto o en `gh-pages` y en un repositorio elegible). Puedes usar el correo privado *noreply* que ofrece GitHub.
 - **Editor:** Comprueba con `code --version` que el lanzador de VS Code está en el `PATH` antes de configurar `core.editor`. `--wait` mantiene el proceso abierto hasta que cierres los archivos que Git pidió editar, para que Git pueda leer lo que guardaste. Si el comando no está disponible, conserva el editor predeterminado o configura uno que tu terminal pueda abrir. `git var GIT_EDITOR` muestra el editor efectivo.
+- **Rama inicial:** `main` es una convención. `init.defaultBranch` selecciona un nombre predeterminado para nuevos repositorios. En la carpeta temporal usa `git init -b main` y comprueba el nombre con `git symbolic-ref --short HEAD`. Puede decir `main` aunque todavía no exista un primer commit.
 - **Saltos de línea:** `LF` y `CRLF` son dos maneras de marcar dónde acaba una línea. Cuando la política de Git trata un archivo como texto, `core.autocrlf=true` normaliza a LF al preparar el contenido con `git add` y escribe CRLF al volver a materializarlo en el directorio de trabajo. Con `input` solo se aplica la conversión de entrada. El sistema operativo por sí solo no determina cómo se guardó un archivo.
 - **Política del equipo:** `.gitattributes` permite versionar reglas por ruta. `* text=auto` activa la detección de texto y su normalización, pero no fija por sí solo el formato que se verá en el disco de todos. Si el equipo requiere LF también en los archivos de trabajo para un tipo concreto, puede declarar, por ejemplo, `*.sh text eol=lf`. Si un cambio parece modificar todo el archivo sin alterar sus palabras, consulta `git ls-files --eol -- ruta.txt` para comparar el índice (`i/`), el archivo de trabajo (`w/`) y los atributos efectivos. Revisa la política del repositorio antes de cambiar la configuración. [Atributos y finales de línea en Git](https://git-scm.com/docs/gitattributes)
 

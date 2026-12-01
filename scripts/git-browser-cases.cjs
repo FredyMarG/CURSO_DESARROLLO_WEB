@@ -131,6 +131,25 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         browser().location.pathname.endsWith('/Fundamentos/01-introduccion-y-configuracion/index.html') && get('#labEditor'));
     check('Git: el módulo canónico conserva parámetros y fragmento',
         browser().location.search === '?ref=marcador' && browser().location.hash === '#labEditor');
+    check('Git: M01 vincula la preparación del Proyecto 01 de Fundamentos',
+        Boolean(get('.course-learning-guide a[href$="/01-repositorio-personal/index.html"]')));
+    await go(course + 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html');
+    await waitFor('No cargó el ejercicio de configuración', () => get('main form input[type=text]'));
+    const configScopes = [...page().querySelectorAll('main form select')];
+    configScopes[0].value = 'Equipo A';
+    configScopes[1].value = 'local';
+    value('main form input[type=text]', 'git config --get user.name');
+    submit('main form');
+    check('Git: el ejercicio rechaza la consulta que omite el origen', read('main form > [role=status]').includes('2 / 3'));
+    value('main form input[type=text]', 'git config --show-scope --show-origin --get user.name');
+    submit('main form');
+    check('Git: el ejercicio acepta la consulta de origen con ámbito adicional', read('main form > [role=status]').includes('3 / 3'));
+    await navigate(() => browser().location.reload());
+    check('Git: el ejercicio de configuración recuerda la aprobación',
+        read('main form > [role=status]').includes('Ya verificaste este ejercicio'));
+    click('main form > button[type=button]');
+    check('Git: reiniciar el ejercicio de configuración limpia el campo de comando',
+        get('main form input[type=text]').value === '' && read('main form > [role=status]').includes('Estado inicial'));
     await go(course + 'index.html');
     await checkCourseCard('Índice');
     await responsive('índice');
