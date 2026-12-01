@@ -545,3 +545,14 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - Estado expandido (`280 px`) conservando las tarjetas originales (fondo oscuro, barra superior de color, `.step-num`, iconos SVG locales y descripción, sin flechas) y estado contraído (`76 px`) con mini tarjetas cuadradas de `48 × 48 px`, indicadores `JR`/`MID`/`MASTER` y *tooltip* flotante accesible.
   - Persistencia sin saltos visuales mediante `localStorage` (`curso_web_sidebar_collapsed`) restaurada en `<head>`, tablet contraída por defecto (`769–1024 px`) y cajón móvil (`<= 768 px`) con fondo discreto, cierre por `Escape`/clic externo/selección y restauración de foco.
 - **Validación:** `check-links.cjs` (`0` errores), `validate-catalog.cjs` (`0` errores, `0` advertencias), `check-frontend-syntax.cjs` (`267` JS, `13` JSON, `0` errores), `progress.test.cjs` (`5/5`), `git-course.test.cjs` (`30/30`), `browser-smoke.cjs` (`31/31` en Chrome) y `browser-smoke.cjs --git` (`1371/1371` en Chrome).
+
+
+### Auditoría exhaustiva de comentarios y comprensión del código (2026-12-01)
+
+- **Inventario `GIT y GITHUB/` (`134` archivos):** contrastado con `node scripts/git-pilot-audit.cjs` (`52` HTML, `19` CSS, `29` JS incluidos generados como `docs-data.js`, `23` MD, `9` JSON, `2` recursos adicionales; `0` comentarios genéricos, `0` afectados).
+- **Correcciones realizadas fuera de `GIT y GITHUB/`:**
+  - `RESOURCES COURSE/portal/app.js`: añadida cabecera arquitectónica completa (propósito, responsabilidades, dependencias, datos y relación entre archivos), JSDoc en funciones clave y sustituidos `32` comentarios genéricos (`0` restantes).
+  - `RESOURCES COURSE/portal/style.css`: completados comentarios línea por línea en el bloque móvil (`@media (max-width: 768px)`) del menú lateral.
+  - `index.html`: añadidos comentarios línea por línea en el `<script>` inline de restauración temprana en `<head>`.
+  - `.github/workflows/checks.yml`: documentados disparadores, trabajos (`checks`, `frontend`, `browser`), matriz y pasos.
+- **Exclusiones justificadas:** `NODE/` (excluido por `AGENTS.md`), archivos generados (`docs-data.js`) y binarios/licencias de terceros (`outfit-latin.woff2`, `OFL-Outfit.txt`), sin editar manualmente su contenido serializado.

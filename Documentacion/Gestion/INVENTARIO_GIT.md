@@ -227,3 +227,15 @@ El barrido estructural de las 52 entradas HTML verificó idioma, un encabezado p
 | `Documentacion/apuntes/INTRODUCCION Y CONFIGURACION.md` y `Documentacion/docs-data.js` | Corrección de laboratorio y solucionario, sincronización offline. CI cd28236 aprobada. |
 
 Revisión focal, no certificación exhaustiva de H-081.
+
+
+### Auditoría de comentarios y comprensión — Portal principal, infraestructura y herramientas (2026-12-01)
+
+| Ruta | Tecnología | Clasificación | Propósito | Estado de comentarios | Verificación |
+|---|---|---|---|---|---|
+| `index.html` | HTML5 + JS inline | Plataforma (portal principal) | Estructura de dos columnas (`.portal-shell`), menú lateral `#portalSidebar`, restauración temprana en `<head>` y favicon `portal-home.svg` | Completo (estructura, ARIA y script inline línea por línea) | `check-links`, `check-frontend-syntax`, `browser-smoke` |
+| `RESOURCES COURSE/portal/style.css` | CSS3 | Plataforma (portal principal) | Estilos del portal, menú lateral (`280 px` / `76 px` / `48×48 px`), cajón móvil (`<= 768 px`), foco y `prefers-reduced-motion` | Revisado y completado línea por línea en bloques del menú y móvil | `check-links`, `browser-smoke` (`320`–`1920` px) |
+| `RESOURCES COURSE/portal/app.js` | JavaScript | Plataforma (portal principal) | Catálogo maestro, menú lateral escalable (`PORTAL_NAV_ITEMS`), filtros, búsqueda, tooltips y `localStorage` | Cabecera arquitectónica añadida; `32` comentarios genéricos sustituidos (`0` restantes) | `check-frontend-syntax`, `browser-smoke` (`31/31`) |
+| `RESOURCES COURSE/assets/icons/portal-home.svg` | SVG | Recurso gráfico propio | Favicon local `🏠` para la pestaña del portal principal | N/A (recurso vectorial) | `check-links`, `browser-smoke` |
+| `.github/workflows/checks.yml` | YAML | Infraestructura CI | Ejecución automática de pruebas Node, validadores, auditoría Git y Chrome en Linux/Windows | Comentado por disparadores, trabajos (`checks`, `frontend`, `browser`) y pasos | GitHub Actions |
+| `scripts/{check-links,validate-catalog,check-frontend-syntax,validators.test,progress.test,git-course.test,git-labs.test,git-pilot-audit,browser-smoke}.cjs` | Node.js | Herramientas internas de validación | Validación de enlaces, catálogo, sintaxis, progreso, simuladores, laboratorios reales, inventario y navegador | Documentados internamente; excluidos de prerrequisitos del estudiante | Batería completa en verde |

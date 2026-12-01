@@ -1,10 +1,14 @@
+# Flujo de integración continua del repositorio CURSO_DESARROLLO_WEB.
+# Ejecuta las pruebas de Node, validadores estáticos, auditoría del piloto Git y recorrido en Chrome.
 name: Comprobaciones del curso
 
+# Se dispara automáticamente en cada push a cualquier rama y en cada Pull Request.
 on:
   push:
   pull_request:
 
 jobs:
+  # Trabajo 1: pruebas unitarias del proyecto demo de Node.js (excluido de modificaciones del piloto).
   checks:
     runs-on: ubuntu-latest
     steps:
@@ -14,6 +18,7 @@ jobs:
           node-version: '22'
       - run: node --test NODE/Proyectos/Tareas/tests/tareas.test.js
 
+  # Trabajo 2: batería completa de validadores y pruebas del curso en Linux y Windows.
   frontend:
     permissions:
       contents: read
@@ -27,15 +32,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # Verifica enlaces locales HTML, CSS, JS y Markdown.
       - run: node scripts/check-links.cjs
+      # Comprueba integridad de RESOURCES COURSE/plantilla/catalog.json.
       - run: node scripts/validate-catalog.cjs
+      # Valida sintaxis de todos los scripts JS y JSON (incluidos inline).
       - run: node scripts/check-frontend-syntax.cjs
+      # Pruebas unitarias de los validadores anteriores.
       - run: node --test scripts/validators.test.cjs
+      # Pruebas de persistencia y respaldo de progreso.
       - run: node --test scripts/progress.test.cjs
+      # Pruebas unitarias de simuladores y navegación de Git y GitHub.
       - run: node --test scripts/git-course.test.cjs
+      # Pruebas reales con Git en carpetas temporales desechables.
       - run: node --test scripts/git-labs.test.cjs
+      # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
       - run: node scripts/git-pilot-audit.cjs
 
+  # Trabajo 3: recorrido automatizado en navegador Chrome real sobre portal y curso Git y GitHub.
   browser:
     permissions:
       contents: read
@@ -49,6 +63,7 @@ jobs:
         run: node scripts/browser-smoke.cjs --git
         env:
           BROWSER_REPORT: ${{ runner.temp }}/git-browser-report.json
+      # Conserva el informe JSON del navegador como artefacto descargable incluso si hay fallos.
       - name: Conservar evidencia del navegador
         if: always()
         uses: actions/upload-artifact@v4

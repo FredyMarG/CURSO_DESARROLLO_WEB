@@ -13,17 +13,23 @@
     <link rel="stylesheet" href="RESOURCES COURSE/portal/style.css">
     <!-- Comparte las categorías visuales entre el portal y los índices de los cursos. -->
     <link rel="stylesheet" href="RESOURCES COURSE/plantilla/course-layout.css">
-    <!-- Favicon local SVG del portal principal sin dependencia de CDN externo -->
-    <link rel="icon" type="image/svg+xml" href="RESOURCES COURSE/assets/icons/html5.svg" />
+    <!-- Favicon local SVG de casa para el portal principal sin dependencia de CDN externo -->
+    <link rel="icon" type="image/svg+xml" href="RESOURCES COURSE/assets/icons/portal-home.svg" />
     <!-- Restaura el estado guardado del menú lateral antes del primer pintado para evitar saltos visuales. -->
     <script>
         (function () {
             try {
+                // Lee la preferencia guardada previamente por el usuario ("true" o "false").
                 var saved = localStorage.getItem("curso_web_sidebar_collapsed");
+                // En tablet (769–1024 px) el menú se contrae por defecto si no hay preferencia explícita.
                 var isTablet = window.innerWidth <= 1024 && window.innerWidth > 768;
+                // Determina el estado inicial combinando preferencia persistida o regla de tablet.
                 var collapsed = saved !== null ? saved === "true" : isTablet;
+                // Marca el atributo en <html> antes de renderizar el cuerpo para aplicar 76 px sin parpadeo.
                 if (collapsed) document.documentElement.dataset.sidebarCollapsed = "true";
-            } catch (_) {}
+            } catch (_) {
+                // Si el navegador bloquea localStorage (modo privado estricto), conserva el estado por defecto.
+            }
         })();
     </script>
 </head>
@@ -38,9 +44,7 @@
             <!-- Cabecera del menú lateral: identidad de la academia y botón de expansión/contracción. -->
             <div class="sidebar-header">
                 <a class="sidebar-brand" href="index.html" aria-label="Inicio del Portal Interactivo">
-                    <span class="sidebar-brand-mark" aria-hidden="true">
-                        <img src="RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="20" height="20">
-                    </span>
+                    <span class="sidebar-brand-mark" aria-hidden="true">🏠</span>
                     <span class="sidebar-brand-text">
                         <strong>Academia Web</strong>
                         <small>Ruta completa</small>

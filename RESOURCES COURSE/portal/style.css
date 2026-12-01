@@ -1733,75 +1733,68 @@ html[data-sidebar-collapsed="true"] .path-step .sidebar-mini-badge {
         padding: 20px 16px 64px;
     }
     .portal-sidebar {
-        /* Posiciona el cajón fijo fuera de pantalla */
-        position: fixed;
-        /* Anclado arriba, abajo y a la izquierda */
-        top: 0;
-        bottom: 0;
-        left: 0;
-        /* Ancho expandido cómodo en móvil */
-        width: min(290px, 86vw);
-        /* Oculto inicialmente fuera del borde izquierdo */
-        transform: translateX(-105%);
-        /* Por encima del fondo de superposición */
-        z-index: 200;
-        /* Sombra lateral cuando se abre */
-        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.55);
+        position: fixed; /* Posiciona el cajón fijo fuera de pantalla */
+        top: 0; /* Anclado al borde superior */
+        bottom: 0; /* Anclado al borde inferior */
+        left: 0; /* Anclado al borde izquierdo */
+        width: min(290px, 86vw); /* Ancho expandido cómodo en móvil sin desbordar */
+        transform: translateX(-105%); /* Oculto inicialmente fuera del borde izquierdo */
+        z-index: 200; /* Por encima del fondo de superposición */
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.55); /* Sombra lateral cuando el cajón se abre */
     }
     /* Cajón móvil abierto */
     .portal-sidebar.is-mobile-open {
-        /* Desliza el menú dentro de la pantalla */
-        transform: translateX(0);
+        transform: translateX(0); /* Desliza el menú dentro de la pantalla */
     }
     /* En móvil el cajón abierto siempre muestra tarjetas completas, nunca mini tarjetas */
     html[data-sidebar-collapsed="true"] .portal-sidebar {
-        width: min(290px, 86vw);
+        width: min(290px, 86vw); /* Anula el ancho contraído de 76 px cuando se abre en móvil */
     }
     html[data-sidebar-collapsed="true"] .sidebar-header {
-        justify-content: space-between;
-        padding: 16px 14px;
+        justify-content: space-between; /* Separa marca y botón de cierre en móvil */
+        padding: 16px 14px; /* Restaura el relleno estándar de cabecera */
     }
     html[data-sidebar-collapsed="true"] .sidebar-brand {
-        display: inline-flex;
+        display: inline-flex; /* Muestra de nuevo la identidad de la academia dentro del cajón */
     }
     html[data-sidebar-collapsed="true"] .sidebar-group-title {
-        position: static;
-        width: auto;
-        height: auto;
-        overflow: visible;
-        clip-path: none;
+        position: static; /* Devuelve los encabezados de grupo al flujo normal */
+        width: auto; /* Restaura ancho automático */
+        height: auto; /* Restaura alto automático */
+        overflow: visible; /* Hace visibles los títulos de sección */
+        clip-path: none; /* Quita el recorte de ocultamiento */
     }
     html[data-sidebar-collapsed="true"] .path-step {
-        width: 100%;
-        height: auto;
-        margin: 0;
-        padding: 13px 14px 11px;
-        align-items: flex-start;
-        justify-content: flex-start;
-        border-radius: 14px;
-        gap: 4px;
+        width: 100%; /* Tarjeta a todo el ancho del cajón móvil */
+        height: auto; /* Altura flexible para mostrar descripción */
+        margin: 0; /* Sin centrado horizontal extra */
+        padding: 13px 14px 11px; /* Relleno estándar de tarjeta expandida */
+        align-items: flex-start; /* Alinea textos a la izquierda */
+        justify-content: flex-start; /* Alinea desde el inicio vertical */
+        border-radius: 14px; /* Radio original de tarjeta */
+        gap: 4px; /* Separación entre paso, título y descripción */
     }
     html[data-sidebar-collapsed="true"] .path-step::before {
-        background: linear-gradient(90deg, var(--accent), transparent);
+        background: linear-gradient(90deg, var(--accent), transparent); /* Restaura la barra degradada superior */
     }
     html[data-sidebar-collapsed="true"] .path-step .step-num,
     html[data-sidebar-collapsed="true"] .path-step .sidebar-card-title-text,
     html[data-sidebar-collapsed="true"] .path-step small {
-        display: block;
+        display: block; /* Muestra paso, título completo y descripción dentro del cajón móvil */
     }
     html[data-sidebar-collapsed="true"] .path-step strong {
-        flex-direction: row;
-        gap: 6px;
+        flex-direction: row; /* Coloca iconos y título en fila horizontal */
+        gap: 6px; /* Separación entre iconos y título */
     }
     html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm,
     html[data-sidebar-collapsed="true"] .path-step .btn-icon,
     html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm img,
     html[data-sidebar-collapsed="true"] .path-step .btn-icon svg {
-        width: 16px;
-        height: 16px;
+        width: 16px; /* Restaura el tamaño compacto de icono junto al título */
+        height: 16px; /* Mantiene proporción cuadrada */
     }
     html[data-sidebar-collapsed="true"] .path-step .sidebar-mini-badge {
-        display: none;
+        display: none; /* Oculta la sigla JR/MID/MASTER porque el título completo ya es visible */
     }
 }
 

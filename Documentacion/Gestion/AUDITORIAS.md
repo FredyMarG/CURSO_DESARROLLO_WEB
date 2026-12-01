@@ -998,3 +998,11 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
 - **Rol:** IA ejecutora y de experiencia de usuario.
 - **Resumen:** reemplazada la ruta horizontal del portal principal por un menú lateral izquierdo retráctil (`280 px` / `76 px` con mini tarjetas `48 × 48 px`), sincronizado con el sistema de filtros y URL (`?filter=...`), con configuración escalable (`PORTAL_NAV_ITEMS`) en `RESOURCES COURSE/portal/app.js` y cajón accesible en móvil.
 - **Pruebas:** `check-links.cjs` (`0` errores), `validate-catalog.cjs` (`0` errores), `check-frontend-syntax.cjs` (`0` errores), `progress.test.cjs` (`5/5`), `git-course.test.cjs` (`30/30`), `browser-smoke.cjs` (`31/31`) y `browser-smoke.cjs --git` (`1371/1371`).
+
+
+### Auditoría final de comentarios y comprensión del código (2026-12-01)
+
+- **Rol:** IA auditora y ejecutora.
+- **Alcance acreditado:** `134` archivos de `GIT y GITHUB/` (`52` HTML, `19` CSS, `29` JS, `23` MD, `9` JSON, `2` recursos adicionales) + portal principal (`index.html`, `RESOURCES COURSE/portal/style.css`, `RESOURCES COURSE/portal/app.js`, `portal-home.svg`), `.github/workflows/checks.yml` y `scripts/*.cjs`.
+- **Hallazgos corregidos:** cabecera arquitectónica ausente y `32` comentarios genéricos en `RESOURCES COURSE/portal/app.js`; comentarios línea por línea faltantes en el bloque `@media (max-width: 768px)` de `RESOURCES COURSE/portal/style.css`, en el `<script>` inline de `<head>` de `index.html` y en `.github/workflows/checks.yml`.
+- **Resultado:** `0` comentarios genéricos restantes, `0` cambios funcionales no solicitados y regresión completa aprobada.

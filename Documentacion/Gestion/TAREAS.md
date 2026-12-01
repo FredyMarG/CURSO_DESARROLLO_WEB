@@ -457,3 +457,10 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Escalabilidad (`PORTAL_NAV_ITEMS`):** generación dinámica desde configuración centralizada en `RESOURCES COURSE/portal/app.js` sin duplicar tarjetas en HTML.
 - [x] **Persistencia y responsive:** restauración previa al primer pintado (`curso_web_sidebar_collapsed`), tablet contraída por defecto y cajón móvil (`<= 768 px`) con gestión de foco y `Escape`.
 - [x] **Pruebas en navegador (`browser-smoke.cjs` y `--git`):** `31/31` y `1371/1371` aprobadas sin desbordamientos (`320`–`1920` px).
+
+
+### Auditoría exhaustiva de comentarios y comprensión del código (2026-12-01)
+
+- [x] **Inventario `GIT y GITHUB/` (`134/134`):** verificado sin comentarios genéricos (`git-pilot-audit.cjs`: `0` genéricos, `0` afectados).
+- [x] **Portal principal (`index.html`, `portal/style.css`, `portal/app.js`):** cabecera arquitectónica añadida en `app.js`, `32` comentarios genéricos eliminados (`0` restantes) y comentarios línea por línea completados en `style.css` e inline `<script>`.
+- [x] **Configuración CI (`.github/workflows/checks.yml`) e inventario (`INVENTARIO_GIT.md`):** comentarios y tabla ampliada registrados sin alterar comportamiento ni comenzar `HTML y CSS`.

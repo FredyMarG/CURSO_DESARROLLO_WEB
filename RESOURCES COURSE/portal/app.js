@@ -1,5 +1,32 @@
-// Activamos el modo estricto de JavaScript para evitar errores silenciosos y variables globales accidentales
-"use strict"; // Activa el modo estricto de JavaScript
+/**
+ * ==========================================================================
+ * MOTOR DEL PORTAL PRINCIPAL (RESOURCES COURSE/portal/app.js)
+ * --------------------------------------------------------------------------
+ * Propósito:
+ *   Orquesta el catálogo completo de cursos, el menú lateral retráctil y
+ *   escalable, el buscador en tiempo real, los filtros por categoría/área y
+ *   la barra de progreso global del portal principal (index.html).
+ *
+ * Responsabilidades:
+ *   1. Mantener el inventario maestro de módulos (`modules`) y la configuración
+ *      centralizada del menú lateral (`PORTAL_NAV_ITEMS`).
+ *   2. Renderizar tarjetas del catálogo con iconos tecnológicos locales,
+ *      etiquetas de nivel y estado de avance leído de `localStorage`.
+ *   3. Sincronizar el menú lateral (`280 px` expandido / `76 px` contraído /
+ *      cajón móvil), la barra de filtros superior y el parámetro `?filter=...`.
+ *   4. Persistir preferencias del usuario (`curso_web_sidebar_collapsed`,
+ *      `curso_web_progress`, `curso_web_last_module`) y ámbito en `sessionStorage`.
+ *
+ * Dependencias y relación con otros archivos:
+ *   - HTML: `index.html` (`#portalSidebar`, `#portalContent`, `#searchInput`,
+ *     `#globalProgressBar`, `.filter-btn`, `#mobileMenuBtn`).
+ *   - CSS: `RESOURCES COURSE/portal/style.css` y `course-layout.css`.
+ *   - Iconos locales: `RESOURCES COURSE/assets/icons/*.svg`.
+ * ==========================================================================
+ */
+
+// Activamos el modo estricto de JavaScript para evitar errores silenciosos y variables globales accidentales.
+"use strict";
 
 // Arreglo maestro que contiene todos los módulos, guías interactivas, ejercicios, proyectos y documentación del curso
 const modules = [
@@ -2273,41 +2300,45 @@ const UI_ICON_PATHS = {
   check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', // Círculo con check: "Repasar" (completado)
 };
 
-// Devuelve el HTML de un icono de interfaz listo para insertar dentro de un botón o enlace.
-// name: clave de UI_ICON_PATHS. filled: true para iconos rellenos (por ejemplo, "play").
-// aria-hidden="true" porque el icono es decorativo: el texto del botón ya describe la acción.
-function uiIcon(name, filled = false) { // Define función reutilizable
+/**
+ * Devuelve el HTML de un icono de interfaz listo para insertar dentro de un botón o enlace.
+ * @param {string} name - Clave de UI_ICON_PATHS.
+ * @param {boolean} [filled=false] - Si es true, aplica relleno sólido al SVG (por ejemplo, "play").
+ * @returns {string} Marcado HTML del icono decorativo (aria-hidden="true").
+ */
+function uiIcon(name, filled = false) {
   const cls = filled ? ' class="is-filled"' : ""; // Clase opcional para relleno sólido
-  return `<span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"${cls}>${UI_ICON_PATHS[name]}</svg></span>`; // Retorna el marcado completo
+  return `<span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"${cls}>${UI_ICON_PATHS[name]}</svg></span>`; // Inserta el trazado SVG local sin depender de iconos externos
 }
 
-// Devuelve un icono tecnológico local en tamaño de botón (sin la clase tech-icon de los títulos).
-// file: nombre del SVG dentro de RESOURCES COURSE/assets/icons.
-function techBtnIcon(file) { // Define función reutilizable
-  return `<span class="btn-icon" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/${file}" alt=""></span>`; // Imagen decorativa local
+/**
+ * Devuelve un icono tecnológico local en tamaño compacto de botón.
+ * @param {string} file - Nombre del archivo SVG dentro de RESOURCES COURSE/assets/icons.
+ * @returns {string} Marcado HTML de la imagen decorativa.
+ */
+function techBtnIcon(file) {
+  return `<span class="btn-icon" aria-hidden="true"><img src="RESOURCES%20COURSE/assets/icons/${file}" alt=""></span>`; // Imagen decorativa local con alt vacío
 }
 
-// Función auxiliar que determina qué icono de tecnología corresponde a cada tarjeta del portal
-function getCardTechIcon(item) { // Define función reutilizable
-  const titleLower = item.title.toLowerCase(); // Título normalizado para coincidir con el icono exacto
+/**
+ * Determina qué icono tecnológico corresponde a cada tarjeta del catálogo según su categoría y ruta.
+ * @param {object} item - Entrada del arreglo `modules`.
+ * @returns {string} HTML del icono o par de iconos correspondiente.
+ */
+function getCardTechIcon(item) {
+  const titleLower = item.title.toLowerCase(); // Título en minúsculas para detectar tecnologías combinadas
   // Si pertenece a Git y GitHub o apunta a GIT y GITHUB/, distinguimos Git vs GitHub vs ambos
   if (item.cat === "git" || item.href.startsWith("GIT y GITHUB/")) {
-    if (titleLower.includes("git y github")) return TECH_ICONS.git + TECH_ICONS.github;
-    if (titleLower.includes("github") || titleLower.includes("pull request")) return TECH_ICONS.github;
-    return TECH_ICONS.git;
+    if (titleLower.includes("git y github")) return TECH_ICONS.git + TECH_ICONS.github; // Tarjetas mixtas muestran ambos logos
+    if (titleLower.includes("github") || titleLower.includes("pull request")) return TECH_ICONS.github; // Temas de colaboración en GitHub
+    return TECH_ICONS.git; // Resto de temas locales de Git
   }
-  // Si pertenece a Node.js o apunta a la carpeta NODE/, usamos el icono oficial de Node.js
-  if (item.cat === "node" || item.href.startsWith("NODE/")) return TECH_ICONS.node; // Evalúa condición lógica
-  // Si pertenece a cualquier nivel de JavaScript o apunta a JAVASCRIPT/, usamos el icono oficial JS
-  if (item.cat === "master" || item.cat === "mid" || item.cat === "junior" || item.href.startsWith("JAVASCRIPT/")) return TECH_ICONS.js; // Evalúa condición lógica
-  // Si el título menciona tanto HTML como CSS o es un proyecto HTML y CSS, mostramos ambos iconos juntos
-  if ((item.cat === "proyectos" && item.href.startsWith("HTML y CSS/")) || (/html/i.test(item.title) && /css/i.test(item.title))) return TECH_ICONS.html + TECH_ICONS.css; // Evalúa condición lógica
-  // Si el módulo o ejercicio es de HTML o Formularios HTML5, usamos el icono naranja de HTML5
-  if (/html/i.test(item.title) || item.href.includes("05. Formularios") || item.href.includes("02. Formulario Semantico")) return TECH_ICONS.html; // Evalúa condición lógica
-  // Si es un módulo de CSS, Flexbox, Grid, Animaciones, Responsive o Funciones Avanzadas, usamos el icono azul CSS3
-  if (item.cat === "htmlcss" || item.cat === "proyectos") return TECH_ICONS.css; // Evalúa condición lógica
-  // Respaldo por defecto
-  return ""; // Retorna el resultado de la función
+  if (item.cat === "node" || item.href.startsWith("NODE/")) return TECH_ICONS.node; // Cursos y proyectos de Node.js
+  if (item.cat === "master" || item.cat === "mid" || item.cat === "junior" || item.href.startsWith("JAVASCRIPT/")) return TECH_ICONS.js; // Cualquier nivel o proyecto de JavaScript
+  if ((item.cat === "proyectos" && item.href.startsWith("HTML y CSS/")) || (/html/i.test(item.title) && /css/i.test(item.title))) return TECH_ICONS.html + TECH_ICONS.css; // Proyectos integradores HTML5 + CSS3
+  if (/html/i.test(item.title) || item.href.includes("05. Formularios") || item.href.includes("02. Formulario Semantico")) return TECH_ICONS.html; // Módulos centrados en marcado HTML5
+  if (item.cat === "htmlcss" || item.cat === "proyectos") return TECH_ICONS.css; // Módulos centrados en estilos CSS3
+  return ""; // Sin icono tecnológico cuando la entrada no coincide con ninguna familia
 }
 
 // Tabla de correspondencia entre palabras clave y emoji temático para ejercicios/proyectos
@@ -2332,8 +2363,8 @@ const TOPIC_ICON_RULES = [
   ["variables css", "🎛️"], ["transiciones", "🎬"], ["responsive", "📱"]
 ];
 
-// Función auxiliar que asigna un icono temático acorde al contenido de cada ejercicio o proyecto
-function getTopicIcon(item) { // Define función reutilizable
+// Asigna un emoji temático representativo al título de cada ejercicio o proyecto
+function getTopicIcon(item) {
   if (item.cat !== "ejercicios" && item.cat !== "proyectos") return ""; // Solo aplica en ejercicios y proyectos
   const t = item.title.toLowerCase(); // Normaliza el título para comparar palabras clave
   const hit = TOPIC_ICON_RULES.find(([kw]) => t.includes(kw)); // Busca coincidencia en la tabla
@@ -2360,28 +2391,32 @@ const titles = {
   proyectos: `${TECH_ICONS.git}${TECH_ICONS.github}${TECH_ICONS.html}${TECH_ICONS.css}${TECH_ICONS.js}${TECH_ICONS.node} Proyectos Integradores — Git, HTML/CSS, JavaScript y Node.js`,
 };
 
-// Referencia al contenedor principal donde se inyectan las secciones y tarjetas
-const portal = document.getElementById("portalContent"); // Declara e inicializa variable local
-// Referencia al campo de búsqueda en tiempo real
-const searchInput = document.getElementById("searchInput"); // Declara e inicializa variable local
-// Colección de todos los botones de filtro por categoría
-const filterBtns = document.querySelectorAll(".filter-btn"); // Declara e inicializa variable local
-// Variable que almacena el filtro de categoría seleccionado actualmente (soporta ?filter=proyectos en la URL)
-const urlFilter = new URLSearchParams(window.location.search).get("filter"); // Lee parámetro de filtro desde la URL
-let activeFilter = urlFilter && ["all", "git", "htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"].includes(urlFilter) ? urlFilter : "all"; // Declara e inicializa variable local
+// Contenedor principal donde se inyectan las secciones y tarjetas del catálogo
+const portal = document.getElementById("portalContent");
+// Campo de texto para búsqueda en tiempo real
+const searchInput = document.getElementById("searchInput");
+// Botones de filtro superior por categoría
+const filterBtns = document.querySelectorAll(".filter-btn");
+// Parámetro ?filter= leído de la URL para permitir enlaces directos a un curso
+const urlFilter = new URLSearchParams(window.location.search).get("filter");
+// Filtro activo inicial: valida contra las categorías admitidas o usa "all" por defecto
+let activeFilter = urlFilter && ["all", "git", "htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"].includes(urlFilter) ? urlFilter : "all";
 let projectSubFilter = "all"; // Subfiltro interno de la sección Proyectos (all, git, htmlcss, js, node)
 
 // Si la URL trajo un filtro válido, sincronizamos el botón activo en la barra de herramientas
-if (activeFilter !== "all") { // Evalúa condición lógica
-  filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === activeFilter)); // Actualiza botón activo
+if (activeFilter !== "all") {
+  filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === activeFilter)); // Resalta el filtro recibido por URL
 }
 
-// Función principal encargada de filtrar y renderizar dinámicamente el catálogo en el DOM
-function render() { // Define función reutilizable
+/**
+ * Filtra y renderiza dinámicamente las secciones y tarjetas del catálogo en #portalContent.
+ * Lee el texto de búsqueda, el filtro activo y el progreso persistido en localStorage.
+ */
+function render() {
   // Obtenemos el texto buscado sin espacios sobrantes y en minúsculas para comparación insensible a mayúsculas
-  const q = searchInput.value.trim().toLowerCase(); // Declara e inicializa variable local
+  const q = searchInput.value.trim().toLowerCase();
   // Limpiamos el contenido previo del portal antes de volver a dibujar
-  portal.innerHTML = ""; // Actualiza contenido en el DOM
+  portal.innerHTML = ""; // Vacía el contenedor antes de insertar el nuevo fragmento
 
   // Función auxiliar que indica si un proyecto pertenece al filtro de nivel activo (Git, JS, Node o HTML/CSS)
   const projectMatchesFilter = (m, filter) => {
@@ -2396,8 +2431,8 @@ function render() { // Define función reutilizable
     return false; // Por defecto no coincide
   };
 
-  // Leemos una única vez el progreso guardado en localStorage antes de recorrer categorías
-  let progressMap = {}; // Declara e inicializa variable local
+  // Mapa de avance por ruta leído una sola vez desde localStorage antes de recorrer categorías
+  let progressMap = {};
   try {
     const stored = JSON.parse(localStorage.getItem("curso_web_progress") || "{}");
     if (stored && typeof stored === "object" && !Array.isArray(stored)) progressMap = stored;
@@ -2413,8 +2448,8 @@ function render() { // Define función reutilizable
   else if (activeFilter === "node" || (activeFilter === "proyectos" && projectSubFilter === "node")) projectScope = "node";
   try { sessionStorage.setItem("cursoProjectScope", projectScope); } catch (_) {}
 
-  // Definimos el orden progresivo del curso (Git/GitHub → HTML/CSS → JS Junior → JS Mid → JS Master → Node.js → Ejercicios → Proyectos)
-  const order = ["git", "htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"]; // Declara e inicializa variable local
+  // Orden pedagógico progresivo de las secciones en el portal
+  const order = ["git", "htmlcss", "junior", "mid", "master", "node", "ejercicios", "proyectos"];
   // Recorremos cada categoría en el orden establecido
   // Relaciona cada categoría existente con su área pedagógica, sin cambiar rutas ni filtros.
   const areaByCategory = {
@@ -2438,11 +2473,11 @@ function render() { // Define función reutilizable
   let previousArea = null;
   order.forEach((cat) => {
     // Permitimos mostrar también la sección de proyectos del nivel cuando el usuario filtra por Git, JS, Node o HTML/CSS
-    const isLevelProjects = activeFilter !== "all" && cat === "proyectos" && ["git", "htmlcss", "junior", "mid", "master", "node"].includes(activeFilter); // Declara e inicializa variable local
+    const isLevelProjects = activeFilter !== "all" && cat === "proyectos" && ["git", "htmlcss", "junior", "mid", "master", "node"].includes(activeFilter);
     // Git incluye sus ejercicios y evaluaciones entre la teoría y los proyectos; no incorpora prácticas de otros cursos.
     const isGitPractice = activeFilter === "git" && cat === "ejercicios";
     // Si la categoría no corresponde al filtro ni a sus prácticas o proyectos, se omite.
-    if (activeFilter !== "all" && activeFilter !== cat && !isLevelProjects && !isGitPractice) return; // Evalúa condición lógica
+    if (activeFilter !== "all" && activeFilter !== cat && !isLevelProjects && !isGitPractice) return;
     // Filtramos los módulos que pertenecen a esta categoría y coinciden con la búsqueda
     const items = modules.filter(
       (m) =>
@@ -2453,31 +2488,31 @@ function render() { // Define función reutilizable
           m.href.toLowerCase().includes(q)),
     );
     // Si ningún módulo coincide en esta categoría, no creamos sección vacía
-    if (items.length === 0) return; // Evalúa condición lógica
+    if (items.length === 0) return;
 
     // Deja los exhibidores primero y usa el orden de estudio explícito cuando una ficha mantiene su número histórico.
-    if (cat === "ejercicios" || cat === "proyectos") { // Evalúa condición lógica
+    if (cat === "ejercicios" || cat === "proyectos") {
       const position = (item) => item.studyOrder ?? (Number.parseInt(item.title, 10) || 0); // Los demás recursos conservan su orden numérico por título.
       items.sort((a, b) => {
         return position(a) - position(b);
       });
     }
 
-    // Creamos el elemento <section> contenedor de la categoría
-    const sec = document.createElement("section"); // Declara e inicializa variable local
+    // Contenedor semántico para agrupar el encabezado y la cuadrícula de esta categoría
+    const sec = document.createElement("section");
     // Asignamos la clase CSS de sección de curso
     sec.className = "course-section";
-    const catDone = items.filter((it) => progressMap[it.progressKey || it.href]?.completed).length; // Declara e inicializa variable local
-    const catDoneTag = catDone > 0 ? ` <span class="tag">${catDone}/${items.length} ✓</span>` : ""; // Declara e inicializa variable local
+    const catDone = items.filter((it) => progressMap[it.progressKey || it.href]?.completed).length; // Cuenta módulos completados en la categoría
+    const catDoneTag = catDone > 0 ? ` <span class="tag">${catDone}/${items.length} ✓</span>` : ""; // Insignia de progreso cuando hay avances
     // En el filtro Git, los encabezados describen únicamente los recursos visibles de esta tecnología.
     const sectionTitle = activeFilter === "git" && cat === "ejercicios" ? "Ejercicios y evaluaciones de Git y GitHub"
       : activeFilter === "git" && cat === "proyectos" ? "Proyectos de Git y GitHub"
       : activeFilter === "git" && cat === "git" ? "Documentación y módulos de Git y GitHub" : titles[cat];
-    sec.innerHTML = `<h3 class="course-title">${sectionTitle} <span class="tag">${items.length}</span>${catDoneTag}</h3>`; // Actualiza contenido en el DOM
+    sec.innerHTML = `<h3 class="course-title">${sectionTitle} <span class="tag">${items.length}</span>${catDoneTag}</h3>`; // Título de sección con conteo total y completados
 
     // Barra de subfiltros exclusiva para la sección de Proyectos (Todos, HTML y CSS, JavaScript, Node.js)
-    if (cat === "proyectos" && !isLevelProjects) { // Evalúa condición lógica
-      const subBar = document.createElement("div"); // Declara e inicializa variable local
+    if (cat === "proyectos" && !isLevelProjects) {
+      const subBar = document.createElement("div"); // Agrupa píldoras de subfiltro por tecnología
       subBar.className = "filters proj-subfilters";
       subBar.style.marginBottom = "16px";
       const subOpts = [
@@ -2488,7 +2523,7 @@ function render() { // Define función reutilizable
         { id: "node", label: "Node.js", icon: techBtnIcon("node.svg") }, // Marca local de Node.js
       ];
       subOpts.forEach((opt) => {
-        const btn = document.createElement("button"); // Declara e inicializa variable local
+        const btn = document.createElement("button"); // Botón de subfiltro dentro de Proyectos
         btn.type = "button";
         btn.className = "filter-btn" + (projectSubFilter === opt.id ? " active" : "");
         btn.dataset.accent = opt.id; // Color de acento de la categoría (lo lee style.css)
@@ -2496,7 +2531,7 @@ function render() { // Define función reutilizable
         const label = document.createElement("span"); // Texto visible del botón
         label.textContent = opt.label; // Actualiza texto plano en el DOM
         btn.appendChild(label); // Coloca el texto después del icono
-        btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
+        btn.addEventListener("click", () => { // Actualiza el subfiltro de Proyectos y vuelve a filtrar
           projectSubFilter = opt.id;
           render();
         });
@@ -2506,8 +2541,8 @@ function render() { // Define función reutilizable
     }
 
     // Barra de subfiltros para las secciones de JavaScript (Todos, Junior, Mid, Master)
-    if (["junior", "mid", "master"].includes(cat)) { // Evalúa condición lógica
-      const jsBar = document.createElement("div"); // Declara e inicializa variable local
+    if (["junior", "mid", "master"].includes(cat)) {
+      const jsBar = document.createElement("div"); // Agrupa accesos entre niveles de JavaScript
       jsBar.className = "proj-subfilters js-subfilters";
       const jsOpts = [
         { id: "all", label: "Todos", accent: "all", icon: uiIcon("grid") }, // Cuadrícula para "Todos"
@@ -2516,7 +2551,7 @@ function render() { // Define función reutilizable
         { id: "master", label: "JS Master", accent: "js", icon: techBtnIcon("js.svg") }, // Marca de JavaScript
       ];
       jsOpts.forEach((opt) => {
-        const btn = document.createElement("button"); // Declara e inicializa variable local
+        const btn = document.createElement("button"); // Botón de cambio rápido entre niveles JS
         btn.type = "button";
         btn.className = "filter-btn" + (activeFilter === opt.id ? " active" : "");
         btn.dataset.accent = opt.accent; // Color de acento (lo lee style.css)
@@ -2524,10 +2559,8 @@ function render() { // Define función reutilizable
         const label = document.createElement("span"); // Texto visible del botón
         label.textContent = opt.label; // Actualiza texto plano en el DOM
         btn.appendChild(label); // Coloca el texto después del icono
-        btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-          activeFilter = opt.id;
-          filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === opt.id));
-          render();
+        btn.addEventListener("click", () => { // Sincroniza barra superior, menú lateral y catálogo
+          applyPortalFilter(opt.id);
         });
         jsBar.appendChild(btn);
       });
