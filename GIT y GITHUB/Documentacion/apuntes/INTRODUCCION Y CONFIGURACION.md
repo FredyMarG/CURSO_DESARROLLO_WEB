@@ -56,7 +56,7 @@ Un **Sistema de Control de Versiones (VCS)** guarda un historial ordenado de cam
 
 ## 4. Instalación y diagnóstico en la terminal
 
-**PowerShell** y **Git Bash** ejecutan exactamente el mismo binario `git`; solo cambian los comandos propios de cada shell (variables, rutas y comillas).
+**PowerShell** y **Git Bash** pueden usar la misma instalación de Git para Windows, pero si existen varias instalaciones o rutas PATH distintas podrían resolver ejecutables diferentes. Comprueba la ruta y la versión en ambas terminales.
 
 ### Instalación recomendada
 - **Windows (PowerShell):** `winget install --id Git.Git -e --source winget` (o instalador oficial de `git-scm.com`).
@@ -114,10 +114,10 @@ git config --global user.email "tu@correo.com"
 # 2. Definir 'main' como rama inicial al crear repositorios nuevos
 git config --global init.defaultBranch main
 
-# 3. Usar VS Code como editor esperando a que cierres la pestaña (--wait)
+# 3. Solo si code --version funciona: usar VS Code como editor (--wait)
 git config --global core.editor "code --wait"
 
-# 4. Manejo de saltos de línea en Windows (CRLF <-> LF)
+# 4. Ejemplo de política habitual de Windows; consulta primero las reglas del proyecto
 git config --global core.autocrlf true
 ```
 
@@ -183,14 +183,17 @@ $lab = Join-Path $env:TEMP ("lab-git-config-" + [guid]::NewGuid().ToString("N"))
 # 2. Crea el directorio (-ErrorAction Stop detiene si falla) y verifica su existencia antes de inicializar Git
 $dirCreado = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
 if (Test-Path -Path $dirCreado.FullName -PathType Container) {
-    Set-Location -Path $dirCreado.FullName
+    Set-Location -Path $dirCreado.FullName -ErrorAction Stop
 
     # 3. Inicializa un repositorio vacío con rama inicial 'main' (-b main)
     git init -b main
+    if ($LASTEXITCODE -ne 0) { throw "No se inicializó el repositorio" }
 
     # 4. Define nombre y correo SOLO en este repositorio (--local escribe en .git/config)
     git config --local user.name "Perfil Practica"
+    if ($LASTEXITCODE -ne 0) { throw "No se guardó el nombre" }
     git config --local user.email "practica@ejemplo.local"
+    if ($LASTEXITCODE -ne 0) { throw "No se guardó el correo" }
 
     # 5. Verifica alcance, archivo de origen y valor efectivo
     git config --show-scope --show-origin user.name
@@ -208,11 +211,11 @@ if [ -d "$lab" ]; then
     cd "$lab" || exit 1
 
     # 3. Inicializa un repositorio vacío con rama inicial 'main'
-    git init -b main
+    git init -b main || exit 1
 
     # 4. Configura identidad únicamente en el ámbito --local (.git/config)
-    git config --local user.name "Perfil Practica"
-    git config --local user.email "practica@ejemplo.local"
+    git config --local user.name "Perfil Practica" || exit 1
+    git config --local user.email "practica@ejemplo.local" || exit 1
 
     # 5. Comprueba alcance, archivo exacto y valor leído
     git config --show-scope --show-origin user.name
@@ -284,7 +287,7 @@ git config --local --get user.name
   1. La terminal abierta conserva el `PATH` anterior a la instalación; cierra y abre una terminal nueva y confirma con `Get-Command git -All` o `command -v git`.
   2. Probablemente `user.email` no coincide con un correo **verificado** en tu cuenta de GitHub (o los commits están en una rama/repositorio que no cumple las reglas de la gráfica de contribuciones).
   3. Lista primero `~/.ssh` (`Get-ChildItem "$HOME\.ssh"` o `ls -la ~/.ssh`) antes de ejecutar `ssh-keygen`.
-- **Parte D:** El primer comando imprime `Prueba Puntual` (sobrescritura temporal con `-c` en ese único proceso). El segundo sigue imprimiendo `Perfil Practica`, demostrando que `-c` no modifica `.git/config`.
+- **Parte D:** El primer comando lista los ajustes leídos y sus orígenes. El segundo imprime `Prueba Puntual` (sobrescritura temporal con `-c` en ese único proceso). El tercero imprime `Perfil Practica`, demostrando que `-c` no modifica `.git/config`.
 
 ---
 

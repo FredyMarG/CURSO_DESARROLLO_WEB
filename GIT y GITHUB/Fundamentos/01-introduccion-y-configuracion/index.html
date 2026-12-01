@@ -40,7 +40,7 @@
         <!-- Indicador de avance: slides-engine.js actualiza el ancho de #progressBar y el texto de #slideIndicator. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 10</div>
+            <div class="progress-label" id="slideIndicator">1 / 12</div>
         </div>
         <!-- Botonera superior: cada ID (#btnGoLab, #btnToggleMode, #btnToggleSound, #btnOverview, #btnFullscreen) se enlaza desde slides-engine.js. -->
         <div class="nav-actions">
@@ -53,7 +53,7 @@
         </div>
     </header>
 
-    <!-- Contenedor principal semántico que agrupa las 10 diapositivas (<section class="slide">). -->
+    <!-- Contenedor principal semántico que agrupa las 12 diapositivas (<section class="slide">). -->
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Introducción y Configuración">
@@ -112,7 +112,7 @@
           <tbody>
             <tr><td><code>proyecto_final_v2_real.zip</code></td><td>Historial ordenado con mensajes descriptivos</td></tr>
             <tr><td>Imposible saber qué línea cambió ayer</td><td><code>git diff</code> muestra qué líneas cambiaron (y <code>git blame</code> permite investigar la autoría por línea)</td></tr>
-            <tr><td>Si algo se rompe, pierdes horas</td><td>Vuelves a un estado funcional en segundos</td></tr>
+            <tr><td>Si algo se rompe, pierdes horas</td><td>Puedes inspeccionar o recuperar estados previamente registrados</td></tr>
             <tr><td>Copiar archivos por USB o correo</td><td>Colaboración ordenada con ramas y PRs</td></tr>
           </tbody>
         </table>
@@ -176,7 +176,7 @@ git config --global user.email "tu@correo.com"
 # Establecer 'main' como nombre de la rama por defecto
 git config --global init.defaultBranch main
 
-# Usar VS Code como editor por defecto cuando Git pida redactar mensajes
+# Solo si code --version funciona, elegir VS Code como editor
 git config --global core.editor "code --wait"</code></pre>
                 <p><code>main</code> es un nombre convencional. <code>init.defaultBranch</code> se aplica al inicializar repositorios sin un nombre de rama explícito. En una práctica, <code>git init -b main</code> elige el nombre para esa carpeta sin cambiar preferencias ni renombrar ramas existentes.</p>
                 <p>Antes de configurar VS Code, ejecuta <code>code --version</code> para comprobar que el lanzador está en el <code>PATH</code>. Con <code>--wait</code>, Git espera a que cierres el archivo que te pidió editar. Consulta el editor efectivo con <code>git var GIT_EDITOR</code>.</p>
@@ -204,7 +204,8 @@ git config --global core.editor "code --wait"</code></pre>
 # 2. Generar llave SSH moderna (Ed25519) solo si aún no tienes una
 ssh-keygen -t ed25519 -C "tu@correo.com"
 
-# 3. Probar conexión verificando la huella oficial de GitHub
+# 3. Registrar la llave pública en GitHub (procedimiento en M03)
+# 4. Probar conexión verificando la huella oficial de GitHub
 ssh -T git@github.com</code></pre>
             </div>
         </section>
@@ -233,13 +234,13 @@ ssh -T git@github.com</code></pre>
             <div class="glass-card">
                 <!-- Rejilla responsiva controlada por estilos.css; cada <label> envuelve su campo para accesibilidad por teclado y lector de pantalla. -->
                 <div class="m01-sim-grid">
-      <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
+      <!-- La etiqueta envuelve el control: la asociación es implícita y permite enfocar la entrada al pulsar su texto. -->
       <label class="m01-sim-field">Nombre completo <input id="gitName" class="m01-sim-control" value="Ana García" autocomplete="name" /></label>
-      <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
+      <!-- La etiqueta envuelve el control: la asociación es implícita y permite enfocar la entrada al pulsar su texto. -->
       <label class="m01-sim-field">Correo GitHub <input id="gitEmail" class="m01-sim-control" type="email" value="ana@ejemplo.com" autocomplete="email" /></label>
-      <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
+      <!-- La etiqueta envuelve el control: la asociación es implícita y permite enfocar la entrada al pulsar su texto. -->
       <label class="m01-sim-field">Rama inicial <select id="gitBranch" class="m01-sim-control"><option value="main">main (Recomendada)</option><option value="master">master</option></select></label>
-      <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
+      <!-- La etiqueta envuelve el control: la asociación es implícita y permite enfocar la entrada al pulsar su texto. -->
       <label class="m01-sim-field">Terminal <select id="gitShell" class="m01-sim-control"><option value="bash">Git Bash / Linux / macOS</option><option value="powershell">Windows PowerShell</option></select></label>
     </div>
     <!-- aria-live="polite" anuncia cambios sin interrumpir; actividad.js escribe con textContent y escapa comillas según la terminal elegida. -->
@@ -250,7 +251,7 @@ ssh -T git@github.com</code></pre>
         <summary class="m01-details-summary">Opcional (Módulo 03): comando de llave SSH separado</summary>
         <pre id="gitSshOut" class="code-box m01-sim-output" aria-live="polite"></pre>
     </details>
-    <p class="m01-sim-note">Para practicar, inicializa una carpeta temporal con <code>git init -b main</code> y configura solo <code>user.name</code> y <code>user.email</code> con <code>--local</code>. El ajuste global <code>init.defaultBranch</code> es una preferencia para futuras inicializaciones.</p>
+    <p class="m01-sim-note">El generador muestra órdenes globales para configurar tu equipo real; no las ejecutes como práctica. Para practicar, inicializa una carpeta temporal con <code>git init -b main</code> y configura solo <code>user.name</code> y <code>user.email</code> con <code>--local</code>. El ajuste global <code>init.defaultBranch</code> es una preferencia para futuras inicializaciones.</p>
             </div>
         </section>
 
@@ -276,8 +277,8 @@ ssh -T git@github.com</code></pre>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Exacto: --global guarda la identidad en tu usuario (~/.gitconfig)." data-err="Para aplicarlo a todos tus proyectos usa --global.">
-                    <div class="quiz-q-title">2. ¿Qué comando configura tu correo para todos tus proyectos en tu usuario?</div>
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: --global guarda la identidad en tu usuario (~/.gitconfig)." data-err="--global establece el valor predeterminado de tu usuario; un ajuste local puede prevalecer.">
+                    <div class="quiz-q-title">2. ¿Qué comando establece el correo predeterminado de tu usuario?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">git config --local user.email "..."</button>
                         <button class="quiz-option" data-opt="b">git config --global user.email "..."</button>
@@ -299,7 +300,7 @@ ssh -T git@github.com</code></pre>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">git --version (muestra "Ana")</button>
                         <button class="quiz-option" data-opt="b">git diff user.name (muestra "Ana")</button>
-                        <button class="quiz-option" data-opt="c">git config --show-scope --show-origin user.name (muestra local: .git/config y "Equipo A")</button>
+                        <button class="quiz-option" data-opt="c">git config --show-scope --show-origin --get user.name (muestra local: .git/config y "Equipo A")</button>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
@@ -324,21 +325,26 @@ ssh -T git@github.com</code></pre>
 $lab = Join-Path $env:TEMP ("lab-git-" + [guid]::NewGuid().ToString("N"))
 $dirCreado = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
 if (Test-Path -Path $dirCreado.FullName -PathType Container) {
-    Set-Location -Path $dirCreado.FullName
+    Set-Location -Path $dirCreado.FullName -ErrorAction Stop
     git init -b main
+    if ($LASTEXITCODE -ne 0) { throw "No se inicializó el repositorio" }
     git config --local user.name "Perfil Practica"
+    if ($LASTEXITCODE -ne 0) { throw "No se guardó el nombre" }
     git config --local user.email "practica@ejemplo.local"
-    git config --show-scope --show-origin --list
+    if ($LASTEXITCODE -ne 0) { throw "No se guardó el correo" }
+    git config --show-scope --show-origin --get user.name
+    git config --show-scope --show-origin --get user.email
 }
 
 # Git Bash / Linux / macOS (carpeta única con mktemp y verificación previa)
 lab=$(mktemp -d -t lab-git-XXXXXX)
-if [ -d "$lab" ]; then
-    cd "$lab"
-    git init -b main
-    git config --local user.name "Perfil Practica"
-    git config --local user.email "practica@ejemplo.local"
-    git config --show-scope --show-origin --list
+if [ -n "$lab" ] &amp;&amp; [ -d "$lab" ]; then
+    cd "$lab" &amp;&amp;
+    git init -b main &amp;&amp;
+    git config --local user.name "Perfil Practica" &amp;&amp;
+    git config --local user.email "practica@ejemplo.local" &amp;&amp;
+    git config --show-scope --show-origin --get user.name &amp;&amp;
+    git config --show-scope --show-origin --get user.email
 fi</code></pre>
                 <p class="m01-sim-note">Resultado esperado: verás <code>local</code> apuntando a <code>.git/config</code> dentro de la carpeta temporal. Al terminar, tu <code>--global</code> permanece intacto.</p>
             </div>
@@ -380,12 +386,12 @@ fi</code></pre>
         <!-- Ampliación de teoría: el encabezado identifica la competencia y la tarjeta reutiliza los estilos del curso. -->
         <section class="slide" data-slide="11" data-title="Precedencia de configuración">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Precedencia de configuración</h2></div>
-            <div class="glass-card"><p>Git lee configuración de sistema, usuario, repositorio y opciones de invocación. Para una clave escalar como user.name gana el valor de mayor precedencia; algunas claves admiten múltiples valores.</p><pre><code>git config --show-origin --show-scope user.name</code></pre><p><a href="https://git-scm.com/docs/git-config">Referencia oficial (consulta en línea opcional)</a></p></div>
+            <div class="glass-card"><p>Git lee configuración de sistema, usuario, repositorio y opciones de invocación. Para una clave escalar como user.name gana el valor de mayor precedencia; algunas claves admiten múltiples valores.</p><pre><code>git config --show-origin --show-scope --get user.name</code></pre><p><a href="https://git-scm.com/docs/git-config">Referencia oficial (consulta en línea opcional)</a></p></div>
         </section>
         <!-- Reto autónomo: details y summary permiten revelar cada ayuda con ratón o teclado, sin ejecutar comandos del estudiante. -->
         <section class="slide" data-slide="12" data-title="Práctica autónoma: Precedencia de configuración">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · PRÁCTICA</span><h2 class="slide-title">Práctica autónoma: Precedencia de configuración</h2></div>
-            <div class="glass-card"><p>En un repositorio temporal configura user.name local como Equipo A. Predice qué devuelve git -c user.name=Temporal config --get user.name y luego git config --get user.name.</p><p>Usa una carpeta desechable. Entrega predicción, comandos y salidas reales.</p><details><summary>Pista conceptual</summary><p>Git lee configuración de sistema, usuario, repositorio y opciones de invocación. Para una clave escalar como user.name gana el valor de mayor precedencia; algunas claves admiten múltiples valores.</p></details><details><summary>Pista de herramienta</summary><p><code>git config --show-origin --show-scope user.name</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y compara el estado final.</p></details><details><summary>Solución razonada</summary><p>Temporal y Equipo A. -c solo afecta esa invocación. Comprueba ámbito y origen. Si Git no puede inferir una identidad al confirmar, configura nombre y correo locales, no credenciales.</p></details></div>
+            <div class="glass-card"><p>En un repositorio temporal configura user.name local como Equipo A. Predice qué devuelve git -c user.name=Temporal config --get user.name y luego git config --get user.name.</p><p>Usa una carpeta desechable. Entrega predicción, comandos y salidas reales.</p><details><summary>Pista conceptual</summary><p>Git lee configuración de sistema, usuario, repositorio y opciones de invocación. Para una clave escalar como user.name gana el valor de mayor precedencia; algunas claves admiten múltiples valores.</p></details><details><summary>Pista de herramienta</summary><p><code>git config --show-origin --show-scope --get user.name</code></p></details><details><summary>Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y compara el estado final.</p></details><details><summary>Solución razonada</summary><p>Temporal y Equipo A. -c solo afecta esa invocación. Comprueba ámbito y origen. Si Git no puede inferir una identidad al confirmar, configura nombre y correo locales, no credenciales.</p></details></div>
         </section>
     </main>
 

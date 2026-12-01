@@ -24,8 +24,8 @@
 .m01-sim-grid {
     /* Activa CSS Grid para distribuir los campos en columnas flexibles. */
     display: grid;
-    /* auto-fit repite columnas mientras caben y colapsa las vacías; minmax fija 220 px de mínimo y 1fr reparte el espacio sobrante. */
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /* auto-fit crea las columnas que caben; min(100%, 220px) permite una columna más estrecha sin desbordar y 1fr reparte el espacio. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     /* Mantiene una separación uniforme de 12 píxeles entre filas y columnas. */
     gap: 12px;
     /* Deja 14 píxeles de aire debajo de la rejilla antes del bloque de comandos. */
@@ -44,6 +44,12 @@
 
 /* Estilo común de campos de texto y selectores del simulador. */
 .m01-sim-control {
+    /* Permite reducir el control cuando una opción del selector es larga. */
+    min-width: 0;
+    /* Limita el ancho al espacio disponible en la etiqueta. */
+    max-width: 100%;
+    /* Incluye relleno y borde en el ancho. */
+    box-sizing: border-box;
     /* Añade 8 píxeles de relleno interno para ampliar el área táctil y visual del campo. */
     padding: 8px;
     /* Redondea las esquinas con un radio de 8 píxeles coherente con las tarjetas del curso. */
