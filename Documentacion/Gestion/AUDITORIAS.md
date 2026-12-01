@@ -981,3 +981,13 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
   - *Eliminación segura (ejecutada):* `4` archivos huérfanos sin referencias (`06. Multimedia Flexible/video.mp4`, `04. audio y video/MyOnlyOne.mp3`, `ONE VIEW PAGE/img/fondo.png`, `06. Multimedia Flexible/fredy.jpg`), recuperando **`322,795,375` B (`307.84 MiB`)**.
   - *Archivo necesario que debe conservarse:* `GIT y GITHUB` íntegro (`135` archivos + `OFL-Outfit.txt`), `RESOURCES COURSE/` (motor, portal, `ATRIBUCIONES.md`, `ui-*.svg`), `scripts/` (validadores Node.js nativos), `04. audio y video/video.mp4` (referenciado por `audio y video.html`), `ONE VIEW PAGE/img/fondo.gif` y `world.png` (referenciados por el proyecto), y `Montserrat-{Regular,ExtraBold,ExtraLight}.ttf` (referenciados por `fonts.css`).
   - *Consolidación / optimización diferida al curso correspondiente:* `Montserrat-*.ttf` no referenciados (`45` archivos), compresión de `fondo.gif` y `world.png` en `HTML y CSS`; `style.css` y `informacion.txt` duplicados en `JAVASCRIPT`; homologación de convenciones de nombres y estructura canónica por curso al iniciar cada fase.
+
+
+### Homologación visual final — Git y GitHub y portal principal (2026-12-01)
+
+- **Rol:** IA ejecutora y de experiencia de usuario.
+- **Referencia:** `1d84cc9b5f25149827592c13972e55d55d641b48` (`main`).
+- **Correcciones aplicadas (sin modificar contenido pedagógico ni iniciar `HTML y CSS`):**
+  - Homologación visual de `Ejercicios/index.html` (`22` tarjetas), `Proyectos/index.html` (`8` tarjetas, retirando `Proyectos/estilos.css`), `Evaluaciones/index.html` (corregido solapamiento de texto) y `Laboratorios/index.html` + `estilos.css` (identidad naranja unificada con `.theme-dot` funcional).
+  - Sustitución de dependencias externas en `index.html`, `RESOURCES COURSE/portal/style.css` y `RESOURCES COURSE/portal/app.js` por recursos locales (`outfit-latin.woff2`, `html5.svg`, `node.svg`).
+  - Verificación visual comparativa en Chrome (`1366×900` y `375×812`) y regresión completa sobre el commit final.

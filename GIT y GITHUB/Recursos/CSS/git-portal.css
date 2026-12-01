@@ -550,6 +550,43 @@ body.course-page {
     outline-offset: 3px;
 }
 
+/* Homologación de tarjetas numeradas del índice de ejercicios con la cuadrícula de módulos. */
+.git-portal-main .course-module-grid li {
+    /* Deja margen superior al navegar por ancla desde Laboratorios (#ejercicio-XX). */
+    scroll-margin-top: 1rem;
+    /* Evita que una palabra o código largo ensanche la columna más allá del viewport móvil. */
+    min-width: 0;
+}
+
+.git-portal-main .course-module-grid li a.git-exercise-card {
+    /* Organiza número + cabecera arriba, descripción al centro y pie al fondo. */
+    display: grid;
+    /* Columna compacta para el número y resto flexible para título y etiqueta de nivel. */
+    grid-template-columns: auto 1fr;
+    /* La fila de descripción absorbe el espacio sobrante para igualar alturas en la fila. */
+    grid-template-rows: auto 1fr auto;
+    /* Separa el número del título horizontalmente y los bloques verticalmente. */
+    column-gap: 6px;
+    /* Mantiene la misma separación vertical de 10 píxeles que las tarjetas de módulos. */
+    row-gap: 10px;
+}
+
+.git-portal-main .course-module-grid li a.git-exercise-card .git-guide-number {
+    /* Iguala tamaño, peso y color con el título del módulo para lectura continua. */
+    font-size: 1.05rem;
+    /* Peso negrita consistente con strong.git-card-title. */
+    font-weight: 700;
+    /* Blanco puro de alto contraste sobre la tarjeta oscura. */
+    color: #ffffff;
+    /* Alinea la numeración con la primera línea del título. */
+    line-height: 1.3;
+}
+
+.git-portal-main .course-module-grid li a.git-exercise-card :is(.git-card-description, small) {
+    /* Extiende descripción y pie a todo el ancho de la tarjeta. */
+    grid-column: 1 / -1;
+}
+
 /* Respeta la preferencia de movimiento reducido del sistema operativo (H-044). */
 @media (prefers-reduced-motion: reduce) {
     .git-portal-main .git-pill-btn,
@@ -570,7 +607,7 @@ body.course-page {
     .git-portal-main .course-module-grid,
     .git-portal-main .git-competency-grid,
     .git-route-grid {
-        /* Fuerza una sola columna en pantallas muy estrechas. */
-        grid-template-columns: 1fr;
+        /* Fuerza una sola columna sin desbordar por contenido ancho en pantallas estrechas. */
+        grid-template-columns: minmax(0, 1fr);
     }
 }

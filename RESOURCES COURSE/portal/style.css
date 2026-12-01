@@ -1,6 +1,15 @@
 /* Importa el estándar visual de etiquetas identificativas, sin modificar sus colores. */
 @import url("../plantilla/course-labels.css");
 
+/* Fuente local Outfit para eliminar la dependencia obligatoria de Google Fonts en el portal. */
+@font-face {
+    font-family: 'Outfit'; /* Registra la familia Outfit usada en títulos y tarjetas del portal. */
+    src: url('../../GIT y GITHUB/Recursos/Fuentes/outfit-latin.woff2') format('woff2'); /* Carga la fuente variable latina almacenada localmente en el repositorio. */
+    font-style: normal; /* Aplica esta definición a los estilos tipográficos rectos. */
+    font-weight: 300 800; /* Cubre los pesos delgado, regular, medio, seminegrita, negrita y extranegrita. */
+    font-display: swap; /* Muestra texto de respaldo inmediato mientras termina de cargar la fuente local. */
+}
+
 /* ==========================================================================
    ESTILOS DEL PORTAL INTERACTIVO DEL CURSO DE DESARROLLO WEB
    Comentado línea por línea en español

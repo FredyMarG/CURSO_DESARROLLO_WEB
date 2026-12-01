@@ -1,15 +1,16 @@
 /* El laboratorio adopta la tipografía Outfit Git y el diseño oscuro de tarjeta del índice y las guías. */
-body.lab-page {
+body.lab-page,
+body.lab-page[data-tech="git"][data-theme] {
     --bg: #070a13; /* Fija el fondo azul noche profundo igual que el índice y el lector de guías. */
     --surface: rgba(16, 24, 42, 0.86); /* Aplica la superficie translúcida de las tarjetas principales. */
     --card: rgba(16, 24, 42, 0.86); /* Sincroniza el fondo de los paneles de práctica con el portal. */
     --border: rgba(255, 255, 255, 0.14); /* Delimita tarjetas y botones con el mismo borde fino del índice. */
     --text: #f1f5f9; /* Mantiene texto claro de alto contraste sobre el fondo oscuro. */
     --muted: #94a3b8; /* Iguala el gris azulado de las descripciones de la referencia visual. */
-    --polish-accent: var(--tech-accent, #f05032); /* Toma el naranja rojizo de Git desde tech-themes.css. */
-    --polish-accent-2: var(--tech-accent-2, #fb923c); /* Toma el acento secundario cálido para foco y degradados. */
+    --polish-accent: var(--tech-accent, #f05032); /* Mantiene el naranja rojizo de Git por encima de data-theme. */
+    --polish-accent-2: var(--tech-accent-2, #fb923c); /* Mantiene el acento secundario cálido para foco y degradados. */
     --polish-bg-tint: var(--tech-accent-soft, rgba(240, 80, 50, 0.14)); /* Tiñe suavemente los bloques de resultado en coral Git. */
-    background: var(--bg); /* Pinta el fondo completo de la página en azul noche profundo. */
+    background-color: var(--bg); /* Conserva el fondo de rejilla naranja de course-background.css sin sobrescribir background-image. */
     color: var(--text); /* Hereda el color claro principal en toda la vista del laboratorio. */
     font-family: var(--git-label-font); /* Aplica Outfit Git a toda la página igual que en el índice y guías. */
 }

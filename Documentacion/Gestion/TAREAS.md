@@ -440,3 +440,12 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Eliminación segura (`307.84 MiB` recuperados):** retirados `10. Responsive Design/06. Multimedia Flexible/video.mp4`, `02. HTML avanzado/04. audio y video/MyOnlyOne.mp3`, `PROYECTOS/ONE VIEW PAGE/img/fondo.png` y `10. Responsive Design/06. Multimedia Flexible/fredy.jpg` (todos con `0` referencias).
 - [ ] **Pendientes diferidos a fase `HTML y CSS`:** optimización de `fondo.gif` (`13.55 MiB`) y `world.png` (`1.87 MiB`) en `ONE VIEW PAGE`; evaluación/consolidación de las `45` variantes `Montserrat-*.ttf` no referenciadas (`~14.5 MiB`) y su licencia `OFL`; revisión de imágenes en `07. Picture`, `08. Srcset`, `06. Flexbox`, `07. Grid`, `CHATBOX` y `SIDEBAR MENU`; unificación de convenciones de nombres y estructura canónica.
 - [ ] **Pendientes diferidos a fase `JAVASCRIPT`:** evaluación de `style.css` duplicados (`MID` `12`/`13`/`15` y `MASTER` `07`/`17`), `informacion.txt` e imágenes `Ejemplo.png`/`llave.jpg`.
+
+
+### Homologación visual final — Git y GitHub y portal principal (2026-12-01)
+
+- [x] **Índice de ejercicios (`GIT y GITHUB/Ejercicios/index.html` + `git-portal.css`):** homologación completa de los 22 ejercicios con `course-module-grid`, `git.svg`, etiquetas de nivel, alturas uniformes, eliminación de flechas decorativas y orden de evaluación conservado (`30/30` en `git-course.test.cjs`).
+- [x] **Índice de proyectos (`GIT y GITHUB/Proyectos/index.html`):** homologadas las 8 tarjetas y eliminado `GIT y GITHUB/Proyectos/estilos.css` sin referencias restantes.
+- [x] **Índice de evaluaciones (`GIT y GITHUB/Evaluaciones/index.html`):** resuelto el solapamiento de texto en tarjetas y alineado con `course-module-grid`.
+- [x] **Laboratorios (`GIT y GITHUB/Laboratorios/index.html` + `estilos.css`):** unificado fondo naranja Git con `course-background.css` conservando los controles `.theme-dot`.
+- [x] **Portal principal (`index.html`, `portal/style.css`, `portal/app.js`):** sustituidos Google Fonts, favicon Flaticon e icono externo de Node por recursos locales (`outfit-latin.woff2`, `html5.svg`, `node.svg`).

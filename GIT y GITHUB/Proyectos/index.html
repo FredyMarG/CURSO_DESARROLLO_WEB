@@ -1,110 +1,150 @@
-﻿<!doctype html>
+<!doctype html>
+<!-- Exhibición oficial de los 8 proyectos integradores del curso Git y GitHub. -->
 <html lang="es">
 <head>
-    <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
     <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exhibición de Proyectos — Git y GitHub | Curso Desarrollo Web</title>
     <link rel="icon" type="image/svg+xml" href="../../RESOURCES COURSE/assets/icons/git.svg">
-    <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
-    <link rel="stylesheet" href="estilos.css">
-    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
-    <link rel="stylesheet" href="../Recursos/CSS/git-ui-utils.css">
+    <!-- Sistema visual unificado del curso Git y GitHub (identidad naranja, etiquetas y fondo). -->
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/tech-themes.css">
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-layout.css">
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-labels.css">
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-background.css">
+    <link rel="stylesheet" href="../Recursos/CSS/git-label-font.css">
+    <link rel="stylesheet" href="../Recursos/CSS/git-portal.css">
 </head>
-<body>
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
+<body class="course-page" data-tech="git">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
 
-    <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
-    <main class="container">
-        <!-- La región nav agrupa destinos relacionados. aria-label, cuando está presente, distingue esta navegación de otras. -->
-        <nav class="topbar" aria-label="Recursos del curso">
-            <span class="nav-badge">🔀 GIT &amp; GITHUB · EXHIBICIÓN DE PROYECTOS</span>
-            <div class="nav-actions">
-                <a class="btn" href="../Documentacion/index.html">📘 Documentación</a>
-                <a class="btn" href="../../index.html?filter=git">🔀 Módulos Git</a>
-                <a class="btn" href="../../index.html?filter=proyectos">🚀 Todos los Proyectos</a>
-                <a class="btn btn-primary" href="../../index.html">🏠 Portal Principal</a>
+    <main class="git-portal-main">
+        <!-- Cabecera homologada con el índice principal del curso Git y GitHub. -->
+        <header class="course-surface">
+            <div class="git-topbar">
+                <span class="git-badge">GIT Y GITHUB · 8 PROYECTOS · FLUJOS Y CALIDAD</span>
+                <nav class="git-pill-nav" aria-label="Recursos del curso">
+                    <a class="git-pill-btn" href="../index.html">Curso Git</a>
+                    <a class="git-pill-btn" href="../Documentacion/index.html">Documentación</a>
+                    <a class="git-pill-btn" href="../Ejercicios/index.html">Ejercicios</a>
+                    <a class="git-pill-btn" href="../../index.html?filter=proyectos">Todos los Proyectos</a>
+                    <a class="git-pill-btn" href="../../index.html">Portal Principal</a>
+                </nav>
             </div>
-        </nav>
-
-        <!-- Navegación directa entre los 4 exhibidores de proyectos del curso -->
-        <nav class="topbar" aria-label="Navegación entre exhibidores">
-            <span class="nav-badge git-txt-muted">EXHIBIDORES:</span>
-            <div class="nav-actions">
-                <span class="btn btn-primary git-cursor-default">🔀 Git y GitHub</span>
-                <a class="btn" href="../../HTML%20y%20CSS/PROYECTOS/index.html">🎨 HTML y CSS</a>
-                <a class="btn" href="../../JAVASCRIPT/PROYECTOS/index.html">🟨 JavaScript</a>
-                <a class="btn" href="../../NODE/Proyectos/index.html">🟢 Node.js</a>
-                <a class="btn" href="../../HTML%20y%20CSS/PROYECTOS/index.html">Siguiente: HTML y CSS ➡</a>
+            <div class="git-hero">
+                <div class="git-card-heading">
+                    <h1 class="git-card-title">Exhibición de Proyectos Git y GitHub</h1>
+                    <span class="git-card-label" data-level="fundamentos">Proyectos</span>
+                </div>
+                <p class="git-hero-lead git-card-description">Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas <code>.gitignore</code> y Conventional Commits con SemVer.</p>
             </div>
-        </nav>
-
-        <!-- El header introduce la página o la sección y mantiene sus acciones junto al título. -->
-        <header>
-            <span class="hero-badge">8 PROYECTOS · FLUJOS Y CALIDAD GIT</span>
-            <h1>Exhibición de Proyectos Git y GitHub</h1>
-            <p class="subtitle">
-                Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas <code>.gitignore</code> y Conventional Commits con SemVer.
-            </p>
         </header>
 
-        <section class="section">
-            <h2 class="section-title">🔀 Proyectos Integradores (Git y GitHub) <span class="count">8</span></h2>
-            <p class="subtitle">Empieza por tu repositorio personal en Fundamentos. Luego aplica exclusiones, Git Flow, revisión colaborativa y recuperación de incidentes antes de una entrega completa.</p>
-            <div class="grid">
-                <a class="card" href="Fundamentos/01-repositorio-personal/index.html">
-                    <div>
-                        <div class="card-top"><span class="card-title">01. Repositorio personal</span><span class="card-tag">Fundamentos</span></div>
-                        <p class="card-desc">Administra un portafolio local con <code>.gitignore</code>, rama de documentación, <code>merge --ff-only</code> y remoto local.</p>
-                    </div>
-                    <span class="card-cta">Abrir proyecto →</span>
-                </a>
-
-                <a class="card" href="Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html">
-                    <div>
-                        <div class="card-top"><span class="card-title">02. Inspector de .gitignore y Conventional Commits</span><span class="card-tag">Intermedio · SemVer</span></div>
-                        <p class="card-desc">Comprueba qué archivos se excluyen y cómo los mensajes de commit se relacionan con el versionado.</p>
-                    </div>
-                    <span class="card-cta">Abrir proyecto →</span>
-                </a>
-
-                <a class="card" href="Intermedio/03-simulador-de-git-flow/index.html">
-                    <div>
-                        <div class="card-top"><span class="card-title">03. Simulador de Git Flow</span><span class="card-tag">Git Flow</span></div>
-                        <p class="card-desc">Coordina carriles visuales entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code> con tags SemVer.</p>
-                    </div>
-                    <span class="card-cta">Abrir proyecto →</span>
-                </a>
-
-                <a class="card" href="Intermedio/04-github-team-collaboration-studio/index.html">
-                    <div><div class="card-top"><span class="card-title">04. GitHub Team Collaboration Studio</span></div>
-                        <p class="card-desc">Distribuye responsabilidades y completa el ciclo de revisión de un PR simulado.</p></div>
-                    <span class="card-cta">Abrir colaboración →</span>
-                </a>
-                <a class="card" href="Avanzado/05-git-rescue-center/index.html">
-                    <div><div class="card-top"><span class="card-title">05. Git Rescue Center</span></div>
-                        <p class="card-desc">Investiga incidentes, compara el estado y recupera el trabajo con Git simulado.</p></div>
-                    <span class="card-cta">Abrir centro de recuperación →</span>
-                </a>
-                <a class="card" href="Avanzado/06-flujo-github-completo/index.html">
-                    <div>
-                        <div class="card-top"><span class="card-title">06. Flujo GitHub Completo</span><span class="card-tag">Entrega integradora</span></div>
-                        <p class="card-desc">Sintetiza ramas, revisión, CI y SemVer para publicar una versión y practicar un hotfix o rollback.</p>
-                    </div>
-                    <span class="card-cta">Abrir proyecto →</span>
-                </a>
-                <!-- Tarjeta de proyecto con acceso a su guía y práctica. -->
-                <a class="card" href="Avanzado/07-auditoria-de-integracion-continua/index.html"><div><div class="card-top"><span class="card-title">07. Auditoría de integración continua</span><span class="card-tag">Git real</span></div><p class="card-desc">Diagnosticar una validación fallida y asociar cada evidencia al commit comprobado.</p></div><span class="card-cta">Abrir proyecto →</span></a>
-                <!-- Tarjeta de proyecto con acceso a su guía y práctica. -->
-                <a class="card" href="Avanzado/08-mantenimiento-de-multiples-versiones/index.html"><div><div class="card-top"><span class="card-title">08. Mantenimiento de múltiples versiones</span><span class="card-tag">Git real</span></div><p class="card-desc">Mantener dos versiones y trasladar una corrección sin mezclar funcionalidades incompatibles.</p></div><span class="card-cta">Abrir proyecto →</span></a>
+        <!-- Navegación directa entre los 4 exhibidores de proyectos de la academia. -->
+        <section class="course-surface">
+            <div class="git-topbar">
+                <h2>Exhibidores de la academia</h2>
+                <nav class="git-pill-nav" aria-label="Navegación entre exhibidores">
+                    <span class="git-pill-btn">Git y GitHub</span>
+                    <a class="git-pill-btn" href="../../HTML%20y%20CSS/PROYECTOS/index.html">HTML y CSS</a>
+                    <a class="git-pill-btn" href="../../JAVASCRIPT/PROYECTOS/index.html">JavaScript</a>
+                    <a class="git-pill-btn" href="../../NODE/Proyectos/index.html">Node.js</a>
+                    <a class="git-pill-btn" href="../../HTML%20y%20CSS/PROYECTOS/index.html">Siguiente: HTML y CSS</a>
+                </nav>
             </div>
         </section>
-        <section class="section">
-            <h2 class="section-title">Laboratorios con Git real</h2>
-            <a class="btn" href="../Laboratorios/index.html">Centro de Laboratorios Git</a>
-            <a class="btn" href="../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html#rescue-title">Terminal de recuperación</a>
+
+        <!-- Cuadrícula homologada de los 8 proyectos integradores (número, icono, título, nivel, descripción y enfoque temático). -->
+        <section class="course-surface">
+            <div class="git-topbar">
+                <h2 class="section-title">Proyectos Integradores (<span class="count">8</span>)</h2>
+                <nav class="git-pill-nav" aria-label="Laboratorios relacionados">
+                    <a class="git-pill-btn" href="../Laboratorios/index.html">Centro de Laboratorios Git</a>
+                    <a class="git-pill-btn" href="../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html#rescue-title">Terminal de recuperación</a>
+                </nav>
+            </div>
+            <ol class="course-module-grid">
+                <li>
+                    <a class="card" href="Fundamentos/01-repositorio-personal/index.html">
+                        <div class="git-card-heading">
+                            <strong class="git-card-title card-title"><img class="git-card-icon" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">01. Repositorio personal</strong>
+                            <span class="course-level git-card-label" data-level="fundamentos">Fundamentos</span>
+                        </div>
+                        <p class="git-card-description">Administra un portafolio local con <code>.gitignore</code>, rama de documentación, <code>merge --ff-only</code> y remoto local.</p>
+                        <small>Tema: Portafolio y remoto local · Abrir proyecto</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html">
+                        <div class="git-card-heading">
+                            <strong class="git-card-title card-title"><img class="git-card-icon" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">02. Inspector de .gitignore y SemVer</strong>
+                            <span class="course-level git-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="git-card-description">Comprueba qué archivos se excluyen y cómo los mensajes de commit determinan el versionado SemVer.</p>
+                        <small>Tema: Exclusión y Conventional Commits · Abrir proyecto</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="Intermedio/03-simulador-de-git-flow/index.html">
+                        <div class="git-card-heading">
+                            <strong class="git-card-title card-title"><img class="git-card-icon" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">03. Simulador de Git Flow</strong>
+                            <span class="course-level git-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="git-card-description">Coordina carriles visuales entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code> con tags SemVer.</p>
+                        <small>Tema: Git Flow y ramas · Abrir proyecto</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="Intermedio/04-github-team-collaboration-studio/index.html">
+                        <div class="git-card-heading">
+                            <strong class="git-card-title card-title"><img class="git-card-icon" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">04. GitHub Team Collaboration Studio</strong>
+                            <span class="course-level git-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="git-card-description">Distribuye responsabilidades entre roles y completa el ciclo de revisión de un Pull Request.</p>
+                        <small>Tema: Revisión colaborativa · Abrir proyecto</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="Avanzado/05-git-rescue-center/index.html">
+                        <div class="git-card-heading">
+                            <strong class="git-card-title card-title"><img class="git-card-icon" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">05. Git Rescue Center</strong>
+                            <span class="course-level git-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="git-card-description">Investiga incidentes, compara el estado de las referencias y recupera trabajo perdido con Git.</p>
+                        <small>Tema: Rescate e incidentes · Abrir proyecto</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="Avanzado/06-flujo-github-completo/index.html">
+                        <div class="git-card-heading">
+                            <strong class="git-card-title card-title"><img class="git-card-icon" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">06. Flujo GitHub Completo</strong>
+                            <span class="course-level git-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="git-card-description">Sintetiza ramas, revisión, CI y SemVer para publicar una versión y practicar un hotfix o rollback.</p>
+                        <small>Tema: Entrega integradora · Abrir proyecto</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="Avanzado/07-auditoria-de-integracion-continua/index.html">
+                        <div class="git-card-heading">
+                            <strong class="git-card-title card-title"><img class="git-card-icon" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">07. Auditoría de integración continua</strong>
+                            <span class="course-level git-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="git-card-description">Diagnostica una validación fallida de CI y asocia cada evidencia real al commit comprobado.</p>
+                        <small>Tema: CI y Git real · Abrir proyecto</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="Avanzado/08-mantenimiento-de-multiples-versiones/index.html">
+                        <div class="git-card-heading">
+                            <strong class="git-card-title card-title"><img class="git-card-icon" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">08. Mantenimiento de múltiples versiones</strong>
+                            <span class="course-level git-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="git-card-description">Mantén dos líneas de versión paralelas y traslada una corrección selectiva sin mezclar cambios incompatibles.</p>
+                        <small>Tema: Backporting y Git real · Abrir proyecto</small>
+                    </a>
+                </li>
+            </ol>
         </section>
     </main>
 

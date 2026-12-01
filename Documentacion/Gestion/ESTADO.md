@@ -521,4 +521,17 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 - **Diferido a la fase de perfeccionamiento de cada curso (sin modificar sus códigos ahora):**
   - `HTML y CSS`: optimizar `fondo.gif` (`13.55 MiB`) y `world.png` (`1.87 MiB`) en `PROYECTOS/ONE VIEW PAGE/img/` (actualmente referenciados); depurar/consolidar las `45` variantes no referenciadas de `Montserrat-*.ttf` (`3` carpetas × `15` pesos, `~14.5 MiB`) y documentar licencia `OFL`; revisar imágenes sin referencia en `07. Picture,Source,Media`, `08. Srcset y Sizes`, `06. Flexbox/07. Layout`, `07. Grid/05. Row-Column` y `CHATBOX`/`SIDEBAR MENU`.
   - `JAVASCRIPT`: consolidar o evaluar `style.css` duplicados (`MID LEVEL` `12`/`13`/`15` y `MASTER LEVEL` `07`/`17`), `informacion.txt` (`16. Ajax`/`18. Libreria Axios`) e imágenes huérfanas (`Ejemplo.png`, `llave.jpg`).
-  - `NODE/`: estrictamente excluido por `AGENTS.md`.
+  - * `NODE/`: estrictamente excluido por `AGENTS.md`.
+
+
+### Homologación visual final — Git y GitHub y portal principal (2026-12-01)
+
+- **Commit base:** `1d84cc9b5f25149827592c13972e55d55d641b48` (CI Run `46728092700` `success`).
+- **Alcance:** homologación exclusivamente gráfica y estructural de `GIT y GITHUB` y su integración con el portal principal (`?filter=git`), sin reabrir la auditoría pedagógica ni iniciar `HTML y CSS`.
+- **Cambios ejecutados:**
+  - `GIT y GITHUB/Ejercicios/index.html` + `GIT y GITHUB/Recursos/CSS/git-portal.css`: homologado el índice de los 22 ejercicios al sistema visual de `GIT y GITHUB/index.html` (`course-page`, `course-module-grid`, `.git-exercise-card` con `git.svg`, número, título uniforme, descripción breve, etiqueta de nivel, alturas coherentes, borde 1 px en hover, sin flechas decorativas y `min-width: 0` / `minmax(0, 1fr)` en móvil), conservando agrupación (`Fundamentos`, `Intermedio`, `Avanzado`), retos autónomos, evaluaciones al pie de cada bloque, rutas y claves de progreso.
+  - `GIT y GITHUB/Proyectos/index.html`: homologado con `course-module-grid`, `git.svg`, número, descripción, etiqueta de nivel diferenciada del tag temático y enlaces a Laboratorios y exhibidores; eliminado `GIT y GITHUB/Proyectos/estilos.css` (`0` referencias restantes).
+  - `GIT y GITHUB/Evaluaciones/index.html`: corregido solapamiento entre `· Pendiente de aprobación` y el encabezado mediante tarjetas `course-module-grid` con `<small data-git-assessment-result>` dentro del enlace.
+  - `GIT y GITHUB/Laboratorios/index.html` + `estilos.css`: incorporado `course-background.css` y bloqueada la identidad naranja de Git (`body.lab-page[data-tech="git"][data-theme]`) conservando funcionales los botones `.theme-dot` (`data-theme` y `aria-pressed`).
+  - `index.html`, `RESOURCES COURSE/portal/style.css` y `RESOURCES COURSE/portal/app.js`: sustituidos Google Fonts, favicon Flaticon e icono externo de Node por `GIT y GITHUB/Recursos/Fuentes/outfit-latin.woff2` (`@font-face`), `RESOURCES COURSE/assets/icons/html5.svg` y `RESOURCES COURSE/assets/icons/node.svg`.
+- **Verificación visual (Chrome antes/después):** inspeccionadas las capturas desktop (`1366×900`) y móvil (`375×812`) confirmando eliminación del solapamiento en Evaluaciones, homologación de Ejercicios y Proyectos, fondo naranja unificado en Laboratorios e integración visual en el portal `?filter=git`.
