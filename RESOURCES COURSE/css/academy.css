@@ -7361,6 +7361,7 @@
     .academy-card-panel li:where(&, & *) {
         line-height: 1.65; /* Mejora legibilidad en párrafos técnicos y listas. */
         color: var(--hc-muted); /* Color legible sobre fondo oscuro. */
+        overflow-wrap: anywhere; /* Evita que rutas o URL largas en código en línea desborden tarjetas estrechas a 320 px. */
     }
 
     /* Distribución horizontal obligatoria para tarjetas de laboratorios y preguntas de evaluación. */

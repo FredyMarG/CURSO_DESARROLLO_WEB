@@ -1290,3 +1290,11 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 - Validadores estáticos: `check-links.cjs` (`246` archivos, `1.824` comprobadas, `0` errores), `validate-catalog.cjs` (`84` entradas, `0` errores, `0` advertencias), `check-frontend-syntax.cjs` (`56` JS, `17` JSON, `0` errores), `git-pilot-audit.cjs` (`affected: 0`).
 - Pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `html-course`, `git-labs`, `html-labs`): **`121/121` aprobadas (`fail: 0`)**.
 - Navegador Chrome (`browser-smoke.cjs`): **`1.427/1.427`** (`--git`) + **`493/493`** (`--html`), `0` errores de navegador y `0` recursos locales faltantes.
+
+### Corrección de desbordamiento a 320 px en Linux CI (sobre `46989912573`)
+
+**Rol:** IA técnica y auditora.
+
+- **Origen observado:** en `ubuntu-latest` (`46989912573`), `Recorrido Chrome del curso completo de HTML5` falló tras la expansión de pruebas. La inspección por ancho de `320` px detectó `scrollWidth=306` frente a `clientWidth=305` (`diff=1`) en `HTML/Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html` por la URL sin cortes `http://127.0.0.1:5500/index.html` dentro de `.academy-card-panel li`, que con la fuente monoespaciada más ancha de Linux (`DejaVu Sans Mono`) superaba el margen de tolerancia.
+- **Corrección:** añadido `overflow-wrap: anywhere` en `.academy-card-panel p` y `.academy-card-panel li` en [academy.css](../../RESOURCES%20COURSE/css/academy.css). Comprobado en Chrome a `320` px con `diff=0` en las `53` vistas HTML.
+- **Matriz pedagógica:** añadida la §7 en [MATRIZ_PEDAGOGICA_HTML.md](MATRIZ_PEDAGOGICA_HTML.md) separando las evidencias del curso de las actividades del estudiante y detallando las instrucciones de Narrador de Windows y GitHub Pages.
