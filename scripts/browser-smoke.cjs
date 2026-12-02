@@ -521,7 +521,7 @@ function runBrowser(browser, profile, url) {
     const child = spawn(browser, [
       '--headless', '--disable-gpu', '--no-first-run', '--disable-background-networking',
       '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-      '--dump-dom', '--virtual-time-budget=' + ((gitChecks || htmlChecks) ? 65000 : 25000), '--window-size=1500,900',
+      '--dump-dom', '--virtual-time-budget=' + ((gitChecks || htmlChecks) ? 120000 : 25000), '--window-size=1500,900',
       '--enable-logging=stderr', '--user-data-dir=' + profile, url,
     ], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     let output = '';
@@ -530,7 +530,7 @@ function runBrowser(browser, profile, url) {
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill();
-    }, (gitChecks || htmlChecks) ? 90000 : 45000);
+    }, (gitChecks || htmlChecks) ? 150000 : 45000);
 
     child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk; });
     child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });

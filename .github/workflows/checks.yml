@@ -68,6 +68,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: git-browser-report
-          path: ${{ runner.temp }}/git-browser-report.json
+          name: browser-reports
+          path: |
+            ${{ runner.temp }}/git-browser-report.json
+            ${{ runner.temp }}/html-browser-report.json
           if-no-files-found: warn
