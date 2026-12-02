@@ -1,0 +1,1496 @@
+/**
+ * ============================================================================
+ * MOTOR CENTRAL DE ACADEMIA (RESOURCES COURSE/js/academy.js)
+ * ----------------------------------------------------------------------------
+ * Consolida en un único archivo reutilizable:
+ *   1. Gestión de progreso versionado y respaldo (window.CursoProgress).
+ *   2. Reanudación aislada por curso (data-course-id / #courseResumeLink).
+ *   3. HUD secuencial progresivo (window.ACADEMY_HUD_SEQUENCE).
+ *   4. Panel de aprendizaje, pistas, rúbrica y notas de arquitectura.
+ *   5. Composición compartida de cabecera, temas y navegación de módulos.
+ * ============================================================================
+ */
+/* ============================================================================
+   Gestor de Progreso Versionado — CURSO_DESARROLLO_WEB
+   Administra estados educativos (no_iniciado, estudiando, practicando,
+   completado, dominado) y exportación/importación segura con validación.
+   ============================================================================ */
+(() => {
+  "use strict";
+
+  const PROGRESS_KEY = "curso_web_progress_v1";
+  const VALID_STATES = Object.freeze(["no_iniciado", "visitado", "estudiando", "practicando", "completado", "dominado"]);
+  const validId = id => typeof id === "string" && id.trim() && !Object.hasOwn(Object.prototype, id) && id !== "prototype";
+  const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const validEntry = entry => isRecord(entry) && VALID_STATES.includes(entry.state);
+
+  // Las bitácoras se guardan con sus claves y formato originales. Sus simuladores reproducen de nuevo cada acción al cargar.
+  const gitStorageRules = [
+    [/^curso_git_ficha_v1_(?:[1-9]\d?|fundamentos|intermedio|final)$/, value => value === "completado"],
+    [/^curso_git_rescate_v1_(?:stash|reset|revert)$/, value => value === "completado"],
+    [/^curso_git_leccion_v1_(?:[1-9]|1[0-3])$/, value => /^\d{1,2}$/.test(value)],
+    [/^curso_git_ultimo_modulo$/, value => /^GIT y GITHUB\/(?:Fundamentos|Intermedio|Avanzado)\/\d{2}-[a-z0-9-]+\/index\.html$/.test(value)],
+    [/^curso_git_rescue_center_v1$/, value => validJournal(value, 32, id => typeof id === "string" && /^[a-z-]{1,40}$/.test(id))],
+    [/^curso_git_workflow_v1_(?:team|delivery)$/, value => validJournal(value, 100, item =>
+      isRecord(item) && typeof item.role === "string" && typeof item.action === "string" &&
+        (item.value === undefined || typeof item.value === "string"))],
+    [/^curso_git_terminal_journal_v1$/, value => validJournal(value, 150, item =>
+      typeof item === "string" ? item.length <= 512 :
+        isRecord(item) && ["index.html", "app.js", "notas.txt"].includes(item.file) &&
+          (item.value === null || (typeof item.value === "string" && item.value.length <= 4000)))],
+  ];
+
+  // Acota las listas antes de examinar las entradas. Los simuladores vuelven a validar transiciones al reconstruir la sesión.
+  function validJournal(value, maxEntries, validItem) {
+    try {
+      const items = JSON.parse(value);
+      return Array.isArray(items) && items.length <= maxEntries && items.every(validItem);
+    } catch {
+      return false;
+    }
+  }
+
+  // Selecciona una regla antes de interpretar el dato. Una copia nunca restaura claves de sesión ajenas al piloto.
+  function validGitValue(key, value) {
+    const rule = gitStorageRules.find(([pattern]) => pattern.test(key));
+    return Boolean(rule && typeof value === "string" && value.length <= 4_000_000 && rule[1](value));
+  }
+
+  // Solo incluye datos que existan y tengan un formato que los consumidores del curso pueden volver a leer.
+  function readGitBackup() {
+    const saved = {};
+    try {
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        const ruleExists = gitStorageRules.some(([pattern]) => pattern.test(key));
+        if (!ruleExists) continue;
+        const value = localStorage.getItem(key);
+        if (validGitValue(key, value)) saved[key] = value;
+      }
+    } catch {
+      // Exportar el progreso académico sigue siendo posible aunque el acceso a una clave Git falle.
+    }
+    return saved;
+  }
+
+  function readStore() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return { schemaVersion: 1, updatedAt: null, items: {} };
+      const parsed = JSON.parse(raw);
+      if (parsed?.schemaVersion === 1 && isRecord(parsed.items)) {
+        parsed.items = Object.fromEntries(Object.entries(parsed.items).filter(([id, entry]) => validId(id) && validEntry(entry)));
+        return parsed;
+      }
+    } catch {
+      // Recupera estructura limpia si el JSON está corrupto
+    }
+    return { schemaVersion: 1, updatedAt: null, items: {} };
+  }
+
+  function writeStore(store) {
+    try {
+      store.updatedAt = new Date().toISOString();
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(store));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function getItemState(id) {
+    const store = readStore();
+    return Object.hasOwn(store.items, id) ? store.items[id].state : "no_iniciado";
+  }
+
+  function setItemState(id, state, extra = {}) {
+    if (!validId(id) || !VALID_STATES.includes(state)) return false;
+    const store = readStore();
+    store.items[id] = {
+      ...store.items[id],
+      ...extra,
+      state,
+      updatedAt: new Date().toISOString()
+    };
+    return writeStore(store);
+  }
+
+  function resetItem(id) {
+    const store = readStore();
+    if (Object.hasOwn(store.items, id)) {
+      delete store.items[id];
+      writeStore(store);
+    }
+  }
+
+  function exportProgress() {
+    const store = readStore();
+    // La extensión es opcional para que lectores y respaldos de la versión 1 sigan siendo compatibles.
+    const gitLocal = readGitBackup();
+    if (Object.keys(gitLocal).length) store.gitLocal = gitLocal;
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `progreso-curso-web-v1-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function validatePayload(data) {
+    return isRecord(data) && data.schemaVersion === 1 && isRecord(data.items)
+      && Object.entries(data.items).every(([id, entry]) => validId(id) && validEntry(entry))
+      && (!Object.hasOwn(data, "gitLocal") || (isRecord(data.gitLocal) &&
+        Object.entries(data.gitLocal).every(([key, value]) => validGitValue(key, value))));
+  }
+
+  // Los datos Git no tienen una marca de tiempo común. Importar solo claves ausentes evita sustituir una práctica en curso.
+  function restoreGitBackup(values) {
+    let restored = 0;
+    let unavailable = 0;
+    for (const [key, value] of Object.entries(values)) {
+      try {
+        if (localStorage.getItem(key) != null) continue;
+        localStorage.setItem(key, value);
+        restored += 1;
+      } catch {
+        // Las escrituras ya completadas permanecen y las claves faltantes se pueden reintentar con la misma copia.
+        unavailable += 1;
+      }
+    }
+    return { restored, unavailable };
+  }
+
+  async function importProgress(file) {
+    if (!file) return { ok: false, message: "No se seleccionó archivo." };
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      if (!validatePayload(parsed)) {
+        return { ok: false, message: "Esquema JSON inválido o versión no compatible." };
+      }
+      const store = readStore();
+      for (const [id, entry] of Object.entries(parsed.items)) {
+        const local = store.items[id];
+        if (!local || Date.parse(entry.updatedAt) > (Date.parse(local.updatedAt) || 0)) {
+          store.items[id] = entry;
+        }
+      }
+      if (!writeStore(store)) return { ok: false, message: "No se pudo guardar el progreso en este navegador." };
+      const { restored, unavailable } = restoreGitBackup(parsed.gitLocal ?? {});
+      if (unavailable) {
+        return { ok: false, message: "El progreso general se guardó. " + restored +
+          " registros Git se restauraron y " + unavailable + " quedaron pendientes." };
+      }
+      return { ok: true, count: Object.keys(parsed.items).length + restored };
+    } catch {
+      return { ok: false, message: "El archivo no contiene JSON válido." };
+    }
+  }
+
+  window.CursoProgress = {
+    VALID_STATES,
+    readStore,
+    getItemState,
+    setItemState,
+    resetItem,
+    exportProgress,
+    importProgress
+  };
+})();
+
+
+/**
+ * ==========================================================================
+ * CONTROLADOR DE REANUDACIÓN REUTILIZABLE (RESOURCES COURSE/academy/course-resume.js)
+ * --------------------------------------------------------------------------
+ * Propósito:
+ *   Registra el último módulo visitado de un curso y activa el botón de
+ *   reanudación en su índice principal sin duplicar scripts por curso.
+ *
+ * Responsabilidades:
+ *   1. Guardar título y ruta relativa cuando `<body>` declara `data-course-module`
+ *      o `data-hc-module`.
+ *   2. Restaurar y mostrar `#courseResumeLink` o `#hcResumeLink` en la portada.
+ *
+ * Dependencias y almacenamiento:
+ *   - `localStorage`: usa la clave declarada en `data-course-resume-key` o
+ *     una clave independiente derivada de `data-course-id`.
+ * ==========================================================================
+ */
+
+"use strict";
+
+(function () {
+    if (typeof document === "undefined") return;
+    const body = document.body; // Referencia al cuerpo del documento actual.
+    const courseId = body?.dataset?.courseId; // Identificador estable y exclusivo del curso.
+    const storageKey = body?.dataset?.courseResumeKey || (courseId ? `academy_${courseId}_last_module` : ""); // Aísla el historial por curso.
+    if (!storageKey) return; // Evita compartir accidentalmente progreso entre cursos sin configurar.
+    const moduleLabel = body?.dataset?.courseModule || body?.dataset?.hcModule || ""; // Título legible del módulo.
+
+    if (moduleLabel) {
+        try {
+            const href = body.dataset.coursePath || body.dataset.hcPath || window.location.pathname; // Ruta relativa.
+            localStorage.setItem(storageKey, JSON.stringify({ title: moduleLabel, href })); // Guarda último acceso.
+        } catch (_) {
+            // Ignora errores si el navegador restringe el acceso a localStorage.
+        }
+    }
+
+    // Busca el botón de reanudación genérico o el alias histórico `#hcResumeLink`.
+    const resumeLink = document.getElementById("courseResumeLink") || document.getElementById("hcResumeLink");
+    if (!resumeLink) return; // Sale limpiamente si la página no es un índice con botón de reanudación.
+
+    try {
+        const raw = localStorage.getItem(storageKey); // Lee el registro guardado para este curso.
+        if (!raw) return; // No muestra el botón si todavía no hay historial registrado.
+        const parsed = JSON.parse(raw); // Deserializa el objeto { title, href }.
+        if (parsed && typeof parsed.href === "string" && parsed.href) {
+            resumeLink.href = parsed.href; // Restaura el destino del último módulo visitado.
+            resumeLink.textContent = `▶ Continuar: ${parsed.title || "Módulo en curso"}`; // Muestra nombre legible.
+            resumeLink.hidden = false; // Hace visible el botón al confirmar datos válidos.
+        }
+    } catch (_) {
+        // Si el JSON guardado estuviera corrupto, mantiene el botón oculto de forma segura.
+    }
+})();
+
+
+/**
+ * ==========================================================================
+ * HUD PROGRESIVO REUTILIZABLE DE ACADEMIA (RESOURCES COURSE/academy/course-hud.js)
+ * --------------------------------------------------------------------------
+ * Propósito:
+ *   Genera una barra flotante de navegación secuencial (Anterior / Índice /
+ *   Siguiente) para cualquier curso que declare `data-hc-route` o
+ *   `data-course-route` en `<body>`, centralizando el controlador fuera de
+ *   carpetas particulares de cursos.
+ *
+ * Responsabilidades:
+ *   1. Leer la secuencia de rutas desde `window.ACADEMY_HUD_SEQUENCE` o usar
+ *      una secuencia vacía si el curso todavía no está configurado.
+ *   2. Calcular rutas relativas exactas según la profundidad del documento.
+ *   3. Renderizar `<nav class="academy-hud">` con iconos locales SVG compartidos.
+ *
+ * Dependencias:
+ *   - CSS: `RESOURCES COURSE/css/academy.css` (`.academy-hud`).
+ *   - Iconos: `RESOURCES COURSE/assets/icons/*.svg`.
+ * ==========================================================================
+ */
+
+"use strict";
+
+(function () {
+    if (typeof document === "undefined") return;
+    const body = document.body; // Obtiene el elemento raíz visible del documento actual.
+    const currentRoute = body?.dataset?.courseRoute || body?.dataset?.hcRoute || ""; // Lee la ruta declarada.
+    if (!currentRoute) return; // Sale limpiamente si la página no participa en la secuencia progresiva.
+
+    // Permite que un curso nuevo inyecte su propia secuencia sin duplicar este controlador JS.
+    const sequence = Array.isArray(window.ACADEMY_HUD_SEQUENCE) ? window.ACADEMY_HUD_SEQUENCE : []; // Fuente activa.
+
+    const idx = sequence.findIndex((item) => item.route === currentRoute); // Localiza el paso actual en la ruta.
+    if (idx === -1) return; // No monta el HUD si la ruta actual no está registrada.
+
+    const depth = currentRoute.split("/").length - 1; // Calcula niveles de subcarpeta hasta la raíz del curso.
+    const coursePrefix = "../".repeat(depth); // Prefijo relativo hacia la carpeta raíz del curso actual.
+    const repoPrefix = "../".repeat(depth + 1); // Prefijo relativo hacia la raíz del repositorio (`RESOURCES COURSE/`).
+    const courseIndex = body.dataset.courseIndex || "index.html"; // Permite ubicar el índice en una ruta propia del curso.
+
+    const prev = idx > 0 ? sequence[idx - 1] : null; // Paso inmediatamente anterior en el itinerario.
+    const next = idx < sequence.length - 1 ? sequence[idx + 1] : null; // Paso inmediatamente siguiente.
+
+    const nav = document.createElement("nav"); // Crea el contenedor semántico de navegación progresiva.
+    nav.className = "academy-hud"; // Usa las reglas compartidas de navegación en academy.css.
+    nav.setAttribute("aria-label", "Navegación progresiva del módulo"); // Etiqueta accesible para lectores.
+
+    // Crea un enlace HTML con icono SVG local opcional y etiqueta legible.
+    const makeLink = (href, text, iconName) => {
+        const a = document.createElement("a"); // Crea el enlace de navegación.
+        a.href = href; // Asigna el destino relativo seguro para http:// y file://.
+        if (iconName) {
+            const img = document.createElement("img"); // Crea la marca SVG decorativa.
+            img.src = `${repoPrefix}RESOURCES%20COURSE/assets/icons/${iconName}`; // Ruta centralizada en RESOURCES COURSE.
+            img.alt = ""; // Decorativa: el texto adyacente describe el enlace.
+            img.width = 16; // Anchura fija para evitar saltos de diseño.
+            img.height = 16; // Altura fija proporcional 1:1.
+            img.className = "hc-card-icon"; // Aplica tamaño y alineación uniforme.
+            a.appendChild(img); // Inserta el icono antes del texto.
+        }
+        a.appendChild(document.createTextNode(text)); // Añade texto plano seguro sin innerHTML.
+        return a; // Devuelve el elemento <a> listo para montar.
+    };
+
+    if (prev) nav.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
+    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, "Índice del curso", sequence[idx].icon)); // Acceso al índice configurado.
+    if (next) nav.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
+
+    body.appendChild(nav); // Inserta el HUD al final del cuerpo del documento.
+})();
+
+
+/* ============================================================================
+   Motor Compartido del Panel de Academia — CURSO_DESARROLLO_WEB
+   Proporciona Modo Demostración / Modo Aprendizaje, metadatos pedagógicos,
+   pistas progresivas, rúbrica interactiva (100 pts) y notas de arquitectura
+   sin duplicar código en los 55+ proyectos y ejercicios.
+   ============================================================================ */
+(() => {
+  "use strict";
+
+  // Evita doble inicialización si el script se incluye más de una vez
+  if (typeof document === "undefined" || window.__ACADEMY_PANEL_INIT__) return;
+  window.__ACADEMY_PANEL_INIT__ = true;
+  const panelSource = document.currentScript?.src;
+
+  // Catálogo pedagógico enriquecido por ruta normalizada
+  const CATALOG = [
+    {
+      match: "PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS",
+      level: "CSS",
+      difficulty: "Básico",
+      time: "25 min",
+      goal: "Construir un acordeón semántico y accesible usando únicamente <details> y <summary>.",
+      steps: [
+        "Estructurar cada pregunta con <details> y <summary> nativos.",
+        "Personalizar el indicador de apertura con ::marker o SVG rotatorio.",
+        "Estilizar estados :hover, :focus-visible y [open] con transiciones suaves."
+      ],
+      hints: [
+        "El atributo name en múltiples <details> permite comportamiento exclusivo nativo.",
+        "Usa summary::-webkit-details-marker { display: none; } si dibujas un icono propio.",
+        "Respeta prefers-reduced-motion para usuarios sensibles a transiciones."
+      ],
+      solution: "La etiqueta <details> aporta semántica, estado abierto/cerrado y navegación por teclado (Enter/Espacio) sin necesidad de JavaScript."
+    },
+    {
+      match: "PROYECTOS/ACCORDION MENU/DIVS",
+      level: "CSS",
+      difficulty: "Intermedio",
+      time: "30 min",
+      goal: "Implementar un acordeón con CSS puro mediante inputs ocultos y la pseudoclase :checked.",
+      steps: [
+        "Asociar cada <label> con su <input type=\"checkbox\" | \"radio\"> mediante for/id.",
+        "Controlar el despliegue usando el combinador de hermanos (~).",
+        "Documentar las limitaciones de accesibilidad frente a <details>."
+      ],
+      hints: [
+        "No uses display: none en el input si deseas mantener navegación por Tab.",
+        "Un input visually-hidden mantiene el foco accesible para lectores de pantalla.",
+        "Para animar altura sin JS, combina grid-template-rows: 0fr -> 1fr."
+      ],
+      solution: "El patrón checkbox-hack demuestra el poder de :checked y selectores de hermanos, aunque carece de semántica ARIA dinámica sin JS."
+    },
+    {
+      match: "PROYECTOS/CHATBOX",
+      level: "CSS",
+      difficulty: "Intermedio",
+      time: "45 min",
+      goal: "Maquetar una interfaz de mensajería profesional con lista de contactos y burbujas adaptables.",
+      steps: [
+        "Separar la barra lateral de contactos y el hilo de conversación con Flexbox/Grid.",
+        "Diferenciar mensajes enviados y recibidos con alineación e indicadores de lectura.",
+        "Hacer el área de mensajes desplazable de forma independiente y adaptable a móvil."
+      ],
+      hints: [
+        "Usa min-height: 0 en contenedores flex hijos para que overflow-y: auto funcione.",
+        "Aplica overflow-wrap: anywhere para evitar desbordes con URLs o textos largos.",
+        "Usa position: relative + indicador absoluto para estados en línea/ausente."
+      ],
+      solution: "Una maquetación de chat robusta depende de una altura acotada (100dvh), min-height: 0 en los paneles internos y wrap seguro en burbujas."
+    },
+    {
+      match: "PROYECTOS/FLIPPER CARD",
+      level: "CSS",
+      difficulty: "Intermedio",
+      time: "30 min",
+      goal: "Dominar transformaciones 3D con perspective, transform-style: preserve-3d y backface-visibility.",
+      steps: [
+        "Aplicar perspective en el contenedor padre para dar profundidad real.",
+        "Posicionar cara frontal y trasera con backface-visibility: hidden.",
+        "Añadir soporte táctil (:focus-within) y prefers-reduced-motion."
+      ],
+      hints: [
+        "La cara trasera debe iniciar rotada 180deg en el eje Y.",
+        "Sin transform-style: preserve-3d en la tarjeta interna, el efecto 3D se aplana.",
+        "En dispositivos táctiles, :focus-within permite voltear al tocar la tarjeta."
+      ],
+      solution: "Combinar perspective en el escenario, preserve-3d en el cuerpo y backface-visibility: hidden en ambas caras garantiza un giro limpio sin parpadeos."
+    },
+    {
+      match: "PROYECTOS/PRICING CARDS",
+      level: "CSS",
+      difficulty: "Intermedio",
+      time: "35 min",
+      goal: "Alinear tarjetas de precios con CSS Grid, variables CSS y destaque visual del plan recomendado.",
+      steps: [
+        "Organizar las tarjetas en Grid responsive con auto-fit / minmax.",
+        "Alinear encabezados, listas de beneficios y botones al pie con Flexbox vertical.",
+        "Resaltar el plan recomendado con escala controlada y alto contraste."
+      ],
+      hints: [
+        "Usa flex: 1 en la lista de características para empujar todos los botones CTA al fondo.",
+        "Centraliza colores y radios en :root mediante custom properties.",
+        "Evita que el badge recomendado corte el borde usando overflow: visible."
+      ],
+      solution: "CSS Grid distribuye las columnas de manera uniforme y Flexbox interno alinea los botones sin importar cuántas líneas tenga cada plan."
+    },
+    {
+      match: "PROYECTOS/SIDEBAR MENU",
+      level: "CSS",
+      difficulty: "Intermedio",
+      time: "35 min",
+      goal: "Crear una barra lateral semántica con versión expandida/compacta y navegación por teclado.",
+      steps: [
+        "Usar <aside>, <nav> y listas semánticas con estados activos claros.",
+        "Controlar el estado colapsado con CSS y tooltips accesibles.",
+        "Garantizar foco visible (:focus-visible) sin líneas negras indeseadas en hover."
+      ],
+      hints: [
+        "Usa outline solo en :focus-visible, nunca en :hover.",
+        "Alinea iconos con ancho fijo (flex-shrink: 0) para evitar saltos al colapsar.",
+        "En móvil convierte la barra lateral en barra inferior o menú compacto."
+      ],
+      solution: "Separar el ancho del icono del texto con overflow: hidden y white-space: nowrap logra transiciones fluidas al contraer el sidebar."
+    },
+    {
+      match: "Ventana Modal",
+      level: "CSS",
+      difficulty: "Intermedio",
+      time: "25 min",
+      goal: "Construir variantes de modal (confirmación, información y advertencia) con CSS puro.",
+      steps: [
+        "Implementar apertura por :target o :checked con fondo backdrop.",
+        "Diferenciar semántica visual por variante (info, advertencia, confirmación).",
+        "Explicar por qué el trap de foco real y Escape requieren JavaScript o <dialog>."
+      ],
+      hints: [
+        "El elemento nativo <dialog> resuelve accesibilidad y tecla Escape con showModal().",
+        "En CSS puro, usa max-height: 90dvh y overflow-y: auto para pantallas pequeñas.",
+        "No simules atributos ARIA que no cambian dinámicamente sin JS."
+      ],
+      solution: "Las modales solo-CSS enseñan capas y transiciones, pero en producción conviene usar <dialog> nativo para foco atrapado y cierre con Escape."
+    },
+    {
+      match: "Holi Grail",
+      level: "CSS",
+      difficulty: "Intermedio",
+      time: "30 min",
+      goal: "Comparar el patrón Holy Grail implementado con Flexbox frente a CSS Grid.",
+      steps: [
+        "Distribuir header, nav, main, aside y footer en desktop y móvil.",
+        "Comparar legibilidad de grid-template-areas vs flex-wrap + order.",
+        "Documentar cómo cambia el orden visual sin romper el orden del DOM."
+      ],
+      hints: [
+        "En Flexbox necesitas flex: 1 en el área central para ocupar el alto restante.",
+        "Con CSS Grid puedes reordenar áreas enteras en una media query en 3 líneas.",
+        "Mantén <main> primero en el DOM cuando sea posible para lectores de pantalla."
+      ],
+      solution: "CSS Grid resulta superior para layouts bidimensionales tipo Holy Grail, mientras Flexbox brilla en alineación unidimensional de componentes internos."
+    },
+    {
+      match: "Finanzas APP",
+      level: "JavaScript Mid",
+      difficulty: "Avanzado",
+      time: "60 min",
+      goal: "Gestionar ingresos, gastos, presupuestos, gráficos en Canvas y exportación CSV con persistencia.",
+      steps: [
+        "Validar montos, categorías y fechas antes de mutar el estado.",
+        "Calcular balance, totales filtrados y porcentajes de presupuesto.",
+        "Renderizar el gráfico en Canvas y sincronizar con localStorage."
+      ],
+      hints: [
+        "Normaliza todos los montos a Number y evita NaN con Number.isFinite().",
+        "Escapa comillas dobles al generar filas CSV para evitar columnas rotas.",
+        "Recalcula el gráfico después de cada alta, edición o eliminación."
+      ],
+      solution: "Separar el estado de transacciones en funciones puras de cálculo facilita filtrar por mes/categoría, exportar CSV y redibujar el Canvas."
+    },
+    {
+      match: "Mini Ecommerce",
+      level: "JavaScript Mid",
+      difficulty: "Avanzado",
+      time: "60 min",
+      goal: "Simular un catálogo interactivo con filtros, carrito persistente, control de stock y cupones.",
+      steps: [
+        "Renderizar tarjetas desde un arreglo de productos con stock disponible.",
+        "Gestionar agregar/quitar unidades en el carrito respetando el límite de stock.",
+        "Aplicar cupones de descuento (ej. DEV10) y calcular subtotal, descuento y total."
+      ],
+      hints: [
+        "Usa delegación de eventos en el grid de productos y en el cajón del carrito.",
+        "Guarda solo ID y cantidad en localStorage y cruza contra el catálogo actual.",
+        "Evita innerHTML sin sanitizar en entradas del usuario usando textContent."
+      ],
+      solution: "Un carrito confiable deriva subtotales y descuentos desde una única fuente de verdad y valida el stock antes de confirmar la compra."
+    },
+    {
+      match: "Buscador de Peliculas",
+      level: "JavaScript Mid",
+      difficulty: "Intermedio",
+      time: "50 min",
+      goal: "Consumir APIs asíncronas con manejo de estados (carga, vacío, error), caché y favoritos.",
+      steps: [
+        "Aplicar debounce en la búsqueda y cancelar peticiones obsoletas con AbortController.",
+        "Mostrar esqueletos de carga y respaldo offline si no hay conexión.",
+        "Permitir guardar favoritos y lista por ver en localStorage."
+      ],
+      hints: [
+        "Usa AbortController para evitar race conditions al escribir rápido.",
+        "Un Map en memoria o localStorage sirve de caché rápida por término de búsqueda.",
+        "Siempre ofrece un catálogo demo local cuando fetch falle sin red."
+      ],
+      solution: "Manejar explicitamente loading/error/empty/offline convierte un simple fetch en una experiencia de aplicación real."
+    },
+    {
+      match: "Quiz Tecnico",
+      level: "JavaScript Mid",
+      difficulty: "Intermedio",
+      time: "45 min",
+      goal: "Construir un evaluador técnico con temporizador, racha, explicaciones y Top 5 persistente.",
+      steps: [
+        "Modelar preguntas con categoría, dificultad, opciones, índice correcto y explicación.",
+        "Controlar el temporizador por pregunta y bloquear doble respuesta.",
+        "Registrar puntajes máximos en localStorage y mostrar retroalimentación."
+      ],
+      hints: [
+        "Baraja opciones o preguntas usando Fisher-Yates para no sesgar el orden.",
+        "Limpia siempre el setInterval anterior antes de iniciar una nueva pregunta.",
+        "Separa la lógica de puntuación del renderizado del DOM."
+      ],
+      solution: "Desacoplar el banco de preguntas del motor del quiz permite añadir modos (estudio, examen, refuerzo) sin reescribir la UI."
+    },
+    {
+      match: "Tablero Kanban",
+      level: "JavaScript Master",
+      difficulty: "Avanzado",
+      time: "60 min",
+      goal: "Implementar un tablero Drag & Drop accesible con prioridades, filtros y persistencia.",
+      steps: [
+        "Permitir arrastrar tarjetas entre columnas con Drag & Drop nativo y botones de teclado.",
+        "Soportar etiquetas de prioridad, búsqueda y persistencia local.",
+        "Actualizar contadores por columna en cada movimiento."
+      ],
+      hints: [
+        "En dragover llama e.preventDefault() o el evento drop nunca se disparará.",
+        "Añade botones rápidos de mover columna para usuarios que navegan con teclado.",
+        "Guarda el orden exacto de IDs por columna."
+      ],
+      solution: "Combinar Drag & Drop HTML5 con controles accesibles por teclado y persistencia estructurada hace usable el tablero en cualquier dispositivo."
+    },
+    {
+      match: "Web Paint",
+      level: "JavaScript Master",
+      difficulty: "Avanzado",
+      time: "55 min",
+      goal: "Crear un estudio de dibujo en Canvas 2D con pincel, borrador, relleno, deshacer/rehacer y exportación.",
+      steps: [
+        "Capturar coordenadas escaladas al tamaño real del canvas (Pointer Events).",
+        "Mantener un historial de ImageData para Undo (Ctrl+Z) y Redo (Ctrl+Y).",
+        "Exportar la obra como PNG usando canvas.toDataURL()."
+      ],
+      hints: [
+        "Escala las coordenadas con getBoundingClientRect() respecto a canvas.width/height.",
+        "Limita la pila de historial (ej. 25 pasos) para no saturar la memoria.",
+        "Usa Pointer Events para unificar ratón, lápiz y pantalla táctil."
+      ],
+      solution: "Convertir coordenadas CSS a píxeles reales del canvas y guardar snapshots acotados de ImageData son la clave de un editor fluido."
+    },
+    {
+      match: "IndexedDB",
+      level: "JavaScript Master",
+      difficulty: "Avanzado",
+      time: "45 min",
+      goal: "Realizar operaciones CRUD completas offline sobre IndexedDB con búsqueda y manejo de transacciones.",
+      steps: [
+        "Abrir la base de datos y definir el objectStore e índices en onupgradeneeded.",
+        "Ejecutar altas, lecturas, ediciones y borrados mediante transacciones.",
+        "Implementar búsqueda instantánea y exportación segura."
+      ],
+      hints: [
+        "Escucha oncomplete en la transacción para confirmar que el guardado terminó.",
+        "Usa cursores o getAll() según el volumen de registros.",
+        "Valida campos antes de abrir una transacción readwrite."
+      ],
+      solution: "IndexedDB es asíncrona y transaccional; encapsular sus peticiones en Promesas simplifica enormemente el flujo CRUD."
+    }
+  ];
+
+  // Criterios base de rúbrica (100 pts) compartidos
+  const DEFAULT_RUBRIC = [
+    { id: "semantica", label: "Estructura semántica / organización modular del código", pts: 25 },
+    { id: "estilos", label: "Diseño visual, jerarquía y adaptación responsive", pts: 25 },
+    { id: "logica", label: "Comportamiento, validaciones y manejo de estados/APIs", pts: 30 },
+    { id: "calidad", label: "Accesibilidad (foco/teclado), comentarios y modo offline", pts: 20 }
+  ];
+
+  function normalizePath() {
+    const path = window.location.pathname || "";
+    try { return decodeURIComponent(path).replace(/\\/g, "/"); }
+    catch { return path; }
+  }
+
+  function inferMeta() {
+    if (window.ACADEMY_META && typeof window.ACADEMY_META === "object") {
+      return window.ACADEMY_META;
+    }
+
+    const path = normalizePath();
+    const matched = CATALOG.find((item) => path.includes(item.match));
+
+    let inferredLevel = "Desarrollo Web";
+    if (path.includes("HTML/")) inferredLevel = "HTML";
+    else if (path.includes("CSS/")) inferredLevel = "CSS";
+    else if (path.includes("HTML y CSS")) inferredLevel = "HTML y CSS";
+    else if (path.includes("JUNIOR LEVEL")) inferredLevel = "JavaScript Junior";
+    else if (path.includes("MID LEVEL")) inferredLevel = "JavaScript Mid";
+    else if (path.includes("MASTER LEVEL")) inferredLevel = "JavaScript Master";
+    else if (path.includes("JAVASCRIPT/PROYECTOS")) inferredLevel = "Proyecto JavaScript";
+
+    const h1 = document.querySelector("h1");
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const title = (h1 && h1.textContent.trim()) || document.title.split("|")[0].trim() || "Práctica Guiada";
+
+    if (matched) {
+      return {
+        title,
+        level: matched.level,
+        difficulty: matched.difficulty,
+        time: matched.time,
+        goal: matched.goal,
+        steps: matched.steps,
+        hints: matched.hints,
+        solution: matched.solution,
+        rubric: DEFAULT_RUBRIC
+      };
+    }
+
+    return {
+      title,
+      level: inferredLevel,
+      difficulty: path.includes("MASTER") || path.includes("PROYECTOS") ? "Intermedio / Avanzado" : "Básico / Intermedio",
+      time: "25–40 min",
+      goal: (metaDesc && metaDesc.getAttribute("content")) || "Comprender la lógica del módulo y validar todos los casos límite.",
+      steps: [
+        "Analiza la estructura HTML y los selectores o puntos de entrada del script.",
+        "Identifica entradas válidas, errores posibles y estados visuales esperados.",
+        "Prueba el flujo completo con teclado, diferentes anchos de pantalla y sin conexión."
+      ],
+      hints: [
+        "Revisa primero los comentarios técnicos dentro del archivo CSS o JS.",
+        "Verifica en DevTools (Consola y Elementos) cómo reacciona el DOM ante cada acción.",
+        "Comprueba que no existan errores en consola ni dependencias externas rotas."
+      ],
+      solution: "Una implementación sólida separa estructura, presentación y comportamiento, maneja casos límite sin romper la UI y documenta el porqué de cada decisión.",
+      rubric: DEFAULT_RUBRIC
+    };
+  }
+
+  function storageKey(suffix) {
+    return "acad_v1_" + normalizePath() + "_" + suffix;
+  }
+
+  function loadState(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveState(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignora errores de almacenamiento en modos restringidos
+    }
+  }
+
+  function init() {
+    if (!document.body) return;
+    const meta = inferMeta();
+
+    let mode = loadState(storageKey("mode"), "demo"); // "demo" | "learn"
+    const storedHints = loadState(storageKey("hints"), 0);
+    let revealedHints = Number.isInteger(storedHints) && storedHints >= 0 ? storedHints : 0;
+    const storedChecks = loadState(storageKey("checks"), {});
+    let checks = storedChecks && typeof storedChecks === "object" && !Array.isArray(storedChecks) ? storedChecks : {};
+
+    // Botón lanzador flotante
+    const launcher = document.createElement("button");
+    launcher.type = "button";
+    launcher.className = "acad-launcher";
+    launcher.setAttribute("aria-haspopup", "dialog");
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.innerHTML = `
+      <span class="acad-launcher-dot" aria-hidden="true"></span>
+      <span>Academia</span>
+      <span class="acad-launcher-badge" data-acad-badge>Demo</span>
+    `;
+
+    // Backdrop + Drawer lateral
+    const backdrop = document.createElement("div");
+    backdrop.className = "acad-backdrop";
+
+    const drawer = document.createElement("aside");
+    drawer.className = "acad-drawer";
+    drawer.setAttribute("role", "dialog");
+    drawer.setAttribute("aria-modal", "true");
+    drawer.setAttribute("aria-label", "Guía de Academia y Rúbrica");
+
+    drawer.innerHTML = `
+      <div class="acad-header">
+        <div>
+          <p class="acad-eyebrow">${escapeHtml(meta.level)}</p>
+          <h2 class="acad-title">${escapeHtml(meta.title)}</h2>
+        </div>
+        <button type="button" class="acad-close" aria-label="Cerrar panel de academia">&times;</button>
+      </div>
+      <div class="acad-body">
+        <div class="acad-meta-row">
+          <span class="acad-pill acad-pill--accent">Dificultad: ${escapeHtml(meta.difficulty)}</span>
+          <span class="acad-pill">Tiempo est.: ${escapeHtml(meta.time)}</span>
+          <span class="acad-pill">100% Offline</span>
+        </div>
+
+        <div class="acad-mode-switch" role="group" aria-label="Modo de visualización">
+          <button type="button" class="acad-mode-btn" data-mode="demo">Demostración</button>
+          <button type="button" class="acad-mode-btn" data-mode="learn">Aprendizaje</button>
+          <button type="button" class="acad-mode-btn" data-mode="challenge">Desafío</button>
+        </div>
+
+        <section class="acad-card">
+          <h3>Mi Progreso en esta Práctica</h3>
+          <select class="acad-status-select" data-progress-state aria-label="Estado de progreso">
+            <option value="no_iniciado">⚪ No iniciado</option>
+            <option value="visitado">Visitado</option>
+            <option value="estudiando">📘 Estudiando</option>
+            <option value="practicando">🛠️ Practicando</option>
+            <option value="completado">✅ Completado</option>
+            <option value="dominado">🏆 Dominado</option>
+          </select>
+          <div class="acad-actions-row">
+            <button type="button" class="acad-btn acad-btn--ghost" data-reset-practice>↺ Reiniciar práctica</button>
+            <button type="button" class="acad-btn acad-btn--ghost" data-export-progress>⬇️ Exportar</button>
+            <label class="acad-btn acad-btn--ghost" style="text-align:center;cursor:pointer;">
+              ⬆️ Importar
+              <input type="file" accept="application/json,.json" data-import-progress hidden />
+            </label>
+          </div>
+          <p data-import-feedback style="margin:6px 0 0;font-size:12px;color:var(--acad-muted);"></p>
+        </section>
+
+        <section class="acad-card">
+          <h3>Objetivo del Reto</h3>
+          <p>${escapeHtml(meta.goal)}</p>
+        </section>
+
+        <section class="acad-card">
+          <h3>Fases Recomendadas</h3>
+          <ol class="acad-list">
+            ${meta.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ol>
+        </section>
+
+        <section class="acad-card">
+          <h3>Pistas Progresivas <span data-hint-counter></span></h3>
+          <ul class="acad-hint-list" data-hint-list></ul>
+          <button type="button" class="acad-btn" data-next-hint>Mostrar siguiente pista</button>
+        </section>
+
+        <section class="acad-card">
+          <h3>Rúbrica de Evaluación <span data-score-label>0 / 100 pts</span></h3>
+          <div class="acad-progress-bar"><div class="acad-progress-fill" data-score-fill></div></div>
+          <div class="acad-rubric-list" data-rubric-list></div>
+        </section>
+
+        <section class="acad-card">
+          <h3>Notas de Arquitectura</h3>
+          <button type="button" class="acad-btn acad-btn--ghost" data-toggle-solution>
+            Revelar notas de arquitectura
+          </button>
+          <div class="acad-solution-box" data-solution-box hidden>
+            ${escapeHtml(meta.solution)}
+          </div>
+        </section>
+      </div>
+    `;
+
+    document.body.append(launcher, backdrop, drawer);
+
+    const badgeEl = launcher.querySelector("[data-acad-badge]");
+    const closeBtn = drawer.querySelector(".acad-close");
+    const modeBtns = drawer.querySelectorAll("[data-mode]");
+    const hintList = drawer.querySelector("[data-hint-list]");
+    const hintCounter = drawer.querySelector("[data-hint-counter]");
+    const nextHintBtn = drawer.querySelector("[data-next-hint]");
+    const rubricList = drawer.querySelector("[data-rubric-list]");
+    const scoreLabel = drawer.querySelector("[data-score-label]");
+    const scoreFill = drawer.querySelector("[data-score-fill]");
+    const toggleSolBtn = drawer.querySelector("[data-toggle-solution]");
+    const solutionBox = drawer.querySelector("[data-solution-box]");
+    const progressSelect = drawer.querySelector("[data-progress-state]");
+    const resetPracticeBtn = drawer.querySelector("[data-reset-practice]");
+    const exportProgressBtn = drawer.querySelector("[data-export-progress]");
+    const importProgressInput = drawer.querySelector("[data-import-progress]");
+    const importFeedback = drawer.querySelector("[data-import-feedback]");
+
+    const itemId = normalizePath();
+
+    const progress = window.CursoProgress;
+    if (progressSelect) {
+      progressSelect.disabled = !progress;
+      if (progress) {
+        progressSelect.value = progress.getItemState(itemId);
+        progressSelect.addEventListener("change", () => {
+          const state = progressSelect.value;
+          const rubricPassed = meta.rubric.every(item => checks[item.id] === true);
+          if (state === "dominado" && !rubricPassed) {
+            importFeedback.textContent = "Completa la rúbrica antes de marcar Dominado.";
+            progressSelect.value = progress.getItemState(itemId);
+            return;
+          }
+          const evidence = state === "dominado" ? { evidence: "rubrica-completa" } : {};
+          if (!progress.setItemState(itemId, state, evidence)) {
+            importFeedback.textContent = "No se pudo guardar el progreso.";
+            progressSelect.value = progress.getItemState(itemId);
+          } else {
+            importFeedback.textContent = "";
+          }
+        });
+      }
+    }
+
+    if (resetPracticeBtn) {
+      resetPracticeBtn.addEventListener("click", () => {
+        revealedHints = 0;
+        checks = {};
+        saveState(storageKey("hints"), 0);
+        saveState(storageKey("checks"), {});
+        renderHints();
+        renderRubric();
+        if (importFeedback) importFeedback.textContent = "↺ Pistas y rúbrica de esta práctica reiniciadas.";
+      });
+    }
+
+    if (exportProgressBtn) {
+      exportProgressBtn.disabled = !progress;
+      exportProgressBtn.addEventListener("click", () => progress?.exportProgress());
+    }
+
+    if (importProgressInput) {
+      importProgressInput.disabled = !progress;
+      importProgressInput.addEventListener("change", async () => {
+        const file = importProgressInput.files?.[0];
+        if (!file || !progress) return;
+        const result = await progress.importProgress(file);
+        if (progressSelect) progressSelect.value = progress.getItemState(itemId);
+        if (importFeedback) importFeedback.textContent = result.ok
+          ? `Progreso importado (${result.count} registros en el archivo).`
+          : result.message;
+        importProgressInput.value = "";
+      });
+    }
+
+    function renderMode() {
+      badgeEl.textContent = mode === "learn" ? "Aprendizaje" : mode === "challenge" ? "Desafío" : "Demo";
+      modeBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.mode === mode);
+      });
+      document.documentElement.dataset.academyMode = mode;
+
+      const isChallenge = mode === "challenge";
+      if (nextHintBtn) nextHintBtn.disabled = isChallenge || revealedHints >= meta.hints.length;
+      if (toggleSolBtn) {
+        toggleSolBtn.disabled = isChallenge;
+        toggleSolBtn.textContent = isChallenge
+          ? "🔒 Bloqueado en Modo Desafío"
+          : (solutionBox.hasAttribute("hidden") ? "Revelar notas de arquitectura" : "Ocultar notas de arquitectura");
+      }
+      if (isChallenge && solutionBox) solutionBox.setAttribute("hidden", "");
+    }
+
+    function renderHints() {
+      const total = meta.hints.length;
+      const visible = Math.min(revealedHints, total);
+      hintCounter.textContent = `${visible}/${total}`;
+      hintList.innerHTML = "";
+
+      for (let i = 0; i < visible; i++) {
+        const li = document.createElement("li");
+        li.className = "acad-hint-item";
+        li.textContent = `Pista ${i + 1}: ${meta.hints[i]}`;
+        hintList.appendChild(li);
+      }
+
+      if (visible === 0) {
+        const li = document.createElement("li");
+        li.className = "acad-hint-item";
+        li.style.borderLeftColor = "var(--acad-border)";
+        li.textContent = "Intenta resolverlo primero; usa una pista solo si te bloqueas.";
+        hintList.appendChild(li);
+      }
+
+      nextHintBtn.disabled = visible >= total;
+      nextHintBtn.textContent = visible >= total
+        ? "Todas las pistas mostradas"
+        : `Mostrar siguiente pista (${visible + 1}/${total})`;
+    }
+
+    function renderRubric() {
+      rubricList.innerHTML = "";
+      let totalPts = 0;
+
+      meta.rubric.forEach((item) => {
+        const isChecked = Boolean(checks[item.id]);
+        if (isChecked) totalPts += item.pts;
+
+        const row = document.createElement("label");
+        row.className = "acad-check-row";
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.checked = isChecked;
+        input.addEventListener("change", () => {
+          checks[item.id] = input.checked;
+          saveState(storageKey("checks"), checks);
+          renderRubric();
+        });
+
+        const text = document.createElement("span");
+        text.textContent = item.label;
+
+        const pts = document.createElement("span");
+        pts.className = "acad-pts";
+        pts.textContent = `${item.pts} pts`;
+
+        row.append(input, text, pts);
+        rubricList.appendChild(row);
+      });
+
+      scoreLabel.textContent = `${totalPts} / 100 pts`;
+      scoreFill.style.width = `${totalPts}%`;
+    }
+
+    function openDrawer() {
+      backdrop.classList.add("is-open");
+      drawer.classList.add("is-open");
+      launcher.setAttribute("aria-expanded", "true");
+      closeBtn.focus();
+    }
+
+    function closeDrawer() {
+      backdrop.classList.remove("is-open");
+      drawer.classList.remove("is-open");
+      launcher.setAttribute("aria-expanded", "false");
+      launcher.focus();
+    }
+
+    launcher.addEventListener("click", openDrawer);
+    closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        closeDrawer();
+      }
+    });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        saveState(storageKey("mode"), mode);
+        renderMode();
+      });
+    });
+
+    nextHintBtn.addEventListener("click", () => {
+      if (revealedHints < meta.hints.length) {
+        revealedHints += 1;
+        saveState(storageKey("hints"), revealedHints);
+        renderHints();
+      }
+    });
+
+    toggleSolBtn.addEventListener("click", () => {
+      const willShow = solutionBox.hasAttribute("hidden");
+      if (willShow) {
+        solutionBox.removeAttribute("hidden");
+        toggleSolBtn.textContent = "Ocultar notas de arquitectura";
+      } else {
+        solutionBox.setAttribute("hidden", "");
+        toggleSolBtn.textContent = "Revelar notas de arquitectura";
+      }
+    });
+
+    renderMode();
+    renderHints();
+    renderRubric();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function start() {
+    init(); // CursoProgress ya está disponible en este mismo archivo consolidado.
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+
+
+/**
+ * ============================================================================
+ * INTERFAZ COMPARTIDA DEL MÓDULO
+ * Compone cabecera, teoría, guía, práctica y evaluación a partir del HTML.
+ * Usa el registro local para navegar y el motor de diapositivas para guardar la lectura.
+ * ============================================================================
+ */
+(function () {
+    'use strict'; // Activa el modo estricto de JavaScript
+
+    if (typeof document === "undefined" || !document.currentScript?.src) return;
+    const body = document.body; // Lee las opciones declaradas por el módulo.
+    const academyRoot = new URL("../../", document.currentScript.src); // Ubica Resources en HTTP local y file://.
+    const registry = window.ACADEMY_PORTAL_REGISTRY; // Usa el registro local cuando la vista está matriculada.
+    const registeredModules = (registry?.resources || []).filter(item => item.kind === "module");
+    const currentPath = new URL(location.href); // Normaliza enlaces a carpetas, consultas y fragmentos.
+    currentPath.search = "";
+    currentPath.hash = "";
+    if (currentPath.pathname.endsWith("/")) currentPath.pathname += "index.html";
+    const currentModule = registeredModules.find(item => new URL(item.href, academyRoot).href === currentPath.href);
+    const course = registry?.navigation.find(item => item.id === currentModule?.courseId); // Conserva los metadatos del curso actual.
+    const rawFolder = body.dataset.gitModule || body.dataset.courseModule || currentModule?.title || document.title;
+    const topicFolder = rawFolder; // Mantiene el título histórico de los módulos existentes.
+    const fileBase = currentPath.pathname.split("/").at(-1).replace(/\.html?$/i, ""); // Ayuda a resolver apuntes anteriores.
+    const fixedGitTheme = Boolean(body.dataset.gitModule); // Activa la lectura acreditada compatible con el progreso del piloto.
+    const docFile = currentModule?.docFile || body.dataset.courseDocFile; // La ficha puede identificar su apunte exacto.
+    const portalHref = new URL("index.html", academyRoot).href; // Resuelve los accesos generales desde el motor.
+    const docsHref = new URL(course?.docs?.href || portalHref, academyRoot); // Destino registrado o entrada de la academia.
+    if (body.dataset.courseDocs) docsHref.href = new URL(body.dataset.courseDocs, location.href).href; // Admite vistas de plantilla.
+    if (docFile) docsHref.searchParams.set("doc", docFile); // El visor abre la guía solicitada.
+    const meta = {
+        badge: course?.badge || document.querySelector(".brand-badge")?.textContent.trim() || "📘 CURSO WEB",
+        levelLabel: course?.title ? "🔀 " + course.title : "📘 Curso",
+        filter: course?.id || "all",
+        docsHref: docsHref.href,
+        portalHref,
+    };
+    const icon = currentModule?.icons?.[0] || course?.icons?.[0]; // Respeta las marcas declaradas por el curso.
+    if (icon) {
+        const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement("link")), { rel: "icon" });
+        link.type = "image/svg+xml"; // También funciona con la red externa bloqueada.
+        link.href = new URL("RESOURCES COURSE/assets/icons/" + icon, academyRoot).href;
+    }
+    const tech = body.dataset.tech || (fixedGitTheme ? "git" : course?.theme); // El tema fijo reemplaza la paleta aleatoria.
+    if (tech) {
+        body.dataset.tech = tech; // Selecciona la identidad de la hoja consolidada.
+        body.dataset.theme ||= tech; // Respeta una variante explícita existente.
+    }
+
+    const slides = Array.from(document.querySelectorAll('.presentation-wrapper .slide')); // Declara e inicializa variable local
+    if (slides.length === 0) return; // Evalúa condición lógica
+
+    // Extrae datos de la portada (Slide 1)
+    const heroSlide = slides[0]; // Declara e inicializa variable local
+    const heroTitle = heroSlide.querySelector('h1')?.textContent.trim() || topicFolder; // Declara e inicializa variable local
+    const heroDesc = (fixedGitTheme
+        ? (heroSlide.querySelector('.hero-subtitle, .lead-text') || [...heroSlide.querySelectorAll('p')].find(p => !p.closest('.course-learning-guide')))
+        : heroSlide.querySelector('.hero-subtitle, .lead-text, p'))?.textContent.trim() || ''; // Prioriza la descripción real y evita duplicar los requisitos plegables. // Declara e inicializa variable local
+    const heroBadgeText = document.querySelector('.brand-badge')?.textContent.trim() || meta.badge; // Declara e inicializa variable local
+
+    // Separa diapositivas de teoría vs Lab y Quiz
+    const labSlides = []; // Declara e inicializa variable local
+    const quizSlides = []; // Declara e inicializa variable local
+    const theorySlides = []; // Declara e inicializa variable local
+
+    slides.slice(1).forEach(s => {
+        const isLab = s.dataset.lab === 'true' || Boolean(s.querySelector('#labEditor, .lab-panel, #ckConsole, #screenConsole')); // Declara e inicializa variable local
+        const isQuiz = Boolean(s.querySelector('.quiz-container, .quiz-box')); // Declara e inicializa variable local
+        if (isLab) labSlides.push(s); // Evalúa condición lógica
+        else if (isQuiz) quizSlides.push(s); // Evalúa condición alternativa
+        else theorySlides.push(s); // Rama alternativa
+    });
+
+    // Construye el contenedor principal .jr-app-shell
+    const shell = document.createElement('div'); // Declara e inicializa variable local
+    shell.className = 'jr-app-shell';
+
+    // 1. Barra superior
+    const topNav = document.createElement('nav'); // Declara e inicializa variable local
+    topNav.className = 'jr-top-nav';
+    topNav.innerHTML = `
+        <span class="jr-nav-badge">${meta.badge} · ${topicFolder}</span>
+        <div class="jr-nav-right">
+            <a class="jr-nav-link" href="${meta.portalHref}?filter=${meta.filter}" title="Volver a ${meta.levelLabel}">${meta.levelLabel}</a>
+            <a class="jr-nav-link" href="${meta.docsHref}">📘 Apuntes</a>
+            <a class="jr-nav-link" href="${meta.portalHref}?filter=proyectos">🚀 Proyectos</a>
+            <a class="jr-nav-link primary" href="${meta.portalHref}">🏠 Portal Principal</a>
+        </div>
+    `;
+    shell.appendChild(topNav);
+
+    // 2. Cabecera .jr-hero (usa textContent para no interpretar etiquetas literales como <iframe> o <form>)
+    const hero = document.createElement('header'); // Declara e inicializa variable local
+    hero.className = 'jr-hero';
+    const badgeEl = document.createElement('span'); // Declara e inicializa variable local
+    badgeEl.className = 'jr-hero-badge';
+    badgeEl.textContent = heroBadgeText; // Actualiza texto plano en el DOM
+    const h1El = document.createElement('h1'); // Declara e inicializa variable local
+    h1El.textContent = heroTitle; // Actualiza texto plano en el DOM
+    const pEl = document.createElement('p'); // Declara e inicializa variable local
+    pEl.textContent = heroDesc; // Actualiza texto plano en el DOM
+    if (fixedGitTheme) pEl.className = 'jr-hero-description'; // Permite distinguir la introducción de los requisitos del módulo.
+    hero.append(badgeEl, h1El, pEl);
+    shell.appendChild(hero);
+    if (fixedGitTheme) {
+        // Conserva los requisitos de la portada dentro de la interfaz reconstruida.
+        const readingGuide = heroSlide.querySelector('.course-learning-guide');
+        if (readingGuide) hero.appendChild(readingGuide);
+    }
+
+    // 3. Carrusel de teoría (#jrDocSlides)
+    if (theorySlides.length > 0) { // Evalúa condición lógica
+        const docBox = document.createElement('section'); // Declara e inicializa variable local
+        docBox.className = 'jr-doc-slides';
+        docBox.innerHTML = `
+            <div class="jr-slides-bar">
+                <div>
+                    <div class="jr-slides-kicker">📘 TEORÍA INTERACTIVA — ${topicFolder.toUpperCase()}</div>
+                    <div class="jr-slides-ind" id="jrSlideInd">Diapositiva 1 / ${theorySlides.length}</div>
+                </div>
+                <div class="jr-slides-btns">
+                    <button type="button" class="jr-slide-btn" id="jrPrevBtn">⬅ Anterior</button>
+                    <button type="button" class="jr-slide-btn" id="jrNextBtn">Siguiente ➡</button>
+                    <button type="button" class="jr-slide-btn" id="jrMdToggleBtn" title="Leer la guía teórica completa sin salir de las diapositivas">📖 Guía</button>
+                    <a class="jr-slides-apuntes" href="${meta.docsHref}">Apuntes ↗</a>
+                </div>
+            </div>
+            <div id="jrSlidesBody"></div>
+            <div class="jr-md-panel" id="jrMdPanel" aria-live="polite">
+                <div class="jr-md-toc" id="jrMdToc"></div>
+                <div class="jr-md-body" id="jrMdBody"><p>Cargando guía teórica...</p></div>
+            </div>
+        `;
+
+        const slidesBody = docBox.querySelector('#jrSlidesBody'); // Declara e inicializa variable local
+        theorySlides.forEach((s, idx) => {
+            const pane = document.createElement('div'); // Declara e inicializa variable local
+            pane.className = 'jr-doc-slide' + (idx === 0 ? ' active' : '');
+            const content = s.querySelector('.slide-content') || s; // Declara e inicializa variable local
+            while (content.firstChild) pane.appendChild(content.firstChild);
+            // Sincroniza el número de DIAPOSITIVA N del kicker con la posición real en el carrusel (1..N)
+            pane.querySelectorAll('.slide-kicker').forEach(k => {
+                if (/DIAPOSITIVA\s+\d+/i.test(k.textContent)) {
+                    k.textContent = k.textContent.replace(/DIAPOSITIVA\s+\d+/i, `DIAPOSITIVA ${idx + 1}`);
+                }
+            });
+            slidesBody.appendChild(pane);
+        });
+
+        const panes = Array.from(slidesBody.querySelectorAll('.jr-doc-slide')); // Declara e inicializa variable local
+        const ind = docBox.querySelector('#jrSlideInd'); // Declara e inicializa variable local
+        const prevBtn = docBox.querySelector('#jrPrevBtn'); // Declara e inicializa variable local
+        const nextBtn = docBox.querySelector('#jrNextBtn'); // Declara e inicializa variable local
+        const gitFinish = fixedGitTheme ? document.createElement('button') : null;
+        if (gitFinish) {
+            // El final del carrusel ofrece registrar lectura, sin modificar el resultado de evaluación.
+            gitFinish.type = 'button';
+            gitFinish.className = 'jr-slide-btn';
+            gitFinish.textContent = 'Completar lectura';
+            nextBtn.after(gitFinish);
+            gitFinish.addEventListener('click', () => {
+                if (recordReading(true)) gitFinish.textContent = 'Lectura completada';
+            });
+        }
+        let cur = 0; // Declara e inicializa variable local
+
+        function showSlide(idx) { // Define función reutilizable
+            cur = Math.max(0, Math.min(panes.length - 1, idx));
+            panes.forEach((p, i) => p.classList.toggle('active', i === cur));
+            ind.textContent = `Diapositiva ${cur + 1} / ${panes.length}`; // Actualiza contenido en el DOM
+            prevBtn.disabled = cur === 0;
+            nextBtn.disabled = cur === panes.length - 1;
+            if (gitFinish) gitFinish.hidden = cur !== panes.length - 1;
+        }
+        /** Registra que el estudiante navegó por la teoría en el mismo historial que usa el cuestionario. */
+        function recordReading(complete = false) {
+            if (!fixedGitTheme && !body.dataset.courseProgressKey) return false; // Graba solo para módulos registrados.
+            return window.AcademySlides?.recordReading(complete) ?? false; // Comparte la persistencia del motor de diapositivas.
+        }
+        prevBtn.addEventListener('click', () => { showSlide(cur - 1); recordReading(); logConsole(`⬅ Diapositiva ${cur + 1}/${panes.length}`); });
+        nextBtn.addEventListener('click', () => { showSlide(cur + 1); recordReading(); logConsole(`➡ Diapositiva ${cur + 1}/${panes.length}`); });
+        showSlide(0);
+
+        // Visor integrado de la guía Markdown (.md) del módulo dentro de las diapositivas
+        const mdToggleBtn = docBox.querySelector('#jrMdToggleBtn'); // Botón "📖 Guía"
+        const mdPanel = docBox.querySelector('#jrMdPanel');         // Panel colapsable del lector
+        const mdToc = docBox.querySelector('#jrMdToc');             // Barra superior de saltos a secciones ##
+        const mdBody = docBox.querySelector('#jrMdBody');           // Contenedor HTML renderizado del .md
+        let mdLoaded = false;                                       // Evita recargar docs-data.js si ya se abrió antes
+
+        // Normaliza textos (sin tildes, minúsculas, sin extensión .md) para emparejar carpeta -> archivo .md
+        const normText = (s) => String(s || '')
+            .toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/\.md$/i, '')
+            .replace(/[^a-z0-9]+/g, ' ')
+            .trim();
+
+        // Escapa caracteres HTML peligrosos antes de convertir sintaxis Markdown
+        const escHtml = (s) => String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+
+        // Convierte formato Markdown en línea (`código`, **negrita**, *cursiva*)
+        const inlineMd = (s) => escHtml(s)
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+        // Convierte texto Markdown completo (encabezados, tablas, bloques de código, listas y citas) a HTML seguro
+        function renderMarkdownSimple(md) {
+            const lines = md.replace(/\r\n/g, '\n').split('\n');
+            const out = [];
+            let inCode = false;
+            let codeBuf = [];
+            let inList = false;
+            let inTable = false;
+            let tableHeaderDone = false;
+
+            const closeList = () => { if (inList) { out.push('</ul>'); inList = false; } };
+            const closeTable = () => { if (inTable) { out.push('</tbody></table>'); inTable = false; tableHeaderDone = false; } };
+
+            for (const line of lines) {
+                if (line.trim().startsWith('```')) {
+                    closeList(); closeTable();
+                    if (!inCode) { inCode = true; codeBuf = []; }
+                    else { out.push(`<pre><code>${escHtml(codeBuf.join('\n'))}</code></pre>`); inCode = false; }
+                    continue;
+                }
+                if (inCode) { codeBuf.push(line); continue; }
+
+                const t = line.trim(); // Declara e inicializa variable local
+                if (!t) { closeList(); closeTable(); continue; }
+                if (/^---+$/.test(t)) { closeList(); closeTable(); out.push('<hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:12px 0;">'); continue; }
+
+                if (t.startsWith('|') && t.endsWith('|')) { // Evalúa condición lógica
+                    closeList();
+                    const cells = t.slice(1, -1).split('|').map(c => c.trim()); // Declara e inicializa variable local
+                    if (cells.every(c => /^:?-{2,}:?$/.test(c))) { tableHeaderDone = true; continue; }
+                    if (!inTable) { // Evalúa condición lógica
+                        inTable = true;
+                        out.push('<table><thead><tr>' + cells.map(c => `<th>${inlineMd(c)}</th>`).join('') + '</tr></thead><tbody>');
+                        continue;
+                    }
+                    out.push('<tr>' + cells.map(c => `<td>${inlineMd(c)}</td>`).join('') + '</tr>');
+                    continue;
+                } else {
+                    closeTable();
+                }
+
+                const hMatch = t.match(/^(#{1,3})\s+(.+)$/); // Declara e inicializa variable local
+                if (hMatch) { // Evalúa condición lógica
+                    closeList();
+                    const lvl = hMatch[1].length; // Declara e inicializa variable local
+                    const idAttr = lvl === 2 ? ` data-md-sec="${out.length}"` : ''; // Declara e inicializa variable local
+                    out.push(`<h${lvl}${idAttr}>${inlineMd(hMatch[2])}</h${lvl}>`);
+                    continue;
+                }
+                if (t.startsWith('> ')) { closeList(); out.push(`<blockquote>${inlineMd(t.slice(2))}</blockquote>`); continue; }
+                if (/^[-*]\s+/.test(t) || /^\d+\.\s+/.test(t)) { // Evalúa condición lógica
+                    if (!inList) { out.push('<ul>'); inList = true; }
+                    out.push(`<li>${inlineMd(t.replace(/^([-*]|\d+\.)\s+/, ''))}</li>`);
+                    continue;
+                }
+                closeList();
+                out.push(`<p>${inlineMd(t)}</p>`);
+            }
+            closeList(); closeTable();
+            return out.join('\n'); // Retorna el resultado de la función
+        }
+
+        function resolveDocKey(docsMap) { // Define función reutilizable
+            const keys = Object.keys(docsMap || {}); // Declara e inicializa variable local
+            if (keys.length === 0) return null; // Evalúa condición lógica
+            if (docFile && docsMap[docFile]) return docFile; // Prioriza el identificador de Markdown declarado.
+            const targets = [normText(topicFolder), normText(rawFolder), normText(fileBase)].filter(Boolean); // Declara e inicializa variable local
+            for (const target of targets) { // Itera sobre elementos o rango
+                const exact = keys.find(k => normText(k) === target); // Declara e inicializa variable local
+                if (exact) return exact; // Evalúa condición lógica
+            }
+            for (const target of targets) { // Itera sobre elementos o rango
+                const partial = keys.find(k => {
+                    const nk = normText(k); // Declara e inicializa variable local
+                    return nk.includes(target) || target.includes(nk); // Retorna el resultado de la función
+                });
+                if (partial) return partial; // Evalúa condición lógica
+            }
+            return keys[0]; // Retorna el resultado de la función
+        }
+
+        function loadDocsScript(src) { // Define función reutilizable
+            return new Promise((resolve, reject) => {
+                if (window.DOCS_CONTENT) return resolve(window.DOCS_CONTENT); // Evalúa condición lógica
+                const s = document.createElement('script'); // Declara e inicializa variable local
+                s.src = src;
+                s.onload = () => resolve(window.DOCS_CONTENT || {});
+                s.onerror = () => reject(new Error('No se pudo cargar docs-data.js'));
+                document.head.appendChild(s);
+            });
+        }
+
+        mdToggleBtn?.addEventListener('click', async () => { // Registra escuchador de evento en el DOM
+            const willOpen = !mdPanel.classList.contains('open'); // Declara e inicializa variable local
+            mdPanel.classList.toggle('open', willOpen);
+            mdToggleBtn.classList.toggle('active', willOpen);
+            if (!willOpen || mdLoaded) return; // Evalúa condición lógica
+
+            const docsDataSrc = body.dataset.courseDocsData
+                ? new URL(body.dataset.courseDocsData, location.href).href
+                : new URL('docs-data.js', meta.docsHref).href; // Declara e inicializa variable local
+            try {
+                const docsMap = await loadDocsScript(docsDataSrc); // Declara e inicializa variable local
+                const key = resolveDocKey(docsMap); // Declara e inicializa variable local
+                if (!key || !docsMap[key]) { // Evalúa condición lógica
+                    mdBody.innerHTML = `<p>No se encontró una guía .md asociada. Puedes abrir <a href="${meta.docsHref}" style="color:#38bdf8;">Apuntes ↗</a>.</p>`; // Actualiza estructura HTML interna
+                    return; // Retorna el resultado de la función
+                }
+                mdBody.innerHTML = renderMarkdownSimple(docsMap[key]); // Actualiza estructura HTML interna
+                const h2s = Array.from(mdBody.querySelectorAll('h2')); // Declara e inicializa variable local
+                mdToc.innerHTML = ''; // Actualiza estructura HTML interna
+                h2s.forEach(h2 => {
+                    const btn = document.createElement('button'); // Declara e inicializa variable local
+                    btn.type = 'button';
+                    btn.textContent = h2.textContent.slice(0, 34); // Actualiza texto plano en el DOM
+                    btn.addEventListener('click', () => h2.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                    mdToc.appendChild(btn);
+                });
+                mdLoaded = true;
+                logConsole(`📖 Guía teórica "${key}" cargada dentro de las diapositivas`, 'ok');
+            } catch {
+                const link = document.createElement('a');
+                link.href = meta.docsHref;
+                link.textContent = 'Apuntes ↗';
+                const message = document.createElement('p');
+                message.append('No se pudo cargar la guía en línea. Abre ', link, '.');
+                mdBody.replaceChildren(message);
+            }
+        });
+
+        shell.appendChild(docBox);
+    }
+
+    // 4. Rejilla principal (.jr-main-grid): Lab + Reto Práctico + Quiz
+    const mainGrid = document.createElement('main'); // Declara e inicializa variable local
+    mainGrid.className = 'jr-main-grid';
+
+    labSlides.forEach(s => {
+        const card = document.createElement('section'); // Declara e inicializa variable local
+        card.className = 'jr-card full-span';
+        const content = s.querySelector('.slide-content') || s; // Declara e inicializa variable local
+        while (content.firstChild) card.appendChild(content.firstChild);
+        card.querySelectorAll('.slide-kicker').forEach(k => {
+            k.textContent = k.textContent.replace(/^DIAPOSITIVA\s+\d+\s*[·\-–]\s*/i, '');
+        });
+        mainGrid.appendChild(card);
+    });
+
+    // Cada módulo aporta su práctica declarativa y mantiene su propia lógica de validación.
+    const practice = document.querySelector('[data-course-practice], [data-git-lesson]');
+    if (practice) mainGrid.appendChild(practice); // Conserva la posición de la práctica entre laboratorio y evaluación.
+
+    quizSlides.forEach(s => {
+        const card = document.createElement('section'); // Declara e inicializa variable local
+        card.className = 'jr-card';
+        const content = s.querySelector('.slide-content') || s; // Declara e inicializa variable local
+        while (content.firstChild) card.appendChild(content.firstChild);
+        card.querySelectorAll('.slide-kicker').forEach(k => {
+            k.textContent = k.textContent.replace(/^DIAPOSITIVA\s+\d+\s*[·\-–]\s*/i, '');
+        });
+        mainGrid.appendChild(card);
+    });
+
+    shell.appendChild(mainGrid);
+
+    // 5. Consola en Vivo (.jr-console-panel)
+    const consolePanel = document.createElement('section'); // Declara e inicializa variable local
+    consolePanel.className = 'jr-console-panel';
+    consolePanel.innerHTML = `
+        <div class="jr-console-header">
+            <h2>Registro de Consola en Vivo (también en DevTools)</h2>
+            <button type="button" class="jr-slide-btn" id="jrClearLog">Limpiar</button>
+        </div>
+        <div class="jr-console-log" id="jrConsoleLog"></div>
+    `;
+    shell.appendChild(consolePanel);
+
+    const logBox = consolePanel.querySelector('#jrConsoleLog'); // Declara e inicializa variable local
+    function logConsole(msg, type = '') { // Define función reutilizable
+        if (!logBox) return; // Evalúa condición lógica
+        const line = document.createElement('div'); // Declara e inicializa variable local
+        line.className = `jr-log-line ${type}`.trim();
+        const hora = new Date().toLocaleTimeString(); // Declara e inicializa variable local
+        line.textContent = `[${hora}] ${msg}`; // Actualiza contenido en el DOM
+        logBox.appendChild(line);
+        logBox.scrollTop = logBox.scrollHeight;
+    }
+    consolePanel.querySelector('#jrClearLog').addEventListener('click', () => { // Registra escuchador de evento en el DOM
+        logBox.innerHTML = ''; // Actualiza contenido en el DOM
+    });
+
+    // Cada vista registrada navega solo entre módulos del mismo curso.
+    if (currentModule) {
+        const sequence = registeredModules.filter(item => item.courseId === currentModule.courseId); // Conserva los cambios de nivel del mismo curso.
+        const index = sequence.indexOf(currentModule); // Ubica el módulo dentro de su itinerario.
+        const target = item => item ? { href: new URL(item.href, academyRoot).href, label: item.title } : null; // Resuelve destinos y omite extremos.
+        const prevTarget = target(sequence[index - 1]); // En el primer módulo no hay anterior.
+        const nextTarget = target(sequence[index + 1]); // En el último módulo no hay siguiente.
+
+        // Helper reutilizable para crear enlaces de navegación uniformes en barra superior e inferior
+        const makeNavLink = (href, text) => {
+            const a = document.createElement('a'); // Crea elemento <a>
+            a.className = 'jr-nav-link'; // Aplica clase unificada de navegación
+            a.href = href; // Asigna URL de destino
+            a.textContent = text; // Inserta texto seguro sin interpretar HTML
+            return a; // Retorna el enlace construido
+        };
+
+        const navRightEl = topNav.querySelector('.jr-nav-right'); // Contenedor derecho de la barra superior
+        const firstNavLink = navRightEl?.querySelector('.jr-nav-link') || null; // Punto de inserción antes de los botones globales
+        if (prevTarget && navRightEl) navRightEl.insertBefore(makeNavLink(prevTarget.href, `⬅ ${prevTarget.label}`), navRightEl.querySelector('.jr-nav-link')); // Acceso al módulo anterior
+        if (nextTarget && navRightEl) navRightEl.appendChild(makeNavLink(nextTarget.href, `${nextTarget.label} ➡`)); // Acceso al módulo siguiente
+        // Creamos también una barra inferior cómoda al terminar la lección
+        const bottomModNav = document.createElement('nav'); // Crea barra inferior de módulos
+        bottomModNav.setAttribute('aria-label', 'Navegación entre módulos'); // Identifica la región para navegación asistida.
+        bottomModNav.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:14px 18px;background:rgba(15,23,42,0.75);border:1px solid rgba(255,255,255,0.1);border-radius:14px;'; // Estilos en línea
+        bottomModNav.innerHTML = `
+            ${prevTarget ? `<a class="jr-nav-link" href="${prevTarget.href}">⬅ Anterior: ${prevTarget.label}</a>` : '<span></span>'}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="jr-nav-link" href="${meta.portalHref}?filter=${meta.filter}">${meta.levelLabel}</a>
+                <a class="jr-nav-link" href="${meta.docsHref}">📘 Ver Apuntes</a>
+            </div>
+            ${nextTarget ? `<a class="jr-nav-link primary" href="${nextTarget.href}">Siguiente: ${nextTarget.label} ➡</a>` : '<span></span>'}
+        `; // Inserta enlaces inferior anterior, nivel, apuntes y siguiente
+        shell.appendChild(bottomModNav); // Añade la barra al final del contenedor principal
+    }
+
+    document.body.classList.add('jr-unified');
+    document.body.prepend(shell);
+    logConsole(`🚀 Módulo "${topicFolder}" cargado con estructura unificada Junior Level.`, 'ok');
+})();
+
+

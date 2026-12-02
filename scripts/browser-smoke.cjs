@@ -369,7 +369,7 @@ async function visitCourse(visitGit, compareCss) {
     check('Reutilización del portal: Git excluye las fichas del curso temporal',
       links().length > 0 && links().every(link => linkPath(link).includes('/GIT y GITHUB/')));
     // Abre la plantilla real con sus datos locales y comprueba CSS y lector reutilizados.
-    await go('RESOURCES COURSE/plantilla/documentacion-template.html');
+    await go('RESOURCES COURSE/templates/documentation.html');
     check('Plantilla Markdown: una hoja local de academia',
       page().styleSheets.length === 1 && page().styleSheets[0].href.endsWith('/css/academy.css'));
     check('Plantilla Markdown: guía, navegación y bloque de código',
@@ -378,10 +378,10 @@ async function visitCourse(visitGit, compareCss) {
     check('Plantilla Markdown: estilos del lector y del selector',
       browser().getComputedStyle(page().querySelector('.layout')).display === 'grid' &&
       browser().getComputedStyle(page().querySelector('.docs-switcher')).display === 'flex');
-    await go('RESOURCES COURSE/plantilla/curso-index-template.html');
+    await go('RESOURCES COURSE/templates/course.html');
     check('Plantilla de índice: el enlace de reanudación empieza oculto',
       page().getElementById('courseResumeLink').hidden);
-    await go('RESOURCES COURSE/plantilla/modulo-template.html');
+    await go('RESOURCES COURSE/templates/module.html');
     const moduleProgress = () => JSON.parse(browser().localStorage.getItem('curso_web_progress') || '{}');
     const otherModules = moduleProgress(); // Conserva la evidencia registrada por Git.
     check('Plantilla de módulo: el motor compartido permite avanzar',
@@ -398,14 +398,14 @@ async function visitCourse(visitGit, compareCss) {
     const { ['plantilla/modulo-demostracion']: templateProgress, ...remainingProgress } = moduleProgress();
     check('Plantilla de módulo: lectura registrada con clave independiente',
       templateProgress?.readingVisited && JSON.stringify(remainingProgress) === JSON.stringify(otherModules));
-    await go('RESOURCES COURSE/plantilla/curso-index-template.html');
+    await go('RESOURCES COURSE/templates/course.html');
     const resumeLink = page().getElementById('courseResumeLink');
     check('Plantilla de índice: visita y reanudación con clave de curso propia',
-      !resumeLink.hidden && resumeLink.href.endsWith('/modulo-template.html') &&
+      !resumeLink.hidden && resumeLink.href.endsWith('/module.html') &&
       browser().localStorage.getItem('academy_plantilla_last_module') !== null);
     // Recorre cuatro composiciones de la misma plantilla con el HUD real.
     const storageBeforePractice = JSON.stringify(browser().localStorage);
-    await go('RESOURCES COURSE/plantilla/ejercicio-template.html?practica=ejercicio');
+    await go('RESOURCES COURSE/templates/practice.html?practica=ejercicio');
     for (const kind of ['ejercicio', 'laboratorio', 'proyecto', 'evaluacion']) {
       const hud = page().querySelector('.academy-hud');
       check('Práctica temporal: plantilla y motor compartidos para ' + kind,
@@ -423,7 +423,7 @@ async function visitCourse(visitGit, compareCss) {
       .find(link => link.textContent === 'Índice del curso');
     await navigate(() => practiceIndex.click());
     check('Práctica temporal: regresa al índice y conserva el progreso de los cursos',
-      currentPath().endsWith('/curso-index-template.html') &&
+      currentPath().endsWith('/course.html') &&
       JSON.stringify(browser().localStorage) === storageBeforePractice);
     if (compareCss) await compareStyles();
     await pending(100);
@@ -469,19 +469,19 @@ async function serve(request, response, failures) {
       : await readFile(file);
     // Sirve datos sintéticos solo en el proceso de prueba y mantiene intactos los motores reales.
     if (relative === 'index.html' && searchParams.get('fixture') === 'registro') {
-      body = body.replace(/(<script src="[^"]+course-registry\.js" defer><\/script>)/,
+      body = body.replace(/(<script src="[^"]+courses\.js" defer><\/script>)/,
         '$1<script src="scripts/fixtures/portal-registry.js" defer></script>');
     }
     // Configura las cuatro prácticas con el HTML real y el mismo controlador de navegación.
-    if (relative.split(path.sep).join('/') === 'RESOURCES COURSE/plantilla/ejercicio-template.html') {
+    if (relative.split(path.sep).join('/') === 'RESOURCES COURSE/templates/practice.html') {
       const labels = { ejercicio: 'Ejercicio', laboratorio: 'Laboratorio', proyecto: 'Proyecto', evaluacion: 'Evaluación' };
       const kind = searchParams.get('practica');
       if (Object.hasOwn(labels, kind)) {
-        const practiceRoute = name => 'plantilla/ejercicio-template.html?practica=' + name;
+        const practiceRoute = name => 'templates/practice.html?practica=' + name;
         const sequence = Object.entries(labels).map(([name, label]) => ({ route: practiceRoute(name), label }));
         body = body.replace('</head>', '<script>window.ACADEMY_HUD_SEQUENCE = ' + JSON.stringify(sequence) + ';</script></head>')
           .replace(/data-hc-route="[^"]+"/, 'data-course-route="' + practiceRoute(kind) +
-            '" data-course-index="plantilla/curso-index-template.html" data-practice-kind="' + kind + '"')
+            '" data-course-index="templates/course.html" data-practice-kind="' + kind + '"')
           .replace('data-tech="html"', 'data-tech="css"')
           .replace('<h1>Título de la práctica</h1>', '<h1>' + labels[kind] + ' temporal</h1>');
       }

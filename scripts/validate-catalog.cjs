@@ -1,5 +1,5 @@
 /**
- * Propósito: Validador del catálogo educativo (`RESOURCES COURSE/academy/catalog.json`) y su grafo de prerrequisitos en Node.js nativo.
+ * Propósito: Validador del catálogo educativo (`RESOURCES COURSE/config/catalog.json`) y su grafo de prerrequisitos en Node.js nativo.
  * Responsabilidades: Verificar la validez JSON del catálogo, tipos de esquema, unicidad de `id` y `path`,
  * correspondencia entre nivel/tipo/extensión/carpeta y archivos reales en disco, detección de dependencias
  * circulares/autodependencias/prerrequisitos inexistentes, advertencias de metadatos y recursos no registrados.
@@ -16,7 +16,7 @@ const path = require('node:path');
 const links = require('./check-links.cjs');
 
 // Ruta relativa POSIX del catálogo oficial dentro del repositorio.
-const CATALOG = 'RESOURCES COURSE/academy/catalog.json';
+const CATALOG = 'RESOURCES COURSE/config/catalog.json';
 
 // Prefijos de carpeta exigidos para cada nivel educativo del catálogo.
 const LEVELS = {

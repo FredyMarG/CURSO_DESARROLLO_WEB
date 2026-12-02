@@ -1174,3 +1174,9 @@ IA ejecutora y técnica. Línea base `412a075409eada6ba651da7f01c378b9fc9609a6` 
 Se eliminó únicamente `junior-theme.js`. La persistencia de lectura se fusionó dentro del motor que ya escribía el avance. Se conservaron el catálogo y la matriz por sus usos pedagógicos, los scripts clásicos por la apertura local, y las plantillas por sus cuatro entradas diferenciadas. La [guía de arquitectura](INFRAESTRUCTURA_UNIVERSAL.md) describe las responsabilidades y las instrucciones de mantenimiento.
 
 La batería local completó 100 pruebas en `validators.test.cjs`, `academy.test.cjs`, `progress.test.cjs`, `git-course.test.cjs` y `git-labs.test.cjs`. El validador de enlaces comprobó 1.111 referencias con cero errores y advertencias. El catálogo registró 47 entradas y la sintaxis revisó 56 JavaScript y 11 JSON sin errores. La auditoría del piloto examinó 113 archivos y obtuvo `affected: 0`.
+
+## Cierre técnico — Simplificación definitiva de infraestructura V1.0 (2026-12-02)
+
+- **Alcance auditado:** consolidación de `RESOURCES COURSE/` en `css/academy.css`, `js/` (`5` archivos), `config/` (`3` archivos), `templates/` (`4` plantillas maestras + `docs-example.js` + `guia-apuntes-template.md`) y `assets/`, manteniendo `GIT y GITHUB/` como único curso activo.
+- **Incumplimientos obligatorios restantes:** **0** en pruebas automatizadas (`check-links`: `0` errores/`0` advertencias; `validate-catalog`: `0` errores/`0` advertencias; `check-frontend-syntax`: `0` errores; `validators.test.cjs`: `15/15`; `academy.test.cjs`: `5/5`; `progress.test.cjs`: `5/5`; `git-course.test.cjs`: `30/30`; `git-labs.test.cjs`: `46/46`; `git-pilot-audit.cjs`: `affected: 0`; `browser-smoke.cjs --git`: `1.399/1.399`).
+- **Mejoras opcionales / manuales diferidas:** comprobación auditiva manual con lector de pantalla real (Narrador/NVDA) en Windows y apertura de nuevos cursos tras la aprobación del propietario.

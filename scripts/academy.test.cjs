@@ -21,7 +21,7 @@ test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un
     assert.equal(fs.existsSync(path.join(root, 'RESOURCES COURSE/assets/fonts/OFL-Outfit.txt')), true);
     const views = [
         ['index.html'], // Incluye la entrada del portal.
-        ...['GIT y GITHUB', 'RESOURCES COURSE/plantilla'].map(directory =>
+        ...['GIT y GITHUB', 'RESOURCES COURSE/templates'].map(directory =>
             fs.readdirSync(path.join(root, directory), { recursive: true })
                 .filter(file => file.endsWith('.html')).map(file => path.join(directory, file))),
     ].flat(); // Recorre los consumidores canónicos y las plantillas.
@@ -41,8 +41,8 @@ test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un
 test('las rutas publicadas de práctica coinciden con el catálogo pedagógico', () => {
     const shared = path.join(root, 'RESOURCES COURSE'); // Ambos inventarios se mantienen junto a sus consumidores.
     const context = vm.createContext({ window: {} }); // Carga el registro clásico igual que el portal.
-    vm.runInContext(read(path.join(shared, 'portal', 'course-registry.js')), context);
-    const catalog = JSON.parse(read(path.join(shared, 'academy', 'catalog.json'))); // Lee los metadatos pedagógicos.
+    vm.runInContext(read(path.join(shared, 'config', 'courses.js')), context);
+    const catalog = JSON.parse(read(path.join(shared, 'config', 'catalog.json'))); // Lee los metadatos pedagógicos.
     const registered = new Set(context.window.ACADEMY_PORTAL_REGISTRY.resources.map(item => item.href)); // Indexa destinos exactos.
     for (const item of catalog.filter(item => item.type !== 'documentación')) {
         assert.ok(registered.has(item.path), `El portal no registra ${item.path}`); // Los apuntes abren mediante el lector compartido.
@@ -57,7 +57,7 @@ test('los temas locales conservan su acento cromático', () => {
 });
 
 test('cada módulo de Git vincula su apunte canónico y su contenido offline', () => {
-    const sharedRegistry = path.join(root, 'RESOURCES COURSE', 'portal', 'course-registry.js');
+    const sharedRegistry = path.join(root, 'RESOURCES COURSE', 'config', 'courses.js');
     const gitDocs = path.join(root, 'GIT y GITHUB', 'Documentacion');
     const context = vm.createContext({ window: {} }); // Separa ambos archivos de datos del proceso de pruebas.
     vm.runInContext(read(sharedRegistry), context); // Carga el registro igual que un script clásico.
@@ -73,4 +73,47 @@ test('cada módulo de Git vincula su apunte canónico y su contenido offline', (
         notes.add(module.docFile);
     }
     assert.deepEqual([...notes].sort(), Object.keys(context.window.DOCS_CONTENT).sort()); // El registro cubre todo el paquete.
+});
+
+test('FASE 09: curso temporal aislado reutiliza plantillas, CSS y JS sin interferir con Git', () => {
+    const tmpCourse = path.join(root, '__tmp_reuse_course__');
+    const templatesDir = path.join(root, 'RESOURCES COURSE', 'templates');
+    try {
+        fs.mkdirSync(tmpCourse, { recursive: true });
+        const templateFiles = ['course.html', 'module.html', 'documentation.html', 'practice.html'];
+        for (const tplName of templateFiles) {
+            let html = read(path.join(templatesDir, tplName));
+            // Instancia la plantilla con tecnología distinta (js #facc15) y curso aislado.
+            html = html
+                .replace(/data-tech="[^"]*"/g, 'data-tech="js"')
+                .replace(/data-course-id="[^"]*"/g, 'data-course-id="demo-reuso"')
+                .replace(/\.\.\/(css|js|config|assets)\//g, '../RESOURCES%20COURSE/$1/');
+            const outFile = path.join(tmpCourse, tplName);
+            fs.writeFileSync(outFile, html, 'utf8');
+            const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)]
+                .map(m => decodeURIComponent(m[1]))
+                .filter(ref => ref.startsWith('../RESOURCES COURSE/'));
+            assert.ok(refs.length >= 2, `Faltan recursos compartidos en ${tplName}`);
+            for (const ref of refs) {
+                assert.equal(fs.existsSync(path.resolve(tmpCourse, ref)), true, `Recurso inexistente en ${tplName}: ${ref}`);
+            }
+        }
+        // Verifica aislamiento de progreso en CursoProgress y clave de reanudación respecto a Git.
+        const storeMap = new Map([['curso_git_ultimo_modulo', 'GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html']]);
+        const fakeStorage = {
+            get length() { return storeMap.size; },
+            key: i => [...storeMap.keys()][i] ?? null,
+            getItem: k => (storeMap.has(k) ? storeMap.get(k) : null),
+            setItem: (k, v) => storeMap.set(k, String(v)),
+        };
+        const ctx = vm.createContext({ window: {}, localStorage: fakeStorage, globalThis: {} });
+        ctx.window = ctx;
+        ctx.globalThis = ctx;
+        vm.runInContext(read(path.join(root, 'RESOURCES COURSE', 'js', 'academy.js')), ctx);
+        ctx.CursoProgress.setItemState('demo-reuso/01', 'practicando');
+        assert.equal(fakeStorage.getItem('curso_git_ultimo_modulo'), 'GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html');
+        assert.equal(ctx.CursoProgress.getItemState('demo-reuso/01'), 'practicando');
+    } finally {
+        fs.rmSync(tmpCourse, { recursive: true, force: true });
+    }
 });

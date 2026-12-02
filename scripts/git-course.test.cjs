@@ -6,7 +6,7 @@ const { cases, evaluate } = require('../GIT y GITHUB/Recursos/JS/git-exercises.j
 const inspector = require('../GIT y GITHUB/Recursos/JS/git-inspector.js');
 const workflow = require('../GIT y GITHUB/Recursos/JS/git-workflow.js');
 const { cases: incidents } = require('../GIT y GITHUB/Recursos/JS/git-rescue.js');
-const deck = require('../RESOURCES COURSE/plantilla/course-deck.js');
+const deck = require('../RESOURCES COURSE/js/slides.js');
 
 function commands(state, ...list) {
     for (const command of list) {
@@ -528,8 +528,8 @@ test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => 
     const path = require('node:path'); // Compone rutas portables en ambos sistemas operativos.
     const root = path.join(__dirname, '..'); // Localiza la raíz a partir del archivo de prueba.
     const read = file => fs.readFileSync(path.join(root, file), 'utf8'); // Carga texto UTF-8.
-    const catalog = JSON.parse(read('RESOURCES COURSE/academy/catalog.json')); // Catálogo educativo oficial.
-    const portal = read('RESOURCES COURSE/portal/course-registry.js'); // Datos de las tarjetas visibles en el buscador.
+    const catalog = JSON.parse(read('RESOURCES COURSE/config/catalog.json')); // Catálogo educativo oficial.
+    const portal = read('RESOURCES COURSE/config/courses.js'); // Datos de las tarjetas visibles en el buscador.
     const hud = read('GIT y GITHUB/Recursos/JS/git-hud.js'); // Secuencia de navegación.
     // Cada ruta identifica una actividad independiente de las ampliaciones recientes.
     const activities = [

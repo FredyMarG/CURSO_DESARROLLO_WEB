@@ -4,7 +4,7 @@ const { join } = require('node:path');
 const { runInNewContext } = require('node:vm');
 const test = require('node:test');
 
-const source = readFileSync(join(__dirname, '../RESOURCES COURSE/academy/progress-manager.js'), 'utf8');
+const source = readFileSync(join(__dirname, '../RESOURCES COURSE/js/academy.js'), 'utf8');
 const key = 'curso_web_progress_v1';
 const backup = items => ({ text: async () => JSON.stringify({ schemaVersion: 1, items }) });
 

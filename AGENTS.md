@@ -67,7 +67,7 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 - **Gestión futura:** mantener los recursos de soporte separados conceptualmente del itinerario educativo. Evaluar `CURSO_DESARROLLO_WEB_GESTION` cuando todos los cursos estén perfeccionados y aprobados.
 
 ## 11. Regla permanente de reutilización para futuras IA (`RESOURCES COURSE/`)
-- Antes de crear un componente CSS, JavaScript, fuente, icono o plantilla nueva, comprobar si ya existe en `RESOURCES COURSE/` (`assets/`, `plantilla/`, `academy/`, `portal/`) y reutilizarlo.
+- Antes de crear un componente CSS, JavaScript, fuente, icono o plantilla nueva, comprobar si ya existe en `RESOURCES COURSE/` (`css/`, `js/`, `config/`, `templates/`, `assets/`) y reutilizarlo.
 - Si hace falta una mejora general, actualizar el componente compartido en `RESOURCES COURSE/` y validar sus consumidores (`GIT y GITHUB`, `HTML`, `CSS`, `JAVASCRIPT`, `NODE` y portal); solo mantener dentro de cada curso los simuladores, datos y contenidos pedagógicos particulares.
 - Centralizar estilos generales en `RESOURCES COURSE/css/academy.css`. Usar `data-tech` para la identidad cromática y `data-academy-view` para el ámbito visual. Reservar CSS independiente para el contenido educativo que lo requiera.
 - Consultar el [inventario y contrato vigente del portal](Documentacion/Gestion/INFRAESTRUCTURA_UNIVERSAL.md) antes de trasladar recursos o incorporar consumidores.

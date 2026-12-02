@@ -28,12 +28,12 @@ const CODE_RE = /^( {0,3})(?:([~]{3,}|[`]{3,}))[^\n]*\n[\s\S]*?^\1\2[~`]*[ \t]*$
 const IMPORT_RE = /^[ \t]*(?:import\s*\(\s*|import\s*(?:[^;\n"'()]+?\s+from\s*)?|export\s+[^;\n"']+?\s+from\s*)["']((?:\.{1,2})?\/[^"']+)["']/gm;
 // Archivos JS que contienen tablas de navegación cuyas rutas se resuelven respecto a `index.html`.
 const NAVIGATION_TABLES = {
-    'RESOURCES COURSE/portal/course-registry.js': 'href'
+    'RESOURCES COURSE/config/courses.js': 'href'
 };
 // Rutas de ejemplo esperadas en la plantilla de documentación que solo generan advertencia y no error.
 const TEMPLATE_EXAMPLES = new Set([
-    'RESOURCES COURSE/plantilla/documentacion-template.html|docs-data.js',
-    'RESOURCES COURSE/plantilla/documentacion-template.html|../Modulo01/index.html'
+    'RESOURCES COURSE/templates/documentacion-template.html|docs-data.js',
+    'RESOURCES COURSE/templates/documentacion-template.html|../Modulo01/index.html'
 ]);
 
 /**

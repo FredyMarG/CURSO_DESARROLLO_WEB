@@ -552,7 +552,7 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 
 ### Rediseño del portal principal — Menú lateral retráctil y escalable (2026-12-01)
 
-- **Alcance:** mejora arquitectónica de navegación y escalabilidad sobre [index.html](../../index.html), el histórico `portal/style.css`, [app.js](../../RESOURCES%20COURSE/portal/app.js) y [browser-smoke.cjs](../../scripts/browser-smoke.cjs), sin modificar el interior de los cursos ni iniciar `HTML y CSS`.
+- **Alcance:** mejora arquitectónica de navegación y escalabilidad sobre [index.html](../../index.html), el histórico `portal/style.css`, [app.js](../../RESOURCES%20COURSE/js/portal.js) y [browser-smoke.cjs](../../scripts/browser-smoke.cjs), sin modificar el interior de los cursos ni iniciar `HTML y CSS`.
 - **Cambios principales:**
   - Sustituida la ruta horizontal (`.learning-path`) por un menú lateral izquierdo retráctil (`#portalSidebar`) dividido en **Cabecera** (marca + botón `#sidebarToggleBtn`), **Ruta de aprendizaje** (`Paso 0`–`Paso 5`) y **Accesos generales** (`Ejercicios`, `Proyectos`), generado dinámicamente desde `PORTAL_NAV_ITEMS` en `app.js`.
   - Estado expandido (`280 px`) conservando las tarjetas originales (fondo oscuro, barra superior de color, `.step-num`, iconos SVG locales y descripción, sin flechas) y estado contraído (`76 px`) con mini tarjetas cuadradas de `48 × 48 px`, indicadores `JR`/`MID`/`MASTER` y *tooltip* flotante accesible.
@@ -639,3 +639,20 @@ El piloto Git continúa como único curso activo. La ejecución remota 468477657
 ## Optimización sobre la base `412a075`
 
 IA ejecutora y técnica. La base de referencia tenía 187 archivos y 880.284 bytes de CSS. La optimización deja 186 archivos, 801.574 bytes de CSS y una sola definición de Outfit. Chrome en Windows completó 1.455 comprobaciones, incluidas 56 comparaciones de estilos en siete anchos, con cero fallos, errores de navegador y recursos locales faltantes. El [registro de auditoría](AUDITORIAS.md) documenta el inventario, la prueba temporal y las tareas abiertas. La V1.0 universal continúa en validación.
+
+## Simplificación definitiva de la infraestructura V1.0 (2026-12-02)
+
+- **Estado:** **Cierre técnico de la infraestructura universal V1.0 sobre `main` (`GIT y GITHUB` como único curso activo, sin iniciar nuevos cursos).**
+- **Estructura consolidada en `RESOURCES COURSE/`:**
+  - `css/academy.css`: hoja única (`801.574` bytes, `13.954` líneas, `0` `@import`, `1` `@font-face` Outfit).
+  - `js/`: `academy.js` (consolida `progress-manager`, `course-resume`, `course-hud`, `academy-panel`, `course-polish`), `slides.js` (consolida `slides-engine`, `course-deck`), `documentation.js` (consolida `academy-docs`, `docs-switcher`), `portal.js` y `docs-data-generator.js` (CLI).
+  - `config/`: `courses.js` (ex `course-registry.js`), `catalog.json` (`47` entradas Git), `coverage-matrix.json`.
+  - `templates/`: `course.html`, `module.html`, `documentation.html`, `practice.html`, `docs-example.js`, `guia-apuntes-template.md`.
+- **Comparación antes vs después (`7afb926` → simplificación V1.0):** `186` → `180` archivos totales; `13` → `5` archivos JS en `RESOURCES COURSE/js/`; `1` CSS único conservado (`801.574` bytes).
+- **Validaciones locales ejecutadas:**
+  - `node scripts/check-links.cjs`: `150` archivos, `1.108` comprobaciones, `0` errores, `0` advertencias.
+  - `node scripts/validate-catalog.cjs`: `47` entradas (`13` doc, `25` ej., `9` proy.), `0` errores, `0` advertencias.
+  - `node scripts/check-frontend-syntax.cjs`: `50` JS, `11` JSON, `0` errores.
+  - Suites Node.js: `validators.test.cjs` (**`15/15`**), `academy.test.cjs` (**`5/5`**, incluye prueba de reutilización FASE 09), `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `git-labs.test.cjs` (**`46/46`** fuera de sandbox).
+  - `node scripts/git-pilot-audit.cjs`: `113` archivos, `affected: 0`.
+  - `node scripts/browser-smoke.cjs --git`: **`1.399/1.399`** comprobaciones en Chrome (`0` fallos, `0` errores de navegador, `0` recursos locales faltantes, reflujo `320`–`1920` px y plantillas en `RESOURCES COURSE/templates/`).

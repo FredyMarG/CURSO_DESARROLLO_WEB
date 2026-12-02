@@ -146,3 +146,8 @@ Por decisión del propietario, Git y GitHub queda como único curso activo. Se s
 ## Optimización de la hoja única y persistencia de lectura
 
 Se conserva el orden local de etiquetas y tarjetas donde afecta al portal y al lector. Las copias equivalentes de tokens tecnológicos y controles del lector se agrupan por ámbito. Outfit conserva una sola definición local y el título del lector conserva el peso efectivo de la definición histórica. La persistencia de lectura reside en el motor de diapositivas, que usa la clave histórica de Git o la clave explícita de otro módulo. La interfaz del módulo invoca esa operación sin duplicar la lógica de almacenamiento. Véase [la auditoría IU-009 a IU-013](AUDITORIAS.md).
+
+## D-024 — Simplificación definitiva de `RESOURCES COURSE/` V1.0 (2026-12-02)
+
+- **Decisión:** consolidar los `13` scripts previos (`academy/`, `portal/`, `plantilla/`) en `RESOURCES COURSE/js/` (`academy.js`, `slides.js`, `documentation.js`, `portal.js`, `docs-data-generator.js`), centralizar la configuración en `RESOURCES COURSE/config/` (`courses.js`, `catalog.json`, `coverage-matrix.json`) y unificar las plantillas en `RESOURCES COURSE/templates/` (`course.html`, `module.html`, `documentation.html`, `practice.html`), manteniendo `RESOURCES COURSE/css/academy.css` como única hoja de estilos.
+- **Justificación:** reduce la complejidad estructural de `186` a `180` archivos totales sin perder ninguna funcionalidad de `GIT y GITHUB/`, aislando progreso y configuración por curso para futuras ampliaciones.

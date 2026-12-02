@@ -10,10 +10,9 @@
     <title>📚 Apuntes Completos — Nivel | Curso Desarrollo Web</title>
     <!-- El ejemplo local aporta catálogo y Markdown antes del lector compartido. -->
     <script src="docs-example.js" defer></script>
-    <script src="academy-docs.js" defer></script>
+    <script src="../js/documentation.js" defer></script>
     <!-- El selector lee los centros publicados y completa los controles de navegación. -->
-    <script src="../portal/course-registry.js" defer></script>
-    <script src="docs-switcher.js" defer></script>
+    <script src="../config/courses.js" defer></script>
     <link rel="stylesheet" href="../css/academy.css">
 </head>
 <body>
@@ -35,7 +34,7 @@
         <main class="reader">
             <div class="reader-head">
                 <h1 id="docTitle">Selecciona un apunte</h1>
-                <a id="moduleBtn" class="btn" href="modulo-template.html">🎯 Ir al Módulo</a>
+                <a id="moduleBtn" class="btn" href="module.html">🎯 Ir al Módulo</a>
             </div>
             <div id="docContent" class="md-body"></div>
         </main>
