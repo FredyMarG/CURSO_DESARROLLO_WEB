@@ -537,3 +537,8 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] `IU-006` Consolidar las 33 hojas de estilos en `RESOURCES COURSE/css/academy.css`, actualizar 57 vistas y validar los ámbitos, los temas, el menú y los recursos locales en Chrome.
 - [x] `IU-007` Usar un lector Markdown común en Git y en la plantilla con datos locales. Conservar la prueba de plantilla y la cobertura compartida en CI.
 - [x] `IU-008` Derivar los apuntes de los 13 módulos desde el registro, admitir práctica declarativa y probar en Chrome el índice y la reanudación de la plantilla.
+- [x] `IU-009` Inventariar y consolidar bloques idénticos de la hoja única. Conservar la precedencia demostrada por Chrome y unificar las definiciones de Outfit.
+- [x] `IU-010` Retirar el adaptador de tema sin consumidores. Compartir la persistencia del motor de diapositivas y migrar los selectores reutilizables de la plantilla de práctica.
+- [x] `IU-011` Comprobar las rutas de práctica del registro y el catálogo. Documentar el alta de módulos y actividades y recorrer la plantilla con cuatro configuraciones de práctica.
+- [ ] `IU-012` Completar las rúbricas, correctores y un itinerario multinivel de prueba. Consolidar las secuencias de práctica todavía repetidas en Git y comprobar cada ruta con el HUD y los índices.
+- [ ] `IU-013` Completar capturas, interacción visual y accesibilidad manual pendientes. Verificar la CI correspondiente al SHA elegido para cierre. El detalle de las pruebas locales está en [AUDITORIAS.md](AUDITORIAS.md).

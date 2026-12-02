@@ -1,9 +1,8 @@
 /**
  * ============================================================================
- * TRANSFORMADOR DE INTERFAZ UNIFICADA ESTILO JUNIOR LEVEL (ARRAYS)
- * Convierte automáticamente los módulos de HTML/CSS, JS Mid y JS Master
- * al formato: .jr-top-nav -> .jr-hero -> #jrDocSlides -> .jr-main-grid -> .jr-console-panel
- * Documentación línea por línea en español.
+ * INTERFAZ COMPARTIDA DEL MÓDULO
+ * Compone cabecera, teoría, guía, práctica y evaluación a partir del HTML.
+ * Usa el registro local para navegar y el motor de diapositivas para guardar la lectura.
  * ============================================================================
  */
 (function () {
@@ -159,7 +158,7 @@
             gitFinish.textContent = 'Completar lectura';
             nextBtn.after(gitFinish);
             gitFinish.addEventListener('click', () => {
-                if (recordGitReading(true)) gitFinish.textContent = 'Lectura completada';
+                if (recordReading(true)) gitFinish.textContent = 'Lectura completada';
             });
         }
         let cur = 0; // Declara e inicializa variable local
@@ -173,24 +172,12 @@
             if (gitFinish) gitFinish.hidden = cur !== panes.length - 1;
         }
         /** Registra que el estudiante navegó por la teoría en el mismo historial que usa el cuestionario. */
-        function recordGitReading(complete = false) {
-            if (!fixedGitTheme) return false;
-            try {
-                // El motor anterior ya usa la ruta corta. Conservarla permite leer también el puntaje existente.
-                const reports = JSON.parse(localStorage.getItem('curso_web_progress') || '{}');
-                if (!reports || typeof reports !== 'object' || Array.isArray(reports)) return false;
-                const key = rawFolder + '/index.html';
-                reports[key] = { ...reports[key], readingVisited: true };
-                if (complete) reports[key].readingCompleted = true;
-                localStorage.setItem('curso_web_progress', JSON.stringify(reports));
-                return true;
-            } catch {
-                // El bloqueo de almacenamiento deja disponibles los controles de lectura.
-                return false;
-            }
+        function recordReading(complete = false) {
+            if (!fixedGitTheme && !body.dataset.courseProgressKey) return false; // Graba solo para módulos registrados.
+            return window.AcademySlides?.recordReading(complete) ?? false; // Comparte la persistencia del motor de diapositivas.
         }
-        prevBtn.addEventListener('click', () => { showSlide(cur - 1); recordGitReading(); logConsole(`⬅ Diapositiva ${cur + 1}/${panes.length}`); });
-        nextBtn.addEventListener('click', () => { showSlide(cur + 1); recordGitReading(); logConsole(`➡ Diapositiva ${cur + 1}/${panes.length}`); });
+        prevBtn.addEventListener('click', () => { showSlide(cur - 1); recordReading(); logConsole(`⬅ Diapositiva ${cur + 1}/${panes.length}`); });
+        nextBtn.addEventListener('click', () => { showSlide(cur + 1); recordReading(); logConsole(`➡ Diapositiva ${cur + 1}/${panes.length}`); });
         showSlide(0);
 
         // Visor integrado de la guía Markdown (.md) del módulo dentro de las diapositivas

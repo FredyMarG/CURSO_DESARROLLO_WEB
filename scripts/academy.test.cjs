@@ -16,6 +16,8 @@ const read = file => fs.readFileSync(file, 'utf8'); // El repositorio guarda có
 test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un ámbito válido', () => {
     const css = read(sheet); // Comprueba el CSS servido al navegador.
     assert.doesNotMatch(css, /^\s*@import\b/m); // Una sola petición entrega todos los estilos generales.
+    assert.equal([...css.matchAll(/@font-face\b/g)].length, 1); // Outfit se declara una sola vez.
+    assert.doesNotMatch(css, /["'](?:Academia Outfit|Outfit Git|Outfit HC)["']/); // Detecta alias tipográficos retirados.
     assert.equal(fs.existsSync(path.join(root, 'RESOURCES COURSE/assets/fonts/OFL-Outfit.txt')), true);
     const views = [
         ['index.html'], // Incluye la entrada del portal.
@@ -33,6 +35,17 @@ test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un
         assert.equal(links.length, 1, `Más de una hoja de estilos en ${file}`);
         const href = decodeURIComponent(links[0][1]); // Normaliza enlaces con espacios codificados.
         assert.equal(path.resolve(root, path.dirname(file), href), sheet, `Hoja ajena a la academia en ${file}`);
+    }
+});
+
+test('las rutas publicadas de práctica coinciden con el catálogo pedagógico', () => {
+    const shared = path.join(root, 'RESOURCES COURSE'); // Ambos inventarios se mantienen junto a sus consumidores.
+    const context = vm.createContext({ window: {} }); // Carga el registro clásico igual que el portal.
+    vm.runInContext(read(path.join(shared, 'portal', 'course-registry.js')), context);
+    const catalog = JSON.parse(read(path.join(shared, 'academy', 'catalog.json'))); // Lee los metadatos pedagógicos.
+    const registered = new Set(context.window.ACADEMY_PORTAL_REGISTRY.resources.map(item => item.href)); // Indexa destinos exactos.
+    for (const item of catalog.filter(item => item.type !== 'documentación')) {
+        assert.ok(registered.has(item.path), `El portal no registra ${item.path}`); // Los apuntes abren mediante el lector compartido.
     }
 });
 

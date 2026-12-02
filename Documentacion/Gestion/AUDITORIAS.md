@@ -1138,3 +1138,39 @@ Validación posterior de `IU-005`. `node scripts/browser-smoke.cjs --git` comple
 - **Validación** `node --test scripts/academy.test.cjs` comprobó ámbitos y los cinco acentos cromáticos. `node scripts/check-links.cjs` obtuvo 0 errores y 0 advertencias. `node scripts/git-pilot-audit.cjs` comprobó 113 archivos del piloto y 113 hashes distintos. El navegador verifica tres comprobaciones nuevas de la plantilla.
 - **Pendiente** El registro de temas y el lector local son reutilizables. La prueba de un curso temporal aún debe cubrir el itinerario completo, los motores de práctica y la acreditación de progreso. La revisión de accesibilidad manual y la comparación visual integral siguen abiertas en `IU-004`.
 - **Configuración de módulos** `IU-008` movió los vínculos de apuntes y temas al registro. Se retiró la práctica genérica que el piloto sustituía en los 13 módulos. Chrome detectó una referencia residual al selector de paleta eliminado. Tras retirarla, `node scripts/browser-smoke.cjs --git` completó 1.389 comprobaciones sin fallos, errores de navegador ni recursos locales ausentes. Los nuevos casos abrieron el módulo y la guía de ejemplo, y reanudaron la visita por clave de curso. `node --test scripts/academy.test.cjs` pasó 3/3, incluida la paridad entre los apuntes Git originales y el paquete local. La consolidación anterior `6f09519` fue aprobada por [GitHub Actions 46913540323](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46913540323).
+
+## Optimización de la infraestructura universal, 2 de diciembre de 2026
+
+IA ejecutora y técnica. Línea base `412a075409eada6ba651da7f01c378b9fc9609a6` con `main` limpio. Chrome completó 1.389 comprobaciones antes de la edición y la ejecución remota de ese SHA concluyó satisfactoriamente. [GitHub Actions 46919564717](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46919564717).
+
+| Identificador | Evidencia y corrección | Prueba y estado |
+| --- | --- | --- |
+| IU-009 | La hoja repetía el cuerpo de tokens tecnológicos, tarjetas, etiquetas y controles del lector bajo distintos ámbitos. Se agruparon los cuerpos equivalentes. La comparación detectó cambios de precedencia en documentación y una diferencia de peso efectivo. El lector conserva su posición en la cascada y el eje de peso 700 del alias histórico para el encabezado. Outfit se carga desde un único archivo local con licencia. | 56 comparaciones computadas en ocho vistas y siete anchos. Los seis fotogramas conservan sus trayectorias. Las secciones repetidas restantes requieren analizar precedencia antes de moverlas. |
+| IU-010 | `git grep` encontró referencias a `junior-theme.js` únicamente en el propio archivo y la documentación de gestión. Se retiró ese adaptador. La interfaz de teoría llama al motor de diapositivas para persistir la lectura y conservar las claves Git. Menú, paneles, rejilla y HUD migraron a sus clases `academy-*`. | Sintaxis y recorrido Chrome. La plantilla registra la lectura bajo su propia clave y verifica que el resto de registros siga igual. |
+| IU-011 | Portal y catálogo compartían destinos de práctica sin guardia de coherencia. La prueba comprueba que cada ruta de práctica del catálogo figure en el registro. El HUD acepta un índice declarado y el servidor de prueba configura cuatro actividades sobre la plantilla existente. | `academy.test.cjs` 4/4. Chrome recorre ejercicio, laboratorio, proyecto y evaluación con el tema CSS azul, cuatro ayudas y navegación de regreso al índice. El registro temporal solo existe durante la prueba. |
+| IU-012 | El HUD de Git incluye orden de ejercicios y evaluaciones, asociación de apuntes y transiciones particulares. La prueba temporal usa fichas sintéticas con ayudas y un módulo. | Abierto para un segundo itinerario multinivel con rúbricas, correctores y evidencia evaluada. |
+| IU-013 | La comparación computada cubre el estado inicial de cada vista, con fase de animación sincronizada. La primera matriz de capturas detectó diferencias en el módulo 01, el ejercicio 01 y la evaluación integradora. Se conservó en sus títulos el peso efectivo del alias de Git. Chrome abrió el portal, el lector Git y el módulo de plantilla con `file://` y la resolución de dominios externos bloqueada. | 56 de 56 pares de PNG idénticos por SHA-256 en ocho vistas, siete anchos y movimiento reducido. Abierto para accesibilidad manual, capturas de interacciones y aceptación del SHA de cierre. |
+
+| Medición | Base | Optimización |
+| --- | ---: | ---: |
+| Archivos versionados | 187 | 186 |
+| Directorios con archivos directos | 71 | 71 |
+| Hojas generales y uso de `@import` | 1 / 0 | 1 / 0 |
+| JavaScript en Resources | 14 | 13 |
+| Plantillas HTML / plantilla Markdown / JSON en Resources | 4 / 1 / 2 | 4 / 1 / 2 |
+| Líneas de CSS con contenido hasta el último cierre | 15.360 | 13.954 |
+| Bytes de CSS | 880.284 | 801.574 |
+| Bytes tras retirar comentarios y espacio exterior | 445.453 | 402.474 |
+| Reglas del CSSOM / reglas con selector | 2.086 / 2.000 | 1.896 / 1.813 |
+| Selectores de primer nivel de cada lista | 2.312 | 2.124 |
+| Propiedades expuestas por CSSOM | 23.253 | 21.818 |
+| Variables distintas en reglas de estilo | 120 | 120 |
+| Definiciones de fuente / animaciones | 4 / 6 | 1 / 6 |
+| Bloques por vista / bloques que incluyen módulos | 59 / 13 | 44 / 12 |
+| Copias de cuerpos de bloques por vista | 24 | 8 |
+
+`ACADEMY_REFERENCE_CSS` habilita el inventario y la comparación de Chrome. La cuenta de propiedades del CSSOM incluye las propiedades individuales que Chrome expone al expandir abreviaturas. Las copias se cuentan comparando el cuerpo de cada bloque superior por vista sin su selector exterior. El inventario no atribuye obsolescencia a un selector por carecer de coincidencias en una captura. Se conservaron los estados dependientes de interacción, medios, composición y simuladores. Ningún archivo de contenido de `GIT y GITHUB/` aparece en el diff.
+
+Se eliminó únicamente `junior-theme.js`. La persistencia de lectura se fusionó dentro del motor que ya escribía el avance. Se conservaron el catálogo y la matriz por sus usos pedagógicos, los scripts clásicos por la apertura local, y las plantillas por sus cuatro entradas diferenciadas. La [guía de arquitectura](INFRAESTRUCTURA_UNIVERSAL.md) describe las responsabilidades y las instrucciones de mantenimiento.
+
+La batería local completó 100 pruebas en `validators.test.cjs`, `academy.test.cjs`, `progress.test.cjs`, `git-course.test.cjs` y `git-labs.test.cjs`. El validador de enlaces comprobó 1.111 referencias con cero errores y advertencias. El catálogo registró 47 entradas y la sintaxis revisó 56 JavaScript y 11 JSON sin errores. La auditoría del piloto examinó 113 archivos y obtuvo `affected: 0`.

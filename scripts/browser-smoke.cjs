@@ -10,6 +10,8 @@ const ROOT = path.resolve(__dirname, '..');
 const BASE = '/curso/';
 const HARNESS = '/__browser_smoke__';
 const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
+// Una ruta local opcional permite comparar la hoja actual con una revisión anterior.
+const referenceCss = process.env.ACADEMY_REFERENCE_CSS;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -72,7 +74,7 @@ function capturePageErrors() {
   window.addEventListener('unhandledrejection', event => record(String(event.reason)));
 }
 
-async function visitCourse(visitGit) {
+async function visitCourse(visitGit, compareCss) {
   const checks = [];
   const frame = document.querySelector('iframe');
   const page = () => frame.contentDocument;
@@ -85,6 +87,7 @@ async function visitCourse(visitGit) {
   const consoleErrors = [];
   // Registra mediciones del navegador por navegación; no son umbrales de aprobación.
   const measurements = [];
+  const cssInventory = {};
   let failure = null;
   window.addEventListener('message', event => {
     if (event.source === browser() && event.origin === location.origin && event.data?.browserSmokeError) {
@@ -136,6 +139,109 @@ async function visitCourse(visitGit) {
     });
   };
 
+  async function compareStyles() {
+    const course = 'GIT y GITHUB/';
+    const routes = ['index.html?filter=git', ...[
+      'index.html', 'Fundamentos/01-introduccion-y-configuracion/index.html',
+      'Documentacion/index.html', 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html',
+      'Laboratorios/index.html', 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html',
+      'Evaluaciones/avanzado.html',
+    ].map(route => course + route)];
+    const selectors = 'body, header, main, h1, nav, button, .card, .tag, .git-card-label, nav a, pre';
+    const properties = ['color', 'backgroundColor', 'backgroundImage', 'borderTopColor',
+      'borderTopWidth', 'borderRadius', 'fontFamily', 'fontSize', 'fontWeight', 'marginTop',
+      'paddingTop', 'animationName', 'transitionDuration'];
+    // Los nombres anteriores de la misma fuente local son equivalentes en esta comparación.
+    const normalize = value => value.replace(/["']?(Academia Outfit|Outfit Git|Outfit HC)["']?(?:, Outfit)?/g, 'Outfit');
+    const widths = [320, 375, 390, 768, 1024, 1366, 1920];
+    // Chrome descarta declaraciones inválidas y expande abreviaturas al exponer las propiedades.
+    function inventory(sheet) {
+      const totals = { rules: 0, styleRules: 0, selectors: 0, properties: 0, variables: 0,
+        keyframes: 0, fonts: 0, viewBlocks: 0, moduleBlocks: 0, repeatedViewBodies: 0 };
+      const variables = new Set();
+      const bodies = new Set();
+      function inspect(rules, root = false) {
+        for (const rule of rules) {
+          totals.rules += 1;
+          if (rule.selectorText) {
+            totals.styleRules += 1;
+            totals.selectors += 1;
+            let depth = 0;
+            for (const char of rule.selectorText) {
+              if (char === '(' || char === '[') depth += 1;
+              if (char === ')' || char === ']') depth -= 1;
+              if (char === ',' && depth === 0) totals.selectors += 1;
+            }
+            if (root && rule.selectorText.includes('data-academy-view')) {
+              totals.viewBlocks += 1;
+              if (/data-academy-view~="module(?:-\d+)?"/.test(rule.selectorText)) totals.moduleBlocks += 1;
+              const body = rule.cssText.slice(rule.cssText.indexOf('{'));
+              if (bodies.has(body)) totals.repeatedViewBodies += 1;
+              bodies.add(body);
+            }
+          }
+          if (rule.type === 7) totals.keyframes += 1; // CSSKeyframesRule.
+          if (rule.type === 5) totals.fonts += 1; // CSSFontFaceRule.
+          if (rule.style) {
+            totals.properties += rule.style.length;
+            for (const property of rule.style) {
+              if (property.startsWith('--')) variables.add(property);
+            }
+          }
+          if (rule.cssRules) inspect(rule.cssRules);
+        }
+      }
+      inspect(sheet.cssRules, true);
+      totals.variables = variables.size;
+      return totals;
+    }
+    async function snapshots() {
+      const result = [];
+      for (const width of widths) {
+        frame.style.width = width + 'px';
+        await pending(35);
+        await page().fonts.ready;
+        // Sincroniza la fase de animación al comparar fondos y dimensiones.
+        for (const animation of page().getAnimations()) {
+          animation.pause();
+          animation.currentTime = 0;
+        }
+        const items = [...page().querySelectorAll(selectors)].map(node => {
+          const style = browser().getComputedStyle(node);
+          const rect = node.getBoundingClientRect();
+          return [node.tagName, rect.width, rect.height, ...properties.map(property => normalize(style[property]))];
+        });
+        result.push(items);
+      }
+      return result;
+    }
+    const differences = [];
+    for (const route of routes) {
+      await go(route);
+      const sheet = page().querySelector('link[rel="stylesheet"]');
+      if (!cssInventory.current) cssInventory.current = inventory(sheet.sheet);
+      const current = await snapshots();
+      await new Promise((resolve, reject) => {
+        sheet.onload = resolve;
+        sheet.onerror = reject;
+        sheet.href += '?reference=1';
+      });
+      if (!cssInventory.reference) cssInventory.reference = inventory(sheet.sheet);
+      const reference = await snapshots();
+      for (const [index, width] of widths.entries()) {
+        const label = 'CSS de referencia: ' + route + ' a ' + width + ' px';
+        const mismatch = current[index].findIndex((item, position) => JSON.stringify(item) !== JSON.stringify(reference[index][position]));
+        if (mismatch < 0 && current[index].length === reference[index].length) {
+          checks.push(label);
+        } else {
+          differences.push(label + ' | actual ' + JSON.stringify(current[index][mismatch]) +
+            ' | referencia ' + JSON.stringify(reference[index][mismatch]));
+        }
+      }
+    }
+    if (differences.length) throw new Error(differences.join('\n'));
+  }
+
   try {
     await go('index.html');
     await waitFor('El catálogo del portal no se cargó', () => links().length > 0);
@@ -186,12 +292,12 @@ async function visitCourse(visitGit) {
     check('Filtro Git: etiquetas de práctica y proyecto con Outfit y contorno transparente', labels.every(label => {
       if (!label) return false;
       const style = browser().getComputedStyle(label);
-      return style.fontFamily.includes('Academia Outfit') && style.fontWeight === '500' &&
+      return style.fontFamily.includes('Outfit') && style.fontWeight === '500' &&
         style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.borderTopStyle === 'solid' &&
         style.borderTopColor === style.color && style.borderTopWidth === '1px';
     }));
     check('Filtro Git: fuente local de etiquetas cargada',
-      [...page().fonts].some(font => font.family.includes('Academia Outfit') && font.status === 'loaded'));
+      [...page().fonts].some(font => font.family === 'Outfit' && font.status === 'loaded'));
 
     // Verifica sincronización de menú lateral, estado contraído (48x48), persistencia y cajón móvil.
     const sidebar = page().getElementById('portalSidebar');
@@ -276,22 +382,55 @@ async function visitCourse(visitGit) {
     check('Plantilla de índice: el enlace de reanudación empieza oculto',
       page().getElementById('courseResumeLink').hidden);
     await go('RESOURCES COURSE/plantilla/modulo-template.html');
+    const moduleProgress = () => JSON.parse(browser().localStorage.getItem('curso_web_progress') || '{}');
+    const otherModules = moduleProgress(); // Conserva la evidencia registrada por Git.
     check('Plantilla de módulo: el motor compartido permite avanzar',
       !page().getElementById('jrNextBtn').disabled);
     page().getElementById('jrMdToggleBtn').click();
     await waitFor('La plantilla de módulo no abrió su guía local',
       () => page().getElementById('jrMdBody').textContent.includes('Lectura local'));
     checks.push('Plantilla de módulo: guía local por configuración');
+    page().getElementById('jrMdToggleBtn').click();
+    const nextSlide = page().getElementById('jrNextBtn');
+    for (const slide of page().querySelectorAll('.slide')) {
+      if (!nextSlide.disabled) nextSlide.click();
+    }
+    const { ['plantilla/modulo-demostracion']: templateProgress, ...remainingProgress } = moduleProgress();
+    check('Plantilla de módulo: lectura registrada con clave independiente',
+      templateProgress?.readingVisited && JSON.stringify(remainingProgress) === JSON.stringify(otherModules));
     await go('RESOURCES COURSE/plantilla/curso-index-template.html');
     const resumeLink = page().getElementById('courseResumeLink');
     check('Plantilla de índice: visita y reanudación con clave de curso propia',
       !resumeLink.hidden && resumeLink.href.endsWith('/modulo-template.html') &&
       browser().localStorage.getItem('academy_plantilla_last_module') !== null);
+    // Recorre cuatro composiciones de la misma plantilla con el HUD real.
+    const storageBeforePractice = JSON.stringify(browser().localStorage);
+    await go('RESOURCES COURSE/plantilla/ejercicio-template.html?practica=ejercicio');
+    for (const kind of ['ejercicio', 'laboratorio', 'proyecto', 'evaluacion']) {
+      const hud = page().querySelector('.academy-hud');
+      check('Práctica temporal: plantilla y motor compartidos para ' + kind,
+        page().body.dataset.practiceKind === kind && hud &&
+        page().styleSheets.length === 1 && page().styleSheets[0].href.endsWith('/css/academy.css') &&
+        browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() === '#38bdf8');
+      const hints = [...page().querySelectorAll('.hc-hints-list details')];
+      hints[0].querySelector('summary').click();
+      check('Práctica temporal: pistas separadas para ' + kind,
+        hints.length === 4 && hints[0].open && !hints[3].open);
+      const next = [...hud.querySelectorAll('a')].find(link => link.textContent.startsWith('Siguiente:'));
+      if (next) await navigate(() => next.click());
+    }
+    const practiceIndex = [...page().querySelectorAll('.academy-hud a')]
+      .find(link => link.textContent === 'Índice del curso');
+    await navigate(() => practiceIndex.click());
+    check('Práctica temporal: regresa al índice y conserva el progreso de los cursos',
+      currentPath().endsWith('/curso-index-template.html') &&
+      JSON.stringify(browser().localStorage) === storageBeforePractice);
+    if (compareCss) await compareStyles();
     await pending(100);
   } catch (error) {
     failure = error.message;
   }
-  report.textContent = encodeURIComponent(JSON.stringify({ checks, consoleErrors, failure, measurements }));
+  report.textContent = encodeURIComponent(JSON.stringify({ checks, consoleErrors, failure, measurements, cssInventory }));
 }
 
 async function serve(request, response, failures) {
@@ -302,7 +441,7 @@ async function serve(request, response, failures) {
       response.end('<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">' +
         '<iframe title="Curso" style="border:0;width:1440px;height:800px"></iframe>' +
         '<pre id="report"></pre><script>(' + visitCourse.toString() + ')(' +
-        (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ')</script>');
+        (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ',' + Boolean(referenceCss) + ')</script>');
       return;
     }
 
@@ -318,6 +457,12 @@ async function serve(request, response, failures) {
       throw new Error('Ruta fuera del repositorio');
     }
     const ext = path.extname(file).toLowerCase();
+    if (referenceCss && relative.split(path.sep).join('/') === 'RESOURCES COURSE/css/academy.css' &&
+      searchParams.get('reference') === '1') {
+      response.setHeader('Content-Type', TYPES['.css']);
+      response.end(await readFile(referenceCss));
+      return;
+    }
     let body = ext === '.html'
       ? (await readFile(file, 'utf8')).replace(/<head\b[^>]*>/i, head =>
         head + '<script>(' + capturePageErrors.toString() + ')()</script>')
@@ -326,6 +471,20 @@ async function serve(request, response, failures) {
     if (relative === 'index.html' && searchParams.get('fixture') === 'registro') {
       body = body.replace(/(<script src="[^"]+course-registry\.js" defer><\/script>)/,
         '$1<script src="scripts/fixtures/portal-registry.js" defer></script>');
+    }
+    // Configura las cuatro prácticas con el HTML real y el mismo controlador de navegación.
+    if (relative.split(path.sep).join('/') === 'RESOURCES COURSE/plantilla/ejercicio-template.html') {
+      const labels = { ejercicio: 'Ejercicio', laboratorio: 'Laboratorio', proyecto: 'Proyecto', evaluacion: 'Evaluación' };
+      const kind = searchParams.get('practica');
+      if (Object.hasOwn(labels, kind)) {
+        const practiceRoute = name => 'plantilla/ejercicio-template.html?practica=' + name;
+        const sequence = Object.entries(labels).map(([name, label]) => ({ route: practiceRoute(name), label }));
+        body = body.replace('</head>', '<script>window.ACADEMY_HUD_SEQUENCE = ' + JSON.stringify(sequence) + ';</script></head>')
+          .replace(/data-hc-route="[^"]+"/, 'data-course-route="' + practiceRoute(kind) +
+            '" data-course-index="plantilla/curso-index-template.html" data-practice-kind="' + kind + '"')
+          .replace('data-tech="html"', 'data-tech="css"')
+          .replace('<h1>Título de la práctica</h1>', '<h1>' + labels[kind] + ' temporal</h1>');
+      }
     }
     response.setHeader('Content-Type', TYPES[ext] || 'application/octet-stream');
     response.end(body);
@@ -393,6 +552,7 @@ async function main() {
     }
     for (const check of report.checks) console.log('OK ' + check);
     if (report.failure) console.error('FALLO ' + report.failure);
+    if (referenceCss) console.log('Inventario CSS: ' + JSON.stringify(report.cssInventory));
     for (const failure of failures) console.error('Recurso local no disponible: ' + failure);
     for (const error of errors) console.error('Error de navegador: ' + error);
     console.log('Navegador: ' + browser);

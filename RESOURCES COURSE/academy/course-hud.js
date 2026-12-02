@@ -12,10 +12,10 @@
  *   1. Leer la secuencia de rutas desde `window.ACADEMY_HUD_SEQUENCE` o usar
  *      una secuencia vacía si el curso todavía no está configurado.
  *   2. Calcular rutas relativas exactas según la profundidad del documento.
- *   3. Renderizar `<nav class="hc-hud">` con iconos locales SVG compartidos.
+ *   3. Renderizar `<nav class="academy-hud">` con iconos locales SVG compartidos.
  *
  * Dependencias:
- *   - CSS: `RESOURCES COURSE/plantilla/academy-practice.css` (`.hc-hud`).
+ *   - CSS: `RESOURCES COURSE/css/academy.css` (`.academy-hud`).
  *   - Iconos: `RESOURCES COURSE/assets/icons/*.svg`.
  * ==========================================================================
  */
@@ -36,12 +36,13 @@
     const depth = currentRoute.split("/").length - 1; // Calcula niveles de subcarpeta hasta la raíz del curso.
     const coursePrefix = "../".repeat(depth); // Prefijo relativo hacia la carpeta raíz del curso actual.
     const repoPrefix = "../".repeat(depth + 1); // Prefijo relativo hacia la raíz del repositorio (`RESOURCES COURSE/`).
+    const courseIndex = body.dataset.courseIndex || "index.html"; // Permite ubicar el índice en una ruta propia del curso.
 
     const prev = idx > 0 ? sequence[idx - 1] : null; // Paso inmediatamente anterior en el itinerario.
     const next = idx < sequence.length - 1 ? sequence[idx + 1] : null; // Paso inmediatamente siguiente.
 
     const nav = document.createElement("nav"); // Crea el contenedor semántico de navegación progresiva.
-    nav.className = "hc-hud academy-hud"; // Reutiliza los estilos homologados definidos en academy-practice.css.
+    nav.className = "academy-hud"; // Usa las reglas compartidas de navegación en academy.css.
     nav.setAttribute("aria-label", "Navegación progresiva del módulo"); // Etiqueta accesible para lectores.
 
     // Crea un enlace HTML con icono SVG local opcional y etiqueta legible.
@@ -62,7 +63,7 @@
     };
 
     if (prev) nav.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
-    nav.appendChild(makeLink(`${coursePrefix}index.html`, "Índice del curso", sequence[idx].icon)); // Acceso al índice.
+    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, "Índice del curso", sequence[idx].icon)); // Acceso al índice configurado.
     if (next) nav.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
 
     body.appendChild(nav); // Inserta el HUD al final del cuerpo del documento.

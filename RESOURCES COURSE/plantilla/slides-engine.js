@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * MOTOR DE PRESENTACIONES INTERACTIVAS — HTML5 Y CSS3
+ * MOTOR DE PRESENTACIONES INTERACTIVAS
  * Controla navegación de diapositivas, modo guía, índice rápido, sonido,
  * laboratorio en vivo, saltos rápidos, quiz interactivo y copia de código.
  * Documentación pedagógica LÍNEA POR LÍNEA en español.
@@ -141,24 +141,40 @@
     }
 
     // Mezcla y guarda datos de avance (completado, puntaje de quiz) en localStorage
-    function saveProgress(patch) {
+    function saveProgress(patch, fromReadingControls = false) {
         try { // Inicia bloque protegido contra errores
             // Lee el registro previo guardado en el navegador
             const raw = localStorage.getItem('curso_web_progress');
             // Parsea el JSON existente o inicia un objeto vacío
             let stored;
-            try { stored = raw ? JSON.parse(raw) : null; } catch { stored = null; }
+            try { stored = raw ? JSON.parse(raw) : null; } catch (error) {
+                if (fromReadingControls) throw error; // El control de lectura respeta un historial que no puede interpretar.
+                stored = null; // Un cuestionario puede recuperar el historial y guardar un resultado nuevo.
+            }
+            if (fromReadingControls && stored !== null && (typeof stored !== 'object' || Array.isArray(stored))) return false;
             const data = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
             // Obtiene el identificador del módulo actual
             const key = getModuleKey();
             // Fusiona marca de tiempo actual, datos previos y los nuevos cambios
-            data[key] = { ...data[key], ...patch, updatedAt: Date.now() };
+            const timestamp = fromReadingControls ? {} : { updatedAt: Date.now() }; // La barra de lectura preserva la fecha de la evaluación anterior.
+            data[key] = { ...data[key], ...patch, ...timestamp };
             // Persiste el objeto actualizado en localStorage
             localStorage.setItem('curso_web_progress', JSON.stringify(data));
+            return true; // Permite confirmar la lectura desde los controles externos.
         } catch (_) {
             // Ignora errores si el navegador bloquea localStorage (ej. modo privado estricto)
+            return false;
         }
     }
+
+    // La interfaz de navegación comparte la clave y la persistencia del motor.
+    window.AcademySlides = {
+        recordReading(complete = false) {
+            const patch = { readingVisited: true }; // Registra lectura al cambiar de diapositiva.
+            if (complete) patch.readingCompleted = true; // Una acción explícita acredita que se terminó de leer.
+            return saveProgress(patch, true); // Conserva los datos anteriores del módulo y del resto del curso.
+        },
+    };
 
     // --- Construcción dinámica del modal de índice (Overview) ---
     if (overviewGrid) {

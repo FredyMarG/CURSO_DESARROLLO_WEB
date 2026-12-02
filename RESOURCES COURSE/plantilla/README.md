@@ -14,7 +14,7 @@ Guía única y centralizada para crear **cualquier curso, módulo, centro de doc
 | `plantilla/slides-engine.js` | Motor de diapositivas, `Modo Guía` / `Diapositivas`, índice rápido y atajos |
 | `plantilla/academy-docs.js` | Motor de lectura, búsqueda, índice de secciones y copia para los centros de documentación. |
 | `plantilla/docs-switcher.js` & `docs-data-generator.js` | Visor Markdown offline con búsqueda y generador de `docs-data.js` desde `apuntes/*.md` |
-| `academy/course-hud.js` | Barra progresiva secuencial (`window.ACADEMY_HUD_SEQUENCE` o secuencia por defecto) |
+| `academy/course-hud.js` | Barra progresiva que se monta cuando la ruta de la página figura en `window.ACADEMY_HUD_SEQUENCE` |
 | `academy/course-resume.js` | Persistencia de último módulo visitado (`data-course-module`, `data-course-resume-key`) |
 | `academy/catalog.json` | Catálogo único de documentación, ejercicios y proyectos validado por `scripts/validate-catalog.cjs` |
 | `portal/app.js` | Portal principal, menú lateral retráctil (`PORTAL_NAV_ITEMS`), búsqueda y filtros |
@@ -31,13 +31,14 @@ Guía única y centralizada para crear **cualquier curso, módulo, centro de doc
    ```powershell
    node "RESOURCES COURSE/plantilla/docs-data-generator.js" NUEVO_CURSO/Documentacion
    ```
-4. **Ejercicios, laboratorios, proyectos y evaluaciones.** Usa el ámbito de `ejercicio-template.html`, `css/academy.css` y `academy/course-hud.js`. La clase `.hc-horizontal-grid` compone el área de trabajo y `<details data-hc-solution>` mantiene el solucionario separado.
-5. **Catálogo, Portal y Pruebas:** registra las nuevas entradas en `RESOURCES COURSE/academy/catalog.json` (con `difficulty`: `Básico`, `Intermedio` o `Avanzado`), añádelas en `RESOURCES COURSE/portal/app.js` y verifica:
+4. **Ejercicios, laboratorios, proyectos y evaluaciones.** Parte de `ejercicio-template.html`. Cambia el rótulo y añade el contenido y los criterios de la modalidad. `.academy-horizontal-grid` distribuye las tarjetas y los cuatro bloques `<details>` mantienen las ayudas y el solucionario plegados. Ajusta las rutas a la profundidad de la página. Declara `data-course-route` con la ruta desde la raíz del curso y carga antes del HUD un script clásico con `window.ACADEMY_HUD_SEQUENCE`. Cada paso contiene `route`, `label` y opcionalmente `icon`. Si el índice tiene otra ruta dentro del curso, usa `data-course-index`.
+5. **Catálogo, portal y pruebas.** Registra los metadatos pedagógicos en `RESOURCES COURSE/academy/catalog.json` y las fichas del portal en `RESOURCES COURSE/portal/course-registry.js`. Usa la misma ruta de práctica en ambos y ejecuta estas comprobaciones.
    ```powershell
    node scripts/check-links.cjs
    node scripts/validate-catalog.cjs
    node scripts/check-frontend-syntax.cjs
-   node scripts/browser-smoke.cjs --git --htmlcss
+   node --test scripts/academy.test.cjs
+   node scripts/browser-smoke.cjs --git
    ```
 
 ## Adoptar el estándar en un curso

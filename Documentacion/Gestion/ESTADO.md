@@ -635,3 +635,7 @@ IA ejecutora y técnica. Base local `a3ffe736031ad029369f92715d4beabb605474f9`, 
 El piloto Git continúa como único curso activo. La ejecución remota 46847765776 falló sobre la base remota. La cobertura obligatoria para el cierre universal continúa abierta. Véanse el [contrato e inventario](INFRAESTRUCTURA_UNIVERSAL.md) y las evidencias de `IU-001` a `IU-004` en [auditorías](AUDITORIAS.md).
 
 `IU-006` y `IU-007` concentran el CSS de 57 vistas en una sola ruta y activan el mismo lector Markdown para Git y la plantilla. Los 33 CSS anteriores y las rutas de inventario que cambiaron se conservan en el historial Git. El cierre global sigue sujeto a `IU-004`.
+
+## Optimización sobre la base `412a075`
+
+IA ejecutora y técnica. La base de referencia tenía 187 archivos y 880.284 bytes de CSS. La optimización deja 186 archivos, 801.574 bytes de CSS y una sola definición de Outfit. Chrome en Windows completó 1.455 comprobaciones, incluidas 56 comparaciones de estilos en siete anchos, con cero fallos, errores de navegador y recursos locales faltantes. El [registro de auditoría](AUDITORIAS.md) documenta el inventario, la prueba temporal y las tareas abiertas. La V1.0 universal continúa en validación.

@@ -4,6 +4,13 @@
  * data-academy-view en html. Los selectores anidados usan :where() para
  * limitar su alcance sin aumentar la especificidad. Las reglas compartidas
  * conservan el orden de la cascada de las vistas existentes. Los recursos gráficos y las fuentes son locales.
+ *
+ * Índice por precedencia
+ * 1. Tipografía local, propiedades animables y fotogramas.
+ * 2. Presentaciones, portal, lector, panel y estilos específicos del piloto.
+ * 3. Distribución, fondos, utilidades y controles de práctica por vista.
+ * 4. Tokens tecnológicos, etiquetas, tipografía de tarjetas y HUD.
+ * Las consultas de pantalla y accesibilidad acompañan al componente que ajustan.
  */
 
 @keyframes fadeSlideIn {
@@ -17,22 +24,6 @@
     font-style: normal; /* Aplica esta definición a los estilos tipográficos rectos. */
     font-weight: 300 800; /* Cubre los pesos delgado, regular, medio, seminegrita, negrita y extranegrita. */
     font-display: swap; /* Muestra texto de respaldo inmediato mientras termina de cargar la fuente local. */
-}
-
-@font-face {
-    font-family: "Outfit HC"; /* Nombre propio local para los rótulos, títulos y tarjetas de HTML y CSS. */
-    src: url("../assets/fonts/outfit-latin.woff2") format("woff2"); /* Carga la fuente compartida desde RESOURCES COURSE/assets/fonts sin depender de un curso particular. */
-    font-style: normal; /* Aplica a texto recto estándar. */
-    font-weight: 400 700; /* Cubre pesos desde regular (400) hasta negrita (700). */
-    font-display: swap; /* Muestra texto inmediato mientras termina la carga local. */
-}
-
-@font-face {
-    font-family: "Outfit Git"; /* Conserva el nombre esperado por el curso Git consumiendo la fuente centralizada. */
-    src: url("../assets/fonts/outfit-latin.woff2") format("woff2"); /* Copia única en RESOURCES COURSE. */
-    font-style: normal; /* Aplica esta cara a los rótulos en letra recta. */
-    font-weight: 400 700; /* Cubre desde texto normal hasta los rótulos en negrita. */
-    font-display: swap; /* Evita texto invisible prolongado durante la carga local. */
 }
 
 @property --academy-glow-x {
@@ -57,14 +48,6 @@
     to { --academy-border-angle: 360deg; } /* Completa la vuelta sin discontinuidad. */
 }
 
-@font-face {
-    font-family: "Academia Outfit"; /* Identifica la copia local de la fuente variable. */
-    src: url("../assets/fonts/outfit-latin.woff2") format("woff2"); /* Funciona sin conexión desde RESOURCES COURSE/assets/fonts/. */
-    font-style: normal; /* Usa la variante recta de la referencia. */
-    font-weight: 400 700; /* Admite pesos variables de lectura y énfasis. */
-    font-display: swap; /* Muestra una alternativa mientras carga la fuente. */
-}
-
 @keyframes jrFade { /* Definición de animación por fotogramas clave */
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
@@ -82,11 +65,8 @@
 
 /* slides-engine */
 :where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="laboratories"], [data-academy-view~="modulo-template"]) {
-    /* Importa el estándar visual de etiquetas identificativas, sin modificar sus colores. */
-
-
     /* ==========================================================================
-       MOTOR DE PRESENTACIONES INTERACTIVAS — HTML5 Y CSS3
+       MOTOR DE PRESENTACIONES INTERACTIVAS
        Estilos visuales glassmorphism, modo diapositivas, modo guía y laboratorio
        Documentación pedagógica LÍNEA POR LÍNEA en español
        ========================================================================== */
@@ -335,6 +315,9 @@
         font-weight: 800;
         line-height: 1.2;
         margin-bottom: 8px;
+    }
+    :where([data-git-module]) .slide-title:where(&, & *) {
+        font-variation-settings: "wght" 700; /* Mantiene el peso efectivo del título que usaba el alias de Git. */
     }
     /* Párrafo introductorio debajo del título de diapositiva */
     .slide-lead:where(&, & *) { color: var(--text-muted); font-size: 1.02rem; line-height: 1.6; }
@@ -3708,7 +3691,7 @@
     /* Cápsulas identificativas de la academia: misma geometría y tipografía, color heredado de cada categoría. */
 
     :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        font-family: "Academia Outfit", "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
+        font-family: "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
         font-size: .85rem !important; /* Repite el tamaño de Avanzado. */
         font-weight: 500 !important; /* Conserva el peso medio. */
         line-height: 1.4 !important; /* Mantiene la altura proporcional. */
@@ -5761,27 +5744,6 @@
             }
 }
 
-/* course-labels */
-:where([data-academy-view~="module"], [data-academy-view~="module-01"]) {
-    /* Cápsulas identificativas de la academia: misma geometría y tipografía, color heredado de cada categoría. */
-
-    :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        font-family: "Academia Outfit", "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
-        font-size: .85rem !important; /* Repite el tamaño de Avanzado. */
-        font-weight: 500 !important; /* Conserva el peso medio. */
-        line-height: 1.4 !important; /* Mantiene la altura proporcional. */
-        letter-spacing: normal !important; /* Respeta el espaciado de Outfit. */
-        padding: .12rem .55rem !important; /* Iguala el relleno interior. */
-        border: 1px solid currentColor !important; /* El borde hereda el color de la categoría. */
-        border-radius: 999px !important; /* Forma de cápsula. */
-        background: transparent !important; /* Elimina el fondo teñido antiguo. */
-        box-shadow: none !important; /* Evita resplandores adicionales. */
-        box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
-        max-inline-size: 100%; /* Permite ajustar rótulos a pantallas estrechas. */
-        overflow-wrap: anywhere; /* Evita desbordamientos por texto largo. */
-    }
-}
-
 /* 02-primer-repositorio-y-commits */
 :where([data-academy-view~="module-02"]) {
     /*
@@ -5874,7 +5836,7 @@
 }
 
 /* academy-card-labels */
-:where([data-academy-view~="exercise-03"], [data-academy-view~="exercise-09"], [data-academy-view~="exercise-12"], [data-academy-view~="documentation"], [data-academy-view~="exercise-19"]) {
+:where([data-academy-view~="documentation"]) {
     /* Componentes reutilizables de tarjetas y etiquetas. Los alias hc conservan compatibilidad. */
     /* Importa el fondo ambiental reutilizable del sistema de cursos. */
 
@@ -5883,7 +5845,7 @@
 
 
     :root:where(&, & *) {
-        --academy-label-font: "Outfit HC", system-ui, sans-serif; /* Fuente común de la academia. */
+        --academy-label-font: "Outfit", system-ui, sans-serif; /* Fuente común de la academia. */
         --hc-label-font: var(--academy-label-font); /* Pila tipográfica principal con respaldo del sistema. */
     }
 
@@ -6152,15 +6114,12 @@
 }
 
 /* git-label-font */
-:where([data-academy-view~="exercise-03"], [data-academy-view~="exercise-09"], [data-academy-view~="exercise-12"], [data-academy-view~="documentation"], [data-academy-view~="exercise-19"]) {
+:where([data-academy-view~="documentation"]) {
     /* Importa los componentes compartidos de tarjetas y etiquetas, y carga Outfit desde RESOURCES COURSE/assets/fonts/. */
 
 
-    /* Alias tipográfico compatible con las pruebas de navegador de Git y GitHub ('Outfit Git'). */
-
-
     :root:where(&, & *) {
-        --git-label-font: "Outfit Git", var(--academy-label-font, system-ui, sans-serif); /* Alias local hacia la fuente compartida. */
+        --git-label-font: "Outfit", var(--academy-label-font, system-ui, sans-serif); /* Alias local hacia la fuente compartida. */
     }
 
     /* Alias de cabecera y tarjeta hacia las clases compartidas de las reglas compartidas de tarjetas. */
@@ -6248,7 +6207,7 @@
                 --cyan: #38bdf8; /* Azul cian para acentos y subtítulos */
                 --text: #f1f5f9; /* Color de texto principal claro */
                 --muted: #94a3b8; /* Color de texto secundario igual que la descripción de tarjeta */
-                --sans: var(--git-label-font, "Outfit Git", system-ui, sans-serif); /* Tipografía principal local compartida con índice y laboratorio */
+                --sans: var(--git-label-font, "Outfit", system-ui, sans-serif); /* Tipografía principal local compartida con índice y laboratorio */
                 --mono: ui-monospace, SFMono-Regular, Consolas, monospace; /* Tipografía monoespaciada local offline */
             }
 
@@ -6525,6 +6484,7 @@
             .reader-head h1:where(&, & *) {
                 font-size: 1.7rem; /* Define la escala del contenido respecto al tamaño base de lectura. */
                 font-weight: 800; /* Expresa la jerarquía del estado o encabezado mediante el grosor de la letra. */
+                font-variation-settings: "wght" 700; /* Conserva el peso efectivo del lector cuando la familia local solo cubría hasta 700. */
                 color: #fff; /* Fija el color de primer plano para distinguir este texto o icono sobre su fondo. */
             }
 
@@ -6708,88 +6668,6 @@
                     white-space: normal; /* Permite envolver el título pese al ajuste de escritorio del selector común. */
                 }
             }
-}
-
-/* academy-card-labels */
-:where([data-academy-view~="project-06"]) {
-    /* Componentes reutilizables de tarjetas y etiquetas. Los alias hc conservan compatibilidad. */
-    /* Importa el fondo ambiental reutilizable del sistema de cursos. */
-
-
-    /* Carga local de la tipografía Outfit para eliminar dependencias externas de Google Fonts (HC-001). */
-
-
-    :root:where(&, & *) {
-        --academy-label-font: "Outfit HC", system-ui, sans-serif; /* Fuente común de la academia. */
-        --hc-label-font: var(--academy-label-font); /* Pila tipográfica principal con respaldo del sistema. */
-    }
-
-    /* Cabecera de tarjeta: título a la izquierda y cápsula de nivel a la derecha. */
-    :is(.hc-card-heading, .academy-card-heading):where(&, & *) {
-        display: flex; /* Distribuye título y etiqueta en una fila flexible. */
-        flex-wrap: wrap; /* Permite que la etiqueta pase abajo en pantallas muy estrechas. */
-        justify-content: space-between; /* Separa el título de la cápsula hacia los extremos. */
-        align-items: flex-start; /* Alinea la cápsula con la primera línea del título. */
-        gap: 0.5rem; /* Espacio uniforme entre título y etiqueta. */
-    }
-
-    :is(.hc-card-title, .academy-card-title):where(&, & *) {
-        font-family: var(--academy-label-font, var(--hc-label-font)); /* Aplica la tipografía local unificada. */
-        font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
-        color: #ffffff; /* Blanco de alto contraste sobre tarjetas oscuras. */
-    }
-
-    :is(.hc-card-heading, .academy-card-heading) > :is(.hc-card-title, .academy-card-title):where(&, & *) {
-        flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
-        min-inline-size: 0; /* Habilita el ajuste de palabras largas en contenedores flex. */
-        overflow-wrap: anywhere; /* Evita cortes horizontales en títulos extensos. */
-    }
-
-    :is(.hc-card-icon, .academy-card-icon):where(&, & *) {
-        display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
-        inline-size: 1em; /* Escala proporcionalmente al tamaño de fuente del título. */
-        block-size: 1em; /* Conserva relación cuadrada 1:1. */
-        vertical-align: -0.12em; /* Alinea ópticamente con la línea base del texto. */
-        margin-inline-end: 0.28em; /* Separa el icono del texto siguiente. */
-    }
-
-    :is(.hc-card-description, .academy-card-description):where(&, & *) {
-        font-family: var(--academy-label-font, var(--hc-label-font)); /* Mantiene coherencia tipográfica con la cabecera. */
-        color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
-    }
-
-    /* Cápsula identificativa homologada con el curso piloto Git y el portal principal. */
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-badge, .academy-badge), :is(.hc-exercise-badge, .academy-exercise-badge)):where(&, & *) {
-        display: inline-block; /* Ajusta el contorno exactamente al texto. */
-        flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-        font-family: var(--academy-label-font, var(--hc-label-font)) !important; /* Garantiza Outfit local en todas las insignias. */
-        font-size: 0.85rem !important; /* Escala uniforme de etiqueta. */
-        font-weight: 500 !important; /* Peso medio (500) diferenciado del título en negrita. */
-        line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
-        letter-spacing: normal !important; /* Espaciado natural de Outfit. */
-        text-transform: none !important; /* Conserva mayúsculas y minúsculas originales. */
-        padding: 0.12rem 0.55rem !important; /* Relleno compacto equivalente al estándar del portal. */
-        border: 1px solid currentColor !important; /* Contorno de 1 px del color del nivel o tecnología. */
-        border-radius: 999px !important; /* Extremos completamente redondeados. */
-        background: transparent !important; /* Fondo transparente como en las cápsulas del portal. */
-        box-shadow: none !important; /* Evita sombras decorativas que rompan la uniformidad. */
-        box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
-        max-inline-size: 100%; /* Limita etiquetas largas en pantallas de 320 px. */
-        overflow-wrap: anywhere; /* Permite envolver texto largo sin desbordar. */
-        color: var(--tech-accent-2, #38bdf8); /* Usa el color de la tecnología cuando no hay nivel asignado. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="fundamentos"]:where(&, & *) {
-        color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="intermedio"]:where(&, & *) {
-        color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="avanzado"]:where(&, & *) {
-        color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
-    }
 }
 
 /* 03-simulador-de-git-flow */
@@ -6978,27 +6856,6 @@
             }
 }
 
-/* course-labels */
-:where([data-academy-view~="module-02"]) {
-    /* Cápsulas identificativas de la academia: misma geometría y tipografía, color heredado de cada categoría. */
-
-    :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        font-family: "Academia Outfit", "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
-        font-size: .85rem !important; /* Repite el tamaño de Avanzado. */
-        font-weight: 500 !important; /* Conserva el peso medio. */
-        line-height: 1.4 !important; /* Mantiene la altura proporcional. */
-        letter-spacing: normal !important; /* Respeta el espaciado de Outfit. */
-        padding: .12rem .55rem !important; /* Iguala el relleno interior. */
-        border: 1px solid currentColor !important; /* El borde hereda el color de la categoría. */
-        border-radius: 999px !important; /* Forma de cápsula. */
-        background: transparent !important; /* Elimina el fondo teñido antiguo. */
-        box-shadow: none !important; /* Evita resplandores adicionales. */
-        box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
-        max-inline-size: 100%; /* Permite ajustar rótulos a pantallas estrechas. */
-        overflow-wrap: anywhere; /* Evita desbordamientos por texto largo. */
-    }
-}
-
 /* course-layout */
 :where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="portal"], [data-academy-view~="practice"], [data-academy-view~="assessment"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
     /* Importa el estándar visual de etiquetas identificativas, sin modificar sus colores. */
@@ -7153,437 +7010,6 @@
         .course-deck [data-course-slide]:not([hidden]):where(&, & *) {
             animation: none; /* Respeta la preferencia del sistema operativo. */
         }
-    }
-}
-
-/* course-labels */
-:where([data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
-    /* Cápsulas identificativas de la academia: misma geometría y tipografía, color heredado de cada categoría. */
-
-    :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        font-family: "Academia Outfit", "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
-        font-size: .85rem !important; /* Repite el tamaño de Avanzado. */
-        font-weight: 500 !important; /* Conserva el peso medio. */
-        line-height: 1.4 !important; /* Mantiene la altura proporcional. */
-        letter-spacing: normal !important; /* Respeta el espaciado de Outfit. */
-        padding: .12rem .55rem !important; /* Iguala el relleno interior. */
-        border: 1px solid currentColor !important; /* El borde hereda el color de la categoría. */
-        border-radius: 999px !important; /* Forma de cápsula. */
-        background: transparent !important; /* Elimina el fondo teñido antiguo. */
-        box-shadow: none !important; /* Evita resplandores adicionales. */
-        box-sizing: border-box; /* Incluye borde y relleno en el ancho. */
-        max-inline-size: 100%; /* Permite ajustar rótulos a pantallas estrechas. */
-        overflow-wrap: anywhere; /* Evita desbordamientos por texto largo. */
-    }
-}
-
-/* git-label-font */
-:where([data-academy-view~="project-06"]) {
-    /* Importa los componentes compartidos de tarjetas y etiquetas, y carga Outfit desde RESOURCES COURSE/assets/fonts/. */
-
-
-    /* Alias tipográfico compatible con las pruebas de navegador de Git y GitHub ('Outfit Git'). */
-
-
-    :root:where(&, & *) {
-        --git-label-font: "Outfit Git", var(--academy-label-font, system-ui, sans-serif); /* Alias local hacia la fuente compartida. */
-    }
-
-    /* Alias de cabecera y tarjeta hacia las clases compartidas de las reglas compartidas de tarjetas. */
-    .git-card-heading:where(&, & *) {
-        display: flex; /* Coloca el título a la izquierda y la cápsula a la derecha. */
-        flex-wrap: wrap; /* Conserva el título y la etiqueta completos cuando la fila es estrecha. */
-        justify-content: space-between; /* Lleva la cápsula al borde derecho sin fijar el ancho del título. */
-        align-items: flex-start; /* Alinea la cápsula con la primera línea de un título largo. */
-        gap: .5rem; /* Separa título y cápsula tanto en fila como al envolver. */
-    }
-
-    .git-card-title:where(&, & *) {
-        font-family: var(--git-label-font); /* Aplica la tipografía unificada. */
-        font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
-        color: #fff; /* Contraste alto sobre superficie oscura. */
-    }
-
-    .git-card-heading > .git-card-title:where(&, & *) {
-        flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
-        min-inline-size: 0; /* Habilita ajuste de palabras largas en flexbox. */
-        overflow-wrap: anywhere; /* Evita cortes horizontales en nombres extensos. */
-    }
-
-    .git-card-icon:where(&, & *) {
-        display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
-        inline-size: 1em; /* Escala proporcionalmente al tamaño del título. */
-        block-size: 1em; /* Conserva relación cuadrada 1:1. */
-        vertical-align: -.12em; /* Alinea ópticamente con el texto. */
-        margin-inline-end: .28em; /* Separa el icono del texto siguiente. */
-    }
-
-    .git-card-description:where(&, & *) {
-        font-family: var(--git-label-font); /* Mantiene coherencia tipográfica con la cabecera. */
-        color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
-    }
-
-    /* Cápsulas de Git con la misma geometría y borde que las reglas compartidas de tarjetas. */
-    :is(.git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        display: inline-block; /* Ajusta el contorno exactamente al texto. */
-        flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-        font-family: var(--git-label-font) !important; /* Garantiza Outfit local en todas las insignias. */
-        font-size: .85rem !important; /* Escala uniforme de etiqueta. */
-        font-weight: 500 !important; /* Peso medio diferenciado del título en negrita. */
-        line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
-        letter-spacing: normal !important; /* Espaciado natural de Outfit. */
-        text-transform: none !important; /* Conserva mayúsculas y minúsculas originales. */
-        padding: .12rem .55rem !important; /* Relleno compacto equivalente al estándar del portal. */
-        border: 1px solid currentColor !important; /* Contorno de 1 px del color del nivel o tecnología. */
-        border-radius: 999px !important; /* Extremos completamente redondeados. */
-        background: transparent !important; /* Fondo transparente como en las cápsulas del portal. */
-        box-shadow: none !important; /* Sin sombras decorativas que rompan la uniformidad. */
-        box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
-        max-inline-size: 100%; /* Limita etiquetas largas en pantallas de 320 px. */
-        overflow-wrap: anywhere; /* Permite envolver texto largo sin desbordar. */
-        color: var(--tech-accent-2, #fb923c); /* Color coral/ámbar por defecto cuando no hay nivel asignado. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="fundamentos"]:where(&, & *) {
-        color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="intermedio"]:where(&, & *) {
-        color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="avanzado"]:where(&, & *) {
-        color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
-    }
-}
-
-/* academy-card-labels */
-:where([data-academy-view~="project-03"]) {
-    /* Componentes reutilizables de tarjetas y etiquetas. Los alias hc conservan compatibilidad. */
-    /* Importa el fondo ambiental reutilizable del sistema de cursos. */
-
-
-    /* Carga local de la tipografía Outfit para eliminar dependencias externas de Google Fonts (HC-001). */
-
-
-    :root:where(&, & *) {
-        --academy-label-font: "Outfit HC", system-ui, sans-serif; /* Fuente común de la academia. */
-        --hc-label-font: var(--academy-label-font); /* Pila tipográfica principal con respaldo del sistema. */
-    }
-
-    /* Cabecera de tarjeta: título a la izquierda y cápsula de nivel a la derecha. */
-    :is(.hc-card-heading, .academy-card-heading):where(&, & *) {
-        display: flex; /* Distribuye título y etiqueta en una fila flexible. */
-        flex-wrap: wrap; /* Permite que la etiqueta pase abajo en pantallas muy estrechas. */
-        justify-content: space-between; /* Separa el título de la cápsula hacia los extremos. */
-        align-items: flex-start; /* Alinea la cápsula con la primera línea del título. */
-        gap: 0.5rem; /* Espacio uniforme entre título y etiqueta. */
-    }
-
-    :is(.hc-card-title, .academy-card-title):where(&, & *) {
-        font-family: var(--academy-label-font, var(--hc-label-font)); /* Aplica la tipografía local unificada. */
-        font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
-        color: #ffffff; /* Blanco de alto contraste sobre tarjetas oscuras. */
-    }
-
-    :is(.hc-card-heading, .academy-card-heading) > :is(.hc-card-title, .academy-card-title):where(&, & *) {
-        flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
-        min-inline-size: 0; /* Habilita el ajuste de palabras largas en contenedores flex. */
-        overflow-wrap: anywhere; /* Evita cortes horizontales en títulos extensos. */
-    }
-
-    :is(.hc-card-icon, .academy-card-icon):where(&, & *) {
-        display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
-        inline-size: 1em; /* Escala proporcionalmente al tamaño de fuente del título. */
-        block-size: 1em; /* Conserva relación cuadrada 1:1. */
-        vertical-align: -0.12em; /* Alinea ópticamente con la línea base del texto. */
-        margin-inline-end: 0.28em; /* Separa el icono del texto siguiente. */
-    }
-
-    :is(.hc-card-description, .academy-card-description):where(&, & *) {
-        font-family: var(--academy-label-font, var(--hc-label-font)); /* Mantiene coherencia tipográfica con la cabecera. */
-        color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
-    }
-
-    /* Cápsula identificativa homologada con el curso piloto Git y el portal principal. */
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-badge, .academy-badge), :is(.hc-exercise-badge, .academy-exercise-badge)):where(&, & *) {
-        display: inline-block; /* Ajusta el contorno exactamente al texto. */
-        flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-        font-family: var(--academy-label-font, var(--hc-label-font)) !important; /* Garantiza Outfit local en todas las insignias. */
-        font-size: 0.85rem !important; /* Escala uniforme de etiqueta. */
-        font-weight: 500 !important; /* Peso medio (500) diferenciado del título en negrita. */
-        line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
-        letter-spacing: normal !important; /* Espaciado natural de Outfit. */
-        text-transform: none !important; /* Conserva mayúsculas y minúsculas originales. */
-        padding: 0.12rem 0.55rem !important; /* Relleno compacto equivalente al estándar del portal. */
-        border: 1px solid currentColor !important; /* Contorno de 1 px del color del nivel o tecnología. */
-        border-radius: 999px !important; /* Extremos completamente redondeados. */
-        background: transparent !important; /* Fondo transparente como en las cápsulas del portal. */
-        box-shadow: none !important; /* Evita sombras decorativas que rompan la uniformidad. */
-        box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
-        max-inline-size: 100%; /* Limita etiquetas largas en pantallas de 320 px. */
-        overflow-wrap: anywhere; /* Permite envolver texto largo sin desbordar. */
-        color: var(--tech-accent-2, #38bdf8); /* Usa el color de la tecnología cuando no hay nivel asignado. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="fundamentos"]:where(&, & *) {
-        color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="intermedio"]:where(&, & *) {
-        color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="avanzado"]:where(&, & *) {
-        color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
-    }
-}
-
-/* git-label-font */
-:where([data-academy-view~="project-03"]) {
-    /* Importa los componentes compartidos de tarjetas y etiquetas, y carga Outfit desde RESOURCES COURSE/assets/fonts/. */
-
-
-    /* Alias tipográfico compatible con las pruebas de navegador de Git y GitHub ('Outfit Git'). */
-
-
-    :root:where(&, & *) {
-        --git-label-font: "Outfit Git", var(--academy-label-font, system-ui, sans-serif); /* Alias local hacia la fuente compartida. */
-    }
-
-    /* Alias de cabecera y tarjeta hacia las clases compartidas de las reglas compartidas de tarjetas. */
-    .git-card-heading:where(&, & *) {
-        display: flex; /* Coloca el título a la izquierda y la cápsula a la derecha. */
-        flex-wrap: wrap; /* Conserva el título y la etiqueta completos cuando la fila es estrecha. */
-        justify-content: space-between; /* Lleva la cápsula al borde derecho sin fijar el ancho del título. */
-        align-items: flex-start; /* Alinea la cápsula con la primera línea de un título largo. */
-        gap: .5rem; /* Separa título y cápsula tanto en fila como al envolver. */
-    }
-
-    .git-card-title:where(&, & *) {
-        font-family: var(--git-label-font); /* Aplica la tipografía unificada. */
-        font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
-        color: #fff; /* Contraste alto sobre superficie oscura. */
-    }
-
-    .git-card-heading > .git-card-title:where(&, & *) {
-        flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
-        min-inline-size: 0; /* Habilita ajuste de palabras largas en flexbox. */
-        overflow-wrap: anywhere; /* Evita cortes horizontales en nombres extensos. */
-    }
-
-    .git-card-icon:where(&, & *) {
-        display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
-        inline-size: 1em; /* Escala proporcionalmente al tamaño del título. */
-        block-size: 1em; /* Conserva relación cuadrada 1:1. */
-        vertical-align: -.12em; /* Alinea ópticamente con el texto. */
-        margin-inline-end: .28em; /* Separa el icono del texto siguiente. */
-    }
-
-    .git-card-description:where(&, & *) {
-        font-family: var(--git-label-font); /* Mantiene coherencia tipográfica con la cabecera. */
-        color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
-    }
-
-    /* Cápsulas de Git con la misma geometría y borde que las reglas compartidas de tarjetas. */
-    :is(.git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        display: inline-block; /* Ajusta el contorno exactamente al texto. */
-        flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-        font-family: var(--git-label-font) !important; /* Garantiza Outfit local en todas las insignias. */
-        font-size: .85rem !important; /* Escala uniforme de etiqueta. */
-        font-weight: 500 !important; /* Peso medio diferenciado del título en negrita. */
-        line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
-        letter-spacing: normal !important; /* Espaciado natural de Outfit. */
-        text-transform: none !important; /* Conserva mayúsculas y minúsculas originales. */
-        padding: .12rem .55rem !important; /* Relleno compacto equivalente al estándar del portal. */
-        border: 1px solid currentColor !important; /* Contorno de 1 px del color del nivel o tecnología. */
-        border-radius: 999px !important; /* Extremos completamente redondeados. */
-        background: transparent !important; /* Fondo transparente como en las cápsulas del portal. */
-        box-shadow: none !important; /* Sin sombras decorativas que rompan la uniformidad. */
-        box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
-        max-inline-size: 100%; /* Limita etiquetas largas en pantallas de 320 px. */
-        overflow-wrap: anywhere; /* Permite envolver texto largo sin desbordar. */
-        color: var(--tech-accent-2, #fb923c); /* Color coral/ámbar por defecto cuando no hay nivel asignado. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="fundamentos"]:where(&, & *) {
-        color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="intermedio"]:where(&, & *) {
-        color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="avanzado"]:where(&, & *) {
-        color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
-    }
-}
-
-/* tech-themes */
-:where([data-academy-view~="laboratories"], [data-academy-view~="modulo-template"], [data-academy-view~="documentation"], [data-academy-view~="curso-index-template"], [data-academy-view~="ejercicio-template"], [data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
-    /*
-     * Sistema centralizado de identidad cromática por tecnología (RESOURCES COURSE/css/academy.css).
-     * Separa los estilos estructurales (course-layout.css, portal/style.css) de los acentos de cada tecnología,
-     * diferenciando identidad tecnológica, niveles pedagógicos y estados semánticos de evaluación/progreso.
-     * Comentado línea por línea para mantenimiento y reutilización en cursos actuales y futuros.
-     */
-
-    /* Tokens globales compartidos de niveles pedagógicos y estados semánticos (independientes de la tecnología). */
-    :root:where(&, & *) {
-        /* Fondo principal azul noche profundo conservado en toda la plataforma. */
-        --platform-bg: #070a13;
-        /* Superficie translúcida de paneles y cabeceras. */
-        --platform-surface: rgba(16, 24, 42, 0.86);
-        /* Superficie sólida de tarjetas de módulos y prácticas. */
-        --platform-card: #111827;
-        /* Borde sutil uniforme para delimitar superficies sin saturar la vista. */
-        --platform-border: rgba(255, 255, 255, 0.14);
-        /* Color de nivel Fundamentos (verde claro legible). */
-        --level-fundamentos: #86efac;
-        /* Color de nivel Intermedio (azul claro legible). */
-        --level-intermedio: #93c5fd;
-        /* Color de nivel Avanzado (lavanda claro legible). */
-        --level-avanzado: #d8b4fe;
-        /* Estado semántico de acierto o completado (nunca debe confundirse con la tecnología). */
-        --state-ok: #10b981;
-        /* Estado semántico de advertencia o revisión pendiente. */
-        --state-warn: #f59e0b;
-        /* Estado semántico de error o respuesta incorrecta. */
-        --state-error: #ef4444;
-        /* Estado semántico informativo o foco de teclado. */
-        --state-info: #38bdf8;
-    }
-
-    /* Identidad Git y GitHub: naranja rojizo Git + neutros compatibles de GitHub. */
-    [data-tech="git"]:where(&, & *) {
-        /* Acento principal naranja rojizo característico de Git. */
-        --tech-accent: #f05032;
-        /* Acento secundario ámbar cálido para degradados y resaltes en texto oscuro. */
-        --tech-accent-2: #fb923c;
-        /* Tinte translúcido suave para fondos de etiquetas, citas y hover. */
-        --tech-accent-soft: rgba(240, 80, 50, 0.14);
-        /* Borde translúcido de acento para botones e insignias. */
-        --tech-accent-border: rgba(240, 80, 50, 0.42);
-        /* Neutro claro compatible con GitHub para texto sobre superficies oscuras. */
-        --tech-neutral: #f1f5f9;
-        /* Color de texto de alto contraste cuando se usa sobre fondo sólido del acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad HTML: naranja estándar para contenidos HTML del curso combinado HTML y CSS. */
-    [data-tech="html"]:where(&, & *) {
-        /* Acento principal naranja HTML5. */
-        --tech-accent: #f97316;
-        /* Acento secundario naranja claro de alto contraste. */
-        --tech-accent-2: #fb923c;
-        /* Tinte translúcido naranja. */
-        --tech-accent-soft: rgba(249, 115, 22, 0.14);
-        /* Borde translúcido naranja. */
-        --tech-accent-border: rgba(249, 115, 22, 0.42);
-        /* Color de texto de alto contraste sobre el acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad CSS: azul estándar para contenidos CSS del curso combinado HTML y CSS. */
-    [data-tech="css"]:where(&, & *) {
-        /* Acento principal azul CSS3. */
-        --tech-accent: #38bdf8;
-        /* Acento secundario azul cielo claro. */
-        --tech-accent-2: #7dd3fc;
-        /* Tinte translúcido azul. */
-        --tech-accent-soft: rgba(56, 189, 248, 0.14);
-        /* Borde translúcido azul. */
-        --tech-accent-border: rgba(56, 189, 248, 0.42);
-        /* Color de texto de alto contraste sobre el acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad JavaScript (Junior, Mid y Master): amarillo estándar. */
-    [data-tech="js"]:where(&, & *) {
-        /* Acento principal amarillo JavaScript. */
-        --tech-accent: #facc15;
-        /* Acento secundario amarillo suave. */
-        --tech-accent-2: #fde047;
-        /* Tinte translúcido amarillo. */
-        --tech-accent-soft: rgba(250, 204, 21, 0.14);
-        /* Borde translúcido amarillo. */
-        --tech-accent-border: rgba(250, 204, 21, 0.42);
-        /* Color de texto oscuro de alto contraste sobre amarillo. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad Node.js: verde estándar. */
-    [data-tech="node"]:where(&, & *) {
-        /* Acento principal verde Node.js. */
-        --tech-accent: #10b981;
-        /* Acento secundario verde esmeralda claro. */
-        --tech-accent-2: #34d399;
-        /* Tinte translúcido verde. */
-        --tech-accent-soft: rgba(16, 185, 129, 0.14);
-        /* Borde translúcido verde. */
-        --tech-accent-border: rgba(16, 185, 129, 0.42);
-        /* Color de texto oscuro sobre verde. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Referencias de diseño para tecnologías futuras (no implica creación de cursos ni carpetas todavía). */
-    [data-tech="ts"]:where(&, & *) { --tech-accent: #3178c6; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(49, 120, 198, 0.16); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="react"]:where(&, & *) { --tech-accent: #06b6d4; --tech-accent-2: #22d3ee; --tech-accent-soft: rgba(6, 182, 212, 0.15); --tech-accent-border: rgba(34, 211, 238, 0.45); --tech-on-accent: #070a13; }
-    [data-tech="angular"]:where(&, & *) { --tech-accent: #dd0031; --tech-accent-2: #fb7185; --tech-accent-soft: rgba(221, 0, 49, 0.16); --tech-accent-border: rgba(251, 113, 133, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="mongodb"]:where(&, & *) { --tech-accent: #10b981; --tech-accent-2: #34d399; --tech-accent-soft: rgba(16, 185, 129, 0.15); --tech-accent-border: rgba(52, 211, 153, 0.45); --tech-on-accent: #070a13; }
-    [data-tech="postgresql"]:where(&, & *) { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="docker"]:where(&, & *) { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
-
-    /* Puente unificado para presentaciones (las reglas de diapositivas) según la tecnología declarada en body[data-tech]. */
-    body[data-tech="html"]:where(&, & *) {
-        --primary: var(--tech-accent, #f97316); /* Naranja principal HTML5 para barra de progreso, acentos y botones. */
-        --primary-glow: rgba(249, 115, 22, 0.35); /* Resplandor naranja suave en controles activos. */
-        --accent: var(--tech-accent-2, #fb923c); /* Naranja claro legible sobre superficies oscuras. */
-        --indigo: #ea580c; /* Cierre cálido de degradados para mantener coherencia cromática HTML. */
-    }
-
-    body[data-tech="html"] .glow-1:where(&, & *) {
-        background: #f97316; /* Halo ambiental superior en naranja HTML. */
-    }
-
-    body[data-tech="html"] .glow-2:where(&, & *) {
-        background: #fb923c; /* Halo ambiental inferior en naranja claro HTML. */
-    }
-
-    body[data-tech="css"]:where(&, & *) {
-        --primary: var(--tech-accent, #38bdf8); /* Azul principal CSS3 para barra de progreso, acentos y botones. */
-        --primary-glow: rgba(56, 189, 248, 0.35); /* Resplandor azul suave en controles activos. */
-        --accent: var(--tech-accent-2, #7dd3fc); /* Azul cielo legible sobre superficies oscuras. */
-        --indigo: #0284c7; /* Azul profundo para cierre de degradados CSS. */
-    }
-
-    body[data-tech="css"] .glow-1:where(&, & *) {
-        background: #38bdf8; /* Halo ambiental superior en azul CSS. */
-    }
-
-    body[data-tech="css"] .glow-2:where(&, & *) {
-        background: #0284c7; /* Halo ambiental inferior en azul profundo CSS. */
-    }
-
-    body[data-tech="git"]:where(&, & *) {
-        --primary: var(--tech-accent, #f05032); /* Naranja rojizo Git para presentaciones que declaren data-tech="git". */
-        --primary-glow: rgba(240, 80, 50, 0.35); /* Resplandor coral suave. */
-        --accent: var(--tech-accent-2, #fb923c); /* Acento ámbar cálido legible. */
-        --indigo: #ea580c; /* Cierre de degradado coherente con Git. */
-    }
-
-    body[data-tech="js"]:where(&, & *) {
-        --primary: var(--tech-accent, #facc15); /* Amarillo JavaScript para presentaciones con data-tech="js". */
-        --primary-glow: rgba(250, 204, 21, 0.35); /* Resplandor amarillo suave. */
-        --accent: var(--tech-accent-2, #fde047); /* Amarillo claro legible. */
-        --indigo: #eab308; /* Cierre dorado para degradados. */
-    }
-
-    body[data-tech="node"]:where(&, & *) {
-        --primary: var(--tech-accent, #10b981); /* Verde Node.js para presentaciones con data-tech="node". */
-        --primary-glow: rgba(16, 185, 129, 0.35); /* Resplandor esmeralda suave. */
-        --accent: var(--tech-accent-2, #34d399); /* Verde claro legible. */
-        --indigo: #059669; /* Cierre esmeralda para degradados. */
     }
 }
 
@@ -7791,93 +7217,11 @@
     }
 }
 
-/* academy-card-labels */
-:where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="laboratories"], [data-academy-view~="modulo-template"], [data-academy-view~="curso-index-template"], [data-academy-view~="ejercicio-template"], [data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
-    /* Componentes reutilizables de tarjetas y etiquetas. Los alias hc conservan compatibilidad. */
-    /* Importa el fondo ambiental reutilizable del sistema de cursos. */
-
-
-    /* Carga local de la tipografía Outfit para eliminar dependencias externas de Google Fonts (HC-001). */
-
-
-    :root:where(&, & *) {
-        --academy-label-font: "Outfit HC", system-ui, sans-serif; /* Fuente común de la academia. */
-        --hc-label-font: var(--academy-label-font); /* Pila tipográfica principal con respaldo del sistema. */
-    }
-
-    /* Cabecera de tarjeta: título a la izquierda y cápsula de nivel a la derecha. */
-    :is(.hc-card-heading, .academy-card-heading):where(&, & *) {
-        display: flex; /* Distribuye título y etiqueta en una fila flexible. */
-        flex-wrap: wrap; /* Permite que la etiqueta pase abajo en pantallas muy estrechas. */
-        justify-content: space-between; /* Separa el título de la cápsula hacia los extremos. */
-        align-items: flex-start; /* Alinea la cápsula con la primera línea del título. */
-        gap: 0.5rem; /* Espacio uniforme entre título y etiqueta. */
-    }
-
-    :is(.hc-card-title, .academy-card-title):where(&, & *) {
-        font-family: var(--academy-label-font, var(--hc-label-font)); /* Aplica la tipografía local unificada. */
-        font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
-        color: #ffffff; /* Blanco de alto contraste sobre tarjetas oscuras. */
-    }
-
-    :is(.hc-card-heading, .academy-card-heading) > :is(.hc-card-title, .academy-card-title):where(&, & *) {
-        flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
-        min-inline-size: 0; /* Habilita el ajuste de palabras largas en contenedores flex. */
-        overflow-wrap: anywhere; /* Evita cortes horizontales en títulos extensos. */
-    }
-
-    :is(.hc-card-icon, .academy-card-icon):where(&, & *) {
-        display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
-        inline-size: 1em; /* Escala proporcionalmente al tamaño de fuente del título. */
-        block-size: 1em; /* Conserva relación cuadrada 1:1. */
-        vertical-align: -0.12em; /* Alinea ópticamente con la línea base del texto. */
-        margin-inline-end: 0.28em; /* Separa el icono del texto siguiente. */
-    }
-
-    :is(.hc-card-description, .academy-card-description):where(&, & *) {
-        font-family: var(--academy-label-font, var(--hc-label-font)); /* Mantiene coherencia tipográfica con la cabecera. */
-        color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
-    }
-
-    /* Cápsula identificativa homologada con el curso piloto Git y el portal principal. */
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-badge, .academy-badge), :is(.hc-exercise-badge, .academy-exercise-badge)):where(&, & *) {
-        display: inline-block; /* Ajusta el contorno exactamente al texto. */
-        flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-        font-family: var(--academy-label-font, var(--hc-label-font)) !important; /* Garantiza Outfit local en todas las insignias. */
-        font-size: 0.85rem !important; /* Escala uniforme de etiqueta. */
-        font-weight: 500 !important; /* Peso medio (500) diferenciado del título en negrita. */
-        line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
-        letter-spacing: normal !important; /* Espaciado natural de Outfit. */
-        text-transform: none !important; /* Conserva mayúsculas y minúsculas originales. */
-        padding: 0.12rem 0.55rem !important; /* Relleno compacto equivalente al estándar del portal. */
-        border: 1px solid currentColor !important; /* Contorno de 1 px del color del nivel o tecnología. */
-        border-radius: 999px !important; /* Extremos completamente redondeados. */
-        background: transparent !important; /* Fondo transparente como en las cápsulas del portal. */
-        box-shadow: none !important; /* Evita sombras decorativas que rompan la uniformidad. */
-        box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
-        max-inline-size: 100%; /* Limita etiquetas largas en pantallas de 320 px. */
-        overflow-wrap: anywhere; /* Permite envolver texto largo sin desbordar. */
-        color: var(--tech-accent-2, #38bdf8); /* Usa el color de la tecnología cuando no hay nivel asignado. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="fundamentos"]:where(&, & *) {
-        color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="intermedio"]:where(&, & *) {
-        color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="avanzado"]:where(&, & *) {
-        color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
-    }
-}
-
 /* academy-practice */
 :where([data-academy-view~="modulo-template"], [data-academy-view~="ejercicio-template"]) {
     /*
      * Hoja de estilos compartida para ejercicios, laboratorios, evaluaciones y proyectos de HTML y CSS.
-     * Reutiliza la tipografía local Outfit HC, el fondo ambiental unificado y los tokens de los tokens de tecnología
+     * Reutiliza Outfit local, el fondo ambiental y los tokens de tecnología
      * (naranja #f97316 para HTML y azul #38bdf8 para CSS). Comentada línea por línea.
      */
 
@@ -7932,7 +7276,7 @@
         justify-self: start; /* Ajusta al ancho del texto. */
     }
 
-    :is(.hc-practice-menu, .academy-practice-menu):where(&, & *) {
+    .academy-practice-menu:where(&, & *) {
         grid-column: 2; /* Coloca la botonera arriba a la derecha. */
         grid-row: 1; /* Comparte la fila superior con la insignia. */
         justify-self: end; /* Alinea los botones hacia el borde derecho. */
@@ -7942,7 +7286,7 @@
         gap: 8px; /* Separación uniforme entre botones. */
     }
 
-    :is(.hc-practice-menu, .academy-practice-menu) a:where(&, & *) {
+    .academy-practice-menu a:where(&, & *) {
         display: inline-flex; /* Alinea icono y texto en fila. */
         align-items: center; /* Centra verticalmente. */
         gap: 6px; /* Separa icono y etiqueta. */
@@ -7957,7 +7301,7 @@
         transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease; /* Suaviza hover. */
     }
 
-    :is(.hc-practice-menu, .academy-practice-menu) a:hover:where(&, & *) {
+    .academy-practice-menu a:hover:where(&, & *) {
         border-color: var(--hc-accent); /* Ilumina borde en naranja HTML o azul CSS. */
         background: var(--tech-accent-soft, rgba(249, 115, 22, 0.14)); /* Fondo suave de acento. */
         transform: translateY(-1px); /* Elevación sutil de 1 px. */
@@ -7979,7 +7323,7 @@
     }
 
     /* Tarjetas de contenido, simuladores, ejercicios y evaluaciones. */
-    :is(.hc-card-panel, .academy-card-panel):where(&, & *) {
+    .academy-card-panel:where(&, & *) {
         box-sizing: border-box; /* Incluye relleno y borde dentro del ancho/alto de tarjeta. */
         background: var(--hc-panel); /* Fondo oscuro translúcido. */
         border: 1px solid var(--hc-line); /* Borde de 1 px temático. */
@@ -7990,20 +7334,20 @@
         min-width: 0; /* Evita desbordamientos de rejillas internas. */
     }
 
-    :is(.hc-card-panel, .academy-card-panel) h2:where(&, & *) {
+    .academy-card-panel h2:where(&, & *) {
         margin: 0 0 12px; /* Separa el título del contenido de la tarjeta. */
         font-size: 1.25rem; /* Jerarquía clara de subsección. */
         color: #ffffff; /* Alto contraste. */
     }
 
-    :is(.hc-card-panel, .academy-card-panel) p:where(&, & *),
-    :is(.hc-card-panel, .academy-card-panel) li:where(&, & *) {
+    .academy-card-panel p:where(&, & *),
+    .academy-card-panel li:where(&, & *) {
         line-height: 1.65; /* Mejora legibilidad en párrafos técnicos y listas. */
         color: var(--hc-muted); /* Color legible sobre fondo oscuro. */
     }
 
     /* Distribución horizontal obligatoria para tarjetas de laboratorios y preguntas de evaluación. */
-    :is(.hc-horizontal-grid, .academy-horizontal-grid):where(&, & *) {
+    .academy-horizontal-grid:where(&, & *) {
         display: grid; /* Organiza laboratorios o bloques de preguntas en columnas horizontales. */
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); /* 2–3 columnas en escritorio y 1 en móvil. */
         gap: 18px; /* Separación constante entre tarjetas. */
@@ -8128,7 +7472,7 @@
     }
 
     /* HUD flotante inferior homologado con .ej-hud del curso Git. */
-    :is(.hc-hud, .academy-hud):where(&, & *) {
+    .academy-hud:where(&, & *) {
         position: fixed; /* Fijo al pie en escritorio para navegar entre actividades sin subir. */
         left: 50%; /* Centra horizontalmente. */
         bottom: 16px; /* Separa del borde inferior. */
@@ -8206,13 +7550,13 @@
         :is(.hc-practice-header, .academy-practice-header):where(&, & *) {
             grid-template-columns: 1fr; /* Una sola columna en pantallas estrechas. */
         }
-        :is(.hc-practice-menu, .academy-practice-menu):where(&, & *) {
+        .academy-practice-menu:where(&, & *) {
             grid-column: 1; /* Coloca la botonera debajo de la insignia. */
             grid-row: 2; /* Ubica entre insignia y título. */
             justify-self: start; /* Alinea a la izquierda en móvil. */
             justify-content: flex-start; /* Orden natural de lectura. */
         }
-        :is(.hc-hud, .academy-hud):where(&, & *) {
+        .academy-hud:where(&, & *) {
             position: static; /* Deja de flotar en móvil para no tapar formularios. */
             transform: none; /* Quita desplazamiento horizontal. */
             max-width: 100%; /* Ocupa el ancho disponible. */
@@ -8222,11 +7566,11 @@
 
     /* Respeta preferencia de movimiento reducido. */
     @media (prefers-reduced-motion: reduce) {
-        :is(.hc-practice-menu, .academy-practice-menu) a:where(&, & *),
+        .academy-practice-menu a:where(&, & *),
         :is(.hc-btn, .academy-btn):where(&, & *) {
             transition: none; /* Desactiva transiciones animadas. */
         }
-        :is(.hc-practice-menu, .academy-practice-menu) a:hover:where(&, & *),
+        .academy-practice-menu a:hover:where(&, & *),
         :is(.hc-btn, .academy-btn):hover:where(&, & *) {
             transform: none; /* Evita desplazamientos verticales. */
         }
@@ -8473,86 +7817,6 @@
     }
 }
 
-/* git-label-font */
-:where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="laboratories"], [data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
-    /* Importa los componentes compartidos de tarjetas y etiquetas, y carga Outfit desde RESOURCES COURSE/assets/fonts/. */
-
-
-    /* Alias tipográfico compatible con las pruebas de navegador de Git y GitHub ('Outfit Git'). */
-
-
-    :root:where(&, & *) {
-        --git-label-font: "Outfit Git", var(--academy-label-font, system-ui, sans-serif); /* Alias local hacia la fuente compartida. */
-    }
-
-    /* Alias de cabecera y tarjeta hacia las clases compartidas de las reglas compartidas de tarjetas. */
-    .git-card-heading:where(&, & *) {
-        display: flex; /* Coloca el título a la izquierda y la cápsula a la derecha. */
-        flex-wrap: wrap; /* Conserva el título y la etiqueta completos cuando la fila es estrecha. */
-        justify-content: space-between; /* Lleva la cápsula al borde derecho sin fijar el ancho del título. */
-        align-items: flex-start; /* Alinea la cápsula con la primera línea de un título largo. */
-        gap: .5rem; /* Separa título y cápsula tanto en fila como al envolver. */
-    }
-
-    .git-card-title:where(&, & *) {
-        font-family: var(--git-label-font); /* Aplica la tipografía unificada. */
-        font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
-        color: #fff; /* Contraste alto sobre superficie oscura. */
-    }
-
-    .git-card-heading > .git-card-title:where(&, & *) {
-        flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
-        min-inline-size: 0; /* Habilita ajuste de palabras largas en flexbox. */
-        overflow-wrap: anywhere; /* Evita cortes horizontales en nombres extensos. */
-    }
-
-    .git-card-icon:where(&, & *) {
-        display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
-        inline-size: 1em; /* Escala proporcionalmente al tamaño del título. */
-        block-size: 1em; /* Conserva relación cuadrada 1:1. */
-        vertical-align: -.12em; /* Alinea ópticamente con el texto. */
-        margin-inline-end: .28em; /* Separa el icono del texto siguiente. */
-    }
-
-    .git-card-description:where(&, & *) {
-        font-family: var(--git-label-font); /* Mantiene coherencia tipográfica con la cabecera. */
-        color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
-    }
-
-    /* Cápsulas de Git con la misma geometría y borde que las reglas compartidas de tarjetas. */
-    :is(.git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        display: inline-block; /* Ajusta el contorno exactamente al texto. */
-        flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-        font-family: var(--git-label-font) !important; /* Garantiza Outfit local en todas las insignias. */
-        font-size: .85rem !important; /* Escala uniforme de etiqueta. */
-        font-weight: 500 !important; /* Peso medio diferenciado del título en negrita. */
-        line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
-        letter-spacing: normal !important; /* Espaciado natural de Outfit. */
-        text-transform: none !important; /* Conserva mayúsculas y minúsculas originales. */
-        padding: .12rem .55rem !important; /* Relleno compacto equivalente al estándar del portal. */
-        border: 1px solid currentColor !important; /* Contorno de 1 px del color del nivel o tecnología. */
-        border-radius: 999px !important; /* Extremos completamente redondeados. */
-        background: transparent !important; /* Fondo transparente como en las cápsulas del portal. */
-        box-shadow: none !important; /* Sin sombras decorativas que rompan la uniformidad. */
-        box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
-        max-inline-size: 100%; /* Limita etiquetas largas en pantallas de 320 px. */
-        overflow-wrap: anywhere; /* Permite envolver texto largo sin desbordar. */
-        color: var(--tech-accent-2, #fb923c); /* Color coral/ámbar por defecto cuando no hay nivel asignado. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="fundamentos"]:where(&, & *) {
-        color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="intermedio"]:where(&, & *) {
-        color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="avanzado"]:where(&, & *) {
-        color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
-    }
-}
-
 /* git-portal */
 :where([data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
     /*
@@ -8589,7 +7853,7 @@
         /* El fondo ambiental se define en course-background.css. */
         /* Fija el color de texto base claro para todos los contenedores. */
         color: var(--git-text);
-        /* Aplica la tipografía local Outfit Git a todo el índice (títulos, ruta, botones y tarjetas). */
+        /* Aplica la tipografía local Outfit a todo el índice (títulos, ruta, botones y tarjetas). */
         font-family: var(--git-label-font);
         /* Garantiza que el fondo cubra al menos el 100% de la altura visible. */
         min-height: 100vh;
@@ -9188,7 +8452,7 @@
         --exercise-line: var(--tech-accent-border); /* Borde derivado de la tecnología activa. */
         --exercise-panel: #101827; /* Superficie de lectura consistente con Git. */
         --exercise-ink: #f1f5f9; /* Texto claro sobre fondo nocturno. */
-        font-family: "Outfit Git", "Outfit", system-ui, sans-serif; /* Fuente local con alternativas offline. */
+        font-family: "Outfit", system-ui, sans-serif; /* Fuente local con alternativas offline. */
     }
     .exercise-ui :is(.js-hero-header, .wrap, .contenedor-app):where(&, & *) {
         min-width: 0; /* Permite reducir contenedores sin ensanchar la ventana. */
@@ -9250,7 +8514,7 @@
 
 /* Laboratorios */
 :where([data-academy-view~="laboratories"]) {
-    /* El laboratorio adopta la tipografía Outfit Git y el diseño oscuro de tarjeta del índice y las guías. */
+    /* El laboratorio adopta la tipografía Outfit y el diseño oscuro de tarjeta del índice y las guías. */
     body.lab-page:where(&, & *),
     body.lab-page[data-tech="git"][data-theme]:where(&, & *) {
         --bg: #070a13; /* Fija el fondo azul noche profundo igual que el índice y el lector de guías. */
@@ -9264,7 +8528,7 @@
         --polish-bg-tint: var(--tech-accent-soft, rgba(240, 80, 50, 0.14)); /* Tiñe suavemente los bloques de resultado en coral Git. */
         background-color: var(--bg); /* Conserva el fondo de rejilla naranja de course-background.css sin sobrescribir background-image. */
         color: var(--text); /* Hereda el color claro principal en toda la vista del laboratorio. */
-        font-family: var(--git-label-font); /* Aplica Outfit Git a toda la página igual que en el índice y guías. */
+        font-family: var(--git-label-font); /* Aplica Outfit a toda la página igual que en el índice y guías. */
     }
 
     .lab-page .jr-app-shell:where(&, & *) {
@@ -9286,7 +8550,7 @@
     }
 
     .lab-page .git-card-label:where(&, & *) {
-        font-family: var(--git-label-font); /* Asegura Outfit Git incluso dentro de barras heredadas de módulos. */
+        font-family: var(--git-label-font); /* Asegura Outfit incluso dentro de barras heredadas de módulos. */
         color: #d8b4fe; /* Mantiene el contorno y texto violeta de la tarjeta de referencia. */
         background: transparent; /* Evita rellenos opacos heredados de insignias de módulos. */
         border: 1px solid currentColor; /* currentColor reutiliza el color calculado del texto para que el borde cambie con el acento. */
@@ -9294,7 +8558,7 @@
     }
 
     .lab-page :is(h1, h2, h3):where(&, & *) {
-        font-family: var(--git-label-font); /* Aplica Outfit Git a todos los encabezados de secciones y prácticas. */
+        font-family: var(--git-label-font); /* Aplica Outfit a todos los encabezados de secciones y prácticas. */
         color: #fff; /* Mantiene el blanco puro de los títulos en la tarjeta de referencia. */
     }
 
@@ -10343,176 +9607,6 @@
     }
 }
 
-/* Controles de documentación activados por el selector del centro. */
-:where([data-academy-view~="documentation-template"]) {
-    .topbar:where(&, & *) {
-        gap: 10px 14px !important;
-        padding: 10px 20px !important;
-    }
-    .topbar .brand:where(&, & *) {
-        flex-shrink: 0;
-    }
-    .topbar .title:where(&, & *) {
-        font-size: 0.98rem !important;
-        white-space: nowrap;
-    }
-    .topbar .btn:where(&, & *) {
-        padding: 6px 12px !important;
-        font-size: 0.82rem !important;
-        white-space: nowrap;
-    }
-    .docs-switcher:where(&, & *) {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        flex-wrap: wrap;
-        flex: 1 1 auto;
-    }
-    .docs-switch-pill:where(&, & *) {
-        font-family: var(--sans, "Outfit", system-ui, sans-serif);
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: var(--muted, #94a3b8);
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-        border-radius: 999px;
-        padding: 5px 10px;
-        text-decoration: none;
-        transition: all 0.2s ease;
-        white-space: nowrap;
-    }
-    .docs-switch-pill:hover:where(&, & *) {
-        color: #fff;
-        border-color: var(--primary);
-        background: color-mix(in srgb, var(--primary) 16%, transparent);
-    }
-    .docs-switch-pill.active:where(&, & *) {
-        color: var(--docs-on-primary, #070a13);
-        background: var(--primary);
-        border-color: var(--primary);
-        font-weight: 700;
-    }
-    /* Tipografía idéntica ('Fira Code') y contraste uniforme para índices en HTML, JS y Node */
-    .doc-item strong .doc-item-num:where(&, & *) {
-        display: inline-block;
-        font-family: "Fira Code", monospace !important;
-        font-size: 0.74rem !important;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        color: var(--primary) !important;
-        background: color-mix(in srgb, var(--primary) 14%, transparent);
-        border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
-        border-radius: 6px;
-        padding: 1px 6px;
-        margin-right: 6px;
-        vertical-align: middle;
-    }
-    .doc-item.active:where(&, & *) {
-        background: color-mix(in srgb, var(--primary) 14%, transparent) !important;
-        border-color: var(--primary) !important;
-    }
-    .doc-item.active strong .doc-item-num:where(&, & *) {
-        background: var(--primary) !important;
-        color: var(--docs-on-primary, #070a13) !important;
-        border-color: transparent;
-    }
-    .toc-num:where(&, & *) {
-        font-family: "Fira Code", monospace !important;
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: var(--primary);
-        margin-right: 6px;
-    }
-    .toc-link.lvl-3:where(&, & *) {
-        padding-left: 14px !important;
-        font-size: 0.78rem !important;
-    }
-    .toc-link.lvl-3 .toc-num:where(&, & *) {
-        font-size: 0.71rem;
-        opacity: 0.85;
-    }
-    .toc-link.active:where(&, & *) {
-        color: var(--primary) !important;
-        font-weight: 700;
-    }
-    /* Modo Enfoque: oculta barras laterales y expande el lector */
-    .layout.focus-mode:where(&, & *) {
-        grid-template-columns: 1fr !important;
-        max-width: 960px !important;
-    }
-    .layout.focus-mode .sidebar:where(&, & *),
-    .layout.focus-mode .toc:where(&, & *) {
-        display: none !important;
-    }
-    .reader-tools:where(&, & *) {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-    .read-time-badge:where(&, & *) {
-        font-family: "Fira Code", monospace;
-        font-size: 0.76rem;
-        color: var(--muted, #94a3b8);
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-        border-radius: 999px;
-        padding: 5px 10px;
-    }
-    /* Botón flotante ↑ Subir */
-    #backToTopDocs:where(&, & *) {
-        position: fixed;
-        right: 22px;
-        bottom: 22px;
-        z-index: 50;
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(10px);
-        transition: opacity 0.2s ease, transform 0.2s ease;
-        background: rgba(15, 23, 42, 0.92);
-        color: var(--primary);
-        border: 1px solid var(--primary);
-        border-radius: 999px;
-        padding: 9px 14px;
-        font-family: var(--sans, "Outfit", system-ui, sans-serif);
-        font-size: 0.82rem;
-        font-weight: 700;
-        cursor: pointer;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-    #backToTopDocs.visible:where(&, & *) {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
-    /* Contraste y acentos específicos para HTML & CSS (Azul + Naranja) y JS (Amarillo) */
-    .md-body code:not(pre code):where(&, & *) {
-        background: color-mix(in srgb, var(--primary) 14%, transparent) !important;
-        color: var(--primary) !important;
-    }
-    .md-body blockquote:where(&, & *) {
-        border-left-color: var(--primary) !important;
-        background: color-mix(in srgb, var(--primary) 10%, transparent) !important;
-    }
-    .md-body h2:where(&, & *) {
-        color: var(--primary) !important;
-    }
-    .md-body th:where(&, & *) {
-        background: color-mix(in srgb, var(--primary) 14%, transparent) !important;
-        color: var(--primary) !important;
-    }
-    .copy-btn:hover:where(&, & *) {
-        background: var(--primary) !important;
-        color: var(--docs-on-primary, #070a13) !important;
-    }
-    .docs-template-actions:where(&, & *) {
-        display: flex; /* Mantiene los accesos juntos en la cabecera. */
-        gap: 10px; /* Separa los enlaces de destino. */
-        flex-wrap: wrap; /* Deja saltar los accesos en pantallas estrechas. */
-    }
-}
-
 /* git-ui-utils */
 :where([data-academy-view~="project-02"], [data-academy-view~="documentation"]) {
     /* Importa el único fondo ambiental reutilizable del curso. */
@@ -10780,7 +9874,7 @@
 }
 
 /* Controles de documentación activados por el selector del centro. */
-:where([data-academy-view~="documentation"]) {
+:where([data-academy-view~="documentation-template"], [data-academy-view~="documentation"]) {
     .topbar:where(&, & *) {
         gap: 10px 14px !important;
         padding: 10px 20px !important;
@@ -10946,174 +10040,6 @@
         display: flex; /* Mantiene los accesos juntos en la cabecera. */
         gap: 10px; /* Separa los enlaces de destino. */
         flex-wrap: wrap; /* Deja saltar los accesos en pantallas estrechas. */
-    }
-}
-
-/* tech-themes */
-:where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="project-02"]) {
-    /*
-     * Sistema centralizado de identidad cromática por tecnología (RESOURCES COURSE/css/academy.css).
-     * Separa los estilos estructurales (course-layout.css, portal/style.css) de los acentos de cada tecnología,
-     * diferenciando identidad tecnológica, niveles pedagógicos y estados semánticos de evaluación/progreso.
-     * Comentado línea por línea para mantenimiento y reutilización en cursos actuales y futuros.
-     */
-
-    /* Tokens globales compartidos de niveles pedagógicos y estados semánticos (independientes de la tecnología). */
-    :root:where(&, & *) {
-        /* Fondo principal azul noche profundo conservado en toda la plataforma. */
-        --platform-bg: #070a13;
-        /* Superficie translúcida de paneles y cabeceras. */
-        --platform-surface: rgba(16, 24, 42, 0.86);
-        /* Superficie sólida de tarjetas de módulos y prácticas. */
-        --platform-card: #111827;
-        /* Borde sutil uniforme para delimitar superficies sin saturar la vista. */
-        --platform-border: rgba(255, 255, 255, 0.14);
-        /* Color de nivel Fundamentos (verde claro legible). */
-        --level-fundamentos: #86efac;
-        /* Color de nivel Intermedio (azul claro legible). */
-        --level-intermedio: #93c5fd;
-        /* Color de nivel Avanzado (lavanda claro legible). */
-        --level-avanzado: #d8b4fe;
-        /* Estado semántico de acierto o completado (nunca debe confundirse con la tecnología). */
-        --state-ok: #10b981;
-        /* Estado semántico de advertencia o revisión pendiente. */
-        --state-warn: #f59e0b;
-        /* Estado semántico de error o respuesta incorrecta. */
-        --state-error: #ef4444;
-        /* Estado semántico informativo o foco de teclado. */
-        --state-info: #38bdf8;
-    }
-
-    /* Identidad Git y GitHub: naranja rojizo Git + neutros compatibles de GitHub. */
-    [data-tech="git"]:where(&, & *) {
-        /* Acento principal naranja rojizo característico de Git. */
-        --tech-accent: #f05032;
-        /* Acento secundario ámbar cálido para degradados y resaltes en texto oscuro. */
-        --tech-accent-2: #fb923c;
-        /* Tinte translúcido suave para fondos de etiquetas, citas y hover. */
-        --tech-accent-soft: rgba(240, 80, 50, 0.14);
-        /* Borde translúcido de acento para botones e insignias. */
-        --tech-accent-border: rgba(240, 80, 50, 0.42);
-        /* Neutro claro compatible con GitHub para texto sobre superficies oscuras. */
-        --tech-neutral: #f1f5f9;
-        /* Color de texto de alto contraste cuando se usa sobre fondo sólido del acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad HTML: naranja estándar para contenidos HTML del curso combinado HTML y CSS. */
-    [data-tech="html"]:where(&, & *) {
-        /* Acento principal naranja HTML5. */
-        --tech-accent: #f97316;
-        /* Acento secundario naranja claro de alto contraste. */
-        --tech-accent-2: #fb923c;
-        /* Tinte translúcido naranja. */
-        --tech-accent-soft: rgba(249, 115, 22, 0.14);
-        /* Borde translúcido naranja. */
-        --tech-accent-border: rgba(249, 115, 22, 0.42);
-        /* Color de texto de alto contraste sobre el acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad CSS: azul estándar para contenidos CSS del curso combinado HTML y CSS. */
-    [data-tech="css"]:where(&, & *) {
-        /* Acento principal azul CSS3. */
-        --tech-accent: #38bdf8;
-        /* Acento secundario azul cielo claro. */
-        --tech-accent-2: #7dd3fc;
-        /* Tinte translúcido azul. */
-        --tech-accent-soft: rgba(56, 189, 248, 0.14);
-        /* Borde translúcido azul. */
-        --tech-accent-border: rgba(56, 189, 248, 0.42);
-        /* Color de texto de alto contraste sobre el acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad JavaScript (Junior, Mid y Master): amarillo estándar. */
-    [data-tech="js"]:where(&, & *) {
-        /* Acento principal amarillo JavaScript. */
-        --tech-accent: #facc15;
-        /* Acento secundario amarillo suave. */
-        --tech-accent-2: #fde047;
-        /* Tinte translúcido amarillo. */
-        --tech-accent-soft: rgba(250, 204, 21, 0.14);
-        /* Borde translúcido amarillo. */
-        --tech-accent-border: rgba(250, 204, 21, 0.42);
-        /* Color de texto oscuro de alto contraste sobre amarillo. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad Node.js: verde estándar. */
-    [data-tech="node"]:where(&, & *) {
-        /* Acento principal verde Node.js. */
-        --tech-accent: #10b981;
-        /* Acento secundario verde esmeralda claro. */
-        --tech-accent-2: #34d399;
-        /* Tinte translúcido verde. */
-        --tech-accent-soft: rgba(16, 185, 129, 0.14);
-        /* Borde translúcido verde. */
-        --tech-accent-border: rgba(16, 185, 129, 0.42);
-        /* Color de texto oscuro sobre verde. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Referencias de diseño para tecnologías futuras (no implica creación de cursos ni carpetas todavía). */
-    [data-tech="ts"]:where(&, & *) { --tech-accent: #3178c6; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(49, 120, 198, 0.16); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="react"]:where(&, & *) { --tech-accent: #06b6d4; --tech-accent-2: #22d3ee; --tech-accent-soft: rgba(6, 182, 212, 0.15); --tech-accent-border: rgba(34, 211, 238, 0.45); --tech-on-accent: #070a13; }
-    [data-tech="angular"]:where(&, & *) { --tech-accent: #dd0031; --tech-accent-2: #fb7185; --tech-accent-soft: rgba(221, 0, 49, 0.16); --tech-accent-border: rgba(251, 113, 133, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="mongodb"]:where(&, & *) { --tech-accent: #10b981; --tech-accent-2: #34d399; --tech-accent-soft: rgba(16, 185, 129, 0.15); --tech-accent-border: rgba(52, 211, 153, 0.45); --tech-on-accent: #070a13; }
-    [data-tech="postgresql"]:where(&, & *) { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="docker"]:where(&, & *) { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
-
-    /* Puente unificado para presentaciones (las reglas de diapositivas) según la tecnología declarada en body[data-tech]. */
-    body[data-tech="html"]:where(&, & *) {
-        --primary: var(--tech-accent, #f97316); /* Naranja principal HTML5 para barra de progreso, acentos y botones. */
-        --primary-glow: rgba(249, 115, 22, 0.35); /* Resplandor naranja suave en controles activos. */
-        --accent: var(--tech-accent-2, #fb923c); /* Naranja claro legible sobre superficies oscuras. */
-        --indigo: #ea580c; /* Cierre cálido de degradados para mantener coherencia cromática HTML. */
-    }
-
-    body[data-tech="html"] .glow-1:where(&, & *) {
-        background: #f97316; /* Halo ambiental superior en naranja HTML. */
-    }
-
-    body[data-tech="html"] .glow-2:where(&, & *) {
-        background: #fb923c; /* Halo ambiental inferior en naranja claro HTML. */
-    }
-
-    body[data-tech="css"]:where(&, & *) {
-        --primary: var(--tech-accent, #38bdf8); /* Azul principal CSS3 para barra de progreso, acentos y botones. */
-        --primary-glow: rgba(56, 189, 248, 0.35); /* Resplandor azul suave en controles activos. */
-        --accent: var(--tech-accent-2, #7dd3fc); /* Azul cielo legible sobre superficies oscuras. */
-        --indigo: #0284c7; /* Azul profundo para cierre de degradados CSS. */
-    }
-
-    body[data-tech="css"] .glow-1:where(&, & *) {
-        background: #38bdf8; /* Halo ambiental superior en azul CSS. */
-    }
-
-    body[data-tech="css"] .glow-2:where(&, & *) {
-        background: #0284c7; /* Halo ambiental inferior en azul profundo CSS. */
-    }
-
-    body[data-tech="git"]:where(&, & *) {
-        --primary: var(--tech-accent, #f05032); /* Naranja rojizo Git para presentaciones que declaren data-tech="git". */
-        --primary-glow: rgba(240, 80, 50, 0.35); /* Resplandor coral suave. */
-        --accent: var(--tech-accent-2, #fb923c); /* Acento ámbar cálido legible. */
-        --indigo: #ea580c; /* Cierre de degradado coherente con Git. */
-    }
-
-    body[data-tech="js"]:where(&, & *) {
-        --primary: var(--tech-accent, #facc15); /* Amarillo JavaScript para presentaciones con data-tech="js". */
-        --primary-glow: rgba(250, 204, 21, 0.35); /* Resplandor amarillo suave. */
-        --accent: var(--tech-accent-2, #fde047); /* Amarillo claro legible. */
-        --indigo: #eab308; /* Cierre dorado para degradados. */
-    }
-
-    body[data-tech="node"]:where(&, & *) {
-        --primary: var(--tech-accent, #10b981); /* Verde Node.js para presentaciones con data-tech="node". */
-        --primary-glow: rgba(16, 185, 129, 0.35); /* Resplandor esmeralda suave. */
-        --accent: var(--tech-accent-2, #34d399); /* Verde claro legible. */
-        --indigo: #059669; /* Cierre esmeralda para degradados. */
     }
 }
 
@@ -11299,7 +10225,7 @@
         --exercise-ink: #f1f5f9; /* Contraste alto sobre las superficies oscuras. */
 
 
-        font-family: "Outfit Git", "Outfit", system-ui, sans-serif; /* Reutiliza la fuente local y ofrece alternativas offline. */
+        font-family: "Outfit", system-ui, sans-serif; /* Reutiliza la fuente local y ofrece alternativas offline. */
     }
     .git-exercise-ui main:where(&, & *) {
         min-width: 0; /* Permite que la vista se reduzca sin desbordar por su contenido. */
@@ -12142,11 +11068,11 @@
 }
 
 /* course-labels */
-:where([data-academy-view~="exercise-11"], [data-academy-view~="exercise-15"]) {
+:where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"], [data-academy-view~="exercise-11"], [data-academy-view~="exercise-15"]) {
     /* Cápsulas identificativas de la academia: misma geometría y tipografía, color heredado de cada categoría. */
 
     :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        font-family: "Academia Outfit", "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
+        font-family: "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
         font-size: .85rem !important; /* Repite el tamaño de Avanzado. */
         font-weight: 500 !important; /* Conserva el peso medio. */
         line-height: 1.4 !important; /* Mantiene la altura proporcional. */
@@ -12666,349 +11592,19 @@
     }
 }
 
-/* academy-card-labels */
-:where([data-academy-view~="exercise-11"], [data-academy-view~="project-02"], [data-academy-view~="exercise-15"]) {
-    /* Componentes reutilizables de tarjetas y etiquetas. Los alias hc conservan compatibilidad. */
-    /* Importa el fondo ambiental reutilizable del sistema de cursos. */
-
-
-    /* Carga local de la tipografía Outfit para eliminar dependencias externas de Google Fonts (HC-001). */
-
-
-    :root:where(&, & *) {
-        --academy-label-font: "Outfit HC", system-ui, sans-serif; /* Fuente común de la academia. */
-        --hc-label-font: var(--academy-label-font); /* Pila tipográfica principal con respaldo del sistema. */
-    }
-
-    /* Cabecera de tarjeta: título a la izquierda y cápsula de nivel a la derecha. */
-    :is(.hc-card-heading, .academy-card-heading):where(&, & *) {
-        display: flex; /* Distribuye título y etiqueta en una fila flexible. */
-        flex-wrap: wrap; /* Permite que la etiqueta pase abajo en pantallas muy estrechas. */
-        justify-content: space-between; /* Separa el título de la cápsula hacia los extremos. */
-        align-items: flex-start; /* Alinea la cápsula con la primera línea del título. */
-        gap: 0.5rem; /* Espacio uniforme entre título y etiqueta. */
-    }
-
-    :is(.hc-card-title, .academy-card-title):where(&, & *) {
-        font-family: var(--academy-label-font, var(--hc-label-font)); /* Aplica la tipografía local unificada. */
-        font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
-        color: #ffffff; /* Blanco de alto contraste sobre tarjetas oscuras. */
-    }
-
-    :is(.hc-card-heading, .academy-card-heading) > :is(.hc-card-title, .academy-card-title):where(&, & *) {
-        flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
-        min-inline-size: 0; /* Habilita el ajuste de palabras largas en contenedores flex. */
-        overflow-wrap: anywhere; /* Evita cortes horizontales en títulos extensos. */
-    }
-
-    :is(.hc-card-icon, .academy-card-icon):where(&, & *) {
-        display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
-        inline-size: 1em; /* Escala proporcionalmente al tamaño de fuente del título. */
-        block-size: 1em; /* Conserva relación cuadrada 1:1. */
-        vertical-align: -0.12em; /* Alinea ópticamente con la línea base del texto. */
-        margin-inline-end: 0.28em; /* Separa el icono del texto siguiente. */
-    }
-
-    :is(.hc-card-description, .academy-card-description):where(&, & *) {
-        font-family: var(--academy-label-font, var(--hc-label-font)); /* Mantiene coherencia tipográfica con la cabecera. */
-        color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
-    }
-
-    /* Cápsula identificativa homologada con el curso piloto Git y el portal principal. */
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-badge, .academy-badge), :is(.hc-exercise-badge, .academy-exercise-badge)):where(&, & *) {
-        display: inline-block; /* Ajusta el contorno exactamente al texto. */
-        flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-        font-family: var(--academy-label-font, var(--hc-label-font)) !important; /* Garantiza Outfit local en todas las insignias. */
-        font-size: 0.85rem !important; /* Escala uniforme de etiqueta. */
-        font-weight: 500 !important; /* Peso medio (500) diferenciado del título en negrita. */
-        line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
-        letter-spacing: normal !important; /* Espaciado natural de Outfit. */
-        text-transform: none !important; /* Conserva mayúsculas y minúsculas originales. */
-        padding: 0.12rem 0.55rem !important; /* Relleno compacto equivalente al estándar del portal. */
-        border: 1px solid currentColor !important; /* Contorno de 1 px del color del nivel o tecnología. */
-        border-radius: 999px !important; /* Extremos completamente redondeados. */
-        background: transparent !important; /* Fondo transparente como en las cápsulas del portal. */
-        box-shadow: none !important; /* Evita sombras decorativas que rompan la uniformidad. */
-        box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
-        max-inline-size: 100%; /* Limita etiquetas largas en pantallas de 320 px. */
-        overflow-wrap: anywhere; /* Permite envolver texto largo sin desbordar. */
-        color: var(--tech-accent-2, #38bdf8); /* Usa el color de la tecnología cuando no hay nivel asignado. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="fundamentos"]:where(&, & *) {
-        color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="intermedio"]:where(&, & *) {
-        color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
-    }
-
-    :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-exercise-badge, .academy-exercise-badge))[data-level="avanzado"]:where(&, & *) {
-        color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
-    }
-}
-
-/* git-label-font */
-:where([data-academy-view~="exercise-11"], [data-academy-view~="project-02"], [data-academy-view~="exercise-15"]) {
-    /* Importa los componentes compartidos de tarjetas y etiquetas, y carga Outfit desde RESOURCES COURSE/assets/fonts/. */
-
-
-    /* Alias tipográfico compatible con las pruebas de navegador de Git y GitHub ('Outfit Git'). */
-
-
-    :root:where(&, & *) {
-        --git-label-font: "Outfit Git", var(--academy-label-font, system-ui, sans-serif); /* Alias local hacia la fuente compartida. */
-    }
-
-    /* Alias de cabecera y tarjeta hacia las clases compartidas de las reglas compartidas de tarjetas. */
-    .git-card-heading:where(&, & *) {
-        display: flex; /* Coloca el título a la izquierda y la cápsula a la derecha. */
-        flex-wrap: wrap; /* Conserva el título y la etiqueta completos cuando la fila es estrecha. */
-        justify-content: space-between; /* Lleva la cápsula al borde derecho sin fijar el ancho del título. */
-        align-items: flex-start; /* Alinea la cápsula con la primera línea de un título largo. */
-        gap: .5rem; /* Separa título y cápsula tanto en fila como al envolver. */
-    }
-
-    .git-card-title:where(&, & *) {
-        font-family: var(--git-label-font); /* Aplica la tipografía unificada. */
-        font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
-        color: #fff; /* Contraste alto sobre superficie oscura. */
-    }
-
-    .git-card-heading > .git-card-title:where(&, & *) {
-        flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
-        min-inline-size: 0; /* Habilita ajuste de palabras largas en flexbox. */
-        overflow-wrap: anywhere; /* Evita cortes horizontales en nombres extensos. */
-    }
-
-    .git-card-icon:where(&, & *) {
-        display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
-        inline-size: 1em; /* Escala proporcionalmente al tamaño del título. */
-        block-size: 1em; /* Conserva relación cuadrada 1:1. */
-        vertical-align: -.12em; /* Alinea ópticamente con el texto. */
-        margin-inline-end: .28em; /* Separa el icono del texto siguiente. */
-    }
-
-    .git-card-description:where(&, & *) {
-        font-family: var(--git-label-font); /* Mantiene coherencia tipográfica con la cabecera. */
-        color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
-    }
-
-    /* Cápsulas de Git con la misma geometría y borde que las reglas compartidas de tarjetas. */
-    :is(.git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
-        display: inline-block; /* Ajusta el contorno exactamente al texto. */
-        flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-        font-family: var(--git-label-font) !important; /* Garantiza Outfit local en todas las insignias. */
-        font-size: .85rem !important; /* Escala uniforme de etiqueta. */
-        font-weight: 500 !important; /* Peso medio diferenciado del título en negrita. */
-        line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
-        letter-spacing: normal !important; /* Espaciado natural de Outfit. */
-        text-transform: none !important; /* Conserva mayúsculas y minúsculas originales. */
-        padding: .12rem .55rem !important; /* Relleno compacto equivalente al estándar del portal. */
-        border: 1px solid currentColor !important; /* Contorno de 1 px del color del nivel o tecnología. */
-        border-radius: 999px !important; /* Extremos completamente redondeados. */
-        background: transparent !important; /* Fondo transparente como en las cápsulas del portal. */
-        box-shadow: none !important; /* Sin sombras decorativas que rompan la uniformidad. */
-        box-sizing: border-box; /* Incluye borde y relleno en las dimensiones. */
-        max-inline-size: 100%; /* Limita etiquetas largas en pantallas de 320 px. */
-        overflow-wrap: anywhere; /* Permite envolver texto largo sin desbordar. */
-        color: var(--tech-accent-2, #fb923c); /* Color coral/ámbar por defecto cuando no hay nivel asignado. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="fundamentos"]:where(&, & *) {
-        color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="intermedio"]:where(&, & *) {
-        color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
-    }
-
-    :is(.git-card-label, .git-exercise-badge)[data-level="avanzado"]:where(&, & *) {
-        color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
-    }
-}
-
-/* tech-themes */
-:where([data-academy-view~="exercise-03"], [data-academy-view~="exercise-09"], [data-academy-view~="exercise-11"], [data-academy-view~="exercise-12"], [data-academy-view~="project-06"], [data-academy-view~="project-03"], [data-academy-view~="exercise-19"], [data-academy-view~="exercise-15"]) {
-    /*
-     * Sistema centralizado de identidad cromática por tecnología (RESOURCES COURSE/css/academy.css).
-     * Separa los estilos estructurales (course-layout.css, portal/style.css) de los acentos de cada tecnología,
-     * diferenciando identidad tecnológica, niveles pedagógicos y estados semánticos de evaluación/progreso.
-     * Comentado línea por línea para mantenimiento y reutilización en cursos actuales y futuros.
-     */
-
-    /* Tokens globales compartidos de niveles pedagógicos y estados semánticos (independientes de la tecnología). */
-    :root:where(&, & *) {
-        /* Fondo principal azul noche profundo conservado en toda la plataforma. */
-        --platform-bg: #070a13;
-        /* Superficie translúcida de paneles y cabeceras. */
-        --platform-surface: rgba(16, 24, 42, 0.86);
-        /* Superficie sólida de tarjetas de módulos y prácticas. */
-        --platform-card: #111827;
-        /* Borde sutil uniforme para delimitar superficies sin saturar la vista. */
-        --platform-border: rgba(255, 255, 255, 0.14);
-        /* Color de nivel Fundamentos (verde claro legible). */
-        --level-fundamentos: #86efac;
-        /* Color de nivel Intermedio (azul claro legible). */
-        --level-intermedio: #93c5fd;
-        /* Color de nivel Avanzado (lavanda claro legible). */
-        --level-avanzado: #d8b4fe;
-        /* Estado semántico de acierto o completado (nunca debe confundirse con la tecnología). */
-        --state-ok: #10b981;
-        /* Estado semántico de advertencia o revisión pendiente. */
-        --state-warn: #f59e0b;
-        /* Estado semántico de error o respuesta incorrecta. */
-        --state-error: #ef4444;
-        /* Estado semántico informativo o foco de teclado. */
-        --state-info: #38bdf8;
-    }
-
-    /* Identidad Git y GitHub: naranja rojizo Git + neutros compatibles de GitHub. */
-    [data-tech="git"]:where(&, & *) {
-        /* Acento principal naranja rojizo característico de Git. */
-        --tech-accent: #f05032;
-        /* Acento secundario ámbar cálido para degradados y resaltes en texto oscuro. */
-        --tech-accent-2: #fb923c;
-        /* Tinte translúcido suave para fondos de etiquetas, citas y hover. */
-        --tech-accent-soft: rgba(240, 80, 50, 0.14);
-        /* Borde translúcido de acento para botones e insignias. */
-        --tech-accent-border: rgba(240, 80, 50, 0.42);
-        /* Neutro claro compatible con GitHub para texto sobre superficies oscuras. */
-        --tech-neutral: #f1f5f9;
-        /* Color de texto de alto contraste cuando se usa sobre fondo sólido del acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad HTML: naranja estándar para contenidos HTML del curso combinado HTML y CSS. */
-    [data-tech="html"]:where(&, & *) {
-        /* Acento principal naranja HTML5. */
-        --tech-accent: #f97316;
-        /* Acento secundario naranja claro de alto contraste. */
-        --tech-accent-2: #fb923c;
-        /* Tinte translúcido naranja. */
-        --tech-accent-soft: rgba(249, 115, 22, 0.14);
-        /* Borde translúcido naranja. */
-        --tech-accent-border: rgba(249, 115, 22, 0.42);
-        /* Color de texto de alto contraste sobre el acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad CSS: azul estándar para contenidos CSS del curso combinado HTML y CSS. */
-    [data-tech="css"]:where(&, & *) {
-        /* Acento principal azul CSS3. */
-        --tech-accent: #38bdf8;
-        /* Acento secundario azul cielo claro. */
-        --tech-accent-2: #7dd3fc;
-        /* Tinte translúcido azul. */
-        --tech-accent-soft: rgba(56, 189, 248, 0.14);
-        /* Borde translúcido azul. */
-        --tech-accent-border: rgba(56, 189, 248, 0.42);
-        /* Color de texto de alto contraste sobre el acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad JavaScript (Junior, Mid y Master): amarillo estándar. */
-    [data-tech="js"]:where(&, & *) {
-        /* Acento principal amarillo JavaScript. */
-        --tech-accent: #facc15;
-        /* Acento secundario amarillo suave. */
-        --tech-accent-2: #fde047;
-        /* Tinte translúcido amarillo. */
-        --tech-accent-soft: rgba(250, 204, 21, 0.14);
-        /* Borde translúcido amarillo. */
-        --tech-accent-border: rgba(250, 204, 21, 0.42);
-        /* Color de texto oscuro de alto contraste sobre amarillo. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad Node.js: verde estándar. */
-    [data-tech="node"]:where(&, & *) {
-        /* Acento principal verde Node.js. */
-        --tech-accent: #10b981;
-        /* Acento secundario verde esmeralda claro. */
-        --tech-accent-2: #34d399;
-        /* Tinte translúcido verde. */
-        --tech-accent-soft: rgba(16, 185, 129, 0.14);
-        /* Borde translúcido verde. */
-        --tech-accent-border: rgba(16, 185, 129, 0.42);
-        /* Color de texto oscuro sobre verde. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Referencias de diseño para tecnologías futuras (no implica creación de cursos ni carpetas todavía). */
-    [data-tech="ts"]:where(&, & *) { --tech-accent: #3178c6; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(49, 120, 198, 0.16); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="react"]:where(&, & *) { --tech-accent: #06b6d4; --tech-accent-2: #22d3ee; --tech-accent-soft: rgba(6, 182, 212, 0.15); --tech-accent-border: rgba(34, 211, 238, 0.45); --tech-on-accent: #070a13; }
-    [data-tech="angular"]:where(&, & *) { --tech-accent: #dd0031; --tech-accent-2: #fb7185; --tech-accent-soft: rgba(221, 0, 49, 0.16); --tech-accent-border: rgba(251, 113, 133, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="mongodb"]:where(&, & *) { --tech-accent: #10b981; --tech-accent-2: #34d399; --tech-accent-soft: rgba(16, 185, 129, 0.15); --tech-accent-border: rgba(52, 211, 153, 0.45); --tech-on-accent: #070a13; }
-    [data-tech="postgresql"]:where(&, & *) { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="docker"]:where(&, & *) { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
-
-    /* Puente unificado para presentaciones (las reglas de diapositivas) según la tecnología declarada en body[data-tech]. */
-    body[data-tech="html"]:where(&, & *) {
-        --primary: var(--tech-accent, #f97316); /* Naranja principal HTML5 para barra de progreso, acentos y botones. */
-        --primary-glow: rgba(249, 115, 22, 0.35); /* Resplandor naranja suave en controles activos. */
-        --accent: var(--tech-accent-2, #fb923c); /* Naranja claro legible sobre superficies oscuras. */
-        --indigo: #ea580c; /* Cierre cálido de degradados para mantener coherencia cromática HTML. */
-    }
-
-    body[data-tech="html"] .glow-1:where(&, & *) {
-        background: #f97316; /* Halo ambiental superior en naranja HTML. */
-    }
-
-    body[data-tech="html"] .glow-2:where(&, & *) {
-        background: #fb923c; /* Halo ambiental inferior en naranja claro HTML. */
-    }
-
-    body[data-tech="css"]:where(&, & *) {
-        --primary: var(--tech-accent, #38bdf8); /* Azul principal CSS3 para barra de progreso, acentos y botones. */
-        --primary-glow: rgba(56, 189, 248, 0.35); /* Resplandor azul suave en controles activos. */
-        --accent: var(--tech-accent-2, #7dd3fc); /* Azul cielo legible sobre superficies oscuras. */
-        --indigo: #0284c7; /* Azul profundo para cierre de degradados CSS. */
-    }
-
-    body[data-tech="css"] .glow-1:where(&, & *) {
-        background: #38bdf8; /* Halo ambiental superior en azul CSS. */
-    }
-
-    body[data-tech="css"] .glow-2:where(&, & *) {
-        background: #0284c7; /* Halo ambiental inferior en azul profundo CSS. */
-    }
-
-    body[data-tech="git"]:where(&, & *) {
-        --primary: var(--tech-accent, #f05032); /* Naranja rojizo Git para presentaciones que declaren data-tech="git". */
-        --primary-glow: rgba(240, 80, 50, 0.35); /* Resplandor coral suave. */
-        --accent: var(--tech-accent-2, #fb923c); /* Acento ámbar cálido legible. */
-        --indigo: #ea580c; /* Cierre de degradado coherente con Git. */
-    }
-
-    body[data-tech="js"]:where(&, & *) {
-        --primary: var(--tech-accent, #facc15); /* Amarillo JavaScript para presentaciones con data-tech="js". */
-        --primary-glow: rgba(250, 204, 21, 0.35); /* Resplandor amarillo suave. */
-        --accent: var(--tech-accent-2, #fde047); /* Amarillo claro legible. */
-        --indigo: #eab308; /* Cierre dorado para degradados. */
-    }
-
-    body[data-tech="node"]:where(&, & *) {
-        --primary: var(--tech-accent, #10b981); /* Verde Node.js para presentaciones con data-tech="node". */
-        --primary-glow: rgba(16, 185, 129, 0.35); /* Resplandor esmeralda suave. */
-        --accent: var(--tech-accent-2, #34d399); /* Verde claro legible. */
-        --indigo: #059669; /* Cierre esmeralda para degradados. */
-    }
-}
-
 /* git-practice */
 :where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="exercise-11"], [data-academy-view~="exercise-15"], [data-academy-view~="practice"], [data-academy-view~="assessment"]) {
     /*
      * Hoja de estilos unificada para ejercicios, evaluaciones y actividades prácticas de Git y GitHub.
      * Conserva la base estructural de course-layout.css e incorpora la identidad visual oscura,
-     * tipografía local Outfit Git y acentos naranja rojizo de Git (D-017) coherentes con el portal,
+     * tipografía local Outfit y acentos naranja rojizo de Git (D-017) coherentes con el portal,
      * módulos y simuladores CLI del curso (ejercicios 03, 09, 11, 12, 15 y 19).
      * Comentada línea por línea para mantenimiento y aprendizaje.
      */
 
     /* Importa la hoja base compartida de superficies, formularios y accesibilidad de la academia. */
 
-    /* Importa la fuente local variable Outfit Git para funcionamiento 100% offline. */
+    /* Importa la fuente local variable Outfit para funcionamiento 100% offline. */
 
     /* Importa los tokens centralizados de identidad por tecnología (D-017). */
 
@@ -13058,7 +11654,7 @@
         /* El fondo ambiental se hereda de la hoja compartida importada por git-label-font.css. */
         /* Fija el color de texto base. */
         color: var(--text);
-        /* Aplica la tipografía local Outfit Git a toda la interfaz de práctica. */
+        /* Aplica la tipografía local Outfit a toda la interfaz de práctica. */
         font-family: var(--git-label-font, system-ui, sans-serif);
         /* Conserva el interlineado cómodo de lectura técnica. */
         line-height: 1.6;
@@ -13142,7 +11738,7 @@
     .git-course-page .git-practice h1:where(&, & *) {
         /* Blanco puro de máximo contraste. */
         color: #ffffff;
-        /* Tipografía geométrica Outfit Git en negrita. */
+        /* Tipografía geométrica Outfit en negrita. */
         font-family: var(--git-label-font, system-ui, sans-serif);
         /* Escala fluida entre 1.55 rem en móvil y 2.15 rem en escritorio. */
         font-size: clamp(1.55rem, 3.2vw, 2.15rem);
@@ -13156,7 +11752,7 @@
     .git-course-page .git-practice h2:where(&, & *) {
         /* Blanco puro para jerarquía clara. */
         color: #ffffff;
-        /* Tipografía Outfit Git. */
+        /* Tipografía Outfit. */
         font-family: var(--git-label-font, system-ui, sans-serif);
         /* Tamaño proporcionado para secciones internas. */
         font-size: 1.2rem;
@@ -13301,7 +11897,7 @@
         border-radius: 10px;
         /* Área táctil amplia. */
         padding: 0.6rem 1.15rem;
-        /* Hereda la tipografía Outfit Git. */
+        /* Hereda la tipografía Outfit. */
         font-family: inherit;
         /* Tamaño legible. */
         font-size: 0.94rem;
@@ -13964,7 +12560,7 @@
 }
 
 /* tech-themes */
-:where([data-academy-view~="practice"], [data-academy-view~="assessment"]) {
+:where([data-academy-view~="laboratories"], [data-academy-view~="modulo-template"], [data-academy-view~="documentation"], [data-academy-view~="curso-index-template"], [data-academy-view~="ejercicio-template"], [data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"], [data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="project-02"], [data-academy-view~="exercise-03"], [data-academy-view~="exercise-09"], [data-academy-view~="exercise-11"], [data-academy-view~="exercise-12"], [data-academy-view~="project-06"], [data-academy-view~="project-03"], [data-academy-view~="exercise-19"], [data-academy-view~="exercise-15"], [data-academy-view~="practice"], [data-academy-view~="assessment"]) {
     /*
      * Sistema centralizado de identidad cromática por tecnología (RESOURCES COURSE/css/academy.css).
      * Separa los estilos estructurales (course-layout.css, portal/style.css) de los acentos de cada tecnología,
@@ -14602,7 +13198,7 @@
 }
 
 /* academy-card-labels */
-:where([data-academy-view~="practice"], [data-academy-view~="assessment"]) {
+:where([data-academy-view~="exercise-03"], [data-academy-view~="exercise-09"], [data-academy-view~="exercise-12"], [data-academy-view~="exercise-19"], [data-academy-view~="project-06"], [data-academy-view~="project-03"], [data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="laboratories"], [data-academy-view~="modulo-template"], [data-academy-view~="curso-index-template"], [data-academy-view~="ejercicio-template"], [data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"], [data-academy-view~="exercise-11"], [data-academy-view~="project-02"], [data-academy-view~="exercise-15"], [data-academy-view~="practice"], [data-academy-view~="assessment"]) {
     /* Componentes reutilizables de tarjetas y etiquetas. Los alias hc conservan compatibilidad. */
     /* Importa el fondo ambiental reutilizable del sistema de cursos. */
 
@@ -14611,7 +13207,7 @@
 
 
     :root:where(&, & *) {
-        --academy-label-font: "Outfit HC", system-ui, sans-serif; /* Fuente común de la academia. */
+        --academy-label-font: "Outfit", system-ui, sans-serif; /* Fuente común de la academia. */
         --hc-label-font: var(--academy-label-font); /* Pila tipográfica principal con respaldo del sistema. */
     }
 
@@ -14684,15 +13280,12 @@
 }
 
 /* git-label-font */
-:where([data-academy-view~="practice"], [data-academy-view~="assessment"]) {
+:where([data-academy-view~="exercise-03"], [data-academy-view~="exercise-09"], [data-academy-view~="exercise-12"], [data-academy-view~="exercise-19"], [data-academy-view~="project-06"], [data-academy-view~="project-03"], [data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="laboratories"], [data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"], [data-academy-view~="exercise-11"], [data-academy-view~="project-02"], [data-academy-view~="exercise-15"], [data-academy-view~="practice"], [data-academy-view~="assessment"]) {
     /* Importa los componentes compartidos de tarjetas y etiquetas, y carga Outfit desde RESOURCES COURSE/assets/fonts/. */
 
 
-    /* Alias tipográfico compatible con las pruebas de navegador de Git y GitHub ('Outfit Git'). */
-
-
     :root:where(&, & *) {
-        --git-label-font: "Outfit Git", var(--academy-label-font, system-ui, sans-serif); /* Alias local hacia la fuente compartida. */
+        --git-label-font: "Outfit", var(--academy-label-font, system-ui, sans-serif); /* Alias local hacia la fuente compartida. */
     }
 
     /* Alias de cabecera y tarjeta hacia las clases compartidas de las reglas compartidas de tarjetas. */
@@ -14945,7 +13538,7 @@
         --exercise-ink: #f1f5f9; /* Contraste alto sobre las superficies oscuras. */
 
 
-        font-family: "Outfit Git", "Outfit", system-ui, sans-serif; /* Reutiliza la fuente local y ofrece alternativas offline. */
+        font-family: "Outfit", system-ui, sans-serif; /* Reutiliza la fuente local y ofrece alternativas offline. */
     }
     .git-exercise-ui main:where(&, & *) {
         min-width: 0; /* Permite que la vista se reduzca sin desbordar por su contenido. */
@@ -15047,6 +13640,7 @@
         color: #fff7f4; /* Blanco cálido como variante del blanco cálido JS. */
         font-size: clamp(1.65rem,3vw,2.25rem); /* Conserva la escala del modelo. */
         font-weight: 800; /* Jerarquía fuerte de título. */
+        font-variation-settings: "wght" 700; /* Reproduce el peso efectivo de los títulos Git con la familia única. */
     }
     .git-exercise-ui main :is(.hero-badge,.badge,.git-exercise-badge)[hidden]:where(&, & *) {
         display: none; /* La insignia original queda oculta si se trasladó su texto. */
