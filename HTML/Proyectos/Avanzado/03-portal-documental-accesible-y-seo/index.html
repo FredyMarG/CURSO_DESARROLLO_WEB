@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Proyecto 03 de HTML5 (Avanzado): Portal documental accesible y SEO. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Proyecto 03 · Portal documental accesible y SEO | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="avanzado">PROYECTO 03 · AVANZADO (M11–M14)</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del proyecto">
+                <a href="../../index.html">🚀 Proyectos</a>
+                <a href="../../../index.html">🧱 Curso HTML</a>
+                <a href="../../../Evaluaciones/avanzado.html">✅ Evaluación Avanzado</a>
+            </nav>
+            <h1>03. Portal documental accesible, nativo y optimizado para SEO</h1>
+            <p class="hc-practice-description">Construye una base documental de referencia con enlace de salto, acordeones <code>details</code>, cabecera SEO/Open Graph, JSON-LD y <code>&lt;picture&gt;</code> responsivo.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Estructura y modalidades</h2>
+                <pre class="code-block"><code>portal-documental/
+├── index.html          # Enlace de salto, Open Graph, JSON-LD y picture
+└── faq.html            # Acordeón exclusivo &lt;details name="faq"&gt; + popover</code></pre>
+                <ul>
+                    <li><strong>Modalidad guiada:</strong> sigue paso a paso la <a href="documentacion/01-guia-construccion.md">guía de construcción</a>.</li>
+                    <li><strong>Modalidad semiguiada:</strong> añade 3 preguntas frecuentes nativas y una tabla comparativa accesible.</li>
+                    <li><strong>Modalidad autónoma:</strong> supera 95+ en Accessibility y SEO de Lighthouse en DevTools.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Rúbrica y solución</h2>
+                <ul>
+                    <li>Enlace de salto al contenido principal y recorrido 100 % operable por teclado.</li>
+                    <li>Cabecera con <code>canonical</code>, <code>robots</code>, <code>og:*</code> y JSON-LD válido.</li>
+                    <li><code>&lt;picture&gt;</code> con <code>srcset</code>/<code>sizes</code> y <code>loading="lazy"</code> en imágenes secundarias.</li>
+                </ul>
+                <details><summary>Solución de referencia</summary><pre class="code-block" data-hc-solution="true"><code>&lt;a href="#contenido"&gt;Saltar al contenido&lt;/a&gt;
+&lt;main id="contenido" tabindex="-1"&gt;
+    &lt;details name="faq" open&gt;&lt;summary&gt;¿Es accesible?&lt;/summary&gt;&lt;p&gt;Sí.&lt;/p&gt;&lt;/details&gt;
+    &lt;button type="button" popovertarget="nota"&gt;Ver nota&lt;/button&gt;
+    &lt;div id="nota" popover&gt;Nota declarativa.&lt;/div&gt;
+&lt;/main&gt;</code></pre></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

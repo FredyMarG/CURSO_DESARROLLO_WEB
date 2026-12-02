@@ -1,0 +1,48 @@
+# 10. Envío y validación nativa
+
+- **Nivel:** Intermedio
+- **Prerrequisitos:** Módulo 09 (formularios y controles).
+- **Conexión:** 100 % offline; inspeccionable en local con Live Server + DevTools.
+
+## Objetivos de aprendizaje
+1. Configurar el envío del formulario mediante `action`, `method` (`GET` y `POST`) y `enctype`.
+2. Aplicar restricciones de validación nativa en HTML: `required`, `pattern`, `minlength`, `maxlength`, `min`, `max`, `step`.
+3. Inspeccionar en DevTools qué datos envía el navegador en `GET` (URL) frente a `POST` (cuerpo de la petición).
+4. Comprender las **limitaciones de la validación HTML** y por qué el servidor siempre debe volver a validar.
+
+> En este módulo trabajamos **exclusivamente validación nativa HTML**, sin JavaScript ni programación de servidor.
+
+## `action`, `method` (`GET` vs `POST`) y `enctype`
+| Atributo / Método | Cuándo usarlo | Dónde viajan los datos |
+| --- | --- | --- |
+| `method="get"` | Búsquedas, filtros, consultas sin cambios | En la barra de direcciones (`?q=html&nivel=1`) |
+| `method="post"` | Altas, registros, contraseñas, envíos con efecto | En el cuerpo de la petición HTTP |
+| `enctype="multipart/form-data"` | Obligatorio cuando el formulario incluye `<input type="file">` | En partes codificadas dentro del cuerpo `POST` |
+
+## Atributos de validación nativa
+```html
+<form action="recibido.html" method="get">
+    <label for="usuario">Usuario (solo letras minúsculas, 4 a 12 caracteres)</label>
+    <input id="usuario" name="usuario" type="text"
+           required minlength="4" maxlength="12" pattern="[a-z]+">
+
+    <label for="edad">Edad (14 a 99, múltiplos de 1)</label>
+    <input id="edad" name="edad" type="number" required min="14" max="99" step="1">
+
+    <button type="submit">Comprobar y enviar</button>
+</form>
+```
+
+## Limitaciones de HTML frente a validación en servidor
+1. **El usuario puede modificar o desactivar el HTML en DevTools** (`novalidate`, borrar `required`, cambiar `max`).
+2. **Alguien puede enviar peticiones directas al servidor** sin pasar por tu formulario.
+3. **Conclusión:** la validación nativa HTML es una ayuda de usabilidad inmediata; **la seguridad real siempre vive en el servidor**.
+
+## Laboratorio, ejercicio y cierre de Intermedio
+- **Laboratorio 10:** `HTML/Laboratorios/Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html`
+- **Ejercicio 10:** `HTML/Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html`
+- **Evaluación de Nivel 2:** `HTML/Evaluaciones/intermedio.html`
+- **Proyecto 02:** `HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html`
+
+## Referencias oficiales
+- MDN — Validación de formularios del lado del cliente: https://developer.mozilla.org/es/docs/Learn/Forms/Form_validation

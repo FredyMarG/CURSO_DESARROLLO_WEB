@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Ejercicio 03 de HTML5 (Fundamentos): Jerarquía de textos y listas. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Ejercicio 03: Encabezados, citas, fechas, código y listas ol, ul y dl." />
+    <title>03. Jerarquía de textos y listas | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">EJERCICIO 03 · BÁSICA · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html">🧪 Lab 03</a>
+                <a href="../../../Fundamentos/03-textos-y-listas/index.html">🎯 Módulo 03</a>
+                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal</a>
+            </nav>
+            <h1>03. Jerarquía de textos y listas</h1>
+            <p class="hc-practice-description">
+                <strong>Objetivo:</strong> Redactar una ficha técnica con jerarquía <code>h1</code> → <code>h2</code>, fecha semántica <code>&lt;time&gt;</code>, código, lista ordenada y glosario <code>&lt;dl&gt;</code>.
+            </p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Requisitos del fragmento HTML</h2>
+                <ul>
+                    <li>Un <code>&lt;h1&gt;</code> y al menos un <code>&lt;h2&gt;</code> sin saltar niveles.</li>
+                    <li>Una fecha con <code>&lt;time datetime="..."&gt;</code> y una abreviatura con <code>&lt;abbr title="..."&gt;</code>.</li>
+                    <li>Una lista ordenada <code>&lt;ol&gt;</code> con al menos dos <code>&lt;li&gt;</code>.</li>
+                    <li>Una lista de descripción <code>&lt;dl&gt;</code> con <code>&lt;dt&gt;</code> y <code>&lt;dd&gt;</code>.</li>
+                </ul>
+                <p><strong>Errores frecuentes:</strong> usar <code>&lt;br&gt;&lt;br&gt;</code> para separar secciones o poner sublistas fuera de un <code>&lt;li&gt;</code>.</p>
+                <p><strong>Variante adicional:</strong> incluye un bloque <code>&lt;blockquote&gt;</code> con una cita sobre estándares abiertos.</p>
+            </article>
+
+            <article class="academy-card-panel"
+                     data-html-check="html-ej-03"
+                     data-expect='[{"label":"<h1>...</h1>","pattern":"<h1>[^<]+</h1>"},{"label":"<h2>...</h2>","pattern":"<h2>[^<]+</h2>"},{"label":"<time datetime=\"...\">","pattern":"<time[^>]*datetime=[\x27\"][^\x27\"]+[\x27\"][^>]*>"},{"label":"<abbr title=\"...\">","pattern":"<abbr[^>]*title=[\x27\"][^\x27\"]+[\x27\"][^>]*>"},{"label":"<ol> con <li>","pattern":"<ol>.*<li>.+</li>.*</ol>"},{"label":"<dl> con <dt> y <dd>","pattern":"<dl>.*<dt>.+</dt>.*<dd>.+</dd>.*</dl>"}]'>
+                <h2>Editor de textos y listas</h2>
+                <label for="editor-03">Escribe el contenido estructurado:</label>
+                <textarea id="editor-03" data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;h1&gt;Guía de estándares web&lt;/h1&gt;
+&lt;p&gt;Actualizado el &lt;time datetime="2026-12-02"&gt;2 de diciembre&lt;/time&gt;.&lt;/p&gt;
+&lt;h2&gt;Pasos de estudio&lt;/h2&gt;
+&lt;!-- Añade aquí abbr, ol y dl --&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la jerarquía y pulsa comprobar.</div>
+                <iframe title="Vista previa aislada del ejercicio 03" sandbox="" data-html-frame style="width:100%;height:160px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel" aria-label="Pistas progresivas y solución">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Cada lista responde a una necesidad distinta: secuencia (<code>ol</code>), colección sin orden (<code>ul</code>) o definiciones (<code>dl</code>).</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Usa <code>&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</code> dentro de un párrafo y crea un <code>&lt;dl&gt;</code> con <code>&lt;dt&gt;</code> y <code>&lt;dd&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p><code>&lt;ol&gt;&lt;li&gt;Leer guía&lt;/li&gt;&lt;li&gt;Practicar&lt;/li&gt;&lt;/ol&gt;</code> y luego <code>&lt;h2&gt;Glosario&lt;/h2&gt;&lt;dl&gt;...&lt;/dl&gt;</code>.</p></details>
+                <details>
+                    <summary>Nivel 4 · Solución completa y explicación</summary>
+                    <pre class="code-block" data-hc-solution="true"><code>&lt;h1&gt;Guía de estándares web&lt;/h1&gt;
+&lt;p&gt;Publicado el &lt;time datetime="2026-12-02"&gt;2 de diciembre&lt;/time&gt; sobre &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;.&lt;/p&gt;
+&lt;h2&gt;Pasos de estudio&lt;/h2&gt;
+&lt;ol&gt;
+    &lt;li&gt;Comprender la sintaxis base&lt;/li&gt;
+    &lt;li&gt;Aplicar jerarquía de encabezados&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;Glosario&lt;/h2&gt;
+&lt;dl&gt;
+    &lt;dt&gt;DOM&lt;/dt&gt;
+    &lt;dd&gt;Árbol de nodos generado por el navegador.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                </details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

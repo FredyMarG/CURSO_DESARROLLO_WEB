@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Ejercicio 07 de HTML5 (Intermedio): Reproductor multimedia y subtítulos. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>07. Reproductor multimedia y subtítulos | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">EJERCICIO 07 · INTERMEDIA · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html">🧪 Lab 07</a>
+                <a href="../../../Intermedio/07-audio-video-e-integracion/index.html">🎯 Módulo 07</a>
+            </nav>
+            <h1>07. Reproductor multimedia y subtítulos WebVTT</h1>
+            <p class="hc-practice-description"><strong>Objetivo:</strong> Configurar un elemento <code>&lt;video&gt;</code> accesible con <code>controls</code>, <code>&lt;source&gt;</code>, pista <code>&lt;track&gt;</code> y un <code>&lt;iframe&gt;</code> aislado con <code>title</code> y <code>sandbox</code>.</p>
+        </header>
+
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Requisitos</h2>
+                <ul>
+                    <li><code>&lt;video controls preload="metadata"&gt;</code> con al menos un <code>&lt;source&gt;</code> y un <code>&lt;track kind="subtitles" srclang="es"&gt;</code>.</li>
+                    <li>Un <code>&lt;iframe&gt;</code> con atributos <code>title="..."</code> y <code>sandbox</code>.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel" data-html-check="html-ej-07"
+                     data-expect='[{"label":"<video controls preload=\"metadata\">","pattern":"<video[^>]*controls[^>]*preload=[\x27\"]metadata[\x27\"]|<video[^>]*preload=[\x27\"]metadata[\x27\"][^>]*controls"},{"label":"<source> dentro de video","pattern":"<video.*<source[^>]*src=[\x27\"][^\x27\"]+[\x27\"].*</video>"},{"label":"<track kind=\"subtitles\">","pattern":"<track[^>]*kind=[\x27\"]subtitles[\x27\"]"},{"label":"<iframe> con title y sandbox","pattern":"<iframe[^>]*title=[\x27\"][^\x27\"]+[\x27\"][^>]*sandbox|<iframe[^>]*sandbox[^>]*title=[\x27\"][^\x27\"]+[\x27\"]"}]'>
+                <h2>Editor y comprobación</h2>
+                <textarea data-html-editor rows="8" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;video controls preload="metadata" width="480" height="270"&gt;
+    &lt;source src="clase.mp4" type="video/mp4"&gt;
+    &lt;!-- Añade aquí track kind="subtitles" --&gt;
+&lt;/video&gt;
+&lt;!-- Añade aquí iframe con title y sandbox --&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa el bloque multimedia y comprueba.</div>
+                <iframe title="Vista previa ejercicio 07" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>&lt;track&gt;</code> conecta subtítulos <code>.vtt</code>; <code>sandbox</code> protege tu sitio frente al contenido incrustado.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Agrega <code>&lt;track src="subtitulos-es.vtt" kind="subtitles" srclang="es" label="Español"&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p><code>&lt;iframe src="demo.html" title="Demo aislada" sandbox=""&gt;&lt;/iframe&gt;</code></p></details>
+                <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;video controls preload="metadata" width="480" height="270"&gt;
+    &lt;source src="clase.mp4" type="video/mp4"&gt;
+    &lt;track src="../../../Recursos/Media/subtitulos-es.vtt" kind="subtitles" srclang="es" label="Español" default&gt;
+&lt;/video&gt;
+&lt;iframe src="demo.html" title="Demostración interactiva" sandbox="allow-forms"&gt;&lt;/iframe&gt;</code></pre></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- Proyecto Integrador Final del curso HTML5: Sitio web multipágina completo sin CSS. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Proyecto Integrador Final · HTML5 Completo | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="avanzado">PROYECTO INTEGRADOR FINAL · HTML5 (M01–M15)</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del proyecto final">
+                <a href="../../index.html">🚀 Proyectos</a>
+                <a href="../../../index.html">🧱 Curso HTML</a>
+                <a href="../../../Evaluaciones/avanzado.html">✅ Evaluación Avanzado</a>
+                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal</a>
+            </nav>
+            <h1>04. Proyecto Integrador Final: Sitio Web Multipágina en HTML5 Puro</h1>
+            <p class="hc-practice-description">Integra los 15 módulos en un sitio multipágina completo, accesible, validado y listo para publicación — sin CSS, preparado para servir de base en el futuro curso de CSS.</p>
+        </header>
+
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Arquitectura y requisitos integradores</h2>
+                <pre class="code-block"><code>sitio-final-html/
+├── index.html          # Portada semántica, enlace de salto, SEO, &lt;picture&gt; y &lt;details&gt;
+├── catalogo.html       # Tablas de datos con caption, colgroup, thead/tbody/tfoot y scope
+├── multimedia.html     # &lt;figure&gt;, &lt;video&gt;/&lt;audio&gt; con &lt;track&gt; WebVTT e &lt;iframe sandbox&gt;
+├── inscripcion.html    # Formulario completo con fieldset, datalist y validación nativa
+└── recursos/           # Imágenes y subtítulos locales</code></pre>
+                <ul>
+                    <li><strong>Modalidad guiada:</strong> construye archivo por archivo siguiendo la <a href="documentacion/01-guia-construccion.md">guía de construcción</a>.</li>
+                    <li><strong>Modalidad semiguiada:</strong> adapta el contenido a tu propio proyecto personal o académico manteniendo todas las etiquetas exigidas.</li>
+                    <li><strong>Modalidad autónoma:</strong> publica el resultado en GitHub Pages por HTTPS y verifica <code>0</code> errores en W3C Validator y Lighthouse.</li>
+                </ul>
+            </article>
+
+            <article class="academy-card-panel">
+                <h2>Rúbrica final y solución de referencia</h2>
+                <ul>
+                    <li>Semántica completa (<code>header</code>, <code>nav</code>, <code>main</code> único, <code>article</code>, <code>section</code>, <code>aside</code>, <code>footer</code>, <code>address</code>).</li>
+                    <li>Textos, listas <code>ol</code>/<code>ul</code>/<code>dl</code> y rutas relativas sin <code>404</code>.</li>
+                    <li>Imágenes responsivas (<code>picture</code>, <code>srcset</code>, <code>width</code>/<code>height</code>, <code>alt</code>), multimedia accesible (<code>track</code>) y tablas con <code>scope</code>.</li>
+                    <li>Formulario accesible con validación nativa sin JS, interacción nativa (<code>details</code>/<code>popover</code>), WCAG y SEO/Open Graph.</li>
+                </ul>
+                <details>
+                    <summary>Plantilla completa de index.html (solución de referencia)</summary>
+                    <pre class="code-block" data-hc-solution="true"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Academia Abierta — Sitio HTML5 Completo&lt;/title&gt;
+    &lt;meta name="description" content="Sitio multipágina construido 100 % en HTML5 semántico y accesible."&gt;
+    &lt;meta name="robots" content="index, follow"&gt;
+    &lt;link rel="canonical" href="https://usuario.github.io/sitio-final-html/index.html"&gt;
+    &lt;meta property="og:title" content="Academia Abierta — HTML5"&gt;
+    &lt;meta property="og:type" content="website"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;a href="#contenido-principal"&gt;Saltar al contenido principal&lt;/a&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Academia Abierta de Tecnología&lt;/h1&gt;
+        &lt;nav aria-label="Navegación principal"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="catalogo.html"&gt;Catálogo&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="multimedia.html"&gt;Multimedia&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="inscripcion.html"&gt;Inscripción&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main id="contenido-principal" tabindex="-1"&gt;
+        &lt;article&gt;
+            &lt;h2&gt;Bienvenida&lt;/h2&gt;
+            &lt;picture&gt;
+                &lt;img src="recursos/diagrama.svg" alt="Arquitectura web básica" width="640" height="360" fetchpriority="high"&gt;
+            &lt;/picture&gt;
+            &lt;details name="resumen" open&gt;
+                &lt;summary&gt;¿Por qué empezar por HTML puro?&lt;/summary&gt;
+                &lt;p&gt;Una estructura semántica sólida funciona en cualquier navegador y facilita aplicar CSS después.&lt;/p&gt;
+            &lt;/details&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;
+        &lt;address&gt;&lt;a href="mailto:contacto@academia.ejemplo"&gt;contacto@academia.ejemplo&lt;/a&gt;&lt;/address&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

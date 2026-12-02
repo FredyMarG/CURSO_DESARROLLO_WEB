@@ -10,6 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const BASE = '/curso/';
 const HARNESS = '/__browser_smoke__';
 const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
+const htmlChecks = process.argv.includes('--html') ? require('./html-browser-cases.cjs') : null;
 // Una ruta local opcional permite comparar la hoja actual con una revisión anterior.
 const referenceCss = process.env.ACADEMY_REFERENCE_CSS;
 const TYPES = {
@@ -74,7 +75,7 @@ function capturePageErrors() {
   window.addEventListener('unhandledrejection', event => record(String(event.reason)));
 }
 
-async function visitCourse(visitGit, compareCss) {
+async function visitCourse(visitGit, visitHtml, compareCss) {
   const checks = [];
   const frame = document.querySelector('iframe');
   const page = () => frame.contentDocument;
@@ -265,8 +266,8 @@ async function visitCourse(visitGit, compareCss) {
     input.dispatchEvent(new (browser().Event)('input', { bubbles: true }));
     await waitFor('El catálogo no se restauró al limpiar el buscador', () => links().length === total);
     for (const [filter, matches] of [
-      ['ejercicios', cards => cards.every(link => /\/ejercicios\/|\/GIT y GITHUB\/Evaluaciones\//i.test(linkPath(link)))],
-      ['proyectos', cards => cards.every(link => /\/GIT y GITHUB\/(?:Proyectos|Laboratorios)\//i.test(linkPath(link)))],
+      ['ejercicios', cards => cards.every(link => /\/ejercicios\/|\/(?:GIT y GITHUB|HTML)\/Evaluaciones\//i.test(linkPath(link)))],
+      ['proyectos', cards => cards.every(link => /\/(?:GIT y GITHUB|HTML)\/(?:Proyectos|Laboratorios)\//i.test(linkPath(link)))],
       ['git', cards => cards.every(link => linkPath(link).includes('/GIT y GITHUB/'))],
     ]) {
       page().querySelector('[data-filter="' + filter + '"]').click();
@@ -303,11 +304,12 @@ async function visitCourse(visitGit, compareCss) {
     const sidebar = page().getElementById('portalSidebar');
     const toggleBtn = page().getElementById('sidebarToggleBtn');
     const sidebarCards = [...page().querySelectorAll('.portal-sidebar .path-step')];
-    check('Menú lateral: 3 tarjetas en orden (Git, Ejercicios, Proyectos) y Git sincronizado',
-      sidebarCards.length === 3 &&
+    check('Menú lateral: 4 tarjetas en orden (Git, HTML5, Ejercicios, Proyectos) y Git sincronizado',
+      sidebarCards.length === 4 &&
       sidebarCards[0].dataset.jump === 'git' &&
-      sidebarCards[1].dataset.jump === 'ejercicios' &&
-      sidebarCards[2].dataset.jump === 'proyectos' &&
+      sidebarCards[1].dataset.jump === 'html' &&
+      sidebarCards[2].dataset.jump === 'ejercicios' &&
+      sidebarCards[3].dataset.jump === 'proyectos' &&
       sidebarCards[0].classList.contains('is-active') &&
       sidebarCards[0].getAttribute('aria-pressed') === 'true');
 
@@ -357,8 +359,9 @@ async function visitCourse(visitGit, compareCss) {
     frame.style.width = '1366px';
     await pending(100);
 
-    // Los recorridos específicos de navegación, documentación y práctica se ejecutan en la suite Git.
+    // Los recorridos específicos de navegación, documentación y práctica se ejecutan en la suite Git / HTML.
     if (visitGit) await visitGit({ go, page, browser, frame, check, waitFor, navigate });
+    if (visitHtml) await visitHtml({ go, page, browser, frame, check, waitFor, navigate });
     // El servidor de pruebas añade una segunda configuración sin modificar el portal publicado.
     await go('/curso/index.html?fixture=registro&filter=prueba');
     check('Reutilización del portal: filtro de curso generado', page().querySelector('[data-filter="prueba"]').classList.contains('active'));
@@ -455,7 +458,9 @@ async function serve(request, response, failures) {
       response.end('<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">' +
         '<iframe title="Curso" style="border:0;width:1440px;height:800px"></iframe>' +
         '<pre id="report"></pre><script>(' + visitCourse.toString() + ')(' +
-        (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ',' + Boolean(referenceCss) + ')</script>');
+        (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ',' +
+        (htmlChecks ? '(' + htmlChecks.toString() + ')' : 'null') + ',' +
+        Boolean(referenceCss) + ')</script>');
       return;
     }
 
@@ -513,7 +518,7 @@ function runBrowser(browser, profile, url) {
     const child = spawn(browser, [
       '--headless', '--disable-gpu', '--no-first-run', '--disable-background-networking',
       '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-      '--dump-dom', '--virtual-time-budget=' + (gitChecks ? 65000 : 25000), '--window-size=1500,900',
+      '--dump-dom', '--virtual-time-budget=' + ((gitChecks || htmlChecks) ? 65000 : 25000), '--window-size=1500,900',
       '--enable-logging=stderr', '--user-data-dir=' + profile, url,
     ], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     let output = '';
@@ -522,7 +527,7 @@ function runBrowser(browser, profile, url) {
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill();
-    }, gitChecks ? 90000 : 45000);
+    }, (gitChecks || htmlChecks) ? 90000 : 45000);
 
     child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk; });
     child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });

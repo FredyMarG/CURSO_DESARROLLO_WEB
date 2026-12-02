@@ -21,7 +21,7 @@ test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un
     assert.equal(fs.existsSync(path.join(root, 'RESOURCES COURSE/assets/fonts/OFL-Outfit.txt')), true);
     const views = [
         ['index.html'], // Incluye la entrada del portal.
-        ...['GIT y GITHUB', 'RESOURCES COURSE/templates'].map(directory =>
+        ...['GIT y GITHUB', 'HTML', 'RESOURCES COURSE/templates'].map(directory =>
             fs.readdirSync(path.join(root, directory), { recursive: true })
                 .filter(file => file.endsWith('.html')).map(file => path.join(directory, file))),
     ].flat(); // Recorre los consumidores canónicos y las plantillas.

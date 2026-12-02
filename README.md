@@ -1,14 +1,13 @@
 # Academia personal de desarrollo web
 
-Curso autodidacta progresivo. Actualmente Git y GitHub es el único curso activo y el modelo oficial de calidad. Los demás cursos se reconstruirán después de validar la infraestructura compartida.
+Curso autodidacta progresivo. Actualmente cuenta con dos cursos completos y aprobados: **Git y GitHub** y **HTML5**. Los demás cursos (`CSS`, `JavaScript`, `Node.js`) se construirán en fases posteriores tras autorización.
 
-## Curso activo
+## Cursos activos
 
 - [Portal principal](index.html).
 - [Git y GitHub](GIT%20y%20GITHUB/index.html): 13 módulos, 13 guías, 22 ejercicios, 8 proyectos, 12 laboratorios y 3 evaluaciones de nivel.
-- [Documentación](GIT%20y%20GITHUB/Documentacion/index.html).
-- [Proyectos](GIT%20y%20GITHUB/Proyectos/index.html).
-- [Laboratorios](GIT%20y%20GITHUB/Laboratorios/index.html).
+- [HTML5 Semántico y Accesible](HTML/index.html): 15 módulos, 15 guías, 15 ejercicios, 15 laboratorios, 4 proyectos (incluido Proyecto Integrador Final) y 3 evaluaciones de nivel.
+- [Documentación Git](GIT%20y%20GITHUB/Documentacion/index.html) · [Documentación HTML5](HTML/Documentacion/index.html).
 
 ## Estructura activa
 

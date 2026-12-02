@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Proyecto 01 de HTML5 (Fundamentos): Sitio informativo personal. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Proyecto 01 · Sitio informativo personal | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Proyectos/Fundamentos/01-sitio-informativo-personal/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">PROYECTO 01 · FUNDAMENTOS (M01–M05)</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del proyecto">
+                <a href="../../index.html">🚀 Proyectos</a>
+                <a href="../../../index.html">🧱 Curso HTML</a>
+                <a href="../../../Evaluaciones/fundamentos.html">✅ Evaluación Fundamentos</a>
+                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal</a>
+            </nav>
+            <h1>01. Sitio informativo personal multipágina</h1>
+            <p class="hc-practice-description">Construye un sitio web personal de tres páginas conectadas usando exclusivamente HTML5 semántico, sin CSS ni JavaScript.</p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Especificación del proyecto">
+            <article class="academy-card-panel">
+                <h2>Contexto, estructura y modalidades</h2>
+                <p>Necesitas presentar tu perfil de aprendizaje, tus metas y tus medios de contacto en un sitio claro y navegable sin conexión.</p>
+                <pre class="code-block"><code>sitio-personal/
+├── index.html          # Presentación, resumen y enlaces internos (#metas)
+├── trayectoria.html    # Línea de aprendizaje con listas ol, ul y dl
+└── contacto.html       # address, mailto, tel y enlace externo seguro</code></pre>
+                <ul>
+                    <li><strong>Modalidad guiada:</strong> sigue paso a paso la <a href="documentacion/01-guia-construccion.md">guía de construcción</a>.</li>
+                    <li><strong>Modalidad semiguiada:</strong> parte de la estructura de carpetas y redacta tus propias secciones y glosario.</li>
+                    <li><strong>Modalidad autónoma:</strong> diseña un sitio de 4 páginas (añadiendo <code>proyectos/lista.html</code>) con navegación relativa ascendente <code>../</code>.</li>
+                </ul>
+            </article>
+
+            <article class="academy-card-panel">
+                <h2>Rúbrica, evidencias y solución</h2>
+                <ul>
+                    <li><strong>Validez:</strong> <code>&lt;!doctype html&gt;</code>, <code>lang="es"</code>, <code>charset="utf-8"</code> y <code>viewport</code> en cada página.</li>
+                    <li><strong>Semántica:</strong> <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> único, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code> y <code>&lt;address&gt;</code>.</li>
+                    <li><strong>Navegación:</strong> rutas relativas funcionales sin errores <code>404</code> y <code>rel="noopener noreferrer"</code> en externos.</li>
+                </ul>
+                <details>
+                    <summary>Código inicial y solución completa explicada</summary>
+                    <pre class="code-block" data-hc-solution="true"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Inicio — Perfil de Aprendizaje&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Portafolio de Aprendizaje Web&lt;/h1&gt;
+        &lt;nav aria-label="Principal"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="trayectoria.html"&gt;Trayectoria&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;Sobre mí&lt;/h2&gt;
+            &lt;p&gt;Construyo bases sólidas en HTML5 semántico antes de aplicar diseño visual.&lt;/p&gt;
+        &lt;/article&gt;
+        &lt;aside aria-label="Metas actuales"&gt;
+            &lt;h2 id="metas"&gt;Metas&lt;/h2&gt;
+            &lt;ol&gt;&lt;li&gt;Dominar HTML5&lt;/li&gt;&lt;li&gt;Aprender CSS3&lt;/li&gt;&lt;/ol&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;
+        &lt;address&gt;&lt;a href="mailto:estudiante@ejemplo.com"&gt;estudiante@ejemplo.com&lt;/a&gt;&lt;/address&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

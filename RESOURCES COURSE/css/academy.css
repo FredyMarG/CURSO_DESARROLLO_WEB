@@ -13952,3 +13952,126 @@
         filter: brightness(0); /* Contraste sobre el fondo de acento del enlace. */
     }
 }
+
+/* ==================== REFINAMIENTO GLOBAL DE BORDES Y BARRA SUPERIOR RESPONSIVA ==================== */
+/* Suaviza esquinas en tarjetas, paneles, bloques de código y controles de toda la academia. */
+html:root:root body :is(
+    .course-surface,
+    .git-practice > section,
+    .git-guide-hero,
+    .git-competency-card,
+    .hero-card,
+    .glass-card,
+    .jr-hero,
+    .jr-top-nav,
+    .jr-doc-slides,
+    .jr-doc-slide,
+    .jr-card,
+    .lab-panel,
+    .file-card,
+    .sim-panel,
+    .jr-md-panel,
+    .academy-card-panel,
+    .hc-practice-header,
+    .course-module-grid li > a,
+    .course-activity-list li > a
+) {
+    border-radius: 20px; /* Esquinas más orgánicas y uniformes en contenedores y tarjetas principales. */
+}
+
+/* Suaviza bloques interiores (código, avisos, guías desplegables, campos y retroalimentación). */
+html:root:root body :is(
+    .code-block,
+    .tip-box,
+    .course-learning-guide,
+    .hc-feedback,
+    .hc-hints-list details,
+    .academy-hud,
+    .ej-hud,
+    .overview-modal
+) {
+    border-radius: 14px; /* Mantiene proporción armónica respecto a las tarjetas exteriores de 20 px. */
+}
+
+/* Mantiene forma de píldora suave en botones de barra, enlaces de navegación y controles compactos. */
+html:root:root body :is(
+    .jr-nav-link,
+    .jr-slide-btn,
+    .jr-slides-apuntes,
+    .git-pill-btn,
+    .git-resume-btn,
+    .nav-btn,
+    .ctrl-btn,
+    .academy-practice-menu a,
+    .academy-hud-btn,
+    .hc-hud-btn,
+    .ej-hud-btn
+) {
+    border-radius: 999px; /* Elimina esquinas cuadradas en botones y píldoras de navegación. */
+}
+
+/* Mejora la distribución de la barra superior cuando el título y los botones no caben en una sola fila. */
+html:root:root body .jr-top-nav {
+    display: flex; /* Dispone marca y grupo de acciones en fila flexible. */
+    flex-wrap: wrap; /* Permite bajar el grupo de botones de forma ordenada sin desbordar. */
+    align-items: center; /* Centra verticalmente título y botones cuando caben en una línea. */
+    justify-content: space-between; /* Separa título a la izquierda y acciones a la derecha. */
+    gap: 10px 16px; /* Da aire horizontal y vertical al envolver en dos filas. */
+    padding: 12px 18px; /* Mantiene margen interior equilibrado alrededor de las esquinas redondeadas. */
+}
+
+html:root:root body .jr-nav-badge {
+    flex: 0 1 auto; /* Conserva su tamaño natural y permite encoger si el ancho es muy reducido. */
+    min-width: 0; /* Evita empujar o desbordar el contenedor flex. */
+    line-height: 1.35; /* Mejora legibilidad si el título del módulo ocupa dos líneas en móvil. */
+}
+
+html:root:root body .jr-nav-right {
+    display: flex; /* Organiza los enlaces de navegación en fila continua. */
+    flex-wrap: wrap; /* Permite envolver limpiamente cuando no caben todos los botones en una fila. */
+    align-items: center; /* Alinea verticalmente todas las píldoras. */
+    justify-content: flex-start; /* Alinea a la izquierda al saltar de fila, evitando huecos irregulares. */
+    gap: 8px; /* Separación uniforme entre botones. */
+    flex: 1 1 auto; /* Aprovecha el ancho disponible y se adapta tras el título. */
+    min-width: 0; /* Permite ajustar sin provocar scroll horizontal. */
+}
+
+html:root:root body .jr-top-nav .jr-nav-link {
+    min-height: 36px; /* Altura compacta para facilitar que quepan en una sola fila en escritorio. */
+    padding: 6px 14px; /* Relleno equilibrado en forma de píldora. */
+    font-size: 0.82rem; /* Tipografía nítida sin ensanchar en exceso títulos largos de módulos. */
+    max-width: 260px; /* Limita títulos muy largos de módulo anterior/siguiente para evitar saltos prematuros. */
+    overflow: hidden; /* Oculta el exceso si el nombre supera 260 px. */
+    text-overflow: ellipsis; /* Muestra puntos suspensivos limpios cuando se acorta un título largo. */
+    white-space: nowrap; /* Mantiene cada botón en una sola línea visual. */
+}
+
+@media (max-width: 700px) {
+    html:root:root body .jr-top-nav .jr-nav-link {
+        max-width: 100%; /* En móvil permite usar todo el ancho disponible de la fila. */
+    }
+}
+
+/* Evita que bloques <pre> o tablas dentro de rejillas de práctica provoquen desbordamiento horizontal a 320 px. */
+html:root:root body :is(.academy-card-panel, .hc-practice, .hc-practice > *, .academy-horizontal-grid > *, .academy-card-panel details) {
+    min-width: 0; /* Permite que las columnas grid y detalles se encojan al ancho del dispositivo. */
+    max-width: 100%; /* Impide superar el ancho disponible en pantallas de 320 px. */
+    box-sizing: border-box; /* Incluye padding y borde dentro del 100 % del ancho. */
+}
+
+html:root:root body :is(.academy-card-panel .code-block, .academy-card-panel pre) {
+    max-width: 100%; /* Mantiene el bloque de código dentro de la tarjeta. */
+    overflow-x: auto; /* Permite desplazamiento interno sin ensanchar la página. */
+    box-sizing: border-box; /* Evita que el relleno sume ancho extra en 320 px. */
+}
+
+html:root:root body .hc-exercise-badge {
+    max-width: 100%; /* Permite ajustar insignias largas dentro de pantallas de 320 px. */
+    white-space: normal; /* Permite saltar de línea si el rótulo supera el ancho del móvil. */
+}
+
+@media (max-width: 700px) {
+    html:root:root body .academy-horizontal-grid {
+        grid-template-columns: minmax(0, 1fr); /* Una sola columna fluida sin desbordamiento en 320 px. */
+    }
+}

@@ -36,6 +36,8 @@ jobs:
       - run: node --test scripts/progress.test.cjs
       # Pruebas unitarias de simuladores y navegación de Git y GitHub.
       - run: node --test scripts/git-course.test.cjs
+      # Pruebas estructurales y offline del curso completo de HTML5.
+      - run: node --test scripts/html-course.test.cjs
       # Pruebas reales con Git en carpetas temporales desechables.
       - run: node --test scripts/git-labs.test.cjs
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
@@ -55,6 +57,10 @@ jobs:
         run: node scripts/browser-smoke.cjs --git
         env:
           BROWSER_REPORT: ${{ runner.temp }}/git-browser-report.json
+      - name: Recorrido Chrome del curso completo de HTML5
+        run: node scripts/browser-smoke.cjs --html
+        env:
+          BROWSER_REPORT: ${{ runner.temp }}/html-browser-report.json
       # Conserva el informe JSON del navegador como artefacto descargable incluso si hay fallos.
       - name: Conservar evidencia del navegador
         if: always()

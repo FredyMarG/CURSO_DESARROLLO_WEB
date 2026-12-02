@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Ejercicio 02 de HTML5 (Fundamentos): Estructura base y metadatos. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Ejercicio 02: Reparar un documento HTML5 con errores de anidamiento y metadatos." />
+    <title>02. Estructura base y metadatos | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">EJERCICIO 02 · BÁSICA · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html">🧪 Lab 02</a>
+                <a href="../../../Fundamentos/02-sintaxis-y-estructura-html/index.html">🎯 Módulo 02</a>
+                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal</a>
+            </nav>
+            <h1>02. Estructura base y metadatos</h1>
+            <p class="hc-practice-description">
+                <strong>Objetivo:</strong> Corregir un documento HTML roto añadiendo DOCTYPE, idioma, codificación UTF-8, viewport, comentario válido y anidamiento LIFO.
+            </p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Requisitos del documento corregido</h2>
+                <ul>
+                    <li>Declaración <code>&lt;!doctype html&gt;</code> y atributo <code>lang="es"</code> en <code>&lt;html&gt;</code>.</li>
+                    <li>Etiquetas <code>&lt;meta charset="utf-8"&gt;</code> y <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.</li>
+                    <li>Al menos un comentario HTML válido (<code>&lt;!-- ... --&gt;</code>).</li>
+                    <li>Corregir el cruce de etiquetas en <code>&lt;p&gt;Texto &lt;strong&gt;clave&lt;/strong&gt;&lt;/p&gt;</code>.</li>
+                </ul>
+                <p><strong>Errores frecuentes:</strong> cerrar primero <code>&lt;/p&gt;</code> antes que <code>&lt;/strong&gt;</code> u olvidar <code>viewport</code>.</p>
+                <p><strong>Variante adicional:</strong> añade <code>&lt;meta name="description" content="..."&gt;</code> dentro de <code>&lt;head&gt;</code>.</p>
+            </article>
+
+            <article class="academy-card-panel"
+                     data-html-check="html-ej-02"
+                     data-expect='[{"label":"<!doctype html>","pattern":"<!doctype\\s+html>"},{"label":"lang=\"es\"","pattern":"<html[^>]*lang=[\x27\"]es[\x27\"]"},{"label":"meta charset utf-8","pattern":"<meta[^>]*charset=[\x27\"]utf-8[\x27\"]"},{"label":"meta viewport","pattern":"<meta[^>]*name=[\x27\"]viewport[\x27\"]"},{"label":"comentario HTML","pattern":"<!--.+?-->"},{"label":"anidamiento correcto <p>...<strong>...</strong>...</p>","pattern":"<p>[^<]*<strong>[^<]+</strong>[^<]*</p>"}]'>
+                <h2>Editor de depuración HTML</h2>
+                <label for="editor-02">Corrige el siguiente documento:</label>
+                <textarea id="editor-02" data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Documento con errores&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Sintaxis HTML&lt;/h1&gt;
+    &lt;p&gt;El anidamiento es &lt;strong&gt;muy importante&lt;/p&gt;.&lt;/strong&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Corrige los 5 fallos estructurales y comprueba.</div>
+                <iframe title="Vista previa aislada del ejercicio 02" sandbox="" data-html-frame style="width:100%;height:150px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel" aria-label="Pistas progresivas y solución">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Revisa la primera línea del documento, los metadatos de <code>&lt;head&gt;</code> y el orden de cierre en el párrafo.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Debes cerrar <code>&lt;/strong&gt;</code> antes de cerrar <code>&lt;/p&gt;</code> y añadir <code>&lt;meta name="viewport" ...&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p><code>&lt;p&gt;El anidamiento es &lt;strong&gt;muy importante&lt;/strong&gt;.&lt;/p&gt;</code></p></details>
+                <details>
+                    <summary>Nivel 4 · Solución completa y explicación</summary>
+                    <pre class="code-block" data-hc-solution="true"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Documento corregido&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Regla LIFO: último en abrir, primero en cerrar --&gt;
+    &lt;h1&gt;Sintaxis HTML&lt;/h1&gt;
+    &lt;p&gt;El anidamiento es &lt;strong&gt;muy importante&lt;/strong&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

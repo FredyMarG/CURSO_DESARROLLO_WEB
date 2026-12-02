@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Ejercicio 09 de HTML5 (Intermedio): Formulario de registro semántico. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>09. Formulario de registro semántico | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">EJERCICIO 09 · INTERMEDIA · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html">🧪 Lab 09</a>
+                <a href="../../../Intermedio/09-formularios-y-controles/index.html">🎯 Módulo 09</a>
+            </nav>
+            <h1>09. Formulario de registro semántico</h1>
+            <p class="hc-practice-description"><strong>Objetivo:</strong> Agrupar controles con <code>fieldset</code>/<code>legend</code>, asociar <code>label for</code>/<code>id</code> y usar <code>select</code>, <code>optgroup</code> y <code>datalist</code>.</p>
+        </header>
+
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Requisitos</h2>
+                <ul>
+                    <li><code>&lt;form&gt;</code> con <code>&lt;fieldset&gt;</code> y <code>&lt;legend&gt;</code>.</li>
+                    <li>Un campo con <code>&lt;label for="..."&gt;</code> e <code>&lt;input id="..." name="..."&gt;</code>.</li>
+                    <li>Un <code>&lt;select&gt;</code> con <code>&lt;optgroup&gt;</code> y un <code>&lt;datalist&gt;</code> vinculado por <code>list</code>.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel" data-html-check="html-ej-09"
+                     data-expect='[{"label":"<form> con <fieldset> y <legend>","pattern":"<form.*<fieldset>.*<legend>[^<]+</legend>.*</fieldset>.*</form>"},{"label":"<label for> asociado a <input id name>","pattern":"<label[^>]*for=[\x27\"]([^\x27\"]+)[\x27\"][^>]*>.*<input[^>]*id=[\x27\"]\\1[\x27\"][^>]*name=[\x27\"][^\x27\"]+[\x27\"]"},{"label":"<select> con <optgroup>","pattern":"<select.*<optgroup.*</select>"},{"label":"<datalist>","pattern":"<datalist[^>]*id=[\x27\"][^\x27\"]+[\x27\"].*</datalist>"}]'>
+                <h2>Editor y comprobación</h2>
+                <textarea data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;form&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Inscripción&lt;/legend&gt;
+        &lt;label for="correo"&gt;Correo&lt;/label&gt;
+        &lt;input id="correo" name="correo" type="email"&gt;
+        &lt;!-- Añade aquí select con optgroup y un datalist --&gt;
+    &lt;/fieldset&gt;
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa los controles y comprueba.</div>
+                <iframe title="Vista previa ejercicio 09" sandbox="" data-html-frame style="width:100%;height:150px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>select</code> ofrece opciones cerradas; <code>datalist</code> sugiere valores sin impedir texto libre.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Usa <code>&lt;select name="curso"&gt;&lt;optgroup label="Web"&gt;&lt;option&gt;HTML5&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p><code>&lt;input list="paises" name="pais"&gt;&lt;datalist id="paises"&gt;&lt;option value="España"&gt;&lt;/datalist&gt;</code></p></details>
+                <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;form&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Inscripción&lt;/legend&gt;
+        &lt;label for="correo"&gt;Correo&lt;/label&gt;
+        &lt;input id="correo" name="correo" type="email"&gt;
+        &lt;label for="curso"&gt;Curso&lt;/label&gt;
+        &lt;select id="curso" name="curso"&gt;
+            &lt;optgroup label="Frontend"&gt;&lt;option value="html"&gt;HTML5&lt;/option&gt;&lt;/optgroup&gt;
+        &lt;/select&gt;
+        &lt;label for="pais"&gt;País&lt;/label&gt;
+        &lt;input id="pais" name="pais" list="paises"&gt;
+        &lt;datalist id="paises"&gt;&lt;option value="España"&gt;&lt;option value="México"&gt;&lt;/datalist&gt;
+    &lt;/fieldset&gt;
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

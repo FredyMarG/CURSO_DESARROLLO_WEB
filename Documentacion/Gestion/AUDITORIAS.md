@@ -1181,9 +1181,9 @@ La batería local completó 100 pruebas en `validators.test.cjs`, `academy.test.
 - **Incumplimientos obligatorios restantes:** **0** en pruebas automatizadas (`check-links`: `0` errores/`0` advertencias; `validate-catalog`: `0` errores/`0` advertencias; `check-frontend-syntax`: `0` errores; `validators.test.cjs`: `15/15`; `academy.test.cjs`: `5/5`; `progress.test.cjs`: `5/5`; `git-course.test.cjs`: `30/30`; `git-labs.test.cjs`: `46/46`; `git-pilot-audit.cjs`: `affected: 0`; `browser-smoke.cjs --git`: `1.399/1.399`).
 - **Mejoras opcionales / manuales diferidas:** comprobación auditiva manual con lector de pantalla real (Narrador/NVDA) en Windows y apertura de nuevos cursos tras la aprobación del propietario.
 
-## Auditoría Final — Cierre Oficial de Infraestructura V1.0 (2026-12-02)
+## Auditoría Final — Cierre Oficial de Infraestructura Universal (2026-12-02)
 
-- **Veredicto:** **APROBADA PARA CIERRE V1.0** contra el Estándar Maestro de Calidad V1.0 (commit `f371ce9`, GitHub Actions run `46964751039` `completed / success` en `browser`, `frontend (windows-latest)` y `frontend (ubuntu-latest)`).
+- **Veredicto:** **APROBADA** contra el Estándar Maestro de Calidad (commit `f371ce9` y cierre documental `137e796`, GitHub Actions run `46965948346` `completed / success` en `browser`, `frontend (windows-latest)` y `frontend (ubuntu-latest)`).
 - **Evidencias verificadas:**
   1. `4` plantillas maestras (`course.html`, `module.html`, `documentation.html`, `practice.html`) validadas en Chrome (`1.427/1.427`, `320`–`1920` px, `0` desbordamientos tras corrección de `documentation-template` a `320 px`).
   2. Curso temporal aislado (`academy.test.cjs` FASE 09 + fixture en `browser-smoke.cjs`) funcionando con la única hoja `academy.css`, los mismos motores `js/{academy,slides,documentation,portal}.js`, tema distinto (`#38bdf8` / `#facc15`) y claves de progreso independientes sin interferir con Git.
@@ -1191,3 +1191,12 @@ La batería local completó 100 pruebas en `validators.test.cjs`, `academy.test.
   4. Respaldos recuperables verificados (`restore-pre-centralizacion`, `restore-pre-separacion` e historial Git en `main`).
   5. Suite automatizada completa aprobada (`check-links`: `0`/`0`, `validate-catalog`: `0`/`0`, `check-frontend-syntax`: `0`, `validators`: `15/15`, `academy`: `5/5`, `progress`: `5/5`, `git-course`: `30/30`, `git-labs`: `46/46`, `git-pilot-audit`: `0` afectados, `browser-smoke --git`: `1.427/1.427`).
   6. Sincronización documental completa de cierre (`ESTADO.md`, `TAREAS.md`, `DECISIONES.md` y `AUDITORIAS.md`) cerrando `IU-004`, `IU-012` e `IU-013` con evidencia verificable.
+
+## Auditoría Final — Curso Completo de HTML5 y Refinamiento Visual Global (2026-12-02)
+
+- **Veredicto:** **APROBADO Y TERMINADO** conforme al Estándar Maestro de Calidad.
+- **Evidencias verificadas:**
+  1. **Cobertura curricular:** `15` módulos (`Fundamentos` 01–05, `Intermedio` 06–10, `Avanzado` 11–15), `15` guías Markdown empaquetadas en `HTML/Documentacion/docs-data.js`, `15` ejercicios interactivos con comprobación y pistas en `4` niveles, `15` laboratorios reales en VS Code/Live Server/DevTools, `3` proyectos de nivel + `1` Proyecto Integrador Final sin CSS, y `3` evaluaciones integrales.
+  2. **Integración y desacoplamiento:** registrado en `courses.js`, `catalog.json` (`84` entradas totales) y `coverage-matrix.json`; progreso aislado (`html_assessments`, `html_practice_done`) sin afectar a `GIT y GITHUB/`.
+  3. **Refinamiento visual en `academy.css`:** esquinas redondeadas (`20px`/`14px`/`999px`) y ajuste responsivo de `.jr-top-nav` y `.academy-card-panel` a `320`–`1920` px.
+  4. **Validación automatizada y Chrome:** `103/103` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `html-course`, `git-labs`), `1.427/1.427` Chrome `--git`, `138/138` Chrome `--html` (`0` errores de consola, `0` recursos faltantes, `0` desbordamientos).

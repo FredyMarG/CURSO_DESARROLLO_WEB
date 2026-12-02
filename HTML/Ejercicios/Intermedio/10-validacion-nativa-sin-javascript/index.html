@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Ejercicio 10 de HTML5 (Intermedio): Validación nativa sin JavaScript. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>10. Validación nativa sin JavaScript | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">EJERCICIO 10 · INTERMEDIA · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html">🧪 Lab 10</a>
+                <a href="../../../Intermedio/10-envio-y-validacion-nativa/index.html">🎯 Módulo 10</a>
+            </nav>
+            <h1>10. Validación nativa sin JavaScript</h1>
+            <p class="hc-practice-description"><strong>Objetivo:</strong> Configurar un formulario con <code>action</code>, <code>method="post"</code>, <code>required</code>, <code>minlength</code>, <code>pattern</code> y un campo numérico con <code>min</code>, <code>max</code> y <code>step</code>.</p>
+        </header>
+
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Requisitos</h2>
+                <ul>
+                    <li><code>&lt;form action="enviar.html" method="post"&gt;</code>.</li>
+                    <li>Campo de texto con <code>required</code>, <code>minlength</code> y <code>pattern</code>.</li>
+                    <li>Campo numérico con <code>min</code>, <code>max</code> y <code>step</code>.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel" data-html-check="html-ej-10"
+                     data-expect='[{"label":"<form action method=\"post\">","pattern":"<form[^>]*action=[\x27\"][^\x27\"]+[\x27\"][^>]*method=[\x27\"]post[\x27\"]"},{"label":"required, minlength y pattern","pattern":"required[^>]*minlength=[\x27\"]\\d+[\x27\"][^>]*pattern=[\x27\"][^\x27\"]+[\x27\"]|pattern=[\x27\"][^\x27\"]+[\x27\"][^>]*required"},{"label":"min, max y step","pattern":"min=[\x27\"]\\d+[\x27\"][^>]*max=[\x27\"]\\d+[\x27\"][^>]*step=[\x27\"]\\d+[\x27\"]"}]'>
+                <h2>Editor y comprobación</h2>
+                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;form action="/registro" method="post"&gt;
+    &lt;label for="alias"&gt;Alias&lt;/label&gt;
+    &lt;input id="alias" name="alias" type="text" required minlength="3" pattern="[a-z0-9]+"&gt;
+    &lt;!-- Añade aquí input numérico con min, max y step --&gt;
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la validación nativa y comprueba.</div>
+                <iframe title="Vista previa ejercicio 10" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Los atributos nativos evitan envíos inválidos en el navegador, aunque el servidor deberá revalidar.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Usa <code>&lt;input id="edad" name="edad" type="number" min="14" max="99" step="1"&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p>Acompaña el campo numérico con su correspondiente <code>&lt;label for="edad"&gt;</code>.</p></details>
+                <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;form action="/registro" method="post"&gt;
+    &lt;label for="alias"&gt;Alias&lt;/label&gt;
+    &lt;input id="alias" name="alias" type="text" required minlength="3" pattern="[a-z0-9]+"&gt;
+    &lt;label for="edad"&gt;Edad&lt;/label&gt;
+    &lt;input id="edad" name="edad" type="number" required min="14" max="99" step="1"&gt;
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

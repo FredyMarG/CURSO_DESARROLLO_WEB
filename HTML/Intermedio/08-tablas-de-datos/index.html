@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 08 de HTML5: Tablas de datos. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 08 de HTML5: table, caption, thead, tbody, tfoot, tr, th, td, scope, colspan, rowspan y colgroup." />
+    <title>08. Tablas de datos — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/08-tablas-de-datos"
+      data-course-module="08. Tablas de datos"
+      data-course-path="HTML/Intermedio/08-tablas-de-datos/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="08-tablas-de-datos.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · INTERMEDIO · 08</span>
+            <div class="brand-title"><span>🧱</span><span>Tablas de datos</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Tablas de datos">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../../Fundamentos/05-html-semantico/index.html">Módulo 05 (Semántica)</a>.</p>
+                <p><strong>Competencia:</strong> Estructurar datos tabulares accesibles con <code>caption</code>, <code>thead</code>/<code>tbody</code>/<code>tfoot</code> y <code>scope</code>.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Intermedio/08-tabla-academica-accesible/index.html">Ejercicio 08</a> y <a href="../../Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html">Lab 08</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 08 · Intermedio</span>
+                    <span class="badge badge-cyan">caption · thead · scope</span>
+                    <span class="badge badge-purple">Accesibilidad tabular</span>
+                </div>
+                <h1 class="hero-title">Tablas de<br /><span class="gradient-text">Datos Accesibles</span></h1>
+                <p class="hero-subtitle">Representa información en filas y columnas con asociación clara de encabezados, nunca para maquetar diseños.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="Anatomía completa de una tabla">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · ESTRUCTURA</span><h2 class="slide-title">table, caption, thead, tbody y tfoot</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;table&gt;
+    &lt;caption&gt;Horario semanal&lt;/caption&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Día&lt;/th&gt;&lt;th scope="col"&gt;Materia&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;Lunes&lt;/th&gt;&lt;td&gt;HTML5&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+    &lt;tfoot&gt;&lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td&gt;1 sesión&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="scope, colspan, rowspan y colgroup">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · ASOCIACIÓN</span><h2 class="slide-title">Encabezados y celdas combinadas</h2></div>
+            <div class="glass-card">
+                <ul>
+                    <li><code>scope="col"</code> / <code>scope="row"</code>: vincula cada encabezado con su columna o fila.</li>
+                    <li><code>colspan</code> / <code>rowspan</code>: combinan celdas horizontal o verticalmente.</li>
+                    <li><code>&lt;colgroup&gt;</code> y <code>&lt;col&gt;</code>: agrupan columnas para aplicar atributos compartidos.</li>
+                    <li>En tablas complejas multinivel, usa <code>id</code> en <code>&lt;th&gt;</code> y <code>headers="..."</code> en <code>&lt;td&gt;</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Datos vs distribución visual">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · BUENAS PRÁCTICAS</span><h2 class="slide-title">Nunca uses tablas para maquetar</h2></div>
+            <div class="glass-card">
+                <div class="tip-box bad"><strong>Antipatrón:</strong> Usar <code>&lt;table&gt;</code> para colocar menús y barras laterales destruye la lectura secuencial en lectores de pantalla y la adaptabilidad móvil.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA REAL</span><h2 class="slide-title">Tabla académica accesible</h2></div>
+            <div class="glass-card">
+                <p><a class="nav-btn" href="../../Ejercicios/Intermedio/08-tabla-academica-accesible/index.html">🧩 Ejercicio 08</a> <a class="nav-btn" href="../../Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html">🧪 Lab 08</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 08</h2></div>
+            <div class="glass-card">
+                <p>Usa <code>&lt;caption&gt;</code>, <code>&lt;th scope="..."&gt;</code> y bloques <code>thead</code>/<code>tbody</code>/<code>tfoot</code>. <a class="nav-btn" href="../09-formularios-y-controles/index.html">Continuar al Módulo 09 →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

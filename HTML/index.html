@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Declara documento HTML5 estándar en español para accesibilidad y motores de búsqueda. -->
+<html lang="es" data-academy-view="course-index">
+<head>
+    <!-- Codificación UTF-8 para tildes, eñes, símbolos técnicos y emojis. -->
+    <meta charset="utf-8" />
+    <!-- Viewport responsivo para probar de 320 px a 1920 px. -->
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Curso Completo de HTML5 — Ruta Progresiva</title>
+    <!-- Icono oficial local de HTML5. -->
+    <link rel="icon" type="image/svg+xml" href="../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <!-- Hoja única compartida de la academia (tipografía local Outfit y tema HTML naranja). -->
+    <link rel="stylesheet" href="../RESOURCES%20COURSE/css/academy.css" />
+    <!-- Registro y controlador compartido de progreso/reanudación aislados por curso. -->
+    <script src="../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<!-- data-tech="html" activa la identidad cromática naranja (#f97316); data-course-id="html" aísla la reanudación. -->
+<body class="course-page" data-tech="html" data-course-id="html">
+    <!-- Halos ambientales decorativos definidos en academy.css. -->
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <!-- Contenedor principal semántico del índice del curso HTML. -->
+    <main class="git-portal-main">
+        <header class="course-surface">
+            <div class="git-topbar">
+                <span class="git-badge">CURSO 02 · HTML5 · 15 MÓDULOS</span>
+                <nav class="git-pill-nav" aria-label="Recursos del curso HTML5">
+                    <a class="git-pill-btn" href="../index.html?filter=html"><img class="git-card-icon" src="../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML</a>
+                    <a class="git-pill-btn" href="Documentacion/index.html">📘 Apuntes</a>
+                    <a class="git-pill-btn" href="Ejercicios/index.html">🧩 Ejercicios</a>
+                    <a class="git-pill-btn" href="Laboratorios/index.html">🧪 Laboratorios</a>
+                    <a class="git-pill-btn" href="Proyectos/index.html">🚀 Proyectos</a>
+                    <a class="git-pill-btn" href="Evaluaciones/index.html">✅ Evaluaciones</a>
+                </nav>
+            </div>
+            <div class="git-hero">
+                <div class="git-card-heading">
+                    <h1 class="git-card-title">HTML5 Semántico y Accesible</h1>
+                    <span class="git-card-label" data-level="fundamentos">Índice</span>
+                </div>
+                <p class="git-hero-lead git-card-description">Aprende a estructurar la Web desde cero: funcionamiento HTTP, sintaxis HTML5, textos, rutas, semántica, multimedia, tablas, formularios nativos, WCAG, SEO y publicación.</p>
+                <p><a class="git-resume-btn" id="courseResumeLink" href="Fundamentos/01-introduccion-al-desarrollo-web/index.html" hidden>Continuar el último módulo</a></p>
+            </div>
+        </header>
+
+        <!-- Ruta de aprendizaje progresiva en tres niveles. -->
+        <section class="course-surface" aria-labelledby="ruta-html">
+            <h2 id="ruta-html">Ruta de aprendizaje</h2>
+            <ul class="git-route-grid">
+                <li><strong>Fundamentos · 01–05.</strong> Comprende cómo funciona la Web, escribe documentos HTML5 válidos, organiza textos, enlaza rutas y estructura páginas semánticas.</li>
+                <li><strong>Intermedio · 06–10.</strong> Integra imágenes, audio/vídeo accesible, tablas de datos con <code>scope</code>, formularios completos y validación nativa sin JavaScript.</li>
+                <li><strong>Avanzado · 11–15.</strong> Domina interacción nativa (<code>details</code>, <code>dialog</code>, <code>popover</code>), accesibilidad WCAG/ARIA, metadatos SEO, rendimiento y publicación.</li>
+            </ul>
+            <p>Todo el temario esencial funciona sin conexión a Internet. Las actividades de validación externa y publicación en GitHub Pages indican explícitamente cuándo requieren red.</p>
+            <details>
+                <summary>Diagnóstico rápido para elegir por dónde empezar</summary>
+                <p>Intenta responder mentalmente antes de desplegar cada pista. Si dudas, comienza en el módulo enlazado.</p>
+                <details>
+                    <summary>¿Qué diferencia hay entre <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code> y <code>&lt;div&gt;</code>?</summary>
+                    <p><code>&lt;article&gt;</code> representa contenido independiente y redistribuible; <code>&lt;section&gt;</code> agrupa contenido temático con encabezado; <code>&lt;div&gt;</code> es un contenedor genérico sin significado semántico. <a href="Fundamentos/05-html-semantico/index.html">Ir al Módulo 05</a>.</p>
+                </details>
+                <details>
+                    <summary>¿Por qué validar un formulario solo con atributos HTML no basta en producción?</summary>
+                    <p>La validación nativa mejora la experiencia del usuario en el navegador, pero cualquier cliente puede omitirla; el servidor debe validar siempre los datos recibidos. <a href="Intermedio/10-envio-y-validacion-nativa/index.html">Ir al Módulo 10</a>.</p>
+                </details>
+                <details>
+                    <summary>¿Cuándo conviene usar atributos ARIA frente a etiquetas HTML nativas?</summary>
+                    <p>Solo cuando no exista un elemento HTML nativo con la semántica o comportamiento requerido (primera regla de ARIA). <a href="Avanzado/12-accesibilidad-integral/index.html">Ir al Módulo 12</a>.</p>
+                </details>
+            </details>
+        </section>
+
+        <!-- Nivel 1: Fundamentos -->
+        <section class="course-surface" aria-labelledby="nivel-fundamentos">
+            <div class="git-level-heading">
+                <h2 id="nivel-fundamentos">Nivel 1 · Fundamentos (Módulos 01 a 05)</h2>
+                <span class="git-card-label" data-level="fundamentos">Fundamentos</span>
+            </div>
+            <ol class="course-module-grid" start="1">
+                <li><a href="Fundamentos/01-introduccion-al-desarrollo-web/index.html"><strong>01. Introducción al desarrollo web</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>Internet, WWW, cliente/servidor, DNS, HTTP/HTTPS, VS Code, Live Server y DevTools.</p><small data-course-progress="HTML/01-introduccion-al-desarrollo-web">Abrir presentación</small></a></li>
+                <li><a href="Fundamentos/02-sintaxis-y-estructura-html/index.html"><strong>02. Sintaxis y estructura HTML</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>HTML5, etiquetas, atributos, anidamiento, DOCTYPE, head, body, charset y validación.</p><small data-course-progress="HTML/02-sintaxis-y-estructura-html">Abrir presentación</small></a></li>
+                <li><a href="Fundamentos/03-textos-y-listas/index.html"><strong>03. Textos y listas</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>Encabezados, párrafos, énfasis semántico, citas, código, entidades y listas ol/ul/dl.</p><small data-course-progress="HTML/03-textos-y-listas">Abrir presentación</small></a></li>
+                <li><a href="Fundamentos/04-enlaces-y-rutas/index.html"><strong>04. Enlaces y rutas</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>Etiqueta a, rutas relativas/absolutas, fragmentos, descargas, target y rel.</p><small data-course-progress="HTML/04-enlaces-y-rutas">Abrir presentación</small></a></li>
+                <li><a href="Fundamentos/05-html-semantico/index.html"><strong>05. HTML semántico</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>header, nav, main, section, article, aside, footer, address y regiones accesibles.</p><small data-course-progress="HTML/05-html-semantico">Abrir presentación</small></a></li>
+            </ol>
+        </section>
+
+        <!-- Nivel 2: Intermedio -->
+        <section class="course-surface" aria-labelledby="nivel-intermedio">
+            <div class="git-level-heading">
+                <h2 id="nivel-intermedio">Nivel 2 · Intermedio (Módulos 06 a 10)</h2>
+                <span class="git-card-label" data-level="intermedio">Intermedio</span>
+            </div>
+            <ol class="course-module-grid" start="6">
+                <li><a href="Intermedio/06-imagenes-y-figuras/index.html"><strong>06. Imágenes y figuras</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>img, alt, dimensiones, JPEG, PNG, WebP, AVIF, SVG, figure y figcaption.</p><small data-course-progress="HTML/06-imagenes-y-figuras">Abrir presentación</small></a></li>
+                <li><a href="Intermedio/07-audio-video-e-integracion/index.html"><strong>07. Audio, vídeo e integración</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>audio, video, source, track WebVTT, controles, iframe, sandbox y permisos.</p><small data-course-progress="HTML/07-audio-video-e-integracion">Abrir presentación</small></a></li>
+                <li><a href="Intermedio/08-tablas-de-datos/index.html"><strong>08. Tablas de datos</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>table, caption, thead, tbody, tfoot, th, scope, colspan, rowspan y colgroup.</p><small data-course-progress="HTML/08-tablas-de-datos">Abrir presentación</small></a></li>
+                <li><a href="Intermedio/09-formularios-y-controles/index.html"><strong>09. Formularios y controles</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>form, label, input, textarea, select, optgroup, datalist, fieldset y legend.</p><small data-course-progress="HTML/09-formularios-y-controles">Abrir presentación</small></a></li>
+                <li><a href="Intermedio/10-envio-y-validacion-nativa/index.html"><strong>10. Envío y validación nativa</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>action, GET/POST, enctype, required, pattern, rangos y límites frente al servidor.</p><small data-course-progress="HTML/10-envio-y-validacion-nativa">Abrir presentación</small></a></li>
+            </ol>
+        </section>
+
+        <!-- Nivel 3: Avanzado -->
+        <section class="course-surface" aria-labelledby="nivel-avanzado">
+            <div class="git-level-heading">
+                <h2 id="nivel-avanzado">Nivel 3 · Avanzado (Módulos 11 a 15)</h2>
+                <span class="git-card-label" data-level="avanzado">Avanzado</span>
+            </div>
+            <ol class="course-module-grid" start="11">
+                <li><a href="Avanzado/11-interaccion-nativa/index.html"><strong>11. Interacción nativa</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>details, summary, dialog, popover y frontera entre HTML declarativo y JavaScript.</p><small data-course-progress="HTML/11-interaccion-nativa">Abrir presentación</small></a></li>
+                <li><a href="Avanzado/12-accesibilidad-integral/index.html"><strong>12. Accesibilidad integral</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>Principios WCAG, teclado, orden de foco, nombres accesibles, lectores y ARIA.</p><small data-course-progress="HTML/12-accesibilidad-integral">Abrir presentación</small></a></li>
+                <li><a href="Avanzado/13-metadatos-y-seo/index.html"><strong>13. Metadatos y SEO</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>title, description, robots, canonical, Open Graph y datos estructurados.</p><small data-course-progress="HTML/13-metadatos-y-seo">Abrir presentación</small></a></li>
+                <li><a href="Avanzado/14-rendimiento-y-buenas-practicas/index.html"><strong>14. Rendimiento y buenas prácticas</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>picture, srcset, sizes, loading, decoding, fetchpriority y limpieza de obsoletos.</p><small data-course-progress="HTML/14-rendimiento-y-buenas-practicas">Abrir presentación</small></a></li>
+                <li><a href="Avanzado/15-validacion-y-publicacion-web/index.html"><strong>15. Validación y publicación web</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>Validadores HTML, enlaces rotos, auditorías, GitHub Pages, HTTPS y mantenimiento.</p><small data-course-progress="HTML/15-validacion-y-publicacion-web">Abrir presentación</small></a></li>
+            </ol>
+        </section>
+    </main>
+</body>
+</html>

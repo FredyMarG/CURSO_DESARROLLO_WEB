@@ -1,14 +1,15 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-## Estado vigente — Cierre oficial de la Infraestructura Universal V1.0 (2026-12-02)
+## Estado vigente — Curso completo de HTML5 terminado y aprobado (2026-12-02)
 
-**INFRAESTRUCTURA UNIVERSAL V1.0 CERRADA Y CONGELADA** sobre `main` (auditoría de ChatGPT sobre `f371ce9` y GitHub Actions run `46964751039` en `completed / success`). No se ha iniciado el curso `HTML` ni ningún otro curso posterior.
+**INFRAESTRUCTURA UNIVERSAL + CURSOS GIT Y GITHUB Y HTML5 COMPLETOS Y VALIDADOS** sobre `main`. No se ha iniciado `CSS` ni ningún otro curso posterior.
 
-- **Curso activo único:** `GIT y GITHUB/` (`13` módulos, `22` ejercicios, `12` laboratorios, `8` proyectos, `3` evaluaciones, `13` guías).
-- **Infraestructura consolidada (`RESOURCES COURSE/`):** `1` hoja CSS (`css/academy.css`, `801.574` bytes, `13.954` líneas), `5` scripts JS (`academy.js`, `slides.js`, `documentation.js`, `portal.js`, `docs-data-generator.js`), `3` archivos de configuración (`courses.js`, `catalog.json` con `47` entradas, `coverage-matrix.json`), `4` plantillas maestras (`course.html`, `module.html`, `documentation.html`, `practice.html`) y `assets/`.
-- **Respaldo recuperable verificado:** etiquetas Git `restore-pre-centralizacion` y `restore-pre-separacion`, además del historial íntegro en `main` (`078ac2c`, `f371ce9`).
-- **Validación integral:** `101/101` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `git-labs`), `1.427/1.427` comprobaciones en Chrome (`320`–`1920` px sobre Git, portal, `4` plantillas maestras y curso temporal aislado), `0` errores en `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `git-pilot-audit.cjs` (`affected: 0`).
-- **Estándar aplicado:** Estándar Maestro V1.0 fijo; sin refactorizaciones pendientes de CSS o JS y sin iniciar otros cursos hasta autorización explícita.
+- **Cursos activos aprobados:**
+  - `GIT y GITHUB/`: `13` módulos, `13` guías, `22` ejercicios, `12` laboratorios, `8` proyectos, `3` evaluaciones.
+  - `HTML/`: `15` módulos (`Fundamentos` 01–05, `Intermedio` 06–10, `Avanzado` 11–15), `15` guías Markdown (`docs-data.js` offline), `15` ejercicios interactivos con vista previa aislada y pistas en `4` niveles, `15` laboratorios reales en VS Code y navegador, `4` proyectos (3 de nivel + Proyecto Integrador Final sin CSS) y `3` evaluaciones integrales.
+- **Infraestructura consolidada (`RESOURCES COURSE/`):** `1` hoja CSS (`css/academy.css`, con refinamiento global de esquinas redondeadas y barra `.jr-top-nav` responsiva), `5` scripts JS (`academy.js`, `slides.js`, `documentation.js`, `portal.js`, `docs-data-generator.js`), `3` archivos de configuración (`courses.js`, `catalog.json` con `84` entradas, `coverage-matrix.json`), `4` plantillas maestras y `assets/`.
+- **Validación integral:** `103/103` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `html-course`, `git-labs`), `1.427/1.427` comprobaciones Chrome para Git + portal + plantillas, `138/138` comprobaciones Chrome para HTML5 (`320`–`1920` px), `0` errores en `check-links.cjs`, `validate-catalog.cjs` (`84` entradas, `0` errores y `0` advertencias), `check-frontend-syntax.cjs` y `git-pilot-audit.cjs` (`affected: 0`).
+- **Estándar aplicado:** Estándar Maestro de Calidad; sin iniciar `CSS` hasta recibir autorización explícita.
 
 ## Archivo histórico (no representa el estado vigente)
 

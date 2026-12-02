@@ -1,4 +1,4 @@
-# Infraestructura universal V1.0
+# Infraestructura Universal
 
 ## Estado de la implementación
 
@@ -48,4 +48,4 @@ Para modificar la apariencia, busca el ámbito de la página por `data-academy-v
 
 La [guía de plantillas](../../RESOURCES%20COURSE/README.md) documenta cómo dar de alta el curso, los módulos y las prácticas. El recorrido `node scripts/browser-smoke.cjs --git` utiliza HTTP local y bloquea la resolución de dominios externos. Para repetir la comparación de estilos, exporta la hoja de referencia, indica su ruta absoluta en `ACADEMY_REFERENCE_CSS` y ejecuta el mismo comando. La comparación usa las páginas actuales y sustituye únicamente la hoja, mantiene iguales los recursos locales y congela la fase de las animaciones durante la medición.
 
-Para cerrar V1.0 sigue pendiente verificar un itinerario temporal con rúbricas y correctores equivalentes a los de Git, ampliar la comparación de capturas a estados interactivos, completar la comprobación manual de accesibilidad y confirmar la integración continua del SHA definitivo.
+La Infraestructura Universal está cerrada y aprobada: `4` plantillas maestras (`course.html`, `module.html`, `documentation.html`, `practice.html`), `1` hoja única (`academy.css`), `5` scripts en `RESOURCES COURSE/js/`, `3` archivos en `RESOURCES COURSE/config/` y verificación completa en Chrome (`320`–`1920` px) y CI.

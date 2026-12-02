@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Laboratorio 14 de HTML5 (Avanzado): Picture, srcset y prioridad de carga. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 14 · Picture, srcset y carga | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="avanzado">LABORATORIO 14 · AVANZADO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Avanzado/14-rendimiento-y-buenas-practicas/index.html">🎯 Módulo 14</a>
+                <a href="../../../Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html">🧩 Ejercicio 14</a>
+            </nav>
+            <h1>Lab 14 · Picture, srcset, sizes y auditoría de obsoletos</h1>
+            <p class="hc-practice-description">Comprueba en DevTools → Network qué archivo de imagen elige el navegador según el ancho de pantalla.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Instrucciones paso a paso</h2>
+                <ol>
+                    <li>Crea <code>rendimiento.html</code> con un <code>&lt;picture&gt;</code> y dos variantes de ancho en <code>srcset</code> + <code>sizes</code>.</li>
+                    <li>Marca la imagen superior con <code>fetchpriority="high"</code> y las inferiores con <code>loading="lazy" decoding="async"</code>.</li>
+                    <li>En DevTools, cambia el ancho del viewport (<code>375 px</code> vs <code>1366 px</code>) y observa en <em>Network</em> qué recurso solicita el navegador.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> en móvil descarga la versión ligera y las imágenes inferiores esperan al desplazamiento (scroll).</li>
+                    <li><strong>Transferencia:</strong> audita un archivo antiguo para retirar <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code> o <code>align</code>.</li>
+                </ul>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>picture</code> y <code>srcset</code> ahorran ancho de banda sin escribir media queries JavaScript.</p></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

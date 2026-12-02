@@ -1,0 +1,46 @@
+# 06. Imágenes y figuras
+
+- **Nivel:** Intermedio
+- **Prerrequisitos:** Módulos 01–05 (rutas relativas, estructura y HTML semántico).
+- **Conexión:** 100 % offline con activos locales.
+
+## Objetivos de aprendizaje
+1. Dominar `<img>` y sus atributos fundamentales: `src`, `alt`, `width` y `height`.
+2. Elegir el formato de imagen adecuado entre **JPEG**, **PNG**, **WebP**, **AVIF** y **SVG**.
+3. Agrupar imágenes con su pie descriptivo mediante `<figure>` y `<figcaption>`.
+4. Distinguir **imágenes informativas** de **imágenes decorativas** (`alt=""`) para accesibilidad real.
+
+## Sintaxis y atributos de `<img>`
+```html
+<figure>
+    <img src="recursos/diagrama-web.svg"
+         alt="Diagrama cliente-servidor entre navegador y servidor web"
+         width="640"
+         height="360">
+    <figcaption>Figura 1. Flujo de petición HTTPS y respuesta HTML5.</figcaption>
+</figure>
+```
+- **`src`:** ruta relativa o URL de la imagen (si falla, se muestra el texto alternativo).
+- **`alt`:** texto alternativo obligatorio. Describe la información que aporta la imagen. Si es **puramente decorativa** (un icono redundante o adorno visual), usa `alt=""` vacío para que el lector de pantalla la omita sin omitir el atributo.
+- **`width` y `height`:** enteros sin unidad (`640`, `360`) que reservan el espacio antes de descargar la imagen y evitan saltos de diseño (*Cumulative Layout Shift*, CLS).
+
+## Comparativa de formatos de imagen
+| Formato | Tipo | Ventajas | Cuándo usarlo |
+| --- | --- | --- | --- |
+| **SVG** | Vectorial (XML) | Escalable sin perder nitidez, peso mínimo | Iconos, logotipos, diagramas |
+| **AVIF** | Mapa de bits moderno | Mayor compresión con gran calidad | Fotografías en navegadores actuales |
+| **WebP** | Mapa de bits moderno | Compresión superior a JPEG/PNG y transparencia | Fotografías y gráficos web generales |
+| **PNG** | Mapa de bits sin pérdida | Transparencia alfa y bordes nítidos | Capturas con texto, gráficos con transparencia |
+| **JPEG** | Mapa de bits con pérdida | Compatibilidad universal | Fotografías si no usas WebP/AVIF |
+
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Omitir `alt`. El lector de pantalla leerá el nombre del archivo (`IMG_2026_01.jpg`).
+- **Error frecuente 2:** Escribir `alt="imagen de..."` o `alt="foto"`. Describe directamente el contenido o función.
+- **Error frecuente 3:** Omitir `width` y `height`, provocando que el texto salte cuando la imagen termina de cargar.
+
+## Laboratorio y ejercicio asociados
+- **Laboratorio 06:** `HTML/Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html`
+- **Ejercicio 06:** `HTML/Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html`
+
+## Referencias oficiales
+- MDN — Imágenes en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML

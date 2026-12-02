@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Ejercicio 14 de HTML5 (Avanzado): Imágenes responsivas y carga. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>14. Imágenes responsivas y carga | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="avanzado">EJERCICIO 14 · AVANZADA · AVANZADO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html">🧪 Lab 14</a>
+                <a href="../../../Avanzado/14-rendimiento-y-buenas-practicas/index.html">🎯 Módulo 14</a>
+            </nav>
+            <h1>14. Imágenes responsivas y prioridad de carga</h1>
+            <p class="hc-practice-description"><strong>Objetivo:</strong> Construir un <code>&lt;picture&gt;</code> con <code>source srcset sizes</code> y una imagen secundaria con <code>loading="lazy"</code> y <code>decoding="async"</code>.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Requisitos</h2>
+                <ul>
+                    <li><code>&lt;picture&gt;</code> con <code>&lt;source srcset="..." sizes="..." type="image/webp"&gt;</code> y respaldo <code>&lt;img fetchpriority="high"&gt;</code>.</li>
+                    <li>Una imagen secundaria con <code>loading="lazy"</code> y <code>decoding="async"</code>.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel" data-html-check="html-ej-14"
+                     data-expect='[{"label":"<picture> con <source srcset sizes>","pattern":"<picture>.*<source[^>]*srcset=[\x27\"][^\x27\"]+[\x27\"][^>]*sizes=[\x27\"][^\x27\"]+[\x27\"].*</picture>"},{"label":"fetchpriority=\"high\" en imagen principal","pattern":"fetchpriority=[\x27\"]high[\x27\"]"},{"label":"imagen secundaria con loading=\"lazy\" y decoding=\"async\"","pattern":"loading=[\x27\"]lazy[\x27\"][^>]*decoding=[\x27\"]async[\x27\"]|decoding=[\x27\"]async[\x27\"][^>]*loading=[\x27\"]lazy[\x27\"]"}]'>
+                <h2>Editor de rendimiento</h2>
+                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;picture&gt;
+    &lt;!-- Añade aquí source con srcset y sizes --&gt;
+    &lt;img src="portada-600.jpg" alt="Portada principal" width="1200" height="675" fetchpriority="high"&gt;
+&lt;/picture&gt;
+&lt;img src="secundaria.webp" alt="Esquema inferior" width="600" height="400"&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la optimización y comprueba.</div>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>loading="lazy"</code> va solo en imágenes fuera de la vista inicial; la imagen principal usa <code>fetchpriority="high"</code>.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Añade <code>&lt;source srcset="portada-1200.webp 1200w, portada-600.webp 600w" sizes="(max-width:700px) 100vw, 700px" type="image/webp"&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p>En la segunda imagen añade <code>loading="lazy" decoding="async"</code>.</p></details>
+                <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;picture&gt;
+    &lt;source srcset="portada-1200.webp 1200w, portada-600.webp 600w"
+            sizes="(max-width:700px) 100vw, 700px" type="image/webp"&gt;
+    &lt;img src="portada-600.jpg" alt="Portada principal" width="1200" height="675" fetchpriority="high"&gt;
+&lt;/picture&gt;
+&lt;img src="secundaria.webp" alt="Esquema inferior" width="600" height="400" loading="lazy" decoding="async"&gt;</code></pre></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

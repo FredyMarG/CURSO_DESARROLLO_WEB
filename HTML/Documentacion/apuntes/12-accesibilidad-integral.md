@@ -1,0 +1,43 @@
+# 12. Accesibilidad integral
+
+- **Nivel:** Avanzado
+- **Prerrequisitos:** Módulos 05–11 (semántica, imágenes, medios, tablas, formularios e interacción nativa).
+- **Conexión:** 100 % offline.
+
+## Objetivos de aprendizaje
+1. Aplicar los cuatro principios **WCAG** (Perceptible, Operable, Comprensible, Robusto — POUR).
+2. Comprender cómo se calcula el **nombre accesible** y cómo funciona la navegación por **teclado** y el **orden de foco**.
+3. Aplicar las reglas de **ARIA**: usar HTML nativo siempre que exista y recurrir a `role` / `aria-*` solo cuando falte semántica nativa.
+4. Auditar accesibilidad de formularios, tablas, multimedia y regiones en DevTools.
+
+## Principios WCAG (POUR) y Primera Regla de ARIA
+- **Perceptible:** texto alternativo (`alt`), subtítulos (`<track>`), jerarquía real de encabezados.
+- **Operable:** todo control interactivo usable con teclado (`Tab`, `Enter`, `Espacio`, `Esc`), sin trampas de foco ni `tabindex > 0`.
+- **Comprensible:** `lang="es"`, etiquetas `<label>` claras, mensajes de error comprensibles.
+- **Robusto:** HTML válido y compatible con lectores de pantalla.
+- **Primera regla de ARIA:** si existe un elemento HTML nativo con la semántica y comportamiento que necesitas (`<button>`, `<nav>`, `<main>`, `<details>`), úsalo en lugar de un `<div>` con `role`.
+
+## Patrones accesibles clave
+```html
+<!-- Enlace de salto al contenido principal para usuarios de teclado -->
+<a href="#contenido-principal">Saltar al contenido principal</a>
+
+<header>
+    <nav aria-label="Navegación principal">...</nav>
+</header>
+
+<main id="contenido-principal" tabindex="-1">
+    <!-- Botón solo con icono necesita nombre accesible mediante aria-label -->
+    <button type="button" aria-label="Cerrar panel de ayuda">✕</button>
+    <!-- Región viva que anuncia cambios dinámicos sin mover el foco -->
+    <p role="status" aria-live="polite">Guardado correctamente.</p>
+</main>
+```
+
+## Laboratorio y ejercicio asociados
+- **Laboratorio 12:** `HTML/Laboratorios/Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html`
+- **Ejercicio 12:** `HTML/Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html`
+
+## Referencias oficiales
+- W3C WAI — WCAG Overview: https://www.w3.org/WAI/standards-guidelines/wcag/
+- MDN — Accesibilidad ARIA: https://developer.mozilla.org/es/docs/Learn/Accessibility/WAI-ARIA_basics

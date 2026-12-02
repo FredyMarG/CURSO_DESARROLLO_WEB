@@ -1,0 +1,21 @@
+{
+  "course": "html",
+  "title": "Apuntes Completos de HTML5",
+  "guides": [
+    { "file": "01-introduccion-desarrollo-web.md", "title": "01. Introducción al desarrollo web", "level": "Fundamentos", "module": "../Fundamentos/01-introduccion-al-desarrollo-web/index.html" },
+    { "file": "02-sintaxis-y-estructura-html.md", "title": "02. Sintaxis y estructura HTML", "level": "Fundamentos", "module": "../Fundamentos/02-sintaxis-y-estructura-html/index.html" },
+    { "file": "03-textos-y-listas.md", "title": "03. Textos y listas", "level": "Fundamentos", "module": "../Fundamentos/03-textos-y-listas/index.html" },
+    { "file": "04-enlaces-y-rutas.md", "title": "04. Enlaces y rutas", "level": "Fundamentos", "module": "../Fundamentos/04-enlaces-y-rutas/index.html" },
+    { "file": "05-html-semantico.md", "title": "05. HTML semántico", "level": "Fundamentos", "module": "../Fundamentos/05-html-semantico/index.html" },
+    { "file": "06-imagenes-y-figuras.md", "title": "06. Imágenes y figuras", "level": "Intermedio", "module": "../Intermedio/06-imagenes-y-figuras/index.html" },
+    { "file": "07-audio-video-e-integracion.md", "title": "07. Audio, vídeo e integración", "level": "Intermedio", "module": "../Intermedio/07-audio-video-e-integracion/index.html" },
+    { "file": "08-tablas-de-datos.md", "title": "08. Tablas de datos", "level": "Intermedio", "module": "../Intermedio/08-tablas-de-datos/index.html" },
+    { "file": "09-formularios-y-controles.md", "title": "09. Formularios y controles", "level": "Intermedio", "module": "../Intermedio/09-formularios-y-controles/index.html" },
+    { "file": "10-envio-y-validacion-nativa.md", "title": "10. Envío y validación nativa", "level": "Intermedio", "module": "../Intermedio/10-envio-y-validacion-nativa/index.html" },
+    { "file": "11-interaccion-nativa.md", "title": "11. Interacción nativa", "level": "Avanzado", "module": "../Avanzado/11-interaccion-nativa/index.html" },
+    { "file": "12-accesibilidad-integral.md", "title": "12. Accesibilidad integral", "level": "Avanzado", "module": "../Avanzado/12-accesibilidad-integral/index.html" },
+    { "file": "13-metadatos-y-seo.md", "title": "13. Metadatos y SEO", "level": "Avanzado", "module": "../Avanzado/13-metadatos-y-seo/index.html" },
+    { "file": "14-rendimiento-y-buenas-practicas.md", "title": "14. Rendimiento y buenas prácticas", "level": "Avanzado", "module": "../Avanzado/14-rendimiento-y-buenas-practicas/index.html" },
+    { "file": "15-validacion-y-publicacion-web.md", "title": "15. Validación y publicación web", "level": "Avanzado", "module": "../Avanzado/15-validacion-y-publicacion-web/index.html" }
+  ]
+}

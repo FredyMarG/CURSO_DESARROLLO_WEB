@@ -1,0 +1,10 @@
+{
+  "projectId": "html-proyecto-02",
+  "level": "Intermedio",
+  "criteria": [
+    { "id": "c1", "description": "Imágenes en figure/figcaption con alt descriptivo, width y height", "weight": 20 },
+    { "id": "c2", "description": "Multimedia accesible con controls, track WebVTT y transcripción", "weight": 25 },
+    { "id": "c3", "description": "Tabla con caption, thead/tbody/tfoot y scope en encabezados", "weight": 25 },
+    { "id": "c4", "description": "Formulario accesible con fieldset/legend y validación nativa sin JS", "weight": 30 }
+  ]
+}

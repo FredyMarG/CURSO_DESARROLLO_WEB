@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 11 de HTML5: Interacción nativa. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 11 de HTML5: details, summary, dialog, popover, atributos declarativos y frontera entre HTML y JavaScript." />
+    <title>11. Interacción nativa — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/11-interaccion-nativa"
+      data-course-module="11. Interacción nativa"
+      data-course-path="HTML/Avanzado/11-interaccion-nativa/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="11-interaccion-nativa.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · AVANZADO · 11</span>
+            <div class="brand-title"><span>🧱</span><span>Interacción nativa</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Interacción nativa">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../../Intermedio/10-envio-y-validacion-nativa/index.html">Módulos 01–10</a>.</p>
+                <p><strong>Competencia:</strong> Usar <code>details</code>, <code>summary</code>, <code>popover</code> y <code>dialog</code> declarativos y delimitar exactamente qué requiere JavaScript.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html">Ejercicio 11</a> y <a href="../../Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html">Lab 11</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 11 · Avanzado</span>
+                    <span class="badge badge-cyan">details · popover · dialog</span>
+                    <span class="badge badge-purple">Cero JavaScript</span>
+                </div>
+                <h1 class="hero-title">Interacción<br /><span class="gradient-text">Nativa HTML5</span></h1>
+                <p class="hero-subtitle">Resuelve acordeones y paneles flotantes declarativos sin programación y entiende dónde empieza JavaScript.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="details, summary y popover">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · DECLARATIVO</span><h2 class="slide-title">details/summary y Popover API</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;details name="faq" open&gt;
+    &lt;summary&gt;Pregunta frecuente&lt;/summary&gt;
+    &lt;p&gt;Respuesta desplegable nativa sin JS.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;button type="button" popovertarget="ayuda"&gt;Abrir ayuda&lt;/button&gt;
+&lt;div id="ayuda" popover&gt;Panel flotante con cierre automático con Esc.&lt;/div&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="dialog y frontera con JavaScript">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · FRONTERA HTML VS JS</span><h2 class="slide-title">Qué hace HTML puro vs JavaScript</h2></div>
+            <div class="glass-card">
+                <table class="compare-table">
+                    <thead><tr><th>Elemento</th><th>100 % HTML</th><th>Requiere JavaScript</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;details&gt;</code> / <code>popover</code></td><td>Abrir, cerrar, acordeón exclusivo <code>name</code>, tecla <code>Esc</code></td><td>Animaciones o lógica personalizada</td></tr>
+                        <tr><td><code>&lt;dialog&gt;</code></td><td>Estado inicial <code>open</code> y cierre con <code>&lt;form method="dialog"&gt;</code></td><td>Abrir modal desde un botón (<code>showModal()</code>)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Compatibilidad y accesibilidad">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · ACCESIBILIDAD</span><h2 class="slide-title">Teclado y compatibilidad integrados</h2></div>
+            <div class="glass-card">
+                <p><code>&lt;summary&gt;</code> y <code>popovertarget</code> ya incluyen roles accesibles y navegación por teclado (<code>Enter</code>, <code>Espacio</code>, <code>Esc</code>) de serie en navegadores modernos.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA REAL</span><h2 class="slide-title">Acordeón, dialog y popover</h2></div>
+            <div class="glass-card">
+                <p><a class="nav-btn" href="../../Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html">🧩 Ejercicio 11</a> <a class="nav-btn" href="../../Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html">🧪 Lab 11</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 11</h2></div>
+            <div class="glass-card">
+                <p>Usa <code>details</code> y <code>popover</code> antes de escribir scripts innecesarios. <a class="nav-btn" href="../12-accesibilidad-integral/index.html">Continuar al Módulo 12 →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

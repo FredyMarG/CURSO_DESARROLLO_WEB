@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Laboratorio 06 de HTML5 (Intermedio): Formatos y figuras de imagen. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 06 · Formatos y figuras | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">LABORATORIO 06 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Intermedio/06-imagenes-y-figuras/index.html">🎯 Módulo 06</a>
+                <a href="../../../Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html">🧩 Ejercicio 06</a>
+            </nav>
+            <h1>Lab 06 · Formatos de imagen, dimensiones y accesibilidad</h1>
+            <p class="hc-practice-description">Compara SVG frente a formatos de mapa de bits, fija <code>width</code> y <code>height</code> en DevTools y redacta textos <code>alt</code> precisos.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Instrucciones en VS Code y navegador</h2>
+                <ol>
+                    <li>Crea <code>galeria.html</code> e inserta dos <code>&lt;figure&gt;</code>: una con un SVG local y otra con una fotografía JPEG/WebP.</li>
+                    <li>Añade <code>width</code> y <code>height</code> exactos y su <code>&lt;figcaption&gt;</code>.</li>
+                    <li>Inserta un icono decorativo junto a un título usando <code>alt=""</code>.</li>
+                    <li>Abre DevTools → <em>Network</em> y comprueba el peso de cada archivo; prueba cambiar la ruta a un nombre inexistente para verificar que el texto <code>alt</code> se muestra en su lugar.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> en DevTools → <em>Accessibility</em>, la imagen informativa anuncia su descripción y la decorativa aparece ignorada del árbol accesible.</li>
+                    <li><strong>Transferencia:</strong> documenta por qué elegiste SVG para diagramas e iconos.</li>
+                </ul>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true">Fijar <code>width</code> y <code>height</code> permite al navegador calcular la proporción antes de descargar la imagen, evitando saltos de contenido.</p></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

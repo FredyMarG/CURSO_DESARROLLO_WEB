@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Evaluación integral del Nivel 1 — Fundamentos de HTML5 (Módulos 01 a 05). -->
+<html lang="es" data-academy-view="assessment">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evaluación de Fundamentos | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="course-page" data-tech="html">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <main class="git-portal-main">
+        <header class="course-surface">
+            <div class="git-topbar">
+                <span class="git-badge">EVALUACIÓN INTEGRAL · FUNDAMENTOS (M01–M05)</span>
+                <nav class="git-pill-nav" aria-label="Navegación">
+                    <a class="git-pill-btn" href="index.html">✅ Evaluaciones</a>
+                    <a class="git-pill-btn" href="../index.html">🧱 Curso HTML</a>
+                    <a class="git-pill-btn" href="../Proyectos/Fundamentos/01-sitio-informativo-personal/index.html">🚀 Proyecto 01</a>
+                </nav>
+            </div>
+            <div class="git-hero">
+                <h1 class="git-card-title">Evaluación de Fundamentos de HTML5</h1>
+                <p class="git-hero-lead git-card-description">Combina comprensión conceptual, diagnóstico de errores, rutas relativas y escritura de HTML semántico. Mínimo requerido: 80 %.</p>
+            </div>
+        </header>
+
+        <form class="course-surface" data-html-quiz="fundamentos">
+            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="b" data-rationale="DNS traduce nombres de dominio legibles a direcciones IP reales del servidor.">
+                <legend>1. Comprensión conceptual: ¿Qué función cumple el DNS antes de cargar una página?</legend>
+                <label><input type="radio" name="q1" value="a" /> Aplicar estilos CSS al documento.</label><br />
+                <label><input type="radio" name="q1" value="b" /> Traducir el dominio de la URL a una dirección IP.</label><br />
+                <label><input type="radio" name="q1" value="c" /> Validar las etiquetas del archivo HTML.</label>
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="2" data-kind="choice" data-answer="c" data-rationale="Todo hijo directo de ul o ol debe ser li; la sublista se anida dentro del li correspondiente.">
+                <legend>2. Identificación de errores: ¿Qué falla en <code>&lt;ul&gt;&lt;li&gt;A&lt;/li&gt;&lt;ul&gt;&lt;li&gt;B&lt;/li&gt;&lt;/ul&gt;&lt;/ul&gt;</code>?</legend>
+                <label><input type="radio" name="q2" value="a" /> Falta el atributo type en ul.</label><br />
+                <label><input type="radio" name="q2" value="b" /> No se pueden anidar listas en HTML5.</label><br />
+                <label><input type="radio" name="q2" value="c" /> La sublista ul está fuera de un elemento li.</label>
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="3" data-kind="choice" data-answer="a" data-rationale="noopener evita manipular window.opener y noreferrer oculta la URL de origen.">
+                <legend>3. Seguridad en enlaces: ¿Qué atributos acompañan a <code>target="_blank"</code> en enlaces externos?</legend>
+                <label><input type="radio" name="q3" value="a" /> <code>rel="noopener noreferrer"</code></label><br />
+                <label><input type="radio" name="q3" value="b" /> <code>download="external"</code></label><br />
+                <label><input type="radio" name="q3" value="c" /> <code>charset="utf-8"</code></label>
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-answer="<\s*main\b.*<\s*article\b" data-rationale="main delimita el contenido principal único y article representa una unidad independiente.">
+                <legend>4. Aplicación práctica: Escribe un bloque con <code>&lt;main&gt;</code> que contenga un <code>&lt;article&gt;</code> con un <code>&lt;h2&gt;</code>.</legend>
+                <textarea rows="3" style="width:100%;font-family:monospace;padding:8px;" placeholder="<main>...</main>"></textarea>
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="\.\./index\.html" data-rationale="Desde cursos/html.html, ../index.html sube un nivel hacia la raíz.">
+                <legend>5. Rutas relativas: Escribe el valor exacto de <code>href</code> para ir desde <code>cursos/html.html</code> a <code>index.html</code> en la raíz.</legend>
+                <input type="text" style="width:100%;font-family:monospace;padding:8px;" placeholder="Ej. ruta..." />
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <div class="git-flex-row" style="margin-top:16px;">
+                <button type="submit" class="nav-btn">✅ Calificar evaluación de Fundamentos</button>
+            </div>
+            <div class="hc-feedback" data-html-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+        </form>
+    </main>
+</body>
+</html>

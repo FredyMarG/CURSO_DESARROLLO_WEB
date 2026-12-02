@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Laboratorio 10 de HTML5 (Intermedio): Inspección GET/POST y restricciones. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 10 · Inspección GET/POST y validación | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">LABORATORIO 10 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Intermedio/10-envio-y-validacion-nativa/index.html">🎯 Módulo 10</a>
+                <a href="../../../Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html">🧩 Ejercicio 10</a>
+            </nav>
+            <h1>Lab 10 · Inspección de envío GET/POST y validación nativa</h1>
+            <p class="hc-practice-description">Observa en DevTools cómo viajan los datos en <code>GET</code> y <code>POST</code> y prueba las restricciones nativas del navegador sin JavaScript.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Instrucciones en VS Code y navegador</h2>
+                <ol>
+                    <li>Crea <code>validacion.html</code> con un formulario <code>method="get"</code> que tenga <code>required</code>, <code>minlength</code>, <code>pattern</code> y <code>min</code>/<code>max</code>.</li>
+                    <li>Envía datos inválidos y observa los mensajes nativos del navegador.</li>
+                    <li>Envía datos válidos con Live Server abierto y observa la cadena de consulta en la URL (<code>?usuario=...&amp;edad=...</code>).</li>
+                    <li>Cambia a <code>method="post"</code>, abre DevTools → <em>Network</em> → <em>Payload</em> y observa que los datos viajan en el cuerpo de la petición, no en la URL.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> comprobado en DevTools por qué las contraseñas jamás deben enviarse por <code>GET</code>.</li>
+                    <li><strong>Transferencia:</strong> abre DevTools → <em>Elements</em>, borra el atributo <code>required</code> temporalmente y demuestra por qué el servidor debe validar siempre.</li>
+                </ul>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>GET</code> expone los parámetros en la URL, historial y registros del servidor; <code>POST</code> los envía en el cuerpo de la petición HTTP.</p></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

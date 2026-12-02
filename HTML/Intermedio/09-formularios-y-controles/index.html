@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 09 de HTML5: Formularios y controles. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 09 de HTML5: form, label, input, textarea, select, option, optgroup, datalist, button, fieldset y legend." />
+    <title>09. Formularios y controles — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/09-formularios-y-controles"
+      data-course-module="09. Formularios y controles"
+      data-course-path="HTML/Intermedio/09-formularios-y-controles/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="09-formularios-y-controles.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · INTERMEDIO · 09</span>
+            <div class="brand-title"><span>🧱</span><span>Formularios y controles</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Formularios y controles">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../../Fundamentos/05-html-semantico/index.html">Módulo 05</a>.</p>
+                <p><strong>Competencia:</strong> Asociar cada control a su <code>&lt;label&gt;</code>, agrupar con <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code> y elegir el control nativo correcto.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html">Ejercicio 09</a> y <a href="../../Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html">Lab 09</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 09 · Intermedio</span>
+                    <span class="badge badge-cyan">form · label · input</span>
+                    <span class="badge badge-purple">fieldset · datalist</span>
+                </div>
+                <h1 class="hero-title">Formularios y<br /><span class="gradient-text">Controles Nativos</span></h1>
+                <p class="hero-subtitle">Recoge información del usuario de forma clara, accesible y sin depender de librerías externas.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="label, input y tipos semánticos">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · ACCESIBILIDAD</span><h2 class="slide-title">Asociación label/for y tipos de input</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;
+&lt;input id="correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com"&gt;</code></pre>
+                <p>El <code>placeholder</code> nunca sustituye al <code>&lt;label&gt;</code>. Usa <code>type="email"</code>, <code>tel</code>, <code>url</code>, <code>number</code>, <code>date</code>, <code>checkbox</code>, <code>radio</code> y <code>password</code> para activar teclados móviles y semántica nativa.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="select, optgroup, datalist, textarea y fieldset">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CONTROLES</span><h2 class="slide-title">Listas de selección y agrupación</h2></div>
+            <div class="glass-card">
+                <ul>
+                    <li><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>: agrupan campos relacionados (indispensable en grupos de <code>radio</code>).</li>
+                    <li><code>&lt;select&gt;</code> + <code>&lt;optgroup&gt;</code> + <code>&lt;option&gt;</code>: lista cerrada de opciones.</li>
+                    <li><code>&lt;datalist&gt;</code>: sugerencias autocompletables manteniendo escritura libre.</li>
+                    <li><code>&lt;textarea&gt;</code>: texto largo multilínea.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="disabled vs readonly">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · ATRIBUTOS</span><h2 class="slide-title">name, value, disabled vs readonly</h2></div>
+            <div class="glass-card">
+                <table class="compare-table">
+                    <thead><tr><th>Atributo</th><th>¿Se enfoca?</th><th>¿Se envía al servidor?</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>disabled</code></td><td>No</td><td>No</td></tr>
+                        <tr><td><code>readonly</code></td><td>Sí</td><td>Sí (junto con su <code>name</code> y <code>value</code>)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA REAL</span><h2 class="slide-title">Formulario de registro y encuesta</h2></div>
+            <div class="glass-card">
+                <p><a class="nav-btn" href="../../Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html">🧩 Ejercicio 09</a> <a class="nav-btn" href="../../Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html">🧪 Lab 09</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 09</h2></div>
+            <div class="glass-card">
+                <p>Cada control tiene <code>id</code>, <code>name</code> y <code>&lt;label for&gt;</code> asociado. <a class="nav-btn" href="../10-envio-y-validacion-nativa/index.html">Continuar al Módulo 10 →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

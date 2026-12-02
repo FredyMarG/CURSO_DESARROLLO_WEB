@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 02 de HTML5. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 02 de HTML5: etiquetas, elementos, atributos, elementos vacíos, anidamiento, DOCTYPE, head, body, charset, lang y validación." />
+    <title>02. Sintaxis y estructura HTML — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/02-sintaxis-y-estructura-html"
+      data-course-module="02. Sintaxis y estructura HTML"
+      data-course-path="HTML/Fundamentos/02-sintaxis-y-estructura-html/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="02-sintaxis-y-estructura-html.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · FUNDAMENTOS · 02</span>
+            <div class="brand-title"><span>🧱</span><span>Sintaxis y estructura HTML</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Sintaxis y estructura HTML">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../01-introduccion-al-desarrollo-web/index.html">Módulo 01</a> (VS Code y primera página).</p>
+                <p><strong>Competencia:</strong> Escribir documentos HTML5 válidos con <code>DOCTYPE</code>, <code>lang</code>, <code>charset</code>, atributos correctos y anidamiento sin cruces.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html">Ejercicio 02</a> y <a href="../../Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html">Laboratorio 02</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 02 · Fundamentos</span>
+                    <span class="badge badge-cyan">Sintaxis HTML5 · DOM</span>
+                    <span class="badge badge-purple">Validación</span>
+                </div>
+                <h1 class="hero-title">Sintaxis y<br /><span class="gradient-text">Estructura HTML5</span></h1>
+                <p class="hero-subtitle">Aprende la gramática exacta de HTML para que cualquier navegador y lector de pantalla entienda tu documento.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🏷️</div><h3>1. Etiquetas y Atributos</h3><p>Anatomía de un elemento y elementos vacíos.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">🌳</div><h3>2. Anidamiento</h3><p>Regla LIFO y árbol del documento.</p></div>
+                    <div class="hero-card" data-jump="4"><div class="hero-card-icon">📄</div><h3>3. Esqueleto HTML5</h3><p>DOCTYPE, html, head, body, meta y lang.</p></div>
+                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">✅</div><h3>4. Comentarios y Validez</h3><p>Indentación limpia y depuración de errores.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="Etiquetas, elementos, atributos y elementos vacíos">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · SINTAXIS</span>
+                <h2 class="slide-title">Anatomía de un elemento HTML</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;p class="aviso" lang="es"&gt;Contenido visible&lt;/p&gt;
+\_/ \___/ \_____/ \_______/ \_______________/ \__/
+ |    |      |        |         contenido     cierre
+ |  etiqueta atributo valor
+apertura</code></pre>
+                <ul>
+                    <li><strong>Elementos vacíos:</strong> no encierran contenido ni llevan cierre: <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>.</li>
+                    <li><strong>Atributos booleanos:</strong> su sola presencia activa el estado (<code>hidden</code>, <code>required</code>, <code>disabled</code>).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Anidamiento correcto">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · JERARQUÍA</span>
+                <h2 class="slide-title">Anidamiento: último en abrir, primero en cerrar</h2>
+            </div>
+            <div class="glass-card">
+                <div class="tip-box good"><strong>Correcto:</strong> <code>&lt;p&gt;Texto &lt;strong&gt;importante&lt;/strong&gt; aquí.&lt;/p&gt;</code></div>
+                <div class="tip-box bad"><strong>Incorrecto (cruce):</strong> <code>&lt;p&gt;Texto &lt;strong&gt;importante&lt;/p&gt; aquí.&lt;/strong&gt;</code></div>
+                <p>Cuando cruzas etiquetas, el navegador intenta reparar el árbol DOM de forma impredecible y rompe estilos o accesibilidad.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Estructura del documento: DOCTYPE, head y body">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · DOCUMENTO</span>
+                <h2 class="slide-title">DOCTYPE, html, head, body, charset y lang</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Título de pestaña&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Comentario explicativo: contenido visible del documento --&gt;
+    &lt;h1&gt;Contenido principal&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="head vs body y metadatos esenciales">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · COMPARATIVA</span>
+                <h2 class="slide-title">Metadatos clave en head</h2>
+            </div>
+            <div class="glass-card">
+                <table class="compare-table">
+                    <thead><tr><th>Elemento / Atributo</th><th>Función</th><th>Si falta...</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;!doctype html&gt;</code></td><td>Activa modo estándar HTML5</td><td>El navegador cae en <em>quirks mode</em></td></tr>
+                        <tr><td><code>lang="es"</code></td><td>Declara el idioma del documento</td><td>Lectores de pantalla pronuncian mal</td></tr>
+                        <tr><td><code>&lt;meta charset="utf-8"&gt;</code></td><td>Codificación universal</td><td>Tildes y ñ aparecen corruptas</td></tr>
+                        <tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>Escala correcta en móvil</td><td>La página se ve diminuta en teléfonos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Laboratorio guiado y validación" data-lab="true">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA REAL</span>
+                <h2 class="slide-title">Comentarios, indentación y validación</h2>
+            </div>
+            <div class="glass-card">
+                <p>Usa indentación de 2 o 4 espacios por nivel de profundidad y comenta el <strong>porqué</strong> de los bloques importantes.</p>
+                <p><a class="nav-btn" href="../../Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html">🧩 Abrir Ejercicio 02</a> <a class="nav-btn" href="../../Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html">🧪 Abrir Laboratorio 02</a></p>
+                <details>
+                    <summary>Autoevaluación: ¿Se permiten comentarios anidados como &lt;!-- a &lt;!-- b --&gt; --&gt;?</summary>
+                    <p>No. El primer <code>--&gt;</code> cierra todo el comentario y deja texto suelto inválido.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y cierre">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
+                <h2 class="slide-title">Resumen del Módulo 02</h2>
+            </div>
+            <div class="glass-card">
+                <ul>
+                    <li>Todo documento inicia con <code>&lt;!doctype html&gt;</code> y <code>&lt;html lang="es"&gt;</code>.</li>
+                    <li><code>&lt;head&gt;</code> configura el documento; <code>&lt;body&gt;</code> contiene lo que ve el usuario.</li>
+                    <li>Respeta el anidamiento LIFO y valida siempre tu HTML.</li>
+                </ul>
+                <p><a class="nav-btn" href="../03-textos-y-listas/index.html">Continuar al Módulo 03: Textos y listas →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">← Anterior</button>
+        <div class="dots-nav" id="dotsNav"></div>
+        <button class="ctrl-btn primary" id="btnNext">Siguiente →</button>
+    </footer>
+
+    <div class="overview-modal" id="overviewModal">
+        <div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+</body>
+</html>

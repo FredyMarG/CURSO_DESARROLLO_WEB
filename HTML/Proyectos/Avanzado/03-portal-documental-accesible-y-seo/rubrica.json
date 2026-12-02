@@ -1,0 +1,10 @@
+{
+  "projectId": "html-proyecto-03",
+  "level": "Avanzado",
+  "criteria": [
+    { "id": "c1", "description": "Interacción nativa (details, popover) operable por teclado sin JS", "weight": 25 },
+    { "id": "c2", "description": "Accesibilidad WCAG (enlace de salto, nombres accesibles, orden de foco)", "weight": 30 },
+    { "id": "c3", "description": "Metadatos SEO completos (canonical, robots, Open Graph, JSON-LD)", "weight": 25 },
+    { "id": "c4", "description": "Imágenes responsivas con picture/srcset/sizes y sin obsoletos", "weight": 20 }
+  ]
+}

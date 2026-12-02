@@ -1,0 +1,62 @@
+# 09. Formularios y controles
+
+- **Nivel:** Intermedio
+- **Prerrequisitos:** Módulos 05 y 08 (semántica y agrupación).
+- **Conexión:** 100 % offline.
+
+## Objetivos de aprendizaje
+1. Construir formularios accesibles con `<form>`, `<label for="...">`, `<input>`, `<textarea>`, `<select>`, `<option>`, `<optgroup>`, `<datalist>` y `<button>`.
+2. Elegir el tipo adecuado de `<input>`: `text`, `email`, `password`, `number`, `tel`, `url`, `date`, `checkbox`, `radio`, `file`, `search`, `hidden`.
+3. Agrupar controles relacionados con `<fieldset>` y `<legend>`.
+4. Dominar atributos esenciales: `name`, `value`, `placeholder`, `autocomplete`, `disabled` y `readonly`.
+
+## Asociación de etiquetas y agrupación
+```html
+<form action="/registro" method="post">
+    <fieldset>
+        <legend>Datos de acceso</legend>
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Ana López">
+
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" autocomplete="email">
+    </fieldset>
+
+    <fieldset>
+        <legend>Preferencias del curso</legend>
+        <label for="nivel">Nivel inicial</label>
+        <select id="nivel" name="nivel">
+            <optgroup label="Ruta principal">
+                <option value="fundamentos">Fundamentos</option>
+                <option value="intermedio">Intermedio</option>
+            </optgroup>
+        </select>
+
+        <label for="ciudad">Ciudad</label>
+        <input id="ciudad" name="ciudad" list="ciudades">
+        <datalist id="ciudades">
+            <option value="Madrid">
+            <option value="Bogotá">
+            <option value="Ciudad de México">
+        </datalist>
+
+        <label for="notas">Comentarios</label>
+        <textarea id="notas" name="notas" rows="4"></textarea>
+    </fieldset>
+
+    <button type="submit">Enviar inscripción</button>
+    <button type="reset">Limpiar</button>
+</form>
+```
+
+### Diferencias clave
+- **`placeholder` NO reemplaza a `<label>`:** el `placeholder` desaparece al escribir y no sirve como nombre accesible fiable.
+- **`disabled` vs `readonly`:** `disabled` bloquea edición, foco y **no envía** el campo al servidor; `readonly` impide editar pero **sí permite** enfocar, copiar y enviar el valor.
+- **`name`:** sin atributo `name`, el navegador **no envía** el dato del control.
+
+## Laboratorio y ejercicio asociados
+- **Laboratorio 09:** `HTML/Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html`
+- **Ejercicio 09:** `HTML/Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html`
+
+## Referencias oficiales
+- MDN — Tu primer formulario: https://developer.mozilla.org/es/docs/Learn/Forms/Your_first_form

@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 01 de HTML5. Reutiliza academy.css, slides.js, academy.js y courses.js. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 01 de HTML5: Internet, WWW, cliente/servidor, DNS, HTTP/HTTPS, VS Code, Live Server y DevTools." />
+    <title>01. Introducción al desarrollo web — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/01-introduccion-al-desarrollo-web"
+      data-course-module="01. Introducción al desarrollo web"
+      data-course-path="HTML/Fundamentos/01-introduccion-al-desarrollo-web/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="01-introduccion-desarrollo-web.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · FUNDAMENTOS · 01</span>
+            <div class="brand-title"><span>🧱</span><span>Introducción al desarrollo web</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Introducción al desarrollo web">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> Manejo básico de carpetas y archivos. No necesitas conocimientos previos de programación.</p>
+                <p><strong>Competencia:</strong> Comprender el ciclo cliente-servidor, preparar VS Code + Live Server e inspeccionar tu primera página en DevTools.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html">Ejercicio 01</a> y <a href="../../Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html">Laboratorio 01</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 01 · Fundamentos</span>
+                    <span class="badge badge-cyan">Web · HTTP · VS Code</span>
+                    <span class="badge badge-purple">100 % Offline</span>
+                </div>
+                <h1 class="hero-title">Introducción al<br /><span class="gradient-text">Desarrollo Web</span></h1>
+                <p class="hero-subtitle">Descubre qué ocurre entre tu navegador y un servidor antes de escribir tu primera línea de HTML5.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🌐</div><h3>1. Internet y WWW</h3><p>Red física frente a documentos enlazados.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">🔄</div><h3>2. Cliente, DNS y HTTP</h3><p>Cómo viaja una URL hasta tu pantalla.</p></div>
+                    <div class="hero-card" data-jump="4"><div class="hero-card-icon">🧱</div><h3>3. HTML, CSS y JS</h3><p>Roles separados en el navegador.</p></div>
+                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">🛠️</div><h3>4. VS Code y DevTools</h3><p>Entorno profesional y primera página.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="Internet, WWW, Cliente y Servidor">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · ARQUITECTURA</span>
+                <h2 class="slide-title">Internet, World Wide Web, DNS y Hosting</h2>
+            </div>
+            <div class="glass-card">
+                <p><strong>Internet</strong> es la red física global que conecta equipos; la <strong>World Wide Web</strong> es el sistema de documentos hipertexto que viaja sobre esa red.</p>
+                <pre class="code-block"><code>[ Navegador (Cliente) ] --1. ¿IP de ejemplo.com?--&gt; [ Servidor DNS ]
+                        &lt;-2. IP: 93.184.216.34 ----
+                        --3. GET /index.html -----&gt; [ Servidor / Hosting ]
+                        &lt;-4. 200 OK + HTML --------</code></pre>
+                <div class="tip-box good"><strong>Analogía:</strong> Internet son las carreteras; DNS es la agenda telefónica; el dominio es el nombre del edificio; el hosting es el terreno donde vive tu sitio.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="URL, HTTP y HTTPS">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · PROTOCOLOS</span>
+                <h2 class="slide-title">Anatomía de una URL y HTTP vs HTTPS</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>https://academia.ejemplo.com/cursos/html/index.html?nivel=basico#tema-1
+\___/   \__________________/ \____________________/ \___________/ \_____/
+esquema       dominio                 ruta            consulta     ancla</code></pre>
+                <table class="compare-table">
+                    <thead><tr><th>Protocolo</th><th>Seguridad</th><th>Uso recomendado</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>HTTP</code></td><td>Viaja en texto plano sin cifrar</td><td>Solo pruebas locales o entornos cerrados</td></tr>
+                        <tr><td><code>HTTPS</code></td><td>Cifrado TLS + verificación de identidad</td><td>Obligatorio en cualquier sitio publicado</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="HTML vs CSS vs JavaScript">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · ROLES DEL NAVEGADOR</span>
+                <h2 class="slide-title">HTML, CSS y JavaScript: cada capa en su lugar</h2>
+            </div>
+            <div class="glass-card">
+                <table class="compare-table">
+                    <thead><tr><th>Capa</th><th>Analogía</th><th>Responsabilidad</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>HTML5</strong></td><td>Estructura del edificio</td><td>Significado, jerarquía y contenido accesible</td></tr>
+                        <tr><td><strong>CSS3</strong></td><td>Pintura y distribución</td><td>Colores, tipografía, espaciado y diseño adaptable</td></tr>
+                        <tr><td><strong>JavaScript</strong></td><td>Instalación eléctrica</td><td>Lógica interactiva y comportamiento programado</td></tr>
+                    </tbody>
+                </table>
+                <div class="tip-box good"><strong>Regla pedagógica:</strong> Primero dominamos HTML puro para que el documento sea claro y accesible incluso sin CSS ni JavaScript.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="VS Code, Live Server y DevTools">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · HERRAMIENTAS</span>
+                <h2 class="slide-title">Tu mesa de trabajo profesional</h2>
+            </div>
+            <div class="glass-card">
+                <ul>
+                    <li><strong>Visual Studio Code:</strong> editor principal. Con <code>!</code> + <code>Tab</code> genera la estructura base HTML5.</li>
+                    <li><strong>Live Server:</strong> sirve tu carpeta por <code>http://127.0.0.1:5500</code> y recarga automáticamente al guardar.</li>
+                    <li><strong>DevTools (<code>F12</code>):</strong> inspecciona el árbol DOM vivo (<em>Elements</em>) y códigos HTTP (<em>Network</em>: <code>200</code> / <code>404</code>).</li>
+                </ul>
+                <pre class="code-block"><code>mi-primer-sitio/
+├── index.html          &lt;-- siempre en minúsculas y sin espacios
+├── acerca.html
+└── recursos/
+    └── imagenes/</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Primera página y errores frecuentes">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · EJEMPLO Y ERRORES</span>
+                <h2 class="slide-title">Primera página web y errores a evitar</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Mi primera página web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hola, mundo desde HTML5&lt;/h1&gt;
+    &lt;p&gt;Documento organizado e inspeccionado con DevTools.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <div class="tip-box bad"><strong>Error común:</strong> Guardar archivos como <code>Mi Página.HTML</code>. En servidores Linux las mayúsculas y espacios rompen enlaces. Usa <code>index.html</code>.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Laboratorio guiado y autoevaluación" data-lab="true">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA REAL</span>
+                <h2 class="slide-title">Laboratorio 01 y comprobación rápida</h2>
+            </div>
+            <div class="glass-card">
+                <p><strong>Actividad real:</strong> Crea la carpeta <code>mi-primer-sitio</code> en VS Code, añade <code>index.html</code>, ábrelo con Live Server y verifica <code>200 OK</code> en la pestaña Network de DevTools.</p>
+                <p><a class="nav-btn" href="../../Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html">🧩 Abrir Ejercicio 01</a> <a class="nav-btn" href="../../Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html">🧪 Abrir Laboratorio 01</a></p>
+                <details>
+                    <summary>Autoevaluación rápida: Si ves código 404 en Network, ¿qué ocurrió?</summary>
+                    <p>La ruta solicitada no existe en la ubicación indicada del servidor (nombre mal escrito, extensión incorrecta o carpeta equivocada).</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="8" data-title="Resumen y hoja de trucos">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
+                <h2 class="slide-title">Resumen y siguiente paso</h2>
+            </div>
+            <div class="glass-card">
+                <ul>
+                    <li><strong>Internet ≠ Web:</strong> Internet es la red; la Web son los documentos sobre HTTP/HTTPS.</li>
+                    <li><strong>Capas separadas:</strong> HTML estructura, CSS diseña y JavaScript programa.</li>
+                    <li><strong>Convención de nombres:</strong> minúsculas, sin tildes ni espacios, con <code>index.html</code> en la raíz.</li>
+                </ul>
+                <p><a class="nav-btn" href="../02-sintaxis-y-estructura-html/index.html">Continuar al Módulo 02: Sintaxis y estructura HTML →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">← Anterior</button>
+        <div class="dots-nav" id="dotsNav"></div>
+        <button class="ctrl-btn primary" id="btnNext">Siguiente →</button>
+    </footer>
+
+    <div class="overview-modal" id="overviewModal">
+        <div class="overview-header">
+            <h3>Mapa de diapositivas</h3>
+            <button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+</body>
+</html>

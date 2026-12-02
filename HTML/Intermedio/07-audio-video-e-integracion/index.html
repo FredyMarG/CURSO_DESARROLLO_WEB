@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 07 de HTML5: Audio, vídeo e integración. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 07 de HTML5: audio, video, source, track WebVTT, controls, muted, loop, preload, poster, iframe y sandbox." />
+    <title>07. Audio, vídeo e integración — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/07-audio-video-e-integracion"
+      data-course-module="07. Audio, vídeo e integración"
+      data-course-path="HTML/Intermedio/07-audio-video-e-integracion/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="07-audio-video-e-integracion.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · INTERMEDIO · 07</span>
+            <div class="brand-title"><span>🧱</span><span>Audio, vídeo e integración</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Audio, vídeo e integración">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../06-imagenes-y-figuras/index.html">Módulo 06</a>.</p>
+                <p><strong>Competencia:</strong> Reproducir audio/vídeo locales con subtítulos WebVTT y aislar incrustaciones con <code>&lt;iframe sandbox&gt;</code>.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html">Ejercicio 07</a> y <a href="../../Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html">Lab 07</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 07 · Intermedio</span>
+                    <span class="badge badge-cyan">audio · video · track</span>
+                    <span class="badge badge-purple">iframe sandbox</span>
+                </div>
+                <h1 class="hero-title">Audio, Vídeo e<br /><span class="gradient-text">Integración Segura</span></h1>
+                <p class="hero-subtitle">Ofrece multimedia accesible sin dependencias externas y controla permisos de contenido embebido.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="video, audio, source y atributos">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · MULTIMEDIA</span><h2 class="slide-title">video, audio y múltiples source</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;video controls preload="metadata" poster="portada.png" width="640" height="360"&gt;
+    &lt;source src="clase.webm" type="video/webm"&gt;
+    &lt;source src="clase.mp4" type="video/mp4"&gt;
+    &lt;track src="../../Recursos/Media/subtitulos-es.vtt" kind="subtitles" srclang="es" label="Español" default&gt;
+&lt;/video&gt;</code></pre>
+                <p>Usa <code>controls</code> para accesibilidad por teclado y <code>preload="metadata"</code> para ahorrar datos sin perder la duración.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Subtítulos WebVTT y transcripciones">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · ACCESIBILIDAD</span><h2 class="slide-title">track WebVTT y transcripciones</h2></div>
+            <div class="glass-card">
+                <p>Las pistas <code>.vtt</code> añaden subtítulos sincronizados; además, incluye un bloque <code>&lt;details&gt;</code> con la transcripción completa para personas sordas o entornos sin sonido.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="iframe, title, sandbox y permisos">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · INCRUSTACIÓN</span><h2 class="slide-title">Aislamiento con iframe y sandbox</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;iframe src="ejemplo.html" title="Demostración aislada" sandbox="allow-forms" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+                <p><code>title</code> identifica el marco ante lectores de pantalla y <code>sandbox</code> restringe scripts, popups y acceso al origen principal.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA REAL</span><h2 class="slide-title">Reproductor y pistas WebVTT</h2></div>
+            <div class="glass-card">
+                <p><a class="nav-btn" href="../../Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html">🧩 Ejercicio 07</a> <a class="nav-btn" href="../../Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html">🧪 Lab 07</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 07</h2></div>
+            <div class="glass-card">
+                <p>Todo vídeo/audio accesible ofrece controles, subtítulos/transcripción y alternativa de descarga. <a class="nav-btn" href="../08-tablas-de-datos/index.html">Continuar al Módulo 08 →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

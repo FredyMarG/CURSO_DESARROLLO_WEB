@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Laboratorio 12 de HTML5 (Avanzado): Teclado y nombres accesibles. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 12 · Teclado y nombres accesibles | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="avanzado">LABORATORIO 12 · AVANZADO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Avanzado/12-accesibilidad-integral/index.html">🎯 Módulo 12</a>
+                <a href="../../../Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html">🧩 Ejercicio 12</a>
+            </nav>
+            <h1>Lab 12 · Auditoría de foco por teclado y árbol de accesibilidad</h1>
+            <p class="hc-practice-description">Audita una página con el panel Accessibility de DevTools y verifica el recorrido completo usando únicamente el teclado.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Instrucciones paso a paso</h2>
+                <ol>
+                    <li>Abre un proyecto anterior en Live Server y pulsa <code>Tab</code> de principio a fin sin usar el ratón.</li>
+                    <li>Añade un enlace de salto <code>&lt;a href="#contenido"&gt;Saltar al contenido&lt;/a&gt;</code> al inicio del <code>&lt;body&gt;</code>.</li>
+                    <li>Abre DevTools → <em>Elements → Accessibility</em> y verifica que ningún botón o enlace tiene nombre accesible vacío.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> orden de foco lógico sin trampas ni controles inalcanzables.</li>
+                    <li><strong>Transferencia:</strong> ejecuta Lighthouse → <em>Accessibility</em> en DevTools y corrige cualquier aviso detectado.</li>
+                </ul>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true">Usar controles nativos (<code>button</code>, <code>a href</code>, <code>input</code> con <code>label</code>) garantiza foco por teclado y roles accesibles automáticos.</p></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

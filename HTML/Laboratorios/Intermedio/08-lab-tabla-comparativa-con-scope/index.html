@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Laboratorio 08 de HTML5 (Intermedio): Tabla comparativa con scope. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 08 · Tabla comparativa con scope | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">LABORATORIO 08 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Intermedio/08-tablas-de-datos/index.html">🎯 Módulo 08</a>
+                <a href="../../../Ejercicios/Intermedio/08-tabla-academica-accesible/index.html">🧩 Ejercicio 08</a>
+            </nav>
+            <h1>Lab 08 · Tabla comparativa de datos con scope, colgroup y tfoot</h1>
+            <p class="hc-practice-description">Construye una tabla de datos reales y verifica la asociación entre celdas y encabezados en DevTools.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Instrucciones en VS Code y navegador</h2>
+                <ol>
+                    <li>Crea <code>tabla-cursos.html</code> con <code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;colgroup&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> y <code>&lt;tfoot&gt;</code>.</li>
+                    <li>Marca todos los encabezados de columna con <code>&lt;th scope="col"&gt;</code> y los de fila con <code>&lt;th scope="row"&gt;</code>.</li>
+                    <li>Añade una fila de resumen en <code>&lt;tfoot&gt;</code> usando <code>colspan</code>.</li>
+                    <li>Inspecciona en DevTools → <em>Accessibility</em> que cada celda <code>gridcell</code> está asociada a su <code>columnheader</code> y <code>rowheader</code>.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> tabla legible y navegable celda por celda sin celdas huérfanas.</li>
+                    <li><strong>Transferencia:</strong> amplía la tabla a dos niveles de encabezado usando <code>id</code> y <code>headers="..."</code>.</li>
+                </ul>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>scope</code> resuelve tablas de una fila/columna de encabezados; <code>headers</code> e <code>id</code> resuelven tablas complejas multinivel.</p></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

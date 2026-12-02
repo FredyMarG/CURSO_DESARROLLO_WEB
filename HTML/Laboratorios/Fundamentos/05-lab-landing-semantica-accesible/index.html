@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Laboratorio 05 de HTML5 (Fundamentos): Página semántica completa. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 05 · Página semántica completa | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Fundamentos/05-lab-landing-semantica-accesible/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">LABORATORIO 05 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Fundamentos/05-html-semantico/index.html">🎯 Módulo 05</a>
+                <a href="../../../Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html">🧩 Ejercicio 05</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+            </nav>
+            <h1>Lab 05 · Maquetado semántico sin CSS</h1>
+            <p class="hc-practice-description">Construye una página completa usando landmarks HTML5 y comprueba el árbol de accesibilidad en DevTools.</p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Instrucciones paso a paso</h2>
+                <ol>
+                    <li>Crea <code>revista.html</code> usando <code>&lt;header&gt;</code>, <code>&lt;nav aria-label="Principal"&gt;</code>, <code>&lt;main&gt;</code> y <code>&lt;footer&gt;</code>.</li>
+                    <li>Dentro de <code>&lt;main&gt;</code>, incluye un <code>&lt;article&gt;</code> con dos <code>&lt;section&gt;</code> y un <code>&lt;aside&gt;</code> de enlaces relacionados.</li>
+                    <li>En el <code>&lt;footer&gt;</code>, coloca un bloque <code>&lt;address&gt;</code> con el correo del autor.</li>
+                    <li>Abre DevTools → <em>Elements</em> → panel <em>Accessibility</em> y comprueba los roles (<code>banner</code>, <code>navigation</code>, <code>main</code>, <code>complementary</code>, <code>contentinfo</code>).</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> cero etiquetas <code>&lt;div&gt;</code> usadas para reemplazar regiones semánticas.</li>
+                    <li><strong>Transferencia:</strong> continúa con el <a href="../../../Proyectos/Fundamentos/01-sitio-informativo-personal/index.html">Proyecto 01: Sitio informativo personal</a>.</li>
+                </ul>
+                <details>
+                    <summary>Solución explicada</summary>
+                    <p data-hc-solution="true">Cada región semántica mapea automáticamente a un rol landmark de accesibilidad sin necesidad de atributos ARIA adicionales.</p>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Ejercicio 06 de HTML5 (Intermedio): Galería con figure y alt. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>06. Galería con figure y alt | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">EJERCICIO 06 · INTERMEDIA · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html">🧪 Lab 06</a>
+                <a href="../../../Intermedio/06-imagenes-y-figuras/index.html">🎯 Módulo 06</a>
+            </nav>
+            <h1>06. Galería con figure y alt accesible</h1>
+            <p class="hc-practice-description"><strong>Objetivo:</strong> Insertar una imagen informativa dentro de <code>&lt;figure&gt;</code> con <code>alt</code> descriptivo, dimensiones explícitas y <code>&lt;figcaption&gt;</code>, más un icono decorativo con <code>alt=""</code>.</p>
+        </header>
+
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Requisitos</h2>
+                <ul>
+                    <li>Un bloque <code>&lt;figure&gt;</code> con <code>&lt;img src="..." alt="..." width="..." height="..."&gt;</code> y <code>&lt;figcaption&gt;</code>.</li>
+                    <li>Una segunda imagen decorativa con <code>alt=""</code>.</li>
+                </ul>
+                <p><strong>Variante adicional:</strong> agrega una segunda figura comparando SVG frente a mapa de bits.</p>
+            </article>
+            <article class="academy-card-panel" data-html-check="html-ej-06"
+                     data-expect='[{"label":"<figure> con <figcaption>","pattern":"<figure>.*<figcaption>[^<]+</figcaption>.*</figure>"},{"label":"<img> con alt descriptivo, width y height","pattern":"<img[^>]*alt=[\x27\"][^\x27\"]{5,}[\x27\"][^>]*width=[\x27\"]\\d+[\x27\"][^>]*height=[\x27\"]\\d+[\x27\"]"},{"label":"imagen decorativa con alt=\"\"","pattern":"<img[^>]*alt=[\x27\"][\x27\"]"}]'>
+                <h2>Editor y comprobación</h2>
+                <textarea data-html-editor rows="8" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;figure&gt;
+    &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg" alt="Diagrama cliente-servidor HTTP" width="640" height="360"&gt;
+    &lt;figcaption&gt;Arquitectura cliente-servidor.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;!-- Añade aquí una imagen decorativa con alt="" --&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa el código y comprueba.</div>
+                <iframe title="Vista previa ejercicio 06" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Las imágenes decorativas no aportan información nueva; deben llevar <code>alt=""</code> vacío.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Agrega un <code>&lt;img src="icono.svg" alt="" width="16" height="16"&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p>Mantén el <code>&lt;figure&gt;</code> con su <code>&lt;figcaption&gt;</code> y añade la imagen decorativa fuera.</p></details>
+                <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;figure&gt;
+    &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg" alt="Diagrama cliente-servidor HTTP" width="640" height="360"&gt;
+    &lt;figcaption&gt;Arquitectura cliente-servidor.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;img src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="24" height="24"&gt;</code></pre></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

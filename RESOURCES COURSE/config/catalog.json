@@ -867,5 +867,709 @@
     "duration": "90 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-01",
+    "title": "Introducción al desarrollo web",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/01-introduccion-desarrollo-web.md",
+    "topics": [
+      "html",
+      "html5",
+      "introducción al desarrollo web"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-01",
+    "title": "01. Primera página y DevTools",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "primera página y devtools"
+    ],
+    "prerequisites": [
+      "html-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-02",
+    "title": "Sintaxis y estructura HTML",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/02-sintaxis-y-estructura-html.md",
+    "topics": [
+      "html",
+      "html5",
+      "sintaxis y estructura html"
+    ],
+    "prerequisites": [
+      "html-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-02",
+    "title": "02. Estructura base y metadatos",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "estructura base y metadatos"
+    ],
+    "prerequisites": [
+      "html-doc-02"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-03",
+    "title": "Textos y listas",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/03-textos-y-listas.md",
+    "topics": [
+      "html",
+      "html5",
+      "textos y listas"
+    ],
+    "prerequisites": [
+      "html-doc-02"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-03",
+    "title": "03. Jerarquía de textos y listas",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "jerarquía de textos y listas"
+    ],
+    "prerequisites": [
+      "html-doc-03"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-04",
+    "title": "Enlaces y rutas",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/04-enlaces-y-rutas.md",
+    "topics": [
+      "html",
+      "html5",
+      "enlaces y rutas"
+    ],
+    "prerequisites": [
+      "html-doc-03"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-04",
+    "title": "04. Navegación y rutas relativas",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "navegación y rutas relativas"
+    ],
+    "prerequisites": [
+      "html-doc-04"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-05",
+    "title": "HTML semántico",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/05-html-semantico.md",
+    "topics": [
+      "html",
+      "html5",
+      "html semántico"
+    ],
+    "prerequisites": [
+      "html-doc-04"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-05",
+    "title": "05. Maquetado semántico completo",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "maquetado semántico completo"
+    ],
+    "prerequisites": [
+      "html-doc-05"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-06",
+    "title": "Imágenes y figuras",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/06-imagenes-y-figuras.md",
+    "topics": [
+      "html",
+      "html5",
+      "imágenes y figuras"
+    ],
+    "prerequisites": [
+      "html-doc-05"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-06",
+    "title": "06. Galería con figure y alt",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "galería con figure y alt"
+    ],
+    "prerequisites": [
+      "html-doc-06"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-07",
+    "title": "Audio, vídeo e integración",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/07-audio-video-e-integracion.md",
+    "topics": [
+      "html",
+      "html5",
+      "audio, vídeo e integración"
+    ],
+    "prerequisites": [
+      "html-doc-06"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-07",
+    "title": "07. Reproductor multimedia y subtítulos",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "reproductor multimedia y subtítulos"
+    ],
+    "prerequisites": [
+      "html-doc-07"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-08",
+    "title": "Tablas de datos",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/08-tablas-de-datos.md",
+    "topics": [
+      "html",
+      "html5",
+      "tablas de datos"
+    ],
+    "prerequisites": [
+      "html-doc-07"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-08",
+    "title": "08. Tabla académica accesible",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Intermedio/08-tabla-academica-accesible/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "tabla académica accesible"
+    ],
+    "prerequisites": [
+      "html-doc-08"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-09",
+    "title": "Formularios y controles",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/09-formularios-y-controles.md",
+    "topics": [
+      "html",
+      "html5",
+      "formularios y controles"
+    ],
+    "prerequisites": [
+      "html-doc-08"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-09",
+    "title": "09. Formulario de registro semántico",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "formulario de registro semántico"
+    ],
+    "prerequisites": [
+      "html-doc-09"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-10",
+    "title": "Envío y validación nativa",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/10-envio-y-validacion-nativa.md",
+    "topics": [
+      "html",
+      "html5",
+      "envío y validación nativa"
+    ],
+    "prerequisites": [
+      "html-doc-09"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-10",
+    "title": "10. Validación nativa sin JavaScript",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "validación nativa sin javascript"
+    ],
+    "prerequisites": [
+      "html-doc-10"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-11",
+    "title": "Interacción nativa",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/11-interaccion-nativa.md",
+    "topics": [
+      "html",
+      "html5",
+      "interacción nativa"
+    ],
+    "prerequisites": [
+      "html-doc-10"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-11",
+    "title": "11. Componentes interactivos nativos",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "componentes interactivos nativos"
+    ],
+    "prerequisites": [
+      "html-doc-11"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-12",
+    "title": "Accesibilidad integral",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/12-accesibilidad-integral.md",
+    "topics": [
+      "html",
+      "html5",
+      "accesibilidad integral"
+    ],
+    "prerequisites": [
+      "html-doc-11"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-12",
+    "title": "12. Auditoría y corrección WCAG",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "auditoría y corrección wcag"
+    ],
+    "prerequisites": [
+      "html-doc-12"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-13",
+    "title": "Metadatos y SEO",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/13-metadatos-y-seo.md",
+    "topics": [
+      "html",
+      "html5",
+      "metadatos y seo"
+    ],
+    "prerequisites": [
+      "html-doc-12"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-13",
+    "title": "13. Metadatos SEO y Open Graph",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "metadatos seo y open graph"
+    ],
+    "prerequisites": [
+      "html-doc-13"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-14",
+    "title": "Rendimiento y buenas prácticas",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/14-rendimiento-y-buenas-practicas.md",
+    "topics": [
+      "html",
+      "html5",
+      "rendimiento y buenas prácticas"
+    ],
+    "prerequisites": [
+      "html-doc-13"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-14",
+    "title": "14. Imágenes responsivas y carga",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "imágenes responsivas y carga"
+    ],
+    "prerequisites": [
+      "html-doc-14"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-doc-15",
+    "title": "Validación y publicación web",
+    "level": "HTML",
+    "type": "documentación",
+    "path": "HTML/Documentacion/apuntes/15-validacion-y-publicacion-web.md",
+    "topics": [
+      "html",
+      "html5",
+      "validación y publicación web"
+    ],
+    "prerequisites": [
+      "html-doc-14"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-ej-15",
+    "title": "15. Validación y preparación de publicación",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html",
+    "topics": [
+      "html",
+      "html5",
+      "validación y preparación de publicación"
+    ],
+    "prerequisites": [
+      "html-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-eval-fundamentos",
+    "title": "Evaluación HTML — Fundamentos",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Evaluaciones/fundamentos.html",
+    "topics": [
+      "html",
+      "evaluación",
+      "fundamentos"
+    ],
+    "prerequisites": [
+      "html-ej-05"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-eval-intermedio",
+    "title": "Evaluación HTML — Intermedio",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Evaluaciones/intermedio.html",
+    "topics": [
+      "html",
+      "evaluación",
+      "intermedio"
+    ],
+    "prerequisites": [
+      "html-ej-10"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-eval-avanzado",
+    "title": "Evaluación HTML — Avanzado",
+    "level": "HTML",
+    "type": "ejercicio",
+    "path": "HTML/Evaluaciones/avanzado.html",
+    "topics": [
+      "html",
+      "evaluación",
+      "avanzado"
+    ],
+    "prerequisites": [
+      "html-ej-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-01",
+    "title": "01. Sitio informativo personal",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/index.html",
+    "topics": [
+      "html",
+      "proyecto",
+      "semántica"
+    ],
+    "prerequisites": [
+      "html-eval-fundamentos"
+    ],
+    "difficulty": "Básico",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-02",
+    "title": "02. Portal académico multimedia y formularios",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html",
+    "topics": [
+      "html",
+      "proyecto",
+      "formularios",
+      "multimedia"
+    ],
+    "prerequisites": [
+      "html-eval-intermedio"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-03",
+    "title": "03. Portal documental accesible y SEO",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html",
+    "topics": [
+      "html",
+      "proyecto",
+      "wcag",
+      "seo"
+    ],
+    "prerequisites": [
+      "html-ej-14"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "90 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "html-proy-04",
+    "title": "04. Proyecto integrador final HTML5",
+    "level": "HTML",
+    "type": "proyecto",
+    "path": "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
+    "topics": [
+      "html",
+      "proyecto final",
+      "publicación"
+    ],
+    "prerequisites": [
+      "html-eval-avanzado",
+      "html-proy-03"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "120 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]

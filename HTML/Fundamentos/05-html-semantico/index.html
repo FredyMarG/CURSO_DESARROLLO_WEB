@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 05 de HTML5: HTML semántico. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 05 de HTML5: header, nav, main, section, article, aside, footer, address, div, span y regiones accesibles." />
+    <title>05. HTML semántico — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/05-html-semantico"
+      data-course-module="05. HTML semántico"
+      data-course-path="HTML/Fundamentos/05-html-semantico/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="05-html-semantico.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · FUNDAMENTOS · 05</span>
+            <div class="brand-title"><span>🧱</span><span>HTML semántico</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: HTML semántico">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../04-enlaces-y-rutas/index.html">Módulos 01 a 04</a>.</p>
+                <p><strong>Competencia:</strong> Estructurar páginas completas con regiones semánticas accesibles sin abusar de contenedores genéricos.</p>
+                <p><strong>Cierre de Fundamentos:</strong> <a href="../../Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html">Ejercicio 05</a>, <a href="../../Evaluaciones/fundamentos.html">Evaluación Fundamentos</a> y <a href="../../Proyectos/Fundamentos/01-sitio-informativo-personal/index.html">Proyecto 01</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 05 · Fundamentos</span>
+                    <span class="badge badge-cyan">Landmarks · Regiones</span>
+                    <span class="badge badge-purple">Cierre Nivel 1</span>
+                </div>
+                <h1 class="hero-title">HTML<br /><span class="gradient-text">Semántico</span></h1>
+                <p class="hero-subtitle">Elige cada etiqueta por su función documental, facilitando accesibilidad, mantenimiento y comprensión.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🏛️</div><h3>1. Landmarks</h3><p>header, nav, main y footer.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">📰</div><h3>2. Contenido</h3><p>article, section, aside y address.</p></div>
+                    <div class="hero-card" data-jump="4"><div class="hero-card-icon">📦</div><h3>3. div y span</h3><p>Cuándo usar contenedores neutros.</p></div>
+                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">🚀</div><h3>4. Cierre de Nivel</h3><p>Evaluación y Proyecto 01.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="Regiones estructurales principales">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · LANDMARKS</span>
+                <h2 class="slide-title">Mapa de regiones semánticas</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;header&gt; Cabecera del sitio + &lt;nav&gt; Navegación principal &lt;/header&gt;
+&lt;main&gt; Contenido principal único del documento
+    &lt;article&gt; Contenido autónomo &lt;section&gt; Subtema &lt;/section&gt; &lt;/article&gt;
+    &lt;aside&gt; Contenido complementario &lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt; Pie de página + &lt;address&gt; Contacto del autor &lt;/footer&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="article vs section vs aside">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · COMPARATIVA</span>
+                <h2 class="slide-title">Diferencias clave entre section, article y aside</h2>
+            </div>
+            <div class="glass-card">
+                <table class="compare-table">
+                    <thead><tr><th>Etiqueta</th><th>Significado</th><th>Ejemplo real</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;article&gt;</code></td><td>Unidad independiente y redistribuible</td><td>Entrada de blog, ficha de producto, noticia</td></tr>
+                        <tr><td><code>&lt;section&gt;</code></td><td>Agrupación temática dentro de un contexto</td><td>Capítulos o bloques con su propio encabezado</td></tr>
+                        <tr><td><code>&lt;aside&gt;</code></td><td>Información tangencial o de apoyo</td><td>Barra lateral, notas relacionadas, glosario</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="div y span vs semántica">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · CONTENEDORES NEUTROS</span>
+                <h2 class="slide-title">Cuándo usar div y span</h2>
+            </div>
+            <div class="glass-card">
+                <p><code>&lt;div&gt;</code> (bloque) y <code>&lt;span&gt;</code> (en línea) no aportan significado semántico. Úsalos <strong>solo</strong> cuando ninguna etiqueta semántica describa el propósito (por ejemplo, agrupar elementos para un futuro diseño CSS).</p>
+                <div class="tip-box bad"><strong>Evita la divitis:</strong> nunca reemplaces <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> o <code>&lt;button&gt;</code> por <code>&lt;div&gt;</code>.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Ejemplo completo de página semántica">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · EJEMPLO APLICADO</span>
+                <h2 class="slide-title">Documento completo bien estructurado</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Blog Técnico&lt;/h1&gt;
+        &lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;Semántica en HTML5&lt;/h2&gt;
+            &lt;section&gt;&lt;h3&gt;Accesibilidad&lt;/h3&gt;&lt;p&gt;...&lt;/p&gt;&lt;/section&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;&lt;address&gt;&lt;a href="mailto:hola@ejemplo.com"&gt;Contacto&lt;/a&gt;&lt;/address&gt;&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Laboratorio, evaluación y proyecto de nivel" data-lab="true">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN Y PROYECTO</span>
+                <h2 class="slide-title">Demuestra el dominio de Fundamentos</h2>
+            </div>
+            <div class="glass-card">
+                <p>Completa el ejercicio y laboratorio del módulo, supera la Evaluación de Fundamentos y construye el Proyecto 01.</p>
+                <p>
+                    <a class="nav-btn" href="../../Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html">🧩 Ejercicio 05</a>
+                    <a class="nav-btn" href="../../Laboratorios/Fundamentos/05-lab-landing-semantica-accesible/index.html">🧪 Lab 05</a>
+                    <a class="nav-btn" href="../../Evaluaciones/fundamentos.html">✅ Evaluación Fundamentos</a>
+                    <a class="nav-btn" href="../../Proyectos/Fundamentos/01-sitio-informativo-personal/index.html">🚀 Proyecto 01</a>
+                </p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y paso a Intermedio">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · CIERRE DE NIVEL</span>
+                <h2 class="slide-title">Resumen del Módulo 05</h2>
+            </div>
+            <div class="glass-card">
+                <ul>
+                    <li>Un solo <code>&lt;main&gt;</code> visible por documento.</li>
+                    <li>Etiquetas semánticas primero; <code>&lt;div&gt;</code> y <code>&lt;span&gt;</code> solo como último recurso.</li>
+                    <li>La estructura HTML se diseña por significado, no por apariencia visual.</li>
+                </ul>
+                <p><a class="nav-btn" href="../../Intermedio/06-imagenes-y-figuras/index.html">Continuar al Nivel Intermedio — Módulo 06: Imágenes y figuras →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">← Anterior</button>
+        <div class="dots-nav" id="dotsNav"></div>
+        <button class="ctrl-btn primary" id="btnNext">Siguiente →</button>
+    </footer>
+
+    <div class="overview-modal" id="overviewModal">
+        <div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+</body>
+</html>

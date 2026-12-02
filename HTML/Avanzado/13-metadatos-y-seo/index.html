@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 13 de HTML5: Metadatos y SEO. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 13 de HTML5: title, meta description, robots, canonical, Open Graph y datos estructurados JSON-LD." />
+    <title>13. Metadatos y SEO — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/13-metadatos-y-seo"
+      data-course-module="13. Metadatos y SEO"
+      data-course-path="HTML/Avanzado/13-metadatos-y-seo/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="13-metadatos-y-seo.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · AVANZADO · 13</span>
+            <div class="brand-title"><span>🧱</span><span>Metadatos y SEO</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Metadatos y SEO">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../../Fundamentos/02-sintaxis-y-estructura-html/index.html">Módulos 02, 04 y 05</a>.</p>
+                <p><strong>Competencia:</strong> Configurar cabeceras SEO completas con <code>title</code>, <code>description</code>, <code>canonical</code>, <code>robots</code>, Open Graph y JSON-LD.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html">Ejercicio 13</a> y <a href="../../Laboratorios/Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html">Lab 13</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 13 · Avanzado</span>
+                    <span class="badge badge-cyan">canonical · robots</span>
+                    <span class="badge badge-purple">Open Graph · JSON-LD</span>
+                </div>
+                <h1 class="hero-title">Metadatos y<br /><span class="gradient-text">SEO Técnico</span></h1>
+                <p class="hero-subtitle">Comunica el tema, la URL oficial y las tarjetas sociales de cada página a buscadores y redes.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="title, description, robots y canonical">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · INDEXACIÓN</span><h2 class="slide-title">Metadatos esenciales de indexación</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;title&gt;Curso de HTML5 — Semántica y Accesibilidad&lt;/title&gt;
+&lt;meta name="description" content="Resumen único de la página."&gt;
+&lt;meta name="robots" content="index, follow"&gt;
+&lt;link rel="canonical" href="https://ejemplo.com/html/index.html"&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Open Graph y JSON-LD">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · REDES Y DATOS</span><h2 class="slide-title">Open Graph y datos estructurados</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;meta property="og:title" content="Curso de HTML5"&gt;
+&lt;meta property="og:type" content="website"&gt;
+&lt;meta property="og:image" content="https://ejemplo.com/portada.png"&gt;
+&lt;script type="application/ld+json"&gt;
+{"@context":"https://schema.org","@type":"Course","name":"HTML5"}
+&lt;/script&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="SEO técnico vs contenido">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · ESTRATEGIA</span><h2 class="slide-title">SEO técnico vs SEO de contenido</h2></div>
+            <div class="glass-card">
+                <p>El <strong>SEO técnico</strong> asegura HTML válido, jerarquía <code>h1</code>–<code>h3</code>, enlaces descriptivos y <code>canonical</code>; el <strong>contenido</strong> responde con rigor y claridad a lo que busca el lector.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA REAL</span><h2 class="slide-title">Cabecera SEO y Open Graph</h2></div>
+            <div class="glass-card">
+                <p><a class="nav-btn" href="../../Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html">🧩 Ejercicio 13</a> <a class="nav-btn" href="../../Laboratorios/Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html">🧪 Lab 13</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 13</h2></div>
+            <div class="glass-card">
+                <p>Cada página lleva <code>title</code> único, <code>description</code>, <code>canonical</code> y etiquetas Open Graph coherentes. <a class="nav-btn" href="../14-rendimiento-y-buenas-practicas/index.html">Continuar al Módulo 14 →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

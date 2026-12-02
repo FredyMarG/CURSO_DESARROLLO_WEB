@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Ejercicio 05 de HTML5 (Fundamentos): Maquetado semántico completo. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Ejercicio 05: Refactorizar divs genéricos a HTML5 semántico accesible." />
+    <title>05. Maquetado semántico completo | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">EJERCICIO 05 · BÁSICA · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Fundamentos/05-lab-landing-semantica-accesible/index.html">🧪 Lab 05</a>
+                <a href="../../../Fundamentos/05-html-semantico/index.html">🎯 Módulo 05</a>
+                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal</a>
+            </nav>
+            <h1>05. Maquetado semántico completo</h1>
+            <p class="hc-practice-description">
+                <strong>Objetivo:</strong> Transformar una página llena de <code>&lt;div&gt;</code> genéricos en un documento semántico con regiones accesibles.
+            </p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Requisitos de la refactorización</h2>
+                <ul>
+                    <li>Sustituye las cajas genéricas por <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> y <code>&lt;footer&gt;</code>.</li>
+                    <li>Incluye <code>&lt;address&gt;</code> para la información de contacto en el pie.</li>
+                    <li>Conserva un único <code>&lt;main&gt;</code> visible.</li>
+                </ul>
+                <p><strong>Variante adicional:</strong> divide el <code>&lt;article&gt;</code> en dos <code>&lt;section&gt;</code> con sus propios <code>&lt;h3&gt;</code>.</p>
+            </article>
+
+            <article class="academy-card-panel"
+                     data-html-check="html-ej-05"
+                     data-expect='[{"label":"<header>","pattern":"<header>.*</header>"},{"label":"<nav>","pattern":"<nav[^>]*>.*</nav>"},{"label":"<main>","pattern":"<main>.*</main>"},{"label":"<article>","pattern":"<article>.*</article>"},{"label":"<aside>","pattern":"<aside[^>]*>.*</aside>"},{"label":"<footer> con <address>","pattern":"<footer>.*<address>.*</address>.*</footer>"}]'>
+                <h2>Editor de refactorización semántica</h2>
+                <label for="editor-05">Reemplaza los div genéricos:</label>
+                <textarea id="editor-05" data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;div class="cabecera"&gt;&lt;h1&gt;Mi Sitio&lt;/h1&gt;&lt;div class="menu"&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="principal"&gt;
+    &lt;div class="articulo"&gt;&lt;h2&gt;Artículo&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="lateral"&gt;&lt;h2&gt;Notas&lt;/h2&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pie"&gt;contacto@ejemplo.com&lt;/div&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Refactoriza los bloques y pulsa comprobar.</div>
+                <iframe title="Vista previa aislada del ejercicio 05" sandbox="" data-html-frame style="width:100%;height:150px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel" aria-label="Pistas progresivas y solución">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Asocia cada <code>&lt;div&gt;</code> a su función real: cabecera, navegación, contenido principal, artículo independiente, apoyo y pie.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Envuelve el artículo y la barra lateral dentro de un único <code>&lt;main&gt;</code> y usa <code>&lt;address&gt;</code> dentro de <code>&lt;footer&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p><code>&lt;header&gt;&lt;h1&gt;Mi Sitio&lt;/h1&gt;&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;&lt;/header&gt;</code></p></details>
+                <details>
+                    <summary>Nivel 4 · Solución completa y explicación</summary>
+                    <pre class="code-block" data-hc-solution="true"><code>&lt;header&gt;
+    &lt;h1&gt;Mi Sitio&lt;/h1&gt;
+    &lt;nav aria-label="Principal"&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+    &lt;article&gt;&lt;h2&gt;Artículo&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/article&gt;
+    &lt;aside aria-label="Notas complementarias"&gt;&lt;h2&gt;Notas&lt;/h2&gt;&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+    &lt;address&gt;&lt;a href="mailto:contacto@ejemplo.com"&gt;contacto@ejemplo.com&lt;/a&gt;&lt;/address&gt;
+&lt;/footer&gt;</code></pre>
+                </details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

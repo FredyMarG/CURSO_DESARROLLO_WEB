@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 04 de HTML5: Enlaces y rutas. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 04 de HTML5: etiqueta a, href, rutas relativas y absolutas, fragmentos, descargas, target, rel y navegación accesible." />
+    <title>04. Enlaces y rutas — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/04-enlaces-y-rutas"
+      data-course-module="04. Enlaces y rutas"
+      data-course-path="HTML/Fundamentos/04-enlaces-y-rutas/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="04-enlaces-y-rutas.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · FUNDAMENTOS · 04</span>
+            <div class="brand-title"><span>🧱</span><span>Enlaces y rutas</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Enlaces y rutas">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../03-textos-y-listas/index.html">Módulo 03</a> y estructura de carpetas del Módulo 01.</p>
+                <p><strong>Competencia:</strong> Conectar documentos locales mediante rutas relativas, anclas <code>#id</code>, descargas y enlaces externos seguros.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html">Ejercicio 04</a> y <a href="../../Laboratorios/Fundamentos/04-lab-sitio-multipagina-enlazado/index.html">Laboratorio 04</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 04 · Fundamentos</span>
+                    <span class="badge badge-cyan">Hipertexto · Rutas</span>
+                    <span class="badge badge-purple">Seguridad y Accesibilidad</span>
+                </div>
+                <h1 class="hero-title">Enlaces y<br /><span class="gradient-text">Rutas de Navegación</span></h1>
+                <p class="hero-subtitle">Convierte páginas aisladas en un sitio web conectado, seguro y navegable sin conexión.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🔗</div><h3>1. Rutas Relativas</h3><p>Subir y bajar niveles con <code>../</code>.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">⚓</div><h3>2. Fragmentos #id</h3><p>Saltos internos precisos y únicos.</p></div>
+                    <div class="hero-card" data-jump="4"><div class="hero-card-icon">🛡️</div><h3>3. Externos y Seguridad</h3><p>target="_blank" y rel="noopener noreferrer".</p></div>
+                    <div class="hero-card" data-jump="5"><div class="hero-card-icon">📧</div><h3>4. mailto, tel y download</h3><p>Esquemas especiales y accesibilidad.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="Rutas relativas frente a absolutas">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · RUTAS</span>
+                <h2 class="slide-title">Rutas relativas vs absolutas</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>proyecto/
+├── index.html
+├── contacto.html
+└── guias/
+    └── enlaces.html   --&gt; volver a contacto: href="../contacto.html"</code></pre>
+                <p>Usa <strong>rutas relativas</strong> para navegar dentro de tu propio sitio (funcionan offline y al publicar en cualquier dominio). Reserva las <strong>rutas absolutas</strong> (<code>https://...</code>) para enlaces externos.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Fragmentos e identificadores">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · ANCLAS</span>
+                <h2 class="slide-title">Fragmentos (#id) e identificadores</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;a href="#contacto"&gt;Ir a la sección de contacto&lt;/a&gt;
+...
+&lt;section id="contacto"&gt;
+    &lt;h2&gt;Contacto&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+                <p>Cada <code>id</code> debe ser <strong>único en todo el documento</strong>, sin espacios ni tildes recomendadas.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Externos, target y rel">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · SEGURIDAD</span>
+                <h2 class="slide-title">Enlaces externos seguros</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;a href="https://developer.mozilla.org/es/"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+    Documentación oficial en MDN (abre en nueva pestaña)
+&lt;/a&gt;</code></pre>
+                <div class="tip-box good"><strong>Por qué:</strong> <code>noopener</code> protege tu pestaña original frente a manipulación por <code>window.opener</code>, y <code>noreferrer</code> evita filtrar la URL de origen.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="mailto, tel, download y accesibilidad">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · ESQUEMAS Y ACCESIBILIDAD</span>
+                <h2 class="slide-title">Correo, teléfono, descargas y texto descriptivo</h2>
+            </div>
+            <div class="glass-card">
+                <ul>
+                    <li><code>href="mailto:equipo@ejemplo.com"</code> abre el cliente de correo.</li>
+                    <li><code>href="tel:+34900112233"</code> inicia llamada en dispositivos compatibles.</li>
+                    <li><code>href="guia.pdf" download="guia-html.pdf"</code> sugiere descarga en lugar de navegar.</li>
+                </ul>
+                <div class="tip-box bad"><strong>Evita:</strong> «Haz clic aquí». Usa textos que tengan sentido leídos fuera de contexto: «Descargar guía de enlaces».</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA REAL</span>
+                <h2 class="slide-title">Sitio multipágina enlazado</h2>
+            </div>
+            <div class="glass-card">
+                <p>Construye y comprueba enlaces relativos entre subcarpetas, fragmentos internos y enlaces externos seguros.</p>
+                <p><a class="nav-btn" href="../../Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html">🧩 Abrir Ejercicio 04</a> <a class="nav-btn" href="../../Laboratorios/Fundamentos/04-lab-sitio-multipagina-enlazado/index.html">🧪 Abrir Laboratorio 04</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
+                <h2 class="slide-title">Resumen del Módulo 04</h2>
+            </div>
+            <div class="glass-card">
+                <ul>
+                    <li>Navega internamente con rutas relativas (<code>../</code>) y fragmentos <code>#id</code> únicos.</li>
+                    <li>Protege todo <code>target="_blank"</code> con <code>rel="noopener noreferrer"</code>.</li>
+                    <li>Redacta textos de enlace descriptivos para usuarios de lectores de pantalla.</li>
+                </ul>
+                <p><a class="nav-btn" href="../05-html-semantico/index.html">Continuar al Módulo 05: HTML semántico →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">← Anterior</button>
+        <div class="dots-nav" id="dotsNav"></div>
+        <button class="ctrl-btn primary" id="btnNext">Siguiente →</button>
+    </footer>
+
+    <div class="overview-modal" id="overviewModal">
+        <div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+</body>
+</html>

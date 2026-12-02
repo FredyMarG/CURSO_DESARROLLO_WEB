@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Laboratorio 02 de HTML5 (Fundamentos): Documento HTML5 válido. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 02 · Documento HTML5 válido | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">LABORATORIO 02 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Fundamentos/02-sintaxis-y-estructura-html/index.html">🎯 Módulo 02</a>
+                <a href="../../../Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html">🧩 Ejercicio 02</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+            </nav>
+            <h1>Lab 02 · Construcción y depuración de documento HTML5 válido</h1>
+            <p class="hc-practice-description">Aplica DOCTYPE, metadatos de codificación/idioma, comentarios seguros e inspecciona cómo repara el navegador un anidamiento roto.</p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Pasos en VS Code y navegador</h2>
+                <ol>
+                    <li>Crea <code>lab-02-sintaxis.html</code> con el código roto de ejemplo (sin <code>DOCTYPE</code> y con etiquetas cruzadas).</li>
+                    <li>Ábrelo en el navegador, abre DevTools → <em>Elements</em> y observa cómo el navegador reordenó los nodos rotos.</li>
+                    <li>Añade <code>&lt;!doctype html&gt;</code>, <code>lang="es"</code>, <code>&lt;meta charset="utf-8"&gt;</code> y corrige el cierre LIFO.</li>
+                    <li>Añade texto con tildes (á, é, í, ó, ú, ñ) y verifica que se renderiza sin símbolos extraños.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> en la consola de DevTools, <code>document.compatMode</code> devuelve <code>"CSS1Compat"</code> (modo estándar gracias a <code>&lt;!doctype html&gt;</code>).</li>
+                    <li><strong>Transferencia:</strong> documenta con comentarios HTML el propósito de cada etiqueta en <code>&lt;head&gt;</code>.</li>
+                </ul>
+                <details>
+                    <summary>Solución explicada</summary>
+                    <p data-hc-solution="true">Sin <code>&lt;!doctype html&gt;</code>, <code>document.compatMode</code> pasa a <code>"BackCompat"</code> (modo quirks). Colocar <code>&lt;!doctype html&gt;</code> en la línea 1 garantiza interpretación estándar.</p>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

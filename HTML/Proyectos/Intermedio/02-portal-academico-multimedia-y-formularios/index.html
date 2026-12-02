@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Proyecto 02 de HTML5 (Intermedio): Portal académico multimedia y formularios. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Proyecto 02 · Portal académico multimedia y formularios | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">PROYECTO 02 · INTERMEDIO (M06–M10)</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del proyecto">
+                <a href="../../index.html">🚀 Proyectos</a>
+                <a href="../../../index.html">🧱 Curso HTML</a>
+                <a href="../../../Evaluaciones/intermedio.html">✅ Evaluación Intermedio</a>
+                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal</a>
+            </nav>
+            <h1>02. Portal académico con multimedia, tablas y formularios</h1>
+            <p class="hc-practice-description">Integra galería de figuras, reproductor multimedia con subtítulos WebVTT, tabla de horarios con <code>scope</code> y formulario de matrícula con validación nativa.</p>
+        </header>
+
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Estructura y modalidades</h2>
+                <pre class="code-block"><code>portal-academico/
+├── index.html          # Presentación, galería &lt;figure&gt; y tabla de horarios
+├── clases.html         # Reproductores &lt;video&gt;/&lt;audio&gt; con &lt;track&gt; y transcripción
+└── inscripcion.html    # Formulario agrupado con validación nativa POST</code></pre>
+                <ul>
+                    <li><strong>Modalidad guiada:</strong> sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> paso a paso.</li>
+                    <li><strong>Modalidad semiguiada:</strong> amplía la tabla con <code>colgroup</code> y añade un <code>iframe</code> con <code>sandbox</code>.</li>
+                    <li><strong>Modalidad autónoma:</strong> incorpora dos tablas complejas con <code>headers</code>/<code>id</code> y un formulario de búsqueda <code>GET</code> adicional.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Rúbrica y solución de referencia</h2>
+                <ul>
+                    <li>Imágenes con <code>width</code>, <code>height</code>, <code>figcaption</code> y <code>alt</code> correcto.</li>
+                    <li>Multimedia con <code>controls</code>, <code>&lt;track&gt;</code> y transcripción en <code>&lt;details&gt;</code>.</li>
+                    <li>Tabla con <code>caption</code>, <code>thead</code>/<code>tbody</code>/<code>tfoot</code> y <code>scope</code>.</li>
+                    <li>Formulario con <code>fieldset</code>/<code>legend</code>, <code>label for</code> y validación nativa sin JS.</li>
+                </ul>
+                <details>
+                    <summary>Esqueleto de solución completa</summary>
+                    <pre class="code-block" data-hc-solution="true"><code>&lt;main&gt;
+    &lt;section&gt;
+        &lt;h2&gt;Horarios&lt;/h2&gt;
+        &lt;table&gt;
+            &lt;caption&gt;Calendario de sesiones&lt;/caption&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Módulo&lt;/th&gt;&lt;th scope="col"&gt;Día&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;HTML5&lt;/th&gt;&lt;td&gt;Martes&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+        &lt;h2&gt;Inscripción&lt;/h2&gt;
+        &lt;form action="gracias.html" method="post"&gt;
+            &lt;fieldset&gt;
+                &lt;legend&gt;Estudiante&lt;/legend&gt;
+                &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+                &lt;input id="nombre" name="nombre" type="text" required minlength="3"&gt;
+            &lt;/fieldset&gt;
+            &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

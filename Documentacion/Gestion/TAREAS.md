@@ -1,18 +1,17 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
-## Plan vigente — Cierre oficial de la Infraestructura Universal V1.0 (2026-12-02)
+## Plan vigente — Construcción definitiva del curso de HTML (2026-12-02)
 
-- [x] Retirar cursos antiguos del árbol activo.
-- [x] Ajustar configuración CI (`a31dc84`) y verificar ejecución completa (`f371ce9`, run `46964751039` en `completed / success`).
-- [x] Limpiar catálogo (`2ece3d7`, `47` entradas activas sin errores ni advertencias).
-- [x] Limpiar portal (`2ad50df`) y validar en navegador real (`1.427/1.427` en Chrome, `320`–`1920` px).
-- [x] Actualizar documentación de gestión (`ESTADO.md`, `TAREAS.md`, `DECISIONES.md`, `AUDITORIAS.md`).
-- [x] Depurar `RESOURCES COURSE/` y referencias obsoletas (`180` archivos totales, `1` CSS único, `5` JS en `RESOURCES COURSE/js/`, `0` enlaces rotos).
-- [x] Verificar respaldo recuperable (`restore-pre-centralizacion`, `restore-pre-separacion` e historial íntegro en `main`).
-- [x] Validar Git sin regresiones (`101/101` pruebas Node.js, `git-pilot-audit.cjs` `affected: 0`) y CI del SHA de cierre (`f371ce9`, run `46964751039`, y verificación del SHA final de sincronización).
-- [x] Demostrar reutilización de plantillas maestras y curso temporal aislado (`academy.test.cjs` FASE 09 + `browser-smoke.cjs`) y cerrar oficialmente la infraestructura V1.0.
+- [x] Cerrar y aprobar la Infraestructura Universal (`137e796`, run `46965948346` en `completed / success`).
+- [x] Eliminar nomenclaturas de versiones internas (`V1`, `V1.0`, `V2`) en documentación vigente e interfaces.
+- [x] Preparar matriz de competencias ([MATRIZ_PEDAGOGICA_HTML.md](MATRIZ_PEDAGOGICA_HTML.md)) y registrar el curso `HTML/` en `courses.js`, `catalog.json` (`84` entradas) y `coverage-matrix.json`.
+- [x] Construir Nivel 1 — Fundamentos (`01` a `05`, `5` guías, `5` ejercicios, `5` laboratorios, evaluación integral y Proyecto 01).
+- [x] Construir Nivel 2 — Intermedio (`06` a `10`, `5` guías, `5` ejercicios, `5` laboratorios, evaluación integral y Proyecto 02).
+- [x] Construir Nivel 3 — Avanzado (`11` a `15`, `5` guías, `5` ejercicios, `5` laboratorios, evaluación integral, Proyecto 03 y Proyecto Integrador Final 04).
+- [x] Aplicar refinamiento visual global en `academy.css` (esquinas redondeadas uniformes y barra superior `.jr-top-nav` responsiva).
+- [x] Generar `HTML/Documentacion/docs-data.js` (`15` guías) y validar enlaces (`0`/`0`), catálogo (`84` entradas, `0`/`0`), sintaxis (`0` errores), `103/103` pruebas Node.js, Chrome (`1.427/1.427` Git + `138/138` HTML en `320`–`1920` px) y CI en `main`.
 
-Las tareas históricas comprendidas entre las líneas siguientes (`## Archivo histórico`) corresponden a fases anteriores ya superadas o archivadas y quedan fuera del backlog activo. No se inicia `HTML` ni ningún otro curso en esta fase.
+Las tareas históricas comprendidas entre las líneas siguientes (`## Archivo histórico`) corresponden a fases anteriores ya superadas o archivadas. No se inicia `CSS` ni otros cursos en esta fase.
 
 ## Archivo histórico (no representa el estado vigente)
 

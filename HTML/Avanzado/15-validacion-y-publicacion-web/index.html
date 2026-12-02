@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 15 de HTML5: Validación y publicación web. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 15 de HTML5: validadores HTML, enlaces rotos, auditorías DevTools, publicación estática, GitHub Pages y HTTPS." />
+    <title>15. Validación y publicación web — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/15-validacion-y-publicacion-web"
+      data-course-module="15. Validación y publicación web"
+      data-course-path="HTML/Avanzado/15-validacion-y-publicacion-web/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="15-validacion-y-publicacion-web.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · AVANZADO · 15</span>
+            <div class="brand-title"><span>🧱</span><span>Validación y publicación web</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Validación y publicación web">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../14-rendimiento-y-buenas-practicas/index.html">Módulos 01–14</a> y nociones de Git/GitHub.</p>
+                <p><strong>Competencia:</strong> Auditar sintaxis, enlaces y accesibilidad de un proyecto multipágina y publicarlo por HTTPS en GitHub Pages.</p>
+                <p><strong>Cierre del curso:</strong> <a href="../../Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html">Ejercicio 15</a>, <a href="../../Evaluaciones/avanzado.html">Evaluación Avanzado</a> y <a href="../../Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html">Proyecto Integrador Final</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 15 · Avanzado</span>
+                    <span class="badge badge-cyan">Validación · Auditorías</span>
+                    <span class="badge badge-purple">GitHub Pages · HTTPS</span>
+                </div>
+                <h1 class="hero-title">Validación y<br /><span class="gradient-text">Publicación Web</span></h1>
+                <p class="hero-subtitle">Cierra el ciclo completo: audita sintaxis, enlaces y accesibilidad y publica tu sitio estático por HTTPS.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="Validadores HTML y enlaces rotos">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · CALIDAD</span><h2 class="slide-title">Detección de errores y enlaces rotos</h2></div>
+            <div class="glass-card">
+                <ul>
+                    <li><strong>Sintaxis:</strong> verifica etiquetas cerradas, <code>id</code> únicos y anidamiento con validadores locales o W3C Nu Html Checker (requiere Internet).</li>
+                    <li><strong>Enlaces:</strong> comprueba en DevTools → Network que todas las rutas relativas devuelven <code>200 OK</code> y cero <code>404</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Publicación estática en GitHub Pages">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · DESPLIEGUE (REQUIERE INTERNET)</span><h2 class="slide-title">GitHub Pages y HTTPS</h2></div>
+            <div class="glass-card">
+                <ol>
+                    <li>Asegura un <code>index.html</code> en minúsculas en la raíz del repositorio.</li>
+                    <li>En GitHub: <em>Settings → Pages → Deploy from a branch → main / (root)</em>.</li>
+                    <li>Verifica la URL pública <code>https://usuario.github.io/repo/</code> y comprueba el certificado HTTPS.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Verificación y mantenimiento">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · POST-PUBLICACIÓN</span><h2 class="slide-title">Comprobación del sitio publicado</h2></div>
+            <div class="glass-card">
+                <p>Tras publicar, prueba el sitio en móvil y escritorio, recorre la navegación con <code>Tab</code>, valida que ninguna ruta sea absoluta local (<code>C:\...</code>) y mantén los metadatos actualizados.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Cierre del curso HTML5" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · EVALUACIÓN Y PROYECTO FINAL</span><h2 class="slide-title">Proyecto Integrador Final HTML5</h2></div>
+            <div class="glass-card">
+                <p>
+                    <a class="nav-btn" href="../../Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html">🧩 Ejercicio 15</a>
+                    <a class="nav-btn" href="../../Laboratorios/Avanzado/15-lab-auditoria-final-y-github-pages/index.html">🧪 Lab 15</a>
+                    <a class="nav-btn" href="../../Evaluaciones/avanzado.html">✅ Evaluación Avanzado</a>
+                    <a class="nav-btn" href="../../Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html">🏆 Proyecto Final</a>
+                </p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Fin del curso HTML5">
+            <div class="slide-header"><span class="slide-kicker">CURSO TERMINADO</span><h2 class="slide-title">¡Has completado los 15 módulos de HTML5!</h2></div>
+            <div class="glass-card">
+                <p>Ya dominas HTML semántico, accesible, optimizado y listo para publicación. Tu Proyecto Integrador Final servirá como base perfecta para el futuro curso de CSS. <a class="nav-btn" href="../../index.html">Volver al índice del curso HTML5</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

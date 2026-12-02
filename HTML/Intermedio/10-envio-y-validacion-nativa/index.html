@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 10 de HTML5: Envío y validación nativa. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 10 de HTML5: action, method GET/POST, enctype, required, pattern, minlength, maxlength, min, max, step." />
+    <title>10. Envío y validación nativa — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/10-envio-y-validacion-nativa"
+      data-course-module="10. Envío y validación nativa"
+      data-course-path="HTML/Intermedio/10-envio-y-validacion-nativa/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="10-envio-y-validacion-nativa.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · INTERMEDIO · 10</span>
+            <div class="brand-title"><span>🧱</span><span>Envío y validación nativa</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Envío y validación nativa">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../09-formularios-y-controles/index.html">Módulo 09</a>.</p>
+                <p><strong>Competencia:</strong> Configurar envío <code>GET</code>/<code>POST</code>, aplicar restricciones nativas sin JavaScript y explicar sus límites frente al servidor.</p>
+                <p><strong>Cierre de Intermedio:</strong> <a href="../../Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html">Ejercicio 10</a>, <a href="../../Evaluaciones/intermedio.html">Evaluación Intermedio</a> y <a href="../../Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html">Proyecto 02</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 10 · Intermedio</span>
+                    <span class="badge badge-cyan">GET · POST · enctype</span>
+                    <span class="badge badge-purple">Cierre Nivel 2</span>
+                </div>
+                <h1 class="hero-title">Envío y<br /><span class="gradient-text">Validación Nativa</span></h1>
+                <p class="hero-subtitle">Aplica restricciones declarativas directamente en HTML sin escribir una sola línea de JavaScript.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="action, method GET vs POST y enctype">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · ENVÍO HTTP</span><h2 class="slide-title">action, GET vs POST y enctype</h2></div>
+            <div class="glass-card">
+                <table class="compare-table">
+                    <thead><tr><th>Método</th><th>Dónde viajan los datos</th><th>Uso correcto</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>GET</code></td><td>En la URL (<code>?q=html</code>)</td><td>Búsquedas, filtros y consultas repetibles</td></tr>
+                        <tr><td><code>POST</code></td><td>En el cuerpo de la petición HTTP</td><td>Registros, datos sensibles o subida de archivos (<code>enctype="multipart/form-data"</code>)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Restricciones nativas">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · VALIDACIÓN</span><h2 class="slide-title">required, pattern, minlength, min, max, step</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;input id="codigo" name="codigo" type="text"
+       required minlength="4" maxlength="10" pattern="[A-Z0-9]+"&gt;
+&lt;input id="cantidad" name="cantidad" type="number"
+       required min="1" max="50" step="1"&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Límites frente al servidor">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · SEGURIDAD</span><h2 class="slide-title">Navegador vs Servidor</h2></div>
+            <div class="glass-card">
+                <div class="tip-box bad"><strong>Regla de seguridad:</strong> Cualquier persona puede editar el HTML en DevTools o enviar peticiones sin navegador. La validación nativa mejora la usabilidad; <strong>el servidor siempre debe validar de nuevo</strong>.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Cierre de Intermedio" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · EVALUACIÓN Y PROYECTO</span><h2 class="slide-title">Práctica, evaluación y proyecto del nivel</h2></div>
+            <div class="glass-card">
+                <p>
+                    <a class="nav-btn" href="../../Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html">🧩 Ejercicio 10</a>
+                    <a class="nav-btn" href="../../Laboratorios/Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html">🧪 Lab 10</a>
+                    <a class="nav-btn" href="../../Evaluaciones/intermedio.html">✅ Evaluación Intermedio</a>
+                    <a class="nav-btn" href="../../Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html">🚀 Proyecto 02</a>
+                </p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Resumen y paso a Avanzado">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 10</h2></div>
+            <div class="glass-card">
+                <p>Has completado el nivel Intermedio. <a class="nav-btn" href="../../Avanzado/11-interaccion-nativa/index.html">Continuar al Nivel Avanzado — Módulo 11 →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

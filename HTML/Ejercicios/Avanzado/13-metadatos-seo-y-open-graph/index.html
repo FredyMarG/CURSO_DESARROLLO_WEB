@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Ejercicio 13 de HTML5 (Avanzado): Metadatos SEO y Open Graph. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>13. Metadatos SEO y Open Graph | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="avanzado">EJERCICIO 13 · AVANZADA · AVANZADO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html">🧪 Lab 13</a>
+                <a href="../../../Avanzado/13-metadatos-y-seo/index.html">🎯 Módulo 13</a>
+            </nav>
+            <h1>13. Metadatos SEO y Open Graph</h1>
+            <p class="hc-practice-description"><strong>Objetivo:</strong> Completar un <code>&lt;head&gt;</code> con <code>title</code>, <code>meta description</code>, <code>meta robots</code>, <code>link rel="canonical"</code> y <code>og:title</code> / <code>og:description</code>.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Requisitos</h2>
+                <ul>
+                    <li><code>&lt;meta name="description" content="..."&gt;</code> y <code>&lt;meta name="robots" content="index, follow"&gt;</code>.</li>
+                    <li><code>&lt;link rel="canonical" href="https://..."&gt;</code>.</li>
+                    <li><code>og:title</code> y <code>og:description</code>.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel" data-html-check="html-ej-13"
+                     data-expect='[{"label":"meta description","pattern":"<meta[^>]*name=[\x27\"]description[\x27\"][^>]*content=[\x27\"][^\x27\"]+[\x27\"]"},{"label":"meta robots","pattern":"<meta[^>]*name=[\x27\"]robots[\x27\"][^>]*content=[\x27\"][^\x27\"]+[\x27\"]"},{"label":"link canonical","pattern":"<link[^>]*rel=[\x27\"]canonical[\x27\"][^>]*href=[\x27\"]https?://[^\x27\"]+[\x27\"]"},{"label":"og:title y og:description","pattern":"property=[\x27\"]og:title[\x27\"].*property=[\x27\"]og:description[\x27\"]"}]'>
+                <h2>Editor SEO</h2>
+                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Manual HTML5 | Academia Web&lt;/title&gt;
+    &lt;!-- Añade description, robots, canonical y Open Graph --&gt;
+&lt;/head&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la cabecera SEO y comprueba.</div>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>canonical</code> señala la URL oficial; Open Graph usa <code>property="og:..."</code>.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Incluye <code>&lt;link rel="canonical" href="https://ejemplo.com/html.html"&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p><code>&lt;meta property="og:title" content="Manual HTML5"&gt;</code></p></details>
+                <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Manual HTML5 | Academia Web&lt;/title&gt;
+    &lt;meta name="description" content="Guía completa de HTML5 semántico y accesible."&gt;
+    &lt;meta name="robots" content="index, follow"&gt;
+    &lt;link rel="canonical" href="https://ejemplo.com/html.html"&gt;
+    &lt;meta property="og:title" content="Manual HTML5"&gt;
+    &lt;meta property="og:description" content="Guía completa de HTML5 semántico."&gt;
+&lt;/head&gt;</code></pre></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

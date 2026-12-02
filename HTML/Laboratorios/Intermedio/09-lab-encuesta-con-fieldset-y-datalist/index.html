@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Laboratorio 09 de HTML5 (Intermedio): Encuesta con fieldset y datalist. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 09 · Encuesta con fieldset y datalist | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">LABORATORIO 09 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Intermedio/09-formularios-y-controles/index.html">🎯 Módulo 09</a>
+                <a href="../../../Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html">🧩 Ejercicio 09</a>
+            </nav>
+            <h1>Lab 09 · Encuesta accesible con fieldset, legend y datalist</h1>
+            <p class="hc-practice-description">Construye un formulario completo y comprueba la navegación únicamente con teclado (Tab, Espacio, Flechas).</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Instrucciones en VS Code y navegador</h2>
+                <ol>
+                    <li>Crea <code>encuesta.html</code> con dos <code>&lt;fieldset&gt;</code> y su <code>&lt;legend&gt;</code>.</li>
+                    <li>Incluye <code>text</code>, <code>email</code>, <code>radio</code> (mismo <code>name</code>), <code>checkbox</code>, <code>select</code> con <code>optgroup</code>, <code>datalist</code> y <code>textarea</code>.</li>
+                    <li>Recorre todo el formulario usando solo la tecla <code>Tab</code> y verifica que hacer clic en cada <code>&lt;label&gt;</code> enfoca su control correspondiente.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> todos los controles tienen nombre accesible en DevTools y responden al clic en su etiqueta.</li>
+                    <li><strong>Transferencia:</strong> compara un campo <code>disabled</code> frente a otro <code>readonly</code> al enviar por <code>GET</code>.</li>
+                </ul>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>label for="id"</code> amplía el área clicable y permite a lectores de pantalla anunciar el propósito exacto de cada campo.</p></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

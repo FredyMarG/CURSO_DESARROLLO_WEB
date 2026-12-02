@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Laboratorio 07 de HTML5 (Intermedio): Medios locales y pistas WebVTT. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 07 · Medios locales y WebVTT | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">LABORATORIO 07 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Intermedio/07-audio-video-e-integracion/index.html">🎯 Módulo 07</a>
+                <a href="../../../Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html">🧩 Ejercicio 07</a>
+            </nav>
+            <h1>Lab 07 · Audio, vídeo, pistas WebVTT e iframe con sandbox</h1>
+            <p class="hc-practice-description">Configura reproductores locales accesibles bajo Live Server y verifica el aislamiento de <code>sandbox</code>.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Instrucciones en VS Code y navegador</h2>
+                <ol>
+                    <li>Crea <code>subtitulos.vtt</code> comenzando por la línea <code>WEBVTT</code> y dos marcas de tiempo.</li>
+                    <li>En <code>medios.html</code>, inserta un <code>&lt;video controls preload="metadata"&gt;</code> con <code>&lt;track kind="subtitles" srclang="es"&gt;</code> y un <code>&lt;details&gt;</code> con la transcripción completa.</li>
+                    <li>Añade un <code>&lt;iframe src="nota.html" title="Nota aislada" sandbox=""&gt;</code> y comprueba en Live Server que los subtítulos aparecen al reproducir (nota: <code>&lt;track&gt;</code> requiere servidor HTTP local como Live Server por seguridad CORS).</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> selector de subtítulos «CC» activo en el reproductor y transcripción navegable por teclado.</li>
+                    <li><strong>Transferencia:</strong> prueba quitar <code>sandbox</code> vs dejar <code>sandbox=""</code> y documenta la diferencia de seguridad.</li>
+                </ul>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true">Live Server entrega el archivo <code>.vtt</code> por HTTP evitando restricciones de origen local de <code>file://</code>.</p></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

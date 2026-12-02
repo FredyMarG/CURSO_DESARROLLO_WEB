@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Laboratorio 11 de HTML5 (Avanzado): Acordeón, dialog y popover nativos. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 11 · Acordeón, dialog y popover | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="avanzado">LABORATORIO 11 · AVANZADO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Avanzado/11-interaccion-nativa/index.html">🎯 Módulo 11</a>
+                <a href="../../../Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html">🧩 Ejercicio 11</a>
+            </nav>
+            <h1>Lab 11 · Acordeón exclusivo, popover y dialog en el navegador</h1>
+            <p class="hc-practice-description">Prueba en Chrome qué interacciones funcionan con 0 líneas de JavaScript y comprueba el cierre nativo de <code>dialog</code> con <code>method="dialog"</code>.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Instrucciones en VS Code y navegador</h2>
+                <ol>
+                    <li>Crea <code>nativos.html</code> con dos <code>&lt;details name="faq"&gt;</code> y observa cómo abrir uno cierra el otro automáticamente.</li>
+                    <li>Añade un botón <code>popovertarget="info"</code> y un <code>&lt;div id="info" popover&gt;</code>; pruébalo con teclado (<code>Enter</code> y <code>Esc</code>).</li>
+                    <li>Añade un <code>&lt;dialog open&gt;</code> con un <code>&lt;form method="dialog"&gt;&lt;button&gt;Cerrar&lt;/button&gt;&lt;/form&gt;</code> y comprueba que se cierra sin JS (y anota que volver a abrirlo de forma modal requerirá <code>showModal()</code> en JavaScript).</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> acordeón y popover 100 % operativos con teclado sin JavaScript.</li>
+                    <li><strong>Transferencia:</strong> explica por escrito la frontera entre interacción declarativa HTML y lógica imperativa JS.</li>
+                </ul>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>details</code> y <code>popover</code> cubren reveladores y paneles flotantes sin JS; <code>dialog</code> modal dinámico requiere JS para <code>showModal()</code>.</p></details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "projectId": "html-proyecto-01",
+  "level": "Fundamentos",
+  "criteria": [
+    { "id": "c1", "description": "Estructura HTML5 válida (DOCTYPE, lang, charset, viewport) en las 3 páginas", "weight": 25 },
+    { "id": "c2", "description": "Uso correcto de landmarks (header, nav, main único, article, aside, footer, address)", "weight": 30 },
+    { "id": "c3", "description": "Jerarquía continua de encabezados y listas ol/ul/dl bien anidadas", "weight": 20 },
+    { "id": "c4", "description": "Rutas relativas funcionales sin 404 y enlaces externos con rel=\"noopener noreferrer\"", "weight": 25 }
+  ]
+}

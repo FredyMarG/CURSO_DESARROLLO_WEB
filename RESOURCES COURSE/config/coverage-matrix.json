@@ -27,6 +27,35 @@
           "estado": "verificado"
         }
       ]
+    },
+    {
+      "curso": "HTML",
+      "competencias": [
+        {
+          "id": "html-fundamentos",
+          "tema": "Web, sintaxis HTML5, textos, enlaces y semántica estructural (M01–M05)",
+          "doc": "HTML/Documentacion/apuntes/05-html-semantico.md",
+          "ejercicio": "HTML/Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html",
+          "proyecto": "HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/index.html",
+          "estado": "verificado"
+        },
+        {
+          "id": "html-intermedio",
+          "tema": "Imágenes, multimedia, tablas accesibles, formularios y validación nativa (M06–M10)",
+          "doc": "HTML/Documentacion/apuntes/10-envio-y-validacion-nativa.md",
+          "ejercicio": "HTML/Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html",
+          "proyecto": "HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html",
+          "estado": "verificado"
+        },
+        {
+          "id": "html-avanzado",
+          "tema": "Interacción nativa, WCAG/ARIA, metadatos/SEO, rendimiento y publicación (M11–M15)",
+          "doc": "HTML/Documentacion/apuntes/15-validacion-y-publicacion-web.md",
+          "ejercicio": "HTML/Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html",
+          "proyecto": "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
+          "estado": "verificado"
+        }
+      ]
     }
   ]
 }

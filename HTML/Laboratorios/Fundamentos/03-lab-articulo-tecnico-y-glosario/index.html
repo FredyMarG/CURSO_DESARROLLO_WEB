@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Laboratorio 03 de HTML5 (Fundamentos): Artículo técnico y glosario. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 03 · Artículo técnico y glosario | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">LABORATORIO 03 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Fundamentos/03-textos-y-listas/index.html">🎯 Módulo 03</a>
+                <a href="../../../Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html">🧩 Ejercicio 03</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+            </nav>
+            <h1>Lab 03 · Artículo técnico con citas, código y glosario</h1>
+            <p class="hc-practice-description">Construye una guía técnica real en VS Code aplicando jerarquía de títulos, entidades HTML y los tres tipos de listas.</p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Instrucciones paso a paso</h2>
+                <ol>
+                    <li>Crea <code>articulo-html.html</code> con un único <code>&lt;h1&gt;</code> y subtítulos <code>&lt;h2&gt;</code> / <code>&lt;h3&gt;</code>.</li>
+                    <li>Inserta la fecha de publicación usando <code>&lt;time datetime="2026-12-02"&gt;</code>.</li>
+                    <li>Muestra un ejemplo de etiqueta HTML dentro de <code>&lt;pre&gt;&lt;code&gt;</code> usando entidades <code>&amp;lt;</code> y <code>&amp;gt;</code>.</li>
+                    <li>Añade un procedimiento con <code>&lt;ol&gt;</code> anidando una sublista <code>&lt;ul&gt;</code> dentro de un <code>&lt;li&gt;</code>.</li>
+                    <li>Cierra el artículo con un glosario de 3 términos usando <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code> y <code>&lt;dd&gt;</code>.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones y transferencia</h2>
+                <ul>
+                    <li><strong>Comprobación:</strong> verifica en pantalla que las etiquetas dentro de <code>&lt;code&gt;</code> se ven literalmente como texto y no desaparecen interpretadas por el navegador.</li>
+                    <li><strong>Transferencia:</strong> añade una cita externa con <code>&lt;blockquote cite="..."&gt;</code> y su autor con <code>&lt;cite&gt;</code>.</li>
+                </ul>
+                <details>
+                    <summary>Solución explicada</summary>
+                    <p data-hc-solution="true">El uso de entidades (<code>&amp;lt;</code> y <code>&amp;gt;</code>) impide que el analizador HTML interprete los ejemplos de código como nodos del DOM.</p>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

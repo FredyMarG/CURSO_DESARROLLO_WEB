@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 03 de HTML5: Textos y listas. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 03 de HTML5: encabezados h1-h6, párrafos, énfasis semántico, citas, código, entidades y listas ol, ul y dl." />
+    <title>03. Textos y listas — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/03-textos-y-listas"
+      data-course-module="03. Textos y listas"
+      data-course-path="HTML/Fundamentos/03-textos-y-listas/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="03-textos-y-listas.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · FUNDAMENTOS · 03</span>
+            <div class="brand-title"><span>🧱</span><span>Textos y listas</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 7</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Textos y listas">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../02-sintaxis-y-estructura-html/index.html">Módulo 02</a> (estructura y anidamiento).</p>
+                <p><strong>Competencia:</strong> Jerarquizar títulos, marcar texto con intención semántica y elegir entre listas <code>ol</code>, <code>ul</code> y <code>dl</code>.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html">Ejercicio 03</a> y <a href="../../Laboratorios/Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html">Laboratorio 03</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 03 · Fundamentos</span>
+                    <span class="badge badge-cyan">Jerarquía · Semántica</span>
+                    <span class="badge badge-purple">Listas ol / ul / dl</span>
+                </div>
+                <h1 class="hero-title">Textos y<br /><span class="gradient-text">Listas Semánticas</span></h1>
+                <p class="hero-subtitle">Da significado claro a títulos, citas, fechas, fragmentos de código y colecciones de elementos.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">📑</div><h3>1. Encabezados h1–h6</h3><p>Jerarquía sin saltar niveles.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">✍️</div><h3>2. Texto semántico</h3><p>strong, em, blockquote, abbr, time y code.</p></div>
+                    <div class="hero-card" data-jump="4"><div class="hero-card-icon">🔤</div><h3>3. Entidades</h3><p>&amp;lt;, &amp;gt;, &amp;amp; y texto preformateado.</p></div>
+                    <div class="hero-card" data-jump="5"><div class="hero-card-icon">📋</div><h3>4. Listas y anidamiento</h3><p>ol, ul, dl y regla estricta de hijos li.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="Encabezados y párrafos">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · JERARQUÍA</span>
+                <h2 class="slide-title">Encabezados h1–h6, p, br y hr</h2>
+            </div>
+            <div class="glass-card">
+                <p>Usa un único <code>&lt;h1&gt;</code> principal y desciende en orden (<code>h2</code> → <code>h3</code>). Nunca elijas un encabezado por su tamaño visual.</p>
+                <ul>
+                    <li><code>&lt;p&gt;</code> delimita párrafos independientes.</li>
+                    <li><code>&lt;br&gt;</code> solo para saltos significativos (direcciones postales o versos), nunca para separar párrafos.</li>
+                    <li><code>&lt;hr&gt;</code> indica un cambio temático dentro de una sección.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Énfasis, citas, fechas y código">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · SEMÁNTICA EN LÍNEA</span>
+                <h2 class="slide-title">Etiquetas de significado preciso</h2>
+            </div>
+            <div class="glass-card">
+                <table class="compare-table">
+                    <thead><tr><th>Etiqueta</th><th>Significado</th><th>Ejemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;strong&gt;</code> / <code>&lt;em&gt;</code></td><td>Importancia / énfasis</td><td><code>&lt;strong&gt;Aviso:&lt;/strong&gt; guarda antes</code></td></tr>
+                        <tr><td><code>&lt;blockquote&gt;</code> / <code>&lt;q&gt;</code></td><td>Cita en bloque / en línea</td><td><code>&lt;blockquote cite="..."&gt;...&lt;/blockquote&gt;</code></td></tr>
+                        <tr><td><code>&lt;abbr title="..."&gt;</code></td><td>Acrónimo expandido</td><td><code>&lt;abbr title="World Wide Web"&gt;WWW&lt;/abbr&gt;</code></td></tr>
+                        <tr><td><code>&lt;time datetime="..."&gt;</code></td><td>Fecha legible por máquinas</td><td><code>&lt;time datetime="2026-12-02"&gt;Hoy&lt;/time&gt;</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Código, pre y caracteres especiales">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · ENTIDADES</span>
+                <h2 class="slide-title">Mostrar código y entidades HTML</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;pre&gt;&lt;code&gt;&amp;lt;p&amp;gt;Hola mundo&amp;lt;/p&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+                <p><code>&lt;pre&gt;</code> conserva espacios y saltos de línea; <code>&lt;code&gt;</code> marca código técnico. Usa <code>&amp;lt;</code> (<code>&lt;</code>), <code>&amp;gt;</code> (<code>&gt;</code>) y <code>&amp;amp;</code> (<code>&amp;</code>) para evitar que el navegador interprete texto como etiqueta.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Listas ol, ul, dl y anidadas">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · LISTAS</span>
+                <h2 class="slide-title">Tres tipos de listas y su regla de oro</h2>
+            </div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;ol&gt;
+    &lt;li&gt;Preparar carpeta
+        &lt;ul&gt;
+            &lt;li&gt;Crear index.html&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Lenguaje de marcado estructural.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                <div class="tip-box bad"><strong>Error común:</strong> Colocar una sublista directamente dentro de <code>&lt;ul&gt;</code> fuera de un <code>&lt;li&gt;</code>. Toda sublista debe vivir dentro de su <code>&lt;li&gt;</code> padre.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA REAL</span>
+                <h2 class="slide-title">Artículo técnico y glosario</h2>
+            </div>
+            <div class="glass-card">
+                <p>Practica la combinación de encabezados, citas, entidades y listas anidadas en el ejercicio interactivo y el laboratorio en VS Code.</p>
+                <p><a class="nav-btn" href="../../Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html">🧩 Abrir Ejercicio 03</a> <a class="nav-btn" href="../../Laboratorios/Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html">🧪 Abrir Laboratorio 03</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
+            <div class="slide-header">
+                <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
+                <h2 class="slide-title">Resumen del Módulo 03</h2>
+            </div>
+            <div class="glass-card">
+                <ul>
+                    <li>Jerarquía continua: <code>h1</code> → <code>h2</code> → <code>h3</code>.</li>
+                    <li><code>ol</code> para orden estricto, <code>ul</code> sin orden, <code>dl</code> para pares término-definición.</li>
+                    <li>Usa entidades <code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;amp;</code> al documentar código HTML.</li>
+                </ul>
+                <p><a class="nav-btn" href="../04-enlaces-y-rutas/index.html">Continuar al Módulo 04: Enlaces y rutas →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">← Anterior</button>
+        <div class="dots-nav" id="dotsNav"></div>
+        <button class="ctrl-btn primary" id="btnNext">Siguiente →</button>
+    </footer>
+
+    <div class="overview-modal" id="overviewModal">
+        <div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+</body>
+</html>

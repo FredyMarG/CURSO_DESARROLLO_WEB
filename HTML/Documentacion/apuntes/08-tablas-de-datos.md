@@ -1,0 +1,61 @@
+# 08. Tablas de datos
+
+- **Nivel:** Intermedio
+- **Prerrequisitos:** Módulos 03 y 05 (listas, jerarquía y semántica).
+- **Conexión:** 100 % offline.
+
+## Objetivos de aprendizaje
+1. Diferenciar **tablas de datos** de la antigua práctica obsoleta de maquetar páginas con tablas.
+2. Estructurar tablas completas con `<table>`, `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>` y `<td>`.
+3. Asociar encabezados con `scope="col"` / `scope="row"`, y en tablas complejas con `headers` e `id`.
+4. Combinar celdas (`colspan`, `rowspan`) y agrupar columnas (`<colgroup>`, `<col>`).
+
+## Estructura completa de una tabla accesible
+```html
+<table>
+    <caption>Calificaciones del Módulo de HTML5</caption>
+    <colgroup>
+        <col>
+        <col span="2">
+    </colgroup>
+    <thead>
+        <tr>
+            <th scope="col">Estudiante</th>
+            <th scope="col">Práctica</th>
+            <th scope="col">Evaluación</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th scope="row">Ana</th>
+            <td>9.5</td>
+            <td>9.0</td>
+        </tr>
+        <tr>
+            <th scope="row">Luis</th>
+            <td>8.8</td>
+            <td>9.2</td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <th scope="row">Promedio</th>
+            <td colspan="2">9.13</td>
+        </tr>
+    </tfoot>
+</table>
+```
+- **`<caption>`:** título visible de la tabla (debe ir inmediatamente después de `<table>`).
+- **`<th>` + `scope`:** `scope="col"` indica encabezado de columna; `scope="row"` indica encabezado de fila.
+- **`colspan` / `rowspan`:** extienden una celda horizontal o verticalmente.
+- **Tablas complejas:** cuando una celda depende de dos niveles de encabezados, usa `id` en cada `<th>` y `headers="id1 id2"` en el `<td>`.
+
+## Tablas de datos vs distribución visual
+Las tablas existen **exclusivamente** para datos tabulares (filas y columnas relacionadas). Usar `<table>` para posicionar menús o columnas de diseño confunde a los lectores de pantalla y dificulta el diseño responsivo.
+
+## Laboratorio y ejercicio asociados
+- **Laboratorio 08:** `HTML/Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html`
+- **Ejercicio 08:** `HTML/Ejercicios/Intermedio/08-tabla-academica-accesible/index.html`
+
+## Referencias oficiales
+- MDN — Conceptos básicos de las tablas HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Tables/Basics

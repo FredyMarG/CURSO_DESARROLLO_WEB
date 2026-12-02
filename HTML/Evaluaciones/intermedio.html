@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Evaluación integral del Nivel 2 — Intermedio de HTML5 (Módulos 06 a 10). -->
+<html lang="es" data-academy-view="assessment">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evaluación de Intermedio | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="course-page" data-tech="html">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <main class="git-portal-main">
+        <header class="course-surface">
+            <div class="git-topbar">
+                <span class="git-badge">EVALUACIÓN INTEGRAL · INTERMEDIO (M06–M10)</span>
+                <nav class="git-pill-nav" aria-label="Navegación">
+                    <a class="git-pill-btn" href="index.html">✅ Evaluaciones</a>
+                    <a class="git-pill-btn" href="../index.html">🧱 Curso HTML</a>
+                    <a class="git-pill-btn" href="../Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html">🚀 Proyecto 02</a>
+                </nav>
+            </div>
+            <div class="git-hero">
+                <h1 class="git-card-title">Evaluación de Intermedio de HTML5</h1>
+                <p class="git-hero-lead git-card-description">Evalúa formatos de imagen, multimedia accesible, tablas con scope y formularios con validación nativa sin JavaScript. Mínimo: 80 %.</p>
+            </div>
+        </header>
+
+        <form class="course-surface" data-html-quiz="intermedio">
+            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="b" data-rationale="alt='' vacío hace que los lectores de pantalla omitan imágenes puramente decorativas sin omitir el atributo obligatorio.">
+                <legend>1. Accesibilidad de imágenes: ¿Qué valor de <code>alt</code> corresponde a un icono puramente decorativo?</legend>
+                <label><input type="radio" name="q1" value="a" /> Omitir por completo el atributo alt.</label><br />
+                <label><input type="radio" name="q1" value="b" /> <code>alt=""</code></label><br />
+                <label><input type="radio" name="q1" value="c" /> <code>alt="imagen decorativa"</code></label>
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="2" data-kind="choice" data-answer="c" data-rationale="enctype='multipart/form-data' es obligatorio junto a method='post' para enviar archivos.">
+                <legend>2. Formularios con archivos: ¿Qué atributo requiere <code>&lt;form method="post"&gt;</code> al incluir <code>&lt;input type="file"&gt;</code>?</legend>
+                <label><input type="radio" name="q2" value="a" /> <code>autocomplete="file"</code></label><br />
+                <label><input type="radio" name="q2" value="b" /> <code>method="get"</code></label><br />
+                <label><input type="radio" name="q2" value="c" /> <code>enctype="multipart/form-data"</code></label>
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="3" data-kind="choice" data-answer="a" data-rationale="readonly impide editar pero mantiene foco y envío; disabled impide foco y no envía el campo.">
+                <legend>3. Controles: ¿Cuál es la diferencia al enviar el formulario entre <code>readonly</code> y <code>disabled</code>?</legend>
+                <label><input type="radio" name="q3" value="a" /> <code>readonly</code> sí envía su valor al servidor; <code>disabled</code> no se envía.</label><br />
+                <label><input type="radio" name="q3" value="b" /> Ambos se envían igual.</label><br />
+                <label><input type="radio" name="q3" value="c" /> <code>disabled</code> permite editar con teclado.</label>
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-answer="<th[^>]*scope=[\x27\"]col[\x27\"]" data-rationale="th con scope='col' asocia el encabezado a toda su columna.">
+                <legend>4. Tablas accesibles: Escribe un encabezado de columna HTML para «Precio» usando <code>&lt;th&gt;</code> y <code>scope</code>.</legend>
+                <input type="text" style="width:100%;font-family:monospace;padding:8px;" placeholder='<th ...>Precio</th>' />
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="required.*minlength|minlength.*required" data-rationale="required impide envío vacío y minlength exige longitud mínima nativa sin JavaScript.">
+                <legend>5. Validación nativa: Escribe un <code>&lt;input type="text"&gt;</code> obligatorio con longitud mínima de 5 caracteres.</legend>
+                <input type="text" style="width:100%;font-family:monospace;padding:8px;" placeholder='<input ...>' />
+                <p class="hc-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <div class="git-flex-row" style="margin-top:16px;">
+                <button type="submit" class="nav-btn">✅ Calificar evaluación de Intermedio</button>
+            </div>
+            <div class="hc-feedback" data-html-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+        </form>
+    </main>
+</body>
+</html>

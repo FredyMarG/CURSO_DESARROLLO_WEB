@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 06 de HTML5: Imágenes y figuras. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 06 de HTML5: img, src, alt, width, height, JPEG, PNG, WebP, AVIF, SVG, figure y figcaption." />
+    <title>06. Imágenes y figuras — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/06-imagenes-y-figuras"
+      data-course-module="06. Imágenes y figuras"
+      data-course-path="HTML/Intermedio/06-imagenes-y-figuras/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="06-imagenes-y-figuras.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · INTERMEDIO · 06</span>
+            <div class="brand-title"><span>🧱</span><span>Imágenes y figuras</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Imágenes y figuras">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../../Fundamentos/04-enlaces-y-rutas/index.html">Módulo 04 (Rutas)</a> y <a href="../../Fundamentos/05-html-semantico/index.html">Módulo 05 (Semántica)</a>.</p>
+                <p><strong>Competencia:</strong> Insertar imágenes accesibles con dimensiones explícitas, elegir el formato óptimo y usar <code>&lt;figure&gt;</code>/<code>&lt;figcaption&gt;</code>.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html">Ejercicio 06</a> y <a href="../../Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html">Laboratorio 06</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 06 · Intermedio</span>
+                    <span class="badge badge-cyan">JPEG · PNG · WebP · AVIF · SVG</span>
+                    <span class="badge badge-purple">Accesibilidad</span>
+                </div>
+                <h1 class="hero-title">Imágenes y<br /><span class="gradient-text">Figuras Accesibles</span></h1>
+                <p class="hero-subtitle">Aprende cuándo describir con <code>alt</code>, por qué fijar <code>width</code>/<code>height</code> y qué formato elegir.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="img, src, alt, width y height">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · SINTAXIS</span><h2 class="slide-title">Atributos clave de &lt;img&gt;</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;figure&gt;
+    &lt;img src="../../Recursos/Media/ejemplo-diagrama.svg"
+         alt="Diagrama cliente-servidor entre navegador y servidor web"
+         width="640" height="360"&gt;
+    &lt;figcaption&gt;Figura 1. Petición HTTPS y respuesta HTML5.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                <p>Fijar <code>width</code> y <code>height</code> evita saltos visuales mientras carga la página (CLS).</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Decorativas vs informativas">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · ACCESIBILIDAD</span><h2 class="slide-title">Imágenes informativas vs decorativas</h2></div>
+            <div class="glass-card">
+                <ul>
+                    <li><strong>Informativa:</strong> aporta datos esenciales → <code>alt="Gráfica de ventas 2026 con aumento del 20%"</code>.</li>
+                    <li><strong>Decorativa:</strong> adorno o icono redundante → <code>alt=""</code> (atributo presente pero vacío para que el lector lo omita).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Formatos JPEG, PNG, WebP, AVIF y SVG">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · FORMATOS</span><h2 class="slide-title">Comparativa de formatos de imagen</h2></div>
+            <div class="glass-card">
+                <table class="compare-table">
+                    <thead><tr><th>Formato</th><th>Tipo</th><th>Uso ideal</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>SVG</code></td><td>Vectorial</td><td>Iconos, logotipos y diagramas nítidos a cualquier escala</td></tr>
+                        <tr><td><code>AVIF</code> / <code>WebP</code></td><td>Mapa de bits moderno</td><td>Fotografías y web con máxima compresión</td></tr>
+                        <tr><td><code>PNG</code></td><td>Sin pérdida</td><td>Transparencia alfa o capturas con texto</td></tr>
+                        <tr><td><code>JPEG</code></td><td>Con pérdida</td><td>Fotografías tradicionales de amplia compatibilidad</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · PRÁCTICA REAL</span><h2 class="slide-title">Galería con figure y optimización</h2></div>
+            <div class="glass-card">
+                <p><a class="nav-btn" href="../../Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html">🧩 Ejercicio 06</a> <a class="nav-btn" href="../../Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html">🧪 Lab 06</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Resumen y siguiente módulo">
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 06</h2></div>
+            <div class="glass-card">
+                <p>Toda imagen lleva <code>alt</code> (informativo o vacío <code>alt=""</code>), dimensiones explícitas y formato adecuado. <a class="nav-btn" href="../07-audio-video-e-integracion/index.html">Continuar al Módulo 07 →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

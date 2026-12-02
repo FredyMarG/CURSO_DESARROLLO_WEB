@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Ejercicio 01 de HTML5 (Fundamentos): Primera página y DevTools. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Ejercicio 01: Primera página web y verificación en DevTools." />
+    <title>01. Primera página y DevTools | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">EJERCICIO 01 · BÁSICA · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html">🧪 Lab 01</a>
+                <a href="../../../Fundamentos/01-introduccion-al-desarrollo-web/index.html">🎯 Módulo 01</a>
+                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal</a>
+            </nav>
+            <h1>01. Primera página y DevTools</h1>
+            <p class="hc-practice-description">
+                <strong>Objetivo:</strong> Escribir una página HTML5 mínima válida para servirla en local y verificarla con las herramientas del navegador.
+            </p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Contexto, requisitos e instrucciones</h2>
+                <p>Acabas de crear la carpeta <code>mi-primer-sitio/</code> en Visual Studio Code y necesitas su archivo <code>index.html</code> inicial.</p>
+                <ul>
+                    <li>Incluye <code>&lt;!doctype html&gt;</code> y <code>&lt;html lang="es"&gt;</code>.</li>
+                    <li>Agrega <code>&lt;meta charset="utf-8"&gt;</code> y <code>&lt;title&gt;</code> dentro de <code>&lt;head&gt;</code>.</li>
+                    <li>Dentro de <code>&lt;body&gt;</code>, escribe un encabezado <code>&lt;h1&gt;</code> y un párrafo <code>&lt;p&gt;</code>.</li>
+                </ul>
+                <p><strong>Errores frecuentes:</strong> olvidar cerrar <code>&lt;/title&gt;</code> o escribir contenido visible fuera de <code>&lt;body&gt;</code>.</p>
+                <p><strong>Variante adicional:</strong> añade un segundo párrafo explicando la diferencia entre HTTP y HTTPS.</p>
+            </article>
+
+            <article class="academy-card-panel"
+                     data-html-check="html-ej-01"
+                     data-expect='[{"label":"<!doctype html>","pattern":"<!doctype\\s+html>"},{"label":"<html lang=\"es\">","pattern":"<html[^>]*lang=[\x27\"]es[\x27\"]"},{"label":"<meta charset=\"utf-8\">","pattern":"<meta[^>]*charset=[\x27\"]utf-8[\x27\"]"},{"label":"<title>...</title>","pattern":"<title>[^<]+</title>"},{"label":"<h1>...</h1>","pattern":"<h1>[^<]+</h1>"},{"label":"<p>...</p>","pattern":"<p>[^<]+</p>"}]'>
+                <h2>Editor y comprobación inmediata</h2>
+                <label for="editor-01">Escribe tu código HTML5:</label>
+                <textarea id="editor-01" data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Mi primera página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;...&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa el código y pulsa «Comprobar solución».</div>
+                <iframe title="Vista previa aislada del ejercicio 01" sandbox="" data-html-frame style="width:100%;height:160px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel" aria-label="Pistas progresivas y solución">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Un documento HTML5 separa metadatos (<code>&lt;head&gt;</code>) de contenido visible (<code>&lt;body&gt;</code>).</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Comprueba que el <code>&lt;h1&gt;</code> no esté vacío y añade debajo un elemento <code>&lt;p&gt;...&lt;/p&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p>Dentro de <code>&lt;body&gt;</code>: <code>&lt;h1&gt;Hola Web&lt;/h1&gt;</code> seguido de <code>&lt;p&gt;Mi primer proyecto con Live Server.&lt;/p&gt;</code>.</p></details>
+                <details>
+                    <summary>Nivel 4 · Solución completa y explicación</summary>
+                    <pre class="code-block" data-hc-solution="true"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Mi primera página web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hola, mundo desde HTML5&lt;/h1&gt;
+    &lt;p&gt;Página verificada con Live Server y DevTools.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    <p><strong>Por qué funciona:</strong> <code>&lt;!doctype html&gt;</code> activa el modo estándar; <code>lang="es"</code> y <code>charset="utf-8"</code> garantizan pronunciación y caracteres correctos.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

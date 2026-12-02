@@ -1,0 +1,10 @@
+{
+  "projectId": "html-proyecto-integrador-final",
+  "level": "Avanzado",
+  "criteria": [
+    { "id": "c1", "description": "Estructura multipágina semántica sin CSS ni obsoletos", "weight": 20 },
+    { "id": "c2", "description": "Multimedia accesible, tablas con scope y formulario con validación nativa", "weight": 30 },
+    { "id": "c3", "description": "Interacción nativa, accesibilidad WCAG/teclado y enlaces de salto", "weight": 25 },
+    { "id": "c4", "description": "Metadatos SEO/Open Graph, imágenes responsivas y cero enlaces rotos", "weight": 25 }
+  ]
+}

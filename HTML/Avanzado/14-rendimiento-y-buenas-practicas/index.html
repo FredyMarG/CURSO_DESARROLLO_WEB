@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Presentación interactiva del Módulo 14 de HTML5: Rendimiento y buenas prácticas. -->
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Módulo 14 de HTML5: picture, srcset, sizes, loading, decoding, fetchpriority, seguridad y elementos obsoletos." />
+    <title>14. Rendimiento y buenas prácticas — HTML5 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="html" data-course-id="html"
+      data-course-progress-key="HTML/14-rendimiento-y-buenas-practicas"
+      data-course-module="14. Rendimiento y buenas prácticas"
+      data-course-path="HTML/Avanzado/14-rendimiento-y-buenas-practicas/index.html"
+      data-course-docs="../../Documentacion/index.html"
+      data-course-docs-data="../../Documentacion/docs-data.js"
+      data-course-doc-file="14-rendimiento-y-buenas-practicas.md">
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">HTML5 · AVANZADO · 14</span>
+            <div class="brand-title"><span>🧱</span><span>Rendimiento y buenas prácticas</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 6</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Rendimiento y buenas prácticas">
+            <details class="course-learning-guide">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> <a href="../../Intermedio/06-imagenes-y-figuras/index.html">Módulo 06</a> y <a href="../13-metadatos-y-seo/index.html">Módulo 13</a>.</p>
+                <p><strong>Competencia:</strong> Optimizar la entrega de imágenes con <code>picture</code>/<code>srcset</code>/<code>sizes</code>, ajustar prioridades de carga y eliminar etiquetas obsoletas.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html">Ejercicio 14</a> y <a href="../../Laboratorios/Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html">Lab 14</a>.</p>
+            </details>
+            <div class="hero-slide">
+                <div class="hero-badges">
+                    <span class="badge badge-emerald">Módulo 14 · Avanzado</span>
+                    <span class="badge badge-cyan">picture · srcset · sizes</span>
+                    <span class="badge badge-purple">loading · fetchpriority</span>
+                </div>
+                <h1 class="hero-title">Rendimiento y<br /><span class="gradient-text">Buenas Prácticas</span></h1>
+                <p class="hero-subtitle">Entrega el tamaño y formato de imagen exacto para cada pantalla y mantén un código HTML limpio y mantenible.</p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="picture, srcset y sizes">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · IMÁGENES ADAPTABLES</span><h2 class="slide-title">picture, srcset y sizes</h2></div>
+            <div class="glass-card">
+                <pre class="code-block"><code>&lt;picture&gt;
+    &lt;source srcset="hero-1200.avif 1200w, hero-600.avif 600w"
+            sizes="(max-width: 700px) 100vw, 700px" type="image/avif"&gt;
+    &lt;img src="hero-600.jpg" alt="Portada" width="1200" height="675" fetchpriority="high"&gt;
+&lt;/picture&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="loading, decoding y fetchpriority">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · CARGA</span><h2 class="slide-title">Prioridad de carga y decodificación</h2></div>
+            <div class="glass-card">
+                <ul>
+                    <li><code>loading="lazy"</code>: difiere imágenes fuera de pantalla (nunca en la imagen principal superior).</li>
+                    <li><code>fetchpriority="high"</code>: prioriza la imagen principal visible al instante.</li>
+                    <li><code>decoding="async"</code>: evita bloquear el pintado del texto mientras decodifica la imagen.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Elementos obsoletos y seguridad">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · MANTENIBILIDAD</span><h2 class="slide-title">Retira elementos obsoletos</h2></div>
+            <div class="glass-card">
+                <div class="tip-box bad"><strong>Prohibidos en HTML5 moderno:</strong> <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>&lt;marquee&gt;</code>, <code>bgcolor</code> y <code>align</code>. Usa HTML semántico y deja la presentación para CSS.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="5" data-title="Laboratorio y ejercicio" data-lab="true">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · PRÁCTICA REAL</span><h2 class="slide-title">Imágenes responsivas y carga</h2></div>
+            <div class="glass-card">
+                <p><a class="nav-btn" href="../../Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html">🧩 Ejercicio 14</a> <a class="nav-btn" href="../../Laboratorios/Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html">🧪 Lab 14</a></p>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="6" data-title="Resumen y último módulo">
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 14</h2></div>
+            <div class="glass-card">
+                <p>Adapta imágenes con <code>picture</code>/<code>srcset</code> y prioriza la carga inicial. <a class="nav-btn" href="../15-validacion-y-publicacion-web/index.html">Continuar al Módulo 15: Validación y publicación web →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-controls"><button class="ctrl-btn" id="btnPrev">← Anterior</button><div class="dots-nav" id="dotsNav"></div><button class="ctrl-btn primary" id="btnNext">Siguiente →</button></footer>
+    <div class="overview-modal" id="overviewModal"><div class="overview-header"><h3>Mapa de diapositivas</h3><button class="ctrl-btn" id="btnCloseOverview">✕ Cerrar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

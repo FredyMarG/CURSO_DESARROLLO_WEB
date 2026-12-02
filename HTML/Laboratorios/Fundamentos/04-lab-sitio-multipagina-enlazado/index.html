@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Laboratorio 04 de HTML5 (Fundamentos): Sitio multipágina enlazado. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 04 · Sitio multipágina enlazado | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Fundamentos/04-lab-sitio-multipagina-enlazado/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">LABORATORIO 04 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Fundamentos/04-enlaces-y-rutas/index.html">🎯 Módulo 04</a>
+                <a href="../../../Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html">🧩 Ejercicio 04</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+            </nav>
+            <h1>Lab 04 · Sitio multipágina con rutas relativas y fragmentos</h1>
+            <p class="hc-practice-description">Organiza varias páginas en carpetas distintas y conéctalas sin errores 404 en Live Server.</p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Estructura e instrucciones</h2>
+                <pre class="code-block"><code>lab-04-rutas/
+├── index.html
+├── contacto.html
+└── guias/
+    └── inicio.html</code></pre>
+                <ol>
+                    <li>Desde <code>index.html</code> enlaza a <code>guias/inicio.html</code> y <code>contacto.html#correo</code>.</li>
+                    <li>Desde <code>guias/inicio.html</code> enlaza de regreso a <code>../index.html</code> y <code>../contacto.html</code>.</li>
+                    <li>En <code>contacto.html</code> añade <code>id="correo"</code>, un enlace <code>mailto:</code> y un enlace externo con <code>target="_blank" rel="noopener noreferrer"</code>.</li>
+                </ol>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones y transferencia</h2>
+                <ul>
+                    <li><strong>Evidencia:</strong> navega entre las 3 páginas con Live Server abierto y verifica en DevTools → Network que ninguna petición devuelve <code>404</code>.</li>
+                    <li><strong>Transferencia:</strong> añade un enlace de descarga <code>download</code> hacia un archivo de texto local.</li>
+                </ul>
+                <details>
+                    <summary>Solución explicada</summary>
+                    <p data-hc-solution="true">Las rutas relativas permiten mover toda la carpeta del proyecto a cualquier servidor o abrirla localmente sin romper ningún enlace.</p>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

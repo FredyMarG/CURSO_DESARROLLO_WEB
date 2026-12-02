@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Ejercicio 08 de HTML5 (Intermedio): Tabla académica accesible. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>08. Tabla académica accesible | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Intermedio/08-tabla-academica-accesible/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="intermedio">EJERCICIO 08 · INTERMEDIA · INTERMEDIO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html">🧪 Lab 08</a>
+                <a href="../../../Intermedio/08-tablas-de-datos/index.html">🎯 Módulo 08</a>
+            </nav>
+            <h1>08. Tabla académica accesible</h1>
+            <p class="hc-practice-description"><strong>Objetivo:</strong> Construir una tabla de calificaciones con <code>caption</code>, <code>thead</code>, <code>tbody</code>, <code>tfoot</code>, <code>th</code> con <code>scope</code> y <code>colspan</code>.</p>
+        </header>
+
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Requisitos</h2>
+                <ul>
+                    <li><code>&lt;table&gt;</code> con <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> y <code>&lt;tfoot&gt;</code>.</li>
+                    <li>Encabezados de columna <code>scope="col"</code> y de fila <code>scope="row"</code>.</li>
+                    <li>Una celda resumen en <code>&lt;tfoot&gt;</code> usando <code>colspan="2"</code>.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel" data-html-check="html-ej-08"
+                     data-expect='[{"label":"<caption>","pattern":"<caption>[^<]+</caption>"},{"label":"<thead>, <tbody> y <tfoot>","pattern":"<thead>.*<tbody>.*<tfoot>"},{"label":"scope=\"col\" y scope=\"row\"","pattern":"scope=[\x27\"]col[\x27\"].*scope=[\x27\"]row[\x27\"]"},{"label":"colspan=\"2\"","pattern":"colspan=[\x27\"]2[\x27\"]"}]'>
+                <h2>Editor y comprobación</h2>
+                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;table&gt;
+    &lt;caption&gt;Calificaciones HTML5&lt;/caption&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Alumno&lt;/th&gt;&lt;th scope="col"&gt;Práctica&lt;/th&gt;&lt;th scope="col"&gt;Examen&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;Ana&lt;/th&gt;&lt;td&gt;9.5&lt;/td&gt;&lt;td&gt;9.0&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+    &lt;!-- Añade tfoot con colspan="2" --&gt;
+&lt;/table&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la tabla y comprueba.</div>
+                <iframe title="Vista previa ejercicio 08" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>&lt;tfoot&gt;</code> agrupa los totales o promedios al final de la tabla.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Incluye <code>&lt;tfoot&gt;&lt;tr&gt;&lt;th scope="row"&gt;Promedio&lt;/th&gt;&lt;td colspan="2"&gt;9.25&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p>Asegúrate de mantener exactamente 3 columnas lógicas por fila.</p></details>
+                <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;table&gt;
+    &lt;caption&gt;Calificaciones HTML5&lt;/caption&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Alumno&lt;/th&gt;&lt;th scope="col"&gt;Práctica&lt;/th&gt;&lt;th scope="col"&gt;Examen&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;Ana&lt;/th&gt;&lt;td&gt;9.5&lt;/td&gt;&lt;td&gt;9.0&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+    &lt;tfoot&gt;&lt;tr&gt;&lt;th scope="row"&gt;Promedio&lt;/th&gt;&lt;td colspan="2"&gt;9.25&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</code></pre></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

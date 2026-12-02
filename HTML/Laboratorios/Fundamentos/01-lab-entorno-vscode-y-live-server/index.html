@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Laboratorio 01 de HTML5 (Fundamentos): VS Code, Live Server y DevTools. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab 01 · VS Code y Live Server | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">LABORATORIO 01 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación del laboratorio">
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../../Fundamentos/01-introduccion-al-desarrollo-web/index.html">🎯 Módulo 01</a>
+                <a href="../../../Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html">🧩 Ejercicio 01</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+            </nav>
+            <h1>Lab 01 · Entorno VS Code, Live Server y DevTools</h1>
+            <p class="hc-practice-description">Prepara tu entorno real de desarrollo web sin conexión y verifica peticiones HTTP locales en el navegador.</p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones paso a paso</h2>
+                <ol>
+                    <li>Crea una carpeta llamada <code>lab-01-html</code> sin espacios ni tildes y ábrela en <strong>Visual Studio Code</strong>.</li>
+                    <li>Crea el archivo <code>index.html</code> y escribe <code>!</code> seguido de <code>Tab</code> (o copia el código inicial).</li>
+                    <li>Cambia <code>lang="en"</code> a <code>lang="es"</code> y añade un <code>&lt;h1&gt;</code> y un <code>&lt;p&gt;</code>.</li>
+                    <li>Haz clic en <strong>Go Live</strong> (extensión Live Server) para abrir <code>http://127.0.0.1:5500/index.html</code>.</li>
+                    <li>Pulsa <code>F12</code>, abre la pestaña <strong>Network</strong>, recarga con <code>F5</code> y verifica el estado <code>200</code>.</li>
+                </ol>
+                <h3>Código inicial</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Lab 01 — Entorno Web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Laboratorio 01 activo&lt;/h1&gt;
+    &lt;p&gt;Servido mediante Live Server en local.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </article>
+
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, evidencias y transferencia</h2>
+                <ul>
+                    <li><strong>Resultado esperado:</strong> la pestaña muestra «Lab 01 — Entorno Web», la recarga es automática al guardar y Network muestra <code>index.html · 200</code>.</li>
+                    <li><strong>Evidencia verificable:</strong> árbol DOM visible en la pestaña <em>Elements</em> de DevTools coincidiendo con tu código.</li>
+                    <li><strong>Actividad de transferencia:</strong> cambia el <code>&lt;title&gt;</code>, guarda el archivo (<code>Ctrl+S</code>) y confirma que el navegador se actualiza sin pulsar <code>F5</code>.</li>
+                </ul>
+                <details>
+                    <summary>Solución explicada</summary>
+                    <p data-hc-solution="true">Live Server crea un servidor HTTP local que entrega <code>index.html</code> con estado <code>200 OK</code> y añade recarga automática al detectar cambios guardados en VS Code.</p>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

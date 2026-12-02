@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Ejercicio 04 de HTML5 (Fundamentos): Navegación y rutas relativas. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Ejercicio 04: Enlaces relativos, fragmentos internos, mailto, descargas y seguridad." />
+    <title>04. Navegación y rutas relativas | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">EJERCICIO 04 · BÁSICA · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Fundamentos/04-lab-sitio-multipagina-enlazado/index.html">🧪 Lab 04</a>
+                <a href="../../../Fundamentos/04-enlaces-y-rutas/index.html">🎯 Módulo 04</a>
+                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal</a>
+            </nav>
+            <h1>04. Navegación y rutas relativas</h1>
+            <p class="hc-practice-description">
+                <strong>Objetivo:</strong> Construir una barra de enlaces con ruta relativa ascendente, fragmento interno, enlace externo seguro y enlace de correo.
+            </p>
+        </header>
+
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva">
+            <article class="academy-card-panel">
+                <h2>Requisitos del bloque de enlaces</h2>
+                <p>Imagina que estás editando el archivo <code>cursos/html/guia.html</code> y debes enlazar al <code>index.html</code> de la raíz.</p>
+                <ul>
+                    <li>Un enlace relativo que suba dos niveles: <code>href="../../index.html"</code>.</li>
+                    <li>Un enlace de fragmento <code>href="#resumen"</code> y su destino <code>id="resumen"</code>.</li>
+                    <li>Un enlace externo con <code>target="_blank"</code> y <code>rel="noopener noreferrer"</code>.</li>
+                    <li>Un enlace de correo con <code>mailto:</code> y texto descriptivo (nunca «haz clic aquí»).</li>
+                </ul>
+                <p><strong>Variante adicional:</strong> añade un enlace con el atributo <code>download</code>.</p>
+            </article>
+
+            <article class="academy-card-panel"
+                     data-html-check="html-ej-04"
+                     data-expect='[{"label":"ruta relativa ../../index.html","pattern":"href=[\x27\"]\\.\\./\\.\\./index\\.html[\x27\"]"},{"label":"fragmento #resumen y su id","pattern":"href=[\x27\"]#resumen[\x27\"].*id=[\x27\"]resumen[\x27\"]"},{"label":"target=\"_blank\" con rel=\"noopener noreferrer\"","pattern":"target=[\x27\"]_blank[\x27\"][^>]*rel=[\x27\"][^\x27\"]*noopener[^\x27\"]*noreferrer[^\x27\"]*[\x27\"]|rel=[\x27\"][^\x27\"]*noopener[^\x27\"]*noreferrer[^\x27\"]*[\x27\"][^>]*target=[\x27\"]_blank[\x27\"]"},{"label":"enlace mailto:","pattern":"href=[\x27\"]mailto:[^\x27\"]+[\x27\"]"}]'>
+                <h2>Editor de navegación y rutas</h2>
+                <label for="editor-04">Completa los enlaces:</label>
+                <textarea id="editor-04" data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;nav aria-label="Principal"&gt;
+    &lt;a href="../../index.html"&gt;Volver al inicio&lt;/a&gt;
+    &lt;a href="#resumen"&gt;Ir al resumen&lt;/a&gt;
+&lt;/nav&gt;
+&lt;!-- Añade aquí el enlace externo seguro y el mailto --&gt;
+&lt;section id="resumen"&gt;&lt;h2&gt;Resumen&lt;/h2&gt;&lt;/section&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa los enlaces y comprueba.</div>
+                <iframe title="Vista previa aislada del ejercicio 04" sandbox="" data-html-frame style="width:100%;height:150px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+
+        <section class="academy-card-panel" aria-label="Pistas progresivas y solución">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Cada <code>../</code> sube una carpeta; los enlaces externos en nueva pestaña requieren protección con <code>rel</code>.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Incluye <code>target="_blank" rel="noopener noreferrer"</code> y un enlace <code>href="mailto:contacto@ejemplo.com"</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p><code>&lt;a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer"&gt;MDN Web Docs&lt;/a&gt;</code></p></details>
+                <details>
+                    <summary>Nivel 4 · Solución completa y explicación</summary>
+                    <pre class="code-block" data-hc-solution="true"><code>&lt;nav aria-label="Principal"&gt;
+    &lt;a href="../../index.html"&gt;Volver al inicio&lt;/a&gt;
+    &lt;a href="#resumen"&gt;Ir al resumen&lt;/a&gt;
+    &lt;a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer"&gt;Consultar MDN (nueva pestaña)&lt;/a&gt;
+    &lt;a href="mailto:docencia@academia.ejemplo"&gt;Enviar correo al equipo docente&lt;/a&gt;
+&lt;/nav&gt;
+&lt;section id="resumen"&gt;
+    &lt;h2&gt;Resumen&lt;/h2&gt;
+    &lt;p&gt;Destino del fragmento interno.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+                </details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

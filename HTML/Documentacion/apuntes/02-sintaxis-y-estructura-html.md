@@ -1,0 +1,72 @@
+# 02. Sintaxis y estructura HTML
+
+- **Nivel:** Fundamentos
+- **Prerrequisitos:** Módulo 01 (entorno VS Code y Live Server).
+- **Conexión:** 100 % offline.
+
+## Objetivos de aprendizaje
+1. Comprender qué es **HTML5** y cómo se interpreta un documento desde la primera línea.
+2. Distinguir **etiqueta**, **elemento**, **atributo**, **valor** y **elementos vacíos** (`meta`, `br`, `hr`, `img`).
+3. Aplicar **anidamiento correcto** sin cruces ni etiquetas sin cerrar.
+4. Escribir la estructura obligatoria del documento: `<!doctype html>`, `<html>`, `<head>`, `<body>`, `<title>`, `<meta charset="utf-8">`, `<meta name="viewport">`, `lang`.
+5. Documentar código HTML mediante **comentarios** claros e **indentación** coherente y validar el documento.
+
+## Definiciones y sintaxis fundamental
+
+### Anatomía de un elemento HTML
+```text
+<p class="aviso" lang="es">Texto visible del párrafo</p>
+\_/ \___/ \_____/ \_______/ \_______________________/ \__/
+ |    |      |        |             contenido        cierre
+ |  nombre atributo  valor
+apertura
+```
+- **Etiqueta (tag):** marca delimitada por `<` y `>`. Existen etiquetas de apertura (`<p>`) y de cierre (`</p>`).
+- **Elemento:** unidad completa formada por apertura + contenido + cierre (o solo apertura en elementos vacíos).
+- **Atributo:** información adicional escrita dentro de la etiqueta de apertura (`nombre="valor"`). Algunos son **booleanos** (`hidden`, `required`).
+- **Elementos vacíos (void elements):** no tienen contenido ni etiqueta de cierre, por ejemplo `<meta>`, `<link>`, `<br>`, `<hr>`, `<img>`, `<input>`.
+
+### Anidamiento correcto (regla LIFO: último en abrir, primero en cerrar)
+- **Correcto:** `<p>Texto <strong>muy importante</strong> aquí.</p>`
+- **Incorrecto (cruce):** `<p>Texto <strong>muy importante</p> aquí.</strong>`
+
+### Estructura mínima de un documento HTML5
+```html
+<!doctype html>
+<!-- Declara al navegador que el documento sigue el estándar HTML5 (evita el modo quirks). -->
+<html lang="es">
+<head>
+    <!-- Define la codificación UTF-8 para soportar tildes, ñ y símbolos sin errores. -->
+    <meta charset="utf-8">
+    <!-- Ajusta el ancho de la página al ancho real de la pantalla en móviles. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la pestaña del navegador y referencia principal en buscadores. -->
+    <title>Estructura HTML5 válida</title>
+</head>
+<body>
+    <!-- Todo el contenido visible y accesible para el usuario vive dentro de body. -->
+    <h1>Documento HTML5 bien formado</h1>
+    <p>Indentación coherente y comentarios útiles facilitan el mantenimiento.</p>
+</body>
+</html>
+```
+
+## Comparativa: `head` vs `body`
+| Región | Qué contiene | ¿Se ve en el área de la página? | Ejemplos |
+| --- | --- | --- | --- |
+| `<head>` | Metadatos e instrucciones para el navegador | No (salvo `<title>` en la pestaña) | `<meta>`, `<title>`, `<link>` |
+| `<body>` | Contenido principal para la persona usuaria | Sí | `<h1>`, `<p>`, `<nav>`, `<main>` |
+
+## Buenas prácticas y errores frecuentes
+- **Error frecuente 1:** Omitir `<!doctype html>`. El navegador entra en *quirks mode* (compatibilidad antigua) y altera medidas.
+- **Error frecuente 2:** Omitir `<meta charset="utf-8">` o colocarlo después de los primeros 1024 bytes. Aparecen caracteres rotos (`Ã¡`, `Ã±`).
+- **Error frecuente 3:** Omitir `lang="es"` en `<html>`. Los lectores de pantalla pueden leer el texto con pronunciación de otro idioma.
+- **Error frecuente 4:** Comentarios con doble guion `--` dentro del texto del comentario (`<!-- no -- usar -->`), lo cual rompe el estándar.
+
+## Laboratorio y ejercicio asociados
+- **Laboratorio 02:** `HTML/Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html`
+- **Ejercicio 02:** `HTML/Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html`
+
+## Referencias oficiales
+- MDN — Conceptos básicos de HTML: https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web/HTML_basics
+- WHATWG — The document element & metadata: https://html.spec.whatwg.org/multipage/semantics.html

@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Ejercicio 11 de HTML5 (Avanzado): Componentes interactivos nativos. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>11. Componentes interactivos nativos | Curso HTML5</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html">
+    <main class="hc-practice">
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="avanzado">EJERCICIO 11 · AVANZADA · AVANZADO</span>
+            <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="../../../Documentacion/index.html">📘 Apuntes</a>
+                <a href="../../../Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html">🧪 Lab 11</a>
+                <a href="../../../Avanzado/11-interaccion-nativa/index.html">🎯 Módulo 11</a>
+            </nav>
+            <h1>11. Componentes interactivos nativos sin JavaScript</h1>
+            <p class="hc-practice-description"><strong>Objetivo:</strong> Construir un acordeón <code>details</code>/<code>summary</code> y un panel flotante declarativo con <code>popovertarget</code> y <code>popover</code>.</p>
+        </header>
+        <section class="academy-horizontal-grid">
+            <article class="academy-card-panel">
+                <h2>Requisitos</h2>
+                <ul>
+                    <li>Un bloque <code>&lt;details&gt;</code> con <code>&lt;summary&gt;</code>.</li>
+                    <li>Un <code>&lt;button type="button" popovertarget="ayuda"&gt;</code> y un <code>&lt;div id="ayuda" popover&gt;</code>.</li>
+                </ul>
+            </article>
+            <article class="academy-card-panel" data-html-check="html-ej-11"
+                     data-expect='[{"label":"<details> con <summary>","pattern":"<details.*<summary>[^<]+</summary>.*</details>"},{"label":"button con popovertarget","pattern":"<button[^>]*popovertarget=[\x27\"]([^\x27\"]+)[\x27\"][^>]*>"},{"label":"elemento con id y popover","pattern":"id=[\x27\"]ayuda[\x27\"][^>]*popover|popover[^>]*id=[\x27\"]ayuda[\x27\"]"}]'>
+                <h2>Editor y comprobación</h2>
+                <textarea data-html-editor rows="8" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;details&gt;
+    &lt;summary&gt;¿Requiere JS este acordeón?&lt;/summary&gt;
+    &lt;p&gt;No, es 100 % HTML nativo.&lt;/p&gt;
+&lt;/details&gt;
+&lt;!-- Añade aquí el botón popovertarget="ayuda" y el div id="ayuda" popover --&gt;</textarea>
+                <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
+                    <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                </div>
+                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa los componentes nativos y comprueba.</div>
+                <iframe title="Vista previa ejercicio 11" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas (4 niveles)</h2>
+            <div class="hc-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>popovertarget</code> enlaza el botón con el <code>id</code> del elemento que lleva el atributo booleano <code>popover</code>.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Usa <code>&lt;button type="button" popovertarget="ayuda"&gt;Ayuda&lt;/button&gt;</code>.</p></details>
+                <details><summary>Nivel 3 · Guía parcial</summary><p>Debajo del botón, crea <code>&lt;div id="ayuda" popover&gt;Contenido de ayuda.&lt;/div&gt;</code>.</p></details>
+                <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;details&gt;
+    &lt;summary&gt;¿Requiere JS este acordeón?&lt;/summary&gt;
+    &lt;p&gt;No, es 100 % HTML nativo.&lt;/p&gt;
+&lt;/details&gt;
+&lt;button type="button" popovertarget="ayuda"&gt;Mostrar ayuda&lt;/button&gt;
+&lt;div id="ayuda" popover&gt;Panel flotante declarativo.&lt;/div&gt;</code></pre></details>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
