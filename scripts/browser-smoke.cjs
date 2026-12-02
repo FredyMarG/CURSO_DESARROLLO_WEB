@@ -453,6 +453,26 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
   report.textContent = encodeURIComponent(JSON.stringify({ checks, consoleErrors, failure, measurements, cssInventory }));
 }
 
+// Sirve medios con rangos HTTP para que Chrome pueda leer metadatos y buscar posiciones.
+function sendMedia(request, response, data, type) {
+  response.setHeader('Content-Type', type); // Identifica el formato de audio o vídeo.
+  response.setHeader('Accept-Ranges', 'bytes'); // Anuncia acceso parcial al recurso.
+  const range = request.headers.range; // Recupera el intervalo solicitado por Chrome.
+  if (!range) {
+    response.setHeader('Content-Length', data.length); // Delimita la respuesta completa.
+    return response.end(data);
+  }
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range); // Admite un intervalo simple o sufijo.
+  const start = match?.[1] ? Number(match[1]) : Math.max(0, data.length - Number(match?.[2]));
+  const end = match?.[1] && match[2] ? Math.min(Number(match[2]), data.length - 1) : data.length - 1;
+  if (!match || (!match[1] && !match[2]) || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= data.length || end < start) {
+    response.writeHead(416, { 'Content-Range': 'bytes */' + data.length }); // Rechaza rangos imposibles.
+    return response.end();
+  }
+  response.writeHead(206, { 'Content-Range': 'bytes ' + start + '-' + end + '/' + data.length, 'Content-Length': end - start + 1 });
+  return response.end(data.subarray(start, end + 1)); // Envía solo los bytes pedidos.
+}
+
 async function serve(request, response, failures) {
   try {
     const { pathname, searchParams } = new URL(request.url, 'http://localhost');
@@ -508,6 +528,7 @@ async function serve(request, response, failures) {
           .replace('<h1>Título de la práctica</h1>', '<h1>' + labels[kind] + ' temporal</h1>');
       }
     }
+    if (ext === '.mp4' || ext === '.wav') return sendMedia(request, response, body, TYPES[ext]);
     response.setHeader('Content-Type', TYPES[ext] || 'application/octet-stream');
     response.end(body);
   } catch (error) {
@@ -591,7 +612,7 @@ async function main() {
 }
 
 // Comparte la detección del navegador sin iniciar el recorrido al importar este archivo.
-module.exports = { findBrowser };
+module.exports = { findBrowser, sendMedia };
 // Solo ejecuta el recorrido cuando Node recibe este archivo como programa principal.
 if (require.main === module) {
   main().catch(error => {

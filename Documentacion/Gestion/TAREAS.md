@@ -3,7 +3,7 @@
 ## Revisión de conformidad del curso HTML (2026-12-02)
 
 - [x] **HTML-A05 · CI multiplataforma:** corregida la ruta fija de Chrome en `html-labs.test.cjs` reutilizando `findBrowser()` de `browser-smoke.cjs`; confirmado el arranque y la ejecución de las 17 subpruebas en Ubuntu (run `46992705558`, 16 aprobadas y una multimedia fallida).
-- [ ] **HTML-A05 · Multimedia en CI:** habilitada la descarga de Git LFS en el trabajo browser para obtener `flores.mp4`; pendiente confirmar reproducción y suite completa en CI.
+- [ ] **HTML-A05 · Multimedia en CI:** habilitada la descarga de Git LFS en el trabajo browser para obtener `flores.mp4`; descarga confirmada en `46992985106`; pendiente confirmar reproducción y suite completa en CI. Corregida entrega HTTP por rangos de los medios en ambos servidores de prueba tras tiempo agotado en multimedia del integrador.
 
 - [x] **HTML-A01** · Sustituir las reglas JSON inválidas de los 15 editores y exigir comprobaciones DOM para registrar la práctica. Se añadieron pruebas en Chrome para los solucionarios y entradas incorrectas.
 - [x] **HTML-A02** · Vincular las variables visuales de las presentaciones con el acento de HTML en la hoja común. Se añadió una comprobación del color aplicado a la barra.

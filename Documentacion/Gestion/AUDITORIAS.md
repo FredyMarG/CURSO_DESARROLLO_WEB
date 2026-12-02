@@ -1308,3 +1308,8 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 ### Seguimiento HTML-A05 — recursos multimedia en CI
 
 **Rol:** ChatGPT, IA auditora y ejecutora técnica. Run `46992705558` sobre `6c166dc`: frontend Windows/Ubuntu y recorridos Chrome aprobados; 16 de 17 subpruebas de laboratorios aprobadas, fallo en 07 por `NotSupportedError: The element has no supported sources`. `flores.mp4` es un puntero Git LFS de 1128375 bytes de contenido real y checkout no activaba LFS. Se habilita `lfs: true` en el trabajo browser sin modificar las pruebas ni los recursos educativos. La causa es consistente con el puntero no hidratado; pendiente confirmación mediante CI.
+
+
+### Seguimiento HTML-A05 — entrega HTTP de multimedia
+
+**Rol:** ChatGPT, IA ejecutora técnica. Run `46992985106` sobre `c168451`: Git LFS se descargó, Git Chrome 1427/1427; HTML Chrome 437 comprobaciones aprobadas y tiempo agotado en `solucion/multimedia.html` del integrador. Los servidores de prueba no implementaban rangos HTTP para medios. Se comparte una respuesta HTTP 206/416 con longitud y rango explícitos entre ambos servidores. Es una corrección de infraestructura de prueba; pendiente comprobar si resuelve el tiempo agotado en CI. No se alteran páginas ni criterios.

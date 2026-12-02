@@ -13,7 +13,7 @@ const { tmpdir } = require('node:os');
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 // Reutiliza la búsqueda multiplataforma y el ajuste BROWSER_BIN del recorrido general.
-const { findBrowser } = require('./browser-smoke.cjs');
+const { findBrowser, sendMedia } = require('./browser-smoke.cjs');
 
 // Compone los archivos educativos tal como se guardan en el editor.
 function document(body, head = '<title>Práctica HTML</title>') {
@@ -68,7 +68,9 @@ test('Prácticas locales HTML 01–15 en Chrome', { timeout: 90000 }, async (sui
                 path === '/pixel.png' ? pixel : pages.get(path) ??
                     (allowed && file.startsWith(root + sep) ? await readFile(file) : null);
             if (data === null) return response.writeHead(404).end();
-            response.setHeader('Content-Type', types[path.split('.').at(-1)] || types.html);
+            const extension = path.split('.').at(-1); // Identifica los medios que requieren acceso parcial.
+            if (extension === 'mp4' || extension === 'wav') return sendMedia(request, response, data, types[extension]);
+            response.setHeader('Content-Type', types[extension] || types.html);
             response.end(data);
         } catch {
             response.writeHead(404).end();
