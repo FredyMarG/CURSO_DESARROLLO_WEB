@@ -262,6 +262,16 @@ async function visitCourse(visitGit) {
     page().querySelector('[data-filter="git"]').click();
     check('Reutilización del portal: Git excluye las fichas del curso temporal',
       links().length > 0 && links().every(link => linkPath(link).includes('/GIT y GITHUB/')));
+    // Abre la plantilla real con sus datos locales y comprueba CSS y lector reutilizados.
+    await go('RESOURCES COURSE/plantilla/documentacion-template.html');
+    check('Plantilla Markdown: una hoja local de academia',
+      page().styleSheets.length === 1 && page().styleSheets[0].href.endsWith('/css/academy.css'));
+    check('Plantilla Markdown: guía, navegación y bloque de código',
+      page().querySelector('#docTitle').textContent.includes('Lectura local') &&
+      page().querySelectorAll('#tocList a').length > 1 && Boolean(page().querySelector('.code-wrap pre code')));
+    check('Plantilla Markdown: estilos del lector y del selector',
+      browser().getComputedStyle(page().querySelector('.layout')).display === 'grid' &&
+      browser().getComputedStyle(page().querySelector('.docs-switcher')).display === 'flex');
     await pending(100);
   } catch (error) {
     failure = error.message;

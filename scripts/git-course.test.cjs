@@ -377,22 +377,22 @@ test('el simulador del Módulo 01 rechaza entradas inválidas sin generar comand
     }
 });
 
-test('el HTML del Módulo 01 no contiene atributos style en línea y enlaza su estilos.css', () => {
+test('el HTML del Módulo 01 carga la hoja común y carece de atributos style en línea', () => {
     const htmlModulo01 = fs.readFileSync(
         path.join(__dirname, '..', 'GIT y GITHUB', 'Fundamentos', '01-introduccion-y-configuracion', 'index.html'),
         'utf8'
     );
     assert.equal(/\sstyle\s*=/.test(htmlModulo01), false);
-    assert.ok(htmlModulo01.includes('href="estilos.css"'));
+    assert.match(htmlModulo01, /href="\.\.\/\.\.\/\.\.\/RESOURCES COURSE\/css\/academy\.css"/);
 });
 
-test('el HTML del Módulo 02 no contiene atributos style en línea, enlaza estilos.css y prioriza terminal Git', () => {
+test('el HTML del Módulo 02 carga la hoja común y prioriza terminal Git', () => {
     const htmlModulo02 = fs.readFileSync(
         path.join(__dirname, '..', 'GIT y GITHUB', 'Fundamentos', '02-primer-repositorio-y-commits', 'index.html'),
         'utf8'
     );
     assert.equal(/\sstyle\s*=/.test(htmlModulo02), false);
-    assert.ok(htmlModulo02.includes('href="estilos.css"'));
+    assert.match(htmlModulo02, /href="\.\.\/\.\.\/\.\.\/RESOURCES COURSE\/css\/academy\.css"/);
     assert.ok(htmlModulo02.includes('git diff --staged'));
     assert.ok(htmlModulo02.includes('Ampliación opcional: visor técnico interno'));
 });
@@ -407,8 +407,7 @@ test('la migración de Auditoría 08 eliminó rutas duplicadas y separó Proyect
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/cherry-pick.js')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/estilos.css')), false);
-    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Recursos/CSS/git-portal.css')), true);
-    assert.equal(fs.existsSync(path.join(repoRoot, 'GIT y GITHUB/Recursos/CSS/git-slides-extras.css')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'RESOURCES COURSE/css/academy.css')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'Documentacion/Gestion/MATRIZ_PEDAGOGICA_GIT.md')), true);
     assert.equal(fs.existsSync(path.join(repoRoot, 'Documentacion/Gestion/INVENTARIO_GIT.md')), true);
 });

@@ -552,7 +552,7 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 
 ### Rediseño del portal principal — Menú lateral retráctil y escalable (2026-12-01)
 
-- **Alcance:** mejora arquitectónica de navegación y escalabilidad sobre [index.html](../../index.html), [style.css](../../RESOURCES%20COURSE/portal/style.css), [app.js](../../RESOURCES%20COURSE/portal/app.js) y [browser-smoke.cjs](../../scripts/browser-smoke.cjs), sin modificar el interior de los cursos ni iniciar `HTML y CSS`.
+- **Alcance:** mejora arquitectónica de navegación y escalabilidad sobre [index.html](../../index.html), el histórico `portal/style.css`, [app.js](../../RESOURCES%20COURSE/portal/app.js) y [browser-smoke.cjs](../../scripts/browser-smoke.cjs), sin modificar el interior de los cursos ni iniciar `HTML y CSS`.
 - **Cambios principales:**
   - Sustituida la ruta horizontal (`.learning-path`) por un menú lateral izquierdo retráctil (`#portalSidebar`) dividido en **Cabecera** (marca + botón `#sidebarToggleBtn`), **Ruta de aprendizaje** (`Paso 0`–`Paso 5`) y **Accesos generales** (`Ejercicios`, `Proyectos`), generado dinámicamente desde `PORTAL_NAV_ITEMS` en `app.js`.
   - Estado expandido (`280 px`) conservando las tarjetas originales (fondo oscuro, barra superior de color, `.step-num`, iconos SVG locales y descripción, sin flechas) y estado contraído (`76 px`) con mini tarjetas cuadradas de `48 × 48 px`, indicadores `JR`/`MID`/`MASTER` y *tooltip* flotante accesible.
@@ -633,3 +633,5 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
 IA ejecutora y técnica. Base local `a3ffe736031ad029369f92715d4beabb605474f9`, árbol limpio y rama `main`. Remoto verificado `ecbd06e5a9b0875ca850e89257c5168c083454d2`. Ambos historiales se integraron en `1235ab71bdb1a0ff5334ff3d9203edead6e67988`. Puntos de recuperación locales `restore-pre-centralizacion` y `restore-pre-separacion`.
 
 El piloto Git continúa como único curso activo. La ejecución remota 46847765776 falló sobre la base remota. La cobertura obligatoria para el cierre universal continúa abierta. Véanse el [contrato e inventario](INFRAESTRUCTURA_UNIVERSAL.md) y las evidencias de `IU-001` a `IU-004` en [auditorías](AUDITORIAS.md).
+
+`IU-006` y `IU-007` concentran el CSS de 57 vistas en una sola ruta y activan el mismo lector Markdown para Git y la plantilla. Los 33 CSS anteriores y las rutas de inventario que cambiaron se conservan en el historial Git. El cierre global sigue sujeto a `IU-004`.

@@ -534,3 +534,5 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] `IU-003` Derivar filtros, grupos y centros activos del registro. La prueba del portal incluye configuración temporal y mantiene 1.369 comprobaciones de Chrome en total.
 - [ ] `IU-004` Completar contrato de curso, inventario por consumidor, navegación universal, plantillas y motores. Instanciar un itinerario temporal y comprobar las interfaces, el progreso y la reanudación. Ejecutar cobertura manual y offline restante, y verificar la CI del SHA de cierre antes de congelar V1.0.
 - [x] `IU-005` Sustituir secuencias fijas y enlaces entre cursos retirados en la navegación de módulos. Comprobar en Chrome el anterior y siguiente de los 13 módulos de Git, incluidos los extremos y cambios de nivel.
+- [x] `IU-006` Consolidar las 33 hojas de estilos en `RESOURCES COURSE/css/academy.css`, actualizar 57 vistas y validar los ámbitos, los temas, el menú y los recursos locales en Chrome.
+- [x] `IU-007` Usar un lector Markdown común en Git y en la plantilla con datos locales. Conservar la prueba de plantilla y la cobertura compartida en CI.

@@ -33,6 +33,7 @@ node scripts/check-links.cjs
 node scripts/validate-catalog.cjs
 node scripts/check-frontend-syntax.cjs
 node --test scripts/validators.test.cjs
+node --test scripts/academy.test.cjs
 node --test scripts/progress.test.cjs
 node --test scripts/git-course.test.cjs
 node --test scripts/git-labs.test.cjs

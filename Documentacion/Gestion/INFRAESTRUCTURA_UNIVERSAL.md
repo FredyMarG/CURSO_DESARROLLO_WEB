@@ -9,7 +9,7 @@ index.html                     Entrada del portal
 RESOURCES COURSE/
   academy/                     Catálogo, cobertura, HUD, progreso y reanudación
   assets/                      Iconografía y tipografía locales con sus licencias
-  exercises/                   Estilos de presentación de ejercicios
+  css/academy.css              Hoja de estilos de todas las interfaces
   plantilla/                   Presentaciones, documentación y composición de páginas
   portal/                      Datos de las secciones, interfaz y estilos del portal
 GIT y GITHUB/                  Curso modelo con contenido, rúbricas y lógica propia
@@ -31,14 +31,13 @@ El navegador carga el registro con un script clásico antes de los consumidores.
 
 | Carpeta | Archivos y responsabilidades | Estado |
 | --- | --- | --- |
-| `academy` | `catalog.json` inventaría recursos y `coverage-matrix.json` registra cobertura. `academy-panel.js` y `academy-panel.css` componen el panel. `progress-manager.js` guarda estados y respalda datos. `course-hud.js` consume `ACADEMY_HUD_SEQUENCE` y `course-resume.js` reanuda según `data-course-id`. | Conservar. Falta probar el contrato completo con un segundo itinerario. |
-| `portal` | `course-registry.js` alimenta a `app.js` y `docs-switcher.js`. `app.js` renderiza tarjetas, filtros y navegación sobre `index.html`. `style.css` mantiene la presentación del portal. | Conservar. El navegador verifica el piloto y un segundo registro. |
-| `exercises` | `exercise-ui.css` presenta el área de trabajo. `ejercicios-neon.css` conserva estilos de la interfaz anterior. | Revisar referencias a las clases antes de consolidar. Se retiró `ejercicios-neon.js` después de comprobar que solo lo mencionaba el validador. |
+| `academy` | `catalog.json` inventaría recursos y `coverage-matrix.json` registra cobertura. `academy-panel.js` compone el panel. `progress-manager.js` guarda estados y respalda datos. `course-hud.js` consume `ACADEMY_HUD_SEQUENCE` y `course-resume.js` reanuda según `data-course-id`. | Conservar. Falta probar el contrato completo con un segundo itinerario. |
+| `portal` | `course-registry.js` alimenta a `app.js` y `docs-switcher.js`. `app.js` renderiza tarjetas, filtros y navegación sobre `index.html`. | Conservar. El navegador verifica el piloto y un segundo registro. |
+| `css` | `academy.css` contiene tokens, fondos, tipografía, layouts, variantes de simuladores y controles. Las vistas declaran `data-academy-view` y seleccionan la identidad cromática con `data-tech`. | Verificado en Chrome. La cascada conserva secciones repetidas donde difiere su precedencia entre vistas. |
 | `assets/fonts` | `outfit-latin.woff2` es el archivo local de Outfit y `OFL-Outfit.txt` contiene la licencia. | Conservar. |
 | `assets/icons` | `git.svg`, `github.svg`, `html5.svg`, `css3.svg`, `js.svg` y `node.svg` identifican tecnologías. `portal-home.svg`, `ui-home.svg`, `ui-book.svg`, `ui-lab.svg`, `ui-folder.svg`, `ui-clipboard.svg`, `ui-left.svg` y `ui-right.svg` identifican rutas o tipos de recurso. `ATRIBUCIONES.md` registra la procedencia. | Conservar las marcas futuras y los recursos de navegación local. |
-| `plantilla` | `tech-themes.css` asigna tokens mediante `data-tech`, `course-background.css` aplica el fondo, `course-layout.css` organiza regiones, `course-labels.css` y `academy-card-labels.css` componen rótulos, `academy-portal.css` organiza portadas y `academy-practice.css` presenta el material de práctica y el HUD. | Conservar y contrastar las interfaces equivalentes antes de mover estilos. |
-| `plantilla` | `slides-engine.js` y `slides-engine.css` implementan la presentación. `course-deck.js` adapta la navegación del mazo. `course-polish.js` y `course-polish.css` ajustan los controles y la apariencia. `junior-theme.js` aplica el entorno visual heredado. | La secuencia de módulos usa el registro y el motor de diapositivas admite una clave de progreso explícita. La composición heredada de retos y recursos asociados todavía requiere configuración y pruebas. |
-| `plantilla` | `academy-docs.js` y `academy-docs.css` presentan el lector. `docs-switcher.js` conecta el registro de centros. `docs-data-generator.js` prepara datos a partir del Markdown para la lectura local. | Conservar y ampliar la evidencia de generación y sincronización offline. |
+| `plantilla` | `slides-engine.js` implementa la presentación. `course-deck.js` adapta la navegación del mazo. `course-polish.js` ajusta los controles. `junior-theme.js` aplica el entorno visual heredado. | La secuencia de módulos usa el registro y el motor admite una clave de progreso explícita. La composición de retos aún requiere configuración y pruebas. |
+| `plantilla` | `academy-docs.js` presenta el lector que comparten Git y la plantilla. `docs-switcher.js` conecta el registro. `docs-data-generator.js` prepara datos a partir del Markdown para lectura local. `docs-example.js` aporta datos ejecutables a la plantilla. | El recorrido de Chrome comprobó un segundo conjunto de datos en la plantilla. |
 | `plantilla` | `curso-index-template.html`, `modulo-template.html`, `documentacion-template.html`, `ejercicio-template.html` y `guia-apuntes-template.md` son puntos de partida. `README.md` explica sus convenciones. | Verificar equivalencia funcional con Git y completar las interfaces faltantes. |
 
 ## Evidencia y alcance pendiente

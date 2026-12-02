@@ -10,16 +10,14 @@ Guía única y centralizada para crear **cualquier curso, módulo, centro de doc
 |---|---|
 | `assets/fonts/` | Tipografía local única (`outfit-latin.woff2`) y su licencia (`OFL-Outfit.txt`) |
 | `assets/icons/` | Iconos SVG sólidos sin fondo (`html5.svg`, `css3.svg`, `git.svg`, `github.svg`, `js.svg`, `node.svg`, `portal-home.svg`, `ui-*.svg`) y `ATRIBUCIONES.md` |
-| `plantilla/tech-themes.css` | Tokens cromáticos por tecnología (`data-tech="git"`, `"html"`, `"css"`, `"js"`, `"node"`) y puente para presentaciones (`slides-engine.css`) |
-| `plantilla/academy-card-labels.css` | Tipografía compartida, fondo ambiental, tarjetas (`.hc-card-*` / `.academy-card-*`) y cápsulas de nivel (`Fundamentos`, `Intermedio`, `Avanzado`) |
-| `plantilla/academy-portal.css` | Estructura común de índices de cursos, ejercicios y evaluaciones (`.academy-portal-main`, `.course-module-grid`) |
-| `plantilla/academy-practice.css` | Banner superior, distribución horizontal (`.hc-horizontal-grid`), pistas, solucionarios plegados y estilos `.hc-hud` |
-| `plantilla/slides-engine.css/js` | Motor de diapositivas, `Modo Guía` / `Diapositivas`, índice rápido y atajos |
+| `css/academy.css` | Tokens cromáticos por tecnología, tipografía local, fondos, tarjetas, navegación, lector, diapositivas y práctica. `data-academy-view` en `html` identifica el ámbito de la vista. |
+| `plantilla/slides-engine.js` | Motor de diapositivas, `Modo Guía` / `Diapositivas`, índice rápido y atajos |
+| `plantilla/academy-docs.js` | Motor de lectura, búsqueda, índice de secciones y copia para los centros de documentación. |
 | `plantilla/docs-switcher.js` & `docs-data-generator.js` | Visor Markdown offline con búsqueda y generador de `docs-data.js` desde `apuntes/*.md` |
 | `academy/course-hud.js` | Barra progresiva secuencial (`window.ACADEMY_HUD_SEQUENCE` o secuencia por defecto) |
 | `academy/course-resume.js` | Persistencia de último módulo visitado (`data-course-module`, `data-course-resume-key`) |
 | `academy/catalog.json` | Catálogo único de documentación, ejercicios y proyectos validado por `scripts/validate-catalog.cjs` |
-| `portal/app.js` & `portal/style.css` | Portal principal, menú lateral retráctil (`PORTAL_NAV_ITEMS`), búsqueda y filtros |
+| `portal/app.js` | Portal principal, menú lateral retráctil (`PORTAL_NAV_ITEMS`), búsqueda y filtros |
 
 **Regla de oro:** no duplicar hojas CSS, fuentes, iconos ni controladores generales dentro de un curso; solo deben vivir dentro de cada curso sus datos propios, simuladores pedagógicos particulares y contenidos de aprendizaje.
 
@@ -27,13 +25,13 @@ Guía única y centralizada para crear **cualquier curso, módulo, centro de doc
 
 ## Cómo crear un curso o módulo nuevo sin duplicar componentes
 
-1. **Índice del curso:** copia `curso-index-template.html`, enlaza `tech-themes.css`, `academy-card-labels.css`, `academy-portal.css` y `academy/course-resume.js`, y configura `data-tech="html|css|js|node|git"` en `<body>`.
-2. **Módulo / Diapositivas:** copia `modulo-template.html` (ya incluye `slides-engine.*`, `course-polish.*`, `tech-themes.css` y `academy-card-labels.css` sin CDN).
+1. **Índice del curso.** Copia `curso-index-template.html`, conserva su ámbito y ajusta las rutas a `css/academy.css` y `academy/course-resume.js`. Configura el valor de `data-tech` en `body`.
+2. **Módulo / Diapositivas.** Copia `modulo-template.html` y ajusta las rutas de `css/academy.css`, `slides-engine.js` y `course-polish.js`.
 3. **Documentación:** copia `documentacion-template.html` y `guia-apuntes-template.md` en `Documentacion/apuntes/`, y ejecuta:
    ```powershell
    node "RESOURCES COURSE/plantilla/docs-data-generator.js" NUEVO_CURSO/Documentacion
    ```
-4. **Ejercicios, Laboratorios, Proyectos y Evaluaciones:** enlaza `tech-themes.css`, `academy-card-labels.css`, `academy-practice.css` y `academy/course-hud.js`, usando `.hc-horizontal-grid` y `<details data-hc-solution>` para soluciones separadas.
+4. **Ejercicios, laboratorios, proyectos y evaluaciones.** Usa el ámbito de `ejercicio-template.html`, `css/academy.css` y `academy/course-hud.js`. La clase `.hc-horizontal-grid` compone el área de trabajo y `<details data-hc-solution>` mantiene el solucionario separado.
 5. **Catálogo, Portal y Pruebas:** registra las nuevas entradas en `RESOURCES COURSE/academy/catalog.json` (con `difficulty`: `Básico`, `Intermedio` o `Avanzado`), añádelas en `RESOURCES COURSE/portal/app.js` y verifica:
    ```powershell
    node scripts/check-links.cjs

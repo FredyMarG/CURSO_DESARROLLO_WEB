@@ -30,6 +30,8 @@ jobs:
       - run: node scripts/check-frontend-syntax.cjs
       # Pruebas unitarias de los validadores anteriores.
       - run: node --test scripts/validators.test.cjs
+      # Conserva el contrato de estilos, temas y enlaces de las vistas activas.
+      - run: node --test scripts/academy.test.cjs
       # Pruebas de persistencia y respaldo de progreso.
       - run: node --test scripts/progress.test.cjs
       # Pruebas unitarias de simuladores y navegación de Git y GitHub.

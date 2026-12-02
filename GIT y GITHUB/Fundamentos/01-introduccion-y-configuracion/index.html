@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Declara HTML5 estándar y fija el idioma español para lectores de pantalla y motores de búsqueda. -->
-<html lang="es">
+<html lang="es" data-academy-view="module-01">
 <head>
     <!-- Codificación UTF-8 para tildes, eñes, símbolos técnicos y emojis. -->
     <meta charset="UTF-8" />
@@ -10,21 +10,18 @@
     <meta name="description" content="Introducción y Configuración — Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y llaves SSH desde el primer día." />
     <title>Introducción y Configuración — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas, quiz y laboratorio (controla navegación, #progressBar y #overviewModal). -->
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/css/academy.css">
     <!-- defer descarga el motor sin bloquear el análisis del HTML y lo ejecuta después de construir el DOM; así puede localizar las diapositivas por sus atributos data-slide. -->
     <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
     <!-- Estilos y lógica unificada de temas, retos y navegación entre módulos. -->
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
     <!-- Los scripts clásicos defer conservan el orden del documento; course-polish.js se ejecuta después del motor para complementar sus controles. -->
     <!-- El registro aporta la secuencia de módulos antes de renderizar sus enlaces. -->
     <script src="../../../RESOURCES COURSE/portal/course-registry.js" defer></script>
     <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <!-- Hoja de estilos propia del Módulo 01 (reemplaza los atributos style en línea y se comenta línea por línea). -->
-    <link rel="stylesheet" href="estilos.css" />
     <!-- Registra únicamente el último módulo visitado de este curso usando el atributo data-git-module del <body>. -->
     <script src="../../Recursos/JS/git-recorrido.js" defer></script>
     <!-- Carga la hoja de práctica desde la cabecera para descubrir antes sus importaciones locales. -->
-    <link rel="stylesheet" href="../../Recursos/CSS/git-practice.css">
 </head>
 <!-- data-git-module identifica el módulo ante git-recorrido.js; mode-presentation activa la vista de diapositivas por defecto. -->
 <body data-git-module="01. Introduccion y Configuracion" class="mode-presentation">

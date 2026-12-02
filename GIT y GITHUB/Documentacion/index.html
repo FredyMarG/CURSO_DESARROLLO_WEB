@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- El visor presenta los apuntes de Git desde el paquete local docs-data.js. -->
-<html lang="es">
+<html lang="es" data-academy-view="documentation">
 <head>
     <!-- Codificación UTF-8 para tildes, ñ y símbolos -->
     <meta charset="UTF-8" />
@@ -14,20 +14,19 @@
     <!-- El renderizador de diagramas se registra antes de abrir el primer apunte. -->
     <script src="../Recursos/JS/git-diagramas.js" defer></script>
     <!-- Arranca después de ambos recursos, cuando ya existen docList, docTitle y docContent. -->
-    <script src="actividad.js" defer></script>
+    <!-- El índice aporta contenido y rutas al lector Markdown reutilizable. -->
+    <script src="docs-index.js" defer></script>
+    <script src="../../RESOURCES COURSE/plantilla/academy-docs.js" defer></script>
     <!-- Los rótulos del visor cargan la misma fuente local que el índice del curso antes de los estilos locales. -->
-    <link rel="stylesheet" href="../Recursos/CSS/git-label-font.css">
+    <link rel="stylesheet" href="../../RESOURCES COURSE/css/academy.css">
     <!-- Tokens centralizados de identidad cromática por tecnología (curso piloto Git). -->
-    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/tech-themes.css">
     <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
-    <link rel="stylesheet" href="estilos.css">
     <link rel="icon" type="image/svg+xml" href="../../RESOURCES COURSE/assets/icons/git.svg">
     <!-- Selector rápido entre los 5 centros de documentación del curso -->
     <!-- El registro declara los centros publicados. El selector resuelve sus rutas desde Resources. -->
     <script src="../../RESOURCES COURSE/portal/course-registry.js" defer></script>
     <script src="../../RESOURCES COURSE/plantilla/docs-switcher.js" defer></script>
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
-    <link rel="stylesheet" href="../Recursos/CSS/git-ui-utils.css">
 </head>
 <body data-tech="git">
     <!-- La cabecera identifica el visor y ofrece navegación hacia el catálogo general. -->

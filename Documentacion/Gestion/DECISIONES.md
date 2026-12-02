@@ -140,3 +140,5 @@ Por decisión del propietario, Git y GitHub queda como único curso activo. Se s
 ## Registro del portal y centros activos (2026-12-02)
 
 `IU-003`. El portal filtra mediante `courseId` y obtiene los cursos y centros activos de `course-registry.js`, cargado como script clásico. El catálogo JSON conserva las responsabilidades pedagógicas que valida Node.js. Las rutas, claves de progreso y contenido de Git se mantienen. La prueba de un segundo registro se inyecta desde el servidor de pruebas y queda fuera del portal publicado. Véase [el contrato](INFRAESTRUCTURA_UNIVERSAL.md).
+
+`IU-006`. `css/academy.css` concentra las reglas generales y las variantes de la interfaz de Git. La raíz de cada vista declara `data-academy-view`. Los selectores anidados con `:where()` mantienen la especificidad y aíslan los estados genéricos del resto de vistas. Se conservaron los órdenes de cascada incompatibles entre vistas. El criterio para conservar una hoja aparte es que pertenezca al material que el estudiante modifica.
