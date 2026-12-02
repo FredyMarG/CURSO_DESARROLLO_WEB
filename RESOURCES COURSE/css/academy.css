@@ -1981,8 +1981,8 @@
         width: 100%;
         /* Centrado horizontal automático */
         margin: 0 auto;
-        /* Espaciado interno superior, lateral e inferior */
-        padding: 36px 24px 70px;
+        /* Espaciado interno uniforme de 20 px arriba y a los lados para alinear con el menú lateral */
+        padding: 20px 20px 64px;
         /* Posición relativa sobre el fondo */
         position: relative;
         /* Nivel superior a las luces ambientales */
@@ -2720,13 +2720,15 @@
         /* Ocupa el alto visible descontando los 20 px superior e inferior */
         height: calc(100vh - 40px);
         /* Fondo oscuro translúcido coherente con el portal */
-        background: rgba(10, 15, 29, 0.92);
+        background: rgba(12, 18, 34, 0.86);
         /* Desenfoque discreto tipo cristal */
         backdrop-filter: blur(14px);
-        /* Borde completo fino de 1 px para igualar las tarjetas del área derecha */
-        border: 1px solid var(--border-light);
-        /* Esquinas redondeadas uniformes con el resto del portal */
-        border-radius: 18px;
+        /* Borde fino sutil para integrar el panel con las tarjetas del portal */
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        /* Esquinas redondeadas consistentes con .card y .global-progress-bar */
+        border-radius: 16px;
+        /* Sombra suave para dar profundidad sin sobrecargar */
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
         /* Organiza cabecera arriba y lista navegable debajo */
         display: flex;
         /* Apila cabecera y zona desplazable verticalmente */
@@ -2747,8 +2749,8 @@
         justify-content: space-between;
         /* Espacio entre marca y botón */
         gap: 10px;
-        /* Relleno cómodo dentro de la cabecera */
-        padding: 16px 14px;
+        /* Relleno uniforme de 20 px en los laterales para evitar sensación de amontonamiento */
+        padding: 18px 20px;
         /* Separador discreto respecto a la ruta de aprendizaje */
         border-bottom: 1px solid var(--border-light);
         /* Evita que la cabecera se encoja al hacer scroll */
@@ -2911,8 +2913,8 @@
         overflow-y: auto;
         /* Evita desplazamiento horizontal interno */
         overflow-x: hidden;
-        /* Relleno interior cómodo */
-        padding: 14px 12px 24px;
+        /* Relleno interior uniforme de 20 px para separar las tarjetas de los bordes */
+        padding: 20px;
         /* Barra de desplazamiento fina heredada del tema oscuro */
         scrollbar-width: thin;
     }
@@ -2953,7 +2955,7 @@
         /* Dirección vertical */
         flex-direction: column;
         /* Separación uniforme entre tarjetas */
-        gap: 10px;
+        gap: 12px;
     }
 
     /* Separador discreto entre la ruta progresiva y los accesos generales */
@@ -2963,7 +2965,7 @@
         /* Línea fina de 1 px coherente con el diseño */
         border-top: 1px solid var(--border-light);
         /* Margen vertical equilibrado */
-        margin: 14px 4px;
+        margin: 16px 0;
     }
 
     /* ==========================================================================
