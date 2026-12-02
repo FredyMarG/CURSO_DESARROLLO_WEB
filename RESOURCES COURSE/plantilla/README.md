@@ -8,9 +8,9 @@ Carpeta centralizada y reutilizable para crear **cualquier curso, módulo, centr
 
 | Archivo | Para qué sirve |
 |---|---|
-| `modulo-template.html` | Base de **9 diapositivas** (Portada, Teoría, Buenas Prácticas, Simulador, Quiz y Laboratorio) |
+| `modulo-template.html` | Base de diapositivas adaptable a las competencias (Portada, Teoría, Buenas Prácticas, Simulador, Quiz y Laboratorio) |
 | `documentacion-template.html` | Lector de **3 columnas** con tablas, `<ol>`, Mermaid, búsqueda y `docs-switcher.js` |
-| `guia-apuntes-template.md` | Estructura estándar de cada guía Markdown (Teoría, Analogía + Mermaid, `node --test`, Ejercicios y Checklist) |
+| `guia-apuntes-template.md` | Estructura estándar de cada guía Markdown (Teoría, Analogía + Mermaid, pruebas apropiadas al nivel, Ejercicios y Checklist) |
 | `ejercicio-template.html` | Base limpia para ejercicios o proyectos conectados a `exercises/ejercicios-neon.*` |
 | `docs-data-generator.js` | Script CLI para generar `docs-data.js` automáticamente desde `apuntes/*.md` |
 | `slides-engine.css/js` | Motor compartido de diapositivas, quiz, copia de código y laboratorio en vivo |
@@ -55,3 +55,13 @@ Carpeta centralizada y reutilizable para crear **cualquier curso, módulo, centr
 6. Comprueba enlaces, catálogo, sintaxis y pruebas desde el README raíz. Prueba en navegador que cada módulo abre su guía, conserva progreso y que los controles se pueden usar con teclado. Mantén los estilos nuevos en componentes optativos para que otros cursos los adopten en su fase.
 
 El índice puede leer avance mediante `data-course-progress`. El valor es la misma ruta que identifica el módulo en el portal. Mantén esa clave aunque cambie el título. Los lectores pueden completar una presentación, mientras que una competencia solo se verifica al cumplir su práctica.
+
+## Componentes de academia reutilizables
+
+- `academy-card-labels.css`: tipografía local, cabeceras, iconos, descripciones y cápsulas.
+- `academy-portal.css`: índices, superficies, navegación, tarjetas y estados planificados.
+- `academy-practice.css`: presentación de ejercicios, laboratorios, proyectos y evaluaciones.
+
+Las clases `academy-*` son alias reutilizables de las clases históricas `hc-*`. Las hojas hc conservan sus rutas como adaptadores; no copiar sus reglas a otros cursos. Cargar los tokens de tech-themes.css y seleccionar data-tech. Mantener los simuladores y datos específicos en el curso correspondiente. Conservar las claves internas de progreso y mostrar números sencillos (01, 02...).
+
+Esta extracción es una primera etapa: Git conserva sus hojas aprobadas hasta comparar reglas y validar equivalencia visual. No afirmar todavía que todos los cursos consumen una única implementación. Antes de retirar adaptadores, comprobar referencias, capturas comparativas, accesibilidad, navegación, funcionamiento offline y CI del commit exacto. Las plantillas existentes de diapositivas, documentación y ejercicios siguen siendo la base; no duplicarlas.
