@@ -50,6 +50,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Descarga el vídeo real de Git LFS para comprobar su reproducción, no el puntero de texto.
+          lfs: true
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

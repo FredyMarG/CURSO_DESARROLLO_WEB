@@ -1303,3 +1303,8 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 ### Seguimiento HTML-A05 — compatibilidad de Chrome en CI
 
 **Rol:** ChatGPT, IA auditora y ejecutora técnica. En `d98ca34`, run `46992298929`, job `143862258903`, ambos recorridos Chrome y frontend Windows/Ubuntu aprobaron. La suite `html-labs.test.cjs` falló antes de ejecutar los laboratorios con `spawn C:/Program Files/Google/Chrome/Application/chrome.exe ENOENT` en Ubuntu. Se comparte `findBrowser()` mediante una exportación protegida por `require.main === module`, se conserva `BROWSER_BIN` y se resuelve el navegador antes de crear recursos temporales. No se eliminan pruebas ni se cambia el flujo CI. Pendiente ejecutar la CI del commit correctivo; no se afirma aprobación local de esta intervención.
+
+
+### Seguimiento HTML-A05 — recursos multimedia en CI
+
+**Rol:** ChatGPT, IA auditora y ejecutora técnica. Run `46992705558` sobre `6c166dc`: frontend Windows/Ubuntu y recorridos Chrome aprobados; 16 de 17 subpruebas de laboratorios aprobadas, fallo en 07 por `NotSupportedError: The element has no supported sources`. `flores.mp4` es un puntero Git LFS de 1128375 bytes de contenido real y checkout no activaba LFS. Se habilita `lfs: true` en el trabajo browser sin modificar las pruebas ni los recursos educativos. La causa es consistente con el puntero no hidratado; pendiente confirmación mediante CI.

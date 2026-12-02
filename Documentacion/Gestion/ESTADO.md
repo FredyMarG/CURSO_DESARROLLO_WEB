@@ -2,7 +2,7 @@
 
 ## Estado vigente — Curso HTML5 en validación final (2026-12-02)
 
-**INFRAESTRUCTURA UNIVERSAL Y GIT APROBADOS; HTML5 EN VALIDACIÓN FINAL** sobre `main`. La CI de `d98ca34` (run `46992298929`) aprobó ambos recorridos Chrome y frontend Windows/Ubuntu, pero la suite HTML de laboratorios no inició por una ruta fija de Windows. Se corrigió la detección del navegador; queda pendiente la CI del nuevo commit. No se ha iniciado `CSS` ni ningún otro curso posterior.
+**INFRAESTRUCTURA UNIVERSAL Y GIT APROBADOS; HTML5 EN VALIDACIÓN FINAL** sobre `main`. La CI de `d98ca34` (run `46992298929`) aprobó ambos recorridos Chrome y frontend Windows/Ubuntu, pero la suite HTML de laboratorios no inició por una ruta fija de Windows. La detección del navegador quedó confirmada en `6c166dc` (run `46992705558`): 16/17 subpruebas aprobadas; falla multimedia 07. Se habilitó Git LFS en checkout del navegador; pendiente confirmar la suite completa. No se ha iniciado `CSS` ni ningún otro curso posterior.
 
 - **Cursos activos:**
   - `GIT y GITHUB/`: `13` módulos, `13` guías, `22` ejercicios, `12` laboratorios, `8` proyectos, `3` evaluaciones (**Curso aprobado**).
