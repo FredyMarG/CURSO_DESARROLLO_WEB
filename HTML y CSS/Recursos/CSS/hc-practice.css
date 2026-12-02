@@ -102,6 +102,7 @@ body.hc-practice-ui > main.hc-practice {
 
 /* Tarjetas de contenido, simuladores, ejercicios y evaluaciones. */
 .hc-card-panel {
+    box-sizing: border-box; /* Incluye relleno y borde dentro del ancho/alto de tarjeta. */
     background: var(--hc-panel); /* Fondo oscuro translúcido. */
     border: 1px solid var(--hc-line); /* Borde de 1 px temático. */
     border-radius: 16px; /* Radio uniforme de tarjetas. */

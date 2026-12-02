@@ -143,7 +143,7 @@ body.course-page {
     gap: 16px; /* Separación constante de 16 px. */
     list-style: none; /* Oculta viñetas manteniendo lista semántica. */
     padding: 0; /* Sin sangría izquierda. */
-    margin: 0; /* El margen lo gestionan las cabeceras contiguas. */
+    margin: 0 0 14px; /* Mantiene respiro inferior igual que .git-portal-main. */
 }
 
 .hc-portal-main .course-module-grid li {
@@ -158,6 +158,7 @@ body.course-page {
     grid-template-rows: auto 1fr auto; /* La descripción absorbe el espacio sobrante. */
     gap: 10px; /* Separación vertical uniforme. */
     height: 100%; /* Iguala la altura de todas las tarjetas de una fila. */
+    box-sizing: border-box; /* Incluye relleno y borde en height: 100% para evitar superposición entre filas. */
     padding: 16px; /* Relleno interno homogéneo. */
     border-radius: 14px; /* Esquinas redondeadas. */
     background: rgba(15, 23, 42, 0.72); /* Fondo oscuro de tarjeta. */
@@ -193,6 +194,11 @@ body.course-page {
 
 .hc-portal-main .course-module-grid li a.hc-exercise-card :is(.hc-card-description, small) {
     grid-column: 1 / -1; /* Descripción y pie ocupan todo el ancho de la tarjeta. */
+}
+
+.hc-portal-main .course-module-grid li .hc-card-description {
+    margin: 0; /* Evita márgenes de párrafo por defecto que alteren la altura de fila. */
+    line-height: 1.5; /* Interlineado legible y compacto. */
 }
 
 .hc-portal-main .course-module-grid li small {

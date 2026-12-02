@@ -19,6 +19,22 @@ module.exports = async function visitHtmlCss({ go, page, browser, frame, check, 
         Boolean(get('.course-module-grid a[href*="01-introduccion-al-desarrollo-web"]')) &&
         getAll('.hc-planned-card').length === 17);
 
+    // Comprueba que ninguna tarjeta se superponga vertical ni horizontalmente con otra en el portal.
+    frame.style.width = '1366px';
+    await new Promise(resolve => setTimeout(resolve, 60));
+    const cardBoxes = getAll('.course-module-grid li > a, .course-module-grid li > article').map(el => el.getBoundingClientRect());
+    let overlapped = false;
+    for (let i = 0; i < cardBoxes.length; i += 1) {
+        for (let j = i + 1; j < cardBoxes.length; j += 1) {
+            const a = cardBoxes[i];
+            const b = cardBoxes[j];
+            if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
+                overlapped = true;
+            }
+        }
+    }
+    check('HTML/CSS: tarjetas del portal sin superposición entre filas o columnas', !overlapped);
+
     const overflows = [];
     for (const width of widths) {
         frame.style.width = width + 'px';

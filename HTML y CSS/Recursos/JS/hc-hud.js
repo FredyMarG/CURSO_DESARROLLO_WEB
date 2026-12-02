@@ -27,12 +27,12 @@
 
     // Secuencia progresiva centralizada para Etapa A + M01 (ampliable en módulos M02–M18).
     const HC_SEQUENCE = [
-        { route: "Fundamentos/01-introduccion-al-desarrollo-web/index.html", label: "M01 · Introducción al desarrollo web", icon: "html5.svg" },
-        { route: "Laboratorios/index.html", label: "Laboratorios M01 · Web, URL, HTTP y DevTools", icon: "html5.svg" },
+        { route: "Fundamentos/01-introduccion-al-desarrollo-web/index.html", label: "01. Introducción al desarrollo web", icon: "html5.svg" },
+        { route: "Laboratorios/index.html", label: "Laboratorios · Web, URL, HTTP y DevTools", icon: "html5.svg" },
         { route: "Ejercicios/Fundamentos/01-introduccion-web/index.html", label: "Ejercicio 01 · Internet, Web, URL y Roles", icon: "html5.svg" },
         { route: "Ejercicios/Fundamentos/02-url-http-y-devtools/index.html", label: "Ejercicio 02 · HTTP, HTTPS, DevTools y Local vs Servidor", icon: "html5.svg" },
-        { route: "PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html", label: "Proyecto 01 · Portafolio (Entorno M01)", icon: "html5.svg" },
-        { route: "Evaluaciones/fundamentos.html", label: "Evaluación · M01 Introducción Web", icon: "html5.svg" },
+        { route: "PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html", label: "Proyecto 01 · Portafolio inicial", icon: "html5.svg" },
+        { route: "Evaluaciones/fundamentos.html", label: "Evaluación · Fundamentos", icon: "html5.svg" },
     ];
 
     const idx = HC_SEQUENCE.findIndex((item) => item.route === currentRoute);
