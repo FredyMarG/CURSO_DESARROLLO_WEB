@@ -10,7 +10,7 @@
  *
  * Responsabilidades:
  *   1. Leer la secuencia de rutas desde `window.ACADEMY_HUD_SEQUENCE` o usar
- *      la secuencia activa del curso HTML y CSS.
+ *      una secuencia vacía si el curso todavía no está configurado.
  *   2. Calcular rutas relativas exactas según la profundidad del documento.
  *   3. Renderizar `<nav class="hc-hud">` con iconos locales SVG compartidos.
  *
@@ -28,15 +28,7 @@
     if (!currentRoute) return; // Sale limpiamente si la página no participa en la secuencia progresiva.
 
     // Permite que un curso nuevo inyecte su propia secuencia sin duplicar este controlador JS.
-    const DEFAULT_SEQUENCE = [
-        { route: "Fundamentos/01-introduccion-al-desarrollo-web/index.html", label: "01. Introducción al desarrollo web", icon: "html5.svg" },
-        { route: "Laboratorios/index.html", label: "Laboratorios · Web, URL, HTTP y DevTools", icon: "html5.svg" },
-        { route: "Ejercicios/Fundamentos/01-introduccion-web/index.html", label: "Ejercicio 01 · Internet, Web, URL y Roles", icon: "html5.svg" },
-        { route: "Ejercicios/Fundamentos/02-url-http-y-devtools/index.html", label: "Ejercicio 02 · HTTP, HTTPS, DevTools y Local vs Servidor", icon: "html5.svg" },
-        { route: "PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html", label: "Proyecto 01 · Portafolio inicial", icon: "html5.svg" },
-        { route: "Evaluaciones/fundamentos.html", label: "Evaluación · Fundamentos", icon: "html5.svg" },
-    ];
-    const sequence = Array.isArray(window.ACADEMY_HUD_SEQUENCE) ? window.ACADEMY_HUD_SEQUENCE : DEFAULT_SEQUENCE; // Fuente activa.
+    const sequence = Array.isArray(window.ACADEMY_HUD_SEQUENCE) ? window.ACADEMY_HUD_SEQUENCE : []; // Fuente activa.
 
     const idx = sequence.findIndex((item) => item.route === currentRoute); // Localiza el paso actual en la ruta.
     if (idx === -1) return; // No monta el HUD si la ruta actual no está registrada.
