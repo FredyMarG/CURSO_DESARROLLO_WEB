@@ -9,18 +9,22 @@
     <!-- Descripción SEO del módulo -->
     <meta name="description" content="Descripción breve del módulo y objetivos de aprendizaje." />
     <title>Nombre del Módulo — Presentación Completa | Curso Desarrollo Web</title>
+    <!-- Icono local SVG según tecnología (git.svg, html5.svg, css3.svg, js.svg, node.svg). -->
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" />
     <!-- Motor compartido: rel="stylesheet" carga CSS; defer ejecuta el JS tras analizar el HTML -->
     <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/slides-engine.css" />
     <script src="../../RESOURCES%20COURSE/plantilla/slides-engine.js" defer></script>
-    <!-- Temas neón, navegación secuencial, favicon temático y enlace a apuntes -->
+    <!-- Temas por tecnología, navegación secuencial y enlace a apuntes -->
     <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/course-polish.css" />
     <script src="../../RESOURCES%20COURSE/plantilla/course-polish.js" defer></script>
     <!-- Identidad cromática por tecnología y tipografía local Outfit (100% offline, sin CDN). -->
     <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
     <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-card-labels.css" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-practice.css" />
+    <script src="../../RESOURCES%20COURSE/academy/course-resume.js" defer></script>
 </head>
-<!-- class="mode-presentation" inicia en vista de diapositivas (alternable a Modo Guía); data-tech selecciona el color. -->
-<body class="mode-presentation" data-tech="html" data-course-module="01. Nombre del Módulo">
+<!-- class="mode-presentation" inicia en vista de diapositivas (alternable a Modo Guía); data-tech selecciona el color (git, html, css, js, node). -->
+<body class="mode-presentation" data-tech="html" data-course-resume-key="html_last_module" data-course-module="01. Nombre del Módulo">
     <!-- Fondo animado estándar -->
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -49,11 +53,11 @@
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA (data-jump navega directamente a la diapositiva indicada) -->
         <section class="slide active" data-slide="1" data-title="Inicio: Nombre del Módulo">
-            <!-- La apertura conecta el problema nuevo con conocimientos ya disponibles. -->
-            <details>
+            <!-- La apertura conecta el problema nuevo con conocimientos ya disponibles (estilo Git piloto). -->
+            <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
-                <p>Describe el requisito previo y enlaza el módulo que lo enseña.</p>
-                <p>Indica el concepto nuevo, la competencia verificable y el ejercicio siguiente.</p>
+                <p><strong>Antes:</strong> Describe el requisito previo y enlaza el módulo que lo enseña.</p>
+                <p><strong>Nuevo:</strong> Indica el concepto nuevo, la competencia verificable y el ejercicio siguiente.</p>
             </details>
             <div class="hero-slide">
                 <div class="hero-badges">

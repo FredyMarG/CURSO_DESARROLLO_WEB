@@ -941,7 +941,7 @@
                 const n = HTML_CSS_SUBMODULES[htmlSubIdx + 1]; // Declara e inicializa variable local
                 nextTarget = { href: encodeURI(`${toCourseRoot}${n.path}`), label: n.label };
             } else {
-                nextTarget = { href: encodeURI(`${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/01. Variables/index.html`), label: 'JS Junior: Variables' };
+                nextTarget = { href: encodeURI(`${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Fundamentos/01. Variables/index.html`), label: 'JS Junior: Variables' };
             }
         } else {
             const prevMod = modIdx > 0 ? levelList[modIdx - 1] : null; // Módulo anterior si existe
@@ -949,13 +949,13 @@
 
             // Conexión entre cursos cuando estamos en el primer o último módulo de un nivel
             const CROSS_COURSE = !subGroupKey ? {
-                'GIT y GITHUB': { next: { href: `${toPortalRoot}HTML/01. HTML BASICO/index.html`, label: 'HTML: HTML Básico' } },
+                'GIT y GITHUB': { next: { href: `${toPortalRoot}HTML/Fundamentos/01. HTML BASICO/index.html`, label: 'HTML: HTML Básico' } },
                 'HTML': {
                     prev: { href: `${toPortalRoot}GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html`, label: 'Git y GitHub: Flujos y Versionado' },
-                    next: { href: `${toPortalRoot}CSS/03. CSS BASICO/index.html`, label: 'CSS: CSS Básico' }
+                    next: { href: `${toPortalRoot}CSS/Fundamentos/03. CSS BASICO/index.html`, label: 'CSS: CSS Básico' }
                 },
                 'CSS': {
-                    prev: { href: `${toPortalRoot}HTML/05. Formularios/index.html`, label: 'HTML: Formularios' },
+                    prev: { href: `${toPortalRoot}HTML/Intermedio/05. Formularios/index.html`, label: 'HTML: Formularios' },
                     next: { href: `${toCourseRoot}${HTML_CSS_SUBMODULES[0].path}`, label: HTML_CSS_SUBMODULES[0].label }
                 },
                 'HTML y CSS': {
@@ -963,14 +963,14 @@
                     next: { href: `${toCourseRoot}${HTML_CSS_SUBMODULES[0].path}`, label: HTML_CSS_SUBMODULES[0].label }
                 },
                 'JAVASCRIPT MID LEVEL': {
-                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/13. Dom/index.html`, label: 'JS Junior: Dom' },
-                    next: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/01. Modo Estricto/index.html`, label: 'JS Master: Modo Estricto' }
+                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Fundamentos/13. Dom/index.html`, label: 'JS Junior: Dom' },
+                    next: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Avanzado/01. Modo Estricto/index.html`, label: 'JS Master: Modo Estricto' }
                 },
                 'JAVASCRIPT MASTER LEVEL': {
-                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/20. Pestañas DevTools/index.html`, label: 'JS Mid: DevTools' },
+                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/Intermedio/20. Pestañas DevTools/index.html`, label: 'JS Mid: DevTools' },
                     next: { href: `${toPortalRoot}NODE/01. Introduccion/index.html`, label: 'Node.js: Introduccion' }
                 },
-                'NODE': { prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/24. Service Workers/index.html`, label: 'JS Master: Service Workers' } }
+                'NODE': { prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Avanzado/24. Service Workers/index.html`, label: 'JS Master: Service Workers' } }
             }[courseFolder] : null;
 
             // Git agrupa módulos por nivel y navega desde la raíz del curso.

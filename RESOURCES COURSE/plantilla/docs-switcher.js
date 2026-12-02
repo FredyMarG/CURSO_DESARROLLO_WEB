@@ -21,9 +21,9 @@
         { id: 'git',     label: '🔀 Git & GitHub', href: `${toRoot}GIT y GITHUB/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/git.svg`, match: /\/GIT y GITHUB\//i },
         { id: 'html',    label: '🧱 HTML',         href: `${toRoot}HTML/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/html5.svg`, match: /\/HTML\//i },
         { id: 'css',     label: '🎨 CSS',          href: `${toRoot}CSS/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/css3.svg`, match: /\/CSS\//i },
-        { id: 'junior',  label: '🌱 JS Junior',    href: `${toRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT JUNIOR LEVEL/i },
-        { id: 'mid',     label: '⚡ JS Mid',       href: `${toRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT MID LEVEL/i },
-        { id: 'master',  label: '🚀 JS Master',    href: `${toRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT MASTER LEVEL/i },
+        { id: 'junior',  label: '🌱 JS Junior',    href: `${toRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT JUNIOR LEVEL/i },
+        { id: 'mid',     label: '⚡ JS Mid',       href: `${toRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT MID LEVEL/i },
+        { id: 'master',  label: '🚀 JS Master',    href: `${toRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT MASTER LEVEL/i },
         { id: 'node',    label: '🟢 Node.js',      href: `${toRoot}NODE/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/node.svg`, match: /\/NODE\//i }
     ];
 

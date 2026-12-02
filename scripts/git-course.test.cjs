@@ -446,7 +446,7 @@ test('H-035 y H-046: migrarProgresoGit ejecuta migración real en localStorage, 
             'GIT y GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html': { completed: false },
             'GIT y GITHUB/Ejercicios/evaluacion-final.html': { completed: true },
             'HTML y CSS/01. HTML/index.html': { completed: true },
-            'JAVASCRIPT/PROYECTOS/Kanban/index.html': { completed: false }
+            'JAVASCRIPT/Proyectos/Kanban/index.html': { completed: false }
         })],
         ['curso_git_ficha_v1_fundamentos', 'completado']
     ]);
@@ -475,7 +475,7 @@ test('H-035 y H-046: migrarProgresoGit ejecuta migración real en localStorage, 
     assert.equal(Object.hasOwn(progress, 'GIT y GITHUB/Ejercicios/evaluacion-final.html'), false);
     // Progreso de otros cursos y ficha de evaluación intactos
     assert.equal(progress['HTML y CSS/01. HTML/index.html'].completed, true);
-    assert.equal(progress['JAVASCRIPT/PROYECTOS/Kanban/index.html'].completed, false);
+    assert.equal(progress['JAVASCRIPT/Proyectos/Kanban/index.html'].completed, false);
     assert.equal(fakeStorage.getItem('curso_git_ficha_v1_fundamentos'), 'completado');
 
     // Idempotencia estricta (H-051): la segunda ejecución produce 0 escrituras y almacenamiento idéntico
@@ -582,7 +582,7 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
     assert.equal(routes.filter(route => route.includes('/Ejercicios/')).length, 22);
     assert.deepEqual(routes.filter(route => route.includes('/Evaluaciones/')).map(route => path.basename(route)),
         ['fundamentos.html', 'intermedio.html', 'avanzado.html']);
-    routes.push(hc + 'Ejercicios/01. Reto Flexbox y Grid/index.html');
+    routes.push(hc + 'Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html');
     // El DOM simulado conserva los enlaces creados por el código real, sin sustituir su lógica.
     function render(page, script) {
         const links = [];
@@ -646,7 +646,7 @@ test('evaluación final ofrece un enlace HTML directo al primer ejercicio HTML/C
     const link = source.match(/class="git-assessment-next-primary" href="([^"]+)"/); // Captura la acción de continuación.
     assert.ok(link, 'Falta el enlace de continuación estático');
     const target = decodeURIComponent(new URL(link[1], 'https://local.invalid/' + encodeURI(page)).pathname.slice(1));
-    assert.equal(target, 'CSS/Ejercicios/01. Reto Flexbox y Grid/index.html');
+    assert.equal(target, 'CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html');
     assert.ok(fs.existsSync(path.join(root, target)));
 });
 

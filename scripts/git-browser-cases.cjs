@@ -537,7 +537,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     checkNeighbors(activityPaths, activityPaths.length - 1, 'evaluación final');
     const nextCourse = get('.ej-hud a[title^="Siguiente:"]');
     check('Git: la evaluación final continúa a CSS',
-        pathOf(nextCourse)?.endsWith('/CSS/Ejercicios/01. Reto Flexbox y Grid/index.html'));
+        pathOf(nextCourse)?.endsWith('/CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html'));
     await navigate(() => nextCourse.click());
     const backToGit = get('.ej-hud a[href$="/Evaluaciones/avanzado.html"]');
     check('Git: CSS puede volver a la evaluación final', pathOf(backToGit) === activityPaths.at(-1));

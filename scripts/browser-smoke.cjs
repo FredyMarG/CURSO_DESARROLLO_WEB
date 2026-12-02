@@ -162,8 +162,8 @@ async function visitCourse(visitGit, visitHtml) {
     for (const [filter, matches] of [
       ['ejercicios', cards => cards.every(link => /\/ejercicios\/|\/GIT y GITHUB\/Evaluaciones\//i.test(linkPath(link)))],
       ['proyectos', cards => page().querySelector('.proj-subfilters')
-        && cards.some(link => linkPath(link).includes('/PROYECTOS/Tablero Kanban/'))
-        && !cards.some(link => linkPath(link).includes('/EJERCICIOS/1 Helados y Precios/'))],
+        && cards.some(link => linkPath(link).includes('/Proyectos/Tablero Kanban/'))
+        && !cards.some(link => linkPath(link).includes('/Ejercicios/1 Helados y Precios/'))],
       ['junior', cards => cards.every(link => linkPath(link).includes('/JAVASCRIPT JUNIOR LEVEL/'))],
       ['git', cards => cards.every(link => linkPath(link).includes('/GIT y GITHUB/'))],
     ]) {
@@ -255,7 +255,7 @@ async function visitCourse(visitGit, visitHtml) {
     frame.style.width = '1366px';
     await pending(100);
 
-    await go('CSS/06. Flexbox/index.html');
+    await go('CSS/Intermedio/06. Flexbox/index.html');
     const nav = label => [...page().querySelectorAll('a.jr-nav-link')].find(link => link.textContent.includes(label));
     const next = nav('Siguiente');
     if (!next) throw new Error('Falta el enlace Siguiente de Flexbox');
@@ -278,7 +278,7 @@ async function visitCourse(visitGit, visitHtml) {
       title.textContent !== initialTitle && page().querySelector('#docContent h2'));
     checks.push('Visor Markdown y cambio de apunte');
 
-    const exercise = 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html';
+    const exercise = 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/1 Helados y Precios/index.html';
     const progress = () => page().querySelector('[data-progress-state]');
     await go(exercise);
     await waitFor('El panel de progreso no se inicializó', () => progress() && !progress().disabled);

@@ -131,10 +131,10 @@ module.exports = async function visitHtmlCss({ go, page, browser, frame, check, 
     check('HTML/CSS: Evaluaciones/index.html muestra la acreditación persistida', true);
 
     // 7. Proyectos y entrega acumulativa M01 + Curso CSS independiente.
-    await go('HTML/PROYECTOS/index.html');
+    await go('HTML/Proyectos/index.html');
     check('HTML: PROYECTOS/index.html usa <main> y enlaza el portafolio M01',
         Boolean(get('main')) && Boolean(get('a[href*="01-portafolio-entorno-inicial"]')));
-    await go('HTML/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html');
+    await go('HTML/Proyectos/Fundamentos/01-portafolio-entorno-inicial/index.html');
     check('HTML: ficha del proyecto acumulativo M01 accesible',
         Boolean(get('h1')) && Boolean(get('a[href="rubrica.json"]')));
 

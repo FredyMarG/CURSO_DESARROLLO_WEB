@@ -14,8 +14,8 @@ Repositorio integral e interactivo de aprendizaje y práctica progresiva de desa
 - **Visores de documentación**: Git y GitHub, HTML y CSS, JavaScript Junior, Mid y Master, y Node.js.
 - **4 Exhibiciones de Proyectos conectadas entre sí**:
   - `GIT y GITHUB/Proyectos/` (**8 proyectos** y acceso a **12 laboratorios**)
-  - `HTML y CSS/PROYECTOS/` (**12 entradas**, incluidas dos variantes del acordeón)
-  - `JAVASCRIPT/PROYECTOS/` (**16 proyectos integradores**)
+  - `HTML y CSS/Proyectos/` (**12 entradas**, incluidas dos variantes del acordeón)
+  - `JAVASCRIPT/Proyectos/` (**16 proyectos integradores**)
   - `NODE/Proyectos/` (**1 proyecto full-stack**)
 
 ---
@@ -60,7 +60,7 @@ CURSO_DESARROLLO_WEB/
 
 ### 1. [HTML](./HTML/index.html) y [CSS](./CSS/index.html)
 - **Documentación (`HTML/Documentacion/` y `CSS/Documentacion/`):** guías técnicas separadas para HTML (`01-introduccion-al-desarrollo-web.md`, `HTML.md`, `FORMULARIOS.md`) y CSS (`CSS.md`, `FLEXBOX.md`, `GRID.md`, `RESPONSIVE.md`, `ANIMACIONES.md`, `FUNCIONES_AVANZADAS.md`, `HOSTING.md`).
-- **Práctica:** **HTML** (15 módulos curriculares, Módulo 01 completo, 6 laboratorios, ejercicios y proyecto acumulativo) y **CSS** (24 módulos curriculares, 7 módulos interactivos conservados, 7 ejercicios y proyectos en [CSS/PROYECTOS/index.html](./CSS/PROYECTOS/index.html)).
+- **Práctica:** **HTML** (15 módulos curriculares, Módulo 01 completo, 6 laboratorios, ejercicios y proyecto acumulativo) y **CSS** (24 módulos curriculares, 7 módulos interactivos conservados, 7 ejercicios y proyectos en [CSS/Proyectos/index.html](./CSS/Proyectos/index.html)).
 
 ### 2. [JavaScript Junior Level](./index.html?filter=junior)
 - **Documentación:** 15 guías, incluida la de objetos y desestructuración.
@@ -72,7 +72,7 @@ CURSO_DESARROLLO_WEB/
 
 ### 4. [JavaScript Master Level](./index.html?filter=master)
 - **Documentación:** 25 guías de JavaScript avanzado y API del navegador.
-- **Práctica:** 24 módulos, 9 ejercicios avanzados y acceso a los [16 proyectos integradores de JavaScript](./JAVASCRIPT/PROYECTOS/index.html).
+- **Práctica:** 24 módulos, 9 ejercicios avanzados y acceso a los [16 proyectos integradores de JavaScript](./JAVASCRIPT/Proyectos/index.html).
 
 ### 5. [Node.js](./index.html?filter=node)
 - **Documentación:** [17 guías de Node.js](./NODE/Documentacion/index.html).

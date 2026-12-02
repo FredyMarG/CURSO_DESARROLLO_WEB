@@ -30,12 +30,12 @@ test("Etapa A: índices homologados y nuevos archivos M01 no usan CDN ni estilos
         "HTML/Fundamentos/01-introduccion-al-desarrollo-web/index.html",
         "HTML/Ejercicios/Fundamentos/01-introduccion-web/index.html",
         "HTML/Ejercicios/Fundamentos/02-url-http-y-devtools/index.html",
-        "HTML/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html",
+        "HTML/Proyectos/Fundamentos/01-portafolio-entorno-inicial/index.html",
         "CSS/index.html",
         "CSS/Documentacion/index.html",
         "CSS/Ejercicios/index.html",
         "CSS/Laboratorios/index.html",
-        "CSS/PROYECTOS/index.html",
+        "CSS/Proyectos/index.html",
         "CSS/Evaluaciones/index.html",
     ];
     for (const rel of newAndUpdatedHtml) {
@@ -89,7 +89,7 @@ test("Etapa B: M01 cubre sus 14 diapositivas, 6 laboratorios, 2 ejercicios, eval
     assert.equal((evalHtml.match(/<fieldset\b/g) || []).length, 6);
     assert.match(evalHtml, /data-hc-solution/);
 
-    const rubric = JSON.parse(read("HTML/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/rubrica.json"));
+    const rubric = JSON.parse(read("HTML/Proyectos/Fundamentos/01-portafolio-entorno-inicial/rubrica.json"));
     assert.equal(rubric.modulo, "M01");
     assert.equal(rubric.criterios.length, 4);
 });

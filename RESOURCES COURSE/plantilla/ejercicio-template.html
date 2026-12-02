@@ -1,28 +1,53 @@
 <!doctype html>
-<!-- Plantilla Maestra para Nuevos Ejercicios y Proyectos (lang="es" indica idioma español) -->
+<!-- Plantilla Maestra para Nuevas Prácticas (Ejercicios, Laboratorios y Evaluaciones) — Modelo Git y GitHub -->
 <html lang="es">
 <head>
-    <!-- charset="UTF-8": soporta tildes y ñ | viewport: adapta el ancho en móviles -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Metadato descriptivo del ejercicio -->
-    <meta name="description" content="Ejercicio práctico paso a paso." />
-    <title>Ejercicio XX — Título | Curso Desarrollo Web</title>
-    <!-- rel="stylesheet" carga estilos; defer ejecuta el script al terminar de leer el HTML -->
-    <link rel="stylesheet" href="../../RESOURCES COURSE/exercises/ejercicios-neon.css" />
-    <script src="../../RESOURCES COURSE/exercises/ejercicios-neon.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/1006/1006363.png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Práctica interactiva paso a paso." />
+    <title>01. Título de la Práctica | Curso Desarrollo Web</title>
+    <!-- Icono local SVG según tecnología (git.svg, html5.svg, css3.svg, js.svg, node.svg). -->
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" />
+    <!-- Sistema compartido de colores por tecnología, tipografía local y rejilla horizontal homologada con Git y GitHub. -->
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-practice.css" />
+    <script src="../../RESOURCES%20COURSE/academy/course-hud.js" defer></script>
 </head>
-<body>
-    <main class="container">
-        <h1>Ejercicio XX: Título del Reto</h1>
-        <p>Describe aquí el objetivo del ejercicio y las reglas que debe cumplir la solución.</p>
-        <div id="resultado"></div>
+<!-- data-tech selecciona el color oficial: git (#f05032), html (#f97316), css (#38bdf8), js (#facc15), node (#10b981). -->
+<body class="hc-practice-ui" data-tech="html" data-hc-route="Ejercicios/Fundamentos/01-practica/index.html">
+    <main class="hc-practice">
+        <!-- Banner superior homologado con Git y GitHub: insignia izquierda, píldoras derecha, título y descripción debajo. -->
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">EJERCICIO 01 · FUNDAMENTOS</span>
+            <nav class="hc-practice-menu" aria-label="Navegación de la práctica">
+                <a href="../../index.html">🧩 Ejercicios</a>
+                <a href="documentacion-template.html">📘 Apuntes</a>
+                <a href="../../index.html">🧪 Laboratorios</a>
+                <a href="../../index.html"><img class="hc-card-icon" src="../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal principal</a>
+            </nav>
+            <h1>Título de la práctica</h1>
+            <p class="hc-practice-description">
+                Describe el objetivo técnico, los criterios verificables y el entorno de prueba.
+            </p>
+        </header>
+
+        <!-- Distribución horizontal adaptable para tarjetas de trabajo y verificación. -->
+        <section class="hc-horizontal-grid" aria-label="Área de práctica">
+            <article class="hc-card-panel">
+                <h2>Objetivo y pasos</h2>
+                <p>Explica qué debe construir o comprobar el estudiante paso a paso.</p>
+                <div id="resultado" class="hc-feedback" role="status" aria-live="polite">Listo para comenzar.</div>
+            </article>
+            <article class="hc-card-panel">
+                <h2>Pistas progresivas (4 niveles)</h2>
+                <div class="hc-hints-list">
+                    <details><summary>Nivel 1 · Pista conceptual</summary><p>Orientación inicial sin revelar comandos ni código.</p></details>
+                    <details><summary>Nivel 2 · Herramienta</summary><p>Qué etiqueta, propiedad o herramienta usar.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>Pasos ordenados para resolver el reto.</p></details>
+                    <details><summary>Nivel 4 · Solucionario razonado</summary><p data-hc-solution="true">Solución completa y explicación técnica.</p></details>
+                </div>
+            </article>
+        </section>
     </main>
-    <script>
-        "use strict";
-        // Lógica del ejercicio
-        document.getElementById("resultado").textContent = "Ejercicio listo.";
-    </script>
 </body>
 </html>

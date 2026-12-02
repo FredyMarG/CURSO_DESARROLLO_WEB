@@ -26,7 +26,7 @@ const LEVELS = {
     'JavaScript Junior': 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/',
     'JavaScript Mid': 'JAVASCRIPT/JAVASCRIPT MID LEVEL/',
     'JavaScript Master': 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/',
-    'JavaScript Proyectos': 'JAVASCRIPT/PROYECTOS/'
+    'JavaScript Proyectos': 'JAVASCRIPT/Proyectos/'
 };
 
 // Extensiones esperadas según el tipo de recurso del catálogo.

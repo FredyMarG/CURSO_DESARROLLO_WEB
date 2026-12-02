@@ -596,7 +596,7 @@
     "title": "01. Reto Flexbox y Grid",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/01. Reto Flexbox y Grid/index.html",
+    "path": "CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html",
     "topics": [
       "html",
       "css"
@@ -615,7 +615,7 @@
     "title": "02. Formulario Semantico y Validacion",
     "level": "HTML",
     "type": "ejercicio",
-    "path": "HTML/Ejercicios/02. Formulario Semantico y Validacion/index.html",
+    "path": "HTML/Ejercicios/Intermedio/02. Formulario Semantico y Validacion/index.html",
     "topics": [
       "html",
       "css"
@@ -633,7 +633,7 @@
     "title": "03. HTML Semantico y Accesibilidad",
     "level": "HTML",
     "type": "ejercicio",
-    "path": "HTML/Ejercicios/03. HTML Semantico y Accesibilidad/index.html",
+    "path": "HTML/Ejercicios/Fundamentos/03. HTML Semantico y Accesibilidad/index.html",
     "topics": [
       "html",
       "css"
@@ -651,7 +651,7 @@
     "title": "04. Box Model y Especificidad CSS",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/04. Box Model y Especificidad CSS/index.html",
+    "path": "CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html",
     "topics": [
       "html",
       "css"
@@ -669,7 +669,7 @@
     "title": "05. Position y Z-Index",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/05. Position y Z-Index/index.html",
+    "path": "CSS/Ejercicios/Intermedio/05. Position y Z-Index/index.html",
     "topics": [
       "html",
       "css"
@@ -687,7 +687,7 @@
     "title": "06. Variables CSS y Modo Oscuro",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html",
+    "path": "CSS/Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html",
     "topics": [
       "html",
       "css"
@@ -705,7 +705,7 @@
     "title": "07. Transiciones y Keyframes",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/07. Transiciones y Keyframes/index.html",
+    "path": "CSS/Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html",
     "topics": [
       "html",
       "css"
@@ -723,7 +723,7 @@
     "title": "08. Responsive Media y Clamp",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/08. Responsive Media y Clamp/index.html",
+    "path": "CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html",
     "topics": [
       "html",
       "css"
@@ -741,7 +741,7 @@
     "title": "09. Container Queries y Selector Has",
     "level": "CSS",
     "type": "ejercicio",
-    "path": "CSS/Ejercicios/09. Container Queries y Selector Has/index.html",
+    "path": "CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html",
     "topics": [
       "html",
       "css"
@@ -759,7 +759,7 @@
     "title": "Accordion Menu (Divs)",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html",
+    "path": "CSS/Proyectos/ACCORDION MENU/DIVS/index.html",
     "topics": [
       "html",
       "css"
@@ -777,7 +777,7 @@
     "title": "Accordion Menu (Details)",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html",
+    "path": "CSS/Proyectos/ACCORDION MENU/SUMMARY-DETAILS/index.html",
     "topics": [
       "html",
       "css"
@@ -795,7 +795,7 @@
     "title": "ADMIN DASHBOARD",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/ADMIN DASHBOARD/index.html",
+    "path": "CSS/Proyectos/ADMIN DASHBOARD/index.html",
     "topics": [
       "html",
       "css"
@@ -813,7 +813,7 @@
     "title": "CHATBOX",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/CHATBOX/index.html",
+    "path": "CSS/Proyectos/CHATBOX/index.html",
     "topics": [
       "html",
       "css"
@@ -831,7 +831,7 @@
     "title": "DESIGN SYSTEM STUDIO",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/DESIGN SYSTEM STUDIO/index.html",
+    "path": "CSS/Proyectos/DESIGN SYSTEM STUDIO/index.html",
     "topics": [
       "html",
       "css"
@@ -849,7 +849,7 @@
     "title": "FLIPPER CARD",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/FLIPPER CARD/index.html",
+    "path": "CSS/Proyectos/FLIPPER CARD/index.html",
     "topics": [
       "html",
       "css"
@@ -867,7 +867,7 @@
     "title": "MAGAZINE EDITORIAL",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/MAGAZINE EDITORIAL/index.html",
+    "path": "CSS/Proyectos/MAGAZINE EDITORIAL/index.html",
     "topics": [
       "html",
       "css"
@@ -885,7 +885,7 @@
     "title": "ONE VIEW PAGE",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/ONE VIEW PAGE/index.html",
+    "path": "CSS/Proyectos/ONE VIEW PAGE/index.html",
     "topics": [
       "html",
       "css"
@@ -903,7 +903,7 @@
     "title": "PRICING CARDS",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/PRICING CARDS/index.html",
+    "path": "CSS/Proyectos/PRICING CARDS/index.html",
     "topics": [
       "html",
       "css"
@@ -921,7 +921,7 @@
     "title": "SIDEBAR MENU",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/SIDEBAR MENU/index.html",
+    "path": "CSS/Proyectos/SIDEBAR MENU/index.html",
     "topics": [
       "html",
       "css"
@@ -939,7 +939,7 @@
     "title": "WEB PAGE",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/WEB PAGE/index.html",
+    "path": "CSS/Proyectos/WEB PAGE/index.html",
     "topics": [
       "html",
       "css"
@@ -957,7 +957,7 @@
     "title": "WEB PAGE ANIMATIONS",
     "level": "CSS",
     "type": "proyecto",
-    "path": "CSS/PROYECTOS/WEB PAGE ANIMATIONS/index.html",
+    "path": "CSS/Proyectos/WEB PAGE ANIMATIONS/index.html",
     "topics": [
       "html",
       "css"
@@ -976,7 +976,7 @@
     "title": "ARRAYS",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/ARRAYS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/ARRAYS.md",
     "topics": [
       "javascript",
       "arrays"
@@ -994,7 +994,7 @@
     "title": "ARRAYS_METHODS",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/ARRAYS_METHODS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/ARRAYS_METHODS.md",
     "topics": [
       "javascript",
       "arrays methods"
@@ -1013,7 +1013,7 @@
     "title": "BUCLES",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/BUCLES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/BUCLES.md",
     "topics": [
       "javascript",
       "bucles"
@@ -1031,7 +1031,7 @@
     "title": "CADENAS",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/CADENAS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/CADENAS.md",
     "topics": [
       "javascript",
       "cadenas"
@@ -1049,7 +1049,7 @@
     "title": "CONCATENACION",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/CONCATENACION.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/CONCATENACION.md",
     "topics": [
       "javascript",
       "concatenacion"
@@ -1067,7 +1067,7 @@
     "title": "CONDICIONALES",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/CONDICIONALES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/CONDICIONALES.md",
     "topics": [
       "javascript",
       "condicionales"
@@ -1085,7 +1085,7 @@
     "title": "CONSOLE.LOG",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/CONSOLE.LOG.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/CONSOLE.LOG.md",
     "topics": [
       "javascript",
       "console.log"
@@ -1103,7 +1103,7 @@
     "title": "DOM",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/DOM.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/DOM.md",
     "topics": [
       "javascript",
       "dom"
@@ -1121,7 +1121,7 @@
     "title": "FUNCIONES",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/FUNCIONES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/FUNCIONES.md",
     "topics": [
       "javascript",
       "funciones"
@@ -1139,7 +1139,7 @@
     "title": "MATH",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/MATH.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/MATH.md",
     "topics": [
       "javascript",
       "math"
@@ -1157,7 +1157,7 @@
     "title": "METODOS DE CADENA",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/METODOS DE CADENA.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/METODOS DE CADENA.md",
     "topics": [
       "javascript",
       "metodos de cadena"
@@ -1175,7 +1175,7 @@
     "title": "OPERADORES",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/OPERADORES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/OPERADORES.md",
     "topics": [
       "javascript",
       "operadores"
@@ -1193,7 +1193,7 @@
     "title": "POO",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/POO.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/POO.md",
     "topics": [
       "javascript",
       "poo"
@@ -1211,7 +1211,7 @@
     "title": "VARIABLES",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/VARIABLES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/VARIABLES.md",
     "topics": [
       "javascript",
       "variables"
@@ -1227,7 +1227,7 @@
     "title": "1 Helados y Precios",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/1 Helados y Precios/index.html",
     "topics": [
       "javascript"
     ],
@@ -1244,7 +1244,7 @@
     "title": "10 Nota Final Consola",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/10 Nota Final Consola/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/10 Nota Final Consola/index.html",
     "topics": [
       "javascript"
     ],
@@ -1261,7 +1261,7 @@
     "title": "11 Ordenar Tareas",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/11 Ordenar Tareas/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/11 Ordenar Tareas/index.html",
     "topics": [
       "javascript"
     ],
@@ -1278,7 +1278,7 @@
     "title": "12 La LLave Correcta",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/12 La LLave Correcta/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/12 La LLave Correcta/index.html",
     "topics": [
       "javascript"
     ],
@@ -1295,7 +1295,7 @@
     "title": "2 Fiesta y Entrada",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/2 Fiesta y Entrada/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/2 Fiesta y Entrada/index.html",
     "topics": [
       "javascript"
     ],
@@ -1312,7 +1312,7 @@
     "title": "3 Asistencia",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/3 Asistencia/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/3 Asistencia/index.html",
     "topics": [
       "javascript"
     ],
@@ -1329,7 +1329,7 @@
     "title": "4 Calculadora Básica",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/4 Calculadora Básica/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/4 Calculadora Básica/index.html",
     "topics": [
       "javascript"
     ],
@@ -1346,7 +1346,7 @@
     "title": "5 Celular Nuevo",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/5 Celular Nuevo/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/5 Celular Nuevo/index.html",
     "topics": [
       "javascript"
     ],
@@ -1363,7 +1363,7 @@
     "title": "6 Apps Celular Nuevo",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/6 Apps Celular Nuevo/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/6 Apps Celular Nuevo/index.html",
     "topics": [
       "javascript"
     ],
@@ -1380,7 +1380,7 @@
     "title": "7 Calculadora Avanzada",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/7 Calculadora Avanzada/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/7 Calculadora Avanzada/index.html",
     "topics": [
       "javascript"
     ],
@@ -1397,7 +1397,7 @@
     "title": "8 Materias y Profesores",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/8 Materias y Profesores/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/8 Materias y Profesores/index.html",
     "topics": [
       "javascript"
     ],
@@ -1414,7 +1414,7 @@
     "title": "9 Inscripción de Materias",
     "level": "JavaScript Junior",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/9 Inscripción de Materias/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/9 Inscripción de Materias/index.html",
     "topics": [
       "javascript"
     ],
@@ -1431,7 +1431,7 @@
     "title": "AJAX",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/AJAX.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/AJAX.md",
     "topics": [
       "javascript",
       "ajax"
@@ -1449,7 +1449,7 @@
     "title": "ASYNC Y AWAIT",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/ASYNC Y AWAIT.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/ASYNC Y AWAIT.md",
     "topics": [
       "javascript",
       "async y await"
@@ -1467,7 +1467,7 @@
     "title": "AXIOS",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/AXIOS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/AXIOS.md",
     "topics": [
       "javascript",
       "axios"
@@ -1485,7 +1485,7 @@
     "title": "CALLBACKS",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/CALLBACKS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/CALLBACKS.md",
     "topics": [
       "javascript",
       "callbacks"
@@ -1503,7 +1503,7 @@
     "title": "CODIGO OBSOLETO",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/CODIGO OBSOLETO.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/CODIGO OBSOLETO.md",
     "topics": [
       "javascript",
       "codigo obsoleto"
@@ -1519,7 +1519,7 @@
     "title": "CONTROL DE FLUJO",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/CONTROL DE FLUJO.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/CONTROL DE FLUJO.md",
     "topics": [
       "javascript",
       "control de flujo"
@@ -1537,7 +1537,7 @@
     "title": "DATOS ESTRUCTURADOS (JSON)",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/DATOS ESTRUCTURADOS (JSON).md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/DATOS ESTRUCTURADOS (JSON).md",
     "topics": [
       "javascript",
       "datos estructurados (json)"
@@ -1555,7 +1555,7 @@
     "title": "EVENTOS",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/EVENTOS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/EVENTOS.md",
     "topics": [
       "javascript",
       "eventos"
@@ -1573,7 +1573,7 @@
     "title": "EXCEPCIONES",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/EXCEPCIONES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/EXCEPCIONES.md",
     "topics": [
       "javascript",
       "excepciones"
@@ -1589,7 +1589,7 @@
     "title": "EXPRESIONES REGULARES",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/EXPRESIONES REGULARES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/EXPRESIONES REGULARES.md",
     "topics": [
       "javascript",
       "expresiones regulares"
@@ -1605,7 +1605,7 @@
     "title": "FETCH",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/FETCH.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/FETCH.md",
     "topics": [
       "javascript",
       "fetch"
@@ -1624,7 +1624,7 @@
     "title": "LOCATION",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/LOCATION.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/LOCATION.md",
     "topics": [
       "javascript",
       "location"
@@ -1642,7 +1642,7 @@
     "title": "MODULOS ES Y ESTADO",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/MODULOS ES Y ESTADO.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/MODULOS ES Y ESTADO.md",
     "topics": [
       "javascript",
       "modulos es y estado"
@@ -1660,7 +1660,7 @@
     "title": "OBJETOS BARPROP",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/OBJETOS BARPROP.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/OBJETOS BARPROP.md",
     "topics": [
       "javascript",
       "objetos barprop"
@@ -1678,7 +1678,7 @@
     "title": "PESTAÑA APPLICATION",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/PESTAÑA APPLICATION.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/PESTAÑA APPLICATION.md",
     "topics": [
       "javascript",
       "pestaña application"
@@ -1694,7 +1694,7 @@
     "title": "PESTAÑA CONSOLA",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/PESTAÑA CONSOLA.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/PESTAÑA CONSOLA.md",
     "topics": [
       "javascript",
       "pestaña consola"
@@ -1710,7 +1710,7 @@
     "title": "PESTAÑA ELEMENTS",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/PESTAÑA ELEMENTS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/PESTAÑA ELEMENTS.md",
     "topics": [
       "javascript",
       "pestaña elements"
@@ -1726,7 +1726,7 @@
     "title": "PESTAÑA NETWORK",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/PESTAÑA NETWORK.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/PESTAÑA NETWORK.md",
     "topics": [
       "javascript",
       "pestaña network"
@@ -1742,7 +1742,7 @@
     "title": "PESTAÑA SOURCES",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/PESTAÑA SOURCES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/PESTAÑA SOURCES.md",
     "topics": [
       "javascript",
       "pestaña sources"
@@ -1758,7 +1758,7 @@
     "title": "PESTAÑA TIMELINE",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/PESTAÑA TIMELINE.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/PESTAÑA TIMELINE.md",
     "topics": [
       "javascript",
       "pestaña timeline"
@@ -1774,7 +1774,7 @@
     "title": "PETICIONES HTTP",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/PETICIONES HTTP.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/PETICIONES HTTP.md",
     "topics": [
       "javascript",
       "peticiones http"
@@ -1790,7 +1790,7 @@
     "title": "PROMESAS",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/PROMESAS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/PROMESAS.md",
     "topics": [
       "javascript",
       "promesas"
@@ -1808,7 +1808,7 @@
     "title": "RESIZE Y MOVE",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/RESIZE Y MOVE.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/RESIZE Y MOVE.md",
     "topics": [
       "javascript",
       "resize y move"
@@ -1826,7 +1826,7 @@
     "title": "SCREEN Y SCROLL",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/SCREEN Y SCROLL.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/SCREEN Y SCROLL.md",
     "topics": [
       "javascript",
       "screen y scroll"
@@ -1844,7 +1844,7 @@
     "title": "SWITCH",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/SWITCH.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/SWITCH.md",
     "topics": [
       "javascript",
       "switch"
@@ -1862,7 +1862,7 @@
     "title": "TESTING Y ARQUITECTURA",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/TESTING Y ARQUITECTURA.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/TESTING Y ARQUITECTURA.md",
     "topics": [
       "javascript",
       "testing y arquitectura"
@@ -1880,7 +1880,7 @@
     "title": "TRY-CATCH",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/TRY-CATCH.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/TRY-CATCH.md",
     "topics": [
       "javascript",
       "try-catch"
@@ -1898,7 +1898,7 @@
     "title": "WINDOW",
     "level": "JavaScript Mid",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/WINDOW.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/apuntes/WINDOW.md",
     "topics": [
       "javascript",
       "window"
@@ -1916,7 +1916,7 @@
     "title": "1 Comprar Computador",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/1 Comprar Computador/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/1 Comprar Computador/index.html",
     "topics": [
       "javascript"
     ],
@@ -1933,7 +1933,7 @@
     "title": "2 Mostrar Datos Web",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/2 Mostrar Datos Web/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/2 Mostrar Datos Web/index.html",
     "topics": [
       "javascript"
     ],
@@ -1950,7 +1950,7 @@
     "title": "3 Materia Pendiente",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/3 Materia Pendiente/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/3 Materia Pendiente/index.html",
     "topics": [
       "javascript"
     ],
@@ -1967,7 +1967,7 @@
     "title": "4 Recuperacion de Materia por Docente",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/4 Recuperacion de Materia por Docente/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/4 Recuperacion de Materia por Docente/index.html",
     "topics": [
       "javascript"
     ],
@@ -1984,7 +1984,7 @@
     "title": "5 Promedio de Notas Corrección",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/5 Promedio de Notas Corrección/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/5 Promedio de Notas Corrección/index.html",
     "topics": [
       "javascript"
     ],
@@ -2001,7 +2001,7 @@
     "title": "6 Metodos de Arrays e Inmutabilidad",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Metodos de Arrays e Inmutabilidad/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/6 Metodos de Arrays e Inmutabilidad/index.html",
     "topics": [
       "javascript"
     ],
@@ -2018,7 +2018,7 @@
     "title": "6 Notas de Cofla",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/6 Notas de Cofla/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/6 Notas de Cofla/index.html",
     "topics": [
       "javascript"
     ],
@@ -2035,7 +2035,7 @@
     "title": "7 Compañeros de Cofla Htdocs",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Compañeros de Cofla Htdocs/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/7 Compañeros de Cofla Htdocs/index.html",
     "topics": [
       "javascript"
     ],
@@ -2052,7 +2052,7 @@
     "title": "7 Delegacion de Eventos y Closest",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/7 Delegacion de Eventos y Closest/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/7 Delegacion de Eventos y Closest/index.html",
     "topics": [
       "javascript"
     ],
@@ -2069,7 +2069,7 @@
     "title": "8 Fetch y Estados de UI",
     "level": "JavaScript Mid",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/EJERCICIOS/8 Fetch y Estados de UI/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MID LEVEL/Ejercicios/8 Fetch y Estados de UI/index.html",
     "topics": [
       "javascript"
     ],
@@ -2086,7 +2086,7 @@
     "title": "APIS MODERNAS Y SEGURIDAD",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/APIS MODERNAS Y SEGURIDAD.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/APIS MODERNAS Y SEGURIDAD.md",
     "topics": [
       "javascript",
       "apis modernas y seguridad"
@@ -2102,7 +2102,7 @@
     "title": "APIs",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/APIs.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/APIs.md",
     "topics": [
       "javascript",
       "apis"
@@ -2118,7 +2118,7 @@
     "title": "CACHE",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/CACHE.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/CACHE.md",
     "topics": [
       "javascript",
       "cache"
@@ -2136,7 +2136,7 @@
     "title": "CANVAS",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/CANVAS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/CANVAS.md",
     "topics": [
       "javascript",
       "canvas"
@@ -2154,7 +2154,7 @@
     "title": "COOKIES",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/COOKIES.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/COOKIES.md",
     "topics": [
       "javascript",
       "cookies"
@@ -2170,7 +2170,7 @@
     "title": "DRAG & DROP",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/DRAG & DROP.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/DRAG & DROP.md",
     "topics": [
       "javascript",
       "drag & drop"
@@ -2188,7 +2188,7 @@
     "title": "FILE READER",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/FILE READER.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/FILE READER.md",
     "topics": [
       "javascript",
       "file reader"
@@ -2204,7 +2204,7 @@
     "title": "FUNCIONES FLECHA",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/FUNCIONES FLECHA.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/FUNCIONES FLECHA.md",
     "topics": [
       "javascript",
       "funciones flecha"
@@ -2222,7 +2222,7 @@
     "title": "GEOLOCALIZACIÓN",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/GEOLOCALIZACIÓN.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/GEOLOCALIZACIÓN.md",
     "topics": [
       "javascript",
       "geolocalización"
@@ -2238,7 +2238,7 @@
     "title": "HISTORIAL",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/HISTORIAL.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/HISTORIAL.md",
     "topics": [
       "javascript",
       "historial"
@@ -2254,7 +2254,7 @@
     "title": "INDEXEDDB",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/INDEXEDDB.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/INDEXEDDB.md",
     "topics": [
       "javascript",
       "indexeddb"
@@ -2273,7 +2273,7 @@
     "title": "INTERSECTION OBSERVER",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/INTERSECTION OBSERVER.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/INTERSECTION OBSERVER.md",
     "topics": [
       "javascript",
       "intersection observer"
@@ -2291,7 +2291,7 @@
     "title": "LOCALSTORAGE",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/LOCALSTORAGE.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/LOCALSTORAGE.md",
     "topics": [
       "javascript",
       "localstorage"
@@ -2309,7 +2309,7 @@
     "title": "MATCHMEDIA",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/MATCHMEDIA.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/MATCHMEDIA.md",
     "topics": [
       "javascript",
       "matchmedia"
@@ -2325,7 +2325,7 @@
     "title": "MEMOIZATION",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/MEMOIZATION.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/MEMOIZATION.md",
     "topics": [
       "javascript",
       "memoization"
@@ -2341,7 +2341,7 @@
     "title": "MODO ESTRICTO",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/MODO ESTRICTO.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/MODO ESTRICTO.md",
     "topics": [
       "javascript",
       "modo estricto"
@@ -2359,7 +2359,7 @@
     "title": "NOTIFICATIONS",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/NOTIFICATIONS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/NOTIFICATIONS.md",
     "topics": [
       "javascript",
       "notifications"
@@ -2375,7 +2375,7 @@
     "title": "OBJETO DATE",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/OBJETO DATE.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/OBJETO DATE.md",
     "topics": [
       "javascript",
       "objeto date"
@@ -2391,7 +2391,7 @@
     "title": "OBJETO NAVIGATOR",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/OBJETO NAVIGATOR.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/OBJETO NAVIGATOR.md",
     "topics": [
       "javascript",
       "objeto navigator"
@@ -2409,7 +2409,7 @@
     "title": "OBJETO SCREEN",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/OBJETO SCREEN.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/OBJETO SCREEN.md",
     "topics": [
       "javascript",
       "objeto screen"
@@ -2425,7 +2425,7 @@
     "title": "OPERADOR TERNARIO",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/OPERADOR TERNARIO.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/OPERADOR TERNARIO.md",
     "topics": [
       "javascript",
       "operador ternario"
@@ -2441,7 +2441,7 @@
     "title": "PROTOTIPOS",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/PROTOTIPOS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/PROTOTIPOS.md",
     "topics": [
       "javascript",
       "prototipos"
@@ -2459,7 +2459,7 @@
     "title": "SERVICE WORKERS",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/SERVICE WORKERS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/SERVICE WORKERS.md",
     "topics": [
       "javascript",
       "service workers"
@@ -2478,7 +2478,7 @@
     "title": "VISIBILITY CHANGE",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/VISIBILITY CHANGE.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/VISIBILITY CHANGE.md",
     "topics": [
       "javascript",
       "visibility change"
@@ -2496,7 +2496,7 @@
     "title": "WEB WORKERS",
     "level": "JavaScript Master",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/WEB WORKERS.md",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/apuntes/WEB WORKERS.md",
     "topics": [
       "javascript",
       "web workers"
@@ -2514,7 +2514,7 @@
     "title": "Drag & Drop File Reader",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Drag & Drop File Reader/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/Drag & Drop File Reader/index.html",
     "topics": [
       "javascript"
     ],
@@ -2532,7 +2532,7 @@
     "title": "Galeria Dinamica",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Galeria Dinamica/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/Galeria Dinamica/index.html",
     "topics": [
       "javascript"
     ],
@@ -2549,7 +2549,7 @@
     "title": "IndexedDB",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/IndexedDB/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/IndexedDB/index.html",
     "topics": [
       "javascript"
     ],
@@ -2566,7 +2566,7 @@
     "title": "Intersection Objects Lazyload",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Intersection Objects Lazyload/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/Intersection Objects Lazyload/index.html",
     "topics": [
       "javascript"
     ],
@@ -2583,7 +2583,7 @@
     "title": "Local Storage",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Local Storage/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/Local Storage/index.html",
     "topics": [
       "javascript"
     ],
@@ -2600,7 +2600,7 @@
     "title": "Reloj",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Reloj/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/Reloj/index.html",
     "topics": [
       "javascript"
     ],
@@ -2617,7 +2617,7 @@
     "title": "Texturizador",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Texturizador/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/Texturizador/index.html",
     "topics": [
       "javascript"
     ],
@@ -2634,7 +2634,7 @@
     "title": "Uso de Cookies",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Uso de Cookies/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/Uso de Cookies/index.html",
     "topics": [
       "javascript"
     ],
@@ -2651,7 +2651,7 @@
     "title": "Web Paint",
     "level": "JavaScript Master",
     "type": "ejercicio",
-    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/EJERCICIOS/Web Paint/index.html",
+    "path": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Ejercicios/Web Paint/index.html",
     "topics": [
       "javascript"
     ],
@@ -2668,7 +2668,7 @@
     "title": "Algorithm Visualizer",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Algorithm Visualizer/index.html",
+    "path": "JAVASCRIPT/Proyectos/Algorithm Visualizer/index.html",
     "topics": [
       "javascript",
       "algorithm visualizer"
@@ -2686,7 +2686,7 @@
     "title": "Appointment Scheduler",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Appointment Scheduler/index.html",
+    "path": "JAVASCRIPT/Proyectos/Appointment Scheduler/index.html",
     "topics": [
       "javascript",
       "appointment scheduler"
@@ -2705,7 +2705,7 @@
     "title": "Buscador de Peliculas",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Buscador de Peliculas/index.html",
+    "path": "JAVASCRIPT/Proyectos/Buscador de Peliculas/index.html",
     "topics": [
       "javascript",
       "buscador de peliculas"
@@ -2723,7 +2723,7 @@
     "title": "Data Analytics Studio",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Data Analytics Studio/index.html",
+    "path": "JAVASCRIPT/Proyectos/Data Analytics Studio/index.html",
     "topics": [
       "javascript",
       "data analytics studio"
@@ -2741,7 +2741,7 @@
     "title": "Finanzas APP",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Finanzas APP/index.html",
+    "path": "JAVASCRIPT/Proyectos/Finanzas APP/index.html",
     "topics": [
       "javascript",
       "finanzas app"
@@ -2759,7 +2759,7 @@
     "title": "GitHub Profile Explorer",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/GitHub Profile Explorer/index.html",
+    "path": "JAVASCRIPT/Proyectos/GitHub Profile Explorer/index.html",
     "topics": [
       "javascript",
       "github profile explorer"
@@ -2777,7 +2777,7 @@
     "title": "Inventory Manager",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Inventory Manager/index.html",
+    "path": "JAVASCRIPT/Proyectos/Inventory Manager/index.html",
     "topics": [
       "javascript",
       "inventory manager"
@@ -2795,7 +2795,7 @@
     "title": "Mini Ecommerce",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Mini Ecommerce/index.html",
+    "path": "JAVASCRIPT/Proyectos/Mini Ecommerce/index.html",
     "topics": [
       "javascript",
       "mini ecommerce"
@@ -2813,7 +2813,7 @@
     "title": "Notes Workspace",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Notes Workspace/index.html",
+    "path": "JAVASCRIPT/Proyectos/Notes Workspace/index.html",
     "topics": [
       "javascript",
       "notes workspace"
@@ -2831,7 +2831,7 @@
     "title": "Object-Oriented RPG",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Object-Oriented RPG/index.html",
+    "path": "JAVASCRIPT/Proyectos/Object-Oriented RPG/index.html",
     "topics": [
       "javascript",
       "object-oriented rpg"
@@ -2849,7 +2849,7 @@
     "title": "Offline Productivity PWA",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Offline Productivity PWA/index.html",
+    "path": "JAVASCRIPT/Proyectos/Offline Productivity PWA/index.html",
     "topics": [
       "javascript",
       "offline productivity pwa"
@@ -2867,7 +2867,7 @@
     "title": "Quiz Tecnico",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Quiz Tecnico/index.html",
+    "path": "JAVASCRIPT/Proyectos/Quiz Tecnico/index.html",
     "topics": [
       "javascript",
       "quiz tecnico"
@@ -2885,7 +2885,7 @@
     "title": "Spreadsheet Lite",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Spreadsheet Lite/index.html",
+    "path": "JAVASCRIPT/Proyectos/Spreadsheet Lite/index.html",
     "topics": [
       "javascript",
       "spreadsheet lite"
@@ -2903,7 +2903,7 @@
     "title": "Student Manager",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Student Manager/index.html",
+    "path": "JAVASCRIPT/Proyectos/Student Manager/index.html",
     "topics": [
       "javascript",
       "student manager"
@@ -2921,7 +2921,7 @@
     "title": "Tablero Kanban",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Tablero Kanban/index.html",
+    "path": "JAVASCRIPT/Proyectos/Tablero Kanban/index.html",
     "topics": [
       "javascript",
       "tablero kanban"
@@ -2959,7 +2959,7 @@
     "title": "OBJETOS Y DESESTRUCTURACION",
     "level": "JavaScript Junior",
     "type": "documentación",
-    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/OBJETOS Y DESESTRUCTURACION.md",
+    "path": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/apuntes/OBJETOS Y DESESTRUCTURACION.md",
     "topics": [
       "javascript",
       "objetos y desestructuracion"
@@ -2977,7 +2977,7 @@
     "title": "Calculator Pro",
     "level": "JavaScript Proyectos",
     "type": "proyecto",
-    "path": "JAVASCRIPT/PROYECTOS/Calculator Pro/index.html",
+    "path": "JAVASCRIPT/Proyectos/Calculator Pro/index.html",
     "topics": [
       "javascript",
       "calculator pro"
@@ -3479,7 +3479,7 @@
     "title": "01. Portafolio · Entorno inicial",
     "level": "HTML",
     "type": "proyecto",
-    "path": "HTML/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html",
+    "path": "HTML/Proyectos/Fundamentos/01-portafolio-entorno-inicial/index.html",
     "topics": [
       "portafolio",
       "vscode",
