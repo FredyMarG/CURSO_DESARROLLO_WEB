@@ -1,9 +1,9 @@
 /**
  * ==========================================================================
- * MOTOR DE EVALUACIONES PARA HTML Y CSS (Evaluaciones/evaluaciones.js)
+ * MOTOR DE EVALUACIONES PARA HTML (Evaluaciones/evaluaciones.js)
  * --------------------------------------------------------------------------
  * Propósito:
- *   Evalúa cuestionarios teóricos por nivel en `HTML y CSS/Evaluaciones/`,
+ *   Evalúa cuestionarios teóricos por nivel en `HTML/Evaluaciones/`,
  *   persiste resultados en `localStorage` (`hc_assessments`) y separa la
  *   acreditación teórica de la lista de evidencias prácticas obligatorias
  *   (`hc_practice_evidence`) necesarias para demostrar dominio real.
@@ -24,7 +24,7 @@
 "use strict";
 
 (function () {
-    const STORAGE_KEY = "hc_assessments"; // Clave dedicada para resultados teóricos en HTML y CSS.
+    const STORAGE_KEY = "hc_assessments"; // Clave dedicada para resultados teóricos en HTML.
     const EVIDENCE_KEY = "hc_practice_evidence"; // Clave separada para las 8 evidencias prácticas reales.
     const ANSWERS = {
         "m01-fundamentos": {
@@ -52,7 +52,7 @@
         if (!record) return; // Conserva el texto inicial si nunca se ha enviado la evaluación.
         const doneEvidence = Object.values(savedEvidence).filter(Boolean).length; // Cuenta evidencias marcadas.
         el.textContent = record.passed
-            ? `Aprobada (${record.score}/${record.total}) · Evidencias prácticas: ${doneEvidence}/8`
+            ? `Teoría aprobada (${record.score}/${record.total}) · Evidencias prácticas: ${doneEvidence}/8`
             : `Último intento: ${record.score}/${record.total} · Reintentar`; // Diferencia teoría de práctica.
     });
 
@@ -71,7 +71,7 @@
             }
             evidenceStatus.dataset.state = completed === evidenceBoxes.length ? "ok" : ""; // Resalta al completar 8/8.
             evidenceStatus.textContent = completed === evidenceBoxes.length
-                ? "Evidencias prácticas completadas (8/8). Junto con la evaluación teórica aprobada y el Proyecto 01 acreditas dominio."
+                ? "Evidencias prácticas completadas (8/8). Junto con la evaluación teórica aprobada y el Proyecto 01 puedes demostrar dominio del módulo 01; no acredita el nivel completo."
                 : `Evidencias prácticas completadas: ${completed}/${evidenceBoxes.length}. Completa todas en VS Code, Live Server y DevTools.`;
             try {
                 localStorage.setItem(EVIDENCE_KEY, JSON.stringify(state)); // Persiste el progreso práctico local.
@@ -117,7 +117,7 @@
         const passed = score >= config.minPass; // Comprueba si alcanza el mínimo aprobatorio teórico.
         feedback.dataset.state = passed ? "ok" : "error"; // Aplica estilo semántico verde o rojo.
         feedback.textContent = passed
-            ? `Evaluación teórica acreditada: ${score}/${total} aciertos. Completa también las 8 evidencias prácticas para acreditar dominio.`
+            ? `Evaluación teórica acreditada: ${score}/${total} aciertos. Completa también las 8 evidencias prácticas para demostrar dominio del módulo 01.`
             : `Resultado teórico: ${score}/${total} aciertos (necesitas al menos ${config.minPass}/${total}). Revisa las pistas y vuelve a intentarlo.`;
 
         try {
