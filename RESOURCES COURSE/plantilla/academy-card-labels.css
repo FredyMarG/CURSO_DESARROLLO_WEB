@@ -12,7 +12,8 @@
 }
 
 :root {
-    --hc-label-font: 'Outfit HC', system-ui, sans-serif; /* Pila tipográfica principal con respaldo del sistema. */
+    --academy-label-font: 'Outfit HC', system-ui, sans-serif; /* Fuente común de la academia. */
+    --hc-label-font: var(--academy-label-font); /* Pila tipográfica principal con respaldo del sistema. */
 }
 
 /* Cabecera de tarjeta: título a la izquierda y cápsula de nivel a la derecha. */
@@ -25,7 +26,7 @@
 }
 
 :is(.hc-card-title, .academy-card-title) {
-    font-family: var(--hc-label-font); /* Aplica la tipografía local unificada. */
+    font-family: var(--academy-label-font, var(--hc-label-font)); /* Aplica la tipografía local unificada. */
     font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
     color: #ffffff; /* Blanco de alto contraste sobre tarjetas oscuras. */
 }
@@ -45,7 +46,7 @@
 }
 
 :is(.hc-card-description, .academy-card-description) {
-    font-family: var(--hc-label-font); /* Mantiene coherencia tipográfica con la cabecera. */
+    font-family: var(--academy-label-font, var(--hc-label-font)); /* Mantiene coherencia tipográfica con la cabecera. */
     color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
 }
 
@@ -53,7 +54,7 @@
 :is(:is(.hc-card-label, .academy-card-label), .course-level, :is(.hc-badge, .academy-badge), :is(.hc-exercise-badge, .academy-exercise-badge)) {
     display: inline-block; /* Ajusta el contorno exactamente al texto. */
     flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
-    font-family: var(--hc-label-font) !important; /* Garantiza Outfit local en todas las insignias. */
+    font-family: var(--academy-label-font, var(--hc-label-font)) !important; /* Garantiza Outfit local en todas las insignias. */
     font-size: 0.85rem !important; /* Escala uniforme de etiqueta. */
     font-weight: 500 !important; /* Peso medio (500) diferenciado del título en negrita. */
     line-height: 1.4 !important; /* Centra verticalmente el texto dentro de la cápsula. */
