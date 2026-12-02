@@ -4,41 +4,28 @@
     {
       "curso": "Git y GitHub",
       "competencias": [
-        { "id": "git-basics", "tema": "Configuración, índice y commits", "doc": "GIT y GITHUB/Documentacion/apuntes/PRIMER REPOSITORIO.md", "ejercicio": "GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html", "estado": "verificado" },
-        { "id": "git-conflict-rescue", "tema": "Conflictos, stash, reset y reflog", "doc": "GIT y GITHUB/Documentacion/apuntes/DESHACER Y STASH.md", "ejercicio": "GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html", "proyecto": "GIT y GITHUB/Laboratorios/index.html", "estado": "verificado" },
-        { "id": "git-internals-ci", "tema": "Objetos internos, seguridad y GitHub Actions", "doc": "GIT y GITHUB/Documentacion/apuntes/FUNCIONAMIENTO INTERNO.md", "ejercicio": "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html", "estado": "verificado" }
-      ]
-    },
-    {
-      "curso": "HTML y CSS",
-      "competencias": [
-        { "id": "html-semantics", "tema": "Semántica, formularios nativos y accesibilidad", "doc": "HTML y CSS/Documentacion/apuntes/FORMULARIOS.md", "ejercicio": "HTML y CSS/Ejercicios/02. Formulario Semantico y Validacion/index.html", "proyecto": "HTML y CSS/PROYECTOS/DESIGN SYSTEM STUDIO/index.html", "estado": "verificado" },
-        { "id": "css-layout", "tema": "Flexbox, CSS Grid y Responsive", "doc": "HTML y CSS/Documentacion/apuntes/GRID.md", "ejercicio": "HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html", "proyecto": "HTML y CSS/PROYECTOS/ADMIN DASHBOARD/index.html", "estado": "verificado" },
-        { "id": "css-editorial", "tema": "Tipografía fluida clamp() y composición editorial", "doc": "HTML y CSS/Documentacion/apuntes/FUNCIONES_AVANZADAS.md", "ejercicio": "HTML y CSS/Ejercicios/08. Responsive Media y Clamp/index.html", "proyecto": "HTML y CSS/PROYECTOS/MAGAZINE EDITORIAL/index.html", "estado": "verificado" }
-      ]
-    },
-    {
-      "curso": "JavaScript Junior",
-      "competencias": [
-        { "id": "js-jr-pure", "tema": "Funciones puras, arrays y validación de rangos", "doc": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/ARRAYS_METHODS.md", "proyecto": "JAVASCRIPT/PROYECTOS/Student Manager/index.html", "estado": "verificado" },
-        { "id": "js-jr-obj-inv", "tema": "Objetos, desestructuración y reglas de negocio", "doc": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/OBJETOS Y DESESTRUCTURACION.md", "proyecto": "JAVASCRIPT/PROYECTOS/Inventory Manager/index.html", "estado": "verificado" },
-        { "id": "js-jr-oop", "tema": "POO, clases e invariantes", "doc": "JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/apuntes/POO.md", "proyecto": "JAVASCRIPT/PROYECTOS/Object-Oriented RPG/index.html", "estado": "verificado" }
-      ]
-    },
-    {
-      "curso": "JavaScript Mid",
-      "competencias": [
-        { "id": "js-mid-async", "tema": "Fetch, AbortController, caché y estados UI", "doc": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/TESTING Y ARQUITECTURA.md", "proyecto": "JAVASCRIPT/PROYECTOS/Buscador de Peliculas/index.html", "estado": "verificado" },
-        { "id": "js-mid-state", "tema": "Módulos, estado, validación temporal y seguridad", "doc": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/MODULOS ES Y ESTADO.md", "proyecto": "JAVASCRIPT/PROYECTOS/Finanzas APP/index.html", "estado": "verificado" },
-        { "id": "js-mid-algos", "tema": "Algoritmos de ordenamiento y búsqueda", "doc": "JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/apuntes/ASYNC Y AWAIT.md", "proyecto": "JAVASCRIPT/PROYECTOS/Algorithm Visualizer/index.html", "estado": "verificado" }
-      ]
-    },
-    {
-      "curso": "JavaScript Master",
-      "competencias": [
-        { "id": "js-mst-idb", "tema": "IndexedDB y arquitectura local-first", "doc": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/INDEXEDDB.md", "proyecto": "JAVASCRIPT/PROYECTOS/Notes Workspace/index.html", "estado": "verificado" },
-        { "id": "js-mst-parser", "tema": "Parser CSV y fórmulas sin eval()", "doc": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/APIS MODERNAS Y SEGURIDAD.md", "proyecto": "JAVASCRIPT/PROYECTOS/Spreadsheet Lite/index.html", "estado": "verificado" },
-        { "id": "js-mst-pwa", "tema": "Service Workers con alcance y caché aislados", "doc": "JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/apuntes/SERVICE WORKERS.md", "proyecto": "JAVASCRIPT/PROYECTOS/Offline Productivity PWA/index.html", "estado": "verificado" }
+        {
+          "id": "git-basics",
+          "tema": "Configuración, índice y commits",
+          "doc": "GIT y GITHUB/Documentacion/apuntes/PRIMER REPOSITORIO.md",
+          "ejercicio": "GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html",
+          "estado": "verificado"
+        },
+        {
+          "id": "git-conflict-rescue",
+          "tema": "Conflictos, stash, reset y reflog",
+          "doc": "GIT y GITHUB/Documentacion/apuntes/DESHACER Y STASH.md",
+          "ejercicio": "GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html",
+          "proyecto": "GIT y GITHUB/Laboratorios/index.html",
+          "estado": "verificado"
+        },
+        {
+          "id": "git-internals-ci",
+          "tema": "Objetos internos, seguridad y GitHub Actions",
+          "doc": "GIT y GITHUB/Documentacion/apuntes/FUNCIONAMIENTO INTERNO.md",
+          "ejercicio": "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
+          "estado": "verificado"
+        }
       ]
     }
   ]

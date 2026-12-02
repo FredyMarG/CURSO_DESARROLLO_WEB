@@ -2,7 +2,7 @@
  * ============================================================================
  * SELECTOR CRUZADO ENTRE CENTROS DE DOCUMENTACIÓN
  * Inyecta en .topbar una barra compacta para saltar directamente entre
- * HTML & CSS, JS Junior, JS Mid, JS Master y Node.js desde cualquier apunte.
+ * los centros activos desde cualquier apunte.
  * ============================================================================
  */
 (function () {
@@ -16,15 +16,9 @@
     const isJsNested = /\/JAVASCRIPT\/JAVASCRIPT (?:JUNIOR|MID|MASTER) LEVEL\//i.test(pathNorm);
     const toRoot = isJsNested ? '../../../' : '../../'; // Declara e inicializa variable local
 
-    // Catálogo ordenado de los 7 centros de documentación del curso con iconos locales SVG
+    // Catálogo de centros de documentación activos con iconos locales SVG
     const DOC_CENTERS = [
         { id: 'git',     label: '🔀 Git & GitHub', href: `${toRoot}GIT y GITHUB/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/git.svg`, match: /\/GIT y GITHUB\//i },
-        { id: 'html',    label: '🧱 HTML',         href: `${toRoot}HTML/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/html5.svg`, match: /\/HTML\//i },
-        { id: 'css',     label: '🎨 CSS',          href: `${toRoot}CSS/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/css3.svg`, match: /\/CSS\//i },
-        { id: 'junior',  label: '🌱 JS Junior',    href: `${toRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT JUNIOR LEVEL/i },
-        { id: 'mid',     label: '⚡ JS Mid',       href: `${toRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT MID LEVEL/i },
-        { id: 'master',  label: '🚀 JS Master',    href: `${toRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT MASTER LEVEL/i },
-        { id: 'node',    label: '🟢 Node.js',      href: `${toRoot}NODE/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/node.svg`, match: /\/NODE\//i }
     ];
 
     // Reemplaza el favicon de la pestaña por el logo oficial local de la documentación activa
