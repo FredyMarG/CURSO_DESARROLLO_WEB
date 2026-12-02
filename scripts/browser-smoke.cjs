@@ -253,6 +253,15 @@ async function visitCourse(visitGit) {
 
     // Los recorridos específicos de navegación, documentación y práctica se ejecutan en la suite Git.
     if (visitGit) await visitGit({ go, page, browser, frame, check, waitFor, navigate });
+    // El servidor de pruebas añade una segunda configuración sin modificar el portal publicado.
+    await go('/curso/index.html?fixture=registro&filter=prueba');
+    check('Reutilización del portal: filtro de curso generado', page().querySelector('[data-filter="prueba"]').classList.contains('active'));
+    check('Reutilización del portal: menú generado', Boolean(page().querySelector('[data-jump="prueba"]')));
+    check('Reutilización del portal: proyecto y ejercicio con rutas ajenas a su identificador',
+      links().length === 3 && links().every(link => linkPath(link).includes('/plantilla/')));
+    page().querySelector('[data-filter="git"]').click();
+    check('Reutilización del portal: Git excluye las fichas del curso temporal',
+      links().length > 0 && links().every(link => linkPath(link).includes('/GIT y GITHUB/')));
     await pending(100);
   } catch (error) {
     failure = error.message;
@@ -262,7 +271,7 @@ async function visitCourse(visitGit) {
 
 async function serve(request, response, failures) {
   try {
-    const { pathname } = new URL(request.url, 'http://localhost');
+    const { pathname, searchParams } = new URL(request.url, 'http://localhost');
     if (pathname === HARNESS) {
       response.setHeader('Content-Type', TYPES['.html']);
       response.end('<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">' +
@@ -284,10 +293,15 @@ async function serve(request, response, failures) {
       throw new Error('Ruta fuera del repositorio');
     }
     const ext = path.extname(file).toLowerCase();
-    const body = ext === '.html'
+    let body = ext === '.html'
       ? (await readFile(file, 'utf8')).replace(/<head\b[^>]*>/i, head =>
         head + '<script>(' + capturePageErrors.toString() + ')()</script>')
       : await readFile(file);
+    // Sirve datos sintéticos solo en el proceso de prueba y mantiene intactos los motores reales.
+    if (relative === 'index.html' && searchParams.get('fixture') === 'registro') {
+      body = body.replace(/(<script src="[^"]+course-registry\.js" defer><\/script>)/,
+        '$1<script src="scripts/fixtures/portal-registry.js" defer></script>');
+    }
     response.setHeader('Content-Type', TYPES[ext] || 'application/octet-stream');
     response.end(body);
   } catch (error) {

@@ -49,3 +49,4 @@ Node.js se utiliza exclusivamente como herramienta interna de pruebas en esta et
 - [Tareas vigentes](Documentacion/Gestion/TAREAS.md)
 - [Decisiones](Documentacion/Gestion/DECISIONES.md)
 - [Auditorías](Documentacion/Gestion/AUDITORIAS.md)
+- [Infraestructura universal e inventario](Documentacion/Gestion/INFRAESTRUCTURA_UNIVERSAL.md)

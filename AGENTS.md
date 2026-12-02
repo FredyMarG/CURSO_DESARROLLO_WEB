@@ -70,4 +70,5 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 - Antes de crear un componente CSS, JavaScript, fuente, icono o plantilla nueva, comprobar si ya existe en `RESOURCES COURSE/` (`assets/`, `plantilla/`, `academy/`, `portal/`) y reutilizarlo.
 - Si hace falta una mejora general, actualizar el componente compartido en `RESOURCES COURSE/` y validar sus consumidores (`GIT y GITHUB`, `HTML`, `CSS`, `JAVASCRIPT`, `NODE` y portal); solo mantener dentro de cada curso los simuladores, datos y contenidos pedagógicos particulares.
 - Prohibido duplicar hojas CSS, fuentes, iconos o controladores generales para cambiar únicamente nombres, textos o colores (`data-tech` en `tech-themes.css`).
+- Consultar el [inventario y contrato vigente del portal](Documentacion/Gestion/INFRAESTRUCTURA_UNIVERSAL.md) antes de trasladar recursos o incorporar consumidores.
 

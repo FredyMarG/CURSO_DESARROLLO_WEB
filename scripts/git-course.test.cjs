@@ -530,7 +530,7 @@ test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => 
     const root = path.join(__dirname, '..'); // Localiza la raíz a partir del archivo de prueba.
     const read = file => fs.readFileSync(path.join(root, file), 'utf8'); // Carga texto UTF-8.
     const catalog = JSON.parse(read('RESOURCES COURSE/academy/catalog.json')); // Catálogo educativo oficial.
-    const portal = read('RESOURCES COURSE/portal/app.js'); // Catálogo visible del buscador.
+    const portal = read('RESOURCES COURSE/portal/course-registry.js'); // Datos de las tarjetas visibles en el buscador.
     const hud = read('GIT y GITHUB/Recursos/JS/git-hud.js'); // Secuencia de navegación.
     // Cada ruta identifica una actividad independiente de las ampliaciones recientes.
     const activities = [

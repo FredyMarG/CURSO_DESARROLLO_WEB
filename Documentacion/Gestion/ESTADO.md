@@ -628,3 +628,8 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - Suites Node.js: `validators.test.cjs` (**`15/15`** fuera de sandbox; `14/15` en sandbox por `EPERM` de `symlink` Windows), `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `html-course.test.cjs` (**`5/5`**), `git-labs.test.cjs` (**`46/46`** fuera de sandbox).
   - `node scripts/git-pilot-audit.cjs`: **`132` archivos**, `affected: 0`.
   - `node scripts/browser-smoke.cjs --git --htmlcss`: **`1391/1391`** comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes, reflujo `320`–`1920` px y `0` superposición).
+# Ejecución de infraestructura universal V1.0 (2026-12-02)
+
+IA ejecutora y técnica. Base local `a3ffe736031ad029369f92715d4beabb605474f9`, árbol limpio y rama `main`. Remoto verificado `ecbd06e5a9b0875ca850e89257c5168c083454d2`. Ambos historiales se integraron en `1235ab71bdb1a0ff5334ff3d9203edead6e67988`. Puntos de recuperación locales `restore-pre-centralizacion` y `restore-pre-separacion`.
+
+El piloto Git continúa como único curso activo. La ejecución remota 46847765776 falló sobre la base remota. La cobertura obligatoria para el cierre universal continúa abierta. Véanse el [contrato e inventario](INFRAESTRUCTURA_UNIVERSAL.md) y las evidencias de `IU-001` a `IU-004` en [auditorías](AUDITORIAS.md).

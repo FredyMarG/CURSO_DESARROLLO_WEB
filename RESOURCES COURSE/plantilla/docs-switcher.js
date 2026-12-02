@@ -11,18 +11,20 @@
     const topbar = document.querySelector('.topbar'); // Declara e inicializa variable local
     if (!topbar || topbar.querySelector('.docs-switcher')) return; // Evalúa condición lógica
 
-    // Detecta el nivel de profundidad relativo hacia la raíz del repositorio
-    const pathNorm = decodeURIComponent(window.location.pathname).replace(/\\/g, '/'); // Declara e inicializa variable local
-    const isJsNested = /\/JAVASCRIPT\/JAVASCRIPT (?:JUNIOR|MID|MASTER) LEVEL\//i.test(pathNorm);
-    const toRoot = isJsNested ? '../../../' : '../../'; // Declara e inicializa variable local
-
-    // Catálogo de centros de documentación activos con iconos locales SVG
-    const DOC_CENTERS = [
-        { id: 'git',     label: '🔀 Git & GitHub', href: `${toRoot}GIT y GITHUB/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/git.svg`, match: /\/GIT y GITHUB\//i },
-    ];
+    // La URL del script identifica la raíz incluso en un subdirectorio de publicación o en file://.
+    const resourcesRoot = new URL('../', document.currentScript.src);
+    const academyRoot = new URL('../', resourcesRoot);
+    const courses = window.ACADEMY_PORTAL_REGISTRY?.navigation || []; // El lector puede abrirse sin centros registrados.
+    const DOC_CENTERS = courses.filter(course => course.group === 'courses' && course.docs?.href).map(course => ({
+        label: course.docs.label || course.title, // La etiqueta breve es opcional.
+        href: new URL(course.docs.href, academyRoot).href, // Conserva rutas con espacios y acentos.
+        icon: course.icons?.[0] ? new URL('assets/icons/' + course.icons[0], resourcesRoot).href : '',
+        theme: course.theme, // El tema puede compartirse entre varios cursos.
+    }));
 
     // Reemplaza el favicon de la pestaña por el logo oficial local de la documentación activa
-    const activeCenter = DOC_CENTERS.find((c) => c.match.test(pathNorm)); // Declara e inicializa variable local
+    const currentDirectory = new URL('.', location.href).href; // La búsqueda y el fragmento no afectan al centro activo.
+    const activeCenter = DOC_CENTERS.find(center => new URL('.', center.href).href === currentDirectory);
     if (activeCenter && activeCenter.icon) { // Evalúa condición lógica
         const iconLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Declara e inicializa variable local
         iconLink.type = 'image/svg+xml';
@@ -39,7 +41,7 @@
         master:  { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' },
         node:    { primary: '#10b981', secondary: '#34d399', onPrimary: '#070a13' }  // Verde Node.js
     };
-    const palette = THEME_BY_ID[activeCenter?.id] || THEME_BY_ID.node; // Declara e inicializa variable local
+    const palette = THEME_BY_ID[activeCenter?.theme] || THEME_BY_ID.node; // Conserva el tema de respaldo de la plantilla.
 
     // Aplica variables CSS de color y fuerza la misma tipografía ('Fira Code') en los números de índice
     const rootStyle = document.documentElement.style; // Declara e inicializa variable local
@@ -199,11 +201,11 @@
                 color: var(--primary) !important;
             }
             .md-body blockquote {
-                border-left-color: ${activeCenter?.id === 'html' ? '#f97316' : 'var(--primary)'} !important;
-                background: color-mix(in srgb, ${activeCenter?.id === 'html' ? '#f97316' : 'var(--primary)'} 10%, transparent) !important;
+                border-left-color: var(--primary) !important;
+                background: color-mix(in srgb, var(--primary) 10%, transparent) !important;
             }
             .md-body h2 {
-                color: ${activeCenter?.id === 'html' ? '#f97316' : 'var(--primary)'} !important;
+                color: var(--primary) !important;
             }
             .md-body th {
                 background: color-mix(in srgb, var(--primary) 14%, transparent) !important;
@@ -224,7 +226,7 @@
 
     DOC_CENTERS.forEach((center) => {
         const a = document.createElement('a'); // Declara e inicializa variable local
-        const isCurrent = center.match.test(pathNorm); // Declara e inicializa variable local
+        const isCurrent = center === activeCenter; // Solo el centro abierto recibe el estado activo.
         a.className = 'docs-switch-pill' + (isCurrent ? ' active' : '');
         a.href = encodeURI(center.href);
         a.textContent = center.label; // Actualiza texto plano en el DOM

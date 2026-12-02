@@ -4,6 +4,8 @@
 // Inventario de recursos activos; conserva rutas y claves históricas de progreso.
 const resources = [
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg","github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "Ruta del curso Git y GitHub",
     tag: "Índice",
@@ -11,6 +13,8 @@ const resources = [
     href: "GIT y GITHUB/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "01. Introducción y Configuración Git",
     tag: "Fundamentos",
@@ -19,6 +23,8 @@ const resources = [
     progressKey: "GIT y GITHUB/01. Introduccion y Configuracion/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "02. Primer Repositorio y Commits",
     tag: "Fundamentos",
@@ -27,6 +33,8 @@ const resources = [
     progressKey: "GIT y GITHUB/02. Primer Repositorio y Commits/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "03. Repositorios Remotos y GitHub",
     tag: "Fundamentos",
@@ -35,6 +43,8 @@ const resources = [
     progressKey: "GIT y GITHUB/03. Repositorios Remotos y GitHub/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "04. Ramas y Merge",
     tag: "Fundamentos",
@@ -43,6 +53,8 @@ const resources = [
     progressKey: "GIT y GITHUB/04. Ramas y Merge/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "05. Resolución de Conflictos",
     tag: "Intermedio",
@@ -51,6 +63,8 @@ const resources = [
     progressKey: "GIT y GITHUB/05. Resolucion de Conflictos/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "06. Deshacer Cambios y Stash",
     tag: "Intermedio",
@@ -59,6 +73,8 @@ const resources = [
     progressKey: "GIT y GITHUB/06. Deshacer Cambios y Stash/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "07. Rebase e Historial Limpio",
     tag: "Intermedio",
@@ -67,6 +83,8 @@ const resources = [
     progressKey: "GIT y GITHUB/07. Rebase e Historial Limpio/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "08. Pull Requests y Colaboración",
     tag: "Intermedio",
@@ -75,6 +93,8 @@ const resources = [
     progressKey: "GIT y GITHUB/08. Pull Requests y Colaboracion/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "09. Flujos de Trabajo y Versionado",
     tag: "Intermedio",
@@ -83,6 +103,8 @@ const resources = [
     progressKey: "GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "10. Git avanzado",
     tag: "Avanzado",
@@ -91,6 +113,8 @@ const resources = [
     progressKey: "GIT y GITHUB/10. Git Avanzado/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "11. Seguridad y buenas prácticas",
     tag: "Avanzado",
@@ -99,6 +123,8 @@ const resources = [
     progressKey: "GIT y GITHUB/11. Seguridad y Buenas Practicas/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "12. GitHub Actions y CI/CD",
     tag: "Avanzado",
@@ -107,6 +133,8 @@ const resources = [
     progressKey: "GIT y GITHUB/12. GitHub Actions y CI/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "13. Funcionamiento interno de Git",
     tag: "Avanzado",
@@ -115,6 +143,8 @@ const resources = [
     progressKey: "GIT y GITHUB/13. Funcionamiento Interno/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg","github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "Documentación Completa Git y GitHub",
     tag: "13 Guías MD",
@@ -122,6 +152,8 @@ const resources = [
     href: "GIT y GITHUB/Documentacion/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "01. Configuración de Git",
     tag: "Git · Principiante",
@@ -129,6 +161,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "02. Dominio del staging area",
     tag: "Git · Principiante",
@@ -136,6 +170,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "03. Simulador Terminal Git",
     tag: "Git",
@@ -143,6 +179,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "04. Archivos ignorados y rastreados",
     tag: "Git · Intermedio",
@@ -150,6 +188,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "05. Fetch, pull y push",
     tag: "Git · Intermedio",
@@ -157,6 +197,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "06. Comparación de versiones",
     tag: "Git · Intermedio",
@@ -164,6 +206,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "08. Estrategias de merge",
     tag: "Git · Intermedio",
@@ -171,6 +215,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/07-estrategias-de-merge/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "09. Ramas divergentes",
     tag: "Git · Intermedio",
@@ -178,6 +224,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/08-ramas-divergentes/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "10. Resolución de conflictos",
     tag: "Git",
@@ -185,6 +233,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "11. Rechazo de push",
     tag: "Git · Intermedio",
@@ -192,6 +242,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/10-rechazo-de-push/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "12. Recuperación con stash, reset y reflog",
     tag: "Git",
@@ -199,6 +251,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "13. Rebase y preparación de pull requests",
     tag: "Git",
@@ -206,6 +260,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "14. Conventional Commits y SemVer",
     tag: "Git · Intermedio",
@@ -213,6 +269,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "16. Investigación con blame y grep",
     tag: "Git · Intermedio",
@@ -220,6 +278,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "17. Cherry-pick y Git bisect",
     tag: "Git",
@@ -227,6 +287,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "18. Protección de secretos",
     tag: "Git · Avanzado",
@@ -234,6 +296,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/16-proteccion-de-secretos/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "19. Diagnóstico de GitHub Actions",
     tag: "Git · Avanzado",
@@ -241,6 +305,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "20. Objetos internos de Git",
     tag: "Git · Avanzado",
@@ -248,6 +314,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/18-objetos-internos-de-git/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
     title: "21. Diagnóstico de staging, remoto y worktree",
     tag: "Git",
@@ -255,6 +323,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
     title: "07. Selección de fragmentos con Git", // Identifica la actividad en el portal y buscador.
     tag: "Git · Fundamentos", // Comunica tecnología y nivel.
@@ -262,6 +332,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html", // Destino relativo válido también sin conexión.
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
     title: "15. Revisión de cambios y Pull Request", // Identifica la actividad en el portal y buscador.
     tag: "Git · Intermedio", // Comunica tecnología y nivel.
@@ -269,6 +341,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html", // Destino relativo válido también sin conexión.
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
     title: "22. Bisect con revisiones no clasificables", // Identifica la actividad en el portal y buscador.
     tag: "Git · Avanzado", // Comunica tecnología y nivel.
@@ -276,6 +350,8 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html", // Destino relativo válido también sin conexión.
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // El filtro de práctica incluye las evaluaciones de cada nivel.
     title: "Evaluación de Fundamentos de Git", // Identifica el alcance del cuestionario antes de abrirlo.
     studyOrder: 7.5, // Cierra Fundamentos entre el reto 07 y el primer ejercicio de Intermedio.
@@ -284,6 +360,8 @@ const resources = [
     href: "GIT y GITHUB/Evaluaciones/fundamentos.html", // Abre la evaluación y conserva su clave de progreso existente.
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Mantiene la evaluación junto a las prácticas del portal.
     title: "Evaluación de Intermedio de Git", // Distingue esta entrada de Fundamentos y Avanzado.
     studyOrder: 15.5, // Cierra Intermedio entre el reto 15 y el primer ejercicio de Avanzado.
@@ -292,6 +370,8 @@ const resources = [
     href: "GIT y GITHUB/Evaluaciones/intermedio.html", // Enlace relativo que también funciona con la copia local del portal.
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Mantiene visible la evaluación tanto en el portal como en su filtro.
     title: "Evaluación integradora de Git", // Conserva el título usado por el buscador.
     studyOrder: 23, // Cierra la ruta Git después del reto 22.
@@ -300,6 +380,8 @@ const resources = [
     href: "GIT y GITHUB/Evaluaciones/avanzado.html", // Conserva el destino y la identidad histórica de la evaluación final.
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg","github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos",
     title: "Exhibición de Proyectos Git y GitHub",
     tag: "Proyecto Git",
@@ -307,6 +389,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos",
     title: "01. Repositorio personal",
     tag: "Proyecto Git",
@@ -314,6 +398,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos",
     title: "02. Inspector de .gitignore y Conventional Commits",
     tag: "Proyecto Git",
@@ -321,6 +407,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos",
     title: "03. Simulador de Git Flow",
     tag: "Proyecto Git",
@@ -328,6 +416,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos",
     title: "04. GitHub Team Collaboration Studio",
     tag: "Proyecto Git",
@@ -335,6 +425,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos",
     title: "05. Git Rescue Center",
     tag: "Proyecto Git",
@@ -342,6 +434,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos",
     title: "06. Flujo GitHub Completo",
     tag: "Proyecto Git",
@@ -349,6 +443,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html",
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos", // Determina el filtro que muestra la tarjeta.
     title: "07. Auditoría de integración continua", // Identifica la actividad en el portal y buscador.
     tag: "Proyecto Git", // Comunica tecnología y nivel.
@@ -356,6 +452,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html", // Destino relativo válido también sin conexión.
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos", // Determina el filtro que muestra la tarjeta.
     title: "08. Mantenimiento de múltiples versiones", // Identifica la actividad en el portal y buscador.
     tag: "Proyecto Git", // Comunica tecnología y nivel.
@@ -363,6 +461,8 @@ const resources = [
     href: "GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html", // Destino relativo válido también sin conexión.
   },
   {
+    courseId: "git", // Identifica el curso propietario sin depender de la ruta.
+    icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "git",
     title: "Centro de Laboratorios Git",
     tag: "Laboratorios",
@@ -372,7 +472,13 @@ const resources = [
 ];
 // Configuración de navegación visible; no registra cursos retirados.
 const navigation = [
-  { id: "git", group: "courses", step: "Paso 0", title: "Git y GitHub", desc: "Repos, ramas y PRs", icons: ["git.svg", "github.svg"] },
+  {
+    id: "git", group: "courses", area: "Herramientas y fundamentos", step: "Paso 0",
+    title: "Git y GitHub", heading: "Git y GitHub Profesional — Control de Versiones",
+    desc: "Repos, ramas y PRs", icons: ["git.svg", "github.svg"],
+    docs: { href: "GIT y GITHUB/Documentacion/index.html", label: "🔀 Git & GitHub" }, // Centro activo y etiqueta de selección.
+    theme: "git", // Selecciona la paleta del lector de documentación.
+  },
   { id: "ejercicios", group: "general", step: "Práctica", title: "Ejercicios", desc: "Retos reales paso a paso", uiSvg: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7.5 15h9"/></svg>' },
   { id: "proyectos", group: "general", step: "Portafolio", title: "Proyectos", desc: "Componentes y webs reales", uiSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>' },
 ];

@@ -136,3 +136,7 @@ La demostración de M07 concluye con la inspección del historial local. El apun
 ## Reinicio controlado — 2026-12-02
 
 Por decisión del propietario, Git y GitHub queda como único curso activo. Se suspende la migración anterior y se conserva el Estándar Maestro V1.0. Los registros previos son históricos; no autorizan reconstruir otros cursos. Se conserva Node.js únicamente como herramienta interna de pruebas. No se reescribe el historial.
+
+## Registro del portal y centros activos (2026-12-02)
+
+`IU-003`. El portal filtra mediante `courseId` y obtiene los cursos y centros activos de `course-registry.js`, cargado como script clásico. El catálogo JSON conserva las responsabilidades pedagógicas que valida Node.js. Las rutas, claves de progreso y contenido de Git se mantienen. La prueba de un segundo registro se inyecta desde el servidor de pruebas y queda fuera del portal publicado. Véase [el contrato](INFRAESTRUCTURA_UNIVERSAL.md).

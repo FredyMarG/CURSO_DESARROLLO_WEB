@@ -526,3 +526,10 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Migración física a `HTML/` (`15` módulos) y `CSS/` (`24` módulos):** trasladados módulos, ejercicios, proyectos y apuntes CSS y HTML, generados `docs-data.js`, actualizados portal, menú lateral (`9` accesos), catálogo (`196` entradas, `0` errores/advertencias) y pruebas (`1391/1391` en Chrome).
 - [x] **Retirada limpia de `HTML y CSS/`:** verificados `0` enlaces rotos y `0` regresiones en `GIT y GITHUB/`.
 - [ ] **Siguiente fase curricular (pendiente de aprobación):** iniciar Módulo `02` de `HTML/` y posteriormente Módulo `01` de `CSS/` tras auditoría de ChatGPT.
+
+## Infraestructura universal V1.0
+
+- [x] `IU-001` Conservar los commits local y remoto. Integración sin conflictos en `1235ab7`, con etiquetas de recuperación locales.
+- [x] `IU-002` Eliminar 46 referencias rotas. Retirado el controlador de ejercicios sin consumidores y actualizado el validador para comprobar las rutas del registro. Quedaron dos advertencias de ejemplos.
+- [x] `IU-003` Derivar filtros, grupos y centros activos del registro. La prueba del portal incluye configuración temporal y mantiene 1.369 comprobaciones de Chrome en total.
+- [ ] `IU-004` Completar contrato de curso, inventario por consumidor, navegación universal, plantillas y motores. Instanciar un itinerario temporal y comprobar las interfaces, el progreso y la reanudación. Ejecutar cobertura manual y offline restante, y verificar la CI del SHA de cierre antes de congelar V1.0.
