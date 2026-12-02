@@ -1108,3 +1108,8 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
   - **JS compartido (`RESOURCES COURSE/academy/`):** creados `course-hud.js` y `course-resume.js`; migrados los 21 HTML de `HTML y CSS/` directamente a `RESOURCES COURSE/` y eliminados los 5 adaptadores obsoletos de `HTML y CSS/Recursos/`.
   - **Plantillas y guía maestra:** eliminado CDN de Google Fonts en `modulo-template.html`, actualizado `curso-index-template.html`, consolidada `RESOURCES COURSE/plantilla/README.md` y añadida la regla permanente §11 en `AGENTS.md`.
 - **Prueba real de reutilización (`html-course.test.cjs`):** verificada la creación temporal de un módulo ficticio `data-tech="js"` con cero CSS propio y cero dependencias hacia carpetas particulares de cursos.
+
+
+## Auditoría del reinicio — 2026-12-02
+
+IA auditora y ejecutora: ChatGPT. Base revisada `800de02`, CI 46845350399 fallida. RESET-01 enlaces pendientes; RESET-02 y RESET-03 configuración CI ajustada en `a31dc84`, verificación pendiente; RESET-04 README actualizado; RESET-05 estado actualizado; RESET-06 backlog vigente actualizado. Catálogo `2ece3d7` y portal `2ad50df` implementados. No se declara cierre técnico sin CI y navegador. Evidencias anteriores conservadas como históricas.

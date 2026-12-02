@@ -131,3 +131,8 @@ La demostración de M07 concluye con la inspección del historial local. El apun
 
 - **Decisión:** dividir el bloque combinado `HTML y CSS/` en dos cursos independientes: `HTML/` (`15` módulos, acento `#f97316`, clave de reanudación `html_last_module`) y `CSS/` (`24` módulos, acento `#38bdf8`, clave `css_last_module`), adaptando el portal principal (`index.html`, `portal/app.js`, `portal/style.css`), `docs-switcher.js`, `academy-docs.css`, `catalog.json`, `validate-catalog.cjs` y la batería de pruebas, y eliminando `HTML y CSS/` únicamente tras comprobar `0` enlaces rotos.
 - **Módulos posteriores:** se conserva íntegro todo el material previo en `CSS/` y `HTML/Ejercicios/` hasta su reconstrucción gradual, sin iniciar aún el Módulo `02` de `HTML` ni el Módulo `01` de `CSS`.
+
+
+## Reinicio controlado — 2026-12-02
+
+Por decisión del propietario, Git y GitHub queda como único curso activo. Se suspende la migración anterior y se conserva el Estándar Maestro V1.0. Los registros previos son históricos; no autorizan reconstruir otros cursos. Se conserva Node.js únicamente como herramienta interna de pruebas. No se reescribe el historial.

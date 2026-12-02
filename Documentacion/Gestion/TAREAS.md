@@ -1,5 +1,22 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## Plan vigente — reinicio controlado (2026-12-02)
+
+- [x] Retirar cursos antiguos del árbol activo.
+- [x] Ajustar configuración CI (`a31dc84`), pendiente verificar ejecución.
+- [x] Limpiar catálogo (`2ece3d7`).
+- [x] Limpiar portal (`2ad50df`), pendiente verificar navegador.
+- [x] Actualizar documentación de gestión.
+- [ ] Depurar Resources y referencias obsoletas.
+- [ ] Verificar respaldo recuperable.
+- [ ] Validar Git sin regresiones y CI del SHA exacto.
+- [ ] Demostrar reutilización de plantilla maestra y cerrar infraestructura V1.0.
+
+Las tareas históricas de cursos retirados quedan fuera del backlog activo. No se inicia su reconstrucción en esta fase.
+
+## Archivo histórico (no representa el estado vigente)
+
+
 ## Fase inmediata (Consolidación de gestión y documentación)
 - [x] Línea base completa ejecutada sobre `b82a582`
 - [x] Completar `AGENTS.md`

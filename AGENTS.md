@@ -6,8 +6,8 @@ La prioridad absoluta es la comprensión técnica, la progresión pedagógica (`
 
 ## 2. Curso piloto y alcance autorizado
 - **Curso oficial de referencia:** `GIT y GITHUB`. Ningún cambio estructural debe imponerse sobre otros cursos hasta que `GIT y GITHUB` sea validado y aprobado por fases.
-- **Exclusión obligatoria:** no modificar `NODE/` ni sus documentos, pruebas o aplicaciones.
-- **Tecnologías permitidas:** HTML5, CSS3, JavaScript Vanilla, Node.js, Git y GitHub. No introducir frameworks ni dependencias innecesarias.
+- **Alcance vigente:** únicamente Git y GitHub y su infraestructura compartida. No crear ni reconstruir otros cursos hasta cerrar la infraestructura V1.0 y recibir autorización para la siguiente etapa. Node.js solo se utiliza como herramienta interna de validación.
+- **Tecnologías de infraestructura permitidas:** HTML5, CSS3, JavaScript Vanilla, Git y GitHub; Node.js para validadores internos. No introducir frameworks ni dependencias innecesarias.
 
 ## 3. Sistema centralizado de gestión y roles entre IAs
 Toda coordinación entre **ChatGPT** y **Antigravity** se registra en `Documentacion/Gestion/`:

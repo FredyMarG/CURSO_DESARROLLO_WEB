@@ -1,5 +1,18 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Estado vigente — reinicio controlado (2026-12-02)
+
+Git y GitHub es el único curso activo. Su cierre pedagógico previo se conserva; la infraestructura posterior al reinicio requiere nueva validación técnica. No se reabren componentes aprobados sin regresión demostrada. Estándar Maestro V1.0 permanece fijo.
+
+- CI ajustada: `a31dc84`.
+- Catálogo activo: 47 entradas (`2ece3d7`).
+- Portal: 50 recursos conservados (`2ad50df`); el inventario del portal y el catálogo tienen alcances distintos.
+- Validación integral y respaldo recuperable: pendientes de comprobación.
+- No iniciar otros cursos.
+
+## Archivo histórico (no representa el estado vigente)
+
+
 - **Commit de referencia de ampliaciones:** `1ef93b9` (CI exitosa; auditoría integral pendiente).
 - **Rama activa:** `main`, única rama de trabajo según D-001.
 - **Curso en foco:** Git y GitHub. Los resultados de H-067 a H-080 están en [AUDITORIAS.md](AUDITORIAS.md) y el [inventario](INVENTARIO_GIT.md). La retirada de Python ya cuenta con aprobación técnica.
