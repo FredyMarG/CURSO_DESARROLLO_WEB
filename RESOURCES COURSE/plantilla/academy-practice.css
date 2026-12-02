@@ -4,7 +4,7 @@
  * (naranja #f97316 para HTML y azul #38bdf8 para CSS). Comentada línea por línea.
  */
 
-@import url("academy-card-labels.css");
+/* La hoja de etiquetas se carga antes de esta hoja desde el adaptador del curso. */
 
 /* Variables estructurales base compartidas entre fichas, laboratorios y evaluaciones. */
 body:is(.hc-practice-ui, .academy-practice-ui) {
@@ -15,7 +15,7 @@ body:is(.hc-practice-ui, .academy-practice-ui) {
     --hc-ink: #f8fafc; /* Color principal de texto claro. */
     --hc-muted: #cbd5e1; /* Color secundario para descripciones e instrucciones. */
     color: var(--hc-ink); /* Aplica texto claro predeterminado. */
-    font-family: var(--hc-label-font); /* Aplica Outfit local en toda la vista. */
+    font-family: var(--academy-label-font, var(--hc-label-font)); /* Aplica Outfit local en toda la vista. */
     box-sizing: border-box; /* Incluye rellenos dentro del ancho máximo. */
     margin: 0; /* Elimina margen por defecto del navegador. */
     padding: 24px 24px 96px; /* Reserva margen superior, lateral e inferior para el HUD flotante. */
