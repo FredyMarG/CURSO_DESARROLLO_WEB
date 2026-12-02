@@ -13,7 +13,7 @@
  *
  * Dependencias y almacenamiento:
  *   - `localStorage`: usa la clave declarada en `data-course-resume-key` o
- *     `hc_last_module` por defecto para conservar compatibilidad previa.
+ *     una clave independiente derivada de `data-course-id`.
  * ==========================================================================
  */
 
@@ -21,7 +21,9 @@
 
 (function () {
     const body = document.body; // Referencia al cuerpo del documento actual.
-    const storageKey = body?.dataset?.courseResumeKey || "hc_last_module"; // Clave configurable en localStorage.
+    const courseId = body?.dataset?.courseId; // Identificador estable y exclusivo del curso.
+    const storageKey = body?.dataset?.courseResumeKey || (courseId ? `academy_${courseId}_last_module` : ""); // Aísla el historial por curso.
+    if (!storageKey) return; // Evita compartir accidentalmente progreso entre cursos sin configurar.
     const moduleLabel = body?.dataset?.courseModule || body?.dataset?.hcModule || ""; // Título legible del módulo.
 
     if (moduleLabel) {
