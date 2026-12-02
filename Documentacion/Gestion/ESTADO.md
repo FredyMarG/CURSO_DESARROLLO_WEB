@@ -1,14 +1,14 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-## Estado vigente — Curso completo de HTML5 validado técnicamente (2026-12-02)
+## Estado vigente — Curso HTML5 en validación final (2026-12-02)
 
-**INFRAESTRUCTURA UNIVERSAL + CURSOS GIT Y GITHUB Y HTML5 COMPLETOS Y VALIDADOS EN SU ALCANCE TÉCNICO Y AUTOMATIZADO** sobre `main`. No se ha iniciado `CSS` ni ningún otro curso posterior.
+**INFRAESTRUCTURA UNIVERSAL Y GIT APROBADOS; HTML5 EN VALIDACIÓN FINAL** sobre `main`. La CI de `d98ca34` (run `46992298929`) aprobó ambos recorridos Chrome y frontend Windows/Ubuntu, pero la suite HTML de laboratorios no inició por una ruta fija de Windows. Se corrigió la detección del navegador; queda pendiente la CI del nuevo commit. No se ha iniciado `CSS` ni ningún otro curso posterior.
 
 - **Cursos activos:**
   - `GIT y GITHUB/`: `13` módulos, `13` guías, `22` ejercicios, `12` laboratorios, `8` proyectos, `3` evaluaciones (**Curso aprobado**).
   - `HTML/`: `15` módulos (`Fundamentos` 01–05, `Intermedio` 06–10, `Avanzado` 11–15), `15` guías Markdown (`docs-data.js` offline), `15` ejercicios interactivos con vista previa aislada y pistas en `4` niveles, `15` laboratorios reales, `4` proyectos con soluciones conformes a sus rúbricas (`12` páginas validadas en Nu Html Checker con `0` errores) y `3` evaluaciones integrales.
 - **Infraestructura consolidada (`RESOURCES COURSE/`):** `1` hoja CSS (`css/academy.css`, con `padding: 20px` y esquinas redondeadas en la barra lateral del portal, scrollbar raíz naranja `#f97316` en HTML y estilos completos en `ejercicio-template`/`assessment`), `5` scripts JS (`academy.js` sin montar `.acad-drawer` fuera de vistas `panel`, `slides.js`, `documentation.js`, `portal.js`, `docs-data-generator.js`), `3` archivos de configuración (`courses.js`, `catalog.json` con `84` entradas, `coverage-matrix.json`), `4` plantillas maestras y `assets/`.
-- **Validación integral actual:** `121/121` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `html-course`, `git-labs`, `html-labs`), `1.427/1.427` comprobaciones Chrome para Git + portal + plantillas, `493/493` comprobaciones Chrome para HTML5 (`320`–`1920` px), `0` errores en `check-links.cjs` (`246` archivos, `1.824` refs), `validate-catalog.cjs` (`84` entradas, `0` errores y `0` advertencias), `check-frontend-syntax.cjs` (`56` JS, `17` JSON, `0` errores) y `git-pilot-audit.cjs` (`affected: 0`).
+- **Validación local registrada anteriormente:** `121/121` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `html-course`, `git-labs`, `html-labs`), `1.427/1.427` comprobaciones Chrome para Git + portal + plantillas, `493/493` comprobaciones Chrome para HTML5 (`320`–`1920` px), `0` errores en `check-links.cjs` (`246` archivos, `1.824` refs), `validate-catalog.cjs` (`84` entradas, `0` errores y `0` advertencias), `check-frontend-syntax.cjs` (`56` JS, `17` JSON, `0` errores) y `git-pilot-audit.cjs` (`affected: 0`).
 - **Pendientes externos / manuales del propietario (`HTML-A05`):** audición física con lector de pantalla real (Narrador/NVDA) y despliegue real en GitHub Pages con URL pública.
 - **Estándar aplicado:** Estándar Maestro de Calidad; sin iniciar `CSS` hasta recibir autorización explícita.
 

@@ -2,6 +2,8 @@
 
 ## Revisión de conformidad del curso HTML (2026-12-02)
 
+- [ ] **HTML-A05 · CI multiplataforma:** corregida la ruta fija de Chrome en `html-labs.test.cjs` reutilizando `findBrowser()` de `browser-smoke.cjs`; pendiente confirmar ejecución remota de las 18 pruebas en el nuevo commit.
+
 - [x] **HTML-A01** · Sustituir las reglas JSON inválidas de los 15 editores y exigir comprobaciones DOM para registrar la práctica. Se añadieron pruebas en Chrome para los solucionarios y entradas incorrectas.
 - [x] **HTML-A02** · Vincular las variables visuales de las presentaciones con el acento de HTML en la hoja común. Se añadió una comprobación del color aplicado a la barra.
 - [x] **HTML-A03** · Alinear las explicaciones de Internet, DNS, HTTP y HTTPS de la primera presentación con su apunte y regenerar los datos offline.

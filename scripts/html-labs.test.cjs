@@ -12,6 +12,8 @@ const { join, resolve, sep } = require('node:path');
 const { tmpdir } = require('node:os');
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
+// Reutiliza la búsqueda multiplataforma y el ajuste BROWSER_BIN del recorrido general.
+const { findBrowser } = require('./browser-smoke.cjs');
 
 // Compone los archivos educativos tal como se guardan en el editor.
 function document(body, head = '<title>Práctica HTML</title>') {
@@ -50,6 +52,8 @@ const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQ
 const root = resolve(__dirname, '..');
 
 test('Prácticas locales HTML 01–15 en Chrome', { timeout: 90000 }, async (suite) => {
+    // Resuelve el ejecutable antes de abrir el servidor o crear un perfil temporal.
+    const browser = findBrowser();
     const requests = [];
     const server = createServer(async (request, response) => {
         const url = new URL(request.url, 'http://127.0.0.1');
@@ -76,7 +80,7 @@ test('Prácticas locales HTML 01–15 en Chrome', { timeout: 90000 }, async (sui
     const temporaryRoot = await realpath(tmpdir());
     const profile = await mkdtemp(join(temporaryRoot, 'curso-html-labs-'));
     // Usa un perfil independiente y restringe la resolución externa durante las prácticas.
-    const chrome = spawn(process.env.BROWSER_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe', [
+    const chrome = spawn(browser, [
         '--headless', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0',
         '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--user-data-dir=' + profile, 'about:blank',
     ], { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });

@@ -590,7 +590,12 @@ async function main() {
   }
 }
 
-main().catch(error => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
+// Comparte la detección del navegador sin iniciar el recorrido al importar este archivo.
+module.exports = { findBrowser };
+// Solo ejecuta el recorrido cuando Node recibe este archivo como programa principal.
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error.message); // Informa el motivo real del fallo al operador.
+    process.exitCode = 1; // Conserva el fallo como resultado de CI.
+  });
+}
