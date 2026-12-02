@@ -102,7 +102,7 @@ function enviarJson(req, res, status, data) {
 }
 
 // Secciones y archivos explícitamente permitidos para lectura estática del curso
-const COURSE_SECTIONS = new Set(['GIT y GITHUB', 'HTML y CSS', 'JAVASCRIPT', 'NODE', 'RESOURCES COURSE']);
+const COURSE_SECTIONS = new Set(['GIT y GITHUB', 'HTML', 'CSS', 'JAVASCRIPT', 'NODE', 'RESOURCES COURSE']);
 const TASKS_PATH = 'NODE/Proyectos/Tareas/';
 const TASKS_GUIDES = new Set(['Guia_Completa_Tareas.pdf', 'Guia_Completa_Tareas_new.pdf']);
 
