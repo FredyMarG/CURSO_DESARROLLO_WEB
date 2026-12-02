@@ -536,13 +536,12 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: evaluación integradora con solucionario separado', get('[data-git-solution]')?.open === false);
     checkNeighbors(activityPaths, activityPaths.length - 1, 'evaluación final');
     const nextCourse = get('.ej-hud a[title^="Siguiente:"]');
-    check('Git: la evaluación final continúa a CSS',
-        pathOf(nextCourse)?.endsWith('/CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html'));
+    check('Git: la evaluación final continúa a Proyectos de Git',
+        pathOf(nextCourse)?.endsWith('/GIT y GITHUB/Proyectos/index.html'));
     await navigate(() => nextCourse.click());
-    const backToGit = get('.ej-hud a[href$="/Evaluaciones/avanzado.html"]');
-    check('Git: CSS puede volver a la evaluación final', pathOf(backToGit) === activityPaths.at(-1));
-    await navigate(() => backToGit.click());
-    check('Git: el regreso abre la evaluación integradora', Boolean(get('[data-git-exercise="final"]')));
+    check('Git: el enlace abre el exhibidor de Proyectos', pathOf(get('.git-pill-btn')) !== null);
+    await go(activityPaths.at(-1));
+    check('Git: regreso a la evaluación integradora', Boolean(get('[data-git-exercise="final"]')));
     // Usa respuestas independientes del banco de datos para comprobar también la puntuación y las alternativas enseñadas.
     const attempts = {
         fundamentos: ['La versión del índice', 'git diff --staged', 'Las referencias descargadas',

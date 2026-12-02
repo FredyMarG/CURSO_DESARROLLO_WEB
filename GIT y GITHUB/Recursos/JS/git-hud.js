@@ -147,15 +147,9 @@
     // Solo ofrece Siguiente si la página actual pertenece al catálogo y existe otro elemento después.
     let nextItem = curIdx !== -1 && curIdx < list.length - 1 ? list[curIdx + 1] : null;
 
-    // Conecta el último proyecto de Git con el primero de HTML y CSS cuando no hay filtro exclusivo de Git.
-    if (!isExercise && curIdx === list.length - 1 && !isGitOnly) {
-        // La ruta relativa sale de la carpeta Git hacia el primer proyecto del curso siguiente.
-        nextItem = { path: '../CSS/Proyectos/ACCORDION MENU/SUMMARY-DETAILS/index.html', label: 'CSS: Accordion' };
-    }
-    // Conecta la evaluación final de Git con el primer ejercicio de HTML y CSS.
+    // Al cerrar el recorrido de ejercicios/evaluaciones, enlaza con la galería de proyectos integradores de Git.
     if (isExercise && curIdx === list.length - 1) {
-        // La evaluación final precede a la práctica del curso siguiente en el recorrido general.
-        nextItem = { path: '../CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' };
+        nextItem = { path: 'Proyectos/index.html', label: 'Proyectos Git' };
     }
 
     // Construye un enlace seguro del HUD usando textContent para evitar interpretación HTML.

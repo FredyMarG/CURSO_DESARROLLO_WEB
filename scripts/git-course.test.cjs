@@ -565,13 +565,11 @@ test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => 
 
 
 // Ejecuta los controladores reales del HUD con un DOM mínimo y verifica los destinos que producen.
-test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversible a HTML/CSS', () => {
+test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proyectos Git', () => {
     const vm = require('node:vm'); // Ejecuta los scripts de navegación sin dependencias externas.
     const root = path.join(__dirname, '..'); // Raíz física de los destinos.
     const git = 'GIT y GITHUB/'; // Prefijo de las páginas Git.
-    const hc = 'CSS/'; // Prefijo del curso siguiente.
     const source = fs.readFileSync(path.join(root, git, 'Recursos/JS/git-hud.js'), 'utf8');
-    const htmlSource = fs.readFileSync(path.join(root, hc, 'Ejercicios/html-ejercicios-hud.js'), 'utf8');
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
     const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
     const numbers = [...exerciseIndex.matchAll(/href="(?:Fundamentos|Intermedio|Avanzado)\/[^"]+\/index\.html"><span class="git-guide-number">(\d{2})\. <\/span>/g)];
@@ -582,7 +580,7 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
     assert.equal(routes.filter(route => route.includes('/Ejercicios/')).length, 22);
     assert.deepEqual(routes.filter(route => route.includes('/Evaluaciones/')).map(route => path.basename(route)),
         ['fundamentos.html', 'intermedio.html', 'avanzado.html']);
-    routes.push(hc + 'Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html');
+    routes.push(git + 'Proyectos/index.html');
     // El DOM simulado conserva los enlaces creados por el código real, sin sustituir su lógica.
     function render(page, script) {
         const links = [];
@@ -621,8 +619,8 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
         }));
     }
     // Valida cada acceso generado, incluyendo apuntes, índices, portal, anterior y siguiente.
-    routes.forEach((page, i) => {
-        const links = render(page, i === routes.length - 1 ? htmlSource : source);
+    routes.slice(0, -1).forEach((page, i) => {
+        const links = render(page, source);
         for (const link of links) {
             assert.ok(fs.existsSync(path.join(root, link.target)), page + ' -> ' + link.target);
             if (link.doc && page.startsWith(git)) assert.ok(fs.existsSync(path.join(root, git, 'Documentacion/apuntes', link.doc)), link.doc);
@@ -639,14 +637,14 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
 
 
 // Verifica también el enlace estático de respaldo, sin depender de que se ejecute el HUD.
-test('evaluación final ofrece un enlace HTML directo al primer ejercicio HTML/CSS', () => {
+test('evaluación final ofrece un enlace HTML directo a Proyectos de Git y GitHub', () => {
     const root = path.join(__dirname, '..'); // Raíz de la academia.
     const page = 'GIT y GITHUB/Evaluaciones/avanzado.html'; // Evaluación integradora.
     const source = fs.readFileSync(path.join(root, page), 'utf8'); // Lee su marcado real.
     const link = source.match(/class="git-assessment-next-primary" href="([^"]+)"/); // Captura la acción de continuación.
     assert.ok(link, 'Falta el enlace de continuación estático');
     const target = decodeURIComponent(new URL(link[1], 'https://local.invalid/' + encodeURI(page)).pathname.slice(1));
-    assert.equal(target, 'CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html');
+    assert.equal(target, 'GIT y GITHUB/Proyectos/index.html');
     assert.ok(fs.existsSync(path.join(root, target)));
 });
 
