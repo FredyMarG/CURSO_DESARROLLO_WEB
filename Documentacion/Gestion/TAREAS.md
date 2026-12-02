@@ -536,3 +536,4 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] `IU-005` Sustituir secuencias fijas y enlaces entre cursos retirados en la navegación de módulos. Comprobar en Chrome el anterior y siguiente de los 13 módulos de Git, incluidos los extremos y cambios de nivel.
 - [x] `IU-006` Consolidar las 33 hojas de estilos en `RESOURCES COURSE/css/academy.css`, actualizar 57 vistas y validar los ámbitos, los temas, el menú y los recursos locales en Chrome.
 - [x] `IU-007` Usar un lector Markdown común en Git y en la plantilla con datos locales. Conservar la prueba de plantilla y la cobertura compartida en CI.
+- [x] `IU-008` Derivar los apuntes de los 13 módulos desde el registro, admitir práctica declarativa y probar en Chrome el índice y la reanudación de la plantilla.

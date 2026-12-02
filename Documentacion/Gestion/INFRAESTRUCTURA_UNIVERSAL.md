@@ -25,6 +25,8 @@ Cada entrada del menú de cursos declara `id`, `group: "courses"`, `title`, `hea
 
 Para añadir un módulo al itinerario anterior/siguiente, declara `kind: "module"` y coloca su ficha en el orden de estudio. La página carga el registro antes de `course-polish.js`, que usa su URL real para encontrar la ficha y selecciona sus vecinos dentro del mismo `courseId`. El motor de diapositivas conserva las claves antiguas de Git mediante `data-git-module`. Los módulos nuevos pueden declarar una clave única y estable en `data-course-progress-key`. Llegar a la última lámina registra lectura y terminar el cuestionario conserva su puntuación.
 
+Cuando la ficha declara `docFile` y `docTitle`, el módulo y el índice del lector comparten esa asociación. Node.js contrasta cada nombre con el Markdown y los datos empaquetados. Las plantillas pueden declarar directamente `data-course-docs`, `data-course-docs-data` y `data-course-doc-file`. Para una práctica integrada, declara `data-course-practice` en un bloque con sus propias reglas de validación. El motor inserta el bloque entre el laboratorio y la evaluación.
+
 El navegador carga el registro con un script clásico antes de los consumidores. Esto permite abrir el portal y resolver los centros registrados sin una petición `fetch()`. La fixture de Chrome añade otro curso en memoria con identidad azul y tres fichas. Comprueba inclusión en el menú, filtro, pertenencia por identificador y aislamiento del filtro de Git. Las fichas apuntan a plantillas como destinos de navegación. Esta prueba se limita al registro y al portal.
 
 ## Inventario de familias y responsabilidades

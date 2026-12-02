@@ -10,11 +10,13 @@
     <script src="course-deck.js" defer></script>
     <script src="../academy/course-resume.js" defer></script>
 </head>
-<body class="course-page" data-tech="html">
+<body class="course-page" data-tech="html" data-course-id="plantilla">
     <!-- main identifica el contenido del índice. Las opciones de navegación quedan fuera del inventario. -->
     <main class="academy-portal-main">
         <header class="course-surface">
             <h1>Nombre del curso</h1>
+            <!-- El controlador revela este enlace cuando existe una visita registrada para el curso. -->
+            <a id="courseResumeLink" href="modulo-template.html" hidden>Continuar</a>
             <nav aria-label="Recursos de aprendizaje">
                 <a href="documentacion-template.html">Documentación</a>
                 <a href="ejercicio-template.html">Ejercicios</a>

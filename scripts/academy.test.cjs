@@ -7,6 +7,7 @@
 const assert = require('node:assert/strict'); // Falla si alguna vista vuelve a depender de una hoja retirada.
 const fs = require('node:fs'); // Lee los recursos publicados en su ubicación real.
 const path = require('node:path'); // Resuelve rutas desde cada HTML en Windows y Linux.
+const vm = require('node:vm'); // Evalúa archivos de datos clásicos sin depender de DOM ni HTTP.
 const test = require('node:test'); // Integra las comprobaciones con la suite de Node.js.
 const root = path.resolve(__dirname, '..'); // La prueba puede ejecutarse desde cualquier directorio.
 const sheet = path.join(root, 'RESOURCES COURSE', 'css', 'academy.css'); // Identifica la hoja de infraestructura.
@@ -40,4 +41,23 @@ test('los temas locales conservan su acento cromático', () => {
     for (const [tech, color] of Object.entries({ git: '#f05032', html: '#f97316', css: '#38bdf8', js: '#facc15', node: '#10b981' })) {
         assert.match(css, new RegExp(`data-tech="${tech}"[^{}]*\\{[^{}]*--tech-accent:\\s*${color}`, 'i'));
     }
+});
+
+test('cada módulo de Git vincula su apunte canónico y su contenido offline', () => {
+    const sharedRegistry = path.join(root, 'RESOURCES COURSE', 'portal', 'course-registry.js');
+    const gitDocs = path.join(root, 'GIT y GITHUB', 'Documentacion');
+    const context = vm.createContext({ window: {} }); // Separa ambos archivos de datos del proceso de pruebas.
+    vm.runInContext(read(sharedRegistry), context); // Carga el registro igual que un script clásico.
+    vm.runInContext(read(path.join(gitDocs, 'docs-data.js')), context); // Carga el paquete generado desde los apuntes originales.
+    const modules = context.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item => item.courseId === 'git' && item.kind === 'module');
+    const notes = new Set(); // Impide asignar el mismo apunte a dos módulos.
+    for (const module of modules) {
+        assert.ok(module.docFile && module.docTitle, `Faltan datos de la guía de ${module.href}`);
+        assert.ok(!notes.has(module.docFile), `Guía repetida ${module.docFile}`);
+        const markdown = read(path.join(gitDocs, 'apuntes', module.docFile)); // Valida el archivo de origen.
+        const packaged = context.window.DOCS_CONTENT[module.docFile]; // Acepta los saltos de línea propios de cada plataforma.
+        assert.ok(packaged?.replace(/\r\n/g, '\n') === markdown.replace(/\r\n/g, '\n'), `Paquete desactualizado para ${module.docFile}`);
+        notes.add(module.docFile);
+    }
+    assert.deepEqual([...notes].sort(), Object.keys(context.window.DOCS_CONTENT).sort()); // El registro cubre todo el paquete.
 });

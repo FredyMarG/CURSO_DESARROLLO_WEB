@@ -20,7 +20,10 @@
     <script src="../../RESOURCES%20COURSE/academy/course-resume.js" defer></script>
 </head>
 <!-- class="mode-presentation" inicia en vista de diapositivas (alternable a Modo Guía); data-tech selecciona el color (git, html, css, js, node). -->
-<body class="mode-presentation" data-tech="html" data-course-resume-key="html_last_module" data-course-module="01. Nombre del Módulo">
+<body class="mode-presentation" data-tech="html" data-course-id="plantilla"
+      data-course-module="01. Nombre del Módulo" data-course-path="modulo-template.html"
+      data-course-docs="documentacion-template.html" data-course-docs-data="docs-example.js"
+      data-course-doc-file="LECTURA LOCAL.md">
     <!-- Fondo animado estándar -->
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -194,7 +197,7 @@
                     <!-- spellcheck="false" evita subrayados ortográficos rojos sobre el código -->
                     <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px&quot;&gt;Listo para practicar&lt;/div&gt;</textarea>
                     <!-- title describe el iframe para lectores de pantalla y accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
             </div>
         </section>

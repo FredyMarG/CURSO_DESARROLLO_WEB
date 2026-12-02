@@ -272,6 +272,21 @@ async function visitCourse(visitGit) {
     check('Plantilla Markdown: estilos del lector y del selector',
       browser().getComputedStyle(page().querySelector('.layout')).display === 'grid' &&
       browser().getComputedStyle(page().querySelector('.docs-switcher')).display === 'flex');
+    await go('RESOURCES COURSE/plantilla/curso-index-template.html');
+    check('Plantilla de índice: el enlace de reanudación empieza oculto',
+      page().getElementById('courseResumeLink').hidden);
+    await go('RESOURCES COURSE/plantilla/modulo-template.html');
+    check('Plantilla de módulo: el motor compartido permite avanzar',
+      !page().getElementById('jrNextBtn').disabled);
+    page().getElementById('jrMdToggleBtn').click();
+    await waitFor('La plantilla de módulo no abrió su guía local',
+      () => page().getElementById('jrMdBody').textContent.includes('Lectura local'));
+    checks.push('Plantilla de módulo: guía local por configuración');
+    await go('RESOURCES COURSE/plantilla/curso-index-template.html');
+    const resumeLink = page().getElementById('courseResumeLink');
+    check('Plantilla de índice: visita y reanudación con clave de curso propia',
+      !resumeLink.hidden && resumeLink.href.endsWith('/modulo-template.html') &&
+      browser().localStorage.getItem('academy_plantilla_last_module') !== null);
     await pending(100);
   } catch (error) {
     failure = error.message;

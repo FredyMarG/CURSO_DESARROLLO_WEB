@@ -3,7 +3,8 @@
  * Responsabilidades: Cargar las 13 guías desde `window.DOCS_CONTENT` (`docs-data.js`), convertir Markdown
  * (encabezados, listas, tablas, citas, bloques de código y diagramas Mermaid) a HTML seguro, generar
  * la tabla de contenidos lateral, filtrar guías en tiempo real y habilitar el botón "Copiar".
- * Dependencias: `docs-data.js` (`window.DOCS_CONTENT`), `CursoGitDiagrams` opcional y DOM de `Documentacion/index.html`.
+ * Dependencias: catálogo `ACADEMY_DOCS`, contenido `DOCS_CONTENT`, renderizador opcional
+ * `ACADEMY_DOCS_RENDER_DIAGRAMS` y elementos del visor.
  */
         // Activamos el modo estricto de JavaScript
         "use strict";
@@ -183,7 +184,7 @@
             docCopyStatus.textContent = "";
             activeFile = doc.file; // Identifica la guía que la barra lateral debe marcar como activa.
             docTitle.textContent = doc.title; // Actualiza título en cabecera
-            if (moduleBtn && doc.module) moduleBtn.href = encodeURI(doc.module); // Enlaza al módulo interactivo del apunte
+            if (moduleBtn && doc.module) moduleBtn.href = new URL(doc.module, location.href).href; // Conserva rutas absolutas codificadas y destinos relativos.
             try {
                 // Crea una URL editable para compartir el apunte sin perder otros parámetros.
                 const u = new URL(window.location.href);
@@ -198,7 +199,7 @@
             docContent.innerHTML = html; // Inserta el contenido en el DOM
 
             // Expone las relaciones del diagrama como texto accesible mediante el lector local.
-            window.CursoGitDiagrams?.(docContent);
+            window.ACADEMY_DOCS_RENDER_DIAGRAMS?.(docContent); // Permite que el curso represente sus propios diagramas.
 
             // Renderiza todos los enlaces del documento en la tabla de contenido derecha
             tocList.innerHTML = toc

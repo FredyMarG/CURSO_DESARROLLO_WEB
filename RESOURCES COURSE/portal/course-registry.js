@@ -20,6 +20,8 @@ const resources = [
     tag: "Fundamentos",
     desc: "Control de versiones distribuido, Git vs GitHub, identidad global y llaves SSH Ed25519.",
     href: "GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html",
+    docFile: "INTRODUCCION Y CONFIGURACION.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "01. Introducción y Configuración", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/01. Introduccion y Configuracion/index.html",
   },
@@ -31,6 +33,8 @@ const resources = [
     tag: "Fundamentos",
     desc: "git init, Working Tree, Staging Area, git add, commit, status, diff y .gitignore.",
     href: "GIT y GITHUB/Fundamentos/02-primer-repositorio-y-commits/index.html",
+    docFile: "PRIMER REPOSITORIO.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "02. Primer Repositorio y Commits", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/02. Primer Repositorio y Commits/index.html",
   },
@@ -42,6 +46,8 @@ const resources = [
     tag: "Fundamentos",
     desc: "git remote, origin, clone, push, pull, fetch y creación de README.md.",
     href: "GIT y GITHUB/Fundamentos/03-repositorios-remotos-y-github/index.html",
+    docFile: "REMOTOS Y GITHUB.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "03. Repositorios Remotos y GitHub", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/03. Repositorios Remotos y GitHub/index.html",
   },
@@ -53,6 +59,8 @@ const resources = [
     tag: "Fundamentos",
     desc: "git branch, switch -c, HEAD, Fast-Forward y Merge de 3 vías.",
     href: "GIT y GITHUB/Fundamentos/04-ramas-y-merge/index.html",
+    docFile: "RAMAS Y MERGE.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "04. Ramas y Merge", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/04. Ramas y Merge/index.html",
   },
@@ -64,6 +72,8 @@ const resources = [
     tag: "Intermedio",
     desc: "Cómo leer marcadores <<<<<<< ======= >>>>>>>, resolver colisiones y usar merge --abort.",
     href: "GIT y GITHUB/Intermedio/05-resolucion-de-conflictos/index.html",
+    docFile: "RESOLUCION DE CONFLICTOS.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "05. Resolución de Conflictos", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/05. Resolucion de Conflictos/index.html",
   },
@@ -75,6 +85,8 @@ const resources = [
     tag: "Intermedio",
     desc: "git stash, restore, commit --amend, reset (--soft, --mixed, --hard), revert y reflog.",
     href: "GIT y GITHUB/Intermedio/06-deshacer-cambios-y-stash/index.html",
+    docFile: "DESHACER Y STASH.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "06. Deshacer Cambios y Stash", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/06. Deshacer Cambios y Stash/index.html",
   },
@@ -86,6 +98,8 @@ const resources = [
     tag: "Intermedio",
     desc: "merge vs rebase, regla de oro de historia pública, rebase interactivo (-i) y cherry-pick.",
     href: "GIT y GITHUB/Intermedio/07-rebase-e-historial-limpio/index.html",
+    docFile: "REBASE E HISTORIAL.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "07. Rebase e Historial Limpio", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/07. Rebase e Historial Limpio/index.html",
   },
@@ -97,6 +111,8 @@ const resources = [
     tag: "Intermedio",
     desc: "Forks, upstream, Pull Requests, Code Review, Issues y flujo colaborativo Open Source.",
     href: "GIT y GITHUB/Intermedio/08-pull-requests-y-colaboracion/index.html",
+    docFile: "PULL REQUESTS.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "08. Pull Requests y Colaboración", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/08. Pull Requests y Colaboracion/index.html",
   },
@@ -108,6 +124,8 @@ const resources = [
     tag: "Intermedio",
     desc: "GitHub Flow vs Git Flow, Conventional Commits, git tag y Versionado Semántico (SemVer).",
     href: "GIT y GITHUB/Intermedio/09-flujos-de-trabajo-y-versionado/index.html",
+    docFile: "FLUJOS Y VERSIONADO.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "09. Flujos de Trabajo y Versionado", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html",
   },
@@ -119,6 +137,8 @@ const resources = [
     tag: "Avanzado",
     desc: "Diagnostica regresiones e investiga commits con una prueba reproducible.",
     href: "GIT y GITHUB/Avanzado/10-git-avanzado/index.html",
+    docFile: "GIT AVANZADO.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "10. Git Avanzado (Bisect, Worktree, Blame)", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/10. Git Avanzado/index.html",
   },
@@ -130,6 +150,8 @@ const resources = [
     tag: "Avanzado",
     desc: "Aplica exclusiones y responde a incidentes con valores ficticios.",
     href: "GIT y GITHUB/Avanzado/11-seguridad-y-buenas-practicas/index.html",
+    docFile: "SEGURIDAD Y BUENAS PRACTICAS.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "11. Seguridad, .gitignore y Secretos", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/11. Seguridad y Buenas Practicas/index.html",
   },
@@ -141,6 +163,8 @@ const resources = [
     tag: "Avanzado",
     desc: "Localiza la causa de una validación fallida y reconoce cuándo hacen falta permisos.",
     href: "GIT y GITHUB/Avanzado/12-github-actions-y-ci/index.html",
+    docFile: "GITHUB ACTIONS Y CI.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "12. GitHub Actions y CI/CD", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/12. GitHub Actions y CI/index.html",
   },
@@ -152,6 +176,8 @@ const resources = [
     tag: "Avanzado",
     desc: "Relaciona referencias, commits, árboles, blobs e índice.",
     href: "GIT y GITHUB/Avanzado/13-funcionamiento-interno/index.html",
+    docFile: "FUNCIONAMIENTO INTERNO.md", // Identifica el apunte asociado a este módulo.
+    docTitle: "13. Funcionamiento Interno (Blobs, Trees, Refs)", // Título visible de la guía en el centro de documentación.
     kind: "module", // Participa en la secuencia de módulos del curso.
     progressKey: "GIT y GITHUB/13. Funcionamiento Interno/index.html",
   },
@@ -488,6 +514,7 @@ const navigation = [
   {
     id: "git", group: "courses", area: "Herramientas y fundamentos", step: "Paso 0",
     title: "Git y GitHub", heading: "Git y GitHub Profesional — Control de Versiones",
+    badge: "🔀 GIT & GITHUB", // Identidad breve de la barra de módulos.
     desc: "Repos, ramas y PRs", icons: ["git.svg", "github.svg"],
     docs: { href: "GIT y GITHUB/Documentacion/index.html", label: "🔀 Git & GitHub" }, // Centro activo y etiqueta de selección.
     theme: "git", // Selecciona la paleta del lector de documentación.

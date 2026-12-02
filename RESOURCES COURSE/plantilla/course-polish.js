@@ -9,341 +9,43 @@
 (function () {
     'use strict'; // Activa el modo estricto de JavaScript
 
-    // Detecta curso y tema actual desde la URL (soporta subcarpetas y archivos .html directos)
-    const parts = decodeURIComponent(window.location.pathname).split('/').filter(Boolean); // Declara e inicializa variable local
-    const fileName = parts[parts.length - 1] || 'index.html'; // Declara e inicializa variable local
-    const rawFolder = document.body.dataset.gitModule || (parts.length >= 2 ? parts[parts.length - 2] : 'Módulo'); // Declara e inicializa variable local
-    const fileBase = fileName.replace(/\.html?$/i, ''); // Declara e inicializa variable local
-    const brandTitleText = document.querySelector('.brand-title')?.textContent.trim(); // Declara e inicializa variable local
-    const topicFolder = /^index\.html?$/i.test(fileName) ? rawFolder : (brandTitleText || fileBase); // Declara e inicializa variable local
-    const knownCourses = ['GIT y GITHUB', 'HTML', 'CSS', 'HTML y CSS', 'JAVASCRIPT MID LEVEL', 'JAVASCRIPT MASTER LEVEL', 'NODE']; // Declara e inicializa variable local
-    const courseIdx = parts.findIndex(p => knownCourses.includes(p)); // Declara e inicializa variable local
-    const courseFolder = courseIdx !== -1 ? parts[courseIdx] : (parts.length >= 3 ? parts[parts.length - 3] : 'Curso'); // Declara e inicializa variable local
-    const depthInCourse = courseIdx !== -1 ? Math.max(1, parts.length - 2 - courseIdx) : 1; // Declara e inicializa variable local
-    const toCourseRoot = '../'.repeat(depthInCourse); // Declara e inicializa variable local
-    const portalIdx = parts.findIndex(p => p === 'GIT y GITHUB' || p === 'HTML' || p === 'CSS' || p === 'HTML y CSS' || p === 'JAVASCRIPT' || p === 'NODE'); // Ubica la carpeta raíz del bloque respecto al portal
-    const depthToPortal = portalIdx !== -1 ? Math.max(1, parts.length - 1 - portalIdx) : depthInCourse + 1; // Calcula niveles hasta la raíz del repositorio
-    const toPortalRoot = '../'.repeat(depthToPortal); // Declara e inicializa variable local
-
-    // Mapa que vincula cada carpeta de módulo Node.js con su guía Markdown exacta
-    const nodeDocMap = {
-        '01. Introduccion': 'INTRODUCCION.md',
-        '02. Fundamentos': 'FUNDAMENTOS.md',
-        '03. Instalacion': 'INSTALACION.md',
-        '05. JavaScriptModerno': 'JAVASCRIPT MODERNO.md',
-        '09. Asincronia': 'ARQUITECTURA INTERNA ASINCRONIA.md',
-        '10. ArchivosNativos': 'ARCHIVOS NATIVOS.md',
-        '12. EventosStreams': 'EVENTOS Y STREAMS.md',
-        '13. CryptoSeguridad': 'CRYPTO Y SEGURIDAD.md',
-        '04. REPL': 'REPL.md',
-        '06. Modulos': 'MODULOS.md',
-        '07. NPM': 'NPM.md',
-        '08. JSON': 'JSON.md',
-        '11. Process': 'PROCESS.md',
-        '15. Testing': 'TESTING.md',
-        '14. HttpApi': 'HTTP Y APIS.md',
-        '16. AutenticacionJWT': 'AUTENTICACION Y JWT.md',
-        '17. DespliegueProduccion': 'DESPLIEGUE Y PRODUCCION.md'
+    const body = document.body; // Lee las opciones declaradas por el módulo.
+    const academyRoot = new URL("../../", document.currentScript.src); // Ubica Resources en HTTP local y file://.
+    const registry = window.ACADEMY_PORTAL_REGISTRY; // Usa el registro local cuando la vista está matriculada.
+    const registeredModules = (registry?.resources || []).filter(item => item.kind === "module");
+    const currentPath = new URL(location.href); // Normaliza enlaces a carpetas, consultas y fragmentos.
+    currentPath.search = "";
+    currentPath.hash = "";
+    if (currentPath.pathname.endsWith("/")) currentPath.pathname += "index.html";
+    const currentModule = registeredModules.find(item => new URL(item.href, academyRoot).href === currentPath.href);
+    const course = registry?.navigation.find(item => item.id === currentModule?.courseId); // Conserva los metadatos del curso actual.
+    const rawFolder = body.dataset.gitModule || body.dataset.courseModule || currentModule?.title || document.title;
+    const topicFolder = rawFolder; // Mantiene el título histórico de los módulos existentes.
+    const fileBase = currentPath.pathname.split("/").at(-1).replace(/\.html?$/i, ""); // Ayuda a resolver apuntes anteriores.
+    const fixedGitTheme = Boolean(body.dataset.gitModule); // Activa la lectura acreditada compatible con el progreso del piloto.
+    const docFile = currentModule?.docFile || body.dataset.courseDocFile; // La ficha puede identificar su apunte exacto.
+    const portalHref = new URL("index.html", academyRoot).href; // Resuelve los accesos generales desde el motor.
+    const docsHref = new URL(course?.docs?.href || portalHref, academyRoot); // Destino registrado o entrada de la academia.
+    if (body.dataset.courseDocs) docsHref.href = new URL(body.dataset.courseDocs, location.href).href; // Admite vistas de plantilla.
+    if (docFile) docsHref.searchParams.set("doc", docFile); // El visor abre la guía solicitada.
+    const meta = {
+        badge: course?.badge || document.querySelector(".brand-badge")?.textContent.trim() || "📘 CURSO WEB",
+        levelLabel: course?.title ? "🔀 " + course.title : "📘 Curso",
+        filter: course?.id || "all",
+        docsHref: docsHref.href,
+        portalHref,
     };
-    // Mapa que vincula cada carpeta de módulo Git y GitHub con su guía Markdown exacta
-    const gitDocMap = {
-        '01. Introduccion y Configuracion': 'INTRODUCCION Y CONFIGURACION.md',
-        '02. Primer Repositorio y Commits': 'PRIMER REPOSITORIO.md',
-        '03. Repositorios Remotos y GitHub': 'REMOTOS Y GITHUB.md',
-        '04. Ramas y Merge': 'RAMAS Y MERGE.md',
-        '05. Resolucion de Conflictos': 'RESOLUCION DE CONFLICTOS.md',
-        '06. Deshacer Cambios y Stash': 'DESHACER Y STASH.md',
-        '07. Rebase e Historial Limpio': 'REBASE E HISTORIAL.md',
-        '08. Pull Requests y Colaboracion': 'PULL REQUESTS.md',
-        '09. Flujos de Trabajo y Versionado': 'FLUJOS Y VERSIONADO.md'
-    };
-    const gitDocQuery = (courseFolder === 'GIT y GITHUB' && gitDocMap[rawFolder]) ? `?doc=${encodeURIComponent(gitDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
-    // Si estamos dentro de NODE/, añadimos ?doc= para abrir directamente el apunte del módulo actual
-    const nodeDocQuery = (courseFolder === 'NODE' && nodeDocMap[rawFolder]) ? `?doc=${encodeURIComponent(nodeDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
-
-    const courseMeta = {
-        'GIT y GITHUB': { badge: '🔀 GIT & GITHUB', levelLabel: '🔀 Git y GitHub', filter: 'git', docsHref: `${toCourseRoot}Documentacion/index.html${gitDocQuery}`, portalHref: `${toPortalRoot}index.html` },
-        'HTML': { badge: '🟧 HTML5', levelLabel: '🟧 HTML', filter: 'html', docsHref: `${toCourseRoot}Documentacion/index.html`, portalHref: `${toPortalRoot}index.html` },
-        'CSS': { badge: '🎨 CSS3', levelLabel: '🎨 CSS', filter: 'css', docsHref: `${toCourseRoot}Documentacion/index.html`, portalHref: `${toPortalRoot}index.html` },
-        'HTML y CSS': { badge: '🎨 HTML5 & CSS3', levelLabel: '🎨 HTML y CSS', filter: 'htmlcss', docsHref: `${toCourseRoot}Documentacion/index.html`, portalHref: `${toPortalRoot}index.html` },
-        'JAVASCRIPT MID LEVEL': { badge: '⚡ JS MID LEVEL', levelLabel: '⚡ JS Mid Level', filter: 'mid', docsHref: `${toCourseRoot}DOCUMENTACION/index.html`, portalHref: `${toPortalRoot}index.html` },
-        'JAVASCRIPT MASTER LEVEL': { badge: '🚀 JS MASTER LEVEL', levelLabel: '🚀 JS Master Level', filter: 'master', docsHref: `${toCourseRoot}DOCUMENTACION/index.html`, portalHref: `${toPortalRoot}index.html` },
-        'NODE': { badge: '🟢 NODE.JS', levelLabel: '🟢 Node.js', filter: 'node', docsHref: `${toCourseRoot}Documentacion/index.html${nodeDocQuery}`, portalHref: `${toPortalRoot}index.html` }
-    };
-    const meta = courseMeta[courseFolder] || { badge: '📘 CURSO WEB', levelLabel: '📘 Curso', filter: 'all', docsHref: `${toPortalRoot}index.html`, portalHref: `${toPortalRoot}index.html` }; // Declara e inicializa variable local
-
-    // Comparte los iconos sólidos de Flaticon del portal con las pestañas de los módulos.
-    (function setTopicTabIcon() {
-        const key = `${topicFolder} ${fileBase} ${document.title}`.toLowerCase(); // Identifica el tema de la página.
-        let icon = 'js'; // Los niveles de JavaScript comparten la misma marca.
-        if (courseFolder === 'GIT y GITHUB') icon = /remotos|pull request|colaboraci|github actions/.test(key) ? 'github' : 'git'; // Distingue Git de GitHub.
-        else if (courseFolder === 'NODE') icon = 'node'; // Usa el hexágono de Node.js.
-        else if (courseFolder === 'HTML') icon = 'html5'; // Usa el escudo de HTML5.
-        else if (courseFolder === 'CSS') icon = 'css3'; // Usa el escudo de CSS3.
-        else if (courseFolder === 'HTML y CSS') icon = /html/.test(key) && !/css/.test(key) ? 'html5' : 'css3'; // Distingue los escudos HTML y CSS.
-        const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Reutiliza el enlace existente.
-        const iconIds = {"git":"4494/4494740","github":"733/733553","html5":"528/528257","css3":"528/528255","js":"10868/10868443","node":"5968/5968322"}; // Identificadores de las imágenes Flaticon usadas en el portal.
-        const localIcon = encodeURI(`${toPortalRoot}RESOURCES COURSE/assets/icons/${icon}.svg`); // Alternativa local.
-        link.addEventListener('error', () => { link.type = 'image/svg+xml'; link.href = localIcon; }, { once: true }); // Respaldo si la imagen no carga.
-        link.type = 'image/png'; // Las imágenes de Flaticon son PNG.
-        // Git, HTML, CSS y JS usan logos sólidos locales, iguales dentro y fuera de línea.
-        if (['git','html5','css3','js'].includes(icon)) { link.type = 'image/svg+xml'; link.href = localIcon; }
-        else link.href = 'https://cdn-icons-png.flaticon.com/512/' + iconIds[icon] + '.png'; // Misma marca que en el portal.
-    })();
-
-    // Asigna un tema de color distinto por módulo (como en Junior Level)
-    const fixedGitTheme = courseFolder === 'GIT y GITHUB'; // Git usa una identidad única, sin paletas arbitrarias por lección.
-    if (fixedGitTheme) {
-        document.body.dataset.tech = 'git'; // Activa los tokens compartidos de la tecnología.
-        document.body.dataset.theme = 'git'; // Evita que el algoritmo de hash elija otro color.
+    const icon = currentModule?.icons?.[0] || course?.icons?.[0]; // Respeta las marcas declaradas por el curso.
+    if (icon) {
+        const link = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement("link")), { rel: "icon" });
+        link.type = "image/svg+xml"; // También funciona con la red externa bloqueada.
+        link.href = new URL("RESOURCES COURSE/assets/icons/" + icon, academyRoot).href;
     }
-    const THEMES = fixedGitTheme ? [] : ['cyan', 'purple', 'emerald', 'amber', 'rose']; // Declara e inicializa variable local
-    if (!document.body.dataset.theme) { // Evalúa condición lógica
-        let hash = 0; // Declara e inicializa variable local
-        for (let i = 0; i < topicFolder.length; i++) hash += topicFolder.charCodeAt(i);
-        document.body.dataset.theme = THEMES[hash % THEMES.length];
+    const tech = body.dataset.tech || (fixedGitTheme ? "git" : course?.theme); // El tema fijo reemplaza la paleta aleatoria.
+    if (tech) {
+        body.dataset.tech = tech; // Selecciona la identidad de la hoja consolidada.
+        body.dataset.theme ||= tech; // Respeta una variante explícita existente.
     }
-
-    // Banco de retos prácticos específicos por tema
-    const CHALLENGES = {
-        // Retos específicos para los 9 módulos de Git y GitHub
-        '01. Introduccion y Configuracion': {
-            title: 'Reto Git 01: Identidad Global y Rama Inicial',
-            desc: 'Escribe los comandos para configurar user.name, user.email y init.defaultBranch en main.',
-            placeholder: 'git config --global user.name "Tu Nombre"\ngit config --global user.email "tu@correo.com"\ngit config --global init.defaultBranch main',
-            hint: 'Usa git config --global con user.name, user.email e init.defaultBranch main.',
-            solution: 'git config --global user.name "Ana García"\ngit config --global user.email "ana@correo.com"\ngit config --global init.defaultBranch main',
-            test: v => /user\.name/.test(v) && /user\.email/.test(v) && /--global/.test(v)
-        },
-        '02. Primer Repositorio y Commits': {
-            title: 'Reto Git 02: Inicializar, Preparar y Confirmar',
-            desc: 'Escribe la secuencia para iniciar un repo, pasar cambios a Staging y crear un commit.',
-            placeholder: 'git init\ngit add .\ngit commit -m "feat: estructura inicial"',
-            hint: 'Incluye git init, git add y git commit -m "...".',
-            solution: 'git init\ngit add .\ngit commit -m "feat: estructura inicial"',
-            test: v => /git\s+init/.test(v) && /git\s+add/.test(v) && /git\s+commit\s+-m/.test(v)
-        },
-        '03. Repositorios Remotos y GitHub': {
-            title: 'Reto Git 03: Conectar Origin y Primer Push',
-            desc: 'Agrega el remoto origin y sube la rama main vinculando el upstream (-u).',
-            placeholder: 'git remote add origin https://github.com/user/repo.git\ngit push -u origin main',
-            hint: 'Usa git remote add origin ... y git push -u origin main.',
-            solution: 'git remote add origin https://github.com/usuario/mi-repo.git\ngit push -u origin main',
-            test: v => /git\s+remote\s+add\s+origin/.test(v) && /git\s+push/.test(v)
-        },
-        '04. Ramas y Merge': {
-            title: 'Reto Git 04: Crear Rama y Fusionar en Main',
-            desc: 'Crea una rama con git switch -c, vuelve a main y fusiónala con git merge.',
-            placeholder: 'git switch -c feat/login\ngit switch main\ngit merge feat/login',
-            hint: 'Incluye switch -c (o checkout -b) y git merge.',
-            solution: 'git switch -c feat/login\ngit switch main\ngit merge feat/login',
-            test: v => /(switch\s+-c|checkout\s+-b)/.test(v) && /git\s+merge/.test(v)
-        },
-        '05. Resolucion de Conflictos': {
-            title: 'Reto Git 05: Cerrar un Conflicto Resuelto',
-            desc: 'Escribe los 2 comandos finales tras limpiar los marcadores <<<<<<< ======= >>>>>>>.',
-            placeholder: 'git add app.js\ngit commit',
-            hint: 'Primero marca como resuelto con git add y luego confirma con git commit.',
-            solution: 'git add app.js\ngit commit',
-            test: v => /git\s+add/.test(v) && /git\s+commit/.test(v)
-        },
-        '06. Deshacer Cambios y Stash': {
-            title: 'Reto Git 06: Stash Temporal vs Revert Seguro',
-            desc: 'Escribe el comando para guardar cambios temporales (stash) y el comando seguro para deshacer un commit ya subido (revert).',
-            placeholder: 'git stash\ngit revert <hash>',
-            hint: 'Incluye git stash y git revert.',
-            solution: 'git stash push -m "wip"\ngit revert a1b2c3d',
-            test: v => /git\s+stash/.test(v) && /git\s+revert/.test(v)
-        },
-        '07. Rebase e Historial Limpio': {
-            title: 'Reto Git 07: Rebase Interactivo',
-            desc: 'Escribe el comando para abrir el rebase interactivo de los últimos 3 commits.',
-            placeholder: 'git rebase -i HEAD~3',
-            hint: 'Usa git rebase -i HEAD~3.',
-            solution: 'git rebase -i HEAD~3',
-            test: v => /git\s+rebase\s+-i/.test(v) && /HEAD~\d+/.test(v)
-        },
-        '08. Pull Requests y Colaboracion': {
-            title: 'Reto Git 08: Fork + Upstream + Cierre de Issue',
-            desc: 'Registra el remoto upstream y escribe la sintaxis de PR para cerrar el issue #12.',
-            placeholder: 'git remote add upstream https://github.com/autor/repo.git\nCloses #12',
-            hint: 'Incluye git remote add upstream y Closes #12.',
-            solution: 'git remote add upstream https://github.com/autor/repo.git\nCloses #12',
-            test: v => /remote\s+add\s+upstream/.test(v) && /(closes|fixes|resolves)\s+#\d+/i.test(v)
-        },
-        '09. Flujos de Trabajo y Versionado': {
-            title: 'Reto Git 09: Crear y Subir Tag SemVer',
-            desc: 'Crea un tag anotado v1.0.0 y súbelo a origin.',
-            placeholder: 'git tag -a v1.0.0 -m "Primera versión"\ngit push origin v1.0.0',
-            hint: 'Usa git tag -a v1.0.0 -m "..." y git push origin v1.0.0.',
-            solution: 'git tag -a v1.0.0 -m "Primera versión"\ngit push origin v1.0.0',
-            test: v => /git\s+tag\s+-a\s+v\d+\.\d+\.\d+/.test(v) && /git\s+push/.test(v)
-        },
-        // Reto práctico específico para el módulo Instalación y Entorno de Node.js
-        '03. Instalacion': {
-            title: 'Reto Node.js Instalación: Script de Recarga con --watch', // Título del reto
-            desc: 'Escribe el bloque "scripts" de package.json incluyendo "start" y "dev" usando node --watch.', // Consigna
-            placeholder: '"scripts": {\n  "start": "node index.js",\n  "dev": "node --watch index.js"\n}', // Código guía
-            hint: 'Incluye "scripts", "start" y "node --watch".', // Pista
-            solution: '{\n  "name": "mi-proyecto",\n  "scripts": {\n    "start": "node index.js",\n    "dev": "node --watch index.js"\n  }\n}', // Solución
-            test: v => /"scripts"\s*:/.test(v) && /node\s+--watch/.test(v) // Validación
-        },
-        // Reto práctico específico para el módulo Módulos en Node.js
-        '06. Modulos': {
-            title: 'Reto Node.js Módulos: Exportar e Importar', // Título del reto
-            desc: 'Exporta una función saludar con module.exports (CommonJS) o export (ESM) e impórtala desde otro archivo.', // Consigna
-            placeholder: "// saludo.js\nmodule.exports = { saludar: nombre => `Hola ${nombre}` };\n// app.js\nconst { saludar } = require('./saludo.js');", // Código guía
-            hint: "Usa module.exports + require('./...') o export + import ... from './...'.", // Pista
-            solution: "module.exports = { saludar: nombre => `Hola ${nombre}` };\nconst { saludar } = require('./saludo.js');\nconsole.log(saludar('Heidy'));", // Solución
-            test: v => (/(module\.exports|exports\.)/.test(v) && /require\s*\(/.test(v)) || (/export\s+/.test(v) && /import\s+/.test(v)) // Validación
-        },
-        // Reto práctico específico para el módulo REPL de Node.js
-        '04. REPL': {
-            title: 'Reto Node.js REPL: Función de Avance Segura', // Título del reto
-            desc: 'Crea una función flecha calcularAvance(completados, total) que devuelva 0 si total === 0 y el porcentaje en caso contrario.', // Consigna
-            placeholder: "const calcularAvance = (completados, total) =>\n  total === 0 ? 0 : (completados / total) * 100;", // Código guía
-            hint: "Usa total === 0 ? 0 : (completados / total) * 100.", // Pista
-            solution: "const calcularAvance = (completados, total) =>\n  total === 0 ? 0 : Math.round((completados / total) * 100);", // Solución
-            test: v => /=>/.test(v) && /total\s*===\s*0/.test(v) && /100/.test(v) // Validación
-        },
-        // Reto práctico específico para el módulo Fundamentos de Node.js
-        '02. Fundamentos': {
-            title: 'Reto Node.js Fundamentos: Servidor HTTP Básico', // Título del reto
-            desc: 'Importa node:http con require y crea un servidor usando http.createServer que responda con res.end().', // Consigna
-            placeholder: "const http = require('node:http');\nconst server = http.createServer((req, res) => {\n  res.end('Hola Node.js');\n});", // Código guía
-            hint: "Usa require('node:http'), http.createServer(...) y res.end(...).", // Pista para el estudiante
-            solution: "const http = require('node:http');\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });\n  res.end(JSON.stringify({ ok: true }));\n});\nserver.listen(3000);", // Solución de referencia
-            test: v => /require\(['"](node:)?http['"]\)/.test(v) && /createServer\s*\(/.test(v) && /res\.end\s*\(/.test(v) // Validación por expresión regular
-        },
-        'HTML BASICO': {
-            title: 'Reto HTML Básico: Imagen Accesible + Enlace Seguro',
-            desc: 'Escribe una etiqueta <img> con alt="..." y un enlace <a> con target="_blank".',
-            placeholder: '<img src="logo.png" alt="Logo">\n<a href="https://web.dev" target="_blank">Visitar</a>',
-            hint: 'Incluye <img ... alt="..."> y <a ... target="_blank">.',
-            solution: '<img src="logo.png" alt="Logo">\n<a href="https://web.dev" target="_blank" rel="noopener">Visitar</a>',
-            test: v => /<img[^>]*alt=/i.test(v) && /<a[^>]*target=["']_blank["']/i.test(v)
-        },
-        'HTML avanzado': {
-            title: 'Reto HTML Avanzado: Acordeón Nativo',
-            desc: 'Construye un acordeón semántico usando <details> y <summary> sin JavaScript.',
-            placeholder: '<details>\n  <summary>Pregunta</summary>\n  <p>Respuesta</p>\n</details>',
-            hint: 'Usa <details> con <summary> dentro.',
-            solution: '<details>\n  <summary>¿Qué es ARIA?</summary>\n  <p>Atributos para accesibilidad web.</p>\n</details>',
-            test: v => /<details[\s>][\s\S]*<summary[\s>]/i.test(v)
-        },
-        'CSS BASICO': {
-            title: 'Reto CSS Básico: Box Model Moderno',
-            desc: 'Estiliza .caja con box-sizing: border-box y padding.',
-            placeholder: '.caja {\n  box-sizing: border-box;\n  padding: 20px;\n}',
-            hint: 'Incluye box-sizing: border-box; y padding.',
-            solution: '.caja {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 20px;\n}',
-            test: v => /box-sizing\s*:\s*border-box/i.test(v) && /padding\s*:/i.test(v)
-        },
-        'Tarjeta de presentacion': {
-            title: 'Reto Tarjeta de Presentación: Perfil Estilizado',
-            desc: 'Crea la clase .card con border-radius, padding y box-shadow para dar profundidad.',
-            placeholder: '.card {\n  border-radius: 16px;\n  padding: 24px;\n  box-shadow: 0 10px 30px rgba(0,0,0,0.3);\n}',
-            hint: 'Incluye border-radius, padding y box-shadow.',
-            solution: '.card {\n  max-width: 340px;\n  border-radius: 16px;\n  padding: 24px;\n  box-shadow: 0 12px 32px rgba(0,0,0,0.35);\n}',
-            test: v => /border-radius\s*:/i.test(v) && /padding\s*:/i.test(v) && /box-shadow\s*:/i.test(v)
-        },
-        'CSS avanzado': {
-            title: 'Reto CSS Avanzado: Badge Posicionado',
-            desc: 'Posiciona .badge en una esquina usando position: absolute, top y right.',
-            placeholder: '.badge {\n  position: absolute;\n  top: 10px;\n  right: 10px;\n}',
-            hint: 'Usa position: absolute; con top y right.',
-            solution: '.badge {\n  position: absolute;\n  top: 8px;\n  right: 12px;\n}',
-            test: v => /position\s*:\s*absolute/i.test(v) && /top\s*:/i.test(v) && /right\s*:/i.test(v)
-        },
-        'Flexbox': {
-            title: 'Reto Flexbox: Centrado Perfecto',
-            desc: 'Centra en ambos ejes un contenedor con display: flex, justify-content y align-items.',
-            placeholder: '.box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}',
-            hint: 'Usa display: flex, justify-content: center y align-items: center.',
-            solution: '.box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 16px;\n}',
-            test: v => /display\s*:\s*flex/i.test(v) && /justify-content\s*:\s*center/i.test(v) && /align-items\s*:\s*center/i.test(v)
-        },
-        'Grid': {
-            title: 'Reto CSS Grid: Columnas Auto-Responsivas',
-            desc: 'Usa display: grid y grid-template-columns con repeat(auto-fit, minmax(...)).',
-            placeholder: '.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n}',
-            hint: 'Combina display: grid, repeat(auto-fit, minmax(...)).',
-            solution: '.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}',
-            test: v => /display\s*:\s*grid/i.test(v) && /repeat\(\s*auto-fit/i.test(v) && /minmax\(/i.test(v)
-        },
-        'Animaciones': {
-            title: 'Reto Animaciones: Keyframes GPU 60 FPS',
-            desc: 'Define @keyframes animando transform y conéctalo con animation.',
-            placeholder: '@keyframes pulso {\n  50% { transform: scale(1.1); }\n}\n.btn { animation: pulso 1.5s infinite; }',
-            hint: 'Usa @keyframes, transform y animation.',
-            solution: '@keyframes flotar {\n  50% { transform: translateY(-10px); }\n}\n.card { animation: flotar 2s ease-in-out infinite; }',
-            test: v => /@keyframes/i.test(v) && /transform\s*:/i.test(v) && /animation\s*:/i.test(v)
-        },
-        'Funciones Avanzadas': {
-            title: 'Reto CSS Moderno: clamp() + Variable',
-            desc: 'Combina clamp(min, ideal, max) con una variable CSS var(--...).',
-            placeholder: 'h1 {\n  font-size: clamp(1.5rem, 4vw, 3rem);\n  color: var(--accent);\n}',
-            hint: 'Usa clamp(...) y var(--...).',
-            solution: 'h1 {\n  font-size: clamp(1.5rem, 4vw, 3rem);\n  color: var(--accent, #00f0ff);\n}',
-            test: v => /clamp\(/i.test(v) && /var\(--/i.test(v)
-        },
-        'Responsive Design': {
-            title: 'Reto Responsive: Mobile First',
-            desc: 'Escribe una Media Query @media (min-width: 768px) para pantallas medianas.',
-            placeholder: '@media (min-width: 768px) {\n  .grid { grid-template-columns: 1fr 1fr; }\n}',
-            hint: 'Usa @media (min-width: ...).',
-            solution: '@media (min-width: 768px) {\n  .grid { grid-template-columns: repeat(2, 1fr); }\n}',
-            test: v => /@media\s*\(\s*min-width\s*:/i.test(v)
-        },
-        'PROYECTOS': {
-            title: 'Reto Proyectos: Flipper Card 3D en CSS Puro',
-            desc: 'Configura la perspectiva 3D y preserva el espacio 3D para girar una tarjeta al hacer :hover.',
-            placeholder: '.scene { perspective: 1000px; }\n.card { transform-style: preserve-3d; }\n.scene:hover .card { transform: rotateY(180deg); }',
-            hint: 'Incluye perspective:, transform-style: preserve-3d y rotateY(180deg).',
-            solution: '.scene { perspective: 1000px; }\n.card { transform-style: preserve-3d; transition: transform 0.6s; }\n.scene:hover .card { transform: rotateY(180deg); }',
-            test: v => /perspective\s*:/i.test(v) && /preserve-3d/i.test(v) && /rotateY\(/i.test(v)
-        },
-        'Cookies': {
-            title: 'Reto Cookies: Escritura Segura',
-            desc: 'Guarda una cookie usando document.cookie, encodeURIComponent() y max-age.',
-            placeholder: 'document.cookie = `tema=${encodeURIComponent("oscuro")}; max-age=3600; path=/`;',
-            hint: 'Incluye document.cookie = ..., encodeURIComponent( y max-age.',
-            solution: 'document.cookie = `usuario=${encodeURIComponent("Ana; Pro")}; max-age=3600; path=/; SameSite=Lax`;',
-            test: v => /document\.cookie\s*=/.test(v) && /encodeURIComponent\s*\(/.test(v) && /max-age/i.test(v)
-        },
-        'Canvas': { // Reto práctico de HTML5 Canvas 2D
-            title: 'Reto Canvas 2D: Contexto + Rectángulo Neón',
-            desc: 'Obtén el contexto "2d" del canvas, asigna fillStyle y dibuja un rectángulo con fillRect().',
-            placeholder: 'const ctx = canvas.getContext("2d");\nctx.fillStyle = "#00f0ff";\nctx.fillRect(20, 20, 120, 80);',
-            hint: 'Incluye getContext("2d"), fillStyle y fillRect(...).',
-            solution: 'const ctx = canvas.getContext("2d");\nctx.fillStyle = "#00f0ff";\nctx.fillRect(20, 20, 140, 80);',
-            test: v => /getContext\s*\(\s*["']2d["']\s*\)/.test(v) && /fillStyle\s*=/.test(v) && /fillRect\s*\(/.test(v)
-        },
-        'Objeto Screen': {
-            title: 'Reto Screen: Medir Barra del Sistema',
-            desc: 'Calcula el alto ocupado por la barra del sistema restando screen.availHeight a screen.height.',
-            placeholder: 'const barra = screen.height - screen.availHeight;',
-            hint: 'Usa screen.height y screen.availHeight.',
-            solution: 'const altoBarra = screen.height - screen.availHeight;\nconsole.log(altoBarra);',
-            test: v => /screen\.height/.test(v) && /screen\.availHeight/.test(v)
-        },
-        'Fetch': {
-            title: 'Reto Fetch: Petición Validada',
-            desc: 'Usa await fetch(...), verifica res.ok y parsea con res.json().',
-            placeholder: 'const res = await fetch("/api");\nif (!res.ok) throw new Error(res.status);\nconst data = await res.json();',
-            hint: 'Incluye fetch(, .ok y .json().',
-            solution: 'async function cargar() {\n  const res = await fetch("/api");\n  if (!res.ok) throw new Error("Error");\n  return await res.json();\n}',
-            test: v => /fetch\s*\(/i.test(v) && /\.ok\b/.test(v) && /\.json\s*\(\)/.test(v)
-        },
-        'Cache': {
-            title: 'Reto Cache API: Precarga de Recursos',
-            desc: 'Abre un almacén con caches.open() y guarda archivos con cache.add() o cache.put().',
-            placeholder: 'const cache = await caches.open("v1");\nawait cache.add("/index.html");',
-            hint: 'Usa caches.open( y .add( / .put(.',
-            solution: 'const cache = await caches.open("app-v1");\nawait cache.addAll(["/", "/index.html"]);',
-            test: v => /caches\.open\s*\(/.test(v) && /\.(add|addAll|put)\s*\(/.test(v)
-        }
-    };
 
     const slides = Array.from(document.querySelectorAll('.presentation-wrapper .slide')); // Declara e inicializa variable local
     if (slides.length === 0) return; // Evalúa condición lógica
@@ -379,27 +81,12 @@
     topNav.innerHTML = `
         <span class="jr-nav-badge">${meta.badge} · ${topicFolder}</span>
         <div class="jr-nav-right">
-            ${fixedGitTheme ? '' : '<div class="theme-dots" title="Cambiar color del módulo"></div>'}
             <a class="jr-nav-link" href="${meta.portalHref}?filter=${meta.filter}" title="Volver a ${meta.levelLabel}">${meta.levelLabel}</a>
             <a class="jr-nav-link" href="${meta.docsHref}">📘 Apuntes</a>
             <a class="jr-nav-link" href="${meta.portalHref}?filter=proyectos">🚀 Proyectos</a>
             <a class="jr-nav-link primary" href="${meta.portalHref}">🏠 Portal Principal</a>
         </div>
     `;
-    const dotsWrap = topNav.querySelector('.theme-dots'); // Declara e inicializa variable local
-    THEMES.forEach(t => {
-        const b = document.createElement('button'); // Declara e inicializa variable local
-        b.type = 'button';
-        b.className = 'theme-dot' + (document.body.dataset.theme === t ? ' active' : '');
-        b.dataset.setTheme = t;
-        b.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-            document.body.dataset.theme = t;
-            dotsWrap.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
-            b.classList.add('active');
-            logConsole(`🎨 Tema cambiado a "${t}"`, 'ok');
-        });
-        dotsWrap.appendChild(b);
-    });
     shell.appendChild(topNav);
 
     // 2. Cabecera .jr-hero (usa textContent para no interpretar etiquetas literales como <iframe> o <form>)
@@ -464,7 +151,7 @@
         const ind = docBox.querySelector('#jrSlideInd'); // Declara e inicializa variable local
         const prevBtn = docBox.querySelector('#jrPrevBtn'); // Declara e inicializa variable local
         const nextBtn = docBox.querySelector('#jrNextBtn'); // Declara e inicializa variable local
-        const gitFinish = courseFolder === 'GIT y GITHUB' ? document.createElement('button') : null;
+        const gitFinish = fixedGitTheme ? document.createElement('button') : null;
         if (gitFinish) {
             // El final del carrusel ofrece registrar lectura, sin modificar el resultado de evaluación.
             gitFinish.type = 'button';
@@ -487,7 +174,7 @@
         }
         /** Registra que el estudiante navegó por la teoría en el mismo historial que usa el cuestionario. */
         function recordGitReading(complete = false) {
-            if (courseFolder !== 'GIT y GITHUB') return false;
+            if (!fixedGitTheme) return false;
             try {
                 // El motor anterior ya usa la ruta corta. Conservarla permite leer también el puntaje existente.
                 const reports = JSON.parse(localStorage.getItem('curso_web_progress') || '{}');
@@ -598,12 +285,7 @@
         function resolveDocKey(docsMap) { // Define función reutilizable
             const keys = Object.keys(docsMap || {}); // Declara e inicializa variable local
             if (keys.length === 0) return null; // Evalúa condición lógica
-            if (courseFolder === 'GIT y GITHUB' && gitDocMap[rawFolder] && docsMap[gitDocMap[rawFolder]]) { // Evalúa condición lógica
-                return gitDocMap[rawFolder]; // Retorna el resultado de la función
-            }
-            if (courseFolder === 'NODE' && nodeDocMap[rawFolder] && docsMap[nodeDocMap[rawFolder]]) { // Evalúa condición lógica
-                return nodeDocMap[rawFolder]; // Retorna el resultado de la función
-            }
+            if (docFile && docsMap[docFile]) return docFile; // Prioriza el identificador de Markdown declarado.
             const targets = [normText(topicFolder), normText(rawFolder), normText(fileBase)].filter(Boolean); // Declara e inicializa variable local
             for (const target of targets) { // Itera sobre elementos o rango
                 const exact = keys.find(k => normText(k) === target); // Declara e inicializa variable local
@@ -636,7 +318,9 @@
             mdToggleBtn.classList.toggle('active', willOpen);
             if (!willOpen || mdLoaded) return; // Evalúa condición lógica
 
-            const docsDataSrc = meta.docsHref.split('#')[0].split('?')[0].replace(/index\.html$/i, 'docs-data.js'); // Declara e inicializa variable local
+            const docsDataSrc = body.dataset.courseDocsData
+                ? new URL(body.dataset.courseDocsData, location.href).href
+                : new URL('docs-data.js', meta.docsHref).href; // Declara e inicializa variable local
             try {
                 const docsMap = await loadDocsScript(docsDataSrc); // Declara e inicializa variable local
                 const key = resolveDocKey(docsMap); // Declara e inicializa variable local
@@ -684,54 +368,9 @@
         mainGrid.appendChild(card);
     });
 
-    // Reto Práctico inventado por módulo
-    const ch = CHALLENGES[topicFolder] || CHALLENGES[topicFolder.replace(/^\d+\.\s*/, "")] || {
-        title: `Reto Práctico: ${topicFolder}`,
-        desc: `Escribe un fragmento de código aplicando lo visto en "${topicFolder}" (mínimo 15 caracteres) y verifícalo.`,
-        placeholder: `// Escribe aquí tu práctica de ${topicFolder}\n`,
-        hint: `Usa la sintaxis principal mostrada en las diapositivas de ${topicFolder}.`,
-        solution: `// Solución ejemplo de ${topicFolder}\nconsole.log("Práctica completada: ${topicFolder}");`,
-        test: v => v.trim().length >= 15
-    };
-
-    const challengeCard = document.createElement('section'); // Declara e inicializa variable local
-    challengeCard.className = 'challenge-panel';
-    challengeCard.innerHTML = `
-        <span class="challenge-badge">🏆 RETO PRÁCTICO DEL MÓDULO</span>
-        <h2 class="challenge-title">${ch.title}</h2>
-        <p class="challenge-desc">${ch.desc}</p>
-        <textarea class="challenge-editor" spellcheck="false" placeholder="${ch.placeholder.replace(/"/g, '&quot;')}"></textarea>
-        <div class="challenge-actions">
-            <button type="button" class="challenge-btn primary" data-act="check">✅ Verificar Solución</button>
-            <button type="button" class="challenge-btn" data-act="hint">💡 Pista</button>
-            <button type="button" class="challenge-btn" data-act="solve">✨ Ver Solución</button>
-        </div>
-        <div class="challenge-feedback" aria-live="polite"></div>
-    `;
-    const chEditor = challengeCard.querySelector('.challenge-editor'); // Declara e inicializa variable local
-    const chFeedback = challengeCard.querySelector('.challenge-feedback'); // Declara e inicializa variable local
-    challengeCard.querySelector('[data-act="check"]').addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        if (ch.test(chEditor.value || '')) { // Evalúa condición lógica
-            chFeedback.textContent = '✅ ¡Correcto! Dominaste el reto práctico del módulo.'; // Actualiza contenido en el DOM
-            chFeedback.className = 'challenge-feedback show ok';
-            logConsole(`✅ Reto "${topicFolder}" superado`, 'ok');
-        } else {
-            chFeedback.textContent = '❌ Aún falta algún detalle clave. Revisa la pista e inténtalo de nuevo.'; // Actualiza contenido en el DOM
-            chFeedback.className = 'challenge-feedback show err';
-            logConsole(`❌ Reto "${topicFolder}" incompleto`, 'err');
-        }
-    });
-    challengeCard.querySelector('[data-act="hint"]').addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        chFeedback.textContent = `💡 Pista: ${ch.hint}`; // Actualiza contenido en el DOM
-        chFeedback.className = 'challenge-feedback show ok';
-    });
-    challengeCard.querySelector('[data-act="solve"]').addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        chEditor.value = ch.solution;
-        chFeedback.textContent = '✨ Solución cargada. Pulsa "Verificar Solución" o personalízala.'; // Actualiza contenido en el DOM
-        chFeedback.className = 'challenge-feedback show ok';
-        logConsole(`✨ Solución ejemplo cargada para "${topicFolder}"`);
-    });
-    mainGrid.appendChild(challengeCard);
+    // Cada módulo aporta su práctica declarativa y mantiene su propia lógica de validación.
+    const practice = document.querySelector('[data-course-practice], [data-git-lesson]');
+    if (practice) mainGrid.appendChild(practice); // Conserva la posición de la práctica entre laboratorio y evaluación.
 
     quizSlides.forEach(s => {
         const card = document.createElement('section'); // Declara e inicializa variable local
@@ -745,11 +384,6 @@
     });
 
     shell.appendChild(mainGrid);
-    if (courseFolder === 'GIT y GITHUB') {
-        // La decisión guiada reemplaza el reto de coincidencia de texto en los módulos que ya la incorporan.
-        const practice = document.querySelector('[data-git-lesson]');
-        if (practice) challengeCard.replaceWith(practice);
-    }
 
     // 5. Consola en Vivo (.jr-console-panel)
     const consolePanel = document.createElement('section'); // Declara e inicializa variable local
@@ -777,14 +411,7 @@
         logBox.innerHTML = ''; // Actualiza contenido en el DOM
     });
 
-    // La navegación usa la misma secuencia de módulos que el portal y se acota al curso actual.
-    const academyRoot = new URL("../../", document.currentScript.src); // Resuelve rutas locales a cualquier profundidad.
-    const registeredModules = (window.ACADEMY_PORTAL_REGISTRY?.resources || []).filter(item => item.kind === "module");
-    const currentPath = new URL(location.href); // Copia la URL para excluir parámetros y fragmentos.
-    currentPath.search = ""; // Los modos de presentación pueden modificar la consulta.
-    currentPath.hash = ""; // Un enlace a una diapositiva pertenece al mismo módulo.
-    if (currentPath.pathname.endsWith("/")) currentPath.pathname += "index.html"; // Admite la ruta de carpeta del servidor.
-    const currentModule = registeredModules.find(item => new URL(item.href, academyRoot).href === currentPath.href);
+    // Cada vista registrada navega solo entre módulos del mismo curso.
     if (currentModule) {
         const sequence = registeredModules.filter(item => item.courseId === currentModule.courseId); // Conserva los cambios de nivel del mismo curso.
         const index = sequence.indexOf(currentModule); // Ubica el módulo dentro de su itinerario.
