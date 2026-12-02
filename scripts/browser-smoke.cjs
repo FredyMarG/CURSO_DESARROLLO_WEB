@@ -10,7 +10,6 @@ const ROOT = path.resolve(__dirname, '..');
 const BASE = '/curso/';
 const HARNESS = '/__browser_smoke__';
 const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
-const htmlChecks = process.argv.includes('--htmlcss') ? require('./html-browser-cases.cjs') : null;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -73,7 +72,7 @@ function capturePageErrors() {
   window.addEventListener('unhandledrejection', event => record(String(event.reason)));
 }
 
-async function visitCourse(visitGit, visitHtml) {
+async function visitCourse(visitGit) {
   const checks = [];
   const frame = document.querySelector('iframe');
   const page = () => frame.contentDocument;
@@ -150,26 +149,23 @@ async function visitCourse(visitGit, visitHtml) {
 
     const total = links().length;
     const input = page().getElementById('searchInput');
-    input.value = 'Flexbox';
+    input.value = 'Rebase';
     input.dispatchEvent(new (browser().Event)('input', { bubbles: true }));
     await waitFor('La búsqueda no filtró el catálogo', () =>
-      links().length > 0 && links().length < total && links().some(link => linkPath(link).includes('06. Flexbox')));
-    check('Búsqueda de Flexbox', page().getElementById('portalContent').textContent.includes('Flexbox'));
+      links().length > 0 && links().length < total && links().some(link => linkPath(link).includes('07-rebase-e-historial-limpio')));
+    check('Búsqueda de Rebase', page().getElementById('portalContent').textContent.includes('Rebase'));
 
     input.value = '';
     input.dispatchEvent(new (browser().Event)('input', { bubbles: true }));
     await waitFor('El catálogo no se restauró al limpiar el buscador', () => links().length === total);
     for (const [filter, matches] of [
       ['ejercicios', cards => cards.every(link => /\/ejercicios\/|\/GIT y GITHUB\/Evaluaciones\//i.test(linkPath(link)))],
-      ['proyectos', cards => page().querySelector('.proj-subfilters')
-        && cards.some(link => linkPath(link).includes('/Proyectos/Tablero Kanban/'))
-        && !cards.some(link => linkPath(link).includes('/Ejercicios/1 Helados y Precios/'))],
-      ['junior', cards => cards.every(link => linkPath(link).includes('/JAVASCRIPT JUNIOR LEVEL/'))],
+      ['proyectos', cards => cards.every(link => /\/GIT y GITHUB\/(?:Proyectos|Laboratorios)\//i.test(linkPath(link)))],
       ['git', cards => cards.every(link => linkPath(link).includes('/GIT y GITHUB/'))],
     ]) {
       page().querySelector('[data-filter="' + filter + '"]').click();
       await waitFor('El filtro no mostró los recursos esperados: ' + filter, () =>
-        links().length > 0 && links().length < total && matches(links()));
+        links().length > 0 && (filter === 'git' || links().length < total) && matches(links()));
       checks.push('Filtro ' + filter);
     }
 
@@ -201,11 +197,11 @@ async function visitCourse(visitGit, visitHtml) {
     const sidebar = page().getElementById('portalSidebar');
     const toggleBtn = page().getElementById('sidebarToggleBtn');
     const sidebarCards = [...page().querySelectorAll('.portal-sidebar .path-step')];
-    check('Menú lateral: 9 tarjetas en orden (Git, HTML, CSS...) y Git sincronizado',
-      sidebarCards.length === 9 &&
+    check('Menú lateral: 3 tarjetas en orden (Git, Ejercicios, Proyectos) y Git sincronizado',
+      sidebarCards.length === 3 &&
       sidebarCards[0].dataset.jump === 'git' &&
-      sidebarCards[1].dataset.jump === 'html' &&
-      sidebarCards[2].dataset.jump === 'css' &&
+      sidebarCards[1].dataset.jump === 'ejercicios' &&
+      sidebarCards[2].dataset.jump === 'proyectos' &&
       sidebarCards[0].classList.contains('is-active') &&
       sidebarCards[0].getAttribute('aria-pressed') === 'true');
 
@@ -216,16 +212,16 @@ async function visitCourse(visitGit, visitHtml) {
       toggleBtn.getAttribute('aria-expanded') === 'false' &&
       browser().localStorage.getItem('curso_web_sidebar_collapsed') === 'true');
 
-    // Recarga con ?filter=html para comprobar dimensiones reales (76 px y 48x48) sin salto visual y filtro por URL.
-    await go('index.html?filter=html');
+    // Recarga con ?filter=git para comprobar dimensiones reales (76 px y 48x48) sin salto visual y filtro por URL.
+    await go('index.html?filter=git');
     await waitFor('No restauró filtro URL ni estado contraído al recargar', () =>
       page().documentElement.dataset.sidebarCollapsed === 'true' &&
       Math.round(page().getElementById('portalSidebar').getBoundingClientRect().width) === 76 &&
-      page().querySelector('.portal-sidebar .path-step[data-jump="html"]')?.classList.contains('is-active') &&
-      page().querySelector('.filter-btn[data-filter="html"]')?.classList.contains('active') &&
-      Boolean(page().querySelector('.filter-btn[data-filter="css"]')));
+      page().querySelector('.portal-sidebar .path-step[data-jump="git"]')?.classList.contains('is-active') &&
+      page().querySelector('.filter-btn[data-filter="git"]')?.classList.contains('active') &&
+      Boolean(page().querySelector('.filter-btn[data-filter="proyectos"]')));
     const miniCardRect = page().querySelector('.portal-sidebar .path-step').getBoundingClientRect();
-    check('Menú lateral contraído: ancho 76 px, mini tarjetas 48x48 y ?filter=html sincronizado',
+    check('Menú lateral contraído: ancho 76 px, mini tarjetas 48x48 y ?filter=git sincronizado',
       Math.round(miniCardRect.width) === 48 && Math.round(miniCardRect.height) === 48);
 
     // Expande nuevamente el menú y verifica restauración a 280 px al recargar.
@@ -255,41 +251,8 @@ async function visitCourse(visitGit, visitHtml) {
     frame.style.width = '1366px';
     await pending(100);
 
-    await go('CSS/Intermedio/06. Flexbox/index.html');
-    const nav = label => [...page().querySelectorAll('a.jr-nav-link')].find(link => link.textContent.includes(label));
-    const next = nav('Siguiente');
-    if (!next) throw new Error('Falta el enlace Siguiente de Flexbox');
-    await navigate(() => next.click());
-    check('Navegación Siguiente de Flexbox a Grid', currentPath().endsWith('/07. Grid/index.html'));
-    const previous = nav('Anterior');
-    if (!previous) throw new Error('Falta el enlace Anterior de Grid');
-    await navigate(() => previous.click());
-    check('Navegación Anterior de Grid a Flexbox', currentPath().endsWith('/06. Flexbox/index.html'));
-
-    await go('CSS/Documentacion/index.html');
-    await waitFor('No se cargó el visor Markdown', () => page().querySelector('#docContent h2'));
-    const title = page().getElementById('docTitle');
-    const initialTitle = title.textContent;
-    const documentButton = [...page().querySelectorAll('#docList button')]
-      .find(button => button.textContent.trim() !== initialTitle.trim() && !button.classList.contains('active'));
-    if (!documentButton) throw new Error('Falta un segundo apunte en el visor');
-    documentButton.click();
-    await waitFor('El visor no cambió de apunte', () =>
-      title.textContent !== initialTitle && page().querySelector('#docContent h2'));
-    checks.push('Visor Markdown y cambio de apunte');
-
-    const exercise = 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Ejercicios/1 Helados y Precios/index.html';
-    const progress = () => page().querySelector('[data-progress-state]');
-    await go(exercise);
-    await waitFor('El panel de progreso no se inicializó', () => progress() && !progress().disabled);
-    check('Progreso inicial en un perfil nuevo', progress().value === 'no_iniciado');
-    progress().value = 'practicando';
-    progress().dispatchEvent(new (browser().Event)('change', { bubbles: true }));
-    await navigate(() => browser().location.reload());
-    await waitFor('El estado no persistió después de recargar', () => progress()?.value === 'practicando');
-    checks.push('Persistencia del progreso tras recargar');
+    // Los recorridos específicos de navegación, documentación y práctica se ejecutan en la suite Git.
     if (visitGit) await visitGit({ go, page, browser, frame, check, waitFor, navigate });
-    if (visitHtml) await visitHtml({ go, page, browser, frame, check, waitFor, navigate });
     await pending(100);
   } catch (error) {
     failure = error.message;
@@ -305,8 +268,7 @@ async function serve(request, response, failures) {
       response.end('<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">' +
         '<iframe title="Curso" style="border:0;width:1440px;height:800px"></iframe>' +
         '<pre id="report"></pre><script>(' + visitCourse.toString() + ')(' +
-        (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ', ' +
-        (htmlChecks ? '(' + htmlChecks.toString() + ')' : 'null') + ')</script>');
+        (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ')</script>');
       return;
     }
 
@@ -339,7 +301,7 @@ function runBrowser(browser, profile, url) {
     const child = spawn(browser, [
       '--headless', '--disable-gpu', '--no-first-run', '--disable-background-networking',
       '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-      '--dump-dom', '--virtual-time-budget=' + (gitChecks || htmlChecks ? 65000 : 25000), '--window-size=1500,900',
+      '--dump-dom', '--virtual-time-budget=' + (gitChecks ? 65000 : 25000), '--window-size=1500,900',
       '--enable-logging=stderr', '--user-data-dir=' + profile, url,
     ], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     let output = '';
@@ -348,7 +310,7 @@ function runBrowser(browser, profile, url) {
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill();
-    }, gitChecks || htmlChecks ? 90000 : 45000);
+    }, gitChecks ? 90000 : 45000);
 
     child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk; });
     child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
