@@ -1,15 +1,66 @@
 <!doctype html>
-<!-- Índice de recursos HTML; estilos compartidos, sin CSS particular. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Documentación — HTML</title>
-<link rel="icon" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/course-layout.css">
-<link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css">
-<link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-card-labels.css">
-<link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-portal.css">
-</head><body class="course-page" data-tech="html"><main class="hc-portal-main">
-<header class="course-surface"><div class="hc-topbar"><span class="hc-badge">HTML · DOCUMENTACIÓN</span><nav class="hc-pill-nav" aria-label="Recursos de HTML"><a class="hc-pill-btn" href="../index.html">Curso HTML</a><a class="hc-pill-btn" href="../Documentacion/index.html">Apuntes</a><a class="hc-pill-btn" href="../Ejercicios/index.html">Ejercicios</a><a class="hc-pill-btn" href="../Laboratorios/index.html">Laboratorios</a><a class="hc-pill-btn" href="../PROYECTOS/index.html">Proyectos</a><a class="hc-pill-btn" href="../Evaluaciones/index.html">Evaluaciones</a></nav></div><div class="hc-hero"><h1 class="hc-card-title">Documentación</h1><p class="hc-card-description">Material inicial en migración.</p></div></header>
-<section class="course-surface" aria-label="Documentación disponibles"><h2>Material disponible</h2><ol class="course-module-grid">
-<li><a href="apuntes/01-introduccion-al-desarrollo-web.md"><div class="hc-card-heading"><strong class="hc-card-title">01. Introducción al desarrollo web</strong></div><p class="hc-card-description">Guía de estudio Markdown</p></a></li>
-<li><a href="apuntes/HTML.md"><div class="hc-card-heading"><strong class="hc-card-title">HTML — material de referencia</strong></div><p class="hc-card-description">Apuntes históricos pendientes de redistribución</p></a></li>
-<li><a href="apuntes/FORMULARIOS.md"><div class="hc-card-heading"><strong class="hc-card-title">Formularios — material de referencia</strong></div><p class="hc-card-description">Apuntes históricos pendientes de revisión</p></a></li>
-</ol></section></main></body></html>
+<!-- El visor presenta los apuntes de HTML desde el paquete local docs-data.js. -->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para tildes, ñ y símbolos -->
+    <meta charset="UTF-8" />
+    <!-- Escala inicial responsiva para escritorio y móvil -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- La descripción identifica el contenido de Git al compartir o indexar la página. -->
+    <meta name="description" content="Centro de apuntes de HTML, estructura y formularios." />
+    <title>🔀 Apuntes de HTML | Curso Desarrollo Web</title>
+    <!-- defer descarga los apuntes mientras se analiza el HTML y conserva el orden entre scripts. -->
+    <script src="docs-data.js" defer></script>
+    <!-- El renderizador de diagramas se registra antes de abrir el primer apunte. -->
+    
+    <!-- Arranca después de ambos recursos, cuando ya existen docList, docTitle y docContent. -->
+    <script src="../../RESOURCES%20COURSE/plantilla/academy-docs.js" defer></script>
+    <!-- Los rótulos del visor cargan la misma fuente local que el índice del curso antes de los estilos locales. -->
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-card-labels.css">
+    <!-- Tokens centralizados de identidad cromática por tecnología (curso piloto Git). -->
+    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/tech-themes.css">
+    <!-- Estilos propios de la vista. Los estilos comunes conservan su orden de carga. -->
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-docs.css">
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES COURSE/assets/icons/html5.svg">
+    <!-- Selector rápido entre los 5 centros de documentación del curso -->
+    
+    <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
+    
+</head>
+<body data-tech="html">
+    <!-- La cabecera identifica el visor y ofrece navegación hacia el catálogo general. -->
+    <header class="topbar">
+        <div class="brand hc-card-heading">
+            <span class="title hc-card-title">Apuntes de HTML</span>
+            <span class="hc-card-label">Documentación</span>
+        </div>
+        <div class="actions">
+            <a class="btn" href="../PROYECTOS/index.html">🚀 Proyectos</a>
+            <a class="btn" href="../../index.html">🏠 Portal Principal</a>
+        </div>
+    </header>
+    <div class="layout">
+        <!-- La búsqueda y el listado forman un punto de navegación independiente del artículo y su índice. -->
+        <aside class="sidebar" aria-label="Apuntes disponibles">
+            <!-- El campo search permite borrar el filtro nativamente. El nombre accesible se conserva al escribir. -->
+            <input type="search" id="docSearch" class="search-box" aria-label="Buscar en apuntes" placeholder="Buscar en apuntes..." />
+            <div class="doc-list" id="docList"></div>
+        </aside>
+        <!-- La región main señala el contenido central al navegar por landmarks. Su clase conserva el estilo de esta vista. -->
+        <main class="reader">
+            <div class="reader-head">
+                <h1 class="hc-card-title" id="docTitle">Selecciona un apunte</h1>
+                <a id="moduleBtn" class="btn" href="../Fundamentos/01-introduccion-al-desarrollo-web/index.html">🎯 Ir al Módulo</a>
+            </div>
+            <div id="docContent" class="md-body"></div>
+        </main>
+        <!-- Los enlaces del índice apuntan a encabezados del artículo actual y quedan en una región con nombre propio. -->
+        <aside class="toc" aria-labelledby="tocTitle">
+            <h2 id="tocTitle" class="toc-title hc-card-label" data-level="fundamentos">Índice</h2>
+            <div class="toc-list" id="tocList"></div>
+        </aside>
+    </div>
+    <!-- La región viva comunica el resultado de copiar sin trasladar el foco del botón. -->
+    <p id="docCopyStatus" class="doc-copy-status" role="status"></p>
+</body>
+</html>
