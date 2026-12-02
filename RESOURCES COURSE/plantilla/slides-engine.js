@@ -192,7 +192,7 @@
         document.body.classList.toggle('mode-guide', viewMode === 'guide');
         // Cambia icono y texto del botón para reflejar el siguiente modo disponible
         if (modeIcon) modeIcon.textContent = viewMode === 'slides' ? '📑' : '🎞️';
-        if (modeText) modeText.textContent = viewMode === 'slides' ? 'Modo Guía' : 'Modo Slides';
+        if (modeText) modeText.textContent = viewMode === 'slides' ? 'Modo Guía' : 'Diapositivas';
         SoundFX.beep(480, 360, 0.1);
     }
 
