@@ -297,6 +297,23 @@ body.hc-practice-ui > main.hc-practice {
     background: var(--tech-accent-soft, rgba(249, 115, 22, 0.16)); /* Tinte suave. */
 }
 
+/* Lista de evidencias prácticas reales en evaluaciones. */
+.hc-practice-evidence-list {
+    list-style: none; /* Oculta viñetas estándar porque cada ítem inicia con casilla de verificación. */
+    padding: 0; /* Elimina sangría izquierda por defecto. */
+    margin: 12px 0; /* Aire vertical equilibrado respecto al párrafo introductorio y al estado. */
+    display: grid; /* Apila las 8 evidencias con separación uniforme. */
+    gap: 8px; /* Espacio constante de 8 px entre filas. */
+}
+
+.hc-practice-evidence-list label {
+    display: flex; /* Alinea casilla y descripción en una misma fila legible. */
+    align-items: flex-start; /* Mantiene la casilla alineada con la primera línea de texto. */
+    gap: 10px; /* Separa la casilla del enunciado. */
+    cursor: pointer; /* Indica área interactiva completa sobre toda la etiqueta. */
+    color: var(--hc-ink); /* Alto contraste sobre fondo oscuro. */
+}
+
 /* Foco visible de teclado de alto contraste en toda la interfaz de práctica. */
 body.hc-practice-ui :is(a, button, summary, input, select, textarea):focus-visible {
     outline: 3px solid #67e8f9; /* Contorno cian visible sobre oscuro. */

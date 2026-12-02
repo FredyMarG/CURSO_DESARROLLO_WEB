@@ -1079,3 +1079,18 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
   - `HC-012` (**PARCIAL — resuelto en Etapa A + M01**): corregido `<h1>` múltiple (`22` -> `1`) en `Documentacion/index.html`, añadido `<main class="container">` en `PROYECTOS/index.html` y `aria-label` en botones de icono de M01.
   - `HC-014` (**RESUELTO**): creada `scripts/html-course.test.cjs` (`4/4` aprobadas), `scripts/html-browser-cases.cjs` con soporte `--htmlcss` en `scripts/browser-smoke.cjs` e integración en `.github/workflows/checks.yml`.
   - **Pendientes para fases M02–M18:** `HC-001`..`HC-012` en carpetas heredadas (`01..10`, `Ejercicios/03..11`, `PROYECTOS` heredados), `HC-004`/`HC-005` (consolidación de 54 TTF y multimedia pesado) y prueba auditiva manual con Narrador/NVDA sobre las nuevas vistas de HTML y CSS.
+
+
+---
+
+## Perfeccionamiento del Módulo 01 y nomenclatura limpia — HTML y CSS V1.0 (2026-12-02)
+
+- **Rol:** IA ejecutora y técnica.
+- **FASE A (Nomenclatura y progresión):** eliminados prefijos visibles `M01`–`M18` y `Slides` en `HTML y CSS/` y `RESOURCES COURSE/portal/app.js` / `slides-engine.js` (`Diapositivas`, `Índice`, `Fundamentos`, `Intermedio`, `Avanzado`), manteniendo identificadores internos y rutas heredadas intactas. Corregida la superposición de tarjetas en `hc-portal.css` (`box-sizing: border-box;`) y aplicado color naranja HTML (`data-tech="html"`) y azul CSS (`data-tech="css"`) en los 10 módulos previos mediante `hc-label-font.css`.
+- **FASE B (`MATRIZ_PEDAGOGICA_HTML_CSS.md`):** actualizada con los 18 módulos en nomenclatura oficial, auditoría de prerrequisitos de los 17 temas del Módulo `01` y clasificación de estándares vigentes/estables (`2026-12-02`).
+- **FASE C (Correcciones técnicas del Módulo 01):**
+  - **Servidor local:** Live Server (VS Code, offline tras instalación) como vía principal, explicación de cuándo basta `file://` y `python -m http.server` opcional (sin exigir Python, Node.js ni npm).
+  - **Exactitud técnica:** diferenciación `HTTP/1.1` vs `HTTP/2` (tramas binarias, HPACK, multiplexación) vs `HTTP/3` (QUIC/UDP); corrección de descripción exclusivamente textual; estados `200`, `201`, `204`, `304`, `404` y `500`; resolución DNS con caché TTL y múltiples IPs; separación explícita entre simulaciones educativas y operaciones reales.
+  - **Catálogo (`catalog.json`):** ajustado `difficulty: "Básico"` en las 4 entradas de `01` (`0` errores y `0` advertencias en `validate-catalog.cjs`).
+- **FASE D (Comentarios y dominio):** comentarios línea por línea completados en `Laboratorios/actividad.js`, `Ejercicios/Fundamentos/m01-ejercicios.js` y `Evaluaciones/evaluaciones.js`; añadidas y persistidas las **8 evidencias prácticas obligatorias** (`hc_practice_evidence`) en `Evaluaciones/fundamentos.html` separadas de la evaluación teórica (`6` preguntas).
+- **Pendientes declarados:** módulos `02`–`18` siguen marcados `En construcción` (no iniciados hasta auditoría independiente del Módulo `01`); prueba auditiva manual con Narrador/NVDA pendiente de ejecución manual por el propietario.

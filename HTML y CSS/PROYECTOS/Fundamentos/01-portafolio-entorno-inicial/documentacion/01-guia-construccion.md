@@ -1,10 +1,32 @@
-# Proyecto 01 · Portafolio Acumulativo — Entorno inicial (M01)
+# Proyecto 01 · Portafolio Acumulativo — Entorno inicial
 
-- **Nivel:** Fundamentos (M01)
-- **Prerrequisitos:** Módulo 01 (`01-introduccion-al-desarrollo-web`), VS Code y navegador con DevTools.
-- **Restricción pedagógica:** en M01 no se aplican estilos CSS avanzados ni JavaScript; el objetivo es preparar el entorno, la estructura de archivos y comprobar la entrega mediante HTTP local.
+- **Nivel:** Fundamentos
+- **Prerrequisitos:** `01. Introducción al desarrollo web`, VS Code y navegador con DevTools.
+- **Restricción pedagógica:** en esta etapa inicial no se aplican estilos CSS avanzados ni JavaScript; el objetivo es preparar el entorno, la estructura de archivos y comprobar la entrega mediante HTTP local.
 
-## 1. Modalidad guiada (PowerShell 5.1 y Git Bash)
+## 1. Modalidad guiada (VS Code + Live Server — vía principal)
+
+1. Crea una carpeta `portafolio-web` con las subcarpetas `css`, `js` e `img`.
+2. Abre `portafolio-web` en **VS Code** (*Archivo → Abrir carpeta...*).
+3. Instala **Live Server** (*Ritwick Dey*) una sola vez desde Extensiones (`Ctrl+Shift+X`); una vez instalada funciona **100 % sin conexión**.
+4. Crea `index.html` en la raíz con la estructura mínima:
+   ```html
+   <!doctype html>
+   <html lang="es">
+   <head>
+     <meta charset="utf-8">
+     <meta name="viewport" content="width=device-width,initial-scale=1">
+     <title>Portafolio — Entorno inicial</title>
+   </head>
+   <body>
+     <h1>Mi Portafolio Web</h1>
+     <p>Entorno inicial verificado mediante servidor HTTP local.</p>
+   </body>
+   </html>
+   ```
+5. Pulsa **Go Live** en la barra inferior derecha (`http://127.0.0.1:5500/index.html`) y confirma en DevTools (`F12`) → **Network** estado `200` (o `304` en caché al recargar). Detén el servidor haciendo clic en `Port: 5500`.
+
+### Alternativa opcional en terminal (PowerShell 5.1 o Git Bash, no obligatoria)
 
 ### En PowerShell 5.1
 ```powershell
@@ -16,7 +38,7 @@ Set-Location "$env:TEMP\portafolio-web"
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Portafolio — Etapa M01</title>
+  <title>Portafolio — Entorno inicial</title>
 </head>
 <body>
   <h1>Mi Portafolio Web</h1>
@@ -36,7 +58,7 @@ cat << 'EOF' > index.html
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Portafolio — Etapa M01</title>
+  <title>Portafolio — Entorno inicial</title>
 </head>
 <body>
   <h1>Mi Portafolio Web</h1>

@@ -106,12 +106,11 @@
                 </ol>
             </article>
 
-            <!-- Lab 6: Ejecución local file:// vs servidor HTTP (Comprobación real) -->
+            <!-- Lab 6: Ejecución local file:// vs Live Server (Comprobación real) -->
             <article class="hc-card-panel">
                 <h2>6. Archivo local vs Servidor HTTP (Comprobación real)</h2>
-                <p>Ejecuta en una carpeta temporal (PowerShell o Git Bash) para comprobar un servidor HTTP real:</p>
-                <pre class="hc-code-box"><code>python -m http.server 8080</code></pre>
-                <p>Compara abrir <code>file:///.../index.html</code> (sin servidor ni códigos HTTP) frente a <code>http://127.0.0.1:8080/</code> (con petición <code>GET / 200</code> visible en terminal y DevTools).</p>
+                <p><strong>Vía principal (VS Code + Live Server):</strong> instala la extensión una sola vez; después funciona <strong>sin conexión</strong>. Abre tu carpeta, abre <code>index.html</code>, pulsa <strong>Go Live</strong> (<code>http://127.0.0.1:5500</code>) y detén en <code>Port: 5500</code>.</p>
+                <p><strong>Cuándo basta <code>file://</code>:</strong> para abrir un HTML simple con rutas relativas y sin peticiones de red. <strong>Opción terminal sin extensión:</strong> <code>python -m http.server 8080</code> (no obligatoria).</p>
             </article>
         </section>
     </main>

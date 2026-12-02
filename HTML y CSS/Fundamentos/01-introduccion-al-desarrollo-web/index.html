@@ -104,11 +104,11 @@
         <!-- DIAPOSITIVA 4: DOMINIOS, DNS Y DIRECCIONES IP -->
         <section class="slide" data-slide="4" data-title="Dominios, DNS y Direcciones IP">
             <h2>Dominios, DNS y Direcciones IP</h2>
-            <p>Las computadoras se localizan mediante números llamados <strong>direcciones IP</strong> (por ejemplo, <code>93.184.216.34</code> en IPv4). Como recordar números es difícil, usamos <strong>nombres de dominio</strong> como <code>developer.mozilla.org</code>.</p>
+            <p>Las computadoras se localizan mediante números llamados <strong>direcciones IP</strong> (IPv4 como <code>93.184.216.34</code> o IPv6). Como recordar números es difícil, usamos <strong>nombres de dominio</strong> como <code>developer.mozilla.org</code>.</p>
             <div class="m01-flow">
                 <div class="m01-box"><strong>1. Escribes dominio</strong><p><code>developer.mozilla.org</code></p></div>
-                <div class="m01-box"><strong>2. Consulta DNS</strong><p>El Sistema de Nombres de Dominio busca la IP correspondiente (como una agenda telefónica).</p></div>
-                <div class="m01-box"><strong>3. Conexión IP</strong><p>El navegador abre conexión hacia esa IP exacta.</p></div>
+                <div class="m01-box"><strong>2. Resolución DNS con caché (TTL)</strong><p>El sistema consulta su caché y servidores DNS (recursivo y autoritativo). Un dominio puede devolver múltiples IPs (IPv4/IPv6, balanceo o CDN).</p></div>
+                <div class="m01-box"><strong>3. Conexión IP</strong><p>El navegador abre conexión hacia la IP devuelta en ese momento.</p></div>
             </div>
         </section>
 
@@ -129,11 +129,11 @@ esquema       host      puerto   ruta        query  fragmento</code></pre>
 
         <!-- DIAPOSITIVA 6: HTTP Y HTTPS -->
         <section class="slide" data-slide="6" data-title="HTTP y HTTPS">
-            <h2>HTTP y HTTPS</h2>
+            <h2>HTTP, HTTPS y evolución (1.1 · 2 · 3)</h2>
             <div class="m01-flow">
                 <div class="m01-box">
-                    <strong>HTTP</strong>
-                    <p><em>Hypertext Transfer Protocol</em>. Define las reglas de petición y respuesta en texto plano entre cliente y servidor.</p>
+                    <strong>HTTP/1.1, HTTP/2 y HTTP/3</strong>
+                    <p>Protocolo de petición-respuesta. <strong>No es solo texto:</strong> HTTP/1.1 usa cabeceras textuales sobre TCP; HTTP/2 usa <strong>tramas binarias</strong> y multiplexación; HTTP/3 usa <strong>QUIC sobre UDP</strong> para evitar bloqueos entre flujos.</p>
                 </div>
                 <div class="m01-box">
                     <strong>HTTPS (HTTP + TLS)</strong>
@@ -152,8 +152,8 @@ esquema       host      puerto   ruta        query  fragmento</code></pre>
                     <p><code>GET</code> (pedir recurso), <code>POST</code> (enviar datos/formularios), <code>PUT</code>/<code>PATCH</code> (actualizar), <code>DELETE</code> (eliminar).</p>
                 </div>
                 <div class="m01-box">
-                    <strong>Familias de estado</strong>
-                    <p><code>2xx</code> éxito (<code>200 OK</code>) · <code>3xx</code> redirección (<code>301</code>) · <code>4xx</code> error del cliente (<code>404 Not Found</code>) · <code>5xx</code> error del servidor (<code>500</code>).</p>
+                    <strong>Estados clave (no solo 200)</strong>
+                    <p><code>200 OK</code> · <code>201 Created</code> (creado) · <code>204 No Content</code> (éxito sin cuerpo) · <code>304 Not Modified</code> (caché vigente) · <code>404 Not Found</code> (el servidor respondió, pero no encontró recurso en esa URL) · <code>500</code> (fallo de servidor).</p>
                 </div>
             </div>
         </section>
@@ -180,23 +180,20 @@ esquema       host      puerto   ruta        query  fragmento</code></pre>
             </div>
         </section>
 
-        <!-- DIAPOSITIVA 10: ORGANIZACIÓN, VS CODE, DEVTOOLS Y FILE:// VS HTTP -->
-        <section class="slide" data-slide="10" data-title="Organización, VS Code, DevTools y HTTP local">
-            <h2>Organización, VS Code, DevTools y <code>file://</code> vs HTTP</h2>
+        <!-- DIAPOSITIVA 10: ORGANIZACIÓN, VS CODE, LIVE SERVER, DEVTOOLS Y FILE:// VS HTTP -->
+        <section class="slide" data-slide="10" data-title="Organización, VS Code, Live Server y DevTools">
+            <h2>Organización, VS Code, Live Server y DevTools</h2>
             <ul>
                 <li><strong>Carpeta limpia:</strong> <code>index.html</code> en la raíz + <code>css/</code>, <code>js/</code>, <code>img/</code> en minúsculas y sin espacios.</li>
-                <li><strong>VS Code + DevTools (<code>F12</code>):</strong> edita con Auto Save e inspecciona <em>Elements</em>, <em>Network</em> (códigos <code>200</code>/<code>404</code>) y <em>Console</em>.</li>
-                <li><strong><code>file://</code> vs HTTP local:</strong> abrir con doble clic no devuelve códigos HTTP ni resuelve rutas desde raíz <code>/</code>. Usa un servidor local:</li>
+                <li><strong>Live Server (alternativa principal):</strong> instala una vez en VS Code (*Ritwick Dey*), funciona <strong>offline</strong> tras instalar. Pulsa <strong>Go Live</strong> (<code>http://127.0.0.1:5500</code>) y detén con clic en <code>Port: 5500</code>.</li>
+                <li><strong>Cuándo basta <code>file://</code>:</strong> para abrir un HTML simple sin rutas desde raíz <code>/</code> ni peticiones <code>fetch()</code>. Para DevTools reales (<code>200</code>, <code>304</code>, <code>404</code>), usa Live Server (o <code>python -m http.server 8080</code> opcional).</li>
             </ul>
-            <pre class="code-box"><code># PowerShell 5.1 o Git Bash dentro de la carpeta del sitio:
-python -m http.server 8080
-# Abre http://127.0.0.1:8080/ en tu navegador</code></pre>
         </section>
 
         <!-- DIAPOSITIVA 11: LABORATORIO INTERACTIVO INTEGRADO -->
-        <section class="slide" id="lab" data-slide="11" data-title="Laboratorio: Inspector de URL">
-            <h2>Laboratorio: Inspector de URL</h2>
-            <p>Prueba distintas URLs (por ejemplo cambia el puerto, la ruta, <code>?clave=valor</code> o <code>#seccion</code>) y observa cómo las separa el navegador:</p>
+        <section class="slide" id="lab" data-slide="11" data-title="Simulador educativo: Inspector de URL">
+            <h2>Simulador educativo: Inspector de URL</h2>
+            <p><strong>Simulación en navegador:</strong> prueba distintas URLs (puerto, ruta, <code>?clave=valor</code> o <code>#seccion</code>) y observa cómo las separa el navegador:</p>
             <div class="m01-mini-sim">
                 <label for="m01UrlInput">URL de prueba</label>
                 <input id="m01UrlInput" type="url" value="https://developer.mozilla.org:443/es/docs/Web?tema=http#estado" />

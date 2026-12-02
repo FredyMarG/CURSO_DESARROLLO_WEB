@@ -579,3 +579,15 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - `node scripts/browser-smoke.cjs --htmlcss`: `46/46` comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes, reflujo `320`–`1920` px).
   - `node scripts/browser-smoke.cjs --git --htmlcss`: `1386/1386` comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes).
 - **Limitaciones registradas:** las comprobaciones automatizadas en Chrome acreditan estructura DOM, reflujo, carga sin conexión, `<h1>` único en visor/M01 y flujo interactivo; no sustituyen la prueba auditiva manual con Narrador/NVDA ni la revisión de contraste de las carpetas heredadas pendientes de reconstrucción (`M02`–`M18`).
+
+
+### Consolidación del Módulo 01, nomenclatura limpia y validación total (2026-12-02)
+
+- **Estado:** **Módulo `01. Introducción al desarrollo web` e infraestructura común perfeccionados y validados técnicamente; módulos `02`–`18` sin iniciar (`En construcción`) en espera de auditoría independiente de ChatGPT.**
+- **Validaciones ejecutadas:**
+  - `node scripts/check-links.cjs`: `804` archivos, `3581` comprobadas, **`0` errores**, `2` advertencias históricas de plantilla.
+  - `node scripts/validate-catalog.cjs`: `196` entradas (`91` documentación, `67` ejercicio, `38` proyecto), **`0` errores y `0` advertencias**.
+  - `node scripts/check-frontend-syntax.cjs`: `274` JS, `14` JSON, **`0` errores**.
+  - Suites Node.js: `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `html-course.test.cjs` (**`4/4`**).
+  - `node scripts/browser-smoke.cjs --git --htmlcss`: **`1389/1389`** comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes, reflujo `320`–`1920` px y `0` superposición de tarjetas).
+- **Pendientes manuales:** prueba auditiva con lector de pantalla real (Narrador/NVDA) en las vistas de `HTML y CSS` y auditoría independiente previa al Módulo `02`.

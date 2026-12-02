@@ -1,8 +1,8 @@
 # 01. Introducción al desarrollo web
 
 - **Nivel:** Fundamentos (Módulo 01 de 18)
-- **Prerrequisitos:** Manejo básico de archivos y carpetas en el sistema operativo; nociones básicas de terminal y editor de texto (opcional haber cursado `Git y GitHub` para respaldar avances).
-- **Entorno:** Offline para lectura; navegador moderno + VS Code + servidor HTTP local (`python -m http.server` o `npx serve` o Live Server) para prácticas.
+- **Prerrequisitos:** Manejo básico de archivos y carpetas en el sistema operativo; no requiere conocimientos previos de HTML, CSS, JavaScript, Python ni Node.js.
+- **Entorno:** Offline para lectura; navegador moderno + VS Code + extensión **Live Server** (sin conexión una vez instalada) como servidor local principal (`python -m http.server` opcional).
 
 ---
 
@@ -40,9 +40,9 @@ flowchart LR
 ```
 
 ### 2.3 Dominios, DNS y Direcciones IP
-- Las máquinas se identifican en la red mediante **direcciones IP** numéricas (IPv4 como `93.184.216.34` o IPv6 como `2606:4700::6810:85e5`).
+- Las máquinas se identifican en la red mediante **direcciones IP** numéricas (`IPv4` como `93.184.216.34` o `IPv6` como `2606:4700::6810:85e5`).
 - Los **nombres de dominio** (como `developer.mozilla.org`) existen para que las personas puedan recordar direcciones legibles.
-- **DNS (Domain Name System):** actúa como la agenda telefónica de Internet; traduce el nombre de dominio a la dirección IP real del servidor antes de enviar la petición HTTP.
+- **DNS (Domain Name System):** sistema distribuido de resolución de nombres (con caché temporal **TTL** en el navegador, el sistema y el *resolver*). Un dominio **no apunta necesariamente a una única IP fija**: puede devolver registros `A` (IPv4) y `AAAA` (IPv6) o distintas IPs según balanceo de carga y CDN cercanas.
 
 ### 2.4 Estructura de una URL
 Una **URL (Uniform Resource Locator)** localiza un recurso exacto en la Web:
@@ -63,18 +63,18 @@ esquema       host      puerto   ruta          query       fragmento
 | **Fragmento** | `#http` | Marcador interno del documento; el navegador **no lo envía** al servidor. |
 
 ### 2.5 HTTP, HTTPS, Métodos y Códigos de Estado
-- **HTTP (Hypertext Transfer Protocol):** protocolo de texto basado en pares **petición → respuesta**.
+- **HTTP (Hypertext Transfer Protocol):** protocolo de aplicación basado en pares **petición → respuesta**. **No es exclusivamente textual**: en **HTTP/1.1** las cabeceras son legibles en texto sobre TCP (con bloqueo *Head-of-Line* secuencial); **HTTP/2** utiliza **tramas binarias**, compresión HPACK y multiplexación en una sola conexión TCP; y **HTTP/3** sustituye TCP por **QUIC sobre UDP** con flujos independientes. Además, el cuerpo de las respuestas transporta tanto texto (HTML, CSS) como datos binarios (imágenes, vídeo, fuentes).
 - **HTTPS:** HTTP cifrado mediante **TLS** con certificados digitales. Protege confidencialidad, integridad y autenticidad frente a escuchas o manipulaciones en la red.
 - **Métodos fundamentales:**
   - `GET`: solicita un recurso sin modificar estado en el servidor.
   - `POST`: envía datos al servidor (por ejemplo, un formulario) para procesarlos o crear un recurso.
   - `PUT` / `PATCH`: reemplaza o actualiza parcialmente un recurso.
   - `DELETE`: elimina un recurso; `HEAD`: solicita solo cabeceras sin cuerpo.
-- **Familias de códigos de estado:**
+- **Familias y códigos frecuentes de estado:**
   - `1xx`: informativos (`100 Continue`).
-  - `2xx`: éxito (`200 OK`, `201 Created`).
-  - `3xx`: redirección (`301 Moved Permanently`, `302 Found`).
-  - `4xx`: error del cliente (`400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`).
+  - `2xx`: éxito — existen respuestas exitosas distintas de `200`: **`200 OK`** (recurso devuelto), **`201 Created`** (nuevo recurso creado, habitual tras `POST`), **`204 No Content`** (operación completada sin cuerpo en la respuesta).
+  - `3xx`: redirección y caché — `301 Moved Permanently`, `302 Found`, y **`304 Not Modified`** (la copia en caché del navegador sigue vigente; no se reenvía el cuerpo).
+  - `4xx`: error de petición / recurso no disponible — `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, y **`404 Not Found`** (el servidor respondió y entendió la petición, pero no encontró ningún recurso en esa URL: ruta mal escrita, archivo movido/eliminado o ruta no configurada).
   - `5xx`: error del servidor (`500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`).
 
 ### 2.6 El navegador, el proceso de renderizado y los 3 pilares
@@ -90,14 +90,19 @@ Cuando el navegador recibe los bytes del HTML:
 - **CSS:** presentación visual, colores, tipografía, espaciados y maquetación (cómo se ve).
 - **JavaScript:** interactividad, lógica de estado y manipulación dinámica (cómo responde).
 
-### 2.7 Organización de archivos, VS Code, DevTools y `file://` vs HTTP
+### 2.7 Organización de archivos, VS Code, Live Server, DevTools y `file://` vs HTTP
 - **Estructura mínima recomendada:** una carpeta raíz del proyecto con `index.html` en la raíz y subcarpetas ordenadas (`css/`, `js/`, `img/`), sin espacios problemáticos ni tildes en nombres de archivo.
-- **VS Code:** activa *Auto Save* (`afterDelay`), sangría de 2 o 4 espacios, formato consistente y extensión Live Server (opcional) o terminal integrada.
+- **VS Code y Live Server (alternativa principal):**
+  1. **Instalación inicial (requiere internet una sola vez):** abre Extensiones (`Ctrl+Shift+X`), busca **Live Server** (de *Ritwick Dey*) y pulsa **Install**. Una vez instalada, **funciona 100 % sin conexión a internet**.
+  2. **Apertura y ejecución:** abre la carpeta completa del proyecto (*Archivo → Abrir carpeta...*), abre `index.html` y pulsa **Go Live** en la barra inferior derecha (o clic derecho → *Open with Live Server*). Se abrirá `http://127.0.0.1:5500/index.html` con recarga automática al guardar (`Ctrl+S`).
+  3. **Detención:** haz clic en **`Port: 5500`** en la barra inferior derecha o ejecuta `Live Server: Stop Live Server` en la paleta de comandos (`Ctrl+Shift+P`).
+- **¿Cuándo basta abrir `file://` directamente?** Para previsualizar un único archivo HTML estático con rutas relativas simples (`img/foto.png`) sin peticiones `fetch()`, sin rutas desde raíz (`/css/...`) y sin políticas CORS.
+- **Alternativa opcional sin instalar extensión:** si ya tienes Python disponible, puedes ejecutar `python -m http.server 8080` (no es obligatorio instalar Python, Node.js ni npm para iniciar este curso).
 - **DevTools (`F12` o `Ctrl+Shift+I`):**
   - *Elements:* inspecciona el DOM real y los estilos aplicados.
-  - *Network:* muestra cada petición HTTP, método, código de estado (`200`, `404`), tamaño y tiempo.
+  - *Network:* muestra cada petición HTTP, método, protocolo (`h2`, `http/1.1`), código de estado (`200`, `304`, `404`), tamaño y tiempo.
   - *Console:* muestra avisos y errores de carga o scripts.
-- **`file://` vs servidor HTTP local:** abrir con doble clic (`file:///C:/.../index.html`) omite códigos HTTP reales, rompe rutas absolutas desde raíz (`/css/estilos.css`) y restringe políticas modernas de navegador (CORS, módulos ES). Servir por HTTP (`http://127.0.0.1:8080`) reproduce el entorno real de producción.
+- **Simulación vs operación real:** los simuladores del módulo y del Centro de Laboratorios permiten experimentar en el navegador de forma segura; las pruebas con **VS Code + Live Server + DevTools** son operaciones reales sobre archivos locales.
 
 ---
 
@@ -168,11 +173,11 @@ Consulta los laboratorios interactivos en [Centro de Laboratorios](../../Laborat
 
 ## 6. Evaluación, pistas y solucionario separado
 
-Acredita los conceptos de este módulo en la [Evaluación de Fundamentos M01](../../Evaluaciones/fundamentos.html), que incluye pistas en 4 niveles y solucionario razonado plegado por separado.
+Acredita la parte teórica en la [Evaluación de Fundamentos](../../Evaluaciones/fundamentos.html) (con pistas en 4 niveles y solucionario separado) y completa las **8 evidencias prácticas reales** (página mínima, Live Server, Network, anatomía URL, diagnóstico `404`, cliente-servidor, pilares HTML/CSS/JS y `file://` vs HTTP) para acreditar dominio.
 
 ---
 
-## 7. Hoja de trucos rápida (M01)
+## 7. Hoja de trucos rápida
 
 | Concepto | Clave rápida |
 |---|---|

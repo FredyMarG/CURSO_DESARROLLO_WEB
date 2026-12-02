@@ -487,3 +487,11 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [ ] **Auditoría independiente de Etapa A + M01:** pendiente de revisión por ChatGPT antes de iniciar `M02`.
 - [ ] **M02–M18 y limpieza heredada (`HC-004`, `HC-005`, `HC-006`, `HC-007`, `HC-010`, `HC-011`, `HC-012` en carpetas previas):** diferidos a sus respectivas fases tras aprobar M01.
 - [ ] **Accesibilidad auditiva manual (Narrador/NVDA):** pendiente de ejecución manual por el propietario en Windows sobre M01, Laboratorios, Ejercicios, Evaluación y Portafolio.
+
+### Perfeccionamiento de `01. Introducción al desarrollo web` y nomenclatura limpia (2026-12-02)
+
+- [x] **Nomenclatura limpia y superposición de tarjetas:** eliminados `M01`–`M18` y `Slides` visibles en `HTML y CSS/`, `portal/app.js` y `slides-engine.js`; corregida superposición en `hc-portal.css` (`box-sizing: border-box`) y aplicado color HTML/CSS en las presentaciones.
+- [x] **Auditoría de prerrequisitos (`MATRIZ_PEDAGOGICA_HTML_CSS.md`):** verificados individualmente los 17 temas del Módulo `01` y sus fuentes oficiales (`2026-12-02`).
+- [x] **Exactitud técnica, Live Server y catálogo:** documentado Live Server (offline tras instalar) como vía principal, `HTTP/1.1` vs `2` vs `3`, estados `201`/`204`/`304`/`404`, DNS con TTL/múltiples IPs, simulaciones vs práctica real y `0` advertencias en `catalog.json`.
+- [x] **Dominio práctico y comentarios:** añadidas 8 evidencias prácticas persistentes (`hc_practice_evidence`) en `Evaluaciones/fundamentos.html` y comentarios línea por línea en controladores JS/CSS.
+- [ ] **Auditoría independiente del Módulo `01` (ChatGPT):** paso obligatorio antes de iniciar el Módulo `02. HTML básico`.

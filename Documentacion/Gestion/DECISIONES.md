@@ -113,3 +113,9 @@ La demostración de M07 concluye con la inspección del historial local. El apun
 
 - **Decisión:** sustituir la ruta de aprendizaje horizontal (`.learning-path`) de `index.html` por un menú lateral izquierdo retráctil (`#portalSidebar`) alimentado desde la configuración centralizada `PORTAL_NAV_ITEMS` en `RESOURCES COURSE/portal/app.js`, conservando la estética de tarjetas `.path-step` (`280 px` expandido, `76 px` contraído en mini tarjetas `48 × 48 px` con indicadores `JR`/`MID`/`MASTER` y *tooltip* accesible) y reutilizando el sistema único de filtrado del portal.
 - **Justificación:** libera espacio vertical en el portal principal, aprovecha el ancho recuperado en escritorio/tablet, evita duplicar tarjetas manualmente en HTML cuando se incorporen futuros cursos y mantiene compatibilidad con `localStorage` (`curso_web_sidebar_collapsed`), teclado, `prefers-reduced-motion` y cajón móvil (`<= 768 px`).
+
+
+## D-021 — Nomenclatura visible limpia y consolidación del Módulo 01 en HTML y CSS (2026-12-02)
+
+- **Decisión:** eliminar los prefijos visibles `M01`–`M18` y etiquetas genéricas como `Slides` en el portal principal (`RESOURCES COURSE/portal/app.js`), `slides-engine.js` (`Diapositivas`), índices, tarjetas, diapositivas, documentación, laboratorios, ejercicios, evaluaciones y proyectos de `HTML y CSS`, utilizando numeración sencilla (`01.`–`18.`) y niveles pedagógicos (`Fundamentos`, `Intermedio`, `Avanzado`), conservando identificadores internos de catálogo, progreso y pruebas para compatibilidad.
+- **Servidor local y dominio en Módulo 01:** establecer **Live Server** (VS Code, funcional sin conexión tras instalar) como alternativa principal de servidor local, documentando cuándo basta `file://` y dejando Python como opción no obligatoria; separar la evaluación teórica (`hc_assessments`) de las 8 evidencias prácticas reales (`hc_practice_evidence`).

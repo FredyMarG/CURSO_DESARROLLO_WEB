@@ -116,6 +116,16 @@ module.exports = async function visitHtmlCss({ go, page, browser, frame, check, 
     check('HTML/CSS: evaluación M01 califica 6/6 y guarda estado acreditado',
         browser().localStorage.getItem('hc_assessments')?.includes('"passed":true'));
 
+    const evidenceBoxes = getAll('[data-hc-evidence]');
+    check('HTML/CSS: evaluación Fundamentos exige 8 evidencias prácticas además de la teoría',
+        evidenceBoxes.length === 8);
+    evidenceBoxes[0].checked = true;
+    evidenceBoxes[0].dispatchEvent(new (browser().Event)('change', { bubbles: true }));
+    await waitFor('No se actualizó el contador de evidencias prácticas', () =>
+        get('#hcEvidenceStatus')?.textContent.includes('1/8'));
+    check('HTML/CSS: persistencia de evidencias prácticas en hc_practice_evidence',
+        browser().localStorage.getItem('hc_practice_evidence')?.includes('"1":true'));
+
     await navigate(() => get('a[href="index.html"]').click());
     await waitFor('El índice de evaluaciones no reflejó la acreditación guardada', () =>
         get('[data-hc-assessment-result="m01-fundamentos"]')?.textContent.includes('Aprobada (6/6)'));

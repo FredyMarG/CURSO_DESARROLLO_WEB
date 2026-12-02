@@ -3413,7 +3413,7 @@
       "devtools"
     ],
     "prerequisites": [],
-    "difficulty": "Fundamentos",
+    "difficulty": "Básico",
     "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
@@ -3433,7 +3433,7 @@
     "prerequisites": [
       "hc-doc-m01-introduccion-web"
     ],
-    "difficulty": "Fundamentos",
+    "difficulty": "Básico",
     "duration": "15 min",
     "offline": true,
     "version": "1.0.0"
@@ -3452,14 +3452,14 @@
     "prerequisites": [
       "hc-ej-m01-01-introduccion-web"
     ],
-    "difficulty": "Fundamentos",
+    "difficulty": "Básico",
     "duration": "15 min",
     "offline": true,
     "version": "1.0.0"
   },
   {
     "id": "hc-proy-m01-01-portafolio-entorno-inicial",
-    "title": "01. Portafolio · Entorno inicial (M01)",
+    "title": "01. Portafolio · Entorno inicial",
     "level": "HTML y CSS",
     "type": "proyecto",
     "path": "HTML y CSS/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html",
@@ -3471,7 +3471,7 @@
     "prerequisites": [
       "hc-doc-m01-introduccion-web"
     ],
-    "difficulty": "Fundamentos",
+    "difficulty": "Básico",
     "duration": "30 min",
     "offline": true,
     "version": "1.0.0"
