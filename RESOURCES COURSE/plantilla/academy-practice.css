@@ -4,7 +4,8 @@
  * (naranja #f97316 para HTML y azul #38bdf8 para CSS). Comentada línea por línea.
  */
 
-/* La hoja de etiquetas se carga antes de esta hoja desde el adaptador del curso. */
+/* Importa tipografía local, fondo ambiental y etiquetas antes de los estilos de práctica. */
+@import url("./academy-card-labels.css");
 
 /* Variables estructurales base compartidas entre fichas, laboratorios y evaluaciones. */
 body:is(.hc-practice-ui, .academy-practice-ui) {

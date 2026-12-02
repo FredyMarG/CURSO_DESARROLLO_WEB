@@ -1,7 +1,7 @@
 /* Cápsulas identificativas de la academia: misma geometría y tipografía, color heredado de cada categoría. */
 @font-face {
     font-family: 'Academia Outfit'; /* Identifica la copia local de la fuente variable. */
-    src: url('../../GIT y GITHUB/Recursos/Fuentes/outfit-latin.woff2') format('woff2'); /* Funciona sin conexión. */
+    src: url('../assets/fonts/outfit-latin.woff2') format('woff2'); /* Funciona sin conexión desde RESOURCES COURSE/assets/fonts/. */
     font-style: normal; /* Usa la variante recta de la referencia. */
     font-weight: 400 700; /* Admite pesos variables de lectura y énfasis. */
     font-display: swap; /* Muestra una alternativa mientras carga la fuente. */

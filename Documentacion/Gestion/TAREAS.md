@@ -495,3 +495,10 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Exactitud técnica, Live Server y catálogo:** documentado Live Server (offline tras instalar) como vía principal, `HTTP/1.1` vs `2` vs `3`, estados `201`/`204`/`304`/`404`, DNS con TTL/múltiples IPs, simulaciones vs práctica real y `0` advertencias en `catalog.json`.
 - [x] **Dominio práctico y comentarios:** añadidas 8 evidencias prácticas persistentes (`hc_practice_evidence`) en `Evaluaciones/fundamentos.html` y comentarios línea por línea en controladores JS/CSS.
 - [ ] **Auditoría independiente del Módulo `01` (ChatGPT):** paso obligatorio antes de iniciar el Módulo `02. HTML básico`.
+
+### Centralización, unificación y optimización de `RESOURCES COURSE/` (2026-12-02)
+
+- [x] **Fuentes centralizadas y limpieza TTF:** `outfit-latin.woff2` y `OFL-Outfit.txt` trasladados a `RESOURCES COURSE/assets/fonts/`; eliminados `45` `.ttf` Montserrat sin referencias conservando los 3 pesos usados en los proyectos autónomos.
+- [x] **Unificación CSS/JS y eliminación de adaptadores:** `tech-themes.css`, `academy-card-labels.css`, `academy-portal.css`, `academy-practice.css`, `course-hud.js` y `course-resume.js` consumidos directamente por `HTML y CSS/` y compartidos con `GIT y GITHUB/`; eliminados `HTML y CSS/Recursos/` y `GIT y GITHUB/Recursos/Fuentes/`.
+- [x] **Plantillas, guía maestra y regla permanente:** actualizado `modulo-template.html` (sin CDN), `curso-index-template.html`, `RESOURCES COURSE/plantilla/README.md` y `AGENTS.md` §11.
+- [x] **Prueba real de reutilización:** validado módulo ficticio sin CSS propio en `scripts/html-course.test.cjs` (`5/5`).

@@ -80,3 +80,47 @@ test("Etapa B: M01 cubre sus 14 diapositivas, 6 laboratorios, 2 ejercicios, eval
     assert.equal(rubric.modulo, "M01");
     assert.equal(rubric.criterios.length, 4);
 });
+
+test("Centralización: recursos compartidos autónomos, sin adaptadores obsoletos y módulo ficticio reutilizable", () => {
+    assert.equal(fs.existsSync(path.join(root, "HTML y CSS/Recursos")), false);
+    assert.equal(fs.existsSync(path.join(root, "GIT y GITHUB/Recursos/Fuentes")), false);
+    assert.equal(fs.existsSync(path.join(root, "RESOURCES COURSE/assets/fonts/outfit-latin.woff2")), true);
+    assert.equal(fs.existsSync(path.join(root, "RESOURCES COURSE/assets/fonts/OFL-Outfit.txt")), true);
+
+    const sharedFiles = [
+        "RESOURCES COURSE/plantilla/academy-card-labels.css",
+        "RESOURCES COURSE/plantilla/academy-portal.css",
+        "RESOURCES COURSE/plantilla/academy-practice.css",
+        "RESOURCES COURSE/plantilla/course-labels.css",
+        "RESOURCES COURSE/plantilla/tech-themes.css",
+        "RESOURCES COURSE/portal/style.css",
+        "RESOURCES COURSE/academy/course-hud.js",
+        "RESOURCES COURSE/academy/course-resume.js",
+    ];
+    for (const rel of sharedFiles) {
+        const content = read(rel);
+        assert.equal(/GIT y GITHUB\/|HTML y CSS\//.test(content), false, `${rel} no debe depender de rutas particulares de un curso`);
+    }
+
+    // Prueba real de reutilización creando un módulo ficticio con otra tecnología sin CSS propio.
+    const tmpDir = path.join(root, "__tmp_reuse_check__");
+    try {
+        fs.mkdirSync(tmpDir, { recursive: true });
+        const dummyHtml = [
+            "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\">",
+            "<link rel=\"stylesheet\" href=\"../RESOURCES%20COURSE/plantilla/tech-themes.css\">",
+            "<link rel=\"stylesheet\" href=\"../RESOURCES%20COURSE/plantilla/academy-card-labels.css\">",
+            "<link rel=\"stylesheet\" href=\"../RESOURCES%20COURSE/plantilla/academy-portal.css\">",
+            "<script src=\"../RESOURCES%20COURSE/academy/course-resume.js\" defer></script></head>",
+            "<body class=\"course-page\" data-tech=\"js\" data-course-module=\"01. Prueba JS\">",
+            "<main class=\"academy-portal-main\"><section class=\"course-surface\"><h1 class=\"hc-card-title\">Prueba</h1></section></main></body></html>",
+        ].join("");
+        fs.writeFileSync(path.join(tmpDir, "index.html"), dummyHtml);
+        const refs = [...dummyHtml.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
+        for (const ref of refs) {
+            assert.equal(fs.existsSync(path.resolve(tmpDir, ref)), true, `Falta recurso compartido para módulo ficticio: ${ref}`);
+        }
+    } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+});

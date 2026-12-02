@@ -1094,3 +1094,17 @@ Git 2.47.3 en Linux: se aislaron GIT_CONFIG_GLOBAL y GIT_CONFIG_NOSYSTEM en una 
   - **Catálogo (`catalog.json`):** ajustado `difficulty: "Básico"` en las 4 entradas de `01` (`0` errores y `0` advertencias en `validate-catalog.cjs`).
 - **FASE D (Comentarios y dominio):** comentarios línea por línea completados en `Laboratorios/actividad.js`, `Ejercicios/Fundamentos/m01-ejercicios.js` y `Evaluaciones/evaluaciones.js`; añadidas y persistidas las **8 evidencias prácticas obligatorias** (`hc_practice_evidence`) en `Evaluaciones/fundamentos.html` separadas de la evaluación teórica (`6` preguntas).
 - **Pendientes declarados:** módulos `02`–`18` siguen marcados `En construcción` (no iniciados hasta auditoría independiente del Módulo `01`); prueba auditiva manual con Narrador/NVDA pendiente de ejecución manual por el propietario.
+
+
+---
+
+## Centralización, Unificación y Optimización — `RESOURCES COURSE/` (2026-12-02)
+
+- **Rol:** IA ejecutora y técnica.
+- **Punto de restauración previo:** etiqueta local `restore-pre-centralizacion` sobre `05f630eeab91802b65da2cdf172a79730c983789` (incluye los 10 commits previos de ChatGPT en `RESOURCES COURSE/plantilla/academy-*.css`).
+- **Centralización ejecutada:**
+  - **Fuentes (`RESOURCES COURSE/assets/fonts/`):** trasladados `outfit-latin.woff2` y `OFL-Outfit.txt` desde `GIT y GITHUB/Recursos/Fuentes/`; eliminadas `45` variantes `Montserrat-*.ttf` sin ninguna referencia en `03. CSS BASICO/09. Propiedades de texto/fonts/`, `PROYECTOS/WEB PAGE/fonts/` y `PROYECTOS/WEB PAGE ANIMATIONS/fonts/` (conservando las 3 variantes referenciadas por `@font-face` en cada proyecto).
+  - **CSS compartido (`RESOURCES COURSE/plantilla/`):** puente de `slides-engine.css` (`--primary`, `--primary-glow`, `--accent`, `--indigo`, `.glow-1`, `.glow-2`) integrado en `tech-themes.css`; `academy-practice.css` importa directamente `academy-card-labels.css`; `GIT y GITHUB/Recursos/CSS/git-label-font.css` consume `academy-card-labels.css` y la fuente en `RESOURCES COURSE/assets/fonts/` manteniendo compatibilidad con `'Outfit Git'`.
+  - **JS compartido (`RESOURCES COURSE/academy/`):** creados `course-hud.js` y `course-resume.js`; migrados los 21 HTML de `HTML y CSS/` directamente a `RESOURCES COURSE/` y eliminados los 5 adaptadores obsoletos de `HTML y CSS/Recursos/`.
+  - **Plantillas y guía maestra:** eliminado CDN de Google Fonts en `modulo-template.html`, actualizado `curso-index-template.html`, consolidada `RESOURCES COURSE/plantilla/README.md` y añadida la regla permanente §11 en `AGENTS.md`.
+- **Prueba real de reutilización (`html-course.test.cjs`):** verificada la creación temporal de un módulo ficticio `data-tech="js"` con cero CSS propio y cero dependencias hacia carpetas particulares de cursos.

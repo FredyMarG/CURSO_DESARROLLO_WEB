@@ -110,3 +110,55 @@
 [data-tech="mongodb"] { --tech-accent: #10b981; --tech-accent-2: #34d399; --tech-accent-soft: rgba(16, 185, 129, 0.15); --tech-accent-border: rgba(52, 211, 153, 0.45); --tech-on-accent: #070a13; }
 [data-tech="postgresql"] { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
 [data-tech="docker"] { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
+
+/* Puente unificado para presentaciones (slides-engine.css) según la tecnología declarada en body[data-tech]. */
+body[data-tech="html"] {
+    --primary: var(--tech-accent, #f97316); /* Naranja principal HTML5 para barra de progreso, acentos y botones. */
+    --primary-glow: rgba(249, 115, 22, 0.35); /* Resplandor naranja suave en controles activos. */
+    --accent: var(--tech-accent-2, #fb923c); /* Naranja claro legible sobre superficies oscuras. */
+    --indigo: #ea580c; /* Cierre cálido de degradados para mantener coherencia cromática HTML. */
+}
+
+body[data-tech="html"] .glow-1 {
+    background: #f97316; /* Halo ambiental superior en naranja HTML. */
+}
+
+body[data-tech="html"] .glow-2 {
+    background: #fb923c; /* Halo ambiental inferior en naranja claro HTML. */
+}
+
+body[data-tech="css"] {
+    --primary: var(--tech-accent, #38bdf8); /* Azul principal CSS3 para barra de progreso, acentos y botones. */
+    --primary-glow: rgba(56, 189, 248, 0.35); /* Resplandor azul suave en controles activos. */
+    --accent: var(--tech-accent-2, #7dd3fc); /* Azul cielo legible sobre superficies oscuras. */
+    --indigo: #0284c7; /* Azul profundo para cierre de degradados CSS. */
+}
+
+body[data-tech="css"] .glow-1 {
+    background: #38bdf8; /* Halo ambiental superior en azul CSS. */
+}
+
+body[data-tech="css"] .glow-2 {
+    background: #0284c7; /* Halo ambiental inferior en azul profundo CSS. */
+}
+
+body[data-tech="git"] {
+    --primary: var(--tech-accent, #f05032); /* Naranja rojizo Git para presentaciones que declaren data-tech="git". */
+    --primary-glow: rgba(240, 80, 50, 0.35); /* Resplandor coral suave. */
+    --accent: var(--tech-accent-2, #fb923c); /* Acento ámbar cálido legible. */
+    --indigo: #ea580c; /* Cierre de degradado coherente con Git. */
+}
+
+body[data-tech="js"] {
+    --primary: var(--tech-accent, #facc15); /* Amarillo JavaScript para presentaciones con data-tech="js". */
+    --primary-glow: rgba(250, 204, 21, 0.35); /* Resplandor amarillo suave. */
+    --accent: var(--tech-accent-2, #fde047); /* Amarillo claro legible. */
+    --indigo: #eab308; /* Cierre dorado para degradados. */
+}
+
+body[data-tech="node"] {
+    --primary: var(--tech-accent, #10b981); /* Verde Node.js para presentaciones con data-tech="node". */
+    --primary-glow: rgba(16, 185, 129, 0.35); /* Resplandor esmeralda suave. */
+    --accent: var(--tech-accent-2, #34d399); /* Verde claro legible. */
+    --indigo: #059669; /* Cierre esmeralda para degradados. */
+}

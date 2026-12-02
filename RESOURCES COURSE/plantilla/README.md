@@ -1,67 +1,51 @@
-# Plantilla Maestra del Curso (`RESOURCES COURSE/plantilla/`)
+# Plantilla Maestra del Curso (`RESOURCES COURSE/plantilla/` y `RESOURCES COURSE/`)
 
-Carpeta centralizada y reutilizable para crear **cualquier curso, módulo, centro de documentación o ejercicio nuevo** manteniendo el 100% del diseño, navegación, temas y optimización del proyecto.
+Guía única y centralizada para crear **cualquier curso, módulo, centro de documentación, ejercicio, laboratorio, proyecto o evaluación** reutilizando los recursos compartidos de `RESOURCES COURSE/` sin duplicar CSS, JavaScript, fuentes ni iconos.
 
 ---
 
-## Contenido de la plantilla
+## Arquitectura centralizada de `RESOURCES COURSE/`
 
-| Archivo | Para qué sirve |
+| Ubicación | Responsabilidad |
 |---|---|
-| `modulo-template.html` | Base de diapositivas adaptable a las competencias (Portada, Teoría, Buenas Prácticas, Simulador, Quiz y Laboratorio) |
-| `documentacion-template.html` | Lector de **3 columnas** con tablas, `<ol>`, Mermaid, búsqueda y `docs-switcher.js` |
-| `guia-apuntes-template.md` | Estructura estándar de cada guía Markdown (Teoría, Analogía + Mermaid, pruebas apropiadas al nivel, Ejercicios y Checklist) |
-| `ejercicio-template.html` | Base limpia para ejercicios o proyectos conectados a `exercises/ejercicios-neon.*` |
-| `docs-data-generator.js` | Script CLI para generar `docs-data.js` automáticamente desde `apuntes/*.md` |
-| `slides-engine.css/js` | Motor compartido de diapositivas, quiz, copia de código y laboratorio en vivo |
-| `course-polish.css/js` | Temas neón, barra superior/inferior, retos prácticos, favicon temático y enlace `?doc=` |
-| `docs-switcher.js` | Selector cruzado, barra de lectura, ScrollSpy, Modo Enfoque, `↑ Subir`, atajos `/` / `Ctrl+K` y numeración uniforme `01.` / `01.1` |
-| `course-layout.css` | Superficies, tarjetas, campos, foco de teclado y categorías compartidas para índices y presentaciones |
-| `course-deck.js` | Navegación y avance para presentaciones nuevas con láminas en HTML. Conserva los registros anteriores. |
-| `curso-index-template.html` | Modelo de índice con ruta separada, tarjetas numeradas y accesos a recursos auxiliares |
+| `assets/fonts/` | Tipografía local única (`outfit-latin.woff2`) y su licencia (`OFL-Outfit.txt`) |
+| `assets/icons/` | Iconos SVG sólidos sin fondo (`html5.svg`, `css3.svg`, `git.svg`, `github.svg`, `js.svg`, `node.svg`, `portal-home.svg`, `ui-*.svg`) y `ATRIBUCIONES.md` |
+| `plantilla/tech-themes.css` | Tokens cromáticos por tecnología (`data-tech="git"`, `"html"`, `"css"`, `"js"`, `"node"`) y puente para presentaciones (`slides-engine.css`) |
+| `plantilla/academy-card-labels.css` | Tipografía compartida, fondo ambiental, tarjetas (`.hc-card-*` / `.academy-card-*`) y cápsulas de nivel (`Fundamentos`, `Intermedio`, `Avanzado`) |
+| `plantilla/academy-portal.css` | Estructura común de índices de cursos, ejercicios y evaluaciones (`.academy-portal-main`, `.course-module-grid`) |
+| `plantilla/academy-practice.css` | Banner superior, distribución horizontal (`.hc-horizontal-grid`), pistas, solucionarios plegados y estilos `.hc-hud` |
+| `plantilla/slides-engine.css/js` | Motor de diapositivas, `Modo Guía` / `Diapositivas`, índice rápido y atajos |
+| `plantilla/docs-switcher.js` & `docs-data-generator.js` | Visor Markdown offline con búsqueda y generador de `docs-data.js` desde `apuntes/*.md` |
+| `academy/course-hud.js` | Barra progresiva secuencial (`window.ACADEMY_HUD_SEQUENCE` o secuencia por defecto) |
+| `academy/course-resume.js` | Persistencia de último módulo visitado (`data-course-module`, `data-course-resume-key`) |
+| `academy/catalog.json` | Catálogo único de documentación, ejercicios y proyectos validado por `scripts/validate-catalog.cjs` |
+| `portal/app.js` & `portal/style.css` | Portal principal, menú lateral retráctil (`PORTAL_NAV_ITEMS`), búsqueda y filtros |
+
+**Regla de oro:** no duplicar hojas CSS, fuentes, iconos ni controladores generales dentro de un curso; solo deben vivir dentro de cada curso sus datos propios, simuladores pedagógicos particulares y contenidos de aprendizaje.
 
 ---
 
-## Cómo crear un curso nuevo en 5 pasos
+## Cómo crear un curso o módulo nuevo sin duplicar componentes
 
-1. **Crear la estructura del curso:**
-   ```text
-   NUEVO_CURSO/
-   ├── Modulo01/index.html              (copia de modulo-template.html)
-   └── Documentacion/
-       ├── index.html                   (copia de documentacion-template.html)
-       ├── docs-data.js                 (generado con docs-data-generator.js)
-       └── apuntes/
-           └── 01_TEMA.md               (copia de guia-apuntes-template.md)
-   ```
-2. **Generar `docs-data.js` automáticamente:**
+1. **Índice del curso:** copia `curso-index-template.html`, enlaza `tech-themes.css`, `academy-card-labels.css`, `academy-portal.css` y `academy/course-resume.js`, y configura `data-tech="html|css|js|node|git"` en `<body>`.
+2. **Módulo / Diapositivas:** copia `modulo-template.html` (ya incluye `slides-engine.*`, `course-polish.*`, `tech-themes.css` y `academy-card-labels.css` sin CDN).
+3. **Documentación:** copia `documentacion-template.html` y `guia-apuntes-template.md` en `Documentacion/apuntes/`, y ejecuta:
    ```powershell
    node "RESOURCES COURSE/plantilla/docs-data-generator.js" NUEVO_CURSO/Documentacion
    ```
-3. **Registrar el curso en `course-polish.js`:**
-   - Añadir su configuración en `courseMeta`, sus carpetas en `COURSE_MODULES` y el mapa `?doc=` si aplica.
-4. **Registrar el visor en `docs-switcher.js`:**
-   - Añadir la nueva entrada en `DOC_CENTERS` y su color en `THEME_BY_ID`.
-5. **Publicar en el portal (`index.html` y `RESOURCES COURSE/portal/app.js`):**
-   - Agregar el paso en `.learning-path`, el botón en `.toolbar` y las tarjetas numeradas (`01.`, `02.`, ...) en `modules`.
+4. **Ejercicios, Laboratorios, Proyectos y Evaluaciones:** enlaza `tech-themes.css`, `academy-card-labels.css`, `academy-practice.css` y `academy/course-hud.js`, usando `.hc-horizontal-grid` y `<details data-hc-solution>` para soluciones separadas.
+5. **Catálogo, Portal y Pruebas:** registra las nuevas entradas en `RESOURCES COURSE/academy/catalog.json` (con `difficulty`: `Básico`, `Intermedio` o `Avanzado`), añádelas en `RESOURCES COURSE/portal/app.js` y verifica:
+   ```powershell
+   node scripts/check-links.cjs
+   node scripts/validate-catalog.cjs
+   node scripts/check-frontend-syntax.cjs
+   node scripts/browser-smoke.cjs --git --htmlcss
+   ```
 
 ## Adoptar el estándar en un curso
 
-1. Copia `curso-index-template.html` como `index.html` del curso. Ajusta las rutas del CSS y del script compartidos a `../RESOURCES COURSE/plantilla/`. La ruta de aprendizaje explica primero las dependencias. La lista de módulos solo contiene módulos, en orden consecutivo. Documentación, ejercicios, laboratorios, proyectos y evaluaciones se enlazan desde la navegación.
-2. Clasifica cada módulo con `Fundamentos`, `Intermedio` o `Avanzado`. Usa `class="course-level"` y `data-level` con el nombre en minúsculas. Incluye motivo, requisitos previos, primer ejemplo, práctica y siguiente paso en su presentación. La cantidad de láminas pertenece al contador de la presentación.
-3. Prepara dos recursos por módulo. La presentación introduce y permite predecir. La guía Markdown explica mecanismos, casos límite, alternativas, laboratorio y solucionario. Relaciónalos con enlaces en ambos sentidos y regenera el paquete de datos. En presentaciones nuevas se puede usar `course-deck.js` con el patrón de los módulos avanzados de Git.
-4. Para un ejercicio, abre una carpeta propia y declara la competencia y su requisito. Comprueba el resultado, separa pistas de la solución y permite recuperar el estado inicial. Registra el ejercicio y su guía de referencia en el catálogo con un identificador estable.
-5. Para un proyecto, crea su punto de entrada, separa el modelo de la interfaz si la complejidad lo justifica y enlaza la guía de construcción. Define pruebas de resultado, accesibilidad y funcionamiento local. Los proyectos del curso Git se pueden practicar sin aprender JavaScript antes; la construcción de su simulador es un recurso de ingeniería para más adelante.
-6. Comprueba enlaces, catálogo, sintaxis y pruebas desde el README raíz. Prueba en navegador que cada módulo abre su guía, conserva progreso y que los controles se pueden usar con teclado. Mantén los estilos nuevos en componentes optativos para que otros cursos los adopten en su fase.
-
-El índice puede leer avance mediante `data-course-progress`. El valor es la misma ruta que identifica el módulo en el portal. Mantén esa clave aunque cambie el título. Los lectores pueden completar una presentación, mientras que una competencia solo se verifica al cumplir su práctica.
-
-## Componentes de academia reutilizables
-
-- `academy-card-labels.css`: tipografía local, cabeceras, iconos, descripciones y cápsulas.
-- `academy-portal.css`: índices, superficies, navegación, tarjetas y estados planificados.
-- `academy-practice.css`: presentación de ejercicios, laboratorios, proyectos y evaluaciones.
-
-Las clases `academy-*` son alias reutilizables de las clases históricas `hc-*`. Las hojas hc conservan sus rutas como adaptadores; no copiar sus reglas a otros cursos. Cargar los tokens de tech-themes.css y seleccionar data-tech. Mantener los simuladores y datos específicos en el curso correspondiente. Conservar las claves internas de progreso y mostrar números sencillos (01, 02...).
-
-Esta extracción es una primera etapa: Git conserva sus hojas aprobadas hasta comparar reglas y validar equivalencia visual. No afirmar todavía que todos los cursos consumen una única implementación. Antes de retirar adaptadores, comprobar referencias, capturas comparativas, accesibilidad, navegación, funcionamiento offline y CI del commit exacto. Las plantillas existentes de diapositivas, documentación y ejercicios siguen siendo la base; no duplicarlas.
+1. Copia `curso-index-template.html` como `index.html` del curso. Ajusta las rutas del CSS y del script compartidos hacia `RESOURCES COURSE/`. La ruta de aprendizaje explica primero las dependencias. La lista de módulos solo contiene módulos, en orden consecutivo. Documentación, ejercicios, laboratorios, proyectos y evaluaciones se enlazan desde la navegación.
+2. Clasifica cada módulo con `Fundamentos`, `Intermedio` o `Avanzado`. Usa `class="course-level"` y `data-level` con el nombre en minúsculas. Incluye motivo, requisitos previos, primer ejemplo, práctica y siguiente paso en su presentación.
+3. Prepara dos recursos por módulo: presentación interactiva (`index.html`) y guía Markdown (`apuntes/*.md`), enlazados en ambos sentidos y con `docs-data.js` regenerado.
+4. Para ejercicios y proyectos, separa pistas progresivas en 4 niveles del solucionario, usa modalidades guiada, semiguiada y autónoma, y registra cada recurso en `RESOURCES COURSE/academy/catalog.json`.
+5. El índice puede leer avance mediante `data-course-progress` o `course-resume.js` (`data-course-module`), manteniendo las claves de `localStorage` estables aunque cambie el título.

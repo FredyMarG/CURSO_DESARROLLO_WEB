@@ -591,3 +591,14 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - Suites Node.js: `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `html-course.test.cjs` (**`4/4`**).
   - `node scripts/browser-smoke.cjs --git --htmlcss`: **`1389/1389`** comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes, reflujo `320`–`1920` px y `0` superposición de tarjetas).
 - **Pendientes manuales:** prueba auditiva con lector de pantalla real (Narrador/NVDA) en las vistas de `HTML y CSS` y auditoría independiente previa al Módulo `02`.
+
+
+### Centralización definitiva de `RESOURCES COURSE/` (2026-12-02)
+
+- **Estado:** **Arquitectura centralizada en `RESOURCES COURSE/` (`assets/fonts/`, `assets/icons/`, `plantilla/`, `academy/`, `portal/`) consumida por `GIT y GITHUB/` y `HTML y CSS/`; adaptadores obsoletos de `HTML y CSS/Recursos/` y `45` fuentes TTF huérfanas eliminados.**
+- **Validaciones posteriores a la centralización:**
+  - `node scripts/check-links.cjs`: `804` archivos, `3586` comprobadas, **`0` errores** (`2` advertencias históricas de plantilla).
+  - `node scripts/validate-catalog.cjs`: `196` entradas (`91` doc, `67` ej., `38` proy.), **`0` errores y `0` advertencias**.
+  - `node scripts/check-frontend-syntax.cjs`: `269` JS, `14` JSON, **`0` errores**.
+  - Suites Node.js: `validators.test.cjs` (**`15/15`**), `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `html-course.test.cjs` (**`5/5`**), `git-labs.test.cjs` (**`46/46`** fuera de sandbox).
+  - `node scripts/browser-smoke.cjs --git --htmlcss`: **`1389/1389`** comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes, reflujo `320`–`1920` px).

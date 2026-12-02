@@ -5,7 +5,7 @@
 /* Carga local de la tipografía Outfit para eliminar dependencias externas de Google Fonts (HC-001). */
 @font-face {
     font-family: 'Outfit HC'; /* Nombre propio local para los rótulos, títulos y tarjetas de HTML y CSS. */
-    src: url('../../GIT y GITHUB/Recursos/Fuentes/outfit-latin.woff2') format('woff2'); /* Reutiliza la copia local comprimida sin duplicar binarios. */
+    src: url('../assets/fonts/outfit-latin.woff2') format('woff2'); /* Carga la fuente compartida desde RESOURCES COURSE/assets/fonts sin depender de un curso particular. */
     font-style: normal; /* Aplica a texto recto estándar. */
     font-weight: 400 700; /* Cubre pesos desde regular (400) hasta negrita (700). */
     font-display: swap; /* Muestra texto inmediato mientras termina la carga local. */

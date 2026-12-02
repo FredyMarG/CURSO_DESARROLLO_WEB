@@ -119,3 +119,9 @@ La demostración de M07 concluye con la inspección del historial local. El apun
 
 - **Decisión:** eliminar los prefijos visibles `M01`–`M18` y etiquetas genéricas como `Slides` en el portal principal (`RESOURCES COURSE/portal/app.js`), `slides-engine.js` (`Diapositivas`), índices, tarjetas, diapositivas, documentación, laboratorios, ejercicios, evaluaciones y proyectos de `HTML y CSS`, utilizando numeración sencilla (`01.`–`18.`) y niveles pedagógicos (`Fundamentos`, `Intermedio`, `Avanzado`), conservando identificadores internos de catálogo, progreso y pruebas para compatibilidad.
 - **Servidor local y dominio en Módulo 01:** establecer **Live Server** (VS Code, funcional sin conexión tras instalar) como alternativa principal de servidor local, documentando cuándo basta `file://` y dejando Python como opción no obligatoria; separar la evaluación teórica (`hc_assessments`) de las 8 evidencias prácticas reales (`hc_practice_evidence`).
+
+
+## D-022 — Centralización arquitectónica definitiva en `RESOURCES COURSE/` (2026-12-02)
+
+- **Decisión:** centralizar tipografía (`RESOURCES COURSE/assets/fonts/outfit-latin.woff2` + `OFL-Outfit.txt`), puente de temas para diapositivas (`tech-themes.css`), tarjetas/etiquetas/portales/prácticas (`academy-card-labels.css`, `academy-portal.css`, `academy-practice.css`), navegación HUD (`academy/course-hud.js`) y reanudación (`academy/course-resume.js`), eliminando los 5 adaptadores locales de `HTML y CSS/Recursos/`, `GIT y GITHUB/Recursos/Fuentes/` y los `45` `.ttf` Montserrat sin referencia.
+- **Protección de Git y compatibilidad:** `GIT y GITHUB/Recursos/CSS/git-label-font.css` importa `academy-card-labels.css` y carga la fuente desde `RESOURCES COURSE/assets/fonts/outfit-latin.woff2` manteniendo el alias `'Outfit Git'` requerido por las pruebas existentes sin alterar la apariencia ni las `1340+` comprobaciones en Chrome.

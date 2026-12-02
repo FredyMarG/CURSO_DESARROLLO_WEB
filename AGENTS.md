@@ -65,3 +65,9 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 - **Interfaz funcional:** conservar rutas, identidad tecnológica y claves de progreso. Verificar teclado, foco, lector de pantalla cuando esté disponible y adaptación a 320, 375, 390, 768, 1024, 1366 y 1920 píxeles. Comprobar recursos locales con la red externa bloqueada y las vistas que admiten `file://`.
 - **Ámbito de prácticas:** diferenciar simulaciones, Git real local y GitHub alojado. Usar cuentas y repositorios autorizados para operaciones en GitHub y registrar por separado las comprobaciones que requieran permisos.
 - **Gestión futura:** mantener los recursos de soporte separados conceptualmente del itinerario educativo. Evaluar `CURSO_DESARROLLO_WEB_GESTION` cuando todos los cursos estén perfeccionados y aprobados.
+
+## 11. Regla permanente de reutilización para futuras IA (`RESOURCES COURSE/`)
+- Antes de crear un componente CSS, JavaScript, fuente, icono o plantilla nueva, comprobar si ya existe en `RESOURCES COURSE/` (`assets/`, `plantilla/`, `academy/`, `portal/`) y reutilizarlo.
+- Si hace falta una mejora general, actualizar el componente compartido en `RESOURCES COURSE/` y validar sus consumidores (`GIT y GITHUB`, `HTML y CSS`, `JAVASCRIPT`, `NODE` y portal); solo mantener dentro de cada curso los simuladores, datos y contenidos pedagógicos particulares.
+- Prohibido duplicar hojas CSS, fuentes, iconos o controladores generales para cambiar únicamente nombres, textos o colores (`data-tech` en `tech-themes.css`).
+
