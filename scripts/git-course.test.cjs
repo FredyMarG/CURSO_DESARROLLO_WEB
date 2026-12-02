@@ -569,7 +569,7 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición reversi
     const vm = require('node:vm'); // Ejecuta los scripts de navegación sin dependencias externas.
     const root = path.join(__dirname, '..'); // Raíz física de los destinos.
     const git = 'GIT y GITHUB/'; // Prefijo de las páginas Git.
-    const hc = 'HTML y CSS/'; // Prefijo del curso siguiente.
+    const hc = 'CSS/'; // Prefijo del curso siguiente.
     const source = fs.readFileSync(path.join(root, git, 'Recursos/JS/git-hud.js'), 'utf8');
     const htmlSource = fs.readFileSync(path.join(root, hc, 'Ejercicios/html-ejercicios-hud.js'), 'utf8');
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
@@ -646,7 +646,7 @@ test('evaluación final ofrece un enlace HTML directo al primer ejercicio HTML/C
     const link = source.match(/class="git-assessment-next-primary" href="([^"]+)"/); // Captura la acción de continuación.
     assert.ok(link, 'Falta el enlace de continuación estático');
     const target = decodeURIComponent(new URL(link[1], 'https://local.invalid/' + encodeURI(page)).pathname.slice(1));
-    assert.equal(target, 'HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html');
+    assert.equal(target, 'CSS/Ejercicios/01. Reto Flexbox y Grid/index.html');
     assert.ok(fs.existsSync(path.join(root, target)));
 });
 

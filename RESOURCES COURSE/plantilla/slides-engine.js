@@ -138,7 +138,7 @@
         // Decodifica la URL y separa los segmentos de carpeta no vacíos
         const parts = decodeURIComponent(window.location.pathname).split('/').filter(Boolean);
         // Busca la carpeta raíz del bloque correspondiente
-        const idx = parts.findIndex(p => p === 'HTML y CSS' || p === 'JAVASCRIPT MID LEVEL' || p === 'JAVASCRIPT MASTER LEVEL' || p === 'JAVASCRIPT JUNIOR LEVEL');
+        const idx = parts.findIndex(p => p === 'HTML' || p === 'CSS' || p === 'HTML y CSS' || p === 'JAVASCRIPT MID LEVEL' || p === 'JAVASCRIPT MASTER LEVEL' || p === 'JAVASCRIPT JUNIOR LEVEL');
         // Devuelve la ruta relativa desde la carpeta del nivel, o los últimos 2 segmentos
         return idx !== -1 ? parts.slice(idx).join('/') : parts.slice(-2).join('/');
     }

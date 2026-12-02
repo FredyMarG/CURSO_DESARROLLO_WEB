@@ -1,0 +1,119 @@
+/* Importa la interfaz compartida de ejercicios sin duplicar sus reglas. */
+@import url("../../RESOURCES COURSE/exercises/exercise-ui.css");
+
+/* ==========================================================================
+   HUD FLOTANTE INFERIOR — EJERCICIOS HTML5 Y CSS3
+   Cápsula inferior derecha uniforme con Git y JavaScript.
+   ========================================================================== */
+
+/* Personalización de barras de desplazamiento en tema oscuro HTML5 y CSS3 */
+* {
+    scrollbar-width: thin; /* Barra delgada en Firefox */
+    scrollbar-color: rgba(56, 189, 248, 0.55) #070a13; /* Pulgar azul CSS3 sobre carril oscuro */
+}
+/* Tamaño de barra WebKit */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+/* Carril oscuro unificado */
+::-webkit-scrollbar-track { background: #070a13; }
+/* Pulgar con degradado azul CSS3 y naranja HTML5 */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.7), rgba(249, 115, 22, 0.7));
+    border-radius: 999px;
+    border: 2px solid #070a13;
+}
+/* Pulgar iluminado al pasar el ratón */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #38bdf8, #f97316);
+}
+
+/* Cápsula flotante fija en la esquina inferior derecha */
+.ej-hud {
+    position: fixed; /* Posición fija en pantalla */
+    bottom: 16px; /* Margen inferior */
+    right: 16px; /* Margen derecho */
+    z-index: 9999; /* Encima del contenido */
+    display: flex; /* Disposición horizontal */
+    align-items: center; /* Centrado vertical */
+    gap: 8px; /* Separación entre botones */
+    flex-wrap: wrap; /* Envuelve en móviles */
+    background: rgba(5, 7, 17, 0.92); /* Fondo oscuro translúcido */
+    backdrop-filter: blur(14px); /* Efecto cristal esmerilado */
+    border: 1px solid rgba(56, 189, 248, 0.45); /* Borde azul CSS3 */
+    border-radius: 999px; /* Forma de píldora */
+    padding: 7px 12px; /* Relleno interno */
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.2), 0 12px 30px rgba(0, 0, 0, 0.55); /* Sombra luminosa */
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Tipografía */
+    color: #f8fafc; /* Texto claro */
+}
+
+/* Título del ejercicio en la cápsula */
+.ej-hud-title {
+    font-size: 0.78rem; /* Tamaño compacto */
+    font-weight: 700; /* Seminegrita */
+    color: #38bdf8; /* Azul CSS3 */
+    padding: 0 6px; /* Relleno lateral */
+}
+
+/* Botones de navegación del HUD */
+.ej-hud-btn {
+    background: rgba(255, 255, 255, 0.07); /* Fondo sutil */
+    color: #f8fafc; /* Texto claro */
+    border: 1px solid rgba(255, 255, 255, 0.16); /* Borde fino */
+    border-radius: 999px; /* Forma de píldora */
+    padding: 5px 11px; /* Relleno interno */
+    font-size: 0.76rem; /* Tamaño legible */
+    font-weight: 600; /* Seminegrita */
+    text-decoration: none; /* Sin subrayado */
+    cursor: pointer; /* Cursor interactivo */
+    transition: all 0.2s ease; /* Transición suave */
+}
+
+/* Resaltado al pasar el ratón */
+.ej-hud-btn:hover {
+    background: #38bdf8; /* Fondo azul CSS3 */
+    border-color: #38bdf8; /* Borde azul */
+    color: #070a13; /* Texto oscuro de alto contraste */
+}
+
+/* Mejora visual unificada para los 8 ejercicios de HTML y CSS */
+body {
+    background-image:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 84%, rgba(249, 115, 22, 0.14), transparent 42%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) !important;
+    background-size: auto, auto, 26px 26px !important;
+}
+
+.card {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38) !important; /* Profundidad glassmorphism */
+}
+
+/* Prioridad final del piloto: las reglas antiguas no deben cubrir el contenido en móvil. */
+@media (max-width: 700px) {
+    body.exercise-ui :is(.ej-hud, .neon-nav-group) {
+        position: static; /* Mantiene la navegación debajo de la práctica. */
+        max-width: none; /* Permite usar el ancho disponible. */
+        margin: 12px 16px 16px; /* Separa el HUD del contenido. */
+        border-radius: 18px; /* Acomoda varias filas de enlaces. */
+    }
+}
+
+/* Iconos locales de navegación: trazo uniforme, sin sustituir el texto de los enlaces. */
+.course-nav-icon {
+    width: 1em; /* Escala con la tipografía de la cápsula. */
+    height: 1em; /* Mantiene la proporción cuadrada. */
+    flex: 0 0 auto; /* Evita deformaciones cuando la barra se ajusta al ancho. */
+    vertical-align: -.12em; /* Alinea el icono con la línea de texto. */
+    filter: brightness(0) invert(1); /* Mantiene los pictogramas monocromáticos legibles sobre oscuro. */
+}
+.course-nav-icon.course-tech-mark {
+    filter: none; /* Conserva el color y forma oficial de las marcas tecnológicas. */
+}
+:is(.ej-hud-btn,.neon-portal-pill,.ej-hud-title,.neon-hud-title):has(> .course-nav-icon) {
+    display: inline-flex; /* Coloca icono y texto en una sola fila. */
+    align-items: center; /* Centra ambas piezas verticalmente. */
+    gap: .35em; /* Mantiene un espacio discreto y consistente. */
+}
+:is(.ej-hud-btn,.neon-portal-pill):hover > .course-nav-icon:not(.course-tech-mark) {
+    filter: brightness(0); /* Contraste sobre el fondo de acento del enlace. */
+}

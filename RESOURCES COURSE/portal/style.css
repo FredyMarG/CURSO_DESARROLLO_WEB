@@ -1698,7 +1698,8 @@ html[data-sidebar-collapsed="true"] .path-step .sidebar-mini-badge {
 /* Colores de acento por categoría: se aplican a filtros, subfiltros y pasos de la ruta */
 [data-filter="all"], [data-accent="all"] { --accent: #818cf8; } /* Índigo claro para "Todos" */
 [data-filter="git"], [data-accent="git"], [data-jump="git"] { --accent: #f05032; } /* Coral oficial de Git */
-[data-filter="htmlcss"], [data-accent="htmlcss"], [data-jump="htmlcss"] { --accent: #f97316; } /* Naranja de HTML5 */
+[data-filter="html"], [data-accent="html"], [data-jump="html"], [data-filter="htmlcss"], [data-accent="htmlcss"], [data-jump="htmlcss"] { --accent: #f97316; } /* Naranja de HTML5 */
+[data-filter="css"], [data-accent="css"], [data-jump="css"] { --accent: #38bdf8; } /* Azul de CSS3 */
 [data-filter="junior"], [data-filter="mid"], [data-filter="master"], [data-accent="js"], [data-jump="junior"], [data-jump="mid"], [data-jump="master"] { --accent: #facc15; } /* Amarillo de JavaScript */
 [data-filter="node"], [data-accent="node"], [data-jump="node"] { --accent: #4ade80; } /* Verde de Node.js */
 [data-filter="ejercicios"], [data-jump="ejercicios"] { --accent: #c084fc; } /* Púrpura para la práctica */

@@ -43,12 +43,12 @@ function createFixture(t) {
 
 /** Construye un registro válido de catálogo creando también el archivo físico correspondiente. */
 function makeCatalogRow(write, item, changes = {}) {
-    const targetPath = `HTML y CSS/Documentacion/apuntes/${item}.md`;
+    const targetPath = `CSS/Documentacion/apuntes/${item}.md`;
     write(targetPath, `# ${item}\n`);
     return {
         id: item,
         title: item,
-        level: 'HTML y CSS',
+        level: 'CSS',
         type: 'documentación',
         path: targetPath,
         topics: ['css'],

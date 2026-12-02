@@ -1,6 +1,6 @@
-/* Lector Git. Distingue selector de guías, artículo Markdown e índice de contenidos y adapta las tres zonas al ancho disponible. */
+/* Lector compartido de documentación. Distingue selector de guías, artículo Markdown e índice de contenidos. */
         /* ==================================================================
-           ESTILOS DEL LECTOR DE DOCUMENTACIÓN DE GIT Y GITHUB (3 COLUMNAS)
+           ESTILOS DEL LECTOR DE DOCUMENTACIÓN COMPARTIDO (3 COLUMNAS)
            Comentado línea por línea en español
            ================================================================== */
 
@@ -9,20 +9,20 @@
             --bg: #070a13; /* Fondo oscuro principal */
             --card: rgba(16, 24, 42, 0.86); /* Fondo translúcido para paneles coherente con el índice */
             --border: rgba(255, 255, 255, 0.14); /* Borde fino semitransparente igual que el índice */
-            --primary: var(--tech-accent, #f05032); /* Naranja rojizo de Git tomado de tech-themes.css para navegación y encabezados. */
+            --primary: var(--tech-accent, #f97316); /* Acento tecnológico tomado de tech-themes.css para navegación y encabezados. */
             --cyan: #38bdf8; /* Azul cian para acentos y subtítulos */
             --text: #f1f5f9; /* Color de texto principal claro */
             --muted: #94a3b8; /* Color de texto secundario igual que la descripción de tarjeta */
-            --sans: var(--hc-label-font, system-ui, sans-serif); /* Tipografía principal local compartida con índice y laboratorio */
+            --sans: var(--academy-label-font, var(--hc-label-font, system-ui, sans-serif)); /* Tipografía local compartida. */
             --mono: ui-monospace, SFMono-Regular, Consolas, monospace; /* Tipografía monoespaciada local offline */
         }
 
-        body[data-tech="git"] .docs-switch-pill.active {
-            color: #070a13; /* El texto oscuro alcanza contraste AA sobre el coral sólido de la pestaña activa. */
+        body[data-tech] .docs-switch-pill.active {
+            color: var(--tech-on-accent, #070a13); /* El texto mantiene contraste AA sobre el acento sólido de la pestaña activa. */
         }
 
-        body[data-tech="git"] .doc-item.active strong .doc-item-num {
-            color: #070a13 !important; /* Iguala el contraste del número y la pestaña. La plantilla compartida declara su color como importante. */
+        body[data-tech] .doc-item.active strong .doc-item-num {
+            color: var(--tech-on-accent, #070a13) !important; /* Iguala el contraste del número y la pestaña activa. */
         }
 
         .layout a:not([class]) {
@@ -114,7 +114,7 @@
         }
 
         .reader {
-            font-family: var(--git-label-font); /* Iguala la tipografía de lectura con la de la ruta y los laboratorios. */
+            font-family: var(--sans); /* Iguala la tipografía de lectura con la de la ruta y los laboratorios. */
         }
 
         /* Botones de navegación de la barra superior */

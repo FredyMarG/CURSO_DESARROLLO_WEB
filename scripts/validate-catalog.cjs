@@ -21,7 +21,8 @@ const CATALOG = 'RESOURCES COURSE/academy/catalog.json';
 // Prefijos de carpeta exigidos para cada nivel educativo del catálogo.
 const LEVELS = {
     'Git y GitHub': 'GIT y GITHUB/',
-    'HTML y CSS': 'HTML y CSS/',
+    'HTML': 'HTML/',
+    'CSS': 'CSS/',
     'JavaScript Junior': 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/',
     'JavaScript Mid': 'JAVASCRIPT/JAVASCRIPT MID LEVEL/',
     'JavaScript Master': 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/',

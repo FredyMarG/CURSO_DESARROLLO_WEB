@@ -16,28 +16,30 @@
     const isJsNested = /\/JAVASCRIPT\/JAVASCRIPT (?:JUNIOR|MID|MASTER) LEVEL\//i.test(pathNorm);
     const toRoot = isJsNested ? '../../../' : '../../'; // Declara e inicializa variable local
 
-    // Catálogo ordenado de los 6 centros de documentación del curso con su favicon oficial (Flaticon)
+    // Catálogo ordenado de los 7 centros de documentación del curso con iconos locales SVG
     const DOC_CENTERS = [
         { id: 'git',     label: '🔀 Git & GitHub', href: `${toRoot}GIT y GITHUB/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/git.svg`, match: /\/GIT y GITHUB\//i },
-        { id: 'htmlcss', label: '🎨 HTML & CSS', href: `${toRoot}HTML y CSS/Documentacion/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/174/174854.png', match: /\/HTML y CSS\//i },
-        { id: 'junior',  label: '🌱 JS Junior',   href: `${toRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png', match: /JAVASCRIPT JUNIOR LEVEL/i },
-        { id: 'mid',     label: '⚡ JS Mid',      href: `${toRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png', match: /JAVASCRIPT MID LEVEL/i },
-        { id: 'master',  label: '🚀 JS Master',   href: `${toRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968292.png', match: /JAVASCRIPT MASTER LEVEL/i },
-        { id: 'node',    label: '🟢 Node.js',     href: `${toRoot}NODE/Documentacion/index.html`, icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968322.png', match: /\/NODE\//i }
+        { id: 'html',    label: '🧱 HTML',         href: `${toRoot}HTML/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/html5.svg`, match: /\/HTML\//i },
+        { id: 'css',     label: '🎨 CSS',          href: `${toRoot}CSS/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/css3.svg`, match: /\/CSS\//i },
+        { id: 'junior',  label: '🌱 JS Junior',    href: `${toRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/DOCUMENTACION/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT JUNIOR LEVEL/i },
+        { id: 'mid',     label: '⚡ JS Mid',       href: `${toRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT MID LEVEL/i },
+        { id: 'master',  label: '🚀 JS Master',    href: `${toRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/DOCUMENTACION/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/js.svg`, match: /JAVASCRIPT MASTER LEVEL/i },
+        { id: 'node',    label: '🟢 Node.js',      href: `${toRoot}NODE/Documentacion/index.html`, icon: `${toRoot}RESOURCES COURSE/assets/icons/node.svg`, match: /\/NODE\//i }
     ];
 
-    // Reemplaza el favicon de la pestaña por el logo oficial de la documentación activa
+    // Reemplaza el favicon de la pestaña por el logo oficial local de la documentación activa
     const activeCenter = DOC_CENTERS.find((c) => c.match.test(pathNorm)); // Declara e inicializa variable local
     if (activeCenter && activeCenter.icon) { // Evalúa condición lógica
         const iconLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Declara e inicializa variable local
-        iconLink.type = activeCenter.id === 'git' ? 'image/svg+xml' : 'image/png';
+        iconLink.type = 'image/svg+xml';
         iconLink.href = activeCenter.icon;
     }
 
     // Paleta de color acorde a cada tecnología con contraste alto sobre fondo oscuro (#070a13)
     const THEME_BY_ID = {
-        git:     { primary: '#f05032', secondary: '#38bdf8', onPrimary: '#ffffff' }, // Coral Git
-        htmlcss: { primary: '#38bdf8', secondary: '#f97316', onPrimary: '#070a13' }, // Azul CSS + Naranja HTML
+        git:     { primary: '#f05032', secondary: '#38bdf8', onPrimary: '#070a13' }, // Coral Git
+        html:    { primary: '#f97316', secondary: '#fb923c', onPrimary: '#070a13' }, // Naranja HTML
+        css:     { primary: '#38bdf8', secondary: '#7dd3fc', onPrimary: '#070a13' }, // Azul CSS
         junior:  { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' }, // Amarillo oficial JS
         mid:     { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' },
         master:  { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' },
@@ -203,11 +205,11 @@
                 color: var(--primary) !important;
             }
             .md-body blockquote {
-                border-left-color: ${activeCenter?.id === 'htmlcss' ? '#f97316' : 'var(--primary)'} !important;
-                background: color-mix(in srgb, ${activeCenter?.id === 'htmlcss' ? '#f97316' : 'var(--primary)'} 10%, transparent) !important;
+                border-left-color: ${activeCenter?.id === 'html' ? '#f97316' : 'var(--primary)'} !important;
+                background: color-mix(in srgb, ${activeCenter?.id === 'html' ? '#f97316' : 'var(--primary)'} 10%, transparent) !important;
             }
             .md-body h2 {
-                color: ${activeCenter?.id === 'htmlcss' ? '#f97316' : 'var(--primary)'} !important;
+                color: ${activeCenter?.id === 'html' ? '#f97316' : 'var(--primary)'} !important;
             }
             .md-body th {
                 background: color-mix(in srgb, var(--primary) 14%, transparent) !important;

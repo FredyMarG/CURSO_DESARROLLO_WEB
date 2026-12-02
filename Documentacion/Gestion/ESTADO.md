@@ -602,3 +602,16 @@ M01: correcciones publicadas en `cd28236` (CI aprobada) y `303fe22` (CI pendient
   - `node scripts/check-frontend-syntax.cjs`: `269` JS, `14` JSON, **`0` errores**.
   - Suites Node.js: `validators.test.cjs` (**`15/15`**), `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `html-course.test.cjs` (**`5/5`**), `git-labs.test.cjs` (**`46/46`** fuera de sandbox).
   - `node scripts/browser-smoke.cjs --git --htmlcss`: **`1389/1389`** comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes, reflujo `320`–`1920` px).
+
+
+### Separación definitiva en `HTML/` (`15` módulos) y `CSS/` (`24` módulos) (2026-12-02)
+
+- **Estado:** **Cursos `HTML/` (naranja `#f97316`, `15` módulos según `MATRIZ_PEDAGOGICA_HTML.md`) y `CSS/` (azul `#38bdf8`, `24` módulos según `MATRIZ_PEDAGOGICA_CSS.md`) separados físicamente; carpeta obsoleta `HTML y CSS/` eliminada tras migración completa y verificación con `0` enlaces rotos.**
+- **Integración de commits previos:** incorporados y auditados los commits preparatorios de ChatGPT hasta `afeba74d8be3817f0f7751a6038e994ece3b9107` (corregido `academy-docs.css`, `docs-switcher.js` con SVG locales e identidad dual `html`/`css`, `docs-data-generator.js` con soporte `docs-manifest.json`, `course-resume.js` y enlaces en `HTML/Documentacion`, `HTML/Ejercicios`, `HTML/PROYECTOS` y `HTML/Evaluaciones`).
+- **Validaciones ejecutadas tras la separación completa:**
+  - `node scripts/check-links.cjs`: `817` archivos, `3668` comprobadas, **`0` errores** (`2` advertencias históricas de plantilla).
+  - `node scripts/validate-catalog.cjs`: **`196` entradas** (`91` doc, `67` ej., `38` proy.), **`0` errores y `0` advertencias** (niveles `HTML` y `CSS` separados).
+  - `node scripts/check-frontend-syntax.cjs`: `275` JS, `16` JSON, **`0` errores**.
+  - Suites Node.js: `validators.test.cjs` (**`15/15`** fuera de sandbox; `14/15` en sandbox por `EPERM` de `symlink` Windows), `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `html-course.test.cjs` (**`5/5`**), `git-labs.test.cjs` (**`46/46`** fuera de sandbox).
+  - `node scripts/git-pilot-audit.cjs`: **`132` archivos**, `affected: 0`.
+  - `node scripts/browser-smoke.cjs --git --htmlcss`: **`1391/1391`** comprobaciones en Chrome (`0` errores de consola, `0` recursos locales faltantes, reflujo `320`–`1920` px y `0` superposición).

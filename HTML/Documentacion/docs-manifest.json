@@ -1,0 +1,17 @@
+[
+  {
+    "file": "01-introduccion-al-desarrollo-web.md",
+    "title": "01. Introducción al desarrollo web",
+    "module": "../Fundamentos/01-introduccion-al-desarrollo-web/index.html"
+  },
+  {
+    "file": "HTML.md",
+    "title": "Referencia histórica de HTML",
+    "module": "../01. HTML BASICO/index.html"
+  },
+  {
+    "file": "FORMULARIOS.md",
+    "title": "Referencia histórica de formularios",
+    "module": "../05. Formularios/index.html"
+  }
+]

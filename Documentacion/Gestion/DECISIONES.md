@@ -125,3 +125,9 @@ La demostración de M07 concluye con la inspección del historial local. El apun
 
 - **Decisión:** centralizar tipografía (`RESOURCES COURSE/assets/fonts/outfit-latin.woff2` + `OFL-Outfit.txt`), puente de temas para diapositivas (`tech-themes.css`), tarjetas/etiquetas/portales/prácticas (`academy-card-labels.css`, `academy-portal.css`, `academy-practice.css`), navegación HUD (`academy/course-hud.js`) y reanudación (`academy/course-resume.js`), eliminando los 5 adaptadores locales de `HTML y CSS/Recursos/`, `GIT y GITHUB/Recursos/Fuentes/` y los `45` `.ttf` Montserrat sin referencia.
 - **Protección de Git y compatibilidad:** `GIT y GITHUB/Recursos/CSS/git-label-font.css` importa `academy-card-labels.css` y carga la fuente desde `RESOURCES COURSE/assets/fonts/outfit-latin.woff2` manteniendo el alias `'Outfit Git'` requerido por las pruebas existentes sin alterar la apariencia ni las `1340+` comprobaciones en Chrome.
+
+
+## D-023 — Separación física e independiente de `HTML/` y `CSS/` (2026-12-02)
+
+- **Decisión:** dividir el bloque combinado `HTML y CSS/` en dos cursos independientes: `HTML/` (`15` módulos, acento `#f97316`, clave de reanudación `html_last_module`) y `CSS/` (`24` módulos, acento `#38bdf8`, clave `css_last_module`), adaptando el portal principal (`index.html`, `portal/app.js`, `portal/style.css`), `docs-switcher.js`, `academy-docs.css`, `catalog.json`, `validate-catalog.cjs` y la batería de pruebas, y eliminando `HTML y CSS/` únicamente tras comprobar `0` enlaces rotos.
+- **Módulos posteriores:** se conserva íntegro todo el material previo en `CSS/` y `HTML/Ejercicios/` hasta su reconstrucción gradual, sin iniciar aún el Módulo `02` de `HTML` ni el Módulo `01` de `CSS`.

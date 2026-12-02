@@ -81,7 +81,7 @@
         const JUNIOR_MODULES = ['01. Variables', '02. Operadores', '03. Concatenacion', '04. Condicionales', '05. Arrays', '06. Bucles', '07. For', '08. Funciones', '09. POO', '10. Cadenas(Metodos)', '11. Math', '12. Console.log', '13. Dom']; // Orden progresivo Junior
         const jIdx = JUNIOR_MODULES.indexOf(topicFolder); // Busca índice del módulo actual
         if (jIdx !== -1) { // Si coincide con un módulo de Junior Level
-            const prevJ = jIdx > 0 ? { href: encodeURI(`../${JUNIOR_MODULES[jIdx - 1]}/index.html`), label: JUNIOR_MODULES[jIdx - 1] } : { href: encodeURI('../../../HTML y CSS/10. Responsive Design/index.html'), label: 'HTML/CSS: Responsive' };
+            const prevJ = jIdx > 0 ? { href: encodeURI(`../${JUNIOR_MODULES[jIdx - 1]}/index.html`), label: JUNIOR_MODULES[jIdx - 1] } : { href: encodeURI('../../../CSS/10. Responsive Design/index.html'), label: 'CSS: Responsive' };
             const nextJ = jIdx < JUNIOR_MODULES.length - 1 ? { href: encodeURI(`../${JUNIOR_MODULES[jIdx + 1]}/index.html`), label: JUNIOR_MODULES[jIdx + 1] } : { href: encodeURI('../../JAVASCRIPT MID LEVEL/Window/index.html'), label: 'JS Mid: Window' };
             // Estilo común y primario unificados con course-polish.js
             const btnStyle = 'color:#cbd5e1;text-decoration:none;font-size:0.84rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);';

@@ -502,3 +502,10 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] **Unificación CSS/JS y eliminación de adaptadores:** `tech-themes.css`, `academy-card-labels.css`, `academy-portal.css`, `academy-practice.css`, `course-hud.js` y `course-resume.js` consumidos directamente por `HTML y CSS/` y compartidos con `GIT y GITHUB/`; eliminados `HTML y CSS/Recursos/` y `GIT y GITHUB/Recursos/Fuentes/`.
 - [x] **Plantillas, guía maestra y regla permanente:** actualizado `modulo-template.html` (sin CDN), `curso-index-template.html`, `RESOURCES COURSE/plantilla/README.md` y `AGENTS.md` §11.
 - [x] **Prueba real de reutilización:** validado módulo ficticio sin CSS propio en `scripts/html-course.test.cjs` (`5/5`).
+
+### Separación definitiva en `HTML/` y `CSS/` (2026-12-02)
+
+- [x] **Recuperación y auditoría de commits de ChatGPT (`a106c9e`..`afeba74`):** integrados en `main` y corregidos `academy-docs.css`, `docs-switcher.js`, `docs-data-generator.js`, `HTML/Documentacion/`, `HTML/Ejercicios/`, `HTML/PROYECTOS/` y `HTML/Evaluaciones/`.
+- [x] **Migración física a `HTML/` (`15` módulos) y `CSS/` (`24` módulos):** trasladados módulos, ejercicios, proyectos y apuntes CSS y HTML, generados `docs-data.js`, actualizados portal, menú lateral (`9` accesos), catálogo (`196` entradas, `0` errores/advertencias) y pruebas (`1391/1391` en Chrome).
+- [x] **Retirada limpia de `HTML y CSS/`:** verificados `0` enlaces rotos y `0` regresiones en `GIT y GITHUB/`.
+- [ ] **Siguiente fase curricular (pendiente de aprobación):** iniciar Módulo `02` de `HTML/` y posteriormente Módulo `01` de `CSS/` tras auditoría de ChatGPT.

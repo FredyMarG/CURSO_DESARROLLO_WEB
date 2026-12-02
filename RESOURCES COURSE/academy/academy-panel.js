@@ -16,7 +16,7 @@
   const CATALOG = [
     {
       match: "PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS",
-      level: "HTML y CSS",
+      level: "CSS",
       difficulty: "Básico",
       time: "25 min",
       goal: "Construir un acordeón semántico y accesible usando únicamente <details> y <summary>.",
@@ -34,7 +34,7 @@
     },
     {
       match: "PROYECTOS/ACCORDION MENU/DIVS",
-      level: "HTML y CSS",
+      level: "CSS",
       difficulty: "Intermedio",
       time: "30 min",
       goal: "Implementar un acordeón con CSS puro mediante inputs ocultos y la pseudoclase :checked.",
@@ -52,7 +52,7 @@
     },
     {
       match: "PROYECTOS/CHATBOX",
-      level: "HTML y CSS",
+      level: "CSS",
       difficulty: "Intermedio",
       time: "45 min",
       goal: "Maquetar una interfaz de mensajería profesional con lista de contactos y burbujas adaptables.",
@@ -70,7 +70,7 @@
     },
     {
       match: "PROYECTOS/FLIPPER CARD",
-      level: "HTML y CSS",
+      level: "CSS",
       difficulty: "Intermedio",
       time: "30 min",
       goal: "Dominar transformaciones 3D con perspective, transform-style: preserve-3d y backface-visibility.",
@@ -88,7 +88,7 @@
     },
     {
       match: "PROYECTOS/PRICING CARDS",
-      level: "HTML y CSS",
+      level: "CSS",
       difficulty: "Intermedio",
       time: "35 min",
       goal: "Alinear tarjetas de precios con CSS Grid, variables CSS y destaque visual del plan recomendado.",
@@ -106,7 +106,7 @@
     },
     {
       match: "PROYECTOS/SIDEBAR MENU",
-      level: "HTML y CSS",
+      level: "CSS",
       difficulty: "Intermedio",
       time: "35 min",
       goal: "Crear una barra lateral semántica con versión expandida/compacta y navegación por teclado.",
@@ -124,7 +124,7 @@
     },
     {
       match: "Ventana Modal",
-      level: "HTML y CSS",
+      level: "CSS",
       difficulty: "Intermedio",
       time: "25 min",
       goal: "Construir variantes de modal (confirmación, información y advertencia) con CSS puro.",
@@ -142,7 +142,7 @@
     },
     {
       match: "Holi Grail",
-      level: "HTML y CSS",
+      level: "CSS",
       difficulty: "Intermedio",
       time: "30 min",
       goal: "Comparar el patrón Holy Grail implementado con Flexbox frente a CSS Grid.",
@@ -309,7 +309,9 @@
     const matched = CATALOG.find((item) => path.includes(item.match));
 
     let inferredLevel = "Desarrollo Web";
-    if (path.includes("HTML y CSS")) inferredLevel = "HTML y CSS";
+    if (path.includes("HTML/")) inferredLevel = "HTML";
+    else if (path.includes("CSS/")) inferredLevel = "CSS";
+    else if (path.includes("HTML y CSS")) inferredLevel = "HTML y CSS";
     else if (path.includes("JUNIOR LEVEL")) inferredLevel = "JavaScript Junior";
     else if (path.includes("MID LEVEL")) inferredLevel = "JavaScript Mid";
     else if (path.includes("MASTER LEVEL")) inferredLevel = "JavaScript Master";

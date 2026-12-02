@@ -58,9 +58,9 @@ CURSO_DESARROLLO_WEB/
 - **Práctica:** 13 módulos, 22 ejercicios y 3 evaluaciones de nivel (`Fundamentos`, `Intermedio`, `Avanzado`). La galería reúne los ocho proyectos (`01`–`08`) y conduce al centro con doce laboratorios. [Galería de proyectos](./GIT%20y%20GITHUB/Proyectos/index.html)
 - **Verificaciones del bloque:** `node --test scripts/git-course.test.cjs` comprueba los modelos simulados, `node --test scripts/git-labs.test.cjs` ejecuta Git real en repositorios temporales y `node scripts/browser-smoke.cjs --git` comprueba los recorridos en el navegador.
 
-### 1. [HTML y CSS](./HTML%20y%20CSS/index.html)
-- **Documentación (`HTML y CSS/Documentacion/`):** 9 guías técnicas (`HTML.md`, `CSS.md`, `FLEXBOX.md`, `GRID.md`, `FORMULARIOS.md`, `RESPONSIVE.md`, `ANIMACIONES.md`, `FUNCIONES_AVANZADAS.md`, `HOSTING.md`).
-- **Práctica:** 10 módulos interactivos, **9 ejercicios** (`01` al `09`, incluyendo `@container` y `:has()`) y **12 proyectos** en [HTML y CSS/PROYECTOS/index.html](./HTML%20y%20CSS/PROYECTOS/index.html).
+### 1. [HTML](./HTML/index.html) y [CSS](./CSS/index.html)
+- **Documentación (`HTML/Documentacion/` y `CSS/Documentacion/`):** guías técnicas separadas para HTML (`01-introduccion-al-desarrollo-web.md`, `HTML.md`, `FORMULARIOS.md`) y CSS (`CSS.md`, `FLEXBOX.md`, `GRID.md`, `RESPONSIVE.md`, `ANIMACIONES.md`, `FUNCIONES_AVANZADAS.md`, `HOSTING.md`).
+- **Práctica:** **HTML** (15 módulos curriculares, Módulo 01 completo, 6 laboratorios, ejercicios y proyecto acumulativo) y **CSS** (24 módulos curriculares, 7 módulos interactivos conservados, 7 ejercicios y proyectos en [CSS/PROYECTOS/index.html](./CSS/PROYECTOS/index.html)).
 
 ### 2. [JavaScript Junior Level](./index.html?filter=junior)
 - **Documentación:** 15 guías, incluida la de objetos y desestructuración.

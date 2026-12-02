@@ -33,5 +33,16 @@ for (const file of mdFiles) {
   contentMap[file] = fs.readFileSync(path.join(apuntesDir, file), 'utf8');
 }
 
-fs.writeFileSync(outPath, `window.DOCS_CONTENT = ${JSON.stringify(contentMap)};\n`, 'utf8');
+const manifestPath = path.join(docsRoot, 'docs-manifest.json');
+let header = '';
+if (fs.existsSync(manifestPath)) {
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  header = `window.ACADEMY_DOCS = ${JSON.stringify(manifest, null, 2)};\n`;
+} else if (fs.existsSync(outPath)) {
+  const prev = fs.readFileSync(outPath, 'utf8');
+  const match = prev.match(/window\.ACADEMY_DOCS\s*=\s*[\s\S]*?;\s*\n/);
+  if (match) header = match[0];
+}
+
+fs.writeFileSync(outPath, `/* Archivo generado automáticamente por docs-data-generator.js desde apuntes/*.md. */\n${header}window.DOCS_CONTENT = ${JSON.stringify(contentMap)};\n`, 'utf8');
 console.log(`✅ docs-data.js generado en ${outPath} (${mdFiles.length} guías .md)`);

@@ -22,15 +22,20 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
 test("Etapa A: índices homologados y nuevos archivos M01 no usan CDN ni estilos inline", () => {
     const newAndUpdatedHtml = [
-        "HTML y CSS/index.html",
-        "HTML y CSS/Ejercicios/index.html",
-        "HTML y CSS/Laboratorios/index.html",
-        "HTML y CSS/Evaluaciones/index.html",
-        "HTML y CSS/Evaluaciones/fundamentos.html",
-        "HTML y CSS/Fundamentos/01-introduccion-al-desarrollo-web/index.html",
-        "HTML y CSS/Ejercicios/Fundamentos/01-introduccion-web/index.html",
-        "HTML y CSS/Ejercicios/Fundamentos/02-url-http-y-devtools/index.html",
-        "HTML y CSS/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html",
+        "HTML/index.html",
+        "HTML/Ejercicios/index.html",
+        "HTML/Laboratorios/index.html",
+        "HTML/Evaluaciones/index.html",
+        "HTML/Evaluaciones/fundamentos.html",
+        "HTML/Fundamentos/01-introduccion-al-desarrollo-web/index.html",
+        "HTML/Ejercicios/Fundamentos/01-introduccion-web/index.html",
+        "HTML/Ejercicios/Fundamentos/02-url-http-y-devtools/index.html",
+        "HTML/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html",
+        "CSS/index.html",
+        "CSS/Documentacion/index.html",
+        "CSS/Ejercicios/index.html",
+        "CSS/PROYECTOS/index.html",
+        "CSS/Evaluaciones/index.html",
     ];
     for (const rel of newAndUpdatedHtml) {
         const html = read(rel);
@@ -46,43 +51,52 @@ test("Etapa A: HTML usa identidad naranja y CSS azul en tech-themes.css y en el 
     assert.match(themes, /\[data-tech="html"\][\s\S]*--tech-accent:\s*#f97316/);
     assert.match(themes, /\[data-tech="css"\][\s\S]*--tech-accent:\s*#38bdf8/);
 
-    const courseIndex = read("HTML y CSS/index.html");
+    const courseIndex = read("HTML/index.html");
     assert.match(courseIndex, /01\. Introducción al desarrollo web/);
-    assert.match(courseIndex, /18\. Calidad y publicación/);
-    // M02–M18 deben figurar como En construcción, nunca declarados completos antes de tiempo.
-    assert.equal((courseIndex.match(/En construcción/g) || []).length, 17);
+    assert.match(courseIndex, /15\. Validación y publicación HTML/);
+    // M02–M15 deben figurar como En construcción, nunca declarados completos antes de tiempo.
+    assert.equal((courseIndex.match(/En construcción/g) || []).length, 14);
+
+    const cssIndex = read("CSS/index.html");
+    assert.match(cssIndex, /01\. Introducción a CSS/);
+    assert.match(cssIndex, /24\. Publicación web/);
+    assert.equal((cssIndex.match(/En construcción/g) || []).length, 24);
 });
 
 test("Etapa B: docs-data.js incluye el apunte oficial M01 y las referencias verificadas", () => {
-    const md = read("HTML y CSS/Documentacion/apuntes/01-introduccion-al-desarrollo-web.md");
+    const md = read("HTML/Documentacion/apuntes/01-introduccion-al-desarrollo-web.md");
     assert.match(md, /2026-12-01/);
     assert.match(md, /developer\.mozilla\.org/);
     assert.match(md, /web\.dev/);
     assert.match(md, /html\.spec\.whatwg\.org/);
 
-    const docsData = read("HTML y CSS/Documentacion/docs-data.js");
+    const docsData = read("HTML/Documentacion/docs-data.js");
     assert.match(docsData, /01-introduccion-al-desarrollo-web\.md/);
+    const cssDocsData = read("CSS/Documentacion/docs-data.js");
+    assert.match(cssDocsData, /CSS\.md/);
 });
 
 test("Etapa B: M01 cubre sus 14 diapositivas, 6 laboratorios, 2 ejercicios, evaluación y rúbrica acumulativa", () => {
-    const m01 = read("HTML y CSS/Fundamentos/01-introduccion-al-desarrollo-web/index.html");
+    const m01 = read("HTML/Fundamentos/01-introduccion-al-desarrollo-web/index.html");
     assert.equal((m01.match(/data-slide="/g) || []).length, 14);
 
-    const labs = read("HTML y CSS/Laboratorios/index.html");
+    const labs = read("HTML/Laboratorios/index.html");
     assert.match(labs, /1\. Flujo cliente-servidor/);
     assert.match(labs, /6\. Archivo local vs Servidor HTTP/);
 
-    const evalHtml = read("HTML y CSS/Evaluaciones/fundamentos.html");
+    const evalHtml = read("HTML/Evaluaciones/fundamentos.html");
     assert.equal((evalHtml.match(/<fieldset\b/g) || []).length, 6);
     assert.match(evalHtml, /data-hc-solution/);
 
-    const rubric = JSON.parse(read("HTML y CSS/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/rubrica.json"));
+    const rubric = JSON.parse(read("HTML/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/rubrica.json"));
     assert.equal(rubric.modulo, "M01");
     assert.equal(rubric.criterios.length, 4);
 });
 
 test("Centralización: recursos compartidos autónomos, sin adaptadores obsoletos y módulo ficticio reutilizable", () => {
-    assert.equal(fs.existsSync(path.join(root, "HTML y CSS/Recursos")), false);
+    assert.equal(fs.existsSync(path.join(root, "HTML y CSS")), false);
+    assert.equal(fs.existsSync(path.join(root, "HTML/Recursos")), false);
+    assert.equal(fs.existsSync(path.join(root, "CSS/Recursos")), false);
     assert.equal(fs.existsSync(path.join(root, "GIT y GITHUB/Recursos/Fuentes")), false);
     assert.equal(fs.existsSync(path.join(root, "RESOURCES COURSE/assets/fonts/outfit-latin.woff2")), true);
     assert.equal(fs.existsSync(path.join(root, "RESOURCES COURSE/assets/fonts/OFL-Outfit.txt")), true);

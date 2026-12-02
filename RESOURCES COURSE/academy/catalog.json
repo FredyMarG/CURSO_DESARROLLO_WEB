@@ -427,9 +427,9 @@
   {
     "id": "html-doc-animaciones",
     "title": "ANIMACIONES",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/ANIMACIONES.md",
+    "path": "CSS/Documentacion/apuntes/ANIMACIONES.md",
     "topics": [
       "html",
       "css",
@@ -446,9 +446,9 @@
   {
     "id": "html-doc-css",
     "title": "CSS",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/CSS.md",
+    "path": "CSS/Documentacion/apuntes/CSS.md",
     "topics": [
       "html",
       "css",
@@ -465,9 +465,9 @@
   {
     "id": "html-doc-flexbox",
     "title": "FLEXBOX",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/FLEXBOX.md",
+    "path": "CSS/Documentacion/apuntes/FLEXBOX.md",
     "topics": [
       "html",
       "css",
@@ -484,9 +484,9 @@
   {
     "id": "html-doc-formularios",
     "title": "FORMULARIOS",
-    "level": "HTML y CSS",
+    "level": "HTML",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/FORMULARIOS.md",
+    "path": "HTML/Documentacion/apuntes/FORMULARIOS.md",
     "topics": [
       "html",
       "css",
@@ -503,9 +503,9 @@
   {
     "id": "html-doc-funciones_avanzadas",
     "title": "FUNCIONES_AVANZADAS",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/FUNCIONES_AVANZADAS.md",
+    "path": "CSS/Documentacion/apuntes/FUNCIONES_AVANZADAS.md",
     "topics": [
       "html",
       "css",
@@ -522,9 +522,9 @@
   {
     "id": "html-doc-grid",
     "title": "GRID",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/GRID.md",
+    "path": "CSS/Documentacion/apuntes/GRID.md",
     "topics": [
       "html",
       "css",
@@ -541,9 +541,9 @@
   {
     "id": "html-doc-hosting",
     "title": "HOSTING",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/HOSTING.md",
+    "path": "CSS/Documentacion/apuntes/HOSTING.md",
     "topics": [
       "html",
       "css",
@@ -558,9 +558,9 @@
   {
     "id": "html-doc-html",
     "title": "HTML",
-    "level": "HTML y CSS",
+    "level": "HTML",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/HTML.md",
+    "path": "HTML/Documentacion/apuntes/HTML.md",
     "topics": [
       "html",
       "css",
@@ -575,9 +575,9 @@
   {
     "id": "html-doc-responsive",
     "title": "RESPONSIVE",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/RESPONSIVE.md",
+    "path": "CSS/Documentacion/apuntes/RESPONSIVE.md",
     "topics": [
       "html",
       "css",
@@ -594,9 +594,9 @@
   {
     "id": "html-ej-01-reto-flexbox-y-grid",
     "title": "01. Reto Flexbox y Grid",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html",
+    "path": "CSS/Ejercicios/01. Reto Flexbox y Grid/index.html",
     "topics": [
       "html",
       "css"
@@ -613,9 +613,9 @@
   {
     "id": "html-ej-02-formulario-semantico-y-validacion",
     "title": "02. Formulario Semantico y Validacion",
-    "level": "HTML y CSS",
+    "level": "HTML",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/02. Formulario Semantico y Validacion/index.html",
+    "path": "HTML/Ejercicios/02. Formulario Semantico y Validacion/index.html",
     "topics": [
       "html",
       "css"
@@ -631,9 +631,9 @@
   {
     "id": "html-ej-03-html-semantico-y-accesibilidad",
     "title": "03. HTML Semantico y Accesibilidad",
-    "level": "HTML y CSS",
+    "level": "HTML",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/03. HTML Semantico y Accesibilidad/index.html",
+    "path": "HTML/Ejercicios/03. HTML Semantico y Accesibilidad/index.html",
     "topics": [
       "html",
       "css"
@@ -649,9 +649,9 @@
   {
     "id": "html-ej-04-box-model-y-especificidad-css",
     "title": "04. Box Model y Especificidad CSS",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/04. Box Model y Especificidad CSS/index.html",
+    "path": "CSS/Ejercicios/04. Box Model y Especificidad CSS/index.html",
     "topics": [
       "html",
       "css"
@@ -667,9 +667,9 @@
   {
     "id": "html-ej-05-position-y-z-index",
     "title": "05. Position y Z-Index",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/05. Position y Z-Index/index.html",
+    "path": "CSS/Ejercicios/05. Position y Z-Index/index.html",
     "topics": [
       "html",
       "css"
@@ -685,9 +685,9 @@
   {
     "id": "html-ej-06-variables-css-y-modo-oscuro",
     "title": "06. Variables CSS y Modo Oscuro",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html",
+    "path": "CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html",
     "topics": [
       "html",
       "css"
@@ -703,9 +703,9 @@
   {
     "id": "html-ej-07-transiciones-y-keyframes",
     "title": "07. Transiciones y Keyframes",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/07. Transiciones y Keyframes/index.html",
+    "path": "CSS/Ejercicios/07. Transiciones y Keyframes/index.html",
     "topics": [
       "html",
       "css"
@@ -721,9 +721,9 @@
   {
     "id": "html-ej-08-responsive-media-y-clamp",
     "title": "08. Responsive Media y Clamp",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/08. Responsive Media y Clamp/index.html",
+    "path": "CSS/Ejercicios/08. Responsive Media y Clamp/index.html",
     "topics": [
       "html",
       "css"
@@ -739,9 +739,9 @@
   {
     "id": "html-ej-09-container-queries-y-selector-has",
     "title": "09. Container Queries y Selector Has",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/09. Container Queries y Selector Has/index.html",
+    "path": "CSS/Ejercicios/09. Container Queries y Selector Has/index.html",
     "topics": [
       "html",
       "css"
@@ -757,9 +757,9 @@
   {
     "id": "html-proj-accordion-divs",
     "title": "Accordion Menu (Divs)",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html",
+    "path": "CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html",
     "topics": [
       "html",
       "css"
@@ -775,9 +775,9 @@
   {
     "id": "html-proj-accordion-details",
     "title": "Accordion Menu (Details)",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html",
+    "path": "CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html",
     "topics": [
       "html",
       "css"
@@ -793,9 +793,9 @@
   {
     "id": "html-proj-admin-dashboard",
     "title": "ADMIN DASHBOARD",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/ADMIN DASHBOARD/index.html",
+    "path": "CSS/PROYECTOS/ADMIN DASHBOARD/index.html",
     "topics": [
       "html",
       "css"
@@ -811,9 +811,9 @@
   {
     "id": "html-proj-chatbox",
     "title": "CHATBOX",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/CHATBOX/index.html",
+    "path": "CSS/PROYECTOS/CHATBOX/index.html",
     "topics": [
       "html",
       "css"
@@ -829,9 +829,9 @@
   {
     "id": "html-proj-design-system-studio",
     "title": "DESIGN SYSTEM STUDIO",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/DESIGN SYSTEM STUDIO/index.html",
+    "path": "CSS/PROYECTOS/DESIGN SYSTEM STUDIO/index.html",
     "topics": [
       "html",
       "css"
@@ -847,9 +847,9 @@
   {
     "id": "html-proj-flipper-card",
     "title": "FLIPPER CARD",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/FLIPPER CARD/index.html",
+    "path": "CSS/PROYECTOS/FLIPPER CARD/index.html",
     "topics": [
       "html",
       "css"
@@ -865,9 +865,9 @@
   {
     "id": "html-proj-magazine-editorial",
     "title": "MAGAZINE EDITORIAL",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/MAGAZINE EDITORIAL/index.html",
+    "path": "CSS/PROYECTOS/MAGAZINE EDITORIAL/index.html",
     "topics": [
       "html",
       "css"
@@ -883,9 +883,9 @@
   {
     "id": "html-proj-one-view-page",
     "title": "ONE VIEW PAGE",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/ONE VIEW PAGE/index.html",
+    "path": "CSS/PROYECTOS/ONE VIEW PAGE/index.html",
     "topics": [
       "html",
       "css"
@@ -901,9 +901,9 @@
   {
     "id": "html-proj-pricing-cards",
     "title": "PRICING CARDS",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/PRICING CARDS/index.html",
+    "path": "CSS/PROYECTOS/PRICING CARDS/index.html",
     "topics": [
       "html",
       "css"
@@ -919,9 +919,9 @@
   {
     "id": "html-proj-sidebar-menu",
     "title": "SIDEBAR MENU",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/SIDEBAR MENU/index.html",
+    "path": "CSS/PROYECTOS/SIDEBAR MENU/index.html",
     "topics": [
       "html",
       "css"
@@ -937,9 +937,9 @@
   {
     "id": "html-proj-web-page",
     "title": "WEB PAGE",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/WEB PAGE/index.html",
+    "path": "CSS/PROYECTOS/WEB PAGE/index.html",
     "topics": [
       "html",
       "css"
@@ -955,9 +955,9 @@
   {
     "id": "html-proj-web-page-animations",
     "title": "WEB PAGE ANIMATIONS",
-    "level": "HTML y CSS",
+    "level": "CSS",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/WEB PAGE ANIMATIONS/index.html",
+    "path": "CSS/PROYECTOS/WEB PAGE ANIMATIONS/index.html",
     "topics": [
       "html",
       "css"
@@ -3230,8 +3230,16 @@
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Evaluaciones/fundamentos.html",
-    "topics": ["git", "índice", "commits", "ramas", "evaluación"],
-    "prerequisites": ["git-doc-ramas y merge"],
+    "topics": [
+      "git",
+      "índice",
+      "commits",
+      "ramas",
+      "evaluación"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
     "difficulty": "Básico",
     "duration": "25 min",
     "offline": true,
@@ -3243,8 +3251,17 @@
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Evaluaciones/intermedio.html",
-    "topics": ["git", "integración", "recuperación", "colaboración", "evaluación"],
-    "prerequisites": ["git-doc-pull requests", "git-doc-flujos y versionado"],
+    "topics": [
+      "git",
+      "integración",
+      "recuperación",
+      "colaboración",
+      "evaluación"
+    ],
+    "prerequisites": [
+      "git-doc-pull requests",
+      "git-doc-flujos y versionado"
+    ],
     "difficulty": "Intermedio",
     "duration": "30 min",
     "offline": true,
@@ -3401,9 +3418,9 @@
   {
     "id": "hc-doc-m01-introduccion-web",
     "title": "01. Introducción al desarrollo web",
-    "level": "HTML y CSS",
+    "level": "HTML",
     "type": "documentación",
-    "path": "HTML y CSS/Documentacion/apuntes/01-introduccion-al-desarrollo-web.md",
+    "path": "HTML/Documentacion/apuntes/01-introduccion-al-desarrollo-web.md",
     "topics": [
       "internet",
       "web",
@@ -3421,9 +3438,9 @@
   {
     "id": "hc-ej-m01-01-introduccion-web",
     "title": "01. Internet, Web, URL y Roles",
-    "level": "HTML y CSS",
+    "level": "HTML",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/Fundamentos/01-introduccion-web/index.html",
+    "path": "HTML/Ejercicios/Fundamentos/01-introduccion-web/index.html",
     "topics": [
       "internet",
       "web",
@@ -3441,9 +3458,9 @@
   {
     "id": "hc-ej-m01-02-url-http-y-devtools",
     "title": "02. HTTP, HTTPS, DevTools y Local vs Servidor",
-    "level": "HTML y CSS",
+    "level": "HTML",
     "type": "ejercicio",
-    "path": "HTML y CSS/Ejercicios/Fundamentos/02-url-http-y-devtools/index.html",
+    "path": "HTML/Ejercicios/Fundamentos/02-url-http-y-devtools/index.html",
     "topics": [
       "http",
       "https",
@@ -3460,9 +3477,9 @@
   {
     "id": "hc-proy-m01-01-portafolio-entorno-inicial",
     "title": "01. Portafolio · Entorno inicial",
-    "level": "HTML y CSS",
+    "level": "HTML",
     "type": "proyecto",
-    "path": "HTML y CSS/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html",
+    "path": "HTML/PROYECTOS/Fundamentos/01-portafolio-entorno-inicial/index.html",
     "topics": [
       "portafolio",
       "vscode",

@@ -48,15 +48,15 @@
         { path: 'GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html', label: '04. Rebase y PR' },
         { path: 'GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html', label: '05. Cherry-Pick y Bisect' },
         { path: 'GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', label: '06. Diagnóstico e Internos Git' },
-        { path: 'HTML y CSS/Ejercicios/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' },
-        { path: 'HTML y CSS/Ejercicios/02. Formulario Semantico y Validacion/index.html', label: '02. Formulario Semántico' },
-        { path: 'HTML y CSS/Ejercicios/03. HTML Semantico y Accesibilidad/index.html', label: '03. HTML Semántico' },
-        { path: 'HTML y CSS/Ejercicios/04. Box Model y Especificidad CSS/index.html', label: '04. Box Model' },
-        { path: 'HTML y CSS/Ejercicios/05. Position y Z-Index/index.html', label: '05. Position y Z-Index' },
-        { path: 'HTML y CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html', label: '06. Variables CSS' },
-        { path: 'HTML y CSS/Ejercicios/07. Transiciones y Keyframes/index.html', label: '07. Keyframes' },
-        { path: 'HTML y CSS/Ejercicios/08. Responsive Media y Clamp/index.html', label: '08. Responsive' },
-        { path: 'HTML y CSS/Ejercicios/09. Container Queries y Selector Has/index.html', label: '09. Container y :has()' },
+        { path: 'CSS/Ejercicios/01. Reto Flexbox y Grid/index.html', label: '01. Flexbox y Grid' },
+        { path: 'HTML/Ejercicios/02. Formulario Semantico y Validacion/index.html', label: '02. Formulario Semántico' },
+        { path: 'HTML/Ejercicios/03. HTML Semantico y Accesibilidad/index.html', label: '03. HTML Semántico' },
+        { path: 'CSS/Ejercicios/04. Box Model y Especificidad CSS/index.html', label: '04. Box Model' },
+        { path: 'CSS/Ejercicios/05. Position y Z-Index/index.html', label: '05. Position y Z-Index' },
+        { path: 'CSS/Ejercicios/06. Variables CSS y Modo Oscuro/index.html', label: '06. Variables CSS' },
+        { path: 'CSS/Ejercicios/07. Transiciones y Keyframes/index.html', label: '07. Keyframes' },
+        { path: 'CSS/Ejercicios/08. Responsive Media y Clamp/index.html', label: '08. Responsive' },
+        { path: 'CSS/Ejercicios/09. Container Queries y Selector Has/index.html', label: '09. Container y :has()' },
         { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html', label: '01. Helados y Precios', desc: 'Practica condicionales if/else, operadores de comparación y selección de productos según presupuesto.' },
         { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/2 Fiesta y Entrada/index.html', label: '02. Fiesta y Entrada', desc: 'Aplica funciones, condicionales compuestos y control de acceso por edad y horario.' },
         { path: 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/3 Asistencia/index.html', label: '03. Asistencia', desc: 'Usa bucles for, arreglos bidimensionales y conteo de asistencias en clase.' },
@@ -149,14 +149,16 @@
         prevItem = projects[jsProjIdx - 1] || null;
         nextItem = projects[jsProjIdx + 1] || null;
         // Si no hay filtro de lenguaje activo ('all'), conecta con CSS Holy Grail y Node Gestor de Tareas
-        if (scope === 'all' && jsProjIdx === 0) prevItem = { path: 'HTML y CSS/10. Responsive Design/09. Holi Grail/holigrail.html', label: 'CSS: Holy Grail' };
+        if (scope === 'all' && jsProjIdx === 0) prevItem = { path: 'CSS/10. Responsive Design/09. Holi Grail/holigrail.html', label: 'CSS: Holy Grail' };
         if (scope === 'all' && jsProjIdx === projects.length - 1) nextItem = { path: 'NODE/Proyectos/Tareas/public/index.html', label: 'Node: Gestor de Tareas' };
     }
 
     const docRelPath = parts[rootIdx] === 'GIT y GITHUB'
         ? 'GIT y GITHUB/Documentacion/index.html'
-        : parts[rootIdx] === 'HTML y CSS'
-        ? 'HTML y CSS/Documentacion/index.html'
+        : parts[rootIdx] === 'HTML'
+        ? 'HTML/Documentacion/index.html'
+        : parts[rootIdx] === 'CSS'
+        ? 'CSS/Documentacion/index.html'
         : relFromRoot.includes('MID LEVEL')
         ? 'JAVASCRIPT/JAVASCRIPT MID LEVEL/DOCUMENTACION/index.html'
         : relFromRoot.includes('MASTER LEVEL')

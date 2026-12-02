@@ -201,9 +201,11 @@ async function visitCourse(visitGit, visitHtml) {
     const sidebar = page().getElementById('portalSidebar');
     const toggleBtn = page().getElementById('sidebarToggleBtn');
     const sidebarCards = [...page().querySelectorAll('.portal-sidebar .path-step')];
-    check('Menú lateral: 8 tarjetas en orden y Git sincronizado',
-      sidebarCards.length === 8 &&
+    check('Menú lateral: 9 tarjetas en orden (Git, HTML, CSS...) y Git sincronizado',
+      sidebarCards.length === 9 &&
       sidebarCards[0].dataset.jump === 'git' &&
+      sidebarCards[1].dataset.jump === 'html' &&
+      sidebarCards[2].dataset.jump === 'css' &&
       sidebarCards[0].classList.contains('is-active') &&
       sidebarCards[0].getAttribute('aria-pressed') === 'true');
 
@@ -214,15 +216,16 @@ async function visitCourse(visitGit, visitHtml) {
       toggleBtn.getAttribute('aria-expanded') === 'false' &&
       browser().localStorage.getItem('curso_web_sidebar_collapsed') === 'true');
 
-    // Recarga con ?filter=htmlcss para comprobar dimensiones reales (76 px y 48x48) sin salto visual y filtro por URL.
-    await go('index.html?filter=htmlcss');
+    // Recarga con ?filter=html para comprobar dimensiones reales (76 px y 48x48) sin salto visual y filtro por URL.
+    await go('index.html?filter=html');
     await waitFor('No restauró filtro URL ni estado contraído al recargar', () =>
       page().documentElement.dataset.sidebarCollapsed === 'true' &&
       Math.round(page().getElementById('portalSidebar').getBoundingClientRect().width) === 76 &&
-      page().querySelector('.portal-sidebar .path-step[data-jump="htmlcss"]')?.classList.contains('is-active') &&
-      page().querySelector('.filter-btn[data-filter="htmlcss"]')?.classList.contains('active'));
+      page().querySelector('.portal-sidebar .path-step[data-jump="html"]')?.classList.contains('is-active') &&
+      page().querySelector('.filter-btn[data-filter="html"]')?.classList.contains('active') &&
+      Boolean(page().querySelector('.filter-btn[data-filter="css"]')));
     const miniCardRect = page().querySelector('.portal-sidebar .path-step').getBoundingClientRect();
-    check('Menú lateral contraído: ancho 76 px, mini tarjetas 48x48 y ?filter=htmlcss sincronizado',
+    check('Menú lateral contraído: ancho 76 px, mini tarjetas 48x48 y ?filter=html sincronizado',
       Math.round(miniCardRect.width) === 48 && Math.round(miniCardRect.height) === 48);
 
     // Expande nuevamente el menú y verifica restauración a 280 px al recargar.
@@ -252,7 +255,7 @@ async function visitCourse(visitGit, visitHtml) {
     frame.style.width = '1366px';
     await pending(100);
 
-    await go('HTML y CSS/06. Flexbox/index.html');
+    await go('CSS/06. Flexbox/index.html');
     const nav = label => [...page().querySelectorAll('a.jr-nav-link')].find(link => link.textContent.includes(label));
     const next = nav('Siguiente');
     if (!next) throw new Error('Falta el enlace Siguiente de Flexbox');
@@ -263,7 +266,7 @@ async function visitCourse(visitGit, visitHtml) {
     await navigate(() => previous.click());
     check('Navegación Anterior de Grid a Flexbox', currentPath().endsWith('/06. Flexbox/index.html'));
 
-    await go('HTML y CSS/Documentacion/index.html');
+    await go('CSS/Documentacion/index.html');
     await waitFor('No se cargó el visor Markdown', () => page().querySelector('#docContent h2'));
     const title = page().getElementById('docTitle');
     const initialTitle = title.textContent;
