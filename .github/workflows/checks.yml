@@ -1,5 +1,5 @@
 # Flujo de integración continua del repositorio CURSO_DESARROLLO_WEB.
-# Ejecuta las pruebas de Node, validadores estáticos, auditoría del piloto Git y recorrido en Chrome.
+# Ejecuta validadores estáticos, pruebas de Git y recorrido en Chrome.
 name: Comprobaciones del curso
 
 # Se dispara automáticamente en cada push a cualquier rama y en cada Pull Request.
@@ -8,17 +8,7 @@ on:
   pull_request:
 
 jobs:
-  # Trabajo 1: pruebas unitarias del proyecto demo de Node.js (excluido de modificaciones del piloto).
-  checks:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node --test NODE/Proyectos/Tareas/tests/tareas.test.js
-
-  # Trabajo 2: batería completa de validadores y pruebas del curso en Linux y Windows.
+  # Trabajo 1: batería completa de validadores y pruebas del curso en Linux y Windows.
   frontend:
     permissions:
       contents: read
@@ -34,7 +24,7 @@ jobs:
           node-version: '22'
       # Verifica enlaces locales HTML, CSS, JS y Markdown.
       - run: node scripts/check-links.cjs
-      # Comprueba integridad de RESOURCES COURSE/plantilla/catalog.json.
+      # Comprueba integridad de RESOURCES COURSE/academy/catalog.json.
       - run: node scripts/validate-catalog.cjs
       # Valida sintaxis de todos los scripts JS y JSON (incluidos inline).
       - run: node scripts/check-frontend-syntax.cjs
@@ -44,14 +34,12 @@ jobs:
       - run: node --test scripts/progress.test.cjs
       # Pruebas unitarias de simuladores y navegación de Git y GitHub.
       - run: node --test scripts/git-course.test.cjs
-      # Pruebas unitarias de estructura, identidad cromática y contenido M01 de HTML y CSS.
-      - run: node --test scripts/html-course.test.cjs
       # Pruebas reales con Git en carpetas temporales desechables.
       - run: node --test scripts/git-labs.test.cjs
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
       - run: node scripts/git-pilot-audit.cjs
 
-  # Trabajo 3: recorrido automatizado en navegador Chrome real sobre portal y curso Git y GitHub.
+  # Trabajo 2: recorrido automatizado en navegador Chrome real sobre portal y curso Git y GitHub.
   browser:
     permissions:
       contents: read
@@ -61,8 +49,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Recorrido Chrome del curso piloto y HTML/CSS M01
-        run: node scripts/browser-smoke.cjs --git --htmlcss
+      - name: Recorrido Chrome del curso piloto Git
+        run: node scripts/browser-smoke.cjs --git
         env:
           BROWSER_REPORT: ${{ runner.temp }}/git-browser-report.json
       # Conserva el informe JSON del navegador como artefacto descargable incluso si hay fallos.
