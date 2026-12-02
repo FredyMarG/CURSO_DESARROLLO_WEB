@@ -4002,6 +4002,7 @@
 
     .jr-doc-slide:where(&, & *) { /* Regla de estilo para .jr-doc-slide */
         display: none; /* Define el tipo de caja/layout */
+        padding: 20px; /* Separa el encabezado y el contenido de las esquinas redondeadas del panel */
         animation: jrFade 0.25s ease; /* Animación con keyframes */
     }
 
