@@ -17,7 +17,7 @@
 /* Base del cuerpo en índices y portadas del curso HTML y CSS. */
 body.course-page {
     color: var(--academy-text); /* Fija texto claro predeterminado. */
-    font-family: var(--hc-label-font); /* Aplica Outfit local en toda la página. */
+    font-family: var(--academy-label-font, var(--hc-label-font)); /* Aplica Outfit local en toda la página. */
     min-height: 100vh; /* Cubre al menos toda la altura visible. */
     overflow-x: hidden; /* Previene desplazamiento horizontal accidental. */
 }
