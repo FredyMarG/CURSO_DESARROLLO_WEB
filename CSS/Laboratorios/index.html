@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- Centro de Laboratorios de CSS con distribución horizontal homologada. -->
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Laboratorios interactivos de CSS3: modelo de caja, especificidad de selectores y alineación Flexbox.">
+    <title>Centro de Laboratorios — CSS | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css">
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-practice.css">
+    <script src="actividad.js" defer></script>
+    <script src="../../RESOURCES%20COURSE/academy/course-hud.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="css" data-hc-route="Laboratorios/index.html">
+    <main class="hc-practice">
+        <!-- Banner oscuro superior homologado con identidad azul CSS3. -->
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">LABORATORIOS · CSS</span>
+            <nav class="hc-practice-menu" aria-label="Navegación de laboratorios CSS">
+                <a href="../index.html">📘 Curso CSS</a>
+                <a href="../Documentacion/index.html">📄 Apuntes</a>
+                <a href="../Ejercicios/index.html">🧩 Ejercicios</a>
+                <a href="../PROYECTOS/index.html">🚀 Proyectos</a>
+                <a href="../Evaluaciones/index.html">✅ Evaluaciones</a>
+                <a href="../../index.html"><img class="hc-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Portal principal</a>
+            </nav>
+            <h1>Centro de Laboratorios</h1>
+            <p class="hc-practice-description">
+                Experimenta con el modelo de caja, la especificidad de selectores y la alineación en Flexbox con retroalimentación inmediata.
+            </p>
+        </header>
+
+        <!-- Distribución horizontal de laboratorios CSS (.hc-horizontal-grid). -->
+        <section class="hc-horizontal-grid" aria-label="Laboratorios prácticos de CSS">
+            <!-- Lab 1: Box Model y box-sizing -->
+            <article class="hc-card-panel">
+                <h2>1. Calculadora de Box Model</h2>
+                <p>Compara el ancho final renderizado entre <code>content-box</code> y <code>border-box</code>.</p>
+                <div class="hc-field">
+                    <label for="cssLabWidth">Ancho declarado (px)</label>
+                    <input id="cssLabWidth" type="number" value="240" min="40" max="800" />
+                </div>
+                <div class="hc-field">
+                    <label for="cssLabPadding">Padding horizontal total (px)</label>
+                    <input id="cssLabPadding" type="number" value="32" min="0" max="200" />
+                </div>
+                <div class="hc-field">
+                    <label for="cssLabSizing">Propiedad box-sizing</label>
+                    <select id="cssLabSizing">
+                        <option value="border-box">border-box</option>
+                        <option value="content-box">content-box</option>
+                    </select>
+                </div>
+                <button type="button" id="cssLabBoxBtn" class="hc-btn hc-btn-primary">▶ Calcular caja</button>
+                <div id="cssLabBoxOut" class="hc-feedback" role="status" aria-live="polite">Pulsa "Calcular caja" para inspeccionar el tamaño total.</div>
+            </article>
+
+            <!-- Lab 2: Especificidad CSS -->
+            <article class="hc-card-panel">
+                <h2>2. Simulador de Especificidad</h2>
+                <p>Calcula el peso <code>(ID, Clase/Atributo/Pseudoclase, Elemento)</code> de un selector CSS.</p>
+                <div class="hc-field">
+                    <label for="cssLabSelector">Selector CSS</label>
+                    <input id="cssLabSelector" type="text" value="nav.menu > a.active:hover" />
+                </div>
+                <button type="button" id="cssLabSpecBtn" class="hc-btn hc-btn-primary">🔍 Calcular especificidad</button>
+                <div id="cssLabSpecOut" class="hc-feedback" role="status" aria-live="polite">Listo para analizar selectores.</div>
+            </article>
+
+            <!-- Lab 3: Flexbox -->
+            <article class="hc-card-panel">
+                <h2>3. Eje principal y cruzado en Flexbox</h2>
+                <p>Elige <code>justify-content</code> y <code>align-items</code> para comprobar la distribución resultante.</p>
+                <div class="hc-field">
+                    <label for="cssLabJustify">justify-content</label>
+                    <select id="cssLabJustify">
+                        <option value="space-between">space-between</option>
+                        <option value="center">center</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="flex-end">flex-end</option>
+                    </select>
+                </div>
+                <div class="hc-field">
+                    <label for="cssLabAlign">align-items</label>
+                    <select id="cssLabAlign">
+                        <option value="center">center</option>
+                        <option value="stretch">stretch</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="flex-end">flex-end</option>
+                    </select>
+                </div>
+                <button type="button" id="cssLabFlexBtn" class="hc-btn hc-btn-primary">📐 Aplicar distribución</button>
+                <div id="cssLabFlexOut" class="hc-feedback" role="status" aria-live="polite">Configura los ejes y aplica la distribución.</div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

@@ -146,4 +146,12 @@ module.exports = async function visitHtmlCss({ go, page, browser, frame, check, 
     await waitFor('No se cargó el visor Markdown de CSS', () => get('#docContent h2'));
     check('CSS: Documentacion/index.html mantiene un único <h1> tras renderizar Markdown',
         getAll('h1').length === 1);
+
+    await go('CSS/Laboratorios/index.html');
+    await waitFor('No se cargó el centro de laboratorios CSS', () => getAll('.hc-horizontal-grid .hc-card-panel').length === 3);
+    get('#cssLabBoxBtn').click();
+    await waitFor('El laboratorio Box Model CSS no respondió', () => get('#cssLabBoxOut')?.textContent.includes('240 px'));
+    get('#cssLabSpecBtn').click();
+    await waitFor('El laboratorio Especificidad CSS no respondió', () => get('#cssLabSpecOut')?.textContent.includes('Especificidad'));
+    check('CSS: centro de laboratorios horizontal y simuladores operativos', true);
 };

@@ -34,6 +34,7 @@ test("Etapa A: índices homologados y nuevos archivos M01 no usan CDN ni estilos
         "CSS/index.html",
         "CSS/Documentacion/index.html",
         "CSS/Ejercicios/index.html",
+        "CSS/Laboratorios/index.html",
         "CSS/PROYECTOS/index.html",
         "CSS/Evaluaciones/index.html",
     ];

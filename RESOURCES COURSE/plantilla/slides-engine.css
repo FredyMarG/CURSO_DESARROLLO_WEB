@@ -43,6 +43,13 @@
     --font-mono: 'Fira Code', monospace;
 }
 
+/* Hereda automáticamente el acento cromático de tech-themes.css según data-tech (HTML naranja, CSS azul, etc.). */
+body[data-tech] {
+    --primary: var(--tech-accent, #00f0ff);
+    --primary-glow: var(--tech-accent-soft, rgba(0, 240, 255, 0.4));
+    --border-light: var(--tech-accent-border, rgba(0, 240, 255, 0.28));
+}
+
 /* Reset universal: incluye padding/border en el ancho total y limpia márgenes por defecto */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 

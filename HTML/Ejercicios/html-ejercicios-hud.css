@@ -1,4 +1,6 @@
-/* Importa la interfaz compartida de ejercicios sin duplicar sus reglas. */
+/* Importa la interfaz compartida de ejercicios y los tokens por tecnología sin duplicar reglas. */
+@import url("../../RESOURCES COURSE/plantilla/tech-themes.css");
+@import url("../../RESOURCES COURSE/plantilla/academy-card-labels.css");
 @import url("../../RESOURCES COURSE/exercises/exercise-ui.css");
 
 /* ==========================================================================
