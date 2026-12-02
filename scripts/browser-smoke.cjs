@@ -317,6 +317,8 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       sidebarCards[0].getAttribute('aria-pressed') === 'true');
 
     // Al pulsar el botón de alternancia, actualiza estado accesible y preferencia persistente.
+    await waitFor('El menú lateral no restauró el estado expandido tras el redimensionado',
+      () => page().documentElement.dataset.sidebarCollapsed !== 'true' && toggleBtn.getAttribute('aria-expanded') === 'true');
     toggleBtn.click();
     check('Menú lateral: botón contrae estado, aria-expanded=false y guarda preferencia',
       page().documentElement.dataset.sidebarCollapsed === 'true' &&

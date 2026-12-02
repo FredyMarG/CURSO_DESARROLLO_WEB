@@ -361,6 +361,7 @@
         border-radius: 16px;
         padding: 20px;
         backdrop-filter: blur(12px);
+        overflow-x: auto; /* Permite desplazar tablas comparativas anchas sin desbordar la pantalla a 320 px */
         transition: border-color 0.2s ease, transform 0.2s ease;
     }
     /* Resalta el borde al pasar el cursor sobre la tarjeta */
