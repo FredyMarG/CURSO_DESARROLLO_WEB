@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Centro de evaluaciones de HTML y CSS homologado con el curso piloto Git y GitHub. -->
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Evaluaciones por nivel de HTML5 y CSS3 con criterio de dominio y persistencia local.">
+    <title>Evaluaciones de HTML5 y CSS3 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg">
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/course-layout.css">
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css">
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-card-labels.css">
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-portal.css">
+    <script src="evaluaciones.js" defer></script>
+</head>
+<body class="course-page" data-tech="html">
+    <main class="hc-portal-main">
+        <!-- Banner principal homologado. -->
+        <header class="course-surface">
+            <div class="hc-topbar">
+                <span class="hc-badge">EVALUACIONES · HTML5 Y CSS3</span>
+                <nav class="hc-pill-nav" aria-label="Navegación del curso">
+                    <a class="hc-pill-btn" href="../index.html">📘 Curso HTML y CSS</a>
+                    <a class="hc-pill-btn" href="../Ejercicios/index.html">🧩 Ejercicios</a>
+                    <a class="hc-pill-btn" href="../Laboratorios/index.html">🧪 Laboratorios</a>
+                    <a class="hc-pill-btn" href="../../index.html?filter=htmlcss"><img class="hc-card-icon" src="../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML/CSS</a>
+                </nav>
+            </div>
+            <div class="hc-hero">
+                <div class="hc-card-heading">
+                    <h1 class="hc-card-title">Evaluaciones por nivel</h1>
+                    <span class="hc-card-label" data-level="fundamentos">Evaluación</span>
+                </div>
+                <p class="hc-hero-lead hc-card-description">
+                    Acredita cada tramo de aprendizaje mediante preguntas conceptuales, diagnóstico de errores y verificación práctica en navegador.
+                </p>
+            </div>
+        </header>
+
+        <!-- Cuadrícula horizontal de evaluaciones por nivel. -->
+        <section class="course-surface" aria-labelledby="titulo-evaluaciones-hc">
+            <div class="hc-topbar">
+                <h2 id="titulo-evaluaciones-hc">Evaluaciones disponibles y planificadas</h2>
+            </div>
+            <ol class="course-module-grid" role="list">
+                <li data-tech="html">
+                    <a href="fundamentos.html">
+                        <div class="hc-card-heading">
+                            <strong class="hc-card-title"><img class="hc-card-icon" src="../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Evaluación · Fundamentos</strong>
+                            <span class="course-level hc-card-label" data-level="fundamentos">Fundamentos</span>
+                        </div>
+                        <p class="hc-card-description">Internet, Web, cliente-servidor, DNS, URL, HTTP/HTTPS, renderizado, VS Code y DevTools.</p>
+                        <small data-hc-assessment-result="m01-fundamentos">Pendiente de aprobación · Abrir evaluación</small>
+                    </a>
+                </li>
+                <li data-tech="css">
+                    <article class="hc-planned-card">
+                        <div class="hc-card-heading">
+                            <strong class="hc-card-title"><img class="hc-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Evaluación · Intermedio</strong>
+                            <span class="course-level hc-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="hc-card-description">Formularios accesibles, flujo/posicionamiento, selectores avanzados, Flexbox, Grid y responsive.</p>
+                        <small>En construcción (disponible al completar Intermedio)</small>
+                    </article>
+                </li>
+                <li data-tech="css">
+                    <article class="hc-planned-card">
+                        <div class="hc-card-heading">
+                            <strong class="hc-card-title"><img class="hc-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Evaluación · Avanzado</strong>
+                            <span class="course-level hc-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="hc-card-description">CSS moderno, animaciones accesibles, container queries, Design Systems y publicación web.</p>
+                        <small>En construcción (disponible al completar Avanzado)</small>
+                    </article>
+                </li>
+            </ol>
+        </section>
+    </main>
+</body>
+</html>

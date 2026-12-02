@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Evaluación acreditable de Fundamentos M01 con distribución horizontal y solucionario separado. -->
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Evaluación de M01: Internet, World Wide Web, cliente-servidor, DNS, URL, HTTP/HTTPS, renderizado y DevTools.">
+    <title>Evaluación Fundamentos | HTML5 y CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/html5.svg">
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css">
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-practice.css">
+    <script src="evaluaciones.js" defer></script>
+    <script src="../../RESOURCES%20COURSE/academy/course-hud.js" defer></script>
+</head>
+<body class="hc-practice-ui" data-tech="html" data-hc-route="Evaluaciones/fundamentos.html">
+    <main class="hc-practice">
+        <!-- Banner oscuro superior homologado con insignia izquierda y botones con iconos a la derecha. -->
+        <header class="hc-practice-header">
+            <span class="hc-exercise-badge" data-level="fundamentos">EVALUACIÓN · FUNDAMENTOS</span>
+            <nav class="hc-practice-menu" aria-label="Navegación de la evaluación">
+                <a href="index.html">✅ Evaluaciones</a>
+                <a href="../Documentacion/index.html?doc=01-introduccion-al-desarrollo-web.md">📘 Apuntes</a>
+                <a href="../../index.html?filter=htmlcss"><img class="hc-card-icon" src="../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML/CSS</a>
+            </nav>
+            <h1>Evaluación · Introducción al desarrollo web</h1>
+            <p class="hc-practice-description">
+                Esta vista separa la <strong>evaluación teórica</strong> (6 preguntas diagnósticas, mínimo 5/6) de las <strong>evidencias prácticas reales</strong> y el <strong>dominio acreditado</strong>. Seis preguntas por sí solas no acreditan dominio integral.
+            </p>
+        </header>
+
+        <!-- Formulario con distribución horizontal en rejilla adaptable (.hc-horizontal-grid). -->
+        <form id="hcEvalForm" data-hc-eval="m01-fundamentos" novalidate>
+            <div class="hc-horizontal-grid">
+                <fieldset class="hc-card-panel">
+                    <legend><strong>1. Internet vs World Wide Web</strong></legend>
+                    <p>Un compañero afirma que "Internet y la Web son exactamente lo mismo". ¿Qué afirmación técnica es correcta?</p>
+                    <label><input type="radio" name="q1" value="a"> Internet es la red global de redes (TCP/IP); la Web es un servicio sobre Internet que usa HTTP/HTTPS y URLs.</label><br>
+                    <label><input type="radio" name="q1" value="b"> La Web es la infraestructura física de cables y routers; Internet es el navegador.</label><br>
+                    <label><input type="radio" name="q1" value="c"> Solo existe diferencia en dispositivos móviles.</label>
+                </fieldset>
+
+                <fieldset class="hc-card-panel">
+                    <legend><strong>2. Resolución DNS y dirección IP</strong></legend>
+                    <p>Escribes <code>https://developer.mozilla.org</code> en el navegador. ¿Qué papel cumple el DNS antes de recibir el HTML?</p>
+                    <label><input type="radio" name="q2" value="a"> Traduce el nombre de dominio legible a la dirección IP del servidor destino.</label><br>
+                    <label><input type="radio" name="q2" value="b"> Compila el archivo CSS en píxeles de pantalla.</label><br>
+                    <label><input type="radio" name="q2" value="c"> Crea la carpeta del proyecto dentro de VS Code.</label>
+                </fieldset>
+
+                <fieldset class="hc-card-panel">
+                    <legend><strong>3. Anatomía de una URL</strong></legend>
+                    <p>En <code>https://academia.ejemplo:8443/curso/m01.html?nivel=1#http</code>, ¿qué parte representa <code>?nivel=1</code>?</p>
+                    <label><input type="radio" name="q3" value="a"> El esquema de protocolo seguro.</label><br>
+                    <label><input type="radio" name="q3" value="b"> Los parámetros de consulta (query string) enviados en la petición.</label><br>
+                    <label><input type="radio" name="q3" value="c"> El fragmento interno que nunca se envía al servidor.</label>
+                </fieldset>
+
+                <fieldset class="hc-card-panel">
+                    <legend><strong>4. Códigos de estado HTTP</strong></legend>
+                    <p>Al abrir una ruta mal escrita en tu servidor local, la pestaña Network de DevTools muestra código <code>404</code>. ¿Qué significa?</p>
+                    <label><input type="radio" name="q4" value="a"> El recurso fue encontrado y entregado correctamente.</label><br>
+                    <label><input type="radio" name="q4" value="b"> El servidor respondió y entendió la petición, pero no encontró ningún recurso en esa URL.</label><br>
+                    <label><input type="radio" name="q4" value="c"> Redirección permanente hacia HTTPS.</label>
+                </fieldset>
+
+                <fieldset class="hc-card-panel">
+                    <legend><strong>5. Renderizado y responsabilidades</strong></legend>
+                    <p>¿En qué orden combina el navegador la estructura y los estilos para dibujar una página?</p>
+                    <label><input type="radio" name="q5" value="a"> Construye DOM (HTML) y CSSOM (CSS), los une en el Render Tree, calcula Layout y ejecuta Paint.</label><br>
+                    <label><input type="radio" name="q5" value="b"> Pinta primero los píxeles y después lee el archivo HTML.</label><br>
+                    <label><input type="radio" name="q5" value="c"> Ejecuta primero JavaScript para inventar los servidores DNS.</label>
+                </fieldset>
+
+                <fieldset class="hc-card-panel">
+                    <legend><strong>6. Archivo local (file://) vs servidor HTTP</strong></legend>
+                    <p>¿Por qué se recomienda probar sitios web mediante un servidor HTTP local en vez de abrir siempre con doble clic (<code>file://</code>)?</p>
+                    <label><input type="radio" name="q6" value="a"> Porque un servidor HTTP reproduce rutas absolutas desde raíz (<code>/</code>), cabeceras, códigos de estado y políticas reales de navegador.</label><br>
+                    <label><input type="radio" name="q6" value="b"> Porque <code>file://</code> no permite guardar archivos en VS Code.</label><br>
+                    <label><input type="radio" name="q6" value="c"> Porque los archivos HTML no tienen etiquetas bajo <code>file://</code>.</label>
+                </fieldset>
+            </div>
+
+            <div class="hc-card-panel">
+                <button type="submit" class="hc-btn hc-btn-primary">✅ Comprobar evaluación</button>
+                <button type="button" id="hcEvalReset" class="hc-btn">↺ Reiniciar respuestas</button>
+                <div id="hcEvalFeedback" class="hc-feedback" role="status" aria-live="polite">
+                    Selecciona una respuesta en cada bloque y pulsa "Comprobar evaluación".
+                </div>
+
+                <!-- Pistas en 4 niveles + Solucionario separado plegado por defecto. -->
+                <div class="hc-hints-list">
+                    <details>
+                        <summary>1. Pista conceptual</summary>
+                        <p>Distingue infraestructura de red (Internet, IP, DNS) de protocolo de documentos (Web, URL, HTTP/HTTPS) y proceso interno del navegador (DOM + CSSOM).</p>
+                    </details>
+                    <details>
+                        <summary>2. Pista de herramienta (DevTools)</summary>
+                        <p>En DevTools → Network, observa la columna <em>Status</em> (`200`, `404`), la URL completa y los archivos solicitados (HTML, CSS, JS).</p>
+                    </details>
+                    <details>
+                        <summary>3. Pista de procedimiento</summary>
+                        <p>Compara una URL parte por parte (`esquema://host:puerto/ruta?consulta#fragmento`) y recuerda que `#fragmento` es local del navegador mientras `?consulta` viaja al servidor.</p>
+                    </details>
+                    <details data-hc-solution>
+                        <summary>4. Solucionario razonado (plegado)</summary>
+                        <p><strong>Claves correctas:</strong> 1-a, 2-a, 3-b, 4-b, 5-a, 6-a.</p>
+                        <ul>
+                            <li><strong>1 (a):</strong> Internet conecta redes mediante TCP/IP; la Web funciona encima usando HTTP/HTTPS y URLs.</li>
+                            <li><strong>2 (a):</strong> DNS resuelve dominios legibles a direcciones IP (con caché TTL y posibles múltiples IPs) antes de abrir la conexión.</li>
+                            <li><strong>3 (b):</strong> `?nivel=1` es el <em>query string</em>; `#http` es el fragmento interno.</li>
+                            <li><strong>4 (b):</strong> `404 Not Found` significa que el servidor respondió y entendió la petición, pero no encontró recurso en esa URL.</li>
+                            <li><strong>5 (a):</strong> DOM (HTML) + CSSOM (CSS) → Render Tree → Layout → Paint.</li>
+                            <li><strong>6 (a):</strong> Un servidor HTTP local (como Live Server) emula el protocolo real (`http://127.0.0.1`), cabeceras y códigos de estado.</li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+        </form>
+
+        <!-- Evidencias prácticas obligatorias para acreditar dominio más allá de la teoría. -->
+        <section class="hc-card-panel" aria-labelledby="titulo-evidencias-practicas">
+            <h2 id="titulo-evidencias-practicas">Evidencias prácticas obligatorias (dominio real)</h2>
+            <p>La evaluación teórica (5/6) acredita comprensión conceptual. Para demostrar <strong>dominio práctico</strong> del módulo, verifica estas 8 acciones en tu entorno real (VS Code, Live Server y DevTools):</p>
+            <ul class="hc-practice-evidence-list" id="hcPracticeEvidence">
+                <li><label><input type="checkbox" data-hc-evidence="1"> Crear una página mínima (<code>index.html</code>) dentro de una carpeta ordenada.</label></li>
+                <li><label><input type="checkbox" data-hc-evidence="2"> Ejecutarla localmente mediante <strong>Live Server</strong> (<code>http://127.0.0.1:5500</code>) o servidor HTTP equivalente y detenerlo correctamente.</label></li>
+                <li><label><input type="checkbox" data-hc-evidence="3"> Inspeccionar una petición HTTP real en DevTools → <strong>Network</strong> y comprobar su método y estado (<code>200</code> / <code>304</code>).</label></li>
+                <li><label><input type="checkbox" data-hc-evidence="4"> Identificar esquema, host, puerto, ruta, query y fragmento en la petición observada.</label></li>
+                <li><label><input type="checkbox" data-hc-evidence="5"> Provocar y diagnosticar una ruta incorrecta observando la respuesta <code>404</code> en DevTools.</label></li>
+                <li><label><input type="checkbox" data-hc-evidence="6"> Explicar con palabras propias el flujo completo cliente-servidor desde el dominio hasta la respuesta.</label></li>
+                <li><label><input type="checkbox" data-hc-evidence="7"> Diferenciar el papel de HTML (estructura), CSS (presentación) y JavaScript (comportamiento) en una página real.</label></li>
+                <li><label><input type="checkbox" data-hc-evidence="8"> Justificar cuándo basta abrir <code>file://</code> y cuándo es necesario un servidor HTTP local.</label></li>
+            </ul>
+            <p id="hcEvidenceStatus" class="hc-feedback" role="status" aria-live="polite">Completa las 8 evidencias prácticas junto con la evaluación teórica para acreditar dominio.</p>
+        </section>
+    </main>
+</body>
+</html>
