@@ -14117,6 +14117,8 @@ html:root:root body :is(.academy-card-panel, .hc-practice, .hc-practice > *, .ac
 html:root:root body :is(.academy-card-panel .code-block, .academy-card-panel pre) {
     max-width: 100%; /* Mantiene el bloque de código dentro de la tarjeta. */
     overflow-x: auto; /* Permite desplazamiento interno sin ensanchar la página. */
+    white-space: pre-wrap; /* Ajusta líneas largas en pantallas estrechas sin deformar la tarjeta. */
+    overflow-wrap: anywhere; /* Evita que etiquetas o rutas largas dentro de <pre> superen los 320 px. */
     box-sizing: border-box; /* Evita que el relleno sume ancho extra en 320 px. */
 }
 
