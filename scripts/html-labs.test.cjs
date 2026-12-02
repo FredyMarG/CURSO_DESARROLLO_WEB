@@ -295,6 +295,7 @@ test('Prácticas locales HTML 01–15 en Chrome', { timeout: 90000 }, async (sui
         const names = (await ax()).filter((node) => node.role.value === 'button').map((node) => node.name?.value);
         assert.ok(names.includes('Índice de diapositivas'));
         assert.ok(!names.includes('Cerrar panel de academia'));
+        assert.equal(await evaluate('Boolean(document.querySelector(".acad-drawer, .acad-launcher"))'), false);
         const isIndexFocused = 'document.activeElement.textContent === "Índice de diapositivas"';
         await evaluate('document.querySelector(".jr-slide-btn[aria-haspopup=dialog]").focus()');
         await key('Enter', 13);

@@ -711,6 +711,9 @@
 
   function init() {
     if (!document.body) return;
+    // El panel flotante solo se monta en vistas que declaran explícitamente el ámbito "panel".
+    const viewTokens = (document.documentElement.dataset.academyView || "").split(/\s+/).filter(Boolean);
+    if (!viewTokens.includes("panel")) return;
     const meta = inferMeta();
 
     let mode = loadState(storageKey("mode"), "demo"); // "demo" | "learn"
@@ -1110,7 +1113,13 @@
 
     // Extrae datos de la portada (Slide 1)
     const heroSlide = slides[0]; // Declara e inicializa variable local
-    const heroTitle = heroSlide.querySelector('h1')?.textContent.trim() || topicFolder; // Declara e inicializa variable local
+    const heroHeading = heroSlide.querySelector('h1'); // Localiza el título principal de la portada
+    let heroTitle = topicFolder; // Usa el nombre de carpeta como respaldo
+    if (heroHeading) {
+        const headingClone = heroHeading.cloneNode(true); // Clona para normalizar saltos sin alterar el DOM original
+        headingClone.querySelectorAll('br').forEach((br) => br.replaceWith(' ')); // Evita unir palabras separadas por <br>
+        heroTitle = headingClone.textContent.replace(/\s+/g, ' ').trim() || topicFolder; // Normaliza espacios múltiples
+    }
     const heroDesc = (fixedGitTheme
         ? (heroSlide.querySelector('.hero-subtitle, .lead-text') || [...heroSlide.querySelectorAll('p')].find(p => !p.closest('.course-learning-guide')))
         : heroSlide.querySelector('.hero-subtitle, .lead-text, p'))?.textContent.trim() || ''; // Prioriza la descripción real y evita duplicar los requisitos plegables. // Declara e inicializa variable local

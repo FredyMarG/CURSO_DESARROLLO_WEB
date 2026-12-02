@@ -1273,3 +1273,20 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 - Se inició por sus API el motor de Live Server instalado con la extensión de VS Code y se observó HTTP 200 y el título esperado en una página del proyecto de Fundamentos. La prueba principal usa su propio servidor HTTP efímero para observar el cuerpo POST y aislar los casos de prueba.
 - La regresión conjunta de Git y HTML superó 1.846 comprobaciones Chrome con cero fallos, errores de navegador o recursos locales faltantes.
 - Quedan por realizar la revisión auditiva con un lector de pantalla, la validación de conformidad con Nu Html Checker y la publicación de ensayo. Las tareas de edición por interfaz de VS Code, las extensiones de transferencia y la cobertura de dominio completa se registran separadas de las comprobaciones del navegador.
+
+### Cierre técnico, limpieza de módulos y conciliación final HTML (2026-12-02)
+
+**Rol:** IA ejecutora, diseñadora UX/UI y auditora técnica.
+
+| Hallazgo | Origen / Evidencia | Corrección y prueba | Estado |
+| --- | --- | --- | --- |
+| **HTML sobrante debajo de los 15 módulos** | `RESOURCES COURSE/js/academy.js` montaba `.acad-launcher` y `.acad-drawer` en vistas sin ámbito `panel` (`modulo-template`, `course-index`, `ejercicio-template`), dejando el cajón sin estilos al final del `body`. | Condicionado `init()` del panel en `academy.js` a `data-academy-view~="panel"`, corregido el espacio al extraer `heroTitle` con `<br>` y añadida aserción en `scripts/html-labs.test.cjs`. Verificado visualmente en Chrome (`0` nodos `.acad-drawer` / `.acad-launcher`). | **RESUELTO** |
+| **Identidad naranja HTML y botones en ejercicios/evaluaciones** | La barra de desplazamiento raíz (`html`) heredaba el respaldo azul `#38bdf8`; `.nav-btn` en `ejercicio-template` y `.git-pill-btn` en `assessment` carecían de alcance en `academy.css`. | Propagado `--polish-accent: #f97316` a `html:has(body[data-tech="html"])`, incluido `.nav-btn` en botones de práctica e incorporado `assessment` al bloque de píldoras de `academy.css`. Verificado en Chrome. | **RESUELTO** |
+| **Portal (`index.html`): esquina superior izquierda** | `.portal-sidebar` estaba pegado a `0, 0` sin margen exterior ni radio de borde. | Añadido `padding: 20px` y `gap: 20px` a `.portal-shell`, `top: 20px`, `height: calc(100vh - 40px)` y `border-radius: 18px` a `.portal-sidebar` en escritorio (restaurado en móvil `<= 768 px`). | **RESUELTO** |
+| **HTML-A04 · Cobertura de rúbricas en los 4 proyectos** | Faltaban `<article>`/`<aside>` en P01, `<tfoot>` en P02, `robots`+`sizes`/`srcset` en P03, y `canonical`/`robots`/`og:*`/`sizes`/`srcset` en P04. | Completadas las 4 soluciones de referencia sin CSS/JS. | **RESUELTO** |
+| **HTML-A05 · Nu Html Checker y CI de `html-labs.test.cjs`** | `html-labs.test.cjs` no estaba en `.github/workflows/checks.yml`. Nu Html Checker ejecutado sobre `18` documentos (`https://validator.w3.org/nu/?out=json`). | `12/12` páginas de solución de proyectos, `HTML/index.html`, `M11` y `M15` con `0` errores y `0` advertencias; integrado `html-labs.test.cjs` en `checks.yml`. Quedan como bloqueos externos del propietario la audición física con Narrador/NVDA y el despliegue real en GitHub Pages. | **PARCIAL (bloqueos externos documentados)** |
+
+**Resultados de la batería final:**
+- Validadores estáticos: `check-links.cjs` (`246` archivos, `1.824` comprobadas, `0` errores), `validate-catalog.cjs` (`84` entradas, `0` errores, `0` advertencias), `check-frontend-syntax.cjs` (`56` JS, `17` JSON, `0` errores), `git-pilot-audit.cjs` (`affected: 0`).
+- Pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `html-course`, `git-labs`, `html-labs`): **`121/121` aprobadas (`fail: 0`)**.
+- Navegador Chrome (`browser-smoke.cjs`): **`1.427/1.427`** (`--git`) + **`493/493`** (`--html`), `0` errores de navegador y `0` recursos locales faltantes.

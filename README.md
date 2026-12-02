@@ -1,6 +1,6 @@
 # Academia personal de desarrollo web
 
-Academia autodidacta progresiva. **Git y GitHub** es el curso de referencia aprobado. Los 15 módulos de **HTML** están disponibles y su conformidad integral está en revisión. [Estado vigente](Documentacion/Gestion/ESTADO.md)
+Academia autodidacta progresiva. **Git y GitHub** es el curso de referencia aprobado. **HTML5** cuenta con sus 15 módulos, guías, ejercicios, laboratorios, proyectos y evaluaciones validados técnicamente y en navegador, quedando únicamente las comprobaciones físicas/externas del propietario (lector de pantalla real y despliegue en GitHub Pages). [Estado vigente](Documentacion/Gestion/ESTADO.md)
 
 ## Cursos activos
 
@@ -35,8 +35,11 @@ node --test scripts/validators.test.cjs
 node --test scripts/academy.test.cjs
 node --test scripts/progress.test.cjs
 node --test scripts/git-course.test.cjs
+node --test scripts/html-course.test.cjs
 node --test scripts/git-labs.test.cjs
+node --test scripts/html-labs.test.cjs
 node scripts/browser-smoke.cjs --git
+node scripts/browser-smoke.cjs --html
 ```
 
 Node.js se utiliza exclusivamente como herramienta interna de pruebas en esta etapa; no hay curso activo de Node.js.

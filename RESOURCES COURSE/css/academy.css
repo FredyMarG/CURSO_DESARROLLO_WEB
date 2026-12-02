@@ -2685,6 +2685,10 @@
         display: flex;
         /* Alinea menú y área principal desde la parte superior */
         align-items: flex-start;
+        /* Separación uniforme entre el menú lateral y el área principal */
+        gap: 20px;
+        /* Margen interno de 20 px alrededor del portal para evitar bordes pegados o superpuestos */
+        padding: 20px;
         /* Cubre al menos toda la altura de la ventana */
         min-height: 100vh;
         /* Posición relativa sobre los halos ambientales */
@@ -2711,16 +2715,18 @@
         overflow: hidden;
         /* Permanece visible durante el desplazamiento del contenido principal */
         position: sticky;
-        /* Se ancla en el borde superior de la ventana */
-        top: 0;
-        /* Ocupa exactamente el alto visible para habilitar scroll interno independiente */
-        height: 100vh;
+        /* Se ancla respetando el padding superior de 20 px del portal */
+        top: 20px;
+        /* Ocupa el alto visible descontando los 20 px superior e inferior */
+        height: calc(100vh - 40px);
         /* Fondo oscuro translúcido coherente con el portal */
         background: rgba(10, 15, 29, 0.92);
         /* Desenfoque discreto tipo cristal */
         backdrop-filter: blur(14px);
-        /* Borde derecho fino de 1 px */
-        border-right: 1px solid var(--border-light);
+        /* Borde completo fino de 1 px para igualar las tarjetas del área derecha */
+        border: 1px solid var(--border-light);
+        /* Esquinas redondeadas uniformes con el resto del portal */
+        border-radius: 18px;
         /* Organiza cabecera arriba y lista navegable debajo */
         display: flex;
         /* Apila cabecera y zona desplazable verticalmente */
@@ -3564,6 +3570,12 @@
 
     /* Dispositivos móviles (<= 768 px): el menú lateral se convierte en cajón desplegable */
     @media (max-width: 768px) {
+        .portal-shell:where(&, & *) {
+            /* En móvil elimina el padding exterior para aprovechar el ancho de pantalla */
+            padding: 0;
+            /* Sin separación lateral porque el menú pasa a cajón flotante */
+            gap: 0;
+        }
         .portal-mobile-bar:where(&, & *) {
             /* Muestra el botón superior para abrir el menú en móvil */
             display: flex;
@@ -3581,6 +3593,8 @@
             top: 0; /* Anclado al borde superior */
             bottom: 0; /* Anclado al borde inferior */
             left: 0; /* Anclado al borde izquierdo */
+            height: 100vh; /* En móvil ocupa toda la altura de la pantalla */
+            border-radius: 0; /* Sin radio exterior cuando se acopla al borde izquierdo */
             width: min(290px, 86vw); /* Ancho expandido cómodo en móvil sin desbordar */
             transform: translateX(-105%); /* Oculto inicialmente fuera del borde izquierdo */
             z-index: 200; /* Por encima del fondo de superposición */
@@ -7014,7 +7028,7 @@
 }
 
 /* course-background */
-:where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="laboratories"], [data-academy-view~="modulo-template"], [data-academy-view~="documentation"], [data-academy-view~="curso-index-template"], [data-academy-view~="ejercicio-template"], [data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
+:where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="laboratories"], [data-academy-view~="modulo-template"], [data-academy-view~="documentation"], [data-academy-view~="curso-index-template"], [data-academy-view~="ejercicio-template"], [data-academy-view~="ejercicios-neon"], [data-academy-view~="exercise-ui"], [data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
     /*
      * Fondo ambiental único de la academia. Importar desde las hojas de entrada de cada curso.
      * La geometría no depende de la tecnología; data-tech selecciona su acento en los tokens de tecnología.
@@ -7369,7 +7383,7 @@
     }
 
     /* Botones de acción interactivos dentro de laboratorios y ejercicios. */
-    :is(.hc-btn, .academy-btn):where(&, & *) {
+    :is(.hc-btn, .academy-btn, .nav-btn):where(&, & *) {
         display: inline-flex; /* Alinea icono y texto. */
         align-items: center; /* Centra verticalmente. */
         gap: 6px; /* Separa icono y etiqueta. */
@@ -7386,7 +7400,7 @@
         transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease; /* Transición suave. */
     }
 
-    :is(.hc-btn, .academy-btn):hover:where(&, & *) {
+    :is(.hc-btn, .academy-btn, .nav-btn):hover:where(&, & *) {
         border-color: var(--hc-accent); /* Ilumina borde con acento activo. */
         background: var(--tech-accent-soft, rgba(249, 115, 22, 0.16)); /* Tinte suave. */
         transform: translateY(-1px); /* Elevación sutil. */
@@ -7592,11 +7606,11 @@
     /* Respeta preferencia de movimiento reducido. */
     @media (prefers-reduced-motion: reduce) {
         .academy-practice-menu a:where(&, & *),
-        :is(.hc-btn, .academy-btn):where(&, & *) {
+        :is(.hc-btn, .academy-btn, .nav-btn):where(&, & *) {
             transition: none; /* Desactiva transiciones animadas. */
         }
         .academy-practice-menu a:hover:where(&, & *),
-        :is(.hc-btn, .academy-btn):hover:where(&, & *) {
+        :is(.hc-btn, .academy-btn, .nav-btn):hover:where(&, & *) {
             transform: none; /* Evita desplazamientos verticales. */
         }
     }
@@ -7843,7 +7857,7 @@
 }
 
 /* git-portal */
-:where([data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
+:where([data-academy-view~="course-index"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"]) {
     /*
      * Hoja de estilos propia del índice principal de Git y GitHub (GIT y GITHUB/index.html).
      * Ubicada en Recursos/CSS/git-portal.css para mantener limpia la raíz del curso (H-041).
@@ -12698,6 +12712,13 @@
     [data-tech="mongodb"]:where(&, & *) { --tech-accent: #10b981; --tech-accent-2: #34d399; --tech-accent-soft: rgba(16, 185, 129, 0.15); --tech-accent-border: rgba(52, 211, 153, 0.45); --tech-on-accent: #070a13; }
     [data-tech="postgresql"]:where(&, & *) { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
     [data-tech="docker"]:where(&, & *) { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
+
+    /* Propaga el acento naranja HTML5 al elemento raíz para teñir también la barra de desplazamiento del documento. */
+    html:has(body[data-tech="html"]):where(&, & *) {
+        --polish-accent: #f97316; /* Pulgar naranja principal HTML5 en la barra de desplazamiento raíz. */
+        --polish-accent-2: #fb923c; /* Pulgar naranja claro al interactuar con la barra. */
+        scrollbar-color: #f97316 #0b1120; /* Color de barra estándar en Firefox y navegadores modernos. */
+    }
 
     /* Puente unificado para presentaciones (las reglas de diapositivas) según la tecnología declarada en body[data-tech]. */
     body[data-tech="html"]:where(&, & *) {

@@ -61,6 +61,8 @@ jobs:
         run: node scripts/browser-smoke.cjs --html
         env:
           BROWSER_REPORT: ${{ runner.temp }}/html-browser-report.json
+      - name: Pruebas locales y accesibilidad HTML5 en Chrome
+        run: node --test scripts/html-labs.test.cjs
       # Conserva el informe JSON del navegador como artefacto descargable incluso si hay fallos.
       - name: Conservar evidencia del navegador
         if: always()
