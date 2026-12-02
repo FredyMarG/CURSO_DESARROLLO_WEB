@@ -35,8 +35,7 @@ Se confirmaron 135 rutas físicas y 135 hashes distintos. Las dos filas siguient
 | Archivo | Responsabilidad y evidencia | Comprobación actual por archivo |
 |---|---|---|
 | `GIT y GITHUB/Recursos/CSS/git-label-font.css` | Define Outfit local y las reglas compartidas de título, descripción y cápsula del índice, Laboratorios y Documentación. | 10 bloques · 40 declaraciones detectadas · 0 importaciones. |
-| `GIT y GITHUB/Recursos/Fuentes/outfit-latin.woff2` | Fuente variable latina de Google Fonts. Chrome comprobó la carga desde disco con la red bloqueada en las tres vistas. | Firma wOF2 · 32292 bytes · fuente variable del piloto. |
-| `GIT y GITHUB/Recursos/Fuentes/OFL-Outfit.txt` | Licencia SIL OFL 1.1 que acompaña a la copia local de la fuente. [Origen de Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) | Licencia de Outfit · versión 1.1. |
+<!-- Nota: outfit-latin.woff2 y OFL-Outfit.txt se centralizaron en RESOURCES COURSE/assets/fonts/ (D-022). -->
 
 ## Rutas incorporadas después de la Auditoría 23
 
