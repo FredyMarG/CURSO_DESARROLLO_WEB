@@ -369,7 +369,18 @@ async function visitCourse(visitGit, compareCss) {
     check('Reutilización del portal: Git excluye las fichas del curso temporal',
       links().length > 0 && links().every(link => linkPath(link).includes('/GIT y GITHUB/')));
     // Abre la plantilla real con sus datos locales y comprueba CSS y lector reutilizados.
+    const checkTemplateWidths = async (label) => {
+      for (const width of [320, 375, 390, 768, 1024, 1366, 1920]) {
+        frame.style.width = width + 'px';
+        await pending(35);
+        check(label + ' sin desbordamiento horizontal a ' + width + ' px',
+          browser().innerWidth === width && page().documentElement.scrollWidth <= width + 1);
+      }
+      frame.style.width = '1440px';
+      await pending(35);
+    };
     await go('RESOURCES COURSE/templates/documentation.html');
+    await checkTemplateWidths('Plantilla documentación');
     check('Plantilla Markdown: una hoja local de academia',
       page().styleSheets.length === 1 && page().styleSheets[0].href.endsWith('/css/academy.css'));
     check('Plantilla Markdown: guía, navegación y bloque de código',
@@ -379,9 +390,11 @@ async function visitCourse(visitGit, compareCss) {
       browser().getComputedStyle(page().querySelector('.layout')).display === 'grid' &&
       browser().getComputedStyle(page().querySelector('.docs-switcher')).display === 'flex');
     await go('RESOURCES COURSE/templates/course.html');
+    await checkTemplateWidths('Plantilla índice');
     check('Plantilla de índice: el enlace de reanudación empieza oculto',
       page().getElementById('courseResumeLink').hidden);
     await go('RESOURCES COURSE/templates/module.html');
+    await checkTemplateWidths('Plantilla módulo');
     const moduleProgress = () => JSON.parse(browser().localStorage.getItem('curso_web_progress') || '{}');
     const otherModules = moduleProgress(); // Conserva la evidencia registrada por Git.
     check('Plantilla de módulo: el motor compartido permite avanzar',
@@ -406,6 +419,7 @@ async function visitCourse(visitGit, compareCss) {
     // Recorre cuatro composiciones de la misma plantilla con el HUD real.
     const storageBeforePractice = JSON.stringify(browser().localStorage);
     await go('RESOURCES COURSE/templates/practice.html?practica=ejercicio');
+    await checkTemplateWidths('Plantilla práctica');
     for (const kind of ['ejercicio', 'laboratorio', 'proyecto', 'evaluacion']) {
       const hud = page().querySelector('.academy-hud');
       check('Práctica temporal: plantilla y motor compartidos para ' + kind,

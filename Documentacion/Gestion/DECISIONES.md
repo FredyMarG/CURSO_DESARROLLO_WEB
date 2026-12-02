@@ -151,3 +151,8 @@ Se conserva el orden local de etiquetas y tarjetas donde afecta al portal y al l
 
 - **Decisión:** consolidar los `13` scripts previos (`academy/`, `portal/`, `plantilla/`) en `RESOURCES COURSE/js/` (`academy.js`, `slides.js`, `documentation.js`, `portal.js`, `docs-data-generator.js`), centralizar la configuración en `RESOURCES COURSE/config/` (`courses.js`, `catalog.json`, `coverage-matrix.json`) y unificar las plantillas en `RESOURCES COURSE/templates/` (`course.html`, `module.html`, `documentation.html`, `practice.html`), manteniendo `RESOURCES COURSE/css/academy.css` como única hoja de estilos.
 - **Justificación:** reduce la complejidad estructural de `186` a `180` archivos totales sin perder ninguna funcionalidad de `GIT y GITHUB/`, aislando progreso y configuración por curso para futuras ampliaciones.
+
+## D-025 — Cierre oficial de la Infraestructura Universal V1.0 (2026-12-02)
+
+- **Decisión:** declarar oficialmente cerrada y congelada la **Infraestructura Universal V1.0** (`RESOURCES COURSE/{css,js,config,templates,assets}`), manteniendo `GIT y GITHUB/` como único curso activo hasta recibir autorización explícita para iniciar el curso `HTML`.
+- **Evidencia:** `1.427/1.427` comprobaciones en Chrome (`320`–`1920` px sobre Git, portal y las `4` plantillas maestras), `101/101` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `git-labs`), `0` errores en validadores estáticos y respaldos recuperables verificados.

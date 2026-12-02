@@ -4806,9 +4806,9 @@
     /* Personaliza únicamente --primary según el color del nivel (ej. #38bdf8, #f59e0b, #10b981) */
             :root:where(&, & *) { --bg: #070a13; --card: rgba(16, 24, 42, 0.85); --border: rgba(255, 255, 255, 0.1); --primary: #38bdf8; --cyan: #10b981; --text: #f1f5f9; --muted: #94a3b8; --sans: "Outfit", system-ui, sans-serif; --mono: "Fira Code", monospace; }
             *:where(&, & *) { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--primary) #070a13; }
-            body:where(&, & *) { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; display: flex; flex-direction: column; }
+            body:where(&, & *) { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
             .topbar:where(&, & *) { position: sticky; top: 0; z-index: 40; background: rgba(7, 10, 19, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-            .brand:where(&, & *) { display: flex; align-items: center; gap: 12px; }
+            .brand:where(&, & *) { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
             .badge:where(&, & *) { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent); padding: 4px 10px; border-radius: 999px; }
             .title:where(&, & *) { font-weight: 700; font-size: 1.05rem; }
             .btn:where(&, & *) { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 14px; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; text-decoration: none; cursor: pointer; }
@@ -4849,7 +4849,7 @@
             .md-body hr:where(&, & *) { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
             .md-body .mermaid:where(&, & *) { background: #050811; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
             @media (max-width: 1120px) { .layout:where(&, & *) { grid-template-columns: 260px 1fr; } .toc:where(&, & *) { display: none; } }
-            @media (max-width: 820px) { .layout:where(&, & *) { grid-template-columns: 1fr; } .sidebar:where(&, & *) { position: static; max-height: none; } }
+            @media (max-width: 820px) { .layout:where(&, & *) { grid-template-columns: 1fr; padding: 14px; } .sidebar:where(&, & *) { position: static; max-height: none; min-width: 0; } .reader:where(&, & *) { padding: 18px 16px; } }
 }
 
 /* academy-panel */

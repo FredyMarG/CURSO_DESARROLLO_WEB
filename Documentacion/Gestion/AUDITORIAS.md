@@ -1180,3 +1180,13 @@ La batería local completó 100 pruebas en `validators.test.cjs`, `academy.test.
 - **Alcance auditado:** consolidación de `RESOURCES COURSE/` en `css/academy.css`, `js/` (`5` archivos), `config/` (`3` archivos), `templates/` (`4` plantillas maestras + `docs-example.js` + `guia-apuntes-template.md`) y `assets/`, manteniendo `GIT y GITHUB/` como único curso activo.
 - **Incumplimientos obligatorios restantes:** **0** en pruebas automatizadas (`check-links`: `0` errores/`0` advertencias; `validate-catalog`: `0` errores/`0` advertencias; `check-frontend-syntax`: `0` errores; `validators.test.cjs`: `15/15`; `academy.test.cjs`: `5/5`; `progress.test.cjs`: `5/5`; `git-course.test.cjs`: `30/30`; `git-labs.test.cjs`: `46/46`; `git-pilot-audit.cjs`: `affected: 0`; `browser-smoke.cjs --git`: `1.399/1.399`).
 - **Mejoras opcionales / manuales diferidas:** comprobación auditiva manual con lector de pantalla real (Narrador/NVDA) en Windows y apertura de nuevos cursos tras la aprobación del propietario.
+
+## Auditoría Final — Cierre Oficial de Infraestructura V1.0 (2026-12-02)
+
+- **Veredicto:** **APROBADA PARA CIERRE V1.0** contra el Estándar Maestro de Calidad V1.0.
+- **Evidencias verificadas:**
+  1. `4` plantillas maestras (`course.html`, `module.html`, `documentation.html`, `practice.html`) validadas en Chrome (`1.427/1.427`, `320`–`1920` px, `0` desbordamientos tras corrección de `documentation-template` a `320 px`).
+  2. Curso temporal aislado (`academy.test.cjs` FASE 09 + fixture en `browser-smoke.cjs`) funcionando con la única hoja `academy.css`, los mismos motores `js/{academy,slides,documentation,portal}.js`, tema distinto (`#38bdf8` / `#facc15`) y claves de progreso independientes sin interferir con Git.
+  3. Desacoplamiento verificado (`Select-String` en `RESOURCES COURSE/js/*.js`): únicamente el esquema opcional de respaldo `gitLocal` en `academy.js` referencia claves históricas de Git, sin bloquear cursos nuevos.
+  4. Respaldos recuperables verificados (`restore-pre-centralizacion`, `restore-pre-separacion` e historial Git).
+  5. Suite automatizada completa aprobada (`check-links`: `0`/`0`, `validate-catalog`: `0`/`0`, `check-frontend-syntax`: `0`, `validators`: `15/15`, `academy`: `5/5`, `progress`: `5/5`, `git-course`: `30/30`, `git-labs`: `46/46`, `git-pilot-audit`: `0` afectados, `browser-smoke --git`: `1.427/1.427`).

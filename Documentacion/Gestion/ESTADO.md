@@ -656,3 +656,14 @@ IA ejecutora y técnica. La base de referencia tenía 187 archivos y 880.284 byt
   - Suites Node.js: `validators.test.cjs` (**`15/15`**), `academy.test.cjs` (**`5/5`**, incluye prueba de reutilización FASE 09), `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `git-labs.test.cjs` (**`46/46`** fuera de sandbox).
   - `node scripts/git-pilot-audit.cjs`: `113` archivos, `affected: 0`.
   - `node scripts/browser-smoke.cjs --git`: **`1.399/1.399`** comprobaciones en Chrome (`0` fallos, `0` errores de navegador, `0` recursos locales faltantes, reflujo `320`–`1920` px y plantillas en `RESOURCES COURSE/templates/`).
+
+## Cierre oficial de la Infraestructura Universal V1.0 (2026-12-02)
+
+- **Estado vigente:** **INFRAESTRUCTURA UNIVERSAL V1.0 CERRADA Y APROBADA** sobre `main` (sucesor de `078ac2c`). Los apartados anteriores anteriores a este bloque se conservan exclusivamente como **registro histórico**.
+- **Curso activo único:** `GIT y GITHUB/` (`13` módulos, `22` ejercicios, `12` laboratorios, `8` proyectos, `3` evaluaciones, `13` guías). No se ha iniciado el curso `HTML` ni ningún otro curso posterior.
+- **Respaldo recuperable verificado:** etiquetas `restore-pre-centralizacion`, `restore-pre-separacion` e historial íntegro en `main`.
+- **Corrección final demostrada:** ajustado `overflow-x: hidden` y ajuste responsive `@media (max-width: 820px)` en `RESOURCES COURSE/css/academy.css` para `[data-academy-view~="documentation-template"]` tras detectar desbordamiento a `320 px` en `RESOURCES COURSE/templates/documentation.html`.
+- **Resultados finales de cierre:**
+  - `node scripts/browser-smoke.cjs --git`: **`1.427/1.427`** comprobaciones en Chrome real (`0` fallos, `0` errores de consola, `0` recursos locales faltantes), incluyendo `320`–`1920` px en las `4` plantillas maestras y curso temporal completo.
+  - Suites Node.js: `validators.test.cjs` (**`15/15`**), `academy.test.cjs` (**`5/5`**), `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `git-labs.test.cjs` (**`46/46`**).
+  - Validadores estáticos: `check-links.cjs` (**`0`** errores / `0` advertencias), `validate-catalog.cjs` (**`0`** errores / `0` advertencias), `check-frontend-syntax.cjs` (**`0`** errores), `git-pilot-audit.cjs` (`affected: 0`).
