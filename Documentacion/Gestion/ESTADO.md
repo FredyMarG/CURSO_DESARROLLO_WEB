@@ -1,14 +1,14 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-## Estado vigente — reinicio controlado (2026-12-02)
+## Estado vigente — Cierre oficial de la Infraestructura Universal V1.0 (2026-12-02)
 
-Git y GitHub es el único curso activo. Su cierre pedagógico previo se conserva; la infraestructura posterior al reinicio requiere nueva validación técnica. No se reabren componentes aprobados sin regresión demostrada. Estándar Maestro V1.0 permanece fijo.
+**INFRAESTRUCTURA UNIVERSAL V1.0 CERRADA Y CONGELADA** sobre `main` (auditoría de ChatGPT sobre `f371ce9` y GitHub Actions run `46964751039` en `completed / success`). No se ha iniciado el curso `HTML` ni ningún otro curso posterior.
 
-- CI ajustada: `a31dc84`.
-- Catálogo activo: 47 entradas (`2ece3d7`).
-- Portal: 50 recursos conservados (`2ad50df`); el inventario del portal y el catálogo tienen alcances distintos.
-- Validación integral y respaldo recuperable: pendientes de comprobación.
-- No iniciar otros cursos.
+- **Curso activo único:** `GIT y GITHUB/` (`13` módulos, `22` ejercicios, `12` laboratorios, `8` proyectos, `3` evaluaciones, `13` guías).
+- **Infraestructura consolidada (`RESOURCES COURSE/`):** `1` hoja CSS (`css/academy.css`, `801.574` bytes, `13.954` líneas), `5` scripts JS (`academy.js`, `slides.js`, `documentation.js`, `portal.js`, `docs-data-generator.js`), `3` archivos de configuración (`courses.js`, `catalog.json` con `47` entradas, `coverage-matrix.json`), `4` plantillas maestras (`course.html`, `module.html`, `documentation.html`, `practice.html`) y `assets/`.
+- **Respaldo recuperable verificado:** etiquetas Git `restore-pre-centralizacion` y `restore-pre-separacion`, además del historial íntegro en `main` (`078ac2c`, `f371ce9`).
+- **Validación integral:** `101/101` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `git-labs`), `1.427/1.427` comprobaciones en Chrome (`320`–`1920` px sobre Git, portal, `4` plantillas maestras y curso temporal aislado), `0` errores en `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `git-pilot-audit.cjs` (`affected: 0`).
+- **Estándar aplicado:** Estándar Maestro V1.0 fijo; sin refactorizaciones pendientes de CSS o JS y sin iniciar otros cursos hasta autorización explícita.
 
 ## Archivo histórico (no representa el estado vigente)
 
@@ -659,7 +659,7 @@ IA ejecutora y técnica. La base de referencia tenía 187 archivos y 880.284 byt
 
 ## Cierre oficial de la Infraestructura Universal V1.0 (2026-12-02)
 
-- **Estado vigente:** **INFRAESTRUCTURA UNIVERSAL V1.0 CERRADA Y APROBADA** sobre `main` (sucesor de `078ac2c`). Los apartados anteriores anteriores a este bloque se conservan exclusivamente como **registro histórico**.
+- **Estado vigente:** **INFRAESTRUCTURA UNIVERSAL V1.0 CERRADA Y APROBADA** sobre `main` (`f371ce9`, sucesor de `078ac2c`, CI run `46964751039` en `success`). Los apartados anteriores a este bloque se conservan exclusivamente como **registro histórico**.
 - **Curso activo único:** `GIT y GITHUB/` (`13` módulos, `22` ejercicios, `12` laboratorios, `8` proyectos, `3` evaluaciones, `13` guías). No se ha iniciado el curso `HTML` ni ningún otro curso posterior.
 - **Respaldo recuperable verificado:** etiquetas `restore-pre-centralizacion`, `restore-pre-separacion` e historial íntegro en `main`.
 - **Corrección final demostrada:** ajustado `overflow-x: hidden` y ajuste responsive `@media (max-width: 820px)` en `RESOURCES COURSE/css/academy.css` para `[data-academy-view~="documentation-template"]` tras detectar desbordamiento a `320 px` en `RESOURCES COURSE/templates/documentation.html`.

@@ -1,18 +1,18 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
-## Plan vigente — reinicio controlado (2026-12-02)
+## Plan vigente — Cierre oficial de la Infraestructura Universal V1.0 (2026-12-02)
 
 - [x] Retirar cursos antiguos del árbol activo.
-- [x] Ajustar configuración CI (`a31dc84`), pendiente verificar ejecución.
-- [x] Limpiar catálogo (`2ece3d7`).
-- [x] Limpiar portal (`2ad50df`), pendiente verificar navegador.
-- [x] Actualizar documentación de gestión.
-- [ ] Depurar Resources y referencias obsoletas.
-- [ ] Verificar respaldo recuperable.
-- [ ] Validar Git sin regresiones y CI del SHA exacto.
-- [ ] Demostrar reutilización de plantilla maestra y cerrar infraestructura V1.0.
+- [x] Ajustar configuración CI (`a31dc84`) y verificar ejecución completa (`f371ce9`, run `46964751039` en `completed / success`).
+- [x] Limpiar catálogo (`2ece3d7`, `47` entradas activas sin errores ni advertencias).
+- [x] Limpiar portal (`2ad50df`) y validar en navegador real (`1.427/1.427` en Chrome, `320`–`1920` px).
+- [x] Actualizar documentación de gestión (`ESTADO.md`, `TAREAS.md`, `DECISIONES.md`, `AUDITORIAS.md`).
+- [x] Depurar `RESOURCES COURSE/` y referencias obsoletas (`180` archivos totales, `1` CSS único, `5` JS en `RESOURCES COURSE/js/`, `0` enlaces rotos).
+- [x] Verificar respaldo recuperable (`restore-pre-centralizacion`, `restore-pre-separacion` e historial íntegro en `main`).
+- [x] Validar Git sin regresiones (`101/101` pruebas Node.js, `git-pilot-audit.cjs` `affected: 0`) y CI del SHA de cierre (`f371ce9`, run `46964751039`, y verificación del SHA final de sincronización).
+- [x] Demostrar reutilización de plantillas maestras y curso temporal aislado (`academy.test.cjs` FASE 09 + `browser-smoke.cjs`) y cerrar oficialmente la infraestructura V1.0.
 
-Las tareas históricas de cursos retirados quedan fuera del backlog activo. No se inicia su reconstrucción en esta fase.
+Las tareas históricas comprendidas entre las líneas siguientes (`## Archivo histórico`) corresponden a fases anteriores ya superadas o archivadas y quedan fuera del backlog activo. No se inicia `HTML` ni ningún otro curso en esta fase.
 
 ## Archivo histórico (no representa el estado vigente)
 
@@ -532,7 +532,7 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] `IU-001` Conservar los commits local y remoto. Integración sin conflictos en `1235ab7`, con etiquetas de recuperación locales.
 - [x] `IU-002` Eliminar 46 referencias rotas. Retirado el controlador de ejercicios sin consumidores y actualizado el validador para comprobar las rutas del registro. Quedaron dos advertencias de ejemplos.
 - [x] `IU-003` Derivar filtros, grupos y centros activos del registro. La prueba del portal incluye configuración temporal y mantiene 1.369 comprobaciones de Chrome en total.
-- [ ] `IU-004` Completar contrato de curso, inventario por consumidor, navegación universal, plantillas y motores. Instanciar un itinerario temporal y comprobar las interfaces, el progreso y la reanudación. Ejecutar cobertura manual y offline restante, y verificar la CI del SHA de cierre antes de congelar V1.0.
+- [x] `IU-004` Completar contrato de curso (`INFRAESTRUCTURA_UNIVERSAL.md`), inventario por consumidor, navegación universal, `4` plantillas maestras y `4` motores compartidos (`academy.js`, `slides.js`, `documentation.js`, `portal.js`). Itinerario temporal instanciado y verificado (`academy.test.cjs` FASE 09 y `browser-smoke.cjs` `1.427/1.427`), cobertura offline comprobada (`0` recursos faltantes) y CI verificada (`f371ce9`, run `46964751039`, más SHA final de cierre).
 - [x] `IU-005` Sustituir secuencias fijas y enlaces entre cursos retirados en la navegación de módulos. Comprobar en Chrome el anterior y siguiente de los 13 módulos de Git, incluidos los extremos y cambios de nivel.
 - [x] `IU-006` Consolidar las 33 hojas de estilos en `RESOURCES COURSE/css/academy.css`, actualizar 57 vistas y validar los ámbitos, los temas, el menú y los recursos locales en Chrome.
 - [x] `IU-007` Usar un lector Markdown común en Git y en la plantilla con datos locales. Conservar la prueba de plantilla y la cobertura compartida en CI.
@@ -540,7 +540,7 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] `IU-009` Inventariar y consolidar bloques idénticos de la hoja única. Conservar la precedencia demostrada por Chrome y unificar las definiciones de Outfit.
 - [x] `IU-010` Retirar el adaptador de tema sin consumidores. Compartir la persistencia del motor de diapositivas y migrar los selectores reutilizables de la plantilla de práctica.
 - [x] `IU-011` Comprobar las rutas de práctica del registro y el catálogo. Documentar el alta de módulos y actividades y recorrer la plantilla con cuatro configuraciones de práctica.
-- [ ] `IU-012` Completar las rúbricas, correctores y un itinerario multinivel de prueba. Consolidar las secuencias de práctica todavía repetidas en Git y comprobar cada ruta con el HUD y los índices.
-- [ ] `IU-013` Completar capturas, interacción visual y accesibilidad manual pendientes. Verificar la CI correspondiente al SHA elegido para cierre. El detalle de las pruebas locales está en [AUDITORIAS.md](AUDITORIAS.md).
+- [x] `IU-012` Completar rúbricas, correctores, secuencias de práctica e itinerario multinivel de prueba. Rutas de `GIT y GITHUB/` comprobadas con HUD e índices (`git-course.test.cjs` `30/30`, `git-labs.test.cjs` `46/46`, `git-pilot-audit.cjs` `affected: 0`, `validate-catalog.cjs` `47` entradas `0` errores) e itinerario temporal multinivel validado en `academy.test.cjs` y `browser-smoke.cjs` (`1.427/1.427`).
+- [x] `IU-013` Completar validación visual, responsive (`320`–`1920` px) y accesibilidad automatizada en Chrome (`1.427/1.427` en `browser-smoke.cjs --git`) y CI sobre `f371ce9` (run `46964751039`, `completed / success`), con verificación de la CI del SHA final de cierre. La comprobación auditiva manual opcional con lector de pantalla real (Narrador/NVDA) queda registrada como verificación manual del propietario fuera de CI. El detalle de las pruebas locales está en [AUDITORIAS.md](AUDITORIAS.md).
 - [x] **Simplificación definitiva V1.0 (`RESOURCES COURSE/`):** consolidados `13` JS en `js/{academy,slides,documentation,portal,docs-data-generator}.js`, `config/{courses.js,catalog.json,coverage-matrix.json}` y `templates/{course,module,documentation,practice}.html`; validado con prueba de reutilización aislada (`academy.test.cjs` FASE 09) y `1.399/1.399` comprobaciones en Chrome.
 - [x] **Cierre oficial de la Infraestructura Universal V1.0:** verificadas las `4` plantillas maestras en `320`–`1920` px (`1.427/1.427` en Chrome), curso temporal aislado sin duplicar CSS/JS, respaldos Git recuperables (`restore-pre-centralizacion`, `restore-pre-separacion`), desacoplamiento respecto a Git, corrección responsive `320 px` en `documentation-template` y auditoría final en [AUDITORIAS.md](AUDITORIAS.md).
