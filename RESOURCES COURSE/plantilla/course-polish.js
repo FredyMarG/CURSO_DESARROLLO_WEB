@@ -57,21 +57,6 @@
         '08. Pull Requests y Colaboracion': 'PULL REQUESTS.md',
         '09. Flujos de Trabajo y Versionado': 'FLUJOS Y VERSIONADO.md'
     };
-    const gitModuleRoutes = {
-        '01. Introduccion y Configuracion': 'Fundamentos/01-introduccion-y-configuracion/index.html',
-        '02. Primer Repositorio y Commits': 'Fundamentos/02-primer-repositorio-y-commits/index.html',
-        '03. Repositorios Remotos y GitHub': 'Fundamentos/03-repositorios-remotos-y-github/index.html',
-        '04. Ramas y Merge': 'Fundamentos/04-ramas-y-merge/index.html',
-        '05. Resolucion de Conflictos': 'Intermedio/05-resolucion-de-conflictos/index.html',
-        '06. Deshacer Cambios y Stash': 'Intermedio/06-deshacer-cambios-y-stash/index.html',
-        '07. Rebase e Historial Limpio': 'Intermedio/07-rebase-e-historial-limpio/index.html',
-        '08. Pull Requests y Colaboracion': 'Intermedio/08-pull-requests-y-colaboracion/index.html',
-        '09. Flujos de Trabajo y Versionado': 'Intermedio/09-flujos-de-trabajo-y-versionado/index.html',
-        '10. Git Avanzado': 'Avanzado/10-git-avanzado/index.html',
-        '11. Seguridad y Buenas Practicas': 'Avanzado/11-seguridad-y-buenas-practicas/index.html',
-        '12. GitHub Actions y CI': 'Avanzado/12-github-actions-y-ci/index.html',
-        '13. Funcionamiento Interno': 'Avanzado/13-funcionamiento-interno/index.html'
-    };
     const gitDocQuery = (courseFolder === 'GIT y GITHUB' && gitDocMap[rawFolder]) ? `?doc=${encodeURIComponent(gitDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
     // Si estamos dentro de NODE/, añadimos ?doc= para abrir directamente el apunte del módulo actual
     const nodeDocQuery = (courseFolder === 'NODE' && nodeDocMap[rawFolder]) ? `?doc=${encodeURIComponent(nodeDocMap[rawFolder])}` : ''; // Declara e inicializa variable local
@@ -792,194 +777,20 @@
         logBox.innerHTML = ''; // Actualiza contenido en el DOM
     });
 
-    // 6. Navegación directa entre módulos del mismo nivel (⬅ Anterior / Siguiente ➡)
-    const COURSE_MODULES = { // Mapa ordenado de carpetas de módulos por nivel
-        'GIT y GITHUB': ['01. Introduccion y Configuracion', '02. Primer Repositorio y Commits', '03. Repositorios Remotos y GitHub', '04. Ramas y Merge', '05. Resolucion de Conflictos', '06. Deshacer Cambios y Stash', '07. Rebase e Historial Limpio', '08. Pull Requests y Colaboracion', '09. Flujos de Trabajo y Versionado', '10. Git Avanzado', '11. Seguridad y Buenas Practicas', '12. GitHub Actions y CI', '13. Funcionamiento Interno'],
-        'HTML': ['01. HTML BASICO', '02. HTML avanzado', '05. Formularios'],
-        'CSS': ['03. CSS BASICO', '04. CSS avanzado', '06. Flexbox', '07. Grid', '08. Animaciones', '09. Funciones Avanzadas', '10. Responsive Design'],
-        'HTML y CSS': ['01. HTML BASICO', '02. HTML avanzado', '03. CSS BASICO', '04. CSS avanzado', '05. Formularios', '06. Flexbox', '07. Grid', '08. Animaciones', '09. Funciones Avanzadas', '10. Responsive Design'],
-        'JAVASCRIPT MID LEVEL': ['01. Window', '02. Objetos Barprop', '03. Location', '04. Screen y Scroll', '05. Resize y Move', '06. Eventos', '07. Switch', '08. Try-Catch', '09. Temporizadores', '10. Callbacks', '11. Promesas', '12. Async y Await', '13. Datos Estructurados (JSON)', '14. Expresiones Regulares', '15. Peticiones HTTP', '16. Ajax', '17. Fetch', '18. Libreria Axios', '19. Codigo Obsoleto', '20. Pestañas DevTools'],
-        'JAVASCRIPT MASTER LEVEL': ['01. Modo Estricto', '02. Operador Ternario', '03. Funciones Flecha', '04. Prototipos', '05. Memoization', '06. Objeto Date', '07. Objeto Screen', '08. Navigator', '09. Matchmedia', '10. Visibility Change', '11. Historial', '12. Geolocalization', '13. Drag & Drop', '14. File Reader', '15. Canvas', '16. Local Storage', '17. Cookies', '18. IndexedDB', '19. Intersection Observer', '20. Apis', '21. Cache', '22. Notifications', '23. Web Workers', '24. Service Workers'],
-        'NODE': ['01. Introduccion', '02. Fundamentos', '03. Instalacion', '04. REPL', '05. JavaScriptModerno', '06. Modulos', '07. NPM', '08. JSON', '09. Asincronia', '10. ArchivosNativos', '11. Process', '12. EventosStreams', '13. CryptoSeguridad', '14. HttpApi', '15. Testing', '16. AutenticacionJWT', '17. DespliegueProduccion']
-    };
-    const SUBMODULE_GROUPS = { // Listas de submódulos con navegación Anterior/Siguiente propia
-        'Eventos': ['Handlers', 'Event Flow', 'Eventos de Mouse', 'Eventos de Teclado', 'Eventos de Interfaz'],
-        'Ajax': ['Ajax Editor', 'Ajax Htdocs'],
-        'Libreria Axios': ['Axios Editor', 'Axios-Fetch-Htdocs']
-    };
-    // Mapa agrupado de submódulos HTML y CSS: evita repetir el nombre del módulo padre en cada entrada
-    const HTML_CSS_GROUPS = {
-        '01. HTML BASICO': [
-            ['01. Titulos y Parrafos/Titulos y parrafos.html', 'Títulos y Párrafos'],
-            ['02. Listas/listas.html', 'Listas'],
-            ['03. Enlaces/enlaces.html', 'Enlaces'],
-            ['04. Imagenes/img.html', 'Imágenes'],
-            ['05. Formularios/formularios.html', 'Formularios Básicos']
-        ],
-        '02. HTML avanzado': [
-            ['01. HTML Semantico/HTML semantico.html', 'HTML Semántico'],
-            ['02. Accesibilidad/accesibilidad.html', 'Accesibilidad'],
-            ['03. Tablas/tablas.html', 'Tablas'],
-            ['04. audio y video/audio y video.html', 'Audio y Video'],
-            ['05. Lazy load/lazy.html', 'Lazy Load'],
-            ['06. Select Datalist y Option/selec,datalist y option.html', 'Select y Datalist'],
-            ['07. Fieldset y Legend/fieldset y legend.html', 'Fieldset y Legend'],
-            ['08. Textarea y Labels/text-area y labels.html', 'Textarea y Labels'],
-            ['09. Details y Summary/details y summary.html', 'Details y Summary'],
-            ['10. Enlaces avanzados/enlaces avanzado.html', 'Enlaces Avanzados'],
-            ['11. Comentarios Metatags Iconos/comentarios-metatags-iconos.html', 'Metatags e Iconos'],
-            ['12. Emmet/emmet.html', 'Emmet'],
-            ['13. HTML Obsoleto/HTML obsoleto.html', 'HTML Obsoleto']
-        ],
-        '03. CSS BASICO': [
-            ['01. Inicio/index.html', 'Inicio'],
-            ['02. Colores/index.html', 'Colores'],
-            ['03. medidas/index.html', 'Medidas'],
-            ['04. width y heigth/index.html', 'Width y Height'],
-            ['05. padding y margin/index.html', 'Padding y Margin'],
-            ['06. Box Sizing/index.html', 'Box Sizing'],
-            ['07. Bordes/index.html', 'Bordes'],
-            ['08. Fondo y gradiente/index.html', 'Fondos y Gradientes'],
-            ['09. Propiedades de texto/index.html', 'Propiedades de Texto'],
-            ['10. sombras/index.html', 'Sombras']
-        ],
-        '04. CSS avanzado': [
-            ['01. selectores/selectores.html', 'Selectores'],
-            ['02. Herencia/herencia.html', 'Herencia'],
-            ['03. Display/display.html', 'Display'],
-            ['04. Position/position_html/position-relative.html', 'Position Relative'],
-            ['04. Position/position_html/position-absolute.html', 'Position Absolute'],
-            ['04. Position/position_html/position-fixed.html', 'Position Fixed'],
-            ['04. Position/position_html/position-sticky.html', 'Position Sticky'],
-            ['05. Pseudoclases/pseudoclases.html', 'Pseudoclases'],
-            ['06. Pseudoelementos/pseudoelementos.html', 'Pseudoelementos'],
-            ['07. BEM/bem.html', 'Metodología BEM'],
-            ['08. Object Fit_Position/fit_position.html', 'Object Fit y Position'],
-            ['09. Overflow/overflow.html', 'Overflow'],
-            ['10. Outline/outline.html', 'Outline'],
-            ['11. Control_flujo_texto/control_texto.html', 'Control de Texto'],
-            ['12. Transition/transition.html', 'Transition'],
-            ['13. Especificidad y Casacada/especificidad.html', 'Especificidad y Cascada']
-        ],
-        '06. Flexbox': [
-            ['01. Flex_Direction/direction.html', 'Flex Direction'],
-            ['02. Alineacion/alineacion.html', 'Alineación Flex'],
-            ['03. Wrap y Flow/wrap_flow.html', 'Wrap y Flow'],
-            ['04. Grow,Shrink y Basis/grow.html', 'Grow, Shrink y Basis'],
-            ['05. Order/order.html', 'Order'],
-            ['06. Align Self/align.html', 'Align Self'],
-            ['07. Layout/layout.html', 'Layout Flexbox']
-        ],
-        '07. Grid': [
-            ['01. Principios/grid.html', 'Principios de Grid'],
-            ['02. Auto y FR/auto.html', 'Auto y FR'],
-            ['03. Repeat/repeat.html', 'Repeat'],
-            ['04. Gap/gap.html', 'Gap'],
-            ['05. Row-Column/row-column.html', 'Row y Column'],
-            ['06. Area/area.html', 'Grid Area'],
-            ['07. Alineacion/alineacion.html', 'Alineación Grid'],
-            ['08. Grid Explicito e Implicito/exp-imp.html', 'Explícito e Implícito'],
-            ['09. Dense/dense.html', 'Grid Dense'],
-            ['10. Dinamico(Responsive)/dinamico.html', 'Grid Dinámico'],
-            ['11. Subgrid/subgrid.html', 'Subgrid']
-        ],
-        '08. Animaciones': [
-            ['01. Animaciones/animaciones.html', 'Keyframes Base'],
-            ['02. Botones Animados/botones.html', 'Botones Animados'],
-            ['03. Texto/texto.html', 'Texto Animado'],
-            ['04. Transiciones (Repaso)/transiciones.html', 'Transiciones'],
-            ['05. Scroll/Scroll Container/scroll.html', 'Scroll Container'],
-            ['05. Scroll/View/view.html', 'Scroll View']
-        ],
-        '09. Funciones Avanzadas': [
-            ['01. Variables/variables.html', 'Variables CSS'],
-            ['02. Calc/calc.html', 'Calc()'],
-            ['03. Max Min Clamp/max-min.html', 'Max, Min y Clamp'],
-            ['04. Unidades del Viewport/unidades.html', 'Unidades Viewport'],
-            ['05. Color MIx/color.html', 'Color-Mix()'],
-            ['06. Filter y Backdrop/filter.html', 'Filter y Backdrop'],
-            ['07. Clip Path/clip.html', 'Clip-Path'],
-            ['08. Transform/transform.html', 'Transform'],
-            ['09. Initial Letter/initial.html', 'Initial Letter'],
-            ['10. Scroll/scroll.html', 'Scroll Snap']
-        ],
-        '10. Responsive Design': [
-            ['01. Mobile Design/mobile.html', 'Mobile-First'],
-            ['02. Media Queries/mediaq.html', 'Media Queries'],
-            ['03. Container Queries/container.html', 'Container Queries'],
-            ['04. Feature Queries/features.html', 'Feature Queries'],
-            ['05. Bloques Flexibles/bloques_flexibles.html', 'Bloques Flexibles'],
-            ['06. Multimedia Flexible/multimedia.html', 'Multimedia Flexible'],
-            ['07. Picture,Source,Media/picture.html', 'Picture y Source'],
-            ['08. Srcset y Sizes/src-szs.html', 'Srcset y Sizes']
-        ]
-    };
-    // Aplana los grupos anteriores a la secuencia ordenada de submódulos de HTML y CSS
-    const HTML_CSS_SUBMODULES = Object.entries(HTML_CSS_GROUPS).flatMap(([parent, items]) =>
-        items.map(([subPath, label]) => ({ path: `${parent}/${subPath}`, label, parent }))
-    );
-    const relFromCourse = courseIdx !== -1 ? parts.slice(courseIdx + 1).join('/') : ''; // Declara e inicializa variable local
-    const htmlSubIdx = (courseFolder === 'HTML' || courseFolder === 'CSS' || courseFolder === 'HTML y CSS') ? HTML_CSS_SUBMODULES.findIndex(s => s.path.toLowerCase() === relFromCourse.toLowerCase()) : -1; // Declara e inicializa variable local
-    const subGroupKey = Object.keys(SUBMODULE_GROUPS).find(k => parts.includes(k) && SUBMODULE_GROUPS[k].includes(topicFolder)); // Declara e inicializa variable local
-    const levelList = subGroupKey ? SUBMODULE_GROUPS[subGroupKey] : (COURSE_MODULES[courseFolder] || []); // Obtiene la lista ordenada del nivel o submódulo actual
-    const modIdx = levelList.indexOf(topicFolder); // Ubica el índice del módulo actual
-    if (htmlSubIdx !== -1 || (/^index\.html?$/i.test(fileName) && modIdx !== -1)) { // Aplica a módulos principales y submódulos de HTML y CSS
-        let prevTarget = null; // Declara e inicializa variable local
-        let nextTarget = null; // Declara e inicializa variable local
-        let parentLink = subGroupKey ? { href: '../index.html', label: subGroupKey } : null; // Declara e inicializa variable local
-
-        if (htmlSubIdx !== -1) { // Evalúa condición lógica
-            const curSub = HTML_CSS_SUBMODULES[htmlSubIdx]; // Declara e inicializa variable local
-            parentLink = { href: encodeURI(`${toCourseRoot}${curSub.parent}/index.html`), label: curSub.parent };
-            if (htmlSubIdx > 0) { // Evalúa condición lógica
-                const p = HTML_CSS_SUBMODULES[htmlSubIdx - 1]; // Declara e inicializa variable local
-                prevTarget = { href: encodeURI(`${toCourseRoot}${p.path}`), label: p.label };
-            } else {
-                prevTarget = { href: encodeURI(`${toCourseRoot}10. Responsive Design/index.html`), label: 'Responsive Design' };
-            }
-            if (htmlSubIdx < HTML_CSS_SUBMODULES.length - 1) { // Evalúa condición lógica
-                const n = HTML_CSS_SUBMODULES[htmlSubIdx + 1]; // Declara e inicializa variable local
-                nextTarget = { href: encodeURI(`${toCourseRoot}${n.path}`), label: n.label };
-            } else {
-                nextTarget = { href: encodeURI(`${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Fundamentos/01. Variables/index.html`), label: 'JS Junior: Variables' };
-            }
-        } else {
-            const prevMod = modIdx > 0 ? levelList[modIdx - 1] : null; // Módulo anterior si existe
-            const nextMod = modIdx < levelList.length - 1 ? levelList[modIdx + 1] : null; // Módulo siguiente si existe
-
-            // Conexión entre cursos cuando estamos en el primer o último módulo de un nivel
-            const CROSS_COURSE = !subGroupKey ? {
-                'GIT y GITHUB': { next: { href: `${toPortalRoot}HTML/Fundamentos/01. HTML BASICO/index.html`, label: 'HTML: HTML Básico' } },
-                'HTML': {
-                    prev: { href: `${toPortalRoot}GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html`, label: 'Git y GitHub: Flujos y Versionado' },
-                    next: { href: `${toPortalRoot}CSS/Fundamentos/03. CSS BASICO/index.html`, label: 'CSS: CSS Básico' }
-                },
-                'CSS': {
-                    prev: { href: `${toPortalRoot}HTML/Intermedio/05. Formularios/index.html`, label: 'HTML: Formularios' },
-                    next: { href: `${toCourseRoot}${HTML_CSS_SUBMODULES[0].path}`, label: HTML_CSS_SUBMODULES[0].label }
-                },
-                'HTML y CSS': {
-                    prev: { href: `${toPortalRoot}GIT y GITHUB/09. Flujos de Trabajo y Versionado/index.html`, label: 'Git y GitHub: Flujos y Versionado' },
-                    next: { href: `${toCourseRoot}${HTML_CSS_SUBMODULES[0].path}`, label: HTML_CSS_SUBMODULES[0].label }
-                },
-                'JAVASCRIPT MID LEVEL': {
-                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/Fundamentos/13. Dom/index.html`, label: 'JS Junior: Dom' },
-                    next: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Avanzado/01. Modo Estricto/index.html`, label: 'JS Master: Modo Estricto' }
-                },
-                'JAVASCRIPT MASTER LEVEL': {
-                    prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MID LEVEL/Intermedio/20. Pestañas DevTools/index.html`, label: 'JS Mid: DevTools' },
-                    next: { href: `${toPortalRoot}NODE/01. Introduccion/index.html`, label: 'Node.js: Introduccion' }
-                },
-                'NODE': { prev: { href: `${toPortalRoot}JAVASCRIPT/JAVASCRIPT MASTER LEVEL/Avanzado/24. Service Workers/index.html`, label: 'JS Master: Service Workers' } }
-            }[courseFolder] : null;
-
-            // Git agrupa módulos por nivel y navega desde la raíz del curso.
-            const moduleHref = folder => encodeURI(courseFolder === 'GIT y GITHUB'
-                ? toCourseRoot + gitModuleRoutes[folder]
-                : `../${folder}/index.html`);
-            prevTarget = prevMod ? { href: moduleHref(prevMod), label: prevMod } : (CROSS_COURSE?.prev ? { href: encodeURI(CROSS_COURSE.prev.href), label: CROSS_COURSE.prev.label } : null);
-            nextTarget = nextMod ? { href: moduleHref(nextMod), label: nextMod } : (CROSS_COURSE?.next ? { href: encodeURI(CROSS_COURSE.next.href), label: CROSS_COURSE.next.label } : null);
-        }
+    // La navegación usa la misma secuencia de módulos que el portal y se acota al curso actual.
+    const academyRoot = new URL("../../", document.currentScript.src); // Resuelve rutas locales a cualquier profundidad.
+    const registeredModules = (window.ACADEMY_PORTAL_REGISTRY?.resources || []).filter(item => item.kind === "module");
+    const currentPath = new URL(location.href); // Copia la URL para excluir parámetros y fragmentos.
+    currentPath.search = ""; // Los modos de presentación pueden modificar la consulta.
+    currentPath.hash = ""; // Un enlace a una diapositiva pertenece al mismo módulo.
+    if (currentPath.pathname.endsWith("/")) currentPath.pathname += "index.html"; // Admite la ruta de carpeta del servidor.
+    const currentModule = registeredModules.find(item => new URL(item.href, academyRoot).href === currentPath.href);
+    if (currentModule) {
+        const sequence = registeredModules.filter(item => item.courseId === currentModule.courseId); // Conserva los cambios de nivel del mismo curso.
+        const index = sequence.indexOf(currentModule); // Ubica el módulo dentro de su itinerario.
+        const target = item => item ? { href: new URL(item.href, academyRoot).href, label: item.title } : null; // Resuelve destinos y omite extremos.
+        const prevTarget = target(sequence[index - 1]); // En el primer módulo no hay anterior.
+        const nextTarget = target(sequence[index + 1]); // En el último módulo no hay siguiente.
 
         // Helper reutilizable para crear enlaces de navegación uniformes en barra superior e inferior
         const makeNavLink = (href, text) => {
@@ -992,16 +803,15 @@
 
         const navRightEl = topNav.querySelector('.jr-nav-right'); // Contenedor derecho de la barra superior
         const firstNavLink = navRightEl?.querySelector('.jr-nav-link') || null; // Punto de inserción antes de los botones globales
-        if (parentLink && navRightEl) navRightEl.insertBefore(makeNavLink(parentLink.href, `↩ ${parentLink.label}`), firstNavLink); // Acceso al módulo padre
         if (prevTarget && navRightEl) navRightEl.insertBefore(makeNavLink(prevTarget.href, `⬅ ${prevTarget.label}`), navRightEl.querySelector('.jr-nav-link')); // Acceso al módulo anterior
         if (nextTarget && navRightEl) navRightEl.appendChild(makeNavLink(nextTarget.href, `${nextTarget.label} ➡`)); // Acceso al módulo siguiente
         // Creamos también una barra inferior cómoda al terminar la lección
         const bottomModNav = document.createElement('nav'); // Crea barra inferior de módulos
+        bottomModNav.setAttribute('aria-label', 'Navegación entre módulos'); // Identifica la región para navegación asistida.
         bottomModNav.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:14px 18px;background:rgba(15,23,42,0.75);border:1px solid rgba(255,255,255,0.1);border-radius:14px;'; // Estilos en línea
         bottomModNav.innerHTML = `
             ${prevTarget ? `<a class="jr-nav-link" href="${prevTarget.href}">⬅ Anterior: ${prevTarget.label}</a>` : '<span></span>'}
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                ${parentLink ? `<a class="jr-nav-link" href="${parentLink.href}">↩ ${parentLink.label}</a>` : ''}
                 <a class="jr-nav-link" href="${meta.portalHref}?filter=${meta.filter}">${meta.levelLabel}</a>
                 <a class="jr-nav-link" href="${meta.docsHref}">📘 Ver Apuntes</a>
             </div>

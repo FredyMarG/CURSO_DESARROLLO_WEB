@@ -124,9 +124,9 @@
         // La transición entre diapositivas se mantiene silenciosa al avanzar o retroceder.
         // En modo presentación desplaza suavemente el scroll al inicio de la página
         if (viewMode === 'slides') window.scrollTo({ top: 0, behavior: 'smooth' });
-        // Si el usuario alcanza la última diapositiva, marca el módulo como completado
+        // Alcanzar la última diapositiva registra lectura. La evaluación guarda su propia evidencia.
         if (currentSlide === totalSlides && totalSlides > 0) {
-            saveProgress(document.body.dataset.gitModule ? { readingVisited: true } : { completed: true });
+            saveProgress({ readingVisited: true });
         }
     }
 
@@ -135,12 +135,9 @@
     function getModuleKey() {
         // Git conserva la clave anterior durante la reorganización de niveles.
         if (document.body.dataset.gitModule) return document.body.dataset.gitModule + '/index.html';
-        // Decodifica la URL y separa los segmentos de carpeta no vacíos
-        const parts = decodeURIComponent(window.location.pathname).split('/').filter(Boolean);
-        // Busca la carpeta raíz del bloque correspondiente
-        const idx = parts.findIndex(p => p === 'HTML' || p === 'CSS' || p === 'HTML y CSS' || p === 'JAVASCRIPT MID LEVEL' || p === 'JAVASCRIPT MASTER LEVEL' || p === 'JAVASCRIPT JUNIOR LEVEL');
-        // Devuelve la ruta relativa desde la carpeta del nivel, o los últimos 2 segmentos
-        return idx !== -1 ? parts.slice(idx).join('/') : parts.slice(-2).join('/');
+        const modulePath = window.location.pathname; // Usa la ruta completa para distinguir vistas con el mismo nombre.
+        const configuredKey = document.body.dataset.courseProgressKey; // Una clave explícita sobrevive a cambios de ruta.
+        return configuredKey || modulePath.replace(/\/$/, '/index.html'); // Unifica las dos entradas del módulo por HTTP.
     }
 
     // Mezcla y guarda datos de avance (completado, puntaje de quiz) en localStorage
@@ -455,7 +452,6 @@
                     // Al completar todas las preguntas guarda el resultado en localStorage
                     if (answeredCount === questions.length) {
                         const result = { quizScore: correctCount, quizTotal: questions.length };
-                        if (!document.body.dataset.gitModule) result.completed = true;
                         saveProgress(result);
                     }
                 });

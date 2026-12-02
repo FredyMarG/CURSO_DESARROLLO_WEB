@@ -122,7 +122,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     }
 
     await go(course + 'index.html');
-    const pages = [...page().querySelectorAll('section ol a')].map(link => link.getAttribute('href'));
+    const moduleCards = [...page().querySelectorAll('section ol a')];
+    const pages = moduleCards.map(link => link.getAttribute('href'));
+    const moduleDestinations = moduleCards.map(link => link.href); // Resuelve destinos antes de salir del índice.
     check('Git: índice de 13 módulos', pages.length === 13);
     check('Git: ruta separada y niveles coherentes', Boolean(get('#ruta')) &&
         new Set([...page().querySelectorAll('.course-module-grid .course-level')].map(label => label.textContent)).size === 3);
@@ -285,6 +287,12 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
             get('#jrSlideInd')?.getAttribute('role') === 'status' &&
             read('#jrSlideInd').startsWith('Diapositiva '));
         check('Git: portada del módulo ' + (index + 1), Boolean(get('.jr-hero h1')?.textContent.trim()));
+        const moduleNav = get('nav[aria-label="Navegación entre módulos"]'); // Comprueba las transiciones declaradas en el registro.
+        const moduleLinks = [...moduleNav.querySelectorAll('a')];
+        const previousModule = moduleLinks.find(link => link.textContent.includes('Anterior:'));
+        const nextModule = moduleLinks.find(link => link.textContent.includes('Siguiente:'));
+        check('Git: anterior y siguiente del módulo ' + (index + 1),
+            previousModule?.href === moduleDestinations[index - 1] && nextModule?.href === moduleDestinations[index + 1]);
         check('Git: presentación ' + (index + 1) + ' permite recorrer varias láminas de teoría', slides.length >= 2);
         for (const [step, slide] of slides.entries()) {
             check('Git: módulo ' + (index + 1) + ', teoría ' + (step + 1),
