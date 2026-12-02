@@ -668,3 +668,10 @@ IA ejecutora y técnica. La base de referencia tenía 187 archivos y 880.284 byt
   - `node scripts/browser-smoke.cjs --git`: **`1.427/1.427`** comprobaciones en Chrome real (`0` fallos, `0` errores de consola, `0` recursos locales faltantes), incluyendo `320`–`1920` px en las `4` plantillas maestras y curso temporal completo.
   - Suites Node.js: `validators.test.cjs` (**`15/15`**), `academy.test.cjs` (**`5/5`**), `progress.test.cjs` (**`5/5`**), `git-course.test.cjs` (**`30/30`**), `git-labs.test.cjs` (**`46/46`**).
   - Validadores estáticos: `check-links.cjs` (**`0`** errores / `0` advertencias), `validate-catalog.cjs` (**`0`** errores / `0` advertencias), `check-frontend-syntax.cjs` (**`0`** errores), `git-pilot-audit.cjs` (`affected: 0`).
+## Conformidad del curso HTML en revisión (2026-12-02)
+
+La auditoría sobre `2f03022` corroboró el inventario de 15 módulos, 15 guías, 15 ejercicios, 15 laboratorios, 4 proyectos y 3 evaluaciones. El run histórico de ese commit terminó correctamente. La conformidad integral queda abierta hasta demostrar la cobertura pedagógica y técnica de los requisitos del adjunto. La intervención se registra en [AUDITORIAS.md](AUDITORIAS.md) y su seguimiento en [TAREAS.md](TAREAS.md).
+
+- **Evidencia posterior.** 103 pruebas Node aprobadas. La regresión de Git superó 1.427 comprobaciones Chrome con cero fallos. El visor HTML mostró sus 15 guías por `file://` con resolución externa bloqueada.
+- **Estado de publicación.** La rama remota `main` apuntaba a `2f03022` en la consulta. Las correcciones de esta revisión están en el espacio de trabajo.
+- **Seguimiento de prácticas.** Prueba local reproducible de los 15 laboratorios y dos escenarios adicionales de accesibilidad. El recorrido conjunto de Git y HTML superó 1.846 comprobaciones Chrome con cero fallos, errores o recursos locales faltantes. La [matriz de HTML](MATRIZ_PEDAGOGICA_HTML.md) distingue el resultado observado de la cobertura aún pendiente.

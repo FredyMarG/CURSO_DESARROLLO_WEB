@@ -43,19 +43,20 @@
 
             <article class="academy-card-panel"
                      data-html-check="html-ej-03"
-                     data-expect='[{"label":"<h1>...</h1>","pattern":"<h1>[^<]+</h1>"},{"label":"<h2>...</h2>","pattern":"<h2>[^<]+</h2>"},{"label":"<time datetime=\"...\">","pattern":"<time[^>]*datetime=[\x27\"][^\x27\"]+[\x27\"][^>]*>"},{"label":"<abbr title=\"...\">","pattern":"<abbr[^>]*title=[\x27\"][^\x27\"]+[\x27\"][^>]*>"},{"label":"<ol> con <li>","pattern":"<ol>.*<li>.+</li>.*</ol>"},{"label":"<dl> con <dt> y <dd>","pattern":"<dl>.*<dt>.+</dt>.*<dd>.+</dd>.*</dl>"}]'>
+                     data-expect='[{"label":"&lt;h1&gt;...&lt;/h1&gt;","checks":["+h1"]},{"label":"&lt;h2&gt;...&lt;/h2&gt;","checks":["+h2"]},{"label":"&lt;time datetime=\"...\"&gt;","checks":["+time[datetime]:not([datetime=\"\"])"]},{"label":"&lt;abbr title=\"...\"&gt;","checks":["+abbr[title]:not([title=\"\"])"]},{"label":"&lt;ol&gt; con &lt;li&gt;","checks":["+ol &gt; li"]},{"label":"&lt;dl&gt; con &lt;dt&gt; y &lt;dd&gt;","checks":["+dl &gt; dt","+dl &gt; dt + dd"]}]'>
                 <h2>Editor de textos y listas</h2>
                 <label for="editor-03">Escribe el contenido estructurado:</label>
-                <textarea id="editor-03" data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;h1&gt;Guía de estándares web&lt;/h1&gt;
+                <textarea id="editor-03" data-html-editor rows="10">&lt;h1&gt;Guía de estándares web&lt;/h1&gt;
 &lt;p&gt;Actualizado el &lt;time datetime="2026-12-02"&gt;2 de diciembre&lt;/time&gt;.&lt;/p&gt;
 &lt;h2&gt;Pasos de estudio&lt;/h2&gt;
 &lt;!-- Añade aquí abbr, ol y dl --&gt;</textarea>
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la jerarquía y pulsa comprobar.</div>
-                <iframe title="Vista previa aislada del ejercicio 03" sandbox="" data-html-frame style="width:100%;height:160px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa aislada del ejercicio 03" sandbox="" data-html-frame></iframe>
             </article>
         </section>
 

@@ -47,3 +47,47 @@
 ## 4. Criterios de dominio (12 criterios del Estándar Maestro)
 
 Cada módulo exige que el estudiante pueda: explicar con palabras propias, comprender el funcionamiento interno del navegador/DOM, usar la etiqueta/atributo correctamente, saber cuándo usarlo y cuándo no, predecir el resultado, diagnosticar y resolver errores, comparar alternativas, justificar decisiones, aplicar en proyecto, resolver situaciones nuevas, comprobar accesibilidad básica y verificar validez del documento.
+
+## 5. Evidencia de transferencia por módulo
+
+Cada guía incluye una actividad de transferencia. La comprobación automatizada del editor cubre requisitos concretos de cada ejercicio. Para acreditar dominio se debe conservar el resultado de la actividad y contrastarlo con la evidencia indicada por la guía.
+
+| Módulo | Evidencia que el estudiante debe producir |
+| --- | --- |
+| 01 | Comparación entre apertura directa y solicitud HTTP fallida, con las URL y el estado observado. |
+| 02 | Contraste entre código anidado, árbol reparado por el navegador y resultado del validador. |
+| 03 | Receta y glosario con justificación de las listas elegidas y comprobación de sublistas. |
+| 04 | Recorrido de ida y vuelta entre documentos, con un fragmento y rutas bajo un prefijo. |
+| 05 | Regiones y encabezados de un boletín y justificación de la selección de elementos. |
+| 06 | La misma imagen en dos contextos, con alternativas de texto acordes a cada uno. |
+| 07 | Diagnóstico independiente de la carga del vídeo y su pista. |
+| 08 | Lectura de dos celdas identificando sus encabezados de fila y columna. |
+| 09 | Asociación verificable entre etiquetas, controles y nombres de envío. |
+| 10 | Evidencia de cuándo se envía una solicitud y explicación de por qué el destino revalida. |
+| 11 | Comparación real de dos patrones declarativos con teclado, foco y contenido vecino. |
+| 12 | Comparación del rol y la interacción por teclado antes y después de usar un botón nativo. |
+| 13 | URL preferida y metadatos con justificación según su consumidor. |
+| 14 | Archivo de imagen solicitado a distintos anchos y justificación de la política de carga. |
+| 15 | Registro de fallos, herramienta de diagnóstico, corrección y nueva prueba. |
+
+## 6. Contraste con la ejecución de los laboratorios
+
+Rol de IA auditora y técnica. La evidencia local se puede repetir con `node --test scripts/html-labs.test.cjs`, Chrome y Node 22 o posterior. La prueba reproduce archivos de práctica por HTTP y consulta el DOM, la red y el árbol de accesibilidad de Chrome. Las instrucciones originales también incluyen actividades de edición, herramientas externas y transferencia cuyo resultado se debe acreditar por separado.
+
+| Módulo | Competencia observada en Chrome | Evidencia de dominio pendiente |
+| --- | --- | --- |
+| 01 | Documento servido con HTTP 200, idioma español y árbol con título y párrafo. | Demostrar Emmet en VS Code y explicar el recorrido de DNS y HTTPS con un caso propio. |
+| 02 | Reparación del anidamiento por Chrome y diferencia entre modo quirks y estándar. Texto UTF-8 intacto. | Ejecutar Nu Html Checker y explicar sus mensajes sobre el archivo roto y el corregido. |
+| 03 | Encabezados, sublista, glosario y etiquetas visibles como texto. | Aplicar las opciones semánticas de citas, énfasis y fechas en un artículo nuevo. |
+| 04 | Navegación por tres archivos, fragmento resuelto, destino de descarga disponible y cero respuestas erróneas. | Probar con un gestor de descargas y un conjunto diferente de rutas. |
+| 05 | Roles de encabezado, navegación, contenido principal, complementario y pie en Chrome AX. | Justificar la selección de regiones y probar anuncios de navegación con lector de pantalla. |
+| 06 | Carga de SVG y PNG, dimensiones y texto alternativo al romper una ruta. | Comparar una fotografía JPEG o WebP de uso real y justificar peso, formato y alternativa. |
+| 07 | Reproducción de vídeo y audio, dos entradas WebVTT cargadas y documento incrustado aislado. | Validar la correspondencia temporal de toda la pista mediante revisión audiovisual. |
+| 08 | Roles de tabla, encabezados de columna y fila, celda de datos, título y resumen. | Escuchar los encabezados al recorrer la tabla y comprobar el caso de dos niveles. |
+| 09 | Tab llega al campo y al grupo de radio, y se comprueban la asociación de etiqueta y las opciones del datalist. | Probar la lista de sugerencias y variaciones de formulario con teclado y lector de pantalla. |
+| 10 | Formulario vacío inválido, consulta GET y cuerpo POST registrados con el navegador. | Probar otros datos y explicar la validación de servidor con un caso de rechazo. |
+| 11 | Exclusión de details y apertura y cierre del popover y del diálogo con teclado. | Comparar el comportamiento en otros navegadores y justificar el patrón elegido. |
+| 12 | Tab y Enter activan el enlace de salto, el foco avanza al botón y Chrome expone nombres accesibles. | Escuchar anuncios y revisar contraste y recorridos completos en un lector real. |
+| 13 | Título, canonical, cinco metadatos Open Graph y JSON-LD analizado. | Verificar los metadatos en una URL de publicación y explicar el alcance de cada consumidor. |
+| 14 | Chrome seleccionó variantes distintas a 375 y 1366 px. La imagen diferida cargó al acercarla al viewport. | Evaluar densidad y red en un caso propio y explicar cuándo conviene cada prioridad. |
+| 15 | Cuatro páginas del integrador cargadas bajo el prefijo del proyecto sin respuestas de error. | Validación de conformidad y despliegue real en GitHub Pages, con URL pública y SHA como evidencia. |

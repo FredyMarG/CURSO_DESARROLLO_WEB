@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clases · Portal de clases</title>
+  <meta name="description" content="Clases de Portal de clases.">
+</head>
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <p>Portal de clases</p>
+    <!-- Las rutas se resuelven desde la carpeta de la página actual. -->
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="clases.html" aria-current="page">Clases</a></li>
+        <li><a href="inscripcion.html">Inscripción</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Clases</h1>
+    <!-- La pista de texto es un archivo local. Usa HTTP para probarla. -->
+    <video controls preload="none" width="288">
+      <source src="../../../../Recursos/Media/flores.mp4" type="video/mp4">
+      <track src="../../../../Recursos/Media/flores-es.vtt" kind="subtitles" srclang="es" label="Español (demostración)">
+    </video>
+    <h2>Descripción del clip</h2><p>Primer plano de flores. La pista muestra cómo sincronizar texto durante la reproducción.</p>
+    <!-- audio utiliza controles nativos. El texto describe la información sonora. -->
+    <h2>Prueba de audio</h2>
+    <audio controls preload="none" src="../../../../Recursos/Media/dos-tonos.wav"></audio>
+    <p>Transcripción descriptiva: suena un tono grave, seguido de una pausa y un tono más agudo.</p>
+  </main>
+  <footer><p>Proyecto de práctica del curso HTML.</p></footer>
+</body>
+</html>

@@ -27,7 +27,7 @@
                 <ol>
                     <li>Crea <code>nativos.html</code> con dos <code>&lt;details name="faq"&gt;</code> y observa cómo abrir uno cierra el otro automáticamente.</li>
                     <li>Añade un botón <code>popovertarget="info"</code> y un <code>&lt;div id="info" popover&gt;</code>; pruébalo con teclado (<code>Enter</code> y <code>Esc</code>).</li>
-                    <li>Añade un <code>&lt;dialog open&gt;</code> con un <code>&lt;form method="dialog"&gt;&lt;button&gt;Cerrar&lt;/button&gt;&lt;/form&gt;</code> y comprueba que se cierra sin JS (y anota que volver a abrirlo de forma modal requerirá <code>showModal()</code> en JavaScript).</li>
+                    <li>Crea un <code>&lt;dialog id="confirmar"&gt;</code> con un encabezado y un <code>&lt;form method="dialog"&gt;&lt;button&gt;Cerrar&lt;/button&gt;&lt;/form&gt;</code>. Fuera del diálogo, agrega un botón con <code>type="button"</code>, <code>commandfor="confirmar"</code> y <code>command="show-modal"</code>. Prueba abrir y cerrar con teclado en un navegador compatible.</li>
                 </ol>
             </article>
             <article class="academy-card-panel">
@@ -36,7 +36,7 @@
                     <li><strong>Evidencia:</strong> acordeón y popover 100 % operativos con teclado sin JavaScript.</li>
                     <li><strong>Transferencia:</strong> explica por escrito la frontera entre interacción declarativa HTML y lógica imperativa JS.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>details</code> y <code>popover</code> cubren reveladores y paneles flotantes sin JS; <code>dialog</code> modal dinámico requiere JS para <code>showModal()</code>.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true"><code>details</code> revela contenido en el flujo, <code>popover</code> muestra un panel flotante y <code>command="show-modal"</code> abre el diálogo modal asociado por <code>commandfor</code>. Registra qué elemento recibe el foco al abrir y al cerrar.</p></details>
             </article>
         </section>
     </main>

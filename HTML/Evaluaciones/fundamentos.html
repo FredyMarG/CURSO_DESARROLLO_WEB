@@ -30,7 +30,7 @@
         </header>
 
         <form class="course-surface" data-html-quiz="fundamentos">
-            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="b" data-rationale="DNS traduce nombres de dominio legibles a direcciones IP reales del servidor.">
+            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="b" data-rationale="La consulta DNS puede obtener una o más direcciones IP asociadas al nombre solicitado.">
                 <legend>1. Comprensión conceptual: ¿Qué función cumple el DNS antes de cargar una página?</legend>
                 <label><input type="radio" name="q1" value="a" /> Aplicar estilos CSS al documento.</label><br />
                 <label><input type="radio" name="q1" value="b" /> Traducir el dominio de la URL a una dirección IP.</label><br />
@@ -54,22 +54,23 @@
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-answer="<\s*main\b.*<\s*article\b" data-rationale="main delimita el contenido principal único y article representa una unidad independiente.">
+            <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-answer="+main article" data-rationale="main delimita el contenido principal único y article representa una unidad independiente.">
                 <legend>4. Aplicación práctica: Escribe un bloque con <code>&lt;main&gt;</code> que contenga un <code>&lt;article&gt;</code> con un <code>&lt;h2&gt;</code>.</legend>
-                <textarea rows="3" style="width:100%;font-family:monospace;padding:8px;" placeholder="<main>...</main>"></textarea>
+                <textarea rows="3" aria-label="Código HTML con main y article" placeholder="<main>...</main>"></textarea>
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="\.\./index\.html" data-rationale="Desde cursos/html.html, ../index.html sube un nivel hacia la raíz.">
+            <fieldset class="academy-card-panel" data-question="5" data-kind="text" data-answer="../index.html" data-rationale="Desde cursos/html.html, ../index.html sube un nivel hacia la raíz.">
                 <legend>5. Rutas relativas: Escribe el valor exacto de <code>href</code> para ir desde <code>cursos/html.html</code> a <code>index.html</code> en la raíz.</legend>
-                <input type="text" style="width:100%;font-family:monospace;padding:8px;" placeholder="Ej. ruta..." />
+                <input type="text" aria-label="Ruta relativa del ejercicio" placeholder="Ej. ruta..." />
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <div class="git-flex-row" style="margin-top:16px;">
+            <div class="git-flex-row" data-html-quiz-actions>
                 <button type="submit" class="nav-btn">✅ Calificar evaluación de Fundamentos</button>
             </div>
             <div class="hc-feedback" data-html-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+            <button type="reset" class="nav-btn">Reiniciar respuestas</button>
         </form>
     </main>
 </body>

@@ -67,6 +67,12 @@ apertura
 - **Laboratorio 02:** `HTML/Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html`
 - **Ejercicio 02:** `HTML/Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html`
 
+## Actividad de transferencia
+
+Compara `<strong><em>texto</em></strong>` con `<strong><em>texto</strong></em>` en dos copias de un documento. Revisa el archivo en el editor, el árbol en DevTools y los mensajes del validador.
+
+**Evidencia de dominio.** Justifica por qué el navegador puede mostrar la página defectuosa y por qué la apariencia por sí sola no verifica la estructura del documento.
+
 ## Referencias oficiales
 - MDN — Conceptos básicos de HTML: https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web/HTML_basics
 - WHATWG — The document element & metadata: https://html.spec.whatwg.org/multipage/semantics.html

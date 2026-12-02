@@ -740,6 +740,9 @@
     drawer.setAttribute("role", "dialog");
     drawer.setAttribute("aria-modal", "true");
     drawer.setAttribute("aria-label", "Guía de Academia y Rúbrica");
+    // En HTML el panel cerrado mantiene sus controles fuera del orden de foco.
+    const htmlDrawer = document.body.dataset.tech === "html";
+    if (htmlDrawer) drawer.inert = true;
 
     drawer.innerHTML = `
       <div class="acad-header">
@@ -976,6 +979,7 @@
     }
 
     function openDrawer() {
+      if (htmlDrawer) drawer.inert = false; // Reactiva controles al mostrar el panel.
       backdrop.classList.add("is-open");
       drawer.classList.add("is-open");
       launcher.setAttribute("aria-expanded", "true");
@@ -987,6 +991,7 @@
       drawer.classList.remove("is-open");
       launcher.setAttribute("aria-expanded", "false");
       launcher.focus();
+      if (htmlDrawer) drawer.inert = true; // Retira controles ocultos después de devolver el foco.
     }
 
     launcher.addEventListener("click", openDrawer);
@@ -1204,6 +1209,40 @@
         const ind = docBox.querySelector('#jrSlideInd'); // Declara e inicializa variable local
         const prevBtn = docBox.querySelector('#jrPrevBtn'); // Declara e inicializa variable local
         const nextBtn = docBox.querySelector('#jrNextBtn'); // Declara e inicializa variable local
+        if (tech === 'html') {
+            // Añade el índice a la barra que el estudiante usa en el carrusel reconstruido.
+            const indexBtn = document.createElement('button');
+            indexBtn.type = 'button';
+            indexBtn.className = 'jr-slide-btn';
+            indexBtn.textContent = 'Índice de diapositivas';
+            indexBtn.setAttribute('aria-haspopup', 'dialog');
+            nextBtn.after(indexBtn);
+
+            // El diálogo nativo gestiona Escape y limita el foco a los controles del índice.
+            const slideIndex = document.createElement('dialog');
+            slideIndex.className = 'jr-slide-index';
+            slideIndex.setAttribute('aria-labelledby', 'jrSlideIndexTitle');
+            slideIndex.innerHTML = '<h2 id="jrSlideIndexTitle">Índice de diapositivas</h2><form method="dialog"><button type="submit" class="jr-slide-btn" autofocus>Cerrar índice</button></form><ol></ol>';
+            const choices = slideIndex.querySelector('ol');
+            theorySlides.forEach((slide, idx) => {
+                // Cada botón conserva el título de la diapositiva y comparte la navegación del carrusel.
+                const row = document.createElement('li');
+                const choice = document.createElement('button');
+                choice.type = 'button';
+                choice.className = 'jr-slide-btn';
+                choice.textContent = slide.dataset.title || `Diapositiva ${idx + 1}`;
+                choice.addEventListener('click', () => {
+                    showSlide(idx);
+                    recordReading();
+                    slideIndex.close();
+                });
+                row.appendChild(choice);
+                choices.appendChild(row);
+            });
+            docBox.appendChild(slideIndex);
+            indexBtn.addEventListener('click', () => slideIndex.showModal());
+            slideIndex.addEventListener('close', () => indexBtn.focus());
+        }
         const gitFinish = fixedGitTheme ? document.createElement('button') : null;
         if (gitFinish) {
             // El final del carrusel ofrece registrar lectura, sin modificar el resultado de evaluación.

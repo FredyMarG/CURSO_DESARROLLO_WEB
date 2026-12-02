@@ -42,5 +42,11 @@
 - **Laboratorio 14:** `HTML/Laboratorios/Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html`
 - **Ejercicio 14:** `HTML/Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html`
 
+## Actividad de transferencia
+
+Abre una página de prueba con dos tamaños de la misma imagen en `srcset`. Desactiva temporalmente la caché de DevTools, cambia el ancho y recarga. Comprueba qué archivo solicita el navegador y compara su tamaño.
+
+**Evidencia de dominio.** Relaciona la elección con el tamaño previsto de presentación, la densidad de píxeles y las opciones del navegador. Justifica por qué reservar dimensiones y cuándo aplazar una imagen secundaria.
+
 ## Referencias oficiales
 - MDN — Imágenes adaptables: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images

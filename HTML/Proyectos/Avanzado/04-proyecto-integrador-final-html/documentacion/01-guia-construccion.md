@@ -9,3 +9,16 @@ Demostrar dominio integral de los 15 módulos de HTML5 construyendo un sitio mul
 3. **Metadatos y rendimiento:** configura `title`, `description`, `robots`, `canonical`, Open Graph, `<picture>` con `fetchpriority="high"` en portada y `loading="lazy"` en secundarias.
 4. **Datos, medios y formularios:** en `catalogo.html` incluye tabla con `caption` y `scope`; en `multimedia.html` incluye `<video>`/`<audio>` con `<track>` WebVTT y transcripción; en `inscripcion.html` incluye `<fieldset>`/`<legend>`, `datalist` y validación nativa `POST`.
 5. **Validación y publicación:** verifica `0` enlaces rotos en Live Server y publica opcionalmente en GitHub Pages por HTTPS.
+
+## Solución navegable y evidencias
+
+Abre [la portada de referencia](../solucion/index.html) desde un servidor HTTP local. Conserva el árbol del curso mientras revisas sus recursos compartidos. Para trasladar tu solución a otro repositorio, copia los recursos que utilices a tu propio directorio y actualiza las rutas.
+
+| Página | Verificación | Evidencia |
+| --- | --- | --- |
+| Portada | Usa Tab para llegar al enlace de salto, actívalo y continúa al contenido. Abre el bloque de preguntas con teclado. | Registra el destino del salto y el estado del bloque antes y después. |
+| Catálogo | Confirma el título de la tabla y contrasta los valores de las filas con el total. | Explica cómo `scope` relaciona cada encabezado con sus celdas. |
+| Recursos visuales | Reproduce el vídeo, activa la pista, lee la nota incrustada y abre la página independiente del catálogo. | Registra el instante en que aparece el texto y comprueba la entrega del vídeo y de la pista en la pestaña Red. |
+| Inscripción | Intenta enviar con los campos vacíos y repite con un alias ficticio y un número entre 1 y 10. | Comprueba el mensaje del navegador y los nombres de la consulta GET. La página estática no guarda inscripciones. |
+
+Para la variante semiguiada, conserva la navegación y reemplaza la tabla y los textos por un catálogo de tu interés. Para la variante autónoma, reconstruye el sitio a partir de la rúbrica. Añade la configuración de metadatos para tu URL real, imágenes adaptativas con variantes propias y una demostración POST en un servidor de prácticas.

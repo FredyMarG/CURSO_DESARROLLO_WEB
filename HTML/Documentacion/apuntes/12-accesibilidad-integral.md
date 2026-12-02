@@ -38,6 +38,12 @@
 - **Laboratorio 12:** `HTML/Laboratorios/Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html`
 - **Ejercicio 12:** `HTML/Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html`
 
+## Actividad de transferencia
+
+En una copia de un formulario sustituye un botón nativo por un `div role="button"`. Compara el nombre y el rol en DevTools y repite la acción usando solo Tab, Enter y Espacio.
+
+**Evidencia de dominio.** Describe qué semántica comunica el rol y cuáles acciones faltan. Restituye el botón y verifica de nuevo. ARIA comunica información de accesibilidad y por sí misma no implementa el comportamiento del botón.
+
 ## Referencias oficiales
 - W3C WAI — WCAG Overview: https://www.w3.org/WAI/standards-guidelines/wcag/
 - MDN — Accesibilidad ARIA: https://developer.mozilla.org/es/docs/Learn/Accessibility/WAI-ARIA_basics

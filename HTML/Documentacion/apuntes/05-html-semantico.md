@@ -102,5 +102,11 @@ Escribir HTML semántico consiste en elegir cada etiqueta por **el significado y
 - **Evaluación de Nivel 1:** `HTML/Evaluaciones/fundamentos.html`
 - **Proyecto 01 (Sitio informativo personal):** `HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/index.html`
 
+## Actividad de transferencia
+
+Esboza un boletín con dos notas independientes, una navegación y enlaces de lectura relacionada. Usa el árbol de accesibilidad para encontrar regiones y encabezados. Decide qué parte podría republicarse por separado.
+
+**Evidencia de dominio.** Explica cuándo elegiste `article`, cuándo elegiste `aside` y cuándo usarías un contenedor sin significado propio.
+
 ## Referencias oficiales
 - MDN — Estructura de documentos y sitios web: https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure

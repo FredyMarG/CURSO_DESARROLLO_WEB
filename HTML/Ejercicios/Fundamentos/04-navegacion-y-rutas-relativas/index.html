@@ -43,10 +43,10 @@
 
             <article class="academy-card-panel"
                      data-html-check="html-ej-04"
-                     data-expect='[{"label":"ruta relativa ../../index.html","pattern":"href=[\x27\"]\\.\\./\\.\\./index\\.html[\x27\"]"},{"label":"fragmento #resumen y su id","pattern":"href=[\x27\"]#resumen[\x27\"].*id=[\x27\"]resumen[\x27\"]"},{"label":"target=\"_blank\" con rel=\"noopener noreferrer\"","pattern":"target=[\x27\"]_blank[\x27\"][^>]*rel=[\x27\"][^\x27\"]*noopener[^\x27\"]*noreferrer[^\x27\"]*[\x27\"]|rel=[\x27\"][^\x27\"]*noopener[^\x27\"]*noreferrer[^\x27\"]*[\x27\"][^>]*target=[\x27\"]_blank[\x27\"]"},{"label":"enlace mailto:","pattern":"href=[\x27\"]mailto:[^\x27\"]+[\x27\"]"}]'>
+                     data-expect='[{"label":"ruta relativa ../../index.html","checks":["a[href=\"../../index.html\"]"]},{"label":"fragmento #resumen y su id","checks":["a[href=\"#resumen\"]","#resumen"]},{"label":"target=\"_blank\" con rel=\"noopener noreferrer\"","checks":["a[href][target=\"_blank\" i][rel~=\"noopener\" i][rel~=\"noreferrer\" i]"]},{"label":"enlace mailto:","checks":["a[href^=\"mailto:\" i]:not([href=\"mailto:\"])"]}]'>
                 <h2>Editor de navegación y rutas</h2>
                 <label for="editor-04">Completa los enlaces:</label>
-                <textarea id="editor-04" data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;nav aria-label="Principal"&gt;
+                <textarea id="editor-04" data-html-editor rows="10">&lt;nav aria-label="Principal"&gt;
     &lt;a href="../../index.html"&gt;Volver al inicio&lt;/a&gt;
     &lt;a href="#resumen"&gt;Ir al resumen&lt;/a&gt;
 &lt;/nav&gt;
@@ -55,9 +55,10 @@
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa los enlaces y comprueba.</div>
-                <iframe title="Vista previa aislada del ejercicio 04" sandbox="" data-html-frame style="width:100%;height:150px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa aislada del ejercicio 04" sandbox="" data-html-frame></iframe>
             </article>
         </section>
 

@@ -41,10 +41,10 @@
 
             <article class="academy-card-panel"
                      data-html-check="html-ej-05"
-                     data-expect='[{"label":"<header>","pattern":"<header>.*</header>"},{"label":"<nav>","pattern":"<nav[^>]*>.*</nav>"},{"label":"<main>","pattern":"<main>.*</main>"},{"label":"<article>","pattern":"<article>.*</article>"},{"label":"<aside>","pattern":"<aside[^>]*>.*</aside>"},{"label":"<footer> con <address>","pattern":"<footer>.*<address>.*</address>.*</footer>"}]'>
+                     data-expect='[{"label":"&lt;header&gt;","checks":["+body header"]},{"label":"&lt;nav&gt;","checks":["+body nav"]},{"label":"&lt;main&gt;","checks":["+body &gt; main"]},{"label":"&lt;article&gt;","checks":["+main article"]},{"label":"&lt;aside&gt;","checks":["+body aside"]},{"label":"&lt;footer&gt; con &lt;address&gt;","checks":["+body footer address"]}]'>
                 <h2>Editor de refactorización semántica</h2>
                 <label for="editor-05">Reemplaza los div genéricos:</label>
-                <textarea id="editor-05" data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;div class="cabecera"&gt;&lt;h1&gt;Mi Sitio&lt;/h1&gt;&lt;div class="menu"&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+                <textarea id="editor-05" data-html-editor rows="10">&lt;div class="cabecera"&gt;&lt;h1&gt;Mi Sitio&lt;/h1&gt;&lt;div class="menu"&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class="principal"&gt;
     &lt;div class="articulo"&gt;&lt;h2&gt;Artículo&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/div&gt;
     &lt;div class="lateral"&gt;&lt;h2&gt;Notas&lt;/h2&gt;&lt;/div&gt;
@@ -53,9 +53,10 @@
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Refactoriza los bloques y pulsa comprobar.</div>
-                <iframe title="Vista previa aislada del ejercicio 05" sandbox="" data-html-frame style="width:100%;height:150px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa aislada del ejercicio 05" sandbox="" data-html-frame></iframe>
             </article>
         </section>
 

@@ -28,7 +28,7 @@
                     <li>Crea <code>validacion.html</code> con un formulario <code>method="get"</code> que tenga <code>required</code>, <code>minlength</code>, <code>pattern</code> y <code>min</code>/<code>max</code>.</li>
                     <li>Envía datos inválidos y observa los mensajes nativos del navegador.</li>
                     <li>Envía datos válidos con Live Server abierto y observa la cadena de consulta en la URL (<code>?usuario=...&amp;edad=...</code>).</li>
-                    <li>Cambia a <code>method="post"</code>, abre DevTools → <em>Network</em> → <em>Payload</em> y observa que los datos viajan en el cuerpo de la petición, no en la URL.</li>
+                    <li>Cambia a <code>method="post"</code>, abre DevTools → <em>Network</em> → <em>Payload</em> y compara el cuerpo con la consulta del paso anterior. Usa datos ficticios. Un servidor de archivos estáticos puede rechazar POST y aun así mostrarás la petición en Red. Para recibirla correctamente necesitas un servidor que acepte ese método.</li>
                 </ol>
             </article>
             <article class="academy-card-panel">

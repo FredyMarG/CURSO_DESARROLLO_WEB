@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- UTF-8 conserva los caracteres. viewport ajusta el ancho a la pantalla. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscripción · Portal documental</title>
+  <meta name="description" content="Formulario local para practicar restricciones nativas con datos ficticios.">
+</head>
+<body>
+  <!-- El fragmento coincide con el id de main para saltar el menú con teclado. -->
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Academia Abierta</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="multimedia.html">Recursos visuales</a></li>
+        <li><a href="inscripcion.html" aria-current="page">Inscripción</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Inscripción</h1>
+    <!-- El destino relativo permite observar la validación GET en un servidor local.
+         El formulario es una demostración y no almacena inscripciones. -->
+    <form action="inscripcion.html" method="get">
+      <fieldset>
+        <legend>Datos de práctica</legend>
+        <p><label for="alias">Alias ficticio (3 a 20 caracteres)</label>
+          <input id="alias" name="alias" minlength="3" maxlength="20" required></p>
+        <p><label for="guia">Guía de interés</label>
+          <input id="guia" name="guia" list="guias" required></p>
+        <datalist id="guias"><option value="Estructura"><option value="Enlaces"></datalist>
+        <p><label for="horas">Horas de estudio (1 a 10)</label>
+          <input id="horas" name="horas" type="number" min="1" max="10" step="1" required></p>
+        <button type="submit">Probar envío</button>
+      </fieldset>
+    </form>
+    <p>Usa valores ficticios. Al enviar, los valores aparecen en la URL.</p>
+    <button type="button" popovertarget="ayuda">Mostrar ayuda</button>
+    <p id="ayuda" popover>Prueba primero con un campo obligatorio vacío y luego con todos los datos válidos.</p>
+  </main>
+  <footer><p>Proyecto integrador de HTML</p></footer>
+</body>
+</html>

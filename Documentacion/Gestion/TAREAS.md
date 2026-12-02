@@ -1,6 +1,20 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
-## Plan vigente — Construcción definitiva del curso de HTML (2026-12-02)
+## Revisión de conformidad del curso HTML (2026-12-02)
+
+- [x] **HTML-A01** · Sustituir las reglas JSON inválidas de los 15 editores y exigir comprobaciones DOM para registrar la práctica. Se añadieron pruebas en Chrome para los solucionarios y entradas incorrectas.
+- [x] **HTML-A02** · Vincular las variables visuales de las presentaciones con el acento de HTML en la hoja común. Se añadió una comprobación del color aplicado a la barra.
+- [x] **HTML-A03** · Alinear las explicaciones de Internet, DNS, HTTP y HTTPS de la primera presentación con su apunte y regenerar los datos offline.
+- [x] **HTML-A04** · Incorporar vídeo, pista y señal de audio locales. Añadir referencias navegables para los cuatro proyectos.
+- [ ] **HTML-A04** · Acreditar la cobertura completa de las rúbricas, incluidos los casos de imágenes adaptativas, publicación y recepción de formularios POST.
+- [x] **HTML-A05** · Reproducir las quince prácticas locales en Chrome, comprobar la documentación por módulo y registrar resultados y límites en la matriz de HTML.
+- [ ] **HTML-A05** · Acreditar todos los criterios de dominio y las variantes de transferencia. Ejecutar Nu Html Checker, verificar anuncios con lector de pantalla y registrar un despliegue real en GitHub Pages junto con el SHA definitivo.
+- [x] **HTML-A06** · Permitir salto de línea en la URL de ejemplo que desbordaba el laboratorio 15 a 320 px.
+- [x] **HTML-A07** · Actualizar la apertura declarativa de diálogos y comprobar las respuestas HTML de las tres evaluaciones mediante DOM.
+- [x] **HTML-A08** · Exponer un índice accesible en el carrusel visible de HTML y mantener el panel de práctica cerrado fuera del foco. Pruebas por teclado y árbol accesible en `scripts/html-labs.test.cjs`.
+- [x] **HTML-A09** · Corregir las instrucciones de la tabla y del envío POST según los roles y las peticiones observadas.
+
+## Registro de construcción de la línea base de HTML (2026-12-02)
 
 - [x] Cerrar y aprobar la Infraestructura Universal (`137e796`, run `46965948346` en `completed / success`).
 - [x] Eliminar nomenclaturas de versiones internas (`V1`, `V1.0`, `V2`) en documentación vigente e interfaces.

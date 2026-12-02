@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Portal de clases</title>
+  <meta name="description" content="Inicio de Portal de clases.">
+</head>
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <p>Portal de clases</p>
+    <!-- Las rutas se resuelven desde la carpeta de la página actual. -->
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="clases.html">Clases</a></li>
+        <li><a href="inscripcion.html">Inscripción</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>Inicio</h1>
+    <figure>
+      <img src="../../../../Recursos/Media/ejemplo-diagrama.svg" width="192" height="108" alt="El navegador intercambia solicitudes y respuestas con un servidor">
+      <figcaption>Intercambio de datos al consultar la Web.</figcaption>
+    </figure>
+    <!-- caption identifica la tabla; scope indica la relación del encabezado con su columna o fila. -->
+    <table><caption>Horarios de práctica</caption>
+      <thead><tr><th scope="col">Sesión</th><th scope="col">Hora</th></tr></thead>
+      <tbody><tr><th scope="row">Multimedia</th><td>10:00</td></tr><tr><th scope="row">Formularios</th><td>11:00</td></tr></tbody>
+    </table>
+  </main>
+  <footer><p>Proyecto de práctica del curso HTML.</p></footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Academia personal de desarrollo web
 
-Curso autodidacta progresivo. Actualmente cuenta con dos cursos completos y aprobados: **Git y GitHub** y **HTML5**. Los demás cursos (`CSS`, `JavaScript`, `Node.js`) se construirán en fases posteriores tras autorización.
+Academia autodidacta progresiva. **Git y GitHub** es el curso de referencia aprobado. Los 15 módulos de **HTML** están disponibles y su conformidad integral está en revisión. [Estado vigente](Documentacion/Gestion/ESTADO.md)
 
 ## Cursos activos
 

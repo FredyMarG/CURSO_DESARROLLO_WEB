@@ -32,9 +32,9 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-11"
-                     data-expect='[{"label":"<details> con <summary>","pattern":"<details.*<summary>[^<]+</summary>.*</details>"},{"label":"button con popovertarget","pattern":"<button[^>]*popovertarget=[\x27\"]([^\x27\"]+)[\x27\"][^>]*>"},{"label":"elemento con id y popover","pattern":"id=[\x27\"]ayuda[\x27\"][^>]*popover|popover[^>]*id=[\x27\"]ayuda[\x27\"]"}]'>
+                     data-expect='[{"label":"&lt;details&gt; con &lt;summary&gt;","checks":["+details &gt; summary:first-child"]},{"label":"button con popovertarget","checks":["button[popovertarget=\"ayuda\"]"]},{"label":"elemento con id y popover","checks":["[id=\"ayuda\"][popover]"]}]'>
                 <h2>Editor y comprobación</h2>
-                <textarea data-html-editor rows="8" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;details&gt;
+                <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;details&gt;
     &lt;summary&gt;¿Requiere JS este acordeón?&lt;/summary&gt;
     &lt;p&gt;No, es 100 % HTML nativo.&lt;/p&gt;
 &lt;/details&gt;
@@ -42,9 +42,10 @@
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa los componentes nativos y comprueba.</div>
-                <iframe title="Vista previa ejercicio 11" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa ejercicio 11" sandbox="" data-html-frame></iframe>
             </article>
         </section>
         <section class="academy-card-panel">

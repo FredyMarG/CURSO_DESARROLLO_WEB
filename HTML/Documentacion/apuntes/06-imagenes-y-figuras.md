@@ -42,5 +42,11 @@
 - **Laboratorio 06:** `HTML/Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html`
 - **Ejercicio 06:** `HTML/Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html`
 
+## Actividad de transferencia
+
+Usa el mismo SVG como diagrama informativo en una explicación y como repetición decorativa cuando el texto ya comunica lo mismo. Escribe un atributo `alt` apropiado para cada contexto.
+
+**Evidencia de dominio.** Lee el texto con las imágenes desactivadas. En el caso informativo debe seguir disponible la idea principal. En el decorativo evita que se anuncie información repetida.
+
 ## Referencias oficiales
 - MDN — Imágenes en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML

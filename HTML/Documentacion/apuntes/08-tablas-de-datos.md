@@ -57,5 +57,11 @@ Las tablas existen **exclusivamente** para datos tabulares (filas y columnas rel
 - **Laboratorio 08:** `HTML/Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html`
 - **Ejercicio 08:** `HTML/Ejercicios/Intermedio/08-tabla-academica-accesible/index.html`
 
+## Actividad de transferencia
+
+Prepara una tabla de guías con columnas de duración y dificultad, y con un encabezado para cada fila. Lee en voz alta el significado de dos celdas citando sus encabezados asociados.
+
+**Evidencia de dominio.** Si para comprender una celda necesitas adivinar la fila o la columna, revisa las asociaciones de encabezados y el título de la tabla.
+
 ## Referencias oficiales
 - MDN — Conceptos básicos de las tablas HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Tables/Basics

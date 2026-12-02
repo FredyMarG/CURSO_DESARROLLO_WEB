@@ -22,6 +22,8 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     // 1. Índice del curso HTML
     await go('HTML/index.html');
     const modLinks = [...page().querySelectorAll('.course-module-grid li > a')];
+    // Conserva los destinos del índice antes de navegar por cada presentación.
+    const moduleRoutes = modLinks.map((link) => 'HTML/' + link.getAttribute('href'));
     check('HTML: índice muestra los 15 módulos', modLinks.length === 15);
     check('HTML: tema naranja (#f97316) activo',
         browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim().toLowerCase() === '#f97316');
@@ -33,15 +35,20 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     check('HTML: 15 guías en el visor de documentación', page().querySelectorAll('#docList .doc-item').length === 15);
     await checkWidths('HTML documentación');
 
-    // 3. Módulos representativos de los 3 niveles
-    for (const [label, route] of [
-        ['HTML M01 Fundamentos', 'HTML/Fundamentos/01-introduccion-al-desarrollo-web/index.html'],
-        ['HTML M06 Intermedio', 'HTML/Intermedio/06-imagenes-y-figuras/index.html'],
-        ['HTML M15 Avanzado', 'HTML/Avanzado/15-validacion-y-publicacion-web/index.html'],
-    ]) {
+    // 3. Recorre las 15 presentaciones publicadas desde el índice.
+    for (const route of moduleRoutes) {
         await go(route);
+        const label = page().title;
         check(`${label}: carga con tema html y slides.js`,
             page().body.dataset.tech === 'html' && Boolean(page().getElementById('btnNext')));
+        // Comprueba el color aplicado a un control visible, además del token del tema.
+        check(`${label}: barra de progreso naranja`,
+            browser().getComputedStyle(page().getElementById('progressBar')).backgroundImage.includes('rgb(249, 115, 22)'));
+        // Verifica que el motor avance y vuelva a la primera diapositiva.
+        page().getElementById('btnNext').click();
+        check(`${label}: avanza a la segunda diapositiva`, page().querySelector('.slide.active')?.dataset.slide === '2');
+        page().getElementById('btnPrev').click();
+        check(`${label}: vuelve a la primera diapositiva`, page().querySelector('.slide.active')?.dataset.slide === '1');
         await checkWidths(label);
     }
 
@@ -50,11 +57,52 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const editor = page().querySelector('[data-html-editor]');
     const runBtn = page().querySelector('[data-html-run]');
     const fb = page().querySelector('[data-html-feedback]');
-    editor.value = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ok</title></head><body><h1>Hola</h1><p>Prueba</p></body></html>';
+    // Los comentarios, el texto escapado y los elementos vacíos no acreditan la práctica.
+    const initialPractice = browser().localStorage.getItem('html_practice_done');
+    for (const invalidContent of ['<!-- <h1>Hola</h1> -->', '&lt;h1&gt;Hola&lt;/h1&gt;', '<h1> </h1>']) {
+        editor.value = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ok</title></head><body>${invalidContent}<p>Prueba</p></body></html>`;
+        runBtn.click();
+        check(`HTML Ejercicio 01: rechaza ${invalidContent}`,
+            /Faltan requisitos/.test(fb.textContent) && browser().localStorage.getItem('html_practice_done') === initialPractice);
+    }
+    editor.value = "<!DOCTYPE HTML><HTML LANG = 'ES'><head><meta CHARSET = 'utf-8'><title>Ok</title></head><body><H1>Hola</H1><p>Prueba</p></body></html>";
     runBtn.click();
     check('HTML Ejercicio 01: validador interactivo aprueba solución válida',
         /Correcto/i.test(fb.textContent) && Boolean(browser().localStorage.getItem('html_practice_done')));
+    // Restaurar el borrador limpia la vista previa y conserva el progreso.
+    const savedPractice = browser().localStorage.getItem('html_practice_done');
+    page().querySelector('[data-html-reset]').click();
+    const preview = page().querySelector('[data-html-frame]');
+    check('HTML Ejercicio 01: restaura código y foco con vista previa aislada',
+        editor.value === editor.defaultValue && page().activeElement === editor &&
+        preview.hasAttribute('sandbox') && !preview.srcdoc &&
+        browser().localStorage.getItem('html_practice_done') === savedPractice);
     await checkWidths('HTML Ejercicio 01');
+
+    // Abre el catálogo y comprueba que cada solucionario satisface las reglas de su editor.
+    await go('HTML/Ejercicios/index.html');
+    const exerciseRoutes = [...page().querySelectorAll('a.git-exercise-card')]
+        .map((link) => 'HTML/Ejercicios/' + link.getAttribute('href'));
+    check('HTML: catálogo enlaza los 15 editores', exerciseRoutes.length === 15);
+    for (const route of exerciseRoutes) {
+        await go(route);
+        const solution = page().querySelector('[data-hc-solution]');
+        page().querySelector('[data-html-editor]').value = solution.textContent;
+        page().querySelector('[data-html-run]').click();
+        const feedback = page().querySelector('[data-html-feedback]').textContent;
+        check(`${route}: acepta el solucionario (${feedback})`, /^¡Correcto!/.test(feedback));
+    }
+
+    // Comprueba el destino de cada laboratorio y su distribución en los siete anchos.
+    await go('HTML/Laboratorios/index.html');
+    const labRoutes = [...page().querySelectorAll('.course-module-grid li > a')]
+        .map((link) => 'HTML/Laboratorios/' + link.getAttribute('href'));
+    check('HTML: el centro enlaza los 15 laboratorios', labRoutes.length === 15);
+    for (const route of labRoutes) {
+        await go(route);
+        check(`${route}: abre el laboratorio identificado`, Boolean(page().querySelector('main h1')));
+        await checkWidths(page().title);
+    }
 
     // 5. Evaluación de nivel
     await go('HTML/Evaluaciones/fundamentos.html');
@@ -69,7 +117,65 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         Boolean(browser().localStorage.getItem('html_assessments')));
     await checkWidths('HTML Evaluación Fundamentos');
 
-    // 6. Proyecto Integrador Final
-    await go('HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html');
-    await checkWidths('HTML Proyecto Integrador Final');
+    // Comprueba las exigencias concretas de los dos niveles restantes y el reinicio del formulario.
+    for (const [level, choices, correct, incorrect] of [
+        ['intermedio', ['b', 'c', 'a'], ["<TH SCOPE = 'COL'>Precio</TH>", "<input minlength='5' required>"],
+            ["<!-- <th scope='col'>Precio</th> -->", "<input required minlength='1'>"]],
+        ['avanzado', ['b', 'a', 'c'], ["<link href='https://ejemplo.com/guia.html' rel='canonical'>", "<div id='ayuda' popover>Ayuda</div><button popovertarget='ayuda'>Abrir</button>"],
+            ["<link rel='canonical' href='https://ejemplo.com/otra.html'>", "<button popovertarget='ayuda'>Abrir</button><div id='otro' popover>Ayuda</div>"]],
+    ]) {
+        await go('HTML/Evaluaciones/' + level + '.html');
+        const quiz = page().querySelector('[data-html-quiz]');
+        choices.forEach((value, index) => {
+            quiz.querySelector(`input[name="q${index + 1}"][value="${value}"]`).checked = true;
+        });
+        const written = [...quiz.querySelectorAll('[data-kind="code"] :is(input[type="text"], textarea)')];
+        const summary = quiz.querySelector('[data-html-quiz-summary]');
+        for (const [answers, score] of [[incorrect, '3/5'], [correct, '5/5']]) {
+            written.forEach((input, index) => { input.value = answers[index]; });
+            quiz.querySelector('button[type="submit"]').click();
+            check(`HTML evaluación ${level}: puntúa ${score} con los fragmentos probados`, summary.textContent.includes(score));
+        }
+        const savedScore = browser().localStorage.getItem('html_assessments');
+        quiz.querySelector('button[type="reset"]').click();
+        check(`HTML evaluación ${level}: reinicia respuestas y conserva el resultado guardado`,
+            written.every((input) => !input.value) && !quiz.querySelector('input:checked') &&
+            !summary.textContent.includes('5/5') && browser().localStorage.getItem('html_assessments') === savedScore);
+        await checkWidths('HTML Evaluación ' + level);
+    }
+
+    // 6. Comprueba que las cuatro fichas enlacen soluciones con navegación propia.
+    await go('HTML/Proyectos/index.html');
+    const projects = [...page().querySelectorAll('.course-module-grid li > a')]
+        .map((link) => new URL(link.href).pathname.slice('/curso/'.length));
+    check('HTML: el centro enlaza los cuatro proyectos', projects.length === 4);
+    for (const route of projects) {
+        await go(route);
+        await checkWidths(page().title);
+        const solutionLink = page().querySelector('a[href="solucion/index.html"]');
+        check(`${route}: tiene una solución navegable`, Boolean(solutionLink));
+        const solution = new URL(solutionLink.href).pathname.slice('/curso/'.length);
+        await go(solution);
+        const linkedPages = [...page().querySelectorAll('nav a')].map((link) => new URL(link.href).pathname.slice('/curso/'.length));
+        for (const linkedPage of linkedPages) {
+            await go(linkedPage);
+            check(`${linkedPage}: abre el documento de referencia`, Boolean(page().querySelector('main h1')));
+            const activeLink = page().querySelector('nav a[aria-current="page"]');
+            check(`${linkedPage}: marca su ruta activa`, new URL(activeLink.href).pathname.endsWith(linkedPage));
+        }
+    }
+
+    // Comprueba la interacción nativa y la navegación del integrador.
+    const solutionRoot = 'HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/';
+    await go(solutionRoot + 'index.html');
+    // Ejecuta la apertura y el cierre nativos que enseña el módulo 11.
+    const openDialog = page().querySelector('button[command="show-modal"]');
+    const dialog = page().getElementById('orientacion');
+    openDialog.focus();
+    openDialog.click();
+    check('HTML integrador: el botón abre el diálogo modal', dialog.matches(':modal'));
+    dialog.querySelector('button').click();
+    check('HTML integrador: el formulario cierra el diálogo y devuelve el foco', !dialog.open && page().activeElement === openDialog);
+    const solutionRoutes = [...page().querySelectorAll('nav a')].map((link) => link.getAttribute('href'));
+    check('HTML: la solución del integrador enlaza sus cuatro páginas', new Set(solutionRoutes).size === 4);
 };

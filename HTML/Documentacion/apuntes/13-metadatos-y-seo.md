@@ -46,5 +46,11 @@
 - **Laboratorio 13:** `HTML/Laboratorios/Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html`
 - **Ejercicio 13:** `HTML/Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html`
 
+## Actividad de transferencia
+
+Diseña una URL preferida para dos direcciones que muestran la misma guía: una limpia y otra con un parámetro de seguimiento. Escribe su título, descripción y enlace canónico. Decide qué propiedades Open Graph necesita la vista compartida.
+
+**Evidencia de dominio.** Explica qué se comunica al navegador, al buscador y a la plataforma donde se comparte el enlace. Los datos estructurados ayudan a describir la página. La aparición de resultados enriquecidos depende también del buscador y sus criterios.
+
 ## Referencias oficiales
 - MDN — Metadatos en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML/The_head_metadata_in_HTML

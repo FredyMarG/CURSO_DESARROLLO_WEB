@@ -33,15 +33,16 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-13"
-                     data-expect='[{"label":"meta description","pattern":"<meta[^>]*name=[\x27\"]description[\x27\"][^>]*content=[\x27\"][^\x27\"]+[\x27\"]"},{"label":"meta robots","pattern":"<meta[^>]*name=[\x27\"]robots[\x27\"][^>]*content=[\x27\"][^\x27\"]+[\x27\"]"},{"label":"link canonical","pattern":"<link[^>]*rel=[\x27\"]canonical[\x27\"][^>]*href=[\x27\"]https?://[^\x27\"]+[\x27\"]"},{"label":"og:title y og:description","pattern":"property=[\x27\"]og:title[\x27\"].*property=[\x27\"]og:description[\x27\"]"}]'>
+                     data-expect='[{"label":"meta description","checks":["head &gt; meta[name=\"description\" i][content]:not([content=\"\"])"]},{"label":"meta robots","checks":["head &gt; meta[name=\"robots\" i][content]:not([content=\"\"])"]},{"label":"link canonical","checks":["head &gt; link[rel~=\"canonical\" i]:is([href^=\"http://\" i],[href^=\"https://\" i])"]},{"label":"og:title y og:description","checks":["head &gt; meta[property=\"og:title\"][content]:not([content=\"\"])","head &gt; meta[property=\"og:description\"][content]:not([content=\"\"])"]}]'>
                 <h2>Editor SEO</h2>
-                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;head&gt;
+                <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;head&gt;
     &lt;meta charset="utf-8"&gt;
     &lt;title&gt;Manual HTML5 | Academia Web&lt;/title&gt;
     &lt;!-- Añade description, robots, canonical y Open Graph --&gt;
 &lt;/head&gt;</textarea>
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la cabecera SEO y comprueba.</div>
             </article>

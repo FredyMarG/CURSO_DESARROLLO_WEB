@@ -33,17 +33,18 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-12"
-                     data-expect='[{"label":"<button> real con aria-label","pattern":"<button[^>]*aria-label=[\x27\"][^\x27\"]+[\x27\"][^>]*>"},{"label":"<label for=\"buscar\">","pattern":"<label[^>]*for=[\x27\"]buscar[\x27\"][^>]*>.*<input[^>]*id=[\x27\"]buscar[\x27\"]"},{"label":"role=\"status\"","pattern":"role=[\x27\"]status[\x27\"]"}]'>
+                     data-expect='[{"label":"&lt;button&gt; real con aria-label","checks":["button[aria-label]:not([aria-label=\"\"])"]},{"label":"&lt;label for=\"buscar\"&gt;","checks":["+label[for=\"buscar\"]","input#buscar"]},{"label":"role=\"status\"","checks":["[role=\"status\"]"]}]'>
                 <h2>Editor de corrección WCAG</h2>
-                <textarea data-html-editor rows="8" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;div role="button"&gt;✕&lt;/div&gt;
+                <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;div role="button"&gt;✕&lt;/div&gt;
 &lt;input id="buscar" type="search" placeholder="Buscar..."&gt;
 &lt;p&gt;Sin resultados.&lt;/p&gt;</textarea>
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Corrige los 3 fallos WCAG y comprueba.</div>
-                <iframe title="Vista previa ejercicio 12" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa ejercicio 12" sandbox="" data-html-frame></iframe>
             </article>
         </section>
         <section class="academy-card-panel">

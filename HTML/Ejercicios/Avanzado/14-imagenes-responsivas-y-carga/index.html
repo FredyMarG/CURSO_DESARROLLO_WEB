@@ -32,31 +32,34 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-14"
-                     data-expect='[{"label":"<picture> con <source srcset sizes>","pattern":"<picture>.*<source[^>]*srcset=[\x27\"][^\x27\"]+[\x27\"][^>]*sizes=[\x27\"][^\x27\"]+[\x27\"].*</picture>"},{"label":"fetchpriority=\"high\" en imagen principal","pattern":"fetchpriority=[\x27\"]high[\x27\"]"},{"label":"imagen secundaria con loading=\"lazy\" y decoding=\"async\"","pattern":"loading=[\x27\"]lazy[\x27\"][^>]*decoding=[\x27\"]async[\x27\"]|decoding=[\x27\"]async[\x27\"][^>]*loading=[\x27\"]lazy[\x27\"]"}]'>
+                     data-expect='[{"label":"&lt;picture&gt; con &lt;source srcset sizes&gt;","checks":["picture &gt; source[srcset]:not([srcset=\"\"])[sizes]:not([sizes=\"\"])"]},{"label":"fetchpriority=\"high\" en imagen principal","checks":["img[src][fetchpriority=\"high\" i]"]},{"label":"imagen secundaria con loading=\"lazy\" y decoding=\"async\"","checks":["img[src][loading=\"lazy\" i][decoding=\"async\" i]"]}]'>
                 <h2>Editor de rendimiento</h2>
-                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;picture&gt;
+                <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;picture&gt;
     &lt;!-- Añade aquí source con srcset y sizes --&gt;
-    &lt;img src="portada-600.jpg" alt="Portada principal" width="1200" height="675" fetchpriority="high"&gt;
+    &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg" alt="El navegador solicita un recurso y el servidor responde" width="288" height="162" fetchpriority="high"&gt;
 &lt;/picture&gt;
-&lt;img src="secundaria.webp" alt="Esquema inferior" width="600" height="400"&gt;</textarea>
+&lt;img src="../../../Recursos/Media/diagrama-compacto.svg" alt="Resumen de la solicitud y la respuesta" width="288" height="162"&gt;</textarea>
                 <div class="git-flex-row">
+                    <button type="button" class="nav-btn" data-html-preview-btn>Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la optimización y comprueba.</div>
+                <iframe title="Vista previa del ejercicio de imágenes adaptativas" sandbox="" data-html-frame></iframe>
             </article>
         </section>
         <section class="academy-card-panel">
             <h2>Pistas progresivas (4 niveles)</h2>
             <div class="hc-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>loading="lazy"</code> va solo en imágenes fuera de la vista inicial; la imagen principal usa <code>fetchpriority="high"</code>.</p></details>
-                <details><summary>Nivel 2 · Pista específica</summary><p>Añade <code>&lt;source srcset="portada-1200.webp 1200w, portada-600.webp 600w" sizes="(max-width:700px) 100vw, 700px" type="image/webp"&gt;</code>.</p></details>
+                <details><summary>Nivel 2 · Pista específica</summary><p>Declara las variantes locales de 320 y 640 píxeles con <code>srcset</code>. Indica en <code>sizes</code> que la imagen ocupa 288 píxeles.</p></details>
                 <details><summary>Nivel 3 · Guía parcial</summary><p>En la segunda imagen añade <code>loading="lazy" decoding="async"</code>.</p></details>
                 <details><summary>Nivel 4 · Solución completa</summary><pre class="code-block" data-hc-solution="true"><code>&lt;picture&gt;
-    &lt;source srcset="portada-1200.webp 1200w, portada-600.webp 600w"
-            sizes="(max-width:700px) 100vw, 700px" type="image/webp"&gt;
-    &lt;img src="portada-600.jpg" alt="Portada principal" width="1200" height="675" fetchpriority="high"&gt;
+    &lt;source srcset="../../../Recursos/Media/diagrama-compacto.svg 320w,
+                    ../../../Recursos/Media/ejemplo-diagrama.svg 640w" sizes="288px"&gt;
+    &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg" alt="El navegador solicita un recurso y el servidor responde" width="288" height="162" fetchpriority="high"&gt;
 &lt;/picture&gt;
-&lt;img src="secundaria.webp" alt="Esquema inferior" width="600" height="400" loading="lazy" decoding="async"&gt;</code></pre></details>
+&lt;img src="../../../Recursos/Media/diagrama-compacto.svg" alt="Resumen de la solicitud y la respuesta" width="288" height="162" loading="lazy" decoding="async"&gt;</code></pre></details>
             </div>
         </section>
     </main>

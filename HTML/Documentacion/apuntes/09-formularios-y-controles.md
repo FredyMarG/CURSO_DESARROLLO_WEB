@@ -58,5 +58,11 @@
 - **Laboratorio 09:** `HTML/Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html`
 - **Ejercicio 09:** `HTML/Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html`
 
+## Actividad de transferencia
+
+Crea una encuesta con dos opciones excluyentes y una pregunta de respuesta abierta. Haz clic en las etiquetas y recorre el formulario con Tab. Usa el mismo nombre solo para las opciones que deben formar un grupo.
+
+**Evidencia de dominio.** Verifica que cada etiqueta activa su control, que las opciones se excluyen y que cada respuesta tiene un nombre para el envío.
+
 ## Referencias oficiales
 - MDN — Tu primer formulario: https://developer.mozilla.org/es/docs/Learn/Forms/Your_first_form

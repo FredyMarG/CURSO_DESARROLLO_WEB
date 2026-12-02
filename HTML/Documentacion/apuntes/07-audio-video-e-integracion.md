@@ -47,5 +47,11 @@
 - **Laboratorio 07:** `HTML/Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html`
 - **Ejercicio 07:** `HTML/Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html`
 
+## Actividad de transferencia
+
+Abre el ejemplo de reproducción del proyecto integrador desde un servidor local. Prueba activar y desactivar la pista. Cambia temporalmente el nombre del archivo VTT en una copia y observa la solicitud en Red.
+
+**Evidencia de dominio.** Identifica por separado la carga del vídeo y la de la pista. Explica por qué una ruta de subtítulos incorrecta puede afectar a la accesibilidad aunque la reproducción continúe.
+
 ## Referencias oficiales
 - MDN — Contenido de vídeo y audio: https://developer.mozilla.org/es/docs/Learn/HTML/Multimedia_and_embedding/Video_and_audio_content

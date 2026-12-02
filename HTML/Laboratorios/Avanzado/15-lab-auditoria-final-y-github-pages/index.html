@@ -27,7 +27,7 @@
                 <ol>
                     <li><strong>Offline (local):</strong> comprueba que tu carpeta raíz tiene <code>index.html</code> en minúsculas y todas las rutas relativas funcionan en Live Server con <code>0</code> errores <code>404</code>.</li>
                     <li><strong>Conexión a Internet (opcional online):</strong> valida el HTML con W3C Nu Html Checker y sube el proyecto a un repositorio propio en GitHub.</li>
-                    <li>En GitHub: <em>Settings → Pages → main / (root)</em> y abre la URL pública <code>https://&lt;usuario&gt;.github.io/&lt;repo&gt;/</code>.</li>
+                    <li>Configura la fuente en <em>Settings → Pages</em>. Cuando termine el despliegue, abre la URL de proyecto indicada allí, con formato <code>https://&lt;usuario&gt;.github.io/<wbr>&lt;repo&gt;/</code>.</li>
                 </ol>
             </article>
             <article class="academy-card-panel">
@@ -36,7 +36,7 @@
                     <li><strong>Evidencia:</strong> sitio publicado accesible por HTTPS sin rutas rotas ni errores en consola.</li>
                     <li><strong>Transferencia:</strong> realiza una pequeña mejora en local, haz <code>git push</code> y verifica que GitHub Pages actualiza el sitio automáticamente.</li>
                 </ul>
-                <details><summary>Solución explicada</summary><p data-hc-solution="true">Un proyecto con rutas relativas y <code>index.html</code> en la raíz funciona idéntico en Live Server y en GitHub Pages.</p></details>
+                <details><summary>Solución explicada</summary><p data-hc-solution="true">Publica con <code>index.html</code> en la raíz seleccionada. Las rutas relativas mantienen los enlaces bajo el prefijo del repositorio. Comprueba de nuevo las mayúsculas del destino, el prefijo y las solicitudes de activos en la URL publicada.</p></details>
             </article>
         </section>
     </main>

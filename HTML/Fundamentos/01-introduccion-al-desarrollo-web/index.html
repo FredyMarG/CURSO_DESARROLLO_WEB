@@ -59,7 +59,7 @@
                 <h1 class="hero-title">Introducción al<br /><span class="gradient-text">Desarrollo Web</span></h1>
                 <p class="hero-subtitle">Descubre qué ocurre entre tu navegador y un servidor antes de escribir tu primera línea de HTML5.</p>
                 <div class="hero-grid">
-                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🌐</div><h3>1. Internet y WWW</h3><p>Red física frente a documentos enlazados.</p></div>
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🌐</div><h3>1. Internet y WWW</h3><p>Redes interconectadas y documentos enlazados.</p></div>
                     <div class="hero-card" data-jump="3"><div class="hero-card-icon">🔄</div><h3>2. Cliente, DNS y HTTP</h3><p>Cómo viaja una URL hasta tu pantalla.</p></div>
                     <div class="hero-card" data-jump="4"><div class="hero-card-icon">🧱</div><h3>3. HTML, CSS y JS</h3><p>Roles separados en el navegador.</p></div>
                     <div class="hero-card" data-jump="6"><div class="hero-card-icon">🛠️</div><h3>4. VS Code y DevTools</h3><p>Entorno profesional y primera página.</p></div>
@@ -73,7 +73,7 @@
                 <h2 class="slide-title">Internet, World Wide Web, DNS y Hosting</h2>
             </div>
             <div class="glass-card">
-                <p><strong>Internet</strong> es la red física global que conecta equipos; la <strong>World Wide Web</strong> es el sistema de documentos hipertexto que viaja sobre esa red.</p>
+                <p><strong>Internet</strong> interconecta redes mediante protocolos comunes. La <strong>World Wide Web</strong> utiliza esa infraestructura para publicar y consultar recursos enlazados. El DNS puede devolver varias direcciones para un nombre y también registra otros datos, como los servidores de correo.</p>
                 <pre class="code-block"><code>[ Navegador (Cliente) ] --1. ¿IP de ejemplo.com?--&gt; [ Servidor DNS ]
                         &lt;-2. IP: 93.184.216.34 ----
                         --3. GET /index.html -----&gt; [ Servidor / Hosting ]
@@ -94,8 +94,8 @@ esquema       dominio                 ruta            consulta     ancla</code><
                 <table class="compare-table">
                     <thead><tr><th>Protocolo</th><th>Seguridad</th><th>Uso recomendado</th></tr></thead>
                     <tbody>
-                        <tr><td><code>HTTP</code></td><td>Viaja en texto plano sin cifrar</td><td>Solo pruebas locales o entornos cerrados</td></tr>
-                        <tr><td><code>HTTPS</code></td><td>Cifrado TLS + verificación de identidad</td><td>Obligatorio en cualquier sitio publicado</td></tr>
+                        <tr><td><code>HTTP</code></td><td>Sin protección TLS en una URL <code>http://</code></td><td>Pruebas locales sin datos sensibles</td></tr>
+                        <tr><td><code>HTTPS</code></td><td>TLS protege la conexión con el servidor autenticado</td><td>Publicación web. Evalúa también si confías en el contenido del sitio</td></tr>
                     </tbody>
                 </table>
             </div>

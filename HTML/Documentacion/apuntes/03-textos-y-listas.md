@@ -73,6 +73,12 @@
 - **Laboratorio 03:** `HTML/Laboratorios/Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html`
 - **Ejercicio 03:** `HTML/Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html`
 
+## Actividad de transferencia
+
+Estructura las instrucciones de una receta y su glosario. Representa los pasos con una lista ordenada, los utensilios con una lista sin ordenar y dos términos con una lista de descripciones.
+
+**Evidencia de dominio.** Explica a partir del significado qué cambiaria si el lector reordenara cada lista. Comprueba que las sublistas están dentro de un elemento de lista.
+
 ## Referencias oficiales
 - MDN — Fundamentos de texto en HTML: https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML/HTML_text_fundamentals
 - WHATWG — Grouping content (`ol`, `ul`, `dl`, `pre`, `blockquote`): https://html.spec.whatwg.org/multipage/grouping-content.html

@@ -7417,7 +7417,9 @@
         color: #f1f5f9; /* Alto contraste. */
     }
 
-    :is(.hc-field, .academy-field) :is(input, select, textarea):where(&, & *) {
+    :is(.hc-field, .academy-field) :is(input, select, textarea):where(&, & *),
+    [data-html-quiz] :is(input[type="text"], textarea):where(&, & *),
+    textarea[data-html-editor]:where(&, & *) {
         width: 100%; /* Ocupa todo el ancho de la columna. */
         padding: 10px 12px; /* Relleno cómodo para escribir o tocar en móvil. */
         border-radius: 10px; /* Esquinas redondeadas. */
@@ -7427,6 +7429,29 @@
         font-family: inherit; /* Hereda Outfit. */
         font-size: 0.92rem; /* Tamaño legible. */
         box-sizing: border-box; /* Evita desbordamientos por relleno. */
+    }
+
+    [data-html-quiz] :is(input[type="text"], textarea):where(&, & *) {
+        font-family: ui-monospace, monospace; /* Distingue el código y las rutas de las consignas. */
+    }
+
+    [data-html-quiz-actions]:where(&, & *) {
+        margin-top: 16px; /* Separa las acciones de la última consigna. */
+    }
+
+    textarea[data-html-editor]:where(&, & *) {
+        font-family: ui-monospace, monospace; /* Alinea caracteres e indentación del código. */
+        margin-block: 8px; /* Separa el editor de su etiqueta y sus controles. */
+        resize: vertical; /* Permite ampliar el editor sin forzar un ancho mayor al panel. */
+    }
+
+    iframe[data-html-frame]:where(&, & *) {
+        width: 100%; /* La vista previa se ajusta a la columna. */
+        min-height: 150px; /* Reserva espacio para inspeccionar el resultado inicial. */
+        background: #fff; /* Mantiene la superficie de la vista previa del ejemplo. */
+        border: 1px solid var(--hc-line); /* Usa el borde temático del panel. */
+        border-radius: 8px; /* Acompaña las esquinas de los controles de práctica. */
+        margin-top: 10px; /* Separa la vista previa de la retroalimentación. */
     }
 
     /* Mensajes de retroalimentación semántica (acierto / error / aviso). */
@@ -12680,6 +12705,11 @@
         --primary-glow: rgba(249, 115, 22, 0.35); /* Resplandor naranja suave en controles activos. */
         --accent: var(--tech-accent-2, #fb923c); /* Naranja claro legible sobre superficies oscuras. */
         --indigo: #ea580c; /* Cierre cálido de degradados para mantener coherencia cromática HTML. */
+        --polish-accent: var(--tech-accent); /* Aplica el naranja a controles y barras de desplazamiento del módulo. */
+        --polish-accent-2: var(--tech-accent-2); /* Usa el tono secundario para estados interactivos. */
+        --polish-top-glow: color-mix(in srgb, var(--tech-accent) 24%, #0b1120); /* Tiñe el fondo superior sobre la base oscura. */
+        --polish-glow: var(--primary-glow); /* Comparte el resplandor de los controles activos. */
+        --polish-bg-tint: var(--tech-accent-soft); /* Aplica un tinte suave en las superficies destacadas. */
     }
 
     body[data-tech="html"] .glow-1:where(&, & *) {
@@ -14074,4 +14104,18 @@ html:root:root body .hc-exercise-badge {
     html:root:root body .academy-horizontal-grid {
         grid-template-columns: minmax(0, 1fr); /* Una sola columna fluida sin desbordamiento en 320 px. */
     }
+}
+.jr-slide-index {
+    max-inline-size: min(32rem, calc(100% - 2rem)); /* Mantiene el índice dentro de la ventana. */
+    max-block-size: calc(100% - 2rem); /* Permite desplazar las listas largas. */
+    overflow: auto; /* Mantiene disponibles todas las opciones. */
+    padding: 1rem; /* Separa el contenido del borde. */
+    color: #f8fafc; /* Conserva la legibilidad sobre el fondo oscuro. */
+    background: #111827; /* Usa una superficie oscura como el carrusel. */
+    border: 1px solid var(--tech-accent); /* Identifica la tecnología activa. */
+    border-radius: 14px; /* Mantiene el radio de los paneles de práctica. */
+}
+
+.jr-slide-index::backdrop {
+    background: rgb(0 0 0 / 70%); /* Atenúa el contenido inactivo mientras está abierto el diálogo. */
 }

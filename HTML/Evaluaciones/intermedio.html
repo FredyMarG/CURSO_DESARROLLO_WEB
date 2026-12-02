@@ -54,22 +54,23 @@
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-answer="<th[^>]*scope=[\x27\"]col[\x27\"]" data-rationale="th con scope='col' asocia el encabezado a toda su columna.">
+            <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-context="table-row" data-answer="th[scope='col' i]" data-text="Precio" data-rationale="La celda th con scope='col' y el texto Precio identifica la columna en la tabla.">
                 <legend>4. Tablas accesibles: Escribe un encabezado de columna HTML para «Precio» usando <code>&lt;th&gt;</code> y <code>scope</code>.</legend>
-                <input type="text" style="width:100%;font-family:monospace;padding:8px;" placeholder='<th ...>Precio</th>' />
+                <input type="text" aria-label="Código del encabezado de columna" placeholder='<th ...>Precio</th>' />
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="required.*minlength|minlength.*required" data-rationale="required impide envío vacío y minlength exige longitud mínima nativa sin JavaScript.">
+            <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="input[required][minlength='5']:is([type='text' i], :not([type]))" data-rationale="required impide el envío vacío y minlength='5' exige cinco caracteres cuando el navegador valida el control.">
                 <legend>5. Validación nativa: Escribe un <code>&lt;input type="text"&gt;</code> obligatorio con longitud mínima de 5 caracteres.</legend>
-                <input type="text" style="width:100%;font-family:monospace;padding:8px;" placeholder='<input ...>' />
+                <input type="text" aria-label="Código del campo de texto obligatorio" placeholder='<input ...>' />
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <div class="git-flex-row" style="margin-top:16px;">
+            <div class="git-flex-row" data-html-quiz-actions>
                 <button type="submit" class="nav-btn">✅ Calificar evaluación de Intermedio</button>
             </div>
             <div class="hc-feedback" data-html-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+            <button type="reset" class="nav-btn">Reiniciar respuestas</button>
         </form>
     </main>
 </body>

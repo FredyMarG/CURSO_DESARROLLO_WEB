@@ -34,9 +34,9 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-08"
-                     data-expect='[{"label":"<caption>","pattern":"<caption>[^<]+</caption>"},{"label":"<thead>, <tbody> y <tfoot>","pattern":"<thead>.*<tbody>.*<tfoot>"},{"label":"scope=\"col\" y scope=\"row\"","pattern":"scope=[\x27\"]col[\x27\"].*scope=[\x27\"]row[\x27\"]"},{"label":"colspan=\"2\"","pattern":"colspan=[\x27\"]2[\x27\"]"}]'>
+                     data-expect='[{"label":"&lt;caption&gt;","checks":["+table &gt; caption"]},{"label":"&lt;thead&gt;, &lt;tbody&gt; y &lt;tfoot&gt;","checks":["table:has(&gt; thead tr):has(&gt; tbody tr):has(&gt; tfoot tr)"]},{"label":"scope=\"col\" y scope=\"row\"","checks":["table:has(th[scope=\"col\" i]):has(th[scope=\"row\" i])"]},{"label":"colspan=\"2\"","checks":["table :is(td,th)[colspan=\"2\"]"]}]'>
                 <h2>Editor y comprobación</h2>
-                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;table&gt;
+                <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;table&gt;
     &lt;caption&gt;Calificaciones HTML5&lt;/caption&gt;
     &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Alumno&lt;/th&gt;&lt;th scope="col"&gt;Práctica&lt;/th&gt;&lt;th scope="col"&gt;Examen&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
     &lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;Ana&lt;/th&gt;&lt;td&gt;9.5&lt;/td&gt;&lt;td&gt;9.0&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
@@ -45,9 +45,10 @@
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la tabla y comprueba.</div>
-                <iframe title="Vista previa ejercicio 08" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa ejercicio 08" sandbox="" data-html-frame></iframe>
             </article>
         </section>
 

@@ -34,9 +34,9 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-10"
-                     data-expect='[{"label":"<form action method=\"post\">","pattern":"<form[^>]*action=[\x27\"][^\x27\"]+[\x27\"][^>]*method=[\x27\"]post[\x27\"]"},{"label":"required, minlength y pattern","pattern":"required[^>]*minlength=[\x27\"]\\d+[\x27\"][^>]*pattern=[\x27\"][^\x27\"]+[\x27\"]|pattern=[\x27\"][^\x27\"]+[\x27\"][^>]*required"},{"label":"min, max y step","pattern":"min=[\x27\"]\\d+[\x27\"][^>]*max=[\x27\"]\\d+[\x27\"][^>]*step=[\x27\"]\\d+[\x27\"]"}]'>
+                     data-expect='[{"label":"&lt;form action method=\"post\"&gt;","checks":["form[action]:not([action=\"\"])[method=\"post\" i]"]},{"label":"required, minlength y pattern","checks":["form input:is(:not([type]),[type=\"text\" i])[required][minlength][pattern]:not([pattern=\"\"])"]},{"label":"min, max y step","checks":["form input[type=\"number\" i][min][max][step]"]}]'>
                 <h2>Editor y comprobación</h2>
-                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;form action="/registro" method="post"&gt;
+                <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;form action="/registro" method="post"&gt;
     &lt;label for="alias"&gt;Alias&lt;/label&gt;
     &lt;input id="alias" name="alias" type="text" required minlength="3" pattern="[a-z0-9]+"&gt;
     &lt;!-- Añade aquí input numérico con min, max y step --&gt;
@@ -45,9 +45,10 @@
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la validación nativa y comprueba.</div>
-                <iframe title="Vista previa ejercicio 10" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa ejercicio 10" sandbox="" data-html-frame></iframe>
             </article>
         </section>
 

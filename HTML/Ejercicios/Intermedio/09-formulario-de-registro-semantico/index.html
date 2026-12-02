@@ -34,9 +34,9 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-09"
-                     data-expect='[{"label":"<form> con <fieldset> y <legend>","pattern":"<form.*<fieldset>.*<legend>[^<]+</legend>.*</fieldset>.*</form>"},{"label":"<label for> asociado a <input id name>","pattern":"<label[^>]*for=[\x27\"]([^\x27\"]+)[\x27\"][^>]*>.*<input[^>]*id=[\x27\"]\\1[\x27\"][^>]*name=[\x27\"][^\x27\"]+[\x27\"]"},{"label":"<select> con <optgroup>","pattern":"<select.*<optgroup.*</select>"},{"label":"<datalist>","pattern":"<datalist[^>]*id=[\x27\"][^\x27\"]+[\x27\"].*</datalist>"}]'>
+                     data-expect='[{"label":"&lt;form&gt; con &lt;fieldset&gt; y &lt;legend&gt;","checks":["+form fieldset &gt; legend"]},{"label":"&lt;label for&gt; asociado a &lt;input id name&gt;","checks":["!named-label"]},{"label":"&lt;select&gt; con &lt;optgroup&gt;","checks":["form select &gt; optgroup[label]"]},{"label":"&lt;datalist&gt;","checks":["form datalist[id]:not([id=\"\"])"]}]'>
                 <h2>Editor y comprobación</h2>
-                <textarea data-html-editor rows="10" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;form&gt;
+                <textarea data-html-editor rows="10" aria-label="Código HTML del ejercicio">&lt;form&gt;
     &lt;fieldset&gt;
         &lt;legend&gt;Inscripción&lt;/legend&gt;
         &lt;label for="correo"&gt;Correo&lt;/label&gt;
@@ -48,9 +48,10 @@
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa los controles y comprueba.</div>
-                <iframe title="Vista previa ejercicio 09" sandbox="" data-html-frame style="width:100%;height:150px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa ejercicio 09" sandbox="" data-html-frame></iframe>
             </article>
         </section>
 

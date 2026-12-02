@@ -30,10 +30,10 @@
         </header>
 
         <form class="course-surface" data-html-quiz="avanzado">
-            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="b" data-rationale="details/summary y popovertarget/popover funcionan declarativamente sin JavaScript; abrir un dialog modal desde un botón requiere showModal() en JS.">
-                <legend>1. Interacción nativa: ¿Qué componente requiere JavaScript para abrirse como ventana modal desde un botón?</legend>
+            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="b" data-rationale="Un botón con commandfor y command='show-modal' puede abrir un dialog modal en navegadores compatibles.">
+                <legend>1. Interacción nativa: ¿Qué combinación abre un diálogo modal declarativamente desde un botón en un navegador compatible?</legend>
                 <label><input type="radio" name="q1" value="a" /> <code>&lt;details&gt;</code> y <code>&lt;summary&gt;</code></label><br />
-                <label><input type="radio" name="q1" value="b" /> <code>&lt;dialog&gt;</code> con <code>showModal()</code></label><br />
+                <label><input type="radio" name="q1" value="b" /> <code>&lt;dialog&gt;</code> con <code>commandfor</code> y <code>command="show-modal"</code> en el botón</label><br />
                 <label><input type="radio" name="q1" value="c" /> <code>popovertarget</code> + <code>popover</code></label>
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
@@ -54,22 +54,23 @@
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-answer="<link[^>]*rel=[\x27\"]canonical[\x27\"][^>]*href=[\x27\"]https?://" data-rationale="link rel='canonical' evita contenido duplicado señalando la URL oficial.">
+            <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-answer="head link[rel~='canonical' i][href='https://ejemplo.com/guia.html']" data-rationale="link rel='canonical' comunica al buscador la URL preferida para el mismo contenido.">
                 <legend>4. SEO técnico: Escribe la etiqueta HTML para declarar la URL canónica <code>https://ejemplo.com/guia.html</code>.</legend>
-                <input type="text" style="width:100%;font-family:monospace;padding:8px;" placeholder='<link ...>' />
+                <input type="text" aria-label="Código del enlace canónico" placeholder='<link ...>' />
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="popovertarget=[\x27\"]ayuda[\x27\"].*popover" data-rationale="El botón apunta al id mediante popovertarget y el panel declara el atributo booleano popover.">
+            <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="button[popovertarget='ayuda']; div#ayuda[popover]" data-rationale="El botón apunta al id mediante popovertarget y el panel declara el atributo booleano popover.">
                 <legend>5. Interacción declarativa: Escribe un <code>&lt;button&gt;</code> con <code>popovertarget="ayuda"</code> y un <code>&lt;div id="ayuda" popover&gt;</code>.</legend>
-                <textarea rows="3" style="width:100%;font-family:monospace;padding:8px;" placeholder='<button ...></button>'></textarea>
+                <textarea rows="3" aria-label="Código del botón y el panel emergente" placeholder='<button ...></button>'></textarea>
                 <p class="hc-feedback" data-question-feedback></p>
             </fieldset>
 
-            <div class="git-flex-row" style="margin-top:16px;">
+            <div class="git-flex-row" data-html-quiz-actions>
                 <button type="submit" class="nav-btn">✅ Calificar evaluación de Avanzado</button>
             </div>
             <div class="hc-feedback" data-html-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+            <button type="reset" class="nav-btn">Reiniciar respuestas</button>
         </form>
     </main>
 </body>

@@ -26,6 +26,9 @@ const TYPES = {
   '.ico': 'image/x-icon',
   '.gif': 'image/gif',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4', // Permite al navegador identificar el vídeo del curso HTML.
+  '.wav': 'audio/wav', // Sirve la señal de audio usada en las soluciones de referencia.
+  '.vtt': 'text/vtt; charset=utf-8', // Sirve las pistas sincronizadas con su tipo de contenido.
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
 };

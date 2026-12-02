@@ -14,7 +14,22 @@
 | --- | --- | --- |
 | `<details>` + `<summary>` | Abrir, cerrar, acordeón exclusivo (`name="..."`), teclado y foco | Solo si quieres animar o sincronizar lógica compleja |
 | `popover` + `popovertarget` | Abrir/cerrar/alternar tarjeta flotante en capa superior sin JS | Solo lógica personalizada adicional |
-| `<dialog>` | Mostrar estado inicial con atributo `open` y cerrar un `<form method="dialog">` | Abrir de forma modal (`showModal()`) o abrir desde un botón |
+| `<dialog>` | Mostrar inicialmente sin modalidad con `open`. Abrir como modal con `commandfor` y `command="show-modal"` en navegadores compatibles. | Abrir por lógica de aplicación con `showModal()` o implementar una alternativa en navegadores que no admiten los comandos HTML. |
+
+### Diálogo modal desde un botón
+
+```html
+<!-- commandfor apunta al id del diálogo y show-modal selecciona la acción. -->
+<button type="button" commandfor="confirmar" command="show-modal">Ver confirmación</button>
+<dialog id="confirmar" aria-labelledby="titulo-confirmar">
+    <h2 id="titulo-confirmar">Confirmación</h2>
+    <p>Comprueba cómo el diálogo limita la interacción al panel mientras está abierto.</p>
+    <!-- method="dialog" cierra el diálogo sin enviar datos al servidor. -->
+    <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+```
+
+Prueba Tab, Esc y el botón Cerrar. Verifica si el foco regresa al control que abrió el diálogo. Si la apertura falla en un navegador antiguo, comprueba la compatibilidad de los comandos. Para contenido informativo que puede quedar dentro del documento, prueba también `details`.
 
 ```html
 <!-- 1. Acordeón nativo 100% HTML -->
@@ -42,6 +57,13 @@
 - **Laboratorio 11:** `HTML/Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html`
 - **Ejercicio 11:** `HTML/Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html`
 
+## Actividad de transferencia
+
+Diseña dos ayudas para un formulario. Usa `details` para ampliar una explicación en el flujo y `popover` para una nota breve que se pueda cerrar sin cambiar de página.
+
+**Evidencia de dominio.** Compara qué ocurre con el contenido vecino, el foco y la tecla Esc en ambos controles. Justifica qué patrón conviene en cada caso.
+
 ## Referencias oficiales
 - MDN — Popover API: https://developer.mozilla.org/es/docs/Web/API/Popover_API
 - MDN — `<details>` y `<dialog>`: https://developer.mozilla.org/es/docs/Web/HTML/Element/details
+- WHATWG — `button`, `command` y `commandfor`: https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element

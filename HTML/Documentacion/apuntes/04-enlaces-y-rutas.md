@@ -62,5 +62,11 @@ Cuando abres un enlace externo con `target="_blank"`, `noopener` impide que la n
 - **Laboratorio 04:** `HTML/Laboratorios/Fundamentos/04-lab-sitio-multipagina-enlazado/index.html`
 - **Ejercicio 04:** `HTML/Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html`
 
+## Actividad de transferencia
+
+Crea `index.html` y `guias/tema.html`. Desde la portada enlaza a un fragmento de la guía y vuelve desde allí. Sirve el directorio dentro de una carpeta real del servidor y repite el recorrido.
+
+**Evidencia de dominio.** Comprueba que el fragmento llega al elemento esperado. Conserva las dos URL resueltas y explica qué rompería un enlace que empieza por una barra.
+
 ## Referencias oficiales
 - MDN — Creación de hipervínculos: https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML/Creating_hyperlinks

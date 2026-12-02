@@ -20,7 +20,13 @@
 1. Sube tu carpeta de proyecto HTML a un repositorio en GitHub con `index.html` en la raíz.
 2. En el repositorio, abre **Settings → Pages**.
 3. En **Source**, selecciona *Deploy from a branch*, elige `main` y carpeta `/ (root)`, y pulsa **Save**.
-4. Espera 1–2 minutos, abre la URL `https://<usuario>.github.io/<repositorio>/` y verifica que el candado **HTTPS** está activo y todas las rutas cargan con estado `200`.
+4. Verifica que el despliegue terminó correctamente. Abre la URL indicada en **Settings → Pages**, comprueba el esquema `https://` y recorre las rutas desde allí. En DevTools, abre **Red** y recarga para confirmar que las páginas y sus recursos se entregan correctamente.
+
+### Diagnóstico de una ruta que funciona en local y falla al publicar
+
+1. Abre el enlace problemático y copia la URL solicitada en la pestaña **Red**.
+2. Compara la URL con la ruta real y comprueba mayúsculas, extensión y prefijo del repositorio. Un enlace que empieza por `/` se resuelve desde el origen, así que puede omitir el prefijo de un sitio de proyecto en GitHub Pages.
+3. Corrige la ruta y repite la prueba desde el directorio de publicación local. Después del despliegue, confirma que el enlace lleva a la página esperada y registra la URL y el commit desplegado.
 
 ## Laboratorio, ejercicio y cierre del curso HTML
 - **Laboratorio 15:** `HTML/Laboratorios/Avanzado/15-lab-auditoria-final-y-github-pages/index.html`
@@ -28,6 +34,12 @@
 - **Evaluación de Nivel 3:** `HTML/Evaluaciones/avanzado.html`
 - **Proyecto 03:** `HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html`
 - **Proyecto Integrador Final:** `HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html`
+
+## Actividad de transferencia
+
+Toma una copia del integrador y modifica una ruta, un identificador y una etiqueta. Diagnostica por separado con Red, el DOM y un validador de HTML. Devuelve la copia a un estado funcional.
+
+**Evidencia de dominio.** Conserva para cada fallo el síntoma, la herramienta que lo detectó, la corrección y el resultado de la nueva prueba. Indica qué queda por verificar en el alojamiento público.
 
 ## Referencias oficiales
 - GitHub Docs — Quickstart for GitHub Pages: https://docs.github.com/es/pages/quickstart

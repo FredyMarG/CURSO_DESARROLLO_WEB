@@ -158,6 +158,8 @@ Se conserva el orden local de etiquetas y tarjetas donde afecta al portal y al l
 
 ## D-026 — Cierre y aprobación del curso completo de HTML5 y refinamiento visual global (2026-12-02)
 
+**Registro histórico.** La revisión posterior halló aprobaciones falsas en los editores y requisitos sin evidencia. El dictamen vigente de conformidad se sigue en [ESTADO.md](ESTADO.md) y [AUDITORIAS.md](AUDITORIAS.md).
+
 - **Decisión:** dar por terminado y aprobado el curso completo de **HTML5** (`HTML/`, `15` módulos, `15` guías Markdown, `15` ejercicios interactivos, `15` laboratorios reales, `4` proyectos y `3` evaluaciones integrales), reutilizando íntegramente `RESOURCES COURSE/` con progreso aislado (`html_assessments`, `html_practice_done`) y añadiendo el refinamiento visual global de bordes redondeados (`20px`/`14px`/`999px`) y ajuste responsivo de `.jr-top-nav` en `academy.css`.
 - **Evidencia:** `103/103` pruebas Node.js, `1.427/1.427` comprobaciones Chrome `--git`, `138/138` comprobaciones Chrome `--html` (`320`–`1920` px), `0` errores en validadores estáticos y CI integrada en `.github/workflows/checks.yml`.
 - **Evidencia:** auditoría de ChatGPT sobre `f371ce9` y ejecución de GitHub Actions `46964751039` (`completed / success` en `browser`, `frontend (windows-latest)` y `frontend (ubuntu-latest)`), `1.427/1.427` comprobaciones en Chrome (`320`–`1920` px sobre Git, portal y las `4` plantillas maestras), `101/101` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `git-labs`), `0` errores en validadores estáticos, respaldos recuperables (`restore-pre-centralizacion`, `restore-pre-separacion`) y sincronización documental completa en `ESTADO.md`, `TAREAS.md`, `DECISIONES.md` y `AUDITORIAS.md`.

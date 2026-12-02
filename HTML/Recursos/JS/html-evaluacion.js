@@ -82,11 +82,13 @@
             const runBtn = block.querySelector("[data-html-run]");
             // Botón opcional para actualizar la vista previa aislada sin validar todavía.
             const previewBtn = block.querySelector("[data-html-preview-btn]");
+            // El botón de restauración recupera el texto original del ejercicio.
+            const resetBtn = block.querySelector("[data-html-reset]");
             // Iframe con sandbox para previsualizar el HTML sin ejecutar scripts externos ni propios.
             const frame = block.querySelector("[data-html-frame]");
             // Contenedor accesible con role="status" para anunciar aciertos o faltantes.
             const feedback = block.querySelector("[data-html-feedback]");
-            // Lee las reglas JSON declaradas en data-expect: lista de { label, pattern }.
+            // Cada requisito declara una etiqueta y las comprobaciones DOM que deben cumplirse juntas.
             let rules = [];
             try {
                 rules = JSON.parse(block.dataset.expect || "[]");
@@ -109,6 +111,16 @@
                 previewBtn.addEventListener("click", updatePreview);
             }
 
+            // Restablece el editor y la vista previa sin borrar prácticas registradas.
+            if (resetBtn && editor && feedback) {
+                resetBtn.addEventListener("click", () => {
+                    editor.value = editor.defaultValue;
+                    if (frame) frame.srcdoc = "";
+                    feedback.textContent = "Código inicial restaurado.";
+                    editor.focus();
+                });
+            }
+
             if (runBtn && editor && feedback) {
                 runBtn.addEventListener("click", () => {
                     // Actualiza la vista previa al comprobar para que el estudiante vea el resultado real.
@@ -119,15 +131,23 @@
                         feedback.textContent = "Escribe tu código HTML antes de comprobar.";
                         return;
                     }
-                    // Acumula los requisitos que aún no se cumplen en el código escrito.
-                    const missing = [];
-                    rules.forEach((rule) => {
-                        // Compila la expresión regular declarada en el atributo sin sensibilidad a mayúsculas.
-                        const regex = new RegExp(rule.pattern, "is");
-                        if (!regex.test(code)) {
-                            missing.push(rule.label);
-                        }
-                    });
+                    // Una configuración ausente o incompleta nunca acredita la práctica.
+                    if (!Array.isArray(rules) || !rules.length || rules.some((rule) =>
+                        !rule?.label || !Array.isArray(rule.checks) || !rule.checks.length)) {
+                        feedback.textContent = "No se pudo cargar la comprobación del ejercicio.";
+                        return;
+                    }
+                    // Interpreta el código en un documento separado de la página de la academia.
+                    const doc = new DOMParser().parseFromString(code, "text/html");
+                    // Ejecuta las comprobaciones y distingue los errores de configuración de los del estudiante.
+                    let missing;
+                    try {
+                        missing = rules.filter((rule) => !rule.checks.every((check) => meetsRequirement(doc, check)))
+                            .map((rule) => rule.label);
+                    } catch (_err) {
+                        feedback.textContent = "No se pudo cargar la comprobación del ejercicio.";
+                        return;
+                    }
                     if (missing.length > 0) {
                         // Informa exactamente qué elemento o atributo falta para guiar la corrección.
                         feedback.textContent = `Faltan requisitos por cumplir (${missing.length}): ${missing.join("; ")}.`;
@@ -138,10 +158,51 @@
                     practiceStore[id] = { completedAt: new Date().toISOString() };
                     writeStore(PRACTICE_KEY, practiceStore);
                     // Comunica el éxito de forma clara y accesible.
-                    feedback.textContent = "¡Correcto! Tu código cumple todos los requisitos estructurales y semánticos del reto.";
+                    feedback.textContent = "¡Correcto! Se cumplen las comprobaciones automáticas del reto. Revisa también el resultado visual y la validez del documento.";
                 });
             }
         });
+    }
+
+    /**
+     * Comprueba un requisito del reto en el DOM interpretado por el navegador.
+     * El prefijo + exige texto visible en el elemento encontrado.
+     */
+    function meetsRequirement(doc, check, expectedText) {
+        // El tipo de documento se comprueba por separado porque no es un elemento.
+        if (check === "!doctype") {
+            return doc.doctype?.name === "html" && !doc.doctype.publicId && !doc.doctype.systemId;
+        }
+        // El comentario debe existir como nodo y contener una anotación.
+        if (check === "!comment") {
+            const comments = doc.createTreeWalker(doc, NodeFilter.SHOW_COMMENT);
+            while (comments.nextNode()) {
+                if (comments.currentNode.data.trim()) return true;
+            }
+            return false;
+        }
+        // El control asociado debe pertenecer al mismo formulario y tener nombre para el envío.
+        if (check === "!named-label") {
+            return [...doc.querySelectorAll("form label[for]")].some((label) =>
+                label.textContent.trim() && label.control?.matches("input[name]:not([name=''])")
+                && label.control.form === label.closest("form"));
+        }
+        // Busca la etiqueta obsoleta como elemento para ignorar menciones en texto y comentarios.
+        if (check === "!no-center") return !doc.querySelector("center");
+        // Examina destinos reales que dependen del equipo donde se creó el ejercicio.
+        if (check === "!no-local-path") {
+            return [...doc.querySelectorAll("[href], [src], [action]")].every((node) =>
+                ["href", "src", "action"].every((attribute) =>
+                    !/^(?:[a-z]:[\\/]|file:)/i.test(node.getAttribute(attribute)?.trim() || "")));
+        }
+        // Algunas consignas especifican el texto exacto del elemento.
+        if (expectedText) {
+            return [...doc.querySelectorAll(check)].some((node) => node.textContent.trim() === expectedText);
+        }
+        // Los selectores verifican elementos y atributos independientemente del formato del código fuente.
+        if (!check.startsWith("+")) return Boolean(doc.querySelector(check));
+        // Evalúa todos los candidatos para aceptar cualquiera que aporte contenido.
+        return [...doc.querySelectorAll(check.slice(1))].some((node) => node.textContent.trim());
     }
 
     /**
@@ -154,6 +215,12 @@
         const level = form.dataset.htmlQuiz;
         // Contenedor donde se muestra el resultado global de la evaluación.
         const summary = form.querySelector("[data-html-quiz-summary]");
+        // Conserva el mensaje inicial para restaurar el estado visual del intento.
+        const initialMessage = summary?.textContent;
+        form.addEventListener("reset", () => {
+            form.querySelectorAll("[data-question-feedback]").forEach((note) => { note.textContent = ""; });
+            if (summary) summary.textContent = initialMessage;
+        });
 
         form.addEventListener("submit", (event) => {
             // Evita recargar la página al enviar el formulario de autoevaluación local.
@@ -163,7 +230,7 @@
             let score = 0;
 
             questions.forEach((item) => {
-                // Respuesta esperada (valor de radio o expresión regular para pregunta abierta/código).
+                // La respuesta esperada contiene el valor de opción, el texto o el criterio DOM.
                 const expected = item.dataset.answer || "";
                 // Tipo de pregunta: "choice" (opción múltiple) o "code" (diagnóstico/escritura).
                 const kind = item.dataset.kind || "choice";
@@ -176,12 +243,17 @@
                     const selected = item.querySelector("input[type='radio']:checked");
                     isCorrect = Boolean(selected && selected.value === expected);
                 } else {
-                    // Evalúa la respuesta escrita en el campo de texto o textarea contra el patrón esperado.
+                    // Lee el texto o fragmento HTML introducido para esta consigna.
                     const input = item.querySelector("textarea, input[type='text']");
                     const val = (input ? input.value : "").trim();
-                    if (val) {
-                        const regex = new RegExp(expected, "is");
-                        isCorrect = regex.test(val);
+                    if (kind === "text") {
+                        isCorrect = val === expected;
+                    } else if (val && expected) {
+                        // El contexto de fila permite interpretar una celda suelta como parte de una tabla.
+                        const source = item.dataset.context === "table-row" ? `<table><tbody><tr>${val}</tr></tbody></table>` : val;
+                        // Reutiliza el corrector de fragmentos de los ejercicios.
+                        const doc = new DOMParser().parseFromString(source, "text/html");
+                        isCorrect = expected.split("; ").every((check) => meetsRequirement(doc, check, item.dataset.text));
                     }
                 }
 
@@ -206,7 +278,9 @@
             writeStore(ASSESSMENT_KEY, store);
 
             if (summary) {
-                summary.textContent = `Resultado: ${score}/${total} (${percent}%) — ${passed ? "Nivel aprobado. Puedes continuar al siguiente bloque." : "Repasa los apuntes indicados y vuelve a intentarlo (mínimo 80%)."}`;
+                // La última evaluación indica el cierre del itinerario de HTML.
+                const successMessage = level === "avanzado" ? "Evaluación final de HTML aprobada." : "Nivel aprobado. Puedes continuar al siguiente bloque.";
+                summary.textContent = `Resultado: ${score}/${total} (${percent}%). ${passed ? successMessage : "Repasa los apuntes indicados y vuelve a intentarlo (mínimo 80%)."}`;
             }
         });
     }

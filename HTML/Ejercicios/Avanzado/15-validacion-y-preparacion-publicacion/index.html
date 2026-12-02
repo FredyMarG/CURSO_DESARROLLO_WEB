@@ -33,9 +33,9 @@
                 </ul>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-15"
-                     data-expect='[{"label":"<!doctype html> y lang=\"es\"","pattern":"<!doctype\\s+html>.*<html[^>]*lang=[\x27\"]es[\x27\"]"},{"label":"sin etiquetas obsoletas <center>","pattern":"^(?!.*<center).*$"},{"label":"sin rutas locales C:\\\\","pattern":"^(?!.*C:\\\\).*$"},{"label":"ruta relativa guias/guia.html","pattern":"href=[\x27\"]guias/guia\\.html[\x27\"]"},{"label":"<main> presente","pattern":"<main>.*</main>"}]'>
+                     data-expect='[{"label":"&lt;!doctype html&gt; y lang=\"es\"","checks":["!doctype","html[lang=\"es\" i]"]},{"label":"sin etiquetas obsoletas &lt;center&gt;","checks":["!no-center"]},{"label":"sin rutas locales C:\\\\","checks":["!no-local-path"]},{"label":"ruta relativa guias/guia.html","checks":["a[href=\"guias/guia.html\"]"]},{"label":"&lt;main&gt; presente","checks":["+body &gt; main"]}]'>
                 <h2>Editor de auditoría previa</h2>
-                <textarea data-html-editor rows="9" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;html&gt;
+                <textarea data-html-editor rows="9" aria-label="Código HTML del ejercicio">&lt;html&gt;
 &lt;head&gt;&lt;title&gt;Mi web&lt;/title&gt;&lt;/head&gt;
 &lt;body&gt;
     &lt;center&gt;&lt;h1&gt;Bienvenido&lt;/h1&gt;&lt;/center&gt;
@@ -45,9 +45,10 @@
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Corrige los fallos de publicación y comprueba.</div>
-                <iframe title="Vista previa ejercicio 15" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa ejercicio 15" sandbox="" data-html-frame></iframe>
             </article>
         </section>
         <section class="academy-card-panel">

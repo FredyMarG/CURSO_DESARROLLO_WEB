@@ -34,9 +34,9 @@
                 <p><strong>Variante adicional:</strong> agrega una segunda figura comparando SVG frente a mapa de bits.</p>
             </article>
             <article class="academy-card-panel" data-html-check="html-ej-06"
-                     data-expect='[{"label":"<figure> con <figcaption>","pattern":"<figure>.*<figcaption>[^<]+</figcaption>.*</figure>"},{"label":"<img> con alt descriptivo, width y height","pattern":"<img[^>]*alt=[\x27\"][^\x27\"]{5,}[\x27\"][^>]*width=[\x27\"]\\d+[\x27\"][^>]*height=[\x27\"]\\d+[\x27\"]"},{"label":"imagen decorativa con alt=\"\"","pattern":"<img[^>]*alt=[\x27\"][\x27\"]"}]'>
+                     data-expect='[{"label":"&lt;figure&gt; con &lt;figcaption&gt;","checks":["+figure &gt; figcaption"]},{"label":"&lt;img&gt; con alt descriptivo, width y height","checks":["figure &gt; img[src]:not([src=\"\"])[alt]:not([alt=\"\"])[width][height]"]},{"label":"imagen decorativa con alt=\"\"","checks":["img[src]:not([src=\"\"])[alt=\"\"]"]}]'>
                 <h2>Editor y comprobación</h2>
-                <textarea data-html-editor rows="8" style="width:100%;font-family:monospace;padding:10px;margin:8px 0;">&lt;figure&gt;
+                <textarea data-html-editor rows="8" aria-label="Código HTML del ejercicio">&lt;figure&gt;
     &lt;img src="../../../Recursos/Media/ejemplo-diagrama.svg" alt="Diagrama cliente-servidor HTTP" width="640" height="360"&gt;
     &lt;figcaption&gt;Arquitectura cliente-servidor.&lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -44,9 +44,10 @@
                 <div class="git-flex-row">
                     <button type="button" class="nav-btn" data-html-preview-btn>👁️ Vista previa</button>
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
+                    <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
                 <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa el código y comprueba.</div>
-                <iframe title="Vista previa ejercicio 06" sandbox="" data-html-frame style="width:100%;height:140px;background:#fff;border-radius:8px;margin-top:10px;"></iframe>
+                <iframe title="Vista previa ejercicio 06" sandbox="" data-html-frame></iframe>
             </article>
         </section>
 

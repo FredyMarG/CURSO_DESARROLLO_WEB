@@ -1,5 +1,7 @@
 # ESTÁNDARES APROBADOS — CURSO_DESARROLLO_WEB
 
+La aplicación del Estándar Maestro de Calidad al curso HTML se registra en [AUDITORIAS.md](AUDITORIAS.md). El estado de conformidad de cada curso se consulta en [ESTADO.md](ESTADO.md).
+
 ## Prioridades permanentes del propietario (Auditoría 23)
 
 - **Ruta del estudiante:** el material del curso representa los conocimientos adquiridos hasta ese nivel. Los validadores, pruebas automatizadas, flujos CI y demás infraestructura que requieran conceptos posteriores tienen carácter auxiliar. Ejecutar una herramienta preparada puede servir para practicar un concepto del módulo, con sus requisitos identificados y sin exigir su implementación.

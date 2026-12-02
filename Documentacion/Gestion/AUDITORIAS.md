@@ -1200,3 +1200,76 @@ La batería local completó 100 pruebas en `validators.test.cjs`, `academy.test.
   2. **Integración y desacoplamiento:** registrado en `courses.js`, `catalog.json` (`84` entradas totales) y `coverage-matrix.json`; progreso aislado (`html_assessments`, `html_practice_done`) sin afectar a `GIT y GITHUB/`.
   3. **Refinamiento visual en `academy.css`:** esquinas redondeadas (`20px`/`14px`/`999px`) y ajuste responsivo de `.jr-top-nav` y `.academy-card-panel` a `320`–`1920` px.
   4. **Validación automatizada y Chrome:** `103/103` pruebas Node.js (`validators`, `academy`, `progress`, `git-course`, `html-course`, `git-labs`), `1.427/1.427` Chrome `--git`, `138/138` Chrome `--html` (`0` errores de consola, `0` recursos faltantes, `0` desbordamientos).
+## Revisión de conformidad de HTML sobre `2f03022` (2026-12-02)
+
+**Rol** · IA auditora y técnica. El adjunto enumera requisitos de auditoría y conserva el temario de 15 módulos. La copia local comenzó limpia en `main`. El conector GitHub confirmó que `main` apuntaba a `2f03022` y que la ejecución `46972095992` terminó con éxito para ese SHA.
+
+| Hallazgo | Evidencia observada | Corrección y estado |
+| --- | --- | --- |
+| HTML-A01 · Aprobación con reglas inválidas | Los 15 atributos `data-expect` incluían escapes que JSON no admite. El controlador continuaba con cero reglas y guardaba la práctica. | Reglas DOM en los 15 ejercicios y rechazo de la configuración inválida en `HTML/Recursos/JS/html-evaluacion.js`. Pruebas de casos reales incorporadas a `scripts/html-browser-cases.cjs`. |
+| HTML-A02 · Variables azules en presentaciones | La paleta de `--polish-*` de `academy.css` conservaba el azul en ámbitos de módulo pese al acento naranja en `--primary`. | Las variables del módulo HTML se derivan de los tokens de tecnología. Se añadió cobertura de color calculado. |
+| HTML-A03 · Imprecisiones en Internet, DNS y HTTP | La guía 01 describía Internet como red física, DNS como traducción a una IP y HTTP como texto plano. | Guía y presentación 01 corregidas. El generador empaquetó las 15 guías de nuevo. Referencias [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html) y [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html). |
+| HTML-A04 · Soluciones y recursos de proyectos | La ficha del integrador anunciaba cuatro páginas y ofrecía una plantilla de portada. La primera prueba de Chrome encontró dos recursos inexistentes en el solucionario multimedia. | Se crearon referencias navegables para los cuatro proyectos y se incorporaron recursos locales de vídeo, pista, audio e imagen. Queda comprobar las rúbricas completas en condiciones reales de práctica. |
+| HTML-A05 · Evidencia de conformidad insuficiente | La suite estructural contabiliza materiales. Las pruebas originales de Chrome recorren módulos representativos. | Pendiente demostrar todos los criterios de dominio por módulo, verificar todos los escenarios offline y accesibles y acreditar el SHA resultante. |
+| HTML-A06 · Desbordamiento del laboratorio 15 | Chrome reprodujo un exceso de ancho a 320 px al mostrar una URL de ejemplo. | El texto de la URL admite salto de línea tras la barra del dominio. |
+| HTML-A07 · Interacción declarativa y evaluación | La guía, presentación, práctica y evaluación avanzadas atribuían a JavaScript toda apertura modal desde un botón. Las preguntas de HTML aceptaban coincidencias en el texto fuente. | Se documentó el comando declarativo vigente y se verificó en el integrador. Las tres evaluaciones reutilizan comprobaciones DOM y ofrecen reinicio. [Estándar HTML](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element) |
+
+La línea base reprodujo 103 pruebas Node aprobadas, 1.739 referencias comprobadas con cero errores y advertencias, 84 entradas de catálogo y cero errores de sintaxis.
+
+### Seguimiento de los apartados del encargo
+
+| Apartado | Área | Estado | Evidencia o requisito pendiente |
+| --- | --- | --- | --- |
+| 1 | Alcance | Parcial | Curso existente auditado y corregido por componentes. Cierre integral abierto. |
+| 2 | Reglas de trabajo | Aplicadas | Ediciones locales sobre main y reutilización de la infraestructura existente. |
+| 3 | Línea base | Revisada | Inventario, pruebas, flujo de Actions y `main` local y remoto contrastados con el resultado del SHA inicial. |
+| 4 | Identidad visual | Parcial | Tokens de presentación corregidos. Falta certificar todos los controles, estados y familias de vista. |
+| 5 | Homologación | Parcial | Se conservan tipografía, motores y hoja comunes. Persisten iconos de interfaz en forma de emoji en fichas HTML. |
+| 6 | Infraestructura | Parcial | Hoja, presentaciones y lector compartidos. El controlador local conserva la lógica curricular de los editores y cuestionarios. |
+| 7 | Estructura | Verificada | Inventario y enlaces locales contrastados con validadores. Las páginas educativas autónomas están bajo el proyecto integrador. |
+| 8 | Temario | Verificado | Quince módulos con la numeración 01–15 y cinco módulos por nivel. |
+| 9 | Profundidad por módulo | Parcial | Se añadieron evidencias de transferencia a las 15 guías y a la matriz. Falta cotejar cada módulo con los 12 criterios de dominio. |
+| 10 | Presentaciones | Parcial | Motor común y cobertura de carga, medidas y progreso de las 15 vistas. Falta verificar modos, reanudación y profundidad de todos sus contenidos. |
+| 11 | Guías | Parcial | Paquete offline sincronizado. Se corrigieron aspectos técnicos de las guías 01, 11, 12, 13 y 15 y se añadieron actividades de transferencia. Falta acreditar las secciones y la profundidad que corresponden a cada guía. |
+| 12 | Explicación de código | Parcial | Las páginas de referencia nuevas explican elementos clave. Falta validar explicaciones de todos los ejemplos. |
+| 13 | Ejercicios | Parcial | Quince editores con cuatro niveles de ayuda. Pendiente cotejar todos los enunciados, soluciones y prerrequisitos con la matriz. |
+| 14 | Editores | Parcial | Comprobación DOM y restauración del código inicial. Falta verificar más casos de anidamiento reparado por el navegador y semántica. |
+| 15 | Laboratorios | Pendiente | Quince fichas publicadas. Falta ejecutar sus instrucciones y registrar evidencias de cada resultado. |
+| 16 | Proyectos | Parcial | Cuatro fichas con guías, rúbricas y soluciones navegables. Queda acreditar todos los criterios de sus rúbricas. |
+| 17 | Integrador | Parcial | Cuatro páginas de referencia con navegación, tabla, medios, imagen adaptativa, formulario e interacción nativa. La recepción POST y el SEO con URL definitiva quedan por probar en un despliegue de prácticas. |
+| 18 | Evaluaciones | Parcial | Las respuestas HTML se contrastan con el DOM y los tres intentos pueden reiniciarse. Falta acreditar que los cuestionarios midan todas las competencias de nivel. |
+| 19 | Navegación | Parcial | Destinos locales válidos y rutas principales verificadas. Falta probar todos los recorridos y estados de reanudación. |
+| 20 | Portal | Parcial | Registro y catálogo válidos. Falta comprobar cada filtro, contador y estado de progreso de HTML. |
+| 21 | Progreso | Parcial | Claves de prácticas y evaluaciones separadas. Falta acreditar importación, exportación y reinicio individual de HTML. |
+| 22 | Offline | Parcial | Chrome mostró las 15 guías mediante `file://` con bloqueo de resolución externa. Queda probar las otras vistas compatibles con apertura directa y los comportamientos sensibles al origen. |
+| 23 | Responsive y accesibilidad | Parcial | Chrome cubre siete anchos en los recorridos añadidos. Falta auditoría manual de teclado y lector de pantalla en todas las familias. |
+| 24 | Optimización | Parcial | Se retiraron estilos en línea de editores y vistas previas a favor de la hoja común. |
+| 25 | Regresión Git | Verificada en el recorrido automatizado | 1.427 comprobaciones Chrome aprobadas. La auditoría de inventario registró 113 archivos y 0 afectados. |
+| 26 | Pruebas | Parcial | Se ejecutaron validadores, suites Node y Chrome. El registro conserva los resultados observados en cada ejecución. |
+| 27 | Secuencia | Parcial | Hubo correcciones y verificación simultánea de elementos independientes. Quedan fases de cobertura pedagógica y cierre. |
+| 28 | Gestión | Actualizada | README y documentos de gestión remiten al estado vigente. Se preservaron los resultados históricos. |
+| 29 | Cierre | Abierto | Los pendientes de cobertura, revisión práctica y CI definitivo impiden acreditar el cierre. |
+
+La publicación del apartado 30 queda abierta junto con el cierre. El estado de Actions registrado corresponde al SHA inicial.
+
+### Resultados posteriores a la intervención
+
+- **Chrome HTML.** 493 comprobaciones aprobadas, cero fallos, cero errores de navegador y cero recursos locales faltantes. El recorrido cubre navegación y color de 15 presentaciones, solucionarios de 15 ejercicios, 15 fichas de laboratorio, tres evaluaciones, cuatro proyectos y sus páginas de referencia. Se comprobaron siete anchos entre 320 y 1920 px en las vistas cubiertas por la prueba.
+- **Chrome Git y GitHub.** 1.427 comprobaciones aprobadas, cero fallos, cero errores de navegador y cero recursos locales faltantes.
+- **Apertura directa.** Chrome mostró 15 fichas de guías por `file://` con resolución externa bloqueada.
+- **Node y validadores.** 103 pruebas aprobadas en la batería conjunta y 2 pruebas de HTML aprobadas al repetir su suite tras los cambios de contenido. El validador de enlaces comprobó 1.818 referencias sin errores ni advertencias, el catálogo conservó 84 entradas válidas y la revisión de sintaxis verificó 55 JS y 17 JSON sin errores.
+- **Ejecuciones intermedias.** Detectaron recursos inexistentes, un desbordamiento en el laboratorio 15 a 320 px y un bloqueo de carga del documento incrustado del integrador. La pasada final verificó los recorridos después de corregirlos.
+
+### Seguimiento de laboratorios, teclado y competencias
+
+**Rol** · IA auditora y técnica. Se reprodujeron las prácticas con documentos de prueba servidos por HTTP local. Chrome recibió pulsaciones reales mediante DevTools Protocol y expuso su árbol de accesibilidad. El detalle de los 15 módulos está en [MATRIZ_PEDAGOGICA_HTML.md](MATRIZ_PEDAGOGICA_HTML.md).
+
+| Hallazgo | Evidencia | Corrección y prueba |
+| --- | --- | --- |
+| HTML-A08 · Índice fuera del carrusel visible y controles del panel cerrado expuestos | El árbol accesible mostraba la barra reconstruida sin índice y ofrecía el botón de cierre del panel aun estando cerrado. Los controles del marcado inicial quedaban ocultos al montar el carrusel. | Índice nativo en la barra del carrusel y panel HTML cerrado con `inert`. Chrome comprobó apertura, Tab, Escape, cierre mediante botón, elección de diapositiva y retorno del foco. [Patrón de diálogo modal](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
+| HTML-A09 · Dos consignas de laboratorio confundían detalle de implementación con resultado | Chrome expuso `cell` en la tabla nativa. La prueba POST recibió `usuario=demo&edad=25` en el cuerpo usando un receptor de ensayo. | Lab 08 identifica los roles y reserva la comprobación de anuncios para el lector de pantalla. Lab 10 explica qué se puede observar con un servidor de archivos y cuándo se necesita un receptor de POST. |
+
+- `node --test scripts/html-labs.test.cjs` ejecutó los 15 laboratorios locales, dos casos adicionales de accesibilidad y su suite contenedora. Node informó 18 pruebas aprobadas y cero fallos.
+- Se inició por sus API el motor de Live Server instalado con la extensión de VS Code y se observó HTTP 200 y el título esperado en una página del proyecto de Fundamentos. La prueba principal usa su propio servidor HTTP efímero para observar el cuerpo POST y aislar los casos de prueba.
+- La regresión conjunta de Git y HTML superó 1.846 comprobaciones Chrome con cero fallos, errores de navegador o recursos locales faltantes.
+- Quedan por realizar la revisión auditiva con un lector de pantalla, la validación de conformidad con Nu Html Checker y la publicación de ensayo. Las tareas de edición por interfaz de VS Code, las extensiones de transferencia y la cobertura de dominio completa se registran separadas de las comprobaciones del navegador.

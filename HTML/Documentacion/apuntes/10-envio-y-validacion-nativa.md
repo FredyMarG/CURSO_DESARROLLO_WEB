@@ -44,5 +44,11 @@
 - **Evaluación de Nivel 2:** `HTML/Evaluaciones/intermedio.html`
 - **Proyecto 02:** `HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html`
 
+## Actividad de transferencia
+
+Prueba un formulario GET con un dato ficticio. Envía primero el campo obligatorio vacío y luego con un valor aceptado. Carga directamente la URL del destino con un valor que el campo rechazaría.
+
+**Evidencia de dominio.** Registra cuándo aparece una solicitud en Red. Explica por qué el destino debe comprobar los datos aunque la interfaz ya aplique restricciones.
+
 ## Referencias oficiales
 - MDN — Validación de formularios del lado del cliente: https://developer.mozilla.org/es/docs/Learn/Forms/Form_validation
