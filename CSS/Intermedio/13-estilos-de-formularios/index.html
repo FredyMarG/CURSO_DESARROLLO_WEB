@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>13. Estilos de formularios | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="13. Estilos de formularios" data-course-path="CSS/Intermedio/13-estilos-de-formularios/index.html" data-course-progress-key="CSS/Intermedio/13-estilos-de-formularios/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="13-estilos-de-formularios.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · INTERMEDIO · 13</span><div class="brand-title"><span>🎨</span><span>Estilos de formularios</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="13. Estilos de formularios"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 1</span><h1 class="slide-title">13. Estilos de formularios</h1></div><div class="glass-card"><p>Aplica estilos a controles nativos sin perder etiquetas, foco ni validación accesible.</p><p>Prerrequisitos: módulos 01–12 y Fundamentos de HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Controles nativos"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2</span><h2 class="slide-title">Controles nativos</h2></div><div class="glass-card"><p>Aplica font:inherit para respetar la tipografía y box-sizing:border-box para dimensionar controles. Conserva label asociado, name y tipos semánticos de HTML.</p></div></section>
+<section class="slide" data-slide="3" data-title="Estados y foco"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3</span><h2 class="slide-title">Estados y foco</h2></div><div class="glass-card"><p>:focus-visible muestra foco cuando procede; :disabled distingue controles desactivados; :checked refleja selección. accent-color personaliza algunos controles nativos conservando su comportamiento.</p></div></section>
+<section class="slide" data-slide="4" data-title="Validación y mensajes"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 4</span><h2 class="slide-title">Validación y mensajes</h2></div><div class="glass-card"><p>:valid e :invalid reflejan restricciones HTML; un campo obligatorio vacío puede ser inválido desde el inicio. :user-invalid permite indicar error después de interacción cuando está disponible. El color no debe ser la única señal; explica el error en texto.</p></div></section>
+<section class="slide" data-slide="5" data-title="Accesibilidad y mantenimiento"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 5</span><h2 class="slide-title">Accesibilidad y mantenimiento</h2></div><div class="glass-card"><p>Evita appearance:none si no puedes reconstruir estados, foco y accesibilidad. Asegura contraste, etiquetas persistentes y espacio suficiente. CSS no sustituye la validación del servidor.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Recorre los campos con Tab, prueba un correo incorrecto y revisa la respuesta nativa. No envíes datos personales reales.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+form {
+  max-width: 26rem; /* Limita el ancho de lectura. */
+  display: grid; /* Organiza los controles por filas. */
+  gap: .75rem; /* Separa etiquetas y campos. */
+}
+input, button {
+  font: inherit; /* Conserva la tipografía. */
+  box-sizing: border-box; /* Incluye borde y relleno. */
+  padding: .6rem; /* Facilita la interacción. */
+}
+input[type='checkbox'] {
+  accent-color: #075985; /* Personaliza el control nativo. */
+}
+:focus-visible {
+  outline: 3px solid #075985; /* Muestra el foco del teclado. */
+  outline-offset: 3px; /* Separa el indicador. */
+}
+input:user-invalid {
+  border: 2px solid #b91c1c; /* Refuerza el error tras interacción cuando existe soporte. */
+}
+&lt;/style&gt;
+&lt;form&gt;&lt;label for=&quot;correo&quot;&gt;Correo de prueba (obligatorio)&lt;/label&gt;&lt;input id=&quot;correo&quot; name=&quot;correo&quot; type=&quot;email&quot; required&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;aviso&quot;&gt; Recibir avisos&lt;/label&gt;&lt;button type=&quot;submit&quot;&gt;Comprobar&lt;/button&gt;&lt;/form&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+form {
+  max-width: 26rem; /* Limita el ancho de lectura. */
+  display: grid; /* Organiza los controles por filas. */
+  gap: .75rem; /* Separa etiquetas y campos. */
+}
+input, button {
+  font: inherit; /* Conserva la tipografía. */
+  box-sizing: border-box; /* Incluye borde y relleno. */
+  padding: .6rem; /* Facilita la interacción. */
+}
+input[type='checkbox'] {
+  accent-color: #075985; /* Personaliza el control nativo. */
+}
+:focus-visible {
+  outline: 3px solid #075985; /* Muestra el foco del teclado. */
+  outline-offset: 3px; /* Separa el indicador. */
+}
+input:user-invalid {
+  border: 2px solid #b91c1c; /* Refuerza el error tras interacción cuando existe soporte. */
+}
+&lt;/style&gt;
+&lt;form&gt;&lt;label for=&quot;correo&quot;&gt;Correo de prueba (obligatorio)&lt;/label&gt;&lt;input id=&quot;correo&quot; name=&quot;correo&quot; type=&quot;email&quot; required&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;aviso&quot;&gt; Recibir avisos&lt;/label&gt;&lt;button type=&quot;submit&quot;&gt;Comprobar&lt;/button&gt;&lt;/form&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Ejemplos originales"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7</span><h2 class="slide-title">Ejemplos originales</h2></div><div class="glass-card"><ul><li><a href="../../Intermedio/10.%20Outline/outline.html">10. Outline · outline.html</a></li><li><a href="../../Intermedio/05.%20Pseudoclases/pseudoclases.html">05. Pseudoclases · pseudoclases.html</a></li></ul><p>Compara cada ejemplo con el laboratorio y conserva tus evidencias.</p></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="accent-color mantiene el control nativo mientras personaliza su acento." data-err="accent-color mantiene el control nativo mientras personaliza su acento."><div class="quiz-q-title">¿Qué propiedad permite personalizar el color de ciertos controles nativos?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">accent-color</button><button type="button" class="quiz-option" data-opt="b">appearance: none</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>11. Flexbox | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="11. Flexbox" data-course-path="CSS/Intermedio/11-flexbox/index.html" data-course-progress-key="CSS/Intermedio/11-flexbox/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="11-flexbox.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · INTERMEDIO · 11</span><div class="brand-title"><span>🎨</span><span>Flexbox</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="11. Flexbox"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 1</span><h1 class="slide-title">11. Flexbox</h1></div><div class="glass-card"><p>Construye filas y columnas flexibles con tamaños, alineación y orden accesibles.</p><p>Prerrequisitos: módulos 01–10 y Fundamentos de HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Contenedor y ejes"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2</span><h2 class="slide-title">Contenedor y ejes</h2></div><div class="glass-card"><p>display:flex convierte a los hijos directos en flex items. flex-direction establece el eje principal; el transversal es perpendicular. row sigue el eje en línea y column el eje de bloque.</p></div></section>
+<section class="slide" data-slide="3" data-title="Alineación"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3</span><h2 class="slide-title">Alineación</h2></div><div class="glass-card"><p>justify-content reparte espacio libre en el eje principal; align-items alinea en el transversal; align-self ajusta un elemento. gap separa elementos sin añadir margen exterior.</p></div></section>
+<section class="slide" data-slide="4" data-title="Tamaños y envoltura"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 4</span><h2 class="slide-title">Tamaños y envoltura</h2></div><div class="glass-card"><p>flex-basis propone el tamaño inicial; flex-grow distribuye espacio sobrante y flex-shrink interviene cuando falta espacio. flex-wrap:wrap permite varias líneas; align-content alinea líneas cuando sobra espacio transversal. min-width:0 permite encoger elementos cuyo mínimo automático impediría hacerlo.</p></div></section>
+<section class="slide" data-slide="5" data-title="Orden y aplicación"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 5</span><h2 class="slide-title">Orden y aplicación</h2></div><div class="glass-card"><p>order cambia la presentación, no el orden de lectura ni tabulación. Mantén el DOM en orden lógico. Flexbox es ideal para una dimensión; Grid para controlar filas y columnas a la vez.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Reduce el ancho del visor, compara wrap con nowrap y cambia flex-basis. Explica qué ocurre cuando falta espacio.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+.fila {
+  display: flex; /* Activa el contexto flexible. */
+  flex-wrap: wrap; /* Permite varias líneas. */
+  gap: 1rem; /* Separa las tarjetas. */
+  align-items: stretch; /* Iguala el tamaño transversal cuando procede. */
+}
+.tarjeta {
+  flex: 1 1 12rem; /* Crece, encoge y parte de 12rem. */
+  min-width: 0; /* Permite reducir el mínimo automático. */
+  padding: 1rem; /* Añade espacio interior. */
+  background: #e0f2fe; /* Distingue cada caja. */
+  color: #0c4a6e; /* Conserva contraste. */
+}
+&lt;/style&gt;
+&lt;section class=&quot;fila&quot; aria-label=&quot;Servicios&quot;&gt;&lt;article class=&quot;tarjeta&quot;&gt;&lt;h2&gt;Diseño&lt;/h2&gt;&lt;p&gt;Contenido corto.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;tarjeta&quot;&gt;&lt;h2&gt;Desarrollo&lt;/h2&gt;&lt;p&gt;Contenido de longitud distinta.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;tarjeta&quot;&gt;&lt;h2&gt;Soporte&lt;/h2&gt;&lt;p&gt;Otra tarjeta.&lt;/p&gt;&lt;/article&gt;&lt;/section&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.fila {
+  display: flex; /* Activa el contexto flexible. */
+  flex-wrap: wrap; /* Permite varias líneas. */
+  gap: 1rem; /* Separa las tarjetas. */
+  align-items: stretch; /* Iguala el tamaño transversal cuando procede. */
+}
+.tarjeta {
+  flex: 1 1 12rem; /* Crece, encoge y parte de 12rem. */
+  min-width: 0; /* Permite reducir el mínimo automático. */
+  padding: 1rem; /* Añade espacio interior. */
+  background: #e0f2fe; /* Distingue cada caja. */
+  color: #0c4a6e; /* Conserva contraste. */
+}
+&lt;/style&gt;
+&lt;section class=&quot;fila&quot; aria-label=&quot;Servicios&quot;&gt;&lt;article class=&quot;tarjeta&quot;&gt;&lt;h2&gt;Diseño&lt;/h2&gt;&lt;p&gt;Contenido corto.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;tarjeta&quot;&gt;&lt;h2&gt;Desarrollo&lt;/h2&gt;&lt;p&gt;Contenido de longitud distinta.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;tarjeta&quot;&gt;&lt;h2&gt;Soporte&lt;/h2&gt;&lt;p&gt;Otra tarjeta.&lt;/p&gt;&lt;/article&gt;&lt;/section&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Ejemplos originales"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7</span><h2 class="slide-title">Ejemplos originales</h2></div><div class="glass-card"><ul><li><a href="../../Intermedio/06.%20Flexbox/01.%20Flex_Direction/direction.html">06. Flexbox · 01. Flex_Direction · direction.html</a></li><li><a href="../../Intermedio/06.%20Flexbox/02.%20Alineacion/alineacion.html">06. Flexbox · 02. Alineacion · alineacion.html</a></li><li><a href="../../Intermedio/06.%20Flexbox/03.%20Wrap%20y%20Flow/wrap_flow.html">06. Flexbox · 03. Wrap y Flow · wrap_flow.html</a></li><li><a href="../../Intermedio/06.%20Flexbox/04.%20Grow%2CShrink%20y%20Basis/grow.html">06. Flexbox · 04. Grow,Shrink y Basis · grow.html</a></li><li><a href="../../Intermedio/06.%20Flexbox/05.%20Order/order.html">06. Flexbox · 05. Order · order.html</a></li><li><a href="../../Intermedio/06.%20Flexbox/06.%20Align%20Self/align.html">06. Flexbox · 06. Align Self · align.html</a></li><li><a href="../../Intermedio/06.%20Flexbox/07.%20Layout/layout.html">06. Flexbox · 07. Layout · layout.html</a></li><li><a href="../../Intermedio/06.%20Flexbox/index.html">06. Flexbox · index.html</a></li></ul><p>Compara cada ejemplo con el laboratorio y conserva tus evidencias.</p></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="justify-content distribuye el espacio libre en el eje principal." data-err="justify-content distribuye el espacio libre en el eje principal."><div class="quiz-q-title">¿Qué propiedad alinea los elementos en el eje principal?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">justify-content</button><button type="button" class="quiz-option" data-opt="b">align-items</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

@@ -50,6 +50,26 @@
     "module": "../Intermedio/10-pseudoclases-y-pseudoelementos/index.html"
   },
   {
+    "file": "11-flexbox.md",
+    "title": "11. Flexbox",
+    "module": "../Intermedio/11-flexbox/index.html"
+  },
+  {
+    "file": "12-grid.md",
+    "title": "12. Grid",
+    "module": "../Intermedio/12-grid/index.html"
+  },
+  {
+    "file": "13-estilos-de-formularios.md",
+    "title": "13. Estilos de formularios",
+    "module": "../Intermedio/13-estilos-de-formularios/index.html"
+  },
+  {
+    "file": "14-responsive-design.md",
+    "title": "14. Responsive Design",
+    "module": "../Intermedio/14-responsive-design/index.html"
+  },
+  {
     "file": "CSS.md",
     "title": "Material complementario: Fundamentos de CSS",
     "module": "../Fundamentos/index.html"

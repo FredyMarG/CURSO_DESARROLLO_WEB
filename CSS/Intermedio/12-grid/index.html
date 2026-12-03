@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>12. Grid | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="12. Grid" data-course-path="CSS/Intermedio/12-grid/index.html" data-course-progress-key="CSS/Intermedio/12-grid/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="12-grid.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · INTERMEDIO · 12</span><div class="brand-title"><span>🎨</span><span>Grid</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="12. Grid"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 1</span><h1 class="slide-title">12. Grid</h1></div><div class="glass-card"><p>Controla una cuadrícula bidimensional, sus pistas, áreas y distribución adaptable.</p><p>Prerrequisitos: módulos 01–11 y Fundamentos de HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Pistas y líneas"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2</span><h2 class="slide-title">Pistas y líneas</h2></div><div class="glass-card"><p>display:grid establece la cuadrícula. grid-template-columns y grid-template-rows definen pistas explícitas; las líneas delimitan sus posiciones. fr reparte espacio flexible disponible después de considerar otros tamaños.</p></div></section>
+<section class="slide" data-slide="3" data-title="Tamaños adaptables"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3</span><h2 class="slide-title">Tamaños adaptables</h2></div><div class="glass-card"><p>repeat() evita repetir patrones; minmax() establece mínimo y máximo. auto-fit colapsa pistas vacías mientras auto-fill las conserva. gap separa filas y columnas.</p></div></section>
+<section class="slide" data-slide="4" data-title="Ubicación y cuadrícula implícita"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 4</span><h2 class="slide-title">Ubicación y cuadrícula implícita</h2></div><div class="glass-card"><p>grid-column y grid-row indican líneas; grid-template-areas nombra regiones rectangulares. grid-auto-rows define pistas implícitas; grid-auto-flow controla colocación. dense puede alterar el orden visual sin cambiar el DOM.</p></div></section>
+<section class="slide" data-slide="5" data-title="Alineación y subgrid"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 5</span><h2 class="slide-title">Alineación y subgrid</h2></div><div class="glass-card"><p>justify-items y align-items alinean elementos dentro de sus áreas. subgrid permite heredar pistas del grid padre en el eje correspondiente; usa un diseño básico como respaldo si no está disponible.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Compara auto-fit y auto-fill con dos elementos y un visor ancho; agrega cuatro elementos y observa pistas implícitas.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+.panel {
+  display: grid; /* Activa filas y columnas. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); /* Crea pistas adaptables sin exceder el ancho disponible. */
+  gap: 1rem; /* Separa las celdas. */
+  grid-auto-rows: minmax(5rem, auto); /* Da altura mínima a filas implícitas. */
+}
+.panel article {
+  padding: 1rem; /* Deja espacio interior. */
+  background: #e0f2fe; /* Destaca cada celda. */
+  color: #0c4a6e; /* Mantiene contraste. */
+}
+&lt;/style&gt;
+&lt;section class=&quot;panel&quot; aria-label=&quot;Portafolio&quot;&gt;&lt;article&gt;&lt;h2&gt;Proyecto A&lt;/h2&gt;&lt;/article&gt;&lt;article&gt;&lt;h2&gt;Proyecto B&lt;/h2&gt;&lt;/article&gt;&lt;/section&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.panel {
+  display: grid; /* Activa filas y columnas. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); /* Crea pistas adaptables sin exceder el ancho disponible. */
+  gap: 1rem; /* Separa las celdas. */
+  grid-auto-rows: minmax(5rem, auto); /* Da altura mínima a filas implícitas. */
+}
+.panel article {
+  padding: 1rem; /* Deja espacio interior. */
+  background: #e0f2fe; /* Destaca cada celda. */
+  color: #0c4a6e; /* Mantiene contraste. */
+}
+&lt;/style&gt;
+&lt;section class=&quot;panel&quot; aria-label=&quot;Portafolio&quot;&gt;&lt;article&gt;&lt;h2&gt;Proyecto A&lt;/h2&gt;&lt;/article&gt;&lt;article&gt;&lt;h2&gt;Proyecto B&lt;/h2&gt;&lt;/article&gt;&lt;/section&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Ejemplos originales"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7</span><h2 class="slide-title">Ejemplos originales</h2></div><div class="glass-card"><ul><li><a href="../../Intermedio/07.%20Grid/01.%20Principios/grid.html">07. Grid · 01. Principios · grid.html</a></li><li><a href="../../Intermedio/07.%20Grid/02.%20Auto%20y%20FR/auto.html">07. Grid · 02. Auto y FR · auto.html</a></li><li><a href="../../Intermedio/07.%20Grid/03.%20Repeat/repeat.html">07. Grid · 03. Repeat · repeat.html</a></li><li><a href="../../Intermedio/07.%20Grid/04.%20Gap/gap.html">07. Grid · 04. Gap · gap.html</a></li><li><a href="../../Intermedio/07.%20Grid/05.%20Row-Column/row-column.html">07. Grid · 05. Row-Column · row-column.html</a></li><li><a href="../../Intermedio/07.%20Grid/06.%20Area/area.html">07. Grid · 06. Area · area.html</a></li><li><a href="../../Intermedio/07.%20Grid/07.%20Alineacion/alineacion.html">07. Grid · 07. Alineacion · alineacion.html</a></li><li><a href="../../Intermedio/07.%20Grid/08.%20Grid%20Explicito%20e%20Implicito/exp-imp.html">07. Grid · 08. Grid Explicito e Implicito · exp-imp.html</a></li><li><a href="../../Intermedio/07.%20Grid/09.%20Dense/dense.html">07. Grid · 09. Dense · dense.html</a></li><li><a href="../../Intermedio/07.%20Grid/10.%20Dinamico(Responsive)/dinamico.html">07. Grid · 10. Dinamico(Responsive) · dinamico.html</a></li><li><a href="../../Intermedio/07.%20Grid/11.%20Subgrid/subgrid.html">07. Grid · 11. Subgrid · subgrid.html</a></li><li><a href="../../Intermedio/07.%20Grid/index.html">07. Grid · index.html</a></li></ul><p>Compara cada ejemplo con el laboratorio y conserva tus evidencias.</p></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="minmax() define los límites de tamaño de una pista." data-err="minmax() define los límites de tamaño de una pista."><div class="quiz-q-title">¿Qué función permite establecer un mínimo y un máximo para una pista?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">minmax()</button><button type="button" class="quiz-option" data-opt="b">repeat()</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

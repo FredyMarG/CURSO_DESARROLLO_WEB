@@ -1639,3 +1639,8 @@ Integración inicial de flujo, posicionamiento y pseudoselectores con guías off
 ## 2026-12-03 · Regresión del filtro de actividades en CI
 
 La ejecución 47165139028 aprobó enlaces, catálogo, sintaxis y suites de Windows/Ubuntu. El recorrido Git en Chrome falló en el filtro ejercicios: la expresión de validación admitía evaluaciones de Git y HTML, pero no CSS. Se amplía la comprobación a CSS y se contempla su futura integración de proyectos/laboratorios, sin omitir las aserciones ni aceptar rutas ajenas. Pendiente resultado de la nueva ejecución de CI.
+
+
+## 2026-12-03 · CSS M11–M14 y HTML M07/M09
+
+Integración inicial de Flexbox, Grid, formularios y diseño adaptable con guías offline, laboratorios y autoevaluación. 31 referencias originales verificadas contra el árbol (incluyen enlaces compartidos); Container Queries y Feature Queries se reservan para M19/M20. HTML refuerza semántica y estados de formularios y alternativas multimedia. Pendientes: CI y navegador, evaluación acumulativa Intermedio, actividades profundas, integración restante y M15–M24. No se declara cierre V1.0.
