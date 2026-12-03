@@ -417,6 +417,220 @@
         ["¿Qué ocurre con old.log en commits anteriores tras dejar de rastrearlo?", "select", "Permanece en el historial anterior", "Desaparece de todos los commits", "Se elimina del disco automáticamente"]
     ); // Comprueba exclusión, diagnóstico y consecuencias históricas.
     cases["9"].solution += " check-ignore -v identifica la regla de new.log; rm --cached retira old.log del índice sin borrar su copia física (confirma luego la retirada). La excepción requiere que el padre no esté excluido. Los commits previos no cambian.";
+    // Casos complementarios M02; cada clave conserva un progreso independiente.
+    Object.assign(cases, {
+    "m02-estados": {
+        "hint": "Cada columna describe una comparación distinta.",
+        "fields": [
+            [
+                "base.txt preparado y editado nuevamente (ya rastreado)",
+                "select",
+                "MM",
+                "AM",
+                " M"
+            ],
+            [
+                "nuevo.txt preparado y editado nuevamente",
+                "select",
+                "AM",
+                "MM",
+                "??"
+            ],
+            [
+                "eliminado.txt borrado solo del disco",
+                "select",
+                " D",
+                "D ",
+                "??"
+            ],
+            [
+                "borrador.log ignorado con --ignored",
+                "select",
+                "!!",
+                "??",
+                "MM"
+            ],
+            [
+                "Comando para ver también ignorados",
+                "text",
+                "git status --short --ignored",
+                "git status -s --ignored"
+            ]
+        ],
+        "solution": "MM y AM distinguen archivo previamente confirmado de archivo nuevo. La segunda columna señala la eliminación no preparada. !! indica exclusión.",
+        "variant": "Reproduce el escenario real y compara la eliminación antes y después de add."
+    },
+    "m02-atomicos": {
+        "hint": "Cada confirmación debe tener una intención independiente.",
+        "fields": [
+            [
+                "Primera mejora autorizada: solo README.md",
+                "text",
+                "git add -- README.md",
+                "git add README.md"
+            ],
+            [
+                "Consulta previa a cada commit",
+                "text",
+                "git diff --staged",
+                "git diff --cached"
+            ],
+            [
+                "Número de commits tras una base y dos mejoras",
+                "number",
+                "3"
+            ],
+            [
+                "Estado del borrador sin preparar",
+                "select",
+                "??",
+                "A ",
+                "MM"
+            ],
+            [
+                "Qué muestra git show --stat HEAD~1",
+                "select",
+                "Resumen del commit anterior",
+                "Contenido del índice actual",
+                "Archivos ignorados"
+            ]
+        ],
+        "solution": "Prepara y confirma una ruta por vez. El borrador permanece sin rastrear y cada revisión muestra un propósito.",
+        "variant": "Intercambia el orden de las dos mejoras sin mezclar cambios."
+    },
+    "m02-instantaneas": {
+        "hint": "El índice conserva V2 aunque el disco cambie a V3.",
+        "fields": [
+            [
+                "Antes de confirmar: contenido del disco",
+                "select",
+                "V3",
+                "V2",
+                "V1"
+            ],
+            [
+                "Contenido del índice",
+                "select",
+                "V2",
+                "V3",
+                "V1"
+            ],
+            [
+                "Contenido de HEAD",
+                "select",
+                "V1",
+                "V2",
+                "V3"
+            ],
+            [
+                "Consulta del índice",
+                "text",
+                "git show :notas.txt",
+                "git --no-pager show :notas.txt"
+            ],
+            [
+                "Después de confirmar, contenido de HEAD",
+                "select",
+                "V2",
+                "V3",
+                "V1"
+            ],
+            [
+                "Comparación preparada tras confirmar",
+                "select",
+                "Vacía",
+                "V2 frente a V3",
+                "V1 frente a V3"
+            ]
+        ],
+        "solution": "El commit registra V2; la edición V3 permanece en disco. El índice y HEAD coinciden al confirmar.",
+        "variant": "Repite con una edición adicional sin preparar."
+    },
+    "m02-desorden": {
+        "hint": "Limita el índice a las rutas autorizadas.",
+        "fields": [
+            [
+                "Rutas autorizadas",
+                "checks",
+                [
+                    "manual.txt",
+                    ".gitignore"
+                ],
+                "obsoleto.txt",
+                "nuevo.txt",
+                "notas.log"
+            ],
+            [
+                "Comando de preparación selectiva",
+                "text",
+                "git add -- manual.txt .gitignore",
+                "git add manual.txt .gitignore",
+                "git add -- .gitignore manual.txt",
+                "git add .gitignore manual.txt"
+            ],
+            [
+                "Eliminación pendiente tras confirmar",
+                "select",
+                " D",
+                "D ",
+                "!!"
+            ],
+            [
+                "nuevo.txt tras confirmar",
+                "select",
+                "??",
+                "A ",
+                "MM"
+            ],
+            [
+                "notas.log tras confirmar con --ignored",
+                "select",
+                "!!",
+                "??",
+                "A "
+            ]
+        ],
+        "solution": "Confirma solo manual.txt y .gitignore. La eliminación y el archivo nuevo quedan pendientes y el registro ignorado.",
+        "variant": "Añade otra modificación no autorizada y conserva su estado."
+    },
+    "m02-rastreo": {
+        "hint": "Una regla de exclusión no altera por sí sola el índice.",
+        "fields": [
+            [
+                "Consulta del rastreo anterior",
+                "text",
+                "git ls-files -- legacy.log",
+                "git ls-files legacy.log"
+            ],
+            [
+                "Retirada sin borrar la copia física",
+                "text",
+                "git rm --cached -- legacy.log",
+                "git rm --cached legacy.log"
+            ],
+            [
+                "Regla que excluye nuevo.log",
+                "text",
+                "git check-ignore -v -- nuevo.log",
+                "git check-ignore -v nuevo.log"
+            ],
+            [
+                "Después de confirmar la retirada, legacy.log en disco",
+                "select",
+                "Permanece",
+                "Desaparece"
+            ],
+            [
+                "Consulta histórica del archivo",
+                "text",
+                "git show HEAD~1:legacy.log",
+                "git --no-pager show HEAD~1:legacy.log"
+            ]
+        ],
+        "solution": "La retirada modifica el índice y el nuevo commit, no el historial anterior. Usa datos ficticios.",
+        "variant": "Comprueba las reglas y el índice antes y después de confirmar."
+    }
+});
     // Asocia el caso integrador a final, que es el identificador de la página y de su progreso persistido.
     cases.final = {
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
@@ -448,6 +662,11 @@
 
     // Cada clave de ficha conserva sus dos ayudas intermedias separadas del diagnóstico y del solucionario.
     const steps = {
+        'm02-estados': ['Predice primero los estados del escenario.', 'Contrasta los comandos y las salidas en una carpeta temporal.'],
+        'm02-atomicos': ['Predice primero los estados del escenario.', 'Contrasta los comandos y las salidas en una carpeta temporal.'],
+        'm02-instantaneas': ['Predice primero los estados del escenario.', 'Contrasta los comandos y las salidas en una carpeta temporal.'],
+        'm02-desorden': ['Predice primero los estados del escenario.', 'Contrasta los comandos y las salidas en una carpeta temporal.'],
+        'm02-rastreo': ['Predice primero los estados del escenario.', 'Contrasta los comandos y las salidas en una carpeta temporal.'],
         7: ['Usa las opciones --show-scope y --show-origin de git config.', 'Compara primero el valor efectivo con --get y después su archivo de origen.'],
         8: ['Contrasta git diff con git diff --staged.', 'Registra qué versión está en cada lado antes de preparar únicamente app.js.'],
         9: ['Usa git ls-files para el índice y git check-ignore -v para la regla.', 'Comprueba por separado old.log y new.log. Una coincidencia de patrón no basta para saber si un archivo ya está rastreado.'],
