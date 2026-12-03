@@ -290,35 +290,21 @@ git commit -m "chore: deja de rastrear .env"</code></pre>
             <!-- Laboratorio principal en carpeta temporal única: no requiere HTML, CSS ni JavaScript. -->
             <div class="m02-terminal-lab">
                 <p class="m02-intro-text">Crea una <strong>carpeta temporal única</strong>, inicializa un repositorio, practica <code>git status</code>, <code>git add</code>, <code>git diff --staged</code>, <code>git commit</code>, <code>git log --oneline</code> y comprueba <code>.gitignore</code>:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID y verificación previa)
-$lab = Join-Path $env:TEMP ("lab-git-m02-" + [guid]::NewGuid().ToString("N"))
-$dir = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
-if (Test-Path -Path $dir.FullName -PathType Container) {
-    Set-Location -Path $dir.FullName
-    git init -b main
-    Set-Content -Path "notas.txt" -Value "linea 1"
-    Set-Content -Path ".gitignore" -Value "*.log"
-    Set-Content -Path "debug.log" -Value "temporal"
-    git status -s
-    git add notas.txt .gitignore
-    git diff --staged
-    git commit -m "feat: agrega notas iniciales y .gitignore"
-    git log --oneline
-}
-
-# Git Bash / Linux / macOS (carpeta única con mktemp y verificación previa)
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp y verificación previa)
 lab=$(mktemp -d -t lab-git-m02-XXXXXX)
 if [ -d "$lab" ]; then
-    cd "$lab"
-    git init -b main
-    printf "linea 1\n" > notas.txt
-    printf "*.log\n" > .gitignore
-    printf "temporal\n" > debug.log
-    git status -s
-    git add notas.txt .gitignore
-    git diff --staged
-    git commit -m "feat: agrega notas iniciales y .gitignore"
-    git log --oneline
+    cd "$lab" &amp;&amp;
+    git init -b main &amp;&amp;
+    git config --local user.name "Estudiante Practica" &amp;&amp;
+    git config --local user.email "practica@ejemplo.local" &amp;&amp;
+    printf "linea 1\n" > notas.txt &amp;&amp;
+    printf "*.log\n" > .gitignore &amp;&amp;
+    printf "temporal\n" > debug.log &amp;&amp;
+    git status -s &amp;&amp;
+    git add -- notas.txt .gitignore &amp;&amp;
+    git --no-pager diff --staged &amp;&amp;
+    git commit -m "feat: agrega notas iniciales y .gitignore" &amp;&amp;
+    git --no-pager log --oneline
 fi</code></pre>
                 <p class="m02-subnote">Resultado esperado: <code>debug.log</code> no aparece en <code>git status -s</code> gracias a <code>.gitignore</code>, <code>git diff --staged</code> muestra las líneas preparadas antes del commit y <code>git log --oneline</code> registra tu primer snapshot.</p>
             </div>
@@ -356,7 +342,7 @@ fi</code></pre>
         <!-- Ampliación de teoría: el encabezado identifica la competencia y la tarjeta reutiliza los estilos del curso. -->
         <section class="slide" data-slide="11" data-title="Índice y cambios parciales">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Índice y cambios parciales</h2></div>
-            <div class="glass-card"><p class="m02-intro-text">El índice guarda una versión preparada de cada ruta. Si editas después de add, el índice y el disco pueden diferir. MM indica una ruta modificada tanto en índice como en disco.</p><pre class="code-box"><code>git diff --staged</code></pre><p><a href="https://git-scm.com/docs/git-diff">Referencia oficial (consulta en línea opcional)</a></p></div>
+            <div class="glass-card"><p class="m02-intro-text">HEAD normalmente señala la rama actual; antes del primer commit aún no hay revisión. git diff --staged compara entonces con un árbol vacío. git diff no muestra archivos nuevos sin rastrear; consulta git status --short. El índice guarda una versión preparada de cada ruta. Si editas después de add, el índice y el disco pueden diferir. MM indica una ruta modificada tanto en índice como en disco.</p><pre class="code-box"><code>git diff --staged</code></pre><p><a href="https://git-scm.com/docs/git-diff">Referencia oficial (consulta en línea opcional)</a></p></div>
         </section>
         <!-- Reto autónomo: details y summary permiten revelar cada ayuda con ratón o teclado, sin ejecutar comandos del estudiante. -->
         <section class="slide" data-slide="12" data-title="Práctica autónoma: Índice y cambios parciales">
