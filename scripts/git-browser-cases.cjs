@@ -288,11 +288,25 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
             read('#jrSlideInd').startsWith('Diapositiva '));
         check('Git: portada del módulo ' + (index + 1), Boolean(get('.jr-hero h1')?.textContent.trim()));
         const moduleNav = get('nav[aria-label="Navegación entre módulos"]'); // Comprueba las transiciones declaradas en el registro.
+        const topModuleNav = get('nav[aria-label="Navegación superior del módulo"]');
         const moduleLinks = [...moduleNav.querySelectorAll('a')];
-        const previousModule = moduleLinks.find(link => link.textContent.includes('Anterior:'));
-        const nextModule = moduleLinks.find(link => link.textContent.includes('Siguiente:'));
+        const topModuleLinks = [...topModuleNav.querySelectorAll('a')];
+        const expectedLabels = [
+            ...(index > 0 ? ['⬅ Anterior'] : []),
+            '🏠 Portal principal',
+            '📚 Portal del curso',
+            '📘 Documentación',
+            '🧩 Ejercicios',
+            '🧪 Laboratorios',
+            ...(index < moduleDestinations.length - 1 ? ['Siguiente ➡'] : [])
+        ];
+        const previousModule = moduleLinks.find(link => link.textContent.trim() === '⬅ Anterior');
+        const nextModule = moduleLinks.find(link => link.textContent.trim() === 'Siguiente ➡');
         check('Git: anterior y siguiente del módulo ' + (index + 1),
-            previousModule?.href === moduleDestinations[index - 1] && nextModule?.href === moduleDestinations[index + 1]);
+            previousModule?.href === moduleDestinations[index - 1] &&
+            nextModule?.href === moduleDestinations[index + 1] &&
+            moduleLinks.map(l => l.textContent.trim()).join('|') === expectedLabels.join('|') &&
+            topModuleLinks.map(l => l.textContent.trim()).join('|') === expectedLabels.join('|'));
         check('Git: presentación ' + (index + 1) + ' permite recorrer varias láminas de teoría', slides.length >= 2);
         for (const [step, slide] of slides.entries()) {
             check('Git: módulo ' + (index + 1) + ', teoría ' + (step + 1),

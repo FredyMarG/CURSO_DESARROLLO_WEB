@@ -1359,3 +1359,24 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 ### Homologación estructural de la plantilla — 2026-12-02
 
 El propietario exige una única estructura reutilizable por tipo de vista, no solamente una hoja CSS común. Comparación directa de los índices de proyectos Git y HTML: HTML omitía `card`, `academy-card-heading`, `academy-card-title card-title`, `academy-card-label`, `academy-card-description` e icono en sus cuatro tarjetas. Se adopta el marcado aprobado de Git sin agregar CSS ni modificar soluciones educativas. Esta corrección puntual no certifica la centralización de todas las plantillas; queda pendiente eliminar duplicación estructural y verificar navegador/CI.
+
+### Auditoría Local, Optimización y Validación de la Plantilla Maestra (sobre `e258eff`) — 2026-12-02
+
+**Rol:** Antigravity (`IA ejecutora` local en coordinación con ChatGPT).
+
+- **SHA inicial auditado:** `e258eff3c7b800580fdbd90ed53cd3e5a7276f5f`.
+- **Investigación de GitHub Actions run `47014258671` (`Git: anterior y siguiente del módulo 1`):**
+  - Reproducido en Chrome sobre `e258eff` (`1/227` fallo).
+  - **Causa real:** en `e258eff`, ChatGPT actualizó `RESOURCES COURSE/js/academy.js` para usar `⬅ Anterior` y `Siguiente ➡` (sin dos puntos) y el orden obligatorio `Anterior → Portal principal → Portal del curso → Documentación → Ejercicios → Laboratorios → Siguiente`, mientras `scripts/git-browser-cases.cjs` (`L290-L295`) seguía buscando `Anterior:` y `Siguiente:`. Es una expectativa desactualizada del validador, no una regresión funcional.
+  - **Corrección ejecutada:** actualizado `scripts/git-browser-cases.cjs` para validar tanto los enlaces extremos como el orden obligatorio en la barra superior (`Navegación superior del módulo`) y la inferior (`Navegación entre módulos`).
+- **Inventario físico del repositorio:** `290` archivos totales, `0` archivos vacíos, `0` archivos temporales/respaldo, `0` duplicados exactos por SHA-256, `0` recursos huérfanos en `RESOURCES COURSE/`, `GIT y GITHUB/Recursos/`, `HTML/Recursos/` y `scripts/`. Eliminadas `2` carpetas vacías locales sin seguimiento en Git (`GIT y GITHUB/Recursos/CSS` y `RESOURCES COURSE/exercises`).
+- **Hallazgos clasificados para coordinación con ChatGPT:**
+  - **P0:** resuelto el fallo de CI en `scripts/git-browser-cases.cjs` (`1427/1427` en Chrome Git).
+  - **P1 (Arquitectura CSS):** [academy.css](../../RESOURCES%20COURSE/css/academy.css) tiene `14.207` líneas (`824.079` bytes), `481` declaraciones `!important`, `305` selectores exactos repetidos entre ámbitos `:where(&, & *)` (`:root` `23x`, `*` `19x`, `body` `12x`, `.btn` `11x`, `.card` `10x`), `26` bloques `@media (prefers-reduced-motion: reduce)`, `13` bloques `@media (max-width: 700px)` y `24` valores distintos de `data-academy-view`. Candidato prioritario a consolidación centralizada por ChatGPT.
+  - **P2 (Semántica DOM en módulos con diapositivas y plantilla):** en `git-m01` y `html-m01`, Chrome reporta `mainCount: 2` y `h1Count: 2` en el DOM (fallback estático + `.jr-app-shell` generado por `academy.js`), y [module.html](../../RESOURCES%20COURSE/templates/module.html) conserva `3` atributos `style=` en línea.
+  - **P3 (HTML repetitivo):** `61` vistas repiten manualmente `<nav class="academy-practice-menu">` con rutas relativas calculadas por profundidad.
+- **Evidencia offline, accesibilidad, propagación y pruebas tras la corrección:**
+  - **Offline (`file://` y bloqueo externo CDP):** `0` solicitudes externas de red, `0` errores de consola, `0` imágenes rotas (`missingAlt: 0`, `fontsLoaded: 1` local `Outfit`), y `6/6` vistas principales cargadas por `file://` con `cssSheets: 1`.
+  - **Prueba de propagación de Plantilla Maestra:** modificación reversible en `academy.css` verificada en vivo sobre `GIT y GITHUB` y `HTML` (`borderRadius: 22px` propagado automáticamente a ambos consumidores).
+  - **Validadores y pruebas:** `check-links.cjs` (`248` archivos, `1963` refs, `0` errores), `validate-catalog.cjs` (`84` entradas, `0` errores), `check-frontend-syntax.cjs` (`57` JS, `17` JSON, `0` errores), `git-pilot-audit.cjs` (`affected: 0`), `validators.test.cjs` (`15/15` fuera de sandbox), `academy.test.cjs` + `progress.test.cjs` + `git-course.test.cjs` + `html-course.test.cjs` (`42/42`), `git-labs.test.cjs` + `html-labs.test.cjs` (`64/64`), `browser-smoke.cjs --git` (`1427/1427`) y `browser-smoke.cjs --html` (`517/517`).
+  - **Pendientes físicos no ejecutados en esta sesión:** audición presencial con Narrador de Windows / NVDA y Lighthouse CLI (no instalado globalmente).
