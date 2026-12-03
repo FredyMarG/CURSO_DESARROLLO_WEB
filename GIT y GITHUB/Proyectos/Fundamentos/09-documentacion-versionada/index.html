@@ -43,6 +43,16 @@ git --no-pager log --oneline</code></pre></details>
 <details><summary>Solución razonada</summary><p>Prepara cada documento por separado, revisa diff --staged antes de cada commit y verifica el contenido y el borrador al finalizar.</p></details>
 </section>
 <section class="academy-card-panel"><h2>Rúbrica y evidencias</h2><ul><li><strong>Tres commits con propósitos separados:</strong> git log --oneline muestra tres revisiones; git show --stat HEAD y HEAD~1 muestran cambios independientes.</li><li><strong>Borrador excluido:</strong> notas.tmp existe físicamente, git ls-files -- notas.tmp no imprime rutas y status --ignored muestra !!.</li><li><strong>Contenido verificable:</strong> git show HEAD:README.md y git show HEAD:instalacion.txt contienen las mejoras.</li><li><strong>Índice y disco coherentes:</strong> git status --short no muestra cambios pendientes no ignorados.</li></ul><p><a href="rubrica.json">Rúbrica completa</a> · <a href="../../index.html">Exhibición de proyectos</a></p></section>
+
+<section class="academy-card-panel" aria-labelledby="evidencias-locales"><h2 id="evidencias-locales">Registro de evidencias</h2>
+<p>Marca cada criterio solo después de comprobarlo en Git Bash. Guarda salidas ficticias, sin credenciales ni datos personales. Esta lista no sustituye la revisión de la rúbrica.</p>
+<form data-project-evidence="p09"><fieldset><legend>Autoevaluación del proyecto</legend>
+<p><label><input type="checkbox" name="criterio-1"> Tres commits con propósitos separados</label></p>
+<p><label><input type="checkbox" name="criterio-2"> Borrador excluido</label></p>
+<p><label><input type="checkbox" name="criterio-3"> Contenido verificable</label></p>
+<p><label><input type="checkbox" name="criterio-4"> Índice y disco coherentes</label></p>
+</fieldset><p><label for="evidence-notes">Comandos, salidas y justificación</label></p><textarea id="evidence-notes" rows="8" maxlength="12000" class="git-max-w-full"></textarea>
+<p role="status" aria-live="polite"></p><button type="submit" class="jr-nav-link primary">Guardar evidencias</button> <button type="reset" class="jr-nav-link">Reiniciar registro</button></form></section>
 </main>
 </body>
 </html>
