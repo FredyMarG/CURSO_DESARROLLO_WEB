@@ -7,7 +7,7 @@
     <!-- Configura el viewport para diseño responsivo en pantallas móviles y de escritorio. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Metadato descriptivo del módulo para buscadores y resúmenes. -->
-    <meta name="description" content="Introducción y Configuración — Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y llaves SSH desde el primer día." />
+    <meta name="description" content="Introducción y Configuración — Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y conoce las opciones de autenticación que practicarás en M03." />
     <title>Introducción y Configuración — Git y GitHub | Curso Desarrollo Web</title>
     <!-- Motor CSS y JS compartido de diapositivas, quiz y laboratorio (controla navegación, #progressBar y #overviewModal). -->
     <link rel="stylesheet" href="../../../RESOURCES COURSE/css/academy.css">
@@ -69,7 +69,7 @@
                     <span class="badge badge-emerald">Módulo 01 · Bloque Inicial</span><span class="badge badge-cyan">Git vs GitHub</span><span class="badge badge-purple">Config & SSH</span>
                 </div>
                 <h1 class="hero-title">Introducción y Configuración</h1>
-                <p class="hero-subtitle">Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y llaves SSH desde el primer día.</p>
+                <p class="hero-subtitle">Comprende qué es un sistema de control de versiones, diferencia Git de GitHub y configura tu identidad y conoce las opciones de autenticación que practicarás en M03.</p>
                 <!-- La rejilla organiza accesos temáticos; data-jump guarda el número de diapositiva que interpreta el motor y no es una URL. -->
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2">
@@ -90,7 +90,7 @@
                     <div class="hero-card" data-jump="8">
                         <div class="hero-card-icon">🎛️</div>
                         <h3>4. Simulador y Lab</h3>
-                        <p>Genera tus comandos de configuración y llaves SSH.</p>
+                        <p>Genera comandos de configuración y conoce la preparación opcional de SSH para M03.</p>
                     </div>
                 </div>
             </div>
@@ -197,14 +197,15 @@ git config --global core.editor "code --wait"</code></pre>
           </tbody>
         </table>
         <pre class="code-box"><code># 1. Comprobar antes si ya existe una llave SSH para no sobrescribirla
-# Git Bash: ls -la ~/.ssh
+ls -la ~/.ssh
 
 # 2. Generar llave SSH moderna (Ed25519) solo si aún no tienes una
-ssh-keygen -t ed25519 -C "tu@correo.com"
+# En M03, solo después de verificar que no existe una llave que puedas reutilizar:
+# ssh-keygen -t ed25519 -C "tu@correo.com"
 
 # 3. Registrar la llave pública en GitHub (procedimiento en M03)
 # 4. Probar conexión verificando la huella oficial de GitHub
-ssh -T git@github.com</code></pre>
+# ssh -T git@github.com</code></pre>
             </div>
         </section>
 
@@ -223,7 +224,7 @@ ssh -T git@github.com</code></pre>
         </ul>
             </div>
         </section>
-        <!-- SLIDE 8: SIMULADOR (los IDs #gitName, #gitEmail, #gitBranch, #gitShell, #gitCfgOut y #gitCfgWarn se enlazan con actividad.js) -->
+        <!-- SLIDE 8: SIMULADOR (los IDs #gitName, #gitEmail, #gitBranch, #gitCfgOut y #gitCfgWarn se enlazan con actividad.js) -->
         <section class="slide" data-slide="8" data-title="Simulador: Generador de Configuración Git">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 8 · SIMULADOR INTERACTIVO</span>
