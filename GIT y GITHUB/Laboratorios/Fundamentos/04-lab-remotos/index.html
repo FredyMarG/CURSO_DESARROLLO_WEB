@@ -28,17 +28,37 @@
                 
       
       
-      <p><strong>Preparación</strong> En una carpeta temporal nueva crea el remoto al lado del repositorio actual y confirma un archivo en main.</p>
+      <p><strong>Preparación</strong> En Git Bash, crea una carpeta temporal única mediante el centro de laboratorios. Dentro de ella crea el repositorio de trabajo y el remoto como carpetas hermanas; no uses una ruta padre compartida con otros laboratorios. Ejecuta cada comando por separado y detente si falla.</p>
+        <div class="command"><code>base=$(mktemp -d) &amp;&amp; cd "$base" &amp;&amp; git init -b main clon-a &amp;&amp; cd clon-a</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.name "Estudiante A"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.email "a@example.invalid"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>printf 'Base\n' &gt; README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git add -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git commit -m "docs: base"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git init --bare -b main ../origin.git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git remote add origin ../origin.git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git push -u origin main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git branch -vv</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git clone ../origin.git ../clon-b</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>cd ../clon-b</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.name "Estudiante B"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.email "b@example.invalid"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>printf 'Cambio B\n' &gt;&gt; README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git add -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git commit -m "docs: cambio B"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git push origin main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>cd ../clon-a</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git rev-parse HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git fetch origin</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git rev-parse HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git log --oneline --left-right HEAD...origin/main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git pull --ff-only</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git branch -vv</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, evidencias y transferencia</h2>
-                <p class="lab-result"><strong>Resultado esperado</strong> La rama main muestra upstream origin/main. El push solo apunta a un directorio local.</p>
+                <p class="lab-result"><strong>Resultado esperado</strong> El primer push establece origin/main. Después del push de B, fetch actualiza origin/main de A sin cambiar HEAD; pull --ff-only sincroniza A. Comprueba que ambos clones tienen el mismo HEAD y conserva las salidas.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
       <details>
