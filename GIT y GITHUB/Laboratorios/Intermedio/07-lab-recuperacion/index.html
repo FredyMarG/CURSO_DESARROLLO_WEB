@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Laboratorio real Git: reutiliza las tarjetas y navegación de HTML sin alterar sus comandos. -->
+<html lang="es" data-academy-view="ejercicio-template laboratories">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 07 · Recuperación | Git y GitHub</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/git.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../actividad.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Intermedio/07-lab-recuperacion/index.html">
+    <main class="academy-practice">
+        <!-- La cabecera y la navegación consumen los componentes universales. -->
+        <header class="academy-practice-header" data-academy-activity-model="laboratory">
+            <span class="academy-exercise-badge" data-activity-badge data-level="intermedio">LABORATORIO 07 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del laboratorio"></nav>
+            <h1>Lab 07 · Recuperación</h1>
+            <p class="academy-practice-description" data-activity-description>Cancela una eliminación preparada conservando el archivo físico.</p>
+        </header>
+        <!-- El área de trabajo comparte la distribución horizontal del curso HTML. -->
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones paso a paso</h2>
+                <p><a class="academy-pill-btn" href="../../index.html#preparacion">Preparar una carpeta segura</a></p>
+                
+      
+      
+      <p><strong>Preparación</strong> Confirma una ruta app.js de ejemplo. Ejecuta los comandos de recuperación únicamente en el repositorio de práctica.</p>
+        <div class="command"><code>git rm --cached -- app.js</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git diff --cached --name-status</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git restore --staged -- app.js</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git status --short</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, evidencias y transferencia</h2>
+                <p class="lab-result"><strong>Resultado esperado</strong> La primera salida indica D para app.js. Después de restore, el archivo permanece y la eliminación desaparece.</p>
+    
+      <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
+      <details>
+        <summary>Reto adicional · Preservar una punta perdida</summary>
+        <p>En una copia desechable con dos commits guarda una rama respaldo, ejecuta reset --soft HEAD~1 y recupera el commit. Identifica su hash en reflog.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details>
+            <summary>1. Pista conceptual</summary>
+            <p>Reset soft mueve la rama y conserva el índice y el disco.</p>
+        </details>
+        <details>
+            <summary>2. Pista de herramienta</summary>
+            <p><code>git reflog; git reset --soft respaldo</code></p>
+        </details>
+        <details>
+            <summary>3. Pista de procedimiento</summary>
+            <p>Registra la punta y el estado. Tras el reset compara el diff preparado y recupera la punta guardada.</p>
+        </details>
+        <details>
+            <summary>4. Solución razonada</summary>
+            <p>El reset mueve la rama, pero conserva índice y disco. La referencia respaldo permite recuperar B. Reflog registra movimientos locales.</p>
+            <p><strong>Verificación:</strong> Compara log y status antes y después. No uses reset destructivo sobre el curso.</p>
+        </details>
+      </details>
+      <!-- La guía resalta el ejercicio relacionado mediante su ancla; el estudiante elige cuándo abrirlo. -->
+      <div class="lab-exercise-action">
+        <a class="jr-nav-link lab-exercise-next" href="../../../Ejercicios/index.html#ejercicio-12">Ver ejercicio en la guía <span aria-hidden="true">→</span></a>
+      </div>
+    
+            </article>
+        </section>
+        <p id="copy-state" class="lab-copy-status" role="status" aria-atomic="true"></p>
+    </main>
+</body>
+</html>
