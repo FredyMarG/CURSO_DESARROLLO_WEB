@@ -52,27 +52,26 @@
         <!-- Actividad adicional con Git real: se mantiene el evaluador original y se separa la evidencia manual del resultado simulado. -->
         <!-- aria-labelledby toma el nombre de la región del h2 con id reto-autonomo; el evaluador encuentra esta sección para insertar la práctica guiada antes. -->
         <section aria-labelledby="reto-autonomo">
-            <h2 id="reto-autonomo">Reto autónomo · Configuración aislada</h2>
-            <p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p>
-            <p>En dos repositorios temporales fija identidades locales diferentes. Predice el resultado de una consulta con -c user.name=Temporal y sin -c. Entrega origen, alcance y valor de cada caso.</p>
-            <p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p>
+            <h2 id="reto-autonomo">Reto autónomo · Auditoría de dos entornos Git independientes</h2>
+            <p><strong>Objetivo:</strong> resolver el caso con Git real en dos repositorios temporales aislados, sin modificar tu configuración <code>--global</code> ni el curso.</p>
+            <p>Verifica primero <code>git --version</code> y la ruta en <code>PATH</code>. Crea dos carpetas temporales independientes (<code>entorno-personal</code> y <code>entorno-equipo</code>) inicializadas con <code>git init -b main</code>, fija identidades <code>--local</code> diferentes y comprueba el editor efectivo (<code>git var GIT_EDITOR</code>). Predice el resultado de una consulta con <code>git -c user.name=Temporal</code> y sin <code>-c</code>, y revisa si existen llaves previas en <code>~/.ssh</code>.</p>
+            <p><strong>Entrega:</strong> predicción, comandos ejecutados en PowerShell o Git Bash, salida real de <code>--show-scope --show-origin --list</code> y explicación. La comprobación es manual y no altera la nota del simulador.</p>
             <!-- details y summary revelan cada ayuda mediante un control nativo; no requieren JavaScript ni cambian la evaluación. -->
             <details>
                 <summary>Pista conceptual</summary>
-                <p>El origen y el alcance se observan dentro de cada repositorio. Una opción de invocación afecta solo la orden que contiene -c.</p>
+                <p>Cada carpeta con <code>.git</code> tiene su propio <code>.git/config</code>. La opción <code>-c</code> afecta solo a la ejecución que la contiene y no escribe en disco.</p>
             </details>
             <details>
                 <summary>Pista de herramienta</summary>
-                <p><code>git config --show-origin --show-scope user.name</code></p>
+                <p><code>Get-Command git -All</code> / <code>command -v git</code>, <code>git init -b main</code>, <code>git var GIT_EDITOR</code> y <code>git config --show-origin --show-scope --get user.name</code>.</p>
             </details>
             <details>
                 <summary>Pista de procedimiento</summary>
-                <p>Usa git -c user.name=Temporal config --get user.name; luego repite sin -c. Cada repositorio conserva su identidad local.</p>
+                <p>Inicializa ambos entornos con <code>-b main</code>, fija identidades <code>--local</code> distintas, ejecuta <code>git -c user.name=Temporal config --get user.name</code>, repite sin <code>-c</code> y lista <code>~/.ssh</code> sin sobrescribir llaves.</p>
             </details>
             <details>
                 <summary>Solución y criterio de aprobación</summary>
-                <p>La opción -c no escribe configuración; el valor local prevalece sobre el global para user.name. No cambies tu configuración real.</p>
-                <p>Se aprueba cuando las evidencias muestran el resultado y puedes justificarlo sin depender de una secuencia memorizada.</p>
+                <p>La opción <code>-c</code> devuelve <code>Temporal</code> con alcance <code>command</code> sin modificar <code>.git/config</code>; el valor <code>--local</code> prevalece sobre <code>--global</code> en cada entorno de forma independiente. Se aprueba cuando las evidencias muestran rama <code>main</code>, origen/alcance correcto en ambos entornos, comprobación de <code>~/.ssh</code> y <code>--global</code> intacto.</p>
             </details>
         </section>
     </main>

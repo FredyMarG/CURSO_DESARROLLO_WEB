@@ -54,6 +54,25 @@ Un **Sistema de Control de Versiones (VCS)** guarda un historial ordenado de cam
 
 ---
 
+## 3B. Primeros pasos en la terminal (PowerShell y Git Bash)
+
+Antes de ejecutar comandos de Git, necesitas orientarte en la **terminal** (ventana de texto donde escribes órdenes al sistema operativo):
+
+- **Prompt:** texto inicial que muestra tu usuario y la carpeta actual donde se ejecutarán los comandos.
+- **Comandos básicos de orientación (no modifican tus repositorios):**
+  - Ver carpeta actual: `Get-Location` (PowerShell) o `pwd` (Git Bash / Linux / macOS).
+  - Listar archivos y carpetas: `Get-ChildItem` o `ls`.
+  - Entrar o subir de carpeta: `Set-Location carpeta` / `cd carpeta`, y `cd ..` para subir un nivel.
+  - Crear una carpeta nueva: `New-Item -ItemType Directory nombre` (PowerShell) o `mkdir nombre` (Git Bash).
+- **Reglas prácticas para principiantes:**
+  - Si una ruta tiene espacios, enciérrala entre comillas (`"C:\Proyectos\mi curso"`).
+  - Pulsa `Tab` para autocompletar nombres de carpetas y `Ctrl + C` si necesitas cancelar una orden bloqueada.
+- **Anatomía progresiva de un comando Git:**
+  - `git` (programa principal) + `config` (subcomando) + `--global` (bandera larga con doble guion que indica alcance) + `user.name "Tu Nombre"` (clave y valor).
+  - Las banderas cortas usan un guion (`-b main` para indicar rama inicial, `-c clave=valor` para ajuste puntual de un comando).
+
+---
+
 ## 4. Instalación y diagnóstico en la terminal
 
 **PowerShell** y **Git Bash** pueden usar la misma instalación de Git para Windows, pero si existen varias instalaciones o rutas PATH distintas podrían resolver ejecutables diferentes. Comprueba la ruta y la versión en ambas terminales.
@@ -341,3 +360,29 @@ Utiliza el entorno temporal descrito en esta guía. Registra la predicción, com
 Temporal y Equipo A. -c solo afecta esa invocación. Comprueba ámbito y origen. Si Git no puede inferir una identidad al confirmar, configura nombre y correo locales, no credenciales.
 
 Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](https://git-scm.com/docs/git-config).
+
+---
+
+## 15. Reto integrador del Módulo 01: Preparación y auditoría de dos entornos Git independientes
+
+**Objetivo:** demostrar dominio real de instalación, `PATH`, ámbitos, identidad, rama inicial, editor, sobrescritura temporal `-c` y diagnóstico sin tocar tu `--global` ni exigir comandos de módulos posteriores (`add`, `commit`, `push` o `merge`).
+
+**Escenario:** debes preparar dos carpetas temporales independientes (`entorno-personal` y `entorno-equipo`) en tu equipo, auditar qué archivo define cada ajuste y comprobar cómo reacciona Git ante una consulta puntual y una clave inexistente.
+
+### Requisitos verificables
+1. Verifica `git --version` y la ruta del ejecutable (`Get-Command git -All` en PowerShell o `command -v git` en Git Bash).
+2. Crea dos carpetas temporales únicas (`entorno-personal` y `entorno-equipo`), inicializa ambas con rama inicial `main` (`git init -b main`) y comprueba `git symbolic-ref --short HEAD` en cada una.
+3. Configura identidades `--local` distintas en cada repositorio (`user.name` y `user.email` ficticios) sin modificar `--global`.
+4. Audita ambos entornos con `git config --show-scope --show-origin --list` y consulta el editor efectivo con `git var GIT_EDITOR`.
+5. Ejecuta en `entorno-equipo` una consulta puntual con `git -c user.name="Invitado" config --show-scope --show-origin --get user.name`, verifica después que `git config --local --get user.name` sigue intacto y comprueba qué ocurre al consultar una clave inexistente (`git config --get user.inexistente`).
+6. Verifica en `~/.ssh` si existen llaves previas antes de plantear cualquier creación futura.
+
+### Pistas progresivas (4 niveles)
+1. **Nivel 1 · Pista conceptual:** Cada carpeta inicializada con Git tiene su propio archivo `.git/config`; lo que configuras con `--local` en una no afecta a la otra ni a tu usuario global.
+2. **Nivel 2 · Pista de herramienta:** Usa `git init -b main`, `git symbolic-ref --short HEAD`, `git config --local`, `git config --show-scope --show-origin --get`, `git var GIT_EDITOR` y `git -c`.
+3. **Nivel 3 · Pista de procedimiento:** Entra a `entorno-personal`, inicializa y fija identidad local; sal a `entorno-equipo`, repite con otro nombre/correo, lanza `-c` y vuelve a consultar `--local`.
+4. **Nivel 4 · Solución razonada y criterios de aprobación:**
+   - **PowerShell:** crea ambas carpetas con `$env:TEMP` + `[guid]::NewGuid()`, inicializa con `git init -b main`, fija `--local` distinto en cada una y audita con `git config --show-scope --show-origin --list`.
+   - **Git Bash:** crea ambas carpetas con `mktemp -d`, repite la inicialización, configuración `--local` y auditoría.
+   - **Resultados esperados:** `git symbolic-ref --short HEAD` devuelve `main`; `git -c` muestra alcance `command` con `"Invitado"` solo en esa ejecución; `git config --local --get user.name` mantiene la identidad del entorno; consultar una clave inexistente termina con código de salida distinto de `0` sin imprimir valor; y tu `--global` real permanece intacto.
+   - **Relación progresiva:** esta base de configuración prepara el terreno para el [Proyecto 01 · Repositorio personal](../../Proyectos/Fundamentos/01-repositorio-personal/index.html), cuya ejecución completa con `add`, `commit`, ramas y remoto local realizarás al cierre del **Módulo 04**.

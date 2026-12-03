@@ -133,7 +133,7 @@ test('merge conflictivo requiere una resolución y conserva dos padres al confir
 
 test('ejercicios y evaluación aceptan el resultado de cada control y rechazan respuestas vacías', () => {
     assert.equal(Object.keys(cases).length, 16);
-    assert.deepEqual(['fundamentos', 'intermedio', 'final'].map(level => cases[level].fields.length), [5, 5, 7]);
+    assert.deepEqual(['fundamentos', 'intermedio', 'final'].map(level => cases[level].fields.length), [7, 5, 7]);
     for (const exercise of Object.values(cases)) {
         const answers = exercise.fields.map(([, , expected]) => expected);
         assert.ok(evaluate(exercise.fields, answers).every(Boolean));
@@ -532,7 +532,7 @@ test('el paquete offline contiene exactamente los trece apuntes actuales', () =>
     // El paquete generado tiene una asignación fija alrededor de un objeto JSON.
     const bundle = fs.readFileSync(path.join(docs, 'docs-data.js'), 'utf8').trim();
     // Extrae exclusivamente JSON; no ejecuta el JavaScript leído del disco.
-    const map = JSON.parse(bundle.replace(/^window\.DOCS_CONTENT\s*=\s*/, '').replace(/;$/, ''));
+    const map = JSON.parse(bundle.replace(/^\/\*[\s\S]*?\*\/\s*/, '').replace(/^window\.DOCS_CONTENT\s*=\s*/, '').replace(/;$/, ''));
     // Obtiene los nombres reales de los apuntes sin depender del orden del sistema de archivos.
     const files = fs.readdirSync(path.join(docs, 'apuntes')).filter(name => name.endsWith('.md')).sort();
     // Comprueba que cada módulo conserva su guía y que no existen claves huérfanas.

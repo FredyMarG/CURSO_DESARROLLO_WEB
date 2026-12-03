@@ -137,15 +137,21 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         Boolean(get('.course-learning-guide a[href$="/01-repositorio-personal/index.html"]')));
     await go(course + 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html');
     await waitFor('No cargó el ejercicio de configuración', () => get('main form input[type=text]'));
-    const configScopes = [...page().querySelectorAll('main form select')];
-    configScopes[0].value = 'Equipo A';
-    configScopes[1].value = 'local';
-    value('main form input[type=text]', 'git config --get user.name');
+    const configSelects = [...page().querySelectorAll('main form select')];
+    const configInputs = [...page().querySelectorAll('main form input[type=text]')];
+    configSelects[0].value = 'Equipo A';
+    configSelects[1].value = 'local';
+    configSelects[2].value = 'Git rastrea el historial localmente; GitHub aloja remotos en la nube';
+    configSelects[3].value = 'git -c user.name=Temporal config --get user.name';
+    configSelects[4].value = 'Listar ~/.ssh para verificar si ya existen llaves';
+    configInputs[0].value = 'git config --get user.name';
+    configInputs[1].value = 'Get-Command git -All';
+    configInputs[2].value = 'git config --global init.defaultBranch main';
     submit('main form');
-    check('Git: el ejercicio rechaza la consulta que omite el origen', read('main form > [role=status]').includes('2 / 3'));
-    value('main form input[type=text]', 'git config --show-scope --show-origin --get user.name');
+    check('Git: el ejercicio rechaza la consulta que omite el origen', read('main form > [role=status]').includes('7 / 8'));
+    configInputs[0].value = 'git config --show-scope --show-origin --get user.name';
     submit('main form');
-    check('Git: el ejercicio acepta la consulta de origen con ámbito adicional', read('main form > [role=status]').includes('3 / 3'));
+    check('Git: el ejercicio acepta la consulta de origen con ámbito adicional', read('main form > [role=status]').includes('8 / 8'));
     await navigate(() => browser().location.reload());
     check('Git: el ejercicio de configuración recuerda la aprobación',
         read('main form > [role=status]').includes('Ya verificaste este ejercicio'));
@@ -568,7 +574,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     // Usa respuestas independientes del banco de datos para comprobar también la puntuación y las alternativas enseñadas.
     const attempts = {
         fundamentos: ['La versión del índice', 'git diff --staged', 'Las referencias descargadas',
-            ['Crear el archivo', 'Preparar la ruta', 'Confirmar el snapshot'], 'Avance rápido'],
+            ['Crear el archivo', 'Preparar la ruta', 'Confirmar el snapshot'], 'Avance rápido',
+            'La terminal anterior conserva el PATH previo; se comprueba con Get-Command git -All o command -v git',
+            'Temporal y después Equipo'],
         intermedio: ['git add -- titulo.txt', 'Añadir un commit con revert', 'git stash apply',
             ['Revisión del cambio publicado', 'Checks requeridos de la misma revisión'], 'v2.5.0'],
         final: ['git restore --staged -- app.js', 'Hacer fetch e inspeccionar el grafo', 'git ls-files -u',

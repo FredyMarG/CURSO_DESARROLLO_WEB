@@ -28,37 +28,41 @@
                 
       
       
-      <p><strong>Preparación</strong> Ejecuta el bloque de inicio en un repositorio temporal nuevo.</p>
-        <div class="command"><code>git config --show-scope --show-origin --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git -c user.name=Temporal config --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p><strong>Preparación reproducible (PowerShell y Git Bash)</strong> Crea dos entornos temporales aislados sin modificar tu configuración <code>--global</code> ni usar comandos de módulos posteriores.</p>
+        <div class="command"><code>git --version; Get-Command git -All</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git --version; command -v git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git init -b main; git symbolic-ref --short HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.name "Estudiante Lab"; git config --local user.email "lab@ejemplo.local"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --show-scope --show-origin --get user.name; git var GIT_EDITOR</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git -c user.name=Temporal config --show-scope --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git config --local --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, evidencias y transferencia</h2>
-                <p class="lab-result"><strong>Resultado esperado</strong> La consulta temporal muestra Temporal; el valor local sigue siendo Estudiante Lab.</p>
+                <p class="lab-result"><strong>Resultado esperado</strong> La rama inicial es <code>main</code>, la consulta temporal muestra <code>command Temporal</code>, el valor local sigue siendo <code>Estudiante Lab</code> con origen <code>.git/config</code> y <code>--global</code> permanece intacto.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
       <details>
-        <summary>Reto adicional · Configuración temporal</summary>
-        <p>Establece una identidad local ficticia y ejecuta una consulta usando -c con otro nombre. Provoca una consulta de clave inexistente y examina su salida.</p>
+        <summary>Reto integrador · Auditoría de dos entornos Git y diagnóstico de clave inexistente</summary>
+        <p>Prepara dos carpetas temporales independientes (<code>entorno-personal</code> y <code>entorno-equipo</code>) con <code>git init -b main</code> e identidades <code>--local</code> distintas. Audita ambos con <code>--show-scope --show-origin --list</code>, ejecuta una consulta puntual con <code>-c</code>, provoca la consulta de una clave inexistente y comprueba tus llaves en <code>~/.ssh</code> sin sobrescribirlas.</p>
         <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
         <details>
             <summary>1. Pista conceptual</summary>
-            <p>La opción -c configura únicamente una invocación.</p>
+            <p>La opción <code>-c</code> configura únicamente una invocación; cada carpeta <code>.git</code> conserva su propio <code>.git/config</code>.</p>
         </details>
         <details>
             <summary>2. Pista de herramienta</summary>
-            <p><code>git config --local --get user.name; git -c user.name=Temporal config --get user.name</code></p>
+            <p><code>git config --local --get user.name; git -c user.name=Temporal config --get user.name; git config --get user.inexistente</code></p>
         </details>
         <details>
             <summary>3. Pista de procedimiento</summary>
-            <p>Consulta la clave local, repite con -c y consulta después una clave nueva. Anota el código de salida.</p>
+            <p>En PowerShell usa <code>$env:TEMP</code> con <code>[guid]::NewGuid()</code> (y <code>Get-ChildItem "$HOME\.ssh"</code>); en Git Bash usa <code>mktemp -d</code> (y <code>ls -la ~/.ssh</code>). Inicializa ambos entornos, fija identidades distintas, prueba <code>-c</code> y anota el código de salida de la clave inexistente.</p>
         </details>
         <details>
             <summary>4. Solución razonada</summary>
-            <p>La consulta temporal muestra Temporal sin alterar la identidad local. Una clave inexistente no devuelve valor y la consulta --get falla.</p>
-            <p><strong>Verificación:</strong> Comprueba el valor original, el origen y alcance; no alteres la identidad global.</p>
+            <p>La consulta temporal muestra <code>Temporal</code> sin alterar la identidad local. Una clave inexistente no devuelve valor y termina con código de salida <code>1</code>. Ambos entornos conservan identidades independientes sin tocar <code>--global</code>.</p>
+            <p><strong>Verificación:</strong> Comprueba rama <code>main</code>, origen <code>local</code> en <code>.git/config</code>, salida de <code>git var GIT_EDITOR</code> y revisión previa de <code>~/.ssh</code>.</p>
         </details>
       </details>
       <!-- La guía resalta el ejercicio relacionado mediante su ancla; el estudiante elige cuándo abrirlo. -->

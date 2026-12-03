@@ -144,11 +144,11 @@
                 <h2 class="slide-title">Instalar Git y comprobar la terminal</h2>
             </div>
             <div class="glass-card">
-                <p class="m01-intro-text">Antes de crear tu primer repositorio, verifica que Git esté instalado (en Windows puedes usar <strong>PowerShell</strong> o <strong>Git Bash</strong>: ambos ejecutan el mismo binario) y conoce los niveles de configuración.</p>
+                <p class="m01-intro-text">Antes de crear tu primer repositorio, orientate en la terminal (<strong>PowerShell</strong> o <strong>Git Bash</strong>) con <code>Get-Location</code>/<code>pwd</code> (ruta actual), <code>Get-ChildItem</code>/<code>ls</code> (listar) y <code>Set-Location</code>/<code>cd</code> (cambiar carpeta; usa comillas si hay espacios). Verifica que Git esté en el <code>PATH</code> y recuerda la anatomía <code>git &lt;subcomando&gt; --bandera valor</code>.</p>
         <!-- pre conserva espacios y saltos de línea de la terminal; code identifica semánticamente el fragmento, que el navegador muestra sin ejecutar. -->
-        <pre class="code-box"><code># 1. Comprobar versión instalada (PowerShell y Git Bash)
-git --version
-# Diagnóstico de ruta: Get-Command git -All (PowerShell) | command -v git (Bash)
+        <pre class="code-box"><code># 1. Orientación básica y diagnóstico de PATH/versión
+Get-Command git -All   # PowerShell (en Git Bash usa: command -v git)
+git --version          # Ejemplo esperado: git version 2.4x.x
 
 # 2. Niveles de configuración (de menor a mayor prioridad)
 # --system : todo el sistema operativo

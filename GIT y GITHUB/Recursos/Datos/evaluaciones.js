@@ -34,10 +34,20 @@
                     ['Confirmar el snapshot', 'Preparar la ruta', 'Crear el archivo']],
                 // Pregunta 5: identifica integración fast-forward cuando existe ascendencia directa.
                 ['La rama destino es ancestro de la rama entrante. ¿Qué integración mueve el puntero sin crear un commit?', 'select',
-                    'Avance rápido', 'Revert', 'Merge sin avance rápido']
+                    'Avance rápido', 'Revert', 'Merge sin avance rápido'],
+                // Pregunta 6 (Módulo 01): diagnóstico de instalación y PATH en terminal abierta.
+                ['Instalas Git pero una terminal ya abierta no reconoce el comando. ¿Qué ocurre y cómo lo compruebas al abrir una nueva?', 'select',
+                    'La terminal anterior conserva el PATH previo; se comprueba con Get-Command git -All o command -v git',
+                    'Falta crear una cuenta en GitHub antes de ejecutar git --version',
+                    'Hay que ejecutar git init para instalar el binario'],
+                // Pregunta 7 (Módulo 01): precedencia de -c frente a --local y --global sin escribir en disco.
+                ['En un repositorio con user.name=Equipo en --local, ejecutas git -c user.name=Temporal config --get user.name y luego git config --local --get user.name. ¿Qué imprime cada orden?', 'select',
+                    'Temporal y después Equipo',
+                    'Temporal y después Temporal',
+                    'Equipo y después Equipo']
             ],
             // Explicación separada que justifica cada respuesta correcta al abrir el solucionario.
-            solution: 'El commit lee el índice. diff --cached compara ese índice con HEAD. Fetch actualiza referencias descargadas. Crea el archivo, prepara la ruta y confirma. Cuando hay ascendencia directa, el avance rápido mueve la referencia.',
+            solution: 'El commit lee el índice. diff --cached compara ese índice con HEAD. Fetch actualiza referencias descargadas. Crea el archivo, prepara la ruta y confirma. Con ascendencia directa, el avance rápido mueve la referencia. Una terminal abierta conserva el PATH previo (verifica en una nueva con Get-Command git -All o command -v git) y -c aplica solo a esa invocación sin sobrescribir --local.',
             // Evidencia práctica complementaria vinculada al Proyecto 01 en terminal real.
             variant: 'En el proyecto de repositorio personal, guarda la salida de status, log y branch -vv después de publicar en el remoto local.'
         },

@@ -11,7 +11,7 @@
     // Diccionario de casos independientes indexados por el identificador numérico de la ficha (`7`, `8`, `9`, etc.).
     const cases = {
   "7": {
-    "hint": "En repositorios con varios valores, consulta alcance y origen antes de cambiarlo.",
+    "hint": "En repositorios con varios valores, consulta alcance y origen antes de cambiarlo; distingue Git (local) de GitHub (nube) y usa -c solo para una invocación.",
     "fields": [
       [
         "Valor efectivo en repo-a",
@@ -36,10 +36,45 @@
         "git config --show-scope --show-origin --get user.name",
         "git config --show-origin --show-scope --get user.name",
         "git config --show-origin --show-scope user.name"
+      ],
+      [
+        "Diferencia entre Git y GitHub",
+        "select",
+        "Git rastrea el historial localmente; GitHub aloja remotos en la nube",
+        "Git y GitHub son exactamente el mismo programa",
+        "GitHub es necesario para hacer cualquier commit local"
+      ],
+      [
+        "Comando para comprobar la ruta de git en PATH (PowerShell o Bash)",
+        "text",
+        "Get-Command git -All",
+        "command -v git",
+        "which git",
+        "where.exe git"
+      ],
+      [
+        "Comando puntual que NO modifica .git/config ni ~/.gitconfig",
+        "select",
+        "git -c user.name=Temporal config --get user.name",
+        "git config --local user.name Temporal",
+        "git config --global user.name Temporal"
+      ],
+      [
+        "Comando para fijar main como rama inicial global",
+        "text",
+        "git config --global init.defaultBranch main",
+        "git config --global init.defaultbranch main"
+      ],
+      [
+        "Comprobación segura antes de crear una llave SSH",
+        "select",
+        "Listar ~/.ssh para verificar si ya existen llaves",
+        "Ejecutar ssh-keygen directamente sin revisar",
+        "Subir la llave privada a GitHub"
       ]
     ],
-    "solution": "La configuración local prevalece sobre la global para este valor. --show-origin identifica el archivo.",
-    "variant": "Vuelve a predecir el origen en un repositorio sin configuración local."
+    "solution": "La configuración local prevalece sobre la global y --show-origin identifica el archivo. Git funciona localmente y GitHub aloja remotos; Get-Command git -All o command -v git diagnostican PATH; -c aplica solo a una invocación; init.defaultBranch main fija la rama inicial y siempre debes listar ~/.ssh antes de generar llaves.",
+    "variant": "Vuelve a predecir el origen en un repositorio sin configuración local y comprueba git var GIT_EDITOR."
   },
   "8": {
     "hint": "Prepara la validación sin incluir los documentos. Usa la terminal como modelo del índice.",
