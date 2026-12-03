@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>08. Flujo y Display | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="08. Flujo y Display" data-course-path="CSS/Intermedio/08-flujo-y-display/index.html" data-course-progress-key="CSS/Intermedio/08-flujo-y-display/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="08-flujo-y-display.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · INTERMEDIO · 08</span><div class="brand-title"><span>🎨</span><span>Flujo y Display</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="08. Flujo y Display"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 1</span><h1 class="slide-title">08. Flujo y Display</h1></div><div class="glass-card"><p>Comprende el flujo normal, la generación de cajas y el desbordamiento.</p><p>Prerrequisitos: módulos 01–7 y Fundamentos de HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Flujo normal"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2</span><h2 class="slide-title">Flujo normal</h2></div><div class="glass-card"><p>Los bloques se distribuyen en la dirección de bloque y el contenido inline forma líneas. El orden del DOM sigue siendo el orden de lectura.</p></div></section>
+<section class="slide" data-slide="3" data-title="Display"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3</span><h2 class="slide-title">Display</h2></div><div class="glass-card"><p>block genera una caja de bloque; inline participa en una línea; inline-block permite dimensiones manteniendo participación inline. display:none elimina la caja y normalmente su accesibilidad; visibility:hidden conserva espacio.</p></div></section>
+<section class="slide" data-slide="4" data-title="Overflow y dimensiones"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 4</span><h2 class="slide-title">Overflow y dimensiones</h2></div><div class="glass-card"><p>overflow:auto crea desplazamiento cuando hace falta; hidden recorta; clip no crea contenedor desplazable. Comprueba el contenido a distintos tamaños y zoom.</p></div></section>
+<section class="slide" data-slide="5" data-title="Float y texto"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 5</span><h2 class="slide-title">Float y texto</h2></div><div class="glass-card"><p>float permite que texto rodee una caja; clear evita rodear flotantes anteriores. Para maquetación general se estudiarán Flexbox y Grid.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Prueba visible, auto y hidden; amplía el texto y explica qué contenido se pierde.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+.tarjeta {
+  max-width: 18rem; /* Limita la medida de la caja. */
+  max-height: 5rem; /* Provoca una prueba de desbordamiento. */
+  overflow: auto; /* Permite desplazarse cuando el contenido no cabe. */
+  border: 1px solid #075985; /* Hace visible el límite. */
+}
+.tarjeta p {
+  display: block; /* Conserva el flujo de bloques. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot;&gt;&lt;h1&gt;Flujo normal&lt;/h1&gt;&lt;p&gt;Texto de prueba suficientemente largo para observar el desbordamiento al reducir el tamaño de la caja.&lt;/p&gt;&lt;p&gt;Segundo párrafo para comprobar el flujo.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.tarjeta {
+  max-width: 18rem; /* Limita la medida de la caja. */
+  max-height: 5rem; /* Provoca una prueba de desbordamiento. */
+  overflow: auto; /* Permite desplazarse cuando el contenido no cabe. */
+  border: 1px solid #075985; /* Hace visible el límite. */
+}
+.tarjeta p {
+  display: block; /* Conserva el flujo de bloques. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot;&gt;&lt;h1&gt;Flujo normal&lt;/h1&gt;&lt;p&gt;Texto de prueba suficientemente largo para observar el desbordamiento al reducir el tamaño de la caja.&lt;/p&gt;&lt;p&gt;Segundo párrafo para comprobar el flujo.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Ejemplos originales"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 7</span><h2 class="slide-title">Ejemplos originales</h2></div><div class="glass-card"><ul><li><a href="../../Intermedio/03.%20Display/display.html">03. Display · display.html</a></li><li><a href="../../Intermedio/09.%20Overflow/overflow.html">09. Overflow · overflow.html</a></li><li><a href="../../Intermedio/11.%20Control_flujo_texto/control_texto.html">11. Control_flujo_texto · control_texto.html</a></li></ul><p>Compara cada ejemplo con el laboratorio y conserva tus evidencias.</p></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="visibility:hidden conserva la caja en el flujo." data-err="visibility:hidden conserva la caja en el flujo."><div class="quiz-q-title">¿Qué valor oculta una caja conservando su espacio?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">visibility: hidden</button><button type="button" class="quiz-option" data-opt="b">display: none</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

@@ -758,3 +758,8 @@ Integración inicial de tres módulos de Fundamentos CSS con presentaciones, lab
 ## 2026-12-03 · Evaluación de Fundamentos CSS y HTML
 
 Se incorpora evaluación CSS M01–M07 con 11 preguntas, retroalimentación y evidencia práctica manual. Motor compartido, almacenamiento css_assessments separado de html_assessments. Se conecta al índice de evaluaciones, prácticas, registro y M07. Se corrige HTML M05: el verificador exige un h2 no vacío dentro de article y main. Pendiente comprobar CI y navegador, ampliar actividades de Fundamentos y completar Intermedio/Avanzado. No se declara cierre V1.0.
+
+
+## 2026-12-03 · CSS M08–M10 y HTML M06
+
+Integración inicial de flujo, posicionamiento y pseudoselectores con guías offline, laboratorio y autoevaluación; 10 destinos de ejemplos originales comprobados contra el árbol. HTML M06 distingue dimensiones intrínsecas y representación CSS adaptable. Pendiente CI, navegador, prácticas ampliadas y M11–M24. No se certifica cierre.

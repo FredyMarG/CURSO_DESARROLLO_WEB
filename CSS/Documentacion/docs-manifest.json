@@ -35,6 +35,21 @@
     "module": "../Fundamentos/07-fondos-bordes-y-sombras/index.html"
   },
   {
+    "file": "08-flujo-y-display.md",
+    "title": "08. Flujo y Display",
+    "module": "../Intermedio/08-flujo-y-display/index.html"
+  },
+  {
+    "file": "09-posicionamiento.md",
+    "title": "09. Posicionamiento",
+    "module": "../Intermedio/09-posicionamiento/index.html"
+  },
+  {
+    "file": "10-pseudoclases-y-pseudoelementos.md",
+    "title": "10. Pseudoclases y pseudoelementos",
+    "module": "../Intermedio/10-pseudoclases-y-pseudoelementos/index.html"
+  },
+  {
     "file": "CSS.md",
     "title": "Material complementario: Fundamentos de CSS",
     "module": "../Fundamentos/index.html"
