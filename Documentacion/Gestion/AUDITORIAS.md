@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-PED-M04 — Ramas e integración
+
+`5327d72`: precisión de guía, presentación y copia offline; CI #632 y despliegue #398 aprobados. `163499f`: seis ayudas específicas, simulador con avance rápido explícito, rechazo divergente y reinicio; CI #633 y despliegue #399 aprobados. `83cecd5`: laboratorio 05 compara estrategias desde la misma base, proyectos 13 y 14 verifican ascendencia y árboles, proyecto 01 precisa exclusiones, evaluación explica las respuestas M04. Se amplía el generador Bash existente con 12 escenarios de M04 y Fundamentos, incluyendo los seis ejercicios complementarios y el proyecto integrador 01. No se certifica M04 hasta comprobar la ejecución en ambas plataformas y el resto de CI.
+
 ## H-20261203-PED-M03 — Remotos y seguimiento
 
 Auditoría independiente y ejecución de cambios por ChatGPT: M02 aprobado en `1d825e5`, CI #626 y despliegue #392. M03: `cff3b52` ajustó presentación; `f7e4156` alineó guía y documentación offline (CI #628); `1ebf9c4` corrigió simulador, ejercicios y pruebas (CI #629); `76e4267` reforzó laboratorio y proyectos (CI #630 y despliegue #396). Los trabajos Windows, Ubuntu y navegador de #630 finalizaron correctamente. El caso M03 de la evaluación ya exige evidencia de fetch, avance rápido y divergencia. Se añade un generador técnico de pruebas que extrae los bloques publicados de la guía, diapositiva, laboratorio y proyectos 11 y 12; se ejecutará en la matriz existente con configuración aislada y protocolo local. Resultado confirmado: CI #631 sobre `3f33b5f` completada con éxito en los tres trabajos y despliegue #397 exitoso. Registros Windows: Git 2.56.1.windows.1, MINGW64_NT-10.0-26100, cinco líneas OK; Ubuntu Git 2.56.1, cinco líneas OK. Guía, diapositiva 10, laboratorio 04, proyectos 11 y 12 aprobados. Cierre M03 aprobado. [CI #631](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47078766283).

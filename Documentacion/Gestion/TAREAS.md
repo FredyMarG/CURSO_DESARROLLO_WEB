@@ -3,7 +3,7 @@
 ## H-20261203-PED-M04 — Ramas e integración
 
 - [x] Corregir precisión de guía, presentación y documentación offline.
-- [ ] Auditar simulador, ejercicios, laboratorios, proyectos y evaluación.
+- [x] Auditar y corregir simulador, ejercicios, laboratorio 05, proyectos 01, 13 y 14, y solucionario de evaluación (`163499f`, `83cecd5`).
 - [ ] Ejecutar bloques publicados en Bash Windows y Ubuntu; confirmar CI y cierre.
 
 ## H-20261203-PED-M03 — Validación de remotos
