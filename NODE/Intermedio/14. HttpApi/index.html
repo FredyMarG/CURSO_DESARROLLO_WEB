@@ -1,42 +1,40 @@
 <!doctype html>
 <!-- Módulo 15 de Node.js: Servidores HTTP y APIs REST con node:http -->
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Módulo 15: Servidores HTTP y APIs REST en Node.js — node:http, URL/URLSearchParams, lectura de body por chunks, códigos HTTP, CORS y pruebas con fetch()." />
     <title>Servidores HTTP y APIs REST — Presentación Completa | Curso Desarrollo Web</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    
+    
+    
+    
+    
+    
+    
+<link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/node.svg">
+<link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body class="mode-presentation">
+<body class="mode-presentation" data-tech="node" data-course-id="node" data-course-module="14. HTTP y APIs" data-course-path="NODE/Intermedio/14. HttpApi/index.html" data-course-progress-key="NODE/Intermedio/14. HttpApi/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="HTTP Y APIS.md">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
 
     <header class="top-nav">
         <div class="nav-brand">
-            <span class="brand-badge">NODE.JS · HTTP Y APIS REST</span>
+            <span class="brand-badge">NODE.JS · INTERMEDIO · 14</span>
             <div class="brand-title"><span>🌐</span><span>Servidores HTTP y APIs</span></div>
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
             <div class="progress-label" id="slideIndicator">1 / 14</div>
         </div>
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Portal</span></a>
-            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
-            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
-            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
-            <button class="nav-btn" id="btnOverview">▦</button>
-            <button class="nav-btn" id="btnFullscreen">⛶</button>
-        </div>
-    </header>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header>
 
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
@@ -385,18 +383,14 @@ enviarJson(res, status, { error: error.message });</code></pre>
     `&lt;b&gt;estado:&lt;/b&gt; ${parsed.searchParams.get(&#x27;estado&#x27;)}&lt;br&gt;` +
     `&lt;b&gt;limite:&lt;/b&gt; ${Number(parsed.searchParams.get(&#x27;limite&#x27;))}`;
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
             </div>
         </section>
     </main>
 
-    <div class="bottom-controls">
-        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
-        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
-        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
-    </div>
-    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <div data-academy-slide-controls="dots"></div>
+    
 
     <!-- Lógica del simulador interactivo de endpoints REST -->
     <script>
