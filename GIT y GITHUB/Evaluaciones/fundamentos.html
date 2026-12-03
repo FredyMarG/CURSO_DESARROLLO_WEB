@@ -94,7 +94,12 @@
                 <p>Usa <code>git --version</code> y <code>command -v git</code> en Git Bash. Ejecuta <code>git init -b main</code> solo en la carpeta temporal, establece nombre y correo con <code>git config --local</code>, consulta <code>git config --show-scope --show-origin --get user.name</code> y repite con <code>git -c user.name=Temporal config --get user.name</code>. La lectura local posterior conserva el nombre original. El nombre y correo son metadatos, no credenciales. Entrega salidas sin datos personales y confirma que no cambiaste la configuración global.</p>
             </details>
         </article>
-        <p><strong>Aprobación práctica:</strong> demuestra los seis casos con resultados correctos, explica decisiones y corrige cualquier evidencia faltante. Aprobar el cuestionario automático no acredita por sí solo este dominio.</p></section>
+        <article>
+            <h3>7. Auditoría de instantáneas y exclusión (M02)</h3>
+            <p>En Git Bash, crea un repositorio temporal con identidad ficticia. Confirma notas.txt con V1 y legacy.log con datos ficticios. Prepara V2 de notas.txt, escribe V3 sin preparar, añade la regla *.log, retira legacy.log del índice sin borrar el disco y prepara solo .gitignore. Predice las tres versiones y los estados; confirma y demuestra que el historial anterior sigue intacto.</p>
+            <details><summary>Solución de referencia y criterio</summary><p>Antes de confirmar: cat notas.txt muestra V3, git show :notas.txt muestra V2, git show HEAD:notas.txt muestra V1. git status --short --ignored muestra MM en notas.txt, D en la primera columna para legacy.log y A para .gitignore. Tras confirmar, HEAD contiene V2, V3 sigue en disco, legacy.log queda ignorado y git show HEAD~1:legacy.log reproduce el dato ficticio anterior. Entrega ambos diff, los estados antes y después, el contenido de las tres áreas y una justificación.</p></details>
+        </article>
+        <p><strong>Aprobación práctica:</strong> demuestra los siete casos con resultados correctos, explica decisiones y corrige cualquier evidencia faltante. Aprobar el cuestionario automático no acredita por sí solo este dominio.</p></section>
     </main>
 </body>
 </html>
