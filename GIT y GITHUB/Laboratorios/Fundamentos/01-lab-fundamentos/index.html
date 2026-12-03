@@ -28,17 +28,23 @@
                 
       
       
-      <p><strong>Preparación</strong> Escribe un README de ejemplo en la carpeta temporal antes de preparar y vuelve a editarlo después de preparar.</p>
+      <p><strong>Preparación</strong> En una carpeta nueva preparada mediante el enlace anterior, ejecuta cada comando en Git Bash por separado y detente si alguno falla. Compara las dos versiones del README.</p>
+        <div class="command"><code>printf 'Primera versión\n' &gt; README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git status --short</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git add -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git diff --cached --name-status</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>printf 'Segunda edición\n' &gt;&gt; README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git status --short</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git --no-pager diff --staged</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git --no-pager diff</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git commit -m "docs: inicia laboratorio"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git show --stat HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git --no-pager show HEAD:README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>cat README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git status --short</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       
             </article>
             <article class="academy-card-panel">
                 <h2>Comprobaciones, evidencias y transferencia</h2>
-                <p class="lab-result"><strong>Resultado esperado</strong> El commit contiene la versión preparada. La segunda edición queda en el árbol de trabajo.</p>
+                <p class="lab-result"><strong>Resultado esperado</strong> Antes del primer commit aparece AM: archivo nuevo preparado y editado de nuevo. El commit contiene solo la primera versión; cat muestra ambas líneas y status muestra una modificación sin preparar.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
       <details>
