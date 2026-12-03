@@ -564,3 +564,12 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] `IU-013` Completar validación visual, responsive (`320`–`1920` px) y accesibilidad automatizada en Chrome (`1.427/1.427` en `browser-smoke.cjs --git`) y CI sobre `f371ce9` (run `46964751039`, `completed / success`), con verificación de la CI del SHA final de cierre. La comprobación auditiva manual opcional con lector de pantalla real (Narrador/NVDA) queda registrada como verificación manual del propietario fuera de CI. El detalle de las pruebas locales está en [AUDITORIAS.md](AUDITORIAS.md).
 - [x] **Simplificación definitiva V1.0 (`RESOURCES COURSE/`):** consolidados `13` JS en `js/{academy,slides,documentation,portal,docs-data-generator}.js`, `config/{courses.js,catalog.json,coverage-matrix.json}` y `templates/{course,module,documentation,practice}.html`; validado con prueba de reutilización aislada (`academy.test.cjs` FASE 09) y `1.399/1.399` comprobaciones en Chrome.
 - [x] **Cierre oficial de la Infraestructura Universal V1.0:** verificadas las `4` plantillas maestras en `320`–`1920` px (`1.427/1.427` en Chrome), curso temporal aislado sin duplicar CSS/JS, respaldos Git recuperables (`restore-pre-centralizacion`, `restore-pre-separacion`), desacoplamiento respecto a Git, corrección responsive `320 px` en `documentation-template` y auditoría final en [AUDITORIAS.md](AUDITORIAS.md).
+
+## Homologación visual Git–HTML
+
+- [x] Inventariar los 28 módulos y comprobar sus importaciones compartidas.
+- [x] Consolidar tres bloques duplicados de presentación específicos de Git.
+- [x] Incorporar comprobación de equivalencia de estilos en siete resoluciones y actualizar expectativas del fondo.
+- [ ] Obtener resultado real del navegador y corregir discrepancias detectadas, manteniendo el contrato aprobado.
+- [ ] Completar quiz integrado en M06–M15 de HTML y verificar su funcionamiento, sin duplicar el motor.
+- [ ] Verificar equivalencia de prácticas, evaluaciones, documentación, exhibidores y portales; conservar rutas y progreso.
