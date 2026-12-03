@@ -64,6 +64,11 @@ jobs:
         run: node scripts/browser-smoke.cjs --html
         env:
           BROWSER_REPORT: ${{ runner.temp }}/html-browser-report.json
+      # Ejecuta el contrato transversal que solo se activa con ambos indicadores.
+      - name: Homologación visual Git y HTML en siete resoluciones
+        run: node scripts/browser-smoke.cjs --git --html
+        env:
+          BROWSER_REPORT: ${{ runner.temp }}/homologacion-browser-report.json
       - name: Pruebas locales y accesibilidad HTML5 en Chrome
         run: node --test scripts/html-labs.test.cjs
       # Conserva el informe JSON del navegador como artefacto descargable incluso si hay fallos.
@@ -75,4 +80,5 @@ jobs:
           path: |
             ${{ runner.temp }}/git-browser-report.json
             ${{ runner.temp }}/html-browser-report.json
+            ${{ runner.temp }}/homologacion-browser-report.json
           if-no-files-found: warn
