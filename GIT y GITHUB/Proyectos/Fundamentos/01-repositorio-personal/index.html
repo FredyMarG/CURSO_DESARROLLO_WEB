@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../../../../RESOURCES COURSE/css/academy.css">
     <!-- Estilos y lógica del HUD inferior de navegación entre proyectos del curso. -->
     <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <!-- git-course-page aplica el tema oscuro y tipografía estándar del curso. -->
@@ -19,11 +20,8 @@
     <!-- Contenedor principal semántico del proyecto integrador de Fundamentos. -->
     <main class="git-practice">
         <!-- Barra de navegación semántica hacia el índice de proyectos y la evaluación de Fundamentos. -->
-        <nav aria-label="Recursos del proyecto">
-            <a href="../../index.html">🚀 Proyectos</a>
-            <a href="../../../Evaluaciones/fundamentos.html">✅ Evaluación de Fundamentos</a>
-            <a href="../../../Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">📘 Apuntes</a>
-        </nav>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a> <a class="academy-pill-btn" href="../../../Evaluaciones/fundamentos.html">✅ Evaluación de Fundamentos</a></div>
         <!-- Título principal del proyecto. -->
         <h1>Proyecto 01 · Repositorio personal</h1>
         <p><strong>Fundamentos (tras Módulo 04).</strong> Administra un portafolio de archivos de texto con historial local, exclusiones con <code>.gitignore</code>, una rama de documentación e integración en un remoto local de práctica. Solo requiere Git instalado y una terminal (PowerShell o Git Bash); <strong>no requiere conocimientos de HTML, CSS ni JavaScript</strong>.</p>
