@@ -12,6 +12,7 @@
     <!-- Construye la ficha a partir del identificador data-git-exercise y guarda el avance si se superan sus comprobaciones. -->
     <script src="../Recursos/JS/git-exercises.js" defer></script>
     <!-- Comparte la misma interfaz y navegación inferior que los ejercicios. -->
+    <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-course-page academy-practice-ui" data-tech="git">
@@ -21,11 +22,8 @@
         
         <!-- Cabecera común: número, nivel, icono, título y descripción visibles sin JavaScript. -->
         <header class="academy-practice-header">
-            <nav class="academy-practice-menu" aria-label="Recursos de la evaluación">
-            <a href="index.html">✅ Índice de evaluaciones</a>
-            <a href="../Documentacion/index.html?doc=RESOLUCION%20DE%20CONFLICTOS.md">📘 Apuntes</a>
-            <a href="../../index.html?filter=git"><img class="course-nav-icon course-tech-mark" src="../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">Portal Git</a>
-        </nav>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la evaluación"></nav>
+            <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="index.html">✅ Índice de evaluaciones</a></div>
             <span class="academy-exercise-badge">EVALUACIÓN 02 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">📋</span> 02. Evaluación de Intermedio</h1>
             <p class="academy-practice-description">Demuestra que puedes resolver conflictos, recuperar trabajo, organizar el historial y publicar versiones.</p>
