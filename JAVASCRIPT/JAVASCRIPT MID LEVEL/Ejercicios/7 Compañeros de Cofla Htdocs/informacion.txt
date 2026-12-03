@@ -1,4 +1,0 @@
-{
-    "aprobados": 1456,
-    "desaprobados": 34
-}

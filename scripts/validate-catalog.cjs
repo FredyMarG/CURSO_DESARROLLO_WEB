@@ -23,9 +23,7 @@ const LEVELS = {
     'Git y GitHub': 'GIT y GITHUB/',
     'HTML': 'HTML/',
     'CSS': 'CSS/',
-    'JavaScript Junior': 'JAVASCRIPT/JAVASCRIPT JUNIOR LEVEL/',
-    'JavaScript Mid': 'JAVASCRIPT/JAVASCRIPT MID LEVEL/',
-    'JavaScript Master': 'JAVASCRIPT/JAVASCRIPT MASTER LEVEL/',
+    'JavaScript': 'JAVASCRIPT/', // Estructura canónica por niveles.
     'JavaScript Proyectos': 'JAVASCRIPT/Proyectos/'
 };
 
