@@ -1693,6 +1693,15 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         bottomLinks.className = 'jr-nav-right'; // Reutiliza distribución y espaciado.
         appendAcademyDockTitle(bottomModNav, currentModule.title || topicFolder, academyRoot, tech, 'module'); // Identifica el módulo activo con libros.
         fillModuleNavigation(bottomLinks); // Aplica el mismo orden y las mismas rutas.
+        if (tech === 'html' && courseRoot) {
+            const projectsLink = document.createElement('a');
+            projectsLink.className = 'jr-nav-link';
+            projectsLink.href = new URL('Proyectos/index.html', courseRoot).href;
+            setAcademyLaboratoryIcon(projectsLink, academyRoot, 'Índice de proyectos', 'ui-folder.svg');
+            const nextBtn = [...bottomLinks.querySelectorAll('a')].find(a => a.textContent.trim() === 'Siguiente ➡');
+            if (nextBtn) bottomLinks.insertBefore(projectsLink, nextBtn);
+            else bottomLinks.appendChild(projectsLink);
+        }
         for (const link of bottomLinks.querySelectorAll('a')) link.classList.add('academy-hud-btn'); // Comparte los controles de la cápsula inferior.
         bottomModNav.appendChild(bottomLinks); // Añade los enlaces al contenedor inferior.
         shell.appendChild(bottomModNav); // Añade la barra al final del contenedor principal
