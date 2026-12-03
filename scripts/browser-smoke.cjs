@@ -450,6 +450,51 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
     // Los recorridos específicos de navegación, documentación y práctica se ejecutan en la suite Git / HTML.
     if (visitGit) await visitGit({ go, page, browser, frame, check, waitFor, navigate });
     if (visitHtml) await visitHtml({ go, page, browser, frame, check, waitFor, navigate });
+    if (visitHtml) {
+      // Contrasta geometría y tipografía de componentes reales, sin confundir el tema con el diseño.
+      const snapshot = (selector) => {
+        const node = page().querySelector(selector);
+        if (!node) throw new Error('Falta componente: ' + selector);
+        const style = browser().getComputedStyle(node);
+        return ['fontFamily', 'fontSize', 'borderRadius', 'paddingTop', 'paddingLeft', 'gap'].map(key => style[key]);
+      };
+      for (const width of [375, 1366]) {
+        frame.style.width = width + 'px';
+        for (const section of ['index.html', 'Ejercicios/index.html', 'Proyectos/index.html']) {
+          await go('HTML/' + section);
+          const expected = snapshot('.academy-pill-nav .academy-pill-btn');
+          await go('CSS/' + section);
+          check('CSS / HTML: geometría de navegación ' + section + ' a ' + width,
+            JSON.stringify(snapshot('.academy-pill-nav .academy-pill-btn')) === JSON.stringify(expected));
+          check('CSS: tema azul ' + section + ' a ' + width,
+            browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() === '#38bdf8');
+        }
+      }
+      frame.style.width = '1366px';
+      await go('CSS/index.html');
+      const registry = browser().ACADEMY_PORTAL_REGISTRY;
+      const modules = registry.resources.filter(item => item.courseId === 'css' && item.kind === 'module');
+      const projects = registry.activitySequences.css.projects.items;
+      check('CSS: inventario de 24 módulos y 14 proyectos', modules.length === 24 && projects.length === 14);
+      for (const item of modules) {
+        await go(item.href);
+        check('CSS: portada, guía y controles ' + item.title,
+          !!page().querySelector('.slide.active .hero-slide') &&
+          !!page().querySelector('.course-learning-guide') &&
+          !!page().querySelector('[data-academy-slide-controls]'));
+      }
+      for (const item of projects) {
+        await go('CSS/' + item.route);
+        check('CSS: navegación del proyecto ' + item.label,
+          !!page().querySelector('.academy-practice-header') &&
+          !!page().querySelector('.academy-hud') &&
+          browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() === '#38bdf8');
+      }
+      for (const level of ['fundamentos', 'intermedio', 'avanzado']) {
+        await go('CSS/Evaluaciones/' + level + '.html');
+        check('CSS: evaluación ' + level, !!page().querySelector('[data-css-quiz] button[type="submit"]'));
+      }
+    }
     // El servidor de pruebas añade una segunda configuración sin modificar el portal publicado.
     await go('/curso/index.html?fixture=registro&filter=prueba');
     check('Reutilización del portal: filtro de curso generado', page().querySelector('[data-filter="prueba"]').classList.contains('active'));
