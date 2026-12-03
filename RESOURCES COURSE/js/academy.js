@@ -244,6 +244,16 @@ function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios', iconFile =
     link.prepend(mark, ' '); // Sitúa la marca antes de la etiqueta.
 }
 
+// Constructor común de enlaces: conserva el texto, el destino y la clase de cada superficie.
+function createAcademyNavigationLink(href, label, className, title = '') {
+    const link = document.createElement('a'); // Utiliza navegación nativa accesible.
+    link.className = className; // Aplica la apariencia del componente consumidor.
+    link.href = href; // Mantiene rutas locales y parámetros.
+    link.textContent = label; // Nunca interpreta etiquetas como HTML.
+    if (title) link.title = title; // Conserva el nombre del destino cuando se declara.
+    return link;
+}
+
 // Identifica la actividad actual en la cápsula inferior sin duplicar su encabezado principal.
 function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la actividad activa.
     const title = document.createElement('span'); // Crea una etiqueta informativa no interactiva.
@@ -266,10 +276,7 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
             if (following) routes.push([coursePrefix + following, 'Siguiente ➡']); // Omite el extremo final.
             menu.classList.add('academy-practice-menu'); // Mantiene el contenedor común.
             for (const [href, label] of routes) { // Recorre los destinos declarados.
-                const link = document.createElement('a'); // Usa navegación HTML nativa.
-                link.className = 'academy-pill-btn'; // Comparte la apariencia de los centros.
-                link.href = href; // Conserva rutas locales y parámetros de documentación.
-                link.textContent = label; // Inserta texto sin interpretar HTML.
+                const link = createAcademyNavigationLink(href, label, 'academy-pill-btn'); // Comparte el constructor de enlaces.
                 if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, new URL(repoPrefix || './', location.href), document.body.dataset.tech || (decodeURIComponent(location.pathname).includes('/GIT y GITHUB/') ? 'git' : '')); // Usa la marca activa, incluso en simuladores Git antiguos.
                 if (label === '🧪 Laboratorios') setAcademyLaboratoryIcon(link, new URL(repoPrefix || './', location.href)); // Comparte el matraz temático.
                 menu.appendChild(link); // Mantiene el orden de navegación por teclado.
@@ -386,9 +393,7 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
 
     // Crea un enlace HTML con icono SVG local opcional y etiqueta legible.
     const makeLink = (href, text, iconName) => {
-        const a = document.createElement("a"); // Crea el enlace de navegación.
-        a.className = "academy-hud-btn"; // Aplica el estilo de botón compacto del HUD inferior.
-        a.href = href; // Asigna el destino relativo seguro para http:// y file://.
+        const a = createAcademyNavigationLink(href, '', 'academy-hud-btn'); // Comparte el enlace base sin duplicar la etiqueta.
         if (iconName === "ui-lab.svg" || iconName === "ui-folder.svg") { // Los índices de laboratorios y proyectos usan la misma marca temática.
             setAcademyLaboratoryIcon(a, new URL(repoPrefix, location.href), text, iconName); // Conserva la etiqueta del índice.
             return a; // Evita añadir dos veces el texto.
@@ -1936,11 +1941,6 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         }
     }
 
-    // Lee la preferencia del expositor de proyectos para elegir el destino del último proyecto; no modifica el progreso académico.
-    let isGitOnly = false;
-    // sessionStorage puede estar bloqueado en file:// o por políticas de privacidad; en ese caso se conserva el recorrido general.
-    try { isGitOnly = sessionStorage.getItem('cursoProjectScope') === 'git'; } catch (_) {}
-
     // Calcula el elemento anterior y el siguiente dentro de la secuencia elegida.
     let prevItem = curIdx > 0 ? list[curIdx - 1] : null;
     // Solo ofrece Siguiente si la página actual pertenece al catálogo y existe otro elemento después.
@@ -1983,16 +1983,8 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         else element.append(icon, document.createTextNode(clean)); // Resto de iconos antes del texto.
     };
     const makeBtn = (href, text, titleAttr = '') => {
-        // Crea el elemento <a>.
-        const a = document.createElement('a');
-        // Asigna la clase de presentación al enlace nativo; conserva su navegación y su comportamiento por teclado.
-        a.className = 'ej-hud-btn';
-        // Asigna el destino ya codificado.
-        a.href = href;
-        // Inserta el texto visible de forma segura.
+        const a = createAcademyNavigationLink(href, '', 'ej-hud-btn', titleAttr); // Reutiliza el constructor común.
         addNavLabel(a, text); // Conserva texto accesible y usa iconos SVG locales.
-        // Añade atributo title solo cuando se proporciona texto descriptivo.
-        if (titleAttr) a.title = titleAttr;
         // Devuelve el nodo listo para insertar en el contenedor HUD.
         return a;
     };

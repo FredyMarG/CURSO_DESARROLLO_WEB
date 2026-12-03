@@ -596,7 +596,10 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
     const academySource = fs.readFileSync(path.join(root, 'RESOURCES COURSE/js/academy.js'), 'utf8').replace(/\r\n/g, '\n');
     const marker = "/*\n * Adaptador transitorio de actividades Git en el motor central"; // Ejecuta el adaptador real del motor global.
     assert.ok(academySource.includes(marker), 'Falta el adaptador de actividades');
-    const source = registrySource + '\n' + academySource.slice(academySource.indexOf(marker));
+    const linkStart = academySource.indexOf('// Constructor común de enlaces:');
+    const linkEnd = academySource.indexOf('// Identifica la actividad actual', linkStart);
+    assert.ok(linkStart >= 0 && linkEnd > linkStart, 'Falta el constructor común de enlaces');
+    const source = registrySource + '\n' + academySource.slice(linkStart, linkEnd) + '\n' + academySource.slice(academySource.indexOf(marker));
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
     const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
     const numbers = [...exerciseIndex.matchAll(/href="(?:Fundamentos|Intermedio|Avanzado)\/[^"]+\/index\.html"><span class="git-guide-number">(\d{2})\. <\/span>/g)];
