@@ -1,85 +1,86 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="practice">
 <head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tarjeta de Presentación — Proyecto HTML &amp; CSS</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../Proyectos/ejercicios-hud.css" />
-    <script src="../../../Proyectos/ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
-    <style>
-        /* Fondo oscuro HTML5/CSS3 en bloque para apilar el encabezado arriba y las tarjetas debajo */
-        body {
-            background:
-                radial-gradient(circle at 12% 14%, rgba(249, 115, 22, 0.16), transparent 36%),
-                radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.14), transparent 38%),
-                #070a13; /* Fondo oscuro unificado */
-            min-height: 100vh; /* Altura mínima de pantalla */
-            margin: 0; /* Sin márgenes externos */
-            padding: 32px 20px 96px; /* Espacio superior y margen inferior para la cápsula HUD */
-        }
-
-        /* Contenedor flexible que centra las tres tarjetas debajo del encabezado */
-        .cards-stage {
-            max-width: 1020px; /* Ancho alineado con el banner superior */
-            margin: 28px auto 0; /* Separación superior y centrado */
-            display: flex; /* Disposición en fila */
-            justify-content: center; /* Centrado horizontal */
-            align-items: stretch; /* Misma altura visual */
-            gap: 28px; /* Separación uniforme entre tarjetas */
-            flex-wrap: wrap; /* Envuelve en pantallas pequeñas */
-        }
-
-        /* Ajuste de margen para convivir dentro de .cards-stage */
-        .card {
-            margin: 0; /* Anula el margin-top: 50px heredado */
-        }
-
-        /* Avatar circular con borde translúcido */
-        .card_img {
-            width: 104px; /* Ancho fijo */
-            height: 104px; /* Alto fijo */
-            border-radius: 50%; /* Círculo perfecto */
-            object-fit: cover; /* Recorte proporcional */
-            border: 3px solid rgba(255, 255, 255, 0.78); /* Aro blanco suave */
-            margin-bottom: 12px; /* Separación con el nombre */
-        }
-
-        /* Texto descriptivo de cada perfil */
-        .card_content {
-            font-size: 14px; /* Tamaño legible */
-            line-height: 1.55; /* Interlineado cómodo */
-            margin: 12px 0 0; /* Separación superior */
-            text-align: justify; /* Alineación justificada */
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Tarjeta de presentación · Proyecto de Fundamentos CSS</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body data-hud-title="Tarjeta de Presentación" data-hud-desc="Proyecto práctico de Box Model, sombras, border-radius: 50%, jerarquía tipográfica y variantes de color (.card, .red-card, .green-card)." data-hud-back="../../../PROYECTOS/index.html" data-hud-portal="../../../../index.html" data-tech="css">
-    <!-- Escenario centrado para las tarjetas de presentación -->
-    <main class="cards-stage">
-        <article class="card">
-            <img class="card_img" src="https://picsum.photos/seed/card-blue/240" alt="Foto de perfil azul" />
-            <h1 class="card_title">Fredy Martínez</h1>
-            <h2 class="card_subtitle">Desarrollador Frontend</h2>
-            <p class="card_content">Especialista en maquetación semántica con HTML5, diseño responsivo, Box Model y sistemas de componentes reutilizables en CSS3.</p>
-        </article>
-
-        <article class="card red-card">
-            <img class="card_img" src="https://picsum.photos/seed/card-coral/240" alt="Foto de perfil coral" />
-            <h1 class="card_title">Camila Rojas</h1>
-            <h2 class="card_subtitle">Diseñadora UI / UX</h2>
-            <p class="card_content">Enfocada en accesibilidad, contraste tipográfico, jerarquía visual y prototipos interactivos centrados en el usuario.</p>
-        </article>
-
-        <article class="card green-card">
-            <img class="card_img" src="https://picsum.photos/seed/card-green/240" alt="Foto de perfil verde" />
-            <h1 class="card_title">Mateo Silva</h1>
-            <h2 class="card_subtitle">Full Stack JS</h2>
-            <p class="card_content">Construcción de aplicaciones web modernas con JavaScript, APIs REST en Node.js y arquitectura limpia.</p>
-        </article>
-    </main>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Fundamentos/11. Ejercicios/Tarjeta de presentacion/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="fundamentos">PROYECTO · FUNDAMENTOS · CSS</span>
+        <nav class="academy-practice-menu" aria-label="Recursos del proyecto">
+            <a href="../../../index.html">Curso CSS</a>
+            <a href="../../../Proyectos/index.html">Proyectos</a>
+            <a href="../../../Documentacion/index.html">Documentación</a>
+            <a href="../../../Evaluaciones/fundamentos.html">Evaluación</a>
+        </nav>
+        <h1>Tarjeta de presentación</h1>
+        <p class="academy-practice-description">Construye un componente reutilizable con HTML semántico, selectores, cascada, unidades, modelo de caja, tipografía, bordes y sombras (M01–M07).</p>
+    </header>
+    <section class="academy-card-panel" aria-labelledby="demo-title">
+        <h2 id="demo-title">Resultado de referencia</h2>
+        <p>Estas tarjetas usan perfiles ficticios y no necesitan imágenes externas ni JavaScript educativo.</p>
+        <div class="profile-demo">
+            <article class="profile-card">
+                <div class="profile-avatar" aria-hidden="true">AL</div>
+                <h3 class="profile-name">Alex Luna</h3>
+                <p class="profile-role">Desarrollo web</p>
+                <p class="profile-bio">Practica estructura semántica y diseño de componentes.</p>
+            </article>
+            <article class="profile-card profile-card--coral">
+                <div class="profile-avatar" aria-hidden="true">CM</div>
+                <h3 class="profile-name">Cris Mora</h3>
+                <p class="profile-role">Diseño visual</p>
+                <p class="profile-bio">Practica jerarquía tipográfica y contraste.</p>
+            </article>
+            <article class="profile-card profile-card--green">
+                <div class="profile-avatar" aria-hidden="true">ST</div>
+                <h3 class="profile-name">Sam Torres</h3>
+                <p class="profile-role">Contenido web</p>
+                <p class="profile-bio">Practica textos legibles y espaciado coherente.</p>
+            </article>
+        </div>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada</h2>
+        <ol>
+            <li>Crea una carpeta de trabajo propia con index.html y style.css. Enlaza la hoja desde head con link rel="stylesheet".</li>
+            <li>Dentro de main crea un article con h2 para el nombre, un párrafo para el cargo y otro para la descripción. Añade clases reutilizables; no uses id para variantes repetidas.</li>
+            <li>Define una caja con width: 100%, max-width: 20rem, box-sizing: border-box, padding: 1rem y border de 1px. Explica qué área ocupa cada declaración.</li>
+            <li>Centra la caja mediante margin-inline: auto, elige fondo y texto con contraste y añade un radio y una sombra moderada.</li>
+            <li>Usa font-size, font-weight y line-height para jerarquizar la información. Evita fijar la altura del texto.</li>
+            <li>Duplica el article y añade una clase de variante que cambie solamente el fondo y el borde. No copies toda la regla base.</li>
+            <li>Abre con el servidor local, inspecciona Computed y Box Model; comprueba 320px de ancho y zoom al 200%. Corrige cualquier desbordamiento.</li>
+        </ol>
+        <h3>Modalidad semiguiada</h3><p>Crea una tercera variante de color sin repetir el espaciado, añade una descripción de varias líneas y conserva la legibilidad.</p>
+        <h3>Modalidad autónoma</h3><p>Diseña tu propia tarjeta para un perfil ficticio, sin copiar la solución. Justifica la semántica, la elección de unidades y el contraste. No necesitas Flexbox, Grid ni JavaScript todavía.</p>
+        <h3>Pistas progresivas</h3>
+        <details><summary>1. Concepto</summary><p>La tarjeta es una caja; el fondo y el texto pueden cambiar sin modificar su estructura.</p></details>
+        <details><summary>2. Herramienta</summary><p>Compara content-box y border-box mediante el inspector. Usa una clase base y una clase de variante.</p></details>
+        <details><summary>3. Procedimiento</summary><p>Limita el ancho, añade padding y borde, centra con márgenes automáticos y prueba con texto largo. Después modifica únicamente el color de la variante.</p></details>
+        <details><summary>4. Solución explicada</summary><p>Consulta el resultado de referencia y su <a href="style.css">CSS comentado</a>. La clase profile-card establece el componente base; las variantes cambian colores. El HTML usa article para una unidad independiente, un encabezado para el nombre y párrafos para información relacionada. Inspecciona el código fuente y reproduce la estructura en tu propio archivo.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-fundamentos-tarjeta">
+            <p>Marca únicamente lo que hayas comprobado en tu propia implementación.</p>
+            <p><label><input type="checkbox" name="semantica"> HTML semántico y hoja externa.</label></p>
+            <p><label><input type="checkbox" name="caja"> Explico ancho, padding, borde y margen.</label></p>
+            <p><label><input type="checkbox" name="variantes"> Reutilizo la clase base sin duplicar reglas.</label></p>
+            <p><label><input type="checkbox" name="contraste"> Texto legible, contraste y zoom comprobados.</label></p>
+            <p><label><input type="checkbox" name="responsive"> Sin desbordamiento a 320px.</label></p>
+            <label for="card-evidence">Notas, medidas y rutas de capturas</label>
+            <textarea id="card-evidence" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
+</main>
 </body>
 </html>

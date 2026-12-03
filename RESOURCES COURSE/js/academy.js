@@ -397,7 +397,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     };
     const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: registrySeq?.git?.laboratories || [] };
     const htmlSection = ["html","css"].includes(body.dataset.tech)
-        ? (currentRoute.startsWith("Evaluaciones/") ? HTML_HUD_SEQUENCES["Ejercicios/"] : Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1]) || null
+        ? (currentCourse?.projects?.items?.some(item => item.route === currentRoute) ? HTML_HUD_SEQUENCES["Proyectos/"] : currentRoute.startsWith("Evaluaciones/") ? HTML_HUD_SEQUENCES["Ejercicios/"] : Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1]) || null
         : (body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/") ? gitLaboratories : null);
 
     // Permite que un curso nuevo inyecte su propia secuencia sin duplicar este controlador JS.
@@ -417,7 +417,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     const prev = idx > 0 ? sequence[idx - 1] : null; // Paso inmediatamente anterior en el itinerario.
     const courseId = body.dataset.courseId || body.dataset.tech; // Identifica el curso propietario de la actividad.
-    const stage = currentRoute.startsWith('Laboratorios/') ? 'projects' : currentRoute.startsWith('Proyectos/') ? 'nextCourse' : 'laboratories'; // Conecta las etapas sin saltos.
+    const stage = htmlSection === HTML_HUD_SEQUENCES['Proyectos/'] || currentRoute.startsWith('Proyectos/') ? 'nextCourse' : currentRoute.startsWith('Laboratorios/') ? 'projects' : 'laboratories'; // Conecta las etapas sin saltos.
     const next = idx < sequence.length - 1 ? sequence[idx + 1] : window.ACADEMY_PORTAL_REGISTRY?.stageRoute(courseId, stage); // Usa únicamente destinos registrados.
 
     const activityTitle = document.querySelector('main h1')?.textContent.trim() || sequence[idx].label; // Conserva el título visible.
@@ -428,7 +428,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     if (prev) group.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
     const indexIcon = currentRoute.startsWith("Laboratorios/")
         ? "ui-lab.svg"
-        : (currentRoute.startsWith("Proyectos/") ? "ui-folder.svg" : sequence[idx].icon);
+        : (htmlSection === HTML_HUD_SEQUENCES["Proyectos/"] ? "ui-folder.svg" : sequence[idx].icon);
     group.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, indexIcon)); // Acceso al índice configurado.
     if (body.dataset.tech === 'html' && !currentRoute.startsWith('Proyectos/') || body.dataset.tech === 'git' && currentRoute.startsWith('Laboratorios/')) {
         group.appendChild(makeLink(`${coursePrefix}Proyectos/index.html`, "Índice de proyectos", "ui-folder.svg")); // Acceso directo al índice de proyectos HTML.
