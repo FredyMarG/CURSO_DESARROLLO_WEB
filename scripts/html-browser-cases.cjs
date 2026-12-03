@@ -176,6 +176,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
 
     // 6. Comprueba que las cuatro fichas enlacen soluciones con navegación propia.
     await go('HTML/Proyectos/index.html');
+    check('HTML: Portal del curso en exhibición usa su marca tecnológica', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => link.textContent.trim() === 'Portal del curso' && link.querySelector('img.course-tech-mark')?.src.endsWith('/assets/icons/html5.svg')));
     check('HTML: exhibición inicia proyectos sin inventar un curso CSS', Boolean(page().querySelector('[data-exhibition-continuation]')) && [...page().querySelectorAll('[data-exhibition-continuation] a')].some(a => a.textContent.includes('Comenzar proyectos')) && ![...page().querySelectorAll('[data-exhibition-continuation] a')].some(a => a.textContent.includes('Siguiente curso:')));
     const projects = [...page().querySelectorAll('.course-module-grid li > a')]
         .map((link) => new URL(link.href).pathname.slice('/curso/'.length));
