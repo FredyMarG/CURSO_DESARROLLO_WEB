@@ -1206,19 +1206,45 @@
     const shell = document.createElement('div'); // Declara e inicializa variable local
     shell.className = 'jr-app-shell';
 
-    // 1. Barra superior
-    const topNav = document.createElement('nav'); // Declara e inicializa variable local
-    topNav.className = 'jr-top-nav';
-    topNav.innerHTML = `
-        <span class="jr-nav-badge">${meta.badge} · ${topicFolder}</span>
-        <div class="jr-nav-right">
-            <a class="jr-nav-link" href="${meta.portalHref}?filter=${meta.filter}" title="Volver a ${meta.levelLabel}">${meta.levelLabel}</a>
-            <a class="jr-nav-link" href="${meta.docsHref}">📘 Apuntes</a>
-            <a class="jr-nav-link" href="${meta.portalHref}?filter=proyectos">🚀 Proyectos</a>
-            <a class="jr-nav-link primary" href="${meta.portalHref}">🏠 Portal Principal</a>
-        </div>
-    `;
-    shell.appendChild(topNav);
+    // 1. Barra superior: los dos extremos y los cinco destinos comparten un único montaje.
+    const courseHome = currentModule ? new URL("../../index.html", currentPath) : null; // Resuelve el índice del curso desde la carpeta del módulo.
+    const courseRoot = courseHome ? new URL("./", courseHome) : null; // Conserva el prefijo de publicación y file://.
+    const sequence = currentModule ? registeredModules.filter(item => item.courseId === currentModule.courseId) : []; // Evita saltar entre cursos.
+    const moduleIndex = sequence.indexOf(currentModule); // Determina la posición real dentro del itinerario.
+    const previous = moduleIndex > 0 ? sequence[moduleIndex - 1] : null; // Omite el anterior en el primer módulo.
+    const following = moduleIndex >= 0 ? sequence[moduleIndex + 1] : null; // Omite el siguiente en el último módulo.
+
+    function fillModuleNavigation(container) { // Reutiliza exactamente el mismo orden arriba y abajo.
+        const appendLink = (href, label, title = label, primary = false) => { // Construye un enlace sin interpolar HTML.
+            const link = document.createElement('a'); // Conserva navegación nativa por teclado.
+            link.className = primary ? 'jr-nav-link primary' : 'jr-nav-link'; // Mantiene las clases visuales aprobadas.
+            link.href = href; // Asigna el destino local.
+            link.textContent = label; // Inserta el nombre visible como texto seguro.
+            link.title = title; // Explica el destino cuando corresponde.
+            container.appendChild(link); // Respeta el orden de inserción.
+        };
+        if (previous) appendLink(new URL(previous.href, academyRoot).href, '⬅ Anterior', previous.title); // Extremo izquierdo, cuando existe.
+        appendLink(meta.portalHref, '🏠 Portal principal', 'Portal principal', true); // Primer destino general.
+        if (courseHome) appendLink(courseHome.href, '📚 Portal del curso', course?.title || 'Portal del curso'); // Índice real, no un filtro del portal.
+        appendLink(meta.docsHref, '📘 Documentación'); // Conserva la guía específica del módulo.
+        if (courseRoot) { // Las plantillas de demostración no inventan rutas de actividades.
+            appendLink(new URL('Ejercicios/index.html', courseRoot).href, '🧩 Ejercicios'); // Centro de ejercicios del curso.
+            appendLink(new URL('Laboratorios/index.html', courseRoot).href, '🧪 Laboratorios'); // Centro de laboratorios del curso.
+        }
+        if (following) appendLink(new URL(following.href, academyRoot).href, 'Siguiente ➡', following.title); // Extremo derecho, cuando existe.
+    }
+
+    const topNav = document.createElement('nav'); // Crea la región de navegación superior.
+    topNav.className = 'jr-top-nav'; // Reutiliza el diseño común.
+    topNav.setAttribute('aria-label', 'Navegación superior del módulo'); // Distingue la región para tecnologías asistivas.
+    const navBadge = document.createElement('span'); // Conserva la identificación del módulo.
+    navBadge.className = 'jr-nav-badge'; // Aplica la insignia compartida.
+    navBadge.textContent = meta.badge + ' · ' + topicFolder; // Evita interpretar títulos como HTML.
+    const navLinks = document.createElement('div'); // Agrupa los enlaces de navegación.
+    navLinks.className = 'jr-nav-right'; // Conserva el comportamiento responsive existente.
+    fillModuleNavigation(navLinks); // Monta la secuencia central.
+    topNav.append(navBadge, navLinks); // Compone la barra superior.
+    shell.appendChild(topNav); // Inserta la cabecera antes del contenido.
 
     // 2. Cabecera .jr-hero (usa textContent para no interpretar etiquetas literales como <iframe> o <form>)
     const hero = document.createElement('header'); // Declara e inicializa variable local
@@ -1564,39 +1590,15 @@
         logBox.innerHTML = ''; // Actualiza contenido en el DOM
     });
 
-    // Cada vista registrada navega solo entre módulos del mismo curso.
-    if (currentModule) {
-        const sequence = registeredModules.filter(item => item.courseId === currentModule.courseId); // Conserva los cambios de nivel del mismo curso.
-        const index = sequence.indexOf(currentModule); // Ubica el módulo dentro de su itinerario.
-        const target = item => item ? { href: new URL(item.href, academyRoot).href, label: item.title } : null; // Resuelve destinos y omite extremos.
-        const prevTarget = target(sequence[index - 1]); // En el primer módulo no hay anterior.
-        const nextTarget = target(sequence[index + 1]); // En el último módulo no hay siguiente.
-
-        // Helper reutilizable para crear enlaces de navegación uniformes en barra superior e inferior
-        const makeNavLink = (href, text) => {
-            const a = document.createElement('a'); // Crea elemento <a>
-            a.className = 'jr-nav-link'; // Aplica clase unificada de navegación
-            a.href = href; // Asigna URL de destino
-            a.textContent = text; // Inserta texto seguro sin interpretar HTML
-            return a; // Retorna el enlace construido
-        };
-
-        const navRightEl = topNav.querySelector('.jr-nav-right'); // Contenedor derecho de la barra superior
-        const firstNavLink = navRightEl?.querySelector('.jr-nav-link') || null; // Punto de inserción antes de los botones globales
-        if (prevTarget && navRightEl) navRightEl.insertBefore(makeNavLink(prevTarget.href, `⬅ ${prevTarget.label}`), navRightEl.querySelector('.jr-nav-link')); // Acceso al módulo anterior
-        if (nextTarget && navRightEl) navRightEl.appendChild(makeNavLink(nextTarget.href, `${nextTarget.label} ➡`)); // Acceso al módulo siguiente
-        // Creamos también una barra inferior cómoda al terminar la lección
-        const bottomModNav = document.createElement('nav'); // Crea barra inferior de módulos
-        bottomModNav.setAttribute('aria-label', 'Navegación entre módulos'); // Identifica la región para navegación asistida.
-        bottomModNav.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:14px 18px;background:rgba(15,23,42,0.75);border:1px solid rgba(255,255,255,0.1);border-radius:14px;'; // Estilos en línea
-        bottomModNav.innerHTML = `
-            ${prevTarget ? `<a class="jr-nav-link" href="${prevTarget.href}">⬅ Anterior: ${prevTarget.label}</a>` : '<span></span>'}
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a class="jr-nav-link" href="${meta.portalHref}?filter=${meta.filter}">${meta.levelLabel}</a>
-                <a class="jr-nav-link" href="${meta.docsHref}">📘 Ver Apuntes</a>
-            </div>
-            ${nextTarget ? `<a class="jr-nav-link primary" href="${nextTarget.href}">Siguiente: ${nextTarget.label} ➡</a>` : '<span></span>'}
-        `; // Inserta enlaces inferior anterior, nivel, apuntes y siguiente
+    // Repite la navegación central al final de la lección sin duplicar los enlaces.
+    if (currentModule) { // Solo los módulos registrados tienen navegación inferior.
+        const bottomModNav = document.createElement('nav'); // Crea una segunda región navegable.
+        bottomModNav.className = 'jr-top-nav'; // Comparte el estilo de la cabecera.
+        bottomModNav.setAttribute('aria-label', 'Navegación entre módulos'); // Identifica la región inferior.
+        const bottomLinks = document.createElement('div'); // Agrupa los mismos destinos.
+        bottomLinks.className = 'jr-nav-right'; // Reutiliza distribución y espaciado.
+        fillModuleNavigation(bottomLinks); // Aplica el mismo orden y las mismas rutas.
+        bottomModNav.appendChild(bottomLinks); // Añade los enlaces al contenedor inferior.
         shell.appendChild(bottomModNav); // Añade la barra al final del contenedor principal
     }
 
