@@ -427,6 +427,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Portafolio práctico de Git: simulador terminal, resolución de conflictos y flujo GitHub.",
     href: "GIT y GITHUB/Proyectos/index.html",
+    exhibition: {"badge":"GIT Y GITHUB · 8 PROYECTOS · FLUJOS Y CALIDAD","description":"Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas .gitignore y Conventional Commits con SemVer."}, // Cabecera específica del curso.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -436,6 +437,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Administra un portafolio local con .gitignore, rama de documentación, merge --ff-only y remoto local.",
     href: "GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html",
+    exhibition: {"level":"fundamentos","label":"Fundamentos","description":"Administra un portafolio local con .gitignore, rama de documentación, merge --ff-only y remoto local.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -445,6 +447,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Prueba reglas .gitignore en vivo y calcula el impacto SemVer de tus Conventional Commits.",
     href: "GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html",
+    exhibition: {"level":"intermedio","label":"Intermedio","description":"Comprueba qué archivos se excluyen y cómo los mensajes de commit determinan el versionado SemVer.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -454,6 +457,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Carriles visuales de main, develop, feature/*, release/* y hotfix/* con tags SemVer.",
     href: "GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html",
+    exhibition: {"level":"intermedio","label":"Intermedio","description":"Coordina carriles visuales entre main, develop, feature/*, release/* y hotfix/* con tags SemVer.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -463,6 +467,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Simula issues, revisión por roles, verificación de CI y protección antes de integrar.",
     href: "GIT y GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html",
+    exhibition: {"level":"intermedio","label":"Intermedio","description":"Distribuye responsabilidades entre roles y completa el ciclo de revisión de un Pull Request.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -472,6 +477,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Diagnostica y recupera cambios, referencias e integraciones con evidencia inicial y final.",
     href: "GIT y GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html",
+    exhibition: {"level":"avanzado","label":"Avanzado","description":"Investiga incidentes, compara el estado de las referencias y recupera trabajo perdido con Git.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Avanzado/05-git-rescue-center/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Avanzado/05-git-rescue-center/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -481,6 +487,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Simulador GitHub Flow + SemVer y generador de .gitignore + README.md para tus repos.",
     href: "GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html",
+    exhibition: {"level":"avanzado","label":"Avanzado","description":"Sintetiza ramas, revisión, CI y SemVer para publicar una versión y practicar un hotfix o rollback.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -489,7 +496,8 @@ const resources = [
     title: "07. Auditoría de integración continua", // Identifica la actividad en el portal y buscador.
     tag: "Proyecto Git", // Comunica tecnología y nivel.
     desc: "Reproduce y corrige fallos de validación por commit.", // Resume la competencia que se practica.
-    href: "GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html", // Destino relativo válido también sin conexión.
+    href: "GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html",
+    exhibition: {"level":"avanzado","label":"Avanzado","description":"Diagnostica una validación fallida de CI y asocia cada evidencia real al commit comprobado.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales. // Destino relativo válido también sin conexión.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -498,7 +506,8 @@ const resources = [
     title: "08. Mantenimiento de múltiples versiones", // Identifica la actividad en el portal y buscador.
     tag: "Proyecto Git", // Comunica tecnología y nivel.
     desc: "Conserva ramas de mantenimiento y traslada correcciones selectivas.", // Resume la competencia que se practica.
-    href: "GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html", // Destino relativo válido también sin conexión.
+    href: "GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html",
+    exhibition: {"level":"avanzado","label":"Avanzado","description":"Mantén dos líneas de versión paralelas y traslada una corrección selectiva sin mezclar cambios incompatibles.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales. // Destino relativo válido también sin conexión.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -912,6 +921,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Explora los cuatro proyectos, sus demostraciones, guías y soluciones en HTML puro.",
     href: "HTML/Proyectos/index.html",
+    exhibition: {"badge":"HTML5 · 4 PROYECTOS · MODALIDAD GUIADA, SEMIGUIADA Y AUTÓNOMA","description":"Explora los cuatro proyectos integradores, consulta su guía y rúbrica, y compara la demostración con estilo con el código HTML puro. Construye tu propio portafolio mediante las modalidades guiada, semiguiada y autónoma."}, // Cabecera específica del curso.
   },
   {
     courseId: "html",
@@ -921,6 +931,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Sitio multipágina semántico de presentación personal con navegación, textos y listas.",
     href: "HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/index.html",
+    exhibition: {"level":"fundamentos","label":"Fundamentos","description":"Sitio multipágina semántico con textos, listas y navegación relativa (M01–M05).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Fundamentos/01-sitio-informativo-personal"},{"label":"HTML puro","href":"HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Fundamentos/01-sitio-informativo-personal/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "html",
@@ -930,6 +941,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Portal con galería, audio/vídeo accesibles, tablas de horarios y formulario nativo.",
     href: "HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html",
+    exhibition: {"level":"intermedio","label":"Intermedio","description":"Galería, audio/vídeo accesibles, tablas de horarios y formulario nativo (M06–M10).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Intermedio/02-portal-academico-multimedia-y-formularios"},{"label":"HTML puro","href":"HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "html",
@@ -939,6 +951,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Portal optimizado con acordeones nativos, WCAG AA, Open Graph e imágenes responsivas.",
     href: "HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html",
+    exhibition: {"level":"avanzado","label":"Avanzado","description":"Interacción nativa, auditoría WCAG, Open Graph e imágenes responsivas (M11–M14).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/03-portal-documental-accesible-y-seo"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/03-portal-documental-accesible-y-seo/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
   {
     courseId: "html",
@@ -948,6 +961,7 @@ const resources = [
     tag: "Proyecto HTML",
     desc: "Sitio web multipágina completo en HTML puro, validado y listo para el futuro curso CSS.",
     href: "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
+    exhibition: {"level":"avanzado","label":"Integrador Final","description":"Sitio multipágina completo en HTML puro, validado y preparado para el futuro curso CSS (M01–M15).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/04-proyecto-integrador-final-html"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
 ];
 // Configuración de navegación visible; registra los cursos activos.
