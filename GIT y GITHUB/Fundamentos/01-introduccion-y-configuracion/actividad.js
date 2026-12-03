@@ -1,6 +1,6 @@
 /*
  * Módulo 01 — Introducción y configuración (Simulador interactivo de configuración Git)
- * Propósito: validar entradas del estudiante y generar comandos seguros de configuración Git para Bash o PowerShell,
+ * Propósito: validar entradas del estudiante y generar comandos seguros de configuración Git para Git Bash,
  *   separando los comandos obligatorios de configuración de la generación opcional de llaves SSH.
  * Responsabilidades:
  *   1. Validar sin alterar silenciosamente el nombre ni el correo (rechazar vacíos, saltos de línea,
@@ -8,18 +8,18 @@
  *   2. Diferenciar ejemplos pedagógicos iniciales de comandos personalizados válidos, y bloquear la
  *      generación de comandos ejecutables cuando exista algún dato inválido.
  *   3. Diferenciar seguridad en el navegador (textContent evita XSS en el DOM) de seguridad en terminal
- *      (validación estricta y escapado literal específico para Bash o PowerShell).
- * Entradas: identidad, rama inicial y terminal seleccionada; salidas: texto de comandos y diagnósticos.
+ *      (validación estricta y escapado literal específico para Git Bash).
+ * Entradas: identidad, rama inicial y terminal Git Bash; salidas: texto de comandos y diagnósticos.
  * Flujo: validar, elegir el escapado, construir cadenas y actualizar el DOM en cada evento input.
  * Límites: no ejecuta Git, no verifica cuentas de correo ni cambia archivos de configuración.
- * Dependencias: #gitName, #gitEmail, #gitBranch, #gitShell, #gitCfgOut, #gitSshOut y #gitCfgWarn en index.html.
+ * Dependencias: #gitName, #gitEmail, #gitBranch, #gitCfgOut, #gitSshOut y #gitCfgWarn en index.html.
  */
 (function (alcanceGlobal) {
     // Lista blanca estricta de ramas iniciales aceptadas por el simulador.
     const RAMAS_PERMITIDAS = new Set(['main', 'master']);
 
     // Lista blanca estricta de intérpretes de terminal soportados.
-    const TERMINALES_PERMITIDAS = new Set(['bash', 'powershell']);
+    const TERMINALES_PERMITIDAS = new Set(['bash']);
 
     // Valores iniciales usados como ejemplo pedagógico precargado en el formulario.
     const EJEMPLO_POR_DEFECTO = {
@@ -30,7 +30,7 @@
     // Detecta caracteres de control ASCII (saltos de línea, retorno de carro, tabulaciones o carácter nulo).
     const PATRON_CONTROL = /[\r\n\t\0\x00-\x1F\x7F]/;
 
-    // Detecta comillas tipográficas Unicode que PowerShell interpreta como delimitadores de cadena.
+    // Detecta comillas tipográficas Unicode para evitar confusiones al copiar comandos.
     const PATRON_COMILLAS_TIPOGRAFICAS = /[\u2018-\u201F]/;
 
     // Valida formato básico de correo electrónico sin espacios, controles, comillas ni metacaracteres de shell.
@@ -58,9 +58,9 @@
             // Devuelve el fallo de nombre para que el generador descarte una cadena que Git podría interpretar como opción.
             return { valido: false, valor: '', error: 'El nombre no debe comenzar con un guion ("-") para evitar inyección de opciones.' };
         }
-        // Rechaza comillas tipográficas (‘ ’ “ ”) porque PowerShell las trata como delimitadores de cadena.
+        // Rechaza comillas tipográficas (‘ ’ “ ”) para mantener ejemplos con delimitadores rectos.
         if (PATRON_COMILLAS_TIPOGRAFICAS.test(textoOriginal)) {
-            // Orienta hacia delimitadores que las dos consolas del simulador interpretan de forma predecible.
+            // Orienta hacia delimitadores que Git Bash interpreta de forma predecible.
             return { valido: false, valor: '', error: 'Usa comillas rectas estándar en lugar de comillas tipográficas en el nombre.' };
         }
 
@@ -106,11 +106,6 @@
         return `'${String(textoLiteral).replace(/'/g, `'\\''`)}'`;
     }
 
-    // Escapa un argumento para encerrarlo literalmente entre comillas simples en Windows PowerShell.
-    function escaparParaPowerShell(textoLiteral) {
-        // Dentro de '...' en PowerShell no se expanden variables $var y una comilla simple literal se representa como ''.
-        return `'${String(textoLiteral).replace(/'/g, "''")}'`;
-    }
 
     // Construye los comandos de configuración y el bloque opcional separado de SSH solo si las entradas son válidas.
     function construirComandosGit(datosEntrada) {
@@ -147,7 +142,7 @@
         // El escapado depende del intérprete: no se puede asumir Bash ante un valor desconocido.
         if (!TERMINALES_PERMITIDAS.has(terminalSolicitada)) {
             // Añade el diagnóstico a la misma colección que los demás errores del formulario.
-            errores.push('Selecciona una terminal válida (Git Bash o Windows PowerShell).');
+            errores.push('La terminal de este curso es Git Bash.');
         }
 
         // Si existe cualquier error, NO genera comandos ejecutables y devuelve un aviso claro.
@@ -169,7 +164,7 @@
             estadoCorreo.valor === EJEMPLO_POR_DEFECTO.correo;
 
         // Selecciona la función de escapado literal acorde al intérprete de terminal activo.
-        const citar = terminalSeguro === 'powershell' ? escaparParaPowerShell : escaparParaBash;
+        const citar = escaparParaBash;
 
         // Etiqueta explícita para distinguir el ejemplo pedagógico de comandos personalizados válidos.
         const encabezado = esEjemplo
@@ -186,7 +181,7 @@
         const cmdVerificar = 'git config --show-scope --show-origin --list';
 
         // Construye por separado el bloque opcional de llave SSH con advertencia previa obligatoria.
-        const comandoListarSsh = terminalSeguro === 'powershell' ? 'Get-ChildItem "$HOME\\.ssh"' : 'ls -la ~/.ssh';
+        const comandoListarSsh = 'ls -la ~/.ssh';
         // Agrupa los pasos SSH aparte de la configuración requerida para que el estudiante pueda posponerlos.
         const textoSshOpcional = [
             '# [Opcional — solo si decides usar SSH en Módulo 03]',
@@ -215,8 +210,7 @@
             construirComandosGit,
             validarNombreUsuario,
             validarCorreoUsuario,
-            escaparParaBash,
-            escaparParaPowerShell
+            escaparParaBash
         };
     }
 
@@ -232,8 +226,6 @@
     const inputCorreo = document.getElementById('gitEmail');
     // Conecta selectRama con el control gitBranch para leer o actualizar la vista.
     const selectRama = document.getElementById('gitBranch');
-    // Conecta selectTerminal con el control gitShell para leer o actualizar la vista.
-    const selectTerminal = document.getElementById('gitShell');
     // Conecta salidaComandos con el control gitCfgOut para leer o actualizar la vista.
     const salidaComandos = document.getElementById('gitCfgOut');
     // Conecta salidaSshOpcional con el control gitSshOut para leer o actualizar la vista.
@@ -254,12 +246,12 @@
             nombre: inputNombre.value,
             correo: inputCorreo.value,
             rama: selectRama.value,
-            terminal: selectTerminal ? selectTerminal.value : 'bash'
+            terminal: 'bash'
         });
 
         // Seguridad del DOM (navegador): textContent evita interpretar HTML/scripts (previene XSS).
-        // Seguridad de terminal (shell): validarNombreUsuario/validarCorreoUsuario + escaparParaBash/PowerShell
-        // protegen la línea de comando al copiar y pegar en PowerShell o Bash.
+        // Seguridad de terminal (shell): validarNombreUsuario/validarCorreoUsuario + escaparParaBash
+        // protegen la línea de comando al copiar y pegar en Git Bash.
         salidaComandos.textContent = resultado.textoComandos;
 
         // Actualiza por separado el bloque opcional de SSH si existe en el DOM.
@@ -279,13 +271,13 @@
                 alertaValidacion.textContent = 'Mostrando ejemplo pedagógico inicial. Escribe tu nombre y correo reales para generar tus comandos personalizados.';
             } else {
                 // Confirma que la vista contiene comandos personalizados con argumentos escapados.
-                alertaValidacion.textContent = 'Entradas válidas: comandos personalizados generados con escapado literal. Modifican la configuración global; practica solo en un repositorio temporal.';
+                alertaValidacion.textContent = 'Entradas válidas: comandos personalizados generados con escapado literal. Estos comandos modifican tu configuración global incluso dentro de una carpeta temporal. Para practicar utiliza exclusivamente --local, como en el laboratorio.';
             }
         }
     }
 
     // Registra el evento 'input' en cada control existente para actualizar la salida en tiempo real.
-    [inputNombre, inputCorreo, selectRama, selectTerminal]
+    [inputNombre, inputCorreo, selectRama]
         .filter(Boolean)
         .forEach((controlFormulario) => controlFormulario.addEventListener('input', actualizarVistaComandos));
 
