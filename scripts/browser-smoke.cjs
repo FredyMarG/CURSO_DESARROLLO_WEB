@@ -291,7 +291,12 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
     await waitFor('El catálogo no se restauró al limpiar el buscador', () => links().length === total);
     for (const [filter, matches] of [
       ['ejercicios', cards => cards.every(link => /\/ejercicios\/|\/(?:GIT y GITHUB|HTML|CSS)\/Evaluaciones\//i.test(linkPath(link)))],
-      ['proyectos', cards => cards.every(link => /\/(?:GIT y GITHUB|HTML|CSS)\/(?:Proyectos|Laboratorios)\//i.test(linkPath(link)))],
+      ['proyectos', cards => {
+        // Comprueba la categoría del catálogo, incluso para proyectos con rutas históricas.
+        const resources = browser().ACADEMY_PORTAL_REGISTRY.resources;
+        const allowed = resources.filter(item => item.cat === 'proyectos').map(item => '/' + item.href);
+        return cards.every(link => allowed.some(href => linkPath(link).endsWith(href)));
+      }],
       ['git', cards => cards.every(link => linkPath(link).includes('/GIT y GITHUB/'))],
     ]) {
       page().querySelector('[data-filter="' + filter + '"]').click();

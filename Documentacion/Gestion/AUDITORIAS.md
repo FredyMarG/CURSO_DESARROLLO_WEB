@@ -1679,3 +1679,8 @@ Se homologaron los siete módulos curriculares (04cc8b4) y nueve ejemplos histó
 ## 2026-12-03 · Proyecto Fundamentos CSS: tarjeta de presentación
 
 Se sustituye HUD histórico y estilos duplicados por la plantilla de práctica, con el CSS educativo en la hoja existente. Se retiran dependencias de imágenes externas y se evita Flexbox/Grid antes de Intermedio. Se añade construcción guiada, semiguiada, autónoma, cuatro pistas y evidencia persistente mediante motor común. Se registra el proyecto en la exhibición y la secuencia, respetando su ruta original. El motor reconoce proyectos registrados aunque su ruta histórica no comience por Proyectos/. Pendiente integrar restantes proyectos y validar CI/navegador. No se eliminan archivos físicos todavía.
+
+
+## 2026-12-03 · Regresión de catálogo de proyectos CSS
+
+CI 47172428015: academy.test falla por título sin numeración; browser-smoke falla porque el filtro de proyectos utiliza una expresión de rutas que excluye la tarjeta registrada bajo Fundamentos. Corrección: numeración 01 uniforme en catálogo, secuencia, exhibición, título y h1. La prueba del filtro comprueba ahora la pertenencia a la categoría proyectos en el registro real; no acepta rutas arbitrarias ni omite la prueba. Se conserva la ubicación histórica sin duplicar archivos. Pendiente ejecución de CI posterior.
