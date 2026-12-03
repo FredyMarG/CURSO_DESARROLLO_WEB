@@ -1,41 +1,94 @@
 <!doctype html>
-<!-- Índice de evaluaciones de CSS por nivel (01–07, 08–14, 15–24). -->
-<html lang="es" data-academy-view="course-index">
+<!-- Centro de evaluaciones por nivel del curso CSS3. -->
+<html lang="es" data-academy-view="assessment-compact">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Evaluaciones — CSS</title>
-    <link rel="icon" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css">
-<script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
-<script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evaluaciones de CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <body class="course-page" data-tech="css" data-course-id="css">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
     <main class="academy-portal-main">
         <header class="course-surface">
             <div class="academy-topbar">
-                <span class="academy-badge">CSS · EVALUACIONES</span>
-                <nav class="academy-pill-nav" aria-label="Recursos de CSS">
-                    <a class="academy-pill-btn" href="../../index.html?filter=css">Portal principal</a>
+                <span class="academy-badge">EVALUACIONES · CSS3</span>
+                <nav class="academy-pill-nav" aria-label="Navegación del curso">
+                    <a class="academy-pill-btn" href="../../index.html?filter=css"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Portal CSS</a>
                     <a class="academy-pill-btn" href="../index.html">Curso CSS</a>
-                    <a class="academy-pill-btn" href="../Documentacion/index.html">Apuntes</a>
-                    <a class="academy-pill-btn" href="../Ejercicios/index.html">Ejercicios</a>
-                    <a class="academy-pill-btn" href="../Laboratorios/index.html">Laboratorios</a>
-                    <a class="academy-pill-btn" href="../Proyectos/index.html">Proyectos</a>
+                    <a class="academy-pill-btn" href="../Documentacion/index.html">📘 Apuntes</a>
+                    <a class="academy-pill-btn" href="../Ejercicios/index.html">🧩 Ejercicios</a>
+                    <a class="academy-pill-btn" href="../Laboratorios/index.html">🧪 Laboratorios</a>
+                    <a class="academy-pill-btn" href="../Proyectos/index.html">🚀 Proyectos</a>
                 </nav>
             </div>
             <div class="academy-hero">
-                <h1 class="academy-card-title">Evaluaciones de CSS</h1>
-                <p class="academy-card-description">Acreditación por niveles basada en evidencias prácticas sobre el portafolio heredado de HTML.</p>
+                <div class="academy-card-heading">
+                    <h1 class="academy-card-title">Evaluaciones integrales por nivel</h1>
+                    <span class="academy-card-label" data-level="fundamentos">Evaluación</span>
+                </div>
+                <p class="academy-hero-lead academy-card-description">Comprueba tu comprensión conceptual, diagnóstico de estilos, resolución de problemas de maquetación y aplicación práctica antes de avanzar.</p>
             </div>
         </header>
-        <section class="course-surface" aria-label="Evaluaciones por nivel">
-            <h2>Niveles de evaluación</h2>
+
+        <section class="course-surface" aria-labelledby="niveles-eval">
+            <h2 id="niveles-eval">Niveles evaluables</h2>
             <ol class="course-module-grid">
-                <li data-tech="css"><a href="fundamentos.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Evaluación 01 · Fundamentos (01–07)</strong><span class="course-level academy-card-label" data-level="fundamentos">Fundamentos</span></div><p class="academy-card-description">Selectores, cascada, especificidad, caja, tipografía y fondos</p><small data-css-assessment-result="fundamentos">Pendiente de evaluación</small></a></li>
-                <li data-tech="css"><a href="intermedio.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Evaluación 02 · Intermedio (08–14)</strong><span class="course-level academy-card-label" data-level="intermedio">Intermedio</span></div><p class="academy-card-description">Flujo, posicionamiento, Flexbox, Grid y Responsive Design</p><small data-css-assessment-result="intermedio">Pendiente de evaluación</small></a></li>
-                <li data-tech="css"><a href="avanzado.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Evaluación 03 · Avanzado (15–24)</strong><span class="course-level academy-card-label" data-level="avanzado">Avanzado</span></div><p class="academy-card-description">Variables, animaciones, Container Queries, Design Systems y publicación</p><small data-css-assessment-result="avanzado">Pendiente de evaluación</small></a></li>
+                <li>
+                    <a href="fundamentos.html">
+                        <div class="academy-card-heading">
+                            <strong class="academy-card-title"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Evaluación de Fundamentos</strong>
+                            <span class="course-level academy-card-label" data-level="fundamentos">Fundamentos</span>
+                        </div>
+                        <p class="academy-card-description">Módulos 01–07: sintaxis, selectores, cascada, colores, unidades, modelo de caja, tipografía y decoración.</p>
+                        <small data-css-assessment-result="fundamentos">Pendiente de evaluación</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="intermedio.html">
+                        <div class="academy-card-heading">
+                            <strong class="academy-card-title"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Evaluación de Intermedio</strong>
+                            <span class="course-level academy-card-label" data-level="intermedio">Intermedio</span>
+                        </div>
+                        <p class="academy-card-description">Módulos 08–14: flujo, posicionamiento, estados, Flexbox, Grid, formularios y diseño adaptable.</p>
+                        <small data-css-assessment-result="intermedio">Pendiente de evaluación</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="avanzado.html">
+                        <div class="academy-card-heading">
+                            <strong class="academy-card-title"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Evaluación integradora de Avanzado</strong>
+                            <span class="course-level academy-card-label" data-level="avanzado">Avanzado</span>
+                        </div>
+                        <p class="academy-card-description">Módulos 15–24: funciones, transformaciones, animaciones, CSS moderno, arquitectura, calidad y publicación.</p>
+                        <small data-css-assessment-result="avanzado">Pendiente de evaluación</small>
+                    </a>
+                </li>
             </ol>
+        </section>
+        <!-- Criterio de dominio: conecta la evaluación con evidencias de los proyectos reales. -->
+        <section class="course-surface" aria-labelledby="dominio-css">
+            <h2 id="dominio-css">Criterio de dominio</h2>
+            <p class="git-intro-copy">Completa las preguntas del nivel y demuestra las competencias mediante un proyecto propio. Contrasta el resultado con los requisitos y la rúbrica correspondiente; conserva los documentos, las verificaciones y las evidencias de accesibilidad que puedas reproducir.</p>
+            <div class="academy-route-grid">
+                <article class="git-route-card">
+                    <h3>Fundamentos</h3>
+                    <p><a href="../Fundamentos/11.%20Ejercicios/Tarjeta%20de%20presentacion/index.html">Tarjeta de presentación</a>. Demuestra modelo de caja, tipografía, contraste y variantes.</p>
+                </article>
+                <article class="git-route-card">
+                    <h3>Intermedio</h3>
+                    <p><a href="../Proyectos/CHATBOX/index.html">Chatbox</a> y <a href="../Intermedio/10.%20Responsive%20Design/09.%20Holi%20Grail/holigrail.html">Holy Grail</a>. Demuestra distribución flexible, Grid y adaptación.</p>
+                </article>
+                <article class="git-route-card">
+                    <h3>Avanzado</h3>
+                    <p><a href="../Proyectos/FLIPPER%20CARD/index.html">Tarjeta 3D</a> y <a href="../Proyectos/index.html">exhibición de proyectos</a>. Demuestra estados, efectos, mejora progresiva y calidad.</p>
+                </article>
+            </div>
         </section>
     </main>
 </body>

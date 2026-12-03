@@ -7286,7 +7286,7 @@
     }
 
     :is(.hc-field, .academy-field) :is(input, select, textarea):where(&, & *),
-    [data-html-quiz] :is(input[type="text"], textarea):where(&, & *),
+    :is([data-html-quiz], [data-css-quiz]) :is(input[type="text"], textarea):where(&, & *),
     textarea[data-html-editor]:where(&, & *) {
         width: 100%; /* Ocupa todo el ancho de la columna. */
         padding: 10px 12px; /* Relleno cómodo para escribir o tocar en móvil. */
@@ -7299,7 +7299,7 @@
         box-sizing: border-box; /* Evita desbordamientos por relleno. */
     }
 
-    [data-html-quiz] :is(input[type="text"], textarea):where(&, & *) {
+    :is([data-html-quiz], [data-css-quiz]) :is(input[type="text"], textarea):where(&, & *) {
         font-family: ui-monospace, monospace; /* Distingue el código y las rutas de las consignas. */
     }
 
@@ -11105,7 +11105,7 @@
 
     /* Las preguntas comparten un patrón de dos tarjetas condicionado al espacio de la evaluación. */
     .git-lesson-grid .quiz-container:where(&, & *),
-    :is([data-git-assessment] > form, [data-html-quiz]):where(&, & *) {
+    :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])):where(&, & *) {
         container: academy-assessment / inline-size; /* Mide el contenido disponible dentro del quiz o formulario, en vez de medir la ventana. */
         display: grid; /* Permite que las preguntas se alineen sin cambiar el orden del DOM ni el del teclado. */
         grid-template-columns: repeat(2, minmax(0, 1fr)); /* Prepara dos pistas iguales que pueden encogerse aunque haya texto largo. */
@@ -11113,7 +11113,7 @@
         align-items: start; /* Cada tarjeta acaba al terminar su contenido, incluida su propia retroalimentación. */
     }
     .git-lesson-grid .quiz-container > *:where(&, & *),
-    :is([data-git-assessment] > form, [data-html-quiz]) > *:where(&, & *) {
+    :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])) > *:where(&, & *) {
         grid-column: 1 / -1; /* En espacios estrechos, cada bloque ocupa el ancho completo, incluidas las preguntas. */
         min-inline-size: 0; /* Permite que fieldset y texto largo se ajusten al ancho de su pista. */
         overflow-wrap: anywhere; /* Admite saltos en comandos o rutas más largos que la tarjeta. */
@@ -11130,11 +11130,11 @@
     }
     @container academy-assessment (min-width: 44rem) {
         .git-lesson-grid .quiz-container > .quiz-question:where(&, & *),
-        :is([data-git-assessment] > form, [data-html-quiz]) > fieldset:where(&, & *) {
+        :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])) > fieldset:where(&, & *) {
             grid-column: auto; /* Con al menos 44 rem de contenido, cada tarjeta ocupa una de las dos pistas. */
         }
         .git-lesson-grid .quiz-container > .quiz-question:nth-child(odd of .quiz-question):nth-last-child(1 of .quiz-question):where(&, & *),
-        :is([data-git-assessment] > form, [data-html-quiz]) > fieldset:nth-child(odd of fieldset):last-of-type:where(&, & *) {
+        :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])) > fieldset:nth-child(odd of fieldset):last-of-type:where(&, & *) {
             grid-column: 1 / -1; /* La última pregunta impar aprovecha ambas pistas, aunque después haya pistas o botones. */
         }
         [data-git-assessment] > form > button:where(&, & *) {

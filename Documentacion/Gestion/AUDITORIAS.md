@@ -1709,3 +1709,8 @@ Ampliación de objetivos, analogías, sintaxis, selectores, unidades, ejemplos c
 ## 2026-12-03 · Consolidación de Fundamentos M03/M05/M06/M07
 
 Se amplían las cuatro guías restantes de Fundamentos y se sincroniza el paquete offline. Se recuperan los ejemplos históricos de dimensiones, padding/margin, box-sizing, bordes, gradientes, tipografía y sombras; se corrigen errores de cálculo y se mantienen técnicas de nivel superior como referencias a su módulo correspondiente. La eliminación de hojas originales se realizará tras comprobar las rutas restantes. CI pendiente.
+
+
+## 2026-12-03 · Paridad visual evaluaciones HTML/CSS
+
+Se comprueba la exclusión de data-css-quiz en seis selectores de academy.css. Se amplían los mismos selectores sin duplicar reglas. El índice CSS adopta assessment-compact y el marcado del índice HTML, con contenido y rutas CSS. Se mantienen preguntas, claves de progreso y rúbricas. CI y comparación visual pendientes.
