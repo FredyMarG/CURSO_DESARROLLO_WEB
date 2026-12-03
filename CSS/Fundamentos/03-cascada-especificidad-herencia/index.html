@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03. Cascada, especificidad y herencia | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="03. Cascada, especificidad y herencia" data-course-path="CSS/Fundamentos/03-cascada-especificidad-herencia/index.html" data-course-progress-key="CSS/Fundamentos/03-cascada-especificidad-herencia/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="03-cascada-especificidad-herencia.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · FUNDAMENTOS · 03</span><div class="brand-title"><span>🎨</span><span>Cascada, especificidad y herencia</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="Introducción"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 1</span><h1 class="slide-title">03. Cascada, especificidad y herencia</h1></div><div class="glass-card"><p>La cascada resuelve conflictos; la especificidad es solo una parte de esa decisión; la herencia permite recibir ciertos valores del padre.</p></div></section>
+<section class="slide" data-slide="2" data-title="Cascada"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 2</span><h2 class="slide-title">Orden de decisión</h2></div><div class="glass-card"><p>Relevancia → origen, importancia y capa → especificidad → proximidad de ámbito cuando aplica → orden de aparición. Una regla con !important no aumenta su especificidad.</p></div></section>
+<section class="slide" data-slide="3" data-title="Especificidad"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 3</span><h2 class="slide-title">Compara tres columnas</h2></div><div class="glass-card"><p><code>#aviso</code> (1,0,0) supera a <code>p.mensaje</code> (0,1,1). El primer componente distinto determina el ganador.</p></div></section>
+<section class="slide" data-slide="4" data-title="Herencia"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 4</span><h2 class="slide-title">Declaración directa frente a heredada</h2></div><div class="glass-card"><p>El color suele heredarse, el margen no. Un color declarado directamente en el hijo gana frente a un valor heredado.</p></div></section>
+<section class="slide" data-slide="5" data-title="Valores globales"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 5</span><h2 class="slide-title">inherit, initial, unset, revert</h2></div><div class="glass-card"><p>inherit toma el valor del padre; initial usa el valor inicial de la propiedad; unset distingue propiedades heredables; revert retrocede de origen.</p></div></section>
+<section class="slide" data-slide="6" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 6</span><h2 class="slide-title">Predice antes de inspeccionar</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">Reiniciar Quiz</button></div><div class="quiz-question" data-answer="b" data-ok="Correcto: el ID supera a clase más tipo en igualdad de precedencia." data-err="Compara los componentes de izquierda a derecha."><div class="quiz-q-title">En reglas normales de autor de la misma capa, ¿qué selector gana?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">p.mensaje</button><button class="quiz-option" data-opt="b">#aviso</button></div><div class="quiz-feedback"></div></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Laboratorio" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 7</span><h2 class="slide-title">Inspecciona y modifica las reglas</h2></div><div class="glass-card"><div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;style&gt;
+.panel { color: #075985; } /* Color heredable. */
+p { color: #334155; } /* Tipo. */
+.mensaje { color: #166534; } /* Clase. */
+#aviso { color: #991b1b; } /* ID. */
+p.mensaje { color: #7e22ce; } /* Clase y tipo. */
+&lt;/style&gt;
+&lt;section class=&quot;panel&quot;&gt;&lt;p id=&quot;aviso&quot; class=&quot;mensaje&quot;&gt;Aviso importante&lt;/p&gt;&lt;p&gt;Texto secundario&lt;/p&gt;&lt;/section&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.panel { color: #075985; } /* Color heredable. */
+p { color: #334155; } /* Tipo. */
+.mensaje { color: #166534; } /* Clase. */
+#aviso { color: #991b1b; } /* ID. */
+p.mensaje { color: #7e22ce; } /* Clase y tipo. */
+&lt;/style&gt;
+&lt;section class=&quot;panel&quot;&gt;&lt;p id=&quot;aviso&quot; class=&quot;mensaje&quot;&gt;Aviso importante&lt;/p&gt;&lt;p&gt;Texto secundario&lt;/p&gt;&lt;/section&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div></div></section>
+<section class="slide" data-slide="8" data-title="Recursos"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 8</span><h2 class="slide-title">Depuración y reset</h2></div><div class="glass-card"><p>Evita !important como primera respuesta. Conserva los indicadores de foco. Completa los cuatro retos de la guía y explica el resultado en DevTools.</p><a class="file-card" href="../../Documentacion/index.html">Documentación CSS</a></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

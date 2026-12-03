@@ -13,6 +13,7 @@ const resources = [
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"Ruta del curso CSS3","tag":"Índice","desc":"24 módulos planificados; integración pedagógica progresiva.","href":"CSS/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"01. Introducción a CSS","tag":"Fundamentos","desc":"Conecta una hoja externa, interpreta reglas y utiliza DevTools.","href":"CSS/Fundamentos/01. Inicio/index.html","kind":"module","docFile":"01-introduccion-css.md","docTitle":"01. Introducción a CSS","progressKey":"CSS/Fundamentos/01. Inicio/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"02. Selectores y combinadores","tag":"Fundamentos","desc":"Selectores simples, atributos, agrupación y combinadores.","href":"CSS/Fundamentos/02-selectores-y-combinadores/index.html","kind":"module","docFile":"02-selectores-y-combinadores.md","docTitle":"02. Selectores y combinadores","progressKey":"CSS/Fundamentos/02-selectores-y-combinadores/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"03. Cascada, especificidad y herencia","tag":"Fundamentos","desc":"Origen, importancia, especificidad, herencia y depuración.","href":"CSS/Fundamentos/03-cascada-especificidad-herencia/index.html","kind":"module","docFile":"03-cascada-especificidad-herencia.md","docTitle":"03. Cascada, especificidad y herencia","progressKey":"CSS/Fundamentos/03-cascada-especificidad-herencia/index.html"},
 
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
