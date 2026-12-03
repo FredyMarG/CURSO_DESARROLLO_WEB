@@ -1654,3 +1654,8 @@ Evaluación M08–M14 incorporada con 14 preguntas, retroalimentación, almacena
 ## 2026-12-03 · CSS M15–M24 y HTML avanzado
 
 Integración inicial de diez módulos avanzados mediante plantilla compartida, documentación offline y laboratorio. 21 referencias a ejemplos originales verificadas contra el árbol. HTML M12/M14/M15 refuerzan accesibilidad, rendimiento y publicación. Pendiente evaluación acumulativa, prácticas y proyectos completos, revisión de ejemplos históricos, pruebas CI/navegador y auditoría de duplicados con dependencias. No se certifica V1.0.
+
+
+## 2026-12-03 · Evaluación CSS Avanzado
+
+Incorporadas 20 preguntas M15–M24 y evidencia práctica de integración HTML/CSS, mediante el motor compartido. Enlaces al índice, ejercicios, M24 y laboratorios. Ajustada retroalimentación HTML avanzado sobre prioridad de imágenes. Pendiente CI y pruebas visuales, integración de proyectos y laboratorios y auditoría V1.0.

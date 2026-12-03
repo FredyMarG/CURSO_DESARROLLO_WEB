@@ -1,0 +1,204 @@
+<!doctype html>
+<!-- Evaluación integral del Nivel 3 — Avanzado de CSS3 (Módulos 15 a 24). -->
+<html lang="es" data-academy-view="assessment">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evaluación de Avanzado | Curso CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="course-page" data-tech="css" data-course-id="css" data-course-route="Evaluaciones/avanzado.html">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <main class="academy-portal-main">
+        <header class="course-surface">
+            <div class="academy-topbar">
+                <span class="academy-badge">EVALUACIÓN INTEGRAL · AVANZADO (M15–M24)</span>
+                <nav class="academy-pill-nav" data-academy-practice-nav aria-label="Navegación de la evaluación"></nav>
+                <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="index.html">✅ Evaluaciones</a> <a class="academy-pill-btn" href="../Ejercicios/index.html">Ejercicios</a></div>
+            </div>
+            <div class="academy-hero">
+                <h1 class="academy-card-title">Evaluación de Avanzado de CSS3</h1>
+                <p class="academy-hero-lead academy-card-description">Comprueba los diez módulos de CSS. La calificación teórica no sustituye la evidencia práctica. Mínimo requerido: 80 %.</p>
+            </div>
+        </header>
+
+        <form class="course-surface" data-css-quiz="avanzado">
+            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="a" data-rationale="var() sustituye una referencia a una propiedad personalizada.">
+                <legend>1. M15 — ¿Qué función lee una propiedad personalizada?</legend>
+                <label><input type="radio" name="q1" value="a" /> var()</label><br />
+                <label><input type="radio" name="q1" value="b" /> calc()</label><br />
+                <label><input type="radio" name="q1" value="c" /> repeat()</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="2" data-kind="choice" data-answer="b" data-rationale="clamp() limita el valor preferido entre los extremos.">
+                <legend>2. M15 — ¿Qué función establece mínimo, valor preferido y máximo?</legend>
+                <label><input type="radio" name="q2" value="a" /> min()</label><br />
+                <label><input type="radio" name="q2" value="b" /> clamp()</label><br />
+                <label><input type="radio" name="q2" value="c" /> max()</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="3" data-kind="choice" data-answer="c" data-rationale="transform-origin establece el origen de la transformación.">
+                <legend>3. M16 — ¿Qué propiedad define el punto de referencia del giro?</legend>
+                <label><input type="radio" name="q3" value="a" /> perspective</label><br />
+                <label><input type="radio" name="q3" value="b" /> transform-style</label><br />
+                <label><input type="radio" name="q3" value="c" /> transform-origin</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="4" data-kind="choice" data-answer="a" data-rationale="Las matrices de transformación se componen en un orden determinado.">
+                <legend>4. M16 — ¿El orden de translate y rotate puede alterar el resultado?</legend>
+                <label><input type="radio" name="q4" value="a" /> Sí</label><br />
+                <label><input type="radio" name="q4" value="b" /> No</label><br />
+                <label><input type="radio" name="q4" value="c" /> Solo con Grid</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="5" data-kind="choice" data-answer="b" data-rationale="La consulta permite reducir movimiento no esencial.">
+                <legend>5. M17 — ¿Cómo respetar una preferencia de movimiento reducido?</legend>
+                <label><input type="radio" name="q5" value="a" /> :hover</label><br />
+                <label><input type="radio" name="q5" value="b" /> @media (prefers-reduced-motion: reduce)</label><br />
+                <label><input type="radio" name="q5" value="c" /> @font-face</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="6" data-kind="choice" data-answer="c" data-rationale="Los fotogramas clave definen estados a lo largo de una animación.">
+                <legend>6. M17 — ¿Qué regla declara estados intermedios de una animación?</legend>
+                <label><input type="radio" name="q6" value="a" /> @supports</label><br />
+                <label><input type="radio" name="q6" value="b" /> @layer</label><br />
+                <label><input type="radio" name="q6" value="c" /> @keyframes</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="7" data-kind="choice" data-answer="a" data-rationale="backdrop-filter afecta el fondo visible detrás del elemento.">
+                <legend>7. M18 — ¿Qué propiedad filtra el contenido detrás de una superficie?</legend>
+                <label><input type="radio" name="q7" value="a" /> backdrop-filter</label><br />
+                <label><input type="radio" name="q7" value="b" /> filter</label><br />
+                <label><input type="radio" name="q7" value="c" /> box-shadow</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="8" data-kind="choice" data-answer="b" data-rationale="clip-path recorta la representación visible.">
+                <legend>8. M18 — ¿Qué propiedad delimita una región visible mediante una forma?</legend>
+                <label><input type="radio" name="q8" value="a" /> opacity</label><br />
+                <label><input type="radio" name="q8" value="b" /> clip-path</label><br />
+                <label><input type="radio" name="q8" value="c" /> outline</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="9" data-kind="choice" data-answer="c" data-rationale="El tipo inline-size establece la contención necesaria.">
+                <legend>9. M19 — ¿Qué declaración habilita consultas de tamaño en línea?</legend>
+                <label><input type="radio" name="q9" value="a" /> display: block</label><br />
+                <label><input type="radio" name="q9" value="b" /> width: auto</label><br />
+                <label><input type="radio" name="q9" value="c" /> container-type: inline-size</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="10" data-kind="choice" data-answer="a" data-rationale="@container consulta un contenedor elegible.">
+                <legend>10. M19 — ¿Qué regla adapta descendientes al espacio del contenedor?</legend>
+                <label><input type="radio" name="q10" value="a" /> @container</label><br />
+                <label><input type="radio" name="q10" value="b" /> @media exclusivamente</label><br />
+                <label><input type="radio" name="q10" value="c" /> @import</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="11" data-kind="choice" data-answer="b" data-rationale="@supports permite mejora progresiva.">
+                <legend>11. M20 — ¿Qué regla permite aplicar una declaración moderna si está soportada?</legend>
+                <label><input type="radio" name="q11" value="a" /> @keyframes</label><br />
+                <label><input type="radio" name="q11" value="b" /> @supports</label><br />
+                <label><input type="radio" name="q11" value="c" /> @charset</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="12" data-kind="choice" data-answer="c" data-rationale="dvh sigue la altura dinámica de la ventana gráfica.">
+                <legend>12. M20 — ¿Qué unidad representa la altura dinámica del viewport?</legend>
+                <label><input type="radio" name="q12" value="a" /> rem</label><br />
+                <label><input type="radio" name="q12" value="b" /> svh</label><br />
+                <label><input type="radio" name="q12" value="c" /> dvh</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="13" data-kind="choice" data-answer="a" data-rationale="@layer establece prioridades entre capas.">
+                <legend>13. M21 — ¿Qué mecanismo ordena capas de la cascada?</legend>
+                <label><input type="radio" name="q13" value="a" /> @layer</label><br />
+                <label><input type="radio" name="q13" value="b" /> @media</label><br />
+                <label><input type="radio" name="q13" value="c" /> @page</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="14" data-kind="choice" data-answer="b" data-rationale="El modificador expresa una variante del bloque.">
+                <legend>14. M21 — En BEM, ¿qué representa tarjeta--destacada?</legend>
+                <label><input type="radio" name="q14" value="a" /> Un elemento hijo</label><br />
+                <label><input type="radio" name="q14" value="b" /> Un modificador</label><br />
+                <label><input type="radio" name="q14" value="c" /> Un identificador HTML</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="15" data-kind="choice" data-answer="c" data-rationale="Los tokens y componentes evitan divergencias y duplicación.">
+                <legend>15. M22 — ¿Qué debe centralizar un sistema de diseño?</legend>
+                <label><input type="radio" name="q15" value="a" /> Una copia de cada regla por página</label><br />
+                <label><input type="radio" name="q15" value="b" /> Únicamente imágenes</label><br />
+                <label><input type="radio" name="q15" value="c" /> Tokens y componentes compartidos</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="16" data-kind="choice" data-answer="a" data-rationale="Cada tema necesita contraste y estados accesibles.">
+                <legend>16. M22 — ¿Qué debe verificarse al cambiar de tema?</legend>
+                <label><input type="radio" name="q16" value="a" /> Contraste y estados de los componentes</label><br />
+                <label><input type="radio" name="q16" value="b" /> Solo el color principal</label><br />
+                <label><input type="radio" name="q16" value="c" /> Solo los bordes</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="17" data-kind="choice" data-answer="b" data-rationale="CLS cuantifica la inestabilidad visual.">
+                <legend>17. M23 — ¿Qué métrica mide desplazamientos visuales inesperados?</legend>
+                <label><input type="radio" name="q17" value="a" /> INP</label><br />
+                <label><input type="radio" name="q17" value="b" /> CLS</label><br />
+                <label><input type="radio" name="q17" value="c" /> LCP</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="18" data-kind="choice" data-answer="c" data-rationale="Una regla puede utilizarse en otra ruta o estado.">
+                <legend>18. M23 — ¿Coverage demuestra que una regla nunca se utiliza?</legend>
+                <label><input type="radio" name="q18" value="a" /> Sí en todos los navegadores</label><br />
+                <label><input type="radio" name="q18" value="b" /> Sí si se abre una página</label><br />
+                <label><input type="radio" name="q18" value="c" /> No, observa el recorrido medido</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="19" data-kind="choice" data-answer="a" data-rationale="La URL relativa se resuelve respecto a la hoja de estilos.">
+                <legend>19. M24 — ¿Desde dónde se resuelve una ruta relativa en url() de una hoja externa?</legend>
+                <label><input type="radio" name="q19" value="a" /> Desde la hoja CSS</label><br />
+                <label><input type="radio" name="q19" value="b" /> Siempre desde la raíz del sitio</label><br />
+                <label><input type="radio" name="q19" value="c" /> Desde el HTML</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="20" data-kind="choice" data-answer="b" data-rationale="La validación publicada debe comprobar funcionalidad y accesibilidad.">
+                <legend>20. M24 — ¿Qué se debe comprobar después de publicar?</legend>
+                <label><input type="radio" name="q20" value="a" /> Solo que exista index.html</label><br />
+                <label><input type="radio" name="q20" value="b" /> HTTPS, rutas, recursos, teclado y presentación</label><br />
+                <label><input type="radio" name="q20" value="c" /> Solo el número de commits</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+            <div class="git-flex-row" data-html-quiz-actions><button type="submit" class="nav-btn">Calificar evaluación</button></div>
+            <div class="academy-feedback" data-css-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+            <button type="reset" class="nav-btn">Reiniciar respuestas</button>
+        </form>
+        <section class="course-surface" aria-labelledby="evidencia-css-avanzado">
+            <h2 id="evidencia-css-avanzado">Proyecto y evidencia práctica obligatoria</h2>
+            <p>Reutiliza el proyecto integrador de HTML. Construye un sistema de diseño documentado y una página adaptable con mejora progresiva.</p>
+            <ol><li>Define tokens, dos variantes y estados accesibles sin duplicar reglas.</li><li>Incorpora una transformación y una transición con alternativa de movimiento reducido.</li><li>Construye un componente con consultas de contenedor y respaldo.</li><li>Compara rendimiento y estabilidad visual antes y después, comprueba teclado, contraste y zoom.</li><li>Publica por HTTPS y entrega el commit, URL, capturas y registro de pruebas.</li></ol>
+            <details><summary>Rúbrica</summary><p>Verifica arquitectura y tokens, adaptación, accesibilidad, rendimiento, rutas y publicación. Cada criterio necesita evidencia reproducible; aprobar el cuestionario no certifica por sí solo el proyecto.</p></details>
+            <a class="academy-pill-btn" href="../Proyectos/index.html">Exhibición de proyectos</a>
+            <a class="academy-pill-btn" href="../Laboratorios/index.html">Laboratorios</a>
+        </section>
+    </main>
+</body>
+</html>
