@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Laboratorio real Git: reutiliza las tarjetas y navegación de HTML sin alterar sus comandos. -->
+<html lang="es" data-academy-view="ejercicio-template laboratories">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 08 · Colaboración | Git y GitHub</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/git.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../actividad.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Intermedio/08-lab-colaboracion/index.html">
+    <main class="academy-practice">
+        <!-- La cabecera y la navegación consumen los componentes universales. -->
+        <header class="academy-practice-header" data-academy-activity-model="laboratory">
+            <span class="academy-exercise-badge" data-activity-badge data-level="intermedio">LABORATORIO 08 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del laboratorio"></nav>
+            <h1>Lab 08 · Colaboración</h1>
+            <p class="academy-practice-description" data-activity-description>Compara trabajo concurrente en dos clones.</p>
+        </header>
+        <!-- El área de trabajo comparte la distribución horizontal del curso HTML. -->
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones paso a paso</h2>
+                <p><a class="academy-pill-btn" href="../../index.html#preparacion">Preparar una carpeta segura</a></p>
+                
+      
+      
+      <p><strong>Preparación</strong> Completa la práctica de remotos y clona el mismo bare en otra carpeta. Configura allí la identidad local. Crea un commit distinto en cada clon y publica el segundo primero.</p>
+        <div class="command"><code>git fetch origin</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git rev-list --left-right --count HEAD...origin/main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git merge --no-edit origin/main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git push origin main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, evidencias y transferencia</h2>
+                <p class="lab-result"><strong>Resultado esperado</strong> Antes de integrar hay commits exclusivos en ambos lados; después se conservan ambos cambios.</p>
+    
+      <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
+      <details>
+        <summary>Reto adicional · Publicación rechazada</summary>
+        <p>En dos clones locales confirma cambios diferentes desde una base. Publica uno e intenta publicar el otro. Diagnostica la divergencia e integra sin fuerza.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details>
+            <summary>1. Pista conceptual</summary>
+            <p>Descargar las referencias deja tu commit y el del remoto en dos linajes.</p>
+        </details>
+        <details>
+            <summary>2. Pista de herramienta</summary>
+            <p><code>git fetch origin; git log --oneline --graph --all</code></p>
+        </details>
+        <details>
+            <summary>3. Pista de procedimiento</summary>
+            <p>Registra el rechazo, inspecciona tras fetch e integra sin perder cambios. Verifica con un segundo clon.</p>
+        </details>
+        <details>
+            <summary>4. Solución razonada</summary>
+            <p>El push no fast-forward se rechaza. Fetch descarga referencias; merge permite integrar si la política lo admite y se resuelven conflictos.</p>
+            <p><strong>Verificación:</strong> Entrega el grafo y el contenido de ambos aportes en un clon de comprobación.</p>
+        </details>
+      </details>
+      <!-- La guía resalta el ejercicio relacionado mediante su ancla; el estudiante elige cuándo abrirlo. -->
+      <div class="lab-exercise-action">
+        <a class="jr-nav-link lab-exercise-next" href="../../../Ejercicios/index.html#ejercicio-15">Ver ejercicio en la guía <span aria-hidden="true">→</span></a>
+      </div>
+    
+            </article>
+        </section>
+        <p id="copy-state" class="lab-copy-status" role="status" aria-atomic="true"></p>
+    </main>
+</body>
+</html>
