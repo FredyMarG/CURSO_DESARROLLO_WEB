@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Centro de Laboratorios de CSS con distribución horizontal homologada. -->
-<html lang="es" data-academy-view="practice">
+<html lang="es" data-academy-view="project-index laboratories practice">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,29 +12,15 @@
 <script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
 <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-academy-route="Laboratorios/index.html">
-    <main class="academy-practice">
+<body class="course-page" data-tech="css" data-course-id="css">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+    <main class="academy-portal-main">
         <!-- Banner oscuro superior homologado con identidad azul CSS3. -->
-        <header class="academy-practice-header">
-            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIOS · CSS</span>
-            <nav class="academy-practice-menu" aria-label="Navegación de laboratorios CSS">
-                <a href="../index.html">📘 Curso CSS</a>
-                <a href="../Documentacion/index.html">📄 Apuntes</a>
-                <a href="../Ejercicios/index.html">🧩 Ejercicios</a>
-                <a href="../Proyectos/index.html">🚀 Proyectos</a>
-                <a href="../Evaluaciones/index.html">✅ Evaluaciones</a>
-                <a href="../../index.html?filter=css"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Portal principal</a>
-            </nav>
-            <h1>Centro de Laboratorios</h1>
-            <p class="academy-practice-description">
-                Experimenta con el modelo de caja, la especificidad de selectores y la alineación en Flexbox con retroalimentación inmediata.
-            </p>
-        </header>
+        <header data-academy-lab-header data-lab-badge="CSS3 · 3 SIMULADORES" data-lab-title="Centro de Laboratorios CSS3" data-lab-description="Experimenta con el modelo de caja, la especificidad y Flexbox mediante simulaciones interactivas."></header><div data-academy-lab-index><section data-lab-level="fundamentos" aria-labelledby="labs-fundamentos"><div class="git-level-heading"><h2 id="labs-fundamentos">Fundamentos</h2></div><ol start="1"><li><a href="#lab-caja"><strong>Lab 01 · Modelo de caja</strong><p>Compara content-box y border-box.</p></a></li><li><a href="#lab-especificidad"><strong>Lab 02 · Especificidad</strong><p>Calcula el peso de selectores sencillos.</p></a></li></ol></section><section data-lab-level="intermedio" aria-labelledby="labs-intermedio"><div class="git-level-heading"><h2 id="labs-intermedio">Intermedio</h2></div><ol start="3"><li><a href="#lab-flex"><strong>Lab 03 · Flexbox</strong><p>Explora la distribución de los ejes.</p></a></li></ol></section></div>
 
         <!-- Distribución horizontal de laboratorios CSS (.academy-horizontal-grid). -->
-        <section class="academy-horizontal-grid" aria-label="Laboratorios prácticos de CSS">
-            <!-- Lab 1: Box Model y box-sizing -->
-            <article class="academy-card-panel">
+        <section class="course-surface" aria-label="Simuladores interactivos"><article class="academy-card-panel" id="lab-caja">
                 <h2>1. Calculadora de Box Model</h2>
                 <p>Compara el ancho final renderizado entre <code>content-box</code> y <code>border-box</code>.</p>
                 <div class="academy-field">
@@ -55,9 +41,7 @@
                 <button type="button" id="cssLabBoxBtn" class="academy-btn academy-btn-primary">▶ Calcular caja</button>
                 <div id="cssLabBoxOut" class="academy-feedback" role="status" aria-live="polite">Pulsa "Calcular caja" para inspeccionar el tamaño total.</div>
             </article>
-
-            <!-- Lab 2: Especificidad CSS -->
-            <article class="academy-card-panel">
+<article class="academy-card-panel" id="lab-especificidad">
                 <h2>2. Simulador de Especificidad</h2>
                 <p>Calcula el peso <code>(ID, Clase/Atributo/Pseudoclase, Elemento)</code> de un selector CSS.</p>
                 <div class="academy-field">
@@ -67,9 +51,7 @@
                 <button type="button" id="cssLabSpecBtn" class="academy-btn academy-btn-primary">🔍 Calcular especificidad</button>
                 <div id="cssLabSpecOut" class="academy-feedback" role="status" aria-live="polite">Listo para analizar selectores.</div>
             </article>
-
-            <!-- Lab 3: Flexbox -->
-            <article class="academy-card-panel">
+<article class="academy-card-panel" id="lab-flex">
                 <h2>3. Eje principal y cruzado en Flexbox</h2>
                 <p>Elige <code>justify-content</code> y <code>align-items</code> para comprobar la distribución resultante.</p>
                 <div class="academy-field">
@@ -92,8 +74,7 @@
                 </div>
                 <button type="button" id="cssLabFlexBtn" class="academy-btn academy-btn-primary">📐 Aplicar distribución</button>
                 <div id="cssLabFlexOut" class="academy-feedback" role="status" aria-live="polite">Configura los ejes y aplica la distribución.</div>
-            </article>
-        </section>
+            </article></section>
     </main>
 </body>
 </html>
