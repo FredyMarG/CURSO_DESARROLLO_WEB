@@ -9,66 +9,52 @@
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <style>
-        /* Variables visuales CSS3 */
-        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.26); --css:#38bdf8; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
-        * { box-sizing:border-box; margin:0; padding:0; }
-        /* Estilos para body */
-        body { background:var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
-        /* Estilos para .wrap */
-        .wrap { max-width:1020px; margin:0 auto; }
-        /* Estilos para .hero-badge */
-        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
-        /* Estilos para h1 */
-        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
-        /* Estilos para .sub */
-        .sub { color:var(--muted); margin-bottom:20px; }
-        /* Estilos para .grid */
-        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-        @media (max-width:840px){ .grid{ grid-template-columns:1fr; } }
-        /* Estilos para .card */
-        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; backdrop-filter:blur(14px); }
-        /* Estilos para input[type=range], select */
-        input[type=range], select { width:100%; margin:8px 0; accent-color:var(--css); }
-        /* Estilos para select */
-        select { background:#04070f; color:#fff; border:1px solid var(--border); border-radius:8px; padding:8px; }
-        /* Estilos para .demo-box */
-        .demo-box { margin-top:12px; background:rgba(56,189,248,.22); border:6px solid var(--css); text-align:center; font-weight:700; border-radius:10px; transition:all .2s ease; }
-        /* Estilos para .spec-pill */
-        .spec-pill { font-family:'Fira Code',monospace; font-size:.82rem; padding:10px; border-radius:10px; background:#04070f; border:1px solid var(--border); margin-top:8px; }
+        /* Demostración educativa: el motor compartido proporciona el resto de la interfaz. */
+        .box-model-demo-scroll {
+            overflow-x: auto; /* Permite inspeccionar cajas anchas sin desbordar la página. */
+            padding-block: .5rem; /* Reserva espacio vertical para la demostración. */
+        }
+        .demo-box {
+            margin-block-start: .75rem; /* Separa la caja de los controles. */
+            background: rgba(56,189,248,.22); /* Distingue el área de la caja. */
+            border: 6px solid #38bdf8; /* Borde fijo usado en el cálculo. */
+            text-align: center; /* Centra el texto de muestra. */
+            border-radius: .625rem; /* Suaviza las esquinas de la caja de ejemplo. */
+        }
     </style>
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html" class="academy-practice-ui">
-    <div class="wrap">
+    <main class="academy-practice">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 01 · FUNDAMENTOS · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
-        <h1>01. Box Model y Especificidad CSS</h1></header>
-        <p class="sub">Compara <code>content-box</code> vs <code>border-box</code> en vivo y descubre qué selector CSS gana en la cascada.</p>
+        <h1>01. Box Model y Especificidad CSS</h1>
+        <p class="academy-practice-description">Compara <code>content-box</code> vs <code>border-box</code> en vivo y descubre qué selector CSS gana en la cascada.</p></header>
 
-        <div class="grid">
-            <section class="card">
-                <h2 style="font-size:1.1rem;margin-bottom:8px;">1. Simulador <code>box-sizing</code> (width: 240px, border: 6px)</h2>
-                <select id="bsMode"><option value="border-box">box-sizing: border-box (Recomendado)</option><option value="content-box">box-sizing: content-box (Por defecto)</option></select>
+        <section class="academy-horizontal-grid" aria-label="Simuladores de CSS">
+            <article class="academy-card-panel">
+                <h2>1. Simulador <code>box-sizing</code> (width: 240px, border: 6px)</h2>
+                <label for="bsMode">Modelo de caja</label><select id="bsMode"><option value="border-box">box-sizing: border-box</option><option value="content-box">box-sizing: content-box (Por defecto)</option></select>
                 <label>Padding: <strong id="padVal">20px</strong><input id="padRange" type="range" min="0" max="40" value="20" /></label>
-                <div id="boxResult" class="spec-pill"></div>
-                <div id="demoBox" class="demo-box">Caja 240px</div>
-            </section>
+                <div id="boxResult" class="academy-feedback" role="status"></div>
+                <div class="box-model-demo-scroll"><div id="demoBox" class="demo-box">Caja 240px</div></div>
+            </article>
 
-            <section class="card">
-                <h2 style="font-size:1.1rem;margin-bottom:8px;">2. ¿Qué selector gana?</h2>
-                <p style="color:var(--muted);font-size:.9rem;">Elemento: <code>&lt;p id="aviso" class="texto"&gt;Hola&lt;/p&gt;</code></p>
-                <select id="selA" style="margin-top:10px;">
+            <article class="academy-card-panel">
+                <h2>2. ¿Qué selector gana?</h2>
+                <p>Elemento: <code>&lt;p id="aviso" class="texto"&gt;Hola&lt;/p&gt;</code></p>
+                <label for="selA">Selector A</label><select id="selA">
                     <option value="0,1,0,0">#aviso (0,1,0,0)</option>
                     <option value="0,0,1,1">p.texto (0,0,1,1)</option>
                     <option value="0,0,0,0">:where(#aviso) (0,0,0,0)</option>
                 </select>
-                <select id="selB">
+                <label for="selB">Selector B (regla posterior)</label><select id="selB">
                     <option value="0,0,1,0">.texto (0,0,1,0)</option>
                     <option value="0,1,1,0">#aviso.texto (0,1,1,0)</option>
                     <option value="0,0,0,1">p (0,0,0,1)</option>
                 </select>
-                <div id="specWinner" class="spec-pill" style="color:#6ee7b7;"></div>
-            </section>
-        </div>
-    </div>
+                <div id="specWinner" class="academy-feedback" role="status"></div><p>La comparación presupone reglas del mismo origen, importancia y capa; ambas coinciden con el elemento.</p>
+            </article>
+        </section>
+    </main>
 
     <script>
         "use strict"; // Activa el modo estricto de JavaScript
@@ -85,7 +71,7 @@
             box.style.padding = p + "px";
             // Referencia o variable de estado local
             const total = mode.value === "border-box" ? 240 : 240 + p * 2 + 12;
-            res.textContent = `Ancho real ocupado en pantalla: ${total}px`;
+            res.textContent = `Ancho de la caja de borde: ${total}px`;
         }
         // Registra manejador de evento interactivo
         [mode, pad].forEach(el => el.addEventListener("input", updBox));
@@ -98,7 +84,7 @@
             // Referencia o variable de estado local
             const a = sA.value.split(",").map(Number), b = sB.value.split(",").map(Number);
             // Referencia o variable de estado local
-            let w = "Empate (gana el último escrito en el CSS)";
+            let w = "Empate (gana B si se declara después y las demás condiciones de cascada son iguales)";
             for (let i = 0; i < 4; i++) {
                 if (a[i] !== b[i]) { w = a[i] > b[i] ? `Gana Selector A (${sA.options[sA.selectedIndex].text})` : `Gana Selector B (${sB.options[sB.selectedIndex].text})`; break; }
             }
