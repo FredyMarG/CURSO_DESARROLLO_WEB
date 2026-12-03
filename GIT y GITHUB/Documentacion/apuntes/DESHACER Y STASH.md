@@ -189,7 +189,7 @@ git log --oneline rescate
 - [Documentación oficial de `git-restore`](https://git-scm.com/docs/git-restore)
 - [Documentación oficial de `git-reset`](https://git-scm.com/docs/git-reset)
 - [Documentación oficial de `git-stash`](https://git-scm.com/docs/git-stash)
-- Práctica interactiva asociada: [Ejercicio 12 — Recuperación con Stash, Reset y Reflog](../../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html)
+- Práctica interactiva asociada: [Ejercicio 11 — Recuperación con Stash, Reset y Reflog](../../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html)
 
 ## Ampliación de dominio: Elegir cómo recuperar trabajo
 

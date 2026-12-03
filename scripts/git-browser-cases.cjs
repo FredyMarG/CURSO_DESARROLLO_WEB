@@ -259,11 +259,11 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el visor presenta tablas y diagramas', tables > 0 && diagrams === 13);
     await go(course + 'Documentacion/index.html?doc=RESOLUCION%20DE%20CONFLICTOS.md');
     const linkedExercise = get('#docContent a[href$="/09-resolucion-de-conflictos/index.html"]');
-    check('Git: el apunte enlaza con el ejercicio 10 respetando el prefijo de publicación',
-        linkedExercise?.textContent.includes('Ejercicio 10') &&
+    check('Git: el apunte enlaza con el ejercicio 09 respetando el prefijo de publicación',
+        linkedExercise?.textContent.includes('Ejercicio 09') &&
         pathOf(linkedExercise).endsWith('/GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html'));
     await navigate(() => linkedExercise.click());
-    check('Git: el enlace del apunte abre la ficha con su número actual', read('.academy-exercise-badge').includes('EJERCICIO 10'));
+    check('Git: el enlace del apunte abre la ficha con su número actual', read('.academy-exercise-badge').includes('EJERCICIO 09'));
     for (const [index, href] of pages.entries()) {
         await go(course + href);
         await waitFor('Falta la práctica del módulo ' + (index + 1), () => get('[data-git-lesson] h3'));

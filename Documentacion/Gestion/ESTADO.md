@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Alcance vigente — HTML y CSS en paralelo (2026-12-03)
+
+El propietario autoriza el perfeccionamiento simultáneo de HTML y CSS; Git permanece cerrado pedagógicamente salvo regresiones. Primero se garantiza la numeración, los niveles, las evaluaciones y las transiciones. CSS aún no tiene archivos publicados en main a la fecha de esta comprobación; su incorporación y activación dependen de la auditoría de las carpetas reales. No iniciar JavaScript ni Node.js. Las restricciones anteriores sobre trabajo paralelo en CSS quedan sustituidas por esta autorización, sin cambiar el orden de estudio HTML → CSS.
+
 ## Cierre de la revisión pedagógica de Git y GitHub — 2026-12-03
 
 Base funcional `7591c36`. CI #645: Windows, Ubuntu y Chrome completados con éxito; 49/49 escenarios de bloques publicados por plataforma (98/98 ejecuciones), 2.809 comprobaciones conjuntas Chrome Git/HTML, cero fallos, errores de navegador y recursos locales faltantes; despliegue #411 aprobado. Navegación comprobada: 13 módulos, 38 ejercicios, tres evaluaciones, laboratorios y exhibición de proyectos, con transición al primer módulo HTML. Se conserva la evidencia externa H-082 y la prueba auditiva H-083 previamente registrada. El cierre corresponde al alcance curricular V1.0 y a las pruebas disponibles, no a una garantía de ausencia absoluta de defectos. Las extensiones opcionales se difieren; solo regresiones demostradas justifican reabrir Git. HTML continúa como siguiente auditoría pedagógica; CSS queda sujeto al cierre de HTML y autorización acordada.

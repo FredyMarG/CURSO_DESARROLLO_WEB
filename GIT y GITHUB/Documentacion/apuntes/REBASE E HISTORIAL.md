@@ -159,7 +159,7 @@ git diff respaldo..HEAD -- api.txt
 
 - [Documentación oficial de `git-rebase`](https://git-scm.com/docs/git-rebase)
 - [Pro Git — Rewriting History](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History)
-- Práctica de integración tras el Módulo 08: [Ejercicio 13 — Rebase y Preparación de Pull Requests](../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html). Usa la práctica guiada del Módulo 07 para ensayar el rebase antes de estudiar PR.
+- Práctica de integración tras el Módulo 08: [Ejercicio 12 — Rebase y Preparación de Pull Requests](../../Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html). Usa la práctica guiada del Módulo 07 para ensayar el rebase antes de estudiar PR.
 
 ## Ampliación de dominio: Rebase interactivo y cancelación
 
