@@ -422,6 +422,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg","github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "proyectos",
+    kind: "exhibition", // Identifica el acceso al portafolio del curso.
     title: "Exhibición de Proyectos Git y GitHub",
     tag: "Proyecto Git",
     desc: "Portafolio práctico de Git: simulador terminal, resolución de conflictos y flujo GitHub.",
@@ -901,6 +902,16 @@ const resources = [
     tag: "Evaluación HTML",
     desc: "Evaluación integral de los módulos 11 al 15 (interacción nativa, WCAG, SEO y publicación).",
     href: "HTML/Evaluaciones/avanzado.html",
+  },
+  {
+    courseId: "html", // Asocia el exhibidor al curso HTML.
+    icons: ["html5.svg"], // Utiliza la marca local de la tecnología.
+    cat: "proyectos", // Incluye la tarjeta en el filtro general de proyectos.
+    kind: "exhibition", // Permite ubicar el exhibidor al final del recorrido del curso.
+    title: "Exhibición de Proyectos HTML5",
+    tag: "Proyecto HTML",
+    desc: "Explora los cuatro proyectos, sus demostraciones, guías y soluciones en HTML puro.",
+    href: "HTML/Proyectos/index.html",
   },
   {
     courseId: "html",
