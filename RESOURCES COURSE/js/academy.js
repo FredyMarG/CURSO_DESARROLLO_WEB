@@ -219,6 +219,21 @@
  * ==========================================================================
  */
 
+// Comparte la marca local del curso en todas las barras, sin depender de servicios externos.
+function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlace y la raíz del repositorio.
+    const icons = { git: 'git.svg', html: 'html5.svg', css: 'css3.svg', js: 'js.svg', node: 'node.svg' }; // Marcas disponibles localmente.
+    const icon = icons[technology]; // Selecciona la tecnología activa.
+    link.textContent = 'Portal del curso'; // Conserva el nombre accesible sin emojis genéricos.
+    if (!icon) return; // Evita asignar una marca incorrecta a tecnologías no registradas.
+    const image = document.createElement('img'); // Crea un icono decorativo nativo.
+    image.src = new URL('RESOURCES%20COURSE/assets/icons/' + icon, root).href; // Resuelve la ruta también en file://.
+    image.alt = ''; // El texto del enlace ya identifica el destino.
+    image.width = 16; // Mantiene el tamaño uniforme.
+    image.height = 16; // Conserva la proporción del icono.
+    image.className = 'course-nav-icon course-tech-mark'; // Reutiliza el estilo existente.
+    link.prepend(image, ' '); // Coloca la marca antes del nombre.
+}
+
 /* Navegación superior universal de actividades: independiente del catálogo de cada curso. */
 (() => {
     'use strict'; // Evita asignaciones globales accidentales.
@@ -238,6 +253,7 @@
                 link.className = 'academy-pill-btn'; // Comparte la apariencia de los centros.
                 link.href = href; // Conserva rutas locales y parámetros de documentación.
                 link.textContent = label; // Inserta texto sin interpretar HTML.
+                if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, new URL(repoPrefix || './', location.href), document.body.dataset.tech || (decodeURIComponent(location.pathname).includes('/GIT y GITHUB/') ? 'git' : '')); // Usa la marca activa, incluso en simuladores Git antiguos.
                 menu.appendChild(link); // Mantiene el orden de navegación por teclado.
             }
             menu.dataset.mounted = 'true'; // Registra el montaje único.
@@ -1255,6 +1271,7 @@
             link.className = primary ? 'jr-nav-link primary' : 'jr-nav-link'; // Mantiene las clases visuales aprobadas.
             link.href = href; // Asigna el destino local.
             link.textContent = label; // Inserta el nombre visible como texto seguro.
+            if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, academyRoot, tech); // Comparte el icono del curso en ambas barras.
             link.title = title; // Explica el destino cuando corresponde.
             container.appendChild(link); // Respeta el orden de inserción.
         };
@@ -1692,6 +1709,7 @@
             link.className = 'academy-pill-btn'; // Reutiliza el estilo de botón.
             link.href = href; // Resuelve la ruta relativa.
             link.textContent = label; // Evita interpretar HTML.
+            if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, new URL('../../', location.href), document.body.dataset.tech); // Usa la misma marca en el centro de laboratorios.
             nav.appendChild(link); // Conserva el orden declarado.
         }
         for (const group of source.querySelectorAll('[data-lab-level]')) { // Homologa los niveles.
