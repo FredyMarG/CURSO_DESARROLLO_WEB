@@ -32,11 +32,11 @@
         <!-- section delimita el enunciado y aria-label proporciona un nombre a la región para localizarla con tecnologías de asistencia. -->
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
-        <p><strong>Fundamentos. Estudia antes:</strong> 02.</p>
+        <p><strong>Fundamentos. Estudia antes:</strong> 02. Primer repositorio y commits.</p>
         <p><strong>Criterio de aprobación:</strong> Clasifica rutas excluidas, nuevas y rastreadas.</p>
         <p>Intermedio · 15 min</p>
         <p><strong>Competencia</strong> Interpretar exclusión y rastreo.</p>
-        <p>.gitignore contiene *.log; se genera new.log y old.log lleva dos commits rastreado. También aparece README.md nuevo.</p>
+        <p>.gitignore contiene *.log; se genera new.log y old.log lleva dos commits rastreado. También aparece README.md nuevo. Las preguntas sobre logs/ son un escenario independiente; cuando retires old.log del índice, confirma después la retirada sin borrar su copia física.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
         </section>
     
@@ -45,7 +45,7 @@
         <section aria-labelledby="reto-autonomo">
             <h2 id="reto-autonomo">Reto autónomo · Excepciones en directorios</h2>
             <p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p>
-            <p>Crea logs/a.log y logs/conservar.log. Diseña una regla que ignore el primero pero permita el segundo. Prueba primero una regla que ignore todo el directorio.</p>
+            <p>En una carpeta temporal nueva de Git Bash, crea el directorio con <code>mkdir logs</code> y ambos archivos con <code>touch logs/a.log logs/conservar.log</code>. Diseña una regla que ignore el primero pero permita el segundo. Prueba primero una regla que ignore todo el directorio.</p>
             <p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p>
             <!-- details y summary revelan cada ayuda mediante un control nativo; no requieren JavaScript ni cambian la evaluación. -->
             <details>
@@ -58,7 +58,7 @@
             </details>
             <details>
                 <summary>Pista de procedimiento</summary>
-                <p>Compara logs/ con logs/* seguido de !logs/conservar.log en .gitignore.</p>
+                <p>Escribe <code>printf 'logs/\n!logs/conservar.log\n' &gt; .gitignore</code> y comprueba <code>git status --short --ignored</code>. Luego sustituye la regla por <code>printf 'logs/*\n!logs/conservar.log\n' &gt; .gitignore</code> y repite la consulta. Usa <code>git check-ignore -v -- logs/a.log</code> para identificar el patrón.</p>
             </details>
             <details>
                 <summary>Solución y criterio de aprobación</summary>
