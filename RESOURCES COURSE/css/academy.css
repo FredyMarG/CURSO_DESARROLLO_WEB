@@ -13657,3 +13657,429 @@ body[data-tech="js"] .academy-js-simulator .ca-log-time {
     /* Espacio a la derecha */
     margin-right: 0.4rem;
 }
+
+/* Simulador 22. Notifications: reglas educativas aisladas. */
+body[data-tech="js"] .academy-js-simulator .nt-dashboard-mockup {
+    /* Fondo oscuro glassmorphism con 85% de opacidad */
+    background: rgba(8, 12, 22, 0.85);
+    /* Borde fino translúcido */
+    border: 1px solid var(--tech-accent-border);
+    /* Esquinas redondeadas estándar */
+    border-radius: var(--radius-md);
+    /* Relleno interno */
+    padding: 1.25rem;
+    /* Margen superior de separación */
+    margin-top: 1rem;
+    /* Disposición flexible en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación entre paneles */
+    gap: 1rem;
+    /* Sombra de profundidad elevada */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+body[data-tech="js"] .academy-js-simulator .nt-permission-banner {
+    /* Fondo oscuro translúcido */
+    background: rgba(14, 21, 38, 0.75);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.85rem 1.1rem;
+    /* Disposición flexible horizontal */
+    display: flex;
+    /* Distribución justificada entre texto y badge */
+    justify-content: space-between;
+    /* Centrado vertical */
+    align-items: center;
+    /* Ajuste en múltiples líneas en móviles */
+    flex-wrap: wrap;
+    /* Espacio entre elementos */
+    gap: 0.75rem;
+    /* Transición suave */
+    transition: all var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .nt-permission-banner.is-granted {
+    /* Borde verde esmeralda */
+    border-color: var(--emerald);
+    /* Resplandor suave esmeralda */
+    box-shadow: 0 0 18px var(--emerald-glow);
+}
+body[data-tech="js"] .academy-js-simulator .nt-permission-banner.is-denied {
+    /* Borde carmesí */
+    border-color: var(--rose);
+    /* Fondo sutil rojizo */
+    background: rgba(244, 63, 94, 0.08);
+}
+body[data-tech="js"] .academy-js-simulator .nt-builder-grid {
+    /* Rejilla CSS adaptable */
+    display: grid;
+    /* Columnas automáticas con ancho mínimo de 210px */
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    /* Separación entre campos */
+    gap: 0.85rem;
+}
+body[data-tech="js"] .academy-js-simulator .nt-field-group {
+    /* Disposición en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación entre etiqueta e input */
+    gap: 0.35rem;
+}
+body[data-tech="js"] .academy-js-simulator .nt-field-label {
+    /* Tamaño de texto compacto */
+    font-size: 0.78rem;
+    /* Color atenuado */
+    color: var(--text-dim);
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+}
+body[data-tech="js"] .academy-js-simulator .nt-input {
+    /* Fondo oscuro profundo */
+    background: rgba(5, 8, 17, 0.8);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno cómodo */
+    padding: 0.55rem 0.75rem;
+    /* Color de texto brillante */
+    color: var(--text-main);
+    /* Tipografía principal */
+    font-family: var(--font-sans);
+    /* Tamaño legible */
+    font-size: 0.88rem;
+    /* Elimina contorno nativo */
+    outline: none;
+    /* Transición suave de borde */
+    transition: border-color var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .nt-input:focus {
+    /* Ilumina el borde con color cian */
+    border-color: var(--tech-accent);
+}
+body[data-tech="js"] .academy-js-simulator .nt-controls-bar {
+    /* Contenedor flexible horizontal */
+    display: flex;
+    /* Permite ajuste de línea */
+    flex-wrap: wrap;
+    /* Centrado vertical */
+    align-items: center;
+    /* Separación entre botones */
+    gap: 0.55rem;
+}
+body[data-tech="js"] .academy-js-simulator .nt-log-terminal {
+    /* Fondo negro azabache */
+    background: #050811;
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.75rem 0.95rem;
+    /* Altura máxima con scroll */
+    max-height: 130px;
+    /* Scroll vertical automático */
+    overflow-y: auto;
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño compacto */
+    font-size: 0.76rem;
+    /* Altura de línea */
+    line-height: 1.5;
+    /* Color verde consola */
+    color: var(--emerald);
+}
+body[data-tech="js"] .academy-js-simulator .nt-log-line {
+    /* Separación inferior */
+    margin-bottom: 0.2rem;
+    /* Quiebre de palabras */
+    word-break: break-all;
+}
+body[data-tech="js"] .academy-js-simulator .nt-log-time {
+    /* Color atenuado */
+    color: var(--text-dim);
+    /* Espacio derecho */
+    margin-right: 0.4rem;
+}
+
+/* Simulador 23. Web Workers: reglas educativas aisladas. */
+body[data-tech="js"] .academy-js-simulator .ww-dashboard-mockup {
+    /* Fondo oscuro glassmorphism con 85% de opacidad */
+    background: rgba(8, 12, 22, 0.85);
+    /* Borde fino translúcido */
+    border: 1px solid var(--tech-accent-border);
+    /* Esquinas redondeadas estándar */
+    border-radius: var(--radius-md);
+    /* Relleno interno */
+    padding: 1.25rem;
+    /* Margen superior de separación */
+    margin-top: 1rem;
+    /* Disposición flexible en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación entre paneles */
+    gap: 1rem;
+    /* Sombra de profundidad elevada */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+body[data-tech="js"] .academy-js-simulator .ww-status-banner {
+    /* Fondo oscuro translúcido */
+    background: rgba(14, 21, 38, 0.75);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.85rem 1.1rem;
+    /* Disposición flexible horizontal */
+    display: flex;
+    /* Distribución justificada entre estado e insignia */
+    justify-content: space-between;
+    /* Centrado vertical */
+    align-items: center;
+    /* Ajuste en múltiples líneas */
+    flex-wrap: wrap;
+    /* Espacio entre elementos */
+    gap: 0.75rem;
+    /* Transición suave */
+    transition: all var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .ww-status-banner.is-running {
+    /* Borde cian brillante */
+    border-color: var(--tech-accent);
+    /* Resplandor suave cian */
+    box-shadow: 0 0 18px var(--tech-accent-soft);
+}
+body[data-tech="js"] .academy-js-simulator .ww-status-banner.is-done {
+    /* Borde verde esmeralda */
+    border-color: var(--emerald);
+    /* Resplandor suave esmeralda */
+    box-shadow: 0 0 18px var(--emerald-glow);
+}
+body[data-tech="js"] .academy-js-simulator .ww-metrics-grid {
+    /* Rejilla CSS adaptable */
+    display: grid;
+    /* Columnas automáticas con ancho mínimo de 190px */
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    /* Separación entre tarjetas */
+    gap: 0.85rem;
+}
+body[data-tech="js"] .academy-js-simulator .ww-metric-card {
+    /* Fondo oscuro de tarjeta */
+    background: rgba(14, 21, 38, 0.65);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.85rem 1rem;
+    /* Disposición en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación interna */
+    gap: 0.35rem;
+}
+body[data-tech="js"] .academy-js-simulator .ww-metric-label {
+    /* Tamaño compacto */
+    font-size: 0.78rem;
+    /* Color atenuado */
+    color: var(--text-dim);
+}
+body[data-tech="js"] .academy-js-simulator .ww-metric-value {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño grande legible */
+    font-size: 1.25rem;
+    /* Peso negrita */
+    font-weight: 700;
+    /* Color cian brillante */
+    color: var(--tech-accent);
+    /* Permite partir números largos */
+    word-break: break-all;
+}
+body[data-tech="js"] .academy-js-simulator .ww-controls-bar {
+    /* Contenedor flexible horizontal */
+    display: flex;
+    /* Permite ajuste de línea */
+    flex-wrap: wrap;
+    /* Centrado vertical */
+    align-items: center;
+    /* Separación entre botones */
+    gap: 0.55rem;
+}
+body[data-tech="js"] .academy-js-simulator .ww-log-terminal {
+    /* Fondo negro azabache */
+    background: #050811;
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.75rem 0.95rem;
+    /* Altura máxima con scroll */
+    max-height: 130px;
+    /* Scroll vertical automático */
+    overflow-y: auto;
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño compacto */
+    font-size: 0.76rem;
+    /* Altura de línea */
+    line-height: 1.5;
+    /* Color verde consola */
+    color: var(--emerald);
+}
+body[data-tech="js"] .academy-js-simulator .ww-log-line {
+    /* Separación inferior */
+    margin-bottom: 0.2rem;
+    /* Quiebre de palabras */
+    word-break: break-all;
+}
+body[data-tech="js"] .academy-js-simulator .ww-log-time {
+    /* Color atenuado */
+    color: var(--text-dim);
+    /* Espacio derecho */
+    margin-right: 0.4rem;
+}
+
+/* Simulador 24. Service Workers: reglas educativas aisladas. */
+body[data-tech="js"] .academy-js-simulator .sw-dashboard-mockup {
+    /* Fondo oscuro glassmorphism con 85% de opacidad */
+    background: rgba(8, 12, 22, 0.85);
+    /* Borde fino translúcido */
+    border: 1px solid var(--tech-accent-border);
+    /* Esquinas redondeadas estándar */
+    border-radius: var(--radius-md);
+    /* Relleno interno */
+    padding: 1.25rem;
+    /* Margen superior */
+    margin-top: 1rem;
+    /* Disposición en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación entre paneles */
+    gap: 1rem;
+    /* Sombra elevada */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+body[data-tech="js"] .academy-js-simulator .sw-status-banner {
+    /* Fondo oscuro translúcido */
+    background: rgba(14, 21, 38, 0.75);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.85rem 1.1rem;
+    /* Disposición flexible horizontal */
+    display: flex;
+    /* Distribución justificada */
+    justify-content: space-between;
+    /* Centrado vertical */
+    align-items: center;
+    /* Ajuste en móviles */
+    flex-wrap: wrap;
+    /* Separación */
+    gap: 0.75rem;
+    /* Transición suave */
+    transition: all var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .sw-status-banner.is-active {
+    /* Borde verde esmeralda */
+    border-color: var(--emerald);
+    /* Resplandor esmeralda */
+    box-shadow: 0 0 18px var(--emerald-glow);
+}
+body[data-tech="js"] .academy-js-simulator .sw-lifecycle-steps {
+    /* Contenedor flexible horizontal */
+    display: flex;
+    /* Permite ajuste de línea */
+    flex-wrap: wrap;
+    /* Separación entre pasos */
+    gap: 0.6rem;
+    /* Fondo oscuro profundo */
+    background: rgba(5, 8, 17, 0.65);
+    /* Borde fino */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.75rem 0.9rem;
+}
+body[data-tech="js"] .academy-js-simulator .sw-step-pill {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño compacto */
+    font-size: 0.76rem;
+    /* Color atenuado por defecto */
+    color: var(--text-dim);
+    /* Fondo neutro */
+    background: rgba(255, 255, 255, 0.04);
+    /* Borde tenue */
+    border: 1px solid var(--tech-accent-soft);
+    /* Relleno tipo píldora */
+    padding: 0.3rem 0.75rem;
+    /* Bordes completamente redondeados */
+    border-radius: var(--radius-pill);
+    /* Transición suave */
+    transition: all var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .sw-step-pill.is-done {
+    /* Color verde esmeralda */
+    color: var(--emerald);
+    /* Fondo esmeralda translúcido */
+    background: rgba(16, 185, 129, 0.16);
+    /* Borde esmeralda */
+    border-color: rgba(16, 185, 129, 0.45);
+}
+body[data-tech="js"] .academy-js-simulator .sw-controls-bar {
+    /* Contenedor flexible horizontal */
+    display: flex;
+    /* Permite salto de línea */
+    flex-wrap: wrap;
+    /* Centrado vertical */
+    align-items: center;
+    /* Separación entre botones */
+    gap: 0.55rem;
+}
+body[data-tech="js"] .academy-js-simulator .sw-log-terminal {
+    /* Fondo negro azabache */
+    background: #050811;
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.75rem 0.95rem;
+    /* Altura máxima con scroll */
+    max-height: 135px;
+    /* Scroll vertical automático */
+    overflow-y: auto;
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño compacto */
+    font-size: 0.76rem;
+    /* Altura de línea */
+    line-height: 1.5;
+    /* Color verde consola */
+    color: var(--emerald);
+}
+body[data-tech="js"] .academy-js-simulator .sw-log-line {
+    /* Separación inferior */
+    margin-bottom: 0.2rem;
+    /* Quiebre de palabras */
+    word-break: break-all;
+}
+body[data-tech="js"] .academy-js-simulator .sw-log-time {
+    /* Color atenuado */
+    color: var(--text-dim);
+    /* Espacio derecho */
+    margin-right: 0.4rem;
+}

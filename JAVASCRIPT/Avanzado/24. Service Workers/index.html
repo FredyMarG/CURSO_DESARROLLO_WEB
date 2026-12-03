@@ -1,79 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre Service Workers en JavaScript - JavaScript Master Level." />
-    <title>Service Workers en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-
-    <!-- Google Fonts: Fira Code para código y métricas, Outfit para diseño editorial -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <!-- Hoja de estilos vinculada -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales Glassmorphism -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">🛡️</span>
-                <span class="title-text">Service Workers</span>
-            </div>
-        </div>
-
-        <!-- Progreso de la Presentación -->
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 14</div>
-        </div>
-
-        <!-- Controles de la Aplicación -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo (Slide 9)">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Documento">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span class="btn-icon" id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Ver cuadrícula de diapositivas (Tecla 'O')">
-                <span class="btn-icon">▦</span>
-            </button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla 'F')">
-                <span class="btn-icon">⛶</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Contenedor Principal de Diapositivas / Secciones -->
-    <main class="presentation-wrapper" id="presentationWrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>57. Service Workers | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="57. Service Workers" data-course-path="JAVASCRIPT/Avanzado/24. Service Workers/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/24. Service Workers/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="SERVICE WORKERS.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 57</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Service Workers</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper" id="presentationWrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" id="slide-1" data-slide="1" data-title="Inicio: Service Workers">
             <div class="slide-content hero-slide">
@@ -121,9 +49,9 @@
         <section class="slide" id="slide-2" data-slide="2" data-title="¿Qué es un Service Worker?">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Fundamentos</span>
+                    <span class="slide-badge slide-kicker">Fundamentos</span>
                     <h2 class="slide-title">1. ¿Qué es un Service Worker y la interfaz `ServiceWorker`?</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Es un trabajador especializado que actúa como intermediario programable entre tu web y la red.
                     </p>
                 </div>
@@ -157,9 +85,9 @@
         <section class="slide" id="slide-3" data-slide="3" data-title="Ciclo de Vida del SW">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Service Worker Lifecycle</span>
+                    <span class="slide-badge slide-kicker">Service Worker Lifecycle</span>
                     <h2 class="slide-title">2. Ciclo de Vida: Registro → Instalación → Activación</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Estados internos: <code>"parsed"</code> → <code>"installing"</code> → <code>"installed"</code> → <code>"activating"</code> → <code>"activated"</code>.
                     </p>
                 </div>
@@ -188,14 +116,14 @@
         <section class="slide" id="slide-4" data-slide="4" data-title="register() y Scope">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Inicialización</span>
+                    <span class="slide-badge slide-kicker">Inicialización</span>
                     <h2 class="slide-title">3. Registro con `navigator.serviceWorker.register()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Devuelve una Promesa con un objeto <code>ServiceWorkerRegistration</code> y define el alcance (<code>scope</code>) de rutas controladas.
                     </p>
                 </div>
 
-                <div class="pattern-box">
+                <div class="pattern-box glass-card">
                     <div class="pattern-header">
                         <span class="badge badge-emerald">Registro Seguro en main.js</span>
                         <span class="code-file-label">main.js</span>
@@ -214,28 +142,28 @@
         <section class="slide" id="slide-5" data-slide="5" data-title="Comunicación postMessage()">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Mensajería Bidireccional</span>
+                    <span class="slide-badge slide-kicker">Mensajería Bidireccional</span>
                     <h2 class="slide-title">4. Comunicación con `postMessage()` y `message`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Intercambia comandos y estados entre la página y el Service Worker aislado.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <span class="badge badge-cyan">Desde la Página (main.js)</span>
                         <h3>Enviar y Escuchar</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>navigator.serviceWorker.controller?.postMessage({ tipo: "OBTENER_VERSION" });<br>
                             navigator.serviceWorker.addEventListener("message", e =&gt; {<br>
                             &nbsp;&nbsp;console.log("Del SW:", e.data);<br>
                             });</code>
                         </div>
                     </div>
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <span class="badge badge-emerald">Desde el Worker (sw.js)</span>
                         <h3>Responder con event.source</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>self.addEventListener("message", (event) =&gt; {<br>
                             &nbsp;&nbsp;event.source.postMessage({ version: "v1" });<br>
                             });</code>
@@ -249,14 +177,14 @@
         <section class="slide" id="slide-6" data-slide="6" data-title="Evento fetch y Offline">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Proxy de Red</span>
+                    <span class="slide-badge slide-kicker">Proxy de Red</span>
                     <h2 class="slide-title">5. Interceptación `fetch` y Soporte *Offline*</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Usa <code>event.respondWith()</code> para servir recursos desde caché y mostrar <code>offline.html</code> si falla la red.
                     </p>
                 </div>
 
-                <div class="pattern-box">
+                <div class="pattern-box glass-card">
                     <div class="pattern-header">
                         <span class="badge badge-cyan">Estrategia Cache-First en sw.js</span>
                         <span class="code-file-label">sw.js</span>
@@ -275,20 +203,20 @@
         <section class="slide" id="slide-7" data-slide="7" data-title="skipWaiting, push y sync">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Control Avanzado</span>
+                    <span class="slide-badge slide-kicker">Control Avanzado</span>
                     <h2 class="slide-title">6. Actualización Inmediata y Eventos en Segundo Plano</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Acelera el relevo de versiones y habilita capacidades nativas de PWA.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <div class="card-icon">⚡</div>
                         <h3>`skipWaiting()` y `clients.claim()`</h3>
                         <p><code>self.skipWaiting()</code> salta la fase de espera al instalar; <code>self.clients.claim()</code> toma el control inmediato de pestañas abiertas.</p>
                     </div>
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <div class="card-icon">📲</div>
                         <h3>Eventos `push` y `sync`</h3>
                         <p><code>push</code> recibe notificaciones con la web cerrada; <code>sync</code> reintenta envíos pendientes cuando vuelve el internet.</p>
@@ -301,22 +229,22 @@
         <section class="slide" id="slide-8" data-slide="8" data-title="Analogías y Buenas Prácticas">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Comprensión &amp; Calidad</span>
+                    <span class="slide-badge slide-kicker">Comprensión &amp; Calidad</span>
                     <h2 class="slide-title">7. Analogías y Buenas Prácticas</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Evita los errores más frecuentes al desplegar Service Workers en producción.
                     </p>
                 </div>
 
-                <div class="analogy-wrapper">
-                    <div class="analogy-card analogy-good">
+                <div class="analogy-wrapper academy-horizontal-grid">
+                    <div class="analogy-card analogy-good glass-card">
                         <div class="analogy-avatar">🛎️</div>
                         <h3>El Recepcionista y Relevo de Guardia</h3>
                         <p>
                             El recepcionista revisa primero su armario (<strong>Caché</strong>) antes de llamar afuera (<strong>Red</strong>). El guardia nuevo aprende las reglas (<code>install</code>) antes de relevar al anterior (<code>activate</code>).
                         </p>
                     </div>
-                    <div class="analogy-card analogy-good">
+                    <div class="analogy-card analogy-good glass-card">
                         <div class="analogy-avatar">🛡️</div>
                         <h3>Reglas de Oro</h3>
                         <p>
@@ -328,12 +256,12 @@
         </section>
 
         <!-- SLIDE 9: LABORATORIO INTERACTIVO EN VIVO -->
-        <section class="slide" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
+        <section class="slide academy-js-simulator" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Simulador &amp; Registro Real</span>
+                    <span class="slide-badge slide-kicker">Simulador &amp; Registro Real</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: Ciclo de Vida y `postMessage()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Prueba el registro de <code>./sw.js</code>, visualiza sus fases, envía mensajes y simula la interceptación <code>fetch</code>.
                     </p>
                 </div>
@@ -375,14 +303,14 @@
         <section class="slide" id="slide-10" data-slide="10" data-title="Proyecto: Sitio Offline">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Arquitectura PWA</span>
+                    <span class="slide-badge slide-kicker">Arquitectura PWA</span>
                     <h2 class="slide-title">9. Proyecto Integrador: Sitio Web con Soporte *Offline*</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Combinación completa de <code>install</code>, <code>activate</code> y <code>fetch</code> con respaldo HTML.
                     </p>
                 </div>
 
-                <div class="pattern-box">
+                <div class="pattern-box glass-card">
                     <div class="pattern-header">
                         <span class="badge badge-cyan">Ciclo Completo en sw.js</span>
                         <span class="code-file-label">sw.js</span>
@@ -397,28 +325,28 @@
         <section class="slide" id="slide-11" data-slide="11" data-title="Ejercicios y Solucionario">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Autoevaluación</span>
+                    <span class="slide-badge slide-kicker">Autoevaluación</span>
                     <h2 class="slide-title">10. Ejercicios Prácticos y Solucionario</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Practica registro seguro, precarga en <code>install</code> y mensajería <code>PING</code> / <code>PONG</code>.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <span class="badge badge-cyan">Nivel 1 &amp; Nivel 2</span>
                         <h3>Registro y Precarga</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>navigator.serviceWorker.register("./sw.js");<br>
                             self.addEventListener("install", e =&gt; {<br>
                             &nbsp;&nbsp;e.waitUntil(caches.open("v1").then(c =&gt; c.addAll(["./"])));<br>
                             });</code>
                         </div>
                     </div>
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <span class="badge badge-emerald">Nivel 3: PING / PONG</span>
                         <h3>Comunicación con event.source</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>self.addEventListener("message", e =&gt; {<br>
                             &nbsp;&nbsp;if (e.data?.tipo === "PING") e.source.postMessage({ respuesta: "PONG" });<br>
                             });</code>
@@ -432,9 +360,9 @@
         <section class="slide" id="slide-12" data-slide="12" data-title="Resumen & Cheatsheet">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Síntesis Final</span>
+                    <span class="slide-badge slide-kicker">Síntesis Final</span>
                     <h2 class="slide-title">11. Resumen Técnico y Hoja de Trucos</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Referencia rápida para implementar Service Workers confiables en producción.
                     </p>
                 </div>
@@ -484,7 +412,7 @@
             </div>
         </section>
         <!-- LABORATORIO INTERACTIVO -->
-        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 24. Service Workers">
+        <section class="slide academy-js-simulator" data-slide="14" data-lab="true" data-title="Laboratorio: 24. Service Workers">
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Service Workers</h2>
@@ -497,40 +425,12 @@
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById('out').textContent = 'Service Worker soportado: ' + ('serviceWorker' in navigator);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-
-    <!-- Barra Inferior de Navegación Flotante -->
-    <nav class="bottom-controls" id="bottomControls">
-        <button class="ctrl-btn" id="btnPrevSlide" title="Diapositiva Anterior (Flecha Izquierda / 'A')">
-            <span class="ctrl-arrow">‹</span>
-            <span class="ctrl-text">Anterior</span>
-        </button>
-        <div class="slide-dots-container" id="slideDotsContainer"></div>
-        <button class="ctrl-btn ctrl-btn-primary" id="btnNextSlide" title="Diapositiva Siguiente (Flecha Derecha / Espacio / 'D')">
-            <span class="ctrl-text">Siguiente</span>
-            <span class="ctrl-arrow">›</span>
-        </button>
-    </nav>
-
-    <!-- Modal de Visión General -->
-    <div class="modal-overlay" id="overviewModal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h3>Índice Rápido de Diapositivas: Service Workers</h3>
-                <button class="btn-close-modal" id="btnCloseOverview">✕</button>
-            </div>
-            <div class="overview-grid" id="overviewGrid"></div>
-        </div>
-    </div>
-
-    <script src="main.js"></script>
-</body>
-</html>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../21.%20Cache/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=SERVICE%20WORKERS.md">Apuntes</a> <a class="nav-btn" href="../../Ejercicios/index.html">Continuar a ejercicios</a></div></section>
+    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>

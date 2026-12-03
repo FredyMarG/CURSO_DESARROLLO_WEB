@@ -1,79 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre Web Workers API en JavaScript - JavaScript Master Level." />
-    <title>Web Workers API en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-
-    <!-- Google Fonts: Fira Code para código y métricas, Outfit para diseño editorial -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <!-- Hoja de estilos vinculada -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales Glassmorphism -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">⚙️</span>
-                <span class="title-text">Web Workers</span>
-            </div>
-        </div>
-
-        <!-- Progreso de la Presentación -->
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 14</div>
-        </div>
-
-        <!-- Controles de la Aplicación -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo (Slide 9)">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Documento">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span class="btn-icon" id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Ver cuadrícula de diapositivas (Tecla 'O')">
-                <span class="btn-icon">▦</span>
-            </button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla 'F')">
-                <span class="btn-icon">⛶</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Contenedor Principal de Diapositivas / Secciones -->
-    <main class="presentation-wrapper" id="presentationWrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>55. Web Workers | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="55. Web Workers" data-course-path="JAVASCRIPT/Avanzado/23. Web Workers/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/23. Web Workers/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="WEB WORKERS.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 55</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Web Workers</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper" id="presentationWrapper">
         <!-- ==============================================
              SLIDE 1: PORTADA & BIENVENIDA
              ============================================== -->
@@ -128,15 +56,15 @@
         <section class="slide" id="slide-2" data-slide="2" data-title="Hilo Principal vs Worker">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Arquitectura de Navegador</span>
+                    <span class="slide-badge slide-kicker">Arquitectura de Navegador</span>
                     <h2 class="slide-title">1. ¿Por qué son necesarios los Web Workers?</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         JavaScript es un lenguaje de <strong>un solo hilo</strong>: si una operación bloquea ese hilo, la interfaz entera deja de responder.
                     </p>
                 </div>
 
-                <div class="comparison-grid">
-                    <div class="comp-card card-bad">
+                <div class="comparison-grid academy-horizontal-grid">
+                    <div class="comp-card card-bad glass-card">
                         <div class="comp-badge badge-danger">⚠️ Todo en el Main Thread</div>
                         <h3>Bloqueo Total de la Interfaz</h3>
                         <p>Si ejecutas un bucle de 2 mil millones de iteraciones en <code>main.js</code>:</p>
@@ -147,7 +75,7 @@
                         </ul>
                     </div>
 
-                    <div class="comp-card card-good">
+                    <div class="comp-card card-good glass-card">
                         <div class="comp-badge badge-success">✅ Con Dedicated Worker</div>
                         <h3>Ejecución Paralela Fluida</h3>
                         <p>Delegar la carga pesada a un hilo secundario mantiene el navegador ágil:</p>
@@ -167,9 +95,9 @@
         <section class="slide" id="slide-3" data-slide="3" data-title="Tipos de Web Workers">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Ecosistema Web</span>
+                    <span class="slide-badge slide-kicker">Ecosistema Web</span>
                     <h2 class="slide-title">2. Tipos de Web Workers</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Cada variante cumple un rol distinto según el alcance de la tarea y el ciclo de vida de la pestaña.
                     </p>
                 </div>
@@ -205,18 +133,18 @@
         <section class="slide" id="slide-4" data-slide="4" data-title="new Worker(url, options)">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Instanciación &amp; Configuración</span>
+                    <span class="slide-badge slide-kicker">Instanciación &amp; Configuración</span>
                     <h2 class="slide-title">3. El Constructor `Worker()` y su parámetro `options`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Se instancia pasando la ruta del archivo separado y un objeto opcional con tres propiedades clave.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <div class="card-icon">📦</div>
                         <h3>Sintaxis con Opciones</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const miWorker = new Worker("worker.js", {<br>
                             &nbsp;&nbsp;type: "module",<br>
                             &nbsp;&nbsp;credentials: "same-origin",<br>
@@ -225,7 +153,7 @@
                         </div>
                     </div>
 
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <div class="card-icon">⚙️</div>
                         <h3>Propiedades de `options`</h3>
                         <div class="property-table">
@@ -253,18 +181,18 @@
         <section class="slide" id="slide-5" data-slide="5" data-title="postMessage y onmessage">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Paso de Mensajes</span>
+                    <span class="slide-badge slide-kicker">Paso de Mensajes</span>
                     <h2 class="slide-title">4. Comunicación Bidireccional: `postMessage()` y `onmessage`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Al vivir en entornos de memoria aislados, los hilos se comunican enviando copias mediante el <em>Structured Clone Algorithm</em>.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <span class="badge badge-cyan">En main.js (Hilo Principal)</span>
                         <h3>Enviar y Escuchar Respuesta</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const worker = new Worker("worker.js");<br><br>
                             // 1. Enviamos carga de trabajo<br>
                             worker.postMessage({ accion: "calcular", n: 500000 });<br><br>
@@ -275,10 +203,10 @@
                         </div>
                     </div>
 
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <span class="badge badge-emerald">En worker.js (Hilo Secundario)</span>
                         <h3>Procesar y Devolver</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>// 1. Escuchamos mensajes del padre<br>
                             self.onmessage = (e) =&gt; {<br>
                             &nbsp;&nbsp;const { accion, n } = e.data;<br>
@@ -300,29 +228,29 @@
         <section class="slide" id="slide-6" data-slide="6" data-title="terminate() y close()">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Gestión de Memoria</span>
+                    <span class="slide-badge slide-kicker">Gestión de Memoria</span>
                     <h2 class="slide-title">5. Finalización del Ciclo de Vida: `terminate()` y `self.close()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Cada worker consume RAM y CPU del sistema operativo; detenerlos cuando terminan libera recursos de inmediato.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <div class="card-icon">🛑</div>
                         <h3>Desde main.js: `worker.terminate()`</h3>
                         <p>Detiene abruptamente al worker sin esperar a que termine su tarea actual. No puede reutilizarse después.</p>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>miWorker.terminate();<br>
                             console.log("Worker destruido desde el hilo principal.");</code>
                         </div>
                     </div>
 
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <div class="card-icon">🔌</div>
                         <h3>Desde worker.js: `self.close()`</h3>
                         <p>El propio trabajador cierra su hilo tras enviar su último resultado al hilo principal.</p>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>self.postMessage("Tarea finalizada");<br>
                             self.close(); // Se cierra a sí mismo</code>
                         </div>
@@ -337,9 +265,9 @@
         <section class="slide" id="slide-7" data-slide="7" data-title="Same-Origin y Sin Acceso al DOM">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Seguridad &amp; Entorno</span>
+                    <span class="slide-badge slide-kicker">Seguridad &amp; Entorno</span>
                     <h2 class="slide-title">6. Política de Origen Cruzado (*Same-Origin*) y Limitaciones</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Reglas estrictas de seguridad y aislamiento que debes tener presentes al trabajar con hilos secundarios.
                     </p>
                 </div>
@@ -372,15 +300,15 @@
         <section class="slide" id="slide-8" data-slide="8" data-title="Analogías y Buenas Prácticas">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Comprensión &amp; Calidad</span>
+                    <span class="slide-badge slide-kicker">Comprensión &amp; Calidad</span>
                     <h2 class="slide-title">7. Analogías y Buenas Prácticas</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Comprende la separación de hilos y evita errores habituales en producción.
                     </p>
                 </div>
 
-                <div class="analogy-wrapper">
-                    <div class="analogy-card analogy-good">
+                <div class="analogy-wrapper academy-horizontal-grid">
+                    <div class="analogy-card analogy-good glass-card">
                         <div class="analogy-avatar">👨‍🍳</div>
                         <h3>El Chef y el Ayudante de Cocina</h3>
                         <p>
@@ -389,7 +317,7 @@
                         </p>
                     </div>
 
-                    <div class="analogy-card analogy-good">
+                    <div class="analogy-card analogy-good glass-card">
                         <div class="analogy-avatar">🛡️</div>
                         <h3>Reglas de Oro en Producción</h3>
                         <p>
@@ -403,12 +331,12 @@
         <!-- ==============================================
              SLIDE 9: LABORATORIO INTERACTIVO EN VIVO
              ============================================== -->
-        <section class="slide" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
+        <section class="slide academy-js-simulator" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Worker Real en Segundo Plano</span>
+                    <span class="slide-badge slide-kicker">Worker Real en Segundo Plano</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: Cálculo Pesado sin Congelar la UI</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Inicia un cálculo intensivo de <strong>500,000,000 iteraciones</strong> en un Web Worker real mientras compruebas con el botón de clics que la interfaz sigue respondiendo al instante.
                     </p>
                 </div>
@@ -464,18 +392,18 @@
         <section class="slide" id="slide-10" data-slide="10" data-title="Proyecto: main.js + worker.js">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Arquitectura Completa</span>
+                    <span class="slide-badge slide-kicker">Arquitectura Completa</span>
                     <h2 class="slide-title">9. Proyecto Integrador: `main.js` + `worker.js`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Estructura limpia con manejo de errores (`onerror`) y cancelación inmediata (`terminate()`).
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <span class="badge badge-cyan">main.js</span>
                         <h3>Hilo Principal</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const w = new Worker("worker.js", { name: "calculo" });<br>
                             w.postMessage({ iteraciones: 2_000_000_000 });<br>
                             w.onmessage = (e) =&gt; {<br>
@@ -486,10 +414,10 @@
                         </div>
                     </div>
 
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <span class="badge badge-emerald">worker.js</span>
                         <h3>Hilo Secundario</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>self.onmessage = (e) =&gt; {<br>
                             &nbsp;&nbsp;const { iteraciones } = e.data;<br>
                             &nbsp;&nbsp;let suma = 0;<br>
@@ -510,9 +438,9 @@
         <section class="slide" id="slide-11" data-slide="11" data-title="Resumen Técnico">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Síntesis Final</span>
+                    <span class="slide-badge slide-kicker">Síntesis Final</span>
                     <h2 class="slide-title">10. Resumen Técnico del Módulo</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Conceptos clave para paralelizar tareas pesadas en aplicaciones web modernas sin sacrificar fluidez.
                     </p>
                 </div>
@@ -555,13 +483,13 @@
         <section class="slide" id="slide-12" data-slide="12" data-title="Transferables, Blob Workers y Cheatsheet">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Nivel Avanzado & Referencia</span>
+                    <span class="slide-badge slide-kicker">Nivel Avanzado & Referencia</span>
                     <h2 class="slide-title">11. Transferable Objects, Blob Workers y Cheatsheet</h2>
-                    <p class="slide-description">Transfiere memoria binaria en ~0 ms sin copiarla, crea workers en línea y depura errores.</p>
+                    <p class="slide-description academy-card-description">Transfiere memoria binaria en ~0 ms sin copiarla, crea workers en línea y depura errores.</p>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
                     
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">🚀</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Transferable Objects</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const buf = new ArrayBuffer(32 * 1024 * 1024);
@@ -570,7 +498,7 @@ worker.postMessage(buf, [buf]);
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Cede la propiedad de grandes bloques de memoria sin duplicar RAM.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">🧩</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Inline Blob Worker</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const blob = new Blob([code], { type: 'text/javascript' });
@@ -578,7 +506,7 @@ const w = new Worker(URL.createObjectURL(blob));</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Útil para librerías autocontenidas sin archivos externos.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">📋</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>postMessage() / onmessage (e.data)
@@ -610,7 +538,7 @@ worker.onerror & messageerror</code></pre>
             </div>
         </section>
         <!-- LABORATORIO INTERACTIVO -->
-        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 23. Web Workers">
+        <section class="slide academy-js-simulator" data-slide="14" data-lab="true" data-title="Laboratorio: 23. Web Workers">
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Web Workers</h2>
@@ -623,46 +551,12 @@ worker.onerror & messageerror</code></pre>
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById('out').textContent = 'Web Workers soportados: ' + (typeof Worker !== 'undefined');
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-
-    <!-- Barra Inferior de Navegación Flotante -->
-    <nav class="bottom-controls" id="bottomControls">
-        <button class="ctrl-btn" id="btnPrevSlide" title="Diapositiva Anterior (Flecha Izquierda / 'A')">
-            <span class="ctrl-arrow">‹</span>
-            <span class="ctrl-text">Anterior</span>
-        </button>
-
-        <!-- Indicadores de bolitas clicables de diapositivas -->
-        <div class="slide-dots-container" id="slideDotsContainer"></div>
-
-        <button class="ctrl-btn ctrl-btn-primary" id="btnNextSlide" title="Diapositiva Siguiente (Flecha Derecha / Espacio / 'D')">
-            <span class="ctrl-text">Siguiente</span>
-            <span class="ctrl-arrow">›</span>
-        </button>
-    </nav>
-
-    <!-- Modal de Visión General (Overview Grid) -->
-    <div class="modal-overlay" id="overviewModal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h3>Índice Rápido de Diapositivas: Web Workers</h3>
-                <button class="btn-close-modal" id="btnCloseOverview">✕</button>
-            </div>
-            <div class="overview-grid" id="overviewGrid">
-                <!-- Se rellena dinámicamente con tarjetas en miniatura de cada diapositiva -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Script de la guía práctica y consola -->
-    <script src="main.js"></script>
-</body>
-</html>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../22.%20Notifications/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=WEB%20WORKERS.md">Apuntes</a> <a class="nav-btn" href="../21.%20Cache/index.html">Siguiente módulo</a></div></section>
+    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>
