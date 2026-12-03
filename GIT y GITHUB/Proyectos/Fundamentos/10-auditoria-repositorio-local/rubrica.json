@@ -1,0 +1,27 @@
+{
+  "proyecto": "Auditoría de un repositorio desorganizado",
+  "aprobacion": "Cumple todos los criterios mediante evidencia real y explica las decisiones.",
+  "fallo_critico": "Pérdida injustificada de trabajo o uso de datos reales.",
+  "criterios": [
+    {
+      "id": "indice",
+      "nombre": "Solo cambios autorizados",
+      "evidencia": "El segundo commit incluye la primera edición de manual.txt, .gitignore y retirada del índice de legacy.log."
+    },
+    {
+      "id": "pendientes",
+      "nombre": "Conservación de trabajo",
+      "evidencia": "La segunda edición de manual.txt, la eliminación de obsoleto.txt y nuevo.txt siguen pendientes; no se alteran sus estados."
+    },
+    {
+      "id": "rastreo",
+      "nombre": "Registro conservado en disco",
+      "evidencia": "legacy.log existe, git ls-files -- legacy.log no lo lista; temporal.log está ignorado."
+    },
+    {
+      "id": "historial",
+      "nombre": "Evidencia histórica",
+      "evidencia": "git show HEAD~1:legacy.log contiene el dato ficticio anterior; no se reescribe el historial."
+    }
+  ]
+}
