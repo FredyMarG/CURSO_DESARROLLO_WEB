@@ -49,3 +49,16 @@ Para modificar la apariencia, busca el ámbito de la página por `data-academy-v
 El recorrido `node scripts/browser-smoke.cjs --git --html` usa HTTP local con acceso externo bloqueado. `ACADEMY_REFERENCE_ROOT` compara con una copia local completa de otra revisión. `ACADEMY_REFERENCE_CSS` sustituye solo la hoja cuando el cambio se limita a CSS. [Guía de plantillas](../../RESOURCES%20COURSE/README.md)
 
 La infraestructura vigente reúne cinco vistas de plantilla, una hoja de estilos, ocho scripts y tres archivos de configuración. El registro de auditoría contiene los resultados de cada lote y las comprobaciones pendientes. [Auditoría de estructuras y temas](AUDITORIAS.md#h-20261203-ref-02--estructuras-coincidencias-y-temas-de-la-plantilla)
+
+
+## Contrato de homologación de todos los módulos (03-12-2026)
+
+Aplicar las vistas existentes de Git y HTML sin introducir variantes por curso. Criterios de cierre derivados de las plantillas vigentes y del Estándar Maestro V1.0:
+
+- Identidad por data-tech, SVG local, tipografía, fondo, etiquetas, cabeceras, navegación inferior, modo guía, progreso y controles comunes. Ningún CSS o JS de infraestructura en carpetas educativas; la lógica de un simulador o proyecto se conserva como contenido.
+- Estructura Fundamentos / Intermedio / Avanzado; numeración y prerrequisitos revisados; índice del curso, documentación, ejercicios, laboratorios, evaluaciones y exhibición de proyectos conectados en orden lógico.
+- Cada módulo: portada, objetivo y prerrequisitos, teoría progresiva, ejemplos explicados, analogía/diagrama cuando sea pertinente, buenas prácticas y errores, laboratorio reproducible, ejercicios por nivel con pistas/soluciones, evaluación con retroalimentación, hoja de trucos y cierre/siguiente paso. Guía Markdown y paquete offline sincronizados; no insertar marcadores vacíos ni declarar contenido inexistente.
+- Registro courses.js, catálogo, cobertura y progreso coherentes; enlaces relativos y recursos locales. Comprobar accesibilidad, tamaños móviles/escritorio, ejecución de prácticas y ausencia de regresiones. HTML explicado y CSS/JS educativo comentado línea a línea.
+- Preservar el contenido original hasta comprobar equivalencia, luego retirar copias históricas y referencias. La migración de código no equivale a aprobación visual o pedagógica. Documentar evidencia y pendientes reales en AUDITORIAS.md, ESTADO.md y TAREAS.md.
+
+JavaScript y Node.js están en migración; no se declaran aprobados. Se conservarán los tres niveles originales hasta verificar las nuevas rutas, y se corregirán los problemas de CI antes de cerrar la fase.

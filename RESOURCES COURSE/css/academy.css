@@ -12524,3 +12524,12 @@ html:root:root body[data-tech="css"].jr-unified .jr-card :is(.quiz-toolbar, .qui
     justify-content: space-between; /* Aprovecha la fila. */
     align-items: center; /* Alinea los controles verticalmente. */
 }
+
+/* Simuladores educativos de JavaScript: solo disposición de controles, sin un segundo tema. */
+[data-tech="js"] .academy-js-simulator .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+[data-tech="js"] .academy-js-simulator .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-block: .75rem; }
+[data-tech="js"] .academy-js-simulator label { display: block; margin-bottom: .25rem; }
+[data-tech="js"] .academy-js-simulator :is(input, select, button) { max-width: 100%; font: inherit; color: inherit; background: var(--tech-accent-soft, #252525); border: 1px solid var(--tech-accent-border, #8b7526); border-radius: .5rem; padding: .5rem .75rem; }
+[data-tech="js"] .academy-js-simulator button { cursor: pointer; }
+[data-tech="js"] .academy-js-simulator :is(pre, .output, .console-log) { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; border: 1px solid var(--tech-accent-border, #8b7526); border-radius: .5rem; }
+[data-tech="js"] .academy-js-simulator .console-panel { margin-top: 1rem; }

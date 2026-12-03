@@ -1,98 +1,55 @@
-﻿<!DOCTYPE html>
-<html lang="es">
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8">
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JS Junior — Guía Interactiva de Operadores</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css">
-    <script src="../../../../RESOURCES COURSE/plantilla/junior-theme.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-<body>
-    <div class="app-shell">
-                <nav class="jr-top-nav" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding:10px 16px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);border-radius:14px;backdrop-filter:blur(12px);">
-            <span style="font-family:monospace;font-size:0.78rem;color:#38bdf8;font-weight:700;">🌱 JS JUNIOR LEVEL</span>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <a href="../../Documentacion/index.html" style="color:#cbd5e1;text-decoration:none;font-size:0.84rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);">📘 Apuntes</a>
-                <a href="../../../../index.html" style="color:#070a13;text-decoration:none;font-size:0.84rem;font-weight:700;padding:6px 14px;border-radius:999px;background:#38bdf8;">🏠 Portal Principal</a>
-            </div>
-        </nav>
-        <header class="hero">
-            <span class="badge">Módulo 02 · Operadores ES2020+</span>
-            <h1>Operadores Aritméticos, Lógicos y Modernos</h1>
-            <p>Experimenta con asignación compuesta, igualdad estricta (<code>===</code>), Nullish Coalescing (<code>??</code>), Optional Chaining (<code>?.</code>) y asignación lógica.</p>
-        </header>
-
-        
-        <section id="jrDocSlides" class="card" style="margin-bottom:20px;border:1px solid rgba(56,189,248,0.35);background:rgba(15,23,42,0.88);padding:20px;border-radius:16px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1);">
-                <div>
-                    <span style="font-family:monospace;font-size:0.75rem;color:#38bdf8;">📘 TEORÍA DESDE DOCUMENTACIÓN (OPERADORES.md)</span>
-                    <div id="jrSlideInd" style="font-size:0.82rem;color:#94a3b8;margin-top:2px;">Diapositiva 1 / 10</div>
-                </div>
-                <div style="display:flex;gap:8px;align-items:center;">
-                    <button type="button" id="jrPrevBtn" class="secondary" style="padding:6px 12px;cursor:pointer;">⬅ Anterior</button>
-                    <button type="button" id="jrNextBtn" style="padding:6px 12px;cursor:pointer;">Siguiente ➡</button>
-                    <a href="../../Documentacion/index.html" style="color:#38bdf8;font-size:0.84rem;font-weight:600;text-decoration:none;margin-left:6px;">Ver Apuntes ↗</a>
-                </div>
-            </div>
-            
-            <div class="jr-slide" data-idx="0" style="display:block;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">1. Operadores de Asignación</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Asignan un valor a la variable de la izquierda basándose en la expresión de la derecha.</p>
+<!doctype html>
+<!-- Módulo migrado desde la presentación Junior; conserva la teoría y los simuladores originales. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02. Operadores | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="02. Operadores" data-course-path="JAVASCRIPT/Fundamentos/02. Operadores/index.html" data-course-progress-key="JAVASCRIPT/Fundamentos/02. Operadores/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="OPERADORES.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · FUNDAMENTOS · 02</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Operadores</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper"><section class="slide active" data-slide="1" data-title="Introducción"><div class="hero-slide"><div class="hero-badges"><span class="badge">Módulo 02 · Fundamentos</span></div><h1 class="hero-title">Operadores</h1><p class="hero-subtitle">Experimenta con asignación compuesta, igualdad estricta (<code>===</code>), Nullish Coalescing (<code>??</code>), Optional Chaining (<code>?.</code>) y asignación lógica.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><h3>Conceptos</h3><p>Estudia los ejemplos originales.</p></div><div class="hero-card" data-jump="12"><h3>Laboratorio</h3><p>Experimenta y comprueba los resultados.</p></div><div class="hero-card" data-jump="13"><h3>Evaluación</h3><p>Comprueba lo aprendido.</p></div></div></div></section>
+<section class="slide" data-slide="2" data-title="1. Operadores de Asignación"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">1. Operadores de Asignación</h2></div><div class="glass-card">
+                <div><p>Asignan un valor a la variable de la izquierda basándose en la expresión de la derecha.</p>
 <table class="compare-table"><thead><tr><th>Operador</th><th>Nombre</th><th>Ejemplo</th><th>Equivalente</th></tr></thead><tbody><tr><td><code>=</code></td><td>Asignación simple</td><td><code>x = 10</code></td><td><code>x = 10</code></td></tr><tr><td><code>+=</code></td><td>Suma y asignación</td><td><code>x += 5</code></td><td><code>x = x + 5</code></td></tr><tr><td><code>-=</code></td><td>Resta y asignación</td><td><code>x -= 3</code></td><td><code>x = x - 3</code></td></tr><tr><td><code>*=</code></td><td>Multiplicación y asignación</td><td><code>x *= 2</code></td><td><code>x = x * 2</code></td></tr><tr><td><code>/=</code></td><td>División y asignación</td><td><code>x /= 2</code></td><td><code>x = x / 2</code></td></tr><tr><td><code>%=</code></td><td>Residuo y asignación</td><td><code>x %= 3</code></td><td><code>x = x % 3</code></td></tr><tr><td><code><strong>=</code></td><td>Exponente y asignación</td><td><code>x </strong>= 2</code></td><td><code>x = x ** 2</code></td></tr></tbody></table>
-<h4 style="margin:10px 0 4px;color:#38bdf8;">Operadores de Asignación Lógica (ES2021)</h4>
-<p style="margin:6px 0;line-height:1.6;">Combinan evaluación lógica con asignación y solo escriben si la condición de cortocircuito se cumple:</p>
+<h4>Operadores de Asignación Lógica (ES2021)</h4>
+<p>Combinan evaluación lógica con asignación y solo escriben si la condición de cortocircuito se cumple:</p>
 <table class="compare-table"><thead><tr><th>Operador</th><th>Significado</th><th>Equivalente</th><th>Caso de uso real</th></tr></thead><tbody><tr><td><code>x ??= y</code></td><td>Asigna <code>y</code> solo si <code>x</code> es <code>null</code> o <code>undefined</code></td><td><code>x ?? (x = y)</code></td><td>Valores por defecto sin pisar <code>0</code> ni <code>false</code></td></tr><tr><td><code>x</td><td></td><td>= y</code></td><td>Asigna <code>y</code> solo si <code>x</code> es *falsy*</td><td><code>x</td><td></td><td>(x = y)</code></td><td>Rellenar strings vacíos o contadores en <code>0</code></td></tr><tr><td><code>x &amp;&amp;= y</code></td><td>Asigna <code>y</code> solo si <code>x</code> es *truthy*</td><td><code>x &amp;&amp; (x = y)</code></td><td>Actualizar un valor solo si ya existía</td></tr></tbody></table>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const configuracion = { tema: &quot;&quot;, reintentos: 0 };
+<pre class="code-preview"><code>const configuracion = { tema: &quot;&quot;, reintentos: 0 };
 
 configuracion.tema ||= &quot;oscuro&quot;;      // &quot;&quot; es falsy → cambia a &quot;oscuro&quot;
 configuracion.reintentos ??= 3;       // 0 NO es nullish → mantiene 0
 configuracion.usuario ??= &quot;Invitado&quot;; // undefined → asigna &quot;Invitado&quot;</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="1" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">2. Operadores Aritméticos</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><table class="compare-table"><thead><tr><th>Operador</th><th>Descripción</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>+</code></td><td>Suma (o concatenación si hay un string)</td><td><code>10 + 5</code></td><td><code>15</code></td></tr><tr><td><code>-</code></td><td>Resta</td><td><code>10 - 5</code></td><td><code>5</code></td></tr><tr><td><code>*</code></td><td>Multiplicación</td><td><code>4 * 3</code></td><td><code>12</code></td></tr><tr><td><code>/</code></td><td>División</td><td><code>10 / 4</code></td><td><code>2.5</code></td></tr><tr><td><code>%</code></td><td>Módulo (resto de la división entera)</td><td><code>10 % 3</code></td><td><code>1</code> (útil para saber pares: <code>n % 2 === 0</code>)</td></tr><tr><td><code><strong></code></td><td>Exponenciación (ES2016)</td><td><code>2 </strong> 3</code></td><td><code>8</code></td></tr><tr><td><code>++</code></td><td>Incremento en 1</td><td><code>let i = 1; i++;</code></td><td><code>2</code></td></tr><tr><td><code>--</code></td><td>Decremento en 1</td><td><code>let i = 3; i--;</code></td><td><code>2</code></td></tr></tbody></table>
-<p style="margin:6px 0;line-height:1.6;">&gt; <strong>Prefijo vs Sufijo en <code>++</code> / <code>--</code>:</strong> <code>++x</code> incrementa y devuelve el nuevo valor; <code>x++</code> devuelve el valor actual y luego incrementa. Para evitar confusiones, úsalos en su propia línea o prefiere <code>x += 1</code>.</p></div>
-            </div>
-            <div class="jr-slide" data-idx="2" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">3. Operadores de Comparación</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Evalúan dos operandos y siempre devuelven un booleano (<code>true</code> o <code>false</code>).</p>
-<h4 style="margin:10px 0 4px;color:#38bdf8;">Igualdad Débil (<code>==</code>) vs Igualdad Estricta (<code>===</code>)</h4>
-<ul style="padding-left:20px;margin:6px 0;line-height:1.6;">
+            </div></section>
+<section class="slide" data-slide="3" data-title="2. Operadores Aritméticos"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">2. Operadores Aritméticos</h2></div><div class="glass-card">
+                <div><table class="compare-table"><thead><tr><th>Operador</th><th>Descripción</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>+</code></td><td>Suma (o concatenación si hay un string)</td><td><code>10 + 5</code></td><td><code>15</code></td></tr><tr><td><code>-</code></td><td>Resta</td><td><code>10 - 5</code></td><td><code>5</code></td></tr><tr><td><code>*</code></td><td>Multiplicación</td><td><code>4 * 3</code></td><td><code>12</code></td></tr><tr><td><code>/</code></td><td>División</td><td><code>10 / 4</code></td><td><code>2.5</code></td></tr><tr><td><code>%</code></td><td>Módulo (resto de la división entera)</td><td><code>10 % 3</code></td><td><code>1</code> (útil para saber pares: <code>n % 2 === 0</code>)</td></tr><tr><td><code><strong></code></td><td>Exponenciación (ES2016)</td><td><code>2 </strong> 3</code></td><td><code>8</code></td></tr><tr><td><code>++</code></td><td>Incremento en 1</td><td><code>let i = 1; i++;</code></td><td><code>2</code></td></tr><tr><td><code>--</code></td><td>Decremento en 1</td><td><code>let i = 3; i--;</code></td><td><code>2</code></td></tr></tbody></table>
+<p>&gt; <strong>Prefijo vs Sufijo en <code>++</code> / <code>--</code>:</strong> <code>++x</code> incrementa y devuelve el nuevo valor; <code>x++</code> devuelve el valor actual y luego incrementa. Para evitar confusiones, úsalos en su propia línea o prefiere <code>x += 1</code>.</p></div>
+            </div></section>
+<section class="slide" data-slide="4" data-title="3. Operadores de Comparación"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">3. Operadores de Comparación</h2></div><div class="glass-card">
+                <div><p>Evalúan dos operandos y siempre devuelven un booleano (<code>true</code> o <code>false</code>).</p>
+<h4>Igualdad Débil (<code>==</code>) vs Igualdad Estricta (<code>===</code>)</h4>
+<ul>
 <li>* <strong><code>==</code> / <code>!=</code>:</strong> Realizan <strong>coerción de tipos</strong> antes de comparar, generando resultados contraintuitivos (<code>0 == &quot;&quot;</code> es <code>true</code>, <code>null == undefined</code> es <code>true</code>).</li>
 <li>* <strong><code>===</code> / <code>!==</code>:</strong> Comparan <strong>valor Y tipo</strong> sin convertir nada. <strong>Úsalos siempre.</strong></li>
 </ul>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>5 == &quot;5&quot;    // true  (coerción peligrosa)
+<pre class="code-preview"><code>5 == &quot;5&quot;    // true  (coerción peligrosa)
 5 === &quot;5&quot;   // false (number !== string)
 0 == false  // true
 0 === false // false</code></pre>
 <table class="compare-table"><thead><tr><th>Operador</th><th>Descripción</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>===</code></td><td>Estrictamente igual</td><td><code>&quot;a&quot; === &quot;a&quot;</code> → <code>true</code></td></tr><tr><td><code>!==</code></td><td>Estrictamente diferente</td><td><code>5 !== &quot;5&quot;</code> → <code>true</code></td></tr><tr><td><code>&gt;</code> / <code>&gt;=</code></td><td>Mayor / Mayor o igual</td><td><code>18 &gt;= 18</code> → <code>true</code></td></tr><tr><td><code>&lt;</code> / <code>&lt;=</code></td><td>Menor / Menor o igual</td><td><code>10 &lt; 20</code> → <code>true</code></td></tr></tbody></table>
 </div>
-            </div>
-            <div class="jr-slide" data-idx="3" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">4. Operadores Lógicos y Cortocircuito (Short-Circuit)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><table class="compare-table"><thead><tr><th>Operador</th><th>Nombre</th><th>Comportamiento</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code></td><td>AND lógico</td><td>Devuelve el primer valor *falsy* o el último valor si todos son *truthy*</td></tr><tr><td><code></td><td></td><td></code></td><td>OR lógico</td><td>Devuelve el primer valor *truthy* o el último valor si todos son *falsy*</td></tr><tr><td><code>!</code></td><td>NOT lógico</td><td>Invierte el valor booleano (<code>!true</code> → <code>false</code>, <code>!!&quot;hola&quot;</code> → <code>true</code>)</td></tr></tbody></table>
-<h4 style="margin:10px 0 4px;color:#38bdf8;">Evaluación en Cortocircuito</h4>
-<p style="margin:6px 0;line-height:1.6;">JavaScript evalúa de izquierda a derecha y se detiene en cuanto el resultado es definitivo:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const estaLogueado = true;
+            </div></section>
+<section class="slide" data-slide="5" data-title="4. Operadores Lógicos y Cortocircuito (Short-Circuit)"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">4. Operadores Lógicos y Cortocircuito (Short-Circuit)</h2></div><div class="glass-card">
+                <div><table class="compare-table"><thead><tr><th>Operador</th><th>Nombre</th><th>Comportamiento</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code></td><td>AND lógico</td><td>Devuelve el primer valor *falsy* o el último valor si todos son *truthy*</td></tr><tr><td><code></td><td></td><td></code></td><td>OR lógico</td><td>Devuelve el primer valor *truthy* o el último valor si todos son *falsy*</td></tr><tr><td><code>!</code></td><td>NOT lógico</td><td>Invierte el valor booleano (<code>!true</code> → <code>false</code>, <code>!!&quot;hola&quot;</code> → <code>true</code>)</td></tr></tbody></table>
+<h4>Evaluación en Cortocircuito</h4>
+<p>JavaScript evalúa de izquierda a derecha y se detiene en cuanto el resultado es definitivo:</p>
+<pre class="code-preview"><code>const estaLogueado = true;
 estaLogueado &amp;&amp; console.log(&quot;Acceso concedido&quot;); // Ejecuta el console.log
 
 const puerto = process.env.PORT || 3000; // Si PORT es falsy, usa 3000</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="4" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">5. Operadores Modernos Imprescindibles (ES2020+)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><h4 style="margin:10px 0 4px;color:#38bdf8;">Nullish Coalescing (<code>??</code>)</h4>
-<p style="margin:6px 0;line-height:1.6;">A diferencia de <code>||</code> (que reacciona a <strong>todos</strong> los valores *falsy* como <code>0</code>, <code>&quot;&quot;</code> o <code>false</code>), <code>??</code> solo activa el valor por defecto cuando la izquierda es <strong><code>null</code> o <code>undefined</code></strong>:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const stock = 0;
+            </div></section>
+<section class="slide" data-slide="6" data-title="5. Operadores Modernos Imprescindibles (ES2020+)"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">5. Operadores Modernos Imprescindibles (ES2020+)</h2></div><div class="glass-card">
+                <div><h4>Nullish Coalescing (<code>??</code>)</h4>
+<p>A diferencia de <code>||</code> (que reacciona a <strong>todos</strong> los valores *falsy* como <code>0</code>, <code>&quot;&quot;</code> o <code>false</code>), <code>??</code> solo activa el valor por defecto cuando la izquierda es <strong><code>null</code> o <code>undefined</code></strong>:</p>
+<pre class="code-preview"><code>const stock = 0;
 console.log(stock || 10); // 10  ❌ Error lógico: 0 es un stock válido
 console.log(stock ?? 10); // 0   ✅ Correcto: 0 no es null ni undefined</code></pre>
-<h4 style="margin:10px 0 4px;color:#38bdf8;">Optional Chaining (<code>?.</code>)</h4>
-<p style="margin:6px 0;line-height:1.6;">Permite leer propiedades anidadas, índices o llamar métodos sin que la aplicación explote con <code>TypeError</code> si algún eslabón intermedio es <code>null</code> o <code>undefined</code>:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const usuario = { perfil: null };
+<h4>Optional Chaining (<code>?.</code>)</h4>
+<p>Permite leer propiedades anidadas, índices o llamar métodos sin que la aplicación explote con <code>TypeError</code> si algún eslabón intermedio es <code>null</code> o <code>undefined</code>:</p>
+<pre class="code-preview"><code>const usuario = { perfil: null };
 
 // Sin ?. lanzaría TypeError: Cannot read properties of null
 const ciudad = usuario.perfil?.direccion?.ciudad ?? &quot;Sin ciudad&quot;;
@@ -101,32 +58,28 @@ console.log(ciudad); // &quot;Sin ciudad&quot;
 // También funciona con arrays y métodos:
 const primerItem = usuario.pedidos?.[0];
 const saludo = usuario.saludar?.();</code></pre>
-<h4 style="margin:10px 0 4px;color:#38bdf8;">Operador Ternario (<code>condición ? siTrue : siFalse</code>)</h4>
-<p style="margin:6px 0;line-height:1.6;">Es la única expresión condicional en línea que devuelve un valor:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const edad = 20;
+<h4>Operador Ternario (<code>condición ? siTrue : siFalse</code>)</h4>
+<p>Es la única expresión condicional en línea que devuelve un valor:</p>
+<pre class="code-preview"><code>const edad = 20;
 const categoria = edad &gt;= 18 ? &quot;Adulto&quot; : &quot;Menor&quot;;</code></pre></div>
-            </div>
-
-            <div class="jr-slide" data-idx="5" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">⚠️ Errores Comunes</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+            </div></section>
+<section class="slide" data-slide="7" data-title="⚠️ Errores Comunes"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">⚠️ Errores Comunes</h2></div><div class="glass-card">
+                <div><ul>
 <li><strong>Confundir <code>=</code> (asignación) con <code>===</code> (comparación):</strong> <code>if (x = 5)</code> asigna <code>5</code> a <code>x</code> y siempre entra al <code>if</code> porque <code>5</code> es <em>truthy</em>.</li>
 <li><strong>Concatenación accidental con <code>+</code>:</strong> <code>"10" + 5</code> produce <code>"105"</code> porque <code>+</code> prioriza concatenar si uno de los operandos es string.</li>
 <li><strong>Usar <code>||</code> para valores por defecto numéricos o booleanos:</strong> Si el valor legítimo es <code>0</code> o <code>false</code>, <code>||</code> lo sobrescribirá; usa <code>??</code>.</li>
 <li><strong>Encadenar operadores ternarios complejos:</strong> <code>a ? b : c ? d : e</code> destruye la legibilidad; usa <code>if/else</code> o funciones auxiliares.</li>
 </ul></div>
-            </div>
-            <div class="jr-slide" data-idx="6" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">✅ Buenas Prácticas</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+            </div></section>
+<section class="slide" data-slide="8" data-title="✅ Buenas Prácticas"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">✅ Buenas Prácticas</h2></div><div class="glass-card">
+                <div><ul>
 <li>Usa siempre <code>===</code> y <code>!==</code> (salvo el caso muy específico de <code>x == null</code> si quieres chequear <code>null</code> y <code>undefined</code> juntos, aunque <code>x === null || x === undefined</code> es más explícito).</li>
 <li>Combina <code>?.</code> y <code>??</code> para leer datos de APIs externas de forma segura: <code>respuesta.data?.items?.length ?? 0</code>.</li>
 <li>Usa paréntesis <code>()</code> cuando mezcles <code>&amp;&amp;</code> y <code>||</code> (o <code>??</code>) para dejar clara la precedencia. Nota: JavaScript prohíbe mezclar <code>??</code> con <code>&amp;&amp;</code> o <code>||</code> sin paréntesis explícitos.</li>
 </ul></div>
-            </div>
-            <div class="jr-slide" data-idx="7" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">Hoja de Trucos (Cheatsheet) — Operadores</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><table class="compare-table"><thead><tr><th>Operador</th><th>Nombre</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody>
+            </div></section>
+<section class="slide" data-slide="9" data-title="Hoja de Trucos (Cheatsheet) — Operadores"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">Hoja de Trucos (Cheatsheet) — Operadores</h2></div><div class="glass-card">
+                <div><table class="compare-table"><thead><tr><th>Operador</th><th>Nombre</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody>
 <tr><td><code>===</code> / <code>!==</code></td><td>Comparación estricta</td><td><code>5 === "5"</code></td><td><code>false</code></td></tr>
 <tr><td><code>**</code></td><td>Exponente</td><td><code>3 ** 2</code></td><td><code>9</code></td></tr>
 <tr><td><code>%</code></td><td>Módulo (residuo)</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
@@ -136,45 +89,20 @@ const categoria = edad &gt;= 18 ? &quot;Adulto&quot; : &quot;Menor&quot;;</code>
 <tr><td><code>??=</code></td><td>Asignación Nullish</td><td><code>a ??= 10</code></td><td>Asigna <code>10</code> si <code>a</code> es <code>null</code>/<code>undefined</code></td></tr>
 <tr><td><code>? :</code></td><td>Ternario</td><td><code>ok ? "Sí" : "No"</code></td><td><code>"Sí"</code> o <code>"No"</code></td></tr>
 </tbody></table></div>
-            </div>
-            <div class="jr-slide" data-idx="8" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">9. Buenas Prácticas y Errores Comunes (Operadores)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+            </div></section>
+<section class="slide" data-slide="10" data-title="9. Buenas Prácticas y Errores Comunes (Operadores)"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">9. Buenas Prácticas y Errores Comunes (Operadores)</h2></div><div class="glass-card">
+                <div><ul>
           <li>Usa <code>"use strict"</code> o ES Modules para detectar errores silenciosos al instante.</li>
           <li>Prefiere <code>const</code> por defecto y nombres descriptivos antes de optimizar.</li>
           <li>Prueba tus casos límite (<code>null</code>, <code>undefined</code>, strings vacíos y arreglos vacíos) en el laboratorio inferior.</li>
         </ul></div>
-            </div>
-            <div class="jr-slide" data-idx="9" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">10. Guía Completa y Autoevaluación (Operadores)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Usa el botón <strong>📖 Guía</strong> de esta misma barra para revisar la documentación completa (<code>OPERADORES.md</code>) sin salir de la lección, y valida lo aprendido en la consola interactiva de abajo.</p></div>
-            </div>
-        </section>
-        <script>
-        (function(){
-            const box = document.getElementById('jrDocSlides');
-            if(!box) return;
-            const slides = Array.from(box.querySelectorAll('.jr-slide'));
-            const ind = document.getElementById('jrSlideInd');
-            const prev = document.getElementById('jrPrevBtn');
-            const next = document.getElementById('jrNextBtn');
-            let cur = 0;
-            function show(n){
-                cur = Math.max(0, Math.min(slides.length - 1, n));
-                slides.forEach((s, i) => s.style.display = i === cur ? 'block' : 'none');
-                ind.textContent = `Diapositiva ${cur + 1} / ${slides.length}`;
-                prev.disabled = cur === 0;
-                next.disabled = cur === slides.length - 1;
-            }
-            prev.addEventListener('click', () => show(cur - 1));
-            next.addEventListener('click', () => show(cur + 1));
-            show(0);
-        })();
-        </script>
-
-        <main class="grid">
+            </div></section>
+<section class="slide" data-slide="11" data-title="10. Guía Completa y Autoevaluación (Operadores)"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 02</span><h2 class="slide-title">10. Guía Completa y Autoevaluación (Operadores)</h2></div><div class="glass-card">
+                <div><p>Usa el botón <strong>📖 Guía</strong> de esta misma barra para revisar la documentación completa (<code>OPERADORES.md</code>) sin salir de la lección, y valida lo aprendido en la consola interactiva de abajo.</p></div>
+            </div></section>
+<section class="slide" data-slide="12" data-title="Laboratorio interactivo" id="lab"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · PRÁCTICA</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="academy-js-simulator"><div class="grid">
             <!-- Tarjeta 1: Acumulador con asignación compuesta -->
-            <section class="card" aria-labelledby="op1">
+            <section class="card glass-card" aria-labelledby="op1">
                 <h2 id="op1">1. Asignación Compuesta</h2>
                 <p class="note">Aplica operadores sobre una variable de estado (<code>valor = 10</code> inicialmente) y observa cómo muta paso a paso.</p>
                 <div class="row">
@@ -190,7 +118,7 @@ const categoria = edad &gt;= 18 ? &quot;Adulto&quot; : &quot;Menor&quot;;</code>
             </section>
 
             <!-- Tarjeta 2: == vs === -->
-            <section class="card" aria-labelledby="op2">
+            <section class="card glass-card" aria-labelledby="op2">
                 <h2 id="op2">2. Igualdad Débil (<code>==</code>) vs Estricta (<code>===</code>)</h2>
                 <p class="note"><code>==</code> convierte tipos automáticamente (coerción). <code>===</code> exige que valor y tipo coincidan.</p>
                 <div class="controls">
@@ -212,7 +140,7 @@ const categoria = edad &gt;= 18 ? &quot;Adulto&quot; : &quot;Menor&quot;;</code>
             </section>
 
             <!-- Tarjeta 3: || vs ?? -->
-            <section class="card" aria-labelledby="op3">
+            <section class="card glass-card" aria-labelledby="op3">
                 <h2 id="op3">3. OR (<code>||</code>) vs Nullish Coalescing (<code>??</code>)</h2>
                 <p class="note"><code>||</code> reemplaza cualquier valor <em>falsy</em> (<code>0</code>, <code>""</code>, <code>false</code>). <code>??</code> solo actúa ante <code>null</code> o <code>undefined</code>.</p>
                 <div class="controls">
@@ -233,7 +161,7 @@ const categoria = edad &gt;= 18 ? &quot;Adulto&quot; : &quot;Menor&quot;;</code>
             </section>
 
             <!-- Tarjeta 4: Optional Chaining ?. -->
-            <section class="card" aria-labelledby="op4">
+            <section class="card glass-card" aria-labelledby="op4">
                 <h2 id="op4">4. Optional Chaining (<code>?.</code>)</h2>
                 <p class="note">Evita el clásico <code>TypeError</code> al leer propiedades anidadas que podrían no existir en una respuesta de API.</p>
                 <div class="row">
@@ -243,19 +171,12 @@ const categoria = edad &gt;= 18 ? &quot;Adulto&quot; : &quot;Menor&quot;;</code>
                 <pre class="code-preview">const ciudad = user.perfil?.direccion?.ciudad ?? "Sin ciudad";</pre>
                 <div id="out-chain" class="output" aria-live="polite">Prueba ambos objetos para ver cómo ?. protege tu app.</div>
             </section>
-        </main>
-
-        <section class="console-panel" aria-label="Consola en vivo">
+        </div><section class="console-panel" aria-label="Consola en vivo">
             <div class="console-header">
                 <h2>Registro de Consola en Vivo</h2>
                 <button id="btn-limpiar-log" type="button" class="secondary">Limpiar</button>
             </div>
             <div id="live-console" class="console-log" aria-live="polite"></div>
-        </section>
-    </div>
-
-    <script src="operadores.js"></script>
-</body>
-</html>
-
-
+        </section></div></section>
+<section class="slide" data-slide="13" data-title="Comprueba lo aprendido"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN</span><h2 class="slide-title">Comprueba lo aprendido</h2></div><div class="quiz-container"><div class="quiz-card" data-answer="a" data-explanation="=== compara sin coerción."><p class="quiz-question">¿Qué operador compara valor y tipo sin coerción?</p><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">===</button><button type="button" class="quiz-option" data-opt="b">==</button><button type="button" class="quiz-option" data-opt="c">=</button></div><div class="quiz-feedback" role="status"></div></div></div></section>
+<section class="slide" data-slide="14" data-title="Resumen y siguiente paso"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · CIERRE</span><h2 class="slide-title">Resumen y siguiente paso</h2></div><div class="glass-card"><p>Repite los escenarios del laboratorio sin consultar los ejemplos y explica cada resultado. Consulta la hoja de trucos y la guía completa antes de continuar.</p><a class="nav-btn" href="../../Documentacion/index.html">Apuntes</a> <a class="nav-btn" href="../03.%20Concatenacion/index.html">Siguiente módulo</a></div></section></main><div data-academy-slide-controls="dots"></div><script src="operadores.js"></script></body></html>
