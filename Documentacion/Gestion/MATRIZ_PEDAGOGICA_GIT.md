@@ -403,3 +403,16 @@ Los prerrequisitos, competencias y evidencias de Git real se conservan en las ta
 ### M01 — revisión focal del módulo modelo (2026-12-01)
 
 M01: el laboratorio de configuración aislada acredita la lectura de identidad local y global, el alcance `command` de `-c`, el nombre de rama inicial y la conservación del archivo global en dos repositorios temporales (Git 2.47.3, Linux). La presentación y el apunte se alinearon en `cd28236`, y el simulador rechaza terminales desconocidas en `303fe22`. La evidencia de ejecución del estudiante sigue siendo individual; las pruebas de mantenimiento no acreditan su dominio. P01 completo queda tras M04.
+
+
+## M02 · Ampliación de transferencia (2026-12-03)
+
+- 07A · Interpretación de estados: Predice y reproduce estados combinados.
+- 07B · Construcción de commits atómicos: Separa modificaciones según su propósito.
+- 07C · Inspección de instantáneas: Contrasta disco, índice y HEAD.
+- 07D · Diagnóstico de un repositorio desordenado: Organiza cambios sin perder información.
+- 07E · Auditoría de archivos rastreados: Corrige exclusiones y comprueba el historial.
+- P09 · Sistema de documentación versionada: Construye un manual con commits atómicos y borradores excluidos. Evidencia mediante rúbrica y Git real.
+- P10 · Auditoría de un repositorio desorganizado: Inspecciona cambios mezclados y entrega solo los autorizados. Evidencia mediante rúbrica y Git real.
+
+Los 27 ejercicios y 10 proyectos conservan los identificadores históricos. Las nuevas prácticas 07A–07E preceden a la evaluación de Fundamentos; P09–P10 son accesibles desde M02 y la exhibición. Verificación CI pendiente.
