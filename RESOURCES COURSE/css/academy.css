@@ -14275,6 +14275,9 @@ html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu
 
 /* Navegación inferior universal: referencia visual de los proyectos HTML. */
 html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) {
+    --academy-accent: var(--tech-accent, #f97316); /* Toma exclusivamente el color de la tecnología activa. */
+    --academy-light: var(--tech-accent-2, #fdba74); /* Conserva el tono claro de su paleta. */
+    --academy-edge: color-mix(in srgb, var(--academy-light) 32%, #171a24); /* Calcula el mismo borde para todos los temas. */
     position: fixed; /* Mantiene accesible el recorrido mientras se estudia. */
     inset: auto auto 16px 50%; /* Centra todas las barras respecto a la ventana. */
     transform: translateX(-50%); /* Compensa el ancho real del contenedor. */
@@ -14293,19 +14296,73 @@ html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) {
     border-radius: 14px; /* Conserva el radio de la referencia HTML. */
     background: rgba(7, 10, 19, .94); /* Mantiene el fondo oscuro de la referencia. */
     box-shadow: 0 14px 34px rgba(0, 0, 0, .55); /* Separa la cápsula del contenido. */
+    backdrop-filter: none; /* Elimina el desenfoque exclusivo de las barras antiguas. */
+    font-family: inherit; /* Comparte la tipografía del curso. */
+    color: #f8fafc; /* Mantiene el mismo contraste en todos los temas. */
 }
 html:root:root body .academy-module-dock .jr-nav-right {
     flex: 0 1 auto; /* Ajusta el grupo de enlaces a la cápsula. */
     justify-content: center; /* Centra los destinos de los módulos. */
 }
-html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-btn, .ej-hud-btn, .jr-nav-link) {
-    font-size: .82rem; /* Uniforma el tamaño de letra de las tres barras. */
-    white-space: normal; /* Permite envolver etiquetas extensas. */
-    overflow-wrap: anywhere; /* Evita que un nombre largo desborde la barra. */
-    color: #f8fafc !important; /* Mantiene legibilidad también durante el hover. */
+/* Identificación común: solo texto, sin marca ni color exclusivo de Git. */
+html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-title, .ej-hud-title) {
+    display: inline-flex; /* Alinea el nombre con los controles. */
+    align-items: center; /* Centra verticalmente el texto. */
+    font-size: .85rem; /* Mantiene la escala de la referencia HTML. */
+    font-weight: 700; /* Distingue el nombre de las acciones. */
+    color: #ffffff !important; /* Iguala los títulos de todos los cursos. */
+    padding: 0 6px; /* Conserva el margen lateral aprobado. */
+    min-width: 0; /* Permite adaptar nombres largos a pantallas pequeñas. */
+    overflow-wrap: anywhere; /* Evita desbordamientos. */
 }
-html:root:root body .ej-hud-btn:is(:hover, :focus-visible) > .course-nav-icon {
-    filter: none; /* Impide oscurecer los iconos sobre la superficie oscura. */
+/* La misma superficie, tamaño y estado de interacción se aplican a cualquier enlace del dock. */
+html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-btn, .ej-hud-btn, .jr-nav-link) {
+    display: inline-flex; /* Comparte la disposición de los botones HTML. */
+    align-items: center; /* Centra iconos y texto. */
+    justify-content: center; /* Equilibra el contenido. */
+    gap: 8px; /* Separa los iconos de la etiqueta. */
+    min-height: 38px; /* Iguala la altura mínima de los botones. */
+    max-width: 100%; /* Respeta el ancho disponible. */
+    box-sizing: border-box; /* Incluye el borde en el tamaño final. */
+    padding: 8px 13px; /* Conserva el relleno aprobado. */
+    border-radius: 12px; /* Aplica el mismo radio a todas las barras. */
+    border: 1px solid var(--academy-edge) !important; /* Elimina el borde heredado específico de Git. */
+    background: linear-gradient(155deg, color-mix(in srgb, var(--academy-accent) 7%, #1b2331), #111722) !important; /* Usa el fondo oscuro con el tinte del tema activo. */
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 3px 8px rgba(0,0,0,.18); /* Conserva el relieve común. */
+    font-family: inherit; /* Mantiene la tipografía compartida. */
+    font-size: .82rem; /* Uniforma el tamaño de letra. */
+    font-weight: 600; /* Mantiene la misma jerarquía de texto. */
+    line-height: 1.4; /* Iguala el ritmo vertical. */
+    white-space: normal; /* Permite envolver etiquetas largas. */
+    overflow-wrap: anywhere; /* Evita desbordamientos. */
+    color: #f8fafc !important; /* Mantiene el texto claro. */
+    text-decoration: none !important; /* Elimina el subrayado heredado. */
+    transition: box-shadow .2s ease, border-color .2s ease, background .2s ease; /* Evita cambios bruscos sin mover el botón. */
+}
+html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-btn, .ej-hud-btn, .jr-nav-link):is(:hover, :focus-visible) {
+    border: 1px solid transparent !important; /* Reserva exactamente un píxel para el contorno animado. */
+    background: linear-gradient(#202635, #141a25) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-accent)) border-box !important; /* Mantiene el relleno oscuro y anima solo el borde temático. */
+    color: #f8fafc !important; /* Evita el texto negro del estilo antiguo. */
+    box-shadow: 0 0 14px color-mix(in srgb, var(--academy-accent) 22%, transparent); /* Aplica el mismo resplandor. */
+    animation: academy-border-orbit 3.5s linear infinite; /* Reutiliza la animación aprobada. */
+    transform: none; /* Mantiene la posición del botón. */
+}
+html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-btn, .ej-hud-btn, .jr-nav-link):focus-visible {
+    outline: 2px solid var(--academy-light); /* Conserva un foco de teclado visible. */
+    outline-offset: 3px; /* Separa el foco del borde animado. */
+}
+html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-btn, .ej-hud-btn, .jr-nav-link) img {
+    width: 18px; /* Iguala los iconos de los controles. */
+    height: 18px; /* Conserva sus proporciones. */
+    object-fit: contain; /* Evita deformaciones. */
+    flex-shrink: 0; /* Impide comprimir la marca. */
+    filter: none !important; /* Elimina el filtro oscuro exclusivo del HUD antiguo. */
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-btn, .ej-hud-btn, .jr-nav-link):is(:hover, :focus-visible) {
+        animation: none; /* Respeta la preferencia de movimiento reducido. */
+        transition: none; /* Mantiene la respuesta estática. */
+    }
 }
 @media (min-width: 901px) {
     html:root:root body:has(:is(.academy-hud, .ej-hud, .academy-module-dock)) {
