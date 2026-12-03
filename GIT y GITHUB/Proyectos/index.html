@@ -18,45 +18,35 @@
         <header class="course-surface">
             <div class="academy-topbar">
                 <span class="academy-badge">GIT Y GITHUB · 8 PROYECTOS · FLUJOS Y CALIDAD</span>
-                <nav class="academy-pill-nav" aria-label="Recursos del curso">
-                    <a class="academy-pill-btn" href="../index.html">🔀 Curso Git</a>
-                    <a class="academy-pill-btn" href="../Documentacion/index.html">📘 Documentación</a>
+                <nav class="academy-pill-nav" aria-label="Recursos de Git y GitHub">
+                    <a class="academy-pill-btn" href="../../index.html">🏠 Portal principal</a>
+                    <a class="academy-pill-btn" href="../index.html"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/git.svg" alt="" width="16" height="16">Portal del curso</a>
+                    <a class="academy-pill-btn" href="../Documentacion/index.html">📘 Apuntes</a>
                     <a class="academy-pill-btn" href="../Ejercicios/index.html">🧩 Ejercicios</a>
-                    <a class="academy-pill-btn" href="../../index.html?filter=proyectos">🚀 Todos los Proyectos</a>
-                    <a class="academy-pill-btn" href="../../index.html">🏠 Portal Principal</a>
+                    <a class="academy-pill-btn" href="../Laboratorios/index.html">🧪 Laboratorios</a>
+                    <a class="academy-pill-btn" href="../Evaluaciones/index.html">✅ Evaluaciones</a>
                 </nav>
             </div>
             <div class="academy-hero">
                 <div class="academy-card-heading">
                     <h1 class="academy-card-title">Exhibición de Proyectos Git y GitHub</h1>
-                    <span class="academy-card-label" data-level="fundamentos">Proyectos</span>
+                    <span class="academy-card-label" data-level="fundamentos">Portafolio</span>
                 </div>
                 <p class="academy-hero-lead academy-card-description">Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas <code>.gitignore</code> y Conventional Commits con SemVer.</p>
             </div>
         </header>
 
-        <!-- Navegación directa entre los 4 exhibidores de proyectos de la academia. -->
-        <section class="course-surface">
-            <div class="academy-topbar">
-                <h2>Exhibidores de la academia</h2>
-                <nav class="academy-pill-nav" aria-label="Navegación entre exhibidores">
-                    <span class="academy-pill-btn">Git y GitHub</span>
-                    <a class="academy-pill-btn" href="../Laboratorios/index.html">Laboratorios</a>
-                    <a class="academy-pill-btn" href="../../index.html">Portal principal</a>
-                </nav>
-            </div>
-        </section>
-
         <!-- Cuadrícula homologada de los 8 proyectos integradores (número, icono, título, nivel, descripción y enfoque temático). -->
-        <section class="course-surface">
+        <section class="course-surface" aria-labelledby="lista-proyectos">
             <div class="academy-topbar">
-                <h2 class="section-title">Proyectos Integradores (<span class="count">8</span>)</h2>
-                <nav class="academy-pill-nav" aria-label="Laboratorios relacionados">
-                    <a class="academy-pill-btn" href="../Laboratorios/index.html">Centro de Laboratorios Git</a>
+                <h2 id="lista-proyectos" class="section-title">Proyectos Integradores (<span class="count">8</span>)</h2>
+                <nav class="academy-pill-nav" aria-label="Exhibidores relacionados">
+                    <a class="academy-pill-btn" href="../../index.html?filter=proyectos">Todos los proyectos</a>
+                    <a class="academy-pill-btn" href="../../HTML/Proyectos/index.html">Exhibición HTML5</a>
                     <a class="academy-pill-btn" href="../Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html#rescue-title">Terminal de recuperación</a>
                 </nav>
             </div>
-            <ol class="course-module-grid">
+            <ol class="course-module-grid" data-academy-project-exhibition start="1">
                 <li>
                     <a class="card" href="Fundamentos/01-repositorio-personal/index.html">
                         <div class="academy-card-heading">
@@ -66,6 +56,12 @@
                         <p class="academy-card-description">Administra un portafolio local con <code>.gitignore</code>, rama de documentación, <code>merge --ff-only</code> y remoto local.</p>
                         <small>Tema: Portafolio y remoto local · Abrir proyecto</small>
                     </a>
+                    <!-- Acciones hermanas: conservan destinos independientes y el diseño universal. -->
+                    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto 1">
+                        <a class="academy-pill-btn" href="Fundamentos/01-repositorio-personal/index.html">🧩 Abrir práctica</a>
+                        <a class="academy-pill-btn" href="Fundamentos/01-repositorio-personal/rubrica.json">📋 Rúbrica</a>
+                        <a class="academy-pill-btn" href="Fundamentos/01-repositorio-personal/documentacion/01-guia-construccion.md">📚 Guía</a>
+                    </div>
                 </li>
                 <li>
                     <a class="card" href="Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html">
@@ -76,6 +72,12 @@
                         <p class="academy-card-description">Comprueba qué archivos se excluyen y cómo los mensajes de commit determinan el versionado SemVer.</p>
                         <small>Tema: Exclusión y Conventional Commits · Abrir proyecto</small>
                     </a>
+                    <!-- Acciones hermanas: conservan destinos independientes y el diseño universal. -->
+                    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto 2">
+                        <a class="academy-pill-btn" href="Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html">🧩 Abrir práctica</a>
+                        <a class="academy-pill-btn" href="Intermedio/02-inspector-de-gitignore-y-conventional-commits/rubrica.json">📋 Rúbrica</a>
+                        <a class="academy-pill-btn" href="Intermedio/02-inspector-de-gitignore-y-conventional-commits/documentacion/01-guia-construccion.md">📚 Guía</a>
+                    </div>
                 </li>
                 <li>
                     <a class="card" href="Intermedio/03-simulador-de-git-flow/index.html">
@@ -86,6 +88,12 @@
                         <p class="academy-card-description">Coordina carriles visuales entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code> con tags SemVer.</p>
                         <small>Tema: Git Flow y ramas · Abrir proyecto</small>
                     </a>
+                    <!-- Acciones hermanas: conservan destinos independientes y el diseño universal. -->
+                    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto 3">
+                        <a class="academy-pill-btn" href="Intermedio/03-simulador-de-git-flow/index.html">🧩 Abrir práctica</a>
+                        <a class="academy-pill-btn" href="Intermedio/03-simulador-de-git-flow/rubrica.json">📋 Rúbrica</a>
+                        <a class="academy-pill-btn" href="Intermedio/03-simulador-de-git-flow/documentacion/01-guia-construccion.md">📚 Guía</a>
+                    </div>
                 </li>
                 <li>
                     <a class="card" href="Intermedio/04-github-team-collaboration-studio/index.html">
@@ -96,6 +104,12 @@
                         <p class="academy-card-description">Distribuye responsabilidades entre roles y completa el ciclo de revisión de un Pull Request.</p>
                         <small>Tema: Revisión colaborativa · Abrir proyecto</small>
                     </a>
+                    <!-- Acciones hermanas: conservan destinos independientes y el diseño universal. -->
+                    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto 4">
+                        <a class="academy-pill-btn" href="Intermedio/04-github-team-collaboration-studio/index.html">🧩 Abrir práctica</a>
+                        <a class="academy-pill-btn" href="Intermedio/04-github-team-collaboration-studio/rubrica.json">📋 Rúbrica</a>
+                        <a class="academy-pill-btn" href="Intermedio/04-github-team-collaboration-studio/documentacion/01-guia-construccion.md">📚 Guía</a>
+                    </div>
                 </li>
                 <li>
                     <a class="card" href="Avanzado/05-git-rescue-center/index.html">
@@ -106,6 +120,12 @@
                         <p class="academy-card-description">Investiga incidentes, compara el estado de las referencias y recupera trabajo perdido con Git.</p>
                         <small>Tema: Rescate e incidentes · Abrir proyecto</small>
                     </a>
+                    <!-- Acciones hermanas: conservan destinos independientes y el diseño universal. -->
+                    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto 5">
+                        <a class="academy-pill-btn" href="Avanzado/05-git-rescue-center/index.html">🧩 Abrir práctica</a>
+                        <a class="academy-pill-btn" href="Avanzado/05-git-rescue-center/rubrica.json">📋 Rúbrica</a>
+                        <a class="academy-pill-btn" href="Avanzado/05-git-rescue-center/documentacion/01-guia-construccion.md">📚 Guía</a>
+                    </div>
                 </li>
                 <li>
                     <a class="card" href="Avanzado/06-flujo-github-completo/index.html">
@@ -116,6 +136,12 @@
                         <p class="academy-card-description">Sintetiza ramas, revisión, CI y SemVer para publicar una versión y practicar un hotfix o rollback.</p>
                         <small>Tema: Entrega integradora · Abrir proyecto</small>
                     </a>
+                    <!-- Acciones hermanas: conservan destinos independientes y el diseño universal. -->
+                    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto 6">
+                        <a class="academy-pill-btn" href="Avanzado/06-flujo-github-completo/index.html">🧩 Abrir práctica</a>
+                        <a class="academy-pill-btn" href="Avanzado/06-flujo-github-completo/rubrica.json">📋 Rúbrica</a>
+                        <a class="academy-pill-btn" href="Avanzado/06-flujo-github-completo/documentacion/01-guia-construccion.md">📚 Guía</a>
+                    </div>
                 </li>
                 <li>
                     <a class="card" href="Avanzado/07-auditoria-de-integracion-continua/index.html">
@@ -126,6 +152,12 @@
                         <p class="academy-card-description">Diagnostica una validación fallida de CI y asocia cada evidencia real al commit comprobado.</p>
                         <small>Tema: CI y Git real · Abrir proyecto</small>
                     </a>
+                    <!-- Acciones hermanas: conservan destinos independientes y el diseño universal. -->
+                    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto 7">
+                        <a class="academy-pill-btn" href="Avanzado/07-auditoria-de-integracion-continua/index.html">🧩 Abrir práctica</a>
+                        <a class="academy-pill-btn" href="Avanzado/07-auditoria-de-integracion-continua/rubrica.json">📋 Rúbrica</a>
+                        <a class="academy-pill-btn" href="Avanzado/07-auditoria-de-integracion-continua/documentacion/01-guia-construccion.md">📚 Guía</a>
+                    </div>
                 </li>
                 <li>
                     <a class="card" href="Avanzado/08-mantenimiento-de-multiples-versiones/index.html">
@@ -136,6 +168,12 @@
                         <p class="academy-card-description">Mantén dos líneas de versión paralelas y traslada una corrección selectiva sin mezclar cambios incompatibles.</p>
                         <small>Tema: Backporting y Git real · Abrir proyecto</small>
                     </a>
+                    <!-- Acciones hermanas: conservan destinos independientes y el diseño universal. -->
+                    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto 8">
+                        <a class="academy-pill-btn" href="Avanzado/08-mantenimiento-de-multiples-versiones/index.html">🧩 Abrir práctica</a>
+                        <a class="academy-pill-btn" href="Avanzado/08-mantenimiento-de-multiples-versiones/rubrica.json">📋 Rúbrica</a>
+                        <a class="academy-pill-btn" href="Avanzado/08-mantenimiento-de-multiples-versiones/documentacion/01-guia-construccion.md">📚 Guía</a>
+                    </div>
                 </li>
             </ol>
         </section>
