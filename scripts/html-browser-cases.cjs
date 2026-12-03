@@ -93,8 +93,12 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         check(`${route}: acepta el solucionario (${feedback})`, /^¡Correcto!/.test(feedback));
     }
 
-    // Comprueba el destino de cada laboratorio y su distribución en los siete anchos.
+    // Comprueba el destino de cada laboratorio, los estilos del índice y su distribución en los siete anchos.
     await go('HTML/Laboratorios/index.html');
+    const labGridStyle = browser().getComputedStyle(page().querySelector('.course-module-grid'));
+    const labPillStyle = browser().getComputedStyle(page().querySelector('.git-pill-btn'));
+    check('HTML: el índice de laboratorios aplica rejilla y píldoras sin subrayado',
+        labGridStyle.display === 'grid' && labPillStyle.textDecorationLine === 'none');
     const labRoutes = [...page().querySelectorAll('.course-module-grid li > a')]
         .map((link) => 'HTML/Laboratorios/' + link.getAttribute('href'));
     check('HTML: el centro enlaza los 15 laboratorios', labRoutes.length === 15);
@@ -154,6 +158,11 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         await checkWidths(page().title);
         const solutionLink = page().querySelector('a[href="solucion/index.html"]');
         check(`${route}: tiene una solución navegable`, Boolean(solutionLink));
+        const guideLink = page().querySelector('a[href="documentacion/01-guia-construccion.md"]');
+        if (guideLink) {
+            const guideColor = browser().getComputedStyle(guideLink).color;
+            check(`${route}: enlace de guía con color de tema y no azul por defecto`, guideColor !== 'rgb(0, 0, 238)');
+        }
         const solution = new URL(solutionLink.href).pathname.slice('/curso/'.length);
         await go(solution);
         const linkedPages = [...page().querySelectorAll('nav a')].map((link) => new URL(link.href).pathname.slice('/curso/'.length));
@@ -178,4 +187,23 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     check('HTML integrador: el formulario cierra el diálogo y devuelve el foco', !dialog.open && page().activeElement === openDialog);
     const solutionRoutes = [...page().querySelectorAll('nav a')].map((link) => link.getAttribute('href'));
     check('HTML: la solución del integrador enlaza sus cuatro páginas', new Set(solutionRoutes).size === 4);
+
+    // 7. Comprueba el orden en el portal para filtros HTML (ejercicios 01-15 seguidos de evaluaciones y proyectos 01-04).
+    await go('index.html?filter=ejercicios');
+    await waitFor('Portal ejercicios no cargó tarjetas HTML', () => page().querySelectorAll('#portalContent a.card').length > 0);
+    const htmlExerciseCards = [...page().querySelectorAll('#portalContent a.card')]
+        .filter((a) => decodeURIComponent(a.getAttribute('href') || '').startsWith('HTML/'))
+        .map((a) => decodeURIComponent(a.getAttribute('href') || ''));
+    const firstEvalIdx = htmlExerciseCards.findIndex((href) => href.includes('HTML/Evaluaciones/'));
+    check('Portal filtro ejercicios: 15 ejercicios HTML seguidos de 3 evaluaciones',
+        htmlExerciseCards.length === 18 && firstEvalIdx === 15);
+    await go('index.html?filter=proyectos');
+    await waitFor('Portal proyectos no cargó tarjetas HTML', () => page().querySelectorAll('#portalContent a.card').length > 0);
+    const htmlProjectCards = [...page().querySelectorAll('#portalContent a.card')]
+        .filter((a) => decodeURIComponent(a.getAttribute('href') || '').startsWith('HTML/Proyectos/'))
+        .map((a) => decodeURIComponent(a.getAttribute('href') || ''));
+    check('Portal filtro proyectos: proyectos HTML ordenados 01 a 04',
+        htmlProjectCards.length === 4 &&
+        htmlProjectCards[0].includes('01-') && htmlProjectCards[1].includes('02-') &&
+        htmlProjectCards[2].includes('03-') && htmlProjectCards[3].includes('04-'));
 };

@@ -1328,6 +1328,16 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 - **Comprobación real por HTTPS (`200 OK`, `0` errores `404`):** `index.html` (`9.637` B), `HTML/index.html` (`12.919` B), `HTML/Documentacion/index.html` (`2.565` B), `docs-data.js` (`64.651` B), `RESOURCES%20COURSE/css/academy.css` (`811.965` B), `RESOURCES%20COURSE/js/academy.js` (`78.523` B), las `4` páginas de `HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/` (`index.html`, `catalogo.html`, `multimedia.html`, `inscripcion.html`), `flores.mp4` (`1.128.375` bytes reales Git LFS, `video/mp4`), `dos-tonos.wav` (`32.044` bytes, `audio/wav`) y `flores-es.vtt` (`63` bytes, `text/vtt`).
 - **Pendiente físico restante:** audición real con Narrador de Windows / NVDA por el propietario.
 
+### Corrección visual del índice de laboratorios y enlaces en proyectos HTML (sobre `e151983`)
+
+**Rol:** IA ejecutora técnica y de experiencia de usuario.
+
+- **Defectos detectados en revisión visual Chrome:**
+  1. [HTML/Laboratorios/index.html](../../HTML/Laboratorios/index.html) declaraba `data-academy-view="laboratories"`, ámbito que en `academy.css` corresponde al diseño de `GIT y GITHUB` (`.lab-page`) y no al bloque `.git-portal-main` / `.course-module-grid`, dejando la página sin rejilla ni estilos.
+  2. En los proyectos HTML (`01`–`04`) dentro de `ejercicio-template`, los enlaces en línea (`guía de construcción`, `Abrir el portal documental de referencia`) y el acceso `Abrir la solución navegable` (`01`–`03`) carecían de regla de color en `academy.css` y se mostraban en azul por defecto (`#0000ee`); además faltaba el enlace `Portal` en el menú del Proyecto 03.
+- **Correcciones aplicadas:** cambiado el ámbito de [HTML/Laboratorios/index.html](../../HTML/Laboratorios/index.html) a `data-academy-view="project-index"`, añadida regla de enlace temático en `.hc-practice` dentro de [academy.css](../../RESOURCES%20COURSE/css/academy.css), aplicados botones `.hc-btn` a `Abrir la solución navegable` en Proyectos `01`–`03` y añadido `Portal` en Proyecto `03`, sin alterar las soluciones HTML puras.
+- **Pruebas de regresión añadidas:** `scripts/html-browser-cases.cjs` verifica ahora la rejilla y píldoras de `HTML/Laboratorios/index.html`, el color temático de enlaces en proyectos y el orden `01`–`15` + `3` evaluaciones / `01`–`04` proyectos en el portal.
+
 
 ### Reapertura visual y orden de prácticas HTML — 2026-12-02
 

@@ -7365,6 +7365,18 @@
         overflow-wrap: anywhere; /* Evita que rutas o URL largas en código en línea desborden tarjetas estrechas a 320 px. */
     }
 
+    /* Enlaces de texto dentro de fichas de práctica y proyecto para evitar el azul por defecto del navegador. */
+    .hc-practice a:not(.hc-btn, .academy-btn, .nav-btn, .academy-practice-menu a):where(&, & *) {
+        color: var(--hc-accent-2); /* Usa el tono de acento claro del curso activo (naranja en HTML). */
+        text-decoration: underline; /* Mantiene distinción accesible de enlace dentro de párrafos. */
+        text-underline-offset: 3px; /* Separa el subrayado para mejorar la legibilidad. */
+        font-weight: 600; /* Refuerza contraste sobre el fondo oscuro de las tarjetas. */
+    }
+
+    .hc-practice a:not(.hc-btn, .academy-btn, .nav-btn, .academy-practice-menu a):hover:where(&, & *) {
+        color: #ffffff; /* Resalta al pasar el cursor o enfocar. */
+    }
+
     /* Distribución horizontal obligatoria para tarjetas de laboratorios y preguntas de evaluación. */
     .academy-horizontal-grid:where(&, & *) {
         display: grid; /* Organiza laboratorios o bloques de preguntas en columnas horizontales. */
