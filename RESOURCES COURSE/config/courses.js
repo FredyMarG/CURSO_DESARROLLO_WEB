@@ -435,7 +435,7 @@ const resources = [
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Mantiene visible la evaluación tanto en el portal como en su filtro.
     title: "Evaluación integradora de Git", // Conserva el título usado por el buscador.
-    studyOrder: 23, // Cierra la ruta Git después del reto 22.
+    studyOrder: 290, // Cierra la ruta Git después de todas las prácticas avanzadas.
     tag: "Evaluación Git", // La categoría distingue el examen de un ejercicio individual.
     desc: "Diagnostica un incidente de entrega que combina índice, historia, remotos, CI y seguridad.", // Describe el caso que integra el nivel avanzado.
     href: "GIT y GITHUB/Evaluaciones/avanzado.html", // Conserva el destino y la identidad histórica de la evaluación final.

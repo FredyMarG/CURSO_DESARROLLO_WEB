@@ -1821,7 +1821,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             const badge = document.createElement('span'); // Crea la insignia de contexto.
             badge.className = 'academy-exercise-badge'; // Reutiliza la forma de píldora del curso.
             // El número y nivel proceden del catálogo, no de textos particulares de cada simulador.
-            const number = current?.label.match(/^\d{2}[A-E]?/)?.[0];
+            const number = current?.label.match(/^\d{2}[A-F]?/)?.[0];
             // Construye una etiqueta de contexto uniendo número, tecnología y nivel; no cambia el título original.
             badge.textContent = [number ? 'EJERCICIO ' + number : 'EJERCICIO', 'GIT Y GITHUB', level.toUpperCase()].join(' · ');
             // Oculta exclusivamente la insignia original contigua para evitar duplicados.
