@@ -8,7 +8,7 @@
 
 Crea un repositorio temporal con git init -b main e identidad local ficticia. Crea manual.txt con una errata y version.txt con 1.0.0; confirma ambos.
 
-Ejecuta cada comando individualmente en PowerShell o Git Bash. Usa carpetas desechables y datos ficticios. [Preparación segura](../../../../Laboratorios/index.html#preparacion).
+Ejecuta cada comando individualmente en Git Bash. Usa carpetas desechables y datos ficticios. [Preparación segura](../../../../Laboratorios/index.html#preparacion).
 
 ## Modalidad guiada
 
@@ -23,63 +23,6 @@ Ejecuta cada comando individualmente en PowerShell o Git Bash. Usa carpetas dese
 5. Actualiza version.txt a 1.0.1 en mantenimiento y 2.0.1 en main; confirma cada cambio en su árbol y etiqueta v1.0.1 y v2.0.1. Comprueba git log --oneline --graph --all y git show para ambas etiquetas.
 
 6. Crea un remoto bare local mediante git init --bare -b main en una carpeta hermana. Configura origin hacia su ruta, publica ambas ramas y las cuatro etiquetas explícitamente. Comprueba git ls-remote --heads --tags origin y un segundo clon. Elimina el worktree limpio con git worktree remove ../manual-mantenimiento desde el directorio principal.
-
-### Recorrido en PowerShell
-
-```powershell
-$raiz = Join-Path $env:TEMP ('git-dos-versiones-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $raiz | Out-Null
-Set-Location $raiz
-git init -b main manual
-Set-Location manual
-git config --local user.name 'Estudiante'
-git config --local user.email 'estudiante@example.invalid'
-Set-Content manual.txt 'Manual de instalcion' -Encoding ascii
-Set-Content version.txt '1.0.0' -Encoding ascii
-git add -- manual.txt version.txt
-git commit -m 'docs: publica el manual inicial'
-git tag -a v1.0.0 -m 'Version inicial'
-git branch mantenimiento/1.x
-Set-Content version.txt '2.0.0' -Encoding ascii
-Set-Content novedades.txt 'Mejora exclusiva de 2.x' -Encoding ascii
-git add -- version.txt novedades.txt
-git commit -m 'feat: prepara la version 2'
-git tag -a v2.0.0 -m 'Version mayor'
-git worktree add ../manual-mantenimiento mantenimiento/1.x
-git worktree list
-git branch --show-current
-git -C ../manual-mantenimiento branch --show-current
-git status --short
-git -C ../manual-mantenimiento status --short
-Set-Content manual.txt 'Manual de instalacion' -Encoding ascii
-git add -- manual.txt
-git commit -m 'fix: corrige errata del manual'
-$correccion = git rev-parse HEAD
-Set-Content version.txt '2.0.1' -Encoding ascii
-git add -- version.txt
-git commit -m 'chore: prepara 2.0.1'
-git tag -a v2.0.1 -m 'Correccion en 2.x'
-Set-Location ../manual-mantenimiento
-git cherry-pick $correccion
-Set-Content version.txt '1.0.1' -Encoding ascii
-git add -- version.txt
-git commit -m 'chore: prepara 1.0.1'
-git tag -a v1.0.1 -m 'Correccion en 1.x'
-Set-Location ../manual
-git log --oneline --graph --all
-git show v1.0.1:manual.txt
-git show v2.0.1:manual.txt
-git ls-tree --name-only v1.0.1
-git ls-tree --name-only v2.0.1
-git init --bare -b main ../remoto.git
-git remote add origin ../remoto.git
-git push origin main mantenimiento/1.x v1.0.0 v1.0.1 v2.0.0 v2.0.1
-git ls-remote --heads --tags origin
-git clone ../remoto.git ../verificacion
-git -C ../verificacion branch -r
-git -C ../verificacion tag --list
-git worktree remove ../manual-mantenimiento
-```
 
 ### Recorrido en Git Bash
 

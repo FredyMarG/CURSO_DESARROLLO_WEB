@@ -8,7 +8,7 @@
 
 En una copia temporal del curso, verifica Git y Node.js 22. Usa el validador preparado, sin programarlo. No modifiques el original.
 
-Ejecuta cada comando individualmente en PowerShell o Git Bash. Usa carpetas desechables y datos ficticios. [Preparación segura](../../../../Laboratorios/index.html#preparacion).
+Ejecuta cada comando individualmente en Git Bash. Usa carpetas desechables y datos ficticios. [Preparación segura](../../../../Laboratorios/index.html#preparacion).
 
 ## Modalidad guiada
 
@@ -16,49 +16,15 @@ Ejecuta cada comando individualmente en PowerShell o Git Bash. Usa carpetas dese
 
 2. Crea una rama auditoria/enlaces. Edita un enlace HTML interno para que apunte a un destino inexistente, revisa git diff, prepara exclusivamente esa ruta y confirma.
 
-3. Ejecuta de nuevo el validador. Registra la ruta afectada y código de salida: PowerShell usa $LASTEXITCODE y Bash echo $? inmediatamente después.
+3. Ejecuta de nuevo el validador. Registra la ruta afectada y código de salida: en Git Bash ejecuta `echo $?` inmediatamente después.
 
 4. Restaura el destino válido, confirma la corrección, repite el validador y registra el nuevo SHA.
 
 5. Lee .github/workflows/checks.yml y localiza eventos, jobs, runners, pasos y permisos. Distingue ejecución local de GitHub Actions alojado.
 
-### Recorrido en PowerShell
-
-Desde la raíz de una copia local **con historial de Git** del curso, ejecuta lo siguiente. El archivo de práctica se crea exclusivamente en un clon temporal. El validador acepta advertencias de plantilla y falla si encuentra un enlace roto.
-
-```powershell
-$curso = (Get-Location).Path
-$practica = Join-Path $env:TEMP ('git-ci-' + [guid]::NewGuid().ToString('N'))
-git clone --no-local -- $curso $practica
-Set-Location $practica
-git remote remove origin
-git config --local user.name 'Estudiante'
-git config --local user.email 'estudiante@example.invalid'
-git switch -c auditoria/enlaces
-Set-Content practica-ci.html '<!doctype html><title>Auditoria</title><a href="README.md">Guia</a>' -Encoding ascii
-git add -- practica-ci.html
-git commit -m 'docs: prepara enlace de prueba'
-git rev-parse HEAD
-node scripts/check-links.cjs
-$LASTEXITCODE
-Set-Content practica-ci.html '<!doctype html><title>Auditoria</title><a href="inexistente-ci.md">Guia</a>' -Encoding ascii
-git diff -- practica-ci.html
-git add -- practica-ci.html
-git commit -m 'docs: reproduce un enlace roto'
-git rev-parse HEAD
-node scripts/check-links.cjs
-$LASTEXITCODE
-Set-Content practica-ci.html '<!doctype html><title>Auditoria</title><a href="README.md">Guia</a>' -Encoding ascii
-git diff -- practica-ci.html
-git add -- practica-ci.html
-git commit -m 'fix: restaura el destino de la guia'
-git rev-parse HEAD
-node scripts/check-links.cjs
-$LASTEXITCODE
-Get-Content .github/workflows/checks.yml
-```
-
 ### Recorrido en Git Bash
+
+Desde la raíz de una copia local con historial Git, ejecuta una orden a la vez. El clon temporal se crea sin modificar el original; comprueba cada código antes de continuar.
 
 ```bash
 curso=$PWD

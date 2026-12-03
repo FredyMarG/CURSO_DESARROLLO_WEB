@@ -12,22 +12,9 @@
 
 ## 2. Escenario real y herramientas necesarias
 - **Escenario real:** Trabajas en un equipo con rama `main` protegida. Ningún autor puede integrar código directamente; todo cambio parte de un *issue*, viaja en una rama `feat/*`, pasa revisión por pares y checks automáticos antes del `merge`.
-- **Herramientas:** Navegador (`index.html`), Git instalado (`git --version`) y terminal PowerShell o Git Bash.
+- **Herramientas:** Navegador (`index.html`), Git instalado (`git --version`) y terminal Git Bash.
 
 ## 3. Preparación segura del entorno
-
-### Windows PowerShell 5.1
-```powershell
-$base = Join-Path $env:TEMP ("proj04-" + [guid]::NewGuid().ToString("N"))
-$dir = New-Item -ItemType Directory -Path $base -ErrorAction Stop
-if (Test-Path $dir.FullName -PathType Container) {
-    Set-Location $dir.FullName
-    git init --bare --initial-branch=main remoto.git
-    if ($LASTEXITCODE -ne 0) { throw "Error creando remoto bare" }
-    git clone remoto.git clon-autor
-    git clone remoto.git clon-revisor
-}
-```
 
 ### Git Bash
 ```bash
@@ -51,53 +38,6 @@ proj04-<id>/
 ## 5. Desarrollo por etapas y comandos completos
 1. **Simulador (`index.html`):** crea un *issue*, asígnalo, crea su rama, intenta integrar sin aprobación (verifica el bloqueo), luego aprueba la revisión + CI e integra en `main`.
 2. **Terminal (Autor y Revisor):**
-**PowerShell 5.1**
-
-```powershell
-# En clon-autor: preparar base inicial y publicar rama de trabajo
-Set-Location clon-autor -ErrorAction Stop
-git config --local user.name "Autor Equipo"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git config --local user.email "autor@ejemplo.local"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit --allow-empty -m "chore: base main"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git push -u origin main
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git switch -c feat/issue-1
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-Set-Content -LiteralPath entrega.txt -Value 'cambio revisado' -Encoding ASCII -ErrorAction Stop
-git add entrega.txt
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "feat: implementa issue 1"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git push -u origin feat/issue-1
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-
-# En clon-revisor: descargar referencias, inspeccionar e integrar
-Set-Location ../clon-revisor -ErrorAction Stop
-git config --local user.name "Revisor Equipo"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git config --local user.email "revisor@ejemplo.local"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git fetch origin
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git diff origin/main..origin/feat/issue-1
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git switch --track origin/main
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git merge --no-ff origin/feat/issue-1 -m "merge: integra PR feat/issue-1"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git push origin main
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git show -s --format=%P HEAD
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git rev-parse HEAD
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git ls-remote --heads origin main
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-```
-
 **Git Bash**
 
 ```bash
@@ -175,7 +115,7 @@ Crea dos clones de un remoto bare. El autor publica una rama de propuesta. El re
 
 Coordina dos contribuciones que afectan la misma sección. Resuelve la incompatibilidad conservando las intenciones válidas, registra revisión y evidencias, y entrega una integración reproducible. Si dispones de un repositorio autorizado, replica el proceso mediante PR real; de lo contrario declara que es una práctica local.
 
-Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
 
 ### Entregables y rúbrica complementaria de dominio
 

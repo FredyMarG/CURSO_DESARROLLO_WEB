@@ -12,22 +12,9 @@
 
 ## 2. Escenario real y herramientas necesarias
 - **Escenario real:** Tu equipo necesita automatizar notas de versión y evitar que archivos de registro (`*.log`) o credenciales locales (`.env`) se cuelen en entregas. Primero simularás las reglas en `index.html` y luego las comprobarás con Git real.
-- **Herramientas:** Navegador (para `index.html`), Git instalado (`git --version`) y terminal PowerShell o Git Bash.
+- **Herramientas:** Navegador (para `index.html`), Git instalado (`git --version`) y terminal Git Bash.
 
 ## 3. Preparación segura del entorno
-
-### Windows PowerShell 5.1
-```powershell
-$lab = Join-Path $env:TEMP ("proj02-" + [guid]::NewGuid().ToString("N"))
-$dir = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
-if (Test-Path $dir.FullName -PathType Container) {
-    Set-Location $dir.FullName
-    git init -b main
-    if ($LASTEXITCODE -ne 0) { throw "Error inicializando repositorio" }
-    git config --local user.name "Inspector Practica"
-    git config --local user.email "inspector@ejemplo.local"
-}
-```
 
 ### Git Bash
 ```bash
@@ -58,46 +45,6 @@ proj02-<id>/
 - `git check-ignore -v <ruta>` muestra archivo, línea y regla coincidente. `--no-index` consulta la regla sin filtrar rutas ya rastreadas. Una regla que empieza con `!` permite una ruta si su directorio aún es visible.
 - `git ls-files -- legacy.log` consulta la ruta en el índice. `--` separa el comando y sus opciones del nombre del archivo. Compara la salida antes y después de retirar la ruta del índice.
 - `git rm --cached -- legacy.log` saca la ruta del índice y conserva el archivo en la carpeta. Los tres commits con `--allow-empty` sirven para practicar la clasificación del mensaje sin inventar cambios de aplicación.
-
-**PowerShell 5.1**
-
-```powershell
-Set-Content -LiteralPath legacy.log -Value 'dato de prueba' -Encoding ASCII -ErrorAction Stop
-git add -- legacy.log
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "chore: agrega archivo de prueba antes de las exclusiones"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-Set-Content -LiteralPath .gitignore -Value '.env*', '!.env.example', '*.log' -Encoding ASCII -ErrorAction Stop
-Set-Content -LiteralPath .env.example -Value 'TOKEN=COLOCA_TU_TOKEN_LOCAL' -Encoding ASCII -ErrorAction Stop
-Set-Content -LiteralPath .env -Value 'TOKEN=DEMO_FICTICIO_000' -Encoding ASCII -ErrorAction Stop
-Set-Content -LiteralPath app.txt -Value 'app=v1' -Encoding ASCII -ErrorAction Stop
-git add .gitignore .env.example app.txt
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "feat: agrega plantilla .env.example y app inicial"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git check-ignore -v -- .env
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git check-ignore -v --no-index -- .env.example
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git ls-files -- legacy.log
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git rm --cached -- legacy.log
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "chore: deja de rastrear el log de prueba"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git ls-files -- legacy.log
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git status --short --ignored
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit --allow-empty -m "fix: ajusta un valor compatible"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit --allow-empty -m "feat: añade una salida compatible"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit --allow-empty -m "feat!: cambia el formato de salida"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git log -3 --oneline
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-```
 
 **Git Bash**
 
@@ -178,7 +125,7 @@ Crea un directorio logs con ruido.log y conservar.log. Prueba reglas de exclusi�
 
 Recibes un repositorio desechable con un registro temporal rastreado y reglas demasiado amplias. Corrige el seguimiento sin borrar datos locales, conserva una excepción dentro de logs, entrega una política de mensajes y clasifica tres cambios independientes según compatibilidad.
 
-Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
 
 ### Entregables y rúbrica complementaria de dominio
 

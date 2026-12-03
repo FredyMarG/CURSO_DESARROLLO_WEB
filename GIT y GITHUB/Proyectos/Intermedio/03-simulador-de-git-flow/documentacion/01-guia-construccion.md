@@ -12,22 +12,9 @@
 
 ## 2. Escenario real y herramientas necesarias
 - **Escenario real:** Tu equipo mantiene una versión estable en producción (`main`) mientras desarrolla la siguiente versión (`develop`). Debes simular la entrega de una funcionalidad, una rama de `release` y un `hotfix` de emergencia.
-- **Herramientas:** Navegador (simulador `index.html`), Git instalado (`git --version`) y terminal PowerShell o Git Bash.
+- **Herramientas:** Navegador (simulador `index.html`), Git instalado (`git --version`) y terminal Git Bash.
 
 ## 3. Preparación segura del entorno
-
-### Windows PowerShell 5.1
-```powershell
-$lab = Join-Path $env:TEMP ("proj03-" + [guid]::NewGuid().ToString("N"))
-$dir = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
-if (Test-Path $dir.FullName -PathType Container) {
-    Set-Location $dir.FullName
-    git init -b main
-    if ($LASTEXITCODE -ne 0) { throw "Error inicializando repositorio" }
-    git config --local user.name "Release Manager"
-    git config --local user.email "release@ejemplo.local"
-}
-```
 
 ### Git Bash
 ```bash
@@ -49,7 +36,7 @@ develop        ●── feature/x ─●─ release ──●
 
 ## 5. Desarrollo por etapas y comandos completos
 
-Los comandos Git se ejecutan igual en PowerShell 5.1 y Git Bash. Copia cada línea después de comprobar la salida anterior.
+Los comandos Git se ejecutan en Git Bash. Copia cada línea después de comprobar la salida anterior.
 ```bash
 # 1. Base estable en main (v1.0.0) y rama develop
 git commit --allow-empty -m "chore: inicio v1.0.0"
@@ -73,6 +60,21 @@ git merge --no-ff release/1.1.0 -m "chore: sincroniza release/1.1.0 en develop"
 git log --oneline --graph --all
 git tag --list
 git cat-file -t v1.1.0
+
+# 4. Corrección urgente desde la versión publicada
+git switch main
+git switch -c hotfix/1.1.1
+printf 'Correccion urgente\n' > correccion.txt
+git add -- correccion.txt
+git commit -m "fix: corrige entrega"
+git switch main
+git merge --no-ff hotfix/1.1.1 -m "merge: integra hotfix"
+git tag -a v1.1.1 -m "Release 1.1.1"
+git switch develop
+git merge --no-ff hotfix/1.1.1 -m "merge: propaga hotfix"
+git show main:correccion.txt
+git show develop:correccion.txt
+git log --oneline --graph --all
 ```
 
 - `--allow-empty`: permite practicar grafos de ramas en laboratorio sin crear archivos adicionales.
@@ -125,7 +127,7 @@ Crea main y develop en un repositorio temporal. Desarrolla una mejora en feature
 
 Organiza una entrega con una mejora compatible pendiente y una corrección urgente para la versión publicada. Conserva los dos trabajos, publica las etiquetas apropiadas en un remoto local y justifica si Git Flow o un flujo más simple sería preferible.
 
-Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
 
 ### Entregables y rúbrica complementaria de dominio
 

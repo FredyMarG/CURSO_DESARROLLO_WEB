@@ -12,22 +12,9 @@
 
 ## 2. Escenario real y herramientas necesarias
 - **Escenario real:** Un compañero ejecutó `git reset --hard` antes de publicar o dejó un rebase a medias. Tu misión es diagnosticar sin destruir más historial y restaurar las referencias correctas.
-- **Herramientas:** Navegador (`index.html`), Git instalado (`git --version`) y terminal PowerShell o Git Bash.
+- **Herramientas:** Navegador (`index.html`), Git instalado (`git --version`) y terminal Git Bash.
 
 ## 3. Preparación segura del entorno
-
-### Windows PowerShell 5.1
-```powershell
-$lab = Join-Path $env:TEMP ("proj05-" + [guid]::NewGuid().ToString("N"))
-$dir = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
-if (Test-Path $dir.FullName -PathType Container) {
-    Set-Location $dir.FullName
-    git init -b main
-    if ($LASTEXITCODE -ne 0) { throw "Error inicializando repositorio" }
-    git config --local user.name "Rescate Git"
-    git config --local user.email "rescate@ejemplo.local"
-}
-```
 
 ### Git Bash
 ```bash
@@ -43,41 +30,19 @@ fi
 ## 4. Estructura de diagnóstico y desarrollo por etapas
 1. **Centro de incidentes (`index.html`):** resuelve los 9 casos comparando **Estado inicial** vs **Estado final**.
 2. **Práctica real de rescate con `git reflog`:**
-**PowerShell 5.1**
-
-```powershell
-Set-Content -LiteralPath app.txt -Value 'v1' -Encoding ASCII -ErrorAction Stop
-git add app.txt
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "feat: v1"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-Set-Content -LiteralPath app.txt -Value 'v2' -Encoding ASCII -ErrorAction Stop
-git add app.txt
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "feat: v2 valiosa"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git branch backup-rescate           # Respaldo preventivo opcional
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git reset --hard HEAD~1             # Simula pérdida accidental de v2
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git reflog -n 5                     # Localiza el hash donde estaba v2
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git switch -c rescate 'HEAD@{1}'    # Recupera v2 en una rama segura
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git log --oneline --all --decorate
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-```
-
 **Git Bash**
 
 ```bash
 printf "v1\n" > app.txt && git add app.txt && git commit -m "feat: v1"
 printf "v2\n" > app.txt && git add app.txt && git commit -m "feat: v2 valiosa"
 git branch backup-rescate           # Respaldo preventivo opcional
+git rev-parse HEAD                  # Anota el SHA de v2 antes de mover la rama
 git reset --hard HEAD~1             # Simula pérdida accidental de v2
 git reflog -n 5                     # Localiza el hash donde estaba v2
 git switch -c rescate 'HEAD@{1}'    # Recupera v2 en una rama segura
 git log --oneline --all --decorate
+git rev-parse HEAD backup-rescate
+cat app.txt
 ```
 
 - `git branch backup-rescate`: crea un puntero de seguridad antes de operar.
@@ -131,7 +96,7 @@ Crea un historial de cinco commits de estado.txt con OK en los dos primeros y ER
 
 Recibe un historial de prueba con una corrección aislada en hotfix y dos incidentes: pérdida de punta y regresión. Preserva referencias, recupera el trabajo, identifica el primer fallo y traslada solo la corrección necesaria. Entrega un informe de causa, recuperación y prevención.
 
-Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
 
 ### Entregables y rúbrica complementaria de dominio
 

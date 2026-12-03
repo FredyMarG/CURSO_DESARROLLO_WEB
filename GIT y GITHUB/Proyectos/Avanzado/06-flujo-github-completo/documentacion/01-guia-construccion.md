@@ -12,25 +12,9 @@
 
 ## 2. Escenario real y herramientas necesarias
 - **Escenario real:** Eres responsable de la entrega `v1.0.0` de un servicio y de responder ante un fallo detectado inmediatamente después de publicar.
-- **Herramientas:** Navegador (`index.html`), Git instalado (`git --version`) y terminal PowerShell o Git Bash.
+- **Herramientas:** Navegador (`index.html`), Git instalado (`git --version`) y terminal Git Bash.
 
 ## 3. Preparación segura del entorno
-
-### Windows PowerShell 5.1
-```powershell
-$base = Join-Path $env:TEMP ("proj06-" + [guid]::NewGuid().ToString("N"))
-$dir = New-Item -ItemType Directory -Path $base -ErrorAction Stop
-if (Test-Path $dir.FullName -PathType Container) {
-    Set-Location $dir.FullName
-    git init --bare --initial-branch=main remoto.git
-    if ($LASTEXITCODE -ne 0) { throw "Error creando remoto bare" }
-    git init -b main entrega
-    if ($LASTEXITCODE -ne 0) { throw "Error inicializando entrega" }
-    Set-Location (Join-Path $dir.FullName "entrega")
-    git config --local user.name "Entrega Pro"
-    git config --local user.email "entrega@ejemplo.local"
-}
-```
 
 ### Git Bash
 ```bash
@@ -56,48 +40,6 @@ proj06-<id>/
 
 1. **Simulador (`index.html`):** genera `.gitignore` + `README.md` y completa el ciclo de entrega → publicación SemVer → `hotfix` / `rollback`.
 2. **Terminal:**
-**PowerShell 5.1**
-
-```powershell
-Set-Content -LiteralPath .gitignore -Value '.env', '*.log' -Encoding ASCII -ErrorAction Stop
-Set-Content -LiteralPath README.md -Value '# Servicio' -Encoding ASCII -ErrorAction Stop
-Set-Content -LiteralPath servicio.txt -Value 'ok=true' -Encoding ASCII -ErrorAction Stop
-Set-Content -LiteralPath .env -Value 'DEMO_FICTICIO' -Encoding ASCII -ErrorAction Stop
-git check-ignore -v -- .env
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git ls-files -- .env
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git add .gitignore README.md servicio.txt
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "feat: entrega inicial del servicio"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git tag -a v1.0.0 -m "Publicación v1.0.0"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git remote add origin ../remoto.git
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git push -u origin main --follow-tags
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-Set-Content -LiteralPath servicio.txt -Value 'ok=false' -Encoding ASCII -ErrorAction Stop
-git add -- servicio.txt
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "fix: simula una corrección que falla"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git push origin main
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git revert --no-edit HEAD
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git tag -a v1.0.1 -m "Restauración v1.0.1"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git push origin main --follow-tags
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git ls-remote --tags origin
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git log -3 --oneline --decorate
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git show HEAD:servicio.txt
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-```
-
 **Git Bash**
 
 ```bash
@@ -166,7 +108,7 @@ Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica o
 
 En una copia temporal prepara un cambio, comprueba archivos rastreados y ejecuta un validador existente. Provoca un enlace roto, registra el fallo y corrígelo. Clasifica el incremento de versión, revisa el cambio y etiqueta la revisión validada.
 
-Desde la raíz de `CURSO_DESARROLLO_WEB`, ejecuta este comando en PowerShell o en Git Bash. Sustituye `RUTA_ABSOLUTA_DE_LA_COPIA_TEMPORAL` por la ruta de la práctica.
+Desde la raíz de `CURSO_DESARROLLO_WEB`, ejecuta este comando en Git Bash. Sustituye `RUTA_ABSOLUTA_DE_LA_COPIA_TEMPORAL` por la ruta de la práctica.
 
 ```text
 node scripts/check-links.cjs --root "RUTA_ABSOLUTA_DE_LA_COPIA_TEMPORAL"
@@ -184,7 +126,7 @@ Para reproducir el fallo, incluye en `index.html` un enlace local a `manual.html
 
 Administra de forma autónoma un repositorio de documentación con dos aportes divergentes, un fallo de validación, un archivo ficticio que no debe rastrearse y una corrección posterior a la entrega. Entrega historial, decisiones de integración, evidencias de comprobaciones, versión y plan de recuperación.
 
-Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
 
 ### Entregables y rúbrica complementaria de dominio
 
