@@ -310,7 +310,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const nextModule = moduleLinks.find(link => link.textContent.trim() === 'Siguiente ➡');
         check('Git: anterior y siguiente del módulo ' + (index + 1),
             previousModule?.href === moduleDestinations[index - 1] &&
-            nextModule?.href === moduleDestinations[index + 1] &&
+            nextModule?.href === (moduleDestinations[index + 1] || new URL('../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html', moduleDestinations[0]).href) &&
             moduleLinks.map(l => l.textContent.trim()).join('|') === [...expectedLabels.slice(0, index < moduleDestinations.length - 1 ? -1 : expectedLabels.length), 'Índice de proyectos', ...(index < moduleDestinations.length - 1 ? ['Siguiente ➡'] : [])].join('|') &&
             moduleLinks.some(l => l.textContent.trim() === 'Índice de proyectos' && pathOf(l) === '/curso/' + course + 'Proyectos/index.html') &&
             topModuleLinks.map(l => l.textContent.trim()).join('|') === expectedLabels.join('|'));
@@ -565,10 +565,10 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: evaluación integradora con solucionario separado', get('[data-git-solution]')?.open === false);
     checkNeighbors(activityPaths, activityPaths.length - 1, 'evaluación final');
     const nextCourse = get('.academy-hud a[title^="Siguiente:"]');
-    check('Git: la evaluación final continúa a Proyectos de Git',
-        pathOf(nextCourse)?.endsWith('/GIT y GITHUB/Proyectos/index.html'));
+    check('Git: la evaluación final continúa al primer laboratorio Git',
+        pathOf(nextCourse)?.endsWith('/GIT y GITHUB/Laboratorios/Fundamentos/01-lab-fundamentos/index.html'));
     await navigate(() => nextCourse.click());
-    check('Git: el enlace abre el exhibidor de Proyectos', pathOf(get('.academy-pill-btn')) !== null);
+    check('Git: el enlace abre el primer laboratorio', Boolean(get('#copy-state')));
     await go(activityPaths.at(-1));
     check('Git: regreso a la evaluación integradora', Boolean(get('[data-git-exercise="final"]')));
     // Usa respuestas independientes del banco de datos para comprobar también la puntuación y las alternativas enseñadas.
@@ -662,6 +662,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: ocho proyectos numerados del 01 al 08',
         projectCards.length === 8 && projectCards.every((link, index) =>
             link.querySelector('.card-title').textContent.startsWith('0' + (index + 1) + '. ')));
+    check('Git: exhibición continúa al primer módulo HTML', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => pathOf(link)?.includes('/HTML/Fundamentos/01-')));
     await responsive('índice de proyectos');
     for (const [index, link] of projectCards.entries()) {
         await go(course + 'Proyectos/' + link.getAttribute('href'));
@@ -809,7 +810,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
             dock.querySelector('.academy-hud-title')?.textContent.includes('Lab ' + number) &&
             links.some(link => pathOf(link) === expected('Laboratorios/index.html')) &&
             pathOf(previous) === expected(labRoutes[index - 1]) &&
-            pathOf(next) === expected(labRoutes[index + 1]));
+            pathOf(next) === expected(labRoutes[index + 1] || 'Proyectos/index.html'));
         await responsive('laboratorio Git ' + number);
     }
     // Recoge todas las páginas desbordadas para corregirlas en un mismo lote y conserva el fallo final.
