@@ -69,8 +69,15 @@
         }
     };
 
-    // Hoja de estilo inyectada únicamente en memoria dentro del iframe para dar presentación visual a las soluciones HTML puras.
-    const PREVIEW_CSS = `
+    // Construye dinámicamente la hoja de estilo de presentación leyendo los tokens de color de data-tech en academy.css.
+    function buildPreviewCss() {
+        const computed = window.getComputedStyle(document.body);
+        const accent = computed.getPropertyValue("--tech-accent").trim() || "#f97316";
+        const accent2 = computed.getPropertyValue("--tech-accent-2").trim() || accent;
+        const accentSoft = computed.getPropertyValue("--tech-accent-soft").trim() || "rgba(249, 115, 22, 0.14)";
+        const accentBorder = computed.getPropertyValue("--tech-accent-border").trim() || "rgba(249, 115, 22, 0.35)";
+
+        return `
         :root { color-scheme: dark; }
         * { box-sizing: border-box; }
         body {
@@ -87,9 +94,9 @@
             margin-bottom: 12px;
             padding: 6px 12px;
             border-radius: 8px;
-            border: 1px solid rgba(249, 115, 22, 0.45);
-            background: rgba(249, 115, 22, 0.14);
-            color: #fdba74;
+            border: 1px solid ${accentBorder};
+            background: ${accentSoft};
+            color: ${accent};
             font-size: 0.86rem;
             font-weight: 600;
             text-decoration: none;
@@ -101,7 +108,7 @@
             padding: 18px 20px;
             margin-bottom: 20px;
             background: rgba(17, 25, 40, 0.88);
-            border: 1px solid rgba(249, 115, 22, 0.35);
+            border: 1px solid ${accentBorder};
         }
         header > p {
             margin: 0 0 10px;
@@ -129,7 +136,7 @@
             font-size: 0.9rem;
         }
         nav a[aria-current="page"] {
-            background: linear-gradient(135deg, #f97316, #ea580c);
+            background: linear-gradient(135deg, ${accent}, ${accent2});
             color: #070a13;
             border-color: transparent;
         }
@@ -143,7 +150,7 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
         }
         aside {
-            border-left: 3px solid #f97316;
+            border-left: 3px solid ${accent};
         }
         footer {
             margin-top: 22px;
@@ -155,13 +162,13 @@
         }
         h1, h2, h3 { color: #ffffff; line-height: 1.25; margin-top: 0; }
         h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
-        h2 { font-size: 1.25rem; color: #fdba74; }
-        a { color: #fb923c; }
+        h2 { font-size: 1.25rem; color: ${accent}; }
+        a { color: ${accent}; }
         code {
             padding: 2px 6px;
             border-radius: 6px;
-            background: rgba(249, 115, 22, 0.14);
-            color: #fed7aa;
+            background: ${accentSoft};
+            color: #f8fafc;
             font-family: ui-monospace, monospace;
             font-size: 0.9em;
         }
@@ -192,7 +199,7 @@
         caption {
             text-align: left;
             font-weight: 700;
-            color: #fdba74;
+            color: ${accent};
             margin-bottom: 8px;
         }
         th, td {
@@ -201,7 +208,7 @@
             text-align: left;
         }
         thead th {
-            background: rgba(249, 115, 22, 0.18);
+            background: ${accentSoft};
             color: #ffffff;
         }
         fieldset {
@@ -213,7 +220,7 @@
         legend {
             padding: 0 8px;
             font-weight: 700;
-            color: #fdba74;
+            color: ${accent};
         }
         label {
             display: block;
@@ -243,7 +250,7 @@
             padding: 9px 16px;
             border-radius: 10px;
             border: 1px solid transparent;
-            background: linear-gradient(135deg, #f97316, #ea580c);
+            background: linear-gradient(135deg, ${accent}, ${accent2});
             color: #070a13;
             font: inherit;
             font-weight: 700;
@@ -259,11 +266,11 @@
         summary {
             cursor: pointer;
             font-weight: 700;
-            color: #fdba74;
+            color: ${accent};
         }
         dialog {
             border-radius: 14px;
-            border: 1px solid rgba(249, 115, 22, 0.5);
+            border: 1px solid ${accentBorder};
             background: #0f172a;
             color: #f8fafc;
             padding: 20px;
@@ -273,6 +280,7 @@
             background: rgba(2, 6, 23, 0.72);
         }
     `;
+    }
 
     // Referencias a los elementos de la interfaz del visor.
     const badgeEl = document.getElementById("solutionBadge");
@@ -389,7 +397,7 @@
                 if (!existing) {
                     const styleEl = doc.createElement("style");
                     styleEl.id = "academy-solution-preview-css";
-                    styleEl.textContent = PREVIEW_CSS;
+                    styleEl.textContent = buildPreviewCss();
                     doc.head.appendChild(styleEl);
                 }
             } else if (existing) {
