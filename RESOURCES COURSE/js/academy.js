@@ -349,84 +349,13 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
 
     // Lee secuencias centralizadas desde courses.js cuando esté cargado en la página.
     const registrySeq = window.ACADEMY_PORTAL_REGISTRY?.activitySequences;
-    // Secuencias progresivas por sección cuando la vista HTML no inyecta ACADEMY_HUD_SEQUENCE manualmente.
-    const HTML_HUD_SEQUENCES = registrySeq?.html ? {
-        "Laboratorios/": registrySeq.html.laboratories,
-        "Ejercicios/": registrySeq.html.activities,
-        "Proyectos/": registrySeq.html.projects
-    } : {
-        "Laboratorios/": {
-            indexRoute: "Laboratorios/index.html",
-            indexLabel: "Índice de laboratorios",
-            items: [
-                { route: "Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html", label: "Lab 01", icon: "html5.svg" },
-                { route: "Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html", label: "Lab 02", icon: "html5.svg" },
-                { route: "Laboratorios/Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html", label: "Lab 03", icon: "html5.svg" },
-                { route: "Laboratorios/Fundamentos/04-lab-sitio-multipagina-enlazado/index.html", label: "Lab 04", icon: "html5.svg" },
-                { route: "Laboratorios/Fundamentos/05-lab-landing-semantica-accesible/index.html", label: "Lab 05", icon: "html5.svg" },
-                { route: "Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html", label: "Lab 06", icon: "html5.svg" },
-                { route: "Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html", label: "Lab 07", icon: "html5.svg" },
-                { route: "Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html", label: "Lab 08", icon: "html5.svg" },
-                { route: "Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html", label: "Lab 09", icon: "html5.svg" },
-                { route: "Laboratorios/Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html", label: "Lab 10", icon: "html5.svg" },
-                { route: "Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html", label: "Lab 11", icon: "html5.svg" },
-                { route: "Laboratorios/Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html", label: "Lab 12", icon: "html5.svg" },
-                { route: "Laboratorios/Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html", label: "Lab 13", icon: "html5.svg" },
-                { route: "Laboratorios/Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html", label: "Lab 14", icon: "html5.svg" },
-                { route: "Laboratorios/Avanzado/15-lab-auditoria-final-y-github-pages/index.html", label: "Lab 15", icon: "html5.svg" }
-            ]
-        },
-        "Ejercicios/": {
-            indexRoute: "Ejercicios/index.html",
-            indexLabel: "Índice de ejercicios",
-            items: [
-                { route: "Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html", label: "Ejercicio 01", icon: "html5.svg" },
-                { route: "Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html", label: "Ejercicio 02", icon: "html5.svg" },
-                { route: "Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html", label: "Ejercicio 03", icon: "html5.svg" },
-                { route: "Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html", label: "Ejercicio 04", icon: "html5.svg" },
-                { route: "Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html", label: "Ejercicio 05", icon: "html5.svg" },
-                { route: "Evaluaciones/fundamentos.html", label: "Evaluación 1", icon: "html5.svg" },
-                { route: "Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html", label: "Ejercicio 06", icon: "html5.svg" },
-                { route: "Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html", label: "Ejercicio 07", icon: "html5.svg" },
-                { route: "Ejercicios/Intermedio/08-tabla-academica-accesible/index.html", label: "Ejercicio 08", icon: "html5.svg" },
-                { route: "Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html", label: "Ejercicio 09", icon: "html5.svg" },
-                { route: "Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html", label: "Ejercicio 10", icon: "html5.svg" },
-                { route: "Evaluaciones/intermedio.html", label: "Evaluación 2", icon: "html5.svg" },
-                { route: "Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html", label: "Ejercicio 11", icon: "html5.svg" },
-                { route: "Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html", label: "Ejercicio 12", icon: "html5.svg" },
-                { route: "Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html", label: "Ejercicio 13", icon: "html5.svg" },
-                { route: "Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html", label: "Ejercicio 14", icon: "html5.svg" },
-                { route: "Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html", label: "Ejercicio 15", icon: "html5.svg" },
-                { route: "Evaluaciones/avanzado.html", label: "Evaluación 3", icon: "html5.svg" }
-            ]
-        },
-        "Proyectos/": {
-            indexRoute: "Proyectos/index.html",
-            indexLabel: "Índice de proyectos",
-            items: [
-                { route: "Proyectos/Fundamentos/01-sitio-informativo-personal/index.html", label: "Proyecto 01", icon: "html5.svg" },
-                { route: "Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html", label: "Proyecto 02", icon: "html5.svg" },
-                { route: "Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html", label: "Proyecto 03", icon: "html5.svg" },
-                { route: "Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html", label: "Proyecto 04", icon: "html5.svg" }
-            ]
-        }
+    // El registro central es la única fuente de itinerarios por curso y sección.
+    const HTML_HUD_SEQUENCES = {
+        "Laboratorios/": registrySeq?.html?.laboratories,
+        "Ejercicios/": registrySeq?.html?.activities,
+        "Proyectos/": registrySeq?.html?.projects
     };
-
-    // Los laboratorios Git conservan su contenido real y comparten el HUD de actividades.
-    const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: registrySeq?.git?.laboratories || [
-                { route: "Laboratorios/Fundamentos/01-lab-fundamentos/index.html", label: "Lab 01", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Fundamentos/02-lab-configuracion/index.html", label: "Lab 02", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Fundamentos/03-lab-historial/index.html", label: "Lab 03", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Fundamentos/04-lab-remotos/index.html", label: "Lab 04", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Intermedio/05-lab-ramas/index.html", label: "Lab 05", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Intermedio/06-lab-conflictos/index.html", label: "Lab 06", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Intermedio/07-lab-recuperacion/index.html", label: "Lab 07", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Intermedio/08-lab-colaboracion/index.html", label: "Lab 08", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Avanzado/09-lab-seguridad/index.html", label: "Lab 09", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Avanzado/10-lab-automatizacion/index.html", label: "Lab 10", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Avanzado/11-lab-internos/index.html", label: "Lab 11", icon: "ui-lab.svg" },
-                { route: "Laboratorios/Avanzado/12-lab-entrega/index.html", label: "Lab 12", icon: "ui-lab.svg" }
-    ] }; // Secuencia progresiva de los doce laboratorios.
+    const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: registrySeq?.git?.laboratories || [] };
     const htmlSection = body.dataset.tech === "html"
         ? (currentRoute.startsWith("Evaluaciones/") ? HTML_HUD_SEQUENCES["Ejercicios/"] : Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1]) || null
         : (body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/") ? gitLaboratories : null);
@@ -436,6 +365,7 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         ? window.ACADEMY_HUD_SEQUENCE
         : (htmlSection ? htmlSection.items : []); // Fuente activa.
 
+    if (!Array.isArray(sequence)) return; // Evita errores si la página no declara un itinerario válido.
     const idx = sequence.findIndex((item) => item.route === currentRoute); // Localiza el paso actual en la ruta.
     if (idx === -1) return; // No monta el HUD si la ruta actual no está registrada.
 
