@@ -249,15 +249,18 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const solutionRoutes = [...page().querySelectorAll('nav a')].map((link) => link.getAttribute('href'));
     check('HTML: la solución del integrador enlaza sus cuatro páginas', new Set(solutionRoutes).size === 4);
 
-    // 7. Comprueba el orden en el portal para filtros HTML (ejercicios 01-15 seguidos de evaluaciones y proyectos 01-04).
+    // 7. Comprueba el orden en el portal para filtros HTML (evaluaciones al cierre de cada nivel y proyectos 01-04).
     await go('index.html?filter=ejercicios');
     await waitFor('Portal ejercicios no cargó tarjetas HTML', () => page().querySelectorAll('#portalContent a.card').length > 0);
     const htmlExerciseCards = [...page().querySelectorAll('#portalContent a.card')]
         .filter((a) => decodeURIComponent(a.getAttribute('href') || '').startsWith('HTML/'))
         .map((a) => decodeURIComponent(a.getAttribute('href') || ''));
-    const firstEvalIdx = htmlExerciseCards.findIndex((href) => href.includes('HTML/Evaluaciones/'));
-    check('Portal filtro ejercicios: 15 ejercicios HTML seguidos de 3 evaluaciones',
-        htmlExerciseCards.length === 18 && firstEvalIdx === 15);
+    const expectedLevels = ['Fundamentos','Intermedio','Avanzado']; // Cada nivel tiene cinco ejercicios y su evaluación.
+    check('Portal filtro ejercicios: evaluaciones HTML al cierre de cada nivel',
+        htmlExerciseCards.length === 18 && expectedLevels.every((level, index) =>
+            htmlExerciseCards.slice(index*6,index*6+5).every((href,j) =>
+                href.startsWith('HTML/Ejercicios/'+level+'/'+String(index*5+j+1).padStart(2,'0')+'-')) &&
+            htmlExerciseCards[index*6+5] === 'HTML/Evaluaciones/'+level.toLowerCase()+'.html'));
     await go('index.html?filter=proyectos');
     await waitFor('Portal proyectos no cargó tarjetas HTML', () => page().querySelectorAll('#portalContent a.card').length > 0);
     const htmlProjectCards = [...page().querySelectorAll('#portalContent a.card')]

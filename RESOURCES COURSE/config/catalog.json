@@ -264,7 +264,7 @@
   },
   {
     "id": "git-ej-02-resuelve-el-conflicto",
-    "title": "10. Resolución de conflictos",
+    "title": "09. Resolución de conflictos",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html",
@@ -281,7 +281,7 @@
   },
   {
     "id": "git-ej-03-rescate-con-stash-y-reset",
-    "title": "12. Recuperación con stash, reset y reflog",
+    "title": "11. Recuperación con stash, reset y reflog",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html",
@@ -298,7 +298,7 @@
   },
   {
     "id": "git-ej-04-rebase-y-pull-request",
-    "title": "13. Rebase y preparación de pull requests",
+    "title": "12. Rebase y preparación de pull requests",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html",
@@ -317,7 +317,7 @@
   },
   {
     "id": "git-ej-05-cherry-pick-y-git-bisect",
-    "title": "17. Cherry-pick y Git bisect",
+    "title": "16. Cherry-pick y Git bisect",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html",
@@ -426,7 +426,7 @@
   },
   {
     "id": "git-ej-06-diagnostico-e-internos-git",
-    "title": "21. Diagnóstico de staging, remoto y worktree",
+    "title": "20. Diagnóstico de staging, remoto y worktree",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
@@ -499,7 +499,7 @@
   },
   {
     "id": "git-ej-12",
-    "title": "09. Ramas divergentes",
+    "title": "08. Ramas divergentes",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Intermedio/08-ramas-divergentes/index.html",
@@ -535,7 +535,7 @@
   },
   {
     "id": "git-ej-14",
-    "title": "08. Estrategias de merge",
+    "title": "07. Estrategias de merge",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Intermedio/07-estrategias-de-merge/index.html",
@@ -553,7 +553,7 @@
   },
   {
     "id": "git-ej-18",
-    "title": "16. Investigación con blame y grep",
+    "title": "15. Investigación con blame y grep",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html",
@@ -589,7 +589,7 @@
   },
   {
     "id": "git-ej-20",
-    "title": "14. Conventional Commits y SemVer",
+    "title": "13. Conventional Commits y SemVer",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html",
@@ -607,7 +607,7 @@
   },
   {
     "id": "git-ej-21",
-    "title": "18. Protección de secretos",
+    "title": "17. Protección de secretos",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Avanzado/16-proteccion-de-secretos/index.html",
@@ -625,7 +625,7 @@
   },
   {
     "id": "git-ej-22",
-    "title": "19. Diagnóstico de GitHub Actions",
+    "title": "18. Diagnóstico de GitHub Actions",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html",
@@ -643,7 +643,7 @@
   },
   {
     "id": "git-ej-23",
-    "title": "11. Rechazo de push",
+    "title": "10. Rechazo de push",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Intermedio/10-rechazo-de-push/index.html",
@@ -661,7 +661,7 @@
   },
   {
     "id": "git-ej-24",
-    "title": "20. Objetos internos de Git",
+    "title": "19. Objetos internos de Git",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Avanzado/18-objetos-internos-de-git/index.html",
@@ -799,7 +799,7 @@
   },
   {
     "id": "git-ej-autonomo-21-revision-de-pull-request",
-    "title": "15. Revisión de cambios y Pull Request",
+    "title": "14. Revisión de cambios y Pull Request",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html",
@@ -816,7 +816,7 @@
   },
   {
     "id": "git-ej-autonomo-22-investigacion-de-regresiones-no-clasificables",
-    "title": "22. Bisect con revisiones no clasificables",
+    "title": "21. Bisect con revisiones no clasificables",
     "level": "Git y GitHub",
     "type": "ejercicio",
     "path": "GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html",

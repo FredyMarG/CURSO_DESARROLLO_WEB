@@ -255,7 +255,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "08. Estrategias de merge",
+    title: "07. Estrategias de merge",
     tag: "Git · Intermedio",
     desc: "Predecir la topología de la integración.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/07-estrategias-de-merge/index.html",
@@ -265,7 +265,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "09. Ramas divergentes",
+    title: "08. Ramas divergentes",
     tag: "Git · Intermedio",
     desc: "Interpretar ahead y behind.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/08-ramas-divergentes/index.html",
@@ -275,7 +275,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "10. Resolución de conflictos",
+    title: "09. Resolución de conflictos",
     tag: "Git",
     desc: "Limpia marcadores de conflicto en 3 escenarios reales y verifica git add + commit.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html",
@@ -285,7 +285,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "11. Rechazo de push",
+    title: "10. Rechazo de push",
     tag: "Git · Intermedio",
     desc: "Proteger cambios ajenos durante la integración.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/10-rechazo-de-push/index.html",
@@ -295,7 +295,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "12. Recuperación con stash, reset y reflog",
+    title: "11. Recuperación con stash, reset y reflog",
     tag: "Git",
     desc: "Resuelve 4 emergencias reales eligiendo entre stash, restore, reset --soft y revert.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html",
@@ -305,7 +305,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "13. Rebase y preparación de pull requests",
+    title: "12. Rebase y preparación de pull requests",
     tag: "Git",
     desc: "Compacta commits con squash/drop, cierra Issues con Closes #35 y valida tu PR.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html",
@@ -315,7 +315,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "14. Conventional Commits y SemVer",
+    title: "13. Conventional Commits y SemVer",
     tag: "Git · Intermedio",
     desc: "Calcular una versión según el contrato.",
     href: "GIT y GITHUB/Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html",
@@ -325,8 +325,8 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "16. Investigación con blame y grep",
-    tag: "Git · Intermedio",
+    title: "15. Investigación con blame y grep",
+    tag: "Git · Avanzado",
     desc: "Localizar una línea y leer su contexto.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html",
   },
@@ -335,7 +335,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "17. Cherry-pick y Git bisect",
+    title: "16. Cherry-pick y Git bisect",
     tag: "Git",
     desc: "Rescata commits específicos con cherry-pick y localiza bugs en el historial con búsqueda binaria.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html",
@@ -345,7 +345,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "18. Protección de secretos",
+    title: "17. Protección de secretos",
     tag: "Git · Avanzado",
     desc: "Responder a una exposición ficticia.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/16-proteccion-de-secretos/index.html",
@@ -355,7 +355,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "19. Diagnóstico de GitHub Actions",
+    title: "18. Diagnóstico de GitHub Actions",
     tag: "Git · Avanzado",
     desc: "Distinguir errores del pipeline.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html",
@@ -365,7 +365,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "20. Objetos internos de Git",
+    title: "19. Objetos internos de Git",
     tag: "Git · Avanzado",
     desc: "Vincular objetos y nombres.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/18-objetos-internos-de-git/index.html",
@@ -375,7 +375,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
-    title: "21. Diagnóstico de staging, remoto y worktree",
+    title: "20. Diagnóstico de staging, remoto y worktree",
     tag: "Git",
     desc: "Diagnostica el estado del repositorio y reconoce los objetos internos de Git.",
     href: "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
@@ -395,7 +395,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
-    title: "15. Revisión de cambios y Pull Request", // Identifica la actividad en el portal y buscador.
+    title: "14. Revisión de cambios y Pull Request", // Identifica la actividad en el portal y buscador.
     tag: "Git · Intermedio", // Comunica tecnología y nivel.
     desc: "Revisa aportes y comprueba el SHA corregido.", // Resume la competencia que se practica.
     href: "GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html", // Destino relativo válido también sin conexión.
@@ -405,7 +405,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
-    title: "22. Bisect con revisiones no clasificables", // Identifica la actividad en el portal y buscador.
+    title: "21. Bisect con revisiones no clasificables", // Identifica la actividad en el portal y buscador.
     tag: "Git · Avanzado", // Comunica tecnología y nivel.
     desc: "Investiga regresiones y reconoce resultados ambiguos.", // Resume la competencia que se practica.
     href: "GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html", // Destino relativo válido también sin conexión.
@@ -1071,22 +1071,22 @@ const activitySequences = { git: { projects: [
         { path: 'Ejercicios/Fundamentos/37-integracion-divergente/index.html', label: '06E. Integración de ramas divergentes', doc: 'RAMAS Y MERGE.md', desc: 'Conserva los dos historiales y comprueba los padres.' },
         { path: 'Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html', label: '06F. Eliminación segura de ramas', doc: 'RAMAS Y MERGE.md', desc: 'Comprueba ascendencia antes de borrar referencias.' },
         { path: 'Evaluaciones/fundamentos.html', label: '01. Evaluación de Fundamentos', doc: 'INTRODUCCION Y CONFIGURACION.md' },
-        { path: 'Ejercicios/Intermedio/07-estrategias-de-merge/index.html', label: '08. Estrategias de merge', doc: 'RAMAS Y MERGE.md', desc: 'Selecciona una estrategia de integración según el historial de las ramas.' },
-        { path: 'Ejercicios/Intermedio/08-ramas-divergentes/index.html', label: '09. Ramas divergentes', doc: 'RAMAS Y MERGE.md', desc: 'Interpreta ramas divergentes y decide cómo integrar cambios sin perder trabajo.' },
-        { path: 'Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html', label: '10. Resolución de conflictos', doc: 'RESOLUCION DE CONFLICTOS.md', desc: 'Compara versiones, resuelve conflictos de integración y verifica el resultado.' },
-        { path: 'Ejercicios/Intermedio/10-rechazo-de-push/index.html', label: '11. Rechazo de push', doc: 'REMOTOS Y GITHUB.md', desc: 'Diagnostica rechazos de push y sincroniza cambios sin sobrescribir trabajo ajeno.' },
-        { path: 'Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html', label: '12. Recuperación con stash, reset y reflog', doc: 'DESHACER Y STASH.md', desc: 'Recupera cambios y referencias mediante stash, restore, reset y reflog.' },
-        { path: 'Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html', label: '13. Rebase y preparación de pull requests', doc: 'REBASE E HISTORIAL.md', desc: 'Organiza el historial de una rama privada y prepara una revisión de cambios.' },
-        { path: 'Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html', label: '14. Conventional Commits y SemVer', doc: 'FLUJOS Y VERSIONADO.md', desc: 'Aplica Conventional Commits y determina versiones mediante SemVer.' },
-        { path: 'Ejercicios/Intermedio/21-revision-de-pull-request/index.html', label: '15. Revisión de cambios y Pull Request', doc: 'PULL REQUESTS.md', desc: 'Revisa cambios de una rama y prepara observaciones justificadas para un pull request.' },
+        { path: 'Ejercicios/Intermedio/07-estrategias-de-merge/index.html', label: '07. Estrategias de merge', doc: 'RAMAS Y MERGE.md', desc: 'Selecciona una estrategia de integración según el historial de las ramas.' },
+        { path: 'Ejercicios/Intermedio/08-ramas-divergentes/index.html', label: '08. Ramas divergentes', doc: 'RAMAS Y MERGE.md', desc: 'Interpreta ramas divergentes y decide cómo integrar cambios sin perder trabajo.' },
+        { path: 'Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html', label: '09. Resolución de conflictos', doc: 'RESOLUCION DE CONFLICTOS.md', desc: 'Compara versiones, resuelve conflictos de integración y verifica el resultado.' },
+        { path: 'Ejercicios/Intermedio/10-rechazo-de-push/index.html', label: '10. Rechazo de push', doc: 'REMOTOS Y GITHUB.md', desc: 'Diagnostica rechazos de push y sincroniza cambios sin sobrescribir trabajo ajeno.' },
+        { path: 'Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html', label: '11. Recuperación con stash, reset y reflog', doc: 'DESHACER Y STASH.md', desc: 'Recupera cambios y referencias mediante stash, restore, reset y reflog.' },
+        { path: 'Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html', label: '12. Rebase y preparación de pull requests', doc: 'REBASE E HISTORIAL.md', desc: 'Organiza el historial de una rama privada y prepara una revisión de cambios.' },
+        { path: 'Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html', label: '13. Conventional Commits y SemVer', doc: 'FLUJOS Y VERSIONADO.md', desc: 'Aplica Conventional Commits y determina versiones mediante SemVer.' },
+        { path: 'Ejercicios/Intermedio/21-revision-de-pull-request/index.html', label: '14. Revisión de cambios y Pull Request', doc: 'PULL REQUESTS.md', desc: 'Revisa cambios de una rama y prepara observaciones justificadas para un pull request.' },
         { path: 'Evaluaciones/intermedio.html', label: '02. Evaluación de Intermedio', doc: 'RESOLUCION DE CONFLICTOS.md' },
-        { path: 'Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html', label: '16. Investigación con blame y grep', doc: 'GIT AVANZADO.md', desc: 'Investiga el origen de cambios y localiza contenido con blame y grep.' },
-        { path: 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html', label: '17. Cherry-pick y Git bisect', doc: 'GIT AVANZADO.md', desc: 'Selecciona commits y localiza regresiones mediante búsqueda binaria.' },
-        { path: 'Ejercicios/Avanzado/16-proteccion-de-secretos/index.html', label: '18. Protección de secretos', doc: 'SEGURIDAD Y BUENAS PRACTICAS.md', desc: 'Identifica secretos y decide cómo proteger el historial y las credenciales.' },
-        { path: 'Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html', label: '19. Diagnóstico de GitHub Actions', doc: 'GITHUB ACTIONS Y CI.md', desc: 'Diagnostica fallos de integración continua y distingue sus posibles causas.' },
-        { path: 'Ejercicios/Avanzado/18-objetos-internos-de-git/index.html', label: '20. Objetos internos de Git', doc: 'FUNCIONAMIENTO INTERNO.md', desc: 'Inspecciona objetos, referencias e índice para entender el funcionamiento interno de Git.' },
-        { path: 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', label: '21. Diagnóstico de staging, remoto y worktree', doc: 'FUNCIONAMIENTO INTERNO.md', desc: 'Diagnostica incidentes de staging, remotos y worktree sin perder cambios.' },
-        { path: 'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', label: '22. Bisect con revisiones no clasificables', doc: 'GIT AVANZADO.md', desc: 'Investiga regresiones cuando algunas revisiones no pueden clasificarse.' },
+        { path: 'Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html', label: '15. Investigación con blame y grep', doc: 'GIT AVANZADO.md', desc: 'Investiga el origen de cambios y localiza contenido con blame y grep.' },
+        { path: 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html', label: '16. Cherry-pick y Git bisect', doc: 'GIT AVANZADO.md', desc: 'Selecciona commits y localiza regresiones mediante búsqueda binaria.' },
+        { path: 'Ejercicios/Avanzado/16-proteccion-de-secretos/index.html', label: '17. Protección de secretos', doc: 'SEGURIDAD Y BUENAS PRACTICAS.md', desc: 'Identifica secretos y decide cómo proteger el historial y las credenciales.' },
+        { path: 'Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html', label: '18. Diagnóstico de GitHub Actions', doc: 'GITHUB ACTIONS Y CI.md', desc: 'Diagnostica fallos de integración continua y distingue sus posibles causas.' },
+        { path: 'Ejercicios/Avanzado/18-objetos-internos-de-git/index.html', label: '19. Objetos internos de Git', doc: 'FUNCIONAMIENTO INTERNO.md', desc: 'Inspecciona objetos, referencias e índice para entender el funcionamiento interno de Git.' },
+        { path: 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html', label: '20. Diagnóstico de staging, remoto y worktree', doc: 'FUNCIONAMIENTO INTERNO.md', desc: 'Diagnostica incidentes de staging, remotos y worktree sin perder cambios.' },
+        { path: 'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', label: '21. Bisect con revisiones no clasificables', doc: 'GIT AVANZADO.md', desc: 'Investiga regresiones cuando algunas revisiones no pueden clasificarse.' },
         { path: 'Evaluaciones/avanzado.html', label: '03. Evaluación integradora', doc: 'GIT AVANZADO.md' },
     ],
     // Secuencia progresiva de los doce laboratorios reales de Git y GitHub.

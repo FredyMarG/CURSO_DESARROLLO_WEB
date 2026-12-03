@@ -172,5 +172,13 @@ test('portal e itinerario de actividades coinciden en todos los cursos activos',
         assert.deepEqual(links,expected,id+' orden de índice');
         const numbers=cards.filter(item=>item.href.includes('/Ejercicios/')).map(item=>item.title.match(/^\d+[A-Z]?/)?.[0]);
         assert.ok(numbers.every((number,i)=>number&&(i===0||number.localeCompare(numbers[i-1], 'en', {numeric:true})>0)),id+' numeración visible decreciente');
+        const bases=Array.from(numbers).filter(number=>/^\d+$/.test(number)).map(Number);
+        assert.deepEqual(bases,Array.from({length:bases.length},(_,i)=>i+1),id+' numeración base sin saltos');
+        for(const [index,number] of numbers.entries()){
+            if(!/[A-Z]$/.test(number))continue;
+            const previous=numbers[index-1];
+            const suffix=number.slice(-1);
+            assert.equal(previous,suffix==='A'?number.slice(0,-1):number.slice(0,-1)+String.fromCharCode(suffix.charCodeAt(0)-1),id+' ampliación fuera de orden');
+        }
     }
 });
