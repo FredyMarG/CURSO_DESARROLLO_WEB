@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Laboratorio real: interfaz compartida y práctica JavaScript sin conexión. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 01 · Variables y tipos | JavaScript</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/js.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="js" data-course-id="js" data-course-route="Laboratorios/Fundamentos/01-variables-y-tipos/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 01 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Fundamentos/01.%20Variables/index.html">Módulo 01 · Variables</a> <a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a></div>
+            <h1>Lab 01 · Variables y tipos</h1>
+            <p class="academy-practice-description">Comprueba los tipos de datos, la reasignación, el alcance de bloque y la mutación de objetos mediante código real.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones paso a paso</h2>
+                <p>Necesitas VS Code y un navegador. El laboratorio funciona sin conexión.</p>
+                <ol>
+                    <li>Crea una carpeta llamada lab-01-variables y dentro dos archivos: index.html y app.js.</li>
+                    <li>Copia el documento HTML y el código JavaScript de abajo.</li>
+                    <li>Abre index.html y la consola de DevTools. Predice cada salida antes de mirar.</li>
+                    <li>Cambia el precio y ejecuta de nuevo. Comprueba que el resultado refleja la nueva asignación.</li>
+                    <li>Descomenta la línea que accede a la variable de bloque. Registra el error y vuelve a comentarla.</li>
+                    <li>Intenta reasignar el objeto producto, observa el error y restaura el programa.</li>
+                </ol>
+                <h3>index.html</h3>
+                <pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Laboratorio de variables&lt;/title&gt;
+    &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Abre DevTools para ver los resultados&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <h3>app.js</h3>
+                <pre class="code-block"><code>const nombre = "Cuaderno"; // Declara un texto que no se reasignará.
+let precio = 5000; // Declara un número cuyo valor puede cambiar.
+console.log(typeof nombre, typeof precio); // Comprueba string y number.
+precio = 6500; // Reasigna la variable declarada con let.
+console.log(precio); // Verifica que ahora contiene 6500.
+{
+    const cantidad = 2; // Limita el identificador a este bloque.
+    console.log(cantidad); // Accede a cantidad dentro de su alcance.
+}
+// console.log(cantidad); // Fuera del bloque produce ReferenceError.
+const producto = { nombre, precio }; // Crea un objeto con ambas propiedades.
+producto.precio = 7000; // Modifica una propiedad sin reasignar producto.
+console.log(producto.precio); // Muestra 7000.
+// producto = {}; // Reasignar una constante produce TypeError.</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, evidencias y transferencia</h2>
+                <p><strong>Resultado esperado:</strong> string number, 6500, 2 y 7000, en ese orden, sin errores con las líneas de diagnóstico comentadas.</p>
+                <p><strong>Evidencia:</strong> conserva los dos archivos, una captura de consola y una explicación de por qué const permite cambiar propiedades, pero no reasignar la variable.</p>
+                <h3>Reto autónomo</h3>
+                <p>Crea un objeto estudiante con nombre y estado de matrícula. Cambia una propiedad booleana y verifica su tipo con typeof.</p>
+                <details><summary>Solución y diagnóstico</summary><pre class="code-block"><code>const estudiante = { nombre: "Ana", matriculado: false }; // Crea el registro.
+estudiante.matriculado = true; // Actualiza la propiedad booleana.
+console.log(typeof estudiante.matriculado); // Debe imprimir boolean.</code></pre><p>Si aparece ReferenceError, comprueba el nombre y el alcance del identificador. Si aparece TypeError al reasignar, revisa la declaración const.</p></details>
+                <h3>Lista de comprobación personal</h3>
+                <ul><li>Distingo string, number y boolean.</li><li>Explico la diferencia entre let y const.</li><li>Identifico el alcance de bloque y compruebo la salida.</li></ul>
+            </article>
+        </section>
+        <section class="academy-card-panel">
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación</summary><p>La constante protege la asignación del identificador, no todas las propiedades de un objeto.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Utiliza typeof y console.log para inspeccionar tipos y valores.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Ejecuta una modificación por vez y compara las salidas antes y después.</p></details>
+                <details><summary>Nivel 4 · Resultado razonado</summary><p>let admite reasignación; const no. Un identificador de bloque no existe fuera de su bloque, pero las propiedades de un objeto pueden mutarse.</p></details>
+            </div>
+        </section>
+        <nav class="academy-pill-nav" aria-label="Continuar el aprendizaje"><a class="academy-pill-btn" href="../../index.html">Volver al centro de laboratorios</a><a class="academy-pill-btn" href="../../../Fundamentos/02.%20Operadores/index.html">Siguiente módulo · Operadores</a></nav>
+    </main>
+</body>
+</html>
