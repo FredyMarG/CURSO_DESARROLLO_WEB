@@ -55,7 +55,7 @@ Referencia visual aprobada: portales de Git y HTML, especialmente la matriz de c
 - Registrar un recurso `kind: "exhibition"`, `cat: "proyectos"` por curso. Mostrarlo después del centro de laboratorios en la misma cuadrícula del portal y en el filtro general Proyectos.
 - El exhibidor reutiliza tarjetas con título, icono tecnológico, nivel, descripción y acciones independientes debajo de cada tarjeta. Las acciones ocupan todo el ancho disponible, con separación de 8 px entre botones y 10 px respecto de la tarjeta, altura mínima de 44 px y adaptación móvil. Ofrecer solamente recursos existentes: práctica, demostración o solución, rúbrica y guía según corresponda.
 - Usar `academy.css` y los controladores compartidos; no duplicar estilos por tecnología. Mantener naranja Git, naranja HTML, azul CSS, amarillo JavaScript y verde Node.js.
-- Mantener la navegación inferior centrada con título de actividad, icono contextual y destinos secuenciales reales. Portal del curso usa la marca tecnológica; módulos usan libros y laboratorios el matraz temático.
+- Mantener la navegación inferior centrada con título de actividad sin icono y destinos secuenciales reales. Portal del curso usa la marca tecnológica; módulos usan libros y laboratorios el matraz temático.
 - Verificar enlaces, navegación, contraste, adaptación de 320 a 1920 px y funcionamiento offline antes de aprobar cada curso. No considerar la migración cerrada solo por publicar el código.
 
 
@@ -70,7 +70,7 @@ La selección se mantiene fija durante la migración y no amplía el Estándar M
 | Laboratorios individuales | HTML | Cabecera común, tarjetas horizontales, navegación y contenido específico. |
 | Ejercicios interactivos | Git | Enunciado, práctica, pistas, solución y comprobación apropiada al tema. |
 | Exhibición y visor de soluciones | HTML | Tarjetas, acciones distribuidas y demostraciones reales cuando existan. |
-| Navegación inferior | Git + HTML | Título contextual de Git y cápsula centrada de HTML. |
+| Navegación inferior | Git + HTML | Título contextual sin icono y cápsula centrada universal. |
 | Botones | HTML | Diseño aprobado, distribución uniforme y acento de tecnología. |
 
 ### Exhibidor compartido en integración
@@ -78,3 +78,7 @@ La selección se mantiene fija durante la migración y no amplía el Estándar M
 `templates/exhibition.html?course=git` y `templates/exhibition.html?course=html` consumen el mismo montaje de `academy.js` y las entradas `exhibition` de `config/courses.js`. Cada recurso de proyecto declara nivel, descripción y acciones con rutas reales relativas al repositorio. Los exhibidores históricos se conservan hasta verificar equivalencia visual, navegación, enlaces y ejecución offline. No se declara cerrada la migración mientras no se complete esa verificación.
 
 Para los siguientes cursos se registrarán datos nuevos, no copias del motor ni del diseño. La lógica de un simulador, el código de una solución y las actividades específicas del currículo permanecen independientes.
+
+### Contrato visual compartido de módulos
+
+Los módulos Git y HTML usan `academy.js` y `academy.css`, Outfit, ancho máximo 1220 px y márgenes laterales de 24 px (16 px en móvil). El fondo usa el único SVG local `assets/constellation.svg`, con intensidad por tipo de actividad y color según `data-tech`. La cabecera superior, insignias, títulos, descripciones, controles y navegación inferior mantienen el mismo modelo; la longitud del contenido puede modificar la altura. No duplicar estilos por curso ni crear nuevos archivos CSS para variantes cromáticas. La prueba de equivalencia en `scripts/browser-smoke.cjs --git --html` recorre el registro real a siete resoluciones. La conformidad final requiere resultados efectivos de Chrome, no únicamente revisión del código.
