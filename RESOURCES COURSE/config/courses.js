@@ -3,6 +3,8 @@
 (function () {
 // Inventario de recursos activos; conserva rutas y claves históricas de progreso.
 const resources = [
+  {"courseId":"js","icons":["js.svg"],"cat":"js","title":"JavaScript — Índice del curso","tag":"Índice","desc":"Ruta de aprendizaje y recursos por nivel.","href":"JAVASCRIPT/index.html"},
+  {"courseId":"node","icons":["node.svg"],"cat":"node","title":"Node.js — Índice del curso","tag":"Índice","desc":"Ruta de aprendizaje y recursos por nivel.","href":"NODE/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"Centro de Laboratorios CSS3","tag":"Laboratorios","desc":"Tres prácticas guiadas reales y tres simuladores complementarios.","href":"CSS/Laboratorios/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"Lab 01 · CSS externo y DevTools","tag":"Fundamentos","desc":"Práctica guiada con archivos reales y diagnóstico de rutas.","href":"CSS/Laboratorios/Fundamentos/01-lab-css-externo-y-devtools/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"Lab 02 · Selectores y árbol DOM","tag":"Fundamentos","desc":"Predice coincidencias y comprueba estilos con DevTools.","href":"CSS/Laboratorios/Fundamentos/02-lab-selectores-y-dom/index.html"},
@@ -1085,6 +1087,8 @@ const navigation = [
     theme: "html",
   },
   { id: "css", group: "courses", area: "Frontend", step: "Paso 2", title: "CSS3", heading: "CSS3 — Estilos y maquetación", badge: "🎨 CSS3", desc: "Cascada, Flexbox, Grid y diseño adaptable", icons: ["css3.svg"], docs: { href: "CSS/Documentacion/index.html", label: "🎨 CSS3" }, theme: "css" },
+  {"id":"js","group":"courses","area":"Frontend","step":"Paso 3","title":"JavaScript","heading":"JavaScript — Curso Desarrollo Web","badge":"JAVASCRIPT","desc":"Programación frontend","icons":["js.svg"],"docs":{"href":"JAVASCRIPT/Documentacion/index.html","label":"JavaScript"},"theme":"js"},
+  {"id":"node","group":"courses","area":"Backend","step":"Paso 4","title":"Node.js","heading":"Node.js — Curso Desarrollo Web","badge":"NODE.JS","desc":"Desarrollo backend","icons":["node.svg"],"docs":{"href":"NODE/Documentacion/index.html","label":"Node.js"},"theme":"node"},
   { id: "ejercicios", group: "general", step: "Práctica", title: "Ejercicios", desc: "Retos reales paso a paso", uiSvg: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7.5 15h9"/></svg>' },
   { id: "proyectos", group: "general", step: "Portafolio", title: "Proyectos", desc: "Componentes y webs reales", uiSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>' },
 ];
