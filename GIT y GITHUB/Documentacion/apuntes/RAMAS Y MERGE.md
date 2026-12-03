@@ -11,7 +11,7 @@
 Al terminar este módulo serás capaz de:
 1. Explicar qué es una **rama** en Git (un puntero ligero y móvil hacia un commit) y cómo se relaciona con `HEAD`.
 2. Crear, listar, cambiar y eliminar ramas de forma segura usando `git branch`, `git switch` y `git switch -c`.
-3. Integrar cambios entre ramas distinguiendo **Fast-Forward** (`--ff-only`) de un **commit de fusión explícito** (`--no-ff`, con dos padres).
+3. Integrar cambios entre ramas distinguiendo **Fast-Forward** (`--ff-only`) de un **commit de fusión explícito** (`--no-ff`, con dos padres cuando hay cambios por integrar).
 4. Inspeccionar la base común (`git merge-base`) y verificar el número de padres de un commit con `git show -s --format=%P HEAD`.
 
 ### Clasificación de alcance del módulo
@@ -21,7 +21,7 @@ Al terminar este módulo serás capaz de:
 | **Obligatorio** | Qué es una rama y `HEAD`, `git branch`, `git switch <rama>`, `git switch -c <rama>`, `git merge <rama>`, diferencia entre *Fast-Forward* y *3-Way Merge* (`--no-ff` vs `--ff-only`), eliminar ramas integradas (`git branch -d`) |
 | **Introducción conceptual** | `git merge-base`, `git merge --squash` (una sola instantánea sin conservar dos padres), `git show -s --format=%P HEAD`, grafo ASCII con `git log --graph --oneline --all` |
 | **Ampliación opcional** | `git checkout -b` como sintaxis heredada equivalente a `git switch -c` |
-| **Contenido de módulos posteriores** | Resolución de conflictos cuando dos ramas editan la misma línea (Módulo 05), `stash` y `reset` (Módulo 06), `rebase` (Módulo 07) |
+| **Contenido del módulos posteriores** | Resolución de conflictos cuando dos ramas editan la misma línea (Módulo 05), `stash` y `reset` (Módulo 06), `rebase` (Módulo 07) |
 
 ---
 
@@ -48,7 +48,10 @@ git switch -c feat/portada
 # 3. Cambiar entre ramas existentes (exige árbol compatible/limpio)
 git switch main
 
-# 4. Eliminar una rama ya integrada (-d protege contra pérdida de commits)
+# 4. Antes de eliminar, verifica que main contiene los commits de la rama
+# Código 0 = ancestro; 1 = no es ancestro; otros códigos indican error
+git merge-base --is-ancestor feat/portada main
+# Solo si la comprobación anterior devuelve 0:
 git branch -d feat/portada
 ```
 
@@ -60,7 +63,7 @@ Cuando regresas a `main` y ejecutas `git merge feat/portada`, el resultado depen
 
 | Estrategia | Cuándo ocurre | Qué hace sobre el grafo | Padres del commit resultante |
 |---|---|---|---|
-| **Fast-Forward** (`--ff-only`) | `main` es ancestro de `feat/portada` (no hubo commits en `main`) | Mueve el puntero `main` hacia adelante sin crear commit nuevo | Conserva los padres del commit existente; no crea otro |
+| **Fast-Forward** (`--ff-only`) | `main` es ancestro de `feat/portada` (y la rama entrante contiene commits todavía no integrados) | Mueve el puntero `main` hacia adelante sin crear commit nuevo | Conserva los padres del commit existente; no crea otro |
 | **Merge explícito** (`--no-ff` o ramas divergentes) | Ambas ramas divergieron o se fuerza con `--no-ff` | Crea un **nuevo commit de mezcla** que une ambas historias cuando hay cambios por integrar | **`2` padres** (punta previa de `main` + punta de `feat/portada`) |
 | **Squash** (`--squash`) | Cuando quieres compactar varios commits experimentales en uno | Aplica los cambios en el índice de `main` para que hagas un commit ordinario | **`1` padre** (no registra `feat/portada` como segundo padre) |
 
@@ -69,7 +72,7 @@ Cuando regresas a `main` y ejecutas `git merge feat/portada`, el resultado depen
 # Ver el ancestro común entre main y feat/portada
 git merge-base main feat/portada
 
-# Comprobar cuántos hashes padres tiene HEAD (1 = normal, 2 = merge)
+# Contar hashes padres: 0 en el inicial, 1 en un commit ordinario, 2 en una fusión de dos ramas
 git show -s --format=%P HEAD
 
 # Visualizar el árbol de ramas completo en consola
@@ -82,11 +85,14 @@ git log --oneline --graph --decorate --all
 
 ```mermaid
 flowchart TD
-    A["main y feat/ui parten de A"] --> B{"¿main avanzó mientras trabajabas en feat/ui?"}
-    B -- "No (historia lineal)" --> C["git merge feat/ui -> Fast-Forward (mueve main a C)"]
-    B -- "Sí (ramas divergen) o --no-ff" --> D["git merge --no-ff feat/ui -> Crea commit M con 2 padres"]
-    C --> E["git branch -d feat/ui -> Limpia rama integrada"]
+    A["main y feat/ui contienen commits"] --> B{"¿feat/ui ya está integrada en main?"}
+    B -- "Sí" --> F["No hay cambios que integrar"]
+    B -- "No" --> G{"¿main es ancestro de feat/ui?"}
+    G -- "Sí" --> C["git merge --ff-only feat/ui -> Adelanta main"]
+    G -- "No" --> D["git merge --no-ff feat/ui -> Integra si no hay conflictos"]
+    C --> E["Verifica ascendencia antes de git branch -d"]
     D --> E
+    F --> E
 ```
 
 ---
@@ -100,7 +106,7 @@ flowchart TD
 
 ### Buenas prácticas
 - Usa nombres descriptivos con prefijo: `feat/login`, `fix/enlace-roto`, `docs/guia-ramas`.
-- Verifica en qué rama estás con `git status -s` o `git branch` antes de confirmar.
+- Verifica en qué rama estás con `git status --short --branch`, `git branch --show-current` o `git branch` antes de confirmar.
 - Mantén ramas cortas y enfocadas en una sola tarea.
 
 ---
@@ -165,11 +171,11 @@ printf 'Carpeta: %s\n' "$lab"
 - **Reto 2:** `git merge-base main feat/api` devuelve el commit inicial común (`chore: base v1`). Como `main` avanzó con `docs.txt`, ya no es ancestro directo de `feat/api` y `--ff-only` aborta sin alterar `main`.
 - **Autoevaluación 3:** `git branch nueva` solo crea el puntero sin cambiar `HEAD`; `git switch -c nueva` crea la rama y cambia a ella inmediatamente. `git branch -d` exige que la rama esté integrada en su upstream configurado o, si no tiene upstream, en HEAD. Antes de eliminar, verifica que main contiene los commits deseados. `-D` omite esa protección.
 
-## Práctica guiada: continuar el reto de M03
+## Práctica guiada: continuar el reto del módulo 03
 
-Retoma `clon-a` del [reto de remotos](REMOTOS%20Y%20GITHUB.md). Comprueba con `git status --short --branch` que estás en `main` y que el árbol está limpio. `git remote -v` debe apuntar al remoto local desechable. El log de M03 debe mostrar un commit exclusivo de cada lado. Predice cuántos padres tendrá el resultado y qué archivos conservará.
+Retoma `clon-a` del [reto de remotos](REMOTOS%20Y%20GITHUB.md). Comprueba con `git status --short --branch` que estás en `main` y que el árbol está limpio. `git remote -v` debe apuntar al remoto local desechable. El log del módulo 03 debe mostrar un commit exclusivo de cada lado. Predice cuántos padres tendrá el resultado y qué archivos conservará.
 
-Ejecuta estos comandos uno por uno. Si la fusión se detiene, mira `git status` y consulta M05 antes de publicar.
+Ejecuta estos comandos uno por uno. Si la fusión se detiene, mira `git status` y consulta el módulo 05 antes de publicar.
 
 ```bash
 git merge --no-edit origin/main
@@ -190,7 +196,11 @@ git status --short --branch
 | `git switch -c <rama>` | Crea una rama nueva y se mueve a ella |
 | `git switch <rama>` | Cambia a una rama existente |
 | `git merge --ff-only <rama>` | Integra solo si es posible un avance rápido |
-| `git merge --no-ff <rama>` | Fuerza un commit de fusión con dos padres |
+| `git merge --no-ff <rama>` | Crea un commit de fusión si hay cambios por integrar, incluso si bastaría un avance rápido |
+| `git merge --squash <rama>` | Prepara el resultado sin registrar un segundo padre; requiere commit posterior |
+| `git branch --show-current` | Muestra la rama activa; vacío en Detached HEAD |
+| `git switch --detach HEAD~1` | Inspecciona el primer padre del commit actual sin activar una rama |
+| `git branch -d <rama>` | Elimina una rama si está integrada en su upstream o, sin upstream, en HEAD; verifica antes su ascendencia respecto a main |
 | `git merge-base <r1> <r2>` | Muestra el ancestro común entre dos ramas |
 | `git show -s --format=%P HEAD` | Lista los padres del commit actual |
 
@@ -234,10 +244,10 @@ Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](h
 
 ### Práctica de eliminación segura
 
-En un repositorio temporal crea una rama sin upstream con un commit propio. Regresa a main y comprueba que `git branch -d feature` rechaza eliminarla. Integra la rama con avance rápido y repite la eliminación; verifica el historial. No uses -D. Si aparecen conflictos, conserva el estado para M05.
+En un repositorio temporal crea una rama sin upstream con un commit propio. Regresa a main y comprueba que `git branch -d feature` rechaza eliminarla. Integra la rama con avance rápido y repite la eliminación; verifica el historial. No uses -D. Si aparecen conflictos, conserva el estado para el módulo 05.
 
 
-## 12. Prácticas complementarias de M04
+## 12. Prácticas complementarias del módulo 04
 
 - [06A. Creación y administración de ramas](../../Ejercicios/Fundamentos/33-administracion-de-ramas/index.html)
 - [06B. Inspector de HEAD](../../Ejercicios/Fundamentos/34-inspector-de-head/index.html)

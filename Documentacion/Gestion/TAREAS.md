@@ -1,12 +1,18 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-PED-M04 — Ramas e integración
+
+- [x] Corregir precisión de guía, presentación y documentación offline.
+- [ ] Auditar simulador, ejercicios, laboratorios, proyectos y evaluación.
+- [ ] Ejecutar bloques publicados en Bash Windows y Ubuntu; confirmar CI y cierre.
+
 ## H-20261203-PED-M03 — Validación de remotos
 
 - [x] Alinear presentación, guía, versión offline, simulador y seis ejercicios.
 - [x] Corregir laboratorio 04 y proyectos 11 y 12; revisar evaluación de Fundamentos.
 - [x] Confirmar CI #630 y despliegue #396 del lote pedagógico.
 - [x] Incorporar comprobación literal de cinco bloques publicados al flujo existente.
-- [ ] Confirmar ejecución literal en Git Bash Windows y Bash Ubuntu y cerrar M03.
+- [x] Confirmada ejecución literal 5/5 en Git Bash Windows y Bash Ubuntu; M03 cerrado sobre `3f33b5f` (CI #631 y despliegue #397).
 
 ## H-20261203-PED-M02 — Auditoría y verificación de Módulo 02
 

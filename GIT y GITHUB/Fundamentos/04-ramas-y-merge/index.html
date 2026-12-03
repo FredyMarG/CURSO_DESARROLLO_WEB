@@ -40,7 +40,7 @@
         <!-- El motor actualiza progressBar como indicador visual y slideIndicator como contador de posición. No representan aprobación del curso. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 10</div>
+            <div class="progress-label" id="slideIndicator">1 / 13</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
@@ -126,7 +126,7 @@ git switch -c feature/contacto
 # Cambiar entre ramas existentes
 git switch main
 
-# Borrar una rama ya fusionada
+# Borrar una rama tras verificar que main contiene sus commits
 git branch -d feature/contacto</code></pre>
             </div>
         </section>
@@ -138,7 +138,7 @@ git branch -d feature/contacto</code></pre>
                 <h2 class="slide-title">Merge Fast-Forward</h2>
             </div>
             <div class="glass-card">
-                <p class="git-slide-intro">Ocurre cuando <code>main</code> no recibió nuevos commits mientras trabajabas en tu rama. Git simplemente adelanta el puntero <code>main</code> hasta el último commit de la rama.</p>
+                <p class="git-slide-intro">Ocurre cuando la punta de <code>main</code> es ancestro de la rama entrante y hay commits por integrar. Git adelanta <code>main</code> sin crear un commit nuevo. Si la rama entrante ya está integrada, no hay cambios; si ambas puntas divergen, <code>--ff-only</code> rechaza la operación.</p>
         <pre class="code-box"><code>git switch main
 git merge --ff-only feature/contacto
 # Resultado: Fast-forward (sin commit extra de merge)</code></pre>
@@ -152,7 +152,7 @@ git merge --ff-only feature/contacto
                 <h2 class="slide-title">Merge de 3 vías (3-Way Merge)</h2>
             </div>
             <div class="glass-card">
-                <p class="git-slide-intro">Si <code>main</code> avanzó con otros commits mientras tu rama también avanzaba, los historiales divergen. Git compara el ancestro común + punta de <code>main</code> + punta de <code>feature</code> y crea un <strong>merge commit</strong> nuevo.</p>
+                <p class="git-slide-intro">Si <code>main</code> avanzó con otros commits mientras tu rama también avanzaba, los historiales divergen. Git compara el ancestro común + punta de <code>main</code> + punta de <code>feature</code> y, si la integración termina correctamente, crea un <strong>merge commit</strong> con dos padres. Si hay conflictos, detente y estudia el módulo 05.</p>
         <pre class="code-box"><code>git switch main
 git merge feature/carrito
 # Si quieres forzar merge commit aunque sea lineal:
@@ -168,7 +168,7 @@ git merge --no-ff feature/carrito</code></pre>
             </div>
             <div class="glass-card">
                 <p class="git-slide-intro"><code>HEAD</code> es el puntero que indica <strong>dónde estás parado ahora mismo</strong>. Normalmente apunta al nombre de una rama (ej. <code>HEAD -> main</code>).</p>
-        <p class="git-slide-text">Si haces <code>git checkout &lt;hash-antiguo&gt;</code>, entras en <strong>Detached HEAD</strong> (estás mirando un commit del pasado sin rama). Si quieres trabajar desde ahí, crea una rama: <code>git switch -c rescate</code>.</p>
+        <p class="git-slide-text">Si haces <code>git switch --detach &lt;hash-antiguo&gt;</code>, entras en <strong>Detached HEAD</strong> (estás mirando un commit del pasado sin rama). Si quieres trabajar desde ahí, crea una rama: <code>git switch -c rescate</code>.</p>
             </div>
         </section>
 
@@ -235,7 +235,7 @@ git merge --no-ff feature/carrito</code></pre>
                     <div class="quiz-q-title">2. ¿Cuándo ocurre un Merge Fast-Forward?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Cuando ambas ramas modificaron la misma línea</button>
-                        <button class="quiz-option" data-opt="b">Cuando la rama destino no tiene commits nuevos desde que creaste tu rama</button>
+                        <button class="quiz-option" data-opt="b">Cuando la punta de la rama destino es ancestro de la entrante y hay commits por integrar</button>
                         <button class="quiz-option" data-opt="c">Cuando borras el historial</button>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
@@ -259,8 +259,8 @@ git merge --no-ff feature/carrito</code></pre>
                 <h2 class="slide-title">🧪 Laboratorio de Terminal Git</h2>
             </div>
             <div class="git-terminal-lab">
-                <p class="git-slide-intro">Crea una <strong>carpeta temporal única</strong>, abre una rama aislada y compara <em>Fast-Forward</em> frente a <code>git merge --no-ff</code> inspeccionando los padres del commit:</p>
-                <pre class="code-box"><code># Git Bash / Linux / macOS (carpeta única con mktemp)
+                <p class="git-slide-intro">Crea una <strong>carpeta temporal única</strong>, abre una rama aislada y ejecuta <code>git merge --no-ff</code> para inspeccionar los dos padres. La guía contiene también el escenario de avance rápido para comparar ambos resultados.</p>
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp)
 lab=$(mktemp -d -t lab-git-m04-XXXXXX)
 cd "$lab" &amp;&amp; git init -b main
 git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"
@@ -309,14 +309,14 @@ git log --graph --oneline --all &amp;&amp; git show -s --format="%H %P" HEAD</co
             <div class="glass-card"><p class="git-slide-intro">Desde A crea B en main y C en feature cambiando archivos distintos. Predice git merge --ff-only feature y luego ejecuta git merge feature.</p><p>Usa una carpeta desechable. Entrega predicción, comandos y salidas reales.</p><details class="git-optional-box"><summary class="git-optional-summary">Pista conceptual</summary><p>Una rama apunta a un commit; HEAD normalmente apunta a una rama. Fast-forward mueve una referencia si su punta es antepasado de la otra. Un merge de tres vías considera la base común y las dos puntas.</p></details><details class="git-optional-box"><summary class="git-optional-summary">Pista de herramienta</summary><p><code>git log --oneline --graph --all</code></p></details><details class="git-optional-box"><summary class="git-optional-summary">Pista de procedimiento</summary><p>Registra el estado inicial, ejecuta una operación por vez y compara el estado final.</p></details><details class="git-optional-box"><summary class="git-optional-summary">Solución razonada</summary><p>Fast-forward falla sin mover main. El merge normal crea un commit con dos padres si no hay conflictos. Comprueba con git show -s --format=%P HEAD. Dibuja el grafo antes y después.</p></details></div>
         </section>
         <!-- Esta lámina enlaza la evidencia de remotos con la verificación del commit de integración. -->
-        <section class="slide" data-slide="13" data-title="Integrar los clones de M03">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA</span><h2 class="slide-title">Integrar los clones de M03</h2></div>
+        <section class="slide" data-slide="13" data-title="Integrar los clones del módulo 03">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA</span><h2 class="slide-title">Integrar los clones del módulo 03</h2></div>
             <div class="glass-card">
                 <p>Retoma el clon con un commit exclusivo por lado. Comprueba que estás en <code>main</code>, con árbol limpio y un remoto local de práctica. Predice qué archivos y padres tendrá el commit de integración.</p>
                 <pre class="code-box"><code>git merge --no-edit origin/main
 git show -s --format=%P HEAD
 git ls-tree --name-only HEAD</code></pre>
-                <p>Comprueba con <code>git status --short --branch</code> que la fusión terminó. Verifica dos padres y los archivos <code>local.txt</code> y <code>equipo.txt</code>. Publica con <code>git push origin main</code> y compara las puntas con la guía de M04.</p>
+                <p>Comprueba con <code>git status --short --branch</code> que la fusión terminó. Verifica dos padres y los archivos <code>local.txt</code> y <code>equipo.txt</code>. Publica con <code>git push origin main</code> y compara las puntas con la guía del módulo 04.</p>
             </div>
         </section>
     </main>

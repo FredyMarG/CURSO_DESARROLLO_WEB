@@ -1,8 +1,8 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
-## Estado vigente — M02 cerrado y M03 en validación final (2026-12-03)
+## Estado vigente — M02 y M03 cerrados; M04 en revisión (2026-12-03)
 
-M02 aprobado mediante auditoría independiente del commit `1d825e5`, CI #626 y despliegue #392 exitosos. M03 corregido en presentación, guía, documentación offline, simulador, seis ejercicios, laboratorio y dos proyectos; base `76e4267`, CI #630 y despliegue #396 exitosos. Se incorpora la ejecución literal de los bloques publicados en Bash de Windows y Ubuntu al flujo existente. M03 permanece pendiente hasta confirmar esa nueva evidencia; no se inicia M04. Los estados anteriores son históricos.
+M02 aprobado mediante auditoría independiente del commit `1d825e5`, CI #626 y despliegue #392 exitosos. M03 corregido en presentación, guía, documentación offline, simulador, seis ejercicios, laboratorio y dos proyectos; base `76e4267`, CI #630 y despliegue #396 exitosos. Se incorpora la ejecución literal de los bloques publicados en Bash de Windows y Ubuntu al flujo existente. M03 cerrado sobre `3f33b5f`: CI #631 y despliegue #397 exitosos; cinco bloques aprobados en Git Bash Windows (2.56.1.windows.1, MINGW64) y Ubuntu (2.56.1). M04 en auditoría pedagógica; no iniciar M05 hasta su aprobación. Los estados anteriores son históricos.
 
 ## Auditoría y verificación de Módulo 02 en Git Bash Windows (2026-12-03)
 
