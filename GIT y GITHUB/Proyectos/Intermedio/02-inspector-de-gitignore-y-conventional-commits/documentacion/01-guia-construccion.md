@@ -1,4 +1,4 @@
-# Proyecto 02 · Inspector de `.gitignore` y Conventional Commits (Guía Completa)
+# Proyecto 08 · Inspector de `.gitignore` y Conventional Commits (Guía Completa)
 
 > **Nivel:** Intermedio (tras completar el Módulo 09: Flujos de trabajo y versionado)  
 > **Duración estimada:** 45 min  

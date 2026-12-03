@@ -283,5 +283,5 @@ Desde clon-a, antes de fetch, anota el SHA con `git rev-parse HEAD` y la referen
 - [05D. Diagnóstico de publicaciones rechazadas](../../Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html)
 - [05E. Autenticación y publicación segura](../../Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html)
 
-- [Proyecto 11 · Sincronización entre colaboradores](../../Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html)
-- [Proyecto 12 · Centro de diagnóstico de remotos](../../Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html)
+- [Proyecto 04 · Sincronización entre colaboradores](../../Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html)
+- [Proyecto 05 · Centro de diagnóstico de remotos](../../Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html)

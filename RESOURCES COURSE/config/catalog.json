@@ -334,7 +334,7 @@
   },
   {
     "id": "git-proj-03-simulador-de-git-flow",
-    "title": "03. Simulador de Git Flow",
+    "title": "09. Simulador de Git Flow",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Intermedio/03-simulador-de-git-flow/index.html",
@@ -352,7 +352,7 @@
   },
   {
     "id": "git-proj-03-inspector-de-gitignore-y-conventional-commits",
-    "title": "02. Inspector de .gitignore y Conventional Commits",
+    "title": "08. Inspector de .gitignore y Conventional Commits",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html",
@@ -408,7 +408,7 @@
   },
   {
     "id": "git-proj-flujo-github-completo",
-    "title": "06. Flujo GitHub Completo",
+    "title": "12. Flujo GitHub Completo",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/index.html",
@@ -742,7 +742,7 @@
   },
   {
     "id": "git-proj-team-collaboration",
-    "title": "04. GitHub Team Collaboration Studio",
+    "title": "10. GitHub Team Collaboration Studio",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Intermedio/04-github-team-collaboration-studio/index.html",
@@ -762,7 +762,7 @@
   },
   {
     "id": "git-proj-rescue-center",
-    "title": "05. Git Rescue Center",
+    "title": "11. Git Rescue Center",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Avanzado/05-git-rescue-center/index.html",
@@ -833,7 +833,7 @@
   },
   {
     "id": "git-proj-07-auditoria-de-integracion-continua",
-    "title": "07. Auditoría de integración continua",
+    "title": "13. Auditoría de integración continua",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html",
@@ -851,7 +851,7 @@
   },
   {
     "id": "git-proj-08-mantenimiento-de-multiples-versiones",
-    "title": "08. Mantenimiento de múltiples versiones",
+    "title": "14. Mantenimiento de múltiples versiones",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html",
@@ -1669,7 +1669,7 @@
   },
   {
     "id": "git-proj-09-documentacion-versionada",
-    "title": "09. Sistema de documentación versionada",
+    "title": "02. Sistema de documentación versionada",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/index.html",
@@ -1688,7 +1688,7 @@
   },
   {
     "id": "git-proj-10-auditoria-repositorio-local",
-    "title": "10. Auditoría de un repositorio desorganizado",
+    "title": "03. Auditoría de un repositorio desorganizado",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html",
@@ -1797,7 +1797,7 @@
   },
   {
     "id": "git-proj-11-sincronizacion-colaboradores",
-    "title": "11. Sincronización entre colaboradores",
+    "title": "04. Sincronización entre colaboradores",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html",
@@ -1815,7 +1815,7 @@
   },
   {
     "id": "git-proj-12-diagnostico-de-remotos",
-    "title": "12. Centro de diagnóstico de remotos",
+    "title": "05. Centro de diagnóstico de remotos",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html",
@@ -1947,7 +1947,7 @@
   },
   {
     "id": "git-proj-13-gestor-de-ramas",
-    "title": "13. Gestor de ramas de desarrollo",
+    "title": "06. Gestor de ramas de desarrollo",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/index.html",
@@ -1966,7 +1966,7 @@
   },
   {
     "id": "git-proj-14-integracion-de-versiones",
-    "title": "14. Laboratorio de integración de versiones",
+    "title": "07. Laboratorio de integración de versiones",
     "level": "Git y GitHub",
     "type": "proyecto",
     "path": "GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/index.html",

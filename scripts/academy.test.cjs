@@ -182,3 +182,25 @@ test('portal e itinerario de actividades coinciden en todos los cursos activos',
         }
     }
 });
+
+// La exhibición, el portal y las fichas deben mostrar una numeración continua y coherente.
+test('proyectos: orden curricular y numeración visible consecutiva',()=>{
+    const context=vm.createContext({window:{}});
+    vm.runInContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
+    const registry=context.window.ACADEMY_PORTAL_REGISTRY;
+    for(const [id,section] of Object.entries(registry.activitySequences)){
+        const home=registry.resources.find(item=>item.courseId===id&&item.tag==='Índice');
+        const base=home.href.slice(0,home.href.lastIndexOf('/')+1);
+        const entries=Array.isArray(section.projects)?section.projects:section.projects.items;
+        const expected=Array.from(entries,item=>base+(item.path||item.route));
+        const cards=registry.resources.filter(item=>item.courseId===id&&item.cat==='proyectos'&&expected.includes(item.href)).sort(registry.curricularCompare);
+        assert.deepEqual(Array.from(cards,item=>item.href),expected,id+' orden de proyectos');
+        assert.deepEqual(Array.from(cards,item=>Number.parseInt(item.title,10)),Array.from({length:expected.length},(_,i)=>i+1),id+' numeración de proyectos');
+        for(const [i,item] of cards.entries()){
+            const page=read(path.join(root,item.href));
+            const number=String(i+1).padStart(2,'0');
+            assert.ok(page.match(/<title>([^<]*)<\/title>/i)?.[1].includes(number),item.href+' título');
+            assert.ok(page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1].includes(number),item.href+' encabezado');
+        }
+    }
+});

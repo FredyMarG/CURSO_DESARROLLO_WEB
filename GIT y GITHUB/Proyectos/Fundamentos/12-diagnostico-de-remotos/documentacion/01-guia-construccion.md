@@ -1,4 +1,4 @@
-# Proyecto 12 · Centro de diagnóstico de remotos
+# Proyecto 05 · Centro de diagnóstico de remotos
 
 **Prerrequisitos:** Módulos 01–03. **Terminal:** Git Bash. **Modalidad:** offline. Sin programación.
 

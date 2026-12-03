@@ -1,4 +1,4 @@
-# Proyecto 13 · Gestor de ramas de desarrollo
+# Proyecto 06 · Gestor de ramas de desarrollo
 
 **Nivel:** Fundamentos · módulo 04. **Prerrequisitos:** Módulos 01–04. **Terminal:** Git Bash. Sin conexión ni programación.
 

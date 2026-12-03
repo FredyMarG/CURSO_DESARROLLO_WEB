@@ -1,4 +1,4 @@
-# 07. Auditoría de integración continua
+# 13. Auditoría de integración continua
 
 **Nivel:** Avanzado. **Objetivo:** Diagnosticar una validación fallida y asociar cada evidencia al commit comprobado.
 

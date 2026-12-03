@@ -353,7 +353,7 @@ Realiza estas actividades después de los fundamentos locales, antes de la evalu
 
 ### Proyectos de aplicación local
 
-- [09. Sistema de documentación versionada](../../Proyectos/Fundamentos/09-documentacion-versionada/index.html): Construye un manual con commits atómicos y borradores excluidos.
-- [10. Auditoría de un repositorio desorganizado](../../Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html): Inspecciona cambios mezclados y entrega solo los autorizados.
+- [02. Sistema de documentación versionada](../../Proyectos/Fundamentos/09-documentacion-versionada/index.html): Construye un manual con commits atómicos y borradores excluidos.
+- [03. Auditoría de un repositorio desorganizado](../../Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html): Inspecciona cambios mezclados y entrega solo los autorizados.
 
 Estos proyectos no necesitan remotos ni ramas adicionales. El Proyecto 01 se completa después de estudiar el módulo 04.

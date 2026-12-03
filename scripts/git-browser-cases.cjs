@@ -715,7 +715,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const projectPaths = projectCards.map(pathOf);
     check('Git: el contador público coincide con el catálogo de proyectos',
         Number(read('.section-title .count')) === projectCards.length);
-    const projectNumbers = ['01','09','10','11','12','13','14','02','03','04','05','06','07','08']; // Identidades estables, orden por nivel.
+    const projectNumbers = Array.from({length:14},(_,i)=>String(i+1).padStart(2,'0')); // Identidades estables, orden por nivel.
     check('Git: catorce proyectos en orden curricular',
         projectCards.length === 14 && projectCards.every((link, index) =>
             link.querySelector('.card-title').textContent.startsWith(projectNumbers[index] + '. ')));
@@ -729,7 +729,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         check('Git: proyecto ' + number + ' alinea título, encabezado y rúbrica',
             page().title.includes(number) && read('main h1').includes(number) &&
             Boolean(get('main a[href="rubrica.json"]')));
-        if (['09','10','11','12','13','14'].includes(number)) {
+        if (['02','03','04','05','06','07'].includes(number)) {
             const evidence = get('[data-project-evidence]'); // Comprueba el componente real de registro.
             check('Git: proyecto ' + number + ' ofrece cuatro criterios y bitácora', evidence?.querySelectorAll('input[type=checkbox]').length === 4 && Boolean(evidence.querySelector('textarea')));
             evidence.querySelector('input').checked = true;

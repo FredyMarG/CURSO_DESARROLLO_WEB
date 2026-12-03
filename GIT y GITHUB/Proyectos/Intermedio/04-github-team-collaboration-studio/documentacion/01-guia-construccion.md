@@ -1,4 +1,4 @@
-# Proyecto 04 · GitHub Team Collaboration Studio (Guía Completa)
+# Proyecto 10 · GitHub Team Collaboration Studio (Guía Completa)
 
 > **Nivel:** Intermedio (tras completar el Módulo 08: Pull requests y colaboración)  
 > **Duración estimada:** 60 min  

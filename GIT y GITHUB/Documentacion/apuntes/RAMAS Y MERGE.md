@@ -256,5 +256,5 @@ En un repositorio temporal crea una rama sin upstream con un commit propio. Regr
 - [06E. Integración de ramas divergentes](../../Ejercicios/Fundamentos/37-integracion-divergente/index.html)
 - [06F. Eliminación segura de ramas](../../Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html)
 
-- [Proyecto 13 · Gestor de ramas de desarrollo](../../Proyectos/Fundamentos/13-gestor-de-ramas/index.html)
-- [Proyecto 14 · Laboratorio de integración de versiones](../../Proyectos/Fundamentos/14-integracion-de-versiones/index.html)
+- [Proyecto 06 · Gestor de ramas de desarrollo](../../Proyectos/Fundamentos/13-gestor-de-ramas/index.html)
+- [Proyecto 07 · Laboratorio de integración de versiones](../../Proyectos/Fundamentos/14-integracion-de-versiones/index.html)
