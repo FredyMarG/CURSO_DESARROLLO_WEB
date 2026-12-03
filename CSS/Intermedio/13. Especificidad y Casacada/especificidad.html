@@ -9,6 +9,7 @@
 <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
 <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
 <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
 </head>
 <body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div>
@@ -25,13 +26,9 @@
             <div class="progress-label" id="slideIndicator">1 / 12</div>
         </div>
         <div class="nav-actions">
-            <a class="nav-btn" href="../index.html">⬅ <span class="btn-text">CSS Avanzado</span></a>
-            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
-            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
-            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
-            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
-            <button class="nav-btn" id="btnOverview">▦</button>
-            <button class="nav-btn" id="btnFullscreen">⛶</button>
+            <a class="nav-btn" href="../../index.html"><span class="btn-text">Curso CSS</span></a>
+            <a class="nav-btn" href="../../Fundamentos/03-cascada-especificidad-herencia/index.html"><span class="btn-text">Módulo 03</span></a>
+            <span data-academy-slide-actions></span>
         </div>
     </header>
 
@@ -275,11 +272,7 @@ button:not(.secundario) { background: #38bdf8; }
         </section>
     </main>
 
-    <div class="bottom-controls">
-        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
-        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
-        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
-    </div>
-    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <!-- El motor compartido monta la barra inferior y el mapa. -->
+    <div data-academy-slide-controls="dots"></div>
 </body>
 </html>
