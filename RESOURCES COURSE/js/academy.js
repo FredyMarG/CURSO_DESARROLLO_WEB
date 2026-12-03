@@ -254,18 +254,19 @@ function createAcademyNavigationLink(href, label, className, title = '') {
     return link;
 }
 
-// Construye la única estructura visual de navegación inferior de la academia.
-function createAcademyDock(label, ariaLabel) {
+// La barra original de HTML es la referencia visual para todos los cursos.
+function createAcademyDock(label, ariaLabel, isModule = false) {
     const nav = document.createElement('nav'); // Crea una región de navegación semántica.
-    nav.className = 'academy-hud academy-module-dock'; // Usa la misma cápsula en todas las actividades y módulos.
-    nav.setAttribute('aria-label', ariaLabel); // Distingue la región para tecnologías asistivas.
-    const title = document.createElement('span'); // Identifica la actividad sin icono decorativo.
-    title.className = 'academy-hud-title'; // Aplica la tipografía compartida.
-    title.textContent = label; // Conserva el título como texto seguro.
-    const group = document.createElement('div'); // Agrupa los controles en una única fila adaptable.
-    group.className = 'jr-nav-right'; // Comparte la distribución responsive de los módulos.
-    nav.appendChild(title); // Sitúa el título antes de las acciones.
-    nav.appendChild(group); // Mantiene la misma estructura para todos los cursos.
+    nav.className = isModule ? 'academy-module-dock' : 'academy-hud'; // Conserva los dos formatos originales de HTML.
+    nav.setAttribute('aria-label', ariaLabel); // Identifica la región inferior.
+    const title = document.createElement('span'); // Identifica la actividad.
+    title.className = 'academy-hud-title'; // Conserva el estilo original.
+    title.textContent = label; // Inserta texto seguro.
+    nav.appendChild(title); // Sitúa el título antes de los destinos.
+    if (!isModule) return { nav, group: nav }; // En las actividades HTML originales los enlaces son hijos directos.
+    const group = document.createElement('div'); // Los módulos conservan la agrupación original.
+    group.className = 'jr-nav-right'; // Reutiliza la distribución de módulos.
+    nav.appendChild(group); // Inserta la agrupación.
     return { nav, group };
 }
 
@@ -421,7 +422,7 @@ function createAcademyDock(label, ariaLabel) {
         ? "ui-lab.svg"
         : (currentRoute.startsWith("Proyectos/") ? "ui-folder.svg" : sequence[idx].icon);
     group.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, indexIcon)); // Acceso al índice configurado.
-    if (registrySeq?.[body.dataset.tech] && !currentRoute.startsWith("Proyectos/")) {
+    if (body.dataset.tech === 'html' && !currentRoute.startsWith('Proyectos/') || body.dataset.tech === 'git' && currentRoute.startsWith('Laboratorios/')) {
         group.appendChild(makeLink(`${coursePrefix}Proyectos/index.html`, "Índice de proyectos", "ui-folder.svg")); // Acceso directo al índice de proyectos HTML.
     }
     if (next) group.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
@@ -1632,7 +1633,7 @@ function createAcademyDock(label, ariaLabel) {
 
     // Repite la navegación central al final de la lección sin duplicar los enlaces.
     if (currentModule) { // Solo los módulos registrados tienen navegación inferior.
-        const { nav: bottomModNav, group: bottomLinks } = createAcademyDock(currentModule.title || topicFolder, 'Navegación entre módulos'); // Reutiliza la cápsula universal.
+        const { nav: bottomModNav, group: bottomLinks } = createAcademyDock(currentModule.title || topicFolder, 'Navegación entre módulos', true); // Reutiliza la cápsula universal.
         fillModuleNavigation(bottomLinks); // Aplica el mismo orden y las mismas rutas.
         if (courseRoot) {
             const projectsLink = document.createElement('a');
