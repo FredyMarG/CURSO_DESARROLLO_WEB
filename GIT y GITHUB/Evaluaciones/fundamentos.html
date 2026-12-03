@@ -32,7 +32,7 @@
         </header>
         <!-- Las instrucciones originales y enlaces de evidencia se conservan en la tarjeta de enunciado. -->
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
-            <p>Después de los módulos 01–04, interpreta el índice, compara referencias y elige cómo integrar una rama. Para aprobar, verifica las cinco respuestas.</p>
+            <p>Después de los módulos 01–04, diagnostica la configuración, interpreta el índice, compara referencias y elige cómo integrar una rama. Completa todas las preguntas del cuestionario y entrega por separado las evidencias prácticas.</p>
             <p><a href="../Proyectos/Fundamentos/01-repositorio-personal/index.html">Proyecto de repositorio personal</a></p>
         </section>
     
@@ -85,7 +85,16 @@
                 <p>El clon reproduce los commits y excluye los temporales. Demuestra git log --oneline, git ls-files y seguimiento con branch -vv.</p>
             </details>
         </article>
-        <p><strong>Aprobación práctica:</strong> demuestra los cinco casos con resultados correctos, explica decisiones y corrige cualquier evidencia faltante. Aprobar el cuestionario automático no acredita por sí solo este dominio.</p></section>
+        <!-- Este caso verifica la competencia de M01 mediante evidencia real, independiente del cuestionario. -->
+        <article>
+            <h3>6. Configuración y diagnóstico (M01)</h3>
+            <p>En una carpeta temporal nueva, verifica la versión y ruta de Git, inicializa un repositorio con rama main y configura una identidad local ficticia. Predice y comprueba el valor efectivo con una consulta temporal que no modifique la identidad guardada. Justifica por qué la identidad de autoría no autentica tu cuenta en GitHub.</p>
+            <details>
+                <summary>Solución de referencia y criterio</summary>
+                <p>Usa <code>git --version</code> y <code>Get-Command git -All</code> (PowerShell) o <code>command -v git</code> (Git Bash). Ejecuta <code>git init -b main</code> solo en la carpeta temporal, establece nombre y correo con <code>git config --local</code>, consulta <code>git config --show-scope --show-origin --get user.name</code> y repite con <code>git -c user.name=Temporal config --get user.name</code>. La lectura local posterior conserva el nombre original. El nombre y correo son metadatos, no credenciales. Entrega salidas sin datos personales y confirma que no cambiaste la configuración global.</p>
+            </details>
+        </article>
+        <p><strong>Aprobación práctica:</strong> demuestra los seis casos con resultados correctos, explica decisiones y corrige cualquier evidencia faltante. Aprobar el cuestionario automático no acredita por sí solo este dominio.</p></section>
     </main>
 </body>
 </html>
