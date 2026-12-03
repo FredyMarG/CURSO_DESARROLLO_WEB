@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Laboratorio real Git: reutiliza las tarjetas y navegación de HTML sin alterar sus comandos. -->
+<html lang="es" data-academy-view="ejercicio-template laboratories">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 03 · Historial | Git y GitHub</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/git.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../actividad.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Fundamentos/03-lab-historial/index.html">
+    <main class="academy-practice">
+        <!-- La cabecera y la navegación consumen los componentes universales. -->
+        <header class="academy-practice-header" data-academy-activity-model="laboratory">
+            <span class="academy-exercise-badge" data-activity-badge data-level="fundamentos">LABORATORIO 03 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del laboratorio"></nav>
+            <h1>Lab 03 · Historial</h1>
+            <p class="academy-practice-description" data-activity-description>Relaciona padre y snapshot.</p>
+        </header>
+        <!-- El área de trabajo comparte la distribución horizontal del curso HTML. -->
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones paso a paso</h2>
+                <p><a class="academy-pill-btn" href="../../index.html#preparacion">Preparar una carpeta segura</a></p>
+                
+      
+      
+      <p><strong>Preparación</strong> Confirma README.md y un segundo cambio antes de consultar.</p>
+        <div class="command"><code>git log --graph --oneline --all</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git show -s --format=%P HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git diff HEAD~1 HEAD -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, evidencias y transferencia</h2>
+                <p class="lab-result"><strong>Resultado esperado</strong> HEAD tiene un padre; diff muestra el cambio entre las revisiones seleccionadas.</p>
+    
+      <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
+      <details>
+        <summary>Reto adicional · Referencia inexistente</summary>
+        <p>En un repositorio con dos commits intenta consultar HEAD~2, que no existe. Explica el error y encuentra una referencia válida.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details>
+            <summary>1. Pista conceptual</summary>
+            <p>Cada ~ sigue el primer padre; la raíz del historial carece de padre.</p>
+        </details>
+        <details>
+            <summary>2. Pista de herramienta</summary>
+            <p><code>git log --oneline; git rev-parse --verify HEAD~1</code></p>
+        </details>
+        <details>
+            <summary>3. Pista de procedimiento</summary>
+            <p>Comprueba HEAD~2 y HEAD~1 con --verify. Compara la punta antes y después.</p>
+        </details>
+        <details>
+            <summary>4. Solución razonada</summary>
+            <p>La referencia inválida falla; HEAD~1 existe si hay dos commits lineales. No se cambia el historial.</p>
+            <p><strong>Verificación:</strong> Registra el hash válido y compara los dos commits con git diff HEAD~1 HEAD.</p>
+        </details>
+      </details>
+      <!-- La guía resalta el ejercicio relacionado mediante su ancla; el estudiante elige cuándo abrirlo. -->
+      <div class="lab-exercise-action">
+        <a class="jr-nav-link lab-exercise-next" href="../../../Ejercicios/index.html#ejercicio-06">Ver ejercicio en la guía <span aria-hidden="true">→</span></a>
+      </div>
+    
+            </article>
+        </section>
+        <p id="copy-state" class="lab-copy-status" role="status" aria-atomic="true"></p>
+    </main>
+</body>
+</html>
