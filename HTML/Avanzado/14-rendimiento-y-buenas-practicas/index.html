@@ -56,7 +56,7 @@
                     <span class="badge badge-purple">loading · fetchpriority</span>
                 </div>
                 <h1 class="hero-title">Rendimiento y<br /><span class="gradient-text">Buenas Prácticas</span></h1>
-                <p class="hero-subtitle">Entrega el tamaño y formato de imagen exacto para cada pantalla y mantén un código HTML limpio y mantenible.</p>
+                <p class="hero-subtitle">Ofrece alternativas de imagen para que el navegador seleccione un recurso adecuado y mantén un código HTML limpio y mantenible.</p>
             </div>
         </section>
 
@@ -85,7 +85,13 @@
         <section class="slide" data-slide="4" data-title="Elementos obsoletos y seguridad">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · MANTENIBILIDAD</span><h2 class="slide-title">Retira elementos obsoletos</h2></div>
             <div class="glass-card">
-                <div class="tip-box bad"><strong>Prohibidos en HTML5 moderno:</strong> <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>&lt;marquee&gt;</code>, <code>bgcolor</code> y <code>align</code>. Usa HTML semántico y deja la presentación para CSS.</div>
+                <p>WHATWG distingue características obsoletas pero conformes y características no conformes. Que el navegador todavía interprete un elemento no significa que debas utilizarlo.</p><table class="compare-table"><thead><tr><th>Recurso histórico</th><th>Alternativa</th></tr></thead><tbody><tr><td>font, center, bgcolor, align</td><td>HTML semántico; presentación mediante CSS.</td></tr><tr><td>marquee, blink</td><td>Texto estático; movimiento opcional y accesible.</td></tr><tr><td>frame, frameset</td><td>Documento semántico con navegación; iframe solo para contenido incrustado cuando proceda.</td></tr><tr><td>Tablas usadas como layout</td><td>Regiones semánticas; Flexbox o Grid en CSS.</td></tr></tbody></table><p>table sigue siendo válido para datos tabulares. b e i tampoco son obsoletos: tienen usos semánticos específicos; strong y em expresan importancia y énfasis.</p><h3>Reto de modernización</h3><p>El siguiente fragmento es histórico y deliberadamente no conforme. Sustitúyelo por una estructura semántica sin CSS ni JavaScript.</p><pre class="code-block"><code>&lt;center&gt;&lt;font color=&quot;blue&quot; size=&quot;5&quot;&gt;Mi portafolio&lt;/font&gt;&lt;br&gt;&lt;b&gt;Proyectos&lt;/b&gt;&lt;br&gt;&lt;marquee&gt;Bienvenido&lt;/marquee&gt;&lt;/center&gt;</code></pre><ol><li>Identifica elementos de presentación y movimiento automático.</li><li>Conserva todos los textos y establece encabezados reales.</li><li>Comprueba la estructura con el inspector y el validador HTML.</li></ol><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>HTML describe significado; la presentación pertenece a CSS.</p></details><details><summary>Nivel 2 · Pista</summary><p>Usa main, h1, section, h2 y p en lugar de elementos visuales.</p></details><details><summary>Nivel 3 · Guía parcial</summary><p>Coloca el título principal antes de una sección con su propio encabezado; elimina el movimiento automático.</p></details><details><summary>Nivel 4 · Solución</summary><pre class="code-block"><code>&lt;main&gt;
+  &lt;h1&gt;Mi portafolio&lt;/h1&gt;
+  &lt;section aria-labelledby=&quot;proyectos&quot;&gt;
+    &lt;h2 id=&quot;proyectos&quot;&gt;Proyectos&lt;/h2&gt;
+    &lt;p&gt;Bienvenido&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre><p>main delimita el contenido principal; los encabezados expresan jerarquía y el párrafo conserva el mensaje sin animación.</p></details></div>
             </div>
         </section>
 

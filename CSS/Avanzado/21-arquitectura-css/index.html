@@ -22,7 +22,7 @@
 <section class="slide" data-slide="2" data-title="Responsabilidades"><div class="slide-header"><span class="slide-kicker">AVANZADO · 2</span><h2 class="slide-title">Responsabilidades</h2></div><div class="glass-card"><p>Separa reset, tokens, base, componentes y utilidades según necesidad. Mantén una sola fuente para reglas compartidas.</p></div></section>
 <section class="slide" data-slide="3" data-title="BEM"><div class="slide-header"><span class="slide-kicker">AVANZADO · 3</span><h2 class="slide-title">BEM</h2></div><div class="glass-card"><p>Bloque, elemento y modificador permiten identificar componentes y variantes sin depender de una estructura profunda del DOM.</p></div></section>
 <section class="slide" data-slide="4" data-title="Capas"><div class="slide-header"><span class="slide-kicker">AVANZADO · 4</span><h2 class="slide-title">Capas</h2></div><div class="glass-card"><p>@layer establece orden de capas para reglas normales antes de comparar especificidad; las reglas normales sin capa tienen prioridad sobre las capas. La prioridad de important se invierte entre capas.</p></div></section>
-<section class="slide" data-slide="5" data-title="Nesting y refactorización"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Nesting y refactorización</h2></div><div class="glass-card"><p>El anidamiento nativo facilita agrupar selectores, pero evita profundidad innecesaria. Antes de eliminar archivos comprueba referencias, páginas y pruebas.</p></div></section>
+<section class="slide" data-slide="5" data-title="Nesting y refactorización"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Nesting y refactorización</h2></div><div class="glass-card"><p>El anidamiento nativo facilita agrupar selectores, pero evita profundidad innecesaria. Antes de eliminar archivos comprueba referencias, páginas y pruebas.</p><p>float sigue siendo válido para envolver texto; para una fila de tarjetas suele ser mejor Flexbox. No elimines prefijos o respaldos sin comprobar los navegadores objetivo. Extrae reglas comunes y conserva únicamente las diferencias de las variantes.</p></div></section>
 <section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">AVANZADO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Crea dos variantes, elimina una regla repetida y comprueba que ambas conservan su aspecto.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
 @layer base, componentes; /* Declara el orden de capas. */
 @layer base {
@@ -34,7 +34,29 @@
   .tarjeta--destacada { border: 2px solid #075985; /* Variante del bloque. */ }
 }
 &lt;/style&gt;
-&lt;article class=&quot;tarjeta tarjeta--destacada&quot;&gt;&lt;h2 class=&quot;tarjeta__titulo&quot;&gt;Componente BEM&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+&lt;article class=&quot;tarjeta tarjeta--destacada&quot;&gt;&lt;h2 class=&quot;tarjeta__titulo&quot;&gt;Componente BEM&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button><button type="button" class="preset-btn" data-code="&lt;style&gt;
+:root {
+  --acento: #075985; /* Centraliza el color compartido. */
+}
+.lista {
+  display: flex; /* Distribuye elementos en el eje principal. */
+  flex-wrap: wrap; /* Permite saltos de línea. */
+  gap: 1rem; /* Separa las tarjetas. */
+}
+.tarjeta {
+  flex: 1 1 12rem; /* Permite crecer y encoger. */
+  min-inline-size: 0; /* Evita un mínimo automático excesivo. */
+  box-sizing: border-box; /* Incluye bordes y relleno en el tamaño. */
+  padding: 1rem; /* Espacio interior. */
+  border-radius: .5rem; /* Propiedad estándar. */
+  color: var(--acento); /* Reutiliza el token. */
+  overflow-wrap: anywhere; /* Permite partir cadenas largas. */
+}
+.tarjeta--destacada {
+  border: 2px solid var(--acento); /* Solo declara la diferencia. */
+}
+&lt;/style&gt;
+&lt;section class=&quot;lista&quot; aria-label=&quot;Proyectos&quot;&gt;&lt;article class=&quot;tarjeta&quot;&gt;&lt;h2&gt;Proyecto A&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;tarjeta tarjeta--destacada&quot;&gt;&lt;h2&gt;Proyecto B&lt;/h2&gt;&lt;p&gt;Contenido destacado.&lt;/p&gt;&lt;/article&gt;&lt;/section&gt;">Refactorización moderna</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
 @layer base, componentes; /* Declara el orden de capas. */
 @layer base {
   body { font-family: system-ui; /* Define tipografía base. */ }
@@ -46,7 +68,37 @@
 }
 &lt;/style&gt;
 &lt;article class=&quot;tarjeta tarjeta--destacada&quot;&gt;&lt;h2 class=&quot;tarjeta__titulo&quot;&gt;Componente BEM&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
-<section class="slide" data-slide="7" data-title="Aplicación y ejemplos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 7</span><h2 class="slide-title">Aplicación y ejemplos</h2></div><div class="glass-card"><p>Crea dos variantes, elimina una regla repetida y comprueba que ambas conservan su aspecto.</p><ul><li><a href="../../Intermedio/07.%20BEM/bem.html">07. BEM · bem.html</a></li><li><a href="../../Intermedio/13.%20Especificidad%20y%20Casacada/especificidad.html">13. Especificidad y Casacada · especificidad.html</a></li></ul><details><summary>Comprobación</summary><p>Inspecciona el resultado, comprueba las condiciones del reto y justifica las diferencias. Conserva el orden de lectura y los recursos locales.</p></details></div></section>
+<section class="slide" data-slide="7" data-title="Aplicación y ejemplos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 7</span><h2 class="slide-title">Aplicación y ejemplos</h2></div><div class="glass-card"><p>Crea dos variantes, elimina una regla repetida y comprueba que ambas conservan su aspecto.</p><ul><li><a href="../../Intermedio/07.%20BEM/bem.html">07. BEM · bem.html</a></li><li><a href="../../Intermedio/13.%20Especificidad%20y%20Casacada/especificidad.html">13. Especificidad y Casacada · especificidad.html</a></li></ul><details><summary>Reto adicional: modernizar CSS histórico</summary><pre class="code-block"><code>.tarjeta {
+  width: 300px; /* Ancho fijo: puede desbordar. */
+  float: left; /* Técnica válida, pero inadecuada aquí para el layout. */
+  -webkit-border-radius: 8px; /* Prefijo histórico. */
+  border-radius: 8px; /* Equivalente estándar. */
+  color: #075985; /* Color repetido. */
+}
+.destacada {
+  width: 300px; /* Duplicación del ancho. */
+  color: #075985; /* Duplicación del color. */
+  border: 2px solid #075985; /* Diferencia real de la variante. */
+}</code></pre><p>Identifica duplicaciones y ancho fijo, conserva la variante y crea una lista flexible. Prueba a 320px y 1366px; verifica el orden de lectura y el desbordamiento.</p><details><summary>Pista 1</summary><p>Separa las reglas comunes y las diferencias.</p></details><details><summary>Pista 2</summary><p>Usa un token, Flexbox y un modificador BEM.</p></details><details><summary>Pista 3</summary><p>Aplica flex-wrap, flex-basis y min-inline-size.</p></details><details><summary>Solución 4</summary><pre class="code-block"><code>:root {
+  --acento: #075985; /* Centraliza el color compartido. */
+}
+.lista {
+  display: flex; /* Distribuye elementos en el eje principal. */
+  flex-wrap: wrap; /* Permite saltos de línea. */
+  gap: 1rem; /* Separa las tarjetas. */
+}
+.tarjeta {
+  flex: 1 1 12rem; /* Permite crecer y encoger. */
+  min-inline-size: 0; /* Evita un mínimo automático excesivo. */
+  box-sizing: border-box; /* Incluye bordes y relleno en el tamaño. */
+  padding: 1rem; /* Espacio interior. */
+  border-radius: .5rem; /* Propiedad estándar. */
+  color: var(--acento); /* Reutiliza el token. */
+  overflow-wrap: anywhere; /* Permite partir cadenas largas. */
+}
+.tarjeta--destacada {
+  border: 2px solid var(--acento); /* Solo declara la diferencia. */
+}</code></pre><p>Selecciona el preset Refactorización moderna del laboratorio para probar la solución con HTML.</p></details></details><details><summary>Comprobación</summary><p>Inspecciona el resultado, comprueba las condiciones del reto y justifica las diferencias. Conserva el orden de lectura y los recursos locales.</p></details></div></section>
 <section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="@layer" data-err="Respuesta: @layer. Repasa los conceptos."><div class="quiz-q-title">¿Qué mecanismo establece el orden explícito de capas de cascada?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">@layer</button><button type="button" class="quiz-option" data-opt="b">@container</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
 </main>
     <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>

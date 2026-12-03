@@ -783,3 +783,8 @@ Integración inicial de diez módulos avanzados mediante plantilla compartida, d
 ## 2026-12-03 · Evaluación CSS Avanzado
 
 Incorporadas 20 preguntas M15–M24 y evidencia práctica de integración HTML/CSS, mediante el motor compartido. Enlaces al índice, ejercicios, M24 y laboratorios. Ajustada retroalimentación HTML avanzado sobre prioridad de imágenes. Pendiente CI y pruebas visuales, integración de proyectos y laboratorios y auditoría V1.0.
+
+
+## 2026-12-03 · Modernización HTML/CSS y refuerzo de prácticas
+
+Se amplían HTML M14, CSS M20/M21 y sus apuntes offline con conformidad, compatibilidad, código histórico y refactorización. Se incorpora reto HTML con cuatro pistas y solución, reto CSS con código histórico y preset de refactorización mediante el motor existente. HTML E14 distingue dirección de arte SVG y cambio de resolución rasterizado; requisito y solución usan el formato real. Referencias WHATWG y MDN incorporadas. CI de b41f48e y 7a69afa aprobado. Pendiente CI del nuevo commit, verificación interactiva y auditoría global de cobertura. No se eliminan archivos educativos ni se declara cierre V1.0.

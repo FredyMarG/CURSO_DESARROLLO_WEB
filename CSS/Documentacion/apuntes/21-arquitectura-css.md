@@ -61,3 +61,58 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 
 ## Referencias
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+
+## Refactorización de código histórico y redundante
+
+Reto: sustituye la maquetación flotante de tarjetas por Flexbox, conserva float únicamente cuando sea apropiado (por ejemplo, texto alrededor de una imagen), y consolida declaraciones repetidas. El prefijo de border-radius del ejemplo es histórico; verifica la matriz de navegadores antes de retirar cualquier prefijo.
+
+Código de partida:
+
+```css
+.tarjeta {
+  width: 300px; /* Ancho fijo: puede desbordar. */
+  float: left; /* Técnica válida, pero inadecuada aquí para el layout. */
+  -webkit-border-radius: 8px; /* Prefijo histórico. */
+  border-radius: 8px; /* Equivalente estándar. */
+  color: #075985; /* Color repetido. */
+}
+.destacada {
+  width: 300px; /* Duplicación del ancho. */
+  color: #075985; /* Duplicación del color. */
+  border: 2px solid #075985; /* Diferencia real de la variante. */
+}
+```
+
+Pistas: 1) identifica reglas compartidas; 2) introduce un token y un modificador BEM; 3) usa flex-wrap y flex-basis; 4) compara con la solución completa.
+
+```html
+<section class="lista" aria-label="Proyectos"><article class="tarjeta"><h2>Proyecto A</h2><p>Contenido.</p></article><article class="tarjeta tarjeta--destacada"><h2>Proyecto B</h2><p>Contenido destacado.</p></article></section>
+```
+
+```css
+:root {
+  --acento: #075985; /* Centraliza el color compartido. */
+}
+.lista {
+  display: flex; /* Distribuye elementos en el eje principal. */
+  flex-wrap: wrap; /* Permite saltos de línea. */
+  gap: 1rem; /* Separa las tarjetas. */
+}
+.tarjeta {
+  flex: 1 1 12rem; /* Permite crecer y encoger. */
+  min-inline-size: 0; /* Evita un mínimo automático excesivo. */
+  box-sizing: border-box; /* Incluye bordes y relleno en el tamaño. */
+  padding: 1rem; /* Espacio interior. */
+  border-radius: .5rem; /* Propiedad estándar. */
+  color: var(--acento); /* Reutiliza el token. */
+  overflow-wrap: anywhere; /* Permite partir cadenas largas. */
+}
+.tarjeta--destacada {
+  border: 2px solid var(--acento); /* Solo declara la diferencia. */
+}
+```
+
+Comprueba a 320px y 1366px, zoom y teclado. Registra cambios, referencias y capturas antes/después. No elimines archivos educativos necesarios para ejecutar los proyectos de manera independiente.
+
+Referencia: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/HTML_and_CSS

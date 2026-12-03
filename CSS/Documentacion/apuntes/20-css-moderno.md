@@ -61,3 +61,12 @@ Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes a
 
 ## Referencias
 - https://developer.mozilla.org/en-US/docs/Web/CSS
+
+
+## Compatibilidad, prefijos y mejora progresiva
+
+No confundas una característica antigua con una obsoleta. Identifica el estado de cada propiedad en MDN y su soporte en los navegadores objetivo. Los prefijos históricos no garantizan compatibilidad universal; conserva solamente los justificados por pruebas. Aplica primero una base funcional, después la mejora mediante una declaración posterior o @supports. La consulta detecta aceptación sintáctica, no certifica comportamiento correcto. Documenta el navegador, versión, prueba y respaldo elegido.
+
+Ejercicio: compara el fondo sólido del laboratorio con color-mix(). Desactiva la mejora y verifica que el contenido siga siendo legible; explica por qué conservarías o retirarías un prefijo histórico concreto.
+
+Referencias: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Supporting_Older_Browsers y https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement
