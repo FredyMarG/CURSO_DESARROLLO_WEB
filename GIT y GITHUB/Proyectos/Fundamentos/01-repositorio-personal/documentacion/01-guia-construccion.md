@@ -1,6 +1,6 @@
 # Proyecto 01 · Repositorio Personal (Guía Completa)
 
-> **Nivel:** Fundamentos (tras completar los Módulos 01–04)  
+> **Nivel:** Fundamentos (inicio tras M01, cierre tras M04)  
 > **Duración estimada:** 45–60 min  
 > **Modalidad:** Autónomo y **100 % offline** (usa remoto local `--bare` en carpeta temporal; **no requiere HTML, CSS ni JavaScript**).
 
@@ -12,39 +12,24 @@
 
 ## 2. Escenario real y herramientas necesarias
 - **Escenario real:** Vas a gestionar la documentación de tu portafolio personal en tu equipo antes de subirlo a la nube, asegurando que borradores (`notas.tmp`) nunca entren al historial y que todo cambio pase por una rama de trabajo y un respaldo remoto local.
-- **Herramientas:** Git instalado (`git --version`), terminal **PowerShell 5.1+** o **Git Bash**, y editor de texto plano.
+- **Herramientas:** Git instalado (`git --version`), terminal **Git Bash**, y editor de texto plano.
 
-## 3. Preparación segura del entorno (PowerShell y Bash)
+## 3. Preparación segura del entorno — M01 y M02
 
-### En Windows PowerShell 5.1 (con GUID y comprobación `$LASTEXITCODE`)
-```powershell
-$base = Join-Path $env:TEMP ("proj01-" + [guid]::NewGuid().ToString("N"))
-$dir = New-Item -ItemType Directory -Path $base -ErrorAction Stop
-if (Test-Path $dir.FullName -PathType Container) {
-    Set-Location $dir.FullName
-    git init --bare --initial-branch=main remoto.git
-    if ($LASTEXITCODE -ne 0) { throw "Error creando remoto bare" }
-    git init -b main portafolio
-    if ($LASTEXITCODE -ne 0) { throw "Error inicializando portafolio" }
-    Set-Location (Join-Path $dir.FullName "portafolio")
-    git config --local user.name "Estudiante Portafolio"
-    git config --local user.email "portafolio@ejemplo.local"
-}
-```
+Ejecuta exclusivamente en Git Bash. Crea una carpeta nueva; detente si falla la preparación. Conserva la ruta para retomar el proyecto después de cada módulo.
 
-### En Git Bash / Linux / macOS
 ```bash
-base=$(mktemp -d -t proj01-XXXXXX)
-if [ -d "$base" ]; then
-    cd "$base" || exit 1
-    git init --bare --initial-branch=main remoto.git && git init -b main portafolio
-    cd "$base/portafolio" || exit 1
-    git config --local user.name "Estudiante Portafolio"
-    git config --local user.email "portafolio@ejemplo.local"
-fi
+base=$(mktemp -d -t proj01-XXXXXX) &&
+cd "$base" &&
+git init -b main portafolio &&
+cd portafolio &&
+git config --local user.name "Estudiante Portafolio" &&
+git config --local user.email "portafolio@example.invalid"
 ```
 
-## 4. Estructura esperada
+Comprueba `pwd`, `git status` y `git config --local --get user.name`. Guarda la ruta de trabajo en tus apuntes. En otra sesión de Bash, vuelve a esa carpeta con `cd "ruta-anotada"`; no repitas la inicialización.
+
+## 4. Estructura esperada al finalizar M04
 ```text
 proj01-<id>/
 ├── remoto.git/          # Remoto bare local (sin working tree)
@@ -57,72 +42,58 @@ proj01-<id>/
 
 ## 5. Desarrollo detallado por etapas y explicación de comandos
 
-### Etapa 1 — Base inicial y `.gitignore`
-- `git init --bare --initial-branch=main remoto.git`: `--bare` crea un repositorio remoto sin archivos de trabajo para recibir `push`.
+### Etapa 1 — Base inicial y `.gitignore` (M02)
 - `git init -b main portafolio`: `-b main` fija la rama inicial en `main`.
 - `git config --local ...`: guarda identidad solo en `.git/config` sin alterar tu `--global`.
 
-**PowerShell:**
-```powershell
-Set-Content -Path ".gitignore" -Value "*.tmp"
-Set-Content -Path "README.md" -Value "# Mi Portafolio"
-Set-Content -Path "notas.tmp" -Value "borrador privado"
-git status -s
-git add .gitignore README.md
-git diff --staged
-git commit -m "chore: agrega README e ignore de temporales"
-```
-
-**Bash:**
+**Git Bash:**
 ```bash
 printf "*.tmp\n" > .gitignore
 printf "# Mi Portafolio\n" > README.md
 printf "borrador privado\n" > notas.tmp
 git status -s
-git add .gitignore README.md
+git add -- .gitignore README.md
 git diff --staged
 git commit -m "chore: agrega README e ignore de temporales"
 ```
 
-### Etapa 2 — Rama de documentación e integración `--ff-only`
+### Punto de control M02 — entrega parcial
+
+Comprueba que `git log --oneline` muestra el primer commit, `git ls-files -- notas.tmp` no muestra ninguna ruta y `git status --short --ignored` muestra `!! notas.tmp`. Conserva estas salidas y verifica el README con `git show HEAD:README.md`. No necesitas crear un remoto todavía. Esta evidencia acredita la fase local, no el proyecto completo.
+
+### Etapa 2 — Preparar remoto local (M03)
+
+Desde la carpeta portafolio, crea el remoto como carpeta hermana y vincula su dirección:
+
+```bash
+git init --bare --initial-branch=main ../remoto.git
+git remote add origin ../remoto.git
+git remote -v
+```
+
+El repositorio bare no tiene directorio de trabajo; recibe publicaciones. Comprueba la dirección de origin. La publicación final se reserva para después de integrar la mejora de M04.
+
+### Etapa 3 — Rama de documentación e integración `--ff-only` (M04)
 - `git switch -c docs/bio`: crea y cambia a la rama `docs/bio` (Git `>= 2.23`).
 - `git merge --ff-only docs/bio`: avanza `main` solo si es avance rápido limpio (sin crear merge commit innecesario).
-
-**PowerShell 5.1**
-
-```powershell
-git switch -c docs/bio
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-Add-Content -LiteralPath README.md -Value 'Bio del portafolio' -Encoding ASCII -ErrorAction Stop
-git add README.md
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git commit -m "docs: agrega biografía en README"
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git switch main
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-git merge --ff-only docs/bio
-if ($LASTEXITCODE -ne 0) { throw "Detén la práctica y revisa el último comando Git." }
-```
 
 **Git Bash**
 
 ```bash
 git switch -c docs/bio
 printf "Bio del portafolio\n" >> README.md
-git add README.md
+git add -- README.md
 git commit -m "docs: agrega biografía en README"
 git switch main
 git merge --ff-only docs/bio
 ```
 
-### Etapa 3 — Publicación en remoto local y segundo clon
+### Etapa 4 — Publicación en remoto local y segundo clon (M04)
 
-Los comandos siguientes son iguales en PowerShell y Git Bash. Ejecuta una línea a la vez y detente si Git devuelve un error.
-- `git remote add origin ../remoto.git`: vincula el remoto local `origin`.
+Usa Git Bash. Ejecuta una línea a la vez y detente si Git devuelve un error.
 - `git push -u origin main`: publica `main` y configura seguimiento (`-u`).
 
 ```bash
-git remote add origin ../remoto.git
 git push -u origin main
 git branch -vv
 cd ..
@@ -135,8 +106,9 @@ git -C clon-verificacion ls-files -- notas.tmp
 ## 6. Diagrama del flujo del proyecto
 ```mermaid
 flowchart LR
-    A["1. Crear remoto.git (--bare) y portafolio (main)"] --> B["2. Commit inicial con .gitignore y README.md"]
-    B --> C["3. Rama docs/bio + commit"]
+    A["M01: identidad local y portafolio"] --> B["M02: commit inicial y exclusión"]
+    B --> R["M03: crear y vincular remoto bare"]
+    R --> C["M04: rama docs/bio + commit"]
     C --> D["4. git switch main + merge --ff-only"]
     D --> E["5. git push -u origin main + verificar en segundo clon"]
 ```
@@ -180,7 +152,7 @@ Completa las etapas anteriores y conserva la evidencia exigida por la rúbrica o
 
 ### Modalidad semiguiada
 
-Inicializa el remoto bare con rama main y el repositorio de trabajo con identidad local. Decide qué preparar antes de confirmar. Crea una rama docs/bienvenida, añade una mejora y fusiona mediante avance rápido. Publica hacia el remoto local y clona para comprobar.
+Inicializa el repositorio de trabajo con identidad local; después del primer commit crea el remoto bare con rama main. Decide qué preparar antes de confirmar. Crea una rama docs/bienvenida, añade una mejora y fusiona mediante avance rápido. Publica hacia el remoto local y clona para comprobar.
 
 ### Pistas progresivas
 
@@ -192,7 +164,7 @@ Inicializa el remoto bare con rama main y el repositorio de trabajo con identida
 
 Un equipo nuevo recibe un manual incompleto y dos solicitudes independientes: actualizar bienvenida y añadir contactos. Entrega ambas mejoras con commits separados, un archivo temporal excluido, historial legible, integración verificable y segundo clon actualizado. Elige tú las ramas y mensajes.
 
-Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en PowerShell o Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
+Utiliza carpetas temporales desechables y datos ficticios. Ejecuta los comandos Git individualmente en Git Bash. Para crear o modificar archivos, utiliza tu editor; no necesitas aprender scripts de terminal avanzados.
 
 ### Entregables y rúbrica complementaria de dominio
 
