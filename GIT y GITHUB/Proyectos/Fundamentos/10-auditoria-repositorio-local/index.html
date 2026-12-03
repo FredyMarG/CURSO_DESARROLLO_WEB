@@ -51,6 +51,16 @@ git --no-pager show HEAD~1:legacy.log</code></pre></details>
 <details><summary>Solución razonada</summary><p>El índice ya contiene la primera edición del manual. No vuelvas a añadirlo. Retira legacy.log del índice, prepara .gitignore, revisa y confirma. Verifica el estado pendiente y el historial.</p></details>
 </section>
 <section class="academy-card-panel"><h2>Rúbrica y evidencias</h2><ul><li><strong>Solo cambios autorizados:</strong> El segundo commit incluye la primera edición de manual.txt, .gitignore y retirada del índice de legacy.log.</li><li><strong>Conservación de trabajo:</strong> La segunda edición de manual.txt, la eliminación de obsoleto.txt y nuevo.txt siguen pendientes; no se alteran sus estados.</li><li><strong>Registro conservado en disco:</strong> legacy.log existe, git ls-files -- legacy.log no lo lista; temporal.log está ignorado.</li><li><strong>Evidencia histórica:</strong> git show HEAD~1:legacy.log contiene el dato ficticio anterior; no se reescribe el historial.</li></ul><p><a href="rubrica.json">Rúbrica completa</a> · <a href="../../index.html">Exhibición de proyectos</a></p></section>
+
+<section class="academy-card-panel" aria-labelledby="evidencias-locales"><h2 id="evidencias-locales">Registro de evidencias</h2>
+<p>Marca cada criterio solo después de comprobarlo en Git Bash. Guarda salidas ficticias, sin credenciales ni datos personales. Esta lista no sustituye la revisión de la rúbrica.</p>
+<form data-project-evidence="p10"><fieldset><legend>Autoevaluación del proyecto</legend>
+<p><label><input type="checkbox" name="criterio-1"> Solo cambios autorizados</label></p>
+<p><label><input type="checkbox" name="criterio-2"> Conservación de trabajo</label></p>
+<p><label><input type="checkbox" name="criterio-3"> Registro conservado en disco</label></p>
+<p><label><input type="checkbox" name="criterio-4"> Evidencia histórica</label></p>
+</fieldset><p><label for="evidence-notes">Comandos, salidas y justificación</label></p><textarea id="evidence-notes" rows="8" maxlength="12000" class="git-max-w-full"></textarea>
+<p role="status" aria-live="polite"></p><button type="submit" class="jr-nav-link primary">Guardar evidencias</button> <button type="reset" class="jr-nav-link">Reiniciar registro</button></form></section>
 </main>
 </body>
 </html>
