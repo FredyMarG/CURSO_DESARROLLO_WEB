@@ -1617,8 +1617,16 @@
     function mountLaboratoryCenter() { // Comparte el montaje entre cursos.
         const source = document.querySelector('[data-academy-lab-index]'); // Localiza el índice declarativo.
         const header = document.querySelector('[data-academy-lab-header]'); // Localiza la portada.
-        const nav = header?.querySelector('[data-academy-lab-nav]'); // Localiza la navegación.
-        if (!source || !nav || source.dataset.mounted) return; // Evita montajes incompletos o repetidos.
+        if (!source || !header || source.dataset.mounted) return; // Evita montajes incompletos o repetidos.
+        if (header.dataset.labTitle) { // Compone la portada desde los datos de cada curso.
+            header.className = 'course-surface'; // Reutiliza la superficie universal.
+            header.innerHTML = '<div class="academy-topbar"><span class="academy-badge"></span><nav data-academy-lab-nav></nav></div><div class="academy-hero"><div class="academy-card-heading"><h1 class="academy-card-title"></h1><span class="academy-card-label" data-level="fundamentos">Laboratorios</span></div><p class="academy-hero-lead academy-card-description"></p></div>'; // Estructura fija, sin interpolar datos.
+            header.querySelector('.academy-badge').textContent = header.dataset.labBadge; // Identifica el curso y su cantidad.
+            header.querySelector('h1').textContent = header.dataset.labTitle; // Inserta el título como texto.
+            header.querySelector('p').textContent = header.dataset.labDescription; // Inserta la descripción pedagógica.
+        }
+        const nav = header.querySelector('[data-academy-lab-nav]'); // Localiza la navegación creada.
+        if (!nav) return; // Conserva la compatibilidad con portadas incompletas.
         const routes = [['../../index.html', '🏠 Portal principal'], ['../index.html', '📚 Portal del curso'], ['../Documentacion/index.html', '📘 Documentación'], ['../Ejercicios/index.html', '🧩 Ejercicios'], ['../Laboratorios/index.html', '🧪 Laboratorios']]; // Orden universal y rutas offline.
         nav.className = 'academy-pill-nav'; // Aplica el componente de navegación compartido.
         nav.setAttribute('aria-label', 'Navegación del curso'); // Nombra la región accesible.
