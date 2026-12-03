@@ -226,7 +226,7 @@ git log --oneline --left-right HEAD...origin/main</code></pre>
                     <button type="button" class="quiz-reset-btn">Reiniciar quiz</button>
                 </div>
 
-                <div class="quiz-question" data-answer="b" data-ok="Correcto: git fetch actualiza las referencias remotas sin tocar tu working tree." data-err="git fetch solo descarga la metadata/commits sin hacer merge.">
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: git fetch actualiza las referencias remotas sin tocar tu working tree." data-err="git fetch descarga objetos y actualiza referencias de seguimiento sin integrar cambios.">
                     <div class="quiz-q-title">1. ¿Qué comando descarga cambios del remoto sin modificar tus archivos actuales?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">git pull</button>
@@ -235,7 +235,7 @@ git log --oneline --left-right HEAD...origin/main</code></pre>
                     </div>
                     <div class="quiz-feedback" role="status"></div>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Exacto: así en el futuro solo escribes git push o git pull." data-err="-u (--set-upstream) asocia tu rama local con origin/main.">
+                <div class="quiz-question" data-answer="b" data-ok="Exacto: establece el seguimiento; las opciones y configuración determinan el comportamiento posterior." data-err="-u (--set-upstream) asocia tu rama local con origin/main.">
                     <div class="quiz-q-title">2. ¿Para qué sirve la bandera -u en git push -u origin main?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Para borrar el historial</button>
@@ -264,28 +264,14 @@ git log --oneline --left-right HEAD...origin/main</code></pre>
             </div>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Crea un remoto <code>--bare</code> y dos clones en una <strong>carpeta temporal única</strong> para practicar <code>push</code>, <code>fetch</code> y <code>--left-right</code> sin conexión ni afectar tu configuración global:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
-$lab = Join-Path $env:TEMP ("lab-git-m03-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
-Set-Location $lab
-git init --bare --initial-branch=main origin.git
-git clone origin.git clon-a
-Set-Location "$lab\clon-a"
-git config --local user.name "Dev A"; git config --local user.email "a@ejemplo.local"
-Set-Content README.md "base"; git add README.md; git commit -m "chore: base"; git push -u origin main
-Set-Location $lab; git clone origin.git clon-b; Set-Location "$lab\clon-b"
-git config --local user.name "Dev B"; git config --local user.email "b@ejemplo.local"
-Add-Content README.md "avance b"; git commit -am "feat: avance b"; git push origin main
-Set-Location "$lab\clon-a"; git fetch origin; git rev-list --left-right --count HEAD...origin/main
-
-# Git Bash / Linux / macOS (carpeta única con mktemp)
-lab=$(mktemp -d -t lab-git-m03-XXXXXX)
-cd "$lab" &amp;&amp; git init --bare --initial-branch=main origin.git &amp;&amp; git clone origin.git clon-a
-cd "$lab/clon-a" &amp;&amp; git config --local user.name "Dev A" &amp;&amp; git config --local user.email "a@ejemplo.local"
-printf "base\n" > README.md &amp;&amp; git add README.md &amp;&amp; git commit -m "chore: base" &amp;&amp; git push -u origin main
-cd "$lab" &amp;&amp; git clone origin.git clon-b &amp;&amp; cd "$lab/clon-b"
-git config --local user.name "Dev B" &amp;&amp; git config --local user.email "b@ejemplo.local"
-printf "avance b\n" >> README.md &amp;&amp; git commit -am "feat: avance b" &amp;&amp; git push origin main
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp)
+lab=$(mktemp -d -t lab-git-m03-XXXXXX) &amp;&amp;
+cd "$lab" &amp;&amp; git init --bare --initial-branch=main origin.git &amp;&amp; git clone origin.git clon-a &amp;&amp;
+cd "$lab/clon-a" &amp;&amp; git config --local user.name "Dev A" &amp;&amp; git config --local user.email "a@ejemplo.local" &amp;&amp;
+printf "base\n" > README.md &amp;&amp; git add -- README.md &amp;&amp; git commit -m "chore: base" &amp;&amp; git push -u origin main &amp;&amp;
+cd "$lab" &amp;&amp; git clone origin.git clon-b &amp;&amp; cd "$lab/clon-b" &amp;&amp;
+git config --local user.name "Dev B" &amp;&amp; git config --local user.email "b@ejemplo.local" &amp;&amp;
+printf "avance b\n" >> README.md &amp;&amp; git add -- README.md &amp;&amp; git commit -m "docs: avance b" &amp;&amp; git push origin main &amp;&amp;
 cd "$lab/clon-a" &amp;&amp; git fetch origin &amp;&amp; git rev-list --left-right --count HEAD...origin/main</code></pre>
                 <p class="git-subnote">Resultado esperado: <code>clon-b</code> hereda <code>main</code> del remoto <code>--bare</code> y <code>clon-a</code> observa <code>0	1</code> (1 commit por integrar desde <code>origin/main</code>). Más bloques en el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
