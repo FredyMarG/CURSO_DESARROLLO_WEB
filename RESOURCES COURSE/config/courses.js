@@ -4,6 +4,8 @@
 // Inventario de recursos activos; conserva rutas y claves históricas de progreso.
 const resources = [
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"Centro de Laboratorios CSS3","tag":"Laboratorios","desc":"Dos prácticas guiadas reales y tres simuladores complementarios.","href":"CSS/Laboratorios/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"Lab 01 · CSS externo y DevTools","tag":"Fundamentos","desc":"Práctica guiada con archivos reales y diagnóstico de rutas.","href":"CSS/Laboratorios/Fundamentos/01-lab-css-externo-y-devtools/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"Lab 02 · Selectores y árbol DOM","tag":"Fundamentos","desc":"Predice coincidencias y comprueba estilos con DevTools.","href":"CSS/Laboratorios/Fundamentos/02-lab-selectores-y-dom/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"01. Primera hoja de estilos","tag":"Fundamentos","desc":"Vincula una hoja y comprueba estilos calculados.","href":"CSS/Ejercicios/Fundamentos/01-primera-hoja-de-estilos/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"02. Selectores y combinadores","tag":"Fundamentos","desc":"Comprueba selectores y relaciones del DOM.","href":"CSS/Ejercicios/Fundamentos/02-selectores-y-combinadores/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"03. Box Model y Especificidad CSS","tag":"Fundamentos","desc":"Compara dimensiones de cajas y especificidad.","href":"CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html"},

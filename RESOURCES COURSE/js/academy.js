@@ -418,7 +418,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const prev = idx > 0 ? sequence[idx - 1] : null; // Paso inmediatamente anterior en el itinerario.
     const courseId = body.dataset.courseId || body.dataset.tech; // Identifica el curso propietario de la actividad.
     const stage = htmlSection === HTML_HUD_SEQUENCES['Proyectos/'] || currentRoute.startsWith('Proyectos/') ? 'nextCourse' : currentRoute.startsWith('Laboratorios/') ? 'projects' : 'laboratories'; // Conecta las etapas sin saltos.
-    const next = idx < sequence.length - 1 ? sequence[idx + 1] : window.ACADEMY_PORTAL_REGISTRY?.stageRoute(courseId, stage); // Usa únicamente destinos registrados.
+    const next = idx < sequence.length - 1 ? sequence[idx + 1] : (Array.isArray(window.ACADEMY_HUD_SEQUENCE) ? null : window.ACADEMY_PORTAL_REGISTRY?.stageRoute(courseId, stage)); // Usa únicamente destinos registrados.
 
     const activityTitle = document.querySelector('main h1')?.textContent.trim() || sequence[idx].label; // Conserva el título visible.
     const { nav, group } = createAcademyDock(activityTitle, 'Navegación progresiva del módulo'); // Usa la cápsula universal.
