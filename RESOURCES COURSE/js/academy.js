@@ -234,6 +234,16 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
     link.prepend(image, ' '); // Coloca la marca antes del nombre.
 }
 
+// Utiliza una sola silueta SVG como máscara para heredar el acento de cualquier curso.
+function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios') { // Recibe el enlace, la raíz y el texto accesible.
+    link.textContent = label; // Sustituye el emoji sin perder el nombre del destino.
+    const mark = document.createElement('span'); // Crea el elemento decorativo de la marca.
+    mark.className = 'academy-lab-mark'; // Comparte tamaño, contraste y color desde CSS.
+    mark.setAttribute('aria-hidden', 'true'); // Evita repetir el nombre al lector de pantalla.
+    mark.style.setProperty('--academy-lab-mask', 'url("' + new URL('RESOURCES%20COURSE/assets/icons/ui-lab.svg', root).href + '")'); // Resuelve el recurso local desde cualquier profundidad.
+    link.prepend(mark, ' '); // Sitúa la marca antes de la etiqueta.
+}
+
 /* Navegación superior universal de actividades: independiente del catálogo de cada curso. */
 (() => {
     'use strict'; // Evita asignaciones globales accidentales.
@@ -254,6 +264,7 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
                 link.href = href; // Conserva rutas locales y parámetros de documentación.
                 link.textContent = label; // Inserta texto sin interpretar HTML.
                 if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, new URL(repoPrefix || './', location.href), document.body.dataset.tech || (decodeURIComponent(location.pathname).includes('/GIT y GITHUB/') ? 'git' : '')); // Usa la marca activa, incluso en simuladores Git antiguos.
+                if (label === '🧪 Laboratorios') setAcademyLaboratoryIcon(link, new URL(repoPrefix || './', location.href)); // Comparte el matraz temático.
                 menu.appendChild(link); // Mantiene el orden de navegación por teclado.
             }
             menu.dataset.mounted = 'true'; // Registra el montaje único.
@@ -433,6 +444,10 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
         const a = document.createElement("a"); // Crea el enlace de navegación.
         a.className = "academy-hud-btn"; // Aplica el estilo de botón compacto del HUD inferior.
         a.href = href; // Asigna el destino relativo seguro para http:// y file://.
+        if (iconName === "ui-lab.svg") { // El índice de laboratorios usa la misma marca temática.
+            setAcademyLaboratoryIcon(a, new URL(repoPrefix, location.href), text); // Conserva la etiqueta del índice.
+            return a; // Evita añadir dos veces el texto.
+        }
         if (iconName) {
             const img = document.createElement("img"); // Crea la marca SVG decorativa.
             img.src = `${repoPrefix}RESOURCES%20COURSE/assets/icons/${iconName}`; // Ruta centralizada en RESOURCES COURSE.
@@ -1288,6 +1303,7 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
             link.textContent = label; // Inserta el nombre visible como texto seguro.
             if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, academyRoot, tech); // Comparte el icono del curso en ambas barras.
             link.title = title; // Explica el destino cuando corresponde.
+            if (label === '🧪 Laboratorios') setAcademyLaboratoryIcon(link, academyRoot); // Reutiliza el icono en ambas barras del módulo.
             container.appendChild(link); // Respeta el orden de inserción.
         };
         if (previous) appendLink(new URL(previous.href, academyRoot).href, '⬅ Anterior', previous.title); // Extremo izquierdo, cuando existe.
@@ -1695,8 +1711,8 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
         if (description) description.classList.add('academy-practice-description'); // Comparte el estilo descriptivo.
         // Normaliza únicamente accesos relacionados; la marca del portal sigue su propia regla.
         for (const link of header.querySelectorAll('a')) { // Recorre enlaces ya presentes en la cabecera.
-            const label = link.textContent.trim().replace(/^(?:🎯|📚|📘|🧪)\\s*/u, ''); // Retira el símbolo anterior si existe.
-            const icon = /^Módulo \\d/i.test(label) ? '📚' : /^(?:Lab|Laboratorio) \\d/i.test(label) ? '🧪' : ''; // Diferencia módulos y laboratorios.
+            const label = link.textContent.trim().replace(/^(?:🎯|📚|📘|🧪)\s*/u, ''); // Retira el símbolo anterior si existe.
+            const icon = /^Módulo \d/i.test(label) ? '📚' : /^(?:Lab|Laboratorio) \d/i.test(label) ? '🧪' : ''; // Diferencia módulos y laboratorios.
             if (icon) link.textContent = icon + ' ' + label; // Conserva el nombre y destino del recurso.
         }
         header.dataset.activityMounted = 'true'; // Registra el montaje finalizado.
@@ -1731,6 +1747,7 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
             link.href = href; // Resuelve la ruta relativa.
             link.textContent = label; // Evita interpretar HTML.
             if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, new URL('../../', location.href), document.body.dataset.tech); // Usa la misma marca en el centro de laboratorios.
+            if (label === '🧪 Laboratorios') setAcademyLaboratoryIcon(link, new URL('../../', location.href)); // Homologa el acceso en el centro.
             nav.appendChild(link); // Conserva el orden declarado.
         }
         for (const group of source.querySelectorAll('[data-lab-level]')) { // Homologa los niveles.
