@@ -1634,3 +1634,8 @@ Se incorpora evaluación CSS M01–M07 con 11 preguntas, retroalimentación y ev
 ## 2026-12-03 · CSS M08–M10 y HTML M06
 
 Integración inicial de flujo, posicionamiento y pseudoselectores con guías offline, laboratorio y autoevaluación; 10 destinos de ejemplos originales comprobados contra el árbol. HTML M06 distingue dimensiones intrínsecas y representación CSS adaptable. Pendiente CI, navegador, prácticas ampliadas y M11–M24. No se certifica cierre.
+
+
+## 2026-12-03 · Regresión del filtro de actividades en CI
+
+La ejecución 47165139028 aprobó enlaces, catálogo, sintaxis y suites de Windows/Ubuntu. El recorrido Git en Chrome falló en el filtro ejercicios: la expresión de validación admitía evaluaciones de Git y HTML, pero no CSS. Se amplía la comprobación a CSS y se contempla su futura integración de proyectos/laboratorios, sin omitir las aserciones ni aceptar rutas ajenas. Pendiente resultado de la nueva ejecución de CI.

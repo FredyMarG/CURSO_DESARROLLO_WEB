@@ -290,8 +290,8 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
     input.dispatchEvent(new (browser().Event)('input', { bubbles: true }));
     await waitFor('El catálogo no se restauró al limpiar el buscador', () => links().length === total);
     for (const [filter, matches] of [
-      ['ejercicios', cards => cards.every(link => /\/ejercicios\/|\/(?:GIT y GITHUB|HTML)\/Evaluaciones\//i.test(linkPath(link)))],
-      ['proyectos', cards => cards.every(link => /\/(?:GIT y GITHUB|HTML)\/(?:Proyectos|Laboratorios)\//i.test(linkPath(link)))],
+      ['ejercicios', cards => cards.every(link => /\/ejercicios\/|\/(?:GIT y GITHUB|HTML|CSS)\/Evaluaciones\//i.test(linkPath(link)))],
+      ['proyectos', cards => cards.every(link => /\/(?:GIT y GITHUB|HTML|CSS)\/(?:Proyectos|Laboratorios)\//i.test(linkPath(link)))],
       ['git', cards => cards.every(link => linkPath(link).includes('/GIT y GITHUB/'))],
     ]) {
       page().querySelector('[data-filter="' + filter + '"]').click();
