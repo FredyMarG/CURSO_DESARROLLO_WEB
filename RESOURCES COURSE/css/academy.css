@@ -14170,6 +14170,17 @@ html:root:root body:has(.portal-shell) {
     --academy-constellation-opacity: .62; /* Destaca las portadas. */
     --academy-constellation-glow: 38%; /* Aumenta el halo ambiental. */
 }
+/* Portada principal: fondo oscuro con halos de las tecnologías activas, sin constelación. */
+html:root:root[data-academy-view="portal"] body:has(> .portal-shell) {
+    background-color: #070a13 !important; /* Recupera la base oscura original. */
+    background-image: var(--portal-technology-glows, radial-gradient(ellipse at 12% 12%, #f0503233, transparent 58%), radial-gradient(ellipse at 88% 88%, #f9731633, transparent 58%)) !important; /* Usa los halos del registro con respaldo inicial naranja. */
+}
+html:root:root[data-academy-view="portal"] body:has(> .portal-shell)::before {
+    content: none; /* Elimina la constelación solo en la portada general. */
+}
+html:root:root[data-academy-view="portal"] body:has(> .portal-shell) > .bg-glow {
+    display: none !important; /* Evita superponer los antiguos halos índigo y cian. */
+}
 html:root:root[data-academy-view~="project-index"] body {
     --academy-constellation-opacity: .52; /* Realza el exhibidor. */
     --academy-constellation-glow: 32%; /* Conserva una luz intermedia. */
