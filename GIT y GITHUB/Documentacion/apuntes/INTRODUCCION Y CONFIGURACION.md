@@ -2,7 +2,7 @@
 
 > **Nivel:** Fundamentos (Módulo 01 de 13)  
 > **Duración estimada:** 45–60 min  
-> **Prerrequisitos:** Saber abrir una terminal (**Windows PowerShell** o **Git Bash**), ver la ruta actual (`Get-Location` / `pwd`), moverte entre carpetas (`Set-Location` / `cd`) y crear una carpeta temporal de práctica. **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
+> **Prerrequisitos:** Saber abrir una terminal (**Git Bash**), ver la ruta actual (`pwd`), moverte entre carpetas (`cd`) y crear una carpeta temporal de práctica. **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
 ---
 
@@ -10,7 +10,7 @@
 
 Al terminar este módulo serás capaz de:
 1. Explicar qué es un **sistema de control de versiones distribuido**, qué es **Git** y en qué se diferencia de **GitHub**.
-2. Instalar y verificar Git en **PowerShell** y **Git Bash**, diagnosticando problemas de `PATH`.
+2. Instalar y verificar Git en **Git Bash**, diagnosticando problemas de `PATH`.
 3. Distinguir los niveles de configuración (`--system`, `--global`, `--local` y `-c` puntual) e inspeccionar qué archivo define el valor efectivo con `git config --show-scope --show-origin --list`.
 4. Configurar tu identidad de autoría (`user.name`, `user.email`), la rama inicial (`init.defaultBranch main`), el editor (`core.editor`) y los saltos de línea (`core.autocrlf` / `.gitattributes`).
 5. Comprender las opciones de autenticación con GitHub (**HTTPS con GCM/PAT** y **SSH Ed25519**) verificando primero si ya existen llaves previas.
@@ -54,16 +54,16 @@ Un **Sistema de Control de Versiones (VCS)** guarda un historial ordenado de cam
 
 ---
 
-## 3B. Primeros pasos en la terminal (PowerShell y Git Bash)
+## 3B. Primeros pasos en la terminal (Git Bash)
 
 Antes de ejecutar comandos de Git, necesitas orientarte en la **terminal** (ventana de texto donde escribes órdenes al sistema operativo):
 
 - **Prompt:** texto inicial que muestra tu usuario y la carpeta actual donde se ejecutarán los comandos.
 - **Comandos básicos de orientación (no modifican tus repositorios):**
-  - Ver carpeta actual: `Get-Location` (PowerShell) o `pwd` (Git Bash / Linux / macOS).
-  - Listar archivos y carpetas: `Get-ChildItem` o `ls`.
-  - Entrar o subir de carpeta: `Set-Location carpeta` / `cd carpeta`, y `cd ..` para subir un nivel.
-  - Crear una carpeta nueva: `New-Item -ItemType Directory nombre` (PowerShell) o `mkdir nombre` (Git Bash).
+  - Ver carpeta actual: `pwd`.
+  - Listar archivos y carpetas: `ls -la`.
+  - Entrar o subir de carpeta: `cd carpeta`, y `cd ..` para subir un nivel.
+  - Crear una carpeta nueva: `mkdir nombre`.
 - **Reglas prácticas para principiantes:**
   - Si una ruta tiene espacios, enciérrala entre comillas (`"C:\Proyectos\mi curso"`).
   - Pulsa `Tab` para autocompletar nombres de carpetas y `Ctrl + C` si necesitas cancelar una orden bloqueada.
@@ -75,20 +75,14 @@ Antes de ejecutar comandos de Git, necesitas orientarte en la **terminal** (vent
 
 ## 4. Instalación y diagnóstico en la terminal
 
-**PowerShell** y **Git Bash** pueden usar la misma instalación de Git para Windows, pero si existen varias instalaciones o rutas PATH distintas podrían resolver ejecutables diferentes. Comprueba la ruta y la versión en ambas terminales.
+**Git Bash** es la terminal oficial del curso. Si existen varias instalaciones de Git, comprueba cuál se ejecuta mediante `command -v git` y `type -a git`.
 
 ### Instalación recomendada
-- **Windows (PowerShell):** `winget install --id Git.Git -e --source winget` (o instalador oficial de `git-scm.com`).
+- **Windows:** instala Git for Windows desde [git-scm.com](https://git-scm.com/download/win), abre Git Bash desde el menú Inicio y verifica la instalación.
 - **Linux (Debian/Ubuntu):** `sudo apt update && sudo apt install git`
 - **macOS:** `xcode-select --install` (o `brew install git`)
 
 ### Diagnóstico de `PATH` y versión
-
-```powershell
-# En Windows PowerShell: muestra todas las rutas donde aparece git y confirma su versión
-Get-Command git -All
-git --version
-```
 
 ```bash
 # En Git Bash / Linux / macOS: muestra la ruta activa del binario y su versión
@@ -162,11 +156,6 @@ GitHub no acepta tu contraseña normal de cuenta en la terminal. Sus dos mecanis
 
 Antes de ejecutar `ssh-keygen`, **comprueba si ya tienes llaves** para no sobrescribir una existente:
 
-```powershell
-# PowerShell: listar llaves previas en .ssh
-Get-ChildItem "$HOME\.ssh"
-```
-
 ```bash
 # Git Bash / Linux / macOS: listar llaves previas en ~/.ssh
 ls -la ~/.ssh
@@ -194,33 +183,7 @@ flowchart TD
 
 Este laboratorio crea una **carpeta temporal nueva y única** cada vez y usa únicamente `--local` para **no modificar tu configuración `--global` real**.
 
-### Opción A — Windows PowerShell
-```powershell
-# 1. Crea una ruta única usando un GUID real ([guid]::NewGuid()) para evitar colisiones
-$lab = Join-Path $env:TEMP ("lab-git-config-" + [guid]::NewGuid().ToString("N"))
-
-# 2. Crea el directorio (-ErrorAction Stop detiene si falla) y verifica su existencia antes de inicializar Git
-$dirCreado = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
-if (Test-Path -Path $dirCreado.FullName -PathType Container) {
-    Set-Location -Path $dirCreado.FullName -ErrorAction Stop
-
-    # 3. Inicializa un repositorio vacío con rama inicial 'main' (-b main)
-    git init -b main
-    if ($LASTEXITCODE -ne 0) { throw "No se inicializó el repositorio" }
-
-    # 4. Define nombre y correo SOLO en este repositorio (--local escribe en .git/config)
-    git config --local user.name "Perfil Practica"
-    if ($LASTEXITCODE -ne 0) { throw "No se guardó el nombre" }
-    git config --local user.email "practica@ejemplo.local"
-    if ($LASTEXITCODE -ne 0) { throw "No se guardó el correo" }
-
-    # 5. Verifica alcance, archivo de origen y valor efectivo
-    git config --show-scope --show-origin user.name
-    git config --show-scope --show-origin user.email
-}
-```
-
-### Opción B — Git Bash / Linux / macOS
+### Git Bash
 ```bash
 # 1. mktemp -d crea un directorio temporal único y devuelve su ruta
 lab=$(mktemp -d -t lab-git-config-XXXXXX)
@@ -274,7 +237,7 @@ Diagnostica cada situación indicando causa probable y solución:
 1. Instalas Git en Windows, pero al escribir `git --version` en una terminal que ya estaba abierta dice que el comando no existe.
 2. Subiste tus commits a GitHub, pero no aparecen asociados a tu perfil ni suman en tu gráfica de contribuciones.
 3. Quieres configurar SSH, pero no sabes si ya tienes una llave previa en tu equipo.
-- **Criterio verificable de aprobación (Parte C):** propones la causa técnica y el comando concreto de diagnóstico para los **3** casos (`Get-Command git -All` / `command -v git`, verificación de correo y reglas de gráfica, listado previo de `~/.ssh`).
+- **Criterio verificable de aprobación (Parte C):** propones la causa técnica y el comando concreto de diagnóstico para los **3** casos (`command -v git`, verificación de correo y reglas de gráfica, listado previo de `~/.ssh`).
 
 ### Parte D — Evidencia de ejecución del laboratorio real
 Completa el **Laboratorio real seguro** (Sección 9) en tu carpeta temporal única y ejecuta dentro de ella:
@@ -303,9 +266,9 @@ git config --local --get user.name
 - **Parte A:** 1) `"Ana Empresa"`, porque `--local` sobrescribe a `--global` dentro de `repo-empresa`. 2) `"Ana"`, porque `--local` solo afecta al repositorio donde se configuró.
 - **Parte B:** El valor efectivo es `ana.trabajo@empresa.com`. `--list` muestra todas las definiciones encontradas en orden de menor a mayor prioridad; la última (`local`, en `.git/config`) es la que gana.
 - **Parte C:**
-  1. La terminal abierta conserva el `PATH` anterior a la instalación; cierra y abre una terminal nueva y confirma con `Get-Command git -All` o `command -v git`.
+  1. La terminal abierta conserva el `PATH` anterior a la instalación; cierra y abre una terminal nueva y confirma con `command -v git`.
   2. Probablemente `user.email` no coincide con un correo **verificado** en tu cuenta de GitHub (o los commits están en una rama/repositorio que no cumple las reglas de la gráfica de contribuciones).
-  3. Lista primero `~/.ssh` (`Get-ChildItem "$HOME\.ssh"` o `ls -la ~/.ssh`) antes de ejecutar `ssh-keygen`.
+  3. Lista primero `~/.ssh` (`ls -la ~/.ssh`) antes de ejecutar `ssh-keygen`.
 - **Parte D:** El primer comando lista los ajustes leídos y sus orígenes. El segundo imprime `Prueba Puntual` (sobrescritura temporal con `-c` en ese único proceso). El tercero imprime `Perfil Practica`, demostrando que `-c` no modifica `.git/config`.
 
 ---
@@ -315,7 +278,7 @@ git config --local --get user.name
 | Comando | Propósito |
 |---|---|
 | `git --version` | Comprueba la versión instalada de Git |
-| `Get-Command git -All` / `command -v git` | Verifica la ruta del ejecutable en `PATH` (PowerShell / Bash) |
+| `command -v git` | Verifica la ruta del ejecutable en `PATH` (Git Bash) |
 | `git config --global user.name "Nombre"` | Define tu nombre de autoría para tu usuario |
 | `git config --global user.email "correo"` | Define tu correo de autoría para tu usuario |
 | `git config --global init.defaultBranch main` | Establece `main` como rama inicial |
@@ -370,11 +333,11 @@ Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](h
 **Escenario:** debes preparar dos carpetas temporales independientes (`entorno-personal` y `entorno-equipo`) en tu equipo, auditar qué archivo define cada ajuste y comprobar cómo reacciona Git ante una consulta puntual y una clave inexistente.
 
 ### Requisitos verificables
-1. Verifica `git --version` y la ruta del ejecutable (`Get-Command git -All` en PowerShell o `command -v git` en Git Bash).
+1. Verifica `git --version` y la ruta del ejecutable (`command -v git`).
 2. Crea dos carpetas temporales únicas (`entorno-personal` y `entorno-equipo`), inicializa ambas con rama inicial `main` (`git init -b main`) y comprueba `git symbolic-ref --short HEAD` en cada una.
 3. Configura identidades `--local` distintas en cada repositorio (`user.name` y `user.email` ficticios) sin modificar `--global`.
 4. Audita ambos entornos con `git config --show-scope --show-origin --list` y consulta el editor efectivo con `git var GIT_EDITOR`.
-5. Ejecuta en `entorno-equipo` una consulta puntual con `git -c user.name="Invitado" config --show-scope --show-origin --get user.name`, verifica después que `git config --local --get user.name` sigue intacto y comprueba qué ocurre al consultar una clave inexistente (`git config --get user.inexistente`).
+5. Ejecuta en `entorno-equipo` una consulta puntual con `git -c user.name="Invitado" config --show-scope --show-origin --get user.name`, verifica después que `git config --local --get user.name` sigue intacto y comprueba qué ocurre al consultar una clave inexistente (`git config --get user.inexistente`). Consulta inmediatamente `echo $?`: el valor esperado es `1` si la clave no existe.
 6. Verifica en `~/.ssh` si existen llaves previas antes de plantear cualquier creación futura.
 
 ### Pistas progresivas (4 niveles)
@@ -382,7 +345,6 @@ Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](h
 2. **Nivel 2 · Pista de herramienta:** Usa `git init -b main`, `git symbolic-ref --short HEAD`, `git config --local`, `git config --show-scope --show-origin --get`, `git var GIT_EDITOR` y `git -c`.
 3. **Nivel 3 · Pista de procedimiento:** Entra a `entorno-personal`, inicializa y fija identidad local; sal a `entorno-equipo`, repite con otro nombre/correo, lanza `-c` y vuelve a consultar `--local`.
 4. **Nivel 4 · Solución razonada y criterios de aprobación:**
-   - **PowerShell:** crea ambas carpetas con `$env:TEMP` + `[guid]::NewGuid()`, inicializa con `git init -b main`, fija `--local` distinto en cada una y audita con `git config --show-scope --show-origin --list`.
    - **Git Bash:** crea ambas carpetas con `mktemp -d`, repite la inicialización, configuración `--local` y auditoría.
    - **Resultados esperados:** `git symbolic-ref --short HEAD` devuelve `main`; `git -c` muestra alcance `command` con `"Invitado"` solo en esa ejecución; `git config --local --get user.name` mantiene la identidad del entorno; consultar una clave inexistente termina con código de salida distinto de `0` sin imprimir valor; y tu `--global` real permanece intacto.
    - **Relación progresiva:** esta base de configuración prepara el terreno para el [Proyecto 01 · Repositorio personal](../../Proyectos/Fundamentos/01-repositorio-personal/index.html), cuya ejecución completa con `add`, `commit`, ramas y remoto local realizarás al cierre del **Módulo 04**.
