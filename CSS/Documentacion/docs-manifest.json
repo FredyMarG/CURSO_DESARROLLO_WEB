@@ -20,6 +20,21 @@
     "module": "../Fundamentos/04-colores-y-unidades/index.html"
   },
   {
+    "file": "05-modelo-de-caja.md",
+    "title": "05. Modelo de caja",
+    "module": "../Fundamentos/05-modelo-de-caja/index.html"
+  },
+  {
+    "file": "06-tipografia.md",
+    "title": "06. Tipografía",
+    "module": "../Fundamentos/06-tipografia/index.html"
+  },
+  {
+    "file": "07-fondos-bordes-y-sombras.md",
+    "title": "07. Fondos, bordes y sombras",
+    "module": "../Fundamentos/07-fondos-bordes-y-sombras/index.html"
+  },
+  {
     "file": "CSS.md",
     "title": "Material complementario: Fundamentos de CSS",
     "module": "../Fundamentos/index.html"

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05. Modelo de caja | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="05. Modelo de caja" data-course-path="CSS/Fundamentos/05-modelo-de-caja/index.html" data-course-progress-key="CSS/Fundamentos/05-modelo-de-caja/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="05-modelo-de-caja.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · FUNDAMENTOS · 05</span><div class="brand-title"><span>🎨</span><span>Modelo de caja</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="05. Modelo de caja"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 1</span><h1 class="slide-title">05. Modelo de caja</h1></div><div class="glass-card"><p>Calcula dimensiones y controla el espacio sin desbordamientos.</p><p>Prerrequisitos: módulos 01–4 de CSS y fundamentos de HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Content y dimensiones"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 2</span><h2 class="slide-title">Content y dimensiones</h2></div><div class="glass-card"><p>width y height definen el tamaño de contenido por defecto; min-width, max-width, min-height y max-height imponen límites. Evita alturas fijas si el texto puede crecer.</p></div></section>
+<section class="slide" data-slide="3" data-title="Relleno y borde"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 3</span><h2 class="slide-title">Relleno y borde</h2></div><div class="glass-card"><p>padding añade espacio interior; border delimita la caja. Con content-box ambos aumentan el ancho exterior.</p></div></section>
+<section class="slide" data-slide="4" data-title="Margen y colapso"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 4</span><h2 class="slide-title">Margen y colapso</h2></div><div class="glass-card"><p>margin separa cajas; los márgenes verticales de ciertos bloques en flujo normal pueden colapsar, no se suman necesariamente.</p></div></section>
+<section class="slide" data-slide="5" data-title="Box sizing"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 5</span><h2 class="slide-title">Box sizing</h2></div><div class="glass-card"><p>border-box incluye padding y border en el ancho declarado, pero nunca margin. Comprueba el tamaño real con DevTools.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 6</span><h2 class="slide-title">Laboratorio</h2></div><div class="glass-card"><p>Cambia content-box por border-box, mide ambas cajas y explica el efecto de max-width.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+.tarjeta {
+  width: 200px; /* Ancho declarado de la caja. */
+  padding: 16px; /* Espacio interior en cada lado. */
+  border: 2px solid #075985; /* Contorno visible. */
+  margin: 12px; /* Separación exterior. */
+  box-sizing: content-box; /* Excluye relleno y borde del ancho. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot;&gt;&lt;h1&gt;Mi portafolio&lt;/h1&gt;&lt;p&gt;Una tarjeta para practicar CSS.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.tarjeta {
+  width: 200px; /* Ancho declarado de la caja. */
+  padding: 16px; /* Espacio interior en cada lado. */
+  border: 2px solid #075985; /* Contorno visible. */
+  margin: 12px; /* Separación exterior. */
+  box-sizing: content-box; /* Excluye relleno y borde del ancho. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot;&gt;&lt;h1&gt;Mi portafolio&lt;/h1&gt;&lt;p&gt;Una tarjeta para practicar CSS.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Prácticas originales"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 7</span><h2 class="slide-title">Prácticas originales</h2></div><div class="glass-card"><p>Abre los ejemplos conservados y compara sus resultados con el laboratorio.</p><ul><li><a href="../../Fundamentos/04.%20width%20y%20heigth/index.html">04. width y heigth</a></li><li><a href="../../Fundamentos/05.%20padding%20y%20margin/index.html">05. padding y margin</a></li><li><a href="../../Fundamentos/06.%20Box%20Sizing/index.html">06. Box Sizing</a></li></ul><p>Registra los valores computados y justifica tus cambios.</p></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="200 + 32 + 4 = 236px." data-err="200 + 32 + 4 = 236px."><div class="quiz-q-title">Con width: 200px, padding: 16px y border: 2px, ¿cuánto mide la caja con content-box?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">236px</button><button type="button" class="quiz-option" data-opt="b">200px</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

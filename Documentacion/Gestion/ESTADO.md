@@ -748,3 +748,8 @@ Se ordena la exhibición y la secuencia de proyectos Git por nivel (5 Fundamento
 ## 2026-12-03 · Ampliación M04
 
 Se incorporan 06A–06F y P13–P14 en Fundamentos, con prácticas reproducibles en Git Bash, corrector, guías, rúbricas y evidencias. Se reorganiza la secuencia de M02–M04 manteniendo los identificadores históricos. Evaluación de Fundamentos: 18 preguntas y 9 casos. Inventario previsto: 38 ejercicios, 14 proyectos. Se añaden pruebas reales de referencias e integración. Validación CI pendiente; no se declara cierre definitivo.
+
+
+## 2026-12-03 · CSS M05–M07 y HTML M05
+
+Integración inicial de tres módulos de Fundamentos CSS con presentaciones, laboratorios, guías locales, autoevaluación y acceso a ocho ejemplos originales. Registro, índice y manifiesto sincronizados. HTML M05: se refuerza la separación semántica y visual y el prerrequisito de evaluación. Se preservan rutas históricas. Pendientes: ampliar prácticas y solucionarios, evaluación acumulativa de CSS, completar Intermedio/Avanzado y validar CI y navegador; no se declara cierre V1.0.

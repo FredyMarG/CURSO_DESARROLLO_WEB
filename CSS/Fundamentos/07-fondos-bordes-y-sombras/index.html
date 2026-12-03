@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>07. Fondos, bordes y sombras | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="07. Fondos, bordes y sombras" data-course-path="CSS/Fundamentos/07-fondos-bordes-y-sombras/index.html" data-course-progress-key="CSS/Fundamentos/07-fondos-bordes-y-sombras/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="07-fondos-bordes-y-sombras.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · FUNDAMENTOS · 07</span><div class="brand-title"><span>🎨</span><span>Fondos, bordes y sombras</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="07. Fondos, bordes y sombras"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 1</span><h1 class="slide-title">07. Fondos, bordes y sombras</h1></div><div class="glass-card"><p>Estiliza componentes sin comprometer la lectura ni la semántica.</p><p>Prerrequisitos: módulos 01–6 de CSS y fundamentos de HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Capas de fondo"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 2</span><h2 class="slide-title">Capas de fondo</h2></div><div class="glass-card"><p>background-color aporta respaldo; background-image admite gradientes e imágenes. La primera capa se dibuja encima de las posteriores.</p></div></section>
+<section class="slide" data-slide="3" data-title="Imágenes y gradientes"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 3</span><h2 class="slide-title">Imágenes y gradientes</h2></div><div class="glass-card"><p>background-size: cover llena el área y puede recortar; contain conserva la imagen completa. background-position decide su alineación.</p></div></section>
+<section class="slide" data-slide="4" data-title="Bordes"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 4</span><h2 class="slide-title">Bordes</h2></div><div class="glass-card"><p>border define ancho, estilo y color; border-radius redondea esquinas. Un borde no sustituye el indicador de foco.</p></div></section>
+<section class="slide" data-slide="5" data-title="Sombras"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 5</span><h2 class="slide-title">Sombras</h2></div><div class="glass-card"><p>box-shadow recibe desplazamiento horizontal, vertical, desenfoque, expansión y color; text-shadow no tiene expansión. Conserva contraste sin depender de sombras.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 6</span><h2 class="slide-title">Laboratorio</h2></div><div class="glass-card"><p>Crea una tarjeta legible con fondo sólido de respaldo, compara sombras y verifica contraste.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+.tarjeta {
+  background-color: #e0f2fe; /* Respaldo si el gradiente no se aplica. */
+  background-image: linear-gradient(135deg, #fff, #e0f2fe); /* Transición suave. */
+  color: #0c4a6e; /* Texto oscuro para contraste. */
+  border: 1px solid #075985; /* Delimita la tarjeta. */
+  border-radius: 12px; /* Redondea esquinas. */
+  padding: 1rem; /* Separa contenido del borde. */
+  box-shadow: 0 4px 12px #0002; /* Añade profundidad moderada. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot;&gt;&lt;h1&gt;Mi portafolio&lt;/h1&gt;&lt;p&gt;Una tarjeta para practicar CSS.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.tarjeta {
+  background-color: #e0f2fe; /* Respaldo si el gradiente no se aplica. */
+  background-image: linear-gradient(135deg, #fff, #e0f2fe); /* Transición suave. */
+  color: #0c4a6e; /* Texto oscuro para contraste. */
+  border: 1px solid #075985; /* Delimita la tarjeta. */
+  border-radius: 12px; /* Redondea esquinas. */
+  padding: 1rem; /* Separa contenido del borde. */
+  box-shadow: 0 4px 12px #0002; /* Añade profundidad moderada. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot;&gt;&lt;h1&gt;Mi portafolio&lt;/h1&gt;&lt;p&gt;Una tarjeta para practicar CSS.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Prácticas originales"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 7</span><h2 class="slide-title">Prácticas originales</h2></div><div class="glass-card"><p>Abre los ejemplos conservados y compara sus resultados con el laboratorio.</p><ul><li><a href="../../Fundamentos/07.%20Bordes/index.html">07. Bordes</a></li><li><a href="../../Fundamentos/08.%20Fondo%20y%20gradiente/index.html">08. Fondo y gradiente</a></li><li><a href="../../Fundamentos/10.%20sombras/index.html">10. sombras</a></li><li><a href="../../Fundamentos/11.%20Ejercicios/Tarjeta%20de%20presentacion/index.html">11. Ejercicios · Tarjeta de presentacion</a></li></ul><p>Registra los valores computados y justifica tus cambios.</p></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="border-radius define los radios de las esquinas." data-err="border-radius define los radios de las esquinas."><div class="quiz-q-title">¿Qué propiedad redondea las esquinas de una tarjeta?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">border-radius</button><button type="button" class="quiz-option" data-opt="b">box-shadow</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>
