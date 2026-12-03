@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520">
+  <!-- Máscara monocroma local: las líneas conectan los centros de los nodos. El CSS aporta el color temático. -->
+  <g fill="none" stroke="white" stroke-width="1" opacity=".44">
+    <path d="M0 108 82 66 166 148 251 78 334 184 438 112 532 48 616 144 718 88 840 108"/>
+    <path d="M0 368 82 66 106 294 166 148 212 364 334 184 365 410 438 112 470 290 616 144 650 360 718 88 754 264 840 368"/>
+    <path d="M0 368 106 294 212 364 290 476 365 410 470 290 549 442 650 360 754 264 840 368"/>
+    <path d="M82 66 126 0 M251 78 290 0 M532 48 549 0 M718 88 754 0 M126 520 212 364 M290 520 290 476 M549 520 549 442 M754 520 650 360"/>
+    <path d="M166 148 334 184 M438 112 616 144 M212 364 365 410 M470 290 650 360 M106 294 334 184"/>
+  </g>
+  <!-- Los puntos de diferente tamaño crean jerarquía sin partículas adicionales. -->
+  <g fill="white">
+    <circle cx="82" cy="66" r="2.7"/><circle cx="166" cy="148" r="2"/><circle cx="251" cy="78" r="2.3"/><circle cx="334" cy="184" r="3"/>
+    <circle cx="438" cy="112" r="2"/><circle cx="532" cy="48" r="2.6"/><circle cx="616" cy="144" r="3"/><circle cx="718" cy="88" r="2"/>
+    <circle cx="106" cy="294" r="2.5"/><circle cx="212" cy="364" r="3"/><circle cx="290" cy="476" r="1.8"/><circle cx="365" cy="410" r="2.6"/>
+    <circle cx="470" cy="290" r="3"/><circle cx="549" cy="442" r="2"/><circle cx="650" cy="360" r="2.7"/><circle cx="754" cy="264" r="2.2"/>
+  </g>
+</svg>
