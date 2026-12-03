@@ -1,10 +1,10 @@
 # Proyecto 11 · Sincronización entre colaboradores
 
-**Prerrequisitos:** M01–M03. **Terminal:** Git Bash. **Modalidad:** offline. Sin programación.
+**Prerrequisitos:** Módulos 01–03. **Terminal:** Git Bash. **Modalidad:** offline. Sin programación.
 
 ## Objetivo y preparación
 
-Publica y sincroniza dos copias con un remoto local. Usa datos ficticios y una carpeta temporal nueva. Ejecuta cada línea por separado; detente ante fallos no previstos. En P12 el último push se rechaza deliberadamente; registra la salida y continúa con fetch.
+Publica y sincroniza dos copias con un remoto local. Usa datos ficticios y una carpeta temporal nueva. Ejecuta cada línea por separado; detente ante fallos no previstos. En la modalidad guiada todas las operaciones deben completarse correctamente.
 
 ## Modalidad guiada
 
@@ -35,6 +35,7 @@ git pull --ff-only
 git rev-parse HEAD
 git -C ../clon-b rev-parse HEAD
 git status --short
+cat README.md
 ```
 
 ## Modalidad semiguiada
@@ -43,7 +44,7 @@ Reproduce el escenario, pero elige los nombres de carpeta, mensajes y archivos. 
 
 ## Modalidad autónoma
 
-Repite con un aporte desde A y sincroniza B. Después crea commits exclusivos en ambos clones, registra el rechazo y conserva las puntas para M04.
+Repite con un aporte desde A y sincroniza B. Después crea commits exclusivos en ambos clones, registra el rechazo y conserva las puntas para el módulo 04.
 
 ## Pistas progresivas
 
@@ -53,7 +54,7 @@ Repite con un aporte desde A y sincroniza B. Después crea commits exclusivos en
 
 ## Solucionario razonado
 
-Repite con un aporte desde A y sincroniza B. Después crea commits exclusivos en ambos clones, registra el rechazo y conserva las puntas para M04. Nunca uses push forzado en esta práctica. La autenticación real es opcional, requiere conexión y permiso; nunca registres credenciales.
+Antes de fetch, HEAD y origin/main de A señalan el commit base. Después de fetch, HEAD sigue igual y origin/main señala el aporte de B. Pull --ff-only adelanta HEAD sin crear un commit de merge. Los SHA de ambos clones coinciden, git status --short no imprime cambios y README.md contiene las líneas Base y Aporte B. En la modalidad autónoma divergente, conserva las dos puntas para el módulo 04. Nunca uses push forzado en esta práctica. La autenticación real es opcional, requiere conexión y permiso; nunca registres credenciales.
 
 ## Rúbrica
 

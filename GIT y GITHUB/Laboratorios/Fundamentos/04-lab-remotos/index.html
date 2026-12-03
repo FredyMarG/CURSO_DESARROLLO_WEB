@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <!-- Comparte la selección manual cuando el portapapeles no está disponible. -->
+    <script src="../../../../RESOURCES%20COURSE/js/clipboard.js" defer></script>
     <script src="../../actividad.js" defer></script>
 </head>
 <body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Fundamentos/04-lab-remotos/index.html">
@@ -28,7 +30,7 @@
                 
       
       
-      <p><strong>Preparación</strong> En Git Bash, crea una carpeta temporal única mediante el centro de laboratorios. Dentro de ella crea el repositorio de trabajo y el remoto como carpetas hermanas; no uses una ruta padre compartida con otros laboratorios. Ejecuta cada comando por separado y detente si falla.</p>
+      <p><strong>Preparación</strong> En Git Bash, crea una carpeta temporal única con la primera orden de este laboratorio. El enlace de preparación general es una referencia; no necesitas ejecutarla antes. Dentro de ella crea el repositorio de trabajo y el remoto como carpetas hermanas; no uses una ruta padre compartida con otros laboratorios. Ejecuta cada comando por separado y detente si falla.</p>
         <div class="command"><code>base=$(mktemp -d) &amp;&amp; cd "$base" &amp;&amp; git init -b main clon-a &amp;&amp; cd clon-a</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git config --local user.name "Estudiante A"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git config --local user.email "a@example.invalid"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -49,10 +51,14 @@
         <div class="command"><code>git push origin main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>cd ../clon-a</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git rev-parse HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git rev-parse origin/main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git fetch origin</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git rev-parse HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git rev-parse origin/main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git log --oneline --left-right HEAD...origin/main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git pull --ff-only</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git rev-parse HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git -C ../clon-b rev-parse HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git branch -vv</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       
             </article>

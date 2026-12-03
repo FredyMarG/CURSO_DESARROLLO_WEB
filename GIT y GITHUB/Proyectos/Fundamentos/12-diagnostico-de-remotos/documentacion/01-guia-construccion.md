@@ -1,10 +1,10 @@
 # Proyecto 12 · Centro de diagnóstico de remotos
 
-**Prerrequisitos:** M01–M03. **Terminal:** Git Bash. **Modalidad:** offline. Sin programación.
+**Prerrequisitos:** Módulos 01–03. **Terminal:** Git Bash. **Modalidad:** offline. Sin programación.
 
 ## Objetivo y preparación
 
-Resuelve fallos de configuración y detecta divergencia sin sobrescribir. Usa datos ficticios y una carpeta temporal nueva. Ejecuta cada línea por separado; detente ante fallos no previstos. En P12 el último push se rechaza deliberadamente; registra la salida y continúa con fetch.
+Resuelve fallos de configuración y detecta divergencia sin sobrescribir. Usa datos ficticios y una carpeta temporal nueva. Ejecuta cada línea por separado; detente ante fallos no previstos. Se esperan dos fallos controlados: fetch con la URL incorrecta y el último push por divergencia. Registra ambos y continúa únicamente tras comprobar que son los errores previstos.
 
 ## Modalidad guiada
 
@@ -17,7 +17,12 @@ git add -- README.md
 git commit -m "docs: base"
 git remote add origin ../incorrecto.git
 git remote -v
+git rev-parse HEAD
+# Fallo esperado: la ruta incorrecta no existe.
+git fetch origin
 git remote set-url origin ../remoto.git
+git remote -v
+git rev-parse HEAD
 git push -u origin main
 git branch -vv
 cd ..
@@ -44,7 +49,7 @@ Reproduce el escenario, pero elige los nombres de carpeta, mensajes y archivos. 
 
 ## Modalidad autónoma
 
-El último push debe fallar: registra su salida y continúa con fetch, sin forzar. Explica cómo distinguir URL incorrecta, falta de permisos y credencial caducada. La integración pertenece a M04.
+El último push debe fallar: registra su salida y continúa con fetch, sin forzar. Explica cómo distinguir URL incorrecta, falta de permisos y credencial caducada. La integración pertenece al módulo 04.
 
 ## Pistas progresivas
 
@@ -54,7 +59,7 @@ El último push debe fallar: registra su salida y continúa con fetch, sin forza
 
 ## Solucionario razonado
 
-El último push debe fallar: registra su salida y continúa con fetch, sin forzar. Explica cómo distinguir URL incorrecta, falta de permisos y credencial caducada. La integración pertenece a M04. Nunca uses push forzado en esta práctica. La autenticación real es opcional, requiere conexión y permiso; nunca registres credenciales.
+La primera consulta fetch falla porque incorrecto.git no existe. Los SHA de HEAD antes y después de corregir la URL coinciden. La publicación inicial establece el seguimiento. Tras crear los aportes exclusivos, el último push falla y fetch permite comprobar el recuento 1 1. Conserva ambos commits sin integrar ni forzar. Explica cómo distinguir URL incorrecta, falta de permisos y credencial caducada. La integración pertenece al módulo 04. Nunca uses push forzado en esta práctica. La autenticación real es opcional, requiere conexión y permiso; nunca registres credenciales.
 
 ## Rúbrica
 
