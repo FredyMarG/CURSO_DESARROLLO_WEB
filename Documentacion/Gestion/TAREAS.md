@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-CI624 — Espera del recorrido multimedia HTML
+
+- [x] Confirmar que #624 pasa al repetir el mismo SHA y reproducir el tiempo agotado con un subdocumento controlado.
+- [x] Esperar el estado que verifica el recorrido en la página multimedia y conservar las pruebas de reproducción, imagen y navegación.
+- [x] Validar localmente los recorridos Git y HTML y registrar la reproducción. [Evidencia](AUDITORIAS.md#h-20261203-ci624--espera-del-recorrido-multimedia-html)
+
 ## H-20261203-PED-M01-WIN — Verificación de ejecución de M01
 
 - [x] Contrastar las 12 diapositivas, guía, prácticas, controles y prerequisitos del proyecto. Mantener Git Bash como terminal de enseñanza y actualizar el inventario del README.

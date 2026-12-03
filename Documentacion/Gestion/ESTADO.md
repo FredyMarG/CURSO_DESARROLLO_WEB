@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Corrección acotada de CI #624 (2026-12-03)
+
+El error transitorio de la solución multimedia HTML quedó aislado a la espera del recorrido Chrome. El mismo SHA `1ece6c1` aprobó en la repetición de #624. La corrección elimina la dependencia del `load` completo para esa página y conserva verificaciones positivas del DOM y la imagen. La comprobación local de Git y HTML aprobó. [Reproducción y alcance](AUDITORIAS.md#h-20261203-ci624--espera-del-recorrido-multimedia-html)
+
 ## Verificación de M01 en Git Bash Windows (2026-12-03)
 
 Base local y remota `7068012`. Se contrastaron guía, 12 diapositivas, simulador, ejercicio, Lab 02, caso de Fundamentos y preparación P01. Git Bash de Windows ejecutó los bloques de M01 con configuración aislada. El candidato queda acotado a M01, listo para revisión independiente tras publicar y verificar la CI. [Evidencia](AUDITORIAS.md#h-20261203-ped-m01-win--ejecución-y-contraste-final-de-m01)

@@ -1,5 +1,15 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-CI624 — Espera del recorrido multimedia HTML
+
+**Rol:** IA ejecutora. **Base:** `1ece6c1202ee41b0f5f3f495723faac97996af6c`. En el primer intento de [Actions #624](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47071218051), Windows, Ubuntu y las 1.892 comprobaciones de Git aprobaron. Chrome HTML falló tras 462 comprobaciones por un tiempo agotado de 20.000 ms en `HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/multimedia.html`, sin errores de consola ni recursos locales faltantes. El segundo intento del mismo SHA aprobó.
+
+**Causa comprobada:** el recorrido esperaba el evento `load` del iframe completo para verificar una ruta y su encabezado. Un subdocumento pendiente puede impedir ese evento aunque la página solicitada ya sea legible. En una reproducción controlada se demoró un iframe secundario en una copia temporal del servidor de pruebas. El recorrido anterior volvió a fallar tras 462 comprobaciones con `readyState=interactive`, encabezado «Recursos visuales», imagen de 640 px y errores de audio y vídeo nulos. El recorrido corregido completó 554 comprobaciones con la misma demora. El registro original de #624 no identifica qué subrecurso demoró el evento, por lo que no se atribuye a un archivo multimedia concreto.
+
+**Corrección:** solo esta ficha espera el documento nuevo en la URL esperada, el DOM listo y la imagen del `picture` efectivamente cargada. Se comprueba la presencia de las fuentes de audio y vídeo, la pista en español y la nota aislada. El límite de 20 segundos se retiró. Las demás rutas conservan la espera normal. Archivos técnicos modificados: `scripts/browser-smoke.cjs` y `scripts/html-browser-cases.cjs`. Archivos de contenido cambiados o eliminados: 0.
+
+**Validación local:** 1.892 comprobaciones Git y 554 HTML en Chrome, sin errores de consola ni recursos faltantes. 18 pruebas de laboratorios HTML aprobadas, incluidas reproducción, WebVTT y sandbox. 55 pruebas unitarias y de curso aprobadas. Enlaces (2.277 comprobaciones), catálogo (106 entradas), sintaxis (54 JS y 23 JSON) y `git diff --check` sin errores.
+
 ## H-20261203-PED-M01-WIN — Ejecución y contraste final de M01
 
 **Rol:** IA ejecutora. **Base:** `7068012bed7d9b9ed421853f9a6dd44a9e739c55`, rama `main` limpia y SHA confirmado en GitHub. Las comprobaciones y el despliegue de la línea base constan como completados con éxito.

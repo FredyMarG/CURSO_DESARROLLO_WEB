@@ -175,6 +175,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     }
 
     // 6. Comprueba que las cuatro fichas enlacen soluciones con navegación propia.
+    const solutionRoot = 'HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/';
     await go('HTML/Proyectos/index.html');
     check('HTML: Portal del curso en exhibición usa su marca tecnológica', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => link.textContent.trim() === 'Portal del curso' && link.querySelector('img.course-tech-mark')?.src.endsWith('/assets/icons/html5.svg')));
     check('HTML: exhibición inicia proyectos sin inventar un curso CSS', Boolean(page().querySelector('[data-exhibition-continuation]')) && [...page().querySelectorAll('[data-exhibition-continuation] a')].some(a => a.textContent.includes('Comenzar proyectos')) && ![...page().querySelectorAll('[data-exhibition-continuation] a')].some(a => a.textContent.includes('Siguiente curso:')));
@@ -197,7 +198,20 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         await go(solution);
         const linkedPages = [...page().querySelectorAll('nav a')].map((link) => new URL(link.href).pathname.slice('/curso/'.length));
         for (const linkedPage of linkedPages) {
-            await go(linkedPage);
+            if (linkedPage === solutionRoot + 'multimedia.html') {
+                // La navegación verifica el documento y su imagen. Los controles con preload="none" esperan la acción del usuario.
+                await go(linkedPage, doc => {
+                    const image = doc.querySelector('picture img');
+                    return Boolean(doc.querySelector('main h1') && image?.complete && image.naturalWidth > 0);
+                });
+                check('HTML multimedia: conserva los recursos y el aislamiento de la nota',
+                    Boolean(page().querySelector('video[controls] source[src$="flores.mp4"]') &&
+                    page().querySelector('video track[src$="flores-es.vtt"]') &&
+                    page().querySelector('audio[controls][src$="dos-tonos.wav"]') &&
+                    page().querySelector('iframe[sandbox][srcdoc]')));
+            } else {
+                await go(linkedPage);
+            }
             check(`${linkedPage}: abre el documento de referencia`, Boolean(page().querySelector('main h1')));
             const activeLink = page().querySelector('nav a[aria-current="page"]');
             check(`${linkedPage}: marca su ruta activa`, new URL(activeLink.href).pathname.endsWith(linkedPage));
@@ -223,7 +237,6 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     check('HTML visor solución: muestra el código fuente HTML puro', true);
 
     // Comprueba la interacción nativa y la navegación del integrador.
-    const solutionRoot = 'HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/';
     await go(solutionRoot + 'index.html');
     // Ejecuta la apertura y el cierre nativos que enseña el módulo 11.
     const openDialog = page().querySelector('button[command="show-modal"]');

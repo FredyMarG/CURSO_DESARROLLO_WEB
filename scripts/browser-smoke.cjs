@@ -114,7 +114,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
     throw new Error(label);
   }
 
-  // Mantiene el límite habitual; las páginas con multimedia local reciben un margen explícito de carga.
+  // Las navegaciones ordinarias esperan el evento load del iframe.
   function navigate(action, timeoutMs = 6000) {
     return new Promise((resolve, reject) => {
       const onLoad = () => {
@@ -130,10 +130,19 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
     });
   }
 
-  const go = async relative => {
-    // La página integra vídeo, audio y un iframe sandbox; conserva la espera de carga completa.
-    const multimediaPage = /\/solucion\/multimedia\.html(?:[?#]|$)/.test(relative);
-    await navigate(() => { frame.src = new URL(relative, location.origin + '/curso/'); }, multimediaPage ? 20000 : 6000);
+  const go = async (relative, ready) => {
+    const destination = new URL(relative, location.origin + '/curso/'); // Resuelve también las rutas servidas bajo prefijo.
+    if (ready) {
+      const previousDocument = page(); // Evita aceptar el DOM de la visita anterior aunque coincida la URL.
+      frame.src = destination.href;
+      await waitFor('La página no alcanzó el estado esperado: ' + destination.pathname, () => {
+        const document = page();
+        return document && document !== previousDocument && document.URL === destination.href &&
+          document.readyState !== 'loading' && ready(document);
+      });
+    } else {
+      await navigate(() => { frame.src = destination.href; });
+    }
     // Navigation Timing y Resource Timing pertenecen a la página, no al iframe anterior.
     const performance = browser().performance;
     const nav = performance.getEntriesByType('navigation')[0];
