@@ -594,3 +594,11 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] Centralizar los 13 escenarios en `courses.js` y el motor de decisiones en `academy.js`.
 - [x] Migrar los 13 módulos y retirar `git-lesson.js`, conservando sus claves de progreso.
 - [ ] Validar CI y equivalencia visual de las prácticas guiadas.
+
+### Motor de ejercicios y evaluaciones
+
+- [x] Extraer el generador de formularios, corrector, pistas y solucionarios a `academy.js`.
+- [x] Migrar las 16 fichas declarativas de Git, conservando claves de almacenamiento y contenido.
+- [x] Dirigir las pruebas de corrección al motor global y contrastar resultados con el anterior.
+- [ ] Verificar CI del lote y retirar el generador transitorio de `git-exercises.js`.
+- [ ] Migrar el corrector HTML y comprobar equivalencia visual de ejercicios y evaluaciones.
