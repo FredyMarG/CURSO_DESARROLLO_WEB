@@ -28,8 +28,14 @@
                 
       
       
-      <p><strong>Preparación</strong> Confirma README.md y un segundo cambio antes de consultar.</p>
-        <div class="command"><code>git log --graph --oneline --all</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p><strong>Preparación</strong> En una carpeta nueva preparada mediante el enlace anterior, ejecuta en Git Bash cada orden por separado. Crea dos commits antes de consultar el padre de HEAD.</p>
+        <div class="command"><code>printf 'Primera versión\n' &gt; README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git add -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git commit -m "docs: inicia README"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>printf 'Segunda versión\n' &gt;&gt; README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git add -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git commit -m "docs: amplía README"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git --no-pager log --graph --oneline --all</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git show -s --format=%P HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git diff HEAD~1 HEAD -- README.md</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       
