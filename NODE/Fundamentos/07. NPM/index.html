@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Módulo 11 de Node.js: NPM y Gestión de Paquetes -->
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para tildes, ñ y emojis -->
     <meta charset="UTF-8" />
@@ -9,18 +9,24 @@
     <!-- Descripción SEO del módulo -->
     <meta name="description" content="Módulo 11: NPM y Gestión de Paquetes en Node.js — package.json, SemVer (^ y ~), dependencies vs devDependencies, package-lock.json, npm ci y npx." />
     <title>NPM y Gestión de Paquetes — Presentación Completa | Curso Desarrollo Web</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    
+    
     <!-- Motor compartido: rel="stylesheet" carga CSS; defer ejecuta JS al finalizar el HTML -->
-    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    
+    
     <!-- Temas neón, navegación secuencial, favicon temático y enlace directo a apuntes -->
-    <link rel="stylesheet" href="../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    
+    
+<link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/node.svg">
+<link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- class="mode-presentation" inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
+<body class="mode-presentation" data-tech="node" data-course-id="node" data-course-module="07. npm" data-course-path="NODE/Fundamentos/07. NPM/index.html" data-course-progress-key="NODE/Fundamentos/07. NPM/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="NPM.md">
     <!-- Capas visuales de fondo (resplandores y cuadrícula decorativa) -->
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
@@ -29,7 +35,7 @@
     <!-- Barra de navegación superior fija -->
     <header class="top-nav">
         <div class="nav-brand">
-            <span class="brand-badge">NODE.JS · NPM Y PAQUETES</span>
+            <span class="brand-badge">NODE.JS · FUNDAMENTOS · 07</span>
             <div class="brand-title"><span>📦</span><span>NPM y Gestión de Paquetes</span></div>
         </div>
         <!-- Indicador de progreso y número de diapositiva actual -->
@@ -38,15 +44,7 @@
             <div class="progress-label" id="slideIndicator">1 / 14</div>
         </div>
         <!-- Botones de acción globales (controlados por slides-engine.js) -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Portal</span></a>
-            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
-            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
-            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
-            <button class="nav-btn" id="btnOverview">▦</button>
-            <button class="nav-btn" id="btnFullscreen">⛶</button>
-        </div>
-    </header>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header>
 
     <!-- Contenedor principal de las 9 diapositivas -->
     <main class="presentation-wrapper">
@@ -466,20 +464,16 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
     ).join(&#x27;&#x27;);
 &lt;/script&gt;</textarea>
                     <!-- title describe el iframe para accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Controles inferiores de navegación entre diapositivas -->
-    <div class="bottom-controls">
-        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
-        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
-        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
-    </div>
+    <div data-academy-slide-controls="dots"></div>
     <!-- Modal de vista general (Overview) al pulsar tecla O o botón ▦ -->
-    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    
 
     <!-- Lógica del simulador interactivo de la diapositiva 7 -->
     <script>
