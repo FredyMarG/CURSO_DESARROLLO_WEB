@@ -132,7 +132,7 @@ test('merge conflictivo requiere una resolución y conserva dos padres al confir
 });
 
 test('ejercicios y evaluación aceptan el resultado de cada control y rechazan respuestas vacías', () => {
-    assert.equal(Object.keys(cases).length, 16);
+    assert.equal(Object.keys(cases).length, 21);
     assert.deepEqual(['fundamentos', 'intermedio', 'final'].map(level => cases[level].fields.length), [7, 5, 7]);
     for (const exercise of Object.values(cases)) {
         const answers = exercise.fields.map(([, , expected]) => expected);
