@@ -1,7 +1,20 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const git = require('../GIT y GITHUB/Recursos/JS/git-simulator.js');
-const { scenarios, advance } = require('../GIT y GITHUB/Recursos/JS/git-lesson.js');
+// Prueba el motor universal y el catálogo real sin iniciar el DOM.
+const guidedFs = require('node:fs');
+const guidedPath = require('node:path');
+const guidedVm = require('node:vm');
+const guidedRoot = guidedPath.join(__dirname, '..', 'RESOURCES COURSE');
+const guidedRegistry = guidedFs.readFileSync(guidedPath.join(guidedRoot, 'config/courses.js'), 'utf8');
+const guidedSource = guidedFs.readFileSync(guidedPath.join(guidedRoot, 'js/academy.js'), 'utf8');
+const guidedMarker = '/* Motor universal de práctica guiada por decisiones. */';
+assert.ok(guidedSource.includes(guidedMarker), 'Falta el motor de prácticas guiadas');
+const guidedSandbox = {};
+guidedSandbox.window = guidedSandbox;
+guidedVm.runInNewContext(guidedRegistry + '\n' + guidedSource.slice(guidedSource.indexOf(guidedMarker)), guidedSandbox);
+const scenarios = guidedSandbox.ACADEMY_PORTAL_REGISTRY.guidedLessons.git;
+const { advance } = guidedSandbox.AcademyGuidedLesson;
 const { cases, evaluate } = require('../GIT y GITHUB/Recursos/JS/git-exercises.js');
 const inspector = require('../GIT y GITHUB/Recursos/JS/git-inspector.js');
 const workflow = require('../GIT y GITHUB/Recursos/JS/git-workflow.js');

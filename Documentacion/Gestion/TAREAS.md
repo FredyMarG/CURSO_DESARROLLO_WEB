@@ -588,3 +588,9 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] Retirar `git-recorrido.js` y dirigir las pruebas de migración al motor global.
 - [ ] Verificar la retirada en CI y comprobar la reanudación y conservación del progreso.
 - [ ] Unificar la lógica interna de reanudación con el controlador común.
+
+### Migración de prácticas guiadas
+
+- [x] Centralizar los 13 escenarios en `courses.js` y el motor de decisiones en `academy.js`.
+- [x] Migrar los 13 módulos y retirar `git-lesson.js`, conservando sus claves de progreso.
+- [ ] Validar CI y equivalencia visual de las prácticas guiadas.

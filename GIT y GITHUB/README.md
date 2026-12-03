@@ -52,7 +52,7 @@ Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas se
 - `RESOURCES COURSE/css/academy.css` contiene los estilos compartidos del portal, módulos, prácticas y navegación.
 - `RESOURCES COURSE/config/courses.js` declara los ocho proyectos y los 22 ejercicios con tres evaluaciones. `RESOURCES COURSE/js/academy.js` monta su navegación. Se preservan las rutas históricas; `RESOURCES COURSE/js/academy.js` conserva las claves de progreso. La evaluación integradora continúa hacia los proyectos Git.
 - `Recursos/JS/git-simulator.js` calcula el estado del repositorio de práctica. `git-module-demos.js`, `git-workflow.js` y `git-rescue.js` usan ese estado en demostraciones, proyectos y diagnósticos.
-- `Recursos/JS/git-lesson.js` verifica decisiones por módulo. `git-exercises.js` construye y corrige fichas y evaluaciones. `Recursos/Datos/evaluaciones.js` describe las preguntas por nivel.
+- `RESOURCES COURSE/js/academy.js` verifica decisiones por módulo. `git-exercises.js` construye y corrige fichas y evaluaciones. `Recursos/Datos/evaluaciones.js` describe las preguntas por nivel.
 - `Recursos/JS/git-inspector.js` analiza el subconjunto de patrones documentado y genera mensajes y resultados SemVer. `git-diagramas.js` muestra las relaciones de los diagramas locales.
 - `Documentacion/docs-data.js` se genera automáticamente desde `Documentacion/apuntes/` mediante `RESOURCES COURSE/plantilla/docs-data-generator.js`. Para editar una guía, cambia primero el Markdown y regenera el paquete.
 
