@@ -15282,6 +15282,7 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
 /* Las actividades JS históricas consumen el HUD universal sin remaquetar su aplicación. */
 :where([data-academy-view~="ejercicio-template"]) {
     body[data-tech="js"][data-course-route]:where(&, & *) {
+        --hc-panel: rgba(16,24,42,.88); /* Superficie compartida de cabecera. */
         --hc-line: var(--tech-accent-border); /* Borde amarillo del tema activo. */
         --hc-accent: var(--tech-accent); /* Acento común, no un color local. */
         --hc-ink: #f8fafc; /* Texto legible de la navegación. */
@@ -15434,4 +15435,35 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
     .target-card:where(&, & *) { padding: 1.2rem; /* Área observada. */ background: var(--tech-accent-soft); /* Tinte tecnológico. */ border: 2px solid var(--accent); /* Estado inicial. */ border-radius: 10px; /* Contorno. */ text-align: center; /* Centra texto. */ font-weight: 700; /* Destaca el objetivo. */ }
     .target-card.visible:where(&, & *) { border-color: var(--success); /* Señala la intersección real. */ }
     .resizable-box:where(&, & *) { resize: both; /* Habilita redimensionamiento nativo. */ overflow: auto; /* Requisito de resize. */ min-width: min(180px,100%); /* Límite inferior adaptable. */ min-height: 110px; /* Altura mínima. */ max-width: 100%; /* Respeta la tarjeta. */ height: 150px; /* Tamaño inicial. */ background: #020617; /* Superficie del ejemplo. */ border: 2px dashed var(--accent); /* Borde tecnológico. */ border-radius: 10px; /* Radio. */ display: grid; /* Centra la medida. */ place-items: center; /* Alineación. */ font-family: ui-monospace,monospace; /* Valores de píxeles. */ color: var(--accent); /* Identidad visual. */ }
+}
+
+/* Cabecera única de ejercicios y proyectos JS históricos; su aplicación permanece independiente. */
+:where([data-academy-view~="ejercicio-template"]) {
+    .academy-js-activity-header:where(&, & *) {
+        box-sizing: border-box; /* Incluye el borde en el ancho. */
+        width: min(100%,75rem); /* Mismo límite que la plantilla de prácticas. */
+        margin: 12px auto 20px; /* Separa la cabecera de la aplicación. */
+        position: relative; /* Orden visual sobre los fondos ambientales. */
+        z-index: 2; /* Mantiene operables los enlaces. */
+    }
+    .academy-js-activity-header .academy-js-activity-menu:where(&, & *) {
+        margin: 0; /* El espaciado lo controla la cabecera común. */
+        padding: 0; /* Evita un segundo relleno de navegación. */
+        justify-content: flex-end; /* Alinea la barra a la derecha. */
+    }
+    .academy-js-activity-header .academy-exercise-badge:where(&, & *) {
+        display: inline-flex; /* Icono y etiqueta en línea. */
+        align-items: center; /* Centra la marca tecnológica. */
+        gap: 6px; /* Distancia entre icono y texto. */
+        max-width: 100%; /* Permite ajuste en móvil. */
+        white-space: normal; /* La etiqueta puede envolver. */
+    }
+    @media (max-width: 760px) {
+        .academy-js-activity-header:where(&, & *) { grid-template-columns: minmax(0,1fr); /* Una columna en móvil. */ }
+        .academy-js-activity-header .academy-js-activity-menu:where(&, & *) { grid-column: 1; grid-row: 2; justify-content: flex-start; /* Barra bajo la insignia. */ }
+    }
+}
+:where([data-academy-view~="js-calculator"]) {
+    .result.success:where(&, & *) { color: #34d399; /* Confirma el cálculo correcto. */ }
+    .result.error:where(&, & *) { color: #fda4af; /* Identifica un error sin depender solo del color. */ }
 }

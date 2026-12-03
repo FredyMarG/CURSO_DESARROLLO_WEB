@@ -60,6 +60,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
         const route = x => x?.startsWith('../') ? '/curso/' + x.slice(3) : '/curso/JAVASCRIPT/' + x;
         const next = section.items[index+1] || registry.stageRoute('js',stage);
         if (docks.length !== 1 || !links.includes(route(section.indexRoute)) || !links.includes(route(next.route))) throw new Error('HUD duplicado o destino incorrecto');
+        if (/^(Ejercicios|Proyectos)\//.test(item.route) && !page().querySelector('.academy-js-activity-header .academy-exercise-badge img')) throw new Error('Falta la cabecera de identidad compartida');
         if (index && !links.includes(route(section.items[index-1].route))) throw new Error('Falta el destino anterior');
         if (browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() !== '#facc15') throw new Error('Tema incorrecto');
         frame.style.width = '375px';
@@ -75,4 +76,30 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));
+
+  // Comprueba un cálculo real sin abrir diálogos interactivos durante la prueba.
+  await go('JAVASCRIPT/Ejercicios/Fundamentos/4 Calculadora Básica/index.html');
+  const answers = ['2','3'];
+  browser().prompt = () => answers.shift() ?? null;
+  page().getElementById('operacion').value = '1';
+  page().getElementById('calcular').click();
+  check('JavaScript: calculadora centralizada conserva suma y resultado visible', page().getElementById('respuesta').textContent.includes('5') && browser().getComputedStyle(page().getElementById('main-sol')).display !== 'none');
+  // Las cinco demostraciones comparten CSS y conservan sus controles.
+  const demos = ["JAVASCRIPT/Intermedio/01. Window/window.html","JAVASCRIPT/Intermedio/02. Objetos Barprop/objetos.html","JAVASCRIPT/Intermedio/03. Location/location.html","JAVASCRIPT/Intermedio/04. Screen y Scroll/scroll.html","JAVASCRIPT/Intermedio/05. Resize y Move/resize y move.html"];
+  for (const demo of demos) {
+    frame.style.width='375px';
+    await go(demo);
+    const sheets = [...page().querySelectorAll('link[rel="stylesheet"]')];
+    check('BOM · ' + demo + ' · plantilla, controles y móvil', sheets.length === 1 && sheets[0].href.endsWith('/academy.css') && !!page().querySelector('.browser-demo-nav a[href="index.html"]') && !!page().querySelector('main button') && page().documentElement.scrollWidth <= browser().innerWidth+1);
+    if (demo.endsWith('/window.html')) {
+      page().getElementById('btnShowModal').click();
+      check('BOM: diálogo nativo abre', page().getElementById('modernDialog').open);
+      page().getElementById('btnCancelDialog').click();
+      check('BOM: diálogo nativo cierra', !page().getElementById('modernDialog').open);
+    }
+    if (demo.endsWith('/location.html')) {
+      page().getElementById('btnParseUrl').click();
+      check('BOM: URL analizada', page().getElementById('urlOutput').textContent.includes('curso.dev'));
+    }
+  }
 };

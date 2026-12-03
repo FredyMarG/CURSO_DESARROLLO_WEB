@@ -442,3 +442,26 @@ test('JavaScript: itinerario de ejercicios, evaluaciones, laboratorios y proyect
     assert.equal(registry.stageRoute('js','projects').route,'Proyectos/index.html');
     assert.ok(registry.stageRoute('js','nextCourse').route.startsWith('../NODE/'));
 });
+
+
+// Comprueba la identidad de las 47 fichas y la eliminación de CSS duplicado de las prácticas BOM.
+test('JavaScript: identidad de actividades y demostraciones BOM centralizadas', () => {
+    const context={window:{}};
+    vm.runInNewContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
+    const seq=context.window.ACADEMY_PORTAL_REGISTRY.activitySequences.js;
+    const fichas=[...seq.activities.items.filter(item=>item.route.startsWith('Ejercicios/')),...seq.projects.items];
+    assert.equal(fichas.length,47);
+    for(const item of fichas) {
+        const html=read(path.join(root,'JAVASCRIPT',item.route));
+        assert.ok(html.includes('assets/icons/js.svg'),item.route+' icono local');
+        assert.ok(html.includes('data-course-route="'+item.route.replaceAll('&','&amp;')+'"'),item.route+' ruta');
+        assert.match(html,/data-level="(?:fundamentos|intermedio|avanzado)"/,item.route);
+        assert.ok(html.match(/<title>([^<]*)<\/title>/i)?.[1].startsWith(item.label.slice(0,3)),item.route+' número');
+    }
+    for(const file of ["JAVASCRIPT/Intermedio/01. Window/window.html","JAVASCRIPT/Intermedio/02. Objetos Barprop/objetos.html","JAVASCRIPT/Intermedio/03. Location/location.html","JAVASCRIPT/Intermedio/04. Screen y Scroll/scroll.html","JAVASCRIPT/Intermedio/05. Resize y Move/resize y move.html"]) {
+        const html=read(path.join(root,file));
+        assert.match(html,/data-academy-view="js-browser-demo"/,file);
+        assert.equal([...html.matchAll(/rel="stylesheet"/g)].length,1,file);
+        assert.ok(html.includes('css/academy.css') && html.includes('href="index.html"'),file);
+    }
+});

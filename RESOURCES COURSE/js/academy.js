@@ -447,7 +447,25 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 const existing = document.querySelector("header .academy-pill-nav");
                 if (existing) existing.replaceWith(menu); // Sustituye los enlaces estáticos de evaluación.
                 else body.prepend(menu);
-            } else body.prepend(menu); // No mueve controles, formularios ni vistas de demostración.
+            } else if (/^(Ejercicios|Proyectos)\//.test(currentRoute)) {
+                // La cabecera común identifica la actividad sin mover el título ni los controles de su aplicación.
+                const header = document.createElement("header");
+                header.className = "academy-practice-header academy-js-activity-header";
+                const badge = document.createElement("span"); // Píldora común de nivel.
+                badge.className = "academy-exercise-badge";
+                const level = body.dataset.level || "fundamentos"; // Lee el nivel declarado en la ficha.
+                badge.dataset.level = level;
+                const icon = document.createElement("img"); // Marca local, disponible sin conexión.
+                icon.src = repoPrefix + "RESOURCES%20COURSE/assets/icons/js.svg";
+                icon.alt = "";
+                icon.width = icon.height = 16;
+                icon.className = "academy-card-icon";
+                const number = sequence[idx].label.match(/^\d+/)?.[0] || ""; // Numeración del catálogo.
+                const kind = currentRoute.startsWith("Proyectos/") ? "PROYECTO" : "EJERCICIO";
+                badge.append(icon, document.createTextNode([kind + " " + number, "JAVASCRIPT", level.toUpperCase()].join(" · ")));
+                header.append(badge, menu); // Conserva el mismo orden visual de HTML y CSS.
+                body.prepend(header); // No altera formularios, simuladores ni títulos.
+            } else body.prepend(menu);
         }
     }
     const activityTitle = courseId === "js" ? sequence[idx].label : (document.querySelector('main h1')?.textContent.trim() || sequence[idx].label); // Usa el nombre curricular.
