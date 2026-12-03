@@ -391,6 +391,25 @@
     if (next) nav.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
 
     body.appendChild(nav); // Inserta el HUD al final del cuerpo del documento.
+
+    // La barra superior utiliza la secuencia existente; no mantiene otro listado de actividades.
+    const practiceMenu = document.querySelector('[data-academy-practice-nav]'); // Activa el montaje solo en las vistas migradas.
+    if (practiceMenu) { // Conserva intactas las páginas que aún usan su navegación histórica.
+        const append = (href, label) => { // Construye un destino mediante el mismo creador de enlaces.
+            const link = makeLink(href, label); // Mantiene texto seguro y rutas relativas.
+            link.className = 'academy-pill-btn'; // Aplica la apariencia compartida de los centros.
+            practiceMenu.appendChild(link); // Respeta el orden de lectura y teclado.
+        };
+        practiceMenu.classList.add('academy-practice-menu'); // Conserva el contenedor de las actividades.
+        if (prev) append(coursePrefix + prev.route, '⬅ Anterior'); // Omite el extremo inicial si no existe.
+        append(repoPrefix + 'index.html', '🏠 Portal principal'); // Abre el portal general.
+        append(coursePrefix + 'index.html', '📚 Portal del curso'); // Abre el índice del curso.
+        append(coursePrefix + 'Documentacion/index.html', '📘 Documentación'); // Abre el centro de apuntes.
+        append(coursePrefix + 'Ejercicios/index.html', '🧩 Ejercicios'); // Abre el centro de ejercicios.
+        append(coursePrefix + 'Laboratorios/index.html', '🧪 Laboratorios'); // Abre el centro de laboratorios.
+        if (next) append(coursePrefix + next.route, 'Siguiente ➡'); // Omite el extremo final si no existe.
+    }
+
 })();
 
 
