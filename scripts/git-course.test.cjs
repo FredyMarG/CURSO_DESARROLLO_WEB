@@ -569,7 +569,7 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
     const root = path.join(__dirname, '..'); // Raíz física de los destinos.
     const git = 'GIT y GITHUB/'; // Prefijo de las páginas Git.
     const registrySource = fs.readFileSync(path.join(root, 'RESOURCES COURSE/config/courses.js'), 'utf8');
-    const academySource = fs.readFileSync(path.join(root, 'RESOURCES COURSE/js/academy.js'), 'utf8');
+    const academySource = fs.readFileSync(path.join(root, 'RESOURCES COURSE/js/academy.js'), 'utf8').replace(/\r\n/g, '\n');
     const marker = "/*\n * Adaptador transitorio de actividades Git en el motor central"; // Ejecuta el adaptador real del motor global.
     assert.ok(academySource.includes(marker), 'Falta el adaptador de actividades');
     const source = registrySource + '\n' + academySource.slice(academySource.indexOf(marker));
