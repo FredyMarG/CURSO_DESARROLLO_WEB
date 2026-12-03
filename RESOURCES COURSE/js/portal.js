@@ -168,7 +168,7 @@ function render() {
     if (activeFilter !== "all" && activeFilter !== cat && !(selectedCourse && isPractice)) return;
     const items = modules.filter(
       (m) =>
-        m.cat === cat &&
+        (m.cat === cat || (sectionCourse && m.courseId === sectionCourse.id && m.kind === "exhibition")) && // Muestra el acceso al exhibidor también al final de su tecnología.
         (!selectedCourse || m.courseId === selectedCourse.id) &&
         (cat !== "proyectos" || activeFilter !== "proyectos" || projectSubFilter === "all" || m.courseId === projectSubFilter) &&
         (m.title.toLowerCase().includes(q) ||
@@ -293,7 +293,11 @@ function render() {
         sec.append(divider, buildGrid(group)); // Añade el divisor y su cuadrícula.
       });
     } else {
-      sec.appendChild(buildGrid(items)); // La teoría conserva una cuadrícula por curso.
+      // Separa el cierre práctico de los módulos sin duplicar el registro de recursos.
+      const exhibitions = items.filter(item => item.kind === "exhibition"); // Accesos a portafolios del curso.
+      const learning = items.filter(item => item.kind !== "exhibition"); // Conserva módulos y laboratorios en su orden original.
+      if (learning.length) sec.appendChild(buildGrid(learning)); // Mantiene la cuadrícula de aprendizaje.
+      if (exhibitions.length) sec.appendChild(buildGrid(exhibitions)); // Coloca la exhibición después del último recurso, incluidos laboratorios.
     }
     // Añadimos la sección al fragmento principal
     // Solo se llega aquí cuando la categoría contiene resultados visibles.
