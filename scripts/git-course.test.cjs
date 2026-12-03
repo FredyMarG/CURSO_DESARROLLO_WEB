@@ -582,7 +582,7 @@ test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => 
 
 
 // Ejecuta los controladores reales del HUD con un DOM mínimo y verifica los destinos que producen.
-test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proyectos Git', () => {
+test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Laboratorios Git', () => {
     const vm = require('node:vm'); // Ejecuta los scripts de navegación sin dependencias externas.
     const root = path.join(__dirname, '..'); // Raíz física de los destinos.
     const git = 'GIT y GITHUB/'; // Prefijo de las páginas Git.
@@ -605,7 +605,7 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
     assert.equal(routes.filter(route => route.includes('/Ejercicios/')).length, 22);
     assert.deepEqual(routes.filter(route => route.includes('/Evaluaciones/')).map(route => path.basename(route)),
         ['fundamentos.html', 'intermedio.html', 'avanzado.html']);
-    routes.push(git + 'Proyectos/index.html');
+    routes.push(git + 'Laboratorios/Fundamentos/01-lab-fundamentos/index.html');
     // El DOM simulado conserva los enlaces creados por el código real, sin sustituir su lógica.
     function render(page, script) {
         const links = [];
@@ -667,14 +667,14 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
 
 
 // Verifica también el enlace estático de respaldo, sin depender de que se ejecute el HUD.
-test('evaluación final ofrece un enlace HTML directo a Proyectos de Git y GitHub', () => {
+test('evaluación final ofrece un enlace HTML directo al primer laboratorio de Git', () => {
     const root = path.join(__dirname, '..'); // Raíz de la academia.
     const page = 'GIT y GITHUB/Evaluaciones/avanzado.html'; // Evaluación integradora.
     const source = fs.readFileSync(path.join(root, page), 'utf8'); // Lee su marcado real.
     const link = source.match(/class="academy-assessment-next-primary" href="([^"]+)"/); // Captura la acción de continuación.
     assert.ok(link, 'Falta el enlace de continuación estático');
     const target = decodeURIComponent(new URL(link[1], 'https://local.invalid/' + encodeURI(page)).pathname.slice(1));
-    assert.equal(target, 'GIT y GITHUB/Proyectos/index.html');
+    assert.equal(target, 'GIT y GITHUB/Laboratorios/Fundamentos/01-lab-fundamentos/index.html');
     assert.ok(fs.existsSync(path.join(root, target)));
 });
 
