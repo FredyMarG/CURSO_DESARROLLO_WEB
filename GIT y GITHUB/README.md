@@ -49,8 +49,8 @@ Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas se
 
 ## Responsabilidades del código
 
-- `Recursos/CSS/git-portal.css` estiliza el índice principal del curso. `Recursos/CSS/git-slides-extras.css` centraliza los estilos de diapositivas y laboratorios de los módulos. `Recursos/CSS/git-practice.css` conecta las actividades con el diseño común. `git-hud.css` organiza la barra flotante inferior.
-- `Recursos/JS/git-hud.js` enlaza los ocho proyectos y organiza los 22 ejercicios por nivel. Fundamentos abarca 01–07, Intermedio 08–15 y Avanzado 16–22. Cada tramo termina con un reto autónomo y su evaluación. Las rutas históricas preservan los enlaces y `Recursos/JS/git-recorrido.js` conserva las claves de progreso. La evaluación integradora enlaza el primer ejercicio de HTML y CSS.
+- `RESOURCES COURSE/css/academy.css` contiene los estilos compartidos del portal, módulos, prácticas y navegación.
+- `RESOURCES COURSE/config/courses.js` declara los ocho proyectos y los 22 ejercicios con tres evaluaciones. `RESOURCES COURSE/js/academy.js` monta su navegación. Se preservan las rutas históricas; `Recursos/JS/git-recorrido.js` conserva las claves de progreso. La evaluación integradora continúa hacia los proyectos Git.
 - `Recursos/JS/git-simulator.js` calcula el estado del repositorio de práctica. `git-module-demos.js`, `git-workflow.js` y `git-rescue.js` usan ese estado en demostraciones, proyectos y diagnósticos.
 - `Recursos/JS/git-lesson.js` verifica decisiones por módulo. `git-exercises.js` construye y corrige fichas y evaluaciones. `Recursos/Datos/evaluaciones.js` describe las preguntas por nivel.
 - `Recursos/JS/git-inspector.js` analiza el subconjunto de patrones documentado y genera mensajes y resultados SemVer. `git-diagramas.js` muestra las relaciones de los diagramas locales.

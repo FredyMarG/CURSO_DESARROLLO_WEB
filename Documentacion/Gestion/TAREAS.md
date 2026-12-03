@@ -573,3 +573,10 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [ ] Obtener resultado real del navegador y corregir discrepancias detectadas, manteniendo el contrato aprobado.
 - [ ] Completar quiz integrado en M06–M15 de HTML y verificar su funcionamiento, sin duplicar el motor.
 - [ ] Verificar equivalencia de prácticas, evaluaciones, documentación, exhibidores y portales; conservar rutas y progreso.
+
+### Migración de navegación de actividades
+
+- [x] Trasladar los 33 itinerarios de Git a `config/courses.js` y migrar los consumidores a `academy.js`.
+- [x] Retirar el controlador independiente `git-hud.js` y actualizar sus pruebas.
+- [ ] Verificar CI del commit de retirada, recorrido real y equivalencia visual.
+- [ ] Unificar el adaptador transitorio de Git y el generador de actividades HTML dentro del motor común.

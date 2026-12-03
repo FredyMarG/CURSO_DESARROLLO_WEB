@@ -530,7 +530,7 @@ test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => 
     const read = file => fs.readFileSync(path.join(root, file), 'utf8'); // Carga texto UTF-8.
     const catalog = JSON.parse(read('RESOURCES COURSE/config/catalog.json')); // Catálogo educativo oficial.
     const portal = read('RESOURCES COURSE/config/courses.js'); // Datos de las tarjetas visibles en el buscador.
-    const hud = read('GIT y GITHUB/Recursos/JS/git-hud.js'); // Secuencia de navegación.
+    const hud = read('RESOURCES COURSE/config/courses.js'); // Secuencia de navegación.
     // Cada ruta identifica una actividad independiente de las ampliaciones recientes.
     const activities = [
         'Ejercicios/Fundamentos/20-seleccion-de-fragmentos',
@@ -568,7 +568,11 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
     const vm = require('node:vm'); // Ejecuta los scripts de navegación sin dependencias externas.
     const root = path.join(__dirname, '..'); // Raíz física de los destinos.
     const git = 'GIT y GITHUB/'; // Prefijo de las páginas Git.
-    const source = fs.readFileSync(path.join(root, git, 'Recursos/JS/git-hud.js'), 'utf8');
+    const registrySource = fs.readFileSync(path.join(root, 'RESOURCES COURSE/config/courses.js'), 'utf8');
+    const academySource = fs.readFileSync(path.join(root, 'RESOURCES COURSE/js/academy.js'), 'utf8');
+    const marker = "/*\n * Adaptador transitorio de actividades Git en el motor central"; // Ejecuta el adaptador real del motor global.
+    assert.ok(academySource.includes(marker), 'Falta el adaptador de actividades');
+    const source = registrySource + '\n' + academySource.slice(academySource.indexOf(marker));
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
     const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
     const numbers = [...exerciseIndex.matchAll(/href="(?:Fundamentos|Intermedio|Avanzado)\/[^"]+\/index\.html"><span class="git-guide-number">(\d{2})\. <\/span>/g)];
@@ -601,6 +605,7 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
             };
         };
         const body = makeNode();
+        body.hasAttribute = name => name === 'data-global-activity-nav'; // Simula el consumidor migrado.
         const head = makeNode();
         const document = {body, head, title: page, querySelector: () => null,
             createTextNode: textContent => ({textContent}), createElement(tag) {
@@ -608,7 +613,8 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
             if (tag === 'a') links.push(node);
             return node;
         }};
-        vm.runInNewContext(script, {document, window: {location: {pathname: '/' + encodeURI(page)}}, sessionStorage: {getItem: () => null}});
+        const location = new URL(encodeURI(page), 'https://local.invalid/'); // Simula una ruta real.
+        vm.runInNewContext(script, {document, URL, location, window: {location}, sessionStorage: {getItem: () => null}});
         return links.map(link => ({
             text: link.textContent,
             target: decodeURIComponent(new URL(link.href, 'https://local.invalid/' + encodeURI(page)).pathname.slice(1)),
