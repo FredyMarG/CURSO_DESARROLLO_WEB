@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-PED-M01 — Auditoría pedagógica y terminal única
+
+Rol: IA auditora y ejecutora. Base revisada `8f7c730`. El ejercicio ampliado tiene ocho campos; Fundamentos tiene siete preguntas automáticas. Se corrigió el enunciado de evaluación y se añadió un sexto caso práctico específico de configuración. Se precisaron consultas, evidencias y seguridad del laboratorio y reto autónomo. Por decisión del propietario se adoptó Git Bash exclusivamente en contenido educativo; se actualizaron AGENTS.md, ESTANDARES.md, guía y paquete offline (igualdad comprobada al generar), presentación, simulador, bancos de preguntas, ejercicio, laboratorio individual, centro de laboratorios y guía general. Se conservan pruebas de seguridad y rechazo de terminal no admitida. Último commit de contenido `51baff7`. No se modificó CSS ni la arquitectura compartida. La confirmación de audición física de la infraestructura procede del propietario. Pruebas de CI y ejecución literal en Git Bash Windows pendientes de evidencia de este lote; no se acredita cierre pedagógico ni dominio del estudiante. Los demás módulos se migrarán progresivamente.
+
 ## H-20261203-REF-02 — Estructuras, coincidencias y temas de la plantilla
 
 **Roles:** IA técnica, ejecutora y auditora. **Línea base:** `c2235eec03d255dec61cde90f76f22e6ecf5fd4d`, árbol limpio en `main` y SHA confirmado con GitHub. Se conserva el Estándar Maestro V1.0.
