@@ -7436,6 +7436,50 @@
         filter: brightness(1.06); /* Aclara levemente al pasar el cursor. */
     }
 
+    /* Barra de acciones uniformada de proyectos HTML y controles del visor de soluciones. */
+    .hc-project-actions:where(&, & *) {
+        display: flex; /* Alinea botones de solución en una fila responsiva. */
+        flex-wrap: wrap; /* Permite salto ordenado en móvil de 320 px. */
+        gap: 10px; /* Separación uniforme entre acciones principales y secundarias. */
+        align-items: center; /* Centra verticalmente las etiquetas y enlaces. */
+        margin: 0; /* El ritmo vertical lo controla el gap del contenedor .hc-practice. */
+    }
+
+    .hc-solution-toolbar:where(&, & *) {
+        display: flex; /* Distribuye pestañas de páginas y modos de vista en fila. */
+        flex-wrap: wrap; /* Envuelve botones sin desbordar en pantallas estrechas. */
+        gap: 10px 12px; /* Separación equilibrada entre grupos de controles. */
+        align-items: center; /* Alinea verticalmente botones e insignias. */
+        justify-content: space-between; /* Separa selector de archivos y modos de visualización. */
+        margin-bottom: 14px; /* Separa la barra de controles del marco de previsualización. */
+    }
+
+    .hc-solution-tabs:where(&, & *) {
+        display: flex; /* Agrupa botones relacionados en línea. */
+        flex-wrap: wrap; /* Permite envolver en móvil sin provocar scroll horizontal. */
+        gap: 8px; /* Espacio uniforme de 8 px entre pestañas. */
+        align-items: center; /* Centra verticalmente cada botón del grupo. */
+    }
+
+    .hc-solution-frame:where(&, & *) {
+        display: block; /* Evita espacio inferior reservado a elementos inline. */
+        width: 100%; /* Ocupa todo el ancho disponible de la tarjeta contenedora. */
+        min-height: 540px; /* Altura inicial cómoda para inspeccionar páginas completas. */
+        border: 1px solid var(--hc-line); /* Borde de 1 px coherente con la identidad HTML5. */
+        border-radius: 12px; /* Esquinas redondeadas homologadas con tarjetas y bloques. */
+        background: #ffffff; /* Fondo blanco nativo cuando se inspecciona HTML puro sin CSS. */
+    }
+
+    .hc-solution-frame.is-styled:where(&, & *) {
+        background: #0b1120; /* Fondo oscuro de academia para evitar destellos blancos al cargar la vista estilizada. */
+    }
+
+    .hc-solution-source:where(&, & *) {
+        max-height: 640px; /* Limita altura del visor de código fuente con desplazamiento interno. */
+        overflow: auto; /* Permite desplazarse por documentos extensos sin alargar la página. */
+        margin: 0; /* Elimina márgenes extra respecto a su cabecera. */
+    }
+
     /* Campos de entrada y selectores en laboratorios y ejercicios. */
     :is(.hc-field, .academy-field):where(&, & *) {
         display: grid; /* Apila etiqueta y control de formulario. */

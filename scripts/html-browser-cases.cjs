@@ -166,6 +166,8 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
         await checkWidths(page().title);
         const solutionLink = page().querySelector('a[href="solucion/index.html"]');
         check(`${route}: tiene una solución navegable`, Boolean(solutionLink));
+        const styledViewerLink = page().querySelector('a[href^="../../visor-solucion.html?proyecto="]');
+        check(`${route}: enlaza al visor estilizado de la academia`, Boolean(styledViewerLink));
         const guideLink = page().querySelector('a[href="documentacion/01-guia-construccion.md"]');
         if (guideLink) {
             const guideColor = browser().getComputedStyle(guideLink).color;
@@ -181,6 +183,24 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
             check(`${linkedPage}: marca su ruta activa`, new URL(activeLink.href).pathname.endsWith(linkedPage));
         }
     }
+
+    // Verifica el visor externo estilizado para las soluciones en HTML puro de los proyectos.
+    await go('HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/04-proyecto-integrador-final-html');
+    await checkWidths('Visor de solución HTML');
+    const viewerTabs = [...page().querySelectorAll('#solutionFileTabs button')];
+    check('HTML visor solución: carga las 4 páginas del proyecto integrador', viewerTabs.length === 4);
+    await waitFor('Visor de solución no inyectó CSS de presentación', () => {
+        const frame = page().getElementById('solutionFrame');
+        return Boolean(frame && frame.contentDocument && frame.contentDocument.getElementById('academy-solution-preview-css'));
+    });
+    check('HTML visor solución: inyecta estilo de academia sin alterar el archivo puro', true);
+    page().getElementById('modeRawBtn').click();
+    check('HTML visor solución: permite alternar a HTML puro sin CSS',
+        !page().getElementById('solutionFrame').contentDocument.getElementById('academy-solution-preview-css'));
+    page().getElementById('modeSourceBtn').click();
+    await waitFor('Visor de solución no mostró el código fuente', () =>
+        (page().getElementById('solutionSourceCode').textContent || '').includes('<!doctype html>'));
+    check('HTML visor solución: muestra el código fuente HTML puro', true);
 
     // Comprueba la interacción nativa y la navegación del integrador.
     const solutionRoot = 'HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/';
