@@ -2,7 +2,7 @@
 
 - **Nivel:** Fundamentos
 - **Prerrequisitos:** Manejo básico de carpetas y archivos en tu sistema operativo.
-- **Conexión:** Estudio teórico 100 % offline; la comprobación de encabezados HTTP se realiza en local con Live Server (sin Internet).
+- **Conexión:** Estudio y prácticas locales sin Internet una vez instalados VS Code y Live Server. La instalación inicial de herramientas y las consultas externas requieren conexión. El servidor HTTP local no necesita Internet.
 
 ## Objetivos de aprendizaje
 1. Diferenciar **Internet** (red mundial de redes interconectadas mediante protocolos comunes) de la **World Wide Web** (sistema de recursos enlazados que utiliza esa infraestructura).
@@ -27,15 +27,15 @@
 ### Cliente, servidor, DNS, dominio y hosting
 ```text
 [ Navegador (Cliente) ]  --- 1. Consulta DNS: ¿IP de ejemplo.com? --->  [ Servidor DNS ]
-                         <-- 2. Responde IP: 93.184.216.34 ----------
+                         <-- 2. Responde IP: 192.0.2.10 (IP ficticia de documentación) ----------
                          --- 3. Petición HTTPS: GET /index.html ---->  [ Servidor Web (Hosting) ]
                          <-- 4. Respuesta 200 OK + código HTML -------
 ```
 - **Cliente:** el navegador web (Chrome, Firefox, Edge, Safari) que solicita recursos y los dibuja en pantalla.
-- **Servidor:** ordenador siempre conectado que almacena los archivos del sitio y responde a las peticiones.
+- **Servidor:** programa o sistema que responde a las peticiones del cliente; puede ejecutarse en tu propio equipo o en un servidor remoto.
 - **Dominio:** nombre legible para humanos (por ejemplo, `developer.mozilla.org`) que evita memorizar direcciones IP numéricas.
 - **DNS (Domain Name System).** Sistema distribuido que publica datos asociados a nombres. Una consulta puede devolver varias direcciones IPv4 o IPv6. Hay otros tipos de registros, por ejemplo los que indican qué servidores reciben el correo de un dominio.
-- **Hosting (Alojamiento):** espacio y servicio contratado en un servidor para guardar tus archivos HTML, imágenes y recursos y hacerlos accesibles las 24 horas.
+- **Hosting (Alojamiento):** servicio gratuito o de pago que proporciona recursos en un servidor para guardar tus archivos HTML, imágenes y recursos y hacerlos accesibles las 24 horas.
 
 ### Anatomía de una URL y HTTP vs HTTPS
 ```text
@@ -44,7 +44,7 @@ https://academia.ejemplo.com:443/cursos/html/index.html?nivel=basico#tema-1
 esquema       dominio       puerto        ruta           parámetros   ancla
 ```
 - **HTTP (Hypertext Transfer Protocol).** Define la semántica de las solicitudes y respuestas. Una conexión mediante el esquema `http://` carece de la protección de TLS. La representación de los mensajes depende de la versión del protocolo.
-- **HTTPS (HTTP Secure).** Utiliza TLS para proteger la confidencialidad y la integridad de la comunicación y autenticar al servidor. El certificado ayuda a verificar la identidad del servidor para el dominio solicitado. La confiabilidad del contenido requiere una evaluación aparte.
+- **HTTPS (HTTP Secure).** Utiliza TLS para proteger la confidencialidad y la integridad de la comunicación y autenticar al servidor. La validación del certificado ayuda a verificar la identidad del servidor para el nombre solicitado. El fragmento de URL (`#tema-1`) se interpreta en el navegador y no se envía como parte de la petición HTTP. La confiabilidad del contenido requiere una evaluación aparte.
 
 ### ¿Qué hace el navegador? HTML vs CSS vs JavaScript
 | Tecnología | Analogía arquitectónica | Responsabilidad real |
@@ -61,6 +61,16 @@ esquema       dominio       puerto        ruta           parámetros   ancla
 3. **DevTools (`F12` o clic derecho → Inspeccionar):**
    - Pestaña **Elements / Elementos:** muestra el árbol DOM vivo generado por el navegador.
    - Pestaña **Network / Red:** muestra códigos de estado (`200 OK`, `404 Not Found`), rutas y tiempos de carga.
+
+## Preparación desde cero en Windows
+
+Si todavía no tienes las herramientas, instala Visual Studio Code desde su sitio oficial y, en la vista Extensiones, busca Live Server (Ritwick Dey). Comprueba el publicador antes de instalar. Tras la instalación, no necesitas Internet para este laboratorio.
+
+1. Crea una carpeta de práctica independiente del repositorio del curso. En Git Bash ejecuta `mkdir -p ~/practicas-html/mi-primer-sitio` y luego `cd ~/practicas-html/mi-primer-sitio`. Comprueba la ruta con `pwd`.
+2. Abre esa carpeta mediante Archivo → Abrir carpeta en VS Code. Crea `index.html` desde el explorador del editor; verifica que no termine en `.txt`.
+3. Guarda el código del ejemplo básico y abre la página con Live Server. Si el puerto 5500 está ocupado, utiliza la dirección que abra realmente el navegador.
+4. Abre DevTools → Network, recarga la página y selecciona la solicitud de tipo documento. Lee Request URL, Request Method y Status Code. Una recarga con caché puede mostrar 304; desactiva la caché mientras DevTools esté abierto y vuelve a cargar para observar 200.
+5. Detén el servidor al terminar. Abrir el archivo directamente permite ver HTML básico, pero no demuestra una respuesta HTTP.
 
 ## Organización inicial de proyectos
 ```text
@@ -120,17 +130,38 @@ mi-primer-sitio/
 </html>
 ```
 
+### Lectura del primer documento
+
+| Fragmento | Qué hace y por qué aparece aquí |
+| --- | --- |
+| `<!doctype html>` | Declaración que solicita el modo estándar del navegador; no es una etiqueta de contenido. |
+| `<html lang="es">` | Elemento raíz e idioma principal, útil para tecnologías de asistencia. |
+| `<head>` | Contiene información sobre el documento, no el contenido principal de la página. |
+| `<meta charset="utf-8">` | Declara la codificación para interpretar los caracteres cuando el archivo está guardado en UTF-8. |
+| `<title>` | Nombre del documento que suele aparecer en la pestaña del navegador. |
+| `<body>` | Contiene el contenido del documento mostrado al usuario. |
+| `<h1>` y `<p>` | Encabezado principal y párrafo. El módulo 03 profundiza en su uso. |
+| `</body>` y `</html>` | Cierran los elementos abiertos; la indentación facilita leer la estructura. |
+
+No memorices toda la sintaxis todavía: en el módulo 02 estudiarás etiquetas, atributos y anidamiento.
+
 ## Buenas prácticas y errores frecuentes
 - **Error frecuente 1:** Nombrar la página inicial `Inicio.html` o `mi pagina.html`.  
-  **Solución:** Usa `index.html` en minúsculas y sin espacios; los servidores buscan `index.html` por defecto.
+  **Solución:** Usa `index.html` en minúsculas y sin espacios; muchos servidores están configurados para servir `index.html` al solicitar un directorio. No es una obligación del lenguaje HTML. Las mayúsculas y espacios son válidos, pero pueden causar errores por diferencias de nombre o codificación de URL.
 - **Error frecuente 2:** Confundir abrir un archivo con `file://` con probarlo bajo `http://` (Live Server).  
-  **Solución:** Usa `file://` para lectura rápida, pero usa Live Server al probar rutas relativas complejas o inspeccionar respuestas HTTP.
+  **Solución:** Usa `file://` para lectura rápida, pero usa Live Server para comprobar el comportamiento bajo HTTP; las rutas relativas sencillas también funcionan mediante `file://`.
 - **Error frecuente 3:** Mezclar estilos visuales o lógica en HTML antes de dominar la estructura.  
   **Solución:** Céntrate primero en qué *significa* cada bloque del contenido.
 
 ## Laboratorio guiado y ejercicios
 - **Laboratorio 01:** `HTML/Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html`
 - **Ejercicio 01:** `HTML/Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html`
+
+## Autoevaluación y solucionario
+
+Intenta responder antes de consultar la solución: ¿puede existir una página local sin Internet? ¿qué diferencia existe entre título y encabezado? ¿qué prueba un 404? ¿qué tecnología utilizarías para modificar el color de un encabezado?
+
+**Solucionario razonado:** sí, una página puede abrirse como archivo o servirse por HTTP local; el título identifica el documento y el encabezado organiza su contenido visible; 404 indica que el servidor no encontró el recurso solicitado, no necesariamente que HTML tenga errores; CSS controla la presentación y se estudiará después.
 
 ## Hoja de trucos y glosario
 - **Atajo VS Code (`!` + `Tab`):** genera la plantilla HTML5 básica.
@@ -139,9 +170,13 @@ mi-primer-sitio/
 
 ## Actividad de transferencia
 
-Abre tu primera página como archivo y después por HTTP local. En DevTools, identifica el documento principal. Renombra el archivo y vuelve a solicitar la ruta anterior por HTTP. Explica qué parte del resultado pertenece a la URL, cuál a la respuesta y cuál al navegador.
+Abre tu primera página como archivo y después por HTTP local. En DevTools, identifica el documento principal. Crea una copia desechable llamada `prueba.html`, ábrela por HTTP y renómbrala como `prueba-renombrada.html`. Solicita de nuevo la URL anterior; comprueba el código real (normalmente 404). Si el servidor devuelve una página alternativa, anota ese comportamiento en vez de inventar un 404. Explica qué parte del resultado pertenece a la URL, cuál a la respuesta y cuál al navegador.
 
 **Evidencia de dominio.** Registra las dos URL y el estado de la solicitud fallida. Puedes explicar por qué el servidor devuelve ese estado y por qué una apertura directa carece de respuesta HTTP.
+
+## Resumen y siguiente paso
+
+Internet transporta datos, la Web utiliza ese medio, el navegador solicita recursos y HTML describe su estructura. Distingue una vista previa del editor de una solicitud HTTP real. Cuando puedas crear el archivo y explicar el diagnóstico, continúa con [Módulo 02: Sintaxis y estructura HTML](02-sintaxis-y-estructura-html.md).
 
 ## Referencias oficiales
 - MDN Web Docs — Cómo funciona la Web: https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web/How_the_Web_works

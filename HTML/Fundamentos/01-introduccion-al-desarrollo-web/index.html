@@ -53,7 +53,7 @@
                 <div class="hero-badges">
                     <span class="badge badge-emerald">Módulo 01 · Fundamentos</span>
                     <span class="badge badge-cyan">Web · HTTP · VS Code</span>
-                    <span class="badge badge-purple">100 % Offline</span>
+                    <span class="badge badge-purple">Offline tras instalar herramientas</span>
                 </div>
                 <h1 class="hero-title">Introducción al<br /><span class="gradient-text">Desarrollo Web</span></h1>
                 <p class="hero-subtitle">Descubre qué ocurre entre tu navegador y un servidor antes de escribir tu primera línea de HTML5.</p>
@@ -74,7 +74,7 @@
             <div class="glass-card">
                 <p><strong>Internet</strong> interconecta redes mediante protocolos comunes. La <strong>World Wide Web</strong> utiliza esa infraestructura para publicar y consultar recursos enlazados. El DNS puede devolver varias direcciones para un nombre y también registra otros datos, como los servidores de correo.</p>
                 <pre class="code-block"><code>[ Navegador (Cliente) ] --1. ¿IP de ejemplo.com?--&gt; [ Servidor DNS ]
-                        &lt;-2. IP: 93.184.216.34 ----
+                        &lt;-2. IP: 192.0.2.10 (ejemplo ficticio) ----
                         --3. GET /index.html -----&gt; [ Servidor / Hosting ]
                         &lt;-4. 200 OK + HTML --------</code></pre>
                 <div class="tip-box good"><strong>Analogía:</strong> Internet son las carreteras; DNS es la agenda telefónica; el dominio es el nombre del edificio; el hosting es el terreno donde vive tu sitio.</div>
@@ -126,7 +126,7 @@ esquema       dominio                 ruta            consulta     ancla</code><
             <div class="glass-card">
                 <ul>
                     <li><strong>Visual Studio Code:</strong> editor principal. Con <code>!</code> + <code>Tab</code> genera la estructura base HTML5.</li>
-                    <li><strong>Live Server:</strong> sirve tu carpeta por <code>http://127.0.0.1:5500</code> y recarga automáticamente al guardar.</li>
+                    <li><strong>Live Server:</strong> sirve tu carpeta por HTTP local (habitualmente <code>http://127.0.0.1:5500</code>) y recarga al guardar. Instala la extensión antes de trabajar sin Internet; usa la URL que realmente abra el navegador.</li>
                     <li><strong>DevTools (<code>F12</code>):</strong> inspecciona el árbol DOM vivo (<em>Elements</em>) y códigos HTTP (<em>Network</em>: <code>200</code> / <code>404</code>).</li>
                 </ul>
                 <pre class="code-block"><code>mi-primer-sitio/
@@ -155,7 +155,7 @@ esquema       dominio                 ruta            consulta     ancla</code><
     &lt;p&gt;Documento organizado e inspeccionado con DevTools.&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-                <div class="tip-box bad"><strong>Error común:</strong> Guardar archivos como <code>Mi Página.HTML</code>. En servidores Linux las mayúsculas y espacios rompen enlaces. Usa <code>index.html</code>.</div>
+                <div class="tip-box bad"><strong>Error común:</strong> Guardar archivos como <code>Mi Página.HTML</code>. Las diferencias de mayúsculas y la codificación de espacios pueden causar errores al publicar. Por convención usa <code>index.html</code>.</div>
             </div>
         </section>
 

@@ -17,7 +17,7 @@
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del laboratorio"></nav>
             <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html">🧩 Ejercicio 01</a> <a class="academy-pill-btn" href="../../../Fundamentos/01-introduccion-al-desarrollo-web/index.html">🎯 Módulo 01</a></div>
             <h1>Lab 01 · Entorno VS Code, Live Server y DevTools</h1>
-            <p class="academy-practice-description">Prepara tu entorno real de desarrollo web sin conexión y verifica peticiones HTTP locales en el navegador.</p>
+            <p class="academy-practice-description">Prepara tu entorno real de desarrollo web y verifica peticiones HTTP locales. Necesitas VS Code y Live Server instalados para practicar sin conexión.</p>
         </header>
 
         <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
@@ -27,8 +27,8 @@
                     <li>Crea una carpeta llamada <code>lab-01-html</code> sin espacios ni tildes y ábrela en <strong>Visual Studio Code</strong>.</li>
                     <li>Crea el archivo <code>index.html</code> y escribe <code>!</code> seguido de <code>Tab</code> (o copia el código inicial).</li>
                     <li>Cambia <code>lang="en"</code> a <code>lang="es"</code> y añade un <code>&lt;h1&gt;</code> y un <code>&lt;p&gt;</code>.</li>
-                    <li>Haz clic en <strong>Go Live</strong> (extensión Live Server) para abrir <code>http://127.0.0.1:5500/index.html</code>.</li>
-                    <li>Pulsa <code>F12</code>, abre la pestaña <strong>Network</strong>, recarga con <code>F5</code> y verifica el estado <code>200</code>.</li>
+                    <li>Haz clic en <strong>Go Live</strong> (extensión Live Server) para abrir <code>http://127.0.0.1:5500/index.html</code> o la URL que indique el servidor si usa otro puerto.</li>
+                    <li>Pulsa <code>F12</code>, abre la pestaña <strong>Network</strong>, recarga con <code>F5</code>, selecciona el documento y verifica URL, método y estado. Si ves 304, desactiva caché con DevTools abierto y recarga.</li>
                 </ol>
                 <h3>Código inicial</h3>
                 <pre class="code-block"><code>&lt;!doctype html&gt;
@@ -49,12 +49,12 @@
                 <h2>Comprobaciones, evidencias y transferencia</h2>
                 <ul>
                     <li><strong>Resultado esperado:</strong> la pestaña muestra «Lab 01 — Entorno Web», la recarga es automática al guardar y Network muestra <code>index.html · 200</code>.</li>
-                    <li><strong>Evidencia verificable:</strong> árbol DOM visible en la pestaña <em>Elements</em> de DevTools coincidiendo con tu código.</li>
-                    <li><strong>Actividad de transferencia:</strong> cambia el <code>&lt;title&gt;</code>, guarda el archivo (<code>Ctrl+S</code>) y confirma que el navegador se actualiza sin pulsar <code>F5</code>.</li>
+                    <li><strong>Evidencia verificable:</strong> captura o registro del documento en Network (URL, GET y estado), y del árbol DOM en Elements. No confundas el código fuente con el DOM que construye el navegador.</li>
+                    <li><strong>Actividad de transferencia:</strong> cambia el <code>&lt;title&gt;</code>, guarda el archivo (<code>Ctrl+S</code>) y confirma que el navegador se actualiza sin pulsar <code>F5</code>. Después abre una copia de prueba como archivo y por HTTP, renómbrala y registra el estado de la URL antigua. Explica la diferencia entre ambos modos.</li>
                 </ul>
                 <details>
                     <summary>Solución explicada</summary>
-                    <p data-hc-solution="true">Live Server crea un servidor HTTP local que entrega <code>index.html</code> con estado <code>200 OK</code> y añade recarga automática al detectar cambios guardados en VS Code.</p>
+                    <p data-hc-solution="true">Live Server crea un servidor HTTP local que entrega <code>index.html</code> con estado <code>200 OK</code> cuando la solicitud se resuelve correctamente y añade recarga automática al guardar. Una ruta inexistente suele producir 404; una apertura mediante file:// no tiene respuesta HTTP. Si tu servidor devuelve una página alternativa, registra el resultado observado.</p>
                 </details>
             </article>
         </section>
