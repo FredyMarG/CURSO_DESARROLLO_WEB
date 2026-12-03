@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Laboratorio real Git: reutiliza las tarjetas y navegación de HTML sin alterar sus comandos. -->
+<html lang="es" data-academy-view="ejercicio-template laboratories">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 12 · Entrega | Git y GitHub</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/git.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../actividad.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Avanzado/12-lab-entrega/index.html">
+    <main class="academy-practice">
+        <!-- La cabecera y la navegación consumen los componentes universales. -->
+        <header class="academy-practice-header" data-academy-activity-model="laboratory">
+            <span class="academy-exercise-badge" data-activity-badge data-level="avanzado">LABORATORIO 12 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del laboratorio"></nav>
+            <h1>Lab 12 · Entrega</h1>
+            <p class="academy-practice-description" data-activity-description>Crea una etiqueta anotada en una carpeta temporal.</p>
+        </header>
+        <!-- El área de trabajo comparte la distribución horizontal del curso HTML. -->
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones paso a paso</h2>
+                <p><a class="academy-pill-btn" href="../../index.html#preparacion">Preparar una carpeta segura</a></p>
+                
+      
+      
+      <p><strong>Preparación</strong> Parte de un repositorio aislado iniciado con el bloque de seguridad. Confirma la primera versión antes de etiquetarla.</p>
+        <div class="command"><code>git tag -a v1.0.0 -m "Primera versión"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git cat-file -t v1.0.0</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git show --stat v1.0.0</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, evidencias y transferencia</h2>
+                <p class="lab-result"><strong>Resultado esperado</strong> El tipo es tag, y git show permite inspeccionar tanto la etiqueta como su commit.</p>
+    
+      <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
+      <details>
+        <summary>Reto adicional · Etiqueta en revisión incorrecta</summary>
+        <p>En una copia local con dos commits crea una etiqueta de práctica sobre el primero e inspecciona su destino. Si aún no se ha publicado, corrige la etiqueta de ensayo para apuntar al segundo.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details>
+            <summary>1. Pista conceptual</summary>
+            <p>La etiqueta apunta a un commit concreto y la rama puede avanzar por separado.</p>
+        </details>
+        <details>
+            <summary>2. Pista de herramienta</summary>
+            <p><code>git show v1.0.0; git rev-list -n 1 v1.0.0</code></p>
+        </details>
+        <details>
+            <summary>3. Pista de procedimiento</summary>
+            <p>Consulta el SHA anotado antes y después. Corrige únicamente la etiqueta desechable que aún es local.</p>
+        </details>
+        <details>
+            <summary>4. Solución razonada</summary>
+            <p>La etiqueta no sigue automáticamente a la rama. Si es estrictamente local puedes borrar y recrear la etiqueta de ensayo; una etiqueta publicada no debe moverse para ocultar un error.</p>
+            <p><strong>Verificación:</strong> Verifica el SHA antes y después. Si la entrega ya fue publicada, crea una nueva versión con trazabilidad.</p>
+        </details>
+      </details>
+      <!-- La guía resalta el ejercicio relacionado mediante su ancla; el estudiante elige cuándo abrirlo. -->
+      <div class="lab-exercise-action">
+        <a class="jr-nav-link lab-exercise-next" href="../../../Ejercicios/index.html#ejercicio-14">Ver ejercicio en la guía <span aria-hidden="true">→</span></a>
+      </div>
+    
+            </article>
+        </section>
+        <p id="copy-state" class="lab-copy-status" role="status" aria-atomic="true"></p>
+    </main>
+</body>
+</html>
