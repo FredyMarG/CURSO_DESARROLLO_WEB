@@ -294,3 +294,10 @@ Revisión focal, no certificación exhaustiva de H-081.
 | `GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
 | `GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/documentacion/01-guia-construccion.md` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
 | `GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/rubrica.json` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+
+
+## Reubicación curricular del laboratorio 05
+
+| Archivo | Responsabilidad y evidencia | Comprobación actual por archivo |
+|---|---|---|
+| `GIT y GITHUB/Laboratorios/Fundamentos/05-lab-ramas/index.html` | Laboratorio M04 Fundamentos; ruta canónica | CI pendiente; antigua ruta conservada como redirección |

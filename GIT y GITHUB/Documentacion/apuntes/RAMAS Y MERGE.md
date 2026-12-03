@@ -60,8 +60,8 @@ Cuando regresas a `main` y ejecutas `git merge feat/portada`, el resultado depen
 
 | Estrategia | Cuándo ocurre | Qué hace sobre el grafo | Padres del commit resultante |
 |---|---|---|---|
-| **Fast-Forward** (`--ff-only`) | `main` es ancestro directo de `feat/portada` (no hubo commits en `main`) | Mueve el puntero `main` hacia adelante sin crear commit nuevo | `1` padre (conserva el commit original de la rama) |
-| **Merge explícito** (`--no-ff` o ramas divergentes) | Ambas ramas divergieron o se fuerza con `--no-ff` | Crea un **nuevo commit de mezcla** que une ambas historias | **`2` padres** (punta previa de `main` + punta de `feat/portada`) |
+| **Fast-Forward** (`--ff-only`) | `main` es ancestro de `feat/portada` (no hubo commits en `main`) | Mueve el puntero `main` hacia adelante sin crear commit nuevo | Conserva los padres del commit existente; no crea otro |
+| **Merge explícito** (`--no-ff` o ramas divergentes) | Ambas ramas divergieron o se fuerza con `--no-ff` | Crea un **nuevo commit de mezcla** que une ambas historias cuando hay cambios por integrar | **`2` padres** (punta previa de `main` + punta de `feat/portada`) |
 | **Squash** (`--squash`) | Cuando quieres compactar varios commits experimentales en uno | Aplica los cambios en el índice de `main` para que hagas un commit ordinario | **`1` padre** (no registra `feat/portada` como segundo padre) |
 
 ### Verificar padres y base común
@@ -107,47 +107,11 @@ flowchart TD
 
 ## 7. Laboratorio real seguro paso a paso (*offline*)
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-ramas-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+### Git Bash
+Ejecuta el bloque en una subshell para aislar el directorio y la opción de detenerse ante errores.
 
-git init -b main
-if ($LASTEXITCODE -ne 0) { throw "Falló git init" }
-git config --local user.name "Estudiante"
-git config --local user.email "estudiante@ejemplo.local"
-
-Set-Content -Path "app.txt" -Value "base v1" -Encoding utf8
-git add app.txt
-git commit -m "chore: base v1"
-
-# 1. Rama con avance rápido (Fast-Forward)
-git switch -c feat/rapida
-Set-Content -Path "rapida.txt" -Value "cambio lineal" -Encoding utf8
-git add rapida.txt
-git commit -m "feat: agrega rapida.txt"
-
-git switch main
-git merge --ff-only feat/rapida
-git show -s --format=%P HEAD   # Debe mostrar 1 padre
-git branch -d feat/rapida
-
-# 2. Rama con merge explícito (--no-ff)
-git switch -c feat/integrada
-Set-Content -Path "ui.txt" -Value "modulo ui" -Encoding utf8
-git add ui.txt
-git commit -m "feat: agrega ui.txt"
-
-git switch main
-git merge --no-ff feat/integrada -m "merge: integra feat/integrada"
-git show -s --format=%P HEAD   # Debe mostrar 2 padres
-git log --oneline --graph --decorate --all
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 cd "$lab"
@@ -178,7 +142,9 @@ git commit -m "feat: agrega ui.txt"
 git switch main
 git merge --no-ff feat/integrada -m "merge: integra feat/integrada"
 git show -s --format=%P HEAD
-git log --oneline --graph --decorate --all
+git --no-pager log --oneline --graph --decorate --all
+printf 'Carpeta: %s\n' "$lab"
+)
 ```
 
 ---
@@ -197,7 +163,7 @@ git log --oneline --graph --decorate --all
 
 - **Pregunta 1:** Con `--ff-only`, `main` apunta directamente a `C` y `HEAD` tiene **1 padre** (`B`). Con `--no-ff`, se crea un commit de fusión nuevo con **2 padres** (`A` y `C`).
 - **Reto 2:** `git merge-base main feat/api` devuelve el commit inicial común (`chore: base v1`). Como `main` avanzó con `docs.txt`, ya no es ancestro directo de `feat/api` y `--ff-only` aborta sin alterar `main`.
-- **Autoevaluación 3:** `git branch nueva` solo crea el puntero sin cambiar `HEAD`; `git switch -c nueva` crea la rama y cambia a ella inmediatamente. `git branch -d` impide borrar una rama con commits no integrados, mientras `-D` fuerza su eliminación.
+- **Autoevaluación 3:** `git branch nueva` solo crea el puntero sin cambiar `HEAD`; `git switch -c nueva` crea la rama y cambia a ella inmediatamente. `git branch -d` exige que la rama esté integrada en su upstream configurado o, si no tiene upstream, en HEAD. Antes de eliminar, verifica que main contiene los commits deseados. `-D` omite esa protección.
 
 ## Práctica guiada: continuar el reto de M03
 
@@ -256,3 +222,16 @@ Utiliza el entorno temporal descrito en esta guía. Registra la predicción, com
 Fast-forward falla sin mover main. El merge normal crea un commit con dos padres si no hay conflictos. Comprueba con git show -s --format=%P HEAD. Dibuja el grafo antes y después.
 
 Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](https://git-scm.com/docs/git-merge).
+
+
+## 11. Prácticas de precisión y seguridad
+
+- `git branch nueva` crea una referencia sin cambiar la rama activa; `git switch -c nueva` crea y activa la rama. Usa `git branch --show-current` para comprobarlo.
+- `git switch --detach HEAD~1` consulta un commit anterior sin activar una rama. Si necesitas conservar commits nuevos desde ese estado, crea una rama antes de salir. Practica solo con dos commits previos en una carpeta temporal.
+- `git merge-base --is-ancestor main feature` devuelve código 0 si main es ancestro de feature, 1 si no lo es. Consulta inmediatamente `echo $?`. Otros códigos indican un error.
+- Un merge normal puede crear un commit de dos padres cuando divergen dos ramas; --no-ff también puede forzar un commit de integración cuando el avance rápido sería posible. Si ya está todo integrado, no crea otro commit.
+- Squash prepara el resultado combinado, pero no confirma ni registra un segundo padre; después de revisar el índice, confirma explícitamente. No confundas contenido equivalente con ascendencia equivalente.
+
+### Práctica de eliminación segura
+
+En un repositorio temporal crea una rama sin upstream con un commit propio. Regresa a main y comprueba que `git branch -d feature` rechaza eliminarla. Integra la rama con avance rápido y repite la eliminación; verifica el historial. No uses -D. Si aparecen conflictos, conserva el estado para M05.

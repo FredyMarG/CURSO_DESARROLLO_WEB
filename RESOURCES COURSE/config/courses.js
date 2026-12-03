@@ -1002,8 +1002,6 @@ const navigation = [
 // Expone exclusivamente datos; el motor conserva la responsabilidad de renderizar.
 // Itinerarios de actividades: datos pedagógicos independientes de la interfaz.
 const activitySequences = { git: { projects: [
-        // Proyecto avanzado con evidencias manuales de Git real.
-        // Proyecto avanzado con evidencias manuales de Git real.
         { path: 'Proyectos/Fundamentos/01-repositorio-personal/index.html', label: '01. Repositorio personal', doc: 'PRIMER REPOSITORIO.md' },
         { path: 'Proyectos/Fundamentos/09-documentacion-versionada/index.html', label: '09. Sistema de documentación versionada', doc: 'PRIMER REPOSITORIO.md' },
         { path: 'Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html', label: '10. Auditoría de un repositorio desorganizado', doc: 'PRIMER REPOSITORIO.md' },
@@ -1059,7 +1057,7 @@ const activitySequences = { git: { projects: [
         { route: 'Laboratorios/Fundamentos/02-lab-configuracion/index.html', label: 'Lab 02', icon: 'ui-lab.svg' },
         { route: 'Laboratorios/Fundamentos/03-lab-historial/index.html', label: 'Lab 03', icon: 'ui-lab.svg' },
         { route: 'Laboratorios/Fundamentos/04-lab-remotos/index.html', label: 'Lab 04', icon: 'ui-lab.svg' },
-        { route: 'Laboratorios/Intermedio/05-lab-ramas/index.html', label: 'Lab 05', icon: 'ui-lab.svg' },
+        { route: 'Laboratorios/Fundamentos/05-lab-ramas/index.html', label: 'Lab 05', icon: 'ui-lab.svg' },
         { route: 'Laboratorios/Intermedio/06-lab-conflictos/index.html', label: 'Lab 06', icon: 'ui-lab.svg' },
         { route: 'Laboratorios/Intermedio/07-lab-recuperacion/index.html', label: 'Lab 07', icon: 'ui-lab.svg' },
         { route: 'Laboratorios/Intermedio/08-lab-colaboracion/index.html', label: 'Lab 08', icon: 'ui-lab.svg' },

@@ -140,7 +140,7 @@ git branch -d feature/contacto</code></pre>
             <div class="glass-card">
                 <p class="git-slide-intro">Ocurre cuando <code>main</code> no recibió nuevos commits mientras trabajabas en tu rama. Git simplemente adelanta el puntero <code>main</code> hasta el último commit de la rama.</p>
         <pre class="code-box"><code>git switch main
-git merge feature/contacto
+git merge --ff-only feature/contacto
 # Resultado: Fast-forward (sin commit extra de merge)</code></pre>
             </div>
         </section>
@@ -260,18 +260,7 @@ git merge --no-ff feature/carrito</code></pre>
             </div>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Crea una <strong>carpeta temporal única</strong>, abre una rama aislada y compara <em>Fast-Forward</em> frente a <code>git merge --no-ff</code> inspeccionando los padres del commit:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
-$lab = Join-Path $env:TEMP ("lab-git-m04-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
-Set-Location $lab; git init -b main
-git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
-Set-Content app.txt "v1"; git add app.txt; git commit -m "chore: base"
-git switch -c feat/cabecera
-Set-Content cabecera.txt "header"; git add cabecera.txt; git commit -m "feat: cabecera"
-git switch main; git merge --no-ff feat/cabecera -m "merge: integra cabecera"
-git log --graph --oneline --all; git show -s --format="%H %P" HEAD
-
-# Git Bash / Linux / macOS (carpeta única con mktemp)
+                <pre class="code-box"><code># Git Bash / Linux / macOS (carpeta única con mktemp)
 lab=$(mktemp -d -t lab-git-m04-XXXXXX)
 cd "$lab" &amp;&amp; git init -b main
 git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"

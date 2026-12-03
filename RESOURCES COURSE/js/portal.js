@@ -195,7 +195,11 @@ function render() {
     if (cat === "ejercicios" || cat === "proyectos") {
       const position = (item) => item.studyOrder ?? (Number.parseInt(item.title, 10) || 0); // Los demás recursos conservan su orden numérico por título.
       items.sort((a, b) => {
-        return cat === 'proyectos' && a.courseId === b.courseId && window.ACADEMY_PORTAL_REGISTRY?.curricularCompare ? window.ACADEMY_PORTAL_REGISTRY.curricularCompare(a,b) : position(a) - position(b);
+        if (cat === 'proyectos') { // Agrupa primero por tecnología para conservar un orden transitivo.
+          const courseOrder = courses.findIndex(course => course.id === a.courseId) - courses.findIndex(course => course.id === b.courseId);
+          return courseOrder || window.ACADEMY_PORTAL_REGISTRY.curricularCompare(a,b); // Orden pedagógico compartido dentro de cada curso.
+        }
+        return position(a) - position(b);
       });
     }
 
