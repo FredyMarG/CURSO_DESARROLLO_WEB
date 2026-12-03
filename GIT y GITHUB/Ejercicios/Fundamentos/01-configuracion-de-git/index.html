@@ -44,7 +44,7 @@
         <p><strong>Competencia:</strong> Diagnosticar configuración efectiva.</p>
         <!-- Estado inicial evaluado por el simulador en git-exercises.js. -->
         <p>El nombre global es Ana. En repo-a se fijó Equipo A localmente. No hay configuración worktree.</p>
-        <p><strong>Pasos sugeridos:</strong> 1) Analiza la prioridad entre <code>--local</code>, <code>--global</code> y <code>--system</code>. 2) Responde cada decisión del simulador. 3) Contrasta en una carpeta temporal real con <code>git config --show-scope --show-origin --list</code> (funciona igual en PowerShell y Git Bash).</p>
+        <p><strong>Pasos sugeridos:</strong> 1) Analiza la prioridad entre <code>--local</code>, <code>--global</code> y <code>--system</code>. 2) Responde cada decisión del simulador. 3) Contrasta en una carpeta temporal real con <code>git config --show-scope --show-origin --list</code> en Git Bash.</p>
         <p>El listado puede mostrar valores de varios ámbitos. Para comprobar el valor efectivo y su procedencia en la práctica real, consulta la clave concreta con <code>git config --show-scope --show-origin --get user.name</code>.</p>
         <p>Completa todas las decisiones usando el estado de partida mostrado. Los cambios de esta práctica son simulados.</p>
         </section>
@@ -55,7 +55,7 @@
             <h2 id="reto-autonomo">Reto autónomo · Auditoría de dos entornos Git independientes</h2>
             <p><strong>Objetivo:</strong> resolver el caso con Git real en dos repositorios temporales aislados, sin modificar tu configuración <code>--global</code> ni el curso.</p>
             <p>Verifica primero <code>git --version</code> y la ruta en <code>PATH</code>. Crea dos carpetas temporales independientes (<code>entorno-personal</code> y <code>entorno-equipo</code>) inicializadas con <code>git init -b main</code>, fija identidades <code>--local</code> diferentes y comprueba el editor efectivo (<code>git var GIT_EDITOR</code>). Predice el resultado de <code>git -c user.name=Temporal config --show-scope --get user.name</code> y de <code>git config --local --get user.name</code>, y revisa si existen llaves previas en <code>~/.ssh</code> sin crear ninguna. Si la carpeta no existe, registra su ausencia.</p>
-            <p><strong>Entrega:</strong> predicción, comandos ejecutados en PowerShell o Git Bash, salida real de <code>git config --show-scope --show-origin --get user.name</code> con valores ficticios, comprobación de rama y editor, y explicación (no compartas datos personales ni credenciales). La comprobación es manual y no altera la nota del simulador.</p>
+            <p><strong>Entrega:</strong> predicción, comandos ejecutados en Git Bash, salida real de <code>git config --show-scope --show-origin --get user.name</code> con valores ficticios, comprobación de rama y editor, y explicación (no compartas datos personales ni credenciales). La comprobación es manual y no altera la nota del simulador.</p>
             <!-- details y summary revelan cada ayuda mediante un control nativo; no requieren JavaScript ni cambian la evaluación. -->
             <details>
                 <summary>Pista conceptual</summary>
@@ -63,7 +63,7 @@
             </details>
             <details>
                 <summary>Pista de herramienta</summary>
-                <p><code>Get-Command git -All</code> / <code>command -v git</code>, <code>git init -b main</code>, <code>git var GIT_EDITOR</code> y <code>git config --show-origin --show-scope --get user.name</code>.</p>
+                <p><code>command -v git</code>, <code>git init -b main</code>, <code>git var GIT_EDITOR</code> y <code>git config --show-origin --show-scope --get user.name</code>.</p>
             </details>
             <details>
                 <summary>Pista de procedimiento</summary>
