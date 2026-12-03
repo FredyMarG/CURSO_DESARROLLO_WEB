@@ -1644,3 +1644,8 @@ La ejecución 47165139028 aprobó enlaces, catálogo, sintaxis y suites de Windo
 ## 2026-12-03 · CSS M11–M14 y HTML M07/M09
 
 Integración inicial de Flexbox, Grid, formularios y diseño adaptable con guías offline, laboratorios y autoevaluación. 31 referencias originales verificadas contra el árbol (incluyen enlaces compartidos); Container Queries y Feature Queries se reservan para M19/M20. HTML refuerza semántica y estados de formularios y alternativas multimedia. Pendientes: CI y navegador, evaluación acumulativa Intermedio, actividades profundas, integración restante y M15–M24. No se declara cierre V1.0.
+
+
+## 2026-12-03 · Evaluación CSS Intermedio y auditoría de duplicados
+
+Evaluación M08–M14 incorporada con 14 preguntas, retroalimentación, almacenamiento separado y evidencia práctica manual. HTML Intermedio aclara readonly/disabled en controles compatibles con name. Auditoría por SHA de blobs HTML/CSS: 10 grupos de recursos idénticos, 13 copias redundantes candidatas (6 fuentes y 7 imágenes). Se conservan hasta verificar dependencias y autonomía de los proyectos; no se eliminan recursos educativos por coincidencia de hash. CI de 4b9b43d aprobado; nueva evaluación pendiente de pruebas. No se certifica cierre.

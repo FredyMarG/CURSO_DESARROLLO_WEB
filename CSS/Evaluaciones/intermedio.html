@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- Evaluación integral del Nivel 2 — Intermedio de CSS3 (Módulos 08 a 14). -->
+<html lang="es" data-academy-view="assessment">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evaluación de Intermedio | Curso CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="course-page" data-tech="css" data-course-id="css" data-course-route="Evaluaciones/intermedio.html">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <main class="academy-portal-main">
+        <header class="course-surface">
+            <div class="academy-topbar">
+                <span class="academy-badge">EVALUACIÓN INTEGRAL · INTERMEDIO (M08–M14)</span>
+                <nav class="academy-pill-nav" data-academy-practice-nav aria-label="Navegación de la evaluación"></nav>
+                <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="index.html">✅ Evaluaciones</a> <a class="academy-pill-btn" href="../Ejercicios/index.html">Ejercicios</a></div>
+            </div>
+            <div class="academy-hero">
+                <h1 class="academy-card-title">Evaluación de Intermedio de CSS3</h1>
+                <p class="academy-hero-lead academy-card-description">Comprueba los siete módulos de CSS. La calificación teórica no sustituye la evidencia práctica. Mínimo requerido: 80 %.</p>
+            </div>
+        </header>
+
+        <form class="course-surface" data-css-quiz="intermedio">
+            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="b" data-rationale="visibility:hidden conserva la caja; display:none elimina su participación en el flujo.">
+                <legend>1. M08 · Flujo — ¿Qué valor crea una caja de bloque que conserva su espacio aunque no sea visible?</legend>
+                <label><input type="radio" name="q1" value="a" /> display:none</label><br />
+                <label><input type="radio" name="q1" value="b" /> display:block; visibility:hidden</label><br />
+                <label><input type="radio" name="q1" value="c" /> position:absolute</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="2" data-kind="choice" data-answer="a" data-rationale="auto habilita desplazamiento cuando es necesario.">
+                <legend>2. M08 · Desbordamiento — ¿Qué valor permite desplazamiento cuando el contenido supera la caja?</legend>
+                <label><input type="radio" name="q2" value="a" /> overflow:auto</label><br />
+                <label><input type="radio" name="q2" value="b" /> overflow:clip</label><br />
+                <label><input type="radio" name="q2" value="c" /> overflow:visible</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="3" data-kind="choice" data-answer="c" data-rationale="Un ancestro posicionado establece normalmente el bloque contenedor.">
+                <legend>3. M09 · Posicionamiento — ¿Cómo se establece normalmente una referencia local para un hijo absoluto?</legend>
+                <label><input type="radio" name="q3" value="a" /> display:inline</label><br />
+                <label><input type="radio" name="q3" value="b" /> z-index:9999</label><br />
+                <label><input type="radio" name="q3" value="c" /> position:relative en el padre</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="4" data-kind="choice" data-answer="a" data-rationale="Los niveles se comparan dentro de su contexto de apilamiento.">
+                <legend>4. M09 · Apilamiento — ¿Puede un descendiente escapar del contexto de apilamiento de su padre solo aumentando z-index?</legend>
+                <label><input type="radio" name="q4" value="a" /> No</label><br />
+                <label><input type="radio" name="q4" value="b" /> Sí, siempre</label><br />
+                <label><input type="radio" name="q4" value="c" /> Solo con display:grid</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="5" data-kind="choice" data-answer="b" data-rationale="focus-visible permite conservar el foco visible para navegación con teclado.">
+                <legend>5. M10 · Accesibilidad — ¿Qué pseudoclase permite mostrar un indicador de foco cuando corresponde?</legend>
+                <label><input type="radio" name="q5" value="a" /> :hover</label><br />
+                <label><input type="radio" name="q5" value="b" /> :focus-visible</label><br />
+                <label><input type="radio" name="q5" value="c" /> ::after</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="6" data-kind="choice" data-answer="c" data-rationale="where no añade especificidad, ni siquiera por sus argumentos.">
+                <legend>6. M10 · Especificidad — ¿Qué selector funcional aporta especificidad cero?</legend>
+                <label><input type="radio" name="q6" value="a" /> :not()</label><br />
+                <label><input type="radio" name="q6" value="b" /> :is()</label><br />
+                <label><input type="radio" name="q6" value="c" /> :where()</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="7" data-kind="choice" data-answer="a" data-rationale="justify-content opera en el eje principal.">
+                <legend>7. M11 · Flexbox — ¿Qué propiedad distribuye espacio en el eje principal?</legend>
+                <label><input type="radio" name="q7" value="a" /> justify-content</label><br />
+                <label><input type="radio" name="q7" value="b" /> align-items</label><br />
+                <label><input type="radio" name="q7" value="c" /> align-self</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="8" data-kind="choice" data-answer="b" data-rationale="wrap permite generar múltiples líneas flexibles.">
+                <legend>8. M11 · Flexbox — ¿Qué declaración permite que los elementos pasen a otra línea?</legend>
+                <label><input type="radio" name="q8" value="a" /> flex-grow:1</label><br />
+                <label><input type="radio" name="q8" value="b" /> flex-wrap:wrap</label><br />
+                <label><input type="radio" name="q8" value="c" /> order:1</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="9" data-kind="choice" data-answer="c" data-rationale="minmax define un límite mínimo y máximo.">
+                <legend>9. M12 · Grid — ¿Qué función define un intervalo de tamaño para una pista?</legend>
+                <label><input type="radio" name="q9" value="a" /> calc()</label><br />
+                <label><input type="radio" name="q9" value="b" /> repeat()</label><br />
+                <label><input type="radio" name="q9" value="c" /> minmax()</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="10" data-kind="choice" data-answer="a" data-rationale="auto-fit colapsa las pistas vacías; auto-fill las mantiene.">
+                <legend>10. M12 · Grid — ¿Qué valor colapsa las pistas repetidas vacías?</legend>
+                <label><input type="radio" name="q10" value="a" /> auto-fit</label><br />
+                <label><input type="radio" name="q10" value="b" /> auto-fill</label><br />
+                <label><input type="radio" name="q10" value="c" /> dense</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="11" data-kind="choice" data-answer="b" data-rationale="accent-color conserva el comportamiento nativo del control.">
+                <legend>11. M13 · Formularios — ¿Qué propiedad cambia el acento de determinados controles nativos?</legend>
+                <label><input type="radio" name="q11" value="a" /> appearance:none</label><br />
+                <label><input type="radio" name="q11" value="b" /> accent-color</label><br />
+                <label><input type="radio" name="q11" value="c" /> font-variant</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="12" data-kind="choice" data-answer="c" data-rationale="El color no debe ser el único medio para comunicar un error.">
+                <legend>12. M13 · Validación — ¿Cuál es una forma accesible de comunicar un error?</legend>
+                <label><input type="radio" name="q12" value="a" /> Solo color rojo</label><br />
+                <label><input type="radio" name="q12" value="b" /> Eliminar el label</label><br />
+                <label><input type="radio" name="q12" value="c" /> Texto explicativo y señal visual</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="13" data-kind="choice" data-answer="a" data-rationale="Limitar el ancho y dejar altura automática mantiene la proporción.">
+                <legend>13. M14 · Responsive — ¿Qué reglas conservan la proporción de una imagen fluida?</legend>
+                <label><input type="radio" name="q13" value="a" /> max-width:100%; height:auto</label><br />
+                <label><input type="radio" name="q13" value="b" /> width:100%; height:100px siempre</label><br />
+                <label><input type="radio" name="q13" value="c" /> object-fit:fill siempre</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="14" data-kind="choice" data-answer="b" data-rationale="Los puntos de ruptura se definen por necesidades del contenido.">
+                <legend>14. M14 · Responsive — ¿Qué criterio debe orientar los puntos de ruptura?</legend>
+                <label><input type="radio" name="q14" value="a" /> El nombre comercial del teléfono</label><br />
+                <label><input type="radio" name="q14" value="b" /> El espacio necesario para el contenido</label><br />
+                <label><input type="radio" name="q14" value="c" /> La resolución de un único monitor</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+            <div class="git-flex-row" data-html-quiz-actions><button type="submit" class="nav-btn">Calificar evaluación</button></div>
+            <div class="academy-feedback" data-css-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+            <button type="reset" class="nav-btn">Reiniciar respuestas</button>
+        </form>
+        <section class="course-surface" aria-labelledby="evidencia-css-intermedio">
+            <h2 id="evidencia-css-intermedio">Evidencia práctica obligatoria</h2>
+            <p>Reutiliza el portal multimedia y de formularios construido en HTML. Aplica CSS externo sin sustituir las etiquetas semánticas.</p>
+            <ol><li>Diseña navegación flexible y una galería con Grid que se adapte al contenido.</li><li>Resuelve una insignia posicionada sin tapar texto ni controles.</li><li>Estiliza un formulario con foco visible, etiquetas y mensajes comprensibles.</li><li>Comprueba 320, 768 y 1366 píxeles, zoom al 200 %, tabulación y multimedia fluida.</li><li>Guarda el HTML, CSS, capturas y justificación de cada cambio.</li></ol>
+            <details><summary>Rúbrica y solución orientativa</summary><p>Flexbox en navegación, Grid en galería, media queries cuando el contenido lo requiera, controles nativos accesibles y orden lógico del DOM. Inspecciona el resultado y documenta los problemas resueltos. La calificación teórica no acredita por sí sola la evidencia práctica.</p></details>
+            <a class="academy-pill-btn" href="../Intermedio/14-responsive-design/index.html">Repasar Responsive Design</a>
+        </section>
+    </main>
+</body>
+</html>
