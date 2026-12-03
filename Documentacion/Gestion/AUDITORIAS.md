@@ -1318,3 +1318,12 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 ### Cierre técnico automatizado de HTML — 2026-12-02
 
 **Rol:** ChatGPT, IA auditora. Evidencia remota: [CI 46995126837](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46995126837), SHA `805925dbfeeeddbab37663eae4063a52af3dd29c`, completed/success. Frontend Windows y Ubuntu aprobados; Chrome Git 1427/1427, HTML 493/493, laboratorios HTML 18/18; cero errores de navegador y recursos faltantes. Se cierran los fallos de compatibilidad, multimedia y menú lateral. La matriz distingue actividades del estudiante de calidad del curso. Pendientes exclusivamente Narrador/NVDA y publicación real con URL y SHA; no se afirma ejecución de estas comprobaciones. Este registro documental no modifica código educativo ni pruebas.
+
+### Verificación de despliegue en GitHub Pages (`HTML-A05`) — 2026-12-02
+
+**Rol:** IA ejecutora técnica.
+
+- **URL pública:** `https://fredymarg.github.io/CURSO_DESARROLLO_WEB/`
+- **SHA desplegado y flujo:** `b411baf5c6c3464d84b531d7e6050b57118db65c`, ejecución [47001433167](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47001433167) (`Despliegue en GitHub Pages`, `.github/workflows/pages.yml` con `lfs: true`), `completed / success`.
+- **Comprobación real por HTTPS (`200 OK`, `0` errores `404`):** `index.html` (`9.637` B), `HTML/index.html` (`12.919` B), `HTML/Documentacion/index.html` (`2.565` B), `docs-data.js` (`64.651` B), `RESOURCES%20COURSE/css/academy.css` (`811.965` B), `RESOURCES%20COURSE/js/academy.js` (`78.523` B), las `4` páginas de `HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/` (`index.html`, `catalogo.html`, `multimedia.html`, `inscripcion.html`), `flores.mp4` (`1.128.375` bytes reales Git LFS, `video/mp4`), `dos-tonos.wav` (`32.044` bytes, `audio/wav`) y `flores-es.vtt` (`63` bytes, `text/vtt`).
+- **Pendiente físico restante:** audición real con Narrador de Windows / NVDA por el propietario.
