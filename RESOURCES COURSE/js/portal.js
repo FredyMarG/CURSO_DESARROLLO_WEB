@@ -293,11 +293,10 @@ function render() {
         sec.append(divider, buildGrid(group)); // Añade el divisor y su cuadrícula.
       });
     } else {
-      // Separa el cierre práctico de los módulos sin duplicar el registro de recursos.
-      const exhibitions = items.filter(item => item.kind === "exhibition"); // Accesos a portafolios del curso.
-      const learning = items.filter(item => item.kind !== "exhibition"); // Conserva módulos y laboratorios en su orden original.
-      if (learning.length) sec.appendChild(buildGrid(learning)); // Mantiene la cuadrícula de aprendizaje.
-      if (exhibitions.length) sec.appendChild(buildGrid(exhibitions)); // Coloca la exhibición después del último recurso, incluidos laboratorios.
+      // Conserva una sola cuadrícula por tecnología para que laboratorio y exhibición queden contiguos.
+      const exhibitions = items.filter(item => item.kind === "exhibition"); // Identifica los portafolios del curso.
+      const learning = items.filter(item => item.kind !== "exhibition"); // Respeta el orden de los módulos y laboratorios.
+      sec.appendChild(buildGrid([...learning, ...exhibitions])); // Añade la exhibición como última tarjeta de la misma cuadrícula adaptable.
     }
     // Añadimos la sección al fragmento principal
     // Solo se llega aquí cuando la categoría contiene resultados visibles.
