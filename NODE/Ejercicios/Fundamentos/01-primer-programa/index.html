@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Primera práctica real de Node.js con la interfaz universal. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>01. Primer programa | Node.js</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Ejercicios/Fundamentos/01-primer-programa/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 01 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>01. Primer programa de Node.js</h1>
+            <p class="academy-practice-description">Después de M03 · Ejecuta JavaScript fuera del navegador.</p>
+            <a class="academy-pill-btn" href="../../../Fundamentos/03.%20Instalacion/index.html">M03 · Instalación</a>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Enunciado y comprobación">
+            <article class="academy-card-panel">
+                <h2>Objetivo y requisitos</h2><p>Necesitas Node.js instalado, VS Code y PowerShell. No necesitas conexión.</p>
+                <ol><li>Crea una carpeta y un archivo hola.js.</li><li>Declara una constante nombre.</li><li>Muestra un saludo con console.log.</li><li>Desde la carpeta, ejecuta node hola.js.</li><li>Cambia el nombre y repite la ejecución.</li></ol>
+                <h3>Resultado esperado</h3><pre class="code-block"><code>Hola, estudiante</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Pistas y solución</h2>
+                <div class="academy-hints-list">
+                    <details><summary>Nivel 1 · Concepto</summary><p>Node.js ejecuta JavaScript sin un documento HTML.</p></details>
+                    <details><summary>Nivel 2 · Herramienta</summary><p>Abre una terminal en la carpeta del archivo.</p></details>
+                    <details><summary>Nivel 3 · Procedimiento</summary><p>Usa const para el texto y console.log para mostrarlo.</p></details>
+                    <details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>const nombre = "estudiante"; // Guarda el nombre que mostraremos.
+console.log("Hola, " + nombre); // Imprime el saludo en la terminal.</code></pre><p>Ejecuta node hola.js. Si no encuentra el archivo, revisa el directorio con Get-Location.</p></details>
+                </div>
+                <h3>Evidencia</h3><p>Conserva hola.js, dos ejecuciones con nombres distintos y una explicación de lo que hace Node.js.</p>
+            </article>
+        </section>
+        <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Guía de ejercicios</a><a class="academy-pill-btn" href="../../../Laboratorios/Fundamentos/01-entorno-y-cli/index.html">Laboratorio 01 · Entorno y CLI</a></nav>
+    </main>
+</body>
+</html>
