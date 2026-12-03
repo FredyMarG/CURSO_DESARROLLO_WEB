@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Proyecto de terminal; usa el motor y los estilos compartidos. -->
+<html lang="es" data-academy-view="practice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Sistema de documentación versionada | Git y GitHub</title>
+<link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body data-global-activity-nav class="git-course-page academy-practice-ui jr-unified" data-tech="git">
+<main class="git-practice">
+<header class="jr-top-nav">
+<span class="jr-nav-badge">GIT Y GITHUB · 09</span>
+<nav class="jr-nav-right academy-practice-menu" data-academy-practice-nav aria-label="Navegación superior"></nav>
+</header>
+<section class="jr-hero">
+<span class="jr-hero-badge">GIT Y GITHUB · FUNDAMENTOS · 09</span>
+<h1>09 · Sistema de documentación versionada</h1><p class="jr-hero-description">Construye un manual con commits atómicos y borradores excluidos.</p>
+<p>Prerrequisitos: M01 y <a href="../../../Fundamentos/02-primer-repositorio-y-commits/index.html">M02</a>. Git Bash, datos ficticios, carpeta temporal nueva. Sin programación.</p>
+</section>
+<section class="academy-card-panel"><h2>Construcción guiada</h2>
+<p>Consulta la <a href="documentacion/01-guia-construccion.md">guía completa</a> para preparar el entorno y ejecutar cada orden por separado.</p>
+<details><summary>Escenario inicial</summary><pre><code>printf 'Manual de bienvenida\n' &gt; README.md
+printf 'Instalación inicial\n' &gt; instalacion.txt
+printf '*.tmp\n' &gt; .gitignore
+printf 'Borrador ficticio\n' &gt; notas.tmp
+git add -- README.md instalacion.txt .gitignore
+git commit -m "docs: inicia manual"</code></pre></details>
+<details><summary>Solución guiada</summary><pre><code>printf 'Objetivo del manual\n' &gt;&gt; README.md
+printf 'Verifica la instalación\n' &gt;&gt; instalacion.txt
+git add -- README.md
+git --no-pager diff --staged
+git commit -m "docs: explica objetivo"
+git add -- instalacion.txt
+git --no-pager diff --staged
+git commit -m "docs: amplía instalación"
+git status --short --ignored
+git --no-pager log --oneline</code></pre></details>
+<h2>Modalidad semiguiada</h2><p>Crea un manual con dos archivos, una regla de exclusión y tres commits con propósitos diferentes. Decide rutas y mensajes.</p>
+<h2>Modalidad autónoma</h2><p>Un equipo solicita actualizar dos documentos existentes y mantener un borrador privado ficticio. Entrega un historial legible, dos mejoras independientes y evidencia de exclusión.</p>
+<details><summary>Solución razonada</summary><p>Prepara cada documento por separado, revisa diff --staged antes de cada commit y verifica el contenido y el borrador al finalizar.</p></details>
+</section>
+<section class="academy-card-panel"><h2>Rúbrica y evidencias</h2><ul><li><strong>Tres commits con propósitos separados:</strong> git log --oneline muestra tres revisiones; git show --stat HEAD y HEAD~1 muestran cambios independientes.</li><li><strong>Borrador excluido:</strong> notas.tmp existe físicamente, git ls-files -- notas.tmp no imprime rutas y status --ignored muestra !!.</li><li><strong>Contenido verificable:</strong> git show HEAD:README.md y git show HEAD:instalacion.txt contienen las mejoras.</li><li><strong>Índice y disco coherentes:</strong> git status --short no muestra cambios pendientes no ignorados.</li></ul><p><a href="rubrica.json">Rúbrica completa</a> · <a href="../../index.html">Exhibición de proyectos</a></p></section>
+</main>
+</body>
+</html>
