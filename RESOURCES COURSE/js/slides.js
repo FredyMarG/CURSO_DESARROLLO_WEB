@@ -31,6 +31,19 @@
     // Bandera booleana que indica si los efectos de audio están activados
     let soundEnabled = true;
 
+    // Monta los botones compartidos antes de resolver sus IDs y registrar eventos.
+    // El marcador es optativo: las páginas antiguas conservan sus controles estáticos.
+    const sharedActions = document.querySelector('[data-academy-slide-actions]'); // Localiza el punto de montaje de la plantilla.
+    if (sharedActions) { // Solo interviene en módulos migrados explícitamente.
+        // HTML constante del repositorio: no incorpora entradas externas ni del estudiante.
+        sharedActions.insertAdjacentHTML('afterend', `<button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>`); // Inserta los controles con sus IDs históricos.
+        sharedActions.remove(); // Retira el marcador para evitar montajes repetidos.
+    }
+
     // --- Referencias a elementos del DOM de la barra superior y controles ---
     // Barra de relleno que refleja el porcentaje de avance
     const progressBar = document.getElementById('progressBar');
