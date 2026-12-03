@@ -435,7 +435,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     if (courseId === "js") {
         body.dataset.courseRoute = currentRoute; // Declara la ruta resuelta para estilos y diagnósticos.
         const html = document.documentElement;
-        const scopes = new Set((html.dataset.academyView || "").split(/\\s+/).filter(Boolean));
+        const scopes = new Set((html.dataset.academyView || "").split(/\s+/).filter(Boolean));
         scopes.add("ejercicio-template"); // Reutiliza la infraestructura de la barra, sin cambiar el DOM del simulador.
         html.dataset.academyView = [...scopes].join(" ");
         if (!document.querySelector("[data-academy-practice-nav]")) {

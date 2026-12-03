@@ -1368,7 +1368,7 @@ const jsEntries = category => resources.filter(item => item.courseId === 'js' &&
 activitySequences.js = {
     activities: { indexRoute:'Ejercicios/index.html', indexLabel:'Índice de ejercicios', items:jsEntries('ejercicios') },
     projects: { indexRoute:'Proyectos/index.html', indexLabel:'Índice de proyectos', items:jsEntries('proyectos') },
-    laboratories: { indexRoute:'Laboratorios/index.html', indexLabel:'Índice de laboratorios', items:resources.filter(item => item.courseId === 'js' && /^JAVASCRIPT\\/Laboratorios\\/.+\\/index\\.html$/.test(item.href)).sort((a,b)=>a.studyOrder-b.studyOrder).map(item=>({route:item.href.slice('JAVASCRIPT/'.length),label:item.title,icon:'ui-lab.svg'})) }
+    laboratories: { indexRoute:'Laboratorios/index.html', indexLabel:'Índice de laboratorios', items:resources.filter(item => item.courseId === 'js' && item.href.startsWith('JAVASCRIPT/Laboratorios/') && item.studyOrder && item.href.endsWith('/index.html')).sort((a,b)=>a.studyOrder-b.studyOrder).map(item=>({route:item.href.slice('JAVASCRIPT/'.length),label:item.title,icon:'ui-lab.svg'})) }
 };
 // Equivalencias históricas para restaurar avances sin perder datos.
 const legacyRoutes = { git: {
