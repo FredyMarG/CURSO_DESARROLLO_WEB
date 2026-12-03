@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Continuación de la refactorización compartida (2026-12-03)
+
+Línea base local y remota `c2235ee`. El commit `bd9396d` comparte los controles de los módulos, los índices de documentación y la paleta del lector y el portal. El inventario reproduce 447 apariciones de cuerpos CSS repetidos. Se consolidaron siete redundancias de reglas y se retiraron dos adaptadores de índices sustituidos. Chrome, Edge y Firefox aprobaron 2.611 comprobaciones cada uno. Sigue abierta la comprobación manual con lector de pantalla y el cotejo del recuento original de 526. [Evidencia](AUDITORIAS.md#h-20261203-ref-02--estructuras-coincidencias-y-temas-de-la-plantilla)
+
 ## Refactorización compartida de Git y HTML (2026-12-03)
 
 Línea base de `main` confirmada con GitHub en `babd039`, con 300 archivos y árbol inicial limpio. En el árbol de trabajo se consolidaron siete familias de `academy.css`, la selección de texto para copia manual y el analizador Markdown. La refactorización integral sigue abierta para la revisión manual de accesibilidad e interacción. [AUDITORIAS.md](AUDITORIAS.md#h-20261203-ref--infraestructura-compartida-de-git-y-html) · [TAREAS.md](TAREAS.md#h-20261203-ref--refactorización-compartida).

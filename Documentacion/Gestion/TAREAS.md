@@ -1,5 +1,15 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-REF-02 — Coincidencias, módulos y temas
+
+- [x] REF2-01. Inventariar las coincidencias CSS reproducibles y consolidar las redundancias verificadas. Conservar la diferencia entre el recuento obtenido y la cifra 526 citada.
+- [x] REF2-02. Revisar los 28 módulos, compartir sus controles y consolidar las funciones de documentación, desplazamiento, filtros y tarjetas identificadas.
+- [x] REF2-03. Revisar dependencias, retirar adaptadores sustituidos, actualizar las rutas de prueba y comprobar la herencia de temas del registro.
+- [x] Ejecutar las suites de Node y los recorridos de Chrome, Edge y Firefox en siete anchos. Comparar los componentes con la revisión anterior y abrir las vistas principales sin red.
+- [ ] Revisar manualmente los estados interactivos con un lector de pantalla y obtener la lista o el método original de los 526 fragmentos para cotejar cualquier diferencia de alcance.
+
+[Inventario y pruebas del lote](AUDITORIAS.md#h-20261203-ref-02--estructuras-coincidencias-y-temas-de-la-plantilla)
+
 ## H-20261203-REF — Refactorización compartida
 
 - [x] REF-01. Consolidar las siete familias CSS medidas, con pruebas de cascada y evidencia en Chrome y Edge.

@@ -1,5 +1,42 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-REF-02 — Estructuras, coincidencias y temas de la plantilla
+
+**Roles:** IA técnica, ejecutora y auditora. **Línea base:** `c2235eec03d255dec61cde90f76f22e6ecf5fd4d`, árbol limpio en `main` y SHA confirmado con GitHub. Se conserva el Estándar Maestro V1.0.
+
+### REF2-01. Clasificación de CSS
+
+Se recorrieron las reglas de `academy.css` con PostCSS. La firma usa propiedad, valor e importancia en orden, sin comentarios. Se contaron las apariciones de cada firma que aparece más de una vez entre las 1.575 reglas con solo declaraciones. Esta definición produce 447 apariciones en 145 grupos. Normalizar espacios produce el mismo recuento. Ignorar también el orden produce 460 en 148 grupos y el CSSOM inicial de Chrome produce 449. No se encontró en el repositorio la definición, informe o lista que explique la cifra 526. Los recuentos miden apariciones, incluidas las primeras de cada grupo.
+
+| Clase excluyente | Apariciones | Evidencia y decisión |
+| --- | ---: | --- |
+| Misma firma, selector y ámbito con un ejemplar equivalente posterior | 3 | `academy.css` original, líneas 9345, 9362 y 9370. Se retiró el primer juego de cajas internas de resultados. |
+| Reglas contiguas con igual cuerpo | 4 | Líneas 3167, 4116, 9333 y 12412. Se unieron listas de selectores de iconos, paneles, resultados vacíos y superficies en su posición original. |
+| Misma declaración con otros selectores en el mismo ámbito | 31 | Incluye estados de interacción, marcadores de listas, variantes de mensajes y reglas separadas por declaraciones intermedias. Se conservaron los casos sin prueba suficiente de que puedan moverse. |
+| Firma compartida entre ámbitos distintos | 409 | Incluye vistas, consultas de tamaño y movimiento reducido. La igualdad literal de las declaraciones no demuestra que los ámbitos tengan la misma cascada o responsabilidad. |
+
+### REF2-02. Estructura de módulos y JavaScript
+
+- Se analizaron las etiquetas, clases, IDs y dependencias de 13 módulos Git y 15 HTML. Comparten fondos, cabecera, contenido de diapositivas y motor. `slides.js` ahora monta los controles inferiores y el mapa de diapositivas desde un único marcador, también en `templates/module.html`. Se mantienen la ayuda de atajos de Git, la variante existente de HTML, los IDs y la práctica declarativa propia de Git. Se conectó el cierre visible del mapa en HTML y se marcaron los fondos decorativos para tecnologías de asistencia.
+- Se analizaron 1.292 nodos de función y 140 registros explícitos de eventos en el JavaScript rastreado, incluidas las pruebas. La firma de parámetros y tokens del cuerpo reprodujo 18 grupos de coincidencias. Se consolidaron la construcción de tarjetas de laboratorio y quiz en `academy.js`, la selección inicial de filtros en `portal.js` y el desplazamiento al inicio del portal y los lectores en `js/scroll-controls.js`. El botón oculto sale de la secuencia de tabulación y el movimiento respeta la preferencia del sistema. Se conservaron las coincidencias de pruebas y las operaciones específicas de simuladores.
+- `documentation.js` deriva los índices de guías del registro a partir de `data-course-id`. El centro Git declara su renderizador de diagramas. `docs-data.js` y los apuntes siguen en el curso y la plantilla conserva su muestra autónoma. Se retiraron `GIT y GITHUB/Documentacion/docs-index.js` y `HTML/Documentacion/docs-index.js` después de identificar y actualizar sus únicos consumidores activos. Sus referencias históricas en gestión documentan el estado anterior.
+
+### REF2-03. Recursos, colores y pruebas
+
+- Se recorrieron 302 archivos rastreados y se agruparon todos por SHA-256. No hubo duplicados de archivo completo. Se buscaron consumidores textuales para 62 recursos JS, CSS, fuentes, iconos y medios, y se contrastó la carga de las vistas visitadas. Una coincidencia en texto histórico no basta para acreditar uso en ejecución. Además de los dos adaptadores, se encontraron tres rutas de plantilla desactualizadas en `scripts/fixtures/portal-registry.js`. Ahora apuntan a las plantillas publicadas. El examen no descarta un consumidor dinámico o externo para cada archivo.
+- La hoja común aporta los colores para el lector, los controles clásicos, los filtros, el menú y los halos del portal. El lector Git conserva su cian secundario y el portal conserva la variante verde de Node. El identificador del curso en el registro puede diferir del tema, como prueba la fixture temporal con paleta CSS. Los colores de resultado, nivel y simulación conservan su función pedagógica.
+- El recorrido compara el estado actual con una copia local completa de la línea base si se indica `ACADEMY_REFERENCE_ROOT`. Este modo conserva el JavaScript de cada revisión. La opción `ACADEMY_REFERENCE_CSS` sigue disponible para cambios exclusivamente de hoja.
+- Los cambios abarcan los 28 HTML de módulo, los dos lectores, el portal, las plantillas de módulo y documentación, `academy.css`, los controladores `academy.js`, `slides.js`, `portal.js`, `documentation.js` y las pruebas. Se añadió `scroll-controls.js`. Se retiraron únicamente los dos adaptadores ya sustituidos.
+
+### Validación del commit `bd9396d`
+
+- Chrome, Edge y Firefox aprobaron 2.611 comprobaciones cada uno, incluidas 105 comparaciones de estilos frente a una copia completa de `c2235ee`. Anchos: 320, 375, 390, 768, 1024, 1366 y 1920 px. Cero excepciones de navegador y cero recursos locales faltantes. El CSSOM de Chromium pasó de 1.684 a 1.672 reglas y de 1.907 a 1.872 selectores.
+- En `file://` con red desconectada se verificaron 35 comparaciones de portal, dos lectores y dos módulos por navegador. El botón Subir quedó fuera del recorrido cuando estaba oculto y volvió al inicio en el portal y los dos lectores.
+- Academia, validadores, progreso y cursos: 59 pruebas aprobadas. Laboratorios Git: 46 aprobadas en repositorios temporales. Laboratorios HTML: 18 aprobadas, incluida la repetición final de foco, teclado y árbol AX en Chrome.
+- Enlaces: 2.019 comprobaciones sin errores ni advertencias. Catálogo: 84 entradas válidas. Sintaxis: 54 JavaScript y 17 JSON válidos. `git diff --check` sin errores.
+- Durante la ejecución se detectó que el paquete HTML expone el manifiesto con forma de objeto, mientras el lector espera una lista. El lector final prioriza el registro cuando se declara un curso y conserva el índice explícito para la muestra. La comparación de solo CSS mezclaba la hoja anterior con el JavaScript nuevo. El cotejo final usó versiones completas y evitó medir transiciones de tamaño.
+- Queda pendiente la sesión manual con lector de pantalla y el cotejo con el método original de las 526 coincidencias.
+
 ## H-20261203-REF — Infraestructura compartida de Git y HTML
 
 **Roles:** IA técnica, ejecutora y auditora. Fecha 2026-12-03. Línea base `babd0395bc913822827c6be03fb034e6752339ad` en `main`, confirmada con GitHub. El árbol estaba limpio y avanzó desde `0bee56e` por fast-forward de seis commits.
