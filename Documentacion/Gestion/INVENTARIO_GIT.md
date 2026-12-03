@@ -260,3 +260,20 @@ Revisión focal, no certificación exhaustiva de H-081.
 > El controlador de reanudación `git-recorrido.js` se retira tras migrar sus 15 consumidores. Las equivalencias históricas residen en `config/courses.js` y la compatibilidad del progreso en `js/academy.js`.
 
 > El controlador de práctica guiada `git-lesson.js` se retira tras migrar los 13 módulos. Los escenarios permanecen en `config/courses.js` y el motor en `js/academy.js`.
+
+
+## Recursos complementarios M02 — 2026-12-03
+
+| Archivo | Responsabilidad y evidencia | Comprobación actual por archivo |
+|---|---|---|
+| `GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html` | Práctica complementaria M02, interfaz compartida | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html` | Práctica complementaria M02, interfaz compartida | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html` | Práctica complementaria M02, interfaz compartida | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/26-repositorio-desordenado/index.html` | Práctica complementaria M02, interfaz compartida | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html` | Práctica complementaria M02, interfaz compartida | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/index.html` | Práctica complementaria M02, interfaz compartida | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/documentacion/01-guia-construccion.md` | Práctica complementaria M02, guía de construcción | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/rubrica.json` | Práctica complementaria M02, criterios y evidencia | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html` | Práctica complementaria M02, interfaz compartida | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/documentacion/01-guia-construccion.md` | Práctica complementaria M02, guía de construcción | Implementado; verificación CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/rubrica.json` | Práctica complementaria M02, criterios y evidencia | Implementado; verificación CI pendiente |
