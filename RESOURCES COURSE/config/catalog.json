@@ -161,7 +161,7 @@
       "ramas y merge"
     ],
     "prerequisites": [
-      "git-doc-primer repositorio"
+      "git-doc-remotos y github"
     ],
     "difficulty": "Intermedio",
     "duration": "20 min",
@@ -580,9 +580,9 @@
       "elegir los extremos de una comparación"
     ],
     "prerequisites": [
-      "git-doc-pull requests"
+      "git-doc-ramas y merge"
     ],
-    "difficulty": "Intermedio",
+    "difficulty": "Básico",
     "duration": "14 min",
     "offline": true,
     "version": "1.0.0"
@@ -1825,6 +1825,158 @@
     ],
     "prerequisites": [
       "git-doc-remotos y github"
+    ],
+    "difficulty": "Básico",
+    "duration": "45 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-33-administracion-de-ramas",
+    "title": "06A. Creación y administración de ramas",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/33-administracion-de-ramas/index.html",
+    "topics": [
+      "git",
+      "ramas",
+      "merge"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-34-inspector-de-head",
+    "title": "06B. Inspector de HEAD",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/34-inspector-de-head/index.html",
+    "topics": [
+      "git",
+      "ramas",
+      "merge"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-35-prediccion-de-grafos",
+    "title": "06C. Predicción de grafos",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/35-prediccion-de-grafos/index.html",
+    "topics": [
+      "git",
+      "ramas",
+      "merge"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-36-integracion-fast-forward",
+    "title": "06D. Integración Fast-Forward",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/36-integracion-fast-forward/index.html",
+    "topics": [
+      "git",
+      "ramas",
+      "merge"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-37-integracion-divergente",
+    "title": "06E. Integración de ramas divergentes",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/37-integracion-divergente/index.html",
+    "topics": [
+      "git",
+      "ramas",
+      "merge"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-38-eliminacion-segura-de-ramas",
+    "title": "06F. Eliminación segura de ramas",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html",
+    "topics": [
+      "git",
+      "ramas",
+      "merge"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-13-gestor-de-ramas",
+    "title": "13. Gestor de ramas de desarrollo",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/index.html",
+    "topics": [
+      "git",
+      "ramas",
+      "merge"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
+    ],
+    "difficulty": "Básico",
+    "duration": "45 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-14-integracion-de-versiones",
+    "title": "14. Laboratorio de integración de versiones",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/index.html",
+    "topics": [
+      "git",
+      "ramas",
+      "merge"
+    ],
+    "prerequisites": [
+      "git-doc-ramas y merge"
     ],
     "difficulty": "Básico",
     "duration": "45 min",

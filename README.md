@@ -5,7 +5,7 @@ Academia autodidacta progresiva. **Git y GitHub** es el curso de referencia apro
 ## Cursos activos
 
 - [Portal principal](index.html).
-- [Git y GitHub](GIT%20y%20GITHUB/index.html): 13 módulos, 13 guías, 32 ejercicios, 12 proyectos, 12 laboratorios y 3 evaluaciones de nivel.
+- [Git y GitHub](GIT%20y%20GITHUB/index.html): 13 módulos, 13 guías, 38 ejercicios, 14 proyectos, 12 laboratorios y 3 evaluaciones de nivel.
 - [HTML5 Semántico y Accesible](HTML/index.html): 15 módulos, 15 guías, 15 ejercicios, 15 laboratorios, 4 proyectos (incluido Proyecto Integrador Final) y 3 evaluaciones de nivel.
 - [Documentación Git](GIT%20y%20GITHUB/Documentacion/index.html) · [Documentación HTML5](HTML/Documentacion/index.html).
 

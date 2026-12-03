@@ -26,8 +26,8 @@
 
   // Las bitácoras se guardan con sus claves y formato originales. Sus simuladores reproducen de nuevo cada acción al cargar.
   const gitStorageRules = [
-    [/^curso_git_ficha_v1_(?:[1-9]\d?|fundamentos|intermedio|final|m02-(?:estados|atomicos|instantaneas|desorden|rastreo)|m03-05[a-e])$/, value => value === "completado"],
-    [/^academy_project_evidence_v1_p(?:09|10|11|12)$/, value => { // Respalda evidencias de los proyectos locales conocidos.
+    [/^curso_git_ficha_v1_(?:[1-9]\d?|fundamentos|intermedio|final|m02-(?:estados|atomicos|instantaneas|desorden|rastreo)|m03-05[a-e]|m04-06[a-f])$/, value => value === "completado"],
+    [/^academy_project_evidence_v1_p(?:09|10|11|12|13|14)$/, value => { // Respalda evidencias de los proyectos locales conocidos.
       try { const data = JSON.parse(value); return isRecord(data) && Array.isArray(data.checked) && data.checked.length <= 4 && data.checked.every(id => /^criterio-[1-4]$/.test(id)) && typeof data.notes === 'string' && data.notes.length <= 12000; } catch { return false; } // Rechaza formatos ajenos.
     }],
     [/^curso_git_rescate_v1_(?:stash|reset|revert)$/, value => value === "completado"],

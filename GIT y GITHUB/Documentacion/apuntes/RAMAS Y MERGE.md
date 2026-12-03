@@ -235,3 +235,16 @@ Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](h
 ### Práctica de eliminación segura
 
 En un repositorio temporal crea una rama sin upstream con un commit propio. Regresa a main y comprueba que `git branch -d feature` rechaza eliminarla. Integra la rama con avance rápido y repite la eliminación; verifica el historial. No uses -D. Si aparecen conflictos, conserva el estado para M05.
+
+
+## 12. Prácticas complementarias de M04
+
+- [06A. Creación y administración de ramas](../../Ejercicios/Fundamentos/33-administracion-de-ramas/index.html)
+- [06B. Inspector de HEAD](../../Ejercicios/Fundamentos/34-inspector-de-head/index.html)
+- [06C. Predicción de grafos](../../Ejercicios/Fundamentos/35-prediccion-de-grafos/index.html)
+- [06D. Integración Fast-Forward](../../Ejercicios/Fundamentos/36-integracion-fast-forward/index.html)
+- [06E. Integración de ramas divergentes](../../Ejercicios/Fundamentos/37-integracion-divergente/index.html)
+- [06F. Eliminación segura de ramas](../../Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html)
+
+- [Proyecto 13 · Gestor de ramas de desarrollo](../../Proyectos/Fundamentos/13-gestor-de-ramas/index.html)
+- [Proyecto 14 · Laboratorio de integración de versiones](../../Proyectos/Fundamentos/14-integracion-de-versiones/index.html)

@@ -248,7 +248,7 @@
         "git blame"
       ],
       [
-        "Comparación al proponer un PR sobre origin/main",
+        "Comparación de HEAD frente a la base común con origin/main",
         "select",
         "git diff origin/main...HEAD",
         "git diff --cached",
@@ -811,6 +811,183 @@
         "variant": "Analiza cuatro situaciones ficticias: URL equivocada, repositorio privado sin permiso, credencial caducada y autoría incorrecta. Para la parte local inspecciona remote -v y config --local. La práctica real de GitHub es opcional, en repositorio privado propio y sin compartir secretos."
     }
 });
+    // Casos de M04 con progreso independiente.
+    Object.assign(cases, {
+    "m04-06a": {
+        "hint": "Crea referencias y cambia de rama sin confundir sus punteros.",
+        "fields": [
+            [
+                "Crea docs sin cambiar de rama",
+                "text",
+                "git branch docs"
+            ],
+            [
+                "Consulta la rama activa",
+                "text",
+                "git branch --show-current"
+            ],
+            [
+                "Crea y activa feature",
+                "text",
+                "git switch -c feature"
+            ],
+            [
+                "Tras confirmar en docs, la punta de main",
+                "select",
+                "Permanece igual",
+                "Avanza automáticamente"
+            ]
+        ],
+        "solution": "branch crea una referencia; switch cambia HEAD y el árbol cuando es compatible. Solo avanza la rama activa.",
+        "variant": "Desde un commit base crea docs con git branch; verifica que sigues en main. Cambia a docs, confirma una mejora y vuelve a main. Compara las puntas."
+    },
+    "m04-06b": {
+        "hint": "Distingue una rama activa de HEAD separado.",
+        "fields": [
+            [
+                "Consulta una revisión anterior sin activar rama",
+                "text",
+                "git switch --detach HEAD~1"
+            ],
+            [
+                "En detached HEAD, branch --show-current devuelve",
+                "select",
+                "Vacío",
+                "main"
+            ],
+            [
+                "Crea una rama que conserve la revisión consultada",
+                "text",
+                "git switch -c consulta"
+            ],
+            [
+                "¿Se mueve main al consultar otra revisión?",
+                "select",
+                "No",
+                "Sí"
+            ]
+        ],
+        "solution": "HEAD separado apunta directamente al commit. Crear una rama conserva una referencia; main no cambia.",
+        "variant": "Crea dos commits; anota main, consulta HEAD~1 sin rama y verifica que no hay nombre activo. Crea consulta desde esa revisión y vuelve a main."
+    },
+    "m04-06c": {
+        "hint": "Identifica puntas y ancestros antes de integrar.",
+        "fields": [
+            [
+                "Consulta el ancestro común",
+                "text",
+                "git merge-base main feature"
+            ],
+            [
+                "Visualiza todas las ramas en el grafo",
+                "text",
+                "git log --graph --oneline --all",
+                "git log --oneline --graph --all"
+            ],
+            [
+                "Si B y C son hijos distintos de A, el ancestro común es",
+                "select",
+                "A",
+                "B",
+                "C"
+            ],
+            [
+                "¿Es posible avance rápido de B a C?",
+                "select",
+                "No",
+                "Sí"
+            ]
+        ],
+        "solution": "Las puntas divergen desde A; el avance rápido exige ascendencia, no solo una base común.",
+        "variant": "Desde A crea B en main y C en feature con archivos distintos. Dibuja las dos rutas y comprueba el ancestro común."
+    },
+    "m04-06d": {
+        "hint": "Comprueba cuándo una referencia puede avanzar sin crear otro commit.",
+        "fields": [
+            [
+                "Comprueba si main es ancestro de feature",
+                "text",
+                "git merge-base --is-ancestor main feature"
+            ],
+            [
+                "Integra exclusivamente por avance rápido",
+                "text",
+                "git merge --ff-only feature"
+            ],
+            [
+                "HEAD final coincide con",
+                "select",
+                "La punta previa de feature",
+                "La base inicial",
+                "Un commit nuevo"
+            ],
+            [
+                "Nuevos commits creados por el avance rápido",
+                "number",
+                "0"
+            ]
+        ],
+        "solution": "El avance rápido mueve main al commit existente; no crea otro commit.",
+        "variant": "Crea un commit en feature sin modificar main, integra con --ff-only y compara las puntas y el número de commits."
+    },
+    "m04-06e": {
+        "hint": "Conserva los dos historiales y comprueba los padres.",
+        "fields": [
+            [
+                "Tras rechazar --ff-only, HEAD",
+                "select",
+                "Permanece igual",
+                "Avanza a feature"
+            ],
+            [
+                "Integra las puntas sin abrir editor de mensaje",
+                "text",
+                "git merge --no-edit feature"
+            ],
+            [
+                "Consulta los padres",
+                "text",
+                "git show -s --format=%P HEAD"
+            ],
+            [
+                "Número de padres del merge de dos ramas divergentes sin conflicto",
+                "number",
+                "2"
+            ]
+        ],
+        "solution": "El rechazo preserva HEAD. La fusión exitosa conserva ambos aportes y registra las dos puntas como padres.",
+        "variant": "Crea dos aportes en archivos distintos; intenta --ff-only, registra el rechazo esperado, integra y verifica los padres."
+    },
+    "m04-06f": {
+        "hint": "Comprueba ascendencia antes de borrar referencias.",
+        "fields": [
+            [
+                "Comprueba que feature está contenida en main",
+                "text",
+                "git merge-base --is-ancestor feature main"
+            ],
+            [
+                "Elimina una rama integrada",
+                "text",
+                "git branch -d feature"
+            ],
+            [
+                "Antes de integrar, -d en este escenario",
+                "select",
+                "Rechaza la eliminación",
+                "Borra siempre"
+            ],
+            [
+                "Al borrar una rama integrada, sus commits alcanzables desde main",
+                "select",
+                "Permanecen accesibles",
+                "Desaparecen"
+            ]
+        ],
+        "solution": "Con rama sin upstream, -d comprueba integración en HEAD. Verifica ascendencia desde main; nunca uses -D en la práctica.",
+        "variant": "Crea feature sin upstream con un commit propio. Regresa a main, comprueba el rechazo de branch -d, integra y elimina de forma segura."
+    }
+});
     // Asocia el caso integrador a final, que es el identificador de la página y de su progreso persistido.
     cases.final = {
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
@@ -842,6 +1019,12 @@
 
     // Cada clave de ficha conserva sus dos ayudas intermedias separadas del diagnóstico y del solucionario.
     const steps = {
+        'm04-06a': ['Predice las referencias.', 'Verifica el grafo, SHA y estado real.'],
+        'm04-06b': ['Predice las referencias.', 'Verifica el grafo, SHA y estado real.'],
+        'm04-06c': ['Predice las referencias.', 'Verifica el grafo, SHA y estado real.'],
+        'm04-06d': ['Predice las referencias.', 'Verifica el grafo, SHA y estado real.'],
+        'm04-06e': ['Predice las referencias.', 'Verifica el grafo, SHA y estado real.'],
+        'm04-06f': ['Predice las referencias.', 'Verifica el grafo, SHA y estado real.'],
         'm03-05a': ['Identifica la referencia afectada.', 'Comprueba la salida antes de integrar o publicar.'],
         'm03-05b': ['Identifica la referencia afectada.', 'Comprueba la salida antes de integrar o publicar.'],
         'm03-05c': ['Identifica la referencia afectada.', 'Comprueba la salida antes de integrar o publicar.'],

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Reutiliza los componentes de la academia, sin estilos ni controladores duplicados. -->
+<html lang="es" data-academy-view="practice"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>13 · Gestor de ramas de desarrollo | Git y GitHub</title><link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script></head><body data-global-activity-nav class="git-course-page academy-practice-ui jr-unified" data-tech="git"><main class="git-practice"><header class="jr-top-nav"><span class="jr-nav-badge">GIT Y GITHUB · 13</span><nav class="jr-nav-right academy-practice-menu" data-academy-practice-nav aria-label="Navegación superior"></nav></header><section class="jr-hero"><span class="jr-hero-badge">GIT Y GITHUB · FUNDAMENTOS · 13</span><h1>13 · Gestor de ramas de desarrollo</h1><p class="jr-hero-description">Aísla mejoras documentales e integra cambios de forma segura.</p><p>M01–M04 · Git Bash · Sin programación</p></section><section class="academy-card-panel"><h2>Construcción guiada</h2><p><a href="documentacion/01-guia-construccion.md">Guía completa paso a paso</a>. Ejecuta cada orden por separado en una carpeta temporal nueva.</p><details><summary>Escenario y comandos</summary><pre><code>base=$(mktemp -d) &amp;&amp; cd "$base" &amp;&amp; git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@example.invalid"
+printf 'Base\n' &gt; README.md
+git add -- README.md
+git commit -m "docs: base"
+git switch -c docs/portada
+printf 'Portada\n' &gt; portada.txt
+git add -- portada.txt
+git commit -m "docs: portada"
+git switch main
+git merge --ff-only docs/portada
+git branch -d docs/portada
+git switch -c docs/contacto
+printf 'Contacto\n' &gt; contacto.txt
+git add -- contacto.txt
+git commit -m "docs: contacto"
+git switch main
+printf 'Indice\n' &gt; indice.txt
+git add -- indice.txt
+git commit -m "docs: indice"
+git merge --no-ff docs/contacto -m "merge: integra contacto"
+git show -s --format=%P HEAD
+git log --graph --oneline --all
+git branch -d docs/contacto
+git status --short</code></pre></details><h2>Modalidad autónoma</h2><p>Crea una tercera mejora independiente, decide qué integración corresponde y justifica mediante el grafo.</p><details><summary>Solución razonada</summary><p>Comprueba ascendencia, padres y árboles; conserva el trabajo antes de eliminar referencias.</p></details></section><section class="academy-card-panel"><h2>Registro de evidencias</h2><p>Autoevaluación manual. No incluyas secretos ni datos personales. <a href="rubrica.json">Rúbrica completa</a>.</p><form data-project-evidence="p13"><fieldset><legend>Criterios</legend><p><label><input type="checkbox" name="criterio-1"> Mejoras aisladas en ramas de trabajo</label></p><p><label><input type="checkbox" name="criterio-2"> Avance rápido sin commit adicional</label></p><p><label><input type="checkbox" name="criterio-3"> Merge divergente con dos padres y ambos archivos</label></p><p><label><input type="checkbox" name="criterio-4"> Ramas eliminadas solo tras comprobar integración</label></p></fieldset><p><label for="evidence-notes">Comandos, salidas y justificación</label></p><textarea id="evidence-notes" rows="8" maxlength="12000" class="git-max-w-full"></textarea><p role="status" aria-live="polite"></p><button type="submit" class="jr-nav-link primary">Guardar evidencias</button> <button type="reset" class="jr-nav-link">Reiniciar registro</button></form></section></main></body></html>

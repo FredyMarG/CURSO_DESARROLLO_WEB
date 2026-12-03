@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Reutiliza los componentes de la academia, sin estilos ni controladores duplicados. -->
+<html lang="es" data-academy-view="practice"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>14 · Laboratorio de integración de versiones | Git y GitHub</title><link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script></head><body data-global-activity-nav class="git-course-page academy-practice-ui jr-unified" data-tech="git"><main class="git-practice"><header class="jr-top-nav"><span class="jr-nav-badge">GIT Y GITHUB · 14</span><nav class="jr-nav-right academy-practice-menu" data-academy-practice-nav aria-label="Navegación superior"></nav></header><section class="jr-hero"><span class="jr-hero-badge">GIT Y GITHUB · FUNDAMENTOS · 14</span><h1>14 · Laboratorio de integración de versiones</h1><p class="jr-hero-description">Contrasta avance rápido, merge explícito y squash.</p><p>M01–M04 · Git Bash · Sin programación</p></section><section class="academy-card-panel"><h2>Construcción guiada</h2><p><a href="documentacion/01-guia-construccion.md">Guía completa paso a paso</a>. Ejecuta cada orden por separado en una carpeta temporal nueva.</p><details><summary>Escenario y comandos</summary><pre><code>base=$(mktemp -d) &amp;&amp; cd "$base" &amp;&amp; git init -b main
+git config --local user.name "Estudiante"
+git config --local user.email "estudiante@example.invalid"
+printf 'Base\n' &gt; README.md
+git add -- README.md
+git commit -m "docs: base"
+git branch escenario-ff
+git branch escenario-merge
+git branch escenario-squash
+git switch -c feature
+printf 'Mejora\n' &gt; mejora.txt
+git add -- mejora.txt
+git commit -m "docs: mejora"
+git switch escenario-ff
+git merge --ff-only feature
+git show -s --format=%P HEAD
+git switch escenario-merge
+git merge --no-ff feature -m "merge: integra mejora"
+git show -s --format=%P HEAD
+git switch escenario-squash
+git merge --squash feature
+git diff --staged
+git commit -m "docs: integra mejora"
+git show -s --format=%P HEAD
+git log --graph --oneline --all
+git diff escenario-ff escenario-merge
+git diff escenario-ff escenario-squash</code></pre></details><h2>Modalidad autónoma</h2><p>Repite con dos commits en feature; explica por qué contenido idéntico no implica historial idéntico.</p><details><summary>Solución razonada</summary><p>Comprueba ascendencia, padres y árboles; conserva el trabajo antes de eliminar referencias.</p></details></section><section class="academy-card-panel"><h2>Registro de evidencias</h2><p>Autoevaluación manual. No incluyas secretos ni datos personales. <a href="rubrica.json">Rúbrica completa</a>.</p><form data-project-evidence="p14"><fieldset><legend>Criterios</legend><p><label><input type="checkbox" name="criterio-1"> Tres escenarios parten de la misma base</label></p><p><label><input type="checkbox" name="criterio-2"> FF conserva la punta de feature</label></p><p><label><input type="checkbox" name="criterio-3"> Merge explícito tiene dos padres</label></p><p><label><input type="checkbox" name="criterio-4"> Squash tiene un padre y los tres árboles contienen la misma mejora</label></p></fieldset><p><label for="evidence-notes">Comandos, salidas y justificación</label></p><textarea id="evidence-notes" rows="8" maxlength="12000" class="git-max-w-full"></textarea><p role="status" aria-live="polite"></p><button type="submit" class="jr-nav-link primary">Guardar evidencias</button> <button type="reset" class="jr-nav-link">Reiniciar registro</button></form></section></main></body></html>

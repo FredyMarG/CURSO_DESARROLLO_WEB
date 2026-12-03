@@ -1,0 +1,27 @@
+{
+  "proyecto": "Laboratorio de integración de versiones",
+  "aprobacion": "Cumple todos los criterios con evidencia real.",
+  "fallo_critico": "Pérdida de trabajo o borrado forzado.",
+  "criterios": [
+    {
+      "id": "criterio-1",
+      "nombre": "Tres escenarios parten de la misma base",
+      "evidencia": "Tres escenarios parten de la misma base; adjunta salida real de Git."
+    },
+    {
+      "id": "criterio-2",
+      "nombre": "FF conserva la punta de feature",
+      "evidencia": "FF conserva la punta de feature; adjunta salida real de Git."
+    },
+    {
+      "id": "criterio-3",
+      "nombre": "Merge explícito tiene dos padres",
+      "evidencia": "Merge explícito tiene dos padres; adjunta salida real de Git."
+    },
+    {
+      "id": "criterio-4",
+      "nombre": "Squash tiene un padre y los tres árboles contienen la misma mejora",
+      "evidencia": "Squash tiene un padre y los tres árboles contienen la misma mejora; adjunta salida real de Git."
+    }
+  ]
+}

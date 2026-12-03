@@ -191,6 +191,7 @@ const resources = [
     href: "GIT y GITHUB/Documentacion/index.html",
   },
   {
+    studyOrder: 1, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -200,6 +201,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html",
   },
   {
+    studyOrder: 2, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -209,6 +211,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html",
   },
   {
+    studyOrder: 3, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -218,6 +221,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html",
   },
   {
+    studyOrder: 4, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -227,6 +231,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html",
   },
   {
+    studyOrder: 11, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -236,6 +241,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html",
   },
   {
+    studyOrder: 17, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -245,6 +251,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html",
   },
   {
+    studyOrder: 108, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -254,6 +261,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/07-estrategias-de-merge/index.html",
   },
   {
+    studyOrder: 109, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -263,6 +271,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/08-ramas-divergentes/index.html",
   },
   {
+    studyOrder: 110, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -272,6 +281,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html",
   },
   {
+    studyOrder: 111, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -281,6 +291,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/10-rechazo-de-push/index.html",
   },
   {
+    studyOrder: 112, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -290,6 +301,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html",
   },
   {
+    studyOrder: 113, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -299,6 +311,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html",
   },
   {
+    studyOrder: 114, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -308,6 +321,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html",
   },
   {
+    studyOrder: 216, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -317,6 +331,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html",
   },
   {
+    studyOrder: 217, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -326,6 +341,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html",
   },
   {
+    studyOrder: 218, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -335,6 +351,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/16-proteccion-de-secretos/index.html",
   },
   {
+    studyOrder: 219, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -344,6 +361,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html",
   },
   {
+    studyOrder: 220, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -353,6 +371,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/18-objetos-internos-de-git/index.html",
   },
   {
+    studyOrder: 221, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios",
@@ -362,6 +381,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html",
   },
   {
+    studyOrder: 5, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
@@ -371,6 +391,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html", // Destino relativo válido también sin conexión.
   },
   {
+    studyOrder: 115, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["github.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
@@ -380,6 +401,7 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Intermedio/21-revision-de-pull-request/index.html", // Destino relativo válido también sin conexión.
   },
   {
+    studyOrder: 222, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
@@ -389,21 +411,21 @@ const resources = [
     href: "GIT y GITHUB/Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html", // Destino relativo válido también sin conexión.
   },
   {
+    studyOrder: 90, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // El filtro de práctica incluye las evaluaciones de cada nivel.
     title: "Evaluación de Fundamentos de Git", // Identifica el alcance del cuestionario antes de abrirlo.
-    studyOrder: 7.5, // Cierra Fundamentos entre el reto 07 y el primer ejercicio de Intermedio.
     tag: "Git · Fundamentos", // Asocia la ficha al nivel que acredita el cuestionario.
     desc: "Comprueba configuración, índice, commits e integración de ramas.", // Resume las competencias requeridas en esta evaluación.
     href: "GIT y GITHUB/Evaluaciones/fundamentos.html", // Abre la evaluación y conserva su clave de progreso existente.
   },
   {
+    studyOrder: 190, // Posición pedagógica, independiente del número histórico.
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Mantiene la evaluación junto a las prácticas del portal.
     title: "Evaluación de Intermedio de Git", // Distingue esta entrada de Fundamentos y Avanzado.
-    studyOrder: 15.5, // Cierra Intermedio entre el reto 15 y el primer ejercicio de Avanzado.
     tag: "Git · Intermedio", // El nivel indica el tramo que se acaba de estudiar.
     desc: "Resuelve decisiones de integración, recuperación, colaboración y versionado.", // Explica el alcance de la revisión intermedia.
     href: "GIT y GITHUB/Evaluaciones/intermedio.html", // Enlace relativo que también funciona con la copia local del portal.
@@ -427,7 +449,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Portafolio práctico de Git: simulador terminal, resolución de conflictos y flujo GitHub.",
     href: "GIT y GITHUB/Proyectos/index.html",
-    exhibition: {"badge":"GIT Y GITHUB · 12 PROYECTOS · FLUJOS Y CALIDAD","description":"Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas .gitignore y Conventional Commits con SemVer."}, // Cabecera específica del curso.
+    exhibition: {"badge":"GIT Y GITHUB · 14 PROYECTOS · FLUJOS Y CALIDAD","description":"Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas .gitignore y Conventional Commits con SemVer."}, // Cabecera específica del curso.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -963,20 +985,28 @@ const resources = [
     href: "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
     exhibition: {"level":"avanzado","label":"Integrador Final","description":"Sitio multipágina completo en HTML puro, validado y preparado para el futuro curso CSS (M01–M15).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/04-proyecto-integrador-final-html"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7.01,"title":"07A. Interpretación de estados","tag":"Git · Fundamentos","desc":"Predice y reproduce estados combinados.","href":"GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7.02,"title":"07B. Construcción de commits atómicos","tag":"Git · Fundamentos","desc":"Separa modificaciones según su propósito.","href":"GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7.03,"title":"07C. Inspección de instantáneas","tag":"Git · Fundamentos","desc":"Contrasta disco, índice y HEAD.","href":"GIT y GITHUB/Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7.04,"title":"07D. Diagnóstico de un repositorio desordenado","tag":"Git · Fundamentos","desc":"Organiza cambios sin perder información.","href":"GIT y GITHUB/Ejercicios/Fundamentos/26-repositorio-desordenado/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7.05,"title":"07E. Auditoría de archivos rastreados","tag":"Git · Fundamentos","desc":"Corrige exclusiones y comprueba el historial.","href":"GIT y GITHUB/Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":6,"title":"07A. Interpretación de estados","tag":"Git · Fundamentos","desc":"Predice y reproduce estados combinados.","href":"GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7,"title":"07B. Construcción de commits atómicos","tag":"Git · Fundamentos","desc":"Separa modificaciones según su propósito.","href":"GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":8,"title":"07C. Inspección de instantáneas","tag":"Git · Fundamentos","desc":"Contrasta disco, índice y HEAD.","href":"GIT y GITHUB/Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":9,"title":"07D. Diagnóstico de un repositorio desordenado","tag":"Git · Fundamentos","desc":"Organiza cambios sin perder información.","href":"GIT y GITHUB/Ejercicios/Fundamentos/26-repositorio-desordenado/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":10,"title":"07E. Auditoría de archivos rastreados","tag":"Git · Fundamentos","desc":"Corrige exclusiones y comprueba el historial.","href":"GIT y GITHUB/Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html"},
   {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"09. Sistema de documentación versionada","tag":"Proyecto Git","desc":"Construye un manual con commits atómicos y borradores excluidos.","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Construye un manual con commits atómicos y borradores excluidos.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/documentacion/01-guia-construccion.md"}]}},
   {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"10. Auditoría de un repositorio desorganizado","tag":"Proyecto Git","desc":"Inspecciona cambios mezclados y entrega solo los autorizados.","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Inspecciona cambios mezclados y entrega solo los autorizados.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/documentacion/01-guia-construccion.md"}]}},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":5.01,"title":"05A. Configuración y diagnóstico de remotos","tag":"Git · Fundamentos","desc":"Diagnostica origin duplicado y corrige una dirección sin perder commits.","href":"GIT y GITHUB/Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":5.02,"title":"05B. Clonación y seguimiento","tag":"Git · Fundamentos","desc":"Distingue origin, origin/main y upstream.","href":"GIT y GITHUB/Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":5.03,"title":"05C. Inspector de sincronización","tag":"Git · Fundamentos","desc":"Compara SHA antes y después de fetch y pull.","href":"GIT y GITHUB/Ejercicios/Fundamentos/30-inspector-de-sincronizacion/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":5.04,"title":"05D. Diagnóstico de publicaciones rechazadas","tag":"Git · Fundamentos","desc":"Reconoce divergencia y preserva ambas puntas.","href":"GIT y GITHUB/Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":5.05,"title":"05E. Autenticación y publicación segura","tag":"Git · Fundamentos","desc":"Distingue autoría, credenciales, permisos y errores de acceso.","href":"GIT y GITHUB/Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":12,"title":"05A. Configuración y diagnóstico de remotos","tag":"Git · Fundamentos","desc":"Diagnostica origin duplicado y corrige una dirección sin perder commits.","href":"GIT y GITHUB/Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":13,"title":"05B. Clonación y seguimiento","tag":"Git · Fundamentos","desc":"Distingue origin, origin/main y upstream.","href":"GIT y GITHUB/Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":14,"title":"05C. Inspector de sincronización","tag":"Git · Fundamentos","desc":"Compara SHA antes y después de fetch y pull.","href":"GIT y GITHUB/Ejercicios/Fundamentos/30-inspector-de-sincronizacion/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":15,"title":"05D. Diagnóstico de publicaciones rechazadas","tag":"Git · Fundamentos","desc":"Reconoce divergencia y preserva ambas puntas.","href":"GIT y GITHUB/Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":16,"title":"05E. Autenticación y publicación segura","tag":"Git · Fundamentos","desc":"Distingue autoría, credenciales, permisos y errores de acceso.","href":"GIT y GITHUB/Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html"},
   {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"11. Sincronización entre colaboradores","tag":"Proyecto Git","desc":"Publica y sincroniza dos copias con un remoto local.","href":"GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Publica y sincroniza dos copias con un remoto local.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/documentacion/01-guia-construccion.md"}]}},
   {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"12. Centro de diagnóstico de remotos","tag":"Proyecto Git","desc":"Resuelve fallos de configuración y detecta divergencia sin sobrescribir.","href":"GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Resuelve fallos de configuración y detecta divergencia sin sobrescribir.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/documentacion/01-guia-construccion.md"}]}},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":18,"title":"06A. Creación y administración de ramas","tag":"Git · Fundamentos","desc":"Crea referencias y cambia de rama sin confundir sus punteros.","href":"GIT y GITHUB/Ejercicios/Fundamentos/33-administracion-de-ramas/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":19,"title":"06B. Inspector de HEAD","tag":"Git · Fundamentos","desc":"Distingue una rama activa de HEAD separado.","href":"GIT y GITHUB/Ejercicios/Fundamentos/34-inspector-de-head/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":20,"title":"06C. Predicción de grafos","tag":"Git · Fundamentos","desc":"Identifica puntas y ancestros antes de integrar.","href":"GIT y GITHUB/Ejercicios/Fundamentos/35-prediccion-de-grafos/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":21,"title":"06D. Integración Fast-Forward","tag":"Git · Fundamentos","desc":"Comprueba cuándo una referencia puede avanzar sin crear otro commit.","href":"GIT y GITHUB/Ejercicios/Fundamentos/36-integracion-fast-forward/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":22,"title":"06E. Integración de ramas divergentes","tag":"Git · Fundamentos","desc":"Conserva los dos historiales y comprueba los padres.","href":"GIT y GITHUB/Ejercicios/Fundamentos/37-integracion-divergente/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":23,"title":"06F. Eliminación segura de ramas","tag":"Git · Fundamentos","desc":"Comprueba ascendencia antes de borrar referencias.","href":"GIT y GITHUB/Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"13. Gestor de ramas de desarrollo","tag":"Proyecto Git","desc":"Aísla mejoras documentales e integra cambios de forma segura.","href":"GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Aísla mejoras documentales e integra cambios de forma segura.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/documentacion/01-guia-construccion.md"}]}},
+  {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"14. Laboratorio de integración de versiones","tag":"Proyecto Git","desc":"Contrasta avance rápido, merge explícito y squash.","href":"GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Contrasta avance rápido, merge explícito y squash.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/documentacion/01-guia-construccion.md"}]}},
 ];
 // Configuración de navegación visible; registra los cursos activos.
 const navigation = [
@@ -1007,6 +1037,8 @@ const activitySequences = { git: { projects: [
         { path: 'Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html', label: '10. Auditoría de un repositorio desorganizado', doc: 'PRIMER REPOSITORIO.md' },
         { path: 'Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html', label: '11. Sincronización entre colaboradores', doc: 'REMOTOS Y GITHUB.md' },
         { path: 'Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html', label: '12. Centro de diagnóstico de remotos', doc: 'REMOTOS Y GITHUB.md' },
+        { path: 'Proyectos/Fundamentos/13-gestor-de-ramas/index.html', label: '13. Gestor de ramas de desarrollo', doc: 'RAMAS Y MERGE.md' },
+        { path: 'Proyectos/Fundamentos/14-integracion-de-versiones/index.html', label: '14. Laboratorio de integración de versiones', doc: 'RAMAS Y MERGE.md' },
         { path: 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html', label: '02. Inspector de .gitignore y Conventional Commits', doc: 'FLUJOS Y VERSIONADO.md' },
         { path: 'Proyectos/Intermedio/03-simulador-de-git-flow/index.html', label: '03. Simulador de Git Flow', doc: 'FLUJOS Y VERSIONADO.md' },
         { path: 'Proyectos/Intermedio/04-github-team-collaboration-studio/index.html', label: '04. GitHub Team Collaboration Studio', doc: 'PULL REQUESTS.md' },
@@ -1019,6 +1051,12 @@ const activitySequences = { git: { projects: [
         { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md', desc: 'Distingue el directorio de trabajo, el índice y HEAD para preparar cambios de forma selectiva.' },
         { path: 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html', label: '03. Simulador Terminal Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Practica commits, ramas y estados del repositorio en una terminal Git simulada.' },
         { path: 'Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html', label: '04. Archivos ignorados y rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Diferencia archivos rastreados, ignorados y pendientes de seguimiento.' },
+        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '07. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones de un archivo mediante selección interactiva de fragmentos.' },
+        { path: 'Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html', label: '07A. Interpretación de estados', doc: 'PRIMER REPOSITORIO.md', desc: 'Predice y reproduce estados combinados.' },
+        { path: 'Ejercicios/Fundamentos/24-commits-atomicos/index.html', label: '07B. Construcción de commits atómicos', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones según su propósito.' },
+        { path: 'Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html', label: '07C. Inspección de instantáneas', doc: 'PRIMER REPOSITORIO.md', desc: 'Contrasta disco, índice y HEAD.' },
+        { path: 'Ejercicios/Fundamentos/26-repositorio-desordenado/index.html', label: '07D. Diagnóstico de un repositorio desordenado', doc: 'PRIMER REPOSITORIO.md', desc: 'Organiza cambios sin perder información.' },
+        { path: 'Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html', label: '07E. Auditoría de archivos rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Corrige exclusiones y comprueba el historial.' },
         { path: 'Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html', label: '05. Fetch, pull y push', doc: 'REMOTOS Y GITHUB.md', desc: 'Compara las operaciones fetch, pull y push para sincronizar repositorios.' },
         { path: 'Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html', label: '05A. Configuración y diagnóstico de remotos', doc: 'REMOTOS Y GITHUB.md', desc: 'Diagnostica origin duplicado y corrige una dirección sin perder commits.' },
         { path: 'Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html', label: '05B. Clonación y seguimiento', doc: 'REMOTOS Y GITHUB.md', desc: 'Distingue origin, origin/main y upstream.' },
@@ -1026,12 +1064,12 @@ const activitySequences = { git: { projects: [
         { path: 'Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html', label: '05D. Diagnóstico de publicaciones rechazadas', doc: 'REMOTOS Y GITHUB.md', desc: 'Reconoce divergencia y preserva ambas puntas.' },
         { path: 'Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html', label: '05E. Autenticación y publicación segura', doc: 'REMOTOS Y GITHUB.md', desc: 'Distingue autoría, credenciales, permisos y errores de acceso.' },
         { path: 'Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html', label: '06. Comparación de versiones', doc: 'RAMAS Y MERGE.md', desc: 'Compara estados y referencias para identificar qué cambios contiene cada versión.' },
-        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '07. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones de un archivo mediante selección interactiva de fragmentos.' },
-        { path: 'Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html', label: '07A. Interpretación de estados', doc: 'PRIMER REPOSITORIO.md', desc: 'Predice y reproduce estados combinados.' },
-        { path: 'Ejercicios/Fundamentos/24-commits-atomicos/index.html', label: '07B. Construcción de commits atómicos', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones según su propósito.' },
-        { path: 'Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html', label: '07C. Inspección de instantáneas', doc: 'PRIMER REPOSITORIO.md', desc: 'Contrasta disco, índice y HEAD.' },
-        { path: 'Ejercicios/Fundamentos/26-repositorio-desordenado/index.html', label: '07D. Diagnóstico de un repositorio desordenado', doc: 'PRIMER REPOSITORIO.md', desc: 'Organiza cambios sin perder información.' },
-        { path: 'Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html', label: '07E. Auditoría de archivos rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Corrige exclusiones y comprueba el historial.' },
+        { path: 'Ejercicios/Fundamentos/33-administracion-de-ramas/index.html', label: '06A. Creación y administración de ramas', doc: 'RAMAS Y MERGE.md', desc: 'Crea referencias y cambia de rama sin confundir sus punteros.' },
+        { path: 'Ejercicios/Fundamentos/34-inspector-de-head/index.html', label: '06B. Inspector de HEAD', doc: 'RAMAS Y MERGE.md', desc: 'Distingue una rama activa de HEAD separado.' },
+        { path: 'Ejercicios/Fundamentos/35-prediccion-de-grafos/index.html', label: '06C. Predicción de grafos', doc: 'RAMAS Y MERGE.md', desc: 'Identifica puntas y ancestros antes de integrar.' },
+        { path: 'Ejercicios/Fundamentos/36-integracion-fast-forward/index.html', label: '06D. Integración Fast-Forward', doc: 'RAMAS Y MERGE.md', desc: 'Comprueba cuándo una referencia puede avanzar sin crear otro commit.' },
+        { path: 'Ejercicios/Fundamentos/37-integracion-divergente/index.html', label: '06E. Integración de ramas divergentes', doc: 'RAMAS Y MERGE.md', desc: 'Conserva los dos historiales y comprueba los padres.' },
+        { path: 'Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html', label: '06F. Eliminación segura de ramas', doc: 'RAMAS Y MERGE.md', desc: 'Comprueba ascendencia antes de borrar referencias.' },
         { path: 'Evaluaciones/fundamentos.html', label: '01. Evaluación de Fundamentos', doc: 'INTRODUCCION Y CONFIGURACION.md' },
         { path: 'Ejercicios/Intermedio/07-estrategias-de-merge/index.html', label: '08. Estrategias de merge', doc: 'RAMAS Y MERGE.md', desc: 'Selecciona una estrategia de integración según el historial de las ramas.' },
         { path: 'Ejercicios/Intermedio/08-ramas-divergentes/index.html', label: '09. Ramas divergentes', doc: 'RAMAS Y MERGE.md', desc: 'Interpreta ramas divergentes y decide cómo integrar cambios sin perder trabajo.' },

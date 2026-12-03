@@ -1,0 +1,27 @@
+{
+  "proyecto": "Gestor de ramas de desarrollo",
+  "aprobacion": "Cumple todos los criterios con evidencia real.",
+  "fallo_critico": "Pérdida de trabajo o borrado forzado.",
+  "criterios": [
+    {
+      "id": "criterio-1",
+      "nombre": "Mejoras aisladas en ramas de trabajo",
+      "evidencia": "Mejoras aisladas en ramas de trabajo; adjunta salida real de Git."
+    },
+    {
+      "id": "criterio-2",
+      "nombre": "Avance rápido sin commit adicional",
+      "evidencia": "Avance rápido sin commit adicional; adjunta salida real de Git."
+    },
+    {
+      "id": "criterio-3",
+      "nombre": "Merge divergente con dos padres y ambos archivos",
+      "evidencia": "Merge divergente con dos padres y ambos archivos; adjunta salida real de Git."
+    },
+    {
+      "id": "criterio-4",
+      "nombre": "Ramas eliminadas solo tras comprobar integración",
+      "evidencia": "Ramas eliminadas solo tras comprobar integración; adjunta salida real de Git."
+    }
+  ]
+}
