@@ -130,6 +130,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
             check('HTML Lab 06: HUD inferior permite navegar Anterior / Índice / Siguiente',
                 hudLabels.includes('← Anterior: Lab 05') && hudLabels.includes('Índice de laboratorios') && hudLabels.includes('Siguiente: Lab 07 →'));
         }
+        if (route.includes('15-lab-auditoria-final')) check('HTML: último laboratorio continúa a exhibición', [...page().querySelectorAll('.academy-hud a')].some(a => a.textContent.includes('Siguiente:') && a.href.endsWith('/HTML/Proyectos/index.html')));
         await checkWidths(page().title);
     }
 
@@ -175,6 +176,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
 
     // 6. Comprueba que las cuatro fichas enlacen soluciones con navegación propia.
     await go('HTML/Proyectos/index.html');
+    check('HTML: exhibición inicia proyectos sin inventar un curso CSS', Boolean(page().querySelector('[data-exhibition-continuation]')) && [...page().querySelectorAll('[data-exhibition-continuation] a')].some(a => a.textContent.includes('Comenzar proyectos')) && ![...page().querySelectorAll('[data-exhibition-continuation] a')].some(a => a.textContent.includes('Siguiente curso:')));
     const projects = [...page().querySelectorAll('.course-module-grid li > a')]
         .map((link) => new URL(link.href).pathname.slice('/curso/'.length));
     check('HTML: el centro enlaza los cuatro proyectos', projects.length === 4);
