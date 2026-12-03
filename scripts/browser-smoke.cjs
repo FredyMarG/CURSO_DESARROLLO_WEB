@@ -290,7 +290,9 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       /Proyectos de Git/.test(sections[2].querySelector('h3').textContent));
     const cardsIn = section => [...section.querySelectorAll('a.card')];
     check('Filtro Git: teoría junta en una cuadrícula', sections[0].querySelectorAll('.grid').length === 1 &&
-      cardsIn(sections[0]).length === 16);
+      cardsIn(sections[0]).length === 17 &&
+      cardsIn(sections[0]).some(link => linkPath(link).endsWith('/Laboratorios/index.html')) &&
+      cardsIn(sections[0]).some(link => linkPath(link).endsWith('/Proyectos/index.html')));
     check('Filtro Git: 22 ejercicios y 3 evaluaciones', cardsIn(sections[1]).length === 25 &&
       cardsIn(sections[1]).filter(link => linkPath(link).includes('/Evaluaciones/')).length === 3);
     check('Filtro Git: ocho proyectos e índice', cardsIn(sections[2]).length === 9);
@@ -366,6 +368,54 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       page().activeElement === page().getElementById('mobileMenuBtn'));
     frame.style.width = '1366px';
     await pending(100);
+
+    // Contrato de equivalencia: todos los módulos registrados deben compartir la misma geometría y tipografía.
+    if (visitGit && visitHtml) {
+      await go('index.html'); // Recupera el registro real, sin mantener otra lista de rutas.
+      const modules = browser().ACADEMY_PORTAL_REGISTRY.resources.filter(item =>
+        item.kind === 'module' && ['git', 'html'].includes(item.courseId)); // Selecciona los dos cursos activos.
+      check('Homologación: módulos Git y HTML registrados', modules.length > 0 &&
+        modules.some(item => item.courseId === 'git') && modules.some(item => item.courseId === 'html'));
+      const baselines = new Map(); // Conserva una referencia por ancho de ventana.
+      const targets = [
+        ['.jr-app-shell', ['maxWidth', 'gap', 'boxSizing']],
+        ['.jr-top-nav', ['paddingTop', 'paddingRight', 'gap', 'borderRadius', 'borderTopWidth']],
+        ['.jr-nav-badge', ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']],
+        ['.jr-top-nav .jr-nav-link', ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'minHeight', 'paddingTop', 'paddingLeft', 'borderRadius']],
+        ['.jr-hero', ['paddingTop', 'paddingRight', 'borderRadius', 'borderTopWidth']],
+        ['.jr-hero h1', ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'marginTop', 'marginBottom']],
+        ['.jr-hero-description', ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'maxWidth']],
+        ['.jr-doc-slides', ['paddingTop', 'paddingRight', 'borderRadius']],
+        ['.academy-module-dock', ['borderRadius', 'gap', 'paddingTop', 'paddingLeft']],
+        ['.academy-module-dock .academy-hud-title', ['fontFamily', 'fontSize', 'fontWeight']]
+      ]; // Excluye colores y alturas dependientes del contenido, que deben variar.
+      for (const module of modules) {
+        await go(module.href); // Carga cada módulo real.
+        await waitFor('Motor común: ' + module.href, () => page().body.classList.contains('jr-unified'));
+        await page().fonts.ready; // Espera la fuente local.
+        check('Constelación local: ' + module.href,
+          browser().getComputedStyle(page().body, '::before').maskImage.includes('constellation.svg'));
+        for (const width of [320, 375, 390, 768, 1024, 1366, 1920]) {
+          frame.style.width = width + 'px'; // Reproduce todos los anchos del estándar.
+          await pending(35); // Permite al navegador recalcular las reglas responsivas.
+          check('Módulo sin desbordamiento: ' + module.href + ' a ' + width,
+            page().documentElement.scrollWidth <= width + 1);
+          const snapshot = targets.map(([selector, properties]) => {
+            const element = page().querySelector(selector); // Obtiene el componente equivalente.
+            if (!element) throw new Error('Falta componente ' + selector + ' en ' + module.href);
+            const style = browser().getComputedStyle(element); // Lee la cascada efectiva, no solo el archivo CSS.
+            return [selector, ...properties.map(property => style[property])]; // Conserva valores no cromáticos.
+          });
+          if (!baselines.has(width)) baselines.set(width, snapshot); // Registra el primer módulo como referencia.
+          const expected = baselines.get(width); // Recupera el modelo del mismo ancho.
+          const mismatch = snapshot.findIndex((item, index) => JSON.stringify(item) !== JSON.stringify(expected[index]));
+          check('Equivalencia visual: ' + module.href + ' a ' + width +
+            (mismatch < 0 ? '' : ' | ' + JSON.stringify(snapshot[mismatch]) + ' != ' + JSON.stringify(expected[mismatch])),
+            mismatch < 0); // Falla si cambia cualquier propiedad estructural del contrato.
+        }
+      }
+      frame.style.width = '1366px'; // Restaura el ancho de escritorio para las suites siguientes.
+    }
 
     // Los recorridos específicos de navegación, documentación y práctica se ejecutan en la suite Git / HTML.
     if (visitGit) await visitGit({ go, page, browser, frame, check, waitFor, navigate });
