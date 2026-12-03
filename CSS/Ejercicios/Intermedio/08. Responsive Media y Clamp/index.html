@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="practice">
+<html lang="es" data-academy-view="ejercicio-template practice">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,22 +9,7 @@
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <style>
-        /* Estilos para :root */
-        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.26); --css:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
-        * { box-sizing:border-box; margin:0; padding:0; }
-        /* Estilos para body */
-        body { background:var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
-        /* Estilos para .wrap */
-        .wrap { max-width:980px; margin:0 auto; }
-        /* Estilos para .hero-badge */
-        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
-        /* Estilos para h1 */
-        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
-        /* Estilos para .sub */
-        .sub { color:var(--muted); margin-bottom:20px; }
-        /* Estilos para .card */
-        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
-        /* Estilos para .vp-frame */
+        /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
         .vp-frame { margin:14px auto 0; background:#04070f; border:2px solid rgba(56,189,248,.4); border-radius:14px; padding:16px; transition:width .2s ease; }
         /* Estilos para .vp-grid */
         .vp-grid { display:grid; gap:10px; }
@@ -33,12 +18,11 @@
     </style>
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html" class="academy-practice-ui">
-    <div class="wrap">
+    <main class="academy-practice">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 04 · INTERMEDIO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
-        <h1>04. Responsive Media y Clamp</h1></header>
-        <p class="sub">Desliza el ancho del dispositivo para ver cómo cambian las columnas y la tipografía fluida con <code>clamp()</code>.</p>
+        <h1>04. Responsive Media y Clamp</h1><p class="academy-practice-description">Desliza el ancho del dispositivo para ver cómo cambian las columnas y la tipografía fluida con <code>clamp()</code>.</p></header>
 
-        <section class="card">
+        <section class="academy-card-panel">
             <label>Ancho simulado: <strong id="vpW">768px</strong> (<span id="bpName">Tablet</span>)
                 <input id="vpRange" type="range" min="320" max="920" value="768" style="width:100%;margin-top:8px;accent-color:#38bdf8;" />
             </label>
@@ -51,7 +35,7 @@
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <script>
         "use strict"; // Activa modo estricto

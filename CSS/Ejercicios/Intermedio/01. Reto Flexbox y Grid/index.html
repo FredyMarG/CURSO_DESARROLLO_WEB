@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="practice">
+<html lang="es" data-academy-view="ejercicio-template practice">
 <head>
     <!-- Codificación UTF-8 para tildes y emojis -->
     <meta charset="UTF-8" />
@@ -10,38 +10,7 @@
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <style>
-        /* Variables visuales para HTML y CSS (Azul CSS3 + Naranja HTML5) */
-        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.24); --css:#38bdf8; --html:#f97316; --ok:#10b981; --text:#f8fafc; --muted:#94a3b8; }
-        * { box-sizing:border-box; margin:0; padding:0; }
-        /* Estilos para body */
-        body {
-            background:radial-gradient(circle at 14% 12%, rgba(56,189,248,.16), transparent 40%),
-                       radial-gradient(circle at 86% 84%, rgba(249,115,22,.14), transparent 42%),
-                       var(--bg);
-            color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px;
-        }
-        /* Estilos para .wrap */
-        .wrap { max-width:1040px; margin:0 auto; }
-        /* Estilos para .hero-badge */
-        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
-        /* Estilos para h1 */
-        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
-        /* Estilos para .sub */
-        .sub { color:var(--muted); margin-bottom:20px; }
-        /* Estilos para .grid */
-        .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:18px; }
-        @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
-        /* Estilos para .card */
-        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; backdrop-filter:blur(14px); }
-        /* Estilos para textarea */
-        textarea { width:100%; min-height:165px; background:#04070f; color:#e2e8f0; border:1px solid var(--border); border-radius:12px; padding:12px; font-family:'Fira Code',monospace; font-size:.86rem; line-height:1.55; margin:10px 0; }
-        /* Estilos para .btn */
-        .btn { background:rgba(255,255,255,.06); color:var(--text); border:1px solid rgba(255,255,255,.16); border-radius:10px; padding:8px 14px; font-weight:600; font-size:.86rem; cursor:pointer; }
-        /* Estilos para .btn.primary */
-        .btn.primary { background:linear-gradient(135deg, #0284c7, #38bdf8); border-color:transparent; color:#04131f; font-weight:700; }
-        /* Estilos para .btn.active */
-        .btn.active { border-color:var(--css); background:rgba(56,189,248,.18); color:var(--css); }
-        /* Estilos para .stage */
+        /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
         .stage { min-height:210px; background:#04070f; border:1px dashed rgba(56,189,248,.4); border-radius:14px; padding:14px; }
         /* Estilos para .box */
         .box { background:linear-gradient(135deg, rgba(56,189,248,.22), rgba(249,115,22,.22)); border:1px solid rgba(56,189,248,.45); border-radius:10px; padding:14px 18px; font-weight:700; text-align:center; }
@@ -54,28 +23,27 @@
     </style>
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html" class="academy-practice-ui">
-    <div class="wrap">
+    <main class="academy-practice">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 03 · INTERMEDIO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
-        <h1>03. Reto Flexbox y Grid</h1></header>
-        <p class="sub">Escribe las propiedades CSS para completar los 2 retos de maquetación moderna y observa el resultado en vivo.</p>
+        <h1>03. Reto Flexbox y Grid</h1><p class="academy-practice-description">Escribe las propiedades CSS para completar los 2 retos de maquetación moderna y observa el resultado en vivo.</p></header>
 
-        <div class="grid">
-            <section class="card">
+        <div class="academy-horizontal-grid">
+            <section class="academy-card-panel">
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                    <button type="button" class="btn active" data-ch="0">Reto 1: Navbar Flexbox</button>
-                    <button type="button" class="btn" data-ch="1">Reto 2: Galería CSS Grid</button>
+                    <button type="button" class="btn academy-btn academy-btn-primary active" data-ch="0">Reto 1: Navbar Flexbox</button>
+                    <button type="button" class="btn academy-btn" data-ch="1">Reto 2: Galería CSS Grid</button>
                 </div>
-                <p id="chDesc" style="color:var(--muted);font-size:.92rem;line-height:1.5;"></p>
-                <textarea id="cssInput" spellcheck="false"></textarea>
+                <p id="chDesc" style="color:var(--platform-muted, #94a3b8);font-size:.92rem;line-height:1.5;"></p>
+                <textarea rows="8" id="cssInput" spellcheck="false"></textarea>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="btn primary" id="runBtn">▶ Aplicar y Verificar</button>
-                    <button type="button" class="btn" id="hintBtn">💡 Ver Pista</button>
+                    <button type="button" class="academy-btn academy-btn-primary" id="runBtn">▶ Aplicar y Verificar</button>
+                    <button type="button" class="academy-btn" id="hintBtn">💡 Ver Pista</button>
                 </div>
-                <div id="fb" class="fb"></div>
+                <div id="fb" class="academy-feedback fb" role="status"></div>
             </section>
 
-            <section class="card">
-                <h2 style="font-size:1.05rem;margin-bottom:10px;">🖥️ Vista Previa en Vivo (<code>.contenedor</code>)</h2>
+            <section class="academy-card-panel">
+                <h2 >🖥️ Vista Previa en Vivo (<code>.contenedor</code>)</h2>
                 <div id="stage" class="stage">
                     <div class="box">Inicio</div>
                     <div class="box">Módulos</div>
@@ -83,7 +51,7 @@
                 </div>
             </section>
         </div>
-    </div>
+    </main>
 
     <script>
         "use strict"; // Activa el modo estricto de JavaScript

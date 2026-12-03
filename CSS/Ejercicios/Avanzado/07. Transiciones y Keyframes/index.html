@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="practice">
+<html lang="es" data-academy-view="ejercicio-template practice">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,23 +9,8 @@
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <style>
-        /* Estilos para :root */
-        :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.26); --css:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
-        * { box-sizing:border-box; margin:0; padding:0; }
-        /* Estilos para body */
-        body { background:var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
-        /* Estilos para .wrap */
-        .wrap { max-width:960px; margin:0 auto; }
-        /* Estilos para .hero-badge */
-        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
-        /* Estilos para h1 */
-        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
-        /* Estilos para .sub */
-        .sub { color:var(--muted); margin-bottom:20px; }
-        /* Estilos para .card */
-        .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; backdrop-filter:blur(14px); }
-        /* Estilos para .track */
-        .track { height:120px; background:#04070f; border-radius:14px; border:1px solid var(--border); display:flex; align-items:center; padding:18px; margin-top:14px; }
+        /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
+        .track { height:120px; background:#04070f; border-radius:14px; border:1px solid rgba(56,189,248,.26); display:flex; align-items:center; padding:18px; margin-top:14px; }
         /* Estilos para .ball */
         .ball { width:64px; height:64px; border-radius:16px; background:linear-gradient(135deg, #38bdf8, #f97316); display:flex; align-items:center; justify-content:center; font-weight:800; }
         /* Estilos para @keyframes slideBounce */
@@ -33,21 +18,19 @@
             /* Estilos para 0% */
             0% { transform: translateX(0) rotate(0deg); }
             /* Estilos para 50% */
-            50% { transform: translateX(260px) rotate(180deg) scale(1.1); }
+            50% { transform: translateX(min(260px, 35vw)) rotate(180deg) scale(1.1); }
             /* Estilos para 100% */
             100% { transform: translateX(0) rotate(360deg); }
         }
-        /* Estilos para select */
-        select { background:#04070f; color:#fff; border:1px solid var(--border); border-radius:8px; padding:8px 12px; }
+        
     </style>
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html" class="academy-practice-ui">
-    <div class="wrap">
+    <main class="academy-practice">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 06 · AVANZADO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
-        <h1>06. Transiciones y Keyframes</h1></header>
-        <p class="sub">Prueba curvas de aceleración (<code>linear</code>, <code>ease-in-out</code>, <code>cubic-bezier</code>) animando únicamente <code>transform</code>.</p>
+        <h1>06. Transiciones y Keyframes</h1><p class="academy-practice-description">Prueba curvas de aceleración (<code>linear</code>, <code>ease-in-out</code>, <code>cubic-bezier</code>) animando únicamente <code>transform</code>.</p></header>
 
-        <section class="card">
+        <section class="academy-card-panel">
             <label>Curva <code>animation-timing-function</code>:
                 <select id="curve">
                     <option value="ease-in-out">ease-in-out</option>
@@ -59,7 +42,7 @@
                 <div id="ball" class="ball" style="animation: slideBounce 2.2s ease-in-out infinite;">CSS</div>
             </div>
         </section>
-    </div>
+    </main>
 
     <script>
         "use strict"; // Activa modo estricto
