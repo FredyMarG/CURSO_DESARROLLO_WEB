@@ -30,7 +30,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 7</div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -124,18 +124,88 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
+        <!-- Mini laboratorio integrado: editor y vista previa aislada del motor compartido. -->
+        <section class="slide" data-slide="6" data-title="Navega dentro de una página" data-lab="true">
             <div class="slide-header">
-                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA REAL</span>
-                <h2 class="slide-title">Sitio multipágina enlazado</h2>
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span>
+                <h2 class="slide-title">Navega dentro de una página</h2>
             </div>
             <div class="glass-card">
+                <p>Modifica el ejemplo y contrasta el resultado en la vista previa.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <!-- El editor contiene HTML escapado y admite cambios del estudiante. -->
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML del mini laboratorio" spellcheck="false">&lt;h1&gt;Mi sitio&lt;/h1&gt;
+&lt;nav&gt;
+    &lt;a href=&quot;#contacto&quot;&gt;Ir a contacto&lt;/a&gt;
+&lt;/nav&gt;
+&lt;h2 id=&quot;recursos&quot;&gt;Recursos&lt;/h2&gt;
+&lt;p&gt;Documentación y ejemplos.&lt;/p&gt;
+&lt;h2 id=&quot;contacto&quot;&gt;Contacto&lt;/h2&gt;
+&lt;p&gt;Información de contacto.&lt;/p&gt;</textarea>
+                        <!-- El iframe aislado no concede permisos de ejecución de scripts. -->
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa del mini laboratorio" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Añade un enlace al fragmento recursos.</li>
+                    <li>Cambia el identificador contacto y actualiza su enlace.</li>
+                    <li>Escribe un enlace relativo hacia paginas/acerca.html y comprueba esa ruta en el laboratorio completo.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Los fragmentos requieren coincidencia exacta entre href e id. Un archivo relativo se comprueba en un proyecto real: la vista previa aislada no contiene esa estructura de archivos.</p></details>
+
                 <p>Construye y comprueba enlaces relativos entre subcarpetas, fragmentos internos y enlaces externos seguros.</p>
                 <p><a class="nav-btn" href="../../Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html">🧩 Abrir Ejercicio 04</a> <a class="nav-btn" href="../../Laboratorios/Fundamentos/04-lab-sitio-multipagina-enlazado/index.html">🧪 Abrir Laboratorio 04</a></p>
+            
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. El prefijo # apunta a un fragmento del documento." data-err="El prefijo # apunta a un fragmento del documento.">
+                    <div class="quiz-q-title">1. ¿Qué enlaza con id=&quot;contacto&quot;?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">#contacto</button>
+                        <button type="button" class="quiz-option" data-opt="b">contacto.html</button>
+                        <button type="button" class="quiz-option" data-opt="c">/contacto</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. ../ apunta al directorio padre." data-err="../ apunta al directorio padre.">
+                    <div class="quiz-q-title">2. ¿Qué significa ../ en una ruta relativa?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Raíz del sitio</button>
+                        <button type="button" class="quiz-option" data-opt="b">Subir una carpeta</button>
+                        <button type="button" class="quiz-option" data-opt="c">Abrir otra pestaña</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. href especifica el destino de a." data-err="href especifica el destino de a.">
+                    <div class="quiz-q-title">3. ¿Qué atributo contiene el destino de un enlace?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">src</button>
+                        <button type="button" class="quiz-option" data-opt="b">id</button>
+                        <button type="button" class="quiz-option" data-opt="c">href</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. El texto debe indicar el propósito del destino." data-err="El texto debe indicar el propósito del destino.">
+                    <div class="quiz-q-title">4. ¿Qué texto de enlace es más descriptivo?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Consultar guía de HTML</button>
+                        <button type="button" class="quiz-option" data-opt="b">Clic aquí</button>
+                        <button type="button" class="quiz-option" data-opt="c">Aquí</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="8" data-title="Resumen y siguiente módulo">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
                 <h2 class="slide-title">Resumen del Módulo 04</h2>
