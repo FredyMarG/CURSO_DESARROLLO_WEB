@@ -103,7 +103,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const labHeader = page().querySelector('[data-academy-lab-header]');
     const labNav = [...labHeader.querySelectorAll('[data-academy-lab-nav] a')];
     check('HTML: cabecera y navegación universales del centro',
-        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|📚 Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios' &&
+        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios' &&
         page().querySelector('[data-academy-lab-index]').dataset.mounted === 'true' &&
         page().body.dataset.tech === 'html');
     check('HTML: rejillas y etiquetas compartidas de los laboratorios',
@@ -120,7 +120,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
             const topLabels = [...page().querySelectorAll('.academy-practice-menu a')].map((a) => a.textContent.trim());
             const hudLabels = [...page().querySelectorAll('.academy-hud a')].map((a) => a.textContent.trim());
             check('HTML Lab 06: botonera superior respeta el contrato universal',
-                topLabels.join('|') === '⬅ Anterior|🏠 Portal principal|📚 Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios|Siguiente ➡');
+                topLabels.join('|') === '⬅ Anterior|🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios|Siguiente ➡');
             check('HTML Lab 06: HUD inferior permite navegar Anterior / Índice / Siguiente',
                 hudLabels.includes('← Anterior: Lab 05') && hudLabels.includes('Índice de laboratorios') && hudLabels.includes('Siguiente: Lab 07 →'));
         }
