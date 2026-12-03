@@ -640,6 +640,177 @@
         ["Si las dos puntas tienen commits exclusivos", "select", "Conservar ambas puntas y estudiar la integración", "Forzar push", "Borrar la copia local"]
     ); // Evalúa los conceptos de M03 antes de las fusiones avanzadas.
     cases["13"].solution += " remote -v permite comprobar la dirección; branch -vv muestra seguimiento; push -u lo establece. Fetch no mueve HEAD. Si diverge, conserva ambas puntas y continúa en M04.";
+    // Casos de M03, con identificadores independientes.
+    Object.assign(cases, {
+    "m03-05a": {
+        "hint": "Diagnostica origin duplicado y corrige una dirección sin perder commits.",
+        "fields": [
+            [
+                "Consulta las direcciones configuradas",
+                "text",
+                "git remote -v"
+            ],
+            [
+                "Si origin ya existe, ¿qué haces primero?",
+                "select",
+                "Inspeccionar su dirección",
+                "Añadir origin otra vez",
+                "Borrar el repositorio"
+            ],
+            [
+                "Corrige origin hacia ../remoto.git",
+                "text",
+                "git remote set-url origin ../remoto.git"
+            ],
+            [
+                "¿Cambia HEAD al corregir la URL?",
+                "select",
+                "No",
+                "Sí"
+            ]
+        ],
+        "solution": "Usa remote -v, remote set-url y fetch. Conserva el SHA de HEAD antes y después; la corrección no altera commits.",
+        "variant": "En una carpeta temporal crea un remoto bare válido y un repositorio de trabajo con un commit. Configura origin con una ruta equivocada, intenta fetch, inspecciona la dirección y corrígela. No uses un servidor real."
+    },
+    "m03-05b": {
+        "hint": "Distingue origin, origin/main y upstream.",
+        "fields": [
+            [
+                "Clona el remoto local en copia",
+                "text",
+                "git clone ../remoto.git ../copia"
+            ],
+            [
+                "Consulta la rama de seguimiento",
+                "text",
+                "git branch -vv"
+            ],
+            [
+                "Configura seguimiento de main existente",
+                "text",
+                "git branch --set-upstream-to=origin/main main"
+            ],
+            [
+                "¿Qué representa origin/main?",
+                "select",
+                "Una referencia local de seguimiento",
+                "La rama local actual",
+                "El servidor mismo"
+            ]
+        ],
+        "solution": "Clone normalmente configura origin y seguimiento de la rama inicial. branch -vv permite comprobarlo; set-upstream-to establece el vínculo sin publicar.",
+        "variant": "Publica un commit inicial hacia un bare temporal. Clona en otra carpeta, inspecciona remote -v y branch -vv. En una copia de práctica sin seguimiento configura origin/main como upstream cuando exista."
+    },
+    "m03-05c": {
+        "hint": "Compara SHA antes y después de fetch y pull.",
+        "fields": [
+            [
+                "Consulta la revisión local",
+                "text",
+                "git rev-parse HEAD"
+            ],
+            [
+                "Descarga sin integrar",
+                "text",
+                "git fetch origin"
+            ],
+            [
+                "Tras fetch, HEAD local",
+                "select",
+                "Permanece igual",
+                "Avanza siempre"
+            ],
+            [
+                "Integra solo mediante avance rápido",
+                "text",
+                "git pull --ff-only"
+            ],
+            [
+                "Después de integrar sin nuevos commits remotos, HEAD y origin/main",
+                "select",
+                "Coinciden",
+                "Divergen"
+            ]
+        ],
+        "solution": "Fetch actualiza origin/main, no HEAD. Pull --ff-only permite avanzar si A es ancestro. Contrasta SHA y contenido.",
+        "variant": "Usa dos clones del laboratorio 04. Desde B publica una modificación nueva; en A registra HEAD y origin/main antes de fetch, después de fetch y después de pull --ff-only. A debe estar limpio y sin commits exclusivos."
+    },
+    "m03-05d": {
+        "hint": "Reconoce divergencia y preserva ambas puntas.",
+        "fields": [
+            [
+                "Primer paso tras un rechazo por divergencia",
+                "text",
+                "git fetch origin"
+            ],
+            [
+                "Cuenta los commits exclusivos de ambas puntas",
+                "text",
+                "git rev-list --left-right --count HEAD...origin/main"
+            ],
+            [
+                "Salida 1 1 significa",
+                "select",
+                "Un commit exclusivo por lado",
+                "Ambas puntas iguales",
+                "Solo el remoto avanzó"
+            ],
+            [
+                "Decisión segura en M03",
+                "select",
+                "Conservar ambas puntas para M04",
+                "Forzar push",
+                "Borrar el commit local"
+            ]
+        ],
+        "solution": "El rechazo protege la historia remota. Fetch permite inspeccionar las dos puntas; no fuerces ni integres aún.",
+        "variant": "Tras sincronizar dos clones, crea un commit distinto en cada uno. Publica B, intenta publicar A y registra el rechazo. Descarga en A y cuenta los commits exclusivos. Detente antes de integrar."
+    },
+    "m03-05e": {
+        "hint": "Distingue autoría, credenciales, permisos y errores de acceso.",
+        "fields": [
+            [
+                "user.email identifica",
+                "select",
+                "Autoría del commit",
+                "Permiso de escritura",
+                "Token de acceso"
+            ],
+            [
+                "Repository not found: comprueba primero",
+                "select",
+                "URL y permisos",
+                "Reescribir historial",
+                "Desactivar seguridad"
+            ],
+            [
+                "Autenticación HTTPS segura",
+                "select",
+                "Gestor de credenciales o token con permisos mínimos",
+                "Token dentro de la URL",
+                "Contraseña de cuenta en el comando"
+            ],
+            [
+                "Antes de publicar, revisa",
+                "checks",
+                [
+                    "Commits que se publicarán",
+                    "Permisos del remoto"
+                ],
+                "Compartir el token"
+            ],
+            [
+                "Si se expuso una credencial real",
+                "select",
+                "Revocar o rotar y revisar exposición",
+                "Solo añadirla a .gitignore",
+                "Ignorar el incidente"
+            ]
+        ],
+        "solution": "Autoría no autentica. Comprueba URL y permisos; usa un gestor configurado o credenciales de alcance mínimo. Nunca incluyas secretos en evidencias.",
+        "variant": "Analiza cuatro situaciones ficticias: URL equivocada, repositorio privado sin permiso, credencial caducada y autoría incorrecta. Para la parte local inspecciona remote -v y config --local. La práctica real de GitHub es opcional, en repositorio privado propio y sin compartir secretos."
+    }
+});
     // Asocia el caso integrador a final, que es el identificador de la página y de su progreso persistido.
     cases.final = {
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
@@ -671,6 +842,11 @@
 
     // Cada clave de ficha conserva sus dos ayudas intermedias separadas del diagnóstico y del solucionario.
     const steps = {
+        'm03-05a': ['Identifica la referencia afectada.', 'Comprueba la salida antes de integrar o publicar.'],
+        'm03-05b': ['Identifica la referencia afectada.', 'Comprueba la salida antes de integrar o publicar.'],
+        'm03-05c': ['Identifica la referencia afectada.', 'Comprueba la salida antes de integrar o publicar.'],
+        'm03-05d': ['Identifica la referencia afectada.', 'Comprueba la salida antes de integrar o publicar.'],
+        'm03-05e': ['Identifica la referencia afectada.', 'Comprueba la salida antes de integrar o publicar.'],
         'm02-estados': ['Predice primero los estados del escenario.', 'Contrasta los comandos y las salidas en una carpeta temporal.'],
         'm02-atomicos': ['Predice primero los estados del escenario.', 'Contrasta los comandos y las salidas en una carpeta temporal.'],
         'm02-instantaneas': ['Predice primero los estados del escenario.', 'Contrasta los comandos y las salidas en una carpeta temporal.'],

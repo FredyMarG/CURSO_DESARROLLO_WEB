@@ -1,0 +1,27 @@
+{
+  "proyecto": "Sincronización entre colaboradores",
+  "aprobacion": "Cumple todos los criterios mediante evidencia real.",
+  "fallo_critico": "Pérdida de trabajo, publicación forzada o exposición de credenciales.",
+  "criterios": [
+    {
+      "id": "criterio-1",
+      "nombre": "Dos clones con identidad local y origin válido",
+      "evidencia": "Dos clones con identidad local y origin válido; entrega las salidas de Git y explica la decisión."
+    },
+    {
+      "id": "criterio-2",
+      "nombre": "Fetch cambia origin/main sin mover HEAD",
+      "evidencia": "Fetch cambia origin/main sin mover HEAD; entrega las salidas de Git y explica la decisión."
+    },
+    {
+      "id": "criterio-3",
+      "nombre": "Pull --ff-only iguala los SHA de ambas copias",
+      "evidencia": "Pull --ff-only iguala los SHA de ambas copias; entrega las salidas de Git y explica la decisión."
+    },
+    {
+      "id": "criterio-4",
+      "nombre": "README contiene ambos aportes y el estado final está limpio",
+      "evidencia": "README contiene ambos aportes y el estado final está limpio; entrega las salidas de Git y explica la decisión."
+    }
+  ]
+}

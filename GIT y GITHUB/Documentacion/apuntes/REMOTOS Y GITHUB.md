@@ -263,3 +263,15 @@ Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](h
 Desde clon-a, antes de fetch, anota el SHA con `git rev-parse HEAD` y la referencia con `git rev-parse origin/main`. Haz que clon-b publique un cambio. Comprueba que origin/main de A sigue desactualizada hasta fetch. Después de fetch, demuestra que HEAD y README.md no cambiaron. Si A no tiene commits propios nuevos y su árbol está limpio, usa `git pull --ff-only` para sincronizar. Anota los SHA y compara ambos clones. No se necesitan ramas adicionales ni credenciales reales.
 
 **Criterio:** distinguir las tres ubicaciones, demostrar la diferencia entre descarga e integración y explicar por qué un rechazo protege el historial. En una variante divergente, conserva ambas puntas y aplaza la integración hasta M04.
+
+
+## 12. Prácticas complementarias
+
+- [05A. Configuración y diagnóstico de remotos](../../Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html)
+- [05B. Clonación y seguimiento](../../Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html)
+- [05C. Inspector de sincronización](../../Ejercicios/Fundamentos/30-inspector-de-sincronizacion/index.html)
+- [05D. Diagnóstico de publicaciones rechazadas](../../Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html)
+- [05E. Autenticación y publicación segura](../../Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html)
+
+- [Proyecto 11 · Sincronización entre colaboradores](../../Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html)
+- [Proyecto 12 · Centro de diagnóstico de remotos](../../Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html)

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Reutiliza los componentes de la academia, sin estilos ni controladores duplicados. -->
+<html lang="es" data-academy-view="practice"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11 · Sincronización entre colaboradores | Git y GitHub</title><link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script></head><body data-global-activity-nav class="git-course-page academy-practice-ui jr-unified" data-tech="git"><main class="git-practice"><header class="jr-top-nav"><span class="jr-nav-badge">GIT Y GITHUB · 11</span><nav class="jr-nav-right academy-practice-menu" data-academy-practice-nav aria-label="Navegación superior"></nav></header><section class="jr-hero"><span class="jr-hero-badge">GIT Y GITHUB · FUNDAMENTOS · 11</span><h1>11 · Sincronización entre colaboradores</h1><p class="jr-hero-description">Publica y sincroniza dos copias con un remoto local.</p><p>M01–M03 · Git Bash · Sin programación</p></section><section class="academy-card-panel"><h2>Construcción guiada</h2><p><a href="documentacion/01-guia-construccion.md">Guía completa paso a paso</a>. Ejecuta cada orden por separado; en P12 el último push se rechaza deliberadamente.</p><details><summary>Escenario y comandos</summary><pre><code>base=$(mktemp -d) &amp;&amp; cd "$base" &amp;&amp; git init --bare -b main remoto.git &amp;&amp; git clone remoto.git clon-a &amp;&amp; cd clon-a
+git config --local user.name "Estudiante A"
+git config --local user.email "a@example.invalid"
+printf 'Base\n' &gt; README.md
+git add -- README.md
+git commit -m "docs: base"
+git push -u origin main
+cd ..
+git clone remoto.git clon-b
+cd clon-b
+git config --local user.name "Estudiante B"
+git config --local user.email "b@example.invalid"
+printf 'Aporte B\n' &gt;&gt; README.md
+git add -- README.md
+git commit -m "docs: aporte B"
+git push origin main
+cd ../clon-a
+git rev-parse HEAD
+git rev-parse origin/main
+git fetch origin
+git rev-parse HEAD
+git rev-parse origin/main
+git pull --ff-only
+git rev-parse HEAD
+git -C ../clon-b rev-parse HEAD
+git status --short</code></pre></details><h2>Modalidad autónoma</h2><p>Repite con un aporte desde A y sincroniza B. Después crea commits exclusivos en ambos clones, registra el rechazo y conserva las puntas para M04.</p><details><summary>Solución razonada</summary><p>Inspecciona las referencias antes y después de fetch. Conserva ambas puntas si divergen; no fuerces la publicación.</p></details></section><section class="academy-card-panel"><h2>Registro de evidencias</h2><p>Autoevaluación manual. No incluyas secretos ni datos personales. <a href="rubrica.json">Rúbrica completa</a>.</p><form data-project-evidence="p11"><fieldset><legend>Criterios</legend><p><label><input type="checkbox" name="criterio-1"> Dos clones con identidad local y origin válido</label></p><p><label><input type="checkbox" name="criterio-2"> Fetch cambia origin/main sin mover HEAD</label></p><p><label><input type="checkbox" name="criterio-3"> Pull --ff-only iguala los SHA de ambas copias</label></p><p><label><input type="checkbox" name="criterio-4"> README contiene ambos aportes y el estado final está limpio</label></p></fieldset><p><label for="evidence-notes">Comandos, salidas y justificación</label></p><textarea id="evidence-notes" rows="8" maxlength="12000" class="git-max-w-full"></textarea><p role="status" aria-live="polite"></p><button type="submit" class="jr-nav-link primary">Guardar evidencias</button> <button type="reset" class="jr-nav-link">Reiniciar registro</button></form></section></main></body></html>

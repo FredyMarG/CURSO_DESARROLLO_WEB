@@ -1704,5 +1704,131 @@
     "duration": "45 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-28-configuracion-de-remotos",
+    "title": "05A. Configuración y diagnóstico de remotos",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html",
+    "topics": [
+      "git",
+      "remotos"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-29-clonacion-y-seguimiento",
+    "title": "05B. Clonación y seguimiento",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html",
+    "topics": [
+      "git",
+      "remotos"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-30-inspector-de-sincronizacion",
+    "title": "05C. Inspector de sincronización",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/30-inspector-de-sincronizacion/index.html",
+    "topics": [
+      "git",
+      "remotos"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-31-diagnostico-de-push-rechazado",
+    "title": "05D. Diagnóstico de publicaciones rechazadas",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html",
+    "topics": [
+      "git",
+      "remotos"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-ex-32-autenticacion-y-publicacion-segura",
+    "title": "05E. Autenticación y publicación segura",
+    "level": "Git y GitHub",
+    "type": "ejercicio",
+    "path": "GIT y GITHUB/Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html",
+    "topics": [
+      "git",
+      "remotos"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-11-sincronizacion-colaboradores",
+    "title": "11. Sincronización entre colaboradores",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html",
+    "topics": [
+      "git",
+      "remotos"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Básico",
+    "duration": "45 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "git-proj-12-diagnostico-de-remotos",
+    "title": "12. Centro de diagnóstico de remotos",
+    "level": "Git y GitHub",
+    "type": "proyecto",
+    "path": "GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html",
+    "topics": [
+      "git",
+      "remotos"
+    ],
+    "prerequisites": [
+      "git-doc-remotos y github"
+    ],
+    "difficulty": "Básico",
+    "duration": "45 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]

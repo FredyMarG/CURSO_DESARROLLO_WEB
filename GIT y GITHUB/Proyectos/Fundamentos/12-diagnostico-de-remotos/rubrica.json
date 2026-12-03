@@ -1,0 +1,27 @@
+{
+  "proyecto": "Centro de diagnóstico de remotos",
+  "aprobacion": "Cumple todos los criterios mediante evidencia real.",
+  "fallo_critico": "Pérdida de trabajo, publicación forzada o exposición de credenciales.",
+  "criterios": [
+    {
+      "id": "criterio-1",
+      "nombre": "URL corregida sin alterar el commit inicial",
+      "evidencia": "URL corregida sin alterar el commit inicial; entrega las salidas de Git y explica la decisión."
+    },
+    {
+      "id": "criterio-2",
+      "nombre": "Publicación inicial y seguimiento comprobados",
+      "evidencia": "Publicación inicial y seguimiento comprobados; entrega las salidas de Git y explica la decisión."
+    },
+    {
+      "id": "criterio-3",
+      "nombre": "Rechazo registrado y conteo 1 1 tras fetch",
+      "evidencia": "Rechazo registrado y conteo 1 1 tras fetch; entrega las salidas de Git y explica la decisión."
+    },
+    {
+      "id": "criterio-4",
+      "nombre": "Ambas puntas conservadas; diagnóstico ficticio de permisos y autenticación sin secretos",
+      "evidencia": "Ambas puntas conservadas; diagnóstico ficticio de permisos y autenticación sin secretos; entrega las salidas de Git y explica la decisión."
+    }
+  ]
+}
