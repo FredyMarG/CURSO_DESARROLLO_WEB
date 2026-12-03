@@ -191,7 +191,7 @@ Cada ficha tiene tres pistas graduadas y una solución separada para su reto. La
 
 | Ejercicio | Prerrequisito y criterio | Evidencia observada |
 | --- | --- | --- |
-| 01 | M01 · diferencia alcance y origen | Consulta temporal `-c`, clave inexistente y persistencia local. Corrector de tres campos. |
+| 01 | M01 · diferencia alcance y origen | Consulta temporal `-c`, clave inexistente, persistencia local, PATH, rama inicial y seguridad SSH. Corrector de ocho campos. |
 | 02 | M02 · confirma solo lo preparado | `MM`, commit e inspección de la edición pendiente. Corrector de tres campos. |
 | 03 | M02 · distingue estados e historial | Cinco misiones de la terminal, rechazo de ruta inválida y reinicio en navegador. |
 | 04 | M02 · distingue regla e índice | La excepción bajo directorio excluido se contrasta con `check-ignore`; corrección sin pérdida en las variantes P02. |
@@ -216,7 +216,7 @@ Cada ficha tiene tres pistas graduadas y una solución separada para su reto. La
 
 | Evaluación | Entrada y criterio | Resultado observado |
 | --- | --- | --- |
-| Fundamentos | M01–04 · cinco comprobaciones más evidencia práctica independiente | Navegador rechaza el intento vacío, acepta `--staged`, conserva foco al reordenar y recupera aprobación tras recargar. |
+| Fundamentos | M01–04 · siete comprobaciones automáticas y seis casos de evidencia práctica independiente | Navegador rechaza el intento vacío, acepta `--staged`, conserva foco al reordenar y recupera aprobación tras recargar. |
 | Intermedio | M05–09 · cinco comprobaciones de recuperación, revisión y versión | Navegador acepta `git add -- titulo.txt` y `v2.5.0`, comprueba las dos evidencias de revisión y recupera la aprobación. |
 | Avanzado | M01–13 · siete comprobaciones y práctica de diagnóstico | Navegador valida el resultado completo y recupera aprobación. Git real contrasta por separado staging, divergencia, conflictos, bisect y objetos. |
 
