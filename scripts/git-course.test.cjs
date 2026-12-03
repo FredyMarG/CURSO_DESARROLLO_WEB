@@ -435,7 +435,16 @@ test('H-030 y H-044: ningún HTML de GIT y GITHUB conserva style= en línea ni d
 });
 
 test('H-035 y H-046: migrarProgresoGit ejecuta migración real en localStorage, maneja colisiones, inválidos y otros cursos', () => {
-    const recorrido = require('../GIT y GITHUB/Recursos/JS/git-recorrido.js');
+    const vm = require('node:vm'); // Ejecuta el código real de compatibilidad global.
+    const root = path.join(__dirname, '..');
+    const registry = fs.readFileSync(path.join(root, 'RESOURCES COURSE/config/courses.js'), 'utf8');
+    const academy = fs.readFileSync(path.join(root, 'RESOURCES COURSE/js/academy.js'), 'utf8').replace(/\r\n/g, '\n');
+    const marker = '/*\n * Compatibilidad histórica de progreso Git en el motor central';
+    assert.ok(academy.includes(marker), 'Falta la migración histórica global');
+    const sandbox = { module: { exports: {} } };
+    sandbox.window = sandbox; // El registro y el motor usan el mismo ámbito global.
+    vm.runInNewContext(registry + '\n' + academy.slice(academy.indexOf(marker)), sandbox);
+    const recorrido = sandbox.module.exports;
     const store = new Map([
         ['curso_git_ultimo_modulo', 'GIT y GITHUB/01. Introduccion y Configuracion/index.html'],
         ['curso_web_last_module', JSON.stringify({ href: 'GIT y GITHUB/Proyectos/02. Simulador de Git Flow/index.html', title: 'Flow' })],

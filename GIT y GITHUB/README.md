@@ -45,12 +45,12 @@ GIT y GITHUB/
     └── Datos/
 ```
 
-Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas separadas por guiones. Los niveles dan contexto al navegar por los archivos. Las antiguas `39` rutas de transición ya fueron retiradas; las claves de progreso y los identificadores del catálogo conservan compatibilidad automática mediante el mapa centralizado `LEGACY_TO_CANONICAL` en `Recursos/JS/git-recorrido.js` y `data-course-progress`.
+Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas separadas por guiones. Los niveles dan contexto al navegar por los archivos. Las antiguas `39` rutas de transición ya fueron retiradas; las claves de progreso y los identificadores del catálogo conservan compatibilidad automática mediante el mapa `legacyRoutes.git` en `RESOURCES COURSE/config/courses.js` y `data-course-progress`.
 
 ## Responsabilidades del código
 
 - `RESOURCES COURSE/css/academy.css` contiene los estilos compartidos del portal, módulos, prácticas y navegación.
-- `RESOURCES COURSE/config/courses.js` declara los ocho proyectos y los 22 ejercicios con tres evaluaciones. `RESOURCES COURSE/js/academy.js` monta su navegación. Se preservan las rutas históricas; `Recursos/JS/git-recorrido.js` conserva las claves de progreso. La evaluación integradora continúa hacia los proyectos Git.
+- `RESOURCES COURSE/config/courses.js` declara los ocho proyectos y los 22 ejercicios con tres evaluaciones. `RESOURCES COURSE/js/academy.js` monta su navegación. Se preservan las rutas históricas; `RESOURCES COURSE/js/academy.js` conserva las claves de progreso. La evaluación integradora continúa hacia los proyectos Git.
 - `Recursos/JS/git-simulator.js` calcula el estado del repositorio de práctica. `git-module-demos.js`, `git-workflow.js` y `git-rescue.js` usan ese estado en demostraciones, proyectos y diagnósticos.
 - `Recursos/JS/git-lesson.js` verifica decisiones por módulo. `git-exercises.js` construye y corrige fichas y evaluaciones. `Recursos/Datos/evaluaciones.js` describe las preguntas por nivel.
 - `Recursos/JS/git-inspector.js` analiza el subconjunto de patrones documentado y genera mensajes y resultados SemVer. `git-diagramas.js` muestra las relaciones de los diagramas locales.

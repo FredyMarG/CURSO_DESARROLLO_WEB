@@ -580,3 +580,11 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] Retirar el controlador independiente `git-hud.js` y actualizar sus pruebas.
 - [ ] Verificar CI del commit de retirada, recorrido real y equivalencia visual.
 - [ ] Unificar el adaptador transitorio de Git y el generador de actividades HTML dentro del motor común.
+
+### Migración de reanudación de Git
+
+- [x] Centralizar equivalencias históricas en `courses.js`.
+- [x] Migrar los 13 módulos y los dos índices a `academy.js`.
+- [x] Retirar `git-recorrido.js` y dirigir las pruebas de migración al motor global.
+- [ ] Verificar la retirada en CI y comprobar la reanudación y conservación del progreso.
+- [ ] Unificar la lógica interna de reanudación con el controlador común.
