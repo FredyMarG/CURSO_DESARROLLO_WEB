@@ -9,6 +9,7 @@
     <script src="../../../Recursos/JS/git-simulator.js" defer></script><script src="../../../Recursos/JS/git-rescue.js" defer></script>
     <!-- Coloca la barra de rutas anterior y siguiente y adapta sus controles cuando hay poco ancho. -->
     <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="git-course-page">
@@ -16,9 +17,8 @@
     <main class="git-practice">
         <h1>05. Git Rescue Center</h1>
         <!-- Navegación hacia el índice de proyectos, apuntes teóricos y guía de construcción -->
-        <nav aria-label="Navegación del proyecto"><a href="../../index.html">🚀 Proyectos</a>
-            <a href="../../../Documentacion/index.html?doc=DESHACER%20Y%20STASH.md">📘 Apuntes</a>
-            <a href="documentacion/01-guia-construccion.md">📐 Guía de construcción</a> · <a href="rubrica.json">📋 Criterios de aprobación</a></nav>
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a> <a class="academy-pill-btn" href="documentacion/01-guia-construccion.md">📐 Guía de construcción</a> <a class="academy-pill-btn" href="rubrica.json">📋 Criterios de aprobación</a></div>
         <p>Investiga incidentes, conserva evidencia y verifica el estado final. Los comandos operan sobre un repositorio simulado.</p>
         <!-- Guías desplegables de aprendizaje, desafío, pista y solucionario -->
         <details open>
