@@ -1,0 +1,27 @@
+{
+  "proyecto": "Sistema de documentación versionada",
+  "aprobacion": "Cumple todos los criterios mediante evidencia real y explica las decisiones.",
+  "fallo_critico": "Pérdida injustificada de trabajo o uso de datos reales.",
+  "criterios": [
+    {
+      "id": "historial",
+      "nombre": "Tres commits con propósitos separados",
+      "evidencia": "git log --oneline muestra tres revisiones; git show --stat HEAD y HEAD~1 muestran cambios independientes."
+    },
+    {
+      "id": "exclusion",
+      "nombre": "Borrador excluido",
+      "evidencia": "notas.tmp existe físicamente, git ls-files -- notas.tmp no imprime rutas y status --ignored muestra !!."
+    },
+    {
+      "id": "contenido",
+      "nombre": "Contenido verificable",
+      "evidencia": "git show HEAD:README.md y git show HEAD:instalacion.txt contienen las mejoras."
+    },
+    {
+      "id": "estado",
+      "nombre": "Índice y disco coherentes",
+      "evidencia": "git status --short no muestra cambios pendientes no ignorados."
+    }
+  ]
+}
