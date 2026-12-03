@@ -11,18 +11,19 @@
     <!-- La hoja común ofrece controles, foco y tarjetas de práctica compartidas. -->
     <link rel="stylesheet" href="../../../../RESOURCES COURSE/css/academy.css">
     <!-- Motor JS de ejercicios: lee data-git-exercise="8" y monta las decisiones interactivas. -->
-    <script src="../../../Recursos/JS/git-exercises.js" defer></script>
+    
     <!-- Estilos del HUD superior (barra de progreso y estado del ejercicio). -->
     <!-- Lógica del HUD: sincroniza el avance en localStorage y controles de navegación. -->
     <!-- El motor universal se carga antes del itinerario específico de Git. -->
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../Recursos/JS/git-exercises.js" defer></script>
     
 </head>
 <!-- Clase común que aplica el tema oscuro y tipografía del curso Git y GitHub. -->
 <body data-global-activity-nav class="academy-practice-ui git-course-page" data-tech="git">
     <!-- El motor conecta esta ficha con su escenario (ID 8) y conserva su identificador de progreso. -->
-    <main class="git-practice" data-git-exercise="8">
+    <main class="git-practice" data-academy-exercise data-git-exercise="8">
         <!-- Barra de navegación semántica hacia el índice, los apuntes del módulo y el portal principal. -->
         <!-- Título principal del ejercicio. -->
         
