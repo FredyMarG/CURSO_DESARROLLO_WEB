@@ -14127,10 +14127,13 @@ html:has(body.git-course-page:not([data-tech])), html:has(body[data-git-module]:
     --academy-scroll-accent: var(--tech-accent, #38bdf8); /* Permite heredar el tema en paneles tecnológicos. */
 }
 @supports selector(::-webkit-scrollbar) {
+    @media (forced-colors: none) {
+        :root, :root * { scrollbar-width: auto; scrollbar-color: auto; } /* Permite que WebKit dibuje el grosor y el hover personalizados. */
     :root::-webkit-scrollbar, :root *::-webkit-scrollbar { width: 10px; height: 10px; } /* Alternativa WebKit para ambos ejes. */
     :root::-webkit-scrollbar-track, :root *::-webkit-scrollbar-track { background: var(--academy-scroll-track); } /* Carril oscuro común. */
     :root::-webkit-scrollbar-thumb, :root *::-webkit-scrollbar-thumb { background: var(--academy-scroll-accent); border: 2px solid var(--academy-scroll-track); border-radius: 999px; } /* Pulgar redondeado temático. */
     :root::-webkit-scrollbar-thumb:hover, :root *::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--academy-scroll-accent) 75%, white); } /* Resalta el control cuando el motor admite hover personalizado. */
+    }
 }
 @media (forced-colors: active) {
     :root, :root * { scrollbar-color: auto; } /* Respeta los colores de accesibilidad del sistema. */
