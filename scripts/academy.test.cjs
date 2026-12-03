@@ -154,3 +154,23 @@ test('los recursos curriculares conservan nivel y secuencia de aprendizaje', () 
         for (const project of projects) assert.equal(registry.curricularLevel(project),levelOf(project.href),project.href+' nivel incompatible');
     }
 });
+
+// El listado del portal debe seguir las rutas del índice, también en las fronteras de evaluación.
+test('portal e itinerario de actividades coinciden en todos los cursos activos', () => {
+    const context=vm.createContext({window:{}});
+    vm.runInContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
+    const registry=context.window.ACADEMY_PORTAL_REGISTRY;
+    for(const [id,section] of Object.entries(registry.activitySequences)){
+        const home=registry.resources.find(item=>item.courseId===id && item.tag==='Índice');
+        const base=home.href.slice(0,home.href.lastIndexOf('/')+1);
+        const entries=Array.isArray(section.activities)?section.activities:section.activities.items;
+        const expected=Array.from(entries,item=>base+(item.path||item.route));
+        const cards=registry.resources.filter(item=>item.courseId===id&&item.cat==='ejercicios'&&expected.includes(item.href)).sort(registry.activityCompare);
+        assert.deepEqual(Array.from(cards,item=>item.href),expected,id+' orden de portal');
+        const html=read(path.join(root,base,'Ejercicios/index.html'));
+        const links=[...html.matchAll(/href="((?:Fundamentos|Intermedio|Avanzado)\/[^"\n]+\/index\.html|\.\.\/Evaluaciones\/(?:fundamentos|intermedio|avanzado)\.html)"/g)].map(([,href])=>path.posix.normalize(base+'Ejercicios/'+href));
+        assert.deepEqual(links,expected,id+' orden de índice');
+        const numbers=cards.filter(item=>item.href.includes('/Ejercicios/')).map(item=>item.title.match(/^\d+[A-Z]?/)?.[0]);
+        assert.ok(numbers.every((number,i)=>number&&(i===0||number.localeCompare(numbers[i-1], 'en', {numeric:true})>0)),id+' numeración visible decreciente');
+    }
+});

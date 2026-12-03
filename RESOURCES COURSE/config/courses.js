@@ -385,7 +385,7 @@ const resources = [
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
     icons: ["git.svg"], // Conserva las marcas locales de esta ficha.
     cat: "ejercicios", // Determina el filtro que muestra la tarjeta.
-    title: "07. Selección de fragmentos con Git", // Identifica la actividad en el portal y buscador.
+    title: "04A. Selección de fragmentos con Git", // Identifica la actividad en el portal y buscador.
     tag: "Git · Fundamentos", // Comunica tecnología y nivel.
     desc: "Prepara cambios selectivos con git add -p.", // Resume la competencia que se practica.
     href: "GIT y GITHUB/Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html", // Destino relativo válido también sin conexión.
@@ -985,11 +985,11 @@ const resources = [
     href: "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
     exhibition: {"level":"avanzado","label":"Integrador Final","description":"Sitio multipágina completo en HTML puro, validado y preparado para el futuro curso CSS (M01–M15).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/04-proyecto-integrador-final-html"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":6,"title":"07A. Interpretación de estados","tag":"Git · Fundamentos","desc":"Predice y reproduce estados combinados.","href":"GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7,"title":"07B. Construcción de commits atómicos","tag":"Git · Fundamentos","desc":"Separa modificaciones según su propósito.","href":"GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":8,"title":"07C. Inspección de instantáneas","tag":"Git · Fundamentos","desc":"Contrasta disco, índice y HEAD.","href":"GIT y GITHUB/Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":9,"title":"07D. Diagnóstico de un repositorio desordenado","tag":"Git · Fundamentos","desc":"Organiza cambios sin perder información.","href":"GIT y GITHUB/Ejercicios/Fundamentos/26-repositorio-desordenado/index.html"},
-  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":10,"title":"07E. Auditoría de archivos rastreados","tag":"Git · Fundamentos","desc":"Corrige exclusiones y comprueba el historial.","href":"GIT y GITHUB/Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":6,"title":"04B. Interpretación de estados","tag":"Git · Fundamentos","desc":"Predice y reproduce estados combinados.","href":"GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":7,"title":"04C. Construcción de commits atómicos","tag":"Git · Fundamentos","desc":"Separa modificaciones según su propósito.","href":"GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":8,"title":"04D. Inspección de instantáneas","tag":"Git · Fundamentos","desc":"Contrasta disco, índice y HEAD.","href":"GIT y GITHUB/Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":9,"title":"04E. Diagnóstico de un repositorio desordenado","tag":"Git · Fundamentos","desc":"Organiza cambios sin perder información.","href":"GIT y GITHUB/Ejercicios/Fundamentos/26-repositorio-desordenado/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":10,"title":"04F. Auditoría de archivos rastreados","tag":"Git · Fundamentos","desc":"Corrige exclusiones y comprueba el historial.","href":"GIT y GITHUB/Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html"},
   {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"09. Sistema de documentación versionada","tag":"Proyecto Git","desc":"Construye un manual con commits atómicos y borradores excluidos.","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Construye un manual con commits atómicos y borradores excluidos.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/documentacion/01-guia-construccion.md"}]}},
   {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"10. Auditoría de un repositorio desorganizado","tag":"Proyecto Git","desc":"Inspecciona cambios mezclados y entrega solo los autorizados.","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Inspecciona cambios mezclados y entrega solo los autorizados.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/documentacion/01-guia-construccion.md"}]}},
   {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","studyOrder":12,"title":"05A. Configuración y diagnóstico de remotos","tag":"Git · Fundamentos","desc":"Diagnostica origin duplicado y corrige una dirección sin perder commits.","href":"GIT y GITHUB/Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html"},
@@ -1051,12 +1051,12 @@ const activitySequences = { git: { projects: [
         { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md', desc: 'Distingue el directorio de trabajo, el índice y HEAD para preparar cambios de forma selectiva.' },
         { path: 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html', label: '03. Simulador Terminal Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Practica commits, ramas y estados del repositorio en una terminal Git simulada.' },
         { path: 'Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html', label: '04. Archivos ignorados y rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Diferencia archivos rastreados, ignorados y pendientes de seguimiento.' },
-        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '07. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones de un archivo mediante selección interactiva de fragmentos.' },
-        { path: 'Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html', label: '07A. Interpretación de estados', doc: 'PRIMER REPOSITORIO.md', desc: 'Predice y reproduce estados combinados.' },
-        { path: 'Ejercicios/Fundamentos/24-commits-atomicos/index.html', label: '07B. Construcción de commits atómicos', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones según su propósito.' },
-        { path: 'Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html', label: '07C. Inspección de instantáneas', doc: 'PRIMER REPOSITORIO.md', desc: 'Contrasta disco, índice y HEAD.' },
-        { path: 'Ejercicios/Fundamentos/26-repositorio-desordenado/index.html', label: '07D. Diagnóstico de un repositorio desordenado', doc: 'PRIMER REPOSITORIO.md', desc: 'Organiza cambios sin perder información.' },
-        { path: 'Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html', label: '07E. Auditoría de archivos rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Corrige exclusiones y comprueba el historial.' },
+        { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '04A. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones de un archivo mediante selección interactiva de fragmentos.' },
+        { path: 'Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html', label: '04B. Interpretación de estados', doc: 'PRIMER REPOSITORIO.md', desc: 'Predice y reproduce estados combinados.' },
+        { path: 'Ejercicios/Fundamentos/24-commits-atomicos/index.html', label: '04C. Construcción de commits atómicos', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones según su propósito.' },
+        { path: 'Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html', label: '04D. Inspección de instantáneas', doc: 'PRIMER REPOSITORIO.md', desc: 'Contrasta disco, índice y HEAD.' },
+        { path: 'Ejercicios/Fundamentos/26-repositorio-desordenado/index.html', label: '04E. Diagnóstico de un repositorio desordenado', doc: 'PRIMER REPOSITORIO.md', desc: 'Organiza cambios sin perder información.' },
+        { path: 'Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html', label: '04F. Auditoría de archivos rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Corrige exclusiones y comprueba el historial.' },
         { path: 'Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html', label: '05. Fetch, pull y push', doc: 'REMOTOS Y GITHUB.md', desc: 'Compara las operaciones fetch, pull y push para sincronizar repositorios.' },
         { path: 'Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html', label: '05A. Configuración y diagnóstico de remotos', doc: 'REMOTOS Y GITHUB.md', desc: 'Diagnostica origin duplicado y corrige una dirección sin perder commits.' },
         { path: 'Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html', label: '05B. Clonación y seguimiento', doc: 'REMOTOS Y GITHUB.md', desc: 'Distingue origin, origin/main y upstream.' },
@@ -1398,5 +1398,15 @@ function curricularCompare(a,b) {
     const position = item => item.studyOrder ?? (Number.parseInt(item.title || item.label,10) || 0); // Orden explícito dentro del nivel.
     return position(a) - position(b); // Conserva el identificador como desempate por defecto.
 }
-window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare };
+// El portal y la navegación utilizan el mismo itinerario, incluidas las evaluaciones.
+function activityCompare(a,b) {
+    const courseOrder = navigation.findIndex(item=>item.id===a.courseId) - navigation.findIndex(item=>item.id===b.courseId); // Agrupa por tecnología.
+    if (courseOrder) return courseOrder; // No mezcla números de cursos distintos.
+    const section = activitySequences[a.courseId]?.activities; // Recupera el itinerario oficial.
+    const entries = Array.isArray(section) ? section : section?.items || []; // Admite ambos formatos.
+    const position = item => entries.findIndex(entry=>item.href.endsWith('/'+(entry.path || entry.route))); // Conserva rutas históricas.
+    const left = position(a), right = position(b); // Una evaluación tiene su posición exacta dentro del nivel.
+    return (left < 0 ? Number.MAX_SAFE_INTEGER : left) - (right < 0 ? Number.MAX_SAFE_INTEGER : right); // Los accesos generales quedan al final.
+}
+window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare, activityCompare };
 })();

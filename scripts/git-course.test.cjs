@@ -607,7 +607,7 @@ test('navegación de Git: 38 ejercicios, tres evaluaciones y transición a Labor
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
     const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
     const numbers = [...exerciseIndex.matchAll(/href="(?:Fundamentos|Intermedio|Avanzado)\/[^"]+\/index\.html"><span class="git-guide-number">(\d{2}[A-F]?)\. <\/span>/g)];
-    assert.deepEqual(numbers.map(([, number]) => number), ['01','02','03','04','07','07A','07B','07C','07D','07E','05','05A','05B','05C','05D','05E','06','06A','06B','06C','06D','06E','06F', ...Array.from({length:15}, (_,i)=>String(i+8).padStart(2,'0'))]);
+    assert.deepEqual(numbers.map(([, number]) => number), ['01','02','03','04','04A','04B','04C','04D','04E','04F','05','05A','05B','05C','05D','05E','06','06A','06B','06C','06D','06E','06F', ...Array.from({length:15}, (_,i)=>String(i+8).padStart(2,'0'))]);
     const routes = [...exerciseIndex.matchAll(/href="((?:Fundamentos|Intermedio|Avanzado)\/[^"\n]+\/index\.html|\.\.\/Evaluaciones\/(?:fundamentos|intermedio|avanzado)\.html)"/g)]
         .map(([, href]) => new URL(href, 'https://local.invalid/' + encodeURI(git + 'Ejercicios/index.html')).pathname.slice(1))
         .map(decodeURIComponent);

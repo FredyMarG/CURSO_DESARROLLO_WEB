@@ -193,13 +193,12 @@ function render() {
 
     // Deja los exhibidores primero y usa el orden de estudio explícito cuando una ficha mantiene su número histórico.
     if (cat === "ejercicios" || cat === "proyectos") {
-      const position = (item) => item.studyOrder ?? (Number.parseInt(item.title, 10) || 0); // Los demás recursos conservan su orden numérico por título.
       items.sort((a, b) => {
         if (cat === 'proyectos') { // Agrupa primero por tecnología para conservar un orden transitivo.
           const courseOrder = courses.findIndex(course => course.id === a.courseId) - courses.findIndex(course => course.id === b.courseId);
           return courseOrder || window.ACADEMY_PORTAL_REGISTRY.curricularCompare(a,b); // Orden pedagógico compartido dentro de cada curso.
         }
-        return position(a) - position(b);
+        return window.ACADEMY_PORTAL_REGISTRY.activityCompare(a,b); // Coincide con el itinerario y sus evaluaciones.
       });
     }
 
