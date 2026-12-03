@@ -1614,3 +1614,8 @@ Se ordena la exhibición y la secuencia de proyectos Git por nivel (5 Fundamento
 ## 2026-12-03 · Ampliación M04
 
 Se incorporan 06A–06F y P13–P14 en Fundamentos, con prácticas reproducibles en Git Bash, corrector, guías, rúbricas y evidencias. Se reorganiza la secuencia de M02–M04 manteniendo los identificadores históricos. Evaluación de Fundamentos: 18 preguntas y 9 casos. Inventario previsto: 38 ejercicios, 14 proyectos. Se añaden pruebas reales de referencias e integración. Validación CI pendiente; no se declara cierre definitivo.
+
+
+## 2026-12-03 · Agrupación curricular del portal
+
+Se mantiene Git y GitHub como herramienta transversal y se agrupan HTML y CSS bajo Frontend en el registro y menú lateral. Backend queda reservado para cursos efectivamente publicados; no se agregan rutas ni tarjetas ficticias. Se conservan filtros, claves y rutas existentes. Pendiente validar CI y comportamiento responsivo.

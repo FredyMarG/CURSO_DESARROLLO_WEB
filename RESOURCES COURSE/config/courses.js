@@ -1032,14 +1032,14 @@ const navigation = [
     theme: "git", // Selecciona la paleta del lector de documentación.
   },
   {
-    id: "html", group: "courses", area: "Estructura y semántica", step: "Paso 1",
+    id: "html", group: "courses", area: "Frontend", step: "Paso 1",
     title: "HTML5", heading: "HTML5 Semántico y Accesible — Curso Completo",
     badge: "🧱 HTML5",
     desc: "Estructura, formularios, WCAG y SEO", icons: ["html5.svg"],
     docs: { href: "HTML/Documentacion/index.html", label: "🧱 HTML5" },
     theme: "html",
   },
-  { id: "css", group: "courses", area: "Estilos y maquetación", step: "Paso 2", title: "CSS3", heading: "CSS3 — Estilos y maquetación", badge: "🎨 CSS3", desc: "Cascada, Flexbox, Grid y diseño adaptable", icons: ["css3.svg"], docs: { href: "CSS/Documentacion/index.html", label: "🎨 CSS3" }, theme: "css" },
+  { id: "css", group: "courses", area: "Frontend", step: "Paso 2", title: "CSS3", heading: "CSS3 — Estilos y maquetación", badge: "🎨 CSS3", desc: "Cascada, Flexbox, Grid y diseño adaptable", icons: ["css3.svg"], docs: { href: "CSS/Documentacion/index.html", label: "🎨 CSS3" }, theme: "css" },
   { id: "ejercicios", group: "general", step: "Práctica", title: "Ejercicios", desc: "Retos reales paso a paso", uiSvg: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7.5 15h9"/></svg>' },
   { id: "proyectos", group: "general", step: "Portafolio", title: "Proyectos", desc: "Componentes y webs reales", uiSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>' },
 ];
