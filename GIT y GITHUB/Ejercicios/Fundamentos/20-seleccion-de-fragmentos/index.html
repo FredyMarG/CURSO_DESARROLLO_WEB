@@ -36,7 +36,7 @@
         <!-- Cada sección tiene un título que identifica la etapa de aprendizaje. -->
         <section>
             <h2>Preparación</h2>
-            <p>Crea un repositorio temporal con git init -b main. Configura identidad local ficticia. Crea manual.txt con 20 líneas numeradas y confirma el archivo. Modifica la línea 2 y la línea 19, dejando el resto igual.</p>
+            <p>Crea un repositorio temporal con git init -b main. Configura identidad local ficticia. Crea manual.txt con <code>seq 1 20 &gt; manual.txt</code> (seq imprime una secuencia de números), prepara el archivo con <code>git add -- manual.txt</code> y confirma con <code>git commit -m "docs: inicia manual"</code>. Modifica la línea 2 y la línea 19, dejando el resto igual.</p>
             <p>Utiliza exclusivamente carpetas temporales desechables, datos ficticios y tu editor de texto. Los comandos Git se ejecutan por separado en Git Bash. No modifiques el repositorio del curso.</p>
             <p>Si necesitas ayuda para preparar el entorno, abre el <a href="../../../Laboratorios/index.html#preparacion">laboratorio de inicio seguro</a>.</p>
         </section>
@@ -59,11 +59,11 @@
             </details>
             <details>
                 <summary>3. Pista de procedimiento</summary>
-                <p>La distancia entre las modificaciones facilita que Git presente bloques independientes. Responde y para el bloque que quieres preparar y n para el otro; verifica antes de confirmar.</p>
+                <p>La distancia entre las modificaciones facilita que Git presente bloques independientes. En la pregunta interactiva, responde <code>y</code> para preparar el bloque actual, <code>n</code> para omitirlo, <code>s</code> para dividirlo si Git lo permite, <code>?</code> para ayuda y <code>q</code> para salir conservando las selecciones ya realizadas. Verifica ambos diff antes de confirmar.</p>
             </details>
             <details>
                 <summary>4. Solución razonada</summary>
-                <p>Ejecuta git diff --staged y git diff. El primero debe contener la modificación de la línea 2 y el segundo la de la línea 19. Confirma con git commit -m &quot;docs: corrige introducción&quot;. Verifica con git show HEAD:manual.txt y git status -s. Si ambos cambios quedaron en un bloque, usa s para dividirlo cuando Git lo permita o restaura solo el índice con git restore --staged -- manual.txt y vuelve a preparar. No descartes las ediciones del disco.</p>
+                <p>Ejecuta git diff --staged y git diff. El primero debe contener la modificación de la línea 2 y el segundo la de la línea 19. Confirma con git commit -m &quot;docs: corrige introducción&quot;. Verifica con git show HEAD:manual.txt y git status -s. Si ambos cambios quedaron en un bloque, usa s para dividirlo cuando Git lo permita o, como adelanto opcional de recuperación (M06), restaura solo el índice con git restore --staged -- manual.txt y vuelve a preparar. No descartes las ediciones del disco.</p>
             </details>
         </section>
         <section>
