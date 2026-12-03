@@ -2,7 +2,7 @@
 
 > **Nivel:** Fundamentos (Módulo 02 de 13)  
 > **Duración estimada:** 60–75 min  
-> **Prerrequisitos:** Haber completado el **Módulo 01 (Introducción y configuración)** (terminal PowerShell o Git Bash, `git --version`, `user.name` y `user.email`). **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
+> **Prerrequisitos:** Haber completado el **Módulo 01 (Introducción y configuración)** (terminal Git Bash, `git --version`, `user.name` y `user.email`). **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
 ---
 
@@ -32,8 +32,8 @@ Un **repositorio** es una carpeta cuyo historial completo de cambios controla Gi
 
 Cuando ejecutas `git init -b main` dentro de una carpeta de proyecto:
 - Git crea una subcarpeta oculta llamada **`.git`**.
-- Dentro de `.git` viven la base de datos de commits, la configuración `--local` (`.git/config`), el índice (*staging area*) y la referencia `HEAD` al commit actual.
-- Si borras `.git`, la carpeta vuelve a ser una carpeta común sin historial Git (tus archivos visibles permanecen en disco).
+- Dentro de `.git` viven la base de datos de commits, la configuración `--local` (`.git/config`), el índice (*staging area*) y la referencia `HEAD`, que normalmente señala la rama actual; antes del primer commit esa rama todavía no tiene una revisión.
+- En un repositorio ordinario, borrar `.git` elimina el historial y los metadatos locales, aunque los archivos de trabajo permanezcan. No ejecutes esa operación como parte de este curso.
 
 > **Regla de oro:** nunca ejecutes `git init` en tu carpeta de usuario (`C:\Users\tu` o `~`) ni dentro de otro repositorio Git ya existente.
 
@@ -100,6 +100,22 @@ git log --oneline --decorate
 
 ---
 
+### Antes del primer commit y lectura de las diferencias
+
+HEAD normalmente apunta a la rama activa, no directamente al índice. En un repositorio recién iniciado, la rama todavía no tiene un commit. `git diff --staged` muestra entonces todo el contenido preparado respecto de un árbol vacío. `git diff` no muestra archivos nuevos sin rastrear: consulta `git status --short` para detectarlos.
+
+En la salida de diff, `-` indica una línea retirada y `+` una línea añadida. Una línea con espacio es contexto; `@@` delimita un bloque de cambios. Si aparece un paginador, pulsa `q` para salir, o usa `git --no-pager diff`.
+
+| Estado corto | Significado |
+|---|---|
+| `AM` | Archivo nuevo preparado y vuelto a modificar en disco |
+| `MM` | Archivo previamente confirmado, modificado y preparado, con otra edición pendiente |
+| `D ` | Eliminación preparada |
+| ` D` | Eliminación todavía no preparada |
+| `!!` | Ruta ignorada, visible con `git status --short --ignored` |
+
+`git add -- ruta` prepara la versión actual del archivo. El separador `--` indica que lo siguiente es una ruta, no una opción. No uses `git add .` por costumbre: revisa primero el alcance.
+
 ## 5. Buenas prácticas para mensajes de commit
 
 Un buen commit agrupa **una sola unidad lógica de trabajo** (por ejemplo, una corrección o una funcionalidad concreta, no "todo el día mezclado") y lleva un mensaje claro en imperativo:
@@ -133,16 +149,22 @@ dist/
 ```
 
 ### Error frecuente: añadir a `.gitignore` un archivo que ya fue confirmado
-`.gitignore` **solo afecta a archivos no rastreados**. Si ya hiciste `git commit` de `.env` antes de crear `.gitignore`, Git lo seguirá rastreando. Para sacarlo del índice **sin borrarlo de tu carpeta**:
+`.gitignore` **solo afecta a archivos no rastreados**. Si ya hiciste `git commit` de `.env` antes de crear `.gitignore`, Git lo seguirá rastreando. Añade primero la regla a `.gitignore`, prepara ese archivo y revisa el índice. Para sacar la ruta del índice **sin borrarlo de tu carpeta**:
 
 ```bash
-git rm --cached .env
+git add -- .gitignore
+git rm --cached -- .env
+git diff --staged
 git commit -m "chore: deja de rastrear .env"
 ```
 
-Si contenía claves reales y se compartió con un remoto, **rótalas de inmediato**.
+Esto no borra el contenido de commits anteriores. Si contenía credenciales reales, revócalas o rótalas de inmediato; no publiques secretos. La limpieza del historial se estudia posteriormente.
 
 ---
+
+### Diagnosticar reglas de exclusión
+
+Usa `git status --short --ignored` para distinguir rutas ignoradas y nuevas, `git check-ignore -v -- error.log` para conocer el patrón que ignora una ruta no rastreada, y `git ls-files -- ruta` para comprobar si está en el índice. Si excluyes un directorio entero con `logs/`, no puedes recuperar un archivo interior mediante una excepción simple. En cambio, las reglas `logs/*` y `!logs/conservar.log` permiten conservar ese archivo.
 
 ## 7. Flujo local del Módulo 02 (Diagrama)
 
@@ -159,40 +181,7 @@ flowchart LR
 
 Ejecuta esta práctica en una **carpeta temporal única** para experimentar todo el ciclo local sin riesgo ni modificaciones en otros proyectos.
 
-### Opción A — Windows PowerShell
-```powershell
-# 1. Crea una ruta única con GUID y verifica que el directorio exista antes de iniciar Git
-$lab = Join-Path $env:TEMP ("lab-git-m02-" + [guid]::NewGuid().ToString("N"))
-$dir = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
-if (Test-Path -Path $dir.FullName -PathType Container) {
-    Set-Location -Path $dir.FullName
-
-    # 2. Inicializa el repositorio y fija identidad local solo para esta práctica
-    git init -b main
-    git config --local user.name "Estudiante Practica"
-    git config --local user.email "practica@ejemplo.local"
-
-    # 3. Crea dos archivos y una regla .gitignore para ignorar *.log
-    Set-Content -Path "app.txt" -Value "version 1"
-    Set-Content -Path ".gitignore" -Value "*.log"
-    Set-Content -Path "error.log" -Value "registro temporal"
-
-    # 4. Comprueba que error.log queda ignorado y app.txt/.gitignore aparecen sin rastrear (??)
-    git status -s
-
-    # 5. Prepara ambos archivos, revisa el staged y confirma el primer commit
-    git add app.txt .gitignore
-    git diff --staged
-    git commit -m "feat: agrega app inicial y .gitignore"
-
-    # 6. Edita app.txt, observa la diferencia sin preparar y consulta el historial
-    Add-Content -Path "app.txt" -Value "version 2"
-    git diff
-    git log --oneline
-}
-```
-
-### Opción B — Git Bash / Linux / macOS
+### Git Bash
 ```bash
 # 1. Crea un directorio temporal único y verifica su existencia antes de continuar
 lab=$(mktemp -d -t lab-git-m02-XXXXXX)
@@ -200,27 +189,27 @@ if [ -d "$lab" ]; then
     cd "$lab" || exit 1
 
     # 2. Inicializa el repositorio y fija identidad local solo para esta práctica
-    git init -b main
-    git config --local user.name "Estudiante Practica"
-    git config --local user.email "practica@ejemplo.local"
+    git init -b main &&
+    git config --local user.name "Estudiante Practica" &&
+    git config --local user.email "practica@ejemplo.local" &&
 
     # 3. Crea dos archivos y una regla .gitignore para ignorar *.log
-    printf "version 1\n" > app.txt
-    printf "*.log\n" > .gitignore
-    printf "registro temporal\n" > error.log
+    printf "version 1\n" > app.txt &&
+    printf "*.log\n" > .gitignore &&
+    printf "registro temporal\n" > error.log &&
 
     # 4. Comprueba que error.log queda ignorado y app.txt/.gitignore aparecen como ??
-    git status -s
+    git status -s &&
 
     # 5. Prepara ambos archivos, revisa el staged y confirma el primer commit
-    git add app.txt .gitignore
-    git diff --staged
-    git commit -m "feat: agrega app inicial y .gitignore"
+    git add -- app.txt .gitignore &&
+    git --no-pager diff --staged &&
+    git commit -m "feat: agrega app inicial y .gitignore" &&
 
     # 6. Edita app.txt, observa la diferencia sin preparar y consulta el historial
-    printf "version 2\n" >> app.txt
-    git diff
-    git log --oneline
+    printf "version 2\n" >> app.txt &&
+    git --no-pager diff &&
+    git --no-pager log --oneline
 fi
 ```
 
@@ -336,3 +325,17 @@ Utiliza el entorno temporal descrito en esta guía. Registra la predicción, com
 MM; diff --staged compara HEAD con índice y diff compara índice con disco. Después del commit la segunda modificación continúa pendiente. Usa git add -p para seleccionar fragmentos cuando existan bloques separables.
 
 Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](https://git-scm.com/docs/git-diff).
+
+
+## 14. Reto integrador: historial local de un cuaderno de estudio
+
+En una carpeta temporal nueva de Git Bash, inicializa main con identidad local ficticia. Crea README.md y notas.txt, prepara ambos y confirma la primera versión. Modifica README.md, prepáralo y vuelve a editarlo. Crea borrador.txt sin prepararlo y temporal.log; configura *.log en .gitignore y prepara solo esa regla. Predice las dos columnas de status y comprueba ambos diff antes de confirmar. Realiza el segundo commit, verifica su contenido y demuestra que la edición posterior y el borrador permanecen fuera del historial. No se necesitan ramas adicionales, remotos ni programación.
+
+**Evidencias:** estado inicial y final, diferencias antes del segundo commit, historial de dos commits y contenido confirmado mediante `git show HEAD:README.md`. Conserva datos ficticios.
+
+1. **Pista conceptual:** el commit lee el índice, no todas las ediciones del disco.
+2. **Herramienta:** `git status --short --ignored`, `git diff`, `git diff --staged`, `git log --oneline`, `git show HEAD:README.md`.
+3. **Procedimiento:** prepara README.md antes de su segunda edición y .gitignore después de crear la regla. No prepares borrador.txt.
+4. **Solución razonada:** antes del segundo commit README.md aparece como MM, .gitignore como A, borrador.txt como ?? y temporal.log como !!. Después, README.md queda como modificación sin preparar, el borrador sigue sin rastrear y el registro permanece ignorado. El segundo commit incluye solo README.md preparado y .gitignore. Aprueba cuando puedes reproducir y explicar cada estado.
+
+Este reto prepara la fase local del [Proyecto 01](../../Proyectos/Fundamentos/01-repositorio-personal/index.html), que se completa después de M04.
