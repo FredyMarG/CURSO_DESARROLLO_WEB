@@ -30,8 +30,8 @@ test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un
         const rootTag = html.match(/<html\b[^>]*>/i)?.[0] || ''; // El atributo visual pertenece a la raíz.
         const links = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/gi)];
         if (!links.length) continue; // Las redirecciones sin estilo pueden cargar sin peticiones de CSS.
-        const scope = rootTag.match(/data-academy-view="([\w-]+)"/)?.[1];
-        assert.ok(scope && css.includes(`[data-academy-view~="${scope}"]`), `Ámbito sin reglas en ${file}`);
+        const scopes = (rootTag.match(/data-academy-view="([^"]+)"/)?.[1] || '').trim().split(/\s+/); // El atributo admite varios ámbitos CSS independientes.
+        assert.ok(scopes.every(scope => /^[\w-]+$/.test(scope) && css.includes(`[data-academy-view~="${scope}"]`)), `Ámbito sin reglas en ${file}`); // Verifica cada ámbito, sin aceptar nombres desconocidos.
         assert.equal(links.length, 1, `Más de una hoja de estilos en ${file}`);
         const href = decodeURIComponent(links[0][1]); // Normaliza enlaces con espacios codificados.
         assert.equal(path.resolve(root, path.dirname(file), href), sheet, `Hoja ajena a la academia en ${file}`);
