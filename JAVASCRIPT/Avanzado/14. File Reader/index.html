@@ -1,78 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre la FileReader API en JavaScript - JavaScript Master Level." />
-    <title>FileReader API en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">📁</span>
-                <span class="title-text">FileReader API</span>
-            </div>
-        </div>
-
-        <!-- Progreso de la Presentación -->
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 13</div>
-        </div>
-
-        <!-- Controles de la Aplicación -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo (Slide 7)">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Documento">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span class="btn-icon" id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Ver cuadrícula de diapositivas (Tecla 'O')">
-                <span class="btn-icon">▦</span>
-            </button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla 'F')">
-                <span class="btn-icon">⛶</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Contenedor Principal de Diapositivas / Secciones -->
-    <main class="presentation-wrapper" id="presentationWrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>47. File Reader | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="47. File Reader" data-course-path="JAVASCRIPT/Avanzado/14. File Reader/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/14. File Reader/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="FILE READER.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 47</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>File Reader</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 13</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper academy-js-module-content" id="presentationWrapper">
         <!-- ==============================================
              SLIDE 1: PORTADA & BIENVENIDA
              ============================================== -->
@@ -95,23 +24,23 @@
                     y el monitoreo del ciclo de vida con eventos <code>progress</code> y <code>loadend</code>.
                 </p>
 
-                <div class="hero-card-grid">
-                    <div class="hero-mini-card" data-jump="2">
+                <div class="hero-card-grid hero-grid">
+                    <div class="hero-mini-card hero-card" data-jump="2">
                         <div class="mini-card-icon">📄</div>
                         <h3>readAsText()</h3>
                         <p>Lee documentos de texto (.txt, .json, .csv, .md) directamente a strings en memoria.</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="3">
+                    <div class="hero-mini-card hero-card" data-jump="3">
                         <div class="mini-card-icon">🖼️</div>
                         <h3>readAsDataURL()</h3>
                         <p>Convierte imágenes o binarios en URIs Base64 para previsualización inmediata en <code>&lt;img&gt;</code>.</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="5">
+                    <div class="hero-mini-card hero-card" data-jump="5">
                         <div class="mini-card-icon">🎯</div>
                         <h3>Drag &amp; Drop</h3>
                         <p>Extrae y lee archivos arrastrados directamente desde el explorador del sistema operativo.</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="7">
+                    <div class="hero-mini-card hero-card" data-jump="7">
                         <div class="mini-card-icon">📊</div>
                         <h3>Métricas de Progreso</h3>
                         <p>Calcula el porcentaje de bytes leídos en tiempo real con los eventos <code>progress</code> y <code>loadend</code>.</p>
@@ -119,7 +48,7 @@
                 </div>
 
                 <div class="hero-cta-group">
-                    <button class="cta-btn primary-btn" id="btnStartPresentation">
+                    <button class="cta-btn primary-btn" id="btnStartPresentation" data-jump="2">
                         <span>Iniciar Presentación Interactiva</span>
                         <span class="arrow-icon">→</span>
                     </button>
@@ -137,17 +66,17 @@
         <section class="slide" id="slide-2" data-slide="2" data-title="Lectura Textual: readAsText()">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Fundamento 01</span>
+                    <span class="section-tag slide-kicker">Fundamento 01</span>
                     <h2>Lectura de Contenido Textual con <code>readAsText()</code></h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Lee archivos basados en texto plano directamente a una cadena string legible en JavaScript:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Concepto -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-purple">Sintaxis &amp; Parámetros</span>
                             </div>
@@ -184,7 +113,7 @@
 
                     <!-- Demostración Interactiva -->
                     <div class="code-column">
-                        <div class="code-panel">
+                        <div class="code-panel glass-card">
                             <div class="code-panel-header">
                                 <div class="terminal-dots">
                                     <span class="dot red"></span>
@@ -230,17 +159,17 @@
         <section class="slide" id="slide-3" data-slide="3" data-title="Codificación Base64: readAsDataURL()">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Fundamento 02</span>
+                    <span class="section-tag slide-kicker">Fundamento 02</span>
                     <h2>Codificación en Data URL con <code>readAsDataURL()</code></h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Convierte archivos binarios (imágenes, audios o documentos) en URIs Base64 autocontenidas:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Concepto -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-cyan">Esquema Data URI</span>
                             </div>
@@ -267,7 +196,7 @@
 
                     <!-- Demostración Interactiva -->
                     <div class="code-column">
-                        <div class="code-panel">
+                        <div class="code-panel glass-card">
                             <div class="code-panel-header">
                                 <div class="terminal-dots">
                                     <span class="dot red"></span>
@@ -318,17 +247,17 @@
         <section class="slide" id="slide-4" data-slide="4" data-title="Carga de Varios Archivos &amp; Galería Multiarquivo">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Caso Práctico 01</span>
+                    <span class="section-tag slide-kicker">Caso Práctico 01</span>
                     <h2>Carga de Múltiples Archivos (Multi-File Loader) &amp; Galería Dinámica</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Aprende a procesar colecciones completas de archivos seleccionados mediante <code>&lt;input multiple&gt;</code> o Drag &amp; Drop en paralelo:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Concepto -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-emerald">Procesamiento Paralelo de FileList</span>
                             </div>
@@ -352,7 +281,7 @@
 
                     <!-- Sección Interactiva: Carga de Varios Archivos -->
                     <div class="code-column">
-                        <div class="code-panel">
+                        <div class="code-panel glass-card">
                             <div class="code-panel-header">
                                 <span class="file-name">carga_multiples_archivos.js</span>
                                 <button class="btn-copy-code" data-target="code-sample-gallery" title="Copiar código">
@@ -434,17 +363,17 @@
         <section class="slide" id="slide-5" data-slide="5" data-title="Integración Drag &amp; Drop">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Caso Práctico 02</span>
+                    <span class="section-tag slide-kicker">Caso Práctico 02</span>
                     <h2>Integración de FileReader con la API de Drag &amp; Drop</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Permite a los usuarios arrastrar archivos directamente desde su escritorio a la aplicación:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Concepto -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-purple">e.dataTransfer.files</span>
                             </div>
@@ -462,7 +391,7 @@
 
                     <!-- Drop Zone Interactiva -->
                     <div class="code-column">
-                        <div class="code-panel">
+                        <div class="code-panel glass-card">
                             <div class="code-panel-header">
                                 <span class="file-name">zona_arrastre_completa.js</span>
                             </div>
@@ -490,9 +419,9 @@
         <section class="slide" id="slide-6" data-slide="6" data-title="Ciclo de Vida de Eventos">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Arquitectura &amp; Eventos</span>
+                    <span class="section-tag slide-kicker">Arquitectura &amp; Eventos</span>
                     <h2>El Ciclo de Vida de Eventos de FileReader</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Comprende la secuencia cronológica y los estados asíncronos del proceso de lectura:
                     </p>
                 </div>
@@ -556,17 +485,17 @@
         <section class="slide" id="slide-7" data-slide="7" data-title="Simulador de Barra de Progreso">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Laboratorio 03</span>
+                    <span class="section-tag slide-kicker">Laboratorio 03</span>
                     <h2>Monitoreo de Progreso en Tiempo Real con <code>progress</code> y <code>loadend</code></h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Simula o experimenta con la lectura de archivos de gran tamaño calculando el avance de bytes:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Columna Explicativa -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-emerald">Fórmula de Progreso</span>
                             </div>
@@ -581,7 +510,7 @@
 
                     <!-- Columna Simulador de Progreso -->
                     <div class="code-column">
-                        <div class="code-panel">
+                        <div class="code-panel glass-card">
                             <div class="code-panel-header">
                                 <span class="file-name">simulador_progreso_pesado.js</span>
                             </div>
@@ -626,9 +555,9 @@
         <section class="slide" id="slide-8" data-slide="8" data-title="Analogías del Mundo Real">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Metáforas Visuales 🎙️ 🚚</span>
+                    <span class="section-tag slide-kicker">Metáforas Visuales 🎙️ 🚚</span>
                     <h2>Analogías del Mundo Real: El Traductor y la Báscula de Granos</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Interioriza de forma intuitiva los conceptos esenciales de la FileReader API:
                     </p>
                 </div>
@@ -706,9 +635,9 @@
         <section class="slide" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio de Código">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Playground &amp; Sandbox</span>
+                    <span class="section-tag slide-kicker">Playground &amp; Sandbox</span>
                     <h2>Laboratorio de Código: Experimenta con la FileReader API</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Ejecuta los ejemplos del temario en vivo o prueba soluciones a retos con nuestra consola virtual:
                     </p>
                 </div>
@@ -786,9 +715,9 @@
         <section class="slide" id="slide-10" data-slide="10" data-title="Resumen &amp; Retos">
             <div class="slide-content summary-slide">
                 <div class="slide-header">
-                    <span class="section-tag">Cheat Sheet &amp; Solucionario</span>
+                    <span class="section-tag slide-kicker">Cheat Sheet &amp; Solucionario</span>
                     <h2>Resumen Maestro y Retos Prácticos Paso a Paso</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Asegura tu comprensión resolviendo los 3 retos de aplicación real de la FileReader API:
                     </p>
                 </div>
@@ -877,7 +806,7 @@
                 </div>
 
                 <div class="summary-actions-bar">
-                    <button class="cta-btn primary-btn" id="btnRestartPresentation">
+                    <button class="cta-btn primary-btn" id="btnRestartPresentation" data-jump="1">
                         <span>↺ Volver al Inicio</span>
                     </button>
                     <button class="cta-btn secondary-btn" id="btnCopySummaryCheat">
@@ -893,13 +822,13 @@
         <section class="slide" id="slide-11" data-slide="11" data-title="ArrayBuffer, abort() y Cheatsheet">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Nivel Avanzado & Referencia</span>
+                    <span class="slide-badge slide-kicker">Nivel Avanzado & Referencia</span>
                     <h2 class="slide-title">10. Lectura Binaria, Alternativas Modernas y Cheatsheet</h2>
-                    <p class="slide-description">Domina la lectura binaria, cancelación de lecturas pesadas y métodos modernos de File/Blob.</p>
+                    <p class="slide-description academy-card-description">Domina la lectura binaria, cancelación de lecturas pesadas y métodos modernos de File/Blob.</p>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
                     
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">🧱</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">readAsArrayBuffer() y abort()</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>reader.readAsArrayBuffer(file);
@@ -908,7 +837,7 @@ reader.abort();</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Ideal para procesar bytes crudos o enviar buffers binarios a Web Workers.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">⚡</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Alternativas Modernas</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const txt = await file.text();
@@ -916,7 +845,7 @@ const url = URL.createObjectURL(file);</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">file.text() y createObjectURL() simplifican vistas previas sin Base64.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">📋</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>readAsText() -> texto plano/JSON
@@ -969,55 +898,15 @@ img.onload = () => URL.revokeObjectURL(url);</pre>
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById('out').textContent = 'FileReader disponible: ' + (typeof FileReader !== 'undefined');
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-
-    <!-- Barra Inferior de Navegación Flotante -->
-    <nav class="bottom-controls" id="bottomControls">
-        <button class="ctrl-btn" id="btnPrevSlide" title="Diapositiva Anterior (Flecha Izquierda / 'A')">
-            <span class="ctrl-arrow">‹</span>
-            <span class="ctrl-text">Anterior</span>
-        </button>
-
-        <!-- Indicadores de bolitas clicables -->
-        <div class="slide-dots-container" id="slideDotsContainer">
-            <!-- Rellenado dinámicamente por JavaScript -->
-        </div>
-
-        <button class="ctrl-btn ctrl-btn-primary" id="btnNextSlide"
-            title="Diapositiva Siguiente (Flecha Derecha / Espacio / 'D')">
-            <span class="ctrl-text">Siguiente</span>
-            <span class="ctrl-arrow">›</span>
-        </button>
-    </nav>
-
-    <!-- Modal de Visión General (Overview Grid) -->
-    <div class="modal-overlay" id="overviewModal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h3>Índice Rápido de Diapositivas: FileReader API</h3>
-                <button class="btn-close-modal" id="btnCloseOverview">✕</button>
-            </div>
-            <div class="modal-grid" id="overviewGrid">
-                <!-- Generado dinámicamente -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Notificación Flotante (Toast) -->
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../13.%20Drag%20&amp;%20Drop/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=FILE%20READER.md">Apuntes</a> <a class="nav-btn" href="../15.%20Canvas/index.html">Siguiente módulo</a></div></section>
     <div class="toast-notification" id="toastNotification">
         <span class="toast-icon" id="toastIcon">✔</span>
         <span class="toast-message" id="toastMsg">Mensaje</span>
-    </div>
-
-    <script src="main.js"></script>
-</body>
-
-</html>
+    </div></main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>

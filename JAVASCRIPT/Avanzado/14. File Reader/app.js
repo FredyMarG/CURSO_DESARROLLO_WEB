@@ -115,7 +115,7 @@
         }
 
         playTone(freq, type = 'sine', duration = 0.09, volume = 0.05) {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
+            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
             try { // Inicia bloque protegido contra errores
                 this.init();
                 if (!this.ctx) return; // Evalúa condición lógica
@@ -146,14 +146,14 @@
         }
 
         fileLoaded() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
+            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
             this.playTone(523.25, 'sine', 0.08, 0.05);
             setTimeout(() => this.playTone(659.25, 'sine', 0.08, 0.05), 70);
             setTimeout(() => this.playTone(783.99, 'sine', 0.12, 0.05), 140);
         }
 
         error() {
-            if (!AppState.soundEnabled) return; // Evalúa condición lógica
+            if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
             this.playTone(320, 'sawtooth', 0.12, 0.06);
             setTimeout(() => this.playTone(240, 'sawtooth', 0.15, 0.06), 90);
         }
@@ -431,8 +431,7 @@ gestor.iniciar();`
         init() {
             this.cacheDom();
             this.bindEvents();
-            this.buildSlideDots();
-            this.updateSlideDisplay();
+
 
             // Inicializar simuladores específicos
             this.initSlideText();
@@ -559,51 +558,7 @@ gestor.iniciar();`
         }
 
         bindEvents() {
-            // Navegación
-            if (this.dom.btnPrevSlide) this.dom.btnPrevSlide.addEventListener('click', () => this.prevSlide()); // Evalúa condición lógica
-            if (this.dom.btnNextSlide) this.dom.btnNextSlide.addEventListener('click', () => this.nextSlide()); // Evalúa condición lógica
-            if (this.dom.btnStartPresentation) this.dom.btnStartPresentation.addEventListener('click', () => this.goToSlide(2)); // Evalúa condición lógica
-            if (this.dom.btnRestartPresentation) this.dom.btnRestartPresentation.addEventListener('click', () => this.goToSlide(1)); // Evalúa condición lógica
-
-            this.dom.jumpLinks.forEach(link => {
-                link.addEventListener('click', (e) => { // Registra escuchador de evento en el DOM
-                    const slideTarget = parseInt(e.currentTarget.getAttribute('data-jump'), 10); // Declara e inicializa variable local
-                    if (slideTarget) this.goToSlide(slideTarget); // Evalúa condición lógica
-                });
-            });
-
-            // Barra superior
-            if (this.dom.btnToggleMode) this.dom.btnToggleMode.addEventListener('click', () => this.toggleViewMode()); // Evalúa condición lógica
-            if (this.dom.btnToggleSound) this.dom.btnToggleSound.addEventListener('click', () => this.toggleSound()); // Evalúa condición lógica
-            if (this.dom.btnOverview) this.dom.btnOverview.addEventListener('click', () => this.openOverview()); // Evalúa condición lógica
-            if (this.dom.btnCloseOverview) this.dom.btnCloseOverview.addEventListener('click', () => this.closeOverview()); // Evalúa condición lógica
-            if (this.dom.btnFullscreen) this.dom.btnFullscreen.addEventListener('click', () => this.toggleFullscreen()); // Evalúa condición lógica
-
-            // Teclado
-            window.addEventListener('keydown', (e) => { // Registra escuchador de evento en el DOM
-                if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') { // Evalúa condición lógica
-                    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { // Evalúa condición lógica
-                        e.preventDefault();
-                        this.runPlaygroundCode();
-                    }
-                    return; // Retorna el resultado de la función
-                }
-
-                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'd' || e.key === 'D') { // Evalúa condición lógica
-                    e.preventDefault();
-                    this.nextSlide();
-                } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
-                    e.preventDefault();
-                    this.prevSlide();
-                } else if (e.key === 'o' || e.key === 'O') {
-                    this.openOverview();
-                } else if (e.key === 'Escape') {
-                    this.closeOverview();
-                } else if (e.key === 'f' || e.key === 'F') {
-                    this.toggleFullscreen();
-                }
-            });
-
+            // Conserva los eventos de cada simulador; la navegación se monta desde slides.js.
             // Slide 2: Lector Texto
             if (this.dom.dropZoneText && this.dom.inputLocalText) { // Evalúa condición lógica
                 this.dom.dropZoneText.addEventListener('click', () => this.dom.inputLocalText.click());
@@ -746,147 +701,27 @@ gestor.iniciar();`
         /* --------------------------------------------------------------------------
            Navegación de Diapositivas
            -------------------------------------------------------------------------- */
-        buildSlideDots() {
-            if (!this.dom.slideDotsContainer) return; // Evalúa condición lógica
-            this.dom.slideDotsContainer.innerHTML = ''; // Actualiza contenido en el DOM
-            for (let i = 1; i <= AppState.totalSlides; i++) { // Itera sobre elementos o rango
-                const dot = document.createElement('button'); // Declara e inicializa variable local
-                dot.className = `slide-dot ${i === AppState.currentSlide ? 'active' : ''}`;
-                dot.setAttribute('title', `Ir a diapositiva ${i}`);
-                dot.addEventListener('click', () => this.goToSlide(i));
-                this.dom.slideDotsContainer.appendChild(dot);
-            }
-        }
+
 
         goToSlide(index) {
-            if (index < 1 || index > AppState.totalSlides) return; // Evalúa condición lógica
-            AppState.currentSlide = index;
-            this.updateSlideDisplay();
-            sound.nav();
+            window.AcademySlides.goToSlide(index); // Usa el controlador único de la academia.
         }
 
-        nextSlide() {
-            if (AppState.currentSlide < AppState.totalSlides) { // Evalúa condición lógica
-                AppState.currentSlide++;
-                this.updateSlideDisplay();
-                sound.nav();
-            }
-        }
 
-        prevSlide() {
-            if (AppState.currentSlide > 1) { // Evalúa condición lógica
-                AppState.currentSlide--;
-                this.updateSlideDisplay();
-                sound.nav();
-            }
-        }
 
-        updateSlideDisplay() {
-            if (this.dom.slideIndicator) { // Evalúa condición lógica
-                this.dom.slideIndicator.textContent = `${AppState.currentSlide} / ${AppState.totalSlides}`; // Actualiza contenido en el DOM
-            }
 
-            if (this.dom.progressBar) { // Evalúa condición lógica
-                const percent = (AppState.currentSlide / AppState.totalSlides) * 100; // Declara e inicializa variable local
-                this.dom.progressBar.style.width = `${percent}%`;
-            }
 
-            this.dom.slides.forEach((slide, idx) => {
-                const num = idx + 1; // Declara e inicializa variable local
-                if (AppState.viewMode === 'slides') { // Evalúa condición lógica
-                    slide.classList.toggle('active', num === AppState.currentSlide);
-                } else {
-                    slide.classList.add('active');
-                }
-            });
 
-            const dots = document.querySelectorAll('.slide-dot'); // Declara e inicializa variable local
-            dots.forEach((dot, idx) => {
-                dot.classList.toggle('active', idx + 1 === AppState.currentSlide);
-            });
 
-            if (this.dom.btnPrevSlide) this.dom.btnPrevSlide.disabled = AppState.currentSlide === 1; // Evalúa condición lógica
-            if (this.dom.btnNextSlide) this.dom.btnNextSlide.disabled = AppState.currentSlide === AppState.totalSlides; // Evalúa condición lógica
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
 
-        toggleViewMode() {
-            if (AppState.viewMode === 'slides') { // Evalúa condición lógica
-                AppState.viewMode = 'guide';
-                this.dom.body.classList.remove('mode-presentation');
-                this.dom.body.classList.add('mode-document');
-                if (this.dom.modeText) this.dom.modeText.textContent = 'Modo Slides'; // Evalúa condición lógica
-                this.showToast('Activado Modo Documento Continuo');
-            } else {
-                AppState.viewMode = 'slides';
-                this.dom.body.classList.remove('mode-document');
-                this.dom.body.classList.add('mode-presentation');
-                if (this.dom.modeText) this.dom.modeText.textContent = 'Modo Guía'; // Evalúa condición lógica
-                this.showToast('Activado Modo Diapositivas');
-            }
-            this.updateSlideDisplay();
-            sound.click();
-        }
 
-        toggleSound() {
-            AppState.soundEnabled = !AppState.soundEnabled;
-            if (this.dom.soundIcon) { // Evalúa condición lógica
-                this.dom.soundIcon.textContent = AppState.soundEnabled ? '🔊' : '🔇'; // Actualiza contenido en el DOM
-            }
-            this.showToast(AppState.soundEnabled ? 'Sonido activado' : 'Sonido silenciado');
-            if (AppState.soundEnabled) sound.click(); // Evalúa condición lógica
-        }
 
-        toggleFullscreen() {
-            if (!document.fullscreenElement) { // Evalúa condición lógica
-                document.documentElement.requestFullscreen().catch(() => {});
-                this.showToast('Pantalla Completa');
-            } else {
-                if (document.exitFullscreen) document.exitFullscreen(); // Evalúa condición lógica
-            }
-        }
 
-        openOverview() {
-            if (!this.dom.overviewModal || !this.dom.overviewGrid) return; // Evalúa condición lógica
-            this.dom.overviewGrid.innerHTML = ''; // Actualiza contenido en el DOM
 
-            const slideTitles = [
-                '1. Inicio: FileReader API',
-                '2. Lectura Textual: readAsText()',
-                '3. Codificación Base64: readAsDataURL()',
-                '4. Carga de Varios Archivos & Galería',
-                '5. Integración con Drag & Drop',
-                '6. Arquitectura y Ciclo de Eventos',
-                '7. Laboratorio de Progreso en Vivo',
-                '8. Analogías del Mundo Real',
-                '9. Laboratorio de Código Playground',
-                '10. Chuleta Rápida & Retos Resueltos'
-            ];
 
-            slideTitles.forEach((title, i) => {
-                const card = document.createElement('div'); // Declara e inicializa variable local
-                card.className = `modal-card ${i + 1 === AppState.currentSlide ? 'active' : ''}`;
-                card.innerHTML = `
-                    <div class="modal-card-num">#${i + 1}</div>
-                    <div class="modal-card-title">${title}</div>
-                `;
-                card.addEventListener('click', () => { // Registra escuchador de evento en el DOM
-                    this.goToSlide(i + 1);
-                    this.closeOverview();
-                });
-                this.dom.overviewGrid.appendChild(card);
-            });
 
-            this.dom.overviewModal.classList.add('active');
-            sound.click();
-        }
 
-        closeOverview() {
-            if (this.dom.overviewModal) { // Evalúa condición lógica
-                this.dom.overviewModal.classList.remove('active');
-            }
-        }
 
         showToast(msg, icon = '✔') {
             if (!this.dom.toastNotification) return; // Evalúa condición lógica

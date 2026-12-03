@@ -1,78 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre la History API en JavaScript - JavaScript Master Level." />
-    <title>History API en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">🧭</span>
-                <span class="title-text">History API</span>
-            </div>
-        </div>
-
-        <!-- Progreso de la Presentación -->
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 13</div>
-        </div>
-
-        <!-- Controles de la Aplicación -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo (Slide 6)">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Documento">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span class="btn-icon" id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Ver cuadrícula de diapositivas (Tecla 'O')">
-                <span class="btn-icon">▦</span>
-            </button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla 'F')">
-                <span class="btn-icon">⛶</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Contenedor Principal de Diapositivas / Secciones -->
-    <main class="presentation-wrapper" id="presentationWrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>44. Historial | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="44. Historial" data-course-path="JAVASCRIPT/Avanzado/11. Historial/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/11. Historial/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="HISTORIAL.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 44</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Historial</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 13</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper academy-js-module-content" id="presentationWrapper">
         <!-- ==============================================
              SLIDE 1: PORTADA & BIENVENIDA
              ============================================== -->
@@ -95,23 +24,23 @@
                     <strong>SPA</strong> sin recargar la página mediante <code>pushState()</code>, <code>replaceState()</code> y el evento <code>popstate</code>.
                 </p>
 
-                <div class="hero-card-grid">
-                    <div class="hero-mini-card" data-jump="2">
+                <div class="hero-card-grid hero-grid">
+                    <div class="hero-mini-card hero-card" data-jump="2">
                         <div class="mini-card-icon">⏮️</div>
                         <h3>back() &amp; forward()</h3>
                         <p>Emula de forma programática las flechas Atrás y Adelante del navegador.</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="3">
+                    <div class="hero-mini-card hero-card" data-jump="3">
                         <div class="mini-card-icon">🔢</div>
                         <h3>history.length &amp; go()</h3>
                         <p>Inspecciona la pila y salta de golpe hacia adelante o atrás con deltas relativos.</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="4">
+                    <div class="hero-mini-card hero-card" data-jump="4">
                         <div class="mini-card-icon">🚀</div>
                         <h3>pushState vs replaceState</h3>
                         <p>Cambia la URL visible y guarda estados en memoria sin provocar recarga de página.</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="7">
+                    <div class="hero-mini-card hero-card" data-jump="7">
                         <div class="mini-card-icon">🔔</div>
                         <h3>popstate &amp; Enrutador SPA</h3>
                         <p>Restaura vistas y sincroniza la UI cuando el usuario navega en el historial.</p>
@@ -119,7 +48,7 @@
                 </div>
 
                 <div class="hero-cta-group">
-                    <button class="cta-btn primary-btn" id="btnStartPresentation">
+                    <button class="cta-btn primary-btn" id="btnStartPresentation" data-jump="2">
                         <span>Iniciar Presentación Interactiva</span>
                         <span class="arrow-icon">→</span>
                     </button>
@@ -137,17 +66,17 @@
         <section class="slide" id="slide-2" data-slide="2" data-title="Introducción &amp; back/forward">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Fundamento 01</span>
+                    <span class="section-tag slide-kicker">Fundamento 01</span>
                     <h2>Introducción al Objeto <code>window.history</code>, <code>back()</code> y <code>forward()</code></h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         El objeto global <code>history</code> permite interactuar directamente con la pila de navegación de la sesión activa:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Concepto -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-purple">La Pila de Navegación (Stack)</span>
                             </div>
@@ -188,7 +117,7 @@
 
                     <!-- Código Interactivo y Simulador de Navegador en Vivo -->
                     <div class="code-column">
-                        <div class="code-panel">
+                        <div class="code-panel glass-card">
                             <div class="code-panel-header">
                                 <div class="terminal-dots">
                                     <span class="dot red"></span>
@@ -251,14 +180,14 @@
         <section class="slide" id="slide-3" data-slide="3" data-title="length &amp; go(delta)">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Fundamento 02</span>
+                    <span class="section-tag slide-kicker">Fundamento 02</span>
                     <h2>Inspección de Pila con <code>history.length</code> y Saltos con <code>history.go()</code></h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Aprende a consultar la profundidad del historial y realizar saltos relativos de varias páginas:
                     </p>
                 </div>
 
-                <div class="comparison-grid">
+                <div class="comparison-grid academy-horizontal-grid">
                     <!-- Tarjeta 1: history.length -->
                     <div class="comparison-card card-constructor">
                         <div class="comp-header">
@@ -377,9 +306,9 @@
         <section class="slide" id="slide-4" data-slide="4" data-title="pushState vs replaceState">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Manipulación Dinámica</span>
+                    <span class="section-tag slide-kicker">Manipulación Dinámica</span>
                     <h2>El Corazón de las SPAs: <code>pushState()</code> vs. <code>replaceState()</code></h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Ambos métodos modifican la URL visible en la barra del navegador y asocian un objeto de estado
                         <strong>sin recargar la página</strong>, pero difieren en cómo alteran la pila:
                     </p>
@@ -456,9 +385,9 @@
         <section class="slide" id="slide-5" data-slide="5" data-title="history.state &amp; popstate">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Ciclo Reactivo</span>
+                    <span class="section-tag slide-kicker">Ciclo Reactivo</span>
                     <h2>El Objeto <code>history.state</code> y el Evento Global <code>popstate</code></h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Aprende cómo viajar en el tiempo recuperando la información guardada en cada entrada del historial:
                     </p>
                 </div>
@@ -552,9 +481,9 @@
         <section class="slide" id="slide-6" data-slide="6" data-title="Buenas Prácticas &amp; Errores">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Estándares de la Industria</span>
+                    <span class="section-tag slide-kicker">Estándares de la Industria</span>
                     <h2>Buenas Prácticas y Errores Comunes con la History API</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Evita los errores típicos de seguridad y recargas accidentales al construir enrutadores Frontend:
                     </p>
                 </div>
@@ -629,17 +558,17 @@
         <section class="slide" id="slide-7" data-slide="7" data-title="Proyecto: Enrutador SPA">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Proyecto de Producción</span>
+                    <span class="section-tag slide-kicker">Proyecto de Producción</span>
                     <h2>Proyecto Integrador: Enrutador SPA con Historial y <code>popstate</code></h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Navegación dinámica entre pestañas actualizando la URL visible y restaurando vistas sin recargas:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Columna 1: Código Fuente -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-purple">1. Enrutador SPA Nativo</span>
                             </div>
@@ -660,7 +589,7 @@
 
                     <!-- Columna 2: Demostración Interactiva -->
                     <div class="code-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-emerald">2. Probar Enrutador SPA en Vivo</span>
                             </div>
@@ -705,9 +634,9 @@
         <section class="slide" id="slide-8" data-slide="8" data-title="Analogías del Mundo Real">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Metáforas Visuales 🍽️ 📸</span>
+                    <span class="section-tag slide-kicker">Metáforas Visuales 🍽️ 📸</span>
                     <h2>Analogías del Mundo Real: La Pila de Platos y el Álbum de Fotos</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Comprende de forma intuitiva cómo se comporta la pila de navegación y el almacenamiento de estados:
                     </p>
                 </div>
@@ -785,9 +714,9 @@
         <section class="slide" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio de Código">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Playground &amp; Sandbox</span>
+                    <span class="section-tag slide-kicker">Playground &amp; Sandbox</span>
                     <h2>Laboratorio de Código: Experimenta con la History API</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Ejecuta y prueba los 6 ejemplos interactivos del curso o carga los retos resueltos con nuestro entorno en vivo:
                     </p>
                 </div>
@@ -865,9 +794,9 @@
         <section class="slide" id="slide-10" data-slide="10" data-title="Resumen &amp; Retos">
             <div class="slide-content summary-slide">
                 <div class="slide-header">
-                    <span class="section-tag">Cheat Sheet &amp; Solucionario</span>
+                    <span class="section-tag slide-kicker">Cheat Sheet &amp; Solucionario</span>
                     <h2>Resumen Maestro y Retos Prácticos Paso a Paso</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Consolida tu dominio de la History API con estos 3 retos progresivos:
                     </p>
                 </div>
@@ -996,7 +925,7 @@ window.addEventListener("popstate", (e) => {
                 </div>
 
                 <div class="summary-actions-bar">
-                    <button class="cta-btn primary-btn" id="btnRestartPresentation">
+                    <button class="cta-btn primary-btn" id="btnRestartPresentation" data-jump="1">
                         <span>↺ Volver al Inicio</span>
                     </button>
                     <button class="cta-btn secondary-btn" id="btnCopySummaryCheat">
@@ -1012,13 +941,13 @@ window.addEventListener("popstate", (e) => {
         <section class="slide" id="slide-11" data-slide="11" data-title="scrollRestoration y Cheatsheet">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Nivel Avanzado & Referencia</span>
+                    <span class="slide-badge slide-kicker">Nivel Avanzado & Referencia</span>
                     <h2 class="slide-title">10. scrollRestoration, hashchange y Cheatsheet</h2>
-                    <p class="slide-description">Controla la restauración del scroll en SPAs y distingue entre popstate y hashchange.</p>
+                    <p class="slide-description academy-card-description">Controla la restauración del scroll en SPAs y distingue entre popstate y hashchange.</p>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
                     
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">📜</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">history.scrollRestoration</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>if ('scrollRestoration' in history) {
@@ -1027,7 +956,7 @@ window.addEventListener("popstate", (e) => {
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Evita saltos automáticos del navegador al usar los botones Atrás/Adelante.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">🔗</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">popstate vs hashchange</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>window.onpopstate -> pushState/replaceState
@@ -1035,7 +964,7 @@ window.onhashchange -> #ancla en URL</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">popstate gestiona rutas completas; hashchange solo fragmentos #.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">📋</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>history.pushState(state, '', url)
@@ -1080,55 +1009,15 @@ history.back() / forward() / go(n)</code></pre>
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById('out').textContent = 'Entradas en historial de esta pestaña: ' + history.length;
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-
-    <!-- Barra Inferior de Navegación Flotante -->
-    <nav class="bottom-controls" id="bottomControls">
-        <button class="ctrl-btn" id="btnPrevSlide" title="Diapositiva Anterior (Flecha Izquierda / 'A')">
-            <span class="ctrl-arrow">‹</span>
-            <span class="ctrl-text">Anterior</span>
-        </button>
-
-        <!-- Indicadores de bolitas clicables -->
-        <div class="slide-dots-container" id="slideDotsContainer">
-            <!-- Rellenado dinámicamente por JavaScript -->
-        </div>
-
-        <button class="ctrl-btn ctrl-btn-primary" id="btnNextSlide"
-            title="Diapositiva Siguiente (Flecha Derecha / Espacio / 'D')">
-            <span class="ctrl-text">Siguiente</span>
-            <span class="ctrl-arrow">›</span>
-        </button>
-    </nav>
-
-    <!-- Modal de Visión General (Overview Grid) -->
-    <div class="modal-overlay" id="overviewModal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h3>Índice Rápido de Diapositivas: History API</h3>
-                <button class="btn-close-modal" id="btnCloseOverview">✕</button>
-            </div>
-            <div class="modal-grid" id="overviewGrid">
-                <!-- Generado dinámicamente -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Notificación Flotante (Toast) -->
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../10.%20Visibility%20Change/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=HISTORIAL.md">Apuntes</a> <a class="nav-btn" href="../12.%20Geolocalization/index.html">Siguiente módulo</a></div></section>
     <div class="toast-notification" id="toastNotification">
         <span class="toast-icon" id="toastIcon">✔</span>
         <span class="toast-message" id="toastMsg">Mensaje</span>
-    </div>
-
-    <script src="main.js"></script>
-</body>
-
-</html>
+    </div></main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>
