@@ -247,8 +247,14 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const htmlProjectCards = [...page().querySelectorAll('#portalContent a.card')]
         .filter((a) => decodeURIComponent(a.getAttribute('href') || '').startsWith('HTML/Proyectos/'))
         .map((a) => decodeURIComponent(a.getAttribute('href') || ''));
+    // El exhibidor es un acceso independiente, obligatorio antes de los cuatro proyectos numerados.
+    check('Portal filtro proyectos: exhibidor HTML único y primero',
+        htmlProjectCards.length === 5 &&
+        htmlProjectCards[0] === 'HTML/Proyectos/index.html' &&
+        htmlProjectCards.filter(href => href === 'HTML/Proyectos/index.html').length === 1);
+    // Se mantiene la comprobación estricta de cantidad y orden de los cuatro proyectos reales.
+    const numberedHtmlProjects = htmlProjectCards.filter(href => href !== 'HTML/Proyectos/index.html');
     check('Portal filtro proyectos: proyectos HTML ordenados 01 a 04',
-        htmlProjectCards.length === 4 &&
-        htmlProjectCards[0].includes('01-') && htmlProjectCards[1].includes('02-') &&
-        htmlProjectCards[2].includes('03-') && htmlProjectCards[3].includes('04-'));
+        numberedHtmlProjects.length === 4 &&
+        numberedHtmlProjects.every((href, index) => new RegExp('^HTML/Proyectos/(Fundamentos|Intermedio|Avanzado)/0' + (index + 1) + '-').test(href)));
 };
