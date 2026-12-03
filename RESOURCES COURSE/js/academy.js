@@ -245,27 +245,12 @@ function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios') { // Recib
 }
 
 // Identifica la actividad actual en la cápsula inferior sin duplicar su encabezado principal.
-function appendAcademyDockTitle(nav, label, root, technology, kind) { // Recibe el nombre y la categoría declarada.
+function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la actividad activa.
     const title = document.createElement('span'); // Crea una etiqueta informativa no interactiva.
-    title.className = 'academy-hud-title'; // Comparte el aspecto con la identificación de Git.
-    const icons = { git: 'git.svg', html: 'html5.svg', css: 'css3.svg', js: 'js.svg', node: 'node.svg' }; // Identidades locales.
-    if (kind === 'laboratory') setAcademyLaboratoryIcon(title, root, label); // Distingue los laboratorios con el matraz temático.
-    else { // Los módulos muestran libros y las demás actividades conservan su marca tecnológica.
-        const iconName = kind === 'module' ? 'ui-book.svg' : icons[technology]; // Selecciona el símbolo del contexto.
-        if (iconName) { // Omite marcas no registradas.
-            const mark = document.createElement('img'); // Crea un icono decorativo.
-            mark.src = new URL('RESOURCES%20COURSE/assets/icons/' + iconName, root).href; // Resuelve el SVG local.
-            mark.alt = ''; // La etiqueta ya expresa la identidad.
-            mark.width = 18; // Uniforma el tamaño.
-            mark.height = 18; // Conserva la proporción.
-            mark.className = kind === 'module' ? 'course-nav-icon academy-module-mark' : 'course-nav-icon course-tech-mark'; // Separa símbolos de marcas.
-            title.appendChild(mark); // Antecede el símbolo al nombre.
-        }
-        title.appendChild(document.createTextNode(label)); // Inserta texto plano sin interpretar HTML.
-    }
+    title.className = 'academy-hud-title'; // Conserva el diseño de la barra inferior.
+    title.textContent = label; // Muestra únicamente el título, sin iconos decorativos.
     nav.appendChild(title); // Mantiene la identificación antes de los controles.
 }
-
 /* Navegación superior universal de actividades: independiente del catálogo de cada curso. */
 (() => {
     'use strict'; // Evita asignaciones globales accidentales.
