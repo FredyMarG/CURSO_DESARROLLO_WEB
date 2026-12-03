@@ -697,3 +697,8 @@ La auditoría sobre `2f03022` corroboró el inventario de 15 módulos, 15 guías
 ## Homologación visual transversal en ejecución (2026-12-02)
 
 Alcance autorizado: Git, HTML e infraestructura común. Inspección estática de 28/28 módulos, 13 Git y 15 HTML, con CSS y motor compartidos; sin etiquetas style incrustadas. Corrección b633107 y prueba transversal 70d045b; expectativas de fondo actualizadas en 6a6a505. CI 47034768544 consultada en ejecución. No se declara equivalencia visual ni cierre hasta obtener resultados de navegador. Los módulos HTML 06–15 carecen de quiz integrado; se conserva su contenido y se registra la tarea.
+
+
+## 2026-12-03 · Ampliación M02
+
+Se crean cinco prácticas complementarias (07A–07E), dos proyectos locales (P09–P10) con guía y rúbrica, y se integran en catálogo, exhibición, secuencias y documentación. Se conserva numeración histórica y no se cambian los componentes visuales. Pendientes: validar CI, ejecutar prácticas reales, completar fase progresiva de P01 y evaluación de M02; no declarar dominio ni cierre anticipado.
