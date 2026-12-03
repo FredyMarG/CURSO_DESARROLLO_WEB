@@ -30,7 +30,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 7</div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -133,22 +133,96 @@ apertura</code></pre>
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Laboratorio guiado y validación" data-lab="true">
+        <!-- Mini laboratorio integrado: editor y vista previa aislada del motor compartido. -->
+        <section class="slide" data-slide="6" data-title="Corrige la estructura de un documento" data-lab="true">
             <div class="slide-header">
-                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA REAL</span>
-                <h2 class="slide-title">Comentarios, indentación y validación</h2>
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span>
+                <h2 class="slide-title">Corrige la estructura de un documento</h2>
             </div>
             <div class="glass-card">
+                <p>Modifica el ejemplo y contrasta el resultado en la vista previa.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <!-- El editor contiene HTML escapado y admite cambios del estudiante. -->
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML del mini laboratorio" spellcheck="false">&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Mi documento&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Corrige el cierre y el orden de los elementos. --&gt;
+    &lt;h1&gt;Mi página&lt;/h1&gt;
+    &lt;p&gt;Aprendo &lt;strong&gt;HTML&lt;/p&gt;&lt;/strong&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                        <!-- El iframe aislado no concede permisos de ejecución de scripts. -->
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa del mini laboratorio" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Corrige el anidamiento de strong y p.</li>
+                    <li>Añade un atributo lang adecuado y una etiqueta meta viewport dentro de head.</li>
+                    <li>Añade un comentario que explique la función del contenido principal.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Cierra strong antes de p: &lt;p&gt;Aprendo &lt;strong&gt;HTML&lt;/strong&gt;&lt;/p&gt;. La vista previa puede reparar automáticamente errores; comprueba el código fuente y valida el documento completo.</p></details>
+
                 <p>Usa indentación de 2 o 4 espacios por nivel de profundidad y comenta el <strong>porqué</strong> de los bloques importantes.</p>
                 <p><a class="nav-btn" href="../../Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html">🧩 Abrir Ejercicio 02</a> <a class="nav-btn" href="../../Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html">🧪 Abrir Laboratorio 02</a></p>
                 <details>
                     <summary>Autoevaluación: ¿Se permiten comentarios anidados como &lt;!-- a &lt;!-- b --&gt; --&gt;?</summary>
                     <p>No. El primer <code>--&gt;</code> cierra todo el comentario y deja texto suelto inválido.</p>
                 </details>
+            
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Resumen y cierre">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. El doctype identifica HTML y activa el modo estándar del navegador." data-err="El doctype identifica HTML y activa el modo estándar del navegador.">
+                    <div class="quiz-q-title">1. ¿Qué declaración indica HTML moderno?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">&lt;!doctype html&gt;</button>
+                        <button type="button" class="quiz-option" data-opt="b">&lt;head&gt;</button>
+                        <button type="button" class="quiz-option" data-opt="c">&lt;meta&gt;</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. title pertenece a head." data-err="title pertenece a head.">
+                    <div class="quiz-q-title">2. ¿Dónde va title?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">body</button>
+                        <button type="button" class="quiz-option" data-opt="b">head</button>
+                        <button type="button" class="quiz-option" data-opt="c">footer</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. img no tiene etiqueta de cierre." data-err="img no tiene etiqueta de cierre.">
+                    <div class="quiz-q-title">3. ¿Cuál es un elemento vacío?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">p</button>
+                        <button type="button" class="quiz-option" data-opt="b">section</button>
+                        <button type="button" class="quiz-option" data-opt="c">img</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. Se cierra primero el elemento interior." data-err="Se cierra primero el elemento interior.">
+                    <div class="quiz-q-title">4. ¿Cómo se cierran elementos anidados?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">En orden inverso a su apertura</button>
+                        <button type="button" class="quiz-option" data-opt="b">Siempre de izquierda a derecha</button>
+                        <button type="button" class="quiz-option" data-opt="c">No necesitan cierre</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="8" data-title="Resumen y cierre">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
                 <h2 class="slide-title">Resumen del Módulo 02</h2>
