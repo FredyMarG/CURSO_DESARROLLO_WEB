@@ -1381,6 +1381,22 @@ El propietario exige una única estructura reutilizable por tipo de vista, no so
   - **Validadores y pruebas:** `check-links.cjs` (`248` archivos, `1963` refs, `0` errores), `validate-catalog.cjs` (`84` entradas, `0` errores), `check-frontend-syntax.cjs` (`57` JS, `17` JSON, `0` errores), `git-pilot-audit.cjs` (`affected: 0`), `validators.test.cjs` (`15/15` fuera de sandbox), `academy.test.cjs` + `progress.test.cjs` + `git-course.test.cjs` + `html-course.test.cjs` (`42/42`), `git-labs.test.cjs` + `html-labs.test.cjs` (`64/64`), `browser-smoke.cjs --git` (`1427/1427`) y `browser-smoke.cjs --html` (`517/517`).
   - **Pendientes físicos no ejecutados en esta sesión:** audición presencial con Narrador de Windows / NVDA y Lighthouse CLI (no instalado globalmente).
 
+### Unificación definitiva de Git y HTML sobre la Plantilla Maestra (sobre `148c295`) — 2026-12-03
+
+**Rol:** Antigravity (`IA ejecutora` local).
+
+- **SHA inicial:** `148c295efd89e02fa1c6f902308114aea51e6b22`.
+- **Bloque 1 — Unificación de motores de ejercicios y evaluaciones:**
+  - Integrado el motor interactivo de ejercicios y evaluaciones HTML (`renderAssessmentBadges`, `meetsRequirement`, `initCodeCheckers`, `initQuizzes`) dentro de [academy.js](../../RESOURCES%20COURSE/js/academy.js) (`AcademyHtmlEvaluator`), conservando `html_assessments` y `html_practice_done` en `localStorage`.
+  - Retirada la etiqueta `<script src="...html-evaluacion.js">` en `19` vistas (`4` evaluaciones y `15` ejercicios HTML) y eliminado el archivo redundante `HTML/Recursos/JS/html-evaluacion.js`.
+- **Bloque 2 — Centralización de rutas y secuencias:**
+  - Centralizadas `git.laboratories` y `html` (`laboratories`, `activities`, `projects`) en `activitySequences` dentro de [courses.js](../../RESOURCES%20COURSE/config/courses.js), consumidas por [academy.js](../../RESOURCES%20COURSE/js/academy.js).
+- **Bloques 3 y 4 — Limpieza estructural de plantilla:**
+  - Eliminados estilos en línea en [module.html](../../RESOURCES%20COURSE/templates/module.html) y validada la reutilización única de [academy.css](../../RESOURCES%20COURSE/css/academy.css).
+- **Bloque 5 — Pruebas automatizadas de equivalencia visual Git vs HTML:**
+  - Añadidas comprobaciones de equivalencia visual en [html-browser-cases.cjs](../../scripts/html-browser-cases.cjs) que contrastan estilos computados (`fontFamily`, `borderRadius`, `topbar`, `jr-top-nav`, `jr-hero`, `.academy-module-dock`, `.academy-practice-header`, `.academy-hud`) entre índices, módulos y laboratorios de Git y HTML.
+- **Validación tras el último cambio:** `check-links.cjs` (`257` archivos, `1915` comprobadas, `0` errores), `validate-catalog.cjs` (`84` entradas, `0` errores), `check-frontend-syntax.cjs` (`53` JS, `17` JSON, `0` errores), `academy.test.cjs` + `progress.test.cjs` + `git-course.test.cjs` + `html-course.test.cjs` (`43/43`), `validators.test.cjs` + `html-labs.test.cjs` (`33/33`), `browser-smoke.cjs --git` (`1581/1581`) y `browser-smoke.cjs --html` (`532/532`).
+
 ## Auditoría de equivalencia visual Git–HTML (2026-12-02)
 
 Rol: IA auditora y ejecutora. Inventario real: 13 módulos Git y 15 HTML; los 28 importan academy.css y academy.js, sin etiquetas style incrustadas. Los identificadores de vista aún difieren (module-01, module-02, module y modulo-template). Se identificaron y eliminaron tres bloques idénticos de reglas de presentación exclusivas de Git (b633107). Se añadió prueba comparativa de propiedades computadas en siete resoluciones para los módulos del registro (70d045b), actualizando las expectativas de fondo y filtro (6a6a505). Contrato actualizado en README compartido (2133622). La inspección estática no acredita equivalencia visual completa. Pendientes: resultado del navegador, resolver diferencias que indique la prueba, revisar los 10 módulos HTML M06–M15 sin quiz integrado y homologar vistas de práctica/exhibición sin eliminar contenido ni rutas. No se crean hojas CSS adicionales ni se amplía V1.0.

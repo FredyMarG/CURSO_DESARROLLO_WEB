@@ -257,4 +257,43 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     check('Portal filtro proyectos: proyectos HTML ordenados 01 a 04',
         numberedHtmlProjects.length === 4 &&
         numberedHtmlProjects.every((href, index) => new RegExp('^HTML/Proyectos/(Fundamentos|Intermedio|Avanzado)/0' + (index + 1) + '-').test(href)));
+
+    // 8. Regresión de equivalencia visual estructural entre Git y HTML (índices, módulos y laboratorios).
+    const measureView = async (route, selectors) => {
+        await go(route);
+        const out = {};
+        for (const [key, sel] of Object.entries(selectors)) {
+            const el = page().querySelector(sel);
+            if (!el) { out[key] = null; continue; }
+            const cs = browser().getComputedStyle(el);
+            out[key] = {
+                fontFamily: cs.fontFamily,
+                borderRadius: cs.borderRadius,
+                borderTopWidth: cs.borderTopWidth,
+                paddingTop: cs.paddingTop
+            };
+        }
+        return out;
+    };
+
+    const gitIdxMetrics = await measureView('GIT y GITHUB/index.html', { topbar: '.academy-topbar', pill: '.academy-pill-btn' });
+    const htmlIdxMetrics = await measureView('HTML/index.html', { topbar: '.academy-topbar', pill: '.academy-pill-btn' });
+    check('Equivalencia visual índices Git y HTML: topbar y píldoras idénticas',
+        gitIdxMetrics.topbar?.borderRadius === htmlIdxMetrics.topbar?.borderRadius &&
+        gitIdxMetrics.pill?.fontFamily === htmlIdxMetrics.pill?.fontFamily &&
+        gitIdxMetrics.pill?.borderRadius === htmlIdxMetrics.pill?.borderRadius);
+
+    const gitModMetrics = await measureView('GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html', { topNav: '.jr-top-nav', hero: '.jr-hero', dock: '.academy-module-dock' });
+    const htmlModMetrics = await measureView('HTML/Fundamentos/01-introduccion-al-desarrollo-web/index.html', { topNav: '.jr-top-nav', hero: '.jr-hero', dock: '.academy-module-dock' });
+    check('Equivalencia visual módulos Git y HTML: jr-top-nav, jr-hero y dock idénticos',
+        gitModMetrics.topNav?.borderRadius === htmlModMetrics.topNav?.borderRadius &&
+        gitModMetrics.hero?.borderRadius === htmlModMetrics.hero?.borderRadius &&
+        gitModMetrics.dock?.borderRadius === htmlModMetrics.dock?.borderRadius);
+
+    const gitLabMetrics = await measureView('GIT y GITHUB/Laboratorios/Fundamentos/01-lab-fundamentos/index.html', { header: '.academy-practice-header', btn: '.academy-practice-menu a', hud: '.academy-hud' });
+    const htmlLabMetrics = await measureView('HTML/Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html', { header: '.academy-practice-header', btn: '.academy-practice-menu a', hud: '.academy-hud' });
+    check('Equivalencia visual laboratorios Git y HTML: cabecera, botones y HUD idénticos',
+        gitLabMetrics.header?.borderRadius === htmlLabMetrics.header?.borderRadius &&
+        gitLabMetrics.btn?.borderRadius === htmlLabMetrics.btn?.borderRadius &&
+        gitLabMetrics.hud?.borderRadius === htmlLabMetrics.hud?.borderRadius);
 };

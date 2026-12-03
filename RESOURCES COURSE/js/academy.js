@@ -347,8 +347,14 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
     const currentRoute = body?.dataset?.courseRoute || body?.dataset?.hcRoute || ""; // Lee la ruta declarada.
     if (!currentRoute) return; // Sale limpiamente si la página no participa en la secuencia progresiva.
 
+    // Lee secuencias centralizadas desde courses.js cuando esté cargado en la página.
+    const registrySeq = window.ACADEMY_PORTAL_REGISTRY?.activitySequences;
     // Secuencias progresivas por sección cuando la vista HTML no inyecta ACADEMY_HUD_SEQUENCE manualmente.
-    const HTML_HUD_SEQUENCES = {
+    const HTML_HUD_SEQUENCES = registrySeq?.html ? {
+        "Laboratorios/": registrySeq.html.laboratories,
+        "Ejercicios/": registrySeq.html.activities,
+        "Proyectos/": registrySeq.html.projects
+    } : {
         "Laboratorios/": {
             indexRoute: "Laboratorios/index.html",
             indexLabel: "Índice de laboratorios",
@@ -407,7 +413,7 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
     };
 
     // Los laboratorios Git conservan su contenido real y comparten el HUD de actividades.
-    const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: [
+    const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: registrySeq?.git?.laboratories || [
                 { route: "Laboratorios/Fundamentos/01-lab-fundamentos/index.html", label: "Lab 01", icon: "ui-lab.svg" },
                 { route: "Laboratorios/Fundamentos/02-lab-configuracion/index.html", label: "Lab 02", icon: "ui-lab.svg" },
                 { route: "Laboratorios/Fundamentos/03-lab-historial/index.html", label: "Lab 03", icon: "ui-lab.svg" },
@@ -2837,4 +2843,230 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
     
     }
     root.AcademyExercise = Object.freeze({ evaluate, mount });
+})(globalThis);
+
+/* ============================================================================
+ * MOTOR COMPARTIDO DE EVALUACIONES Y VERIFICADORES HTML ([data-html-quiz], [data-html-check])
+ * Centralizado desde HTML/Recursos/JS/html-evaluacion.js para unificar motores en academy.js.
+ * Conserva las claves de progreso `html_assessments` y `html_practice_done` en localStorage.
+ * ============================================================================ */
+((root) => {
+    "use strict";
+    if (typeof document === "undefined" || typeof window === "undefined") return;
+    if (document.documentElement?.dataset?.academyHtmlEvalMounted === "true") return;
+    if (document.documentElement?.dataset) document.documentElement.dataset.academyHtmlEvalMounted = "true";
+
+    const ASSESSMENT_KEY = "html_assessments"; // Clave aislada para evaluaciones HTML por nivel.
+    const PRACTICE_KEY = "html_practice_done"; // Clave aislada para ejercicios y laboratorios HTML.
+
+    /** Lee un objeto JSON desde localStorage de forma segura ante modo privado o datos corruptos. */
+    function readStore(key) {
+        try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : {};
+        } catch (_err) {
+            return {};
+        }
+    }
+
+    /** Guarda un objeto JSON en localStorage capturando posibles errores de cuota o permisos. */
+    function writeStore(key, data) {
+        try {
+            window.localStorage.setItem(key, JSON.stringify(data));
+        } catch (_err) {
+            // Ignora fallos de escritura silenciosamente para no bloquear la lectura offline.
+        }
+    }
+
+    /** Muestra el estado guardado de cada evaluación dentro de HTML/Evaluaciones/index.html. */
+    function renderAssessmentBadges() {
+        const badges = document.querySelectorAll("[data-html-assessment-result]");
+        if (!badges.length) return;
+        const stored = readStore(ASSESSMENT_KEY);
+        badges.forEach((badge) => {
+            const level = badge.dataset.htmlAssessmentResult;
+            const entry = stored[level];
+            if (!entry) {
+                badge.textContent = "Pendiente de evaluación";
+                return;
+            }
+            badge.textContent = `${entry.passed ? "Aprobada" : "En progreso"} · ${entry.score}/${entry.total} (${entry.percent}%)`;
+        });
+    }
+
+    /** Comprueba un requisito HTML en el DOM interpretado por el navegador. */
+    function meetsRequirement(doc, check, expectedText) {
+        if (check === "!doctype") {
+            return doc.doctype?.name === "html" && !doc.doctype.publicId && !doc.doctype.systemId;
+        }
+        if (check === "!comment") {
+            const comments = doc.createTreeWalker(doc, NodeFilter.SHOW_COMMENT);
+            while (comments.nextNode()) {
+                if (comments.currentNode.data.trim()) return true;
+            }
+            return false;
+        }
+        if (check === "!named-label") {
+            return [...doc.querySelectorAll("form label[for]")].some((label) =>
+                label.textContent.trim() && label.control?.matches("input[name]:not([name=''])")
+                && label.control.form === label.closest("form"));
+        }
+        if (check === "!no-center") return !doc.querySelector("center");
+        if (check === "!no-local-path") {
+            return [...doc.querySelectorAll("[href], [src], [action]")].every((node) =>
+                ["href", "src", "action"].every((attribute) =>
+                    !/^(?:[a-z]:[\\/]|file:)/i.test(node.getAttribute(attribute)?.trim() || "")));
+        }
+        if (expectedText) {
+            return [...doc.querySelectorAll(check)].some((node) => node.textContent.trim() === expectedText);
+        }
+        if (!check.startsWith("+")) return Boolean(doc.querySelector(check));
+        return [...doc.querySelectorAll(check.slice(1))].some((node) => node.textContent.trim());
+    }
+
+    /** Inicializa los verificadores interactivos de código HTML en ejercicios y laboratorios. */
+    function initCodeCheckers() {
+        const blocks = document.querySelectorAll("[data-html-check]");
+        blocks.forEach((block) => {
+            const id = block.dataset.htmlCheck;
+            const editor = block.querySelector("[data-html-editor]");
+            const runBtn = block.querySelector("[data-html-run]");
+            const previewBtn = block.querySelector("[data-html-preview-btn]");
+            const resetBtn = block.querySelector("[data-html-reset]");
+            const frame = block.querySelector("[data-html-frame]");
+            const feedback = block.querySelector("[data-html-feedback]");
+            let rules = [];
+            try {
+                rules = JSON.parse(block.dataset.expect || "[]");
+            } catch (_err) {
+                rules = [];
+            }
+
+            const updatePreview = () => {
+                if (!frame || !editor) return;
+                frame.srcdoc = editor.value;
+            };
+
+            if (previewBtn) {
+                previewBtn.addEventListener("click", updatePreview);
+            }
+
+            if (resetBtn && editor && feedback) {
+                resetBtn.addEventListener("click", () => {
+                    editor.value = editor.defaultValue;
+                    if (frame) frame.srcdoc = "";
+                    feedback.textContent = "Código inicial restaurado.";
+                    editor.focus();
+                });
+            }
+
+            if (runBtn && editor && feedback) {
+                runBtn.addEventListener("click", () => {
+                    updatePreview();
+                    const code = editor.value.trim();
+                    if (!code) {
+                        feedback.textContent = "Escribe tu código HTML antes de comprobar.";
+                        return;
+                    }
+                    if (!Array.isArray(rules) || !rules.length || rules.some((rule) =>
+                        !rule?.label || !Array.isArray(rule.checks) || !rule.checks.length)) {
+                        feedback.textContent = "No se pudo cargar la comprobación del ejercicio.";
+                        return;
+                    }
+                    const doc = new DOMParser().parseFromString(code, "text/html");
+                    let missing;
+                    try {
+                        missing = rules.filter((rule) => !rule.checks.every((check) => meetsRequirement(doc, check)))
+                            .map((rule) => rule.label);
+                    } catch (_err) {
+                        feedback.textContent = "No se pudo cargar la comprobación del ejercicio.";
+                        return;
+                    }
+                    if (missing.length > 0) {
+                        feedback.textContent = `Faltan requisitos por cumplir (${missing.length}): ${missing.join("; ")}.`;
+                        return;
+                    }
+                    const practiceStore = readStore(PRACTICE_KEY);
+                    practiceStore[id] = { completedAt: new Date().toISOString() };
+                    writeStore(PRACTICE_KEY, practiceStore);
+                    feedback.textContent = "¡Correcto! Se cumplen las comprobaciones automáticas del reto. Revisa también el resultado visual y la validez del documento.";
+                });
+            }
+        });
+    }
+
+    /** Inicializa los cuestionarios integrales por nivel ([data-html-quiz]). */
+    function initQuizzes() {
+        const form = document.querySelector("[data-html-quiz]");
+        if (!form) return;
+        const level = form.dataset.htmlQuiz;
+        const summary = form.querySelector("[data-html-quiz-summary]");
+        const initialMessage = summary?.textContent;
+        form.addEventListener("reset", () => {
+            form.querySelectorAll("[data-question-feedback]").forEach((note) => { note.textContent = ""; });
+            if (summary) summary.textContent = initialMessage;
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const questions = form.querySelectorAll("[data-question]");
+            let score = 0;
+
+            questions.forEach((item) => {
+                const expected = item.dataset.answer || "";
+                const kind = item.dataset.kind || "choice";
+                const note = item.querySelector("[data-question-feedback]");
+                let isCorrect = false;
+
+                if (kind === "choice") {
+                    const selected = item.querySelector("input[type='radio']:checked");
+                    isCorrect = Boolean(selected && selected.value === expected);
+                } else {
+                    const input = item.querySelector("textarea, input[type='text']");
+                    const val = (input ? input.value : "").trim();
+                    if (kind === "text") {
+                        isCorrect = val === expected;
+                    } else if (val && expected) {
+                        const source = item.dataset.context === "table-row" ? `<table><tbody><tr>${val}</tr></tbody></table>` : val;
+                        const doc = new DOMParser().parseFromString(source, "text/html");
+                        isCorrect = expected.split("; ").every((check) => meetsRequirement(doc, check, item.dataset.text));
+                    }
+                }
+
+                if (isCorrect) score += 1;
+                if (note) {
+                    const rationale = item.dataset.rationale || "";
+                    note.textContent = isCorrect ? `Correcto. ${rationale}` : `Revisar. ${rationale}`;
+                }
+            });
+
+            const total = questions.length;
+            const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+            const passed = percent >= 80;
+
+            const store = readStore(ASSESSMENT_KEY);
+            store[level] = { score, total, percent, passed, updatedAt: new Date().toISOString() };
+            writeStore(ASSESSMENT_KEY, store);
+
+            if (summary) {
+                const successMessage = level === "avanzado" ? "Evaluación final de HTML aprobada." : "Nivel aprobado. Puedes continuar al siguiente bloque.";
+                summary.textContent = `Resultado: ${score}/${total} (${percent}%). ${passed ? successMessage : "Repasa los apuntes indicados y vuelve a intentarlo (mínimo 80%)."}`;
+            }
+        });
+    }
+
+    const startHtmlEvaluations = () => {
+        if (typeof document.querySelectorAll !== "function") return;
+        renderAssessmentBadges();
+        initCodeCheckers();
+        initQuizzes();
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startHtmlEvaluations);
+    } else {
+        startHtmlEvaluations();
+    }
+
+    root.AcademyHtmlEvaluator = Object.freeze({ meetsRequirement, renderAssessmentBadges, initCodeCheckers, initQuizzes });
 })(globalThis);
