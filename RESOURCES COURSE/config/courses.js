@@ -427,7 +427,7 @@ const resources = [
     tag: "Proyecto Git",
     desc: "Portafolio práctico de Git: simulador terminal, resolución de conflictos y flujo GitHub.",
     href: "GIT y GITHUB/Proyectos/index.html",
-    exhibition: {"badge":"GIT Y GITHUB · 8 PROYECTOS · FLUJOS Y CALIDAD","description":"Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas .gitignore y Conventional Commits con SemVer."}, // Cabecera específica del curso.
+    exhibition: {"badge":"GIT Y GITHUB · 10 PROYECTOS · FLUJOS Y CALIDAD","description":"Proyectos integradores desde tu primer repositorio personal hasta flujos con ramas, Pull Requests, Git Flow, reglas .gitignore y Conventional Commits con SemVer."}, // Cabecera específica del curso.
   },
   {
     courseId: "git", // Identifica el curso propietario sin depender de la ruta.
@@ -963,6 +963,13 @@ const resources = [
     href: "HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html",
     exhibition: {"level":"avanzado","label":"Integrador Final","description":"Sitio multipágina completo en HTML puro, validado y preparado para el futuro curso CSS (M01–M15).","actions":[{"label":"🎨 Ver demostración","href":"HTML/Proyectos/visor-solucion.html?proyecto=Avanzado/04-proyecto-integrador-final-html"},{"label":"HTML puro","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/index.html"},{"label":"📚 Guía","href":"HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/documentacion/01-guia-construccion.md"}]}, // Datos del exhibidor compartido; conserva los destinos originales.
   },
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","title":"07A. Interpretación de estados","tag":"Git · Fundamentos","desc":"Predice y reproduce estados combinados.","href":"GIT y GITHUB/Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","title":"07B. Construcción de commits atómicos","tag":"Git · Fundamentos","desc":"Separa modificaciones según su propósito.","href":"GIT y GITHUB/Ejercicios/Fundamentos/24-commits-atomicos/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","title":"07C. Inspección de instantáneas","tag":"Git · Fundamentos","desc":"Contrasta disco, índice y HEAD.","href":"GIT y GITHUB/Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","title":"07D. Diagnóstico de un repositorio desordenado","tag":"Git · Fundamentos","desc":"Organiza cambios sin perder información.","href":"GIT y GITHUB/Ejercicios/Fundamentos/26-repositorio-desordenado/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"ejercicios","title":"07E. Auditoría de archivos rastreados","tag":"Git · Fundamentos","desc":"Corrige exclusiones y comprueba el historial.","href":"GIT y GITHUB/Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html"},
+  {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"09. Sistema de documentación versionada","tag":"Proyecto Git","desc":"Construye un manual con commits atómicos y borradores excluidos.","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Construye un manual con commits atómicos y borradores excluidos.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/09-documentacion-versionada/documentacion/01-guia-construccion.md"}]}},
+  {"courseId":"git","icons":["git.svg"],"cat":"proyectos","title":"10. Auditoría de un repositorio desorganizado","tag":"Proyecto Git","desc":"Inspecciona cambios mezclados y entrega solo los autorizados.","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html","exhibition":{"level":"fundamentos","label":"Fundamentos","description":"Inspecciona cambios mezclados y entrega solo los autorizados.","actions":[{"label":"🧩 Abrir práctica","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html"},{"label":"📋 Rúbrica","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/rubrica.json"},{"label":"📚 Guía","href":"GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/documentacion/01-guia-construccion.md"}]}},
 ];
 // Configuración de navegación visible; registra los cursos activos.
 const navigation = [
@@ -998,6 +1005,8 @@ const activitySequences = { git: { projects: [
         { path: 'Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html', label: '07. Auditoría de integración continua', doc: 'GITHUB ACTIONS Y CI.md' },
         // Proyecto avanzado con evidencias manuales de Git real.
         { path: 'Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html', label: '08. Mantenimiento de múltiples versiones', doc: 'GIT AVANZADO.md' },
+        { path: 'Proyectos/Fundamentos/09-documentacion-versionada/index.html', label: '09. Sistema de documentación versionada', doc: 'PRIMER REPOSITORIO.md' },
+        { path: 'Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html', label: '10. Auditoría de un repositorio desorganizado', doc: 'PRIMER REPOSITORIO.md' },
     ], activities: [
         { path: 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html', label: '01. Configuración de Git', doc: 'INTRODUCCION Y CONFIGURACION.md', desc: 'Diagnostica la configuración efectiva de Git, sus ámbitos y el origen de cada ajuste.' },
         { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md', desc: 'Distingue el directorio de trabajo, el índice y HEAD para preparar cambios de forma selectiva.' },
@@ -1006,6 +1015,11 @@ const activitySequences = { git: { projects: [
         { path: 'Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html', label: '05. Fetch, pull y push', doc: 'REMOTOS Y GITHUB.md', desc: 'Compara las operaciones fetch, pull y push para sincronizar repositorios.' },
         { path: 'Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html', label: '06. Comparación de versiones', doc: 'RAMAS Y MERGE.md', desc: 'Compara estados y referencias para identificar qué cambios contiene cada versión.' },
         { path: 'Ejercicios/Fundamentos/20-seleccion-de-fragmentos/index.html', label: '07. Selección de fragmentos con Git', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones de un archivo mediante selección interactiva de fragmentos.' },
+        { path: 'Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html', label: '07A. Interpretación de estados', doc: 'PRIMER REPOSITORIO.md', desc: 'Predice y reproduce estados combinados.' },
+        { path: 'Ejercicios/Fundamentos/24-commits-atomicos/index.html', label: '07B. Construcción de commits atómicos', doc: 'PRIMER REPOSITORIO.md', desc: 'Separa modificaciones según su propósito.' },
+        { path: 'Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html', label: '07C. Inspección de instantáneas', doc: 'PRIMER REPOSITORIO.md', desc: 'Contrasta disco, índice y HEAD.' },
+        { path: 'Ejercicios/Fundamentos/26-repositorio-desordenado/index.html', label: '07D. Diagnóstico de un repositorio desordenado', doc: 'PRIMER REPOSITORIO.md', desc: 'Organiza cambios sin perder información.' },
+        { path: 'Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html', label: '07E. Auditoría de archivos rastreados', doc: 'PRIMER REPOSITORIO.md', desc: 'Corrige exclusiones y comprueba el historial.' },
         { path: 'Evaluaciones/fundamentos.html', label: '01. Evaluación de Fundamentos', doc: 'INTRODUCCION Y CONFIGURACION.md' },
         { path: 'Ejercicios/Intermedio/07-estrategias-de-merge/index.html', label: '08. Estrategias de merge', doc: 'RAMAS Y MERGE.md', desc: 'Selecciona una estrategia de integración según el historial de las ramas.' },
         { path: 'Ejercicios/Intermedio/08-ramas-divergentes/index.html', label: '09. Ramas divergentes', doc: 'RAMAS Y MERGE.md', desc: 'Interpreta ramas divergentes y decide cómo integrar cambios sin perder trabajo.' },
