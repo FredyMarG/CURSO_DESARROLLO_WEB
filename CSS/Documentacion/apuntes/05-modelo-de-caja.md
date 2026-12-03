@@ -18,6 +18,66 @@ margin separa cajas; los márgenes verticales de ciertos bloques en flujo normal
 ### Box sizing
 border-box incluye padding y border en el ancho declarado, pero nunca margin. Comprueba el tamaño real con DevTools.
 
+## Objetivos y criterios de dominio
+- Diferencia contenido, relleno, borde y margen en el inspector.
+- Calcula el ancho exterior en ambos modelos de caja.
+- Construye componentes de ancho fluido que soporten textos largos y pantallas pequeñas.
+
+## Analogía y diagrama
+Una fotografía enmarcada tiene imagen, espacio alrededor de la imagen, marco y separación respecto a otros cuadros.
+
+```text
++-------------- margin ----------------+
+| +------------ border --------------+ |
+| | +---------- padding -----------+ | |
+| | |          content             | | |
+| | +------------------------------+ | |
+| +----------------------------------+ |
++--------------------------------------+
+```
+
+## Cálculo exacto del modelo de caja
+| Declaración | content-box | border-box |
+| --- | --- | --- |
+| width:100px; padding:25px; border:10px | Ancho de borde 170px | Ancho de borde 100px |
+| Ancho de contenido en ese ejemplo | 100px | 30px |
+| margin:10px por lado | Huella horizontal 190px | Huella horizontal 120px |
+
+Estos cálculos suponen una caja ordinaria sin otras restricciones de tamaño. Los márgenes no forman parte del ancho de borde. El espacio exterior vertical requiere considerar el flujo y el posible colapso de márgenes.
+
+## Espaciado abreviado y propiedades de tamaño
+padding y margin aceptan uno a cuatro valores: uno para todos los lados; dos para vertical/horizontal; tres para superior/horizontal/inferior; cuatro en sentido horario (arriba, derecha, abajo, izquierda). El padding no admite valores negativos; margin sí. Los márgenes automáticos horizontales centran una caja de bloque de ancho limitado cuando existe espacio sobrante.
+
+width y height no siempre significan ancho y alto del contenido: dependen de box-sizing. max-width limita el ancho; min-width establece un mínimo. Una altura fija puede provocar que el texto se desborde. Prefiere min-height cuando la caja deba crecer.
+
+## Ejemplo consolidado de dimensiones y formulario
+```css
+.formulario {
+  box-sizing: border-box; /* Incluye relleno y borde en el ancho. */
+  width: 90%; /* Propone un ancho proporcional. */
+  max-width: 25rem; /* Limita el ancho de escritorio. */
+  margin: 1rem auto; /* Centra y separa el formulario. */
+  padding: 1rem 1.5rem; /* Relleno vertical y horizontal. */
+  border: 1px solid #64748b; /* Marca el límite exterior. */
+}
+.formulario label {
+  display: block; /* Presenta cada etiqueta en su propia línea. */
+  margin-block-start: .75rem; /* Separa grupos de campos. */
+}
+.formulario input {
+  box-sizing: border-box; /* Evita exceder el ancho por el relleno. */
+  width: 100%; /* Ocupa el ancho disponible. */
+  padding: .5rem .75rem; /* Aleja texto de los bordes. */
+}
+```
+Crea un form con labels asociados a dos inputs, sin solicitar datos reales ni enviar información. Aquí solo se estudian dimensiones. La distribución Flexbox, estados y transiciones se amplían en M11, M13 y M17.
+
+## Colapso de márgenes y comprobación
+Dos bloques hermanos en flujo normal con márgenes verticales positivos de 20px y 30px pueden quedar separados por 30px, no 50px. Los márgenes de un padre y su primer o último hijo también pueden colapsar bajo determinadas condiciones. Los márgenes de ítems Flexbox o Grid no colapsan entre sí. Comprueba el efecto con dos párrafos de prueba; no añadas bordes arbitrarios para solucionar el espacio.
+
+## Errores frecuentes y hoja de trucos
+No uses width:100% más padding sin comprobar box-sizing. No confundas margin con padding ni uses margin:collapse (no existe). Mide con el diagrama Box Model de DevTools. content-box: ancho exterior de borde = width + padding horizontal + bordes horizontales; border-box: width incluye esas tres partes, salvo restricciones o mínimos físicos de relleno y borde.
+
 ## Laboratorio paso a paso
 1. Crea un HTML con un article de clase tarjeta y un título y párrafo.
 2. Añade una hoja externa y copia estas reglas.

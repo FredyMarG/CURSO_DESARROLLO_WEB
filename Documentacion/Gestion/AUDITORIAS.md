@@ -1704,3 +1704,8 @@ Se adopta el patrón HTML para ruta, diagnóstico, navegación de niveles, evalu
 ## 2026-12-03 · Consolidación Fundamentos M01/M02/M04
 
 Ampliación de objetivos, analogías, sintaxis, selectores, unidades, ejemplos comentados y diagnóstico. Se trasladan los ejemplos de tres hojas históricas que las presentaciones únicamente enlazaban como archivos de consulta. Se cambian los enlaces hacia apuntes curriculares. Se conservan las hojas físicas hasta comprobar referencias globales de catálogo y demás páginas. Paquete offline sincronizado; CI pendiente.
+
+
+## 2026-12-03 · Consolidación de Fundamentos M03/M05/M06/M07
+
+Se amplían las cuatro guías restantes de Fundamentos y se sincroniza el paquete offline. Se recuperan los ejemplos históricos de dimensiones, padding/margin, box-sizing, bordes, gradientes, tipografía y sombras; se corrigen errores de cálculo y se mantienen técnicas de nivel superior como referencias a su módulo correspondiente. La eliminación de hojas originales se realizará tras comprobar las rutas restantes. CI pendiente.

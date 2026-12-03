@@ -28,6 +28,44 @@ El color y muchas propiedades tipográficas se heredan de forma natural; el marg
 - revert: retrocede al origen anterior aplicable de la cascada.
 - revert-layer: revierte la capa actual; ampliación en M21.
 
+## Analogía y proceso de decisión
+Imagina varias instrucciones para pintar una habitación. Primero importa quién emite la instrucción y si está vigente; solo después se compara su precisión. CSS no elige simplemente la regla que aparece al final.
+
+```text
+¿Coincide el selector y se cumple la condición?
+              ↓
+Origen, importancia y capa
+              ↓
+Especificidad del selector
+              ↓
+Proximidad de ámbito (si aplica)
+              ↓
+Orden de aparición
+```
+
+La herencia no es otro nivel de especificidad: si ninguna declaración establece el valor de una propiedad heredable, el elemento toma el valor de su padre. Para otras propiedades normalmente se utiliza el valor inicial.
+
+## Conflictos reproducibles
+```css
+.aviso { color: #075985; } /* Primera regla de clase. */
+p.aviso { color: #166534; } /* Mayor especificidad. */
+.aviso { color: #991b1b; } /* Posterior, pero menor especificidad. */
+```
+En un párrafo con class="aviso", gana verde si las reglas tienen la misma precedencia. En un div con esa clase, gana rojo oscuro. Si eliminas la regla p.aviso, la última regla de clase gana también para el párrafo.
+
+Un estilo en línea normal gana a una regla normal de autor de hoja externa, pero puede perder ante una declaración importante aplicable. No utilices !important para tapar un selector mal elegido. Una declaración importante tampoco equivale a una especificidad infinita: la precedencia depende del origen y las capas.
+
+## Diagnóstico profesional
+1. Selecciona el elemento exacto en DevTools.
+2. Filtra por la propiedad que no produce el resultado esperado.
+3. Identifica declaraciones tachadas, valores inválidos y estilos heredados.
+4. Comprueba si el selector coincide y si hay condiciones activas.
+5. Reduce el peso del selector o reorganiza las reglas según su intención.
+6. Guarda el cambio en la hoja externa y vuelve a comprobar los componentes relacionados.
+
+## Hoja de trucos
+Compara el peso (ID, clase/atributo/pseudoclase, tipo/pseudoelemento) solo cuando corresponda. Una declaración propia gana frente a una herencia ordinaria. Usa clases reutilizables, inspecciona Computed y evita cadenas innecesarias de selectores. Las capas se practican en M21.
+
 ## Laboratorio con archivos externos
 En un documento HTML válido enlaza style.css. Dentro de body escribe:
 

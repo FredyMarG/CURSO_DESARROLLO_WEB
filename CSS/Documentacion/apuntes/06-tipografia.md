@@ -18,6 +18,62 @@ font-size establece tamaño, font-weight destaca y line-height sin unidad escala
 ### Legibilidad
 letter-spacing cambia separación de caracteres; text-align alinea y text-decoration aporta señales. Limita líneas largas y comprueba zoom sin recortar texto.
 
+## Objetivos y criterios de dominio
+- Elige una pila de fuentes con respaldo y entiende la selección de peso.
+- Construye una escala tipográfica que respete la configuración del usuario.
+- Verifica legibilidad, reflujo, subrayado de enlaces y zoom.
+
+## Analogía y modelo mental
+La tipografía es como la señalización de una biblioteca: títulos, subtítulos y cuerpo orientan al lector. El tamaño no sustituye la semántica de h1 a h6 aprendida en HTML.
+
+## Propiedades de referencia
+| Propiedad | Función |
+| --- | --- |
+| font-family | Lista de familias preferidas y respaldo genérico. |
+| font-size | Tamaño de los caracteres; rem facilita una escala coherente. |
+| font-weight | Grosor; 400 suele corresponder a normal y 700 a negrita. |
+| font-style | normal, italic u oblique según la familia. |
+| font-variant | Variantes como small-caps cuando proceda. |
+| line-height | Altura de la caja de línea; un número sin unidad escala con la fuente. |
+| text-align | Alineación; start/end siguen la dirección de escritura. |
+| text-decoration | Subrayado, tachado y otras líneas decorativas. |
+| text-transform | Presentación en mayúsculas, minúsculas o capitalización. |
+| letter-spacing / word-spacing | Separación de letras y palabras. |
+| text-indent | Sangría de primera línea. |
+| white-space | Tratamiento de espacios y saltos de línea. |
+| overflow-wrap | Permite dividir palabras largas para evitar desbordamiento. |
+| text-overflow | Indica recorte horizontal, por ejemplo con ellipsis. |
+
+## Fuentes locales y respaldo
+Para una fuente propia, guarda un archivo WOFF2 con licencia compatible junto al proyecto de práctica. El siguiente ejemplo requiere que exista fonts/mi-fuente.woff2 respecto a style.css; si no existe, utiliza directamente system-ui.
+
+```css
+@font-face {
+  font-family: "Mi Fuente"; /* Nombre que utilizarás en las reglas. */
+  src: url("fonts/mi-fuente.woff2") format("woff2"); /* Ruta relativa a la hoja CSS. */
+  font-weight: 400; /* Peso real del archivo de ejemplo. */
+  font-style: normal; /* Estilo real del archivo. */
+  font-display: swap; /* Permite mostrar una fuente de respaldo mientras carga. */
+}
+.lectura {
+  font-family: "Mi Fuente", system-ui, sans-serif; /* Prioriza la fuente local. */
+  font-size: 1rem; /* Respeta la raíz. */
+  line-height: 1.6; /* Mantiene separación vertical proporcional. */
+  max-width: 65ch; /* Limita aproximadamente la longitud de línea. */
+  text-align: start; /* Sigue la dirección de escritura. */
+  overflow-wrap: break-word; /* Protege frente a palabras muy largas. */
+}
+.lectura a {
+  text-decoration: underline; /* Distingue enlaces sin depender del color. */
+}
+```
+
+## Truncamiento y accesibilidad
+text-overflow:ellipsis suele requerir overflow:hidden, white-space:nowrap y un ancho limitado para una sola línea; no lo uses para ocultar instrucciones esenciales. Prefiere envolver el texto. La justificación puede crear espacios incómodos entre palabras; text-align:start es una base legible. Verifica que no se pierda contenido al ampliar al 200% y al aplicar interlineado 1.5, espaciado entre párrafos de 2em, letras de .12em y palabras de .16em (criterio WCAG de espaciado de texto, cuando corresponda).
+
+## Hoja de trucos
+Familia → peso → tamaño → interlineado → longitud de línea → contraste. Inspecciona la fuente realmente renderizada, no solo el nombre declarado. Evita pesos extremadamente finos y no elimines indiscriminadamente subrayados.
+
 ## Laboratorio paso a paso
 1. Crea un HTML con un article de clase tarjeta y un título y párrafo.
 2. Añade una hoja externa y copia estas reglas.
