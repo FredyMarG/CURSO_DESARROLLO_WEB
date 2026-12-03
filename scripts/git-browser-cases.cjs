@@ -754,14 +754,17 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
 
     await go(course + 'Laboratorios/index.html');
     await checkCourseCard('Laboratorios');
-    const palettes = [...page().querySelectorAll('[data-set-theme]')];
-    for (const palette of palettes) {
-        palette.click();
-        check('Git: la paleta ' + palette.dataset.setTheme + ' conserva un único botón seleccionado',
-            page().body.dataset.theme === palette.dataset.setTheme &&
-            palette.getAttribute('aria-pressed') === 'true' &&
-            palettes.filter(option => option.getAttribute('aria-pressed') === 'true').length === 1);
-    }
+    // Comprueba el contrato compartido y la identidad fija del centro.
+    const labHeader = get('[data-academy-lab-header]');
+    const labNav = [...labHeader.querySelectorAll('[data-academy-lab-nav] a')];
+    check('Git: el centro usa la cabecera y navegación universales',
+        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|📚 Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios' &&
+        get('[data-academy-lab-index]').dataset.mounted === 'true' &&
+        page().body.dataset.tech === 'git');
+    check('Git: las tarjetas de laboratorios comparten la rejilla y etiquetas de nivel',
+        [...page().querySelectorAll('[data-academy-lab-index] .course-module-grid')].length === 3 &&
+        page().querySelectorAll('[data-academy-lab-index] .course-level').length === 12 &&
+        browser().getComputedStyle(get('[data-academy-lab-index] .course-module-grid')).display === 'grid');
     const labLinks = [...page().querySelectorAll('#indice-practicas a[href^="#"]')];
     check('Git: los 12 accesos del laboratorio resuelven a secciones con comandos',
         labLinks.length === 12 && labLinks.every(link => get(link.hash)?.querySelector('.copy-btn')));
