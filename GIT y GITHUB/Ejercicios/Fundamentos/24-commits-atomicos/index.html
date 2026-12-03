@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Actividad autónoma de M02; consume la navegación y el tema compartidos. -->
+<html lang="es" data-academy-view="practice">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>07B. Construcción de commits atómicos | Git y GitHub</title>
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body data-global-activity-nav class="academy-practice-ui git-course-page" data-tech="git">
+<main class="git-practice">
+    <!-- Cabecera común: la navegación se calcula desde el registro. -->
+    <header class="academy-practice-header" data-academy-activity-model="exercise">
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
+        <span class="academy-exercise-badge" data-activity-badge>EJERCICIO 07B · GIT Y GITHUB · FUNDAMENTOS</span>
+        <h1>07B. Construcción de commits atómicos</h1>
+        <p class="academy-practice-description" data-activity-description>Separa cambios por intención y demuestra qué contiene cada commit.</p>
+    </header>
+    <section class="git-exercise-intro" aria-label="Preparación y objetivos">
+        <p><strong>Prerrequisitos:</strong> M01 y <a href="../../../Fundamentos/02-primer-repositorio-y-commits/index.html">M02</a>. No requiere programación.</p>
+        <p>Abre Git Bash y prepara una carpeta nueva según el <a href="../../../Laboratorios/index.html#preparacion">centro de laboratorios</a>. Usa identidad local ficticia. Ejecuta cada orden por separado y detente si falla. No trabajes sobre el repositorio del curso.</p>
+        <p><strong>Escenario:</strong> Confirma un README.md y un manual.txt iniciales. Corrige el README, añade instrucciones al manual y crea un borrador sin rastrear. Registra exactamente dos commits de mejora, cada uno con un propósito independiente, sin incluir el borrador.</p>
+        <p>Predice los resultados antes de ejecutar los comandos. La práctica se evalúa con evidencias de Git real, no por visitar la página.</p>
+    </section>
+    <section aria-labelledby="reto-autonomo">
+        <h2 id="reto-autonomo">Reto autónomo · Resolución y evidencias</h2>
+        <p>Entrega los tres mensajes, los dos diffs preparados y el estado final.</p>
+        <!-- Las ayudas nativas no revelan la solución hasta que se solicita. -->
+        <details><summary>1. Pista conceptual</summary><p>Separa cambios por intención y demuestra qué contiene cada commit. Distingue disco, índice e historial antes de cambiar el estado.</p></details>
+        <details><summary>2. Pista de preparación</summary><pre><code>printf 'Portada\n' &gt; README.md
+printf 'Manual\n' &gt; manual.txt</code></pre><p>Completa el escenario descrito y verifica el resultado de cada orden.</p></details>
+        <details><summary>3. Pista de herramientas</summary><pre><code>git add -- README.md
+git diff --staged
+git log --oneline
+git show --stat HEAD</code></pre><p>Ejecuta solo las órdenes pertinentes después de preparar el escenario.</p></details>
+        <details><summary>4. Solución razonada y criterio</summary><p>Prepara y confirma README.md primero; luego manual.txt. Comprueba cada commit con git show --stat HEAD y git show --stat HEAD~1. El borrador conserva ?? y el historial tiene tres commits.</p><p>Entrega los tres mensajes, los dos diffs preparados y el estado final. Corrige cualquier discrepancia y explica su causa.</p></details>
+    </section>
+    <section><h2>Recursos</h2><p><a href="../../../Documentacion/index.html?doc=PRIMER%20REPOSITORIO.md">Guía de M02</a> · <a href="../../../Evaluaciones/fundamentos.html">Evaluación de Fundamentos</a></p></section>
+</main>
+</body>
+</html>
