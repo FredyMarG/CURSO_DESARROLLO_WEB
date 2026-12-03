@@ -1,49 +1,12 @@
 <!doctype html>
-<!-- Módulo de JavaScript Mid Level: Expresiones Regulares (RegExp) -->
-<html lang="es">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Expresiones Regulares (RegExp) en JavaScript — literales, flags g/i/m/u, anclas ^/$, clases \d/\w/\s, cuantificadores, grupos nombrados y test()/match()/replace()." />
-    <title>Expresiones Regulares (RegExp) — Presentación Completa | Curso Desarrollo Web</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-</head>
-<body class="mode-presentation">
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <header class="top-nav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MID LEVEL · REGEXP</span>
-            <div class="brand-title"><span>🔎</span><span>Expresiones Regulares</span></div>
-        </div>
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 14</div>
-        </div>
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html">🏠 <span class="btn-text">Portal</span></a>
-            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
-            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
-            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
-            <button class="nav-btn" id="btnOverview">▦</button>
-            <button class="nav-btn" id="btnFullscreen">⛶</button>
-        </div>
-    </header>
-
-    <main class="presentation-wrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23. Expresiones regulares | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="23. Expresiones regulares" data-course-path="JAVASCRIPT/Intermedio/14. Expresiones Regulares/index.html" data-course-progress-key="JAVASCRIPT/Intermedio/14. Expresiones Regulares/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="EXPRESIONES REGULARES.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · INTERMEDIO · 23</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Expresiones regulares</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Expresiones Regulares">
             <div class="hero-slide">
                 <div class="hero-badges">
-                    <span class="badge badge-emerald">JS Mid Level · RegExp</span>
+                    <span class="badge badge-emerald">JavaScript · RegExp</span>
                     <span class="badge badge-cyan">^ $ · \d \w \s · {n,m}</span>
                     <span class="badge badge-purple">test · matchAll · replace</span>
                 </div>
@@ -79,11 +42,11 @@
         <!-- SLIDE 2: QUÉ ES REGEXP -->
         <section class="slide" data-slide="2" data-title="¿Qué es RegExp y cómo se crea?">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 2 · DEFINICIÓN Y CREACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 2 · DEFINICIÓN Y CREACIÓN</span>
                 <h2 class="slide-title">¿Qué es <code>RegExp</code>? Literal vs Constructor</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Una expresión regular describe un patrón de texto. Usa la forma <strong>literal</strong> cuando el patrón es fijo (se compila una vez al cargar) y <code>new RegExp()</code> solo cuando necesitas armar el patrón desde una variable:
                 </p>
                 <pre class="code-block"><code>const fijo = /^[a-z0-9]+$/i; // Recomendado si no cambia
@@ -95,11 +58,11 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
         <!-- SLIDE 3: BANDERAS (FLAGS) -->
         <section class="slide" data-slide="3" data-title="Flags g, i, m y u">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 3 · MODIFICADORES DE BÚSQUEDA</span>
+                <span class="slide-kicker">INTERMEDIO · 3 · MODIFICADORES DE BÚSQUEDA</span>
                 <h2 class="slide-title">Banderas Esenciales: <code>g</code>, <code>i</code>, <code>m</code> y <code>u</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Las banderas se colocan al final del patrón y cambian cómo el motor busca coincidencias:
                 </p>
                 <table class="compare-table">
@@ -117,11 +80,11 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
         <!-- SLIDE 4: CLASES DE CARACTERES -->
         <section class="slide" data-slide="4" data-title="Clases de Caracteres (\d, \w, \s)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 4 · COMODINES Y RANGOS</span>
+                <span class="slide-kicker">INTERMEDIO · 4 · COMODINES Y RANGOS</span>
                 <h2 class="slide-title">Clases de Caracteres: <code>\d</code>, <code>\w</code>, <code>\s</code> y Corchetes</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     En minúscula buscan el carácter; en MAYÚSCULA (<code>\D</code>, <code>\W</code>, <code>\S</code>) buscan exactamente lo contrario:
                 </p>
                 <table class="compare-table">
@@ -139,11 +102,11 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
         <!-- SLIDE 5: ANCLAS (^, $, \b) -->
         <section class="slide" data-slide="5" data-title="Anclas: ^, $ y \b">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · LÍMITES EXACTOS</span>
+                <span class="slide-kicker">INTERMEDIO · 5 · LÍMITES EXACTOS</span>
                 <h2 class="slide-title">Anclas: Por Qué <code>^</code> y <code>$</code> Son Obligatorios al Validar</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Sin <code>^</code> (inicio) y <code>$</code> (fin), <code>/\d{4}/</code> devolvería <code>true</code> para <code>"hola1234mundo"</code> porque encontró 4 dígitos en el medio. Para validar todo el texto usa siempre anclas:
                 </p>
                 <pre class="code-block"><code>/\d{4}/.test('hola1234mundo');   // true (¡peligro en validaciones!)
@@ -155,11 +118,11 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
         <!-- SLIDE 6: CUANTIFICADORES -->
         <section class="slide" data-slide="6" data-title="Cuantificadores: +, *, ? y {n,m}">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · REPETICIONES</span>
+                <span class="slide-kicker">INTERMEDIO · 6 · REPETICIONES</span>
                 <h2 class="slide-title">Cuantificadores: <code>+</code>, <code>*</code>, <code>?</code> y <code>{n,m}</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Los cuantificadores indican cuántas veces puede repetirse el token inmediatamente anterior:
                 </p>
                 <table class="compare-table">
@@ -177,11 +140,11 @@ const dinamico = new RegExp(`\\b${palabra}\\b`, 'gi'); // Nota: escapa "\\" en s
         <!-- SLIDE 7: GRUPOS DE CAPTURA Y GRUPOS NOMBRADOS -->
         <section class="slide" data-slide="7" data-title="Grupos de Captura y Nombrados">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 7 · EXTRAER PARTES DE UN TEXTO</span>
+                <span class="slide-kicker">INTERMEDIO · 7 · EXTRAER PARTES DE UN TEXTO</span>
                 <h2 class="slide-title">Grupos <code>(...)</code> y Grupos Nombrados <code>(?&lt;nombre&gt;...)</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Los paréntesis capturan subcadenas para extraerlas con <code>match()</code>. Con grupos nombrados obtienes directamente un objeto <code>groups</code> muy legible:
                 </p>
                 <pre class="code-block"><code>const re = /^(?&lt;anio&gt;\d{4})-(?&lt;mes&gt;\d{2})-(?&lt;dia&gt;\d{2})$/;
@@ -193,11 +156,11 @@ console.log(res.groups); // { anio: '2026', mes: '11', dia: '25' }</code></pre>
         <!-- SLIDE 8: MÉTODOS DE REGEXP Y STRING -->
         <section class="slide" data-slide="8" data-title="test(), match(), matchAll() y replace()">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 8 · APLICACIÓN EN JAVASCRIPT</span>
+                <span class="slide-kicker">INTERMEDIO · 8 · APLICACIÓN EN JAVASCRIPT</span>
                 <h2 class="slide-title"><code>test()</code>, <code>match()</code>, <code>matchAll()</code> y <code>replace()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Elige el método según si quieres validar, extraer o transformar texto:
                 </p>
                 <pre class="code-block"><code>// 1) Validar (booleano)
@@ -214,11 +177,11 @@ const tags = [...'#node #js #css'.matchAll(/#(\w+)/g)].map(m => m[1]); // ['node
         <!-- SLIDE 9: TRAMPA CLÁSICA DE LASTINDEX -->
         <section class="slide" data-slide="9" data-title="La Trampa de lastIndex con el Flag g">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 9 · BUG MUY FRECUENTE</span>
+                <span class="slide-kicker">INTERMEDIO · 9 · BUG MUY FRECUENTE</span>
                 <h2 class="slide-title">Cuidado con <code>.test()</code> + Bandera <code>g</code> (<code>lastIndex</code>)</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Cuando una expresión regular tiene el flag <code>g</code>, guarda el índice donde quedó (<code>regex.lastIndex</code>). Si la reutilizas con <code>.test()</code>, puede alternar <code>true</code> y <code>false</code> sobre el mismo texto:
                 </p>
                 <pre class="code-block"><code>const re = /\d+/g;
@@ -231,11 +194,11 @@ console.log(re.test('123')); // false (busca desde índice 3!)
         <!-- SLIDE 10: PATRONES ÚTILES Y SEGURIDAD -->
         <section class="slide" data-slide="10" data-title="Patrones Comunes y ReDoS">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · USO REAL Y SEGURIDAD</span>
+                <span class="slide-kicker">INTERMEDIO · 10 · USO REAL Y SEGURIDAD</span>
                 <h2 class="slide-title">Patrones Útiles y Prevención de <em>ReDoS</em></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Evita cuantificadores anidados como <code>(a+)+</code> (pueden congelar el hilo principal de JS/Node ante entradas maliciosas, ataque llamado <strong>ReDoS</strong>). Usa patrones simples y acotados:
                 </p>
                 <table class="compare-table">
@@ -252,11 +215,11 @@ console.log(re.test('123')); // false (busca desde índice 3!)
         <!-- SLIDE 11: RETOS PRÁCTICOS -->
         <section class="slide" data-slide="11" data-title="Ejercicios de RegExp">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · PRÁCTICA DEL MÓDULO</span>
+                <span class="slide-kicker">INTERMEDIO · 11 · PRÁCTICA DEL MÓDULO</span>
                 <h2 class="slide-title">3 Retos Clave de Expresiones Regulares</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p>
                     Pon a prueba tus patrones en el laboratorio de la diapositiva 14:
                 </p>
                 <table class="compare-table">
@@ -289,7 +252,7 @@ console.log(re.test('123')); // false (busca desde índice 3!)
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="rxSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage" id="rxSimStage" style="display:flex;flex-direction:column;gap:8px;justify-content:center"></div>
                     <pre class="sim-code" id="rxSimCode"></pre>
                 </div>
             </div>
@@ -298,7 +261,7 @@ console.log(re.test('123')); // false (busca desde índice 3!)
         <!-- SLIDE 13: QUIZ -->
         <section class="slide" data-slide="13" data-title="Quiz: Expresiones Regulares">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 13 · AUTOEVALUACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 13 · AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido de <code>RegExp</code></h2>
             </div>
             <div class="quiz-container">
@@ -339,7 +302,7 @@ console.log(re.test('123')); // false (busca desde índice 3!)
         <!-- SLIDE 14: LABORATORIO -->
         <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: RegExp en Vivo">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 14 · PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">INTERMEDIO · 14 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo de <code>RegExp</code></h2>
             </div>
             <div class="lab-panel">
@@ -359,7 +322,7 @@ console.log(re.test('123')); // false (busca desde índice 3!)
 &lt;/script&gt;">Validador + Grupos Nombrados</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   // Pruebas de validación de emails, fechas con grupos nombrados y creación de slugs
   const reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -372,21 +335,11 @@ console.log(re.test('123')); // false (busca desde índice 3!)
     emails.map(e =&gt; `&lt;div&gt;${e}: ${reEmail.test(e) ? &#x27;✅ válido&#x27; : &#x27;❌ inválido&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;) +
     `&lt;pre&gt;Fecha extraída: ${JSON.stringify(fecha)}&lt;/pre&gt;`;
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-
-    <div class="bottom-controls">
-        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
-        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
-        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
-    </div>
-    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-
-    <!-- Lógica del simulador interactivo de expresiones regulares -->
-    <script>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../08.%20Try-Catch/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=EXPRESIONES%20REGULARES.md">Apuntes</a> <a class="nav-btn" href="../01.%20Window/index.html">Siguiente módulo</a></div></section>
+    </main><div data-academy-slide-controls="dots"></div><script>
         // IIFE para aislar variables del simulador
         (function () {
             const mode = document.getElementById('rxSimMode');
@@ -419,6 +372,4 @@ console.log(re.test('123')); // false (busca desde índice 3!)
             mode.addEventListener('input', update);
             update();
         })();
-    </script>
-</body>
-</html>
+    </script></body></html>

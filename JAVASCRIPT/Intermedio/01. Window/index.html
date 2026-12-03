@@ -1,53 +1,26 @@
 <!doctype html>
-<html lang="es">
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Objeto Window — Guía Interactiva | JS Mid Level</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
-    <header class="top-nav">
-        <div class="nav-brand"><span class="brand-badge">JS MID · BOM</span><div class="brand-title"><span>🪟</span><span>Objeto Window</span></div></div>
-        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 12</div></div>
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html">🏠 <span class="btn-text">Portal</span></a>
-            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
-            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
-            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
-            <button class="nav-btn" id="btnOverview">▦</button><button class="nav-btn" id="btnFullscreen">⛶</button>
-        </div>
-    </header>
-    <main class="presentation-wrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24. Window | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="24. Window" data-course-path="JAVASCRIPT/Intermedio/01. Window/index.html" data-course-progress-key="JAVASCRIPT/Intermedio/01. Window/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="WINDOW.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · INTERMEDIO · 24</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Window</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 12</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper">
         <section class="slide active" data-slide="1" data-title="Inicio: Objeto Window">
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">window.open()</span><span class="badge badge-purple">alert / confirm / prompt</span><span class="badge badge-emerald">BOM</span></div>
-                <h1 class="hero-title">JS Mid Level:<br /><span class="gradient-text">Objeto Window</span></h1>
+                <h1 class="hero-title">Intermedio · 24<br /><span class="gradient-text">Objeto Window</span></h1>
                 <p class="hero-subtitle">Controla la ventana del navegador, pestañas emergentes, diálogos nativos y dimensiones globales.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Concepto y Analogía</h3><p>Entiende el propósito real en aplicaciones web.</p></div>
                     <div class="hero-card" data-jump="3"><div class="hero-card-icon">💻</div><h3>2. Sintaxis y Ejemplos</h3><p>Código listo para copiar y probar.</p></div>
-                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">🧪</div><h3>3. Laboratorio JS</h3><p>Ejecuta JavaScript en vivo dentro de la guía.</p></div>
+                    <div class="hero-card" data-jump="9"><div class="hero-card-icon">🧪</div><h3>3. Laboratorio JS</h3><p>Ejecuta JavaScript en vivo dentro de la guía.</p></div>
                 </div>
             </div>
         </section>
         <section class="slide" data-slide="2" data-title="Fundamentos: Objeto Window">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Objeto Window?</h2></div>
-            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p style="line-height:1.65;">Controla la ventana del navegador, pestañas emergentes, diálogos nativos y dimensiones globales.</p></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Objeto Window?</h2></div>
+            <div class="glass-card"><h3>🎯 Propósito en JavaScript moderno</h3><p>Controla la ventana del navegador, pestañas emergentes, diálogos nativos y dimensiones globales.</p></div>
             <div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> <code>window</code> es el objeto raíz del navegador: cualquier variable o función global vive dentro de él.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Métodos principales de window">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · SINTAXIS Y USO</span><h2 class="slide-title">Métodos principales de window</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y USO</span><h2 class="slide-title">Métodos principales de window</h2></div>
             <div class="glass-card"><pre class="code-block"><code>console.log(window.innerWidth);
 const ok = confirm("¿Continuar?");
 // window.open("https://ejemplo.com", "_blank");</code></pre></div>
@@ -57,39 +30,39 @@ const ok = confirm("¿Continuar?");
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · WINDOW.md</span>
                 <h2 class="slide-title">📚 TEMARIO</h2>
             </div>
-            <div class="glass-card"><p style="margin-bottom:8px;line-height:1.6;">1. ¿Qué es el objeto <code>window</code>?</p>
-<p style="margin-bottom:8px;line-height:1.6;">2. Relación entre Browser → Window → DOM</p>
-<p style="margin-bottom:8px;line-height:1.6;">3. Métodos de apertura y cierre</p>
+            <div class="glass-card"><p>1. ¿Qué es el objeto <code>window</code>?</p>
+<p>2. Relación entre Browser → Window → DOM</p>
+<p>3. Métodos de apertura y cierre</p>
 <ul class="styled-list">
 <li>* <code>open()</code></li>
 <li>* <code>close()</code></li>
 <li>* <code>closed</code></li>
 <li>* <code>stop()</code></li>
 </ul>
-<p style="margin-bottom:8px;line-height:1.6;">4. Métodos de interacción con el usuario</p>
+<p>4. Métodos de interacción con el usuario</p>
 <ul class="styled-list">
 <li>* <code>alert()</code></li>
 <li>* <code>prompt()</code></li>
 <li>* <code>confirm()</code></li>
 <li>* <code>print()</code></li>
 </ul>
-<p style="margin-bottom:8px;line-height:1.6;">5. Diagramas visuales</p>
-<p style="margin-bottom:8px;line-height:1.6;">6. Ejemplos reales</p>
-<p style="margin-bottom:8px;line-height:1.6;">7. Casos prácticos</p>
-<p style="margin-bottom:8px;line-height:1.6;">8. Errores comunes</p>
-<p style="margin-bottom:8px;line-height:1.6;">9. Buenas prácticas PRO</p>
-<p style="margin-bottom:8px;line-height:1.6;">10. Debugging</p>
-<p style="margin-bottom:8px;line-height:1.6;">11. Mini proyecto práctico</p>
-<p style="margin-bottom:8px;line-height:1.6;">12. Resumen final</p></div>
+<p>5. Diagramas visuales</p>
+<p>6. Ejemplos reales</p>
+<p>7. Casos prácticos</p>
+<p>8. Errores comunes</p>
+<p>9. Buenas prácticas PRO</p>
+<p>10. Debugging</p>
+<p>11. Mini proyecto práctico</p>
+<p>12. Resumen final</p></div>
         </section>
         <section class="slide" data-slide="5" data-doc-slide="true" data-title="🌎 ¿QUÉ ES EL OBJETO window?">
             <div class="slide-header">
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · WINDOW.md</span>
                 <h2 class="slide-title">🌎 ¿QUÉ ES EL OBJETO window?</h2>
             </div>
-            <div class="glass-card"><p style="margin-bottom:8px;line-height:1.6;">El objeto <code>window</code> es el objeto principal del navegador.</p>
-<p style="margin-bottom:8px;line-height:1.6;">Representa toda la ventana del navegador donde se ejecuta JavaScript.</p>
-<p style="margin-bottom:8px;line-height:1.6;">TODO en el navegador vive dentro de <code>window</code>.</p></div>
+            <div class="glass-card"><p>El objeto <code>window</code> es el objeto principal del navegador.</p>
+<p>Representa toda la ventana del navegador donde se ejecuta JavaScript.</p>
+<p>TODO en el navegador vive dentro de <code>window</code>.</p></div>
         </section>
         <section class="slide" data-slide="6" data-doc-slide="true" data-title="🧠 PIÉNSALO ASÍ">
             <div class="slide-header">
@@ -112,14 +85,14 @@ const ok = confirm("¿Continuar?");
                 <span class="slide-kicker">DOCUMENTACIÓN OFICIAL · WINDOW.md</span>
                 <h2 class="slide-title">🔥 IMPORTANTE</h2>
             </div>
-            <div class="glass-card"><p style="margin-bottom:8px;line-height:1.6;">Cuando escribes:</p>
+            <div class="glass-card"><p>Cuando escribes:</p>
 <pre class="code-block"><code>alert(&quot;Hola&quot;)</code></pre>
-<p style="margin-bottom:8px;line-height:1.6;">REALMENTE estás escribiendo:</p>
+<p>REALMENTE estás escribiendo:</p>
 <pre class="code-block"><code>window.alert(&quot;Hola&quot;)</code></pre>
-<p style="margin-bottom:8px;line-height:1.6;">El navegador permite omitir <code>window</code>.</p></div>
+<p>El navegador permite omitir <code>window</code>.</p></div>
         </section>
         <section class="slide" data-slide="8" data-title="Buenas Prácticas">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 8 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 8 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
             <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> En aplicaciones reales, reemplaza <code>alert()</code> y <code>confirm()</code> por modales HTML/CSS no bloqueantes.</div>
         </section>
                 <section class="slide" data-slide="9" data-lab="true" data-title="Simulador de Window">
@@ -127,43 +100,40 @@ const ok = confirm("¿Continuar?");
             <div class="sim-panel">
                 <div class="sim-controls">
       <div class="sim-control"><label>Propiedad a inspeccionar</label><select id="wnProp"><option value="dims">innerWidth / innerHeight</option><option value="outer">outerWidth / outerHeight</option><option value="scroll">scrollX / scrollY</option></select></div>
-      <div class="sim-control"><button type="button" id="wnRef" class="preset-btn active" style="width:100%;">↻ Leer window ahora</button></div>
+      <div class="sim-control"><button type="button" id="wnRef" class="preset-btn active" style="width:100%">↻ Leer window ahora</button></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:8px;justify-content:center;font-family:var(--font-mono);font-size:0.86rem;"></div>
+                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:8px;justify-content:center"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
         </section>
         <section class="slide" data-slide="10" data-title="Quiz: Objeto Window">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 10 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 10 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
             <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="window es la raíz del BOM (Browser Object Model)." data-err="document pertenece a window (window.document)."><div class="quiz-q-title">1. ¿Qué objeto representa la ventana raíz del navegador en JavaScript?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">window</button><button class="quiz-option" data-opt="b">document</button><button class="quiz-option" data-opt="c">screen</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="11" data-lab="true" data-title="Laboratorio: Objeto Window">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 11 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:14px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&#x27;out&#x27;).innerHTML = `Ancho interno: &lt;b&gt;${window.innerWidth}px&lt;/b&gt; | Alto: &lt;b&gt;${window.innerHeight}px&lt;/b&gt;`;
 &lt;/script&gt;">Demo Window</button></div><div class="lab-split"><!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:14px&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:system-ui;padding:14px&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById(&#x27;out&#x27;).innerHTML = `Ancho interno: &lt;b&gt;${window.innerWidth}px&lt;/b&gt; | Alto: &lt;b&gt;${window.innerHeight}px&lt;/b&gt;`;
 &lt;/script&gt;</textarea><!-- title describe el iframe para accesibilidad -->
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
 </div>
         </section>
         <section class="slide" data-slide="12" data-title="Prácticas de la Carpeta">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · ARCHIVOS DEL MÓDULO</span><h2 class="slide-title">📂 Prácticas de la Carpeta</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 12 · ARCHIVOS DEL MÓDULO</span><h2 class="slide-title">📂 Prácticas de la Carpeta</h2></div>
             <div class="glass-card"><div class="files-grid">
                 <a class="file-card" href="window.html"><span class="file-name">📄 Práctica Window</span><span class="file-path">window.html</span></a>
-                <a class="file-card" href="../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa JS Mid</span><span class="file-path">DOCUMENTACION/index.html</span></a>
-                <a class="file-card" href="../../../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
+                <a class="file-card" href="../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa JavaScript</span><span class="file-path">DOCUMENTACION/index.html</span></a>
+                <a class="file-card" href="../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
             </div></div>
-        </section>
-    </main>
-    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
-    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
-    <script>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../14.%20Expresiones%20Regulares/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=WINDOW.md">Apuntes</a> <a class="nav-btn" href="../03.%20Location/index.html">Siguiente módulo</a></div></section>
+    </main><div data-academy-slide-controls="dots"></div><script>
         (function () {
       const pr = document.getElementById('wnProp'), btn = document.getElementById('wnRef');
       const st = document.getElementById('simStage'), cd = document.getElementById('simCode');
@@ -178,6 +148,4 @@ const ok = confirm("¿Continuar?");
       }
       btn.addEventListener('click', upd); pr.addEventListener('input', upd); window.addEventListener('resize', upd); upd();
         })();
-    </script>
-</body>
-</html>
+    </script></body></html>
