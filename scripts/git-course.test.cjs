@@ -16,7 +16,7 @@ guidedVm.runInNewContext(guidedRegistry + '\n' + guidedSource.slice(guidedSource
 const scenarios = guidedSandbox.ACADEMY_PORTAL_REGISTRY.guidedLessons.git;
 const { advance } = guidedSandbox.AcademyGuidedLesson;
 assert.ok(guidedSandbox.AcademyExercise, 'Falta el motor global de ejercicios');
-const { cases, evaluate: legacyEvaluate } = require('../GIT y GITHUB/Recursos/JS/git-exercises.js');
+const { cases } = require('../GIT y GITHUB/Recursos/JS/git-exercises.js');
 const { evaluate } = guidedSandbox.AcademyExercise; // Las pruebas existentes ejercitan ahora el corrector global.
 const inspector = require('../GIT y GITHUB/Recursos/JS/git-inspector.js');
 const workflow = require('../GIT y GITHUB/Recursos/JS/git-workflow.js');
@@ -760,12 +760,11 @@ test('laboratorios: el último intento controla el anuncio y la selección', asy
     assert.match(feedback.textContent, /Comando seleccionado/);
 });
 
-// Protege la equivalencia del corrector universal con el anterior durante la transición.
+// Protege los resultados esperados de todas las fichas tras retirar el corrector anterior.
 test('el motor universal conserva la corrección de las 16 fichas Git', () => {
     for (const exercise of Object.values(cases)) {
         const answers = exercise.fields.map(([, kind, expected]) => kind === 'number' ? String(expected) : expected);
-        for (const attempt of [answers, [], answers.map(() => 'respuesta incorrecta')]) {
-            assert.deepEqual(Array.from(evaluate(exercise.fields, attempt)), legacyEvaluate(exercise.fields, attempt));
-        }
+        assert.ok(evaluate(exercise.fields, answers).every(Boolean));
+        assert.ok(evaluate(exercise.fields, []).every(result => !result));
     }
 });

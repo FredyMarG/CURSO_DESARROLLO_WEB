@@ -602,3 +602,6 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [x] Dirigir las pruebas de corrección al motor global y contrastar resultados con el anterior.
 - [ ] Verificar CI del lote y retirar el generador transitorio de `git-exercises.js`.
 - [ ] Migrar el corrector HTML y comprobar equivalencia visual de ejercicios y evaluaciones.
+
+- [x] Retirar la copia del generador y corrector de Git; conservar únicamente datos y adaptador.
+- [ ] Validar la retirada en Windows, Ubuntu y Chrome.
