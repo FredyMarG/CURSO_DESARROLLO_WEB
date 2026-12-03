@@ -15297,3 +15297,76 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
         z-index: 2; /* Evita que la decoración intercepte los enlaces. */
     }
 }
+
+/* Las calculadoras educativas comparten una sola composición y el tema tecnológico. */
+:where([data-academy-view~="js-calculator"]) {
+    body:where(&, & *) { 
+        color: #f8fafc; /* Conserva el contraste del tema oscuro. */
+        font-family: "Outfit", system-ui, sans-serif; /* Fuente local compartida. */
+        min-height: 100vh; /* La actividad ocupa la pantalla. */
+        margin: 0; /* Elimina el margen predeterminado. */
+        padding: 16px 16px 96px; /* Reserva espacio para la navegación inferior. */
+        box-sizing: border-box; /* Incluye relleno en las dimensiones. */
+    }
+    :is(.enunciado,.ask,.sol):where(&, & *) {
+        box-sizing: border-box; /* Evita desbordamiento de las tarjetas. */
+        width: min(100%, 800px); /* Ancho común adaptable a móvil. */
+        margin: 16px auto; /* Centra las tres secciones. */
+        padding: clamp(16px, 3vw, 24px); /* Espaciado adaptable. */
+        border: 1px solid var(--tech-accent-border); /* Borde de la tecnología activa. */
+        border-radius: 16px; /* Radio compartido de tarjeta. */
+        background: #101827; /* Superficie coherente con la academia. */
+    }
+    .enunciado h1:where(&, & *) {
+        margin: 0 0 12px; /* Separa el título del enunciado. */
+        color: #f8fafc; /* Mantiene la lectura. */
+        text-align: left; /* Alinea con la plantilla. */
+    }
+    :is(.enunciado,.ask) ol:where(&, & *) {
+        padding-inline-start: 24px; /* Mantiene la numeración visible. */
+        margin-block: 12px; /* Separa las instrucciones. */
+    }
+    .ask :is(label,span):where(&, & *) {
+        display: block; /* Organiza los pasos de la calculadora. */
+        margin-block: 8px; /* Separa etiqueta y control. */
+    }
+    .ask input:where(&, & *) {
+        box-sizing: border-box; /* El ancho incluye el borde. */
+        width: 100%; /* Control adaptable. */
+        padding: 12px; /* Área cómoda de entrada. */
+        border: 1px solid var(--tech-accent-border); /* Acento común. */
+        border-radius: 10px; /* Radio común de control. */
+        color: #f8fafc; /* Texto legible. */
+        background: #0b1120; /* Fondo del control. */
+        font: inherit; /* Hereda la tipografía. */
+    }
+    .ask button:where(&, & *) {
+        display: block; /* Coloca la acción bajo el campo. */
+        width: 100%; /* Facilita el uso táctil. */
+        margin-top: 12px; /* Separa la acción de la entrada. */
+        padding: 12px; /* Área táctil suficiente. */
+        border: 1px solid var(--tech-accent); /* Borde tecnológico. */
+        border-radius: 10px; /* Radio compartido. */
+        background: var(--tech-accent); /* Color activo del curso. */
+        color: var(--tech-on-accent); /* Contraste sobre el acento. */
+        font: inherit; /* Tipografía compartida. */
+        font-weight: 700; /* Destaca la acción principal. */
+        cursor: pointer; /* Identifica la interacción. */
+    }
+    .ask :is(input,button):focus-visible:where(&, & *) {
+        outline: 3px solid var(--tech-accent-2); /* Foco visible por teclado. */
+        outline-offset: 3px; /* Separa el foco del borde. */
+    }
+    .sol:where(&, & *) {
+        display: none; /* El script muestra el resultado cuando está disponible. */
+        text-align: center; /* Centra el resultado. */
+    }
+    .sol h2:where(&, & *) {
+        color: var(--tech-accent); /* Destaca el encabezado del resultado. */
+    }
+    .result:where(&, & *) {
+        overflow-wrap: anywhere; /* Permite resultados extensos sin desbordamiento. */
+        font-size: 1.25rem; /* Jerarquía del resultado. */
+        font-weight: 700; /* Resalta el cálculo. */
+    }
+}
