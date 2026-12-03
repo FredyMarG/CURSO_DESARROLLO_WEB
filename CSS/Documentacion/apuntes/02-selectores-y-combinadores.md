@@ -15,6 +15,46 @@
 | `h1, h2` | Elementos que coinciden con cualquiera de los selectores |
 | `p.aviso` | Párrafos que además tienen la clase aviso |
 
+## Analogía y precisión
+Un selector funciona como una condición de búsqueda, no como una instrucción que modifica HTML. La clase etiqueta un grupo de elementos; el ID identifica un elemento único. Un combinador expresa una relación en el árbol del documento.
+
+```text
+nav
+├── a (hijo directo)
+└── div
+    └── a (descendiente, no hijo directo)
+```
+
+## Atributos y listas de selectores
+[attr] comprueba presencia; [attr="valor"] comprueba coincidencia exacta; [attr^="prefijo"] comprueba comienzo, [attr$="final"] terminación y [attr*="parte"] coincidencia de una subcadena. [class~="aviso"] comprueba una palabra completa de una lista separada por espacios. Usa clases para los componentes y reserva selectores de atributo para estados o datos que realmente necesites seleccionar.
+
+## Ejemplo integrado del archivo histórico
+```html
+<ul class="ingredientes">
+  <li>Harina</li>
+  <li class="ingrediente-faltante">Levadura</li>
+  <li id="ingrediente-secreto">Canela</li>
+</ul>
+```
+```css
+.ingredientes li {
+  color: #475569; /* Aplica el color base a los elementos de esta lista. */
+}
+.ingredientes .ingrediente-faltante {
+  color: #991b1b; /* Distingue los ingredientes que faltan. */
+}
+#ingrediente-secreto {
+  color: #075985; /* Selecciona un único elemento identificado. */
+}
+```
+Los colores son ilustrativos; comunica también el significado con texto. No se trata de sumar puntos decimales: el módulo 03 explica cómo se comparan selectores en la cascada.
+
+## Comprobación y errores
+Predice cuántos elementos coinciden antes de escribir cada regla. Inspecciona las reglas activas. No uses selectores globales como div para un componente específico. Evita cadenas largas que dependen de la estructura exacta del documento. Una lista separada por comas selecciona alternativas; un espacio expresa descendencia. Las pseudoclases y pseudoelementos se estudian sistemáticamente en M10.
+
+## Hoja de trucos
+Tipo: p; clase: .aviso; ID: #principal; atributo: [required]; descendiente: nav a; hijo: nav > a; hermano inmediato: h2 + p; hermanos posteriores: h2 ~ p; alternativas: h1, h2.
+
 ## Laboratorio reproducible
 Crea un archivo HTML con una hoja externa style.css. Añade este contenido dentro de body:
 

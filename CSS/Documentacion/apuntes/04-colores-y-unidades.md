@@ -31,6 +31,47 @@ WCAG 2.2 AA exige normalmente 4.5:1 para texto de tamaño normal y 3:1 para text
 
 Si la fuente raíz es 16px, 1.5rem equivale a 24px. Si un elemento tiene font-size: 20px, su padding: 1em equivale a 20px. Los porcentajes no siempre se calculan respecto de la misma dimensión. Un valor cero sin unidad es válido para muchas longitudes. Para line-height, un número sin unidad permite un interlineado proporcional.
 
+## Conversión de colores y mediciones
+Un color hexadecimal de seis dígitos representa rojo, verde y azul en pares. Cada canal va de 00 a ff (0 a 255). Por ejemplo, #e7ac08 equivale a rgb(231 172 8). #000 es negro, #fff es blanco y las formas cortas duplican cada dígito. Un octavo dígito hexadecimal permite incorporar alfa mediante el formato #RRGGBBAA de ocho dígitos. En rgb(), el valor posterior a / representa alfa.
+
+## Ejemplos recuperados de las hojas originales
+```css
+.muestra-color {
+  width: 100px; /* Define un ancho para observar el color. */
+  height: 100px; /* Define un alto cuadrado de demostración. */
+  background-color: rgb(231 172 8); /* Combina tres canales de color. */
+  margin: 20px; /* Separa la muestra de otras cajas. */
+}
+.muestra-unidades {
+  width: 90%; /* Se adapta al ancho del bloque contenedor. */
+  max-width: 60ch; /* Limita el ancho aproximadamente por la medida del carácter cero. */
+  min-height: 50vh; /* Ilustra una altura mínima basada en el viewport. */
+  padding: 1em; /* Usa la fuente computada del elemento como referencia. */
+  line-height: 1.5; /* Mantiene un interlineado proporcional y legible. */
+  color: #334155; /* Define un texto oscuro. */
+  background-color: #ededed; /* Proporciona fondo claro. */
+}
+```
+ch no es el número exacto de caracteres que caben: se basa en la medida de avance del glifo cero de la fuente. Evita line-height:1ch, porque puede resultar demasiado pequeño para una línea de texto. La altura de 50vh es una demostración; usar min-height permite crecer si el contenido lo necesita.
+
+## Diagrama de referencias
+```text
+raíz: font-size 16px → 2rem = 32px
+elemento: font-size 20px → padding 2em = 40px
+contenedor: ancho 400px → width 50% = 200px
+viewport: ancho 1000px → 1vw = 10px
+```
+
+## Errores frecuentes y criterios de dominio
+- No confundas transparencia de color con opacity de un elemento completo.
+- No presupongas que todos los porcentajes se calculan con el mismo tamaño.
+- No limites la altura de texto con un valor fijo solo para igualar cajas.
+- Comprueba contraste sobre el fondo efectivo y conserva información textual.
+- Predice el valor computado de una medida antes de inspeccionarla en DevTools.
+
+## Hoja de trucos
+px: píxel CSS; rem: fuente raíz; em: fuente contextual; ch: avance del cero; %: referencia de la propiedad; vw/vh: viewport. HEX, RGB y HSL son representaciones de color; alfa controla transparencia.
+
 ## Laboratorio reproducible
 Crea un HTML válido con una hoja externa style.css. Dentro de body añade:
 

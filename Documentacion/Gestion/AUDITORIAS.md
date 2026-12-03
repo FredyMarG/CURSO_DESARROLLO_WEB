@@ -1699,3 +1699,8 @@ Se migran dos proyectos existentes sin archivos nuevos; se sustituyen los HUD, f
 ## 2026-12-03 · Homologación de índice CSS y consolidación documental inicial
 
 Se adopta el patrón HTML para ruta, diagnóstico, navegación de niveles, evaluación por nivel, matriz y alcance de prácticas. Se conservan enlaces y claves de progreso. M11/M12 incorporan el contenido técnico útil de FLEXBOX.md/GRID.md, corregido y ampliado con cálculos, ejemplos comentados, analogías, errores y referencia. Se sincroniza el paquete offline. Los apuntes históricos se mantienen temporalmente hasta verificar referencias y completar la consolidación de todo el material; no se eliminan aún. Las 30 hojas CSS locales requieren análisis de consumidores antes de retirar estilos de interfaz y preservar demostraciones educativas. CI pendiente.
+
+
+## 2026-12-03 · Consolidación Fundamentos M01/M02/M04
+
+Ampliación de objetivos, analogías, sintaxis, selectores, unidades, ejemplos comentados y diagnóstico. Se trasladan los ejemplos de tres hojas históricas que las presentaciones únicamente enlazaban como archivos de consulta. Se cambian los enlaces hacia apuntes curriculares. Se conservan las hojas físicas hasta comprobar referencias globales de catálogo y demás páginas. Paquete offline sincronizado; CI pendiente.
