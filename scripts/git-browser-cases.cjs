@@ -91,8 +91,8 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
 
     /** Verifica que los controles conectan las fichas en el orden que se muestra en los índices. */
     function checkNeighbors(paths, index, label) {
-        const before = get('.ej-hud a[title^="Anterior:"]');
-        const after = get('.ej-hud a[title^="Siguiente:"]');
+        const before = get('.academy-hud a[title^="Anterior:"]');
+        const after = get('.academy-hud a[title^="Siguiente:"]');
         check('Git: navegación de ' + label, pathOf(before) === (paths[index - 1] ?? null) &&
             (!paths[index + 1] || pathOf(after) === paths[index + 1]));
     }
@@ -541,7 +541,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const currentPath = pathOf(link);
         const number = String(index + 1).padStart(2, '0');
         check('Git: ficha del ejercicio ' + number + ' muestra el número del índice',
-            read('.ej-hud-title').includes(number + '. ') && read('.academy-exercise-badge').includes('EJERCICIO ' + number));
+            read('.academy-hud-title').includes(number + '. ') && read('.academy-exercise-badge').includes('EJERCICIO ' + number));
         checkNeighbors(activityPaths, activityPaths.indexOf(currentPath), 'ejercicio ' + number);
         if (get('[data-git-exercise]')) {
             await waitFor('Falta una ficha en ' + link.textContent, () => get('fieldset'));
@@ -557,7 +557,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await waitFor('Falta la evaluación', () => page().querySelectorAll('fieldset').length === 7);
     check('Git: evaluación integradora con solucionario separado', get('[data-git-solution]')?.open === false);
     checkNeighbors(activityPaths, activityPaths.length - 1, 'evaluación final');
-    const nextCourse = get('.ej-hud a[title^="Siguiente:"]');
+    const nextCourse = get('.academy-hud a[title^="Siguiente:"]');
     check('Git: la evaluación final continúa a Proyectos de Git',
         pathOf(nextCourse)?.endsWith('/GIT y GITHUB/Proyectos/index.html'));
     await navigate(() => nextCourse.click());

@@ -13986,6 +13986,11 @@ html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) {
     color: #f8fafc; /* Mantiene el mismo contraste en todos los temas. */
 }
 html:root:root body .academy-module-dock .jr-nav-right {
+    display: flex; /* Aplica una sola distribución a las barras inferiores. */
+    flex-wrap: wrap; /* Ajusta los enlaces sin desbordar. */
+    align-items: center; /* Mantiene el centro vertical. */
+    gap: 8px; /* Mantiene el mismo espacio entre destinos. */
+    min-width: 0; /* Permite ajustar el grupo en móvil. */
     flex: 0 1 auto; /* Ajusta el grupo de enlaces a la cápsula. */
     justify-content: center; /* Centra los destinos de los módulos. */
 }

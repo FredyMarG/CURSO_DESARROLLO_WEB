@@ -254,13 +254,21 @@ function createAcademyNavigationLink(href, label, className, title = '') {
     return link;
 }
 
-// Identifica la actividad actual en la cápsula inferior sin duplicar su encabezado principal.
-function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la actividad activa.
-    const title = document.createElement('span'); // Crea una etiqueta informativa no interactiva.
-    title.className = 'academy-hud-title'; // Conserva el diseño de la barra inferior.
-    title.textContent = label; // Muestra únicamente el título, sin iconos decorativos.
-    nav.appendChild(title); // Mantiene la identificación antes de los controles.
+// Construye la única estructura visual de navegación inferior de la academia.
+function createAcademyDock(label, ariaLabel) {
+    const nav = document.createElement('nav'); // Crea una región de navegación semántica.
+    nav.className = 'academy-hud academy-module-dock'; // Usa la misma cápsula en todas las actividades y módulos.
+    nav.setAttribute('aria-label', ariaLabel); // Distingue la región para tecnologías asistivas.
+    const title = document.createElement('span'); // Identifica la actividad sin icono decorativo.
+    title.className = 'academy-hud-title'; // Aplica la tipografía compartida.
+    title.textContent = label; // Conserva el título como texto seguro.
+    const group = document.createElement('div'); // Agrupa los controles en una única fila adaptable.
+    group.className = 'jr-nav-right'; // Comparte la distribución responsive de los módulos.
+    nav.appendChild(title); // Sitúa el título antes de las acciones.
+    nav.appendChild(group); // Mantiene la misma estructura para todos los cursos.
+    return { nav, group };
 }
+
 /* Navegación superior universal de actividades: independiente del catálogo de cada curso. */
 (() => {
     'use strict'; // Evita asignaciones globales accidentales.
@@ -385,11 +393,8 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
     const prev = idx > 0 ? sequence[idx - 1] : null; // Paso inmediatamente anterior en el itinerario.
     const next = idx < sequence.length - 1 ? sequence[idx + 1] : (currentRoute === "Evaluaciones/avanzado.html" && body.dataset.tech === "html" ? { route: "Proyectos/index.html", label: "Proyectos integradores" } : null); // Paso inmediatamente siguiente.
 
-    const nav = document.createElement("nav"); // Crea el contenedor semántico de navegación progresiva.
-    nav.className = "academy-hud"; // Usa las reglas compartidas de navegación en academy.css.
-    nav.setAttribute("aria-label", "Navegación progresiva del módulo"); // Etiqueta accesible para lectores.
-    const activityTitle = document.querySelector('main h1')?.textContent.trim() || sequence[idx].label; // Conserva el nombre visible de la actividad.
-    appendAcademyDockTitle(nav, activityTitle, new URL(repoPrefix, location.href), body.dataset.tech, currentRoute.startsWith('Laboratorios/') ? 'laboratory' : 'activity'); // Aplica la identificación de la barra Git.
+    const activityTitle = document.querySelector('main h1')?.textContent.trim() || sequence[idx].label; // Conserva el título visible.
+    const { nav, group } = createAcademyDock(activityTitle, 'Navegación progresiva del módulo'); // Usa la cápsula universal.
 
     // Crea un enlace HTML con icono SVG local opcional y etiqueta legible.
     const makeLink = (href, text, iconName) => {
@@ -411,15 +416,15 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         return a; // Devuelve el elemento <a> listo para montar.
     };
 
-    if (prev) nav.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
+    if (prev) group.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
     const indexIcon = currentRoute.startsWith("Laboratorios/")
         ? "ui-lab.svg"
         : (currentRoute.startsWith("Proyectos/") ? "ui-folder.svg" : sequence[idx].icon);
-    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, indexIcon)); // Acceso al índice configurado.
-    if (body.dataset.tech === "html" && !currentRoute.startsWith("Proyectos/")) {
-        nav.appendChild(makeLink(`${coursePrefix}Proyectos/index.html`, "Índice de proyectos", "ui-folder.svg")); // Acceso directo al índice de proyectos HTML.
+    group.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, indexIcon)); // Acceso al índice configurado.
+    if (registrySeq?.[body.dataset.tech] && !currentRoute.startsWith("Proyectos/")) {
+        group.appendChild(makeLink(`${coursePrefix}Proyectos/index.html`, "Índice de proyectos", "ui-folder.svg")); // Acceso directo al índice de proyectos HTML.
     }
-    if (next) nav.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
+    if (next) group.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
 
     body.appendChild(nav); // Inserta el HUD al final del cuerpo del documento.
 
@@ -1627,14 +1632,9 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
 
     // Repite la navegación central al final de la lección sin duplicar los enlaces.
     if (currentModule) { // Solo los módulos registrados tienen navegación inferior.
-        const bottomModNav = document.createElement('nav'); // Crea una segunda región navegable.
-        bottomModNav.className = 'academy-module-dock'; // Usa la cápsula centrada de los proyectos HTML.
-        bottomModNav.setAttribute('aria-label', 'Navegación entre módulos'); // Identifica la región inferior.
-        const bottomLinks = document.createElement('div'); // Agrupa los mismos destinos.
-        bottomLinks.className = 'jr-nav-right'; // Reutiliza distribución y espaciado.
-        appendAcademyDockTitle(bottomModNav, currentModule.title || topicFolder, academyRoot, tech, 'module'); // Identifica el módulo activo con libros.
+        const { nav: bottomModNav, group: bottomLinks } = createAcademyDock(currentModule.title || topicFolder, 'Navegación entre módulos'); // Reutiliza la cápsula universal.
         fillModuleNavigation(bottomLinks); // Aplica el mismo orden y las mismas rutas.
-        if (tech === 'html' && courseRoot) {
+        if (courseRoot) {
             const projectsLink = document.createElement('a');
             projectsLink.className = 'jr-nav-link';
             projectsLink.href = new URL('Proyectos/index.html', courseRoot).href;
@@ -1644,7 +1644,6 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
             else bottomLinks.appendChild(projectsLink);
         }
         for (const link of bottomLinks.querySelectorAll('a')) link.classList.add('academy-hud-btn'); // Comparte los controles de la cápsula inferior.
-        bottomModNav.appendChild(bottomLinks); // Añade los enlaces al contenedor inferior.
         shell.appendChild(bottomModNav); // Añade la barra al final del contenedor principal
     }
 
@@ -1878,7 +1877,7 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
     const curIdx = list.findIndex(item => item.path.toLowerCase() === relFromGit.toLowerCase());
     // Obtiene el descriptor del elemento actual o null si no figura en la lista.
     const current = curIdx !== -1 ? list[curIdx] : null;
-    if (!current || !document.body.hasAttribute('data-global-activity-nav') || document.querySelector('.ej-hud')) return; // Migra solo consumidores explícitos y evita duplicados.
+    if (!current || !document.body.hasAttribute('data-global-activity-nav') || document.querySelector('.academy-hud')) return; // Migra solo consumidores explícitos y evita duplicados.
 
     // Usa la estructura visual de Inscripción de Materias (JS Junior 09) en los ejercicios Git.
     if (/^Ejercicios\//i.test(relFromGit)) {
@@ -1983,66 +1982,29 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         else element.append(icon, document.createTextNode(clean)); // Resto de iconos antes del texto.
     };
     const makeBtn = (href, text, titleAttr = '') => {
-        const a = createAcademyNavigationLink(href, '', 'ej-hud-btn', titleAttr); // Reutiliza el constructor común.
+        const a = createAcademyNavigationLink(href, '', 'academy-hud-btn', titleAttr); // Reutiliza el constructor común.
         addNavLabel(a, text); // Conserva texto accesible y usa iconos SVG locales.
         // Devuelve el nodo listo para insertar en el contenedor HUD.
         return a;
     };
 
-    // Usa una región de navegación semántica para que el lector de pantalla pueda identificar los accesos.
-    const hud = document.createElement('nav');
-    // La clase conserva el aspecto flotante definido en academy.css.
-    hud.className = 'ej-hud';
-    // El nombre accesible diferencia esta región de la navegación principal de la página.
-    hud.setAttribute('aria-label', 'Navegación de actividades de Git');
-
-    // Crea la etiqueta con el título del ejercicio o proyecto actual.
-    const titleEl = document.createElement('span');
-    // La clase separa visualmente el nombre de la actividad de los enlaces de navegación.
-    titleEl.className = 'ej-hud-title';
+    const { nav: hud, group } = createAcademyDock(current.label, 'Navegación de actividades de Git'); // Usa la misma estructura que HTML.
     // Conserva el favicon contextual, independiente del título de la barra.
     const tabIconName = /github|pull.requests?/i.test(current?.label || '') ? 'github' : 'git';
     const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg'); // Resuelve el recurso local.
     const tabLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Recupera o crea el favicon.
     tabLink.type = 'image/svg+xml'; // Identifica el formato del recurso.
     tabLink.href = localIcon; // Conserva la marca en la pestaña del navegador.
-    titleEl.textContent = current ? current.label : document.title; // Muestra únicamente el nombre de la actividad.
-    // Coloca primero el nombre de la actividad para dar contexto a los enlaces siguientes.
-    hud.appendChild(titleEl);
 
     // Conserva el contrato de apuntes específicos para la navegación superior.
     const docQuery = current?.doc ? `?doc=${encodeURIComponent(current.doc)}` : '';
-    if (!isExercise) { // Los proyectos comparten la estructura compacta de HTML.
-        hud.classList.add('academy-hud'); // Aplica la cápsula universal de proyectos.
-        titleEl.classList.add('academy-hud-title'); // Conserva el título original de Git.
-        if (prevItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + prevItem.path), '⬅ Anterior: ' + prevItem.label, 'Anterior: ' + prevItem.label)); // Abre el proyecto previo.
-        hud.appendChild(makeBtn(encodeURI(toGitRoot + 'Proyectos/index.html'), '🚀 Índice de proyectos')); // Regresa al índice de entregas.
-        if (nextItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + nextItem.path), 'Siguiente: ' + nextItem.label + ' ➡', 'Siguiente: ' + nextItem.label)); // Abre el proyecto siguiente.
-        for (const link of hud.querySelectorAll('a')) link.classList.add('academy-hud-btn'); // Homologa los controles con HTML.
-    } else {
-        // Inserta el botón "Anterior" si existe un elemento previo en la secuencia.
-        if (prevItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + prevItem.path), `⬅ ${prevItem.label}`, `Anterior: ${prevItem.label}`));
-        // Construye el parámetro ?doc=... para abrir directamente la guía asociada en el visor de apuntes.
-        // Añade el enlace directo a los apuntes del curso.
-        hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Documentacion/index.html`) + docQuery, '📘 Apuntes'));
-        // Añade el enlace al índice de Ejercicios o de Proyectos según corresponda.
-        if (isAssessment) {
-            // Las evaluaciones regresan a su índice y conservan acceso a los ejercicios.
-            hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Evaluaciones/index.html`), '📋 Evaluaciones'));
-            hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
-        } else if (isExercise) {
-            // El índice de ejercicios incluye las prácticas y las evaluaciones del curso.
-            hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
-        } else {
-            // El índice de proyectos permite regresar al conjunto de entregas sin perder la ruta actual.
-            hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Proyectos/index.html`), '🚀 Proyectos'));
-        }
-        // Añade el enlace de retorno al portal principal de la academia.
-        hud.appendChild(makeBtn(encodeURI(`${toPortalRoot}index.html`), '🏠 Portal'));
-        // Inserta el botón "Siguiente" si existe un paso posterior.
-        if (nextItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + nextItem.path), `${nextItem.label} ➡`, `Siguiente: ${nextItem.label}`));
-
-    }
+    // La barra inferior sigue el modelo compacto de HTML: anterior, índice, proyectos y siguiente.
+    if (prevItem) group.appendChild(makeBtn(encodeURI(toGitRoot + prevItem.path), '⬅ Anterior: ' + prevItem.label, 'Anterior: ' + prevItem.label));
+    const indexPath = isAssessment ? 'Evaluaciones/index.html' : isExercise ? 'Ejercicios/index.html' : 'Proyectos/index.html';
+    const indexLabel = isAssessment ? '📋 Índice de evaluaciones' : isExercise ? '🧪 Índice de ejercicios' : '🚀 Índice de proyectos';
+    group.appendChild(makeBtn(encodeURI(toGitRoot + indexPath), indexLabel)); // Conserva el índice contextual.
+    if (isExercise) group.appendChild(makeBtn(encodeURI(toGitRoot + 'Proyectos/index.html'), '🚀 Índice de proyectos')); // Mantiene el acceso a proyectos.
+    if (nextItem) group.appendChild(makeBtn(encodeURI(toGitRoot + nextItem.path), 'Siguiente: ' + nextItem.label + ' ➡', 'Siguiente: ' + nextItem.label));
 
     // Delega la barra superior al motor universal sin modificar el itinerario de Git.
     window.AcademyPracticeNavigation?.mount({ // Las páginas históricas siguen funcionando sin el motor nuevo.
@@ -2053,33 +2015,10 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         documentation: 'Documentacion/index.html' + docQuery // Conserva la guía específica de la actividad.
     }); // Monta solo los consumidores que declaran la barra universal.
 
-    // Reutiliza los mismos enlaces y componentes visuales de la barra de módulos HTML.
-    const sharedMenu = document.querySelector('[data-academy-practice-nav][data-mounted="true"]'); // Obtiene la navegación universal ya montada.
-    if (sharedMenu) { // Mantiene la barra histórica como respaldo de páginas antiguas.
-        const legacyLinks = [...hud.querySelectorAll('a')]; // Conserva los destinos contextuales que no figuran en el menú común.
-        const group = document.createElement('div'); // Replica la agrupación de enlaces del módulo HTML.
-        group.className = 'jr-nav-right'; // Comparte la distribución responsive de la barra de módulos.
-        for (const source of sharedMenu.querySelectorAll('a')) { // Reutiliza orden, iconos y destinos del menú universal.
-            const link = source.cloneNode(true); // Copia el enlace nativo, sin duplicar controladores.
-            link.className = 'jr-nav-link academy-hud-btn'; // Aplica únicamente los estilos de botón del modelo HTML.
-            const legacy = legacyLinks.find(item => item.href === link.href && /^(Anterior|Siguiente):/.test(item.title)); // Recupera el nombre del destino anterior o siguiente.
-            if (legacy) link.title = legacy.title; // Conserva la información accesible y el contrato de navegación existente.
-            group.appendChild(link); // Mantiene el mismo orden que en los módulos.
-        }
-        // Conserva el acceso al índice específico cuando no existe en el menú universal.
-        const contextualIndex = isAssessment ? 'Evaluaciones/index.html' : !isExercise ? 'Proyectos/index.html' : null;
-        if (contextualIndex) { // No añade controles redundantes en ejercicios.
-            const indexHref = new URL(toGitRoot + contextualIndex, location.href).href;
-            const existing = legacyLinks.find(item => item.href === indexHref);
-            if (existing && ![...group.querySelectorAll('a')].some(item => item.href === indexHref)) {
-                existing.className = 'jr-nav-link academy-hud-btn'; // Conserva la ruta contextual con el diseño común.
-                const nextLink = [...group.querySelectorAll('a')].find(item => item.title.startsWith('Siguiente:'));
-                group.insertBefore(existing, nextLink || null); // Mantiene Siguiente en el extremo derecho.
-            }
-        }
-        hud.classList.add('academy-module-dock'); // Usa la misma cápsula que muestra HTML.
-        titleEl.classList.add('academy-hud-title'); // Conserva el título sin iconos.
-        hud.replaceChildren(titleEl, group); // Elimina la botonera duplicada y conserva una sola barra inferior.
+    // En consumidores antiguos sin menú superior, conserva los accesos imprescindibles.
+    if (!document.querySelector('[data-academy-practice-nav][data-mounted="true"]')) {
+        group.appendChild(makeBtn(encodeURI(toGitRoot + 'Documentacion/index.html') + docQuery, '📘 Apuntes')); // Conserva la guía específica.
+        group.appendChild(makeBtn(encodeURI(toPortalRoot + 'index.html'), '🏠 Portal')); // Conserva el regreso al portal.
     }
 
     // Inserta el HUD al final del cuerpo del documento.
