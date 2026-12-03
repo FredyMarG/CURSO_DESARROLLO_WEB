@@ -145,7 +145,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     configSelects[3].value = 'git -c user.name=Temporal config --get user.name';
     configSelects[4].value = 'Listar ~/.ssh para verificar si ya existen llaves';
     configInputs[0].value = 'git config --get user.name';
-    configInputs[1].value = 'Get-Command git -All';
+    configInputs[1].value = 'command -v git';
     configInputs[2].value = 'git config --global init.defaultBranch main';
     submit('main form');
     check('Git: el ejercicio rechaza la consulta que omite el origen', read('main form > [role=status]').includes('7 / 8'));
