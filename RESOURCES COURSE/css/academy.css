@@ -14235,6 +14235,23 @@ html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu
     transform: none; /* Evita desplazamientos al pasar el cursor. */
 }
 
+/* Un único matraz local hereda el color de la tecnología sin archivos SVG duplicados. */
+html:root body .academy-lab-mark {
+    display: inline-block; /* Reserva un espacio de icono junto a la etiqueta. */
+    width: 18px; /* Iguala el tamaño de las marcas de tecnología. */
+    height: 18px; /* Conserva la proporción cuadrada del recurso. */
+    flex: 0 0 18px; /* Impide que el icono se comprima al envolver texto. */
+    background-color: var(--academy-accent, var(--tech-accent, #f97316)); /* Aplica el color del curso al matraz. */
+    mask: var(--academy-lab-mask) center / contain no-repeat; /* Usa la silueta SVG local como máscara. */
+    -webkit-mask: var(--academy-lab-mask) center / contain no-repeat; /* Conserva compatibilidad con WebKit. */
+}
+@media (forced-colors: active) {
+    html:root body .academy-lab-mark {
+        background-color: LinkText; /* Usa el color de enlaces del sistema de alto contraste. */
+        forced-color-adjust: none; /* Conserva visible la silueta en colores forzados. */
+    }
+}
+
 /* La marca SVG local conserva una proporción común en todas las botoneras. */
 html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn) img {
     width: 18px; /* Mantiene el icono visible sin dominar el texto. */
