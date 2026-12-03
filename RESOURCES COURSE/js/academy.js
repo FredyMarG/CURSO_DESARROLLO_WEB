@@ -379,7 +379,7 @@
             img.alt = ""; // Decorativa: el texto adyacente describe el enlace.
             img.width = 16; // Anchura fija para evitar saltos de diseño.
             img.height = 16; // Altura fija proporcional 1:1.
-            img.className = "hc-card-icon"; // Aplica tamaño y alineación uniforme.
+            img.className = "academy-card-icon"; // Aplica tamaño y alineación uniforme.
             a.appendChild(img); // Inserta el icono antes del texto.
         }
         a.appendChild(document.createTextNode(text)); // Añade texto plano seguro sin innerHTML.

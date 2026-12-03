@@ -151,7 +151,7 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       'Laboratorios/index.html', 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html',
       'Evaluaciones/avanzado.html',
     ].map(route => course + route)];
-    const selectors = 'body, header, main, h1, nav, button, .card, .tag, .git-card-label, nav a, pre';
+    const selectors = 'body, header, main, h1, nav, button, .card, .tag, .academy-card-label, nav a, pre';
     const properties = ['color', 'backgroundColor', 'backgroundImage', 'borderTopColor',
       'borderTopWidth', 'borderRadius', 'fontFamily', 'fontSize', 'fontWeight', 'marginTop',
       'paddingTop', 'animationName', 'transitionDuration'];
@@ -434,7 +434,7 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
         page().body.dataset.practiceKind === kind && hud &&
         page().styleSheets.length === 1 && page().styleSheets[0].href.endsWith('/css/academy.css') &&
         browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() === '#38bdf8');
-      const hints = [...page().querySelectorAll('.hc-hints-list details')];
+      const hints = [...page().querySelectorAll('.academy-hints-list details')];
       hints[0].querySelector('summary').click();
       check('Práctica temporal: pistas separadas para ' + kind,
         hints.length === 4 && hints[0].open && !hints[3].open);

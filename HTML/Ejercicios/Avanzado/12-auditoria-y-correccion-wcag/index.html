@@ -10,12 +10,12 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
 </head>
-<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html">
-    <main class="hc-practice">
-        <header class="hc-practice-header">
-            <span class="hc-exercise-badge" data-level="avanzado">EJERCICIO 12 · AVANZADA · AVANZADO</span>
+<body class="academy-practice-ui" data-tech="html" data-course-route="Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 12 · AVANZADA · AVANZADO</span>
             <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
-                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML</a>
+                <a href="../../../../index.html?filter=html"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML</a>
                 <a href="../../../index.html">🧱 Curso HTML</a>
                 <a href="../../../Documentacion/index.html">📘 Apuntes</a>
                 <a href="../../index.html">🧩 Ejercicios</a>
@@ -23,7 +23,7 @@
                 <a href="../../../Avanzado/12-accesibilidad-integral/index.html">🎯 Módulo 12</a>
                 </nav>
             <h1>12. Auditoría y corrección WCAG</h1>
-            <p class="hc-practice-description"><strong>Objetivo:</strong> Corregir un bloque inaccesible sustituyendo <code>&lt;div role="button"&gt;</code> por <code>&lt;button&gt;</code> con <code>aria-label</code>, añadiendo <code>&lt;label for&gt;</code> y una región viva <code>role="status"</code>.</p>
+            <p class="academy-practice-description"><strong>Objetivo:</strong> Corregir un bloque inaccesible sustituyendo <code>&lt;div role="button"&gt;</code> por <code>&lt;button&gt;</code> con <code>aria-label</code>, añadiendo <code>&lt;label for&gt;</code> y una región viva <code>role="status"</code>.</p>
         </header>
         <section class="academy-horizontal-grid">
             <article class="academy-card-panel">
@@ -45,13 +45,13 @@
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
                     <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
-                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Corrige los 3 fallos WCAG y comprueba.</div>
+                <div class="academy-feedback" data-html-feedback role="status" aria-live="polite">Corrige los 3 fallos WCAG y comprueba.</div>
                 <iframe title="Vista previa ejercicio 12" sandbox="" data-html-frame></iframe>
             </article>
         </section>
         <section class="academy-card-panel">
             <h2>Pistas progresivas (4 niveles)</h2>
-            <div class="hc-hints-list">
+            <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p>Primera regla de ARIA: usa <code>&lt;button&gt;</code> nativo en lugar de <code>&lt;div role="button"&gt;</code>.</p></details>
                 <details><summary>Nivel 2 · Pista específica</summary><p>Añade <code>&lt;label for="buscar"&gt;Buscar en el sitio&lt;/label&gt;</code> y <code>role="status"</code> al párrafo de estado.</p></details>
                 <details><summary>Nivel 3 · Guía parcial</summary><p><code>&lt;button type="button" aria-label="Cerrar"&gt;✕&lt;/button&gt;</code></p></details>

@@ -13,21 +13,21 @@
     <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <main class="git-portal-main">
+    <main class="academy-portal-main">
         <header class="course-surface">
-            <div class="git-topbar">
-                <span class="git-badge">EVALUACIÓN INTEGRAL · INTERMEDIO (M06–M10)</span>
-                <nav class="git-pill-nav" aria-label="Navegación">
-                    <a class="git-pill-btn" href="../../index.html?filter=html"><img class="git-card-icon" src="../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML</a>
-                    <a class="git-pill-btn" href="../index.html">🧱 Curso HTML</a>
-                    <a class="git-pill-btn" href="../Documentacion/index.html">📘 Apuntes</a>
-                    <a class="git-pill-btn" href="index.html">✅ Evaluaciones</a>
-                    <a class="git-pill-btn" href="../Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html">🚀 Proyecto 02</a>
+            <div class="academy-topbar">
+                <span class="academy-badge">EVALUACIÓN INTEGRAL · INTERMEDIO (M06–M10)</span>
+                <nav class="academy-pill-nav" aria-label="Navegación">
+                    <a class="academy-pill-btn" href="../../index.html?filter=html"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML</a>
+                    <a class="academy-pill-btn" href="../index.html">🧱 Curso HTML</a>
+                    <a class="academy-pill-btn" href="../Documentacion/index.html">📘 Apuntes</a>
+                    <a class="academy-pill-btn" href="index.html">✅ Evaluaciones</a>
+                    <a class="academy-pill-btn" href="../Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html">🚀 Proyecto 02</a>
                 </nav>
             </div>
-            <div class="git-hero">
-                <h1 class="git-card-title">Evaluación de Intermedio de HTML5</h1>
-                <p class="git-hero-lead git-card-description">Evalúa formatos de imagen, multimedia accesible, tablas con scope y formularios con validación nativa sin JavaScript. Mínimo: 80 %.</p>
+            <div class="academy-hero">
+                <h1 class="academy-card-title">Evaluación de Intermedio de HTML5</h1>
+                <p class="academy-hero-lead academy-card-description">Evalúa formatos de imagen, multimedia accesible, tablas con scope y formularios con validación nativa sin JavaScript. Mínimo: 80 %.</p>
             </div>
         </header>
 
@@ -37,7 +37,7 @@
                 <label><input type="radio" name="q1" value="a" /> Omitir por completo el atributo alt.</label><br />
                 <label><input type="radio" name="q1" value="b" /> <code>alt=""</code></label><br />
                 <label><input type="radio" name="q1" value="c" /> <code>alt="imagen decorativa"</code></label>
-                <p class="hc-feedback" data-question-feedback></p>
+                <p class="academy-feedback" data-question-feedback></p>
             </fieldset>
 
             <fieldset class="academy-card-panel" data-question="2" data-kind="choice" data-answer="c" data-rationale="enctype='multipart/form-data' es obligatorio junto a method='post' para enviar archivos.">
@@ -45,7 +45,7 @@
                 <label><input type="radio" name="q2" value="a" /> <code>autocomplete="file"</code></label><br />
                 <label><input type="radio" name="q2" value="b" /> <code>method="get"</code></label><br />
                 <label><input type="radio" name="q2" value="c" /> <code>enctype="multipart/form-data"</code></label>
-                <p class="hc-feedback" data-question-feedback></p>
+                <p class="academy-feedback" data-question-feedback></p>
             </fieldset>
 
             <fieldset class="academy-card-panel" data-question="3" data-kind="choice" data-answer="a" data-rationale="readonly impide editar pero mantiene foco y envío; disabled impide foco y no envía el campo.">
@@ -53,25 +53,25 @@
                 <label><input type="radio" name="q3" value="a" /> <code>readonly</code> sí envía su valor al servidor; <code>disabled</code> no se envía.</label><br />
                 <label><input type="radio" name="q3" value="b" /> Ambos se envían igual.</label><br />
                 <label><input type="radio" name="q3" value="c" /> <code>disabled</code> permite editar con teclado.</label>
-                <p class="hc-feedback" data-question-feedback></p>
+                <p class="academy-feedback" data-question-feedback></p>
             </fieldset>
 
             <fieldset class="academy-card-panel" data-question="4" data-kind="code" data-context="table-row" data-answer="th[scope='col' i]" data-text="Precio" data-rationale="La celda th con scope='col' y el texto Precio identifica la columna en la tabla.">
                 <legend>4. Tablas accesibles: Escribe un encabezado de columna HTML para «Precio» usando <code>&lt;th&gt;</code> y <code>scope</code>.</legend>
                 <input type="text" aria-label="Código del encabezado de columna" placeholder='<th ...>Precio</th>' />
-                <p class="hc-feedback" data-question-feedback></p>
+                <p class="academy-feedback" data-question-feedback></p>
             </fieldset>
 
             <fieldset class="academy-card-panel" data-question="5" data-kind="code" data-answer="input[required][minlength='5']:is([type='text' i], :not([type]))" data-rationale="required impide el envío vacío y minlength='5' exige cinco caracteres cuando el navegador valida el control.">
                 <legend>5. Validación nativa: Escribe un <code>&lt;input type="text"&gt;</code> obligatorio con longitud mínima de 5 caracteres.</legend>
                 <input type="text" aria-label="Código del campo de texto obligatorio" placeholder='<input ...>' />
-                <p class="hc-feedback" data-question-feedback></p>
+                <p class="academy-feedback" data-question-feedback></p>
             </fieldset>
 
             <div class="git-flex-row" data-html-quiz-actions>
                 <button type="submit" class="nav-btn">✅ Calificar evaluación de Intermedio</button>
             </div>
-            <div class="hc-feedback" data-html-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+            <div class="academy-feedback" data-html-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
             <button type="reset" class="nav-btn">Reiniciar respuestas</button>
         </form>
     </main>

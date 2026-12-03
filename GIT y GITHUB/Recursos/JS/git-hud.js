@@ -79,29 +79,29 @@
     // Usa la estructura visual de Inscripción de Materias (JS Junior 09) en los ejercicios Git.
     if (/^Ejercicios\//i.test(relFromGit)) {
         // El selector acota todos los estilos nuevos a las fichas de ejercicios.
-        document.body.classList.add('git-exercise-ui');
+        document.body.classList.add('academy-practice-ui');
         // Mantiene el coral Git como única variación cromática de identidad.
         document.body.dataset.tech = 'git';
         const main = document.querySelector('main'); // Conserva el contenedor original de la actividad.
         const heading = main?.querySelector('h1'); // Reutiliza el título real, sin duplicarlo.
         // Si la ficha ya declara la cabecera estándar, no la duplica ni mueve sus nodos.
-        if (main && heading && !main.querySelector('.git-exercise-header')) {
+        if (main && heading && !main.querySelector('.academy-practice-header')) {
             const level = relFromGit.split('/')[1] || 'Práctica'; // Obtiene el nivel de la carpeta.
             const header = document.createElement('header'); // Cabecera independiente como en JS 09.
-            header.className = 'git-exercise-header'; // Identifica el componente visual común.
+            header.className = 'academy-practice-header'; // Identifica el componente visual común.
             const badge = document.createElement('span'); // Crea la insignia de contexto.
-            badge.className = 'git-exercise-badge'; // Reutiliza la forma de píldora del curso.
+            badge.className = 'academy-exercise-badge'; // Reutiliza la forma de píldora del curso.
             // El número y nivel proceden del catálogo, no de textos particulares de cada simulador.
             const number = current?.label.match(/^\d{2}/)?.[0];
             // Construye una etiqueta de contexto uniendo número, tecnología y nivel; no cambia el título original.
             badge.textContent = [number ? 'EJERCICIO ' + number : 'EJERCICIO', 'GIT Y GITHUB', level.toUpperCase()].join(' · ');
             // Oculta exclusivamente la insignia original contigua para evitar duplicados.
             const oldBadge = heading.previousElementSibling;
-            if (oldBadge?.matches('.hero-badge, .badge, .git-exercise-badge')) oldBadge.hidden = true;
+            if (oldBadge?.matches('.hero-badge, .badge, .academy-exercise-badge')) oldBadge.hidden = true;
             // Conserva el h1 original y añade la descripción específica del catálogo como texto seguro.
             const description = document.createElement('p');
             // Vincula el párrafo con la tipografía y el espaciado de la descripción común.
-            description.className = 'git-exercise-description';
+            description.className = 'academy-practice-description';
             // current?.desc devuelve undefined si no hay descriptor; || sustituye ese valor por texto vacío antes de escribir en el DOM.
             description.textContent = current?.desc || '';
             // Inserta primero la etiqueta; el título y descripción se añaden según la estructura original.

@@ -77,9 +77,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
 
     /** Comprueba la tarjeta de referencia con los estilos y la fuente realmente resueltos por Chrome. */
     async function checkCourseCard(label) {
-        const badge = [...page().querySelectorAll('.git-card-heading > .git-card-label')]
+        const badge = [...page().querySelectorAll('.academy-card-heading > .academy-card-label')]
             .find(item => item.textContent.trim() === label);
-        const title = badge?.parentElement.querySelector('.git-card-title');
+        const title = badge?.parentElement.querySelector('.academy-card-title');
         await page().fonts.ready;
         const style = badge && browser().getComputedStyle(badge);
         check('Git: tipografía local y cápsula de ' + label,
@@ -224,7 +224,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         linkedExercise?.textContent.includes('Ejercicio 10') &&
         pathOf(linkedExercise).endsWith('/GIT y GITHUB/Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html'));
     await navigate(() => linkedExercise.click());
-    check('Git: el enlace del apunte abre la ficha con su número actual', read('.git-exercise-badge').includes('EJERCICIO 10'));
+    check('Git: el enlace del apunte abre la ficha con su número actual', read('.academy-exercise-badge').includes('EJERCICIO 10'));
     for (const [index, href] of pages.entries()) {
         await go(course + href);
         await waitFor('Falta la práctica del módulo ' + (index + 1), () => get('[data-git-lesson] h3'));
@@ -527,7 +527,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const currentPath = pathOf(link);
         const number = String(index + 1).padStart(2, '0');
         check('Git: ficha del ejercicio ' + number + ' muestra el número del índice',
-            read('.ej-hud-title').includes(number + '. ') && read('.git-exercise-badge').includes('EJERCICIO ' + number));
+            read('.ej-hud-title').includes(number + '. ') && read('.academy-exercise-badge').includes('EJERCICIO ' + number));
         checkNeighbors(activityPaths, activityPaths.indexOf(currentPath), 'ejercicio ' + number);
         if (get('[data-git-exercise]')) {
             await waitFor('Falta una ficha en ' + link.textContent, () => get('fieldset'));
@@ -547,7 +547,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: la evaluación final continúa a Proyectos de Git',
         pathOf(nextCourse)?.endsWith('/GIT y GITHUB/Proyectos/index.html'));
     await navigate(() => nextCourse.click());
-    check('Git: el enlace abre el exhibidor de Proyectos', pathOf(get('.git-pill-btn')) !== null);
+    check('Git: el enlace abre el exhibidor de Proyectos', pathOf(get('.academy-pill-btn')) !== null);
     await go(activityPaths.at(-1));
     check('Git: regreso a la evaluación integradora', Boolean(get('[data-git-exercise="final"]')));
     // Usa respuestas independientes del banco de datos para comprobar también la puntuación y las alternativas enseñadas.

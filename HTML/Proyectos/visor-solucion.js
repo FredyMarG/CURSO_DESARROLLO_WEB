@@ -355,7 +355,7 @@
         modes.forEach(([button, mode]) => {
             const isSelected = activeMode === mode;
             button.setAttribute("aria-pressed", String(isSelected));
-            button.classList.toggle("hc-btn-primary", isSelected);
+            button.classList.toggle("academy-btn-primary", isSelected);
         });
 
         const showSource = activeMode === "source";
@@ -370,12 +370,12 @@
         project.files.forEach((item) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "hc-btn";
+            btn.className = "academy-btn";
             btn.textContent = item.label;
             const isActive = item.file === activeFile;
             btn.setAttribute("aria-pressed", String(isActive));
             if (isActive) {
-                btn.classList.add("hc-btn-primary");
+                btn.classList.add("academy-btn-primary");
             }
             btn.addEventListener("click", () => {
                 loadFile(item.file);

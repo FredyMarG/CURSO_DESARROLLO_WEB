@@ -640,7 +640,7 @@ test('evaluación final ofrece un enlace HTML directo a Proyectos de Git y GitHu
     const root = path.join(__dirname, '..'); // Raíz de la academia.
     const page = 'GIT y GITHUB/Evaluaciones/avanzado.html'; // Evaluación integradora.
     const source = fs.readFileSync(path.join(root, page), 'utf8'); // Lee su marcado real.
-    const link = source.match(/class="git-assessment-next-primary" href="([^"]+)"/); // Captura la acción de continuación.
+    const link = source.match(/class="academy-assessment-next-primary" href="([^"]+)"/); // Captura la acción de continuación.
     assert.ok(link, 'Falta el enlace de continuación estático');
     const target = decodeURIComponent(new URL(link[1], 'https://local.invalid/' + encodeURI(page)).pathname.slice(1));
     assert.equal(target, 'GIT y GITHUB/Proyectos/index.html');

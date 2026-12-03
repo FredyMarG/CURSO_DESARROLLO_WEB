@@ -10,12 +10,12 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="../../../Recursos/JS/html-evaluacion.js" defer></script>
 </head>
-<body class="hc-practice-ui" data-tech="html" data-course-route="Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html">
-    <main class="hc-practice">
-        <header class="hc-practice-header">
-            <span class="hc-exercise-badge" data-level="avanzado">EJERCICIO 14 · AVANZADA · AVANZADO</span>
+<body class="academy-practice-ui" data-tech="html" data-course-route="Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 14 · AVANZADA · AVANZADO</span>
             <nav class="academy-practice-menu" aria-label="Navegación de la práctica">
-                <a href="../../../../index.html?filter=html"><img class="hc-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML</a>
+                <a href="../../../../index.html?filter=html"><img class="academy-card-icon" src="../../../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML</a>
                 <a href="../../../index.html">🧱 Curso HTML</a>
                 <a href="../../../Documentacion/index.html">📘 Apuntes</a>
                 <a href="../../index.html">🧩 Ejercicios</a>
@@ -23,7 +23,7 @@
                 <a href="../../../Avanzado/14-rendimiento-y-buenas-practicas/index.html">🎯 Módulo 14</a>
                 </nav>
             <h1>14. Imágenes responsivas y prioridad de carga</h1>
-            <p class="hc-practice-description"><strong>Objetivo:</strong> Construir un <code>&lt;picture&gt;</code> con <code>source srcset sizes</code> y una imagen secundaria con <code>loading="lazy"</code> y <code>decoding="async"</code>.</p>
+            <p class="academy-practice-description"><strong>Objetivo:</strong> Construir un <code>&lt;picture&gt;</code> con <code>source srcset sizes</code> y una imagen secundaria con <code>loading="lazy"</code> y <code>decoding="async"</code>.</p>
         </header>
         <section class="academy-horizontal-grid">
             <article class="academy-card-panel">
@@ -46,13 +46,13 @@
                     <button type="button" class="nav-btn" data-html-run>✅ Comprobar solución</button>
                     <button type="button" class="nav-btn" data-html-reset>Restaurar código inicial</button>
                 </div>
-                <div class="hc-feedback" data-html-feedback role="status" aria-live="polite">Completa la optimización y comprueba.</div>
+                <div class="academy-feedback" data-html-feedback role="status" aria-live="polite">Completa la optimización y comprueba.</div>
                 <iframe title="Vista previa del ejercicio de imágenes adaptativas" sandbox="" data-html-frame></iframe>
             </article>
         </section>
         <section class="academy-card-panel">
             <h2>Pistas progresivas (4 niveles)</h2>
-            <div class="hc-hints-list">
+            <div class="academy-hints-list">
                 <details><summary>Nivel 1 · Orientación conceptual</summary><p><code>loading="lazy"</code> va solo en imágenes fuera de la vista inicial; la imagen principal usa <code>fetchpriority="high"</code>.</p></details>
                 <details><summary>Nivel 2 · Pista específica</summary><p>Declara las variantes locales de 320 y 640 píxeles con <code>srcset</code>. Indica en <code>sizes</code> que la imagen ocupa 288 píxeles.</p></details>
                 <details><summary>Nivel 3 · Guía parcial</summary><p>En la segunda imagen añade <code>loading="lazy" decoding="async"</code>.</p></details>

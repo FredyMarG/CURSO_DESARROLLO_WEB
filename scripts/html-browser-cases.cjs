@@ -81,7 +81,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
 
     // Abre el catálogo y comprueba que cada solucionario satisface las reglas de su editor.
     await go('HTML/Ejercicios/index.html');
-    const exerciseRoutes = [...page().querySelectorAll('a.git-exercise-card')]
+    const exerciseRoutes = [...page().querySelectorAll('a.academy-exercise-card')]
         .map((link) => 'HTML/Ejercicios/' + link.getAttribute('href'));
     check('HTML: catálogo enlaza los 15 editores', exerciseRoutes.length === 15);
     for (const route of exerciseRoutes) {
@@ -96,7 +96,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     // Comprueba el destino de cada laboratorio, los estilos del índice y su distribución en los siete anchos.
     await go('HTML/Laboratorios/index.html');
     const labGridStyle = browser().getComputedStyle(page().querySelector('.course-module-grid'));
-    const labPillStyle = browser().getComputedStyle(page().querySelector('.git-pill-btn'));
+    const labPillStyle = browser().getComputedStyle(page().querySelector('.academy-pill-btn'));
     check('HTML: el índice de laboratorios aplica rejilla y píldoras sin subrayado',
         labGridStyle.display === 'grid' && labPillStyle.textDecorationLine === 'none');
     const labRoutes = [...page().querySelectorAll('.course-module-grid li > a')]

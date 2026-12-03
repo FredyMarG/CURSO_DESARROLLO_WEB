@@ -18,7 +18,7 @@
   <!-- El mismo contenedor de los módulos alinea barra, portada y prácticas a un ancho común. -->
   <main class="jr-app-shell">
     <nav class="jr-top-nav" aria-label="Navegación del curso">
-      <span class="git-card-label">Git y GitHub</span>
+      <span class="academy-card-label">Git y GitHub</span>
       <div class="jr-nav-right">
         <!-- Los botones usan las paletas del módulo. aria-pressed señala la selección incluso sin color. -->
         <div class="theme-dots" role="group" aria-label="Color del laboratorio">
@@ -36,8 +36,8 @@
     </nav>
     <!-- La portada utiliza la jerarquía tipográfica de las presentaciones. -->
     <header class="jr-hero">
-      <div class="git-card-heading"><h1 class="git-card-title">Centro de Laboratorios Git</h1><span class="git-card-label">Laboratorios</span></div>
-      <p class="git-card-description">Ejecuta un laboratorio por vez en una carpeta temporal nueva. Los ejemplos de terminal actúan sobre el directorio que tengas abierto.</p>
+      <div class="academy-card-heading"><h1 class="academy-card-title">Centro de Laboratorios Git</h1><span class="academy-card-label">Laboratorios</span></div>
+      <p class="academy-card-description">Ejecuta un laboratorio por vez en una carpeta temporal nueva. Los ejemplos de terminal actúan sobre el directorio que tengas abierto.</p>
       <nav class="lab-links" aria-label="Recursos del laboratorio">
         <a class="jr-nav-link primary" href="#preparacion">Preparar mi entorno</a>
         <a class="jr-nav-link" href="../Ejercicios/index.html">Continuar a la guía de ejercicios <span aria-hidden="true">→</span></a>
@@ -46,7 +46,7 @@
     </header>
     <!-- Los enlaces por fragmento permiten saltar a cada actividad y volver al índice con el historial. -->
     <nav class="jr-doc-slides lab-index" id="indice-practicas" aria-labelledby="titulo-practicas">
-      <div class="jr-slides-bar git-card-heading"><h2 class="git-card-title" id="titulo-practicas">Prácticas disponibles</h2><span class="git-card-label" data-level="fundamentos">Índice</span></div>
+      <div class="jr-slides-bar academy-card-heading"><h2 class="academy-card-title" id="titulo-practicas">Prácticas disponibles</h2><span class="academy-card-label" data-level="fundamentos">Índice</span></div>
       <ul>
         <li><a class="jr-nav-link" href="#fundamentos">Fundamentos</a></li>
         <li><a class="jr-nav-link" href="#configuracion">Configuración</a></li>
@@ -63,7 +63,7 @@
       </ul>
     </nav>
     <section class="jr-card lab-step" id="preparacion">
-      <h2 class="git-card-title">Preparar una carpeta segura</h2>
+      <h2 class="academy-card-title">Preparar una carpeta segura</h2>
       <h3>PowerShell</h3>
         <div class="command"><code>$lab = Join-Path $env:TEMP ('curso-git-' + [guid]::NewGuid().ToString('N'))</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>$repo = Join-Path $lab 'repo'; [IO.Directory]::CreateDirectory($repo) | Out-Null; Set-Location -LiteralPath $repo -ErrorAction Stop</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -76,7 +76,7 @@
     </section>
     <!-- Cada section agrupa una práctica real; su id permite enlazarla directamente desde la ruta y las fichas del curso. -->
     <section class="jr-card lab-step" id="fundamentos">
-      <h2 class="git-card-title">Fundamentos</h2>
+      <h2 class="academy-card-title">Fundamentos</h2>
       <p><strong>Objetivo</strong> Comprueba qué snapshot se preparó.</p>
       <p><strong>Preparación</strong> Escribe un README de ejemplo en la carpeta temporal antes de preparar y vuelve a editarlo después de preparar.</p>
         <div class="command"><code>git status --short</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -116,7 +116,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="configuracion">
-      <h2 class="git-card-title">Configuración</h2>
+      <h2 class="academy-card-title">Configuración</h2>
       <p><strong>Objetivo</strong> Localiza el origen de la identidad.</p>
       <p><strong>Preparación</strong> Ejecuta el bloque de inicio en un repositorio temporal nuevo.</p>
         <div class="command"><code>git config --show-scope --show-origin --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -153,7 +153,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="historial">
-      <h2 class="git-card-title">Historial</h2>
+      <h2 class="academy-card-title">Historial</h2>
       <p><strong>Objetivo</strong> Relaciona padre y snapshot.</p>
       <p><strong>Preparación</strong> Confirma README.md y un segundo cambio antes de consultar.</p>
         <div class="command"><code>git log --graph --oneline --all</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -190,7 +190,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="remotos">
-      <h2 class="git-card-title">Remotos</h2>
+      <h2 class="academy-card-title">Remotos</h2>
       <p><strong>Objetivo</strong> Inspecciona un servidor bare sin internet.</p>
       <p><strong>Preparación</strong> En una carpeta temporal nueva crea el remoto al lado del repositorio actual y confirma un archivo en main.</p>
         <div class="command"><code>git init --bare -b main ../origin.git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -229,7 +229,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="ramas">
-      <h2 class="git-card-title">Ramas</h2>
+      <h2 class="academy-card-title">Ramas</h2>
       <p><strong>Objetivo</strong> Compara una fusión explícita con avance directo.</p>
       <p><strong>Preparación</strong> Confirma un README en main, abre feature y confirma un cambio adicional en ella.</p>
         <div class="command"><code>git switch main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -267,7 +267,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="conflictos">
-      <h2 class="git-card-title">Conflictos</h2>
+      <h2 class="academy-card-title">Conflictos</h2>
       <p><strong>Objetivo</strong> Inspecciona add/add antes de resolver.</p>
       <p><strong>Preparación</strong> En dos ramas a partir del primer commit, crea el mismo archivo config.txt con distinto contenido y confirma. Regresa a main; la otra rama debe llamarse feature.</p>
         <div class="command"><code>git merge --no-edit feature</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -307,7 +307,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="recuperacion">
-      <h2 class="git-card-title">Recuperación</h2>
+      <h2 class="academy-card-title">Recuperación</h2>
       <p><strong>Objetivo</strong> Cancela una eliminación preparada conservando el archivo físico.</p>
       <p><strong>Preparación</strong> Confirma una ruta app.js de ejemplo. Ejecuta los comandos de recuperación únicamente en el repositorio de práctica.</p>
         <div class="command"><code>git rm --cached -- app.js</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -345,7 +345,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="colaboracion">
-      <h2 class="git-card-title">Colaboración</h2>
+      <h2 class="academy-card-title">Colaboración</h2>
       <p><strong>Objetivo</strong> Compara trabajo concurrente en dos clones.</p>
       <p><strong>Preparación</strong> Completa la práctica de remotos y clona el mismo bare en otra carpeta. Configura allí la identidad local. Crea un commit distinto en cada clon y publica el segundo primero.</p>
         <div class="command"><code>git fetch origin</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -383,7 +383,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="seguridad">
-      <h2 class="git-card-title">Seguridad</h2>
+      <h2 class="academy-card-title">Seguridad</h2>
       <p><strong>Objetivo</strong> Distingue exclusión y rastreo.</p>
       <p><strong>Preparación</strong> Crea .gitignore con la regla .env y un .env con un marcador ficticio. No uses una credencial.</p>
         <div class="command"><code>git check-ignore -v --no-index -- .env</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -421,7 +421,7 @@
     </section>
     <!-- El id estable permite vincular esta práctica desde el módulo de CI. -->
     <section class="jr-card lab-step" id="automatizacion">
-      <h2 class="git-card-title">Automatización</h2>
+      <h2 class="academy-card-title">Automatización</h2>
       <p><strong>Objetivo</strong> Reproduce validaciones en una copia de práctica.</p>
       <p><strong>Preparación</strong> Abre la raíz del curso y comprueba <code>node --version</code> (22 o superior). Crea una carpeta temporal aparte con un archivo <code>index.html</code> que enlace a un <code>detalle.html</code> inexistente. Usa <code>--root</code> con la ruta de esa carpeta para validar solo el caso. Crea después <code>detalle.html</code> y repite el mismo comando.</p>
         <div class="command"><code>node scripts/check-links.cjs --root "RUTA_A_LA_CARPETA_TEMPORAL"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -457,7 +457,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="internos">
-      <h2 class="git-card-title">Internos</h2>
+      <h2 class="academy-card-title">Internos</h2>
       <p><strong>Objetivo</strong> Localiza árboles y blobs de un commit.</p>
       <p><strong>Preparación</strong> Confirma dos archivos con exactamente el mismo contenido en un repositorio de práctica.</p>
         <div class="command"><code>git symbolic-ref HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -495,7 +495,7 @@
       </div>
     </section>
     <section class="jr-card lab-step" id="entrega">
-      <h2 class="git-card-title">Entrega</h2>
+      <h2 class="academy-card-title">Entrega</h2>
       <p><strong>Objetivo</strong> Crea una etiqueta anotada en una carpeta temporal.</p>
       <p><strong>Preparación</strong> Parte de un repositorio aislado iniciado con el bloque de seguridad. Confirma la primera versión antes de etiquetarla.</p>
         <div class="command"><code>git tag -a v1.0.0 -m "Primera versión"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -532,7 +532,7 @@
       </div>
     </section>
     <section class="jr-card">
-      <h2 class="git-card-title">Verificaciones reproducibles</h2>
+      <h2 class="academy-card-title">Verificaciones reproducibles</h2>
       <p>Desde la raíz del curso, ejecuta <code>node --test scripts/git-labs.test.cjs</code>. La suite crea copias temporales, utiliza Git real y verifica las operaciones sobre esas copias.</p>
     </section>
     <!-- Región persistente que anuncia el resultado de copiar desde cualquier laboratorio. -->

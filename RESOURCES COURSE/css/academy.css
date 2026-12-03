@@ -3707,7 +3707,7 @@
 :where([data-academy-view~="laboratories"], [data-academy-view~="modulo-template"], [data-academy-view~="portal"], [data-academy-view~="practice"], [data-academy-view~="assessment"], [data-academy-view~="course-index"]) {
     /* Cápsulas identificativas de la academia: misma geometría y tipografía, color heredado de cada categoría. */
 
-    :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
+    :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .academy-card-label, .git-badge, .academy-badge, .git-index-badge, .git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         font-family: "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
         font-size: .85rem !important; /* Repite el tamaño de Avanzado. */
         font-weight: 500 !important; /* Conserva el peso medio. */
@@ -6141,7 +6141,7 @@
     }
 
     /* Alias de cabecera y tarjeta hacia las clases compartidas de las reglas compartidas de tarjetas. */
-    .git-card-heading:where(&, & *) {
+    :is(.git-card-heading, .academy-card-heading):where(&, & *) {
         display: flex; /* Coloca el título a la izquierda y la cápsula a la derecha. */
         flex-wrap: wrap; /* Conserva el título y la etiqueta completos cuando la fila es estrecha. */
         justify-content: space-between; /* Lleva la cápsula al borde derecho sin fijar el ancho del título. */
@@ -6149,19 +6149,19 @@
         gap: .5rem; /* Separa título y cápsula tanto en fila como al envolver. */
     }
 
-    .git-card-title:where(&, & *) {
+    :is(.git-card-title, .academy-card-title):where(&, & *) {
         font-family: var(--git-label-font); /* Aplica la tipografía unificada. */
         font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
         color: #fff; /* Contraste alto sobre superficie oscura. */
     }
 
-    .git-card-heading > .git-card-title:where(&, & *) {
+    :is(.git-card-heading, .academy-card-heading) > :is(.git-card-title, .academy-card-title):where(&, & *) {
         flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
         min-inline-size: 0; /* Habilita ajuste de palabras largas en flexbox. */
         overflow-wrap: anywhere; /* Evita cortes horizontales en nombres extensos. */
     }
 
-    .git-card-icon:where(&, & *) {
+    :is(.git-card-icon, .academy-card-icon):where(&, & *) {
         display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
         inline-size: 1em; /* Escala proporcionalmente al tamaño del título. */
         block-size: 1em; /* Conserva relación cuadrada 1:1. */
@@ -6169,13 +6169,13 @@
         margin-inline-end: .28em; /* Separa el icono del texto siguiente. */
     }
 
-    .git-card-description:where(&, & *) {
+    :is(.git-card-description, .academy-card-description):where(&, & *) {
         font-family: var(--git-label-font); /* Mantiene coherencia tipográfica con la cabecera. */
         color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
     }
 
     /* Cápsulas de Git con la misma geometría y borde que las reglas compartidas de tarjetas. */
-    :is(.git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
+    :is(.git-card-label, .academy-card-label, .git-badge, .academy-badge, .git-index-badge, .git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         display: inline-block; /* Ajusta el contorno exactamente al texto. */
         flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
         font-family: var(--git-label-font) !important; /* Garantiza Outfit local en todas las insignias. */
@@ -6195,15 +6195,15 @@
         color: var(--tech-accent-2, #fb923c); /* Color coral/ámbar por defecto cuando no hay nivel asignado. */
     }
 
-    :is(.git-card-label, .git-exercise-badge)[data-level="fundamentos"]:where(&, & *) {
+    :is(.git-card-label, .academy-card-label, .git-exercise-badge, .academy-exercise-badge)[data-level="fundamentos"]:where(&, & *) {
         color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
     }
 
-    :is(.git-card-label, .git-exercise-badge)[data-level="intermedio"]:where(&, & *) {
+    :is(.git-card-label, .academy-card-label, .git-exercise-badge, .academy-exercise-badge)[data-level="intermedio"]:where(&, & *) {
         color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
     }
 
-    :is(.git-card-label, .git-exercise-badge)[data-level="avanzado"]:where(&, & *) {
+    :is(.git-card-label, .academy-card-label, .git-exercise-badge, .academy-exercise-badge)[data-level="avanzado"]:where(&, & *) {
         color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
     }
 }
@@ -7087,12 +7087,12 @@
     }
 
     /* Selecciona controles y tarjetas interactivas, excluyendo estados de evaluación y etiquetas de nivel. */
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span):where(&, & *) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span):where(&, & *) {
         border: 1px solid var(--academy-edge) !important; /* Reserva exactamente un píxel para evitar saltos en hover. */
     }
 
     /* El degradado recorre el perímetro con tonos de una sola familia tecnológica. */
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
         border-color: transparent !important; /* Permite que la capa inferior dibuje el contorno sin aumentar el grosor. */
         background: linear-gradient(var(--academy-surface), var(--academy-surface)) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-light), var(--academy-accent)) border-box !important; /* Conserva el interior oscuro y anima exclusivamente el perímetro. */
         color: #f8fafc; /* Mantiene el texto legible sobre el interior oscuro. */
@@ -7120,7 +7120,7 @@
 
 
     @media (prefers-reduced-motion: reduce) {
-        html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
+        html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
             animation: none; /* Conserva el contorno degradado estático cuando se solicita menos movimiento. */
         }
     }
@@ -7367,14 +7367,14 @@
     }
 
     /* Enlaces de texto dentro de fichas de práctica y proyecto para evitar el azul por defecto del navegador. */
-    .hc-practice a:not(.hc-btn, .academy-btn, .nav-btn, .academy-practice-menu a):where(&, & *) {
+    :is(.hc-practice, .academy-practice) a:not(.hc-btn, .academy-btn, .nav-btn, .academy-practice-menu a):where(&, & *) {
         color: var(--hc-accent-2); /* Usa el tono de acento claro del curso activo (naranja en HTML). */
         text-decoration: underline; /* Mantiene distinción accesible de enlace dentro de párrafos. */
         text-underline-offset: 3px; /* Separa el subrayado para mejorar la legibilidad. */
         font-weight: 600; /* Refuerza contraste sobre el fondo oscuro de las tarjetas. */
     }
 
-    .hc-practice a:not(.hc-btn, .academy-btn, .nav-btn, .academy-practice-menu a):hover:where(&, & *) {
+    :is(.hc-practice, .academy-practice) a:not(.hc-btn, .academy-btn, .nav-btn, .academy-practice-menu a):hover:where(&, & *) {
         color: #ffffff; /* Resalta al pasar el cursor o enfocar. */
     }
 
@@ -7436,16 +7436,16 @@
         filter: brightness(1.06); /* Aclara levemente al pasar el cursor. */
     }
 
-    /* Barra de acciones uniformada de proyectos HTML y controles del visor de soluciones. */
-    .hc-project-actions:where(&, & *) {
+    /* Barra de acciones uniformada de proyectos y controles del visor de soluciones. */
+    :is(.hc-project-actions, .academy-project-actions):where(&, & *) {
         display: flex; /* Alinea botones de solución en una fila responsiva. */
         flex-wrap: wrap; /* Permite salto ordenado en móvil de 320 px. */
         gap: 10px; /* Separación uniforme entre acciones principales y secundarias. */
         align-items: center; /* Centra verticalmente las etiquetas y enlaces. */
-        margin: 0; /* El ritmo vertical lo controla el gap del contenedor .hc-practice. */
+        margin: 0; /* El ritmo vertical lo controla el gap del contenedor .academy-practice. */
     }
 
-    .hc-solution-toolbar:where(&, & *) {
+    :is(.hc-solution-toolbar, .academy-solution-toolbar):where(&, & *) {
         display: flex; /* Distribuye pestañas de páginas y modos de vista en fila. */
         flex-wrap: wrap; /* Envuelve botones sin desbordar en pantallas estrechas. */
         gap: 10px 12px; /* Separación equilibrada entre grupos de controles. */
@@ -7454,27 +7454,27 @@
         margin-bottom: 14px; /* Separa la barra de controles del marco de previsualización. */
     }
 
-    .hc-solution-tabs:where(&, & *) {
+    :is(.hc-solution-tabs, .academy-solution-tabs):where(&, & *) {
         display: flex; /* Agrupa botones relacionados en línea. */
         flex-wrap: wrap; /* Permite envolver en móvil sin provocar scroll horizontal. */
         gap: 8px; /* Espacio uniforme de 8 px entre pestañas. */
         align-items: center; /* Centra verticalmente cada botón del grupo. */
     }
 
-    .hc-solution-frame:where(&, & *) {
+    :is(.hc-solution-frame, .academy-solution-frame):where(&, & *) {
         display: block; /* Evita espacio inferior reservado a elementos inline. */
         width: 100%; /* Ocupa todo el ancho disponible de la tarjeta contenedora. */
         min-height: 540px; /* Altura inicial cómoda para inspeccionar páginas completas. */
-        border: 1px solid var(--hc-line); /* Borde de 1 px coherente con la identidad HTML5. */
+        border: 1px solid var(--hc-line); /* Borde de 1 px coherente con la identidad activa. */
         border-radius: 12px; /* Esquinas redondeadas homologadas con tarjetas y bloques. */
         background: #ffffff; /* Fondo blanco nativo cuando se inspecciona HTML puro sin CSS. */
     }
 
-    .hc-solution-frame.is-styled:where(&, & *) {
+    :is(.hc-solution-frame, .academy-solution-frame).is-styled:where(&, & *) {
         background: #0b1120; /* Fondo oscuro de academia para evitar destellos blancos al cargar la vista estilizada. */
     }
 
-    .hc-solution-source:where(&, & *) {
+    :is(.hc-solution-source, .academy-solution-source):where(&, & *) {
         max-height: 640px; /* Limita altura del visor de código fuente con desplazamiento interno. */
         overflow: auto; /* Permite desplazarse por documentos extensos sin alargar la página. */
         margin: 0; /* Elimina márgenes extra respecto a su cabecera. */
@@ -8007,7 +8007,7 @@
     }
 
     /* Contenedor principal centrado por encima de los halos decorativos. */
-    .git-portal-main:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main):where(&, & *) {
         /* Crea contexto de apilamiento encima de .bg-glow. */
         position: relative;
         /* Ubica el contenido en z-index 1 sobre el fondo. */
@@ -8021,7 +8021,7 @@
     }
 
     /* Refinamiento de las superficies compartidas (.course-surface y .git-practice) en el índice. */
-    .git-portal-main :is(.course-surface, .git-practice):where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) :is(.course-surface, .git-practice):where(&, & *) {
         /* Ocupa todo el ancho del contenedor centrado .git-portal-main. */
         width: 100%;
         /* Separa verticalmente cada bloque con 22 píxeles de margen. */
@@ -8039,7 +8039,7 @@
     }
 
     /* Barra superior dentro de la cabecera con insignia del curso y enlaces rápidos. */
-    .git-topbar:where(&, & *) {
+    :is(.git-topbar, .academy-topbar):where(&, & *) {
         /* Alinea insignia y enlaces en fila flexible. */
         display: flex;
         /* Distribuye los extremos horizontalmente en pantallas amplias. */
@@ -8055,7 +8055,7 @@
     }
 
     /* Insignia identificadora del curso en la barra superior. */
-    .git-badge:where(&, & *) {
+    :is(.git-badge, .academy-badge):where(&, & *) {
         /* Usa la misma fuente local que las cápsulas de nivel. */
         font-family: var(--git-label-font);
         /* Tamaño compacto de 0.76 rem. */
@@ -8075,7 +8075,7 @@
     }
 
     /* Botonera de navegación superior y filtros de nivel. */
-    .git-pill-nav:where(&, & *) {
+    :is(.git-pill-nav, .academy-pill-nav):where(&, & *) {
         /* Organiza los enlaces como fila flexible. */
         display: flex;
         /* Permite envolver enlaces en varias filas en móvil. */
@@ -8085,7 +8085,7 @@
     }
 
     /* Estilo de botón/píldora reutilizado en cabecera y saltos de nivel. */
-    .git-portal-main .git-pill-btn:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) :is(.git-pill-btn, .academy-pill-btn):where(&, & *) {
         /* Alinea iconos SVG locales y texto en una sola fila centrada. */
         display: inline-flex;
         /* Centra verticalmente el icono y la etiqueta del botón. */
@@ -8113,7 +8113,7 @@
     }
 
     /* Estado hover de los botones de navegación. */
-    .git-portal-main .git-pill-btn:hover:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) :is(.git-pill-btn, .academy-pill-btn):hover:where(&, & *) {
         /* Ilumina el borde en coral Git. */
         border-color: var(--git-primary);
         /* Añade fondo coral suave al pasar el cursor. */
@@ -8123,7 +8123,7 @@
     }
 
     /* Botón destacado para reanudar el último módulo visitado. */
-    .git-portal-main .git-resume-btn:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-resume-btn:where(&, & *) {
         /* Muestra en bloque en línea cuando deja de tener el atributo hidden. */
         display: inline-flex;
         /* Centra icono y texto verticalmente. */
@@ -8145,13 +8145,13 @@
     }
 
     /* Respeta siempre el atributo HTML hidden en el botón de reanudación. */
-    .git-portal-main .git-resume-btn[hidden]:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-resume-btn[hidden]:where(&, & *) {
         /* Oculta completamente el enlace si no hay módulo previo guardado. */
         display: none;
     }
 
     /* Portada del índice con la misma jerarquía de la tarjeta de referencia. */
-    .git-hero:where(&, & *) {
+    :is(.git-hero, .academy-hero):where(&, & *) {
         /* Alinea el inicio del título y de la descripción con el borde de la tarjeta. */
         text-align: start;
         /* Añade aire vertical alrededor del hero. */
@@ -8159,7 +8159,7 @@
     }
 
     /* Título principal con la tipografía blanca de la tarjeta de referencia. */
-    .git-hero h1:where(&, & *) {
+    :is(.git-hero, .academy-hero) h1:where(&, & *) {
         /* Escala tipográfica fluida entre 2 rem en móvil y 3 rem en escritorio. */
         font-size: clamp(2rem, 4.2vw, 3rem);
         /* Interlineado compacto en títulos grandes. */
@@ -8169,7 +8169,7 @@
     }
 
     /* Subtítulo descriptivo con un ancho de lectura limitado. */
-    .git-hero-lead:where(&, & *) {
+    :is(.git-hero-lead, .academy-hero-lead):where(&, & *) {
         /* Limita la línea a 720 px para lectura óptima. */
         max-width: 720px;
         /* Separa la descripción del botón de reanudación. */
@@ -8179,7 +8179,7 @@
     }
 
     /* Rejilla de 3 tarjetas resumen para la Ruta de aprendizaje. */
-    .git-route-grid:where(&, & *) {
+    :is(.git-route-grid, .academy-route-grid):where(&, & *) {
         /* Activa CSS Grid responsivo. */
         display: grid;
         /* Crea 3 columnas iguales en escritorio y colapsa automáticamente en móvil. */
@@ -8195,7 +8195,7 @@
     }
 
     /* Cada tarjeta resumen de nivel dentro de Ruta de aprendizaje. */
-    .git-route-grid li:where(&, & *) {
+    :is(.git-route-grid, .academy-route-grid) li:where(&, & *) {
         /* Fondo oscuro semitransparente para diferenciar del panel contenedor. */
         background: rgba(7, 10, 19, 0.55);
         /* Borde tenue coherente. */
@@ -8231,7 +8231,7 @@
     }
 
     /* Rejilla de tarjetas de módulos sobreescribiendo la lista base de course-layout.css. */
-    .git-portal-main .course-module-grid:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid:where(&, & *) {
         /* Activa CSS Grid para distribuir las tarjetas uniformemente. */
         display: grid;
         /* Crea columnas automáticas de al menos 280 px de ancho. */
@@ -8247,7 +8247,7 @@
     }
 
     /* Tarjeta individual de módulo como enlace completo. */
-    .git-portal-main .course-module-grid li a:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid li a:where(&, & *) {
         /* Convierte todo el enlace en contenedor Flexbox vertical. */
         display: flex;
         /* Apila la cabecera de título y etiqueta, la descripción y el estado. */
@@ -8275,7 +8275,7 @@
     }
 
     /* Feedback visual al pasar el cursor sobre la tarjeta de módulo. */
-    .git-portal-main .course-module-grid li a:hover:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid li a:hover:where(&, & *) {
         /* Eleva la tarjeta 3 píxeles. */
         transform: translateY(-3px);
         /* Resalta el borde en coral Git. */
@@ -8285,7 +8285,7 @@
     }
 
     /* Título del módulo dentro de la tarjeta. */
-    .git-portal-main .course-module-grid strong:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid strong:where(&, & *) {
         /* Tamaño destacado para el nombre del módulo. */
         font-size: 1.05rem;
         /* Color blanco puro de máximo contraste. */
@@ -8293,7 +8293,7 @@
     }
 
     /* Descripción breve del módulo dentro de la tarjeta. */
-    .git-portal-main .course-module-grid p:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid p:where(&, & *) {
         /* Quita márgenes por defecto. */
         margin: 0;
         /* Dimensiona la descripción con la escala de lectura de las tarjetas del portal. */
@@ -8303,7 +8303,7 @@
     }
 
     /* Texto inferior de estado / progreso de la tarjeta. */
-    .git-portal-main .course-module-grid small:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid small:where(&, & *) {
         /* Color cian brillante legible sobre el fondo oscuro de la tarjeta. */
         color: #8be8ff;
         /* Peso seminegrita para distinguir el indicador de avance. */
@@ -8313,7 +8313,7 @@
     }
 
     /* La matriz comparte la geometría del catálogo de módulos, pero cada tarjeta contiene varios destinos. */
-    .git-portal-main .git-competency-grid:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-grid:where(&, & *) {
         /* Grid reparte todo el ancho sin depender de la longitud de los enlaces. */
         display: grid;
         /* Tres columnas cuando caben; min(100%, 280px) evita un mínimo mayor que el contenedor. */
@@ -8325,7 +8325,7 @@
     }
 
     /* La superficie replica las tarjetas de módulos sin anidar enlaces interactivos. */
-    .git-portal-main .git-competency-card:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-card:where(&, & *) {
         /* Flex apila cabecera, teoría, módulos y práctica. */
         display: flex;
         /* Mantiene el orden vertical de lectura. */
@@ -8351,14 +8351,14 @@
     }
 
     /* El borde interactivo se define una sola vez en course-background.css. */
-    .git-portal-main .git-competency-card h3:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-card h3:where(&, & *) {
         /* Elimina el margen nativo para alinear título y cápsula. */
         margin: 0;
         /* Repite la escala tipográfica de los módulos. */
         font-size: 1.05rem;
     }
 
-    .git-portal-main .git-competency-group h4:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-group h4:where(&, & *) {
         /* Deja una separación breve antes de los enlaces de la categoría. */
         margin: 0 0 6px;
         /* Distingue el rótulo del título de la tarjeta sin reducir demasiado la lectura. */
@@ -8367,7 +8367,7 @@
         color: var(--git-muted);
     }
 
-    .git-portal-main .git-competency-group ul:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-group ul:where(&, & *) {
         /* Elimina la sangría nativa; cada destino tiene su propia línea. */
         padding: 0;
         /* Evita márgenes de lista adicionales dentro de la tarjeta. */
@@ -8380,7 +8380,7 @@
         gap: 5px;
     }
 
-    .git-portal-main .git-competency-group a:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-group a:where(&, & *) {
         /* Cada enlace ocupa su fila para ofrecer un área de interacción clara. */
         display: block;
         /* Usa el mismo color de lectura que las descripciones de los módulos. */
@@ -8395,14 +8395,14 @@
         padding: 3px 0;
     }
 
-    .git-portal-main .git-competency-group a:is(:hover, :focus-visible):where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-group a:is(:hover, :focus-visible):where(&, & *) {
         /* El cian identifica el destino activo, como en el resto del portal. */
         color: #8be8ff;
         /* El fondo y el contorno de interacción sustituyen el subrayado. */
         text-decoration: none;
     }
 
-    .git-portal-main .git-competency-actions:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-actions:where(&, & *) {
         /* Absorbe el espacio libre vertical para alinear la práctica al pie de cada fila. */
         margin-top: auto;
         /* Separa los recursos prácticos de la teoría mediante un borde discreto. */
@@ -8411,14 +8411,14 @@
         padding-top: 12px;
     }
 
-    .git-portal-main .git-competency-actions ul:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-actions ul:where(&, & *) {
         /* Reparte accesos cortos en columnas iguales que se adaptan al ancho. */
         grid-template-columns: repeat(2, minmax(0, 1fr));
         /* Mantiene espacio horizontal y vertical entre destinos. */
         gap: 6px;
     }
 
-    .git-portal-main .git-competency-actions a:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-actions a:where(&, & *) {
         /* Conserva el tamaño exterior de cada acceso incluyendo borde y relleno. */
         box-sizing: border-box;
         /* Da a los accesos prácticos la forma de enlace secundario del portal. */
@@ -8434,12 +8434,12 @@
     }
 
     /* Interacción exclusiva de los destinos de la matriz de competencias. */
-    .git-portal-main .git-competency-group a:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-group a:where(&, & *) {
         /* Suaviza solo los cambios de color y superficie, sin alterar las dimensiones de la fila. */
         transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
 
-    .git-portal-main .git-competency-group:not(.git-competency-actions) a:is(:hover, :focus-visible):where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-group:not(.git-competency-actions) a:is(:hover, :focus-visible):where(&, & *) {
         /* Resalta el destino de lectura con un fondo cian tenue. */
         background-color: rgba(103, 232, 249, .07);
         /* Redondea únicamente la superficie resaltada. */
@@ -8448,7 +8448,7 @@
         box-shadow: inset 0 0 0 1px rgba(103, 232, 249, .16);
     }
 
-    .git-portal-main .git-competency-actions a:is(:hover, :focus-visible):where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .git-competency-actions a:is(:hover, :focus-visible):where(&, & *) {
         /* Refuerza el contorno cian de cada botón sin cambiar su grosor. */
         border-color: rgba(103, 232, 249, .75);
         /* El fondo translúcido distingue el acceso activo sin ocultar la superficie oscura. */
@@ -8462,16 +8462,16 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .git-portal-main .git-competency-card:where(&, & *),
-        .git-portal-main .git-competency-card:where(&, & *)::before,
-        .git-portal-main .git-competency-group a:where(&, & *) {
+        :is(.git-portal-main, .academy-portal-main) .git-competency-card:where(&, & *),
+        :is(.git-portal-main, .academy-portal-main) .git-competency-card:where(&, & *)::before,
+        :is(.git-portal-main, .academy-portal-main) .git-competency-group a:where(&, & *) {
             /* Conserva todos los estados de interacción sin animaciones. */
             transition: none;
         }
     }
 
     /* Foco visible de teclado de alto contraste en toda la página del índice. */
-    .git-portal-main :is(a, button, summary):focus-visible:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) :is(a, button, summary):focus-visible:where(&, & *) {
         /* Contorno cian de 3 píxeles para navegación con Tab. */
         outline: 3px solid #67e8f9;
         /* Separa 3 píxeles el contorno respecto al borde del elemento. */
@@ -8479,14 +8479,14 @@
     }
 
     /* Homologación de tarjetas numeradas del índice de ejercicios con la cuadrícula de módulos. */
-    .git-portal-main .course-module-grid li:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid li:where(&, & *) {
         /* Deja margen superior al navegar por ancla desde Laboratorios (#ejercicio-XX). */
         scroll-margin-top: 1rem;
         /* Evita que una palabra o código largo ensanche la columna más allá del viewport móvil. */
         min-width: 0;
     }
 
-    .git-portal-main .course-module-grid li a.git-exercise-card:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid li a:is(.git-exercise-card, .academy-exercise-card):where(&, & *) {
         /* Organiza número + cabecera arriba, descripción al centro y pie al fondo. */
         display: grid;
         /* Columna compacta para el número y resto flexible para título y etiqueta de nivel. */
@@ -8499,7 +8499,7 @@
         row-gap: 10px;
     }
 
-    .git-portal-main .course-module-grid li a.git-exercise-card .git-guide-number:where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid li a:is(.git-exercise-card, .academy-exercise-card) .git-guide-number:where(&, & *) {
         /* Iguala tamaño, peso y color con el título del módulo para lectura continua. */
         font-size: 1.05rem;
         /* Peso negrita consistente con strong.git-card-title. */
@@ -8510,21 +8510,21 @@
         line-height: 1.3;
     }
 
-    .git-portal-main .course-module-grid li a.git-exercise-card :is(.git-card-description, small):where(&, & *) {
+    :is(.git-portal-main, .academy-portal-main) .course-module-grid li a:is(.git-exercise-card, .academy-exercise-card) :is(.git-card-description, .academy-card-description, small):where(&, & *) {
         /* Extiende descripción y pie a todo el ancho de la tarjeta. */
         grid-column: 1 / -1;
     }
 
     /* Respeta la preferencia de movimiento reducido del sistema operativo (H-044). */
     @media (prefers-reduced-motion: reduce) {
-        .git-portal-main .git-pill-btn:where(&, & *),
-        .git-portal-main .course-module-grid li a:where(&, & *) {
+        :is(.git-portal-main, .academy-portal-main) :is(.git-pill-btn, .academy-pill-btn):where(&, & *),
+        :is(.git-portal-main, .academy-portal-main) .course-module-grid li a:where(&, & *) {
             /* Desactiva transiciones animadas para usuarios sensibles al movimiento. */
             transition: none;
         }
 
-        .git-portal-main .git-pill-btn:hover:where(&, & *),
-        .git-portal-main .course-module-grid li a:hover:where(&, & *) {
+        :is(.git-portal-main, .academy-portal-main) :is(.git-pill-btn, .academy-pill-btn):hover:where(&, & *),
+        :is(.git-portal-main, .academy-portal-main) .course-module-grid li a:hover:where(&, & *) {
             /* Evita desplazamientos verticales en hover cuando se prefiere movimiento reducido. */
             transform: none;
         }
@@ -8532,9 +8532,9 @@
 
     /* Ajuste móvil para asegurar 1 columna limpia sin desbordamientos a 320 px. */
     @media (max-width: 600px) {
-        .git-portal-main .course-module-grid:where(&, & *),
-        .git-portal-main .git-competency-grid:where(&, & *),
-        .git-route-grid:where(&, & *) {
+        :is(.git-portal-main, .academy-portal-main) .course-module-grid:where(&, & *),
+        :is(.git-portal-main, .academy-portal-main) .git-competency-grid:where(&, & *),
+        :is(.git-route-grid, .academy-route-grid):where(&, & *) {
             /* Fuerza una sola columna sin desbordar por contenido ancho en pantallas estrechas. */
             grid-template-columns: minmax(0, 1fr);
         }
@@ -8650,7 +8650,7 @@
         box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); /* Mantiene la elevación suave del portal. */
     }
 
-    .lab-page .git-card-label:where(&, & *) {
+    .lab-page :is(.git-card-label, .academy-card-label):where(&, & *) {
         font-family: var(--git-label-font); /* Asegura Outfit incluso dentro de barras heredadas de módulos. */
         color: #d8b4fe; /* Mantiene el contorno y texto violeta de la tarjeta de referencia. */
         background: transparent; /* Evita rellenos opacos heredados de insignias de módulos. */
@@ -8683,7 +8683,7 @@
         margin-block-start: 1rem; /* Separa las acciones del párrafo introductorio de la portada. */
     }
 
-    .lab-page .jr-hero .git-card-description:where(&, & *) {
+    .lab-page .jr-hero :is(.git-card-description, .academy-card-description):where(&, & *) {
         color: #94a3b8; /* Iguala el gris azulado de la descripción del portal frente al panel oscuro. */
     }
 
@@ -8757,7 +8757,7 @@
         border-color: rgba(251, 146, 60, .36); /* Delimita las tarjetas principales con un naranja discreto. */
         background: linear-gradient(135deg, rgba(251, 146, 60, .07), transparent 60%), #111827; /* Conserva la superficie oscura con un matiz cálido. */
     }
-    .lab-page .git-card-label:where(&, & *) {
+    .lab-page :is(.git-card-label, .academy-card-label):where(&, & *) {
         color: #fb923c; /* Vincula las cápsulas del laboratorio con el color de Git. */
     }
     .lab-page .lab-index ul:where(&, & *) {
@@ -10319,7 +10319,7 @@
 
     /* Piloto de interfaz de ejercicios: inspirado en enunciado, práctica y resultado de JavaScript.
        Se activa solo con git-exercise-ui; las clases internas de cada simulador se mantienen. */
-    .git-exercise-ui:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
         --exercise-accent: #f05032; /* Identidad coral de Git, independiente de aciertos y errores. */
         --exercise-line: rgba(240, 80, 50, .28); /* Borde tenue de tarjetas y ayudas. */
         --exercise-panel: #101827; /* Superficie oscura neutra para leer código y texto. */
@@ -10328,17 +10328,17 @@
 
         font-family: "Outfit", system-ui, sans-serif; /* Reutiliza la fuente local y ofrece alternativas offline. */
     }
-    .git-exercise-ui main:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main:where(&, & *) {
         min-width: 0; /* Permite que la vista se reduzca sin desbordar por su contenido. */
         box-sizing: border-box; /* Incluye bordes y relleno en el ancho disponible. */
     }
-    .git-exercise-ui main h1:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main h1:where(&, & *) {
         text-align: left; /* Conserva el encabezado alineado a la izquierda de los ejercicios JS. */
         font-size: clamp(1.65rem, 3vw, 2.25rem); /* Ajusta la jerarquía a móvil y escritorio. */
         line-height: 1.2; /* Mantiene legibles los títulos de varias líneas. */
         overflow-wrap: anywhere; /* Evita que nombres largos provoquen scroll horizontal. */
     }
-    .git-exercise-ui main :is(.hero-badge, .badge, .git-exercise-badge):where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main :is(.hero-badge, .badge, .git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         display: inline-block; /* Ajusta la insignia a su contenido. */
         max-width: 100%; /* Permite envolver textos extensos en móvil. */
         box-sizing: border-box; /* Incluye el relleno dentro del ancho máximo. */
@@ -10349,7 +10349,7 @@
         color: #ffab91; /* Coral claro para mantener contraste sobre fondo oscuro. */
         font-family: var(--git-label-font); /* Comparte Outfit con las cápsulas de nivel. */
     }
-    .git-exercise-ui main > section[aria-labelledby="reto-autonomo"]:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > section[aria-labelledby="reto-autonomo"]:where(&, & *) {
         margin-block: 1.4rem; /* Separa la práctica real del simulador anterior. */
         padding: clamp(1rem, 3vw, 1.5rem); /* Mantiene comodidad de lectura en diferentes anchos. */
         background: var(--exercise-panel); /* Tarjeta diferenciada de evidencia manual. */
@@ -10358,36 +10358,36 @@
         border-radius: 16px; /* Conserva las esquinas de las tarjetas JS. */
         overflow-wrap: anywhere; /* Evita desbordamientos de comandos largos. */
     }
-    .git-exercise-ui main > section[aria-labelledby="reto-autonomo"] h2:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > section[aria-labelledby="reto-autonomo"] h2:where(&, & *) {
         margin-top: 0; /* El título comienza en la parte superior de la tarjeta. */
         color: #ffab91; /* Distingue la fase autónoma sin confundirla con un error. */
     }
-    .git-exercise-ui main > details:where(&, & *),
-    .git-exercise-ui main > section[aria-labelledby="reto-autonomo"] details:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > details:where(&, & *),
+    :is(.git-exercise-ui, .academy-practice-ui) main > section[aria-labelledby="reto-autonomo"] details:where(&, & *) {
         margin-block: .65rem; /* Separa las ayudas para facilitar su selección. */
         padding: .75rem 1rem; /* Amplía el área interactiva de las ayudas. */
         border: 1px solid var(--exercise-line); /* Presenta cada pista como un panel plegable. */
         border-radius: 12px; /* Mantiene coherencia con las tarjetas principales. */
         background: rgba(255, 255, 255, .035); /* Aporta separación sin ocultar el fondo. */
     }
-    .git-exercise-ui main summary:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main summary:where(&, & *) {
         cursor: pointer; /* Comunica que la ayuda se puede desplegar. */
     }
-    .git-exercise-ui :is(a, button, summary, input, select, textarea):focus-visible:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(a, button, summary, input, select, textarea):focus-visible:where(&, & *) {
         outline: 3px solid #67e8f9; /* Usa cian de alto contraste para el foco, no para el estado de éxito. */
         outline-offset: 3px; /* Separa el contorno del borde del control. */
     }
-    .git-exercise-ui .ej-hud:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) .ej-hud:where(&, & *) {
         max-width: calc(100% - 32px); /* Evita que una barra larga salga de la ventana. */
         box-sizing: border-box; /* Incluye el relleno y borde en el ancho máximo. */
     }
     @media (max-width: 700px) {
-        .git-exercise-ui .ej-hud:where(&, & *) {
+        :is(.git-exercise-ui, .academy-practice-ui) .ej-hud:where(&, & *) {
             max-width: none; /* La barra móvil fluye normalmente al pie de la página. */
         }
     }
     @media (prefers-reduced-motion: reduce) {
-        .git-exercise-ui .ej-hud-btn:where(&, & *) {
+        :is(.git-exercise-ui, .academy-practice-ui) .ej-hud-btn:where(&, & *) {
             transition: none; /* Respeta la preferencia de movimiento reducido. */
         }
     }
@@ -10395,7 +10395,7 @@
     /* Modelo de referencia: JS Junior 09, Inscripción de Materias.
        Cabecera independiente, tarjetas de enunciado y práctica, y acento coral Git.
        Los selectores no alteran el diseño interno de terminales, diffs ni gráficos. */
-    body.git-exercise-ui:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
         --exercise-accent: #f05032; /* Sustituye el amarillo JS por coral Git. */
         --exercise-line: rgba(240,80,50,.32); /* Equivale al borde neón suave de JS 09. */
         --exercise-panel: rgba(20,16,20,.88); /* Traslada el cristal oscuro cálido al acento Git. */
@@ -10406,12 +10406,12 @@
 
         color: var(--exercise-ink); /* Contraste para instrucciones y etiquetas. */
     }
-    body.git-exercise-ui main:is(.wrap,.git-practice):where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main:is(.wrap,.git-practice):where(&, & *) {
         width: min(100%, 75rem); /* Ancho máximo de 1200 px, como la inscripción de materias. */
         max-width: 75rem; /* Evita que las fichas simples queden más estrechas que el modelo. */
         margin: 24px auto; /* Centra el área de trabajo con aire exterior. */
     }
-    body.git-exercise-ui main.git-practice:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main.git-practice:where(&, & *) {
         background: transparent; /* Las tarjetas se separan en vez de quedar dentro de una gran tarjeta. */
         border: 0; /* Retira el borde exterior redundante. */
         box-shadow: none; /* La profundidad se concentra en cada tarjeta. */
@@ -10419,20 +10419,20 @@
         padding: 0; /* Cada tarjeta administra su propio relleno. */
         width: min(calc(100% - 2rem), 75rem); /* Reserva margen lateral en páginas sin padding de body. */
     }
-    .git-exercise-ui .git-exercise-header:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header):where(&, & *) {
         margin: 0 0 18px; /* Separa el título de las tarjetas, igual que JS 09. */
         text-align: left; /* Mantiene el encabezado alineado con el enunciado. */
     }
-    .git-exercise-ui .git-exercise-header h1:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) h1:where(&, & *) {
         margin: 10px 0 0; /* Sitúa el título inmediatamente debajo de la insignia. */
         color: #fff7f4; /* Blanco cálido como variante del blanco cálido JS. */
         font-size: clamp(1.65rem,3vw,2.25rem); /* Conserva la escala del modelo. */
         font-weight: 800; /* Jerarquía fuerte de título. */
     }
-    .git-exercise-ui main :is(.hero-badge,.badge,.git-exercise-badge)[hidden]:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main :is(.hero-badge,.badge,.git-exercise-badge, .academy-exercise-badge)[hidden]:where(&, & *) {
         display: none; /* La insignia original queda oculta si se trasladó su texto. */
     }
-    .git-exercise-ui main :is(.git-exercise-intro, .git-practice > section, .wrap > .card, .wrap > .grid > .card, .git-practice > form):where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main :is(.git-exercise-intro, .git-practice > section, .wrap > .card, .wrap > .grid > .card, .git-practice > form):where(&, & *) {
         background: var(--exercise-panel); /* Tarjeta glassmorphism de JS 09 con matiz coral. */
         border: 1px solid var(--exercise-line); /* Delimita enunciado, actividad y entrega. */
         border-radius: 16px; /* Reproduce el radio del tema neón JS. */
@@ -10442,82 +10442,82 @@
         backdrop-filter: blur(12px); /* Conserva el efecto de cristal del modelo. */
         min-width: 0; /* Evita desbordamientos en columnas de simuladores. */
     }
-    .git-exercise-ui .git-exercise-intro p:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) .git-exercise-intro p:where(&, & *) {
         margin: 0 0 10px; /* Separa instrucciones igual que los párrafos del enunciado JS. */
         line-height: 1.7; /* Facilita leer el contexto antes de practicar. */
     }
-    .git-exercise-ui .git-exercise-intro p:last-child:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) .git-exercise-intro p:last-child:where(&, & *) {
         margin-bottom: 0; /* El último párrafo no agrega espacio redundante. */
     }
-    .git-exercise-ui main.git-practice fieldset:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice fieldset:where(&, & *) {
         background: transparent; /* Evita una tarjeta completa dentro de otra tarjeta. */
         border-color: rgba(255,255,255,.12); /* Distingue las preguntas sin saturar el coral. */
         min-width: 0; /* Permite que los controles se adapten a pantallas estrechas. */
     }
-    .git-exercise-ui main.git-practice :is(input:not([type=checkbox]):not([type=radio]),select,textarea):where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice :is(input:not([type=checkbox]):not([type=radio]),select,textarea):where(&, & *) {
         max-width: 100%; /* No excede el ancho del panel de práctica. */
         border-radius: 10px; /* Coincide con los campos de JS 09. */
         padding: 12px 15px; /* Área de edición cómoda. */
         background: #0b080b; /* Fondo profundo del formulario. */
     }
-    .git-exercise-ui main.git-practice form > button:not([type=button]):where(&, & *),
-    .git-exercise-ui main .btn.primary:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice form > button:not([type=button]):where(&, & *),
+    :is(.git-exercise-ui, .academy-practice-ui) main .btn.primary:where(&, & *) {
         background: linear-gradient(135deg,#f05032,#fb923c); /* Reemplaza el degradado amarillo por coral y naranja. */
         color: #140906; /* Asegura contraste sobre el acento luminoso. */
         border-radius: 12px; /* Conserva el botón principal de JS 09. */
         padding: 12px 25px; /* Mantiene el tamaño táctil del modelo. */
         font-weight: 700; /* Distingue la acción principal. */
     }
-    .git-exercise-ui main.git-practice form > button[type=button]:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice form > button[type=button]:where(&, & *) {
         background: rgba(255,255,255,.06); /* Reserva el acento sólido para comprobar. */
         color: var(--exercise-ink); /* Acción secundaria legible. */
         border: 1px solid var(--exercise-line); /* Enmarca la acción de reinicio. */
     }
     @media (prefers-reduced-motion: reduce) {
-        .git-exercise-ui main :is(button, .card):where(&, & *) {
+        :is(.git-exercise-ui, .academy-practice-ui) main :is(button, .card):where(&, & *) {
             transition: none; /* Reduce movimiento decorativo sin alterar la funcionalidad. */
         }
     }
 
     /* Ajustes de coherencia con JS 09: misma superficie, separación y lectura en todos los formatos. */
-    body.git-exercise-ui:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
 
         font-family: var(--git-label-font, system-ui, sans-serif); /* Usa el archivo Outfit local en todas las fichas. */
     }
-    .git-exercise-ui .glow:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) .glow:where(&, & *) {
         display: none; /* Evita superponer los orbes antiguos sobre el nuevo fondo compartido. */
     }
-    .git-exercise-ui .git-exercise-header .git-exercise-badge:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) :is(.git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         margin-bottom: 0; /* Mantiene la misma distancia entre insignia y título. */
         color: #ffab91; /* Identifica Git con coral claro, no con color de error. */
     }
-    .git-exercise-ui main.git-practice > h2:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > h2:where(&, & *) {
         margin-block: 24px 10px; /* Distingue el encabezado de práctica de la tarjeta de enunciado. */
     }
-    .git-exercise-ui main.git-practice > section > h2:first-child:where(&, & *),
-    .git-exercise-ui main > section[aria-labelledby="reto-autonomo"] > h2:first-child:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > section > h2:first-child:where(&, & *),
+    :is(.git-exercise-ui, .academy-practice-ui) main > section[aria-labelledby="reto-autonomo"] > h2:first-child:where(&, & *) {
         margin-top: 0; /* Alinea cada título con el comienzo de su tarjeta. */
         color: #fff7f4; /* Mantiene el mismo contraste cálido del encabezado. */
     }
-    .git-exercise-ui main.git-practice > form fieldset:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form fieldset:where(&, & *) {
         padding: 12px 0 16px; /* Evita el aspecto de tarjeta anidada en cada pregunta. */
         border: 0; /* Separa preguntas mediante una línea inferior en lugar de múltiples cajas. */
         border-bottom: 1px solid rgba(255,255,255,.12); /* Conserva una separación visual discreta. */
         border-radius: 0; /* Las esquinas redondeadas pertenecen a la tarjeta principal. */
     }
-    .git-exercise-ui main.git-practice > form legend:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form legend:where(&, & *) {
         padding: 0; /* Alinea las preguntas con los campos del formulario. */
         max-width: 100%; /* Evita que una pregunta larga ensanche la tarjeta. */
         white-space: normal; /* Permite dividir el texto en varias líneas. */
     }
-    .git-exercise-ui main.git-practice > form :is(select, input[type="text"], input[type="number"]):where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form :is(select, input[type="text"], input[type="number"]):where(&, & *) {
         width: min(100%, 640px); /* Reproduce el ancho de formulario de JS 09 sin desbordar. */
         box-sizing: border-box; /* Incluye relleno y borde en ese ancho. */
     }
-    .git-exercise-ui main.git-practice > form > button:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form > button:where(&, & *) {
         min-height: 44px; /* Proporciona un área de acción cómoda también con pantalla táctil. */
     }
-    .git-exercise-ui > details.wrap:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) > details.wrap:where(&, & *) {
         width: min(100%, 75rem); /* Alinea las soluciones externas con el área principal. */
         margin: 16px auto; /* Separa la solución de la práctica. */
         padding: 16px 22px; /* Igual relleno que las tarjetas de ayuda. */
@@ -10527,16 +10527,16 @@
         border-radius: 16px; /* Conserva el radio de JS 09. */
     }
     @media (max-width: 700px) {
-        body.git-exercise-ui main:is(.wrap,.git-practice):where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui) main:is(.wrap,.git-practice):where(&, & *) {
             margin-block: 16px; /* Reduce el espacio vacío en móvil. */
         }
-        .git-exercise-ui main.git-practice > form > button:where(&, & *) {
+        :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form > button:where(&, & *) {
             max-width: 100%; /* Mantiene los botones dentro del formulario. */
         }
     }
 
     /* Cabecera uniforme de los 22 ejercicios, con el mismo orden que JavaScript Junior 09. */
-    .git-exercise-ui .git-exercise-header .git-exercise-badge:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) :is(.git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         display: inline-block; /* La insignia ocupa únicamente el ancho de su texto. */
         margin: 0 0 12px; /* Separa el contexto del título, como en JavaScript. */
         padding: 5px 14px; /* Conserva las dimensiones de la píldora de referencia. */
@@ -10546,7 +10546,7 @@
         color: #ffab91; /* Garantiza lectura de la insignia sobre fondo oscuro. */
         background: rgba(240,80,50,.14); /* Reproduce el tinte translúcido del modelo. */
     }
-    .git-exercise-ui .git-exercise-header h1:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) h1:where(&, & *) {
         margin: 0; /* Elimina separaciones diferentes entre títulos originales. */
         font-size: clamp(1.65rem,3vw,2.25rem); /* Usa la misma escala que js-hero-header. */
         font-weight: 800; /* Mantiene la jerarquía tipográfica del modelo. */
@@ -10555,7 +10555,7 @@
         line-height: 1.2; /* Permite títulos de varias líneas en pantallas pequeñas. */
         text-shadow: none; /* Conserva el acabado limpio de la cabecera JavaScript. */
     }
-    .git-exercise-ui .git-exercise-header .git-exercise-description:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) :is(.git-exercise-description, .academy-practice-description):where(&, & *) {
         color: #d4c5c0; /* Neutro cálido legible, equivalente al subtítulo de JavaScript. */
         font-size: .96rem; /* Mantiene la escala exacta de js-hero-sub. */
         line-height: 1.55; /* Separa cómodamente las líneas de descripción. */
@@ -10565,7 +10565,7 @@
 
 
     /* Menú superior idéntico para fichas simples y simuladores, independiente del HUD inferior. */
-    body.git-exercise-ui main nav.git-exercise-menu:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
         display: flex; /* Alinea los tres destinos en una fila flexible. */
         flex-wrap: wrap; /* Permite varias filas en pantallas estrechas. */
         gap: .6rem; /* Mantiene la misma separación entre botones. */
@@ -10573,7 +10573,7 @@
         padding: 0 0 1rem; /* Separa visualmente navegación y título. */
         border-bottom: 1px solid rgba(255,255,255,.14); /* Delimita la región sin añadir otra tarjeta. */
     }
-    body.git-exercise-ui main nav.git-exercise-menu a:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main nav:is(.git-exercise-menu, .academy-practice-menu) a:where(&, & *) {
         display: inline-flex; /* Centra icono y texto dentro de cada destino. */
         align-items: center; /* Alinea verticalmente el icono y el texto. */
         gap: .4rem; /* Separa el icono de la etiqueta del botón. */
@@ -10588,7 +10588,7 @@
         text-decoration: none; /* Presenta enlaces como controles de navegación. */
         transition: border-color .2s ease, background .2s ease, transform .2s ease; /* Suaviza el estado hover igual que el banner principal. */
     }
-    body.git-exercise-ui main nav.git-exercise-menu a:hover:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main nav:is(.git-exercise-menu, .academy-practice-menu) a:hover:where(&, & *) {
         border-color: #f05032; /* Resalta el destino en coral Git. */
         background: rgba(240,80,50,.16); /* Añade un tinte suave al pasar el puntero. */
         transform: translateY(-1px); /* Eleva levemente el botón para feedback táctil. */
@@ -10597,7 +10597,7 @@
     /* Ritmo exterior común: 22 ejercicios y tres evaluaciones.
        El margen superior pertenece únicamente al body; los contenedores no lo acumulan.
        Las cuadrículas internas de los simuladores conservan su distribución. */
-    body.git-exercise-ui:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
         --exercise-page-top: 24px; /* Distancia desde la ventana hasta el menú superior en escritorio. */
         --exercise-page-side: 24px; /* Margen lateral simétrico para todas las fichas. */
         --exercise-page-bottom: 104px; /* Reserva espacio para la navegación flotante inferior. */
@@ -10608,7 +10608,7 @@
         padding: var(--exercise-page-top) var(--exercise-page-side) var(--exercise-page-bottom); /* Una sola fuente de espaciado exterior. */
         min-height: 100vh; /* El fondo cubre toda la ventana sin sumar el relleno a su altura mínima. */
     }
-    body.git-exercise-ui > main:is(.wrap, .git-practice):where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main:is(.wrap, .git-practice):where(&, & *) {
         box-sizing: border-box; /* Calcula el ancho con el mismo modelo de caja en ambas familias. */
         width: 100%; /* Usa todo el ancho interior del body, sin descontar otra vez sus márgenes. */
         max-width: 75rem; /* Conserva el límite común de 1200 px. */
@@ -10616,11 +10616,11 @@
         padding: 0; /* Evita relleno adicional en la raíz de las fichas. */
         display: flow-root; /* Neutraliza el grid exterior de ciertos simuladores y evita colapso de márgenes. */
     }
-    body.git-exercise-ui > main > nav.git-exercise-menu:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
         margin: 0 0 var(--exercise-section-gap); /* Conserva separación si alguna vista deja el menú fuera de la cabecera. */
         padding: 0 0 16px; /* Reserva distancia entre los botones y el divisor cuando el menú es externo. */
     }
-    body.git-exercise-ui > main > .git-exercise-header:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header):where(&, & *) {
         display: grid; /* Organiza insignia a la izquierda, navegación a la derecha y título abajo. */
         grid-template-columns: auto minmax(0, 1fr); /* Ajusta la insignia al texto y cede el resto a la botonera superior. */
         align-items: center; /* Alinea verticalmente la insignia y los botones superiores. */
@@ -10633,7 +10633,7 @@
         box-shadow: 0 0 24px rgba(240, 80, 50, .08), 0 12px 32px rgba(0, 0, 0, .45); /* Conserva profundidad y halo tenue. */
         backdrop-filter: blur(12px); /* Mantiene el efecto cristal coherente con las demás tarjetas. */
     }
-    body.git-exercise-ui > main > .git-exercise-header > nav.git-exercise-menu:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
         grid-column: 2; /* Ubica la barra de botones en la columna derecha del banner. */
         grid-row: 1; /* Coloca los botones en la fila superior junto a la insignia. */
         justify-self: end; /* Alinea los botones de navegación al borde derecho del banner. */
@@ -10642,64 +10642,64 @@
         padding: 0; /* Elimina el relleno inferior heredado del menú independiente. */
         border: 0; /* Retira la línea divisoria porque el banner ya delimita el bloque. */
     }
-    body.git-exercise-ui > main > .git-exercise-header > .git-exercise-badge:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > :is(.git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         grid-column: 1; /* Ubica la insignia identificativa en la esquina superior izquierda. */
         grid-row: 1; /* Comparte la fila superior con los botones de navegación. */
         justify-self: start; /* Ajusta la cápsula exactamente a su contenido sin estirarla. */
         margin: 0; /* El espaciado respecto al título lo controla el gap del grid. */
         vertical-align: top; /* Evita diferencias por el descenso de la línea base. */
     }
-    body.git-exercise-ui > main > .git-exercise-header > h1:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > h1:where(&, & *) {
         grid-column: 1 / -1; /* Extiende el título principal a todo el ancho del banner debajo de la barra superior. */
         margin: 4px 0 0; /* Deja un respiro sutil debajo de la fila superior. */
     }
-    body.git-exercise-ui > main > .git-exercise-header > .git-exercise-description:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > :is(.git-exercise-description, .academy-practice-description):where(&, & *) {
         grid-column: 1 / -1; /* Extiende la descripción del ejercicio a todo el ancho del banner. */
         margin: 0; /* Usa el gap vertical del grid para mantener distancia uniforme con el título. */
     }
-    body.git-exercise-ui > main > :is(section, form, details, .card, .grid):where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(section, form, details, .card, .grid):where(&, & *) {
         margin-block: var(--exercise-section-gap) 0; /* Establece un solo espacio entre paneles consecutivos. */
     }
-    body.git-exercise-ui > main > .git-exercise-header + :is(section, form, details, .card, .grid):where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) + :is(section, form, details, .card, .grid):where(&, & *) {
         margin-top: var(--exercise-section-gap); /* Separa el banner oscuro de la primera tarjeta igual que en los índices. */
     }
-    body.git-exercise-ui > main > :is(section, form, .card):where(&, & *),
-    body.git-exercise-ui > main > .grid > .card:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(section, form, .card):where(&, & *),
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > .grid > .card:where(&, & *) {
         padding: var(--exercise-card-padding); /* Las tarjetas comparten relleno sin modificar sus controles internos. */
     }
-    body.git-exercise-ui > main > .grid > .card:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > .grid > .card:where(&, & *) {
         margin-block: 0; /* La separación de columnas depende del gap propio de la cuadrícula. */
     }
-    body.git-exercise-ui > details.wrap:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > details.wrap:where(&, & *) {
         width: 100%; /* Alinea soluciones externas con el contenido principal. */
         max-width: 75rem; /* Respeta el mismo ancho máximo. */
         margin: var(--exercise-section-gap) auto 0; /* Aplica el mismo ritmo a la solución externa. */
         padding: var(--exercise-card-padding); /* Conserva el relleno de las tarjetas. */
     }
     @media (max-width: 700px) {
-        body.git-exercise-ui:where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
             --exercise-page-top: 16px; /* La distancia superior es idéntica en todas las fichas móviles. */
             --exercise-page-side: 16px; /* Mantiene márgenes laterales cómodos en móvil. */
             --exercise-page-bottom: 16px; /* El HUD deja de flotar y no necesita espacio reservado. */
             --exercise-section-gap: 16px; /* Reduce el espacio vertical sin alterar el orden de lectura. */
         }
-        body.git-exercise-ui > main > .git-exercise-header:where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header):where(&, & *) {
             grid-template-columns: 1fr; /* Apila insignia, navegación y título en una sola columna en móvil. */
         }
-        body.git-exercise-ui > main > .git-exercise-header > nav.git-exercise-menu:where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
             grid-column: 1; /* Coloca los botones debajo de la insignia en pantallas estrechas. */
             grid-row: 2; /* Ubica la botonera entre la insignia y el título principal. */
             justify-self: start; /* Alinea los botones a la izquierda en móvil. */
             justify-content: flex-start; /* Mantiene orden de lectura natural de izquierda a derecha. */
         }
-        body.git-exercise-ui > .ej-hud:where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui) > .ej-hud:where(&, & *) {
             margin: var(--exercise-section-gap) 0 0; /* Alinea la navegación inferior con los bordes del contenido. */
         }
     }
 
 
     /* Transición explícita entre cursos, independiente del controlador de navegación. */
-    .git-exercise-ui main > .git-assessment-next:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > :is(.git-assessment-next, .academy-assessment-next):where(&, & *) {
         display: flex; /* Alinea los destinos anterior y siguiente. */
         flex-wrap: wrap; /* Permite una segunda fila en móvil. */
         justify-content: space-between; /* Separa retorno y continuación. */
@@ -10708,12 +10708,12 @@
         padding: 0; /* Evita heredar el divisor del menú superior. */
         border: 0; /* El pie de navegación no necesita línea adicional. */
     }
-    .git-exercise-ui main > .git-assessment-next a:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > :is(.git-assessment-next, .academy-assessment-next) a:where(&, & *) {
         display: inline-flex; /* Centra la etiqueta del enlace. */
         align-items: center; /* Mantiene alineación vertical. */
         min-height: 44px; /* Facilita el acceso táctil. */
     }
-    .git-exercise-ui main > .git-assessment-next a.git-assessment-next-primary:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > :is(.git-assessment-next, .academy-assessment-next) a:is(.git-assessment-next-primary, .academy-assessment-next-primary):where(&, & *) {
         background: linear-gradient(135deg,#f05032,#fb923c); /* Acento Git de la acción de avance. */
         color: #140906; /* Contraste oscuro sobre el degradado. */
         font-weight: 700; /* Distingue el siguiente paso. */
@@ -11172,7 +11172,7 @@
 :where([data-academy-view~="module"], [data-academy-view~="module-01"], [data-academy-view~="module-02"], [data-academy-view~="exercise-index"], [data-academy-view~="assessment-compact"], [data-academy-view~="project-index"], [data-academy-view~="exercise-11"], [data-academy-view~="exercise-15"]) {
     /* Cápsulas identificativas de la academia: misma geometría y tipografía, color heredado de cada categoría. */
 
-    :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
+    :is(.tag, .badge, .course-level, .card-tag, .hero-badge, .nav-badge, .brand-badge, .jr-hero-badge, .git-card-label, .academy-card-label, .git-badge, .academy-badge, .git-index-badge, .git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         font-family: "Outfit", system-ui, sans-serif !important; /* Mantiene la misma tipografía incluso ante reglas antiguas monoespaciadas. */
         font-size: .85rem !important; /* Repite el tamaño de Avanzado. */
         font-weight: 500 !important; /* Conserva el peso medio. */
@@ -11545,12 +11545,12 @@
     }
 
     /* Selecciona controles y tarjetas interactivas, excluyendo estados de evaluación y etiquetas de nivel. */
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span):where(&, & *) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span):where(&, & *) {
         border: 1px solid var(--academy-edge) !important; /* Reserva exactamente un píxel para evitar saltos en hover. */
     }
 
     /* El degradado recorre el perímetro con tonos de una sola familia tecnológica. */
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
         border-color: transparent !important; /* Permite que la capa inferior dibuje el contorno sin aumentar el grosor. */
         background: linear-gradient(var(--academy-surface), var(--academy-surface)) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-light), var(--academy-accent)) border-box !important; /* Conserva el interior oscuro y anima exclusivamente el perímetro. */
         color: #f8fafc; /* Mantiene el texto legible sobre el interior oscuro. */
@@ -11578,7 +11578,7 @@
 
 
     @media (prefers-reduced-motion: reduce) {
-        html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
+        html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
             animation: none; /* Conserva el contorno degradado estático cuando se solicita menos movimiento. */
         }
     }
@@ -12896,12 +12896,12 @@
     }
 
     /* Selecciona controles y tarjetas interactivas, excluyendo estados de evaluación y etiquetas de nivel. */
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span):where(&, & *) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump], .git-guide-stats span):where(&, & *) {
         border: 1px solid var(--academy-edge) !important; /* Reserva exactamente un píxel para evitar saltos en hover. */
     }
 
     /* El degradado recorre el perímetro con tonos de una sola familia tecnológica. */
-    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
+    html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
         border-color: transparent !important; /* Permite que la capa inferior dibuje el contorno sin aumentar el grosor. */
         background: linear-gradient(var(--academy-surface), var(--academy-surface)) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent), var(--academy-light), var(--academy-border-light), var(--academy-light), var(--academy-accent)) border-box !important; /* Conserva el interior oscuro y anima exclusivamente el perímetro. */
         color: #f8fafc; /* Mantiene el texto legible sobre el interior oscuro. */
@@ -12929,7 +12929,7 @@
 
 
     @media (prefers-reduced-motion: reduce) {
-        html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
+        html:root:root body :is(.course-module-grid li > a, .course-activity-list li > a, .git-competency-card, .git-pill-btn, .academy-pill-btn, .git-resume-btn, .git-competency-actions a, .git-guide-levels a, .git-guide-evaluation a, #evaluacion a, .git-practice > nav a, .git-exercise-menu, .academy-practice-menu a, .jr-top-nav a, .jr-nav-link, .jr-slide-btn:not(:disabled):not(.active), .jr-md-toggle, .jr-slides-apuntes, .nav-btn, .ctrl-btn, .preset-btn, .file-card, .doc-item:not(.active), .btn:not(.primary), .hero-card[data-jump]):is(:hover, :focus-visible, :focus-within):where(&, & *) {
             animation: none; /* Conserva el contorno degradado estático cuando se solicita menos movimiento. */
         }
     }
@@ -13402,7 +13402,7 @@
     }
 
     /* Alias de cabecera y tarjeta hacia las clases compartidas de las reglas compartidas de tarjetas. */
-    .git-card-heading:where(&, & *) {
+    :is(.git-card-heading, .academy-card-heading):where(&, & *) {
         display: flex; /* Coloca el título a la izquierda y la cápsula a la derecha. */
         flex-wrap: wrap; /* Conserva el título y la etiqueta completos cuando la fila es estrecha. */
         justify-content: space-between; /* Lleva la cápsula al borde derecho sin fijar el ancho del título. */
@@ -13410,19 +13410,19 @@
         gap: .5rem; /* Separa título y cápsula tanto en fila como al envolver. */
     }
 
-    .git-card-title:where(&, & *) {
+    :is(.git-card-title, .academy-card-title):where(&, & *) {
         font-family: var(--git-label-font); /* Aplica la tipografía unificada. */
         font-weight: 700; /* Resalta el nombre del recurso frente a la descripción. */
         color: #fff; /* Contraste alto sobre superficie oscura. */
     }
 
-    .git-card-heading > .git-card-title:where(&, & *) {
+    :is(.git-card-heading, .academy-card-heading) > :is(.git-card-title, .academy-card-title):where(&, & *) {
         flex: 1 1 8rem; /* Permite crecer y encoger evitando desbordar en móviles. */
         min-inline-size: 0; /* Habilita ajuste de palabras largas en flexbox. */
         overflow-wrap: anywhere; /* Evita cortes horizontales en nombres extensos. */
     }
 
-    .git-card-icon:where(&, & *) {
+    :is(.git-card-icon, .academy-card-icon):where(&, & *) {
         display: inline-block; /* Mantiene el icono tecnológico en línea con el título. */
         inline-size: 1em; /* Escala proporcionalmente al tamaño del título. */
         block-size: 1em; /* Conserva relación cuadrada 1:1. */
@@ -13430,13 +13430,13 @@
         margin-inline-end: .28em; /* Separa el icono del texto siguiente. */
     }
 
-    .git-card-description:where(&, & *) {
+    :is(.git-card-description, .academy-card-description):where(&, & *) {
         font-family: var(--git-label-font); /* Mantiene coherencia tipográfica con la cabecera. */
         color: #94a3b8; /* Gris azulado legible sobre fondo oscuro. */
     }
 
     /* Cápsulas de Git con la misma geometría y borde que las reglas compartidas de tarjetas. */
-    :is(.git-card-label, .git-badge, .git-index-badge, .git-exercise-badge):where(&, & *) {
+    :is(.git-card-label, .academy-card-label, .git-badge, .academy-badge, .git-index-badge, .git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         display: inline-block; /* Ajusta el contorno exactamente al texto. */
         flex: 0 0 auto; /* Mantiene tamaño compacto sin estirarse. */
         font-family: var(--git-label-font) !important; /* Garantiza Outfit local en todas las insignias. */
@@ -13456,15 +13456,15 @@
         color: var(--tech-accent-2, #fb923c); /* Color coral/ámbar por defecto cuando no hay nivel asignado. */
     }
 
-    :is(.git-card-label, .git-exercise-badge)[data-level="fundamentos"]:where(&, & *) {
+    :is(.git-card-label, .academy-card-label, .git-exercise-badge, .academy-exercise-badge)[data-level="fundamentos"]:where(&, & *) {
         color: var(--level-fundamentos, #86efac) !important; /* Verde claro para Fundamentos. */
     }
 
-    :is(.git-card-label, .git-exercise-badge)[data-level="intermedio"]:where(&, & *) {
+    :is(.git-card-label, .academy-card-label, .git-exercise-badge, .academy-exercise-badge)[data-level="intermedio"]:where(&, & *) {
         color: var(--level-intermedio, #93c5fd) !important; /* Azul claro para Intermedio. */
     }
 
-    :is(.git-card-label, .git-exercise-badge)[data-level="avanzado"]:where(&, & *) {
+    :is(.git-card-label, .academy-card-label, .git-exercise-badge, .academy-exercise-badge)[data-level="avanzado"]:where(&, & *) {
         color: var(--level-avanzado, #d8b4fe) !important; /* Lavanda para Avanzado. */
     }
 }
@@ -13644,7 +13644,7 @@
 
     /* Piloto de interfaz de ejercicios: inspirado en enunciado, práctica y resultado de JavaScript.
        Se activa solo con git-exercise-ui; las clases internas de cada simulador se mantienen. */
-    .git-exercise-ui:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
         --exercise-accent: #f05032; /* Identidad coral de Git, independiente de aciertos y errores. */
         --exercise-line: rgba(240, 80, 50, .28); /* Borde tenue de tarjetas y ayudas. */
         --exercise-panel: #101827; /* Superficie oscura neutra para leer código y texto. */
@@ -13653,17 +13653,17 @@
 
         font-family: "Outfit", system-ui, sans-serif; /* Reutiliza la fuente local y ofrece alternativas offline. */
     }
-    .git-exercise-ui main:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main:where(&, & *) {
         min-width: 0; /* Permite que la vista se reduzca sin desbordar por su contenido. */
         box-sizing: border-box; /* Incluye bordes y relleno en el ancho disponible. */
     }
-    .git-exercise-ui main h1:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main h1:where(&, & *) {
         text-align: left; /* Conserva el encabezado alineado a la izquierda de los ejercicios JS. */
         font-size: clamp(1.65rem, 3vw, 2.25rem); /* Ajusta la jerarquía a móvil y escritorio. */
         line-height: 1.2; /* Mantiene legibles los títulos de varias líneas. */
         overflow-wrap: anywhere; /* Evita que nombres largos provoquen scroll horizontal. */
     }
-    .git-exercise-ui main :is(.hero-badge, .badge, .git-exercise-badge):where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main :is(.hero-badge, .badge, .git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         display: inline-block; /* Ajusta la insignia a su contenido. */
         max-width: 100%; /* Permite envolver textos extensos en móvil. */
         box-sizing: border-box; /* Incluye el relleno dentro del ancho máximo. */
@@ -13674,7 +13674,7 @@
         color: #ffab91; /* Coral claro para mantener contraste sobre fondo oscuro. */
         font-family: var(--git-label-font); /* Comparte Outfit con las cápsulas de nivel. */
     }
-    .git-exercise-ui main > section[aria-labelledby="reto-autonomo"]:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > section[aria-labelledby="reto-autonomo"]:where(&, & *) {
         margin-block: 1.4rem; /* Separa la práctica real del simulador anterior. */
         padding: clamp(1rem, 3vw, 1.5rem); /* Mantiene comodidad de lectura en diferentes anchos. */
         background: var(--exercise-panel); /* Tarjeta diferenciada de evidencia manual. */
@@ -13683,36 +13683,36 @@
         border-radius: 16px; /* Conserva las esquinas de las tarjetas JS. */
         overflow-wrap: anywhere; /* Evita desbordamientos de comandos largos. */
     }
-    .git-exercise-ui main > section[aria-labelledby="reto-autonomo"] h2:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > section[aria-labelledby="reto-autonomo"] h2:where(&, & *) {
         margin-top: 0; /* El título comienza en la parte superior de la tarjeta. */
         color: #ffab91; /* Distingue la fase autónoma sin confundirla con un error. */
     }
-    .git-exercise-ui main > details:where(&, & *),
-    .git-exercise-ui main > section[aria-labelledby="reto-autonomo"] details:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > details:where(&, & *),
+    :is(.git-exercise-ui, .academy-practice-ui) main > section[aria-labelledby="reto-autonomo"] details:where(&, & *) {
         margin-block: .65rem; /* Separa las ayudas para facilitar su selección. */
         padding: .75rem 1rem; /* Amplía el área interactiva de las ayudas. */
         border: 1px solid var(--exercise-line); /* Presenta cada pista como un panel plegable. */
         border-radius: 12px; /* Mantiene coherencia con las tarjetas principales. */
         background: rgba(255, 255, 255, .035); /* Aporta separación sin ocultar el fondo. */
     }
-    .git-exercise-ui main summary:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main summary:where(&, & *) {
         cursor: pointer; /* Comunica que la ayuda se puede desplegar. */
     }
-    .git-exercise-ui :is(a, button, summary, input, select, textarea):focus-visible:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(a, button, summary, input, select, textarea):focus-visible:where(&, & *) {
         outline: 3px solid #67e8f9; /* Usa cian de alto contraste para el foco, no para el estado de éxito. */
         outline-offset: 3px; /* Separa el contorno del borde del control. */
     }
-    .git-exercise-ui .ej-hud:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) .ej-hud:where(&, & *) {
         max-width: calc(100% - 32px); /* Evita que una barra larga salga de la ventana. */
         box-sizing: border-box; /* Incluye el relleno y borde en el ancho máximo. */
     }
     @media (max-width: 700px) {
-        .git-exercise-ui .ej-hud:where(&, & *) {
+        :is(.git-exercise-ui, .academy-practice-ui) .ej-hud:where(&, & *) {
             max-width: none; /* La barra móvil fluye normalmente al pie de la página. */
         }
     }
     @media (prefers-reduced-motion: reduce) {
-        .git-exercise-ui .ej-hud-btn:where(&, & *) {
+        :is(.git-exercise-ui, .academy-practice-ui) .ej-hud-btn:where(&, & *) {
             transition: none; /* Respeta la preferencia de movimiento reducido. */
         }
     }
@@ -13720,7 +13720,7 @@
     /* Modelo de referencia: JS Junior 09, Inscripción de Materias.
        Cabecera independiente, tarjetas de enunciado y práctica, y acento coral Git.
        Los selectores no alteran el diseño interno de terminales, diffs ni gráficos. */
-    body.git-exercise-ui:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
         --exercise-accent: #f05032; /* Sustituye el amarillo JS por coral Git. */
         --exercise-line: rgba(240,80,50,.32); /* Equivale al borde neón suave de JS 09. */
         --exercise-panel: rgba(20,16,20,.88); /* Traslada el cristal oscuro cálido al acento Git. */
@@ -13731,12 +13731,12 @@
 
         color: var(--exercise-ink); /* Contraste para instrucciones y etiquetas. */
     }
-    body.git-exercise-ui main:is(.wrap,.git-practice):where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main:is(.wrap,.git-practice):where(&, & *) {
         width: min(100%, 75rem); /* Ancho máximo de 1200 px, como la inscripción de materias. */
         max-width: 75rem; /* Evita que las fichas simples queden más estrechas que el modelo. */
         margin: 24px auto; /* Centra el área de trabajo con aire exterior. */
     }
-    body.git-exercise-ui main.git-practice:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main.git-practice:where(&, & *) {
         background: transparent; /* Las tarjetas se separan en vez de quedar dentro de una gran tarjeta. */
         border: 0; /* Retira el borde exterior redundante. */
         box-shadow: none; /* La profundidad se concentra en cada tarjeta. */
@@ -13744,21 +13744,21 @@
         padding: 0; /* Cada tarjeta administra su propio relleno. */
         width: min(calc(100% - 2rem), 75rem); /* Reserva margen lateral en páginas sin padding de body. */
     }
-    .git-exercise-ui .git-exercise-header:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header):where(&, & *) {
         margin: 0 0 18px; /* Separa el título de las tarjetas, igual que JS 09. */
         text-align: left; /* Mantiene el encabezado alineado con el enunciado. */
     }
-    .git-exercise-ui .git-exercise-header h1:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) h1:where(&, & *) {
         margin: 10px 0 0; /* Sitúa el título inmediatamente debajo de la insignia. */
         color: #fff7f4; /* Blanco cálido como variante del blanco cálido JS. */
         font-size: clamp(1.65rem,3vw,2.25rem); /* Conserva la escala del modelo. */
         font-weight: 800; /* Jerarquía fuerte de título. */
         font-variation-settings: "wght" 700; /* Reproduce el peso efectivo de los títulos Git con la familia única. */
     }
-    .git-exercise-ui main :is(.hero-badge,.badge,.git-exercise-badge)[hidden]:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main :is(.hero-badge,.badge,.git-exercise-badge, .academy-exercise-badge)[hidden]:where(&, & *) {
         display: none; /* La insignia original queda oculta si se trasladó su texto. */
     }
-    .git-exercise-ui main :is(.git-exercise-intro, .git-practice > section, .wrap > .card, .wrap > .grid > .card, .git-practice > form):where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main :is(.git-exercise-intro, .git-practice > section, .wrap > .card, .wrap > .grid > .card, .git-practice > form):where(&, & *) {
         background: var(--exercise-panel); /* Tarjeta glassmorphism de JS 09 con matiz coral. */
         border: 1px solid var(--exercise-line); /* Delimita enunciado, actividad y entrega. */
         border-radius: 16px; /* Reproduce el radio del tema neón JS. */
@@ -13768,82 +13768,82 @@
         backdrop-filter: blur(12px); /* Conserva el efecto de cristal del modelo. */
         min-width: 0; /* Evita desbordamientos en columnas de simuladores. */
     }
-    .git-exercise-ui .git-exercise-intro p:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) .git-exercise-intro p:where(&, & *) {
         margin: 0 0 10px; /* Separa instrucciones igual que los párrafos del enunciado JS. */
         line-height: 1.7; /* Facilita leer el contexto antes de practicar. */
     }
-    .git-exercise-ui .git-exercise-intro p:last-child:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) .git-exercise-intro p:last-child:where(&, & *) {
         margin-bottom: 0; /* El último párrafo no agrega espacio redundante. */
     }
-    .git-exercise-ui main.git-practice fieldset:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice fieldset:where(&, & *) {
         background: transparent; /* Evita una tarjeta completa dentro de otra tarjeta. */
         border-color: rgba(255,255,255,.12); /* Distingue las preguntas sin saturar el coral. */
         min-width: 0; /* Permite que los controles se adapten a pantallas estrechas. */
     }
-    .git-exercise-ui main.git-practice :is(input:not([type=checkbox]):not([type=radio]),select,textarea):where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice :is(input:not([type=checkbox]):not([type=radio]),select,textarea):where(&, & *) {
         max-width: 100%; /* No excede el ancho del panel de práctica. */
         border-radius: 10px; /* Coincide con los campos de JS 09. */
         padding: 12px 15px; /* Área de edición cómoda. */
         background: #0b080b; /* Fondo profundo del formulario. */
     }
-    .git-exercise-ui main.git-practice form > button:not([type=button]):where(&, & *),
-    .git-exercise-ui main .btn.primary:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice form > button:not([type=button]):where(&, & *),
+    :is(.git-exercise-ui, .academy-practice-ui) main .btn.primary:where(&, & *) {
         background: linear-gradient(135deg,#f05032,#fb923c); /* Reemplaza el degradado amarillo por coral y naranja. */
         color: #140906; /* Asegura contraste sobre el acento luminoso. */
         border-radius: 12px; /* Conserva el botón principal de JS 09. */
         padding: 12px 25px; /* Mantiene el tamaño táctil del modelo. */
         font-weight: 700; /* Distingue la acción principal. */
     }
-    .git-exercise-ui main.git-practice form > button[type=button]:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice form > button[type=button]:where(&, & *) {
         background: rgba(255,255,255,.06); /* Reserva el acento sólido para comprobar. */
         color: var(--exercise-ink); /* Acción secundaria legible. */
         border: 1px solid var(--exercise-line); /* Enmarca la acción de reinicio. */
     }
     @media (prefers-reduced-motion: reduce) {
-        .git-exercise-ui main :is(button, .card):where(&, & *) {
+        :is(.git-exercise-ui, .academy-practice-ui) main :is(button, .card):where(&, & *) {
             transition: none; /* Reduce movimiento decorativo sin alterar la funcionalidad. */
         }
     }
 
     /* Ajustes de coherencia con JS 09: misma superficie, separación y lectura en todos los formatos. */
-    body.git-exercise-ui:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
 
         font-family: var(--git-label-font, system-ui, sans-serif); /* Usa el archivo Outfit local en todas las fichas. */
     }
-    .git-exercise-ui .glow:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) .glow:where(&, & *) {
         display: none; /* Evita superponer los orbes antiguos sobre el nuevo fondo compartido. */
     }
-    .git-exercise-ui .git-exercise-header .git-exercise-badge:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) :is(.git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         margin-bottom: 0; /* Mantiene la misma distancia entre insignia y título. */
         color: #ffab91; /* Identifica Git con coral claro, no con color de error. */
     }
-    .git-exercise-ui main.git-practice > h2:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > h2:where(&, & *) {
         margin-block: 24px 10px; /* Distingue el encabezado de práctica de la tarjeta de enunciado. */
     }
-    .git-exercise-ui main.git-practice > section > h2:first-child:where(&, & *),
-    .git-exercise-ui main > section[aria-labelledby="reto-autonomo"] > h2:first-child:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > section > h2:first-child:where(&, & *),
+    :is(.git-exercise-ui, .academy-practice-ui) main > section[aria-labelledby="reto-autonomo"] > h2:first-child:where(&, & *) {
         margin-top: 0; /* Alinea cada título con el comienzo de su tarjeta. */
         color: #fff7f4; /* Mantiene el mismo contraste cálido del encabezado. */
     }
-    .git-exercise-ui main.git-practice > form fieldset:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form fieldset:where(&, & *) {
         padding: 12px 0 16px; /* Evita el aspecto de tarjeta anidada en cada pregunta. */
         border: 0; /* Separa preguntas mediante una línea inferior en lugar de múltiples cajas. */
         border-bottom: 1px solid rgba(255,255,255,.12); /* Conserva una separación visual discreta. */
         border-radius: 0; /* Las esquinas redondeadas pertenecen a la tarjeta principal. */
     }
-    .git-exercise-ui main.git-practice > form legend:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form legend:where(&, & *) {
         padding: 0; /* Alinea las preguntas con los campos del formulario. */
         max-width: 100%; /* Evita que una pregunta larga ensanche la tarjeta. */
         white-space: normal; /* Permite dividir el texto en varias líneas. */
     }
-    .git-exercise-ui main.git-practice > form :is(select, input[type="text"], input[type="number"]):where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form :is(select, input[type="text"], input[type="number"]):where(&, & *) {
         width: min(100%, 640px); /* Reproduce el ancho de formulario de JS 09 sin desbordar. */
         box-sizing: border-box; /* Incluye relleno y borde en ese ancho. */
     }
-    .git-exercise-ui main.git-practice > form > button:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form > button:where(&, & *) {
         min-height: 44px; /* Proporciona un área de acción cómoda también con pantalla táctil. */
     }
-    .git-exercise-ui > details.wrap:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) > details.wrap:where(&, & *) {
         width: min(100%, 75rem); /* Alinea las soluciones externas con el área principal. */
         margin: 16px auto; /* Separa la solución de la práctica. */
         padding: 16px 22px; /* Igual relleno que las tarjetas de ayuda. */
@@ -13853,16 +13853,16 @@
         border-radius: 16px; /* Conserva el radio de JS 09. */
     }
     @media (max-width: 700px) {
-        body.git-exercise-ui main:is(.wrap,.git-practice):where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui) main:is(.wrap,.git-practice):where(&, & *) {
             margin-block: 16px; /* Reduce el espacio vacío en móvil. */
         }
-        .git-exercise-ui main.git-practice > form > button:where(&, & *) {
+        :is(.git-exercise-ui, .academy-practice-ui) main.git-practice > form > button:where(&, & *) {
             max-width: 100%; /* Mantiene los botones dentro del formulario. */
         }
     }
 
     /* Cabecera uniforme de los 22 ejercicios, con el mismo orden que JavaScript Junior 09. */
-    .git-exercise-ui .git-exercise-header .git-exercise-badge:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) :is(.git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         display: inline-block; /* La insignia ocupa únicamente el ancho de su texto. */
         margin: 0 0 12px; /* Separa el contexto del título, como en JavaScript. */
         padding: 5px 14px; /* Conserva las dimensiones de la píldora de referencia. */
@@ -13872,7 +13872,7 @@
         color: #ffab91; /* Garantiza lectura de la insignia sobre fondo oscuro. */
         background: rgba(240,80,50,.14); /* Reproduce el tinte translúcido del modelo. */
     }
-    .git-exercise-ui .git-exercise-header h1:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) h1:where(&, & *) {
         margin: 0; /* Elimina separaciones diferentes entre títulos originales. */
         font-size: clamp(1.65rem,3vw,2.25rem); /* Usa la misma escala que js-hero-header. */
         font-weight: 800; /* Mantiene la jerarquía tipográfica del modelo. */
@@ -13881,7 +13881,7 @@
         line-height: 1.2; /* Permite títulos de varias líneas en pantallas pequeñas. */
         text-shadow: none; /* Conserva el acabado limpio de la cabecera JavaScript. */
     }
-    .git-exercise-ui .git-exercise-header .git-exercise-description:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) :is(.git-exercise-header, .academy-practice-header) :is(.git-exercise-description, .academy-practice-description):where(&, & *) {
         color: #d4c5c0; /* Neutro cálido legible, equivalente al subtítulo de JavaScript. */
         font-size: .96rem; /* Mantiene la escala exacta de js-hero-sub. */
         line-height: 1.55; /* Separa cómodamente las líneas de descripción. */
@@ -13891,7 +13891,7 @@
 
 
     /* Menú superior idéntico para fichas simples y simuladores, independiente del HUD inferior. */
-    body.git-exercise-ui main nav.git-exercise-menu:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
         display: flex; /* Alinea los tres destinos en una fila flexible. */
         flex-wrap: wrap; /* Permite varias filas en pantallas estrechas. */
         gap: .6rem; /* Mantiene la misma separación entre botones. */
@@ -13899,7 +13899,7 @@
         padding: 0 0 1rem; /* Separa visualmente navegación y título. */
         border-bottom: 1px solid rgba(255,255,255,.14); /* Delimita la región sin añadir otra tarjeta. */
     }
-    body.git-exercise-ui main nav.git-exercise-menu a:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main nav:is(.git-exercise-menu, .academy-practice-menu) a:where(&, & *) {
         display: inline-flex; /* Centra icono y texto dentro de cada destino. */
         align-items: center; /* Alinea verticalmente el icono y el texto. */
         gap: .4rem; /* Separa el icono de la etiqueta del botón. */
@@ -13914,7 +13914,7 @@
         text-decoration: none; /* Presenta enlaces como controles de navegación. */
         transition: border-color .2s ease, background .2s ease, transform .2s ease; /* Suaviza el estado hover igual que el banner principal. */
     }
-    body.git-exercise-ui main nav.git-exercise-menu a:hover:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) main nav:is(.git-exercise-menu, .academy-practice-menu) a:hover:where(&, & *) {
         border-color: #f05032; /* Resalta el destino en coral Git. */
         background: rgba(240,80,50,.16); /* Añade un tinte suave al pasar el puntero. */
         transform: translateY(-1px); /* Eleva levemente el botón para feedback táctil. */
@@ -13923,7 +13923,7 @@
     /* Ritmo exterior común: 22 ejercicios y tres evaluaciones.
        El margen superior pertenece únicamente al body; los contenedores no lo acumulan.
        Las cuadrículas internas de los simuladores conservan su distribución. */
-    body.git-exercise-ui:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
         --exercise-page-top: 24px; /* Distancia desde la ventana hasta el menú superior en escritorio. */
         --exercise-page-side: 24px; /* Margen lateral simétrico para todas las fichas. */
         --exercise-page-bottom: 104px; /* Reserva espacio para la navegación flotante inferior. */
@@ -13934,7 +13934,7 @@
         padding: var(--exercise-page-top) var(--exercise-page-side) var(--exercise-page-bottom); /* Una sola fuente de espaciado exterior. */
         min-height: 100vh; /* El fondo cubre toda la ventana sin sumar el relleno a su altura mínima. */
     }
-    body.git-exercise-ui > main:is(.wrap, .git-practice):where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main:is(.wrap, .git-practice):where(&, & *) {
         box-sizing: border-box; /* Calcula el ancho con el mismo modelo de caja en ambas familias. */
         width: 100%; /* Usa todo el ancho interior del body, sin descontar otra vez sus márgenes. */
         max-width: 75rem; /* Conserva el límite común de 1200 px. */
@@ -13942,11 +13942,11 @@
         padding: 0; /* Evita relleno adicional en la raíz de las fichas. */
         display: flow-root; /* Neutraliza el grid exterior de ciertos simuladores y evita colapso de márgenes. */
     }
-    body.git-exercise-ui > main > nav.git-exercise-menu:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
         margin: 0 0 var(--exercise-section-gap); /* Conserva separación si alguna vista deja el menú fuera de la cabecera. */
         padding: 0 0 16px; /* Reserva distancia entre los botones y el divisor cuando el menú es externo. */
     }
-    body.git-exercise-ui > main > .git-exercise-header:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header):where(&, & *) {
         display: grid; /* Organiza insignia a la izquierda, navegación a la derecha y título abajo. */
         grid-template-columns: auto minmax(0, 1fr); /* Ajusta la insignia al texto y cede el resto a la botonera superior. */
         align-items: center; /* Alinea verticalmente la insignia y los botones superiores. */
@@ -13959,7 +13959,7 @@
         box-shadow: 0 0 24px rgba(240, 80, 50, .08), 0 12px 32px rgba(0, 0, 0, .45); /* Conserva profundidad y halo tenue. */
         backdrop-filter: blur(12px); /* Mantiene el efecto cristal coherente con las demás tarjetas. */
     }
-    body.git-exercise-ui > main > .git-exercise-header > nav.git-exercise-menu:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
         grid-column: 2; /* Ubica la barra de botones en la columna derecha del banner. */
         grid-row: 1; /* Coloca los botones en la fila superior junto a la insignia. */
         justify-self: end; /* Alinea los botones de navegación al borde derecho del banner. */
@@ -13968,64 +13968,64 @@
         padding: 0; /* Elimina el relleno inferior heredado del menú independiente. */
         border: 0; /* Retira la línea divisoria porque el banner ya delimita el bloque. */
     }
-    body.git-exercise-ui > main > .git-exercise-header > .git-exercise-badge:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > :is(.git-exercise-badge, .academy-exercise-badge):where(&, & *) {
         grid-column: 1; /* Ubica la insignia identificativa en la esquina superior izquierda. */
         grid-row: 1; /* Comparte la fila superior con los botones de navegación. */
         justify-self: start; /* Ajusta la cápsula exactamente a su contenido sin estirarla. */
         margin: 0; /* El espaciado respecto al título lo controla el gap del grid. */
         vertical-align: top; /* Evita diferencias por el descenso de la línea base. */
     }
-    body.git-exercise-ui > main > .git-exercise-header > h1:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > h1:where(&, & *) {
         grid-column: 1 / -1; /* Extiende el título principal a todo el ancho del banner debajo de la barra superior. */
         margin: 4px 0 0; /* Deja un respiro sutil debajo de la fila superior. */
     }
-    body.git-exercise-ui > main > .git-exercise-header > .git-exercise-description:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > :is(.git-exercise-description, .academy-practice-description):where(&, & *) {
         grid-column: 1 / -1; /* Extiende la descripción del ejercicio a todo el ancho del banner. */
         margin: 0; /* Usa el gap vertical del grid para mantener distancia uniforme con el título. */
     }
-    body.git-exercise-ui > main > :is(section, form, details, .card, .grid):where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(section, form, details, .card, .grid):where(&, & *) {
         margin-block: var(--exercise-section-gap) 0; /* Establece un solo espacio entre paneles consecutivos. */
     }
-    body.git-exercise-ui > main > .git-exercise-header + :is(section, form, details, .card, .grid):where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) + :is(section, form, details, .card, .grid):where(&, & *) {
         margin-top: var(--exercise-section-gap); /* Separa el banner oscuro de la primera tarjeta igual que en los índices. */
     }
-    body.git-exercise-ui > main > :is(section, form, .card):where(&, & *),
-    body.git-exercise-ui > main > .grid > .card:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(section, form, .card):where(&, & *),
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > .grid > .card:where(&, & *) {
         padding: var(--exercise-card-padding); /* Las tarjetas comparten relleno sin modificar sus controles internos. */
     }
-    body.git-exercise-ui > main > .grid > .card:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > main > .grid > .card:where(&, & *) {
         margin-block: 0; /* La separación de columnas depende del gap propio de la cuadrícula. */
     }
-    body.git-exercise-ui > details.wrap:where(&, & *) {
+    body:is(.git-exercise-ui, .academy-practice-ui) > details.wrap:where(&, & *) {
         width: 100%; /* Alinea soluciones externas con el contenido principal. */
         max-width: 75rem; /* Respeta el mismo ancho máximo. */
         margin: var(--exercise-section-gap) auto 0; /* Aplica el mismo ritmo a la solución externa. */
         padding: var(--exercise-card-padding); /* Conserva el relleno de las tarjetas. */
     }
     @media (max-width: 700px) {
-        body.git-exercise-ui:where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui):where(&, & *) {
             --exercise-page-top: 16px; /* La distancia superior es idéntica en todas las fichas móviles. */
             --exercise-page-side: 16px; /* Mantiene márgenes laterales cómodos en móvil. */
             --exercise-page-bottom: 16px; /* El HUD deja de flotar y no necesita espacio reservado. */
             --exercise-section-gap: 16px; /* Reduce el espacio vertical sin alterar el orden de lectura. */
         }
-        body.git-exercise-ui > main > .git-exercise-header:where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header):where(&, & *) {
             grid-template-columns: 1fr; /* Apila insignia, navegación y título en una sola columna en móvil. */
         }
-        body.git-exercise-ui > main > .git-exercise-header > nav.git-exercise-menu:where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
             grid-column: 1; /* Coloca los botones debajo de la insignia en pantallas estrechas. */
             grid-row: 2; /* Ubica la botonera entre la insignia y el título principal. */
             justify-self: start; /* Alinea los botones a la izquierda en móvil. */
             justify-content: flex-start; /* Mantiene orden de lectura natural de izquierda a derecha. */
         }
-        body.git-exercise-ui > .ej-hud:where(&, & *) {
+        body:is(.git-exercise-ui, .academy-practice-ui) > .ej-hud:where(&, & *) {
             margin: var(--exercise-section-gap) 0 0; /* Alinea la navegación inferior con los bordes del contenido. */
         }
     }
 
 
     /* Transición explícita entre cursos, independiente del controlador de navegación. */
-    .git-exercise-ui main > .git-assessment-next:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > :is(.git-assessment-next, .academy-assessment-next):where(&, & *) {
         display: flex; /* Alinea los destinos anterior y siguiente. */
         flex-wrap: wrap; /* Permite una segunda fila en móvil. */
         justify-content: space-between; /* Separa retorno y continuación. */
@@ -14034,12 +14034,12 @@
         padding: 0; /* Evita heredar el divisor del menú superior. */
         border: 0; /* El pie de navegación no necesita línea adicional. */
     }
-    .git-exercise-ui main > .git-assessment-next a:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > :is(.git-assessment-next, .academy-assessment-next) a:where(&, & *) {
         display: inline-flex; /* Centra la etiqueta del enlace. */
         align-items: center; /* Mantiene alineación vertical. */
         min-height: 44px; /* Facilita el acceso táctil. */
     }
-    .git-exercise-ui main > .git-assessment-next a.git-assessment-next-primary:where(&, & *) {
+    :is(.git-exercise-ui, .academy-practice-ui) main > :is(.git-assessment-next, .academy-assessment-next) a:is(.git-assessment-next-primary, .academy-assessment-next-primary):where(&, & *) {
         background: linear-gradient(135deg,#f05032,#fb923c); /* Acento Git de la acción de avance. */
         color: #140906; /* Contraste oscuro sobre el degradado. */
         font-weight: 700; /* Distingue el siguiente paso. */
@@ -14111,7 +14111,7 @@ html:root:root body :is(
     .jr-nav-link,
     .jr-slide-btn,
     .jr-slides-apuntes,
-    .git-pill-btn,
+    :is(.git-pill-btn, .academy-pill-btn),
     .git-resume-btn,
     .nav-btn,
     .ctrl-btn,
