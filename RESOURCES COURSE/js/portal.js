@@ -104,6 +104,19 @@ function getTopicIcon(item) {
 
 // Diccionario que asigna un título legible con su icono oficial a cada categoría del portal
 const courses = window.ACADEMY_PORTAL_REGISTRY.navigation.filter(item => item.group === "courses"); // Conserva el orden de los cursos activos.
+
+// El fondo de la portada refleja solo las tecnologías activas del registro.
+const portalGlowColors = { git: "#f05032", html: "#f97316", css: "#2583eb", js: "#facc15", javascript: "#facc15", node: "#22a35a", nodejs: "#22a35a" }; // Paleta de iluminación por tecnología.
+const activeGlowColors = [...new Set(courses.map(course => portalGlowColors[course.theme || course.id]).filter(Boolean))]; // Conserva el orden y evita repetir halos.
+if (document.documentElement.dataset.academyView === "portal" && activeGlowColors.length) { // Limita el efecto a la portada principal.
+  const glowLayers = activeGlowColors.map((color, index) => { // Distribuye un halo suave por cada tecnología activa.
+    const x = 12 + (76 * index / Math.max(1, activeGlowColors.length - 1)); // Reparte las luces horizontalmente.
+    const y = index % 2 === 0 ? 12 : 88; // Alterna la altura para conservar zonas oscuras.
+    return `radial-gradient(ellipse at ${x}% ${y}%, ${color}33 0%, transparent 58%)`; // Difumina el color sin afectar la lectura.
+  });
+  document.body.style.setProperty("--portal-technology-glows", glowLayers.join(", ")); // Entrega únicamente el fondo a la hoja común.
+}
+
 const titles = {
   ejercicios: "🧪 Ejercicios y evaluaciones", // Encabezado general de prácticas.
   proyectos: "Proyectos Integradores", // Encabezado general del portafolio.
