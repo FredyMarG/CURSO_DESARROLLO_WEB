@@ -771,15 +771,38 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         [...page().querySelectorAll('[data-academy-lab-index] .course-module-grid')].length === 3 &&
         page().querySelectorAll('[data-academy-lab-index] .course-level').length === 12 &&
         browser().getComputedStyle(get('[data-academy-lab-index] .course-module-grid')).display === 'grid');
-    const labLinks = [...page().querySelectorAll('#indice-practicas a[href^="#"]')];
-    check('Git: los 12 accesos del laboratorio resuelven a secciones con comandos',
-        labLinks.length === 12 && labLinks.every(link => get(link.hash)?.querySelector('.copy-btn')));
-    check('Git: cada reto del laboratorio ofrece cuatro bloques de ayuda plegados', labLinks.every(link => {
-        const hints = [...get(link.hash).querySelectorAll('details details')];
-        return hints.length === 4 && hints.every((hint, index) => !hint.open &&
-            hint.querySelector('summary').textContent.startsWith((index + 1) + '. '));
-    }));
+    // Comprueba los destinos reales del índice, no solamente la existencia de anclas históricas.
+    const labRoutes = [...page().querySelectorAll('#indice-practicas a')].map(link => 'Laboratorios/' + link.getAttribute('href'));
+    check('Git: el índice enlaza doce laboratorios individuales únicos',
+        labRoutes.length === 12 && new Set(labRoutes).size === 12 &&
+        labRoutes.every(route => /^Laboratorios\/(Fundamentos|Intermedio|Avanzado)\/\d{2}-lab-[a-z-]+\/index\.html$/.test(route)));
     await responsive('centro de laboratorios');
+    for (const [index, route] of labRoutes.entries()) {
+        await go(course + route);
+        const title = get('main h1');
+        const number = String(index + 1).padStart(2, '0');
+        check('Git: laboratorio ' + number + ' utiliza la plantilla común', Boolean(title &&
+            title.textContent.includes('Lab ' + number) &&
+            get('[data-academy-activity-model="laboratory"]')?.dataset.activityMounted === 'true' &&
+            page().querySelectorAll('.academy-horizontal-grid > .academy-card-panel').length === 2));
+        check('Git: laboratorio ' + number + ' conserva comandos y región de copia',
+            Boolean(get('.command code') && get('.command .copy-btn') && get('#copy-state[role="status"]')));
+        const hints = [...page().querySelectorAll('details details')];
+        check('Git: laboratorio ' + number + ' conserva cuatro ayudas progresivas',
+            hints.length === 4 && hints.every((hint, step) => !hint.open &&
+                hint.querySelector('summary').textContent.startsWith((step + 1) + '. ')));
+        const dock = get('.academy-hud');
+        const links = [...dock.querySelectorAll('a')];
+        const previous = links.find(link => link.textContent.trim().startsWith('← Anterior:'));
+        const next = links.find(link => link.textContent.trim().startsWith('Siguiente:'));
+        const expected = target => target ? '/curso/' + course + target : null;
+        check('Git: laboratorio ' + number + ' conserva título, índice y secuencia inferior',
+            dock.querySelector('.academy-hud-title')?.textContent.includes('Lab ' + number) &&
+            links.some(link => pathOf(link) === expected('Laboratorios/index.html')) &&
+            pathOf(previous) === expected(labRoutes[index - 1]) &&
+            pathOf(next) === expected(labRoutes[index + 1]));
+        await responsive('laboratorio Git ' + number);
+    }
     // Recoge todas las páginas desbordadas para corregirlas en un mismo lote y conserva el fallo final.
     check('Git: ninguna página del recorrido desborda. ' + overflows.join(' · '), overflows.length === 0);
 };
