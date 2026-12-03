@@ -23,11 +23,12 @@
         const docsCourseId = document.body.dataset.courseId; // Identifica el itinerario que aporta las guías.
         const registeredDocs = docsCourseId && window.ACADEMY_PORTAL_REGISTRY?.resources
             .filter(item => item.courseId === docsCourseId && item.kind === 'module' && item.docFile) // Selecciona apuntes en orden pedagógico.
-            .map(item => ({
-                file: item.docFile, // Coincide con la clave del paquete Markdown local.
-                title: item.docTitle || item.title, // Conserva el rótulo específico del lector.
-                module: new URL(item.href, academyRepositoryRoot).href, // Vincula con el módulo canónico.
-            }));
+            .flatMap(item => {
+                const module = new URL(item.href, academyRepositoryRoot).href; // Conserva el destino canónico.
+                const primary = { file: item.docFile, title: item.docTitle || item.title, module }; // Apunte principal.
+                const supplements = (item.supplementalDocs || []).map(file => ({ file, title: 'Complemento · ' + file.replace(/\.md$/i, ''), module })); // Mantiene apuntes adicionales junto a su módulo.
+                return [primary, ...supplements]; // Respeta el itinerario y evita perder material.
+            });
         const DOCS = registeredDocs || window.ACADEMY_DOCS; // Un curso registrado usa rutas actuales, la muestra puede declarar su propio catálogo.
         if (!Array.isArray(DOCS) || !DOCS.length) throw new Error('Catálogo de apuntes vacío');
         window.ACADEMY_DOCS = DOCS; // Mantiene la API que los lectores anteriores exponían.

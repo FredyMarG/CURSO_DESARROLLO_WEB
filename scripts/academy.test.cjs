@@ -285,3 +285,19 @@ test('JavaScript publica los 57 módulos una sola vez y en el orden curricular',
     });
     for (const id of ['css','js','node']) assert.equal(registry.resources.find(item => item.courseId === id && item.cat === id).tag, 'Índice'); // La guía siempre precede a la teoría.
 });
+
+test('JavaScript conecta los 57 módulos y todos los apuntes locales al lector', () => {
+    const registryContext = {window:{}};
+    vm.runInNewContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), registryContext);
+    const docsContext = {window:{}};
+    vm.runInNewContext(read(path.join(root, 'JAVASCRIPT/Documentacion/docs-data.js')), docsContext);
+    const docs = docsContext.window.DOCS_CONTENT;
+    const modules = registryContext.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item => item.courseId === 'js' && item.kind === 'module');
+    const keys = modules.flatMap(item => [item.docFile, ...(item.supplementalDocs || [])]);
+    assert.equal(new Set(modules.map(item => item.docFile)).size, 57);
+    assert.deepEqual([...new Set(keys)].sort(), Object.keys(docs).sort());
+    keys.forEach(key => assert.ok(docs[key]?.trim(), key));
+    const reader = read(path.join(root, 'JAVASCRIPT/Documentacion/index.html'));
+    assert.match(reader, /data-academy-view="documentation"/);
+    assert.match(reader, /data-tech="js"/);
+});
