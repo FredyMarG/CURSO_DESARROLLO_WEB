@@ -285,7 +285,7 @@ function render() {
         a.innerHTML = `
                 <div class="card-top">
                     <span class="card-title">${techIcon} ${item.title}${doneMark}</span>
-                    <span${levelClass}>${item.tag}</span>
+                    <span${levelClass}>${sectionCourse && item.tag === "Índice" ? "Guía del curso" : item.tag}</span>
                 </div>
                 <p class="card-desc">${item.desc}</p>
                 <span class="card-cta" aria-hidden="true">${cta}</span>
@@ -309,10 +309,18 @@ function render() {
         sec.append(divider, buildGrid(group)); // Añade el divisor y su cuadrícula.
       });
     } else {
-      // Conserva una sola cuadrícula por tecnología para que laboratorio y exhibición queden contiguos.
-      const exhibitions = items.filter(item => item.kind === "exhibition"); // Identifica los portafolios del curso.
-      const learning = items.filter(item => item.kind !== "exhibition"); // Respeta el orden de los módulos y laboratorios.
-      sec.appendChild(buildGrid([...learning, ...exhibitions])); // Añade la exhibición como última tarjeta de la misma cuadrícula adaptable.
+      // Orden único del portal: guía, teoría por nivel, documentación y prácticas de cierre.
+      const courseStage = item => { // Clasifica por función, no por posición histórica en el registro.
+        if (item.tag === "Índice") return 0; // La guía abre siempre el recorrido.
+        if (item.kind === "module") return 1; // Presenta la teoría de menos a más.
+        if (item.kind === "exhibition") return 5; // La exhibición cierra el recorrido.
+        if (item.href.endsWith("/Laboratorios/index.html")) return 3; // Entrada al centro de prácticas.
+        if (item.href.includes("/Laboratorios/")) return 4; // Actividades guiadas después de la teoría.
+        return 2; // Documentación y otros recursos complementarios.
+      };
+      const compare = window.ACADEMY_PORTAL_REGISTRY.curricularCompare; // Reutiliza el orden curricular.
+      const learning = [...items].sort((a, b) => courseStage(a) - courseStage(b) || compare(a, b)); // Mantiene los módulos y laboratorios en secuencia.
+      sec.appendChild(buildGrid(learning)); // Monta una única cuadrícula compartida.
     }
     // Añadimos la sección al fragmento principal
     // Solo se llega aquí cuando la categoría contiene resultados visibles.
