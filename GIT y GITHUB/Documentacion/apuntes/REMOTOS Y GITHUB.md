@@ -21,7 +21,7 @@ Al terminar este módulo serás capaz de:
 |---|---|
 | **Obligatorio** | Qué es un remoto y `origin`, `git remote -v`, `git remote add`, `git clone`, `origin/main` como referencia local de lectura, `git fetch`, `git pull`, `git push -u origin main`, rechazo *non-fast-forward* y comparación `HEAD...origin/main` |
 | **Introducción conceptual** | *Clone* vs *Fork*, autenticación HTTPS (GCM/PAT) vs SSH al hacer `push`/`clone`, estructura básica de un `README.md` |
-| **Ampliación opcional** | `git remote set-url`, `git push --force-with-lease` en ramas privadas (se profundiza en Intermedio) |
+| **Ampliación opcional** | `git remote set-url` para corregir una dirección; las publicaciones forzadas quedan fuera de la práctica de Fundamentos |
 | **Contenido de módulos posteriores** | Ramas paralelas y `merge` de dos padres (Módulo 04), resolución de conflictos línea por línea (Módulo 05), Pull Requests y revisión en equipo (Módulo 08) |
 
 ---
@@ -30,7 +30,7 @@ Al terminar este módulo serás capaz de:
 
 | Entorno | Dónde se ejecuta | ¿Requiere internet? | Para qué sirve |
 |---|---|---|---|
-| **1. Git real local** | Tu terminal (PowerShell / Git Bash) | No | Commits, historial, ramas y `merge` en tu carpeta |
+| **1. Git real local** | Tu terminal (Git Bash) | No | Commits, historial, ramas y `merge` en tu carpeta |
 | **2. Remoto local (`--bare`) *offline*** | Otra carpeta de tu mismo equipo | No | Practicar `clone`, `fetch`, `pull` y `push` reales sin conexión |
 | **3. Simulador educativo del navegador** | Páginas del curso (`index.html`) | No | Visualizar punteros y practicar decisiones en un entorno controlado; **no sustituye a GitHub real** |
 | **4. GitHub real en línea** | `github.com` conectado desde tu terminal | **Sí** | Alojar repositorios reales, autenticar, colaborar con Issues, PRs, Actions y Releases |
@@ -64,8 +64,8 @@ git push -u origin main
 ```
 
 ### Descargar un repositorio que ya existe (`clone` vs `fork`)
-- **`git clone <url>`:** Crea una carpeta nueva, descarga todo el historial `.git`, configura `origin` apuntando a esa `<url>` y deja tu copia lista para trabajar.
-- **Fork (en GitHub):** Crea una **copia independiente en tu propia cuenta de GitHub** cuando no tienes permisos de escritura en el repositorio original. Luego clonas **tu fork** (`origin` apunta a tu cuenta).
+- **`git clone <url>`:** Crea una carpeta nueva, descarga normalmente el historial y los objetos accesibles (salvo opciones como clones superficiales o parciales), configura `origin` apuntando a esa `<url>` y deja tu copia lista para trabajar.
+- **Fork (en GitHub):** Crea un repositorio asociado al original en tu cuenta de GitHub cuando no tienes permisos de escritura en el repositorio original. Luego clonas **tu fork** (`origin` apunta a tu cuenta).
 
 ### Comparativa operativa: `fetch` vs `merge` vs `pull` vs `push`
 
@@ -74,7 +74,7 @@ git push -u origin main
 | `git fetch origin` | Sí (solo lectura en remoto) | Sí | **No** (solo actualiza referencias remotas de seguimiento; permite inspeccionar antes de integrar) |
 | `git merge origin/main` | **No** (usa lo ya descargado) | No | **Sí** (integra `origin/main` dentro de tu rama actual) |
 | `git pull` | Sí | Sí | **Sí** (ejecuta `git fetch` + integración: la estrategia indicada por las opciones o la configuración. Si hay divergencia y falta una política aplicable, Git puede detenerse) |
-| `git push origin main` | Sí | Sí (si tiene éxito) | No toca tus archivos locales; actualiza la rama `main` del remoto si tu historial incluye al remoto |
+| `git push origin main` | Sí | Sí (si tiene éxito) | No toca tus archivos locales; actualiza la rama `main` del remoto si la actualización cumple las reglas del remoto (normalmente avance rápido para ramas) |
 
 ---
 
@@ -93,7 +93,7 @@ git log --oneline --left-right HEAD...origin/main
 
 - **`<` (izquierda):** commits que solo existen en tu `HEAD` local.
 - **`>` (derecha):** commits que existen en `origin/main` y aún no integraste.
-- **Solución segura:** después de descargar, compara con `git log --oneline --left-right HEAD...origin/main`. Las marcas `<` y `>` identifican commits exclusivos de cada lado. Si solo estás por detrás, `git merge --ff-only origin/main` adelanta tu rama. Si ambos lados avanzaron y el equipo usa fusiones, ejecuta `git merge origin/main` (o `git pull --no-rebase`), resuelve conflictos si aparecen y luego publica con `git push origin main`.
+- **Solución segura:** después de descargar, compara con `git log --oneline --left-right HEAD...origin/main`. Las marcas `<` y `>` identifican commits exclusivos de cada lado. Si solo estás por detrás, `git merge --ff-only origin/main` adelanta tu rama. Si ambos lados avanzaron, detente: conserva las dos puntas y continúa en M04 para aprender la integración, y en M05 si aparecen conflictos. En este módulo no fuerces ni reescribas el remoto.
 
 ---
 
@@ -116,7 +116,7 @@ flowchart TD
 ### Errores frecuentes
 1. **Usar `git push --force` en `main` tras un rechazo:** sobrescribe commits publicados por el equipo.
 2. **Olvidar `git fetch` antes de diagnosticar:** sin `fetch`, `git status` y `origin/main` muestran información desactualizada.
-3. **Subir archivos generados o credenciales:** verifica `git status -s` y `.gitignore` antes de cada `push`.
+3. **Subir archivos generados o credenciales:** revisa también los commits que publicarás, no solo el estado actual. `.gitignore` no elimina secretos del historial.
 
 ### Buenas prácticas
 - Ejecuta `git fetch` y `git log --oneline --left-right HEAD...origin/main` antes de integrar cambios remotos importantes.
@@ -129,59 +129,11 @@ flowchart TD
 
 Simularás un servidor remoto **sin internet** usando un repositorio desnudo inicializado explícitamente con `--initial-branch=main` (`remoto.git`) y **dos clones locales** (`clon-a` y `clon-b`) dentro de una carpeta temporal única, sin depender de tu configuración `--global`.
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-remoto-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
+### Git Bash
+Ejecuta el bloque dentro de una subshell: los paréntesis aíslan `set -e` y el directorio actual de tu terminal. Detente si alguna orden falla.
 
-# 1. Crea el remoto bare con rama inicial explícita 'main'
-git init --bare --initial-branch=main (Join-Path $lab "remoto.git")
-if ($LASTEXITCODE -ne 0) { throw "Falló git init --bare" }
-
-# 2. Clona en clon-a, configura identidad local, crea rama main y publica con -u
-git clone (Join-Path $lab "remoto.git") (Join-Path $lab "clon-a")
-if ($LASTEXITCODE -ne 0) { throw "Falló git clone clon-a" }
-Set-Location (Join-Path $lab "clon-a")
-git config --local user.name "Estudiante A"
-git config --local user.email "a@ejemplo.local"
-git checkout -b main
-if ($LASTEXITCODE -ne 0) { throw "Falló git checkout -b main" }
-Set-Content -Path "README.md" -Value "# Proyecto Remoto" -Encoding utf8
-git add README.md
-git commit -m "docs: portada inicial"
-if ($LASTEXITCODE -ne 0) { throw "Falló commit en clon-a" }
-git push -u origin main
-if ($LASTEXITCODE -ne 0) { throw "Falló push en clon-a" }
-
-# 3. Clona en clon-b (hereda main del bare independientemente del --global) y publica un segundo commit
-Set-Location $lab
-git clone (Join-Path $lab "remoto.git") (Join-Path $lab "clon-b")
-if ($LASTEXITCODE -ne 0) { throw "Falló git clone clon-b" }
-Set-Location (Join-Path $lab "clon-b")
-git config --local user.name "Estudiante B"
-git config --local user.email "b@ejemplo.local"
-git switch main
-if ($LASTEXITCODE -ne 0) { throw "Falló git switch main en clon-b" }
-Add-Content -Path "README.md" -Value "`nCambio desde clon B" -Encoding utf8
-git add README.md
-git commit -m "docs: agrega nota de B"
-if ($LASTEXITCODE -ne 0) { throw "Falló commit en clon-b" }
-git push origin main
-if ($LASTEXITCODE -ne 0) { throw "Falló push en clon-b" }
-
-# 4. Vuelve a clon-a, inspecciona con fetch y compara con --left-right
-Set-Location (Join-Path $lab "clon-a")
-git fetch origin
-if ($LASTEXITCODE -ne 0) { throw "Falló git fetch origin" }
-git log --oneline --left-right HEAD...origin/main
-git merge --ff-only origin/main
-if ($LASTEXITCODE -ne 0) { throw "Falló git merge --ff-only" }
-git log --oneline
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 
@@ -193,9 +145,8 @@ git clone "$lab/remoto.git" "$lab/clon-a"
 cd "$lab/clon-a"
 git config --local user.name "Estudiante A"
 git config --local user.email "a@ejemplo.local"
-git checkout -b main
 printf "# Proyecto Remoto\n" > README.md
-git add README.md
+git add -- README.md
 git commit -m "docs: portada inicial"
 git push -u origin main
 
@@ -204,7 +155,6 @@ git clone "$lab/remoto.git" "$lab/clon-b"
 cd "$lab/clon-b"
 git config --local user.name "Estudiante B"
 git config --local user.email "b@ejemplo.local"
-git switch main
 printf "Cambio desde clon B\n" >> README.md
 git add README.md
 git commit -m "docs: agrega nota de B"
@@ -215,8 +165,12 @@ cd "$lab/clon-a"
 git fetch origin
 git log --oneline --left-right HEAD...origin/main
 git merge --ff-only origin/main
-git log --oneline
+git --no-pager log --oneline
+printf 'Carpeta de práctica: %s\n' "$lab"
+)
 ```
+
+Anota la ruta impresa. Para retomar el reto 2, sustituye la ruta de ejemplo en `cd "ruta-anotada/clon-a"` o `cd "ruta-anotada/clon-b"`.
 
 ---
 
@@ -224,9 +178,9 @@ git log --oneline
 
 Cuando quieras dar el salto del remoto local `--bare` a **GitHub real** (no requiere conocimientos de HTML, CSS ni JavaScript):
 
-1. **Crea un repositorio vacío en GitHub:** entra a `github.com` → **New repository**, asigna un nombre (ej. `practica-remoto-git`) y créalo **sin** `README` ni `.gitignore` inicial.
-2. **Autenticación:** al clonar o hacer `push` por HTTPS en Windows, **Git Credential Manager (GCM)** abrirá tu navegador para autorizar (o usa un **PAT** acotado / llave **SSH Ed25519** configurada en *Settings → SSH and GPG keys*).
-3. **Conecta y publica desde tu copia local de práctica:**
+1. **Crea un repositorio de práctica privado y vacío en GitHub:** entra a `github.com` → **New repository**, asigna un nombre (ej. `practica-remoto-git`) y créalo **sin** `README` ni `.gitignore` inicial.
+2. **Autenticación:** para repositorios privados o publicaciones por HTTPS, **Git Credential Manager (GCM)** puede solicitar autorización mediante el navegador si está instalado y configurado. También existen tokens de acceso con permisos mínimos y SSH (se estudia con mayor profundidad posteriormente). No uses la contraseña de tu cuenta como contraseña Git ni pegues tokens en URLs, comandos, capturas o evidencias.
+3. **Conecta y publica desde una copia local nueva de práctica, que ya tenga un commit y no tenga origin:**
    ```bash
    git remote add origin https://github.com/TU-USUARIO/practica-remoto-git.git
    git push -u origin main
@@ -292,3 +246,20 @@ Utiliza el entorno temporal descrito en esta guía. Registra la predicción, com
 El avance rápido falla porque ambas puntas tienen commits exclusivos. Fetch no mueve main. Conserva el trabajo y estudia integración divergente en los módulos siguientes; nunca fuerces la publicación para resolverlo.
 
 Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](https://git-scm.com/docs/git-fetch).
+
+
+## 11. Diagnóstico reproducible de remotos y seguimiento
+
+| Síntoma | Primera comprobación | Decisión segura |
+|---|---|---|
+| origin ya existe | git remote -v | No vuelvas a añadirlo; comprueba si es la dirección deseada. |
+| Repository not found | git remote -v | Comprueba URL, existencia y permisos. No compartas credenciales. |
+| main sin upstream | git branch -vv | Tras publicar correctamente, usa git push -u origin main o configura seguimiento existente. |
+| src refspec main does not match any | git status; git log --oneline | Verifica el nombre de rama y que exista un primer commit. |
+| non-fast-forward | git fetch origin; git log --oneline --left-right HEAD...origin/main | Si hay divergencia, detente y continúa en M04. |
+
+### Reto de inspección sin integración
+
+Desde clon-a, antes de fetch, anota el SHA con `git rev-parse HEAD` y la referencia con `git rev-parse origin/main`. Haz que clon-b publique un cambio. Comprueba que origin/main de A sigue desactualizada hasta fetch. Después de fetch, demuestra que HEAD y README.md no cambiaron. Si A no tiene commits propios nuevos y su árbol está limpio, usa `git pull --ff-only` para sincronizar. Anota los SHA y compara ambos clones. No se necesitan ramas adicionales ni credenciales reales.
+
+**Criterio:** distinguir las tres ubicaciones, demostrar la diferencia entre descarga e integración y explicar por qué un rechazo protege el historial. En una variante divergente, conserva ambas puntas y aplaza la integración hasta M04.
