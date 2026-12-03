@@ -388,9 +388,24 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
         }
     };
 
+    // Los laboratorios Git conservan su contenido real y comparten el HUD de actividades.
+    const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: [
+                { route: "Laboratorios/Fundamentos/01-lab-fundamentos/index.html", label: "Lab 01", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Fundamentos/02-lab-configuracion/index.html", label: "Lab 02", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Fundamentos/03-lab-historial/index.html", label: "Lab 03", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Fundamentos/04-lab-remotos/index.html", label: "Lab 04", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Intermedio/05-lab-ramas/index.html", label: "Lab 05", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Intermedio/06-lab-conflictos/index.html", label: "Lab 06", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Intermedio/07-lab-recuperacion/index.html", label: "Lab 07", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Intermedio/08-lab-colaboracion/index.html", label: "Lab 08", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Avanzado/09-lab-seguridad/index.html", label: "Lab 09", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Avanzado/10-lab-automatizacion/index.html", label: "Lab 10", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Avanzado/11-lab-internos/index.html", label: "Lab 11", icon: "ui-lab.svg" },
+                { route: "Laboratorios/Avanzado/12-lab-entrega/index.html", label: "Lab 12", icon: "ui-lab.svg" }
+    ] }; // Secuencia progresiva de los doce laboratorios.
     const htmlSection = body.dataset.tech === "html"
         ? (currentRoute.startsWith("Evaluaciones/") ? HTML_HUD_SEQUENCES["Ejercicios/"] : Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1]) || null
-        : null;
+        : (body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/") ? gitLaboratories : null);
 
     // Permite que un curso nuevo inyecte su propia secuencia sin duplicar este controlador JS.
     const sequence = Array.isArray(window.ACADEMY_HUD_SEQUENCE)
@@ -432,7 +447,7 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
     };
 
     if (prev) nav.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
-    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, sequence[idx].icon)); // Acceso al índice configurado.
+    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, currentRoute.startsWith("Laboratorios/") ? "ui-lab.svg" : sequence[idx].icon)); // Acceso al índice configurado.
     if (next) nav.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
 
     body.appendChild(nav); // Inserta el HUD al final del cuerpo del documento.
@@ -1678,6 +1693,12 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
         if (title) title.classList.add('academy-card-title'); // Homologa la tipografía con el resto de la academia.
         if (badge) badge.classList.add('academy-exercise-badge'); // Aplica la misma etiqueta en todos los modelos.
         if (description) description.classList.add('academy-practice-description'); // Comparte el estilo descriptivo.
+        // Normaliza únicamente accesos relacionados; la marca del portal sigue su propia regla.
+        for (const link of header.querySelectorAll('a')) { // Recorre enlaces ya presentes en la cabecera.
+            const label = link.textContent.trim().replace(/^(?:🎯|📚|📘|🧪)\\s*/u, ''); // Retira el símbolo anterior si existe.
+            const icon = /^Módulo \\d/i.test(label) ? '📚' : /^(?:Lab|Laboratorio) \\d/i.test(label) ? '🧪' : ''; // Diferencia módulos y laboratorios.
+            if (icon) link.textContent = icon + ' ' + label; // Conserva el nombre y destino del recurso.
+        }
         header.dataset.activityMounted = 'true'; // Registra el montaje finalizado.
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountActivityModel, { once: true }); // Espera el HTML.
