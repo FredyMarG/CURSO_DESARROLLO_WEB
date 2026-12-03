@@ -7125,40 +7125,7 @@
         }
     }
 
-    /* La interfaz generada por course-polish.js debe heredar la tecnología, no el antiguo tema aleatorio. */
-    html:root:root body:is([data-git-module], [data-tech="git"]):where(&, & *) {
-        --polish-accent: var(--academy-light) !important; /* Unifica títulos, enlaces y controles con el naranja Git. */
-        --polish-accent-2: var(--academy-border-light) !important; /* Usa el reflejo cálido para acciones principales. */
-        --polish-glow: color-mix(in srgb, var(--academy-light) 24%, transparent) !important; /* Elimina halos morados o azules del tema antiguo. */
-        --polish-bg-tint: color-mix(in srgb, var(--academy-light) 12%, transparent) !important; /* Aplica un tinte coherente a las etiquetas y controles. */
-        --polish-top-glow: var(--academy-glow-color) !important; /* Comparte la iluminación ambiental. */
-        --primary: var(--academy-light) !important; /* Sincroniza el motor anterior de diapositivas. */
-        --indigo: var(--academy-accent) !important; /* Sustituye el segundo tono morado del motor. */
-        --primary-glow: var(--polish-glow) !important; /* Conserva el brillo temático. */
-        --surface: var(--academy-surface) !important; /* Iguala las superficies generadas. */
-        --border: var(--academy-edge) !important; /* Iguala los bordes de la teoría interactiva. */
-        font-family: var(--git-label-font, system-ui, sans-serif) !important; /* Reutiliza Outfit local sin alterar el código monoespaciado. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-nav-badge, .jr-slides-kicker, .jr-slides-ind, .jr-nav-link, .jr-slide-btn, .jr-md-toggle):where(&, & *) {
-        font-family: var(--git-label-font, system-ui, sans-serif) !important; /* Aplica la tipografía común a navegación y rótulos. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-top-nav, .jr-hero, .jr-doc-slides, .jr-doc-slide, .jr-md-panel, .jr-app-shell > nav):where(&, & *) {
-        background: var(--academy-surface) !important; /* Retira paneles azules heredados incluso cuando se crean por JavaScript. */
-        border-color: var(--academy-edge) !important; /* Mantiene el contorno cálido uniforme. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-nav-badge, .jr-slides-kicker, .jr-md-body h2, .jr-md-body h3):where(&, & *) {
-        color: var(--academy-light) !important; /* Elimina rótulos morados o cian que no son estados semánticos. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .theme-dots:where(&, & *) {
-        display: none !important; /* El curso ya no ofrece cambiar arbitrariamente su color. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:not(:hover):not(:focus-visible):where(&, & *) {
-        background: var(--academy-light) !important; /* Conserva el botón principal naranja sólido. */
-        color: #0b1019 !important; /* Contraste sobre el fondo naranja. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:is(:hover, :focus-visible):where(&, & *) {
-        color: #f8fafc !important; /* Mantiene lectura sobre el interior oscuro del borde animado. */
-    }
+
 
 
 }
@@ -11511,40 +11478,7 @@
         }
     }
 
-    /* La interfaz generada por course-polish.js debe heredar la tecnología, no el antiguo tema aleatorio. */
-    html:root:root body:is([data-git-module], [data-tech="git"]):where(&, & *) {
-        --polish-accent: var(--academy-light) !important; /* Unifica títulos, enlaces y controles con el naranja Git. */
-        --polish-accent-2: var(--academy-border-light) !important; /* Usa el reflejo cálido para acciones principales. */
-        --polish-glow: color-mix(in srgb, var(--academy-light) 24%, transparent) !important; /* Elimina halos morados o azules del tema antiguo. */
-        --polish-bg-tint: color-mix(in srgb, var(--academy-light) 12%, transparent) !important; /* Aplica un tinte coherente a las etiquetas y controles. */
-        --polish-top-glow: var(--academy-glow-color) !important; /* Comparte la iluminación ambiental. */
-        --primary: var(--academy-light) !important; /* Sincroniza el motor anterior de diapositivas. */
-        --indigo: var(--academy-accent) !important; /* Sustituye el segundo tono morado del motor. */
-        --primary-glow: var(--polish-glow) !important; /* Conserva el brillo temático. */
-        --surface: var(--academy-surface) !important; /* Iguala las superficies generadas. */
-        --border: var(--academy-edge) !important; /* Iguala los bordes de la teoría interactiva. */
-        font-family: var(--git-label-font, system-ui, sans-serif) !important; /* Reutiliza Outfit local sin alterar el código monoespaciado. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-nav-badge, .jr-slides-kicker, .jr-slides-ind, .jr-nav-link, .jr-slide-btn, .jr-md-toggle):where(&, & *) {
-        font-family: var(--git-label-font, system-ui, sans-serif) !important; /* Aplica la tipografía común a navegación y rótulos. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-top-nav, .jr-hero, .jr-doc-slides, .jr-doc-slide, .jr-md-panel, .jr-app-shell > nav):where(&, & *) {
-        background: var(--academy-surface) !important; /* Retira paneles azules heredados incluso cuando se crean por JavaScript. */
-        border-color: var(--academy-edge) !important; /* Mantiene el contorno cálido uniforme. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-nav-badge, .jr-slides-kicker, .jr-md-body h2, .jr-md-body h3):where(&, & *) {
-        color: var(--academy-light) !important; /* Elimina rótulos morados o cian que no son estados semánticos. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .theme-dots:where(&, & *) {
-        display: none !important; /* El curso ya no ofrece cambiar arbitrariamente su color. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:not(:hover):not(:focus-visible):where(&, & *) {
-        background: var(--academy-light) !important; /* Conserva el botón principal naranja sólido. */
-        color: #0b1019 !important; /* Contraste sobre el fondo naranja. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:is(:hover, :focus-visible):where(&, & *) {
-        color: #f8fafc !important; /* Mantiene lectura sobre el interior oscuro del borde animado. */
-    }
+
 
 
 }
@@ -12790,40 +12724,7 @@
         }
     }
 
-    /* La interfaz generada por course-polish.js debe heredar la tecnología, no el antiguo tema aleatorio. */
-    html:root:root body:is([data-git-module], [data-tech="git"]):where(&, & *) {
-        --polish-accent: var(--academy-light) !important; /* Unifica títulos, enlaces y controles con el naranja Git. */
-        --polish-accent-2: var(--academy-border-light) !important; /* Usa el reflejo cálido para acciones principales. */
-        --polish-glow: color-mix(in srgb, var(--academy-light) 24%, transparent) !important; /* Elimina halos morados o azules del tema antiguo. */
-        --polish-bg-tint: color-mix(in srgb, var(--academy-light) 12%, transparent) !important; /* Aplica un tinte coherente a las etiquetas y controles. */
-        --polish-top-glow: var(--academy-glow-color) !important; /* Comparte la iluminación ambiental. */
-        --primary: var(--academy-light) !important; /* Sincroniza el motor anterior de diapositivas. */
-        --indigo: var(--academy-accent) !important; /* Sustituye el segundo tono morado del motor. */
-        --primary-glow: var(--polish-glow) !important; /* Conserva el brillo temático. */
-        --surface: var(--academy-surface) !important; /* Iguala las superficies generadas. */
-        --border: var(--academy-edge) !important; /* Iguala los bordes de la teoría interactiva. */
-        font-family: var(--git-label-font, system-ui, sans-serif) !important; /* Reutiliza Outfit local sin alterar el código monoespaciado. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-nav-badge, .jr-slides-kicker, .jr-slides-ind, .jr-nav-link, .jr-slide-btn, .jr-md-toggle):where(&, & *) {
-        font-family: var(--git-label-font, system-ui, sans-serif) !important; /* Aplica la tipografía común a navegación y rótulos. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-top-nav, .jr-hero, .jr-doc-slides, .jr-doc-slide, .jr-md-panel, .jr-app-shell > nav):where(&, & *) {
-        background: var(--academy-surface) !important; /* Retira paneles azules heredados incluso cuando se crean por JavaScript. */
-        border-color: var(--academy-edge) !important; /* Mantiene el contorno cálido uniforme. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) :is(.jr-nav-badge, .jr-slides-kicker, .jr-md-body h2, .jr-md-body h3):where(&, & *) {
-        color: var(--academy-light) !important; /* Elimina rótulos morados o cian que no son estados semánticos. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .theme-dots:where(&, & *) {
-        display: none !important; /* El curso ya no ofrece cambiar arbitrariamente su color. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:not(:hover):not(:focus-visible):where(&, & *) {
-        background: var(--academy-light) !important; /* Conserva el botón principal naranja sólido. */
-        color: #0b1019 !important; /* Contraste sobre el fondo naranja. */
-    }
-    html:root:root body:is([data-git-module], [data-tech="git"]) .jr-nav-link.primary:is(:hover, :focus-visible):where(&, & *) {
-        color: #f8fafc !important; /* Mantiene lectura sobre el interior oscuro del borde animado. */
-    }
+
 
 
 }
@@ -14298,6 +14199,25 @@ html:root:root body:has([data-git-solution]) {
 }
 html:root:root body:is([data-tech], [data-git-module]) > :is(.bg-grid-pattern, .bg-glow, .glow, .glow-1, .glow-2) {
     display: none !important; /* Impide superponer halos históricos con intensidades diferentes. */
+}
+/* Los módulos comparten los tokens del motor de presentaciones. */
+html:root:root body.jr-unified {
+    --polish-accent: var(--academy-light) !important; /* Hereda el tono luminoso de cada tecnología. */
+    --polish-accent-2: var(--academy-border-light) !important; /* Comparte el reflejo de los controles. */
+    --polish-glow: color-mix(in srgb, var(--academy-light) 24%, transparent) !important; /* Iguala el resplandor. */
+    --polish-bg-tint: color-mix(in srgb, var(--academy-light) 12%, transparent) !important; /* Iguala el tinte. */
+    --polish-top-glow: var(--academy-glow-color) !important; /* Comparte la iluminación. */
+    --primary: var(--academy-accent) !important; /* Conserva el acento principal del curso. */
+    --indigo: var(--academy-accent) !important; /* Evita colores ajenos al tema. */
+    --primary-glow: var(--polish-glow) !important; /* Comparte la intensidad. */
+    --surface: var(--academy-surface) !important; /* Iguala los paneles. */
+    --border: var(--academy-edge) !important; /* Comparte los bordes. */
+}
+html:root:root body.jr-unified :is(.jr-slides-kicker, .jr-md-body h2, .jr-md-body h3) {
+    color: var(--academy-light) !important; /* Identifica los apartados con el mismo criterio. */
+}
+html:root:root body.jr-unified .theme-dots {
+    display: none !important; /* Mantiene fija la identidad del curso. */
 }
 /* Modelo único de cabecera y teoría: todas las tecnologías comparten geometría y tipografía. */
 html:root:root body.jr-unified {
