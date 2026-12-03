@@ -111,20 +111,9 @@ flowchart LR
 
 ## 6. Laboratorio real seguro paso a paso (*offline*)
 
-Puedes practicar el principio de diagnóstico de CI **sin internet** ejecutando los mismos validadores reales del curso y observando su código de salida (`$LASTEXITCODE` en PowerShell / `$?` en Bash).
+Puedes practicar el principio de diagnóstico de CI **sin internet** ejecutando los mismos validadores reales del curso y observando su código de salida (`$?` en Git Bash).
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-# Ejecuta el verificador de enlaces del curso en tu copia local
-node scripts/check-links.cjs
-Write-Host "Código de salida check-links: $LASTEXITCODE"
-
-# Ejecuta el validador de sintaxis frontend
-node scripts/check-frontend-syntax.cjs
-Write-Host "Código de salida check-frontend-syntax: $LASTEXITCODE"
-```
-
-### Opción B — Git Bash / Linux / macOS
+### Git Bash
 ```bash
 node scripts/check-links.cjs
 echo "Código de salida check-links: $?"
@@ -186,7 +175,7 @@ git diff HEAD~1 HEAD -- .github/workflows
 
 **Reto autónomo:** En una copia temporal que incluya un validador preparado, rompe un enlace local y ejecuta la comprobación. Anota la salida, corrige el destino y repite. Identifica qué step y qué SHA corresponderían a cada resultado.
 
-Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 
@@ -196,7 +185,7 @@ Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se
 
 ### Solución razonada y criterio de aprobación
 
-El fallo debe reproducirse y desaparecer al corregir el enlace. En PowerShell consulta $LASTEXITCODE inmediatamente después del comando; en Bash usa echo $?. Un check antiguo no acredita un commit nuevo. No necesitas desarrollar el validador: solo usarlo e interpretar resultados.
+El fallo debe reproducirse y desaparecer al corregir el enlace. En Git Bash usa `echo $?` inmediatamente después del comando. Un check antiguo no acredita un commit nuevo. No necesitas desarrollar el validador: solo usarlo e interpretar resultados.
 
 Entrega evidencias y explica cada decisión. [Referencia oficial](https://git-scm.com/docs/git-diff).
 
@@ -210,7 +199,7 @@ git show HEAD:.github/workflows/checks.yml
 
 **Reto autónomo:** Examina un workflow existente con checkout, instalación y comprobación. Compara tres mensajes de práctica: «no existe detalle.html», «orden de validación no encontrada» y «403 al intentar escribir». Reproduce los dos primeros localmente. Usa la traza ficticia para justificar el permiso mínimo del tercero. Clasifica causas y propone la corrección mínima sin cambiar el repositorio real.
 
-Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 

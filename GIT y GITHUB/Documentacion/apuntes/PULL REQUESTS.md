@@ -87,46 +87,12 @@ flowchart TD
 
 Puedes practicar la preparación completa de un PR y la simulación de revisión entre dos clones locales (`autor` y `revisor`) sin internet:
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-pr-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
+### Git Bash
 
-git init --bare --initial-branch=main (Join-Path $lab "remoto.git")
-git clone (Join-Path $lab "remoto.git") (Join-Path $lab "autor")
-Set-Location (Join-Path $lab "autor")
-git config --local user.name "Autor"
-git config --local user.email "autor@ejemplo.local"
-git checkout -b main
-Set-Content -Path "README.md" -Value "# App" -Encoding utf8
-git add README.md
-git commit -m "chore: base"
-git push -u origin main
+Ejecuta este bloque completo en una subshell; así `set -e` no modifica tu sesión habitual.
 
-# 1. Autor abre rama de tarea, hace commit y publica
-git switch -c feat/issue-35
-Set-Content -Path "estado.txt" -Value "listo" -Encoding utf8
-git add estado.txt
-git commit -m "feat: agrega estado (Closes #35)"
-git push -u origin feat/issue-35
-
-# 2. Revisor clona en otra carpeta, hace fetch e inspecciona el diff antes de aprobar
-Set-Location $lab
-git clone (Join-Path $lab "remoto.git") (Join-Path $lab "revisor")
-Set-Location (Join-Path $lab "revisor")
-git config --local user.name "Revisor"
-git config --local user.email "revisor@ejemplo.local"
-git fetch origin
-git diff origin/main..origin/feat/issue-35
-git switch main
-git merge --no-ff origin/feat/issue-35 -m "Merge PR #1: Closes #35"
-git push origin main
-git log --oneline --graph
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 
@@ -135,7 +101,7 @@ git clone "$lab/remoto.git" "$lab/autor"
 cd "$lab/autor"
 git config --local user.name "Autor"
 git config --local user.email "autor@ejemplo.local"
-git checkout -b main
+git branch --show-current
 printf "# App\n" > README.md
 git add README.md
 git commit -m "chore: base"
@@ -159,6 +125,7 @@ git switch main
 git merge --no-ff origin/feat/issue-35 -m "Merge PR #1: Closes #35"
 git push origin main
 git log --oneline --graph
+)
 ```
 
 ---
@@ -223,7 +190,7 @@ git diff origin/main...HEAD
 
 **Reto autónomo:** En dos clones locales, publica `docs/manual`, una rama que elimina por error una sección requerida del README. El revisor ejecuta fetch y compara el cambio; redacta una revisión accionable y verifica la corrección publicada.
 
-Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+Utiliza el entorno temporal de la guía. Ejecuta los comandos Git en Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
 
 ### Pistas progresivas
 

@@ -94,48 +94,12 @@ flowchart TD
 
 ## 7. Laboratorio real seguro paso a paso (*offline*)
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-conflicto-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+### Git Bash
 
-git init -b main
-git config --local user.name "Estudiante"
-git config --local user.email "estudiante@ejemplo.local"
+Ejecuta este bloque completo en una subshell; así `set -e` no modifica tu sesión habitual.
 
-Set-Content -Path "config.txt" -Value "timeout=10" -Encoding utf8
-git add config.txt
-git commit -m "chore: timeout base 10"
-
-# Rama entrante cambia timeout a 20
-git switch -c feat/timeout-20
-Set-Content -Path "config.txt" -Value "timeout=20" -Encoding utf8
-git add config.txt
-git commit -m "feat: sube timeout a 20"
-
-# main cambia timeout a 15
-git switch main
-Set-Content -Path "config.txt" -Value "timeout=15" -Encoding utf8
-git add config.txt
-git commit -m "fix: ajusta timeout a 15"
-
-# Provocar conflicto controlado (git merge devolverá salida distinta de 0)
-git merge feat/timeout-20
-git status -s
-git ls-files -u
-
-# Resolver acordando timeout=20, preparar y concluir sin abrir editor (equivalente a git merge --continue)
-Set-Content -Path "config.txt" -Value "timeout=20" -Encoding utf8
-git add config.txt
-git commit --no-edit
-if ($LASTEXITCODE -ne 0) { throw "Falló git commit --no-edit" }
-git show -s --format=%P HEAD
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 cd "$lab"
@@ -159,7 +123,13 @@ git add config.txt
 git commit -m "fix: ajusta timeout a 15"
 
 # Esperamos conflicto (no abortar el script en esta línea)
-git merge feat/timeout-20 || true
+if git merge feat/timeout-20; then
+    echo "Error: se esperaba un conflicto" >&2
+    exit 1
+fi
+# Comprueba que existe una fusión pendiente y el archivo tiene etapas sin resolver.
+git rev-parse --verify MERGE_HEAD
+test -n "$(git ls-files -u -- config.txt)"
 git status -s
 git ls-files -u
 
@@ -167,6 +137,7 @@ printf "timeout=20\n" > config.txt
 git add config.txt
 git commit --no-edit
 git show -s --format=%P HEAD
+)
 ```
 
 ---
@@ -213,7 +184,7 @@ git ls-files -u
 
 **Reto autónomo:** Desde un commit sin notas.txt, crea dos ramas, añade notas.txt con textos distintos en cada una y confirma. Fusiona conservando ambos textos. Repite con una ruta que una rama elimina y otra modifica.
 
-Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+Utiliza el entorno temporal de la guía. Ejecuta los comandos Git en Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
 
 ### Pistas progresivas
 

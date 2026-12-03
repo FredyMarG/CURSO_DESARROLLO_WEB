@@ -104,41 +104,12 @@ flowchart TD
 
 ## 7. Laboratorio real seguro paso a paso (*offline*)
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-avanzado-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+### Git Bash
 
-git init -b main
-git config --local user.name "Estudiante"
-git config --local user.email "estudiante@ejemplo.local"
+Ejecuta este bloque completo en una subshell; así `set -e` no modifica tu sesión habitual.
 
-# Crea 5 commits: 1..3 buenos ("OK"), 4..5 malos ("ERROR"). El primer fallo esperado es el paso 4.
-foreach ($i in 1..5) {
-    $contenido = if ($i -le 3) { "estado=OK paso=$i" } else { "estado=ERROR paso=$i" }
-    Set-Content -Path "sistema.txt" -Value $contenido -Encoding utf8
-    git add sistema.txt
-    git commit -m "chore: paso $i"
-}
-
-$bueno = (git rev-list --max-parents=0 HEAD)
-git bisect start
-git bisect bad HEAD
-git bisect good $bueno
-# Devuelve 125 si el archivo de la prueba no se puede leer.
-git bisect run powershell -NoProfile -Command "try { if ((Get-Content sistema.txt -Raw -ErrorAction Stop) -cmatch '(?m)^estado=OK\r?$') { exit 0 } else { exit 1 } } catch { exit 125 }"
-git bisect reset
-
-# Worktree temporal y limpieza
-git worktree add -b hotfix/aislado (Join-Path $lab "wt-hotfix") main
-git worktree list
-git worktree remove (Join-Path $lab "wt-hotfix")
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 cd "$lab"
@@ -161,12 +132,15 @@ bueno="$(git rev-list --max-parents=0 HEAD)"
 git bisect start
 git bisect bad HEAD
 git bisect good "$bueno"
-git bisect run sh -c 'grep -q "^estado=OK$" sistema.txt; case $? in 0) exit 0 ;; 1) exit 1 ;; *) exit 125 ;; esac'
+git bisect run sh -c 'grep -q "^estado=OK paso=[1-5]$" sistema.txt; case $? in 0) exit 0 ;; 1) exit 1 ;; *) exit 125 ;; esac'
+git bisect log
+# El primer commit malo debe ser chore: paso 4.
 git bisect reset
 
 git worktree add -b hotfix/aislado "$lab/wt-hotfix" main
 git worktree list
 git worktree remove "$lab/wt-hotfix"
+)
 ```
 
 ---
@@ -214,7 +188,7 @@ git bisect start
 
 **Reto autónomo:** En un repositorio temporal crea cinco commits que cambien un archivo de texto estado.txt; los dos primeros contienen OK y los tres restantes ERROR. Inicia bisect con el último commit malo y el primero bueno, inspecciona el archivo en cada revisión y clasifícala.
 
-Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 
@@ -238,7 +212,7 @@ Después de restablecer la rama en el repositorio desechable del reto anterior, 
 
 #### Solución razonada de la variante
 
-En Git Bash, ejecuta `git bisect run sh -c 'exit 128'`. En Windows PowerShell, ejecuta `git bisect run powershell -NoProfile -Command 'exit 128'`. Git informa un error en la automatización. `git bisect log` conserva los límites iniciales y la revisión actual sigue sin clasificar. Una salida de `125` sí registra una omisión y continúa cuando puede. Termina la sesión con `git bisect reset` y verifica con `git status -sb` que volviste a la rama de partida.
+En Git Bash, ejecuta `git bisect run sh -c 'exit 128'`. Git informa un error en la automatización. `git bisect log` conserva los límites iniciales y la revisión actual sigue sin clasificar. Una salida de `125` sí registra una omisión y continúa cuando puede. Termina la sesión con `git bisect reset` y verifica con `git status -sb` que volviste a la rama de partida.
 
 ## Ampliación de dominio: Trabajo simultáneo y rescate selectivo
 
@@ -250,7 +224,7 @@ git worktree add ../hotfix-practica hotfix
 
 **Reto autónomo:** Crea una rama hotfix en un repositorio desechable, añade un worktree y confirma allí una corrección. Comprueba que main no ha cambiado. Integra únicamente esa corrección cuando corresponda.
 
-Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 

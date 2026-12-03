@@ -28,7 +28,7 @@ Al terminar este módulo serás capaz de:
 ## 2. ¿Qué es `git rebase` y cómo cambia el grafo?
 
 Cuando tu rama `feat/api` nació de `A` y `main` avanzó a `D`, tienes dos formas de actualizar `feat/api`:
-- **`git merge main`:** conserva el punto de bifurcación `A` y crea un commit de fusión con dos padres (`B` y `D`).
+- **`git merge main`:** conserva el punto de bifurcación `A` y crea un commit de fusión con dos padres (la punta `C` de feature y `D` de main).
 - **`git rebase main`:** toma tus commits privados (`B`, `C`), los **recalcula uno por uno encima de `D`** creando nuevos commits (`B′`, `C′`) con nuevo hash, logrando un historial lineal.
 
 > **Analogía:** `merge` es añadir un apéndice al libro explicando cómo se unieron dos borradores; `rebase` es pasar en limpio tus páginas nuevas colocándolas al final de la edición más reciente del libro.
@@ -91,46 +91,12 @@ flowchart TD
 
 ## 7. Laboratorio real seguro paso a paso (*offline*)
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-rebase-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+### Git Bash
 
-git init -b main
-git config --local user.name "Estudiante"
-git config --local user.email "estudiante@ejemplo.local"
+Ejecuta este bloque completo en una subshell; así `set -e` no modifica tu sesión habitual.
 
-Set-Content -Path "base.txt" -Value "inicio" -Encoding utf8
-git add base.txt
-git commit -m "chore: base"
-
-# 1. Crea rama privada feat/api con un commit
-git switch -c feat/api
-Set-Content -Path "api.txt" -Value "endpoint v1" -Encoding utf8
-git add api.txt
-git commit -m "feat: agrega endpoint"
-
-# 2. Mientras tanto, main avanza con otro archivo
-git switch main
-Set-Content -Path "docs.txt" -Value "guia" -Encoding utf8
-git add docs.txt
-git commit -m "docs: agrega guia"
-
-# 3. Vuelve a feat/api, crea respaldo y ejecuta rebase sobre main
-git switch feat/api
-git branch respaldo
-git rebase main
-if ($LASTEXITCODE -ne 0) { throw "Falló git rebase" }
-
-# 4. Comprueba historial lineal y equivalencia de contenido en api.txt
-git log --oneline --graph --all
-git diff respaldo..HEAD -- api.txt
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 cd "$lab"
@@ -159,6 +125,7 @@ git rebase main
 
 git log --oneline --graph --all
 git diff respaldo..HEAD -- api.txt
+)
 ```
 
 ---
@@ -204,7 +171,7 @@ git rebase -i HEAD~3
 
 **Reto autónomo:** Crea un commit base con un archivo inicial y abre una rama privada desde ahí. Crea tres commits en esa rama: función, corrección y documentación. Crea rama respaldo. Combina los dos primeros, verifica el árbol final y luego ensaya cancelar un rebase con conflicto en otra rama temporal.
 
-Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+Utiliza el entorno temporal de la guía. Ejecuta los comandos Git en Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
 
 ### Pistas progresivas
 

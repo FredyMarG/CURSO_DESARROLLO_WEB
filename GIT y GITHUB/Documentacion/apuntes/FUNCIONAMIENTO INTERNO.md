@@ -106,38 +106,12 @@ flowchart TD
 
 Comprobarás en tu propia terminal que dos archivos con contenido idéntico reutilizan **el mismo hash de `blob`**.
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-interno-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+### Git Bash
 
-git init -b main
-git config --local user.name "Estudiante"
-git config --local user.email "estudiante@ejemplo.local"
+Ejecuta este bloque completo en una subshell; así `set -e` no modifica tu sesión habitual.
 
-# 1. Crea dos archivos con los MISMOS bytes exactos
-Set-Content -Path "a.txt" -Value "contenido compartido" -Encoding utf8 -NoNewline
-Set-Content -Path "b.txt" -Value "contenido compartido" -Encoding utf8 -NoNewline
-git add a.txt b.txt
-git commit -m "chore: dos archivos identicos"
-
-# 2. Inspecciona HEAD, su commit y su árbol raíz
-git symbolic-ref HEAD
-git cat-file -t HEAD
-git cat-file -p HEAD
-git ls-tree HEAD   # Verás que a.txt y b.txt apuntan EXACTAMENTE al mismo hash de blob
-
-# 3. Modifica solo b.txt y confirma de nuevo
-Set-Content -Path "b.txt" -Value "contenido distinto" -Encoding utf8 -NoNewline
-git add b.txt
-git commit -m "chore: modifica b.txt"
-git ls-tree HEAD   # a.txt conserva exactamente el hash anterior del blob
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 cd "$lab"
@@ -160,6 +134,7 @@ printf "contenido distinto" > b.txt
 git add b.txt
 git commit -m "chore: modifica b.txt"
 git ls-tree HEAD
+)
 ```
 
 ---
@@ -209,7 +184,7 @@ git cat-file -p HEAD
 
 **Reto autónomo:** En una carpeta temporal confirma dos archivos con contenido idéntico. Ejecuta git ls-tree HEAD y compara identificadores. Cambia uno, confirma y repite; inspecciona el commit y su padre.
 
-Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 
@@ -233,7 +208,7 @@ git ls-files --stage
 
 **Reto autónomo:** En un repositorio temporal modifica un archivo rastreado, añade el cambio y modifica de nuevo. Compara el identificador del índice con HEAD y el disco mediante git ls-files --stage, git ls-tree HEAD y git hash-object archivo.txt.
 
-Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 

@@ -96,47 +96,18 @@ flowchart TD
 
 ### Buenas prácticas
 - Usa siempre **tags anotados (`-a`)** para lanzamientos formales.
-- Entrecomilla `'v1.0.0^{commit}'` en PowerShell para evitar interpretación de llaves `{}`.
+- Entrecomilla `'v1.0.0^{commit}'` en Git Bash para conservar literalmente la expresión.
 
 ---
 
 ## 7. Laboratorio real seguro paso a paso (*offline*)
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-semver-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+### Git Bash
 
-git init -b main
-git config --local user.name "Estudiante"
-git config --local user.email "estudiante@ejemplo.local"
+Ejecuta este bloque completo en una subshell; así `set -e` no modifica tu sesión habitual.
 
-Set-Content -Path "app.txt" -Value "version=1.0.0" -Encoding utf8
-git add app.txt
-git commit -m "feat: lanzamiento inicial"
-git tag -a v1.0.0 -m "Entrega inicial v1.0.0"
-
-# Nueva funcionalidad compatible -> MINOR (v1.1.0)
-Add-Content -Path "app.txt" -Value "`nmodulo=reportes" -Encoding utf8
-git add app.txt
-git commit -m "feat: agrega modulo de reportes"
-git tag -a v1.1.0 -m "Agrega reportes"
-
-# Corrección compatible -> PATCH (v1.1.1)
-Add-Content -Path "app.txt" -Value "`nfix=formato" -Encoding utf8
-git add app.txt
-git commit -m "fix: corrige formato de salida"
-git tag -a v1.1.1 -m "Corrige formato"
-
-git tag -l
-git cat-file -t v1.1.1
-git rev-parse 'v1.1.1^{commit}'
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 cd "$lab"
@@ -163,6 +134,7 @@ git tag -a v1.1.1 -m "Corrige formato"
 git tag -l
 git cat-file -t v1.1.1
 git rev-parse 'v1.1.1^{commit}'
+)
 ```
 
 ---
@@ -220,7 +192,7 @@ git tag -a v1.1.0 -m "Entrega compatible"
 
 **Reto autónomo:** Desde 1.0.0 clasifica cambios independientes: corrección compatible, opción nueva compatible y eliminación de una opción pública. Elige una estrategia de ramas para entregas frecuentes y crea una etiqueta anotada en un repositorio temporal.
 
-Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+Utiliza el entorno temporal de la guía. Ejecuta los comandos Git en Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
 
 ### Pistas progresivas
 

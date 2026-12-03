@@ -83,40 +83,12 @@ flowchart TD
 
 Practicarás con un **marcador ficticio inocuo** (`DEMO_TOKEN_FICTICIO_000`) cómo diagnosticar un `.env` rastreado por error y corregirlo sin perder tu archivo físico.
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-seguridad-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+### Git Bash
 
-git init -b main
-git config --local user.name "Estudiante"
-git config --local user.email "estudiante@ejemplo.local"
+Ejecuta este bloque completo en una subshell; así `set -e` no modifica tu sesión habitual.
 
-# 1. Simula olvido: se confirma .env junto con app.txt
-Set-Content -Path ".env" -Value "TOKEN=DEMO_TOKEN_FICTICIO_000" -Encoding utf8
-Set-Content -Path "app.txt" -Value "inicio" -Encoding utf8
-git add .env app.txt
-git commit -m "chore: inicio (con .env por descuido)"
-
-# 2. Agrega .gitignore después -> observa que .env SIGUE rastreado
-Set-Content -Path ".gitignore" -Value ".env" -Encoding utf8
-git ls-files -- .env   # Imprime '.env' porque sigue en el índice
-
-# 3. Retira .env del índice sin borrarlo del disco y añade .env.example
-git rm --cached .env
-Set-Content -Path ".env.example" -Value "TOKEN=COLOCA_TU_TOKEN_LOCAL" -Encoding utf8
-git add .gitignore .env.example
-git commit -m "chore: excluye .env y agrega plantilla segura"
-
-# 4. Verifica que .env sigue en tu carpeta pero ya es ignorado
-Test-Path ".env"
-git status -s --ignored
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 cd "$lab"
@@ -140,6 +112,7 @@ git commit -m "chore: excluye .env y agrega plantilla segura"
 
 test -f .env
 git status -s --ignored
+)
 ```
 
 ---
@@ -193,7 +166,7 @@ git log -p -- .env
 
 **Reto autónomo:** En un repositorio desechable confirma .env con TOKEN=FICTICIO_SIN_VALOR. Añade .env a .gitignore, retira el archivo del índice conservando el disco y verifica si el valor ficticio sigue en el historial.
 
-Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 
@@ -217,7 +190,7 @@ git log --show-signature -1
 
 **Reto autónomo:** Analiza este hook sin programarlo. En `pre-commit`, busca `FICTICIO_SIN_VALOR` únicamente entre líneas añadidas al diff preparado. Si aparece, informa de la ruta y devuelve `1`. En otro caso devuelve `0`. Predice qué ocurre si el archivo no está en el índice y qué pasa si se prepara. Compara con una comprobación remota obligatoria.
 
-Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en PowerShell o Git Bash; detente ante errores inesperados.
+Utiliza un entorno temporal, nunca el repositorio del curso. Los comandos Git se ejecutan uno por uno en Git Bash; detente ante errores inesperados.
 
 ### Pistas progresivas
 

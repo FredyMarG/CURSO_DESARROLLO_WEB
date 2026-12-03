@@ -41,7 +41,7 @@ Al terminar este módulo serás capaz de:
 
 ### Práctica guiada: elegir la versión que se copia al índice
 
-En un repositorio temporal, con identidad ficticia local, confirma `texto.txt` con el contenido `padre` y vuelve a confirmarlo con `actual`. Luego guarda `borrador` en el disco y prepáralo con `git add -- texto.txt`. Estos pasos funcionan en PowerShell y Git Bash. Usa un editor para escribir los tres contenidos.
+En un repositorio temporal, con identidad ficticia local, confirma `texto.txt` con el contenido `padre` y vuelve a confirmarlo con `actual`. Luego guarda `borrador` en el disco y prepáralo con `git add -- texto.txt`. Ejecuta estos pasos en Git Bash. Usa un editor para escribir los tres contenidos.
 
 Antes de ejecutar cada comando, predice qué contenido se leerá con `git show :texto.txt`. Esa sintaxis lee el índice. Compara también `git diff --staged -- texto.txt` y abre el archivo en el editor para comprobar el disco.
 
@@ -62,7 +62,7 @@ git stash push -u -m "wip: borrador de configuracion"
 # Ver entradas guardadas
 git stash list
 
-# Inspeccionar el parche de la entrada más reciente (entrecomillar en PowerShell)
+# Inspeccionar el parche de la entrada más reciente (referencia entre comillas)
 git stash show -p 'stash@{0}'
 
 # Recuperar conservando copia de respaldo (recomendado para verificar primero)
@@ -118,42 +118,12 @@ flowchart TD
 
 ## 7. Laboratorio real seguro paso a paso (*offline*)
 
-### Opción A — Windows PowerShell 5.1
-```powershell
-$ErrorActionPreference = 'Stop'
-$lab = Join-Path $env:TEMP ("lab-git-rescate-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab | Out-Null
-Set-Location $lab
+### Git Bash
 
-git init -b main
-git config --local user.name "Estudiante"
-git config --local user.email "estudiante@ejemplo.local"
+Ejecuta este bloque completo en una subshell; así `set -e` no modifica tu sesión habitual.
 
-Set-Content -Path "app.txt" -Value "v1" -Encoding utf8
-git add app.txt
-git commit -m "chore: base v1"
-
-# 1. Stash con archivo nuevo (-u) y recuperación con apply
-Set-Content -Path "app.txt" -Value "borrador" -Encoding utf8
-Set-Content -Path "notas.txt" -Value "pendiente" -Encoding utf8
-git stash push -u -m "wip: borrador"
-git status -s
-git stash show -p 'stash@{0}'
-git stash apply
-git stash list   # Sigue existiendo la entrada de respaldo
-
-# 2. Simular reset --hard accidental y rescatar con reflog
-git add app.txt notas.txt
-git commit -m "feat: cambio importante"
-git reset --hard HEAD~1
-git reflog -n 5
-# Crea rama rescate apuntando a HEAD@{1} (el commit previo al reset)
-git branch rescate 'HEAD@{1}'
-git log --oneline rescate
-```
-
-### Opción B — Git Bash / Linux / macOS
 ```bash
+(
 set -e
 lab="$(mktemp -d)"
 cd "$lab"
@@ -182,6 +152,7 @@ git reset --hard HEAD~1
 git reflog -n 5
 git branch rescate 'HEAD@{1}'
 git log --oneline rescate
+)
 ```
 
 ---
@@ -191,7 +162,7 @@ git log --oneline rescate
 1. **Predicción:** Preparaste `.env` por error con `git add .env` (aún sin commit). ¿Qué comando lo retira del índice sin borrarlo de tu carpeta?
 2. **Reto práctico:** Después del laboratorio anterior, comprueba con `git status --short --branch` que sigues en `main` y tienes el árbol limpio. Cambia a `rescate` con `git switch rescate`. Predice cómo quedarán `app.txt`, `notas.txt` y el historial tras `git revert --no-edit HEAD`. Comprueba tu predicción con `git status --short --branch`, `git ls-tree --name-only HEAD` y `git log --oneline -3`. La opción `--no-edit` acepta el mensaje generado por Git sin abrir un editor.
 3. **Autoevaluación:**
-   - ¿Por qué en PowerShell conviene escribir `'stash@{0}'` o `'HEAD@{1}'` entre comillas simples?
+   - ¿Qué identifican las referencias `'stash@{0}'` y `'HEAD@{1}'`?
    - ¿Qué diferencia hay entre `git reset --soft HEAD~1` y `git reset --mixed HEAD~1`?
 
 ---
@@ -200,7 +171,7 @@ git log --oneline rescate
 
 - **Pregunta 1:** `git restore --staged -- .env` (o `git rm --cached .env` si aún no existe ningún commit en el repositorio).
 - **Reto 2:** La rama `rescate` queda limpia, `app.txt` vuelve al contenido `v1` y `notas.txt` desaparece porque fue añadido por el commit revertido. El historial conserva el commit original debajo del nuevo commit de reversión. `main` sigue apuntando a la base. En otros historiales, los cambios posteriores pueden causar un conflicto al invertir el parche.
-- **Autoevaluación 3:** En PowerShell las llaves `{` y `}` tienen significado especial de bloque de script; entrecomillar `'stash@{0}'` evita errores de sintaxis. `--soft` conserva los cambios preparados en el índice; `--mixed` los retira del índice dejándolos modificados en el directorio de trabajo.
+- **Autoevaluación 3:** `stash@{0}` identifica la entrada más reciente de stash; `HEAD@{1}` identifica la entrada anterior del reflog de HEAD. No presupongas que siempre corresponden al cambio deseado: inspecciona primero la lista o el reflog. `--soft` conserva los cambios preparados en el índice; `--mixed` los retira del índice dejándolos modificados en el directorio de trabajo.
 
 ---
 
@@ -230,7 +201,7 @@ git reflog
 
 **Reto autónomo:** En una copia temporal con dos commits A y B, crea una rama respaldo en B. Ejecuta git reset --soft HEAD~1. Predice HEAD, índice y disco; recupera B. Después practica stash con un archivo nuevo usando -u.
 
-Utiliza el entorno temporal de la guía. Los comandos Git son comunes a PowerShell y Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
+Utiliza el entorno temporal de la guía. Ejecuta los comandos Git en Git Bash; crea o edita los archivos con tu editor. Ejecuta una línea por vez y detente ante errores.
 
 ### Pistas progresivas
 
