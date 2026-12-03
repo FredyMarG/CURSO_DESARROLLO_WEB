@@ -45,12 +45,10 @@
         "GitHub es necesario para hacer cualquier commit local"
       ],
       [
-        "Comando para comprobar la ruta de git en PATH (PowerShell o Bash)",
+        "Comando para comprobar la ruta de git en PATH (Git Bash)",
         "text",
-        "Get-Command git -All",
         "command -v git",
-        "which git",
-        "where.exe git"
+        "which git"
       ],
       [
         "Comando puntual que NO modifica .git/config ni ~/.gitconfig",
@@ -73,7 +71,7 @@
         "Subir la llave privada a GitHub"
       ]
     ],
-    "solution": "La configuración local prevalece sobre la global y --show-origin identifica el archivo. Git funciona localmente y GitHub aloja remotos; Get-Command git -All o command -v git diagnostican PATH; -c aplica solo a una invocación; init.defaultBranch main fija la rama inicial y siempre debes listar ~/.ssh antes de generar llaves.",
+    "solution": "La configuración local prevalece sobre la global y --show-origin identifica el archivo. Git funciona localmente y GitHub aloja remotos; command -v git diagnostican PATH; -c aplica solo a una invocación; init.defaultBranch main fija la rama inicial y siempre debes listar ~/.ssh antes de generar llaves.",
     "variant": "Vuelve a predecir el origen en un repositorio sin configuración local y comprueba git var GIT_EDITOR."
   },
   "8": {
