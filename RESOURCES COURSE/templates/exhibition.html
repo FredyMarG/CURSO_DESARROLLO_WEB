@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Exhibidor único: el registro determina el curso, los proyectos y sus acciones reales. -->
+<html lang="es" data-academy-view="project-index">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exhibición de proyectos | Academia Web</title>
+    <link rel="stylesheet" href="../css/academy.css">
+    <link rel="icon" href="../assets/icons/portal-home.svg" type="image/svg+xml">
+    <!-- Los recursos locales se cargan antes de montar la vista, incluso sin servidor. -->
+    <script src="../config/courses.js" defer></script>
+    <script src="../js/academy.js" defer></script>
+</head>
+<body class="course-page" data-academy-exhibition>
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+    <!-- El motor genera la portada y las tarjetas con datos del curso solicitado. -->
+    <main class="academy-portal-main" data-exhibition-root>
+        <p>Selecciona un curso desde el <a href="../../index.html?filter=proyectos">portal de proyectos</a>.</p>
+        <noscript><p>Activa JavaScript para consultar el exhibidor compartido.</p></noscript>
+    </main>
+</body>
+</html>
