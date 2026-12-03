@@ -1313,3 +1313,8 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 ### Seguimiento HTML-A05 — entrega HTTP de multimedia
 
 **Rol:** ChatGPT, IA ejecutora técnica. Run `46992985106` sobre `c168451`: Git LFS se descargó, Git Chrome 1427/1427; HTML Chrome 437 comprobaciones aprobadas y tiempo agotado en `solucion/multimedia.html` del integrador. Los servidores de prueba no implementaban rangos HTTP para medios. Se comparte una respuesta HTTP 206/416 con longitud y rango explícitos entre ambos servidores. Es una corrección de infraestructura de prueba; pendiente comprobar si resuelve el tiempo agotado en CI. No se alteran páginas ni criterios.
+
+
+### Cierre técnico automatizado de HTML — 2026-12-02
+
+**Rol:** ChatGPT, IA auditora. Evidencia remota: [CI 46995126837](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/46995126837), SHA `805925dbfeeeddbab37663eae4063a52af3dd29c`, completed/success. Frontend Windows y Ubuntu aprobados; Chrome Git 1427/1427, HTML 493/493, laboratorios HTML 18/18; cero errores de navegador y recursos faltantes. Se cierran los fallos de compatibilidad, multimedia y menú lateral. La matriz distingue actividades del estudiante de calidad del curso. Pendientes exclusivamente Narrador/NVDA y publicación real con URL y SHA; no se afirma ejecución de estas comprobaciones. Este registro documental no modifica código educativo ni pruebas.
