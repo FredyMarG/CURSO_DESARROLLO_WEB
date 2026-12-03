@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Laboratorio real Git: reutiliza las tarjetas y navegación de HTML sin alterar sus comandos. -->
+<html lang="es" data-academy-view="ejercicio-template laboratories">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 06 · Conflictos | Git y GitHub</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/git.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../actividad.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Intermedio/06-lab-conflictos/index.html">
+    <main class="academy-practice">
+        <!-- La cabecera y la navegación consumen los componentes universales. -->
+        <header class="academy-practice-header" data-academy-activity-model="laboratory">
+            <span class="academy-exercise-badge" data-activity-badge data-level="intermedio">LABORATORIO 06 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del laboratorio"></nav>
+            <h1>Lab 06 · Conflictos</h1>
+            <p class="academy-practice-description" data-activity-description>Inspecciona add/add antes de resolver.</p>
+        </header>
+        <!-- El área de trabajo comparte la distribución horizontal del curso HTML. -->
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones paso a paso</h2>
+                <p><a class="academy-pill-btn" href="../../index.html#preparacion">Preparar una carpeta segura</a></p>
+                
+      
+      
+      <p><strong>Preparación</strong> En dos ramas a partir del primer commit, crea el mismo archivo config.txt con distinto contenido y confirma. Regresa a main; la otra rama debe llamarse feature.</p>
+        <div class="command"><code>git merge --no-edit feature</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git ls-files -u</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code># Edita config.txt y conserva una resolución útil antes de continuar.</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git add -- config.txt</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git diff --cached --check</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git commit -m "Integra configuración"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, evidencias y transferencia</h2>
+                <p class="lab-result"><strong>Resultado esperado</strong> Antes de preparar hay dos etapas, 2 y 3. Luego desaparecen y el commit conserva la resolución.</p>
+    
+      <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
+      <details>
+        <summary>Reto adicional · Cancelar antes de resolver</summary>
+        <p>Crea un conflicto add/add en una copia limpia. Inspecciona etapas y cancela el merge. Repite y resuelve conservando ambas contribuciones.</p>
+        <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
+        <details>
+            <summary>1. Pista conceptual</summary>
+            <p>En add/add no hay una versión de la ruta en el ancestro común.</p>
+        </details>
+        <details>
+            <summary>2. Pista de herramienta</summary>
+            <p><code>git ls-files -u; git merge --abort</code></p>
+        </details>
+        <details>
+            <summary>3. Pista de procedimiento</summary>
+            <p>Lee las etapas, ejecuta --abort y comprueba el estado. Repite la fusión y conserva ambos aportes.</p>
+        </details>
+        <details>
+            <summary>4. Solución razonada</summary>
+            <p>Antes de resolver hay etapas no fusionadas. Abort recupera el estado previo si empezaste con el árbol limpio. La resolución posterior elimina las etapas no fusionadas.</p>
+            <p><strong>Verificación:</strong> Entrega status antes y después y contenido final; ejecuta add y commit solo cuando el resultado sea correcto.</p>
+        </details>
+      </details>
+      <!-- La guía resalta el ejercicio relacionado mediante su ancla; el estudiante elige cuándo abrirlo. -->
+      <div class="lab-exercise-action">
+        <a class="jr-nav-link lab-exercise-next" href="../../../Ejercicios/index.html#ejercicio-10">Ver ejercicio en la guía <span aria-hidden="true">→</span></a>
+      </div>
+    
+            </article>
+        </section>
+        <p id="copy-state" class="lab-copy-status" role="status" aria-atomic="true"></p>
+    </main>
+</body>
+</html>
