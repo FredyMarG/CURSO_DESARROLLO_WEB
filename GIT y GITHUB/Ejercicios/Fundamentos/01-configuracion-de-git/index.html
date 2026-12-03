@@ -54,8 +54,8 @@
         <section aria-labelledby="reto-autonomo">
             <h2 id="reto-autonomo">Reto autónomo · Auditoría de dos entornos Git independientes</h2>
             <p><strong>Objetivo:</strong> resolver el caso con Git real en dos repositorios temporales aislados, sin modificar tu configuración <code>--global</code> ni el curso.</p>
-            <p>Verifica primero <code>git --version</code> y la ruta en <code>PATH</code>. Crea dos carpetas temporales independientes (<code>entorno-personal</code> y <code>entorno-equipo</code>) inicializadas con <code>git init -b main</code>, fija identidades <code>--local</code> diferentes y comprueba el editor efectivo (<code>git var GIT_EDITOR</code>). Predice el resultado de una consulta con <code>git -c user.name=Temporal</code> y sin <code>-c</code>, y revisa si existen llaves previas en <code>~/.ssh</code>.</p>
-            <p><strong>Entrega:</strong> predicción, comandos ejecutados en PowerShell o Git Bash, salida real de <code>--show-scope --show-origin --list</code> y explicación. La comprobación es manual y no altera la nota del simulador.</p>
+            <p>Verifica primero <code>git --version</code> y la ruta en <code>PATH</code>. Crea dos carpetas temporales independientes (<code>entorno-personal</code> y <code>entorno-equipo</code>) inicializadas con <code>git init -b main</code>, fija identidades <code>--local</code> diferentes y comprueba el editor efectivo (<code>git var GIT_EDITOR</code>). Predice el resultado de <code>git -c user.name=Temporal config --show-scope --get user.name</code> y de <code>git config --local --get user.name</code>, y revisa si existen llaves previas en <code>~/.ssh</code> sin crear ninguna. Si la carpeta no existe, registra su ausencia.</p>
+            <p><strong>Entrega:</strong> predicción, comandos ejecutados en PowerShell o Git Bash, salida real de <code>git config --show-scope --show-origin --get user.name</code> con valores ficticios, comprobación de rama y editor, y explicación (no compartas datos personales ni credenciales). La comprobación es manual y no altera la nota del simulador.</p>
             <!-- details y summary revelan cada ayuda mediante un control nativo; no requieren JavaScript ni cambian la evaluación. -->
             <details>
                 <summary>Pista conceptual</summary>
@@ -67,7 +67,7 @@
             </details>
             <details>
                 <summary>Pista de procedimiento</summary>
-                <p>Inicializa ambos entornos con <code>-b main</code>, fija identidades <code>--local</code> distintas, ejecuta <code>git -c user.name=Temporal config --get user.name</code>, repite sin <code>-c</code> y lista <code>~/.ssh</code> sin sobrescribir llaves.</p>
+                <p>Inicializa ambos entornos con <code>-b main</code>, fija identidades <code>--local</code> distintas, ejecuta <code>git -c user.name=Temporal config --show-scope --get user.name</code>, repite sin <code>-c</code> y lista <code>~/.ssh</code> sin sobrescribir llaves.</p>
             </details>
             <details>
                 <summary>Solución y criterio de aprobación</summary>
