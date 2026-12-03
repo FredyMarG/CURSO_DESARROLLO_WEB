@@ -306,7 +306,7 @@ test('JavaScript: los módulos homologados comparten estructura, tema, icono y c
     const context = {window:{}};
     vm.runInNewContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), context);
     const modules = context.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item => item.courseId === 'js' && item.kind === 'module');
-    for (const item of modules.filter(item => [1,2,3,4,6,9].includes(item.studyOrder))) {
+    for (const item of modules.filter(item => [1,2,3,4,6,9,10,11,12,14,15,16,18].includes(item.studyOrder))) {
         const html = read(path.join(root,item.href));
         assert.match(html, /data-academy-view="modulo-template"/);
         assert.match(html, /data-tech="js"/);

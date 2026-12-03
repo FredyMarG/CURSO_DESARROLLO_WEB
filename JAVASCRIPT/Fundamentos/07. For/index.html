@@ -1,81 +1,33 @@
-﻿<!DOCTYPE html>
-<html lang="es">
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8">
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JS Junior — Guía Interactiva de For, For...of y For...in</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css">
-    <script src="../../../../RESOURCES COURSE/plantilla/junior-theme.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-<body>
-    <div class="app-shell">
-                <nav class="jr-top-nav" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding:10px 16px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);border-radius:14px;backdrop-filter:blur(12px);">
-            <span style="font-family:monospace;font-size:0.78rem;color:#38bdf8;font-weight:700;">🌱 JS JUNIOR LEVEL</span>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <a href="../../Documentacion/index.html" style="color:#cbd5e1;text-decoration:none;font-size:0.84rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);">📘 Apuntes</a>
-                <a href="../../../../index.html" style="color:#070a13;text-decoration:none;font-size:0.84rem;font-weight:700;padding:6px 14px;border-radius:999px;background:#38bdf8;">🏠 Portal Principal</a>
-            </div>
-        </nav>
-        <header class="hero">
-            <span class="badge">Módulo 07 · Bucles For y Etiquetas</span>
-            <h1><code>for</code> Clásico, <code>for...of</code>, <code>for...in</code> y Labels</h1>
-            <p>Compara cómo recorren arrays y objetos las distintas variantes de <code>for</code>, y prueba el control de bucles anidados mediante etiquetas (<code>label</code>).</p>
-        </header>
-
-        
-        <section id="jrDocSlides" class="card" style="margin-bottom:20px;border:1px solid rgba(56,189,248,0.35);background:rgba(15,23,42,0.88);padding:20px;border-radius:16px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1);">
-                <div>
-                    <span style="font-family:monospace;font-size:0.75rem;color:#38bdf8;">📘 TEORÍA DESDE DOCUMENTACIÓN (BUCLES.md)</span>
-                    <div id="jrSlideInd" style="font-size:0.82rem;color:#94a3b8;margin-top:2px;">Diapositiva 1 / 10</div>
-                </div>
-                <div style="display:flex;gap:8px;align-items:center;">
-                    <button type="button" id="jrPrevBtn" class="secondary" style="padding:6px 12px;cursor:pointer;">⬅ Anterior</button>
-                    <button type="button" id="jrNextBtn" style="padding:6px 12px;cursor:pointer;">Siguiente ➡</button>
-                    <a href="../../Documentacion/index.html" style="color:#38bdf8;font-size:0.84rem;font-weight:600;text-decoration:none;margin-left:6px;">Ver Apuntes ↗</a>
-                </div>
-            </div>
-            
-            <div class="jr-slide" data-idx="0" style="display:block;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">1. Bucle for Clásico</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Úsalo cuando conoces el número exacto de iteraciones o necesitas manipular el índice manualmente (por ejemplo, avanzar de 2 en 2 o recorrer hacia atrás).</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>for (let i = 0; i &lt; 5; i++) {
+<!doctype html>
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11. For | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="11. For" data-course-path="JAVASCRIPT/Fundamentos/07. For/index.html" data-course-progress-key="JAVASCRIPT/Fundamentos/07. For/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="FOR.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · FUNDAMENTOS · 11</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>For</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="Introducción"><div class="hero-slide"><div class="hero-badges"><span class="badge">Módulo 11 · Fundamentos</span></div><h1 class="hero-title">For</h1><p class="hero-subtitle">Controla iteraciones con for.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><h3>Conceptos</h3><p>Estudia la teoría.</p></div><div class="hero-card" data-jump="12"><h3>Laboratorio</h3><p>Comprueba los resultados.</p></div><div class="hero-card" data-jump="13"><h3>Evaluación</h3><p>Valida tu comprensión.</p></div></div></div></section>
+<section class="slide" data-slide="2" data-title="1. Bucle for Clásico" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">1. Bucle for Clásico</h2></div><div class="glass-card"><div><p>Úsalo cuando conoces el número exacto de iteraciones o necesitas manipular el índice manualmente (por ejemplo, avanzar de 2 en 2 o recorrer hacia atrás).</p>
+<pre class="code-preview"><code>for (let i = 0; i &lt; 5; i++) {
     console.log(`Iteración #${i}`);
 }</code></pre>
-<ul style="padding-left:20px;margin:6px 0;line-height:1.6;">
+<ul>
 <li>* <strong>Inicialización (<code>let i = 0</code>):</strong> Se ejecuta una sola vez al inicio. Usa siempre <code>let</code> (nunca <code>var</code>).</li>
 <li>* <strong>Condición (<code>i &lt; 5</code>):</strong> Se evalúa antes de cada vuelta. Si es <code>false</code>, el bucle termina.</li>
 <li>* <strong>Actualización (<code>i++</code>):</strong> Se ejecuta al final de cada vuelta.</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="1" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">2. Bucle while</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Úsalo cuando <strong>no sabes de antemano</strong> cuántas iteraciones ocurrirán y dependes de que una condición cambie dinámicamente.</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>let energia = 3;
+</ul></div></div></section>
+<section class="slide" data-slide="3" data-title="2. Bucle while" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">2. Bucle while</h2></div><div class="glass-card"><div><p>Úsalo cuando <strong>no sabes de antemano</strong> cuántas iteraciones ocurrirán y dependes de que una condición cambie dinámicamente.</p>
+<pre class="code-preview"><code>let energia = 3;
 
 while (energia &gt; 0) {
     console.log(`Ejecutando tarea. Energía restante: ${energia}`);
     energia--; // Sin esto, el bucle sería infinito
-}</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="2" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">3. Bucle do...while</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Igual que <code>while</code>, pero evalúa la condición <strong>al final</strong>, garantizando que el bloque se ejecute <strong>al menos una vez</strong>.</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>let intento = 0;
+}</code></pre></div></div></section>
+<section class="slide" data-slide="4" data-title="3. Bucle do...while" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">3. Bucle do...while</h2></div><div class="glass-card"><div><p>Igual que <code>while</code>, pero evalúa la condición <strong>al final</strong>, garantizando que el bloque se ejecute <strong>al menos una vez</strong>.</p>
+<pre class="code-preview"><code>let intento = 0;
 
 do {
     intento++;
     console.log(`Intento de conexión #${intento}`);
-} while (intento &lt; 1); // Se ejecuta 1 vez aunque la condición sea falsa tras la primera vuelta</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="3" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">4. Bucle for...of (Valores de Iterables — Estándar ES6+)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Recorre directamente los <strong>valores</strong> de cualquier objeto iterable (<code>Array</code>, <code>String</code>, <code>Set</code>, <code>Map</code>, <code>NodeList</code>). Es la forma más limpia de recorrer arrays cuando quieres usar <code>break</code> o <code>continue</code>.</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const frutas = [&quot;Manzana&quot;, &quot;Banana&quot;, &quot;Uva&quot;];
+} while (intento &lt; 1); // Se ejecuta 1 vez aunque la condición sea falsa tras la primera vuelta</code></pre></div></div></section>
+<section class="slide" data-slide="5" data-title="4. Bucle for...of (Valores de Iterables — Estándar ES6+)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">4. Bucle for...of (Valores de Iterables — Estándar ES6+)</h2></div><div class="glass-card"><div><p>Recorre directamente los <strong>valores</strong> de cualquier objeto iterable (<code>Array</code>, <code>String</code>, <code>Set</code>, <code>Map</code>, <code>NodeList</code>). Es la forma más limpia de recorrer arrays cuando quieres usar <code>break</code> o <code>continue</code>.</p>
+<pre class="code-preview"><code>const frutas = [&quot;Manzana&quot;, &quot;Banana&quot;, &quot;Uva&quot;];
 
 for (const fruta of frutas) {
     console.log(fruta);
@@ -84,34 +36,27 @@ for (const fruta of frutas) {
 // Si además necesitas el índice, usa .entries() con destructuring:
 for (const [indice, fruta] of frutas.entries()) {
     console.log(`${indice}: ${fruta}`);
-}</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="4" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">5. Bucle for...in (Claves de Objetos)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Recorre las <strong>propiedades enumerables (claves)</strong> de un objeto plano.</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const configuracion = { tema: &quot;oscuro&quot;, idioma: &quot;es&quot;, notificaciones: true };
+}</code></pre></div></div></section>
+<section class="slide" data-slide="6" data-title="5. Bucle for...in (Claves de Objetos)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">5. Bucle for...in (Claves de Objetos)</h2></div><div class="glass-card"><div><p>Recorre las <strong>propiedades enumerables (claves)</strong> de un objeto plano.</p>
+<pre class="code-preview"><code>const configuracion = { tema: &quot;oscuro&quot;, idioma: &quot;es&quot;, notificaciones: true };
 
 for (const clave in configuracion) {
     if (Object.hasOwn(configuracion, clave)) {
         console.log(`${clave}: ${configuracion[clave]}`);
     }
 }</code></pre>
-<p style="margin:6px 0;line-height:1.6;">&gt; <strong>Alternativa moderna para objetos:</strong> <code>Object.entries(obj)</code> combinado con <code>for...of</code> evita recorrer propiedades heredadas del prototipo:</p>
-<p style="margin:6px 0;line-height:1.6;">&gt; ```javascript</p>
-<p style="margin:6px 0;line-height:1.6;">&gt; for (const [clave, valor] of Object.entries(configuracion)) {</p>
-<p style="margin:6px 0;line-height:1.6;">&gt;     console.log(<code>${clave} =&gt; ${valor}</code>);</p>
-<p style="margin:6px 0;line-height:1.6;">&gt; }</p>
-<p style="margin:6px 0;line-height:1.6;">&gt; ```</p></div>
-            </div>
-
-            <div class="jr-slide" data-idx="5" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">6. Control de Flujo: <code>break</code>, <code>continue</code> y Etiquetas (<code>label</code>)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+<p>&gt; <strong>Alternativa moderna para objetos:</strong> <code>Object.entries(obj)</code> combinado con <code>for...of</code> evita recorrer propiedades heredadas del prototipo:</p>
+<p>&gt; ```javascript</p>
+<p>&gt; for (const [clave, valor] of Object.entries(configuracion)) {</p>
+<p>&gt;     console.log(<code>${clave} =&gt; ${valor}</code>);</p>
+<p>&gt; }</p>
+<p>&gt; ```</p></div></div></section>
+<section class="slide" data-slide="7" data-title="6. Control de Flujo: break, continue y Etiquetas (label)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">6. Control de Flujo: break, continue y Etiquetas (label)</h2></div><div class="glass-card"><div><ul>
 <li><strong><code>break</code>:</strong> Detiene inmediatamente el bucle completo y continúa con el código que sigue después.</li>
 <li><strong><code>continue</code>:</strong> Salta el resto de la iteración actual y pasa directamente a la siguiente vuelta.</li>
 <li><strong>Etiquetas (<code>label</code>):</strong> Permiten que <code>break</code> o <code>continue</code> actúen sobre un bucle externo cuando hay bucles anidados. Úsalas con moderación (a menudo es más limpio extraer una función y usar <code>return</code>).</li>
 </ul>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>busqueda:
+<pre class="code-preview"><code>busqueda:
 for (let fila = 0; fila &lt; 3; fila++) {
     for (let col = 0; col &lt; 3; col++) {
         if (fila === 1 &amp;&amp; col === 1) {
@@ -119,38 +64,26 @@ for (let fila = 0; fila &lt; 3; fila++) {
         }
         console.log(`Celda [${fila}, ${col}]`);
     }
-}</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="6" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">7. ¿Cuándo usar cada bucle? y Rendimiento</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+}</code></pre></div></div></section>
+<section class="slide" data-slide="8" data-title="7. ¿Cuándo usar cada bucle? y Rendimiento" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">7. ¿Cuándo usar cada bucle? y Rendimiento</h2></div><div class="glass-card"><div><ul>
 <li><strong>¿Necesitas transformar o filtrar un array?</strong> → Usa <code>.map()</code> o <code>.filter()</code> (código declarativo).</li>
 <li><strong>¿Necesitas recorrer un array y poder detenerte con <code>break</code> o usar <code>await</code> en secuencia?</strong> → Usa <code>for...of</code>.</li>
 <li><strong>¿Necesitas recorrer propiedades de un objeto?</strong> → Usa <code>for (const [k, v] of Object.entries(obj))</code> o <code>for...in</code>.</li>
 <li><strong>¿El rendimiento importa en millones de elementos?</strong> → El <code>for</code> clásico con índice y <code>for...of</code> son los más rápidos en motores V8 modernos porque no invocan un callback por cada iteración.</li>
 <li><strong>Cuidado con colecciones vivas del DOM (<code>HTMLCollection</code>):</strong> Si agregas elementos al DOM dentro de un bucle sobre <code>document.getElementsByClassName(...)</code>, su <code>.length</code> crece en cada vuelta y puede crear un bucle infinito. Usa <code>document.querySelectorAll()</code> (devuelve <code>NodeList</code> estática).</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="7" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">⚠️ Errores Comunes</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+</ul></div></div></section>
+<section class="slide" data-slide="9" data-title="⚠️ Errores Comunes" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">⚠️ Errores Comunes</h2></div><div class="glass-card"><div><ul>
 <li><strong>Bucles infinitos:</strong> Olvidar actualizar la variable de control en un <code>while</code> o escribir una condición que nunca se vuelve falsa (<code>for (let i = 0; i &gt;= 0; i++)</code>).</li>
 <li><strong>Usar <code>for...in</code> con Arrays:</strong> Recorre los índices como strings (<code>"0"</code>, <code>"1"</code>) y también puede incluir propiedades extra añadidas al array. Usa <code>for...of</code>.</li>
 <li><strong>Error "Off-by-one" (<code>&lt;=</code> vs <code>&lt;</code>):</strong> Escribir <code>for (let i = 0; i &lt;= arr.length; i++)</code> intenta acceder a <code>arr[arr.length]</code>, que siempre es <code>undefined</code>.</li>
 <li><strong>Usar <code>var</code> en bucles con callbacks asíncronos:</strong> <code>for (var i = 0; i &lt; 3; i++) { setTimeout(() =&gt; console.log(i), 0); }</code> imprime <code>3, 3, 3</code>. Con <code>let i</code> imprime <code>0, 1, 2</code>.</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="8" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">✅ Buenas Prácticas</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+</ul></div></div></section>
+<section class="slide" data-slide="10" data-title="✅ Buenas Prácticas" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">✅ Buenas Prácticas</h2></div><div class="glass-card"><div><ul>
 <li>Usa <code>const</code> en <code>for (const item of lista)</code> cuando no vayas a reasignar <code>item</code> dentro del bloque.</li>
 <li>Evita anidar más de 2 niveles de bucles; si ocurre, extrae el bucle interno a una función con nombre descriptivo.</li>
 <li>Prefiere <code>break</code> en búsquedas manuales para no iterar innecesariamente tras encontrar el resultado.</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="9" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">Hoja de Trucos (Cheatsheet) — Bucles</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><table class="compare-table"><thead><tr><th>Bucle / Sentencia</th><th>Uso Ideal</th><th>Ejemplo</th></tr></thead><tbody>
+</ul></div></div></section>
+<section class="slide" data-slide="11" data-title="Hoja de Trucos (Cheatsheet) — Bucles" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">Hoja de Trucos (Cheatsheet) — Bucles</h2></div><div class="glass-card"><div><table class="compare-table"><thead><tr><th>Bucle / Sentencia</th><th>Uso Ideal</th><th>Ejemplo</th></tr></thead><tbody>
 <tr><td><strong><code>for</code></strong></td><td>Número conocido de vueltas o control de índice</td><td><code>for (let i = 0; i &lt; n; i++)</code></td></tr>
 <tr><td><strong><code>for...of</code></strong></td><td>Recorrer valores de Arrays, Strings, Set, Map</td><td><code>for (const x of lista)</code></td></tr>
 <tr><td><strong><code>for...of</code> + <code>.entries()</code></strong></td><td>Valores + índice sin bucle clásico</td><td><code>for (const [i, x] of lista.entries())</code></td></tr>
@@ -158,32 +91,8 @@ for (let fila = 0; fila &lt; 3; fila++) {
 <tr><td><strong><code>do...while</code></strong></td><td>Ejecutar al menos 1 vez antes de validar</td><td><code>do { ... } while (cond);</code></td></tr>
 <tr><td><strong><code>Object.entries</code> + <code>for...of</code></strong></td><td>Recorrer clave y valor de objetos de forma segura</td><td><code>for (const [k, v] of Object.entries(obj))</code></td></tr>
 <tr><td><strong><code>break</code> / <code>continue</code></strong></td><td>Terminar el bucle / saltar a la siguiente vuelta</td><td><code>if (encontrado) break;</code></td></tr>
-</tbody></table></div>
-            </div>
-        </section>
-        <script>
-        (function(){
-            const box = document.getElementById('jrDocSlides');
-            if(!box) return;
-            const slides = Array.from(box.querySelectorAll('.jr-slide'));
-            const ind = document.getElementById('jrSlideInd');
-            const prev = document.getElementById('jrPrevBtn');
-            const next = document.getElementById('jrNextBtn');
-            let cur = 0;
-            function show(n){
-                cur = Math.max(0, Math.min(slides.length - 1, n));
-                slides.forEach((s, i) => s.style.display = i === cur ? 'block' : 'none');
-                ind.textContent = `Diapositiva ${cur + 1} / ${slides.length}`;
-                prev.disabled = cur === 0;
-                next.disabled = cur === slides.length - 1;
-            }
-            prev.addEventListener('click', () => show(cur - 1));
-            next.addEventListener('click', () => show(cur + 1));
-            show(0);
-        })();
-        </script>
-
-        <main class="grid">
+</tbody></table></div></div></section>
+<section class="slide" data-slide="12" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p><div class="grid">
             <section class="card" aria-labelledby="f1">
                 <h2 id="f1">1. Bucle <code>for</code> Clásico (Tabla dinámica)</h2>
                 <p class="note">Ideal cuando sabes exactamente cuántas iteraciones necesitas o requieres un paso personalizado.</p>
@@ -223,19 +132,12 @@ for (let fila = 0; fila &lt; 3; fila++) {
                 <pre class="code-preview">externo: for (...) { for (...) { if (match) break externo; } }</pre>
                 <div id="out-label" class="output" aria-live="polite">Prueba buscar "josefa", "marcelo" o "ana".</div>
             </section>
-        </main>
-
-        <section class="console-panel" aria-label="Consola en vivo">
+        </div><section class="console-panel" aria-label="Consola en vivo">
             <div class="console-header">
                 <h2>Registro de Consola en Vivo</h2>
                 <button id="btn-limpiar-log" type="button" class="secondary">Limpiar</button>
             </div>
             <div id="live-console" class="console-log" aria-live="polite"></div>
-        </section>
-    </div>
-
-    <script src="for.js"></script>
-</body>
-</html>
-
-
+        </section></div></section>
+<section class="slide" data-slide="13" data-title="Comprueba lo aprendido" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">Comprueba lo aprendido</h2></div><div class="quiz-container"><div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Correcto: Valores de un iterable." data-err="Respuesta: Valores de un iterable. Repasa la teoría."><div class="quiz-q-title">¿Qué recorre for...of?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Valores de un iterable</button><button type="button" class="quiz-option" data-opt="b">Claves de cualquier objeto</button><button type="button" class="quiz-option" data-opt="c">Reglas CSS</button></div><div class="quiz-feedback" role="status"></div></div></div></section>
+<section class="slide" data-slide="14" data-title="Resumen y siguiente paso" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 11</span><h2 class="slide-title">Resumen y siguiente paso</h2></div><div class="glass-card"><p>Repite los experimentos y consulta el apunte completo.</p><a class="nav-btn" href="../06.%20Bucles/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=FOR.md">Apuntes</a> <a class="nav-btn" href="../08.%20Funciones/index.html">Siguiente módulo</a></div></section></main><div data-academy-slide-controls="dots"></div><script src="for.js"></script></body></html>

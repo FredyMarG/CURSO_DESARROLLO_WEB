@@ -1,128 +1,73 @@
-﻿<!DOCTYPE html>
-<html lang="es">
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8">
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JS Junior — Guía Interactiva del DOM</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css">
-    <script src="../../../../RESOURCES COURSE/plantilla/junior-theme.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-<body>
-    <div class="app-shell">
-                <nav class="jr-top-nav" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding:10px 16px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);border-radius:14px;backdrop-filter:blur(12px);">
-            <span style="font-family:monospace;font-size:0.78rem;color:#38bdf8;font-weight:700;">🌱 JS JUNIOR LEVEL</span>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <a href="../../Documentacion/index.html" style="color:#cbd5e1;text-decoration:none;font-size:0.84rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);">📘 Apuntes</a>
-                <a href="../../../../index.html" style="color:#070a13;text-decoration:none;font-size:0.84rem;font-weight:700;padding:6px 14px;border-radius:999px;background:#38bdf8;">🏠 Portal Principal</a>
-            </div>
-        </nav>
-        <header class="hero">
-            <span class="badge">Módulo 13 · Document Object Model</span>
-            <h1>Manipulación Moderna del DOM</h1>
-            <p>Practica <code>querySelector</code>, <code>classList</code>, creación eficiente con <code>DocumentFragment</code>, <code>append</code>/<code>prepend</code>/<code>replaceChildren</code>, delegación de eventos y <code>closest()</code>.</p>
-        </header>
-
-        
-        <section id="jrDocSlides" class="card" style="margin-bottom:20px;border:1px solid rgba(56,189,248,0.35);background:rgba(15,23,42,0.88);padding:20px;border-radius:16px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1);">
-                <div>
-                    <span style="font-family:monospace;font-size:0.75rem;color:#38bdf8;">📘 TEORÍA DESDE DOCUMENTACIÓN (DOM.md)</span>
-                    <div id="jrSlideInd" style="font-size:0.82rem;color:#94a3b8;margin-top:2px;">Diapositiva 1 / 10</div>
-                </div>
-                <div style="display:flex;gap:8px;align-items:center;">
-                    <button type="button" id="jrPrevBtn" class="secondary" style="padding:6px 12px;cursor:pointer;">⬅ Anterior</button>
-                    <button type="button" id="jrNextBtn" style="padding:6px 12px;cursor:pointer;">Siguiente ➡</button>
-                    <a href="../../Documentacion/index.html" style="color:#38bdf8;font-size:0.84rem;font-weight:600;text-decoration:none;margin-left:6px;">Ver Apuntes ↗</a>
-                </div>
-            </div>
-            
-            <div class="jr-slide" data-idx="0" style="display:block;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">🧠 ¿Qué encontrarás en esta guía?</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Esta guía está diseñada para aprender el DOM desde cero hasta un nivel profesional 🚀</p>
-<p style="margin:6px 0;line-height:1.6;">Incluye:</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Explicaciones claras</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Diagramas visuales</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Ejemplos prácticos</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Analogías fáciles</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Flujo visual del DOM</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Buenas prácticas</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Errores comunes</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Explicaciones para desarrolladores junior</p>
-<p style="margin:6px 0;line-height:1.6;"># 📑 TEMARIO</p></div>
-            </div>
-            <div class="jr-slide" data-idx="1" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">1️⃣ Introducción al DOM</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="padding-left:20px;margin:6px 0;line-height:1.6;">
+<!doctype html>
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>18. DOM | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="18. DOM" data-course-path="JAVASCRIPT/Fundamentos/13. Dom/index.html" data-course-progress-key="JAVASCRIPT/Fundamentos/13. Dom/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="DOM.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · FUNDAMENTOS · 18</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>DOM</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="Introducción"><div class="hero-slide"><div class="hero-badges"><span class="badge">Módulo 18 · Fundamentos</span></div><h1 class="hero-title">DOM</h1><p class="hero-subtitle">Selecciona y modifica el documento.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><h3>Conceptos</h3><p>Estudia la teoría.</p></div><div class="hero-card" data-jump="12"><h3>Laboratorio</h3><p>Comprueba los resultados.</p></div><div class="hero-card" data-jump="13"><h3>Evaluación</h3><p>Valida tu comprensión.</p></div></div></div></section>
+<section class="slide" data-slide="2" data-title="🧠 ¿Qué encontrarás en esta guía?" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">🧠 ¿Qué encontrarás en esta guía?</h2></div><div class="glass-card"><div><p>Esta guía está diseñada para aprender el DOM desde cero hasta un nivel profesional 🚀</p>
+<p>Incluye:</p>
+<p>✅ Explicaciones claras</p>
+<p>✅ Diagramas visuales</p>
+<p>✅ Ejemplos prácticos</p>
+<p>✅ Analogías fáciles</p>
+<p>✅ Flujo visual del DOM</p>
+<p>✅ Buenas prácticas</p>
+<p>✅ Errores comunes</p>
+<p>✅ Explicaciones para desarrolladores junior</p>
+<p># 📑 TEMARIO</p></div></div></section>
+<section class="slide" data-slide="3" data-title="1️⃣ Introducción al DOM" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">1️⃣ Introducción al DOM</h2></div><div class="glass-card"><div><ul>
 <li>* ¿Qué es el DOM?</li>
 <li>* Cómo funciona</li>
 <li>* Representación visual</li>
 <li>* Árbol DOM</li>
 <li>* Relación entre HTML y JavaScript</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="2" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">2️⃣ Métodos de selección de elementos</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="padding-left:20px;margin:6px 0;line-height:1.6;">
+</ul></div></div></section>
+<section class="slide" data-slide="4" data-title="2️⃣ Métodos de selección de elementos" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">2️⃣ Métodos de selección de elementos</h2></div><div class="glass-card"><div><ul>
 <li>* getElementById()</li>
 <li>* querySelector()</li>
 <li>* querySelectorAll()</li>
 <li>* getElementsByClassName()</li>
 <li>* getElementsByTagName()</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="3" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">3️⃣ Métodos de atributos</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="padding-left:20px;margin:6px 0;line-height:1.6;">
+</ul></div></div></section>
+<section class="slide" data-slide="5" data-title="3️⃣ Métodos de atributos" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">3️⃣ Métodos de atributos</h2></div><div class="glass-card"><div><ul>
 <li>* getAttribute()</li>
 <li>* setAttribute()</li>
 <li>* removeAttribute()</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="4" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">4️⃣ Atributos globales</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="padding-left:20px;margin:6px 0;line-height:1.6;">
+</ul></div></div></section>
+<section class="slide" data-slide="6" data-title="4️⃣ Atributos globales" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">4️⃣ Atributos globales</h2></div><div class="glass-card"><div><ul>
 <li>* id</li>
 <li>* class</li>
 <li>* title</li>
 <li>* hidden</li>
 <li>* contenteditable</li>
-</ul></div>
-            </div>
-
-            <div class="jr-slide" data-idx="5" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">innerHTML</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>caja.innerHTML = "&lt;b&gt;Hola&lt;/b&gt;"</code></pre>
-<p style="margin:6px 0;line-height:1.6;">Resultado:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>Hola (en negrita)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🧱 CREACIÓN DE ELEMENTOS</p>
-<p style="margin:6px 0;line-height:1.6;">Crear elementos significa:</p>
-<p style="margin:6px 0;line-height:1.6;">&gt; ✨ Construir HTML usando JavaScript.</p>
-<p style="margin:6px 0;line-height:1.6;">Es como usar LEGO 🧱.</p>
-<p style="margin:6px 0;line-height:1.6;">JavaScript puede crear:</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Botones</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Divs</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Inputs</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Tarjetas</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Listas</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Imágenes</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Tablas</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Dashboards</p>
-<p style="margin:6px 0;line-height:1.6;"># 🧠 ¿POR QUÉ ES IMPORTANTE?</p>
-<p style="margin:6px 0;line-height:1.6;">Porque las páginas modernas NO tienen todo escrito en HTML.</p>
-<p style="margin:6px 0;line-height:1.6;">Muchas cosas se crean dinámicamente.</p>
-<p style="margin:6px 0;line-height:1.6;">Ejemplos reales:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>📱 Instagram crea publicaciones
+</ul></div></div></section>
+<section class="slide" data-slide="7" data-title="innerHTML" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">innerHTML</h2></div><div class="glass-card"><div><pre class="code-preview"><code>caja.innerHTML = "&lt;b&gt;Hola&lt;/b&gt;"</code></pre>
+<p>Resultado:</p>
+<pre class="code-preview"><code>Hola (en negrita)</code></pre>
+<p># 🧱 CREACIÓN DE ELEMENTOS</p>
+<p>Crear elementos significa:</p>
+<p>&gt; ✨ Construir HTML usando JavaScript.</p>
+<p>Es como usar LEGO 🧱.</p>
+<p>JavaScript puede crear:</p>
+<p>✅ Botones</p>
+<p>✅ Divs</p>
+<p>✅ Inputs</p>
+<p>✅ Tarjetas</p>
+<p>✅ Listas</p>
+<p>✅ Imágenes</p>
+<p>✅ Tablas</p>
+<p>✅ Dashboards</p>
+<p># 🧠 ¿POR QUÉ ES IMPORTANTE?</p>
+<p>Porque las páginas modernas NO tienen todo escrito en HTML.</p>
+<p>Muchas cosas se crean dinámicamente.</p>
+<p>Ejemplos reales:</p>
+<pre class="code-preview"><code>📱 Instagram crea publicaciones
 🛒 Amazon crea productos
 💬 WhatsApp crea mensajes
 🎮 Juegos crean enemigos
 📊 Dashboards crean tarjetas</code></pre>
-<p style="margin:6px 0;line-height:1.6;">Todo eso usa DOM.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🌳 ESTRUCTURA MENTAL</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>JavaScript
+<p>Todo eso usa DOM.</p>
+<p># 🌳 ESTRUCTURA MENTAL</p>
+<pre class="code-preview"><code>JavaScript
     ↓
 Crea elementos
     ↓
@@ -131,68 +76,65 @@ Modifica elementos
 Los agrega al DOM
     ↓
 Aparecen en pantalla</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 1️⃣ createElement()</p>
-<p style="margin:6px 0;line-height:1.6;">⚠️ IMPORTANTE:</p>
-<p style="margin:6px 0;line-height:1.6;">El método correcto es:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>document.createElement()</code></pre>
-<p style="margin:6px 0;line-height:1.6;">❌ Mucha gente escribe:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>createElements()</code></pre>
-<p style="margin:6px 0;line-height:1.6;">Pero:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>❌ NO EXISTE</code></pre>
-<p style="margin:6px 0;line-height:1.6;">Porque JavaScript crea:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>1 elemento a la vez</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="6" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">📖 ¿Qué hace?</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Crea elementos HTML desde JavaScript.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🧠 SINTAXIS</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const elemento = document.createElement("etiqueta")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📦 EJEMPLO SIMPLE</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const caja = document.createElement("div")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 ¿QUÉ PASÓ?</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>ANTES:
+<p># 1️⃣ createElement()</p>
+<p>⚠️ IMPORTANTE:</p>
+<p>El método correcto es:</p>
+<pre class="code-preview"><code>document.createElement()</code></pre>
+<p>❌ Mucha gente escribe:</p>
+<pre class="code-preview"><code>createElements()</code></pre>
+<p>Pero:</p>
+<pre class="code-preview"><code>❌ NO EXISTE</code></pre>
+<p>Porque JavaScript crea:</p>
+<pre class="code-preview"><code>1 elemento a la vez</code></pre></div></div></section>
+<section class="slide" data-slide="8" data-title="📖 ¿Qué hace?" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">📖 ¿Qué hace?</h2></div><div class="glass-card"><div><p>Crea elementos HTML desde JavaScript.</p>
+<p># 🧠 SINTAXIS</p>
+<pre class="code-preview"><code>const elemento = document.createElement("etiqueta")</code></pre>
+<p># 📦 EJEMPLO SIMPLE</p>
+<pre class="code-preview"><code>const caja = document.createElement("div")</code></pre>
+<p># 📊 ¿QUÉ PASÓ?</p>
+<pre class="code-preview"><code>ANTES:
 ❌ No existe div
 
 DESPUÉS:
 ✅ JavaScript creó un div</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># ⚠️ IMPORTANTE</p>
-<p style="margin:6px 0;line-height:1.6;">El elemento existe:</p>
-<p style="margin:6px 0;line-height:1.6;">✅ En memoria</p>
-<p style="margin:6px 0;line-height:1.6;">Pero todavía:</p>
-<p style="margin:6px 0;line-height:1.6;">❌ NO aparece en pantalla</p>
-<p style="margin:6px 0;line-height:1.6;"># 🧠 ANALOGÍA PARA NIÑOS</p>
-<p style="margin:6px 0;line-height:1.6;">Es como construir un juguete:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>🧱 createElement()
+<p># ⚠️ IMPORTANTE</p>
+<p>El elemento existe:</p>
+<p>✅ En memoria</p>
+<p>Pero todavía:</p>
+<p>❌ NO aparece en pantalla</p>
+<p># 🧠 ANALOGÍA PARA NIÑOS</p>
+<p>Es como construir un juguete:</p>
+<pre class="code-preview"><code>🧱 createElement()
 = construir la pieza
 
 📺 appendChild()
 = ponerla en pantalla</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 CREAR UN BOTÓN</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const boton = document.createElement("button")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 CREAR UN PÁRRAFO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const parrafo = document.createElement("p")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 CREAR UNA IMAGEN</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const imagen = document.createElement("img")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 CREAR INPUT</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const input = document.createElement("input")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🎨 MODIFICAR EL ELEMENTO CREADO</p>
-<p style="margin:6px 0;line-height:1.6;">Una vez creado podemos:</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Cambiar texto</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Cambiar color</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Agregar clases</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Agregar atributos</p>
-<p style="margin:6px 0;line-height:1.6;"># ✏️ AGREGAR TEXTO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const titulo = document.createElement("h1")
+<p># 🟢 CREAR UN BOTÓN</p>
+<pre class="code-preview"><code>const boton = document.createElement("button")</code></pre>
+<p># 🟢 CREAR UN PÁRRAFO</p>
+<pre class="code-preview"><code>const parrafo = document.createElement("p")</code></pre>
+<p># 🟢 CREAR UNA IMAGEN</p>
+<pre class="code-preview"><code>const imagen = document.createElement("img")</code></pre>
+<p># 🟢 CREAR INPUT</p>
+<pre class="code-preview"><code>const input = document.createElement("input")</code></pre>
+<p># 🎨 MODIFICAR EL ELEMENTO CREADO</p>
+<p>Una vez creado podemos:</p>
+<p>✅ Cambiar texto</p>
+<p>✅ Cambiar color</p>
+<p>✅ Agregar clases</p>
+<p>✅ Agregar atributos</p>
+<p># ✏️ AGREGAR TEXTO</p>
+<pre class="code-preview"><code>const titulo = document.createElement("h1")
 
 titulo.textContent = "Hola Mundo"</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🎨 CAMBIAR ESTILOS</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>titulo.style.color = "blue"</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🏷️ AGREGAR CLASES</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>titulo.classList.add("grande")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📌 AGREGAR ATRIBUTOS</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>imagen.setAttribute("src", "foto.png")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 REPRESENTACIÓN VISUAL</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>🧱 createElement("button")
+<p># 🎨 CAMBIAR ESTILOS</p>
+<pre class="code-preview"><code>titulo.style.color = "blue"</code></pre>
+<p># 🏷️ AGREGAR CLASES</p>
+<pre class="code-preview"><code>titulo.classList.add("grande")</code></pre>
+<p># 📌 AGREGAR ATRIBUTOS</p>
+<pre class="code-preview"><code>imagen.setAttribute("src", "foto.png")</code></pre>
+<p># 📊 REPRESENTACIÓN VISUAL</p>
+<pre class="code-preview"><code>🧱 createElement("button")
         ↓
 🔘 Botón vacío
         ↓
@@ -203,95 +145,89 @@ textContent
 appendChild
         ↓
 📺 Aparece en pantalla</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 2️⃣ createTextNode()</p></div>
-            </div>
-            <div class="jr-slide" data-idx="7" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">📖 ¿Qué hace?</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Crea nodos de texto.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🧠 ¿Qué es un nodo de texto?</p>
-<p style="margin:6px 0;line-height:1.6;">Es texto puro.</p>
-<p style="margin:6px 0;line-height:1.6;">Ejemplo:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>&lt;p&gt;Hola&lt;/p&gt;</code></pre>
-<p style="margin:6px 0;line-height:1.6;">Aquí:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>📄 p → nodo elemento
+<p># 2️⃣ createTextNode()</p></div></div></section>
+<section class="slide" data-slide="9" data-title="📖 ¿Qué hace?" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">📖 ¿Qué hace?</h2></div><div class="glass-card"><div><p>Crea nodos de texto.</p>
+<p># 🧠 ¿Qué es un nodo de texto?</p>
+<p>Es texto puro.</p>
+<p>Ejemplo:</p>
+<pre class="code-preview"><code>&lt;p&gt;Hola&lt;/p&gt;</code></pre>
+<p>Aquí:</p>
+<pre class="code-preview"><code>📄 p → nodo elemento
 📝 Hola → nodo texto</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 EJEMPLO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const texto = document.createTextNode("Hola Fredy")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🧠 ¿POR QUÉ EXISTE?</p>
-<p style="margin:6px 0;line-height:1.6;">Porque en el DOM:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>TODO ES UN NODO</code></pre>
-<p style="margin:6px 0;line-height:1.6;">Incluso el texto.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🧩 UNIR TEXTO CON ELEMENTOS</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const boton = document.createElement("button")
+<p># 🟢 EJEMPLO</p>
+<pre class="code-preview"><code>const texto = document.createTextNode("Hola Fredy")</code></pre>
+<p># 🧠 ¿POR QUÉ EXISTE?</p>
+<p>Porque en el DOM:</p>
+<pre class="code-preview"><code>TODO ES UN NODO</code></pre>
+<p>Incluso el texto.</p>
+<p># 🧩 UNIR TEXTO CON ELEMENTOS</p>
+<pre class="code-preview"><code>const boton = document.createElement("button")
 
 const texto = document.createTextNode("Enviar")
 
 boton.appendChild(texto)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 REPRESENTACIÓN</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>🔘 button vacío
+<p># 📊 REPRESENTACIÓN</p>
+<pre class="code-preview"><code>🔘 button vacío
         ↓
 📝 "Enviar"
         ↓
 🔘 Enviar</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># ⚠️ HOY EN DÍA</p>
-<p style="margin:6px 0;line-height:1.6;">Normalmente usamos:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>textContent</code></pre>
-<p style="margin:6px 0;line-height:1.6;">Porque es más simple.</p>
-<p style="margin:6px 0;line-height:1.6;"># 3️⃣ appendChild()</p></div>
-            </div>
-            <div class="jr-slide" data-idx="8" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">📖 ¿Qué hace?</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Agrega un hijo dentro de otro elemento.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🧠 EJEMPLO VISUAL</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>📦 div
+<p># ⚠️ HOY EN DÍA</p>
+<p>Normalmente usamos:</p>
+<pre class="code-preview"><code>textContent</code></pre>
+<p>Porque es más simple.</p>
+<p># 3️⃣ appendChild()</p></div></div></section>
+<section class="slide" data-slide="10" data-title="📖 ¿Qué hace?" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">📖 ¿Qué hace?</h2></div><div class="glass-card"><div><p>Agrega un hijo dentro de otro elemento.</p>
+<p># 🧠 EJEMPLO VISUAL</p>
+<pre class="code-preview"><code>📦 div
 └── 🔘 button</code></pre>
-<p style="margin:6px 0;line-height:1.6;">El botón es hijo del div.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 EJEMPLO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const div = document.createElement("div")
+<p>El botón es hijo del div.</p>
+<p># 🟢 EJEMPLO</p>
+<pre class="code-preview"><code>const div = document.createElement("div")
 
 const boton = document.createElement("button")
 
 boton.textContent = "Click"
 
 div.appendChild(boton)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 RESULTADO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>&lt;div&gt;
+<p># 📊 RESULTADO</p>
+<pre class="code-preview"><code>&lt;div&gt;
   &lt;button&gt;Click&lt;/button&gt;
 &lt;/div&gt;</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># ⚠️ IMPORTANTE</p>
-<p style="margin:6px 0;line-height:1.6;">appendChild():</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Agrega</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Mueve</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Reorganiza elementos</p>
-<p style="margin:6px 0;line-height:1.6;"># 🧠 DATO IMPORTANTE</p>
-<p style="margin:6px 0;line-height:1.6;">Un elemento NO puede existir en dos lugares.</p>
-<p style="margin:6px 0;line-height:1.6;"># ❌ Esto NO duplica</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>padre1.appendChild(hijo)
+<p># ⚠️ IMPORTANTE</p>
+<p>appendChild():</p>
+<p>✅ Agrega</p>
+<p>✅ Mueve</p>
+<p>✅ Reorganiza elementos</p>
+<p># 🧠 DATO IMPORTANTE</p>
+<p>Un elemento NO puede existir en dos lugares.</p>
+<p># ❌ Esto NO duplica</p>
+<pre class="code-preview"><code>padre1.appendChild(hijo)
 padre2.appendChild(hijo)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 RESULTADO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>❌ Sale de padre1
+<p># 📊 RESULTADO</p>
+<pre class="code-preview"><code>❌ Sale de padre1
 ✅ Va a padre2</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 4️⃣ append()</p>
-<p style="margin:6px 0;line-height:1.6;">Parecido a appendChild().</p>
-<p style="margin:6px 0;line-height:1.6;">Pero:</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Puede agregar texto</p>
-<p style="margin:6px 0;line-height:1.6;">✅ Puede agregar varios elementos</p>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 EJEMPLO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>div.append("Hola")</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 VARIOS ELEMENTOS</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>div.append(boton, parrafo)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># ⚠️ DIFERENCIA</p>
+<p># 4️⃣ append()</p>
+<p>Parecido a appendChild().</p>
+<p>Pero:</p>
+<p>✅ Puede agregar texto</p>
+<p>✅ Puede agregar varios elementos</p>
+<p># 🟢 EJEMPLO</p>
+<pre class="code-preview"><code>div.append("Hola")</code></pre>
+<p># 🟢 VARIOS ELEMENTOS</p>
+<pre class="code-preview"><code>div.append(boton, parrafo)</code></pre>
+<p># ⚠️ DIFERENCIA</p>
 <table class="compare-table"><thead><tr><th>appendChild</th><th>append</th></tr></thead><tbody>
 <tr><td>Solo 1 nodo</td><td>Varios</td></tr>
 <tr><td>Solo nodos</td><td>Texto y nodos</td></tr>
 <tr><td>Más antiguo</td><td>Más moderno</td></tr>
 </tbody></table>
-<p style="margin:6px 0;line-height:1.6;"># 5️⃣ prepend()</p>
-<p style="margin:6px 0;line-height:1.6;">Agrega elementos AL INICIO.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 EJEMPLO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>lista.prepend(nuevoElemento)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 REPRESENTACIÓN</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>ANTES:
+<p># 5️⃣ prepend()</p>
+<p>Agrega elementos AL INICIO.</p>
+<p># 🟢 EJEMPLO</p>
+<pre class="code-preview"><code>lista.prepend(nuevoElemento)</code></pre>
+<p># 📊 REPRESENTACIÓN</p>
+<pre class="code-preview"><code>ANTES:
 1️⃣
 2️⃣
 3️⃣
@@ -301,12 +237,12 @@ DESPUÉS:
 1️⃣
 2️⃣
 3️⃣</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 6️⃣ insertBefore()</p>
-<p style="margin:6px 0;line-height:1.6;">Inserta antes de otro elemento.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 EJEMPLO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>padre.insertBefore(nuevo, referencia)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 REPRESENTACIÓN</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>ANTES:
+<p># 6️⃣ insertBefore()</p>
+<p>Inserta antes de otro elemento.</p>
+<p># 🟢 EJEMPLO</p>
+<pre class="code-preview"><code>padre.insertBefore(nuevo, referencia)</code></pre>
+<p># 📊 REPRESENTACIÓN</p>
+<pre class="code-preview"><code>ANTES:
 A
 B
 
@@ -314,39 +250,36 @@ DESPUÉS:
 A
 🆕
 B</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 7️⃣ cloneNode()</p>
-<p style="margin:6px 0;line-height:1.6;">Clona elementos.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 EJEMPLO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const copia = elemento.cloneNode(true)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🧠 ¿Qué significa true?</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>true = copiar hijos también
+<p># 7️⃣ cloneNode()</p>
+<p>Clona elementos.</p>
+<p># 🟢 EJEMPLO</p>
+<pre class="code-preview"><code>const copia = elemento.cloneNode(true)</code></pre>
+<p># 🧠 ¿Qué significa true?</p>
+<pre class="code-preview"><code>true = copiar hijos también
 false = copiar solo el elemento</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 REPRESENTACIÓN</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>📄 Original
+<p># 📊 REPRESENTACIÓN</p>
+<pre class="code-preview"><code>📄 Original
         ↓
 📄 Copia exacta</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 8️⃣ remove()</p>
-<p style="margin:6px 0;line-height:1.6;">Elimina elementos.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 EJEMPLO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>boton.remove()</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 RESULTADO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>❌ El botón desaparece</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 9️⃣ replaceWith()</p>
-<p style="margin:6px 0;line-height:1.6;">Reemplaza elementos.</p>
-<p style="margin:6px 0;line-height:1.6;"># 🟢 EJEMPLO</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>viejo.replaceWith(nuevo)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 REPRESENTACIÓN</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>ANTES:
+<p># 8️⃣ remove()</p>
+<p>Elimina elementos.</p>
+<p># 🟢 EJEMPLO</p>
+<pre class="code-preview"><code>boton.remove()</code></pre>
+<p># 📊 RESULTADO</p>
+<pre class="code-preview"><code>❌ El botón desaparece</code></pre>
+<p># 9️⃣ replaceWith()</p>
+<p>Reemplaza elementos.</p>
+<p># 🟢 EJEMPLO</p>
+<pre class="code-preview"><code>viejo.replaceWith(nuevo)</code></pre>
+<p># 📊 REPRESENTACIÓN</p>
+<pre class="code-preview"><code>ANTES:
 🔴 Viejo
 
 DESPUÉS:
 🟢 Nuevo</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🔥 CREACIÓN DINÁMICA COMPLETA</p></div>
-            </div>
-            <div class="jr-slide" data-idx="9" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">🎯 Crear tarjeta de usuario</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;"># 🟢 JavaScript</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const tarjeta = document.createElement("div")
+<p># 🔥 CREACIÓN DINÁMICA COMPLETA</p></div></div></section>
+<section class="slide" data-slide="11" data-title="🎯 Crear tarjeta de usuario" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">🎯 Crear tarjeta de usuario</h2></div><div class="glass-card"><div><p># 🟢 JavaScript</p>
+<pre class="code-preview"><code>const tarjeta = document.createElement("div")
 
 const nombre = document.createElement("h2")
 
@@ -361,36 +294,12 @@ tarjeta.classList.add("card")
 tarjeta.append(nombre, descripcion)
 
 document.body.appendChild(tarjeta)</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 📊 RESULTADO VISUAL</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>📦 TARJETA
+<p># 📊 RESULTADO VISUAL</p>
+<pre class="code-preview"><code>📦 TARJETA
 ├── 👤 Fredy
 └── 💻 Desarrollador</code></pre>
-<p style="margin:6px 0;line-height:1.6;"># 🚀 createDocumentFragment()</p></div>
-            </div>
-        </section>
-        <script>
-        (function(){
-            const box = document.getElementById('jrDocSlides');
-            if(!box) return;
-            const slides = Array.from(box.querySelectorAll('.jr-slide'));
-            const ind = document.getElementById('jrSlideInd');
-            const prev = document.getElementById('jrPrevBtn');
-            const next = document.getElementById('jrNextBtn');
-            let cur = 0;
-            function show(n){
-                cur = Math.max(0, Math.min(slides.length - 1, n));
-                slides.forEach((s, i) => s.style.display = i === cur ? 'block' : 'none');
-                ind.textContent = `Diapositiva ${cur + 1} / ${slides.length}`;
-                prev.disabled = cur === 0;
-                next.disabled = cur === slides.length - 1;
-            }
-            prev.addEventListener('click', () => show(cur - 1));
-            next.addEventListener('click', () => show(cur + 1));
-            show(0);
-        })();
-        </script>
-
-        <main class="grid">
+<p># 🚀 createDocumentFragment()</p></div></div></section>
+<section class="slide" data-slide="12" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p><div class="grid">
             <!-- Tarjeta 1: classList y textContent -->
             <section class="card" aria-labelledby="d1">
                 <h2 id="d1">1. <code>classList</code> y <code>textContent</code></h2>
@@ -403,7 +312,7 @@ document.body.appendChild(tarjeta)</code></pre>
                 <div class="controls">
                     <label for="dom-texto-input">Nuevo texto (seguro con textContent):</label>
                     <div class="row">
-                        <input id="dom-texto-input" type="text" value="¡DOM actualizado!" style="flex:1">
+                        <input id="dom-texto-input" type="text" value="¡DOM actualizado!">
                         <button id="btn-aplicar-texto" type="button">Aplicar</button>
                     </div>
                 </div>
@@ -417,7 +326,7 @@ document.body.appendChild(tarjeta)</code></pre>
                 <div class="controls">
                     <label for="dom-item-input">Nuevo elemento:</label>
                     <div class="row">
-                        <input id="dom-item-input" type="text" placeholder="Ej: Aprender IntersectionObserver" style="flex:1">
+                        <input id="dom-item-input" type="text" placeholder="Ej: Aprender IntersectionObserver">
                         <button id="btn-add-append" type="button">append()</button>
                         <button id="btn-add-prepend" type="button" class="secondary">prepend()</button>
                     </div>
@@ -443,19 +352,12 @@ document.body.appendChild(tarjeta)</code></pre>
                 <pre class="code-preview">hijo1.nextElementSibling; hijo1.closest(".card");</pre>
                 <div id="out-nav" class="output" aria-live="polite">Pulsa el botón para inspeccionar el árbol DOM.</div>
             </section>
-        </main>
-
-        <section class="console-panel" aria-label="Consola en vivo">
+        </div><section class="console-panel" aria-label="Consola en vivo">
             <div class="console-header">
                 <h2>Registro de Consola en Vivo</h2>
                 <button id="btn-limpiar-log" type="button" class="secondary">Limpiar</button>
             </div>
             <div id="live-console" class="console-log" aria-live="polite"></div>
-        </section>
-    </div>
-
-    <script src="main.js"></script>
-</body>
-</html>
-
-
+        </section></div></section>
+<section class="slide" data-slide="13" data-title="Comprueba lo aprendido" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">Comprueba lo aprendido</h2></div><div class="quiz-container"><div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Correcto: textContent." data-err="Respuesta: textContent. Repasa la teoría."><div class="quiz-q-title">¿Qué propiedad inserta texto sin interpretarlo como HTML?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">textContent</button><button type="button" class="quiz-option" data-opt="b">innerHTML</button><button type="button" class="quiz-option" data-opt="c">outerHTML</button></div><div class="quiz-feedback" role="status"></div></div></div></section>
+<section class="slide" data-slide="14" data-title="Resumen y siguiente paso" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 18</span><h2 class="slide-title">Resumen y siguiente paso</h2></div><div class="glass-card"><p>Repite los experimentos y consulta el apunte completo.</p><a class="nav-btn" href="../../Intermedio/20.%20Pesta%C3%B1as%20DevTools/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=DOM.md">Apuntes</a> <a class="nav-btn" href="../../Intermedio/06.%20Eventos/index.html">Siguiente módulo</a></div></section></main><div data-academy-slide-controls="dots"></div><script src="main.js"></script></body></html>

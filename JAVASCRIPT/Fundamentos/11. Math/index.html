@@ -1,79 +1,31 @@
-﻿<!DOCTYPE html>
-<html lang="es">
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8">
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JS Junior — Guía Interactiva de Math y Precisión</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css">
-    <script src="../../../../RESOURCES COURSE/plantilla/junior-theme.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-<body>
-    <div class="app-shell">
-                <nav class="jr-top-nav" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding:10px 16px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);border-radius:14px;backdrop-filter:blur(12px);">
-            <span style="font-family:monospace;font-size:0.78rem;color:#38bdf8;font-weight:700;">🌱 JS JUNIOR LEVEL</span>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <a href="../../Documentacion/index.html" style="color:#cbd5e1;text-decoration:none;font-size:0.84rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);">📘 Apuntes</a>
-                <a href="../../../../index.html" style="color:#070a13;text-decoration:none;font-size:0.84rem;font-weight:700;padding:6px 14px;border-radius:999px;background:#38bdf8;">🏠 Portal Principal</a>
-            </div>
-        </nav>
-        <header class="hero">
-            <span class="badge">Módulo 11 · Objeto Math & Crypto</span>
-            <h1>Matemáticas, Aleatorios y Precisión Numérica</h1>
-            <p>Compara métodos de redondeo (incluso con negativos), genera números aleatorios en rango o UUIDs seguros con <code>crypto</code>, y entiende la precisión flotante IEEE 754.</p>
-        </header>
-
-        
-        <section id="jrDocSlides" class="card" style="margin-bottom:20px;border:1px solid rgba(56,189,248,0.35);background:rgba(15,23,42,0.88);padding:20px;border-radius:16px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1);">
-                <div>
-                    <span style="font-family:monospace;font-size:0.75rem;color:#38bdf8;">📘 TEORÍA DESDE DOCUMENTACIÓN (MATH.md)</span>
-                    <div id="jrSlideInd" style="font-size:0.82rem;color:#94a3b8;margin-top:2px;">Diapositiva 1 / 10</div>
-                </div>
-                <div style="display:flex;gap:8px;align-items:center;">
-                    <button type="button" id="jrPrevBtn" class="secondary" style="padding:6px 12px;cursor:pointer;">⬅ Anterior</button>
-                    <button type="button" id="jrNextBtn" style="padding:6px 12px;cursor:pointer;">Siguiente ➡</button>
-                    <a href="../../Documentacion/index.html" style="color:#38bdf8;font-size:0.84rem;font-weight:600;text-decoration:none;margin-left:6px;">Ver Apuntes ↗</a>
-                </div>
-            </div>
-            
-            <div class="jr-slide" data-idx="0" style="display:block;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">1. Métodos de Redondeo y Signo</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><table class="compare-table"><thead><tr><th>Método</th><th>Comportamiento</th><th><code>4.7</code></th><th><code>4.2</code></th><th><code>-4.2</code></th></tr></thead><tbody><tr><td><code>Math.round(x)</code></td><td>Al entero más cercano</td><td><code>5</code></td><td><code>4</code></td><td><code>-4</code></td></tr><tr><td><code>Math.floor(x)</code></td><td>Hacia abajo (piso, $-\infty$)</td><td><code>4</code></td><td><code>4</code></td><td><strong><code>-5</code></strong></td></tr><tr><td><code>Math.ceil(x)</code></td><td>Hacia arriba (techo, $+\infty$)</td><td><code>5</code></td><td><code>5</code></td><td><code>-4</code></td></tr><tr><td><code>Math.trunc(x)</code></td><td>Elimina decimales (corta hacia <code>0</code>)</td><td><code>4</code></td><td><code>4</code></td><td><strong><code>-4</code></strong></td></tr><tr><td><code>Math.sign(x)</code></td><td>Devuelve <code>1</code>, <code>-1</code>, <code>0</code> o <code>-0</code> según el signo</td><td><code>1</code></td><td><code>1</code></td><td><code>-1</code></td></tr></tbody></table>
-<p style="margin:6px 0;line-height:1.6;">&gt; <strong>Diferencia clave <code>floor</code> vs <code>trunc</code>:</strong> Con números positivos son idénticos, pero con negativos <code>Math.floor(-4.2)</code> baja a <code>-5</code> mientras <code>Math.trunc(-4.2)</code> simplemente corta los decimales y devuelve <code>-4</code>.</p></div>
-            </div>
-            <div class="jr-slide" data-idx="1" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">2. Aritmética, Potencias y Extremos</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><table class="compare-table"><thead><tr><th>Método</th><th>Descripción</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>Math.abs(x)</code></td><td>Valor absoluto (siempre positivo)</td><td><code>Math.abs(-15)</code> → <code>15</code></td></tr><tr><td><code>Math.pow(base, exp)</code></td><td>Potencia (equivale a <code>base ** exp</code>)</td><td><code>Math.pow(2, 5)</code> → <code>32</code></td></tr><tr><td><code>Math.sqrt(x)</code> / <code>Math.cbrt(x)</code></td><td>Raíz cuadrada / raíz cúbica</td><td><code>Math.sqrt(81)</code> → <code>9</code></td></tr><tr><td><code>Math.max(...nums)</code></td><td>El valor mayor de los argumentos</td><td><code>Math.max(5, 12, 3)</code> → <code>12</code></td></tr><tr><td><code>Math.min(...nums)</code></td><td>El valor menor de los argumentos</td><td><code>Math.min(5, 12, 3)</code> → <code>3</code></td></tr><tr><td><code>Math.hypot(a, b)</code></td><td>Hipotenusa $\sqrt{a^2 + b^2}$</td><td><code>Math.hypot(3, 4)</code> → <code>5</code></td></tr></tbody></table>
-<p style="margin:6px 0;line-height:1.6;">&gt; <strong>Tip con Arrays:</strong> <code>Math.max()</code> no acepta un array directamente. Usa el operador *spread*: <code>Math.max(...[10, 45, 22])</code> → <code>45</code>.</p></div>
-            </div>
-            <div class="jr-slide" data-idx="2" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">3. Generación de Números Aleatorios</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><h4 style="margin:10px 0 4px;color:#38bdf8;"><code>Math.random()</code></h4>
-<p style="margin:6px 0;line-height:1.6;">Devuelve un número decimal pseudoaleatorio en el rango $[0, 1)$ (<code>0</code> incluido, <code>1</code> excluido).</p>
-<h4 style="margin:10px 0 4px;color:#38bdf8;">Fórmula para entero aleatorio entre <code>min</code> y <code>max</code> (ambos incluidos):</h4>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>function aleatorioEntre(min, max) {
+<!doctype html>
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>15. Objeto Math | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="15. Objeto Math" data-course-path="JAVASCRIPT/Fundamentos/11. Math/index.html" data-course-progress-key="JAVASCRIPT/Fundamentos/11. Math/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="MATH.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · FUNDAMENTOS · 15</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Objeto Math</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 13</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="Introducción"><div class="hero-slide"><div class="hero-badges"><span class="badge">Módulo 15 · Fundamentos</span></div><h1 class="hero-title">Objeto Math</h1><p class="hero-subtitle">Aplica operaciones matemáticas.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><h3>Conceptos</h3><p>Estudia la teoría.</p></div><div class="hero-card" data-jump="11"><h3>Laboratorio</h3><p>Comprueba los resultados.</p></div><div class="hero-card" data-jump="12"><h3>Evaluación</h3><p>Valida tu comprensión.</p></div></div></div></section>
+<section class="slide" data-slide="2" data-title="1. Métodos de Redondeo y Signo" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">1. Métodos de Redondeo y Signo</h2></div><div class="glass-card"><div><table class="compare-table"><thead><tr><th>Método</th><th>Comportamiento</th><th><code>4.7</code></th><th><code>4.2</code></th><th><code>-4.2</code></th></tr></thead><tbody><tr><td><code>Math.round(x)</code></td><td>Al entero más cercano</td><td><code>5</code></td><td><code>4</code></td><td><code>-4</code></td></tr><tr><td><code>Math.floor(x)</code></td><td>Hacia abajo (piso, $-\infty$)</td><td><code>4</code></td><td><code>4</code></td><td><strong><code>-5</code></strong></td></tr><tr><td><code>Math.ceil(x)</code></td><td>Hacia arriba (techo, $+\infty$)</td><td><code>5</code></td><td><code>5</code></td><td><code>-4</code></td></tr><tr><td><code>Math.trunc(x)</code></td><td>Elimina decimales (corta hacia <code>0</code>)</td><td><code>4</code></td><td><code>4</code></td><td><strong><code>-4</code></strong></td></tr><tr><td><code>Math.sign(x)</code></td><td>Devuelve <code>1</code>, <code>-1</code>, <code>0</code> o <code>-0</code> según el signo</td><td><code>1</code></td><td><code>1</code></td><td><code>-1</code></td></tr></tbody></table>
+<p>&gt; <strong>Diferencia clave <code>floor</code> vs <code>trunc</code>:</strong> Con números positivos son idénticos, pero con negativos <code>Math.floor(-4.2)</code> baja a <code>-5</code> mientras <code>Math.trunc(-4.2)</code> simplemente corta los decimales y devuelve <code>-4</code>.</p></div></div></section>
+<section class="slide" data-slide="3" data-title="2. Aritmética, Potencias y Extremos" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">2. Aritmética, Potencias y Extremos</h2></div><div class="glass-card"><div><table class="compare-table"><thead><tr><th>Método</th><th>Descripción</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>Math.abs(x)</code></td><td>Valor absoluto (siempre positivo)</td><td><code>Math.abs(-15)</code> → <code>15</code></td></tr><tr><td><code>Math.pow(base, exp)</code></td><td>Potencia (equivale a <code>base ** exp</code>)</td><td><code>Math.pow(2, 5)</code> → <code>32</code></td></tr><tr><td><code>Math.sqrt(x)</code> / <code>Math.cbrt(x)</code></td><td>Raíz cuadrada / raíz cúbica</td><td><code>Math.sqrt(81)</code> → <code>9</code></td></tr><tr><td><code>Math.max(...nums)</code></td><td>El valor mayor de los argumentos</td><td><code>Math.max(5, 12, 3)</code> → <code>12</code></td></tr><tr><td><code>Math.min(...nums)</code></td><td>El valor menor de los argumentos</td><td><code>Math.min(5, 12, 3)</code> → <code>3</code></td></tr><tr><td><code>Math.hypot(a, b)</code></td><td>Hipotenusa $\sqrt{a^2 + b^2}$</td><td><code>Math.hypot(3, 4)</code> → <code>5</code></td></tr></tbody></table>
+<p>&gt; <strong>Tip con Arrays:</strong> <code>Math.max()</code> no acepta un array directamente. Usa el operador *spread*: <code>Math.max(...[10, 45, 22])</code> → <code>45</code>.</p></div></div></section>
+<section class="slide" data-slide="4" data-title="3. Generación de Números Aleatorios" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">3. Generación de Números Aleatorios</h2></div><div class="glass-card"><div><h4><code>Math.random()</code></h4>
+<p>Devuelve un número decimal pseudoaleatorio en el rango $[0, 1)$ (<code>0</code> incluido, <code>1</code> excluido).</p>
+<h4>Fórmula para entero aleatorio entre <code>min</code> y <code>max</code> (ambos incluidos):</h4>
+<pre class="code-preview"><code>function aleatorioEntre(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 console.log(aleatorioEntre(1, 6)); // Simula un dado (1 a 6)</code></pre>
-<h4 style="margin:10px 0 4px;color:#38bdf8;">Aleatorios Criptográficamente Seguros (<code>crypto</code>)</h4>
-<p style="margin:6px 0;line-height:1.6;"><code>Math.random()</code> <strong>NO</strong> es seguro para contraseñas, tokens o sorteos críticos. Para seguridad real usa la Web Crypto API:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>// Generar un UUID v4 único y seguro (estándar en navegadores y Node.js)
+<h4>Aleatorios Criptográficamente Seguros (<code>crypto</code>)</h4>
+<p><code>Math.random()</code> <strong>NO</strong> es seguro para contraseñas, tokens o sorteos críticos. Para seguridad real usa la Web Crypto API:</p>
+<pre class="code-preview"><code>// Generar un UUID v4 único y seguro (estándar en navegadores y Node.js)
 const idUnico = crypto.randomUUID();
 
 // Generar un entero seguro usando crypto.getRandomValues()
 const buffer = new Uint32Array(1);
 crypto.getRandomValues(buffer);
-const numeroSeguro = buffer[0];</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="3" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">4. Precisión Flotante (0.1 + 0.2) y Validación Numérica</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">JavaScript usa el estándar <strong>IEEE 754</strong> de coma flotante binaria de 64 bits, lo que provoca imprecisiones clásicas en decimales:</p>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>console.log(0.1 + 0.2);          // 0.30000000000000004
+const numeroSeguro = buffer[0];</code></pre></div></div></section>
+<section class="slide" data-slide="5" data-title="4. Precisión Flotante (0.1 + 0.2) y Validación Numérica" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">4. Precisión Flotante (0.1 + 0.2) y Validación Numérica</h2></div><div class="glass-card"><div><p>JavaScript usa el estándar <strong>IEEE 754</strong> de coma flotante binaria de 64 bits, lo que provoca imprecisiones clásicas en decimales:</p>
+<pre class="code-preview"><code>console.log(0.1 + 0.2);          // 0.30000000000000004
 console.log(0.1 + 0.2 === 0.3);  // false ⚠️
 
 // ✅ Soluciones para dinero o cálculos exactos:
@@ -83,41 +35,28 @@ const totalCentavos = 10 + 20; // 30 centavos ($0.30)
 // 2. Redondear para mostrar o comparar con tolerancia (Number.EPSILON):
 const sonIguales = Math.abs((0.1 + 0.2) - 0.3) &lt; Number.EPSILON; // true
 const formateado = (0.1 + 0.2).toFixed(2); // &quot;0.30&quot; (devuelve string)</code></pre>
-<h4 style="margin:10px 0 4px;color:#38bdf8;">Validaciones modernas en <code>Number</code></h4>
-<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>Number.isInteger(42);     // true
+<h4>Validaciones modernas en <code>Number</code></h4>
+<pre class="code-preview"><code>Number.isInteger(42);     // true
 Number.isInteger(42.5);   // false
 Number.isNaN(NaN);        // true
-Number.isFinite(100);     // true (false para Infinity, -Infinity, NaN)</code></pre></div>
-            </div>
-            <div class="jr-slide" data-idx="4" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">5. Constantes Matemáticas</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="padding-left:20px;margin:6px 0;line-height:1.6;">
+Number.isFinite(100);     // true (false para Infinity, -Infinity, NaN)</code></pre></div></div></section>
+<section class="slide" data-slide="6" data-title="5. Constantes Matemáticas" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">5. Constantes Matemáticas</h2></div><div class="glass-card"><div><ul>
 <li>* <code>Math.PI</code>: <code>3.141592653589793</code> ($\pi$)</li>
 <li>* <code>Math.E</code>: <code>2.718281828459045</code> (número de Euler)</li>
 <li>* <code>Math.SQRT2</code>: <code>1.4142135623730951</code> ($\sqrt{2}$)</li>
-</ul></div>
-            </div>
-
-            <div class="jr-slide" data-idx="5" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">⚠️ Errores Comunes</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+</ul></div></div></section>
+<section class="slide" data-slide="7" data-title="⚠️ Errores Comunes" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">⚠️ Errores Comunes</h2></div><div class="glass-card"><div><ul>
 <li><strong>Escribir <code>math</code> en minúscula:</strong> JavaScript distingue mayúsculas; siempre es <code>Math</code>.</li>
 <li><strong>Pasar un array directo a <code>Math.max(arr)</code>:</strong> Devuelve <code>NaN</code>. Debes expandirlo con <code>Math.max(...arr)</code>.</li>
 <li><strong>Olvidar <code>+ 1</code> en la fórmula de rango:</strong> <code>Math.floor(Math.random() * (max - min)) + min</code> nunca incluirá <code>max</code>.</li>
 <li><strong>Usar <code>.toFixed(2)</code> y seguir operando matemáticamente:</strong> <code>.toFixed()</code> devuelve un <code>string</code>; conviértelo con <code>Number(val.toFixed(2))</code>.</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="6" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">✅ Buenas Prácticas</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+</ul></div></div></section>
+<section class="slide" data-slide="8" data-title="✅ Buenas Prácticas" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">✅ Buenas Prácticas</h2></div><div class="glass-card"><div><ul>
 <li>Usa <code>crypto.randomUUID()</code> para generar IDs únicos en lugar de <code>Math.random().toString(36)</code>.</li>
 <li>En aplicaciones financieras, almacena y calcula precios en la unidad mínima entera (centavos) y formatea solo al mostrar en pantalla.</li>
 <li>Usa <code>Number.isInteger()</code> y <code>Number.isFinite()</code> para validar entradas numéricas.</li>
-</ul></div>
-            </div>
-            <div class="jr-slide" data-idx="7" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">Hoja de Trucos (Cheatsheet) — <code>Math</code> y Números</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><table class="compare-table"><thead><tr><th>Operación</th><th>Código</th><th>Resultado / Uso</th></tr></thead><tbody>
+</ul></div></div></section>
+<section class="slide" data-slide="9" data-title="Hoja de Trucos (Cheatsheet) — Math y Números" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">Hoja de Trucos (Cheatsheet) — Math y Números</h2></div><div class="glass-card"><div><table class="compare-table"><thead><tr><th>Operación</th><th>Código</th><th>Resultado / Uso</th></tr></thead><tbody>
 <tr><td><strong>Redondeo cercano / piso / techo</strong></td><td><code>Math.round(x)</code> / <code>floor(x)</code> / <code>ceil(x)</code></td><td>Entero según dirección</td></tr>
 <tr><td><strong>Quitar decimales</strong></td><td><code>Math.trunc(x)</code></td><td>Corta decimales sin importar signo</td></tr>
 <tr><td><strong>Entero aleatorio <code>[min, max]</code></strong></td><td><code>Math.floor(Math.random() * (max - min + 1)) + min</code></td><td>Juegos y simulaciones</td></tr>
@@ -125,44 +64,13 @@ Number.isFinite(100);     // true (false para Infinity, -Infinity, NaN)</code></
 <tr><td><strong>Máximo / Mínimo de array</strong></td><td><code>Math.max(...arr)</code> / <code>Math.min(...arr)</code></td><td>Requiere spread <code>...</code></td></tr>
 <tr><td><strong>Validar entero</strong></td><td><code>Number.isInteger(n)</code></td><td><code>true</code> si es entero exacto</td></tr>
 <tr><td><strong>Formatear decimales</strong></td><td><code>Number(n.toFixed(2))</code></td><td>Redondea a 2 decimales numéricos</td></tr>
-</tbody></table></div>
-            </div>
-            <div class="jr-slide" data-idx="8" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">9. Buenas Prácticas y Errores Comunes (Math)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+</tbody></table></div></div></section>
+<section class="slide" data-slide="10" data-title="9. Buenas Prácticas y Errores Comunes (Math)" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">9. Buenas Prácticas y Errores Comunes (Math)</h2></div><div class="glass-card"><div><ul>
           <li>Usa <code>"use strict"</code> o ES Modules para detectar errores silenciosos al instante.</li>
           <li>Prefiere <code>const</code> por defecto y nombres descriptivos antes de optimizar.</li>
           <li>Prueba tus casos límite (<code>null</code>, <code>undefined</code>, strings vacíos y arreglos vacíos) en el laboratorio inferior.</li>
-        </ul></div>
-            </div>
-            <div class="jr-slide" data-idx="9" style="display:none;">
-                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">10. Guía Completa y Autoevaluación (Math)</h3>
-                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Usa el botón <strong>📖 Guía</strong> de esta misma barra para revisar la documentación completa (<code>MATH.md</code>) sin salir de la lección, y valida lo aprendido en la consola interactiva de abajo.</p></div>
-            </div>
-        </section>
-        <script>
-        (function(){
-            const box = document.getElementById('jrDocSlides');
-            if(!box) return;
-            const slides = Array.from(box.querySelectorAll('.jr-slide'));
-            const ind = document.getElementById('jrSlideInd');
-            const prev = document.getElementById('jrPrevBtn');
-            const next = document.getElementById('jrNextBtn');
-            let cur = 0;
-            function show(n){
-                cur = Math.max(0, Math.min(slides.length - 1, n));
-                slides.forEach((s, i) => s.style.display = i === cur ? 'block' : 'none');
-                ind.textContent = `Diapositiva ${cur + 1} / ${slides.length}`;
-                prev.disabled = cur === 0;
-                next.disabled = cur === slides.length - 1;
-            }
-            prev.addEventListener('click', () => show(cur - 1));
-            next.addEventListener('click', () => show(cur + 1));
-            show(0);
-        })();
-        </script>
-
-        <main class="grid">
+        </ul></div></div></section>
+<section class="slide" data-slide="11" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Predice cada salida y prueba casos límite. Registra los resultados y explica las diferencias.</p><div class="grid">
             <section class="card" aria-labelledby="m1">
                 <h2 id="m1">1. Redondeo: <code>round</code>, <code>floor</code>, <code>ceil</code>, <code>trunc</code></h2>
                 <p class="note">Prueba un número negativo como <code>-4.2</code> para ver la diferencia entre <code>Math.floor()</code> y <code>Math.trunc()</code>.</p>
@@ -182,11 +90,11 @@ Number.isFinite(100);     // true (false para Infinity, -Infinity, NaN)</code></
                 <p class="note">Usa <code>Math.random()</code> para juegos/simulaciones y <code>crypto.randomUUID()</code> para identificadores únicos seguros.</p>
                 <div class="controls">
                     <div class="row">
-                        <div style="flex:1">
+                        <div>
                             <label for="math-min">Mínimo:</label>
                             <input id="math-min" type="number" value="1">
                         </div>
-                        <div style="flex:1">
+                        <div>
                             <label for="math-max">Máximo:</label>
                             <input id="math-max" type="number" value="6">
                         </div>
@@ -207,19 +115,12 @@ Number.isFinite(100);     // true (false para Infinity, -Infinity, NaN)</code></
                 <pre class="code-preview">Math.abs((0.1 + 0.2) - 0.3) &lt; Number.EPSILON</pre>
                 <div id="out-flotante" class="output" aria-live="polite">Pulsa para inspeccionar la precisión flotante.</div>
             </section>
-        </main>
-
-        <section class="console-panel" aria-label="Consola en vivo">
+        </div><section class="console-panel" aria-label="Consola en vivo">
             <div class="console-header">
                 <h2>Registro de Consola en Vivo</h2>
                 <button id="btn-limpiar-log" type="button" class="secondary">Limpiar</button>
             </div>
             <div id="live-console" class="console-log" aria-live="polite"></div>
-        </section>
-    </div>
-
-    <script src="math.js"></script>
-</body>
-</html>
-
-
+        </section></div></section>
+<section class="slide" data-slide="12" data-title="Comprueba lo aprendido" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">Comprueba lo aprendido</h2></div><div class="quiz-container"><div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Correcto: 3." data-err="Respuesta: 3. Repasa la teoría."><div class="quiz-q-title">¿Qué devuelve Math.floor(3.9)?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">3</button><button type="button" class="quiz-option" data-opt="b">4</button><button type="button" class="quiz-option" data-opt="c">3.9</button></div><div class="quiz-feedback" role="status"></div></div></div></section>
+<section class="slide" data-slide="13" data-title="Resumen y siguiente paso" ><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 15</span><h2 class="slide-title">Resumen y siguiente paso</h2></div><div class="glass-card"><p>Repite los experimentos y consulta el apunte completo.</p><a class="nav-btn" href="../10.%20Cadenas(Metodos)/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=MATH.md">Apuntes</a> <a class="nav-btn" href="../09.%20POO/index.html">Siguiente módulo</a></div></section></main><div data-academy-slide-controls="dots"></div><script src="math.js"></script></body></html>
