@@ -238,3 +238,20 @@ Revisión focal, no certificación exhaustiva de H-081.
 | `RESOURCES COURSE/assets/icons/portal-home.svg` | SVG | Recurso gráfico propio | Favicon local `🏠` para la pestaña del portal principal | N/A (recurso vectorial) | `check-links`, `browser-smoke` |
 | `.github/workflows/checks.yml` | YAML | Infraestructura CI | Ejecución automática de pruebas Node, validadores, auditoría Git y Chrome en Linux/Windows | Comentado por disparadores, trabajos (`checks`, `frontend`, `browser`) y pasos | GitHub Actions |
 | `scripts/{check-links,validate-catalog,check-frontend-syntax,validators.test,progress.test,git-course.test,git-labs.test,git-pilot-audit,browser-smoke}.cjs` | Node.js | Herramientas internas de validación | Validación de enlaces, catálogo, sintaxis, progreso, simuladores, laboratorios reales, inventario y navegador | Documentados internamente; excluidos de prerrequisitos del estudiante | Batería completa en verde |
+
+## Laboratorios individuales — migración a la Plantilla Maestra
+
+| Archivo | Responsabilidad y evidencia | Comprobación actual por archivo |
+|---|---|---|
+| `GIT y GITHUB/Laboratorios/Fundamentos/01-lab-fundamentos/index.html` | Laboratorio individual: fundamentos; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Fundamentos/02-lab-configuracion/index.html` | Laboratorio individual: configuracion; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Fundamentos/03-lab-historial/index.html` | Laboratorio individual: historial; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Fundamentos/04-lab-remotos/index.html` | Laboratorio individual: remotos; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Intermedio/05-lab-ramas/index.html` | Laboratorio individual: ramas; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Intermedio/06-lab-conflictos/index.html` | Laboratorio individual: conflictos; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Intermedio/07-lab-recuperacion/index.html` | Laboratorio individual: recuperacion; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Intermedio/08-lab-colaboracion/index.html` | Laboratorio individual: colaboracion; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Avanzado/09-lab-seguridad/index.html` | Laboratorio individual: seguridad; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Avanzado/10-lab-automatizacion/index.html` | Laboratorio individual: automatizacion; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Avanzado/11-lab-internos/index.html` | Laboratorio individual: internos; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
+| `GIT y GITHUB/Laboratorios/Avanzado/12-lab-entrega/index.html` | Laboratorio individual: entrega; tarjetas universales, comandos y pistas originales | Creado y registrado; comprobación de navegador pendiente |
