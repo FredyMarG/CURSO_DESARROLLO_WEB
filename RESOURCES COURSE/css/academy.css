@@ -12508,3 +12508,564 @@ html:root:root body .academy-practice .academy-card-panel summary:focus-visible 
     outline: 2px solid var(--tech-accent); /* Foco de teclado visible. */
     outline-offset: 3px; /* Separa el foco del texto. */
 }
+
+/* Simulador 05. Memoization: reglas educativas aisladas; no modifica la estructura de la academia. */
+body[data-tech="js"] .academy-js-simulator .mm-dashboard-mockup {
+    /* Fondo oscuro glassmorphism con 85% de opacidad */
+    background: rgba(8, 12, 22, 0.85);
+    /* Borde fino translúcido */
+    border: 1px solid var(--tech-accent-border);
+    /* Esquinas redondeadas estándar */
+    border-radius: var(--radius-md);
+    /* Relleno interno */
+    padding: 1.25rem;
+    /* Margen superior */
+    margin-top: 1rem;
+    /* Disposición en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación entre paneles */
+    gap: 1rem;
+    /* Sombra elevada */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+body[data-tech="js"] .academy-js-simulator .mm-status-banner {
+    /* Fondo oscuro translúcido */
+    background: rgba(14, 21, 38, 0.75);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.85rem 1.1rem;
+    /* Disposición flexible horizontal */
+    display: flex;
+    /* Distribución justificada */
+    justify-content: space-between;
+    /* Centrado vertical */
+    align-items: center;
+    /* Ajuste en móviles */
+    flex-wrap: wrap;
+    /* Separación */
+    gap: 0.75rem;
+    /* Transición suave */
+    transition: all var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .mm-status-banner.is-hit {
+    /* Borde verde esmeralda */
+    border-color: var(--emerald);
+    /* Resplandor esmeralda */
+    box-shadow: 0 0 18px var(--emerald-glow);
+}
+body[data-tech="js"] .academy-js-simulator .mm-status-banner.is-miss {
+    /* Borde cian */
+    border-color: var(--tech-accent);
+    /* Resplandor cian */
+    box-shadow: 0 0 18px var(--tech-accent-soft);
+}
+body[data-tech="js"] .academy-js-simulator .mm-metrics-grid {
+    /* Rejilla CSS adaptable */
+    display: grid;
+    /* Columnas automáticas */
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    /* Separación */
+    gap: 0.8rem;
+}
+body[data-tech="js"] .academy-js-simulator .mm-metric-card {
+    /* Fondo oscuro */
+    background: rgba(14, 21, 38, 0.65);
+    /* Borde fino */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.8rem 0.95rem;
+    /* Disposición en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación interna */
+    gap: 0.3rem;
+}
+body[data-tech="js"] .academy-js-simulator .mm-metric-label {
+    /* Tamaño compacto */
+    font-size: 0.76rem;
+    /* Color atenuado */
+    color: var(--text-dim);
+}
+body[data-tech="js"] .academy-js-simulator .mm-metric-value {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño destacado */
+    font-size: 1.2rem;
+    /* Peso negrita */
+    font-weight: 700;
+    /* Color cian */
+    color: var(--tech-accent);
+}
+body[data-tech="js"] .academy-js-simulator .mm-cache-pills {
+    /* Contenedor flexible con ajuste */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    /* Relleno y fondo oscuro */
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid var(--tech-accent-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+    min-height: 44px;
+    align-items: center;
+}
+body[data-tech="js"] .academy-js-simulator .mm-cache-chip {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--emerald);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+}
+body[data-tech="js"] .academy-js-simulator .mm-controls-bar {
+    /* Contenedor flexible horizontal */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+}
+body[data-tech="js"] .academy-js-simulator .mm-input {
+    /* Fondo oscuro */
+    background: rgba(5, 8, 17, 0.85);
+    border: 1px solid var(--tech-accent-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    width: 95px;
+    outline: none;
+}
+body[data-tech="js"] .academy-js-simulator .mm-input:focus {
+    border-color: var(--tech-accent);
+}
+body[data-tech="js"] .academy-js-simulator .mm-log-terminal {
+    background: #050811;
+    border: 1px solid var(--tech-accent-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.95rem;
+    max-height: 115px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--emerald);
+}
+body[data-tech="js"] .academy-js-simulator .mm-log-line {
+    margin-bottom: 0.2rem;
+    word-break: break-all;
+}
+body[data-tech="js"] .academy-js-simulator .mm-log-time {
+    color: var(--text-dim);
+    margin-right: 0.4rem;
+}
+
+/* Simulador 08. Navigator: reglas educativas aisladas; no modifica la estructura de la academia. */
+body[data-tech="js"] .academy-js-simulator .nv-dashboard-mockup {
+    /* Fondo oscuro glassmorphism con 85% de opacidad */
+    background: rgba(8, 12, 22, 0.85);
+    /* Borde fino translúcido */
+    border: 1px solid var(--tech-accent-border);
+    /* Esquinas redondeadas estándar */
+    border-radius: var(--radius-md);
+    /* Relleno interno */
+    padding: 1.25rem;
+    /* Margen superior de separación */
+    margin-top: 1rem;
+    /* Disposición flexible en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación entre paneles */
+    gap: 1rem;
+    /* Sombra de profundidad elevada */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+body[data-tech="js"] .academy-js-simulator .nv-status-banner {
+    /* Fondo oscuro translúcido */
+    background: rgba(14, 21, 38, 0.75);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.85rem 1.1rem;
+    /* Disposición flexible horizontal */
+    display: flex;
+    /* Distribución justificada */
+    justify-content: space-between;
+    /* Centrado vertical */
+    align-items: center;
+    /* Ajuste en múltiples líneas */
+    flex-wrap: wrap;
+    /* Espacio entre elementos */
+    gap: 0.75rem;
+    /* Transición suave */
+    transition: all var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .nv-status-banner.is-online {
+    /* Borde verde esmeralda */
+    border-color: var(--emerald);
+    /* Resplandor suave esmeralda */
+    box-shadow: 0 0 18px var(--emerald-glow);
+}
+body[data-tech="js"] .academy-js-simulator .nv-status-banner.is-offline {
+    /* Borde carmesí */
+    border-color: var(--rose);
+    /* Fondo sutil rojizo */
+    background: rgba(244, 63, 94, 0.08);
+}
+body[data-tech="js"] .academy-js-simulator .nv-info-grid {
+    /* Rejilla CSS adaptable */
+    display: grid;
+    /* Columnas automáticas con ancho mínimo de 200px */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Separación entre tarjetas */
+    gap: 0.8rem;
+}
+body[data-tech="js"] .academy-js-simulator .nv-info-card {
+    /* Fondo oscuro de tarjeta */
+    background: rgba(14, 21, 38, 0.65);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.8rem 0.95rem;
+    /* Disposición en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación interna */
+    gap: 0.3rem;
+}
+body[data-tech="js"] .academy-js-simulator .nv-info-label {
+    /* Tamaño compacto */
+    font-size: 0.76rem;
+    /* Color atenuado */
+    color: var(--text-dim);
+}
+body[data-tech="js"] .academy-js-simulator .nv-info-value {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño legible */
+    font-size: 0.92rem;
+    /* Peso seminegrita */
+    font-weight: 600;
+    /* Color cian brillante */
+    color: var(--tech-accent);
+    /* Quiebre de cadenas largas como userAgent */
+    word-break: break-word;
+}
+body[data-tech="js"] .academy-js-simulator .nv-controls-bar {
+    /* Contenedor flexible horizontal */
+    display: flex;
+    /* Permite ajuste de línea */
+    flex-wrap: wrap;
+    /* Centrado vertical */
+    align-items: center;
+    /* Separación entre botones */
+    gap: 0.55rem;
+}
+body[data-tech="js"] .academy-js-simulator .nv-log-terminal {
+    /* Fondo negro azabache */
+    background: #050811;
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.75rem 0.95rem;
+    /* Altura máxima con scroll */
+    max-height: 120px;
+    /* Scroll vertical automático */
+    overflow-y: auto;
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño compacto */
+    font-size: 0.76rem;
+    /* Altura de línea */
+    line-height: 1.5;
+    /* Color verde consola */
+    color: var(--emerald);
+}
+body[data-tech="js"] .academy-js-simulator .nv-log-line {
+    /* Separación inferior */
+    margin-bottom: 0.2rem;
+    /* Quiebre de palabras */
+    word-break: break-all;
+}
+body[data-tech="js"] .academy-js-simulator .nv-log-time {
+    /* Color atenuado */
+    color: var(--text-dim);
+    /* Espacio derecho */
+    margin-right: 0.4rem;
+}
+
+/* Simulador 09. Matchmedia: reglas educativas aisladas; no modifica la estructura de la academia. */
+body[data-tech="js"] .academy-js-simulator .mq-dashboard-mockup {
+    /* Fondo oscuro glassmorphism con 85% de opacidad para alto contraste */
+    background: rgba(8, 12, 22, 0.85);
+    /* Borde fino translúcido para definir el contorno */
+    border: 1px solid var(--tech-accent-border);
+    /* Esquinas redondeadas según el radio estándar */
+    border-radius: var(--radius-md);
+    /* Relleno interno de 1.25rem */
+    padding: 1.25rem;
+    /* Margen superior de separación */
+    margin-top: 1rem;
+    /* Modelo de caja flexible en columna */
+    display: flex;
+    /* Orientación vertical para los paneles */
+    flex-direction: column;
+    /* Espacio entre secciones del dashboard */
+    gap: 1.1rem;
+    /* Sombra de profundidad para efecto elevado */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+body[data-tech="js"] .academy-js-simulator .mq-viewport-meter {
+    /* Fondo semitransparente oscuro */
+    background: rgba(14, 21, 38, 0.7);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.9rem 1.1rem;
+    /* Disposición flexible en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación entre fila de texto y barra */
+    gap: 0.65rem;
+}
+body[data-tech="js"] .academy-js-simulator .mq-meter-header {
+    /* Contenedor flexible en fila */
+    display: flex;
+    /* Distribución justificada entre extremos */
+    justify-content: space-between;
+    /* Centrado vertical */
+    align-items: center;
+    /* Ajuste para pantallas pequeñas */
+    flex-wrap: wrap;
+    /* Espacio si cae en otra línea */
+    gap: 0.5rem;
+}
+body[data-tech="js"] .academy-js-simulator .mq-resolution-text {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño de fuente destacado */
+    font-size: 1.1rem;
+    /* Peso negrita */
+    font-weight: 700;
+    /* Color cian brillante */
+    color: var(--tech-accent);
+    /* Contenedor flexible con icono */
+    display: inline-flex;
+    /* Centrado */
+    align-items: center;
+    /* Espacio con el icono */
+    gap: 0.5rem;
+}
+body[data-tech="js"] .academy-js-simulator .mq-viewport-bar-bg {
+    /* Ancho completo */
+    width: 100%;
+    /* Altura del carril de 8 píxeles */
+    height: 8px;
+    /* Fondo oscuro del carril */
+    background: rgba(255, 255, 255, 0.08);
+    /* Bordes redondeados de píldora */
+    border-radius: var(--radius-pill);
+    /* Oculta desbordamientos */
+    overflow: hidden;
+    /* Posición relativa */
+    position: relative;
+}
+body[data-tech="js"] .academy-js-simulator .mq-viewport-bar-fill {
+    /* Altura completa del carril */
+    height: 100%;
+    /* Ancho dinámico establecido por JavaScript */
+    width: 60%;
+    /* Gradiente tecnológico entre cian y violeta índigo */
+    background: linear-gradient(90deg, var(--tech-accent), var(--tech-accent));
+    /* Resplandor neón */
+    box-shadow: 0 0 10px var(--tech-accent-soft);
+    /* Transición suave para redimensionamientos */
+    transition: width var(--transition-smooth);
+}
+body[data-tech="js"] .academy-js-simulator .mq-breakpoints-grid {
+    /* Rejilla CSS adaptable */
+    display: grid;
+    /* Columnas automáticas con mínimo de 220px */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /* Espaciado entre tarjetas */
+    gap: 0.85rem;
+}
+body[data-tech="js"] .academy-js-simulator .mq-card {
+    /* Fondo oscuro de tarjeta */
+    background: rgba(14, 21, 38, 0.6);
+    /* Borde fino sutil */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.95rem;
+    /* Disposición flexible en columna */
+    display: flex;
+    /* Orientación vertical */
+    flex-direction: column;
+    /* Separación entre elementos */
+    gap: 0.65rem;
+    /* Transición ágil */
+    transition: all var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .mq-card.active {
+    /* Borde con acento verde esmeralda brillante */
+    border-color: var(--emerald);
+    /* Fondo con tinte verde suave */
+    background: rgba(16, 185, 129, 0.08);
+    /* Sombra con resplandor esmeralda */
+    box-shadow: 0 0 18px var(--emerald-glow);
+    /* Elevación sutil */
+    transform: translateY(-2px);
+}
+body[data-tech="js"] .academy-js-simulator .mq-card-top {
+    /* Contenedor flexible */
+    display: flex;
+    /* Distribución justificada */
+    justify-content: space-between;
+    /* Alineación vertical */
+    align-items: center;
+}
+body[data-tech="js"] .academy-js-simulator .mq-card-title {
+    /* Tamaño de texto */
+    font-size: 0.92rem;
+    /* Peso seminegrita */
+    font-weight: 600;
+    /* Color de texto brillante */
+    color: var(--text-main);
+}
+body[data-tech="js"] .academy-js-simulator .mq-card-code {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño de fuente compacto */
+    font-size: 0.78rem;
+    /* Color cian */
+    color: var(--tech-accent);
+    /* Fondo oscuro para código */
+    background: rgba(0, 0, 0, 0.35);
+    /* Relleno de pastilla */
+    padding: 0.2rem 0.5rem;
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Permite partir palabras largas */
+    word-break: break-all;
+}
+body[data-tech="js"] .academy-js-simulator .mq-card-footer {
+    /* Contenedor flexible */
+    display: flex;
+    /* Distribución justificada */
+    justify-content: space-between;
+    /* Alineación vertical */
+    align-items: center;
+    /* Margen superior sutil */
+    margin-top: auto;
+}
+body[data-tech="js"] .academy-js-simulator .mq-badge-match {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño de texto */
+    font-size: 0.75rem;
+    /* Peso negrita */
+    font-weight: 700;
+    /* Relleno interno */
+    padding: 0.2rem 0.6rem;
+    /* Bordes redondeados */
+    border-radius: var(--radius-pill);
+    /* Letras en mayúsculas */
+    text-transform: uppercase;
+    /* Transición suave */
+    transition: all var(--transition-fast);
+}
+body[data-tech="js"] .academy-js-simulator .mq-badge-match.is-true {
+    /* Fondo verde translúcido */
+    background: rgba(16, 185, 129, 0.2);
+    /* Color verde esmeralda */
+    color: var(--emerald);
+    /* Borde fino verde */
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+body[data-tech="js"] .academy-js-simulator .mq-badge-match.is-false {
+    /* Fondo rojo atenuado translúcido */
+    background: rgba(244, 63, 94, 0.12);
+    /* Color carmesí suave */
+    color: var(--rose);
+    /* Borde fino rojo */
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    /* Opacidad reducida */
+    opacity: 0.75;
+}
+body[data-tech="js"] .academy-js-simulator .mq-change-count {
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño de texto pequeño */
+    font-size: 0.75rem;
+    /* Color de texto atenuado */
+    color: var(--text-dim);
+}
+body[data-tech="js"] .academy-js-simulator .mq-simulator-controls {
+    /* Contenedor flexible */
+    display: flex;
+    /* Ajuste de línea */
+    flex-wrap: wrap;
+    /* Separación entre botones */
+    gap: 0.55rem;
+    /* Borde superior delimitador */
+    border-top: 1px solid var(--tech-accent-soft);
+    /* Relleno superior */
+    padding-top: 0.85rem;
+}
+body[data-tech="js"] .academy-js-simulator .mq-log-terminal {
+    /* Fondo negro azabache de consola */
+    background: #050811;
+    /* Borde fino translúcido */
+    border: 1px solid var(--tech-accent-soft);
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-sm);
+    /* Relleno interno */
+    padding: 0.75rem 0.95rem;
+    /* Altura máxima con scroll */
+    max-height: 140px;
+    /* Scroll vertical automático */
+    overflow-y: auto;
+    /* Tipografía monoespaciada */
+    font-family: var(--font-mono);
+    /* Tamaño de texto de terminal */
+    font-size: 0.78rem;
+    /* Altura de línea */
+    line-height: 1.5;
+    /* Color de texto verde de consola */
+    color: var(--emerald);
+}
+body[data-tech="js"] .academy-js-simulator .mq-log-line {
+    /* Margen inferior */
+    margin-bottom: 0.2rem;
+    /* Quiebre de palabras */
+    word-break: break-all;
+}
+body[data-tech="js"] .academy-js-simulator .mq-log-time {
+    /* Color atenuado */
+    color: var(--text-dim);
+    /* Espacio a la derecha */
+    margin-right: 0.4rem;
+}
