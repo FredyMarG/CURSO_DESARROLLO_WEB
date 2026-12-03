@@ -30,7 +30,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 8</div>
+            <div class="progress-label" id="slideIndicator">1 / 9</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -157,22 +157,89 @@ esquema       dominio                 ruta            consulta     ancla</code><
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Laboratorio guiado y autoevaluación" data-lab="true">
+        <!-- Mini laboratorio integrado: el motor compartido actualiza una vista aislada sin ejecutar JavaScript del estudiante. -->
+        <section class="slide" data-slide="7" data-title="Mini laboratorio: primera página" data-lab="true">
             <div class="slide-header">
-                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA REAL</span>
-                <h2 class="slide-title">Laboratorio 01 y comprobación rápida</h2>
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span>
+                <h2 class="slide-title">Laboratorio: construye tu primera página</h2>
             </div>
             <div class="glass-card">
-                <p><strong>Actividad real:</strong> Crea la carpeta <code>mi-primer-sitio</code> en VS Code, añade <code>index.html</code>, ábrelo con Live Server y verifica <code>200 OK</code> en la pestaña Network de DevTools.</p>
-                <p><a class="nav-btn" href="../../Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html">🧩 Abrir Ejercicio 01</a> <a class="nav-btn" href="../../Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html">🧪 Abrir Laboratorio 01</a></p>
-                <details>
-                    <summary>Autoevaluación rápida: Si ves código 404 en Network, ¿qué ocurrió?</summary>
-                    <p>La ruta solicitada no existe en la ubicación indicada del servidor (nombre mal escrito, extensión incorrecta o carpeta equivocada).</p>
-                </details>
+                <p>Modifica el encabezado y añade un párrafo con tu objetivo de aprendizaje. Observa cómo cambia la vista previa. El editor permite practicar HTML sin instalar herramientas adicionales.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <!-- El textarea contiene HTML escapado; el motor compartido lo presenta dentro del iframe. -->
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML del mini laboratorio" spellcheck="false">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Mi primera página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hola, mundo&lt;/h1&gt;
+    &lt;p&gt;Estoy aprendiendo HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                        <!-- Sin permisos de scripts: el estudiante practica únicamente HTML en este nivel. -->
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa de la primera página HTML" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Cambia el h1 por el nombre de tu primer proyecto.</li>
+                    <li>Añade un segundo párrafo que explique qué vas a aprender.</li>
+                    <li>Modifica title y explica por qué no aparece como encabezado en el cuerpo de la página.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>El h1 y los dos párrafos aparecen en la vista previa; title identifica el documento, no un elemento visible del body.</p></details>
+                <p>Para comprobar peticiones HTTP reales, guarda el archivo en VS Code, ábrelo con Live Server y verifica el estado 200 en Network. La vista integrada no sustituye esa comprobación.</p>
+                <p><a class="academy-pill-btn" href="../../Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html">🧩 Ejercicio 01</a> <a class="academy-pill-btn" href="../../Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html">🧪 Laboratorio 01</a></p>
             </div>
         </section>
 
-        <section class="slide" data-slide="8" data-title="Resumen y hoja de trucos">
+        <!-- Autoevaluación declarativa: reutiliza el controlador de preguntas, puntuación y reinicio del curso Git. -->
+        <section class="slide" data-slide="8" data-title="Autoevaluación del módulo 01">
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. HTML describe la estructura y el significado del contenido." data-err="HTML describe la estructura y el significado del contenido.">
+                    <div class="quiz-q-title">1. ¿Qué lenguaje define la estructura de una página?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">HTML</button>
+                        <button type="button" class="quiz-option" data-opt="b">CSS</button>
+                        <button type="button" class="quiz-option" data-opt="c">JavaScript</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. 404 indica que el servidor no encontró el recurso solicitado." data-err="404 indica que el servidor no encontró el recurso solicitado.">
+                    <div class="quiz-q-title">2. ¿Qué significa un estado HTTP 404?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">El documento se guardó correctamente</button>
+                        <button type="button" class="quiz-option" data-opt="b">El recurso solicitado no se encontró</button>
+                        <button type="button" class="quiz-option" data-opt="c">El navegador no admite HTML</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. Network muestra las solicitudes y sus estados HTTP." data-err="Network muestra las solicitudes y sus estados HTTP.">
+                    <div class="quiz-q-title">3. ¿Qué herramienta permite inspeccionar las peticiones HTTP?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">El explorador de archivos</button>
+                        <button type="button" class="quiz-option" data-opt="b">El selector de colores</button>
+                        <button type="button" class="quiz-option" data-opt="c">La pestaña Network de DevTools</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. index.html es la convención habitual para el documento de entrada." data-err="index.html es la convención habitual para el documento de entrada.">
+                    <div class="quiz-q-title">4. ¿Qué archivo conviene usar como entrada del sitio?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">index.html</button>
+                        <button type="button" class="quiz-option" data-opt="b">Inicio.HTML.txt</button>
+                        <button type="button" class="quiz-option" data-opt="c">estilos.css</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="9" data-title="Resumen y hoja de trucos">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
                 <h2 class="slide-title">Resumen y siguiente paso</h2>
