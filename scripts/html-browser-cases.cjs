@@ -99,6 +99,17 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const labPillStyle = browser().getComputedStyle(page().querySelector('.academy-pill-btn'));
     check('HTML: el índice de laboratorios aplica rejilla y píldoras sin subrayado',
         labGridStyle.display === 'grid' && labPillStyle.textDecorationLine === 'none');
+    // Comprueba el mismo contrato que utiliza el centro de Git.
+    const labHeader = page().querySelector('[data-academy-lab-header]');
+    const labNav = [...labHeader.querySelectorAll('[data-academy-lab-nav] a')];
+    check('HTML: cabecera y navegación universales del centro',
+        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|📚 Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios' &&
+        page().querySelector('[data-academy-lab-index]').dataset.mounted === 'true' &&
+        page().body.dataset.tech === 'html');
+    check('HTML: rejillas y etiquetas compartidas de los laboratorios',
+        page().querySelectorAll('[data-academy-lab-index] .course-module-grid').length === 3 &&
+        page().querySelectorAll('[data-academy-lab-index] .course-level').length === 15);
+    await checkWidths('Centro universal de laboratorios HTML');
     const labRoutes = [...page().querySelectorAll('.course-module-grid li > a')]
         .map((link) => 'HTML/Laboratorios/' + link.getAttribute('href'));
     check('HTML: el centro enlaza los 15 laboratorios', labRoutes.length === 15);
