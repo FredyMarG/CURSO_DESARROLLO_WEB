@@ -14204,3 +14204,54 @@ html:root:root body .hc-exercise-badge {
 .jr-slide-index::backdrop {
     background: rgb(0 0 0 / 70%); /* Atenúa el contenido inactivo mientras está abierto el diálogo. */
 }
+
+/* Botonera universal: acabado oscuro, marca tecnológica y relieve sutil. */
+html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn) {
+    display: inline-flex; /* Alinea el icono y el texto en la misma fila. */
+    align-items: center; /* Centra verticalmente el contenido. */
+    justify-content: center; /* Equilibra el contenido del botón. */
+    gap: 8px; /* Separa la marca de la etiqueta. */
+    min-height: 38px; /* Mantiene una zona de interacción cómoda. */
+    max-width: 100%; /* Evita exceder el ancho disponible en móvil. */
+    box-sizing: border-box; /* Incluye relleno y borde en las dimensiones. */
+    padding: 8px 13px; /* Conserva la proporción compacta de la referencia. */
+    border-radius: 12px; /* Sustituye la píldora por esquinas suaves. */
+    border: 1px solid var(--academy-edge, rgba(148, 163, 184, .24)); /* Reserva el contorno temático. */
+    background: linear-gradient(155deg, color-mix(in srgb, var(--academy-accent, #f97316) 7%, #1b2331), #111722); /* Añade profundidad sin saturar el fondo. */
+    color: #f1f5f9; /* Mantiene contraste sobre el fondo oscuro. */
+    font-weight: 600; /* Refuerza la jerarquía del acceso. */
+    text-decoration: none; /* Elimina el subrayado en reposo. */
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 3px 8px rgba(0,0,0,.18); /* Añade relieve discreto. */
+    transition: box-shadow .2s ease, border-color .2s ease, background .2s ease; /* Suaviza los cambios visuales sin mover el botón. */
+}
+
+/* La misma respuesta visual se aplica al puntero y a la navegación con teclado. */
+html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn):is(:hover, :focus-visible) {
+    text-decoration: none; /* Conserva el acabado limpio durante la interacción. */
+    border: 1px solid transparent !important; /* Mantiene exactamente un píxel de contorno. */
+    background: linear-gradient(#202635, #141a25) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent, #f97316), var(--academy-light, #fdba74), var(--academy-accent, #f97316)) border-box !important; /* Dibuja el degradado temático en el perímetro. */
+    box-shadow: 0 0 14px color-mix(in srgb, var(--academy-accent, #f97316) 22%, transparent); /* Ilumina el acceso con el acento activo. */
+    animation: academy-border-orbit 3.5s linear infinite; /* Recorre el contorno sin alterar el layout. */
+    transform: none; /* Evita desplazamientos al pasar el cursor. */
+}
+
+/* La marca SVG local conserva una proporción común en todas las botoneras. */
+html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn) img {
+    width: 18px; /* Mantiene el icono visible sin dominar el texto. */
+    height: 18px; /* Reserva el mismo alto para todas las tecnologías. */
+    object-fit: contain; /* Respeta la proporción original de cada SVG. */
+    flex-shrink: 0; /* Evita deformar la marca en pantallas pequeñas. */
+}
+
+/* El foco no depende exclusivamente del color ni del movimiento del borde. */
+html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn):focus-visible {
+    outline: 2px solid var(--academy-light, #fdba74); /* Identifica el control seleccionado por teclado. */
+    outline-offset: 3px; /* Separa el foco del contorno decorativo. */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn):is(:hover, :focus-visible) {
+        animation: none; /* Mantiene estático el degradado si se prefiere menos movimiento. */
+        transition: none; /* Evita transiciones innecesarias. */
+    }
+}
