@@ -74,3 +74,6 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 
 ## 12. Terminal oficial de aprendizaje
 - Git Bash es la única terminal de enseñanza para todos los cursos actuales y futuros, por decisión del propietario (2026-12-03). Migrar progresivamente guías, presentaciones, ejercicios, laboratorios, proyectos y evaluaciones a Bash. No duplicar instrucciones para PowerShell. Mantener compatibilidad técnica de validadores y CI en Windows; preservar pruebas históricas y no confundirlas con contenido pedagógico. No modificar otros componentes aprobados.
+
+## 13. Continuidad curricular universal
+- Todos los cursos y proyectos deben conectar módulos → ejercicios y evaluaciones → laboratorios → exhibición de proyectos → primer módulo del siguiente curso publicado. Los proyectos conservan su orden interno y acceso a guía, solución y rúbrica. El último proyecto continúa al siguiente curso cuando exista. No crear rutas ficticias ni marcar dominio por visitar páginas. Usar el registro y el motor compartidos; verificar cada frontera y los destinos offline antes de aprobar un curso.
