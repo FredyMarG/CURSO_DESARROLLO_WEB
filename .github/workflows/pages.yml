@@ -1,0 +1,43 @@
+# Despliegue oficial en GitHub Pages con resolución de archivos multimedia Git LFS.
+# Requiere activar Pages (Source: GitHub Actions) en la configuración del repositorio.
+name: Despliegue en GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio con archivos reales de Git LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Preparar paquete público sin archivos internos ni carpetas ocultas
+        run: |
+          mkdir -p _site
+          cp -R index.html README.md "RESOURCES COURSE" "GIT y GITHUB" HTML _site/
+      - name: Subir artefacto de GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
