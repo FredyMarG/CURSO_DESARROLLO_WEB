@@ -72,3 +72,5 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 - Centralizar estilos generales en `RESOURCES COURSE/css/academy.css`. Usar `data-tech` para la identidad cromática y `data-academy-view` para el ámbito visual. Reservar CSS independiente para el contenido educativo que lo requiera.
 - Consultar el [inventario y contrato vigente del portal](Documentacion/Gestion/INFRAESTRUCTURA_UNIVERSAL.md) antes de trasladar recursos o incorporar consumidores.
 
+## 12. Terminal oficial de aprendizaje
+- Git Bash es la única terminal de enseñanza para todos los cursos actuales y futuros, por decisión del propietario (2026-12-03). Migrar progresivamente guías, presentaciones, ejercicios, laboratorios, proyectos y evaluaciones a Bash. No duplicar instrucciones para PowerShell. Mantener compatibilidad técnica de validadores y CI en Windows; preservar pruebas históricas y no confundirlas con contenido pedagógico. No modificar otros componentes aprobados.
