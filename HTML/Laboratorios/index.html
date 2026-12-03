@@ -7,23 +7,18 @@
     <title>Laboratorios | Curso Completo de HTML5</title>
     <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
     <link rel="icon" href="../../RESOURCES%20COURSE/assets/icons/html5.svg" type="image/svg+xml" />
+    <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <body class="course-page" data-tech="html">
     <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
     <main class="academy-portal-main">
-        <header class="course-surface">
+        <!-- La portada y la navegación consumen el contrato universal de laboratorios. -->
+        <header class="course-surface" data-academy-lab-header>
             <div class="academy-topbar">
-                <span class="academy-badge">HTML5 · 15 LABORATORIOS REALES · VS CODE Y NAVEGADOR</span>
-                <nav class="academy-pill-nav" aria-label="Recursos de HTML5">
-                    <a class="academy-pill-btn" href="../../index.html?filter=html"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/html5.svg" alt="" width="16" height="16">Portal HTML</a>
-                    <a class="academy-pill-btn" href="../index.html">🧱 Curso HTML</a>
-                    <a class="academy-pill-btn" href="../Documentacion/index.html">📘 Apuntes</a>
-                    <a class="academy-pill-btn" href="../Ejercicios/index.html">🧩 Ejercicios</a>
-                    <a class="academy-pill-btn" href="../Proyectos/index.html">🚀 Proyectos</a>
-                    <a class="academy-pill-btn" href="../Evaluaciones/index.html">✅ Evaluaciones</a>
-                </nav>
+                <span class="academy-badge">HTML5 · 15 LABORATORIOS REALES</span>
+                <nav data-academy-lab-nav></nav>
             </div>
             <div class="academy-hero">
                 <div class="academy-card-heading">
@@ -34,38 +29,41 @@
             </div>
         </header>
 
-        <section class="course-surface" aria-labelledby="labs-fundamentos">
+        <!-- Los datos pedagógicos conservan sus enlaces; el motor aplica la presentación común. -->
+        <div data-academy-lab-index>
+        <section data-lab-level="fundamentos" aria-labelledby="labs-fundamentos">
             <div class="git-level-heading"><h2 id="labs-fundamentos">Fundamentos (01–05)</h2></div>
-            <ol class="course-module-grid" start="1">
-                <li><a href="Fundamentos/01-lab-entorno-vscode-y-live-server/index.html"><strong>Lab 01 · VS Code y Live Server</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>Crea carpeta de proyecto, activa Live Server e inspecciona red y DOM.</p></a></li>
-                <li><a href="Fundamentos/02-lab-documento-html5-valido/index.html"><strong>Lab 02 · Documento HTML5 válido</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>Estructura DOCTYPE, charset, lang y depura errores de anidamiento.</p></a></li>
-                <li><a href="Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html"><strong>Lab 03 · Artículo técnico y glosario</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>Combina encabezados, citas, código y listas ordenadas y de definición.</p></a></li>
-                <li><a href="Fundamentos/04-lab-sitio-multipagina-enlazado/index.html"><strong>Lab 04 · Sitio multipágina enlazado</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>Enlaza páginas en subcarpetas, fragmentos internos y descargas seguras.</p></a></li>
-                <li><a href="Fundamentos/05-lab-landing-semantica-accesible/index.html"><strong>Lab 05 · Página semántica completa</strong><span class="course-level" data-level="fundamentos">Fundamentos</span><p>Organiza regiones header, nav, main, article, aside, footer y address.</p></a></li>
+            <ol start="1">
+                <li><a href="Fundamentos/01-lab-entorno-vscode-y-live-server/index.html"><strong>Lab 01 · VS Code y Live Server</strong><p>Crea carpeta de proyecto, activa Live Server e inspecciona red y DOM.</p></a></li>
+                <li><a href="Fundamentos/02-lab-documento-html5-valido/index.html"><strong>Lab 02 · Documento HTML5 válido</strong><p>Estructura DOCTYPE, charset, lang y depura errores de anidamiento.</p></a></li>
+                <li><a href="Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html"><strong>Lab 03 · Artículo técnico y glosario</strong><p>Combina encabezados, citas, código y listas ordenadas y de definición.</p></a></li>
+                <li><a href="Fundamentos/04-lab-sitio-multipagina-enlazado/index.html"><strong>Lab 04 · Sitio multipágina enlazado</strong><p>Enlaza páginas en subcarpetas, fragmentos internos y descargas seguras.</p></a></li>
+                <li><a href="Fundamentos/05-lab-landing-semantica-accesible/index.html"><strong>Lab 05 · Página semántica completa</strong><p>Organiza regiones header, nav, main, article, aside, footer y address.</p></a></li>
             </ol>
         </section>
 
-        <section class="course-surface" aria-labelledby="labs-intermedio">
+        <section data-lab-level="intermedio" aria-labelledby="labs-intermedio">
             <div class="git-level-heading"><h2 id="labs-intermedio">Intermedio (06–10)</h2></div>
-            <ol class="course-module-grid" start="6">
-                <li><a href="Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html"><strong>Lab 06 · Formatos y figuras</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>Compara SVG y raster, asigna dimensiones y redacta alt contextual.</p></a></li>
-                <li><a href="Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html"><strong>Lab 07 · Medios locales y WebVTT</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>Configura audio, video, subtítulos .vtt e iframe con sandbox.</p></a></li>
-                <li><a href="Intermedio/08-lab-tabla-comparativa-con-scope/index.html"><strong>Lab 08 · Tabla comparativa con scope</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>Construye tabla académica con caption, colgroup, scope y tfoot.</p></a></li>
-                <li><a href="Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html"><strong>Lab 09 · Encuesta con fieldset y datalist</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>Diseña formulario accesible agrupado con controles nativos completos.</p></a></li>
-                <li><a href="Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html"><strong>Lab 10 · Inspección GET/POST y validación</strong><span class="course-level" data-level="intermedio">Intermedio</span><p>Inspecciona en DevTools la diferencia entre GET y POST con validación nativa.</p></a></li>
+            <ol start="6">
+                <li><a href="Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html"><strong>Lab 06 · Formatos y figuras</strong><p>Compara SVG y raster, asigna dimensiones y redacta alt contextual.</p></a></li>
+                <li><a href="Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html"><strong>Lab 07 · Medios locales y WebVTT</strong><p>Configura audio, video, subtítulos .vtt e iframe con sandbox.</p></a></li>
+                <li><a href="Intermedio/08-lab-tabla-comparativa-con-scope/index.html"><strong>Lab 08 · Tabla comparativa con scope</strong><p>Construye tabla académica con caption, colgroup, scope y tfoot.</p></a></li>
+                <li><a href="Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html"><strong>Lab 09 · Encuesta con fieldset y datalist</strong><p>Diseña formulario accesible agrupado con controles nativos completos.</p></a></li>
+                <li><a href="Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html"><strong>Lab 10 · Inspección GET/POST y validación</strong><p>Inspecciona en DevTools la diferencia entre GET y POST con validación nativa.</p></a></li>
             </ol>
         </section>
 
-        <section class="course-surface" aria-labelledby="labs-avanzado">
+        <section data-lab-level="avanzado" aria-labelledby="labs-avanzado">
             <div class="git-level-heading"><h2 id="labs-avanzado">Avanzado (11–15)</h2></div>
-            <ol class="course-module-grid" start="11">
-                <li><a href="Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html"><strong>Lab 11 · Acordeón, dialog y popover</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>Implementa interacción declarativa y delimita qué requiere JavaScript.</p></a></li>
-                <li><a href="Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html"><strong>Lab 12 · Teclado y nombres accesibles</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>Ejecuta auditoría de foco, árbol de accesibilidad y atributos ARIA.</p></a></li>
-                <li><a href="Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html"><strong>Lab 13 · Cabecera SEO y JSON-LD</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>Prepara canonical, robots, Open Graph y datos estructurados.</p></a></li>
-                <li><a href="Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html"><strong>Lab 14 · Picture, srcset y carga</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>Adapta imágenes por densidad/viewport y optimiza atributos de carga.</p></a></li>
-                <li><a href="Avanzado/15-lab-auditoria-final-y-github-pages/index.html"><strong>Lab 15 · Auditoría final y GitHub Pages</strong><span class="course-level" data-level="avanzado">Avanzado</span><p>Valida sintaxis, enlaces y publica un sitio estático por HTTPS.</p></a></li>
+            <ol start="11">
+                <li><a href="Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html"><strong>Lab 11 · Acordeón, dialog y popover</strong><p>Implementa interacción declarativa y delimita qué requiere JavaScript.</p></a></li>
+                <li><a href="Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html"><strong>Lab 12 · Teclado y nombres accesibles</strong><p>Ejecuta auditoría de foco, árbol de accesibilidad y atributos ARIA.</p></a></li>
+                <li><a href="Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html"><strong>Lab 13 · Cabecera SEO y JSON-LD</strong><p>Prepara canonical, robots, Open Graph y datos estructurados.</p></a></li>
+                <li><a href="Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html"><strong>Lab 14 · Picture, srcset y carga</strong><p>Adapta imágenes por densidad/viewport y optimiza atributos de carga.</p></a></li>
+                <li><a href="Avanzado/15-lab-auditoria-final-y-github-pages/index.html"><strong>Lab 15 · Auditoría final y GitHub Pages</strong><p>Valida sintaxis, enlaces y publica un sitio estático por HTTPS.</p></a></li>
             </ol>
         </section>
+        </div>
     </main>
 </body>
 </html>
