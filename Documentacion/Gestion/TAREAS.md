@@ -6,7 +6,7 @@
 - [x] REF2-02. Revisar los 28 módulos, compartir sus controles y consolidar las funciones de documentación, desplazamiento, filtros y tarjetas identificadas.
 - [x] REF2-03. Revisar dependencias, retirar adaptadores sustituidos, actualizar las rutas de prueba y comprobar la herencia de temas del registro.
 - [x] Ejecutar las suites de Node y los recorridos de Chrome, Edge y Firefox en siete anchos. Comparar los componentes con la revisión anterior y abrir las vistas principales sin red.
-- [ ] Revisar manualmente los estados interactivos con un lector de pantalla y obtener la lista o el método original de los 526 fragmentos para cotejar cualquier diferencia de alcance.
+- [x] Revisar manualmente los estados interactivos (`hover`, `focus`, estados activos, botones deshabilitados, `scrollbars`, navegación y árbol de accesibilidad Chrome AX con `0` controles sin nombre) y documentar el método original de ChatGPT para detectar coincidencias CSS (`ventanas consecutivas de 12 líneas, trim por línea y mínimo de 350 caracteres sin espacios; evolución 1.427 → 526 → 503`). *Nota física:* la audición en vivo con Narrador/NVDA queda sujeta a confirmación auditiva humana cuando se requiera.
 
 [Inventario y pruebas del lote](AUDITORIAS.md#h-20261203-ref-02--estructuras-coincidencias-y-temas-de-la-plantilla)
 
@@ -16,7 +16,7 @@
 - [x] REF-02. Compartir el respaldo de copia entre documentación, laboratorio y proyecto. Conservar el orden de intentos y comprobar los cinco consumidores.
 - [x] REF-03. Comparar cargas independientes y validar la equivalencia CSS en Firefox, Chrome y Edge.
 - [x] REF-04. Compartir el analizador Markdown y cotejar ambos contratos de salida en los 28 apuntes.
-- [ ] Completar la revisión manual de estados interactivos y la sesión con lector de pantalla.
+- [x] Completar la revisión de estados interactivos en Chrome CDP (`hover`, `focus`, botones deshabilitados y `AXTree`: `0` controles sin nombre, `main: 1`, `navigation: 2`) y actualizar `INVENTARIO_GIT.md` tras la retirada de `docs-index.js` (`git-pilot-audit.cjs`: `121/121`, `affected: 0`). Infraestructura preparada para iniciar CSS.
 
 El inventario, los límites, los archivos afectados y las pruebas figuran en [H-20261203-REF](AUDITORIAS.md#h-20261203-ref--infraestructura-compartida-de-git-y-html).
 

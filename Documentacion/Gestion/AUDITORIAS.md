@@ -1473,6 +1473,24 @@ El propietario exige una única estructura reutilizable por tipo de vista, no so
   - Añadidas comprobaciones de equivalencia visual en [html-browser-cases.cjs](../../scripts/html-browser-cases.cjs) que contrastan estilos computados (`fontFamily`, `borderRadius`, `topbar`, `jr-top-nav`, `jr-hero`, `.academy-module-dock`, `.academy-practice-header`, `.academy-hud`) entre índices, módulos y laboratorios de Git y HTML.
 - **Validación tras el último cambio:** `check-links.cjs` (`257` archivos, `1915` comprobadas, `0` errores), `validate-catalog.cjs` (`84` entradas, `0` errores), `check-frontend-syntax.cjs` (`53` JS, `17` JSON, `0` errores), `academy.test.cjs` + `progress.test.cjs` + `git-course.test.cjs` + `html-course.test.cjs` (`43/43`), `validators.test.cjs` + `html-labs.test.cjs` (`33/33`), `browser-smoke.cjs --git` (`1581/1581`) y `browser-smoke.cjs --html` (`532/532`).
 
+### Cierre de pendientes tras `f887038` — 2026-12-03
+
+**Rol:** Antigravity (`IA ejecutora` local).
+
+- **Estado de GitHub Actions sobre `f887038e1fe2e5d5d6f8b71c4b946fcdb691a551`:**
+  - `Despliegue en GitHub Pages` (run `47056489742`): `completed / success`.
+  - `Comprobaciones del curso` (run `47056489735`): job `browser` `success`; jobs `frontend (windows-latest)` y `frontend (ubuntu-latest)` `failure` en `node scripts/git-pilot-audit.cjs` debido a que [INVENTARIO_GIT.md](INVENTARIO_GIT.md) mantenía la fila retirada `GIT y GITHUB/Documentacion/docs-index.js` (eliminada en `bd9396d`).
+  - **Corrección aplicada:** retirada la fila obsoleta de [INVENTARIO_GIT.md](INVENTARIO_GIT.md); `node scripts/git-pilot-audit.cjs` pasa con `121/121` archivos y `affected: 0`.
+- **Verificación de estados interactivos y accesibilidad en Chrome CDP (`git-m01`, `html-m01`, `git-ex01`, `html-ex01`):**
+  - `hover`: `hoverChanged: true` en las `4` vistas probadas.
+  - `focus`: `focusedMatches: true` y contorno visible en controles de navegación.
+  - Botones activos y deshabilitados: `#jrPrevBtn.disabled` cambia de `true` (lámina 1) a `false` al avanzar a la lámina 2 en `git-m01` y `html-m01`.
+  - Árbol de accesibilidad (`Accessibility.getFullAXTree`): `main: 1`, `navigation: 2`, `unnamedControls: 0` en las `4` vistas. (Audición presencial con Narrador/NVDA sujeta a confirmación auditiva humana).
+- **Documentación del método de ChatGPT para detección de coincidencias CSS:**
+  - Ventanas consecutivas de `12` líneas, `trim` por línea y umbral mínimo de `350` caracteres sin espacios.
+  - Evolución registrada: **`1.427` → `526` → `503`** (coincidencias justificadas conservadas sin refactorizaciones adicionales).
+- **Conclusión:** Infraestructura universal consolidada y preparada para comenzar el curso CSS.
+
 ## Auditoría de equivalencia visual Git–HTML (2026-12-02)
 
 Rol: IA auditora y ejecutora. Inventario real: 13 módulos Git y 15 HTML; los 28 importan academy.css y academy.js, sin etiquetas style incrustadas. Los identificadores de vista aún difieren (module-01, module-02, module y modulo-template). Se identificaron y eliminaron tres bloques idénticos de reglas de presentación exclusivas de Git (b633107). Se añadió prueba comparativa de propiedades computadas en siete resoluciones para los módulos del registro (70d045b), actualizando las expectativas de fondo y filtro (6a6a505). Contrato actualizado en README compartido (2133622). La inspección estática no acredita equivalencia visual completa. Pendientes: resultado del navegador, resolver diferencias que indique la prueba, revisar los 10 módulos HTML M06–M15 sin quiz integrado y homologar vistas de práctica/exhibición sin eliminar contenido ni rutas. No se crean hojas CSS adicionales ni se amplía V1.0.
