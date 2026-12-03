@@ -30,7 +30,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 7</div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -129,12 +129,45 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Laboratorio, evaluación y proyecto de nivel" data-lab="true">
+        <!-- Mini laboratorio integrado: editor y vista previa aislada del motor compartido. -->
+        <section class="slide" data-slide="6" data-title="Organiza una página semántica" data-lab="true">
             <div class="slide-header">
-                <span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN Y PROYECTO</span>
-                <h2 class="slide-title">Demuestra el dominio de Fundamentos</h2>
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span>
+                <h2 class="slide-title">Organiza una página semántica</h2>
             </div>
             <div class="glass-card">
+                <p>Modifica el ejemplo y contrasta el resultado en la vista previa.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <!-- El editor contiene HTML escapado y admite cambios del estudiante. -->
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML del mini laboratorio" spellcheck="false">&lt;header&gt;
+    &lt;h1&gt;Mi portafolio&lt;/h1&gt;
+&lt;/header&gt;
+&lt;nav aria-label=&quot;Principal&quot;&gt;
+    &lt;a href=&quot;#proyectos&quot;&gt;Proyectos&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+    &lt;section id=&quot;proyectos&quot;&gt;
+        &lt;h2&gt;Proyectos&lt;/h2&gt;
+        &lt;article&gt;
+            &lt;h3&gt;Primer sitio&lt;/h3&gt;
+            &lt;p&gt;Mi primera práctica.&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;Portafolio personal&lt;/footer&gt;</textarea>
+                        <!-- El iframe aislado no concede permisos de ejecución de scripts. -->
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa del mini laboratorio" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Añade una sección con un encabezado que describa tus habilidades.</li>
+                    <li>Añade otro article que pueda leerse de forma independiente.</li>
+                    <li>Añade un aside con información complementaria, sin sustituir el contenido principal.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>main agrupa el contenido principal; section organiza temas con encabezados; article representa contenido autónomo y aside contenido complementario.</p></details>
+
                 <p>Completa el ejercicio y laboratorio del módulo, supera la Evaluación de Fundamentos y construye el Proyecto 01.</p>
                 <p>
                     <a class="nav-btn" href="../../Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html">🧩 Ejercicio 05</a>
@@ -142,10 +175,55 @@
                     <a class="nav-btn" href="../../Evaluaciones/fundamentos.html">✅ Evaluación Fundamentos</a>
                     <a class="nav-btn" href="../../Proyectos/Fundamentos/01-sitio-informativo-personal/index.html">🚀 Proyecto 01</a>
                 </p>
+            
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Resumen y paso a Intermedio">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. main identifica el contenido principal." data-err="main identifica el contenido principal.">
+                    <div class="quiz-q-title">1. ¿Qué elemento contiene el contenido principal?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">main</button>
+                        <button type="button" class="quiz-option" data-opt="b">footer</button>
+                        <button type="button" class="quiz-option" data-opt="c">nav</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. article tiene sentido independiente." data-err="article tiene sentido independiente.">
+                    <div class="quiz-q-title">2. ¿Qué elemento representa contenido autónomo?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">span</button>
+                        <button type="button" class="quiz-option" data-opt="b">article</button>
+                        <button type="button" class="quiz-option" data-opt="c">br</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. nav identifica una región de navegación." data-err="nav identifica una región de navegación.">
+                    <div class="quiz-q-title">3. ¿Qué región agrupa navegación importante?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">aside</button>
+                        <button type="button" class="quiz-option" data-opt="b">div</button>
+                        <button type="button" class="quiz-option" data-opt="c">nav</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. div es un contenedor genérico." data-err="div es un contenedor genérico.">
+                    <div class="quiz-q-title">4. ¿Cuándo elegir div?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">Cuando no hay un elemento semántico apropiado</button>
+                        <button type="button" class="quiz-option" data-opt="b">Para sustituir todos los encabezados</button>
+                        <button type="button" class="quiz-option" data-opt="c">Siempre en lugar de main</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="8" data-title="Resumen y paso a Intermedio">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · CIERRE DE NIVEL</span>
                 <h2 class="slide-title">Resumen del Módulo 05</h2>
