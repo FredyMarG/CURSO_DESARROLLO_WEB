@@ -58,10 +58,10 @@ apertura
 | `<body>` | Contenido principal para la persona usuaria | Sí | `<h1>`, `<p>`, `<nav>`, `<main>` |
 
 ## Buenas prácticas y errores frecuentes
-- **Error frecuente 1:** Omitir `<!doctype html>`. El navegador entra en *quirks mode* (compatibilidad antigua) y altera medidas.
-- **Error frecuente 2:** Omitir `<meta charset="utf-8">` o colocarlo después de los primeros 1024 bytes. Aparecen caracteres rotos (`Ã¡`, `Ã±`).
+- **Error frecuente 1:** Omitir `<!doctype html>`. En un documento HTML ordinario, el navegador puede entrar en *quirks mode* (compatibilidad antigua) y altera medidas.
+- **Error frecuente 2:** Omitir `<meta charset="utf-8">` o colocarlo después de los primeros 1024 bytes. Puede interpretar incorrectamente caracteres (`Ã¡`, `Ã±`) si no dispone de otra señal de codificación.
 - **Error frecuente 3:** Omitir `lang="es"` en `<html>`. Los lectores de pantalla pueden leer el texto con pronunciación de otro idioma.
-- **Error frecuente 4:** Comentarios con doble guion `--` dentro del texto del comentario (`<!-- no -- usar -->`), lo cual rompe el estándar.
+- **Error frecuente 4:** Comentarios mal delimitados o anidados. Usa `<!-- comentario -->`; evita secuencias que abren o cierran comentarios dentro de ellos.
 
 ## Laboratorio y ejercicio asociados
 - **Laboratorio 02:** `HTML/Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html`
@@ -72,6 +72,18 @@ apertura
 Compara `<strong><em>texto</em></strong>` con `<strong><em>texto</strong></em>` en dos copias de un documento. Revisa el archivo en el editor, el árbol en DevTools y los mensajes del validador.
 
 **Evidencia de dominio.** Justifica por qué el navegador puede mostrar la página defectuosa y por qué la apariencia por sí sola no verifica la estructura del documento.
+
+## El DOM no es idéntico al archivo fuente
+
+El analizador HTML construye un árbol y puede reparar errores de anidamiento. Algunos cierres son opcionales en contextos concretos, pero durante el aprendizaje conviene escribirlos explícitamente cuando corresponda. Los elementos vacíos no tienen cierre; una barra final no convierte un elemento normal en vacío.
+
+Prueba `<p>Uno<div>Dos</div></p>`: el navegador cierra el párrafo antes del div. Compara Ver código fuente con Elements en DevTools. Corrige el ejemplo usando un div contenedor con un párrafo y otro div hermanos.
+
+## Atributos booleanos y caracteres reservados
+`hidden="false"` sigue ocultando el elemento: la presencia del atributo booleano activa su estado. Para desactivarlo, elimina el atributo. Escribe `&amp;lt;` en el código fuente para mostrar un signo menor que y `&amp;amp;` para mostrar un ampersand.
+
+## Preparación para CSS
+Una clase puede repetirse en varios elementos; un id debe identificar un único elemento. Usa clases descriptivas y conserva la semántica del HTML. La hoja de estilos externa se enlaza en head con link rel="stylesheet"; no necesita JavaScript.
 
 ## Referencias oficiales
 - MDN — Conceptos básicos de HTML: https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web/HTML_basics
