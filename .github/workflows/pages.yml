@@ -3,6 +3,8 @@
 name: Despliegue en GitHub Pages
 
 on:
+  push:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +28,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -R index.html README.md "RESOURCES COURSE" "GIT y GITHUB" HTML _site/
+          touch _site/.nojekyll
       - name: Subir artefacto de GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
