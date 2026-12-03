@@ -49,10 +49,14 @@
                 ['Un archivo rastreado se prepara y vuelve a editarse. ¿Qué estado corto presenta?', 'select', 'MM', 'AM', '??'],
                 ['Consulta el contenido de notas.txt en el índice sin modificarlo.', 'text', 'git show :notas.txt', 'git --no-pager show :notas.txt'],
                 ['Retira legacy.log del índice sin borrar su copia física.', 'text', 'git rm --cached -- legacy.log', 'git rm --cached legacy.log'],
-                ['Después de confirmar su retirada, ¿qué ocurre con legacy.log en commits anteriores?', 'select', 'Permanece en el historial anterior', 'Desaparece del historial', 'Se elimina del disco']
+                ['Después de confirmar su retirada, ¿qué ocurre con legacy.log en commits anteriores?', 'select', 'Permanece en el historial anterior', 'Desaparece del historial', 'Se elimina del disco'],
+                // M03: diagnóstico, seguimiento e integración segura.
+                ['Consulta las direcciones de los remotos.', 'text', 'git remote -v'],
+                ['Comprueba el seguimiento de las ramas locales.', 'text', 'git branch -vv'],
+                ['Sincroniza solo si es posible avanzar sin divergencia.', 'text', 'git pull --ff-only']
             ],
             // Explicación separada que justifica cada respuesta correcta al abrir el solucionario.
-            solution: 'El commit lee el índice. diff --cached compara ese índice con HEAD. Fetch actualiza referencias descargadas. Crea el archivo, prepara la ruta y confirma. Con ascendencia directa, el avance rápido mueve la referencia. Una terminal abierta conserva el PATH previo (verifica en una nueva con command -v git) y -c aplica solo a esa invocación sin sobrescribir --local. MM indica cambios preparados y pendientes; git show :notas.txt consulta el índice. rm --cached retira el seguimiento sin borrar el archivo físico; los commits anteriores no se modifican.',
+            solution: 'El commit lee el índice. diff --cached compara ese índice con HEAD. Fetch actualiza referencias descargadas. Crea el archivo, prepara la ruta y confirma. Con ascendencia directa, el avance rápido mueve la referencia. Una terminal abierta conserva el PATH previo (verifica en una nueva con command -v git) y -c aplica solo a esa invocación sin sobrescribir --local. MM indica cambios preparados y pendientes; git show :notas.txt consulta el índice. rm --cached retira el seguimiento sin borrar el archivo físico; los commits anteriores no se modifican. remote -v muestra direcciones; branch -vv muestra seguimiento y pull --ff-only rechaza divergencias.',
             // Evidencia práctica complementaria vinculada al Proyecto 01 en terminal real.
             variant: 'En el proyecto de repositorio personal, guarda la salida de status, log y branch -vv después de publicar en el remoto local.'
         },

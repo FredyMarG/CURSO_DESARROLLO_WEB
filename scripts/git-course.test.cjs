@@ -132,8 +132,8 @@ test('merge conflictivo requiere una resolución y conserva dos padres al confir
 });
 
 test('ejercicios y evaluación aceptan el resultado de cada control y rechazan respuestas vacías', () => {
-    assert.equal(Object.keys(cases).length, 21);
-    assert.deepEqual(['fundamentos', 'intermedio', 'final'].map(level => cases[level].fields.length), [11, 5, 7]);
+    assert.equal(Object.keys(cases).length, 26);
+    assert.deepEqual(['fundamentos', 'intermedio', 'final'].map(level => cases[level].fields.length), [14, 5, 7]);
     for (const exercise of Object.values(cases)) {
         const answers = exercise.fields.map(([, , expected]) => expected);
         assert.ok(evaluate(exercise.fields, answers).every(Boolean));
@@ -589,7 +589,7 @@ test('las actividades nuevas conservan catálogo, portal, índice y HUD', () => 
 
 
 // Ejecuta los controladores reales del HUD con un DOM mínimo y verifica los destinos que producen.
-test('navegación de Git: 27 ejercicios, tres evaluaciones y transición a Laboratorios Git', () => {
+test('navegación de Git: 32 ejercicios, tres evaluaciones y transición a Laboratorios Git', () => {
     const vm = require('node:vm'); // Ejecuta los scripts de navegación sin dependencias externas.
     const root = path.join(__dirname, '..'); // Raíz física de los destinos.
     const git = 'GIT y GITHUB/'; // Prefijo de las páginas Git.
@@ -605,11 +605,11 @@ test('navegación de Git: 27 ejercicios, tres evaluaciones y transición a Labor
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
     const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
     const numbers = [...exerciseIndex.matchAll(/href="(?:Fundamentos|Intermedio|Avanzado)\/[^"]+\/index\.html"><span class="git-guide-number">(\d{2}[A-E]?)\. <\/span>/g)];
-    assert.deepEqual(numbers.map(([, number]) => number), [...Array.from({length:7}, (_,i)=>String(i+1).padStart(2,'0')), '07A','07B','07C','07D','07E', ...Array.from({length:15}, (_,i)=>String(i+8).padStart(2,'0'))]);
+    assert.deepEqual(numbers.map(([, number]) => number), [...Array.from({length:5}, (_,i)=>String(i+1).padStart(2,'0')), '05A','05B','05C','05D','05E','06','07','07A','07B','07C','07D','07E', ...Array.from({length:15}, (_,i)=>String(i+8).padStart(2,'0'))]);
     const routes = [...exerciseIndex.matchAll(/href="((?:Fundamentos|Intermedio|Avanzado)\/[^"\n]+\/index\.html|\.\.\/Evaluaciones\/(?:fundamentos|intermedio|avanzado)\.html)"/g)]
         .map(([, href]) => new URL(href, 'https://local.invalid/' + encodeURI(git + 'Ejercicios/index.html')).pathname.slice(1))
         .map(decodeURIComponent);
-    assert.equal(routes.filter(route => route.includes('/Ejercicios/')).length, 27);
+    assert.equal(routes.filter(route => route.includes('/Ejercicios/')).length, 32);
     assert.deepEqual(routes.filter(route => route.includes('/Evaluaciones/')).map(route => path.basename(route)),
         ['fundamentos.html', 'intermedio.html', 'avanzado.html']);
     routes.push(git + 'Laboratorios/Fundamentos/01-lab-fundamentos/index.html');

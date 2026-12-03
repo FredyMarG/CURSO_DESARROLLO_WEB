@@ -416,3 +416,8 @@ M01: el laboratorio de configuración aislada acredita la lectura de identidad l
 - P10 · Auditoría de un repositorio desorganizado: Inspecciona cambios mezclados y entrega solo los autorizados. Evidencia mediante rúbrica y Git real.
 
 Los 27 ejercicios y 10 proyectos conservan los identificadores históricos. Las nuevas prácticas 07A–07E preceden a la evaluación de Fundamentos; P09–P10 son accesibles desde M02 y la exhibición. Verificación CI pendiente.
+
+
+## 2026-12-03 · Ampliación M03
+
+Base fac7804: CI y despliegue exitosos. Se incorporan 05A–05E y P11–P12, con correctores, guías, rúbricas, progreso local, catálogo, navegación y documentación offline. Evaluación de Fundamentos ampliada a 14 preguntas y 8 casos prácticos. Inventario: 32 ejercicios, 12 proyectos. Se añaden comprobaciones de Git real y navegador. Validación de este lote pendiente; la integración divergente corresponde a M04. No se certifica todavía el dominio del estudiante.

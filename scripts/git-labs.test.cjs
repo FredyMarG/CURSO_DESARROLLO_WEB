@@ -936,3 +936,35 @@ test('P10: conserva cambios pendientes y retira un registro sin borrar el histor
     const status = git(repo,'status','--short','--ignored'); // Comprueba los pendientes sin incluirlos en el commit.
     assert.match(status, /M manual\.txt/); assert.ok(status.includes(' D obsoleto.txt')); assert.ok(status.includes('?? nuevo.txt')); assert.ok(status.includes('!! temporal.log')); // Verifica todos los pendientes.
 });
+
+// M03: valida la corrección de URL y la separación entre descarga e integración.
+test('M03: corrige origin sin alterar HEAD y sincroniza dos clones', t => {
+    const {root,repo,git,run,commit,configure} = lab(t); // Entorno aislado de Git real.
+    const remote = path.join(root,'remoto.git'); // Remoto de práctica.
+    git(root,'init','--bare','-b','main',remote);
+    const initial = commit(repo,'README.md','Base');
+    git(repo,'remote','add','origin',path.join(root,'incorrecto.git'));
+    assert.notEqual(run(repo,'fetch','origin').status,0); // Error esperado.
+    git(repo,'remote','set-url','origin',remote);
+    assert.equal(git(repo,'rev-parse','HEAD'),initial);
+    git(repo,'push','-u','origin','main');
+    const peer = path.join(root,'clon-b');
+    git(root,'clone',remote,peer); configure(peer);
+    const advanced = commit(peer,'README.md','Base y aporte B');
+    git(peer,'push','origin','main');
+    assert.equal(git(repo,'rev-parse','origin/main'),initial);
+    git(repo,'fetch','origin');
+    assert.equal(git(repo,'rev-parse','HEAD'),initial);
+    assert.equal(git(repo,'rev-parse','origin/main'),advanced);
+    git(repo,'pull','--ff-only');
+    assert.equal(git(repo,'rev-parse','HEAD'),advanced);
+    assert.equal(git(repo,'status','--short'),'');
+    commit(repo,'local.txt','Aporte A');
+    commit(peer,'equipo.txt','Aporte B');
+    git(peer,'push','origin','main');
+    const local = git(repo,'rev-parse','HEAD');
+    assert.notEqual(run(repo,'push','origin','main').status,0);
+    git(repo,'fetch','origin');
+    assert.match(git(repo,'rev-list','--left-right','--count','HEAD...origin/main'),/^1\s+1$/);
+    assert.equal(git(repo,'rev-parse','HEAD'),local); // Conserva ambas puntas para M04.
+});

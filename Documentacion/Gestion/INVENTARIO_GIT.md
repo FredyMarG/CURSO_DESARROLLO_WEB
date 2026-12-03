@@ -277,3 +277,20 @@ Revisión focal, no certificación exhaustiva de H-081.
 | `GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html` | Práctica complementaria M02, interfaz compartida | Implementado; verificación CI pendiente |
 | `GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/documentacion/01-guia-construccion.md` | Práctica complementaria M02, guía de construcción | Implementado; verificación CI pendiente |
 | `GIT y GITHUB/Proyectos/Fundamentos/10-auditoria-repositorio-local/rubrica.json` | Práctica complementaria M02, criterios y evidencia | Implementado; verificación CI pendiente |
+
+
+## Recursos complementarios M03 — 2026-12-03
+
+| Archivo | Responsabilidad y evidencia | Comprobación actual por archivo |
+|---|---|---|
+| `GIT y GITHUB/Ejercicios/Fundamentos/28-configuracion-de-remotos/index.html` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/29-clonacion-y-seguimiento/index.html` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/30-inspector-de-sincronizacion/index.html` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/31-diagnostico-de-push-rechazado/index.html` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/32-autenticacion-y-publicacion-segura/index.html` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/documentacion/01-guia-construccion.md` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/11-sincronizacion-colaboradores/rubrica.json` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/documentacion/01-guia-construccion.md` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/12-diagnostico-de-remotos/rubrica.json` | Práctica M03; interfaz, guía o rúbrica | Implementado; CI pendiente |

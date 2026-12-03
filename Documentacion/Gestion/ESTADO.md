@@ -702,3 +702,8 @@ Alcance autorizado: Git, HTML e infraestructura común. Inspección estática de
 ## 2026-12-03 · Ampliación M02
 
 Se crean cinco prácticas complementarias (07A–07E), dos proyectos locales (P09–P10) con guía y rúbrica, y se integran en catálogo, exhibición, secuencias y documentación. Se conserva numeración histórica y no se cambian los componentes visuales. Pendientes: validar CI, ejecutar prácticas reales, completar fase progresiva de P01 y evaluación de M02; no declarar dominio ni cierre anticipado.
+
+
+## 2026-12-03 · Ampliación M03
+
+Base fac7804: CI y despliegue exitosos. Se incorporan 05A–05E y P11–P12, con correctores, guías, rúbricas, progreso local, catálogo, navegación y documentación offline. Evaluación de Fundamentos ampliada a 14 preguntas y 8 casos prácticos. Inventario: 32 ejercicios, 12 proyectos. Se añaden comprobaciones de Git real y navegador. Validación de este lote pendiente; la integración divergente corresponde a M04. No se certifica todavía el dominio del estudiante.

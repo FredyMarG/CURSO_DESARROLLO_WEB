@@ -302,9 +302,9 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
       cardsIn(sections[0]).length === 17 &&
       cardsIn(sections[0]).some(link => linkPath(link).endsWith('/Laboratorios/index.html')) &&
       cardsIn(sections[0]).some(link => linkPath(link).endsWith('/Proyectos/index.html')));
-    check('Filtro Git: 27 ejercicios y 3 evaluaciones', cardsIn(sections[1]).length === 30 &&
+    check('Filtro Git: 32 ejercicios y 3 evaluaciones', cardsIn(sections[1]).length === 35 &&
       cardsIn(sections[1]).filter(link => linkPath(link).includes('/Evaluaciones/')).length === 3);
-    check('Filtro Git: diez proyectos e índice', cardsIn(sections[2]).length === 11);
+    check('Filtro Git: doce proyectos e índice', cardsIn(sections[2]).length === 13);
     await page().fonts.ready;
     const labels = cardsIn(sections[1]).concat(cardsIn(sections[2])).map(card => card.querySelector('.card-top .tag'));
     check('Filtro Git: etiquetas de práctica y proyecto con Outfit y contorno transparente', labels.every(label => {
