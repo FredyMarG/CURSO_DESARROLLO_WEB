@@ -59,7 +59,7 @@
             <!-- details ofrece un desplegable nativo sin JavaScript; summary es su control accesible y los párrafos explicitan las competencias. -->
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
-                <p><strong>Antes:</strong> Abre PowerShell o Bash. Ejecuta <code>Get-Location</code> o <code>pwd</code> para ver la carpeta actual. Usa <code>Set-Location "Mi práctica"</code> en PowerShell o <code>cd "Mi práctica"</code> en Bash para entrar en tu carpeta de ejercicios. Repite la comprobación y ejecuta <code>git --version</code>.</p>
+                <p><strong>Antes:</strong> Abre Git Bash. Ejecuta <code>pwd</code> para ver la carpeta actual. Usa <code>cd "Mi práctica"</code> para entrar en tu carpeta de ejercicios. Repite la comprobación y ejecuta <code>git --version</code>.</p>
                 <p><strong>Nuevo:</strong> Distinguir Git de GitHub y localizar la configuración efectiva.</p>
                 <p><strong>Al terminar:</strong> Configurar identidad y explicar qué alcance debe cambiar.</p>
                 <p><a href="../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html">Práctica recomendada</a> · <a href="../../Proyectos/Fundamentos/01-repositorio-personal/index.html">Proyecto 01: Repositorio Personal</a>. Aquí puedes practicar su preparación local. Completa el proyecto después de los módulos 01–04.</p>
@@ -144,10 +144,10 @@
                 <h2 class="slide-title">Instalar Git y comprobar la terminal</h2>
             </div>
             <div class="glass-card">
-                <p class="m01-intro-text">Antes de crear tu primer repositorio, orientate en la terminal (<strong>PowerShell</strong> o <strong>Git Bash</strong>) con <code>Get-Location</code>/<code>pwd</code> (ruta actual), <code>Get-ChildItem</code>/<code>ls</code> (listar) y <code>Set-Location</code>/<code>cd</code> (cambiar carpeta; usa comillas si hay espacios). Verifica que Git esté en el <code>PATH</code> y recuerda la anatomía <code>git &lt;subcomando&gt; --bandera valor</code>.</p>
+                <p class="m01-intro-text">Antes de crear tu primer repositorio, oriéntate en <strong>Git Bash</strong> con <code>pwd</code> (ruta actual), <code>ls -la</code> (listar) y <code>cd</code> (cambiar carpeta; usa comillas si hay espacios). Verifica que Git esté en el <code>PATH</code> y recuerda la anatomía <code>git &lt;subcomando&gt; --bandera valor</code>.</p>
         <!-- pre conserva espacios y saltos de línea de la terminal; code identifica semánticamente el fragmento, que el navegador muestra sin ejecutar. -->
         <pre class="code-box"><code># 1. Orientación básica y diagnóstico de PATH/versión
-Get-Command git -All   # PowerShell (en Git Bash usa: command -v git)
+command -v git   # Ruta del ejecutable activo
 git --version          # Ejemplo esperado: git version 2.4x.x
 
 # 2. Niveles de configuración (de menor a mayor prioridad)
@@ -197,7 +197,7 @@ git config --global core.editor "code --wait"</code></pre>
           </tbody>
         </table>
         <pre class="code-box"><code># 1. Comprobar antes si ya existe una llave SSH para no sobrescribirla
-# PowerShell: Get-ChildItem "$HOME\.ssh" | Bash: ls -la ~/.ssh
+# Git Bash: ls -la ~/.ssh
 
 # 2. Generar llave SSH moderna (Ed25519) solo si aún no tienes una
 ssh-keygen -t ed25519 -C "tu@correo.com"
@@ -239,7 +239,7 @@ ssh -T git@github.com</code></pre>
       <!-- La etiqueta envuelve el control: la asociación es implícita y permite enfocar la entrada al pulsar su texto. -->
       <label class="m01-sim-field">Rama inicial <select id="gitBranch" class="m01-sim-control"><option value="main">main (Recomendada)</option><option value="master">master</option></select></label>
       <!-- La etiqueta envuelve el control: la asociación es implícita y permite enfocar la entrada al pulsar su texto. -->
-      <label class="m01-sim-field">Terminal <select id="gitShell" class="m01-sim-control"><option value="bash">Git Bash / Linux / macOS</option><option value="powershell">Windows PowerShell</option></select></label>
+      <p class="m01-sim-field">Terminal: Git Bash</p>
     </div>
     <!-- aria-live="polite" anuncia cambios sin interrumpir; actividad.js escribe con textContent y escapa comillas según la terminal elegida. -->
     <pre id="gitCfgOut" class="code-box m01-sim-output" aria-live="polite"></pre>
@@ -319,22 +319,7 @@ ssh -T git@github.com</code></pre>
             <!-- Bloque principal de terminal: no requiere HTML, CSS ni JavaScript y no altera tu --global real. -->
             <div class="m01-terminal-lab">
                 <p class="m01-intro-text">Crea una <strong>carpeta temporal única</strong>, inicializa un repositorio de prueba y configura <code>--local</code> sin modificar tu identidad global real:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID y verificación previa a git init)
-$lab = Join-Path $env:TEMP ("lab-git-" + [guid]::NewGuid().ToString("N"))
-$dirCreado = New-Item -ItemType Directory -Path $lab -ErrorAction Stop
-if (Test-Path -Path $dirCreado.FullName -PathType Container) {
-    Set-Location -Path $dirCreado.FullName -ErrorAction Stop
-    git init -b main
-    if ($LASTEXITCODE -ne 0) { throw "No se inicializó el repositorio" }
-    git config --local user.name "Perfil Practica"
-    if ($LASTEXITCODE -ne 0) { throw "No se guardó el nombre" }
-    git config --local user.email "practica@ejemplo.local"
-    if ($LASTEXITCODE -ne 0) { throw "No se guardó el correo" }
-    git config --show-scope --show-origin --get user.name
-    git config --show-scope --show-origin --get user.email
-}
-
-# Git Bash / Linux / macOS (carpeta única con mktemp y verificación previa)
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp y verificación previa)
 lab=$(mktemp -d -t lab-git-XXXXXX)
 if [ -n "$lab" ] &amp;&amp; [ -d "$lab" ]; then
     cd "$lab" &amp;&amp;
