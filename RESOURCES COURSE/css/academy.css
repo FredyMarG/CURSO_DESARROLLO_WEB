@@ -14083,3 +14083,4944 @@ body[data-tech="js"] .academy-js-simulator .sw-log-time {
     /* Espacio derecho */
     margin-right: 0.4rem;
 }
+
+/* 08. Operador ternario: componentes internos de demostración, aislados del diseño del curso. */
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .cta-btn {
+    
+    display: inline-flex;
+    
+    align-items: center;
+    justify-content: center;
+    
+    gap: 0.6rem;
+    
+    padding: 0.85rem 1.75rem;
+    
+    border-radius: var(--radius-md);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 1rem;
+    
+    font-weight: 600;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-smooth);
+    
+    border: none;
+    
+    text-decoration: none;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .primary-btn {
+    
+    background: linear-gradient(135deg, var(--tech-accent), #818cf8);
+    
+    color: #ffffff;
+    
+    box-shadow: 0 4px 20px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .primary-btn:hover {
+    
+    transform: translateY(-2px);
+    
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+    
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .secondary-btn {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border: 1px solid var(--tech-accent-border);
+    
+    color: var(--text-main);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .secondary-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.1);
+    
+    border-color: rgba(255, 255, 255, 0.3);
+    
+    transform: translateY(-2px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .gradient-text {
+    
+    background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #34d399 100%);
+    
+    background-clip: text;
+    
+    -webkit-background-clip: text;
+    
+    -webkit-text-fill-color: transparent;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .mini-card-icon {
+    
+    font-size: 2rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .card-badge-header {
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .highlight-callout {
+    
+    background: rgba(99, 102, 241, 0.08);
+    
+    border-left: 3px solid var(--tech-accent);
+    
+    padding: 0.85rem 1rem;
+    
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    
+    font-size: 0.95rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .vs-container {
+    
+    display: grid;
+    
+    grid-template-columns: 1fr 1fr;
+    
+    gap: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .vs-box {
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .class-box {
+    
+    background: rgba(244, 63, 94, 0.05);
+    
+    border: 1px solid rgba(244, 63, 94, 0.2);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .class-box h4 {
+    
+    color: #fda4af;
+    
+    font-size: 0.95rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .proto-box {
+    
+    background: rgba(16, 185, 129, 0.05);
+    
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .proto-box h4 {
+    
+    color: #6ee7b7;
+    
+    font-size: 0.95rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .vs-box ul {
+    
+    list-style: none;
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .vs-box li {
+    
+    margin-bottom: 0.5rem;
+    
+    position: relative;
+    
+    padding-left: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .vs-box li::before {
+    
+    content: "•";
+    
+    position: absolute;
+    
+    left: 0;
+    
+    color: var(--text-dim);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .terminal-dots {
+    
+    display: flex;
+    
+    gap: 6px;
+    
+    margin-right: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .terminal-dots .dot {
+    
+    width: 10px;
+    
+    height: 10px;
+    
+    border-radius: 50%;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .dot.red { 
+    
+    background: #ef4444; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .dot.yellow { 
+    
+    background: #f59e0b; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .dot.green { 
+    
+    background: #10b981; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .file-name {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.8rem;
+    
+    color: var(--text-dim);
+    
+    flex: 1;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-copy-code {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    font-size: 0.75rem;
+    
+    padding: 0.25rem 0.6rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    font-family: var(--font-sans);
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-copy-code:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .c-keyword { 
+    
+    color: #f43f5e; 
+    
+    font-weight: 600; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .c-variable { 
+    
+    color: #fcd34d; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .c-prop { 
+    
+    color: #38bdf8; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .c-string { 
+    
+    color: #34d399; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .c-func { 
+    
+    color: #a78bfa; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .c-comment { 
+    
+    color: #64748b; 
+    
+    font-style: italic; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .interactive-test-bar {
+    
+    padding: 0.85rem 1.25rem;
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border-top: 1px solid var(--border-subtle);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-run-action {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border: 1px solid var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 600;
+    
+    padding: 0.5rem 1rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-run-action:hover {
+    
+    background: var(--tech-accent);
+    
+    color: #fff;
+    
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .run-status {
+    
+    font-size: 0.8rem;
+    
+    color: var(--text-dim);
+    
+    font-family: var(--font-mono);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .mini-console {
+    
+    background: #02040a;
+    
+    border-top: 1px dashed var(--border-subtle);
+    
+    padding: 0.85rem 1.25rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.82rem;
+    
+    color: #38bdf8;
+    
+    min-height: 60px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .console-prompt {
+    
+    color: var(--text-dim);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .comparison-card {
+    
+    flex: 1;
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+    
+    transition: transform var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .comparison-card:hover {
+    
+    transform: translateY(-3px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .card-constructor {
+    
+    border-top: 3px solid var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .card-instance {
+    
+    border-top: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .comp-badge {
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .comparison-card h3 {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 1.35rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .comp-subtitle {
+    
+    display: block;
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-dim);
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .comp-body p {
+    
+    font-size: 0.95rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .visual-box {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1rem;
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .vis-icon {
+    
+    font-size: 1.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .vis-text strong {
+    
+    display: block;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.9rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .vis-text small {
+    
+    color: var(--text-dim);
+    
+    font-size: 0.8rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .comparison-bridge {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    align-items: center;
+    
+    justify-content: center;
+    
+    gap: 0.25rem;
+    
+    padding: 0 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .bridge-arrow {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    align-items: center;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 700;
+    
+    color: var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .arrow-flow {
+    
+    font-size: 1.5rem;
+    
+    animation: flowRight 1.5s infinite;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .bridge-caption {
+    
+    font-size: 0.75rem;
+    
+    color: var(--text-dim);
+    
+    white-space: nowrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .identity-checker {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px dashed var(--tech-accent-border);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.25rem 2rem;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 2rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .identity-expr code {
+    
+    font-size: 1rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-check-identity {
+    
+    background: rgba(16, 185, 129, 0.15);
+    
+    border: 1px solid var(--emerald);
+    
+    color: #6ee7b7;
+    
+    font-family: var(--font-sans);
+    
+    font-weight: 600;
+    
+    padding: 0.6rem 1.25rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-check-identity:hover {
+    
+    background: var(--emerald);
+    
+    color: #000;
+    
+    box-shadow: 0 0 15px var(--emerald-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .identity-result {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .proto-table {
+    
+    width: 100%;
+    
+    border-collapse: collapse;
+    
+    margin-top: 1rem;
+    
+    font-size: 0.9rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .proto-table th,
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .proto-table td {
+    
+    padding: 0.85rem 1rem;
+    
+    text-align: left;
+    
+    border-bottom: 1px solid var(--border-subtle);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .proto-table th {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    color: var(--text-main);
+    
+    font-weight: 600;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .proto-table td {
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .proto-table tr:hover td {
+    
+    background: rgba(255, 255, 255, 0.015);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .chain-simulator-container {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .simulator-controls {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1rem;
+    
+    margin-bottom: 2rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .sim-label {
+    
+    font-weight: 600;
+    
+    color: var(--text-muted);
+    
+    font-size: 0.9rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .sim-buttons-group {
+    
+    display: flex;
+    
+    gap: 0.5rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .sim-prop-btn {
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    padding: 0.45rem 0.9rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .sim-prop-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+    
+    border-color: var(--tech-accent-border);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .sim-prop-btn.active {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-run-chain {
+    
+    margin-left: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .silent-error-comparison-grid {
+    
+    display: grid;
+    
+    grid-template-columns: 1fr 1fr;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .error-mode-card {
+    
+    background: #0d1322;
+    
+    border: 2px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: space-between;
+    
+    transition: all var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .card-sloppy {
+    
+    border-top: 4px solid var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .card-strict {
+    
+    border-top: 4px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .mode-header {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .mode-header h4 {
+    
+    font-size: 1rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .mode-terminal {
+    
+    background: #02040a;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: #e2e8f0;
+    
+    min-height: 90px;
+    
+    margin-bottom: 1rem;
+    
+    overflow-x: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .mode-status {
+    
+    font-size: 0.85rem;
+    
+    padding: 0.5rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-weight: 500;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .status-danger {
+    
+    background: rgba(245, 158, 11, 0.1);
+    
+    color: #fcd34d;
+    
+    border-left: 3px solid var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .status-safe {
+    
+    background: rgba(16, 185, 129, 0.1);
+    
+    color: #6ee7b7;
+    
+    border-left: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .chain-live-feedback {
+    
+    margin-top: 1rem;
+    
+    padding: 1rem 1.5rem;
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .feedback-icon {
+    
+    font-size: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .feedback-text {
+    
+    font-size: 0.95rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .characteristics-container {
+    
+    display: grid;
+    
+    grid-template-columns: 280px 1fr;
+    
+    gap: 2rem;
+    
+    align-items: start;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-tabs {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    gap: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-tab-btn {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 0.85rem 1rem;
+    
+    text-align: left;
+    
+    cursor: pointer;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.75rem;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-tab-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border-color: var(--tech-accent-border);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-tab-btn.active {
+    
+    background: rgba(99, 102, 241, 0.15);
+    
+    border-color: var(--tech-accent);
+    
+    box-shadow: 0 4px 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-num {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.8rem;
+    
+    font-weight: 700;
+    
+    color: var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-title {
+    
+    font-size: 0.9rem;
+    
+    font-weight: 600;
+    
+    color: var(--text-main);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-display-panel {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+    
+    min-height: 380px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-detail-view {
+    
+    display: none;
+    
+    animation: fadeIn 0.3s ease;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-detail-view.active {
+    
+    display: block;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-view-header {
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-view-header h3 {
+    
+    font-size: 1.4rem;
+    
+    color: #fff;
+    
+    margin-top: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-text {
+    
+    font-size: 1rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.75rem;
+    
+    line-height: 1.7;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .char-interactive-card {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .mutation-result-box {
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: #38bdf8;
+    
+    margin-top: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .best-practices-grid {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    
+    gap: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .practice-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .practice-card.good {
+    
+    border-top: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .practice-card.bad {
+    
+    border-top: 3px solid var(--rose);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .status-pill {
+    
+    font-size: 0.7rem;
+    
+    font-weight: 700;
+    
+    letter-spacing: 0.05em;
+    
+    padding: 0.2rem 0.5rem;
+    
+    border-radius: var(--radius-pill);
+    
+    display: inline-block;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .pill-good {
+    
+    background: rgba(16, 185, 129, 0.15);
+    
+    color: #6ee7b7;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .pill-bad {
+    
+    background: rgba(244, 63, 94, 0.15);
+    
+    color: #fda4af;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .practice-card h4 {
+    
+    font-size: 1.05rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .practice-card p {
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .toolbox-interactive-wrapper {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .tool-picker {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1.25rem;
+    
+    margin-bottom: 2.5rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .picker-label {
+    
+    font-weight: 600;
+    
+    color: var(--text-muted);
+    
+    font-size: 0.95rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .tools-btn-row {
+    
+    display: flex;
+    
+    gap: 0.75rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .tool-btn {
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-main);
+    
+    padding: 0.6rem 1.1rem;
+    
+    border-radius: var(--radius-md);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.9rem;
+    
+    font-weight: 500;
+    
+    cursor: pointer;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .tool-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    transform: translateY(-2px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .tool-btn.active {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .family-workshops {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .workshop-card {
+    
+    flex: 1;
+    
+    background: #0f172a;
+    
+    border: 2px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.75rem;
+    
+    text-align: center;
+    
+    transition: all var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .workshop-card.ws-found {
+    
+    border-color: var(--emerald);
+    
+    box-shadow: 0 0 25px var(--emerald-glow);
+    
+    background: rgba(16, 185, 129, 0.08);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-avatar {
+    
+    font-size: 2.5rem;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-header h3 {
+    
+    font-size: 1.15rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-sub {
+    
+    font-size: 0.78rem;
+    
+    color: var(--text-dim);
+    
+    display: block;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-items {
+    
+    min-height: 60px;
+    
+    display: flex;
+    flex-direction: column;
+    
+    gap: 0.35rem;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-item {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    padding: 0.5rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-size: 0.88rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-item.highlight-item {
+    
+    background: var(--emerald);
+    
+    color: #000;
+    
+    font-weight: 700;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-status {
+    
+    font-size: 0.82rem;
+    
+    color: var(--text-dim);
+    
+    font-family: var(--font-mono);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-arrow-flow {
+    
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+    
+    gap: 0.25rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 700;
+    
+    color: var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .arrow-beam {
+    
+    font-size: 1.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .toolbox-result-banner {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1rem 1.5rem;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .banner-icon {
+    
+    font-size: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .banner-text {
+    
+    font-size: 1rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .playground-layout {
+    
+    display: grid;
+    
+    grid-template-columns: 1.15fr 0.85fr;
+    
+    gap: 1.5rem;
+    
+    height: 520px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .editor-pane,
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .console-pane {
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    overflow: hidden;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .editor-toolbar,
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .console-toolbar {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    padding: 0.6rem 1rem;
+    
+    border-bottom: 1px solid var(--border-subtle);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .preset-dropdown {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .preset-dropdown select {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: #fff;
+    
+    padding: 0.35rem 0.6rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.82rem;
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .preset-dropdown select:focus {
+    
+    outline: none;
+    
+    border-color: var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .editor-actions {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-toolbar {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    font-size: 0.8rem;
+    
+    padding: 0.4rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-toolbar:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-run-editor {
+    
+    padding: 0.45rem 1rem;
+    
+    font-size: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .textarea-container {
+    
+    flex: 1;
+    
+    position: relative;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .console-title {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-dim);
+    
+    flex: 1;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-clear-console {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-dim);
+    
+    font-size: 0.75rem;
+    
+    padding: 0.25rem 0.5rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-clear-console:hover {
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .console-logs-container {
+    
+    flex: 1;
+    
+    overflow-y: auto;
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.84rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    gap: 0.4rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .log-line {
+    
+    padding: 0.35rem 0.5rem;
+    
+    border-radius: 4px;
+    
+    word-break: break-all;
+    
+    border-left: 2px solid transparent;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .log-line.info-line {
+    
+    color: #38bdf8;
+    
+    background: rgba(6, 182, 212, 0.05);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .log-line.log-normal {
+    
+    color: #e2e8f0;
+    
+    background: rgba(255, 255, 255, 0.02);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .log-line.log-error {
+    
+    color: #fda4af;
+    
+    background: rgba(244, 63, 94, 0.1);
+    
+    border-left-color: var(--rose);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .log-line.log-success {
+    
+    color: #6ee7b7;
+    
+    background: rgba(16, 185, 129, 0.1);
+    
+    border-left-color: var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .log-time {
+    
+    color: var(--text-dim);
+    
+    margin-right: 0.5rem;
+    
+    font-size: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .summary-slide {
+    
+    text-align: center;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .summary-slide .slide-header {
+    
+    max-width: 700px;
+    
+    margin-left: auto;
+    margin-right: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .exercises-wrapper {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    
+    gap: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .exercise-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.75rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    text-align: left;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ex-header {
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ex-level {
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ex-header h3 {
+    
+    font-size: 1.2rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ex-desc {
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.5rem;
+    
+    flex: 1;
+    
+    line-height: 1.6;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ex-footer {
+    
+    display: flex;
+    
+    gap: 0.75rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-ex-action,
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-ex-solution {
+    
+    flex: 1;
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-main);
+    
+    padding: 0.6rem 0.8rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.82rem;
+    
+    font-weight: 600;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-ex-action:hover {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .btn-ex-solution:hover {
+    
+    background: rgba(255, 255, 255, 0.1);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ex-solution-box {
+    
+    display: none;
+    
+    margin-top: 1rem;
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 0.75rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.78rem;
+    
+    color: #38bdf8;
+    
+    overflow-x: auto;
+    
+    animation: fadeIn 0.3s ease;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ex-solution-box.visible {
+    
+    display: block;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .summary-cards-grid {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    
+    gap: 1.25rem;
+    
+    margin-bottom: 3rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .summary-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    text-align: left;
+    
+    transition: transform var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .summary-card:hover {
+    
+    transform: translateY(-4px);
+    
+    border-color: var(--border-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .sum-icon {
+    
+    font-size: 1.75rem;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .summary-card h4 {
+    
+    font-size: 1.05rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.35rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .summary-card p {
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .summary-actions-bar {
+    
+    display: flex;
+    
+    justify-content: center;
+    
+    gap: 1.25rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .playground-layout {
+        
+        height: auto;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .editor-pane,
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .console-pane {
+        
+        height: 380px;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .comparison-bridge {
+        
+        transform: rotate(90deg);
+        
+        padding: 1rem 0;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .family-workshops {
+        
+        flex-direction: column;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/02. Operador Ternario/index.html"] .academy-js-module-content .ws-arrow-flow {
+        
+        transform: rotate(90deg);
+        
+        margin: 0.5rem 0;
+    }
+
+/* 13. Funciones flecha: componentes internos de demostración, aislados del diseño del curso. */
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .cta-btn {
+    
+    display: inline-flex;
+    
+    align-items: center;
+    justify-content: center;
+    
+    gap: 0.6rem;
+    
+    padding: 0.85rem 1.75rem;
+    
+    border-radius: var(--radius-md);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 1rem;
+    
+    font-weight: 600;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-smooth);
+    
+    border: none;
+    
+    text-decoration: none;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .primary-btn {
+    
+    background: linear-gradient(135deg, var(--tech-accent), #818cf8);
+    
+    color: #ffffff;
+    
+    box-shadow: 0 4px 20px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .primary-btn:hover {
+    
+    transform: translateY(-2px);
+    
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+    
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .secondary-btn {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border: 1px solid var(--tech-accent-border);
+    
+    color: var(--text-main);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .secondary-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.1);
+    
+    border-color: rgba(255, 255, 255, 0.3);
+    
+    transform: translateY(-2px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .gradient-text {
+    
+    background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #34d399 100%);
+    
+    background-clip: text;
+    
+    -webkit-background-clip: text;
+    
+    -webkit-text-fill-color: transparent;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .mini-card-icon {
+    
+    font-size: 2rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .card-badge-header {
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .highlight-callout {
+    
+    background: rgba(99, 102, 241, 0.08);
+    
+    border-left: 3px solid var(--tech-accent);
+    
+    padding: 0.85rem 1rem;
+    
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    
+    font-size: 0.95rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .vs-container {
+    
+    display: grid;
+    
+    grid-template-columns: 1fr 1fr;
+    
+    gap: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .vs-box {
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .class-box {
+    
+    background: rgba(244, 63, 94, 0.05);
+    
+    border: 1px solid rgba(244, 63, 94, 0.2);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .class-box h4 {
+    
+    color: #fda4af;
+    
+    font-size: 0.95rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .proto-box {
+    
+    background: rgba(16, 185, 129, 0.05);
+    
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .proto-box h4 {
+    
+    color: #6ee7b7;
+    
+    font-size: 0.95rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .vs-box ul {
+    
+    list-style: none;
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .vs-box li {
+    
+    margin-bottom: 0.5rem;
+    
+    position: relative;
+    
+    padding-left: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .vs-box li::before {
+    
+    content: "•";
+    
+    position: absolute;
+    
+    left: 0;
+    
+    color: var(--text-dim);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .terminal-dots {
+    
+    display: flex;
+    
+    gap: 6px;
+    
+    margin-right: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .terminal-dots .dot {
+    
+    width: 10px;
+    
+    height: 10px;
+    
+    border-radius: 50%;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .dot.red { 
+    
+    background: #ef4444; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .dot.yellow { 
+    
+    background: #f59e0b; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .dot.green { 
+    
+    background: #10b981; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .file-name {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.8rem;
+    
+    color: var(--text-dim);
+    
+    flex: 1;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-copy-code {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    font-size: 0.75rem;
+    
+    padding: 0.25rem 0.6rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    font-family: var(--font-sans);
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-copy-code:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .c-keyword { 
+    
+    color: #f43f5e; 
+    
+    font-weight: 600; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .c-variable { 
+    
+    color: #fcd34d; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .c-prop { 
+    
+    color: #38bdf8; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .c-string { 
+    
+    color: #34d399; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .c-func { 
+    
+    color: #a78bfa; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .c-comment { 
+    
+    color: #64748b; 
+    
+    font-style: italic; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .interactive-test-bar {
+    
+    padding: 0.85rem 1.25rem;
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border-top: 1px solid var(--border-subtle);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-run-action {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border: 1px solid var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 600;
+    
+    padding: 0.5rem 1rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-run-action:hover {
+    
+    background: var(--tech-accent);
+    
+    color: #fff;
+    
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .run-status {
+    
+    font-size: 0.8rem;
+    
+    color: var(--text-dim);
+    
+    font-family: var(--font-mono);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .mini-console {
+    
+    background: #02040a;
+    
+    border-top: 1px dashed var(--border-subtle);
+    
+    padding: 0.85rem 1.25rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.82rem;
+    
+    color: #38bdf8;
+    
+    min-height: 60px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .console-prompt {
+    
+    color: var(--text-dim);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .comparison-card {
+    
+    flex: 1;
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+    
+    transition: transform var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .comparison-card:hover {
+    
+    transform: translateY(-3px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .card-constructor {
+    
+    border-top: 3px solid var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .card-instance {
+    
+    border-top: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .comp-badge {
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .comparison-card h3 {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 1.35rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .comp-subtitle {
+    
+    display: block;
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-dim);
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .comp-body p {
+    
+    font-size: 0.95rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .visual-box {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1rem;
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .vis-icon {
+    
+    font-size: 1.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .vis-text strong {
+    
+    display: block;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.9rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .vis-text small {
+    
+    color: var(--text-dim);
+    
+    font-size: 0.8rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .comparison-bridge {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    align-items: center;
+    
+    justify-content: center;
+    
+    gap: 0.25rem;
+    
+    padding: 0 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .bridge-arrow {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    align-items: center;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 700;
+    
+    color: var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .arrow-flow {
+    
+    font-size: 1.5rem;
+    
+    animation: flowRight 1.5s infinite;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .bridge-caption {
+    
+    font-size: 0.75rem;
+    
+    color: var(--text-dim);
+    
+    white-space: nowrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .identity-checker {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px dashed var(--tech-accent-border);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.25rem 2rem;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 2rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .identity-expr code {
+    
+    font-size: 1rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-check-identity {
+    
+    background: rgba(16, 185, 129, 0.15);
+    
+    border: 1px solid var(--emerald);
+    
+    color: #6ee7b7;
+    
+    font-family: var(--font-sans);
+    
+    font-weight: 600;
+    
+    padding: 0.6rem 1.25rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-check-identity:hover {
+    
+    background: var(--emerald);
+    
+    color: #000;
+    
+    box-shadow: 0 0 15px var(--emerald-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .identity-result {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .proto-table {
+    
+    width: 100%;
+    
+    border-collapse: collapse;
+    
+    margin-top: 1rem;
+    
+    font-size: 0.9rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .proto-table th,
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .proto-table td {
+    
+    padding: 0.85rem 1rem;
+    
+    text-align: left;
+    
+    border-bottom: 1px solid var(--border-subtle);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .proto-table th {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    color: var(--text-main);
+    
+    font-weight: 600;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .proto-table td {
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .proto-table tr:hover td {
+    
+    background: rgba(255, 255, 255, 0.015);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .chain-simulator-container {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .simulator-controls {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1rem;
+    
+    margin-bottom: 2rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .sim-label {
+    
+    font-weight: 600;
+    
+    color: var(--text-muted);
+    
+    font-size: 0.9rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .sim-buttons-group {
+    
+    display: flex;
+    
+    gap: 0.5rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .sim-prop-btn {
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    padding: 0.45rem 0.9rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .sim-prop-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+    
+    border-color: var(--tech-accent-border);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .sim-prop-btn.active {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-run-chain {
+    
+    margin-left: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .silent-error-comparison-grid {
+    
+    display: grid;
+    
+    grid-template-columns: 1fr 1fr;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .error-mode-card {
+    
+    background: #0d1322;
+    
+    border: 2px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: space-between;
+    
+    transition: all var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .card-sloppy {
+    
+    border-top: 4px solid var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .card-strict {
+    
+    border-top: 4px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .mode-header {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .mode-header h4 {
+    
+    font-size: 1rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .mode-terminal {
+    
+    background: #02040a;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: #e2e8f0;
+    
+    min-height: 90px;
+    
+    margin-bottom: 1rem;
+    
+    overflow-x: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .mode-status {
+    
+    font-size: 0.85rem;
+    
+    padding: 0.5rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-weight: 500;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .status-danger {
+    
+    background: rgba(245, 158, 11, 0.1);
+    
+    color: #fcd34d;
+    
+    border-left: 3px solid var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .status-safe {
+    
+    background: rgba(16, 185, 129, 0.1);
+    
+    color: #6ee7b7;
+    
+    border-left: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .chain-live-feedback {
+    
+    margin-top: 1rem;
+    
+    padding: 1rem 1.5rem;
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .feedback-icon {
+    
+    font-size: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .feedback-text {
+    
+    font-size: 0.95rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .characteristics-container {
+    
+    display: grid;
+    
+    grid-template-columns: 280px 1fr;
+    
+    gap: 2rem;
+    
+    align-items: start;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-tabs {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    gap: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-tab-btn {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 0.85rem 1rem;
+    
+    text-align: left;
+    
+    cursor: pointer;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.75rem;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-tab-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border-color: var(--tech-accent-border);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-tab-btn.active {
+    
+    background: rgba(99, 102, 241, 0.15);
+    
+    border-color: var(--tech-accent);
+    
+    box-shadow: 0 4px 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-num {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.8rem;
+    
+    font-weight: 700;
+    
+    color: var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-title {
+    
+    font-size: 0.9rem;
+    
+    font-weight: 600;
+    
+    color: var(--text-main);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-display-panel {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+    
+    min-height: 380px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-detail-view {
+    
+    display: none;
+    
+    animation: fadeIn 0.3s ease;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-detail-view.active {
+    
+    display: block;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-view-header {
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-view-header h3 {
+    
+    font-size: 1.4rem;
+    
+    color: #fff;
+    
+    margin-top: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-text {
+    
+    font-size: 1rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.75rem;
+    
+    line-height: 1.7;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .char-interactive-card {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .mutation-result-box {
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: #38bdf8;
+    
+    margin-top: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .best-practices-grid {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    
+    gap: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .practice-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .practice-card.good {
+    
+    border-top: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .practice-card.bad {
+    
+    border-top: 3px solid var(--rose);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .status-pill {
+    
+    font-size: 0.7rem;
+    
+    font-weight: 700;
+    
+    letter-spacing: 0.05em;
+    
+    padding: 0.2rem 0.5rem;
+    
+    border-radius: var(--radius-pill);
+    
+    display: inline-block;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .pill-good {
+    
+    background: rgba(16, 185, 129, 0.15);
+    
+    color: #6ee7b7;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .pill-bad {
+    
+    background: rgba(244, 63, 94, 0.15);
+    
+    color: #fda4af;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .practice-card h4 {
+    
+    font-size: 1.05rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .practice-card p {
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .toolbox-interactive-wrapper {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .tool-picker {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1.25rem;
+    
+    margin-bottom: 2.5rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .picker-label {
+    
+    font-weight: 600;
+    
+    color: var(--text-muted);
+    
+    font-size: 0.95rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .tools-btn-row {
+    
+    display: flex;
+    
+    gap: 0.75rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .tool-btn {
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-main);
+    
+    padding: 0.6rem 1.1rem;
+    
+    border-radius: var(--radius-md);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.9rem;
+    
+    font-weight: 500;
+    
+    cursor: pointer;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .tool-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    transform: translateY(-2px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .tool-btn.active {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .family-workshops {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .workshop-card {
+    
+    flex: 1;
+    
+    background: #0f172a;
+    
+    border: 2px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.75rem;
+    
+    text-align: center;
+    
+    transition: all var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .workshop-card.ws-found {
+    
+    border-color: var(--emerald);
+    
+    box-shadow: 0 0 25px var(--emerald-glow);
+    
+    background: rgba(16, 185, 129, 0.08);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-avatar {
+    
+    font-size: 2.5rem;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-header h3 {
+    
+    font-size: 1.15rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-sub {
+    
+    font-size: 0.78rem;
+    
+    color: var(--text-dim);
+    
+    display: block;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-items {
+    
+    min-height: 60px;
+    
+    display: flex;
+    flex-direction: column;
+    
+    gap: 0.35rem;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-item {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    padding: 0.5rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-size: 0.88rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-item.highlight-item {
+    
+    background: var(--emerald);
+    
+    color: #000;
+    
+    font-weight: 700;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-status {
+    
+    font-size: 0.82rem;
+    
+    color: var(--text-dim);
+    
+    font-family: var(--font-mono);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-arrow-flow {
+    
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+    
+    gap: 0.25rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 700;
+    
+    color: var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .arrow-beam {
+    
+    font-size: 1.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .toolbox-result-banner {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1rem 1.5rem;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .banner-icon {
+    
+    font-size: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .banner-text {
+    
+    font-size: 1rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .playground-layout {
+    
+    display: grid;
+    
+    grid-template-columns: 1.15fr 0.85fr;
+    
+    gap: 1.5rem;
+    
+    height: 520px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .editor-pane,
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .console-pane {
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    overflow: hidden;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .editor-toolbar,
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .console-toolbar {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    padding: 0.6rem 1rem;
+    
+    border-bottom: 1px solid var(--border-subtle);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .preset-dropdown {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .preset-dropdown select {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: #fff;
+    
+    padding: 0.35rem 0.6rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.82rem;
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .preset-dropdown select:focus {
+    
+    outline: none;
+    
+    border-color: var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .editor-actions {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-toolbar {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    font-size: 0.8rem;
+    
+    padding: 0.4rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-toolbar:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-run-editor {
+    
+    padding: 0.45rem 1rem;
+    
+    font-size: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .textarea-container {
+    
+    flex: 1;
+    
+    position: relative;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .console-title {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-dim);
+    
+    flex: 1;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-clear-console {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-dim);
+    
+    font-size: 0.75rem;
+    
+    padding: 0.25rem 0.5rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-clear-console:hover {
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .console-logs-container {
+    
+    flex: 1;
+    
+    overflow-y: auto;
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.84rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    gap: 0.4rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .log-line {
+    
+    padding: 0.35rem 0.5rem;
+    
+    border-radius: 4px;
+    
+    word-break: break-all;
+    
+    border-left: 2px solid transparent;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .log-line.info-line {
+    
+    color: #38bdf8;
+    
+    background: rgba(6, 182, 212, 0.05);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .log-line.log-normal {
+    
+    color: #e2e8f0;
+    
+    background: rgba(255, 255, 255, 0.02);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .log-line.log-error {
+    
+    color: #fda4af;
+    
+    background: rgba(244, 63, 94, 0.1);
+    
+    border-left-color: var(--rose);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .log-line.log-success {
+    
+    color: #6ee7b7;
+    
+    background: rgba(16, 185, 129, 0.1);
+    
+    border-left-color: var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .log-time {
+    
+    color: var(--text-dim);
+    
+    margin-right: 0.5rem;
+    
+    font-size: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .summary-slide {
+    
+    text-align: center;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .summary-slide .slide-header {
+    
+    max-width: 700px;
+    
+    margin-left: auto;
+    margin-right: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .exercises-wrapper {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    
+    gap: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .exercise-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.75rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    text-align: left;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ex-header {
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ex-level {
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ex-header h3 {
+    
+    font-size: 1.2rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ex-desc {
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.5rem;
+    
+    flex: 1;
+    
+    line-height: 1.6;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ex-footer {
+    
+    display: flex;
+    
+    gap: 0.75rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-ex-action,
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-ex-solution {
+    
+    flex: 1;
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-main);
+    
+    padding: 0.6rem 0.8rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.82rem;
+    
+    font-weight: 600;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-ex-action:hover {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .btn-ex-solution:hover {
+    
+    background: rgba(255, 255, 255, 0.1);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ex-solution-box {
+    
+    display: none;
+    
+    margin-top: 1rem;
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 0.75rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.78rem;
+    
+    color: #38bdf8;
+    
+    overflow-x: auto;
+    
+    animation: fadeIn 0.3s ease;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ex-solution-box.visible {
+    
+    display: block;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .summary-cards-grid {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    
+    gap: 1.25rem;
+    
+    margin-bottom: 3rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .summary-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    text-align: left;
+    
+    transition: transform var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .summary-card:hover {
+    
+    transform: translateY(-4px);
+    
+    border-color: var(--border-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .sum-icon {
+    
+    font-size: 1.75rem;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .summary-card h4 {
+    
+    font-size: 1.05rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.35rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .summary-card p {
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .summary-actions-bar {
+    
+    display: flex;
+    
+    justify-content: center;
+    
+    gap: 1.25rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .playground-layout {
+        
+        height: auto;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .editor-pane,
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .console-pane {
+        
+        height: 380px;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .comparison-bridge {
+        
+        transform: rotate(90deg);
+        
+        padding: 1rem 0;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .family-workshops {
+        
+        flex-direction: column;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/03. Funciones Flecha/index.html"] .academy-js-module-content .ws-arrow-flow {
+        
+        transform: rotate(90deg);
+        
+        margin: 0.5rem 0;
+    }
+
+/* 21. Objeto Date: componentes internos de demostración, aislados del diseño del curso. */
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .cta-btn {
+    
+    display: inline-flex;
+    
+    align-items: center;
+    justify-content: center;
+    
+    gap: 0.6rem;
+    
+    padding: 0.85rem 1.75rem;
+    
+    border-radius: var(--radius-md);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 1rem;
+    
+    font-weight: 600;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-smooth);
+    
+    border: none;
+    
+    text-decoration: none;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .primary-btn {
+    
+    background: linear-gradient(135deg, var(--tech-accent), #818cf8);
+    
+    color: #ffffff;
+    
+    box-shadow: 0 4px 20px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .primary-btn:hover {
+    
+    transform: translateY(-2px);
+    
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+    
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .secondary-btn {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border: 1px solid var(--tech-accent-border);
+    
+    color: var(--text-main);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .secondary-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.1);
+    
+    border-color: rgba(255, 255, 255, 0.3);
+    
+    transform: translateY(-2px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .gradient-text {
+    
+    background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #34d399 100%);
+    
+    background-clip: text;
+    
+    -webkit-background-clip: text;
+    
+    -webkit-text-fill-color: transparent;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .mini-card-icon {
+    
+    font-size: 2rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .card-badge-header {
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .highlight-callout {
+    
+    background: rgba(99, 102, 241, 0.08);
+    
+    border-left: 3px solid var(--tech-accent);
+    
+    padding: 0.85rem 1rem;
+    
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    
+    font-size: 0.95rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .vs-container {
+    
+    display: grid;
+    
+    grid-template-columns: 1fr 1fr;
+    
+    gap: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .vs-box {
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .class-box {
+    
+    background: rgba(244, 63, 94, 0.05);
+    
+    border: 1px solid rgba(244, 63, 94, 0.2);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .class-box h4 {
+    
+    color: #fda4af;
+    
+    font-size: 0.95rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .proto-box {
+    
+    background: rgba(16, 185, 129, 0.05);
+    
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .proto-box h4 {
+    
+    color: #6ee7b7;
+    
+    font-size: 0.95rem;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .vs-box ul {
+    
+    list-style: none;
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .vs-box li {
+    
+    margin-bottom: 0.5rem;
+    
+    position: relative;
+    
+    padding-left: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .vs-box li::before {
+    
+    content: "•";
+    
+    position: absolute;
+    
+    left: 0;
+    
+    color: var(--text-dim);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .terminal-dots {
+    
+    display: flex;
+    
+    gap: 6px;
+    
+    margin-right: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .terminal-dots .dot {
+    
+    width: 10px;
+    
+    height: 10px;
+    
+    border-radius: 50%;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .dot.red { 
+    
+    background: #ef4444; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .dot.yellow { 
+    
+    background: #f59e0b; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .dot.green { 
+    
+    background: #10b981; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .file-name {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.8rem;
+    
+    color: var(--text-dim);
+    
+    flex: 1;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-copy-code {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    font-size: 0.75rem;
+    
+    padding: 0.25rem 0.6rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    font-family: var(--font-sans);
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-copy-code:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .c-keyword { 
+    
+    color: #f43f5e; 
+    
+    font-weight: 600; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .c-variable { 
+    
+    color: #fcd34d; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .c-prop { 
+    
+    color: #38bdf8; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .c-string { 
+    
+    color: #34d399; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .c-func { 
+    
+    color: #a78bfa; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .c-comment { 
+    
+    color: #64748b; 
+    
+    font-style: italic; 
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .interactive-test-bar {
+    
+    padding: 0.85rem 1.25rem;
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border-top: 1px solid var(--border-subtle);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-run-action {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border: 1px solid var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 600;
+    
+    padding: 0.5rem 1rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-run-action:hover {
+    
+    background: var(--tech-accent);
+    
+    color: #fff;
+    
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .run-status {
+    
+    font-size: 0.8rem;
+    
+    color: var(--text-dim);
+    
+    font-family: var(--font-mono);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .mini-console {
+    
+    background: #02040a;
+    
+    border-top: 1px dashed var(--border-subtle);
+    
+    padding: 0.85rem 1.25rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.82rem;
+    
+    color: #38bdf8;
+    
+    min-height: 60px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .console-prompt {
+    
+    color: var(--text-dim);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .comparison-card {
+    
+    flex: 1;
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+    
+    transition: transform var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .comparison-card:hover {
+    
+    transform: translateY(-3px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .card-constructor {
+    
+    border-top: 3px solid var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .card-instance {
+    
+    border-top: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .comp-badge {
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .comparison-card h3 {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 1.35rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .comp-subtitle {
+    
+    display: block;
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-dim);
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .comp-body p {
+    
+    font-size: 0.95rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .visual-box {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1rem;
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .vis-icon {
+    
+    font-size: 1.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .vis-text strong {
+    
+    display: block;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.9rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .vis-text small {
+    
+    color: var(--text-dim);
+    
+    font-size: 0.8rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .comparison-bridge {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    align-items: center;
+    
+    justify-content: center;
+    
+    gap: 0.25rem;
+    
+    padding: 0 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .bridge-arrow {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    align-items: center;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 700;
+    
+    color: var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .arrow-flow {
+    
+    font-size: 1.5rem;
+    
+    animation: flowRight 1.5s infinite;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .bridge-caption {
+    
+    font-size: 0.75rem;
+    
+    color: var(--text-dim);
+    
+    white-space: nowrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .identity-checker {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px dashed var(--tech-accent-border);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.25rem 2rem;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 2rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .identity-expr code {
+    
+    font-size: 1rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-check-identity {
+    
+    background: rgba(16, 185, 129, 0.15);
+    
+    border: 1px solid var(--emerald);
+    
+    color: #6ee7b7;
+    
+    font-family: var(--font-sans);
+    
+    font-weight: 600;
+    
+    padding: 0.6rem 1.25rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-check-identity:hover {
+    
+    background: var(--emerald);
+    
+    color: #000;
+    
+    box-shadow: 0 0 15px var(--emerald-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .identity-result {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .proto-table {
+    
+    width: 100%;
+    
+    border-collapse: collapse;
+    
+    margin-top: 1rem;
+    
+    font-size: 0.9rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .proto-table th,
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .proto-table td {
+    
+    padding: 0.85rem 1rem;
+    
+    text-align: left;
+    
+    border-bottom: 1px solid var(--border-subtle);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .proto-table th {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    color: var(--text-main);
+    
+    font-weight: 600;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .proto-table td {
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .proto-table tr:hover td {
+    
+    background: rgba(255, 255, 255, 0.015);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .chain-simulator-container {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .simulator-controls {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1rem;
+    
+    margin-bottom: 2rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .sim-label {
+    
+    font-weight: 600;
+    
+    color: var(--text-muted);
+    
+    font-size: 0.9rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .sim-buttons-group {
+    
+    display: flex;
+    
+    gap: 0.5rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .sim-prop-btn {
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    padding: 0.45rem 0.9rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .sim-prop-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+    
+    border-color: var(--tech-accent-border);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .sim-prop-btn.active {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-run-chain {
+    
+    margin-left: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .silent-error-comparison-grid {
+    
+    display: grid;
+    
+    grid-template-columns: 1fr 1fr;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .error-mode-card {
+    
+    background: #0d1322;
+    
+    border: 2px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: space-between;
+    
+    transition: all var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .card-sloppy {
+    
+    border-top: 4px solid var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .card-strict {
+    
+    border-top: 4px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .mode-header {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .mode-header h4 {
+    
+    font-size: 1rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .mode-terminal {
+    
+    background: #02040a;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: #e2e8f0;
+    
+    min-height: 90px;
+    
+    margin-bottom: 1rem;
+    
+    overflow-x: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .mode-status {
+    
+    font-size: 0.85rem;
+    
+    padding: 0.5rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-weight: 500;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .status-danger {
+    
+    background: rgba(245, 158, 11, 0.1);
+    
+    color: #fcd34d;
+    
+    border-left: 3px solid var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .status-safe {
+    
+    background: rgba(16, 185, 129, 0.1);
+    
+    color: #6ee7b7;
+    
+    border-left: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .chain-live-feedback {
+    
+    margin-top: 1rem;
+    
+    padding: 1rem 1.5rem;
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .feedback-icon {
+    
+    font-size: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .feedback-text {
+    
+    font-size: 0.95rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .characteristics-container {
+    
+    display: grid;
+    
+    grid-template-columns: 280px 1fr;
+    
+    gap: 2rem;
+    
+    align-items: start;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-tabs {
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    gap: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-tab-btn {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 0.85rem 1rem;
+    
+    text-align: left;
+    
+    cursor: pointer;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.75rem;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-tab-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border-color: var(--tech-accent-border);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-tab-btn.active {
+    
+    background: rgba(99, 102, 241, 0.15);
+    
+    border-color: var(--tech-accent);
+    
+    box-shadow: 0 4px 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-num {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.8rem;
+    
+    font-weight: 700;
+    
+    color: var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-title {
+    
+    font-size: 0.9rem;
+    
+    font-weight: 600;
+    
+    color: var(--text-main);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-display-panel {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+    
+    min-height: 380px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-detail-view {
+    
+    display: none;
+    
+    animation: fadeIn 0.3s ease;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-detail-view.active {
+    
+    display: block;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-view-header {
+    
+    margin-bottom: 1.25rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-view-header h3 {
+    
+    font-size: 1.4rem;
+    
+    color: #fff;
+    
+    margin-top: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-text {
+    
+    font-size: 1rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.75rem;
+    
+    line-height: 1.7;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .char-interactive-card {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .mutation-result-box {
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: #38bdf8;
+    
+    margin-top: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .best-practices-grid {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    
+    gap: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .practice-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .practice-card.good {
+    
+    border-top: 3px solid var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .practice-card.bad {
+    
+    border-top: 3px solid var(--rose);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .status-pill {
+    
+    font-size: 0.7rem;
+    
+    font-weight: 700;
+    
+    letter-spacing: 0.05em;
+    
+    padding: 0.2rem 0.5rem;
+    
+    border-radius: var(--radius-pill);
+    
+    display: inline-block;
+    
+    margin-bottom: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .pill-good {
+    
+    background: rgba(16, 185, 129, 0.15);
+    
+    color: #6ee7b7;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .pill-bad {
+    
+    background: rgba(244, 63, 94, 0.15);
+    
+    color: #fda4af;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .practice-card h4 {
+    
+    font-size: 1.05rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .practice-card p {
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .toolbox-interactive-wrapper {
+    
+    background: rgba(0, 0, 0, 0.3);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .tool-picker {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 1.25rem;
+    
+    margin-bottom: 2.5rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .picker-label {
+    
+    font-weight: 600;
+    
+    color: var(--text-muted);
+    
+    font-size: 0.95rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .tools-btn-row {
+    
+    display: flex;
+    
+    gap: 0.75rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .tool-btn {
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-main);
+    
+    padding: 0.6rem 1.1rem;
+    
+    border-radius: var(--radius-md);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.9rem;
+    
+    font-weight: 500;
+    
+    cursor: pointer;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .tool-btn:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    transform: translateY(-2px);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .tool-btn.active {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+    
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .family-workshops {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+    
+    gap: 1.5rem;
+    
+    margin-bottom: 2rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .workshop-card {
+    
+    flex: 1;
+    
+    background: #0f172a;
+    
+    border: 2px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.75rem;
+    
+    text-align: center;
+    
+    transition: all var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .workshop-card.ws-found {
+    
+    border-color: var(--emerald);
+    
+    box-shadow: 0 0 25px var(--emerald-glow);
+    
+    background: rgba(16, 185, 129, 0.08);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-avatar {
+    
+    font-size: 2.5rem;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-header h3 {
+    
+    font-size: 1.15rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-sub {
+    
+    font-size: 0.78rem;
+    
+    color: var(--text-dim);
+    
+    display: block;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-items {
+    
+    min-height: 60px;
+    
+    display: flex;
+    flex-direction: column;
+    
+    gap: 0.35rem;
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-item {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    padding: 0.5rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-size: 0.88rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-item.highlight-item {
+    
+    background: var(--emerald);
+    
+    color: #000;
+    
+    font-weight: 700;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-status {
+    
+    font-size: 0.82rem;
+    
+    color: var(--text-dim);
+    
+    font-family: var(--font-mono);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-arrow-flow {
+    
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+    
+    gap: 0.25rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    font-weight: 700;
+    
+    color: var(--amber);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .arrow-beam {
+    
+    font-size: 1.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .toolbox-result-banner {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1rem 1.5rem;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .banner-icon {
+    
+    font-size: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .banner-text {
+    
+    font-size: 1rem;
+    
+    color: #e2e8f0;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .playground-layout {
+    
+    display: grid;
+    
+    grid-template-columns: 1.15fr 0.85fr;
+    
+    gap: 1.5rem;
+    
+    height: 520px;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .editor-pane,
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .console-pane {
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    overflow: hidden;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .editor-toolbar,
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .console-toolbar {
+    
+    background: rgba(255, 255, 255, 0.03);
+    
+    padding: 0.6rem 1rem;
+    
+    border-bottom: 1px solid var(--border-subtle);
+    
+    display: flex;
+    
+    align-items: center;
+    
+    justify-content: space-between;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .preset-dropdown {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .preset-dropdown select {
+    
+    background: rgba(255, 255, 255, 0.05);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: #fff;
+    
+    padding: 0.35rem 0.6rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.82rem;
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .preset-dropdown select:focus {
+    
+    outline: none;
+    
+    border-color: var(--tech-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .editor-actions {
+    
+    display: flex;
+    
+    align-items: center;
+    
+    gap: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-toolbar {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-muted);
+    
+    font-size: 0.8rem;
+    
+    padding: 0.4rem 0.75rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-toolbar:hover {
+    
+    background: rgba(255, 255, 255, 0.08);
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-run-editor {
+    
+    padding: 0.45rem 1rem;
+    
+    font-size: 0.85rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .textarea-container {
+    
+    flex: 1;
+    
+    position: relative;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .console-title {
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-dim);
+    
+    flex: 1;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-clear-console {
+    
+    background: transparent;
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-dim);
+    
+    font-size: 0.75rem;
+    
+    padding: 0.25rem 0.5rem;
+    
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-clear-console:hover {
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .console-logs-container {
+    
+    flex: 1;
+    
+    overflow-y: auto;
+    
+    padding: 1rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.84rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    gap: 0.4rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .log-line {
+    
+    padding: 0.35rem 0.5rem;
+    
+    border-radius: 4px;
+    
+    word-break: break-all;
+    
+    border-left: 2px solid transparent;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .log-line.info-line {
+    
+    color: #38bdf8;
+    
+    background: rgba(6, 182, 212, 0.05);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .log-line.log-normal {
+    
+    color: #e2e8f0;
+    
+    background: rgba(255, 255, 255, 0.02);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .log-line.log-error {
+    
+    color: #fda4af;
+    
+    background: rgba(244, 63, 94, 0.1);
+    
+    border-left-color: var(--rose);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .log-line.log-success {
+    
+    color: #6ee7b7;
+    
+    background: rgba(16, 185, 129, 0.1);
+    
+    border-left-color: var(--emerald);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .log-time {
+    
+    color: var(--text-dim);
+    
+    margin-right: 0.5rem;
+    
+    font-size: 0.75rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .summary-slide {
+    
+    text-align: center;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .summary-slide .slide-header {
+    
+    max-width: 700px;
+    
+    margin-left: auto;
+    margin-right: auto;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .exercises-wrapper {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    
+    gap: 1.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .exercise-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.75rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    text-align: left;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ex-header {
+    
+    margin-bottom: 1rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ex-level {
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ex-header h3 {
+    
+    font-size: 1.2rem;
+    
+    color: #fff;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ex-desc {
+    
+    font-size: 0.9rem;
+    
+    color: var(--text-muted);
+    
+    margin-bottom: 1.5rem;
+    
+    flex: 1;
+    
+    line-height: 1.6;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ex-footer {
+    
+    display: flex;
+    
+    gap: 0.75rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-ex-action,
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-ex-solution {
+    
+    flex: 1;
+    
+    background: rgba(255, 255, 255, 0.04);
+    
+    border: 1px solid var(--border-subtle);
+    
+    color: var(--text-main);
+    
+    padding: 0.6rem 0.8rem;
+    
+    border-radius: var(--radius-sm);
+    
+    font-family: var(--font-sans);
+    
+    font-size: 0.82rem;
+    
+    font-weight: 600;
+    
+    cursor: pointer;
+    
+    transition: all var(--transition-fast);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-ex-action:hover {
+    
+    background: rgba(99, 102, 241, 0.2);
+    
+    border-color: var(--tech-accent);
+    
+    color: #c7d2fe;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .btn-ex-solution:hover {
+    
+    background: rgba(255, 255, 255, 0.1);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ex-solution-box {
+    
+    display: none;
+    
+    margin-top: 1rem;
+    
+    background: #030712;
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-sm);
+    
+    padding: 0.75rem;
+    
+    font-family: var(--font-mono);
+    
+    font-size: 0.78rem;
+    
+    color: #38bdf8;
+    
+    overflow-x: auto;
+    
+    animation: fadeIn 0.3s ease;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ex-solution-box.visible {
+    
+    display: block;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .summary-cards-grid {
+    
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    
+    gap: 1.25rem;
+    
+    margin-bottom: 3rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .summary-card {
+    
+    background: rgba(255, 255, 255, 0.02);
+    
+    border: 1px solid var(--border-subtle);
+    
+    border-radius: var(--radius-md);
+    
+    padding: 1.5rem;
+    
+    text-align: left;
+    
+    transition: transform var(--transition-smooth);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .summary-card:hover {
+    
+    transform: translateY(-4px);
+    
+    border-color: var(--border-accent);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .sum-icon {
+    
+    font-size: 1.75rem;
+    
+    margin-bottom: 0.5rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .summary-card h4 {
+    
+    font-size: 1.05rem;
+    
+    color: #fff;
+    
+    margin-bottom: 0.35rem;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .summary-card p {
+    
+    font-size: 0.85rem;
+    
+    color: var(--text-muted);
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .summary-actions-bar {
+    
+    display: flex;
+    
+    justify-content: center;
+    
+    gap: 1.25rem;
+    
+    flex-wrap: wrap;
+}
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .playground-layout {
+        
+        height: auto;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .editor-pane,
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .console-pane {
+        
+        height: 380px;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .comparison-bridge {
+        
+        transform: rotate(90deg);
+        
+        padding: 1rem 0;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .family-workshops {
+        
+        flex-direction: column;
+    }
+body[data-course-path="JAVASCRIPT/Avanzado/06. Objeto Date/index.html"] .academy-js-module-content .ws-arrow-flow {
+        
+        transform: rotate(90deg);
+        
+        margin: 0.5rem 0;
+    }
