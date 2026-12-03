@@ -11128,9 +11128,13 @@
         gap: .5rem; /* Separa el marcador del botón incluso cuando pasan a líneas distintas. */
         align-items: center; /* Alinea ambos controles aunque el botón tenga relleno y el marcador sea texto. */
     }
+    /* Las evaluaciones integrales HTML y CSS mantienen una pregunta por fila a cualquier ancho. */
+    :is([data-html-quiz], [data-css-quiz]):where(&, & *) {
+        grid-template-columns: minmax(0, 1fr); /* Usa toda la superficie horizontal para cada pregunta. */
+    }
     @container academy-assessment (min-width: 44rem) {
         .git-lesson-grid .quiz-container > .quiz-question:where(&, & *),
-        :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])) > fieldset:where(&, & *) {
+        [data-git-assessment] > form > fieldset:where(&, & *) {
             grid-column: auto; /* Con al menos 44 rem de contenido, cada tarjeta ocupa una de las dos pistas. */
         }
         .git-lesson-grid .quiz-container > .quiz-question:nth-child(odd of .quiz-question):nth-last-child(1 of .quiz-question):where(&, & *),
