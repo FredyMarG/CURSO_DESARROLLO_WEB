@@ -1,5 +1,13 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-CSS-CATALOGO — Integración y dependencias CSS
+
+- [x] Registrar 24 apuntes canónicos y 14 proyectos en el catálogo; conservar dos rutas históricas mediante excepción exacta del validador.
+- [x] Migrar la demostración complementaria de ventana modal a recursos comunes y corregir marcado y nombre accesible del diálogo.
+- [ ] Verificar referencias restantes a los cuatro HUD antiguos antes de retirarlos; revisar barras de desplazamiento y estilos globales de demostraciones.
+- [ ] Confirmar CI, navegación y representación visual. Las duraciones de catálogo son estimaciones pedagógicas.
+
+
 ## H-20261203-CIERRE-GIT — Evidencia de cierre de la revisión V1.0
 
 Correcciones: `6f53bba` contadores; `409b555` presentaciones; `862bb81` guías y copia offline; `bff575f` laboratorios; `0174574` ejercicios; `6ebfdbd` guías de proyectos; `4e615a5` ampliación de pruebas. CI #643 detectó clasificación fija de bisect en M10, corregida en `f139995`. CI #644 detectó comprobaciones prematuras en Lab 08, corregidas en `7591c36`. CI #645 verifica ambos arreglos sin relajar aserciones.

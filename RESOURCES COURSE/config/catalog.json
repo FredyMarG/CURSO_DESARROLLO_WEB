@@ -2094,5 +2094,687 @@
     "duration": "20 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-01",
+    "title": "01. introduccion css",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/01-introduccion-css.md",
+    "topics": [
+      "css",
+      "introduccion css"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-02",
+    "title": "02. selectores y combinadores",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/02-selectores-y-combinadores.md",
+    "topics": [
+      "css",
+      "selectores y combinadores"
+    ],
+    "prerequisites": [
+      "css-doc-01"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-03",
+    "title": "03. cascada especificidad herencia",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/03-cascada-especificidad-herencia.md",
+    "topics": [
+      "css",
+      "cascada especificidad herencia"
+    ],
+    "prerequisites": [
+      "css-doc-02"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-04",
+    "title": "04. colores y unidades",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/04-colores-y-unidades.md",
+    "topics": [
+      "css",
+      "colores y unidades"
+    ],
+    "prerequisites": [
+      "css-doc-03"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-05",
+    "title": "05. modelo de caja",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/05-modelo-de-caja.md",
+    "topics": [
+      "css",
+      "modelo de caja"
+    ],
+    "prerequisites": [
+      "css-doc-04"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-06",
+    "title": "06. tipografia",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/06-tipografia.md",
+    "topics": [
+      "css",
+      "tipografia"
+    ],
+    "prerequisites": [
+      "css-doc-05"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-07",
+    "title": "07. fondos bordes y sombras",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/07-fondos-bordes-y-sombras.md",
+    "topics": [
+      "css",
+      "fondos bordes y sombras"
+    ],
+    "prerequisites": [
+      "css-doc-06"
+    ],
+    "difficulty": "Básico",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-08",
+    "title": "08. flujo y display",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/08-flujo-y-display.md",
+    "topics": [
+      "css",
+      "flujo y display"
+    ],
+    "prerequisites": [
+      "css-doc-07"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-09",
+    "title": "09. posicionamiento",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/09-posicionamiento.md",
+    "topics": [
+      "css",
+      "posicionamiento"
+    ],
+    "prerequisites": [
+      "css-doc-08"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-10",
+    "title": "10. pseudoclases y pseudoelementos",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/10-pseudoclases-y-pseudoelementos.md",
+    "topics": [
+      "css",
+      "pseudoclases y pseudoelementos"
+    ],
+    "prerequisites": [
+      "css-doc-09"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-11",
+    "title": "11. flexbox",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/11-flexbox.md",
+    "topics": [
+      "css",
+      "flexbox"
+    ],
+    "prerequisites": [
+      "css-doc-10"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-12",
+    "title": "12. grid",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/12-grid.md",
+    "topics": [
+      "css",
+      "grid"
+    ],
+    "prerequisites": [
+      "css-doc-11"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-13",
+    "title": "13. estilos de formularios",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/13-estilos-de-formularios.md",
+    "topics": [
+      "css",
+      "estilos de formularios"
+    ],
+    "prerequisites": [
+      "css-doc-12"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-14",
+    "title": "14. responsive design",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/14-responsive-design.md",
+    "topics": [
+      "css",
+      "responsive design"
+    ],
+    "prerequisites": [
+      "css-doc-13"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-15",
+    "title": "15. variables y funciones css",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/15-variables-y-funciones-css.md",
+    "topics": [
+      "css",
+      "variables y funciones css"
+    ],
+    "prerequisites": [
+      "css-doc-14"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-16",
+    "title": "16. transformaciones",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/16-transformaciones.md",
+    "topics": [
+      "css",
+      "transformaciones"
+    ],
+    "prerequisites": [
+      "css-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-17",
+    "title": "17. transiciones y animaciones",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/17-transiciones-y-animaciones.md",
+    "topics": [
+      "css",
+      "transiciones y animaciones"
+    ],
+    "prerequisites": [
+      "css-doc-16"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-18",
+    "title": "18. filtros mascaras y efectos",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/18-filtros-mascaras-y-efectos.md",
+    "topics": [
+      "css",
+      "filtros mascaras y efectos"
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-19",
+    "title": "19. container queries",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/19-container-queries.md",
+    "topics": [
+      "css",
+      "container queries"
+    ],
+    "prerequisites": [
+      "css-doc-18"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-20",
+    "title": "20. css moderno",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/20-css-moderno.md",
+    "topics": [
+      "css",
+      "css moderno"
+    ],
+    "prerequisites": [
+      "css-doc-19"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-21",
+    "title": "21. arquitectura css",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/21-arquitectura-css.md",
+    "topics": [
+      "css",
+      "arquitectura css"
+    ],
+    "prerequisites": [
+      "css-doc-20"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-22",
+    "title": "22. design systems",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/22-design-systems.md",
+    "topics": [
+      "css",
+      "design systems"
+    ],
+    "prerequisites": [
+      "css-doc-21"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-23",
+    "title": "23. rendimiento y calidad",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/23-rendimiento-y-calidad.md",
+    "topics": [
+      "css",
+      "rendimiento y calidad"
+    ],
+    "prerequisites": [
+      "css-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-doc-24",
+    "title": "24. publicacion web",
+    "level": "CSS",
+    "type": "documentación",
+    "path": "CSS/Documentacion/apuntes/24-publicacion-web.md",
+    "topics": [
+      "css",
+      "publicacion web"
+    ],
+    "prerequisites": [
+      "css-doc-23"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "30 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-01",
+    "title": "01. Tarjeta de presentación",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Fundamentos/11. Ejercicios/Tarjeta de presentacion/index.html",
+    "topics": [
+      "css",
+      "Modelo de caja, tipografía, variantes y contraste."
+    ],
+    "prerequisites": [
+      "css-doc-07"
+    ],
+    "difficulty": "Básico",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-02",
+    "title": "02. Acordeón semántico nativo",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/ACCORDION MENU/SUMMARY-DETAILS/index.html",
+    "topics": [
+      "css",
+      "Estiliza details y summary con estados, foco y Flexbox."
+    ],
+    "prerequisites": [
+      "css-doc-11"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-03",
+    "title": "03. Chatbox con Flexbox",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/CHATBOX/index.html",
+    "topics": [
+      "css",
+      "Maquetación de una conversación local con Flexbox, align-self y media queries."
+    ],
+    "prerequisites": [
+      "css-doc-14"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-04",
+    "title": "04. Holy Grail: Grid y Flexbox",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Intermedio/10. Responsive Design/09. Holi Grail/holigrail.html",
+    "topics": [
+      "css",
+      "Comparación de Grid y Flexbox con controles radio, selectores de hermanos y media queries."
+    ],
+    "prerequisites": [
+      "css-doc-14"
+    ],
+    "difficulty": "Intermedio",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-05",
+    "title": "05. Acordeón con estados CSS",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/ACCORDION MENU/DIVS/index.html",
+    "topics": [
+      "css",
+      "Practica :checked, :has(), Grid, transiciones y limitaciones de accesibilidad."
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-06",
+    "title": "06. Tarjetas de precios",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/PRICING CARDS/index.html",
+    "topics": [
+      "css",
+      "Comparador de planes ficticios con Grid, propiedades personalizadas y estados CSS."
+    ],
+    "prerequisites": [
+      "css-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-07",
+    "title": "07. Menú lateral adaptable",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/SIDEBAR MENU/index.html",
+    "topics": [
+      "css",
+      "Menú expandible con estados CSS, enlaces reales, Flexbox y foco visible."
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-08",
+    "title": "08. Tarjeta reversible 3D",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/FLIPPER CARD/index.html",
+    "topics": [
+      "css",
+      "Perspectiva, transformaciones 3D, estados y movimiento reducido."
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-09",
+    "title": "09. Portada animada con scroll",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/ONE VIEW PAGE/index.html",
+    "topics": [
+      "css",
+      "Animación vinculada al desplazamiento mediante scroll(), con respaldo estático."
+    ],
+    "prerequisites": [
+      "css-doc-20"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-10",
+    "title": "10. Portafolio editorial",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/WEB PAGE/index.html",
+    "topics": [
+      "css",
+      "Variables CSS, tipografía fluida y maquetación adaptable."
+    ],
+    "prerequisites": [
+      "css-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-11",
+    "title": "11. Panel administrativo",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/ADMIN DASHBOARD/index.html",
+    "topics": [
+      "css",
+      "CSS Grid, indicadores ficticios y tabla adaptable."
+    ],
+    "prerequisites": [
+      "css-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-12",
+    "title": "12. Revista editorial",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/MAGAZINE EDITORIAL/index.html",
+    "topics": [
+      "css",
+      "Composición editorial con Grid y tipografía fluida."
+    ],
+    "prerequisites": [
+      "css-doc-15"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-13",
+    "title": "13. Portafolio animado",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/WEB PAGE ANIMATIONS/index.html",
+    "topics": [
+      "css",
+      "Animaciones CSS y alternativa de movimiento reducido."
+    ],
+    "prerequisites": [
+      "css-doc-17"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-proj-14",
+    "title": "14. Sistema de diseño",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Proyectos/DESIGN SYSTEM STUDIO/index.html",
+    "topics": [
+      "css",
+      "Tokens, variantes, componentes y estados accesibles."
+    ],
+    "prerequisites": [
+      "css-doc-22"
+    ],
+    "difficulty": "Avanzado",
+    "duration": "60 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]

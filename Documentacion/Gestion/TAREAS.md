@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-CSS-CATALOGO — Integración y dependencias CSS
+
+- [x] Registrar 24 apuntes canónicos y 14 proyectos en el catálogo; conservar dos rutas históricas mediante excepción exacta del validador.
+- [x] Migrar la demostración complementaria de ventana modal a recursos comunes y corregir marcado y nombre accesible del diálogo.
+- [ ] Verificar referencias restantes a los cuatro HUD antiguos antes de retirarlos; revisar barras de desplazamiento y estilos globales de demostraciones.
+- [ ] Confirmar CI, navegación y representación visual. Las duraciones de catálogo son estimaciones pedagógicas.
+
+
 ## H-20261203-CIERRE-GIT — Cierre de revisión pedagógica V1.0
 
 - [x] M01–M04 aprobados y registrados.

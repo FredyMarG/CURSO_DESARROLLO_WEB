@@ -133,7 +133,12 @@ function validate(catalogPath, root) {
         const suffix = path.posix.extname(target).toLowerCase();
         const parentParts = path.posix.dirname(target).split('/').map(part => part.toLowerCase());
         const allowedSections = SECTIONS[kind];
-        const hasSection = allowedSections ? parentParts.some(part => allowedSections.has(part)) : false;
+        // Conserva las dos rutas históricas de proyectos CSS registradas en el itinerario.
+        const historicalCssProject = kind === 'proyecto' && level === 'CSS' && [
+            'CSS/Fundamentos/11. Ejercicios/Tarjeta de presentacion/index.html',
+            'CSS/Intermedio/10. Responsive Design/09. Holi Grail/holigrail.html'
+        ].includes(target); // No amplía la excepción a otras rutas educativas.
+        const hasSection = historicalCssProject || (allowedSections ? parentParts.some(part => allowedSections.has(part)) : false);
         if (!Object.hasOwn(TYPES, kind) || suffix !== TYPES[kind] || !hasSection) {
             errors.push(`${label}: tipo desconocido o incompatible con la ruta: ${kind}.`);
         }

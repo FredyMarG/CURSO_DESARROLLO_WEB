@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="practice">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ventana Modal (&lt;dialog&gt; + BEM) — Proyecto HTML &amp; CSS</title>
-    <link rel="stylesheet" href="../../../Proyectos/ejercicios-hud.css" />
-    <script src="../../../Proyectos/ejercicios-hud.js" defer></script>
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
     <style>
         /* Normaliza el modelo de caja para incluir padding y borde dentro del ancho */
@@ -174,7 +174,12 @@
         }
     </style>
 </head>
-<body data-hud-title="Ventana Modal (<dialog data-tech="css"> + BEM)" data-hud-desc="Proyecto de ventana modal accesible usando etiqueta nativa <dialog>, ::backdrop, position: absolute en el cierre y metodología BEM." data-hud-back="../../../PROYECTOS/index.html" data-hud-portal="../../../../index.html">
+<body data-tech="css" data-course-id="css">
+    <nav class="academy-practice-menu" aria-label="Recursos de la práctica">
+        <a class="academy-pill-btn" href="../../../index.html">Curso CSS</a>
+        <a class="academy-pill-btn" href="../../../Proyectos/index.html">Proyectos</a>
+        <a class="academy-pill-btn" href="../../../Documentacion/index.html">Documentación</a>
+    </nav>
     <main class="demo-stage">
         <h1>🪟 Proyecto: Ventana Modal</h1>
         <p>Explora las 3 variantes semánticas usando el elemento nativo <code>&lt;dialog&gt;</code> con <code>showModal()</code>, cierre nativo con <code>method="dialog"</code> y tecla <code>Escape</code>.</p>
@@ -190,7 +195,7 @@
     </main>
 
     <!-- Ventana modal nativa (<dialog>): soporta cierre con Escape y foco accesible -->
-    <dialog class="modal" id="demoModal">
+    <dialog class="modal" id="demoModal" aria-labelledby="modalTitle" aria-describedby="modalText">
         <div class="modal__content">
             <h2 class="modal__title" id="modalTitle">VENTANA MODAL</h2>
             <p class="modal__text" id="modalText">Este modal utiliza la etiqueta semántica <code>&lt;dialog&gt;</code>, pseudoelemento <code>::backdrop</code>, clases BEM y cierre nativo mediante <code>&lt;form method="dialog"&gt;</code>.</p>
