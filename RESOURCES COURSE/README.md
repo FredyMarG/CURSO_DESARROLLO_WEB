@@ -40,3 +40,8 @@ RESOURCES COURSE/
    - Documentación desde `templates/documentation.html` + `node "RESOURCES COURSE/js/docs-data-generator.js" <Curso>/Documentacion`.
    - Prácticas desde `templates/practice.html` configurando `data-tech`, `data-course-route` y pistas progresivas.
 4. **Validar**: ejecuta `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `academy.test.cjs`.
+
+
+## Centro universal de laboratorios
+
+Los índices de Git y HTML utilizan el mismo montaje de `academy.js`. Cada índice conserva sus enlaces pedagógicos y declara una portada mediante `data-academy-lab-header`, `data-lab-title`, `data-lab-badge` y `data-lab-description`. El contenedor `data-academy-lab-index` agrupa secciones `data-lab-level` con listas ordenadas de enlaces, títulos y descripciones. El motor genera la navegación, la cabecera, la rejilla y las etiquetas compartidas sin solicitar recursos externos. Git conserva sus fragmentos y comandos; HTML conserva sus páginas individuales. La validación de ambos recorridos de navegador es obligatoria antes de cerrar la migración.
