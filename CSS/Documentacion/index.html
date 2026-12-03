@@ -1,31 +1,38 @@
 <!doctype html>
-<!-- Lector compartido de apuntes para CSS consumiendo docs-data.js y academy-docs.js. -->
-<html lang="es">
+<!-- Centro de documentación y guías Markdown del curso completo de CSS3. -->
+<html lang="es" data-academy-view="documentation">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Centro de apuntes de CSS: selectores, cascada, modelo de caja, Flexbox, Grid, responsive y animaciones." />
-    <title>Apuntes de CSS | Curso Desarrollo Web</title>
+    <meta name="description" content="Centro de apuntes y guías Markdown completas de CSS3: Fundamentos, Intermedio y Avanzado (en homologación)." />
+    <title>🎨 Apuntes Completos de CSS3 | Curso Desarrollo Web</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
+    <!-- Paquete generado offline desde CSS/Documentacion/apuntes/*.md mediante docs-data-generator.js. -->
     <script src="docs-data.js" defer></script>
-    <script src="../../RESOURCES%20COURSE/plantilla/academy-docs.js" defer></script>
-    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-card-labels.css">
-    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/tech-themes.css">
-    <link rel="stylesheet" href="../../RESOURCES%20COURSE/plantilla/academy-docs.css">
-    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg">
-    <script src="../../RESOURCES%20COURSE/plantilla/docs-switcher.js" defer></script>
+    <script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <!-- Ejecuta la selección compartida antes de inicializar el lector. -->
+    <script src="../../RESOURCES%20COURSE/js/clipboard.js" defer></script>
+    <!-- El analizador compartido se carga antes del controlador de esta vista. -->
+    <script src="../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <!-- El lector comparte el comportamiento del botón Subir con el portal. -->
+    <script src="../../RESOURCES%20COURSE/js/scroll-controls.js" defer></script>
+    <script src="../../RESOURCES%20COURSE/js/documentation.js" defer></script>
 </head>
-<body data-tech="css">
+<!-- El lector obtiene las guías del curso declarado en el registro común. -->
+<body data-tech="css" data-course-id="css">
     <header class="topbar">
-        <div class="brand hc-card-heading">
-            <span class="title hc-card-title">Apuntes de CSS</span>
-            <span class="hc-card-label">Documentación</span>
+        <div class="brand academy-card-heading">
+            <span class="title academy-card-title">Apuntes Completos de CSS3</span>
+            <span class="academy-card-label">Documentación</span>
         </div>
-        <div class="actions">
-            <a class="btn" href="../index.html">📘 Curso CSS</a>
+        <div class="git-flex-row">
+            <a class="btn" href="../../index.html?filter=css"><img class="academy-card-icon" src="../../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Portal CSS</a>
+            <a class="btn" href="../index.html">🎨 Curso CSS</a>
             <a class="btn" href="../Ejercicios/index.html">🧩 Ejercicios</a>
             <a class="btn" href="../Laboratorios/index.html">🧪 Laboratorios</a>
             <a class="btn" href="../Proyectos/index.html">🚀 Proyectos</a>
-            <a class="btn" href="../../index.html">🏠 Portal Principal</a>
+            <a class="btn" href="../Evaluaciones/index.html">✅ Evaluaciones</a>
         </div>
     </header>
     <div class="layout">
@@ -35,13 +42,13 @@
         </aside>
         <main class="reader">
             <div class="reader-head">
-                <h1 class="hc-card-title" id="docTitle">Selecciona un apunte</h1>
-                <a id="moduleBtn" class="btn" href="../Fundamentos/03.%20CSS%20BASICO/index.html">🎯 Ir al Módulo</a>
+                <h1 class="academy-card-title" id="docTitle">Selecciona un apunte</h1>
+                <a id="moduleBtn" class="btn" href="../Fundamentos/01. Inicio/index.html">🎯 Ir al Módulo</a>
             </div>
             <div id="docContent" class="md-body"></div>
         </main>
         <aside class="toc" aria-labelledby="tocTitle">
-            <h2 id="tocTitle" class="toc-title hc-card-label" data-level="fundamentos">Índice</h2>
+            <h2 id="tocTitle" class="toc-title academy-card-label" data-level="fundamentos">Índice</h2>
             <div class="toc-list" id="tocList"></div>
         </aside>
     </div>
