@@ -15370,3 +15370,68 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
         font-weight: 700; /* Resalta el cálculo. */
     }
 }
+
+/* Una composición para las cinco prácticas de Browser Object Model.
+   Las reglas particulares solo describen el componente que se demuestra. */
+:where([data-academy-view~="js-browser-demo"]) {
+    body:where(&, & *) {
+        --bg: #070a13; /* Fondo oscuro de la academia. */
+        --surface: #101827; /* Paneles comunes. */
+        --surface-alt: #1e293b; /* Superficie secundaria. */
+        --border: var(--tech-accent-border); /* Borde según la tecnología. */
+        --text: #f8fafc; /* Texto principal. */
+        --muted: #cbd5e1; /* Descripciones legibles. */
+        --accent: var(--tech-accent); /* Amarillo JavaScript. */
+        --success: #34d399; /* Color semántico de éxito. */
+        margin: 0; /* Elimina el margen predeterminado. */
+        min-height: 100vh; /* Cubre la pantalla. */
+        background: radial-gradient(ellipse at top, var(--tech-accent-soft), transparent 60%), var(--bg); /* Ambiente tecnológico. */
+        color: var(--text); /* Contraste consistente. */
+        font-family: "Outfit", system-ui, sans-serif; /* Fuente local. */
+        line-height: 1.6; /* Lectura cómoda. */
+    }
+    *:where(&, & *) { box-sizing: border-box; /* Incluye bordes y relleno. */ }
+    .container:where(&, & *) { width: min(75rem, 92%); /* Ancho común. */ margin-inline: auto; /* Centra la práctica. */ }
+    .hero:where(&, & *) { padding: 24px 0 16px; /* Espacio de portada. */ border-bottom: 1px solid var(--border); /* Delimita la navegación. */ }
+    .hero h1:where(&, & *) { margin: 12px 0; /* Jerarquía del título. */ font-size: clamp(1.65rem,3vw,2.25rem); /* Escala adaptable. */ overflow-wrap: anywhere; /* Evita desbordamiento. */ }
+    .badge:where(&, & *) { display: inline-block; /* Píldora compacta. */ border: 1px solid var(--accent); /* Contorno de tecnología. */ border-radius: 999px; /* Forma común. */ padding: .3rem .8rem; /* Espacio interior. */ color: var(--accent); /* Identidad tecnológica. */ font-size: .76rem; /* Jerarquía de etiqueta. */ font-weight: 600; /* Legibilidad. */ }
+    :is(.subtitle,.desc,label):where(&, & *) { color: var(--muted); /* Texto secundario. */ }
+    .grid-layout:where(&, & *) {
+        display: grid; /* Distribuye las tarjetas. */
+        grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); /* No desborda en móvil. */
+        gap: 16px; /* Separación homogénea. */
+        padding-block: 24px 48px; /* Aire del contenido. */
+    }
+    .card:where(&, & *) {
+        min-width: 0; /* Permite reducir la tarjeta. */
+        display: flex; /* Organiza sus controles. */
+        flex-direction: column; /* Recorrido vertical. */
+        gap: .9rem; /* Separación uniforme. */
+        padding: clamp(16px,3vw,24px); /* Relleno adaptable. */
+        border: 1px solid var(--border); /* Contorno temático. */
+        border-radius: 16px; /* Radio de la plantilla. */
+        background: var(--surface); /* Panel común. */
+    }
+    .card :is(h2,p):where(&, & *) { margin: 0; /* El gap controla la separación. */ overflow-wrap: anywhere; /* Respeta el ancho disponible. */ }
+    :is(.btn-row,.browser-demo-nav):where(&, & *) { display: flex; /* Botones en fila. */ flex-wrap: wrap; /* Ajuste a móvil. */ gap: .5rem; /* Espacio entre acciones. */ }
+    .browser-demo-nav:where(&, & *) { padding-top: 12px; /* Separa la navegación de la descripción. */ }
+    .btn:where(&, & *) { display: inline-flex; /* Alinea texto e icono. */ align-items: center; /* Centrado vertical. */ gap: .5rem; /* Espacio del icono. */ align-self: flex-start; /* Evita estiramiento innecesario. */ padding: .55rem .9rem; /* Área de pulsación. */ border: 1px solid var(--border); /* Borde común. */ border-radius: 10px; /* Radio de control. */ color: var(--text); /* Texto claro. */ background: var(--surface-alt); /* Superficie de botón. */ font: inherit; /* Fuente común. */ font-weight: 600; /* Acción legible. */ text-decoration: none; /* Enlace de navegación. */ cursor: pointer; /* Indica interacción. */ }
+    .btn.primary:where(&, & *) { background: var(--accent); /* Acción principal. */ color: var(--tech-on-accent); /* Contraste sobre amarillo. */ }
+    .btn:hover:where(&, & *) { border-color: var(--accent); /* Hover tecnológico. */ }
+    :is(.btn,input):focus-visible:where(&, & *) { outline: 3px solid var(--tech-accent-2); /* Foco accesible. */ outline-offset: 3px; /* Separa el contorno. */ }
+    input:where(&, & *) { width: 100%; /* Control adaptable. */ min-width: 0; /* Evita desbordamiento. */ padding: .6rem .75rem; /* Área de entrada. */ border: 1px solid var(--border); /* Borde de la plantilla. */ border-radius: 10px; /* Radio común. */ background: #020617; /* Fondo de entrada. */ color: var(--text); /* Contraste. */ font: inherit; /* Fuente local. */ }
+    .kv-list:where(&, & *) { display: grid; /* Ordena las métricas. */ gap: .45rem; /* Separa cada dato. */ }
+    .kv-item:where(&, & *) { display: flex; /* Pareja clave y valor. */ justify-content: space-between; /* Distribuye extremos. */ flex-wrap: wrap; /* Admite valores extensos. */ gap: .5rem; /* Separación. */ background: #020617; /* Panel de consola. */ border: 1px solid var(--border); /* Contorno temático. */ border-radius: 8px; /* Esquinas suaves. */ padding: .5rem .75rem; /* Relleno. */ font: .85rem/1.5 ui-monospace,monospace; /* Lectura de valores. */ overflow-wrap: anywhere; /* URL larga sin desbordamiento. */ }
+    .kv-item strong:where(&, & *) { color: var(--accent); /* Destaca el valor. */ }
+    :is(.output,.terminal):where(&, & *) { min-width: 0; /* Permite contraer la consola. */ background: #020617; /* Fondo de resultado. */ border: 1px solid var(--border); /* Contorno. */ border-left: 3px solid var(--accent); /* Identidad de resultado. */ border-radius: 8px; /* Radio compartido. */ padding: .75rem; /* Relleno de consola. */ font: .85rem/1.5 ui-monospace,monospace; /* Fuente de código. */ white-space: pre-wrap; /* Conserva saltos de línea. */ overflow-wrap: anywhere; /* Evita desbordamiento. */ }
+    .output.ok:where(&, & *) { border-left-color: var(--success); /* Estado correcto. */ color: var(--success); /* Feedback semántico. */ }
+    .dialog-box:where(&, & *) { margin: auto; /* Centra el diálogo nativo. */ width: min(380px,90%); /* Ajusta al viewport. */ padding: 24px; /* Espacio interior. */ border: 1px solid var(--border); /* Contorno. */ border-radius: 16px; /* Radio común. */ background: var(--surface); /* Fondo del diálogo. */ color: var(--text); /* Contraste. */ }
+    .dialog-box::backdrop { background: rgba(2,6,23,.75); /* Atenúa el fondo modal. */ }
+    .dialog-form:where(&, & *) { display: grid; /* Ordena los controles. */ gap: .8rem; /* Separa campos. */ }
+    .full-width:where(&, & *) { grid-column: 1 / -1; /* Ocupa la fila completa. */ min-height: 220px; /* Objetivo visible para scrollIntoView. */ }
+    .scroll-container:where(&, & *) { height: 170px; /* Área de observación delimitada. */ overflow-y: auto; /* Permite desplazar el ejemplo. */ padding: .75rem; /* Aire interior. */ border: 1px solid var(--border); /* Límite del contenedor. */ border-radius: 8px; /* Radio. */ background: #020617; /* Contraste del área. */ }
+    .spacer:where(&, & *) { height: 180px; /* Distancia para demostrar el scroll. */ display: grid; /* Centra su mensaje. */ place-items: center; /* Alineación. */ color: var(--muted); /* Instrucción secundaria. */ }
+    .target-card:where(&, & *) { padding: 1.2rem; /* Área observada. */ background: var(--tech-accent-soft); /* Tinte tecnológico. */ border: 2px solid var(--accent); /* Estado inicial. */ border-radius: 10px; /* Contorno. */ text-align: center; /* Centra texto. */ font-weight: 700; /* Destaca el objetivo. */ }
+    .target-card.visible:where(&, & *) { border-color: var(--success); /* Señala la intersección real. */ }
+    .resizable-box:where(&, & *) { resize: both; /* Habilita redimensionamiento nativo. */ overflow: auto; /* Requisito de resize. */ min-width: min(180px,100%); /* Límite inferior adaptable. */ min-height: 110px; /* Altura mínima. */ max-width: 100%; /* Respeta la tarjeta. */ height: 150px; /* Tamaño inicial. */ background: #020617; /* Superficie del ejemplo. */ border: 2px dashed var(--accent); /* Borde tecnológico. */ border-radius: 10px; /* Radio. */ display: grid; /* Centra la medida. */ place-items: center; /* Alineación. */ font-family: ui-monospace,monospace; /* Valores de píxeles. */ color: var(--accent); /* Identidad visual. */ }
+}
