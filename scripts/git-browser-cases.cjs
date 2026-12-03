@@ -662,6 +662,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: ocho proyectos numerados del 01 al 08',
         projectCards.length === 8 && projectCards.every((link, index) =>
             link.querySelector('.card-title').textContent.startsWith('0' + (index + 1) + '. ')));
+    check('Git: Portal del curso en exhibición usa su marca tecnológica', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => link.textContent.trim() === 'Portal del curso' && link.querySelector('img.course-tech-mark')?.src.endsWith('/assets/icons/git.svg')));
     check('Git: exhibición continúa al primer módulo HTML', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => pathOf(link)?.includes('/HTML/Fundamentos/01-')));
     await responsive('índice de proyectos');
     for (const [index, link] of projectCards.entries()) {
