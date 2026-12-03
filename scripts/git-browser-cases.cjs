@@ -294,7 +294,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const expectedLabels = [
             ...(index > 0 ? ['⬅ Anterior'] : []),
             '🏠 Portal principal',
-            '📚 Portal del curso',
+            'Portal del curso',
             '📘 Documentación',
             '🧩 Ejercicios',
             '🧪 Laboratorios',
@@ -758,7 +758,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const labHeader = get('[data-academy-lab-header]');
     const labNav = [...labHeader.querySelectorAll('[data-academy-lab-nav] a')];
     check('Git: el centro usa la cabecera y navegación universales',
-        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|📚 Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios' &&
+        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios' &&
         get('[data-academy-lab-index]').dataset.mounted === 'true' &&
         page().body.dataset.tech === 'git');
     check('Git: las tarjetas de laboratorios comparten la rejilla y etiquetas de nivel',
