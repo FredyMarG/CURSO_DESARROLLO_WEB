@@ -1881,28 +1881,6 @@
         --border-light: rgba(255, 255, 255, 0.1);
     }
 
-    /* Personalización de barras de desplazamiento para que combinen con el tema oscuro */
-    *:where(&, & *) {
-        /* Soporte estándar (Firefox y navegadores modernos) */
-        scrollbar-width: thin;
-        /* Color del pulgar cian translúcido sobre fondo oscuro */
-        scrollbar-color: rgba(56, 189, 248, 0.45) #070a13;
-    }
-
-    /* Ancho de la barra de desplazamiento en navegadores WebKit (Chrome, Edge, Safari) */
-    :where(&, & *)::-webkit-scrollbar   { width: 10px; height: 10px; }
-    /* Carril de fondo oscuro */
-    :where(&, & *)::-webkit-scrollbar-track   { background: #070a13; }
-    /* Pulgar redondeado con degradado índigo-cian */
-    :where(&, & *)::-webkit-scrollbar-thumb   {
-        background: linear-gradient(180deg, rgba(99, 102, 241, 0.55), rgba(56, 189, 248, 0.55));
-        border-radius: 999px;
-        border: 2px solid #070a13;
-    }
-    /* Resaltado del pulgar al pasar el ratón */
-    :where(&, & *)::-webkit-scrollbar-thumb:hover   {
-        background: linear-gradient(180deg, var(--primary), var(--cyan));
-    }
 
     /* Selector universal para normalizar márgenes, rellenos y modelo de caja */
     *:where(&, & *) {
@@ -2916,8 +2894,6 @@
         overflow-x: hidden;
         /* Relleno interior uniforme de 20 px para separar las tarjetas de los bordes */
         padding: 20px;
-        /* Barra de desplazamiento fina heredada del tema oscuro */
-        scrollbar-width: thin;
     }
 
     /* Título de cada sección del menú lateral (Ruta de aprendizaje / Accesos generales) */
@@ -3752,24 +3728,6 @@
         --radius: 14px; /* Variable CSS personalizada (--radius) */
     }
 
-    /* Personalización de barras de desplazamiento acorde al color neón del módulo */
-    *:where(&, & *) {
-        /* Barra delgada con el color de acento activo (--polish-accent) */
-        scrollbar-width: thin;
-        scrollbar-color: var(--polish-accent, #38bdf8) #0b1120;
-    }
-    /* Tamaño de la barra en Chrome/Edge/Safari */
-    :where(&, & *)::-webkit-scrollbar   { width: 10px; height: 10px; }
-    /* Carril oscuro */
-    :where(&, & *)::-webkit-scrollbar-track   { background: #0b1120; }
-    /* Pulgar redondeado con el color de acento del módulo */
-    :where(&, & *)::-webkit-scrollbar-thumb   {
-        background: var(--polish-accent, #38bdf8);
-        border-radius: 999px;
-        border: 2px solid #0b1120;
-    }
-    /* Pulgar más brillante al interactuar */
-    :where(&, & *)::-webkit-scrollbar-thumb:hover   { background: var(--polish-accent-2, #818cf8); }
 
     /* Paletas de color por módulo (idénticas a la variedad visual de Junior Level) */
     body[data-theme="cyan"]:where(&, & *) { --polish-accent: #00f0ff; --polish-accent-2: #38bdf8; --polish-top-glow: #083344; --polish-glow: rgba(0, 240, 255, 0.28); --polish-bg-tint: rgba(0, 240, 255, 0.13); }
@@ -4823,7 +4781,7 @@
 :where([data-academy-view~="documentation-template"]) {
     /* Personaliza únicamente --primary según el color del nivel (ej. #38bdf8, #f59e0b, #10b981) */
             :root:where(&, & *) { --bg: #070a13; --card: rgba(16, 24, 42, 0.85); --border: rgba(255, 255, 255, 0.1); --primary: #38bdf8; --cyan: #10b981; --text: #f1f5f9; --muted: #94a3b8; --sans: "Outfit", system-ui, sans-serif; --mono: "Fira Code", monospace; }
-            *:where(&, & *) { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--primary) #070a13; }
+            *:where(&, & *) { box-sizing: border-box; margin: 0; padding: 0; }
             body:where(&, & *) { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
             .topbar:where(&, & *) { position: sticky; top: 0; z-index: 40; background: rgba(7, 10, 19, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
             .brand:where(&, & *) { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
@@ -5329,30 +5287,6 @@
                 clip-path: inset(50%); /* Oculta el píxel manteniendo activa la región role=status. */
             }
 
-            /* Barras de desplazamiento personalizadas en coral Git */
-            *:where(&, & *) {
-                scrollbar-width: thin; /* Reduce el ancho que ocupa la barra de cada panel desplazable. */
-                scrollbar-color: color-mix(in srgb, var(--primary) 45%, transparent) #070a13; /* Usa el tono coral Git sobre el fondo azul noche. */
-            }
-            /* Tamaño de barra WebKit */
-            :where(&, & *)::-webkit-scrollbar   {
-                width: 10px; /* Define el grosor de la barra vertical en navegadores que usan este pseudoelemento. */
-                height: 10px; /* Usa el mismo grosor cuando una tabla o un bloque de código necesita barra horizontal. */
-            }
-            /* Carril oscuro */
-            :where(&, & *)::-webkit-scrollbar-track   {
-                background: #070a13; /* El carril mantiene el mismo oscuro que rodea al lector, dejando visible el control coral. */
-            }
-            /* Pulgar redondeado en coral Git */
-            :where(&, & *)::-webkit-scrollbar-thumb   {
-                background: color-mix(in srgb, var(--primary) 45%, transparent); /* Aplica el tono coral Git coherente con el portal del curso. */
-                border-radius: 999px; /* Redondea ambos extremos de la manija aunque su longitud cambie con el contenido. */
-                border: 2px solid #070a13; /* Deja una separación del color del carril alrededor del centro coral. */
-            }
-            /* Pulgar iluminado al pasar el ratón */
-            :where(&, & *)::-webkit-scrollbar-thumb:hover   {
-                background: var(--primary); /* El acento opaco hace más visible la parte que se arrastra al pasar el puntero. */
-            }
 
             /* Normalización global de márgenes, rellenos y modelo de caja */
             *:where(&, & *) {
@@ -6254,30 +6188,6 @@
                 clip-path: inset(50%); /* Oculta el píxel manteniendo activa la región role=status. */
             }
 
-            /* Barras de desplazamiento personalizadas en coral Git */
-            *:where(&, & *) {
-                scrollbar-width: thin; /* Reduce el ancho que ocupa la barra de cada panel desplazable. */
-                scrollbar-color: rgba(240, 80, 50, 0.45) #070a13; /* Usa el tono coral Git sobre el fondo azul noche. */
-            }
-            /* Tamaño de barra WebKit */
-            :where(&, & *)::-webkit-scrollbar   {
-                width: 10px; /* Define el grosor de la barra vertical en navegadores que usan este pseudoelemento. */
-                height: 10px; /* Usa el mismo grosor cuando una tabla o un bloque de código necesita barra horizontal. */
-            }
-            /* Carril oscuro */
-            :where(&, & *)::-webkit-scrollbar-track   {
-                background: #070a13; /* El carril mantiene el mismo oscuro que rodea al lector, dejando visible el control coral. */
-            }
-            /* Pulgar redondeado en coral Git */
-            :where(&, & *)::-webkit-scrollbar-thumb   {
-                background: rgba(240, 80, 50, 0.45); /* Aplica el tono coral Git coherente con el portal del curso. */
-                border-radius: 999px; /* Redondea ambos extremos de la manija aunque su longitud cambie con el contenido. */
-                border: 2px solid #070a13; /* Deja una separación del color del carril alrededor del centro coral. */
-            }
-            /* Pulgar iluminado al pasar el ratón */
-            :where(&, & *)::-webkit-scrollbar-thumb:hover   {
-                background: var(--primary); /* El acento opaco hace más visible la parte que se arrastra al pasar el puntero. */
-            }
 
             /* Normalización global de márgenes, rellenos y modelo de caja */
             *:where(&, & *) {
@@ -7110,12 +7020,6 @@
         stroke: var(--academy-light); /* Mantiene visible el icono sobre el fondo oscuro. */
     }
 
-    /* Los indicadores de desplazamiento siguen el mismo acento en toda vista que importe el tema. */
-    html:root:root body:where(&, & *),
-    html:root:root body *:where(&, & *) {
-        scrollbar-color: var(--academy-accent) #0b1019; /* Combina el pulgar temático y el carril oscuro. */
-        scrollbar-width: thin; /* Mantiene el desplazamiento disponible sin ocupar espacio excesivo. */
-    }
 
 
 
@@ -8734,24 +8638,6 @@
         --neon-border: rgba(250, 204, 21, 0.32); /* Borde suave amarillo JS */
     }
 
-    /* Personalización de barras de desplazamiento en tema oscuro amarillo JS */
-    *:where(&, & *) {
-        /* Barra delgada amarilla sobre fondo oscuro */
-        scrollbar-width: thin;
-        scrollbar-color: rgba(250, 204, 21, 0.55) #0b0904;
-    }
-    /* Tamaño de barra WebKit */
-    :where(&, & *)::-webkit-scrollbar   { width: 10px; height: 10px; }
-    /* Carril oscuro cálido */
-    :where(&, & *)::-webkit-scrollbar-track   { background: #0b0904; }
-    /* Pulgar con degradado amarillo JS */
-    :where(&, & *)::-webkit-scrollbar-thumb   {
-        background: linear-gradient(180deg, rgba(250, 204, 21, 0.65), rgba(245, 158, 11, 0.65));
-        border-radius: 999px;
-        border: 2px solid #0b0904;
-    }
-    /* Pulgar iluminado al pasar el ratón */
-    :where(&, & *)::-webkit-scrollbar-thumb:hover   { background: linear-gradient(180deg, #fde047, #f59e0b); }
 
     /* Fondo con degradado amarillo/ámbar oscuro y cuadrícula sutil (sin azul) */
     html:where(&, & *), body:where(&, & *) { /* Regla de estilo para html, body */
@@ -10051,43 +9937,6 @@
     /* Fuente local compartida; no requiere conexión para la tipografía del piloto. */
 
 
-    /* Personalización de barras de desplazamiento en navegadores Gecko/Firefox. */
-    *:where(&, & *) {
-        /* Reduce el grosor de la barra de desplazamiento para no invadir tarjetas estrechas. */
-        scrollbar-width: thin;
-        /* Pinta el pulgar en coral Git semitransparente sobre carril azul noche (#070913). */
-        scrollbar-color: rgba(240, 80, 50, 0.58) #070913;
-    }
-
-    /* Tamaño de barras de desplazamiento en navegadores basados en WebKit/Blink. */
-    :where(&, & *)::-webkit-scrollbar   {
-        /* Define 10 píxeles de ancho para barras verticales. */
-        width: 10px;
-        /* Define 10 píxeles de alto para barras horizontales. */
-        height: 10px;
-    }
-
-    /* Carril de fondo de la barra de desplazamiento WebKit/Blink. */
-    :where(&, & *)::-webkit-scrollbar-track   {
-        /* Mantiene el carril oscuro (#070913) integrado con el fondo del curso. */
-        background: #070913;
-    }
-
-    /* Pulgar arrastrable de la barra de desplazamiento con degradado coral Git. */
-    :where(&, & *)::-webkit-scrollbar-thumb   {
-        /* Aplica degradado vertical de coral (#f05032) a ámbar (#fb923c). */
-        background: linear-gradient(180deg, rgba(240, 80, 50, 0.72), rgba(251, 146, 60, 0.68));
-        /* Redondea completamente los extremos del pulgar. */
-        border-radius: 999px;
-        /* Añade un borde de 2 px del color del carril para dar efecto flotante. */
-        border: 2px solid #070913;
-    }
-
-    /* Resalta el pulgar al pasar el puntero para dar feedback visual. */
-    :where(&, & *)::-webkit-scrollbar-thumb:hover   {
-        /* Intensifica el degradado a opacidad completa en hover. */
-        background: linear-gradient(180deg, #f05032, #fb923c);
-    }
 
     /* Cápsula flotante fija en la esquina inferior derecha inyectada por git-hud.js. */
     .ej-hud:where(&, & *) {
@@ -11463,12 +11312,6 @@
         stroke: var(--academy-light); /* Mantiene visible el icono sobre el fondo oscuro. */
     }
 
-    /* Los indicadores de desplazamiento siguen el mismo acento en toda vista que importe el tema. */
-    html:root:root body:where(&, & *),
-    html:root:root body *:where(&, & *) {
-        scrollbar-color: var(--academy-accent) #0b1019; /* Combina el pulgar temático y el carril oscuro. */
-        scrollbar-width: thin; /* Mantiene el desplazamiento disponible sin ocupar espacio excesivo. */
-    }
 
 
 
@@ -12117,32 +11960,6 @@
     .git-exercise-index :is(.git-guide-evaluation, #evaluacion) a:is(:hover, :focus-visible) .git-guide-ui-clipboard:where(&, & *) {
         stroke: #070a13; /* Contraste oscuro cuando el botón adquiere fondo naranja. */
     }
-    /* El documento y los paneles desplazables comparten el acento naranja del tema Git. */
-    html:has(body.git-course-page):where(&, & *),
-    body.git-course-page:where(&, & *),
-    body.git-course-page *:where(&, & *) {
-        scrollbar-width: thin; /* Reduce el grosor sin ocultar el control de desplazamiento. */
-        scrollbar-color: #c87535 #070a13; /* Distingue el pulgar naranja del carril oscuro. */
-    }
-    html:has(body.git-course-page):where(&, & *)::-webkit-scrollbar,
-    body.git-course-page:where(&, & *)::-webkit-scrollbar   {
-        width: 10px; /* Mantiene una zona de desplazamiento vertical cómoda. */
-        height: 10px; /* Aplica el mismo grosor al desplazamiento horizontal. */
-    }
-    html:has(body.git-course-page):where(&, & *)::-webkit-scrollbar-track,
-    body.git-course-page:where(&, & *)::-webkit-scrollbar-track   {
-        background: #070a13; /* Integra el carril con el fondo de los ejercicios. */
-    }
-    html:has(body.git-course-page):where(&, & *)::-webkit-scrollbar-thumb,
-    body.git-course-page:where(&, & *)::-webkit-scrollbar-thumb   {
-        background: #c87535; /* Usa naranja cálido visible sobre el carril. */
-        border: 2px solid #070a13; /* Separa visualmente el pulgar de los bordes. */
-        border-radius: 999px; /* Repite las formas redondeadas del curso. */
-    }
-    html:has(body.git-course-page):where(&, & *)::-webkit-scrollbar-thumb:hover,
-    body.git-course-page:where(&, & *)::-webkit-scrollbar-thumb:hover   {
-        background: #fb923c; /* Aumenta el brillo cuando se utiliza la barra. */
-    }
 
     /* Práctica guiada: una sola composición para los trece módulos de Git. */
     body .git-practice[data-git-lesson]:where(&, & *) {
@@ -12485,85 +12302,6 @@
         --state-info: #38bdf8;
     }
 
-    /* Identidad Git y GitHub: naranja rojizo Git + neutros compatibles de GitHub. */
-    [data-tech="git"]:where(&, & *) {
-        /* Acento principal naranja rojizo característico de Git. */
-        --tech-accent: #f05032;
-        /* Acento secundario ámbar cálido para degradados y resaltes en texto oscuro. */
-        --tech-accent-2: #fb923c;
-        /* Tinte translúcido suave para fondos de etiquetas, citas y hover. */
-        --tech-accent-soft: rgba(240, 80, 50, 0.14);
-        /* Borde translúcido de acento para botones e insignias. */
-        --tech-accent-border: rgba(240, 80, 50, 0.42);
-        /* Neutro claro compatible con GitHub para texto sobre superficies oscuras. */
-        --tech-neutral: #f1f5f9;
-        /* Color de texto de alto contraste cuando se usa sobre fondo sólido del acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad HTML: naranja estándar para contenidos HTML del curso combinado HTML y CSS. */
-    [data-tech="html"]:where(&, & *) {
-        /* Acento principal naranja HTML5. */
-        --tech-accent: #f97316;
-        /* Acento secundario naranja claro de alto contraste. */
-        --tech-accent-2: #fb923c;
-        /* Tinte translúcido naranja. */
-        --tech-accent-soft: rgba(249, 115, 22, 0.14);
-        /* Borde translúcido naranja. */
-        --tech-accent-border: rgba(249, 115, 22, 0.42);
-        /* Color de texto de alto contraste sobre el acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad CSS: azul estándar para contenidos CSS del curso combinado HTML y CSS. */
-    [data-tech="css"]:where(&, & *) {
-        /* Acento principal azul CSS3. */
-        --tech-accent: #38bdf8;
-        /* Acento secundario azul cielo claro. */
-        --tech-accent-2: #7dd3fc;
-        /* Tinte translúcido azul. */
-        --tech-accent-soft: rgba(56, 189, 248, 0.14);
-        /* Borde translúcido azul. */
-        --tech-accent-border: rgba(56, 189, 248, 0.42);
-        /* Color de texto de alto contraste sobre el acento. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad JavaScript (Junior, Mid y Master): amarillo estándar. */
-    [data-tech="js"]:where(&, & *) {
-        /* Acento principal amarillo JavaScript. */
-        --tech-accent: #facc15;
-        /* Acento secundario amarillo suave. */
-        --tech-accent-2: #fde047;
-        /* Tinte translúcido amarillo. */
-        --tech-accent-soft: rgba(250, 204, 21, 0.14);
-        /* Borde translúcido amarillo. */
-        --tech-accent-border: rgba(250, 204, 21, 0.42);
-        /* Color de texto oscuro de alto contraste sobre amarillo. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Identidad Node.js: verde estándar. */
-    [data-tech="node"]:where(&, & *) {
-        /* Acento principal verde Node.js. */
-        --tech-accent: #10b981;
-        /* Acento secundario verde esmeralda claro. */
-        --tech-accent-2: #34d399;
-        /* Tinte translúcido verde. */
-        --tech-accent-soft: rgba(16, 185, 129, 0.14);
-        /* Borde translúcido verde. */
-        --tech-accent-border: rgba(16, 185, 129, 0.42);
-        /* Color de texto oscuro sobre verde. */
-        --tech-on-accent: #070a13;
-    }
-
-    /* Referencias de diseño para tecnologías futuras (no implica creación de cursos ni carpetas todavía). */
-    [data-tech="ts"]:where(&, & *) { --tech-accent: #3178c6; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(49, 120, 198, 0.16); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="react"]:where(&, & *) { --tech-accent: #06b6d4; --tech-accent-2: #22d3ee; --tech-accent-soft: rgba(6, 182, 212, 0.15); --tech-accent-border: rgba(34, 211, 238, 0.45); --tech-on-accent: #070a13; }
-    [data-tech="angular"]:where(&, & *) { --tech-accent: #dd0031; --tech-accent-2: #fb7185; --tech-accent-soft: rgba(221, 0, 49, 0.16); --tech-accent-border: rgba(251, 113, 133, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="mongodb"]:where(&, & *) { --tech-accent: #10b981; --tech-accent-2: #34d399; --tech-accent-soft: rgba(16, 185, 129, 0.15); --tech-accent-border: rgba(52, 211, 153, 0.45); --tech-on-accent: #070a13; }
-    [data-tech="postgresql"]:where(&, & *) { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
-    [data-tech="docker"]:where(&, & *) { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
 
 
     /* Puente unificado para presentaciones (las reglas de diapositivas) según la tecnología declarada en body[data-tech]. */
@@ -12703,12 +12441,6 @@
         stroke: var(--academy-light); /* Mantiene visible el icono sobre el fondo oscuro. */
     }
 
-    /* Los indicadores de desplazamiento siguen el mismo acento en toda vista que importe el tema. */
-    html:root:root body:where(&, & *),
-    html:root:root body *:where(&, & *) {
-        scrollbar-color: var(--academy-accent) #0b1019; /* Combina el pulgar temático y el carril oscuro. */
-        scrollbar-width: thin; /* Mantiene el desplazamiento disponible sin ocupar espacio excesivo. */
-    }
 
 
 
@@ -13160,43 +12892,6 @@
     /* Fuente local compartida; no requiere conexión para la tipografía del piloto. */
 
 
-    /* Personalización de barras de desplazamiento en navegadores Gecko/Firefox. */
-    *:where(&, & *) {
-        /* Reduce el grosor de la barra de desplazamiento para no invadir tarjetas estrechas. */
-        scrollbar-width: thin;
-        /* Pinta el pulgar en coral Git semitransparente sobre carril azul noche (#070913). */
-        scrollbar-color: rgba(240, 80, 50, 0.58) #070913;
-    }
-
-    /* Tamaño de barras de desplazamiento en navegadores basados en WebKit/Blink. */
-    :where(&, & *)::-webkit-scrollbar   {
-        /* Define 10 píxeles de ancho para barras verticales. */
-        width: 10px;
-        /* Define 10 píxeles de alto para barras horizontales. */
-        height: 10px;
-    }
-
-    /* Carril de fondo de la barra de desplazamiento WebKit/Blink. */
-    :where(&, & *)::-webkit-scrollbar-track   {
-        /* Mantiene el carril oscuro (#070913) integrado con el fondo del curso. */
-        background: #070913;
-    }
-
-    /* Pulgar arrastrable de la barra de desplazamiento con degradado coral Git. */
-    :where(&, & *)::-webkit-scrollbar-thumb   {
-        /* Aplica degradado vertical de coral (#f05032) a ámbar (#fb923c). */
-        background: linear-gradient(180deg, rgba(240, 80, 50, 0.72), rgba(251, 146, 60, 0.68));
-        /* Redondea completamente los extremos del pulgar. */
-        border-radius: 999px;
-        /* Añade un borde de 2 px del color del carril para dar efecto flotante. */
-        border: 2px solid #070913;
-    }
-
-    /* Resalta el pulgar al pasar el puntero para dar feedback visual. */
-    :where(&, & *)::-webkit-scrollbar-thumb:hover   {
-        /* Intensifica el degradado a opacidad completa en hover. */
-        background: linear-gradient(180deg, #f05032, #fb923c);
-    }
 
     /* Cápsula flotante fija en la esquina inferior derecha inyectada por git-hud.js. */
     .ej-hud:where(&, & *) {
@@ -14335,18 +14030,108 @@ html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .aca
     }
 }
 
-/* Desplazamiento universal: el documento y sus paneles respetan el tema activo. */
-html:root:has(body[data-tech="git"]) { --academy-scroll-accent: #f05032; } /* Acento raíz git. */
-html:root:has(body[data-tech="html"]) { --academy-scroll-accent: #f97316; } /* Acento raíz html. */
-html:root:has(body[data-tech="css"]) { --academy-scroll-accent: #38bdf8; } /* Acento raíz css. */
-html:root:has(body[data-tech="js"]) { --academy-scroll-accent: #facc15; } /* Acento raíz js. */
-html:root:has(body[data-tech="node"]) { --academy-scroll-accent: #10b981; } /* Acento raíz node. */
-html:root:has(body[data-tech]) {
-    scrollbar-color: var(--academy-scroll-accent, #f97316) #0b1019; /* Tiñe la barra del documento. */
-    scrollbar-width: thin; /* Mantiene un ancho uniforme. */
+/* Paleta tecnológica compartida por el documento y sus componentes. */
+/* Identidad Git y GitHub: naranja rojizo Git + neutros compatibles de GitHub. */
+:is([data-tech="git"], html:has(body[data-tech="git"])) {
+    /* Acento principal naranja rojizo característico de Git. */
+    --tech-accent: #f05032;
+    /* Acento secundario ámbar cálido para degradados y resaltes en texto oscuro. */
+    --tech-accent-2: #fb923c;
+    /* Tinte translúcido suave para fondos de etiquetas, citas y hover. */
+    --tech-accent-soft: rgba(240, 80, 50, 0.14);
+    /* Borde translúcido de acento para botones e insignias. */
+    --tech-accent-border: rgba(240, 80, 50, 0.42);
+    /* Neutro claro compatible con GitHub para texto sobre superficies oscuras. */
+    --tech-neutral: #f1f5f9;
+    /* Color de texto de alto contraste cuando se usa sobre fondo sólido del acento. */
+    --tech-on-accent: #070a13;
 }
-html:root:root body[data-tech],
-html:root:root body[data-tech] * {
-    scrollbar-color: var(--tech-accent, var(--academy-accent)) #0b1019; /* Hereda el tema en paneles internos. */
-    scrollbar-width: thin; /* Conserva el tamaño compartido. */
+
+/* Identidad HTML: naranja estándar para contenidos HTML del curso combinado HTML y CSS. */
+:is([data-tech="html"], html:has(body[data-tech="html"])) {
+    /* Acento principal naranja HTML5. */
+    --tech-accent: #f97316;
+    /* Acento secundario naranja claro de alto contraste. */
+    --tech-accent-2: #fb923c;
+    /* Tinte translúcido naranja. */
+    --tech-accent-soft: rgba(249, 115, 22, 0.14);
+    /* Borde translúcido naranja. */
+    --tech-accent-border: rgba(249, 115, 22, 0.42);
+    /* Color de texto de alto contraste sobre el acento. */
+    --tech-on-accent: #070a13;
+}
+
+/* Identidad CSS: azul estándar para contenidos CSS del curso combinado HTML y CSS. */
+:is([data-tech="css"], html:has(body[data-tech="css"])) {
+    /* Acento principal azul CSS3. */
+    --tech-accent: #38bdf8;
+    /* Acento secundario azul cielo claro. */
+    --tech-accent-2: #7dd3fc;
+    /* Tinte translúcido azul. */
+    --tech-accent-soft: rgba(56, 189, 248, 0.14);
+    /* Borde translúcido azul. */
+    --tech-accent-border: rgba(56, 189, 248, 0.42);
+    /* Color de texto de alto contraste sobre el acento. */
+    --tech-on-accent: #070a13;
+}
+
+/* Identidad JavaScript (Junior, Mid y Master): amarillo estándar. */
+:is([data-tech="js"], html:has(body[data-tech="js"])) {
+    /* Acento principal amarillo JavaScript. */
+    --tech-accent: #facc15;
+    /* Acento secundario amarillo suave. */
+    --tech-accent-2: #fde047;
+    /* Tinte translúcido amarillo. */
+    --tech-accent-soft: rgba(250, 204, 21, 0.14);
+    /* Borde translúcido amarillo. */
+    --tech-accent-border: rgba(250, 204, 21, 0.42);
+    /* Color de texto oscuro de alto contraste sobre amarillo. */
+    --tech-on-accent: #070a13;
+}
+
+/* Identidad Node.js: verde estándar. */
+:is([data-tech="node"], html:has(body[data-tech="node"])) {
+    /* Acento principal verde Node.js. */
+    --tech-accent: #10b981;
+    /* Acento secundario verde esmeralda claro. */
+    --tech-accent-2: #34d399;
+    /* Tinte translúcido verde. */
+    --tech-accent-soft: rgba(16, 185, 129, 0.14);
+    /* Borde translúcido verde. */
+    --tech-accent-border: rgba(16, 185, 129, 0.42);
+    /* Color de texto oscuro sobre verde. */
+    --tech-on-accent: #070a13;
+}
+
+/* Referencias de diseño para tecnologías futuras (no implica creación de cursos ni carpetas todavía). */
+:is([data-tech="ts"], html:has(body[data-tech="ts"])) { --tech-accent: #3178c6; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(49, 120, 198, 0.16); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
+:is([data-tech="react"], html:has(body[data-tech="react"])) { --tech-accent: #06b6d4; --tech-accent-2: #22d3ee; --tech-accent-soft: rgba(6, 182, 212, 0.15); --tech-accent-border: rgba(34, 211, 238, 0.45); --tech-on-accent: #070a13; }
+:is([data-tech="angular"], html:has(body[data-tech="angular"])) { --tech-accent: #dd0031; --tech-accent-2: #fb7185; --tech-accent-soft: rgba(221, 0, 49, 0.16); --tech-accent-border: rgba(251, 113, 133, 0.45); --tech-on-accent: #ffffff; }
+:is([data-tech="mongodb"], html:has(body[data-tech="mongodb"])) { --tech-accent: #10b981; --tech-accent-2: #34d399; --tech-accent-soft: rgba(16, 185, 129, 0.15); --tech-accent-border: rgba(52, 211, 153, 0.45); --tech-on-accent: #070a13; }
+:is([data-tech="postgresql"], html:has(body[data-tech="postgresql"])) { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
+:is([data-tech="docker"], html:has(body[data-tech="docker"])) { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
+
+/* Desplazamiento universal: una sola configuración para todas las vistas. */
+:root {
+    --academy-scroll-track: #0b1019; /* Unifica el fondo del carril. */
+    --academy-scroll-accent: var(--tech-accent, #38bdf8); /* Hereda la tecnología o el cian del portal. */
+}
+html:has(body.git-course-page:not([data-tech])), html:has(body[data-git-module]:not([data-tech])) {
+    --academy-scroll-accent: #f05032; /* Conserva el coral de las páginas Git antiguas. */
+}
+:root, :root * {
+    scrollbar-width: thin; /* Mantiene el grosor estándar en ambos ejes. */
+    scrollbar-color: var(--academy-scroll-accent) var(--academy-scroll-track); /* Usa el mismo tema en todo el documento. */
+}
+[data-tech] {
+    --academy-scroll-accent: var(--tech-accent, #38bdf8); /* Permite heredar el tema en paneles tecnológicos. */
+}
+@supports selector(::-webkit-scrollbar) {
+    :root::-webkit-scrollbar, :root *::-webkit-scrollbar { width: 10px; height: 10px; } /* Alternativa WebKit para ambos ejes. */
+    :root::-webkit-scrollbar-track, :root *::-webkit-scrollbar-track { background: var(--academy-scroll-track); } /* Carril oscuro común. */
+    :root::-webkit-scrollbar-thumb, :root *::-webkit-scrollbar-thumb { background: var(--academy-scroll-accent); border: 2px solid var(--academy-scroll-track); border-radius: 999px; } /* Pulgar redondeado temático. */
+    :root::-webkit-scrollbar-thumb:hover, :root *::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--academy-scroll-accent) 75%, white); } /* Resalta el control cuando el motor admite hover personalizado. */
+}
+@media (forced-colors: active) {
+    :root, :root * { scrollbar-color: auto; } /* Respeta los colores de accesibilidad del sistema. */
 }
