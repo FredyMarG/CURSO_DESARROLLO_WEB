@@ -1,8 +1,7 @@
 /**
  * ============================================================================
  * GENERADOR AUTOMÁTICO DE docs-data.js PARA CUALQUIER CURSO
- * Uso: node "RESOURCES COURSE/plantilla/docs-data-generator.js" <carpeta-Documentacion>
- * Ejemplo: node "RESOURCES COURSE/plantilla/docs-data-generator.js" NODE/Documentacion
+ * Uso: node "RESOURCES COURSE/js/docs-data-generator.js" <carpeta-Documentacion>
  * ============================================================================
  */
 'use strict';
@@ -12,7 +11,7 @@ const path = require('node:path');
 
 const targetDir = process.argv[2];
 if (!targetDir) {
-  console.error('Uso: node "RESOURCES COURSE/plantilla/docs-data-generator.js" <carpeta-Documentacion>');
+  console.error('Uso: node "RESOURCES COURSE/js/docs-data-generator.js" <carpeta-Documentacion>'); // Indica la ruta vigente del generador.
   process.exit(1);
 }
 

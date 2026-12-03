@@ -28,9 +28,9 @@
 <!-- data-git-module identifica la posición guardada; mode-presentation define la vista inicial. -->
 <body data-global-guided-lesson data-global-course-resume data-git-module="13. Funcionamiento Interno" class="mode-presentation">
     <!-- Halos ambientales decorativos del tema visual -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-grid-pattern"></div>
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
 
     <!-- Barra superior fija con marca, barra de progreso y controles de vista -->
     <header class="top-nav">
@@ -298,12 +298,8 @@ git symbolic-ref HEAD &amp;&amp; git cat-file -t HEAD &amp;&amp; git ls-tree HEA
     </main>
 
     <!-- Controles inferiores de navegación entre diapositivas -->
-    <div class="bottom-controls">
-        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
-        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
-        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
-    </div>
-    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <!-- El motor monta la navegación inferior y el mapa de diapositivas con los controles de la variante. -->
+    <div data-academy-slide-controls="shortcuts"></div>
 
     <!-- Sección de práctica guiada y navegación final hacia evaluaciones -->
     <!-- section agrupa la práctica; data-git-lesson selecciona el escenario del motor y aria-label identifica esta región al navegar con asistencia. -->

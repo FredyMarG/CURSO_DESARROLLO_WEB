@@ -1505,31 +1505,23 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const mainGrid = document.createElement('main'); // Declara e inicializa variable local
     mainGrid.className = 'jr-main-grid';
 
-    labSlides.forEach(s => {
-        const card = document.createElement('section'); // Declara e inicializa variable local
-        card.className = 'jr-card full-span';
-        const content = s.querySelector('.slide-content') || s; // Declara e inicializa variable local
-        while (content.firstChild) card.appendChild(content.firstChild);
-        card.querySelectorAll('.slide-kicker').forEach(k => {
-            k.textContent = k.textContent.replace(/^DIAPOSITIVA\s+\d+\s*[·\-–]\s*/i, '');
+    function appendModuleCard(slide, className) {
+        const card = document.createElement('section'); // Envuelve la práctica o el cuestionario como una tarjeta.
+        card.className = className; // El laboratorio ocupa toda la fila y el cuestionario usa el ancho estándar.
+        const content = slide.querySelector('.slide-content') || slide; // Admite la diapositiva con o sin contenedor interior.
+        while (content.firstChild) card.appendChild(content.firstChild); // Mueve los nodos y conserva los eventos ya enlazados.
+        card.querySelectorAll('.slide-kicker').forEach(kicker => {
+            kicker.textContent = kicker.textContent.replace(/^DIAPOSITIVA\s+\d+\s*[·\-–]\s*/i, ''); // Retira la numeración del carrusel en la lectura continua.
         });
-        mainGrid.appendChild(card);
-    });
+        mainGrid.appendChild(card); // Conserva el orden de la tarjeta en la cuadrícula.
+    }
+    labSlides.forEach(slide => appendModuleCard(slide, 'jr-card full-span')); // Los laboratorios preceden a la práctica.
 
     // Cada módulo aporta su práctica declarativa y mantiene su propia lógica de validación.
     const practice = document.querySelector('[data-course-practice], [data-git-lesson]');
     if (practice) mainGrid.appendChild(practice); // Conserva la posición de la práctica entre laboratorio y evaluación.
 
-    quizSlides.forEach(s => {
-        const card = document.createElement('section'); // Declara e inicializa variable local
-        card.className = 'jr-card';
-        const content = s.querySelector('.slide-content') || s; // Declara e inicializa variable local
-        while (content.firstChild) card.appendChild(content.firstChild);
-        card.querySelectorAll('.slide-kicker').forEach(k => {
-            k.textContent = k.textContent.replace(/^DIAPOSITIVA\s+\d+\s*[·\-–]\s*/i, '');
-        });
-        mainGrid.appendChild(card);
-    });
+    quizSlides.forEach(slide => appendModuleCard(slide, 'jr-card')); // El cuestionario se monta al final, después de la práctica.
 
     shell.appendChild(mainGrid);
 

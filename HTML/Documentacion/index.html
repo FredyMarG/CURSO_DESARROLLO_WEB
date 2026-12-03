@@ -11,14 +11,16 @@
     <!-- Paquete generado offline desde HTML/Documentacion/apuntes/*.md mediante docs-data-generator.js. -->
     <script src="docs-data.js" defer></script>
     <script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
-    <script src="docs-index.js" defer></script>
     <!-- Ejecuta la selección compartida antes de inicializar el lector. -->
     <script src="../../RESOURCES%20COURSE/js/clipboard.js" defer></script>
     <!-- El analizador compartido se carga antes del controlador de esta vista. -->
     <script src="../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <!-- El lector comparte el comportamiento del botón Subir con el portal. -->
+    <script src="../../RESOURCES%20COURSE/js/scroll-controls.js" defer></script>
     <script src="../../RESOURCES%20COURSE/js/documentation.js" defer></script>
 </head>
-<body data-tech="html">
+<!-- El lector obtiene las guías del curso declarado en el registro común. -->
+<body data-tech="html" data-course-id="html">
     <header class="topbar">
         <div class="brand academy-card-heading">
             <span class="title academy-card-title">Apuntes Completos de HTML5</span>

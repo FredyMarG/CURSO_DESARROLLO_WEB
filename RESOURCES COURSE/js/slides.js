@@ -44,6 +44,30 @@
         sharedActions.remove(); // Retira el marcador para evitar montajes repetidos.
     }
 
+    const sharedControls = document.querySelector('[data-academy-slide-controls]'); // Localiza los controles inferiores declarados por el módulo.
+    if (sharedControls) {
+        const showShortcutHint = sharedControls.dataset.academySlideControls === 'shortcuts'; // Conserva la variante con atajos visibles.
+        const previous = showShortcutHint ? '⬅ Anterior' : '← Anterior'; // Mantiene el texto aprobado de cada variante.
+        const next = showShortcutHint ? 'Siguiente ➡' : 'Siguiente →'; // Conserva la orientación de la flecha de avance.
+        const middle = showShortcutHint
+            ? '<span class="ctrl-hint">Flechas ← → · Tecla O</span>' // La variante de Git explica los atajos.
+            : '<div class="dots-nav" id="dotsNav"></div>'; // La variante de HTML conserva el espacio del indicador.
+        const overviewHeader = showShortcutHint ? '' : `<div class="overview-header">
+            <h3>Mapa de diapositivas</h3>
+            <button class="ctrl-btn" id="btnCloseOverview" type="button">✕ Cerrar</button>
+        </div>`; // Conserva el encabezado aprobado de HTML y su control de cierre.
+        sharedControls.insertAdjacentHTML('afterend', `<footer class="bottom-controls">
+            <button class="ctrl-btn" id="btnPrev" type="button">${previous}</button>
+            ${middle}
+            <button class="ctrl-btn${showShortcutHint ? '' : ' primary'}" id="btnNext" type="button">${next}</button>
+        </footer>
+        <div class="overview-modal" id="overviewModal">
+            ${overviewHeader}
+            <div class="overview-grid" id="overviewGrid"></div>
+        </div>`); // Inserta HTML fijo y conserva los identificadores que usa el motor.
+        sharedControls.remove(); // Retira el punto de montaje después de sustituirlo.
+    }
+
     // --- Referencias a elementos del DOM de la barra superior y controles ---
     // Barra de relleno que refleja el porcentaje de avance
     const progressBar = document.getElementById('progressBar');
@@ -239,6 +263,10 @@
     if (btnOverview && overviewModal) {
         // Abre/cierra el modal al pulsar el botón de cuadrícula
         btnOverview.addEventListener('click', () => overviewModal.classList.toggle('open'));
+        overviewModal.querySelector('#btnCloseOverview')?.addEventListener('click', () => {
+            overviewModal.classList.remove('open'); // Cierra desde el control visible.
+            btnOverview.focus(); // Devuelve el foco al control que abre el mapa.
+        });
         // Cierra el modal si se hace clic en el fondo oscuro fuera de las tarjetas
         overviewModal.addEventListener('click', (e) => {
             if (e.target === overviewModal) overviewModal.classList.remove('open');

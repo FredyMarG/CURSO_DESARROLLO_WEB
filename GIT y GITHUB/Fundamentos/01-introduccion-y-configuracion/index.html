@@ -28,9 +28,9 @@
 <!-- data-git-module identifica el módulo ante git-recorrido.js; mode-presentation activa la vista de diapositivas por defecto. -->
 <body data-global-guided-lesson data-global-course-resume data-git-module="01. Introduccion y Configuracion" class="mode-presentation">
     <!-- Capas decorativas de fondo definidas en slides-engine.css (no interfieren con el lector de pantalla). -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-grid-pattern"></div>
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
 
     <!-- Barra superior fija con marca del módulo, barra de progreso y botones de control del motor slides-engine.js. -->
     <header class="top-nav">
@@ -394,13 +394,8 @@ fi</code></pre>
     </main>
 
     <!-- Controles inferiores de navegación entre diapositivas (#btnPrev y #btnNext controlados por slides-engine.js). -->
-    <div class="bottom-controls">
-        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
-        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
-        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
-    </div>
-    <!-- Modal de vista general de todas las diapositivas (se abre con #btnOverview o la tecla O). -->
-    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <!-- El motor monta la navegación inferior y el mapa de diapositivas con los controles de la variante. -->
+    <div data-academy-slide-controls="shortcuts"></div>
     <!-- Este script usa los controles anteriores (#gitName, #gitEmail, #gitBranch, #gitCfgOut) una vez creados en el documento. -->
     <script src="actividad.js"></script>
     <!-- Bloque de integración con git-lesson.js: data-git-lesson="1" monta el enlace al ejercicio y estado del módulo 01. -->

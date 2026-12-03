@@ -13,6 +13,9 @@ RESOURCES COURSE/
     slides.js               # Motor de diapositivas interactivas y presentaciones embebidas ([data-course-deck])
     documentation.js        # Visor Markdown seguro offline, tabla de contenidos, buscador, copiado y selector de centros
     portal.js               # Motor del portal principal (renderizado, buscador, filtros, barra lateral y progreso)
+    markdown.js             # Analizador común del lector y la guía integrada de los módulos
+    clipboard.js            # Selección comprobada para copia manual
+    scroll-controls.js      # Comportamiento compartido del botón Subir
     docs-data-generator.js  # Herramienta CLI independiente para empaquetar apuntes/*.md en docs-data.js
   config/
     courses.js              # Fuente única de verdad (window.ACADEMY_PORTAL_REGISTRY): cursos, módulos, rutas, temas, iconos y guías
@@ -37,8 +40,8 @@ RESOURCES COURSE/
 2. **Registrar entradas en `config/catalog.json`**: añade los documentos, ejercicios y proyectos para validación automática (`node scripts/validate-catalog.cjs`).
 3. **Instanciar las plantillas de `templates/`**:
    - Portada del curso desde `templates/course.html` ajustando `data-tech="<id>"` y `data-course-id="<id>"`.
-   - Módulos desde `templates/module.html` (heredan color de `academy.css`, navegación de `config/courses.js` y motor `js/slides.js` + `js/academy.js`).
-   - Documentación desde `templates/documentation.html` + `node "RESOURCES COURSE/js/docs-data-generator.js" <Curso>/Documentacion`.
+   - Módulos desde `templates/module.html`. `data-academy-slide-controls` monta la navegación inferior y el mapa. El valor `shortcuts` muestra la guía de atajos.
+   - Documentación desde `templates/documentation.html`. Reemplaza la muestra por el paquete generado con `node "RESOURCES COURSE/js/docs-data-generator.js" <Curso>/Documentacion` y carga `config/courses.js` antes del lector. Con `data-course-id` el lector obtiene el índice del registro. `data-docs-diagrams` permite declarar un renderizador específico ya cargado.
    - Prácticas desde `templates/practice.html` configurando `data-tech`, `data-course-route` y pistas progresivas.
 4. **Validar**: ejecuta `check-links.cjs`, `validate-catalog.cjs`, `check-frontend-syntax.cjs` y `academy.test.cjs`.
 

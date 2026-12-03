@@ -8,11 +8,13 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const BASE = '/curso/';
+const REFERENCE_BASE = '/referencia/'; // Sirve una revisión completa bajo una ruta independiente.
 const HARNESS = '/__browser_smoke__';
 const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
 const htmlChecks = process.argv.includes('--html') ? require('./html-browser-cases.cjs') : null;
 // Una ruta local opcional permite comparar la hoja actual con una revisión anterior.
 const referenceCss = process.env.ACADEMY_REFERENCE_CSS;
+const referenceRoot = process.env.ACADEMY_REFERENCE_ROOT; // Permite comparar cambios que trasladan trabajo entre CSS, HTML y JS.
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -78,7 +80,7 @@ function capturePageErrors() {
   window.addEventListener('unhandledrejection', event => record(String(event.reason)));
 }
 
-async function visitCourse(visitGit, visitHtml, compareCss) {
+async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
   const checks = [];
   const frame = document.querySelector('iframe');
   const page = () => frame.contentDocument;
@@ -211,10 +213,13 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
         frame.style.width = width + 'px';
         await pending(35);
         await page().fonts.ready;
-        // Sincroniza la fase de animación al comparar fondos y dimensiones.
+        // Compara el estado final del layout y sincroniza la fase de las animaciones decorativas.
         for (const animation of page().getAnimations()) {
-          animation.pause();
-          animation.currentTime = 0;
+          if (animation instanceof browser().CSSTransition) animation.finish(); // Completa las transiciones del cambio de ancho.
+          else {
+            animation.pause(); // Congela los efectos decorativos en ambas visitas.
+            animation.currentTime = 0; // Usa el mismo fotograma para la referencia.
+          }
         }
         const items = [...page().querySelectorAll(selectors)].map(node => {
           const style = browser().getComputedStyle(node);
@@ -225,6 +230,7 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       }
       return result;
     }
+    frame.style.pointerEvents = 'none'; // Evita que una visita mida un hover accidental.
     const differences = [];
     for (const route of routes) {
       // Inicia ambas visitas con el mismo ancho, antes de cargar los scripts de la página.
@@ -235,7 +241,7 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       const current = await snapshots();
       // Una visita nueva evita medir las transiciones que dispara reemplazar una hoja activa.
       frame.style.width = widths[0] + 'px';
-      await go(route + (route.includes('?') ? '&' : '?') + 'css-reference=1');
+      await go(referenceBase ? referenceBase + route : route + (route.includes('?') ? '&' : '?') + 'css-reference=1');
       if (!cssInventory.reference) cssInventory.reference = inventory(sheet());
       const reference = await snapshots();
       for (const [index, width] of widths.entries()) {
@@ -377,8 +383,9 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       await go('index.html'); // Recupera el registro real, sin mantener otra lista de rutas.
       const modules = browser().ACADEMY_PORTAL_REGISTRY.resources.filter(item =>
         item.kind === 'module' && ['git', 'html'].includes(item.courseId)); // Selecciona los dos cursos activos.
-      check('Homologación: módulos Git y HTML registrados', modules.length > 0 &&
-        modules.some(item => item.courseId === 'git') && modules.some(item => item.courseId === 'html'));
+      check('Homologación: 13 módulos Git y 15 HTML registrados',
+        modules.filter(item => item.courseId === 'git').length === 13 &&
+        modules.filter(item => item.courseId === 'html').length === 15);
       const baselines = new Map(); // Conserva una referencia por ancho de ventana.
       const targets = [
         ['.jr-app-shell', ['maxWidth', 'gap', 'boxSizing']],
@@ -395,6 +402,11 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       for (const module of modules) {
         await go(module.href); // Carga cada módulo real.
         await waitFor('Motor común: ' + module.href, () => page().body.classList.contains('jr-unified'));
+        check('Controles de módulo compartidos: ' + module.href,
+          page().querySelectorAll('footer.bottom-controls > #btnPrev').length === 1 &&
+          page().querySelectorAll('footer.bottom-controls > #btnNext').length === 1 &&
+          page().querySelectorAll('#overviewModal > #overviewGrid').length === 1 &&
+          !page().querySelector('[data-academy-slide-controls]'));
         await page().fonts.ready; // Espera la fuente local.
         check('Constelación local: ' + module.href,
           browser().getComputedStyle(page().body, '::before').maskImage.includes('constellation.svg'));
@@ -427,8 +439,12 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
     await go('/curso/index.html?fixture=registro&filter=prueba');
     check('Reutilización del portal: filtro de curso generado', page().querySelector('[data-filter="prueba"]').classList.contains('active'));
     check('Reutilización del portal: menú generado', Boolean(page().querySelector('[data-jump="prueba"]')));
+    check('Reutilización del portal: filtro y menú heredan el tema del registro', [
+      page().querySelector('[data-filter="prueba"]'),
+      page().querySelector('[data-jump="prueba"]'),
+    ].every(control => browser().getComputedStyle(control).getPropertyValue('--accent').trim() === '#38bdf8'));
     check('Reutilización del portal: proyecto y ejercicio con rutas ajenas a su identificador',
-      links().length === 3 && links().every(link => linkPath(link).includes('/plantilla/')));
+      links().length === 3 && links().every(link => linkPath(link).includes('/templates/')));
     page().querySelector('[data-filter="git"]').click();
     check('Reutilización del portal: Git excluye las fichas del curso temporal',
       links().length > 0 && links().every(link => linkPath(link).includes('/GIT y GITHUB/')));
@@ -523,6 +539,8 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
         dockStyle.getPropertyValue('--academy-accent').trim() === accent &&
         buttonStyle.getPropertyValue('--academy-accent').trim() === accent &&
         themeGeometry.every((key, index) => dockStyle[key] === originalGeometry[index]));
+      check('Tema universal: controles clásicos heredan ' + technology,
+        browser().getComputedStyle(themeBody).getPropertyValue('--primary').trim() === accent);
     }
     check('Tema universal: cinco fondos de botón derivados del acento', themeBackgrounds.size === 5);
     themeBody.dataset.tech = originalTech;
@@ -570,18 +588,21 @@ async function serve(request, response, failures) {
         '<pre id="report"></pre><script>(' + visitCourse.toString() + ')(' +
         (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ',' +
         (htmlChecks ? '(' + htmlChecks.toString() + ')' : 'null') + ',' +
-        Boolean(referenceCss) + ')</script>');
+        Boolean(referenceCss || referenceRoot) + ',' + JSON.stringify(referenceRoot ? REFERENCE_BASE : null) + ')</script>');
       return;
     }
 
-    if (!pathname.startsWith(BASE)) throw new Error('Fuera de la ruta de publicación');
-    const target = decodeURIComponent(pathname.slice(BASE.length));
+    const fromReference = Boolean(referenceRoot && pathname.startsWith(REFERENCE_BASE)); // El prefijo separa documentos, hojas y scripts.
+    const prefix = fromReference ? REFERENCE_BASE : BASE;
+    if (!pathname.startsWith(prefix)) throw new Error('Fuera de la ruta de publicación');
+    const root = fromReference ? await realpath(referenceRoot) : ROOT; // Resuelve la copia antes de comprobar su perímetro.
+    const target = decodeURIComponent(pathname.slice(prefix.length));
     if (target.split(/[\\/]/).some(segment => segment.startsWith('.'))) {
       throw new Error('Ruta fuera de los recursos publicados');
     }
-    let file = await realpath(path.join(ROOT, target));
+    let file = await realpath(path.join(root, target));
     if ((await stat(file)).isDirectory()) file = await realpath(path.join(file, 'index.html'));
-    const relative = path.relative(ROOT, file);
+    const relative = path.relative(root, file);
     if (!relative || relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) {
       throw new Error('Ruta fuera del repositorio');
     }
@@ -702,7 +723,7 @@ async function main() {
     }
     for (const check of report.checks) console.log('OK ' + check);
     if (report.failure) console.error('FALLO ' + report.failure);
-    if (referenceCss) console.log('Inventario CSS: ' + JSON.stringify(report.cssInventory));
+    if (referenceCss || referenceRoot) console.log('Inventario CSS: ' + JSON.stringify(report.cssInventory));
     for (const failure of failures) console.error('Recurso local no disponible: ' + failure);
     for (const error of errors) console.error('Error de navegador: ' + error);
     console.log('Navegador: ' + browser);

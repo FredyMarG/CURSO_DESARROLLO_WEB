@@ -3154,23 +3154,17 @@
         line-height: 1;
     }
 
-    /* Tamaño de icono entre 22 y 26 px para tarjetas de un solo icono en modo contraído */
+    /* El contenedor y su icono interior comparten 22 px cuando el menú se contrae. */
     html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm:where(&, & *),
-    html[data-sidebar-collapsed="true"] .path-step .btn-icon:where(&, & *) {
+    html[data-sidebar-collapsed="true"] .path-step .btn-icon:where(&, & *),
+    html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm img:where(&, & *),
+    html[data-sidebar-collapsed="true"] .path-step .btn-icon svg:where(&, & *) {
         /* Tamaño de 22 px equilibrado dentro de 48 × 48 px */
         width: 22px;
         /* Altura proporcional */
         height: 22px;
     }
 
-    /* Ajusta la imagen SVG interior al contenedor de 22 px */
-    html[data-sidebar-collapsed="true"] .path-step .tech-icon-sm img:where(&, & *),
-    html[data-sidebar-collapsed="true"] .path-step .btn-icon svg:where(&, & *) {
-        /* Ocupa todo el tamaño del contenedor */
-        width: 22px;
-        /* Ocupa todo el tamaño del contenedor */
-        height: 22px;
-    }
 
     /* Cuando una mini tarjeta tiene dos iconos (Git+GitHub o HTML+CSS), ambos caben lado a lado */
     html[data-sidebar-collapsed="true"] .path-step .sidebar-card-icons.has-pair:where(&, & *) {
@@ -3525,11 +3519,9 @@
 
     /* Colores de acento por categoría: se aplican a filtros, subfiltros y pasos de la ruta */
     [data-filter="all"]:where(&, & *), [data-accent="all"]:where(&, & *) { --accent: #818cf8; } /* Índigo claro para "Todos" */
-    [data-filter="git"]:where(&, & *), [data-accent="git"]:where(&, & *), [data-jump="git"]:where(&, & *) { --accent: #f05032; } /* Coral oficial de Git */
-    [data-filter="html"]:where(&, & *), [data-accent="html"]:where(&, & *), [data-jump="html"]:where(&, & *), [data-filter="htmlcss"]:where(&, & *), [data-accent="htmlcss"]:where(&, & *), [data-jump="htmlcss"]:where(&, & *) { --accent: #f97316; } /* Naranja de HTML5 */
-    [data-filter="css"]:where(&, & *), [data-accent="css"]:where(&, & *), [data-jump="css"]:where(&, & *) { --accent: #38bdf8; } /* Azul de CSS3 */
-    [data-filter="junior"]:where(&, & *), [data-filter="mid"]:where(&, & *), [data-filter="master"]:where(&, & *), [data-accent="js"]:where(&, & *), [data-jump="junior"]:where(&, & *), [data-jump="mid"]:where(&, & *), [data-jump="master"]:where(&, & *) { --accent: #facc15; } /* Amarillo de JavaScript */
-    [data-filter="node"]:where(&, & *), [data-accent="node"]:where(&, & *), [data-jump="node"]:where(&, & *) { --accent: #4ade80; } /* Verde de Node.js */
+    :is(.filter-btn, .path-step)[data-tech]:where(&, & *) {
+        --accent: var(--tech-portal-accent, var(--tech-accent, var(--cyan))); /* Aplica al control el acento de la tecnología declarada. */
+    }
     [data-filter="ejercicios"]:where(&, & *), [data-jump="ejercicios"]:where(&, & *) { --accent: #c084fc; } /* Púrpura para la práctica */
     [data-filter="proyectos"]:where(&, & *), [data-jump="proyectos"]:where(&, & *) { --accent: #38bdf8; } /* Cian para el portafolio */
 
@@ -4112,8 +4104,9 @@
     }
 
     /* Ajuste responsivo para evitar que el botón Ejecutar Código salga de .editor-toolbar */
-    .playground-layout > *:where(&, & *) { min-width: 0; }
+    .playground-layout > *:where(&, & *),
     .editor-pane:where(&, & *), .console-pane:where(&, & *) { min-width: 0; }
+
     .editor-toolbar:where(&, & *), .console-toolbar:where(&, & *) {
         flex-wrap: wrap;
         gap: 0.6rem;
@@ -9325,53 +9318,17 @@
         word-break: break-word; /* Control de quiebre de palabras */
     }
 
-    .resultado-msg:empty:where(&, & *) { /* Regla de estilo para .resultado-msg:empty */
-        display: none !important; /* Define el tipo de caja/layout */
-    }
-
-    /* Ocultar cajas vacías para evitar bordes neón sin contenido */
+    /* Oculta las cajas de resultado que todavía están vacías. */
+    .resultado-msg:empty:where(&, & *),
     .aprobados:empty:where(&, & *),
     .desaprobados:empty:where(&, & *),
     .error-msg:empty:where(&, & *),
     .resultado:empty:where(&, & *),
     .success-res:empty:where(&, & *),
-    .error-res:empty:where(&, & *) { /* Regla de estilo para .error-res:empty */
+    .error-res:empty:where(&, & *) {
         display: none !important; /* Define el tipo de caja/layout */
     }
 
-    /* ==========================================================================
-       CAJAS INTERNAS DE RESULTADOS (EVITA FONDOS BLANCOS EN TEMA OSCURO JS)
-       ========================================================================== */
-    .sol > ul:where(&, & *),
-    .sol .result:where(&, & *),
-    .sol .resultados:where(&, & *),
-    .sol .respuesta:where(&, & *),
-    #solucion .result:where(&, & *),
-    details.week:where(&, & *),
-    .dia:where(&, & *),
-    .semana-elegida:where(&, & *),
-    .grid-container > div:where(&, & *) { /* Contenedores internos de salida de datos */
-        background: rgba(12, 10, 4, 0.82) !important; /* Fondo oscuro cálido */
-        color: #fefce8 !important; /* Texto claro cálido */
-        border: 1px solid rgba(250, 204, 21, 0.32) !important; /* Borde amarillo JS */
-        border-radius: 12px !important; /* Esquinas redondeadas */
-        padding: 14px 18px !important; /* Relleno cómodo */
-        box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.08), 0 8px 22px rgba(0, 0, 0, 0.4) !important; /* Profundidad */
-    }
-
-    .sol > ul li:where(&, & *),
-    .sol .result p:where(&, & *),
-    #solucion .result p:where(&, & *),
-    .dia *:where(&, & *) { /* Texto interno dentro de resultados */
-        color: #f8fafc !important; /* Legibilidad garantizada */
-        line-height: 1.6; /* Interlineado limpio */
-    }
-
-    .sol .result #msg:where(&, & *),
-    .sol #msg:where(&, & *) { /* Mensaje principal de resolución en ejercicios Junior */
-        color: #fde047 !important; /* Amarillo claro JS para destacar la respuesta */
-        font-weight: 700 !important; /* Negrita */
-    }
 
     /* ==========================================================================
        CAJAS INTERNAS DE RESULTADOS (EVITA FONDOS BLANCOS EN TEMA OSCURO JS)
@@ -9757,6 +9714,22 @@
 
 /* Controles de documentación activados por el selector del centro. */
 :where([data-academy-view~="documentation-template"], [data-academy-view~="documentation"]) {
+    :root:where(&, & *) {
+        --primary: var(--tech-accent, #10b981); /* Aplica el acento elegido por el centro de lectura. */
+        --cyan: var(--tech-docs-secondary, var(--tech-accent-2, #34d399)); /* Conserva el secundario de documentación cuando la paleta lo declara. */
+        --mono: "Fira Code", monospace; /* Mantiene la familia de código y su alternativa local. */
+        --docs-on-primary: var(--tech-on-accent, #070a13); /* Usa el contraste de la paleta en controles seleccionados. */
+    }
+    #readProgress:where(&, & *) {
+        position: fixed; /* Fija el progreso en el borde superior del visor. */
+        top: 0; /* Alinea la barra con el inicio de la ventana. */
+        left: 0; /* El relleno crece desde el primer píxel. */
+        height: 3px; /* Conserva un indicador delgado sobre el contenido. */
+        width: 0%; /* El controlador aplica el porcentaje según la lectura. */
+        background: linear-gradient(90deg, var(--primary), var(--cyan)); /* Comparte la paleta del lector activo. */
+        z-index: 60; /* Superpone el indicador a la barra de navegación. */
+        transition: width 0.1s linear; /* Suaviza las actualizaciones de avance. */
+    }
     .topbar:where(&, & *) {
         gap: 10px 14px !important;
         padding: 10px 20px !important;
@@ -11208,12 +11181,16 @@
 
 
 
-    /* Puente unificado para presentaciones (las reglas de diapositivas) según la tecnología declarada en body[data-tech]. */
+    /* Puente compartido entre las paletas y los componentes del motor clásico. */
+    body[data-tech]:where(&, & *) {
+        --primary: var(--tech-accent, #38bdf8); /* Alimenta la barra de progreso y los controles activos. */
+        --primary-glow: var(--tech-glow, color-mix(in srgb, var(--primary) 35%, transparent)); /* Conserva la intensidad aprobada del resplandor. */
+        --accent: var(--tech-accent-2, #7dd3fc); /* Aplica el tono secundario a textos destacados. */
+        --indigo: var(--tech-deep, var(--primary)); /* Cierra los degradados con el tono profundo de la paleta. */
+    }
+
+    /* Ajustes de superficie que conserva la vista HTML. */
     body[data-tech="html"]:where(&, & *) {
-        --primary: var(--tech-accent, #f97316); /* Naranja principal HTML5 para barra de progreso, acentos y botones. */
-        --primary-glow: rgba(249, 115, 22, 0.35); /* Resplandor naranja suave en controles activos. */
-        --accent: var(--tech-accent-2, #fb923c); /* Naranja claro legible sobre superficies oscuras. */
-        --indigo: #ea580c; /* Cierre cálido de degradados para mantener coherencia cromática HTML. */
         --polish-accent: var(--tech-accent); /* Aplica el naranja a controles y barras de desplazamiento del módulo. */
         --polish-accent-2: var(--tech-accent-2); /* Usa el tono secundario para estados interactivos. */
         --polish-top-glow: color-mix(in srgb, var(--tech-accent) 24%, #0b1120); /* Tiñe el fondo superior sobre la base oscura. */
@@ -11222,47 +11199,19 @@
     }
 
     body[data-tech="html"] .glow-1:where(&, & *) {
-        background: #f97316; /* Halo ambiental superior en naranja HTML. */
+        background: var(--tech-accent); /* Aplica al halo su tono en la paleta activa. */
     }
 
     body[data-tech="html"] .glow-2:where(&, & *) {
-        background: #fb923c; /* Halo ambiental inferior en naranja claro HTML. */
-    }
-
-    body[data-tech="css"]:where(&, & *) {
-        --primary: var(--tech-accent, #38bdf8); /* Azul principal CSS3 para barra de progreso, acentos y botones. */
-        --primary-glow: rgba(56, 189, 248, 0.35); /* Resplandor azul suave en controles activos. */
-        --accent: var(--tech-accent-2, #7dd3fc); /* Azul cielo legible sobre superficies oscuras. */
-        --indigo: #0284c7; /* Azul profundo para cierre de degradados CSS. */
+        background: var(--tech-accent-2); /* Aplica al halo su tono en la paleta activa. */
     }
 
     body[data-tech="css"] .glow-1:where(&, & *) {
-        background: #38bdf8; /* Halo ambiental superior en azul CSS. */
+        background: var(--tech-accent); /* Aplica al halo su tono en la paleta activa. */
     }
 
     body[data-tech="css"] .glow-2:where(&, & *) {
-        background: #0284c7; /* Halo ambiental inferior en azul profundo CSS. */
-    }
-
-    body[data-tech="git"]:where(&, & *) {
-        --primary: var(--tech-accent, #f05032); /* Naranja rojizo Git para presentaciones que declaren data-tech="git". */
-        --primary-glow: rgba(240, 80, 50, 0.35); /* Resplandor coral suave. */
-        --accent: var(--tech-accent-2, #fb923c); /* Acento ámbar cálido legible. */
-        --indigo: #ea580c; /* Cierre de degradado coherente con Git. */
-    }
-
-    body[data-tech="js"]:where(&, & *) {
-        --primary: var(--tech-accent, #facc15); /* Amarillo JavaScript para presentaciones con data-tech="js". */
-        --primary-glow: rgba(250, 204, 21, 0.35); /* Resplandor amarillo suave. */
-        --accent: var(--tech-accent-2, #fde047); /* Amarillo claro legible. */
-        --indigo: #eab308; /* Cierre dorado para degradados. */
-    }
-
-    body[data-tech="node"]:where(&, & *) {
-        --primary: var(--tech-accent, #10b981); /* Verde Node.js para presentaciones con data-tech="node". */
-        --primary-glow: rgba(16, 185, 129, 0.35); /* Resplandor esmeralda suave. */
-        --accent: var(--tech-accent-2, #34d399); /* Verde claro legible. */
-        --indigo: #059669; /* Cierre esmeralda para degradados. */
+        background: var(--tech-deep); /* Aplica al halo su tono en la paleta activa. */
     }
 }
 
@@ -12405,14 +12354,12 @@ html:root:root body.jr-unified .jr-slides-apuntes {
 html:root:root body.jr-unified .jr-slide-btn:disabled {
     cursor: not-allowed; /* Conserva el estado deshabilitado. */
 }
-html:root:root body.jr-unified:is([data-tech], [data-git-module]) :is(.jr-doc-slide, .jr-md-panel) {
+html:root:root body.jr-unified:is([data-tech], [data-git-module]) :is(.jr-doc-slide, .jr-md-panel),
+    html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .academy-practice-header, .git-exercise-header, .academy-card-panel, .git-practice > section, .git-practice > form) {
     background: var(--academy-surface) !important; /* Iguala el fondo de la teoría y documentación integrada. */
     border-color: var(--academy-edge) !important; /* Conserva el borde del tema. */
 }
-html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .academy-practice-header, .git-exercise-header, .academy-card-panel, .git-practice > section, .git-practice > form) {
-    background: var(--academy-surface) !important; /* Igual luminosidad en los paneles principales de aprendizaje. */
-    border-color: var(--academy-edge) !important; /* Aplica el contorno común sin alterar estados de evaluación. */
-}
+
 @media (prefers-reduced-motion: reduce) {
     html:root:root body:is([data-tech], [data-git-module]) {
         animation: none; /* Desactiva el movimiento cuando lo solicita el usuario. */
@@ -12425,6 +12372,9 @@ html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .aca
 :is([data-tech="git"], html:has(body[data-tech="git"])) {
     /* Acento principal naranja rojizo característico de Git. */
     --tech-accent: #f05032;
+    --tech-docs-secondary: #38bdf8; /* Conserva el cian secundario aprobado del lector Git. */
+    --tech-glow: rgba(240, 80, 50, 0.35); /* Define el resplandor de los controles en esta tecnología. */
+    --tech-deep: #ea580c; /* Conserva el tono profundo que cierra los degradados. */
     /* Acento secundario ámbar cálido para degradados y resaltes en texto oscuro. */
     --tech-accent-2: #fb923c;
     /* Tinte translúcido suave para fondos de etiquetas, citas y hover. */
@@ -12441,6 +12391,8 @@ html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .aca
 :is([data-tech="html"], html:has(body[data-tech="html"])) {
     /* Acento principal naranja HTML5. */
     --tech-accent: #f97316;
+    --tech-glow: rgba(249, 115, 22, 0.35); /* Define el resplandor de los controles en esta tecnología. */
+    --tech-deep: #ea580c; /* Conserva el tono profundo que cierra los degradados. */
     /* Acento secundario naranja claro de alto contraste. */
     --tech-accent-2: #fb923c;
     /* Tinte translúcido naranja. */
@@ -12455,6 +12407,9 @@ html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .aca
 :is([data-tech="css"], html:has(body[data-tech="css"])) {
     /* Acento principal azul CSS3. */
     --tech-accent: #38bdf8;
+    --tech-portal-glow: #2583eb; /* Conserva el azul de iluminación de la portada. */
+    --tech-glow: rgba(56, 189, 248, 0.35); /* Define el resplandor de los controles en esta tecnología. */
+    --tech-deep: #0284c7; /* Conserva el tono profundo que cierra los degradados. */
     /* Acento secundario azul cielo claro. */
     --tech-accent-2: #7dd3fc;
     /* Tinte translúcido azul. */
@@ -12469,6 +12424,8 @@ html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .aca
 :is([data-tech="js"], html:has(body[data-tech="js"])) {
     /* Acento principal amarillo JavaScript. */
     --tech-accent: #facc15;
+    --tech-glow: rgba(250, 204, 21, 0.35); /* Define el resplandor de los controles en esta tecnología. */
+    --tech-deep: #eab308; /* Conserva el tono profundo que cierra los degradados. */
     /* Acento secundario amarillo suave. */
     --tech-accent-2: #fde047;
     /* Tinte translúcido amarillo. */
@@ -12483,6 +12440,10 @@ html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .aca
 :is([data-tech="node"], html:has(body[data-tech="node"])) {
     /* Acento principal verde Node.js. */
     --tech-accent: #10b981;
+    --tech-portal-accent: #4ade80; /* Mantiene verde claro el control de Node en el portal. */
+    --tech-portal-glow: #22a35a; /* Conserva el verde de iluminación de la portada. */
+    --tech-glow: rgba(16, 185, 129, 0.35); /* Define el resplandor de los controles en esta tecnología. */
+    --tech-deep: #059669; /* Conserva el tono profundo que cierra los degradados. */
     /* Acento secundario verde esmeralda claro. */
     --tech-accent-2: #34d399;
     /* Tinte translúcido verde. */

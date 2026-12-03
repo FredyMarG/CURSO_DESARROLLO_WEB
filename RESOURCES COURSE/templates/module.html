@@ -28,9 +28,9 @@
       data-course-docs="documentation.html" data-course-docs-data="docs-example.js"
       data-course-doc-file="LECTURA LOCAL.md">
     <!-- Fondo animado estándar -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-grid-pattern"></div>
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
 
     <!-- Barra superior: course-polish.js inyecta aquí los temas y navegación entre módulos -->
     <header class="top-nav">
@@ -203,12 +203,8 @@
         </section>
     </main>
 
-    <div class="bottom-controls">
-        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
-        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
-        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
-    </div>
-    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+    <!-- El motor monta la navegación inferior y el mapa de diapositivas con los controles de la variante. -->
+    <div data-academy-slide-controls="shortcuts"></div>
     <script>
         (function () {
             const mode = document.getElementById('tplSimMode');

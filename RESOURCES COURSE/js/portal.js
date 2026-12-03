@@ -105,18 +105,6 @@ function getTopicIcon(item) {
 // Diccionario que asigna un título legible con su icono oficial a cada categoría del portal
 const courses = window.ACADEMY_PORTAL_REGISTRY.navigation.filter(item => item.group === "courses"); // Conserva el orden de los cursos activos.
 
-// El fondo de la portada refleja solo las tecnologías activas del registro.
-const portalGlowColors = { git: "#f05032", html: "#f97316", css: "#2583eb", js: "#facc15", javascript: "#facc15", node: "#22a35a", nodejs: "#22a35a" }; // Paleta de iluminación por tecnología.
-const activeGlowColors = [...new Set(courses.map(course => portalGlowColors[course.theme || course.id]).filter(Boolean))]; // Conserva el orden y evita repetir halos.
-if (document.documentElement.dataset.academyView === "portal" && activeGlowColors.length) { // Limita el efecto a la portada principal.
-  const glowLayers = activeGlowColors.map((color, index) => { // Distribuye un halo suave por cada tecnología activa.
-    const x = 12 + (76 * index / Math.max(1, activeGlowColors.length - 1)); // Reparte las luces horizontalmente.
-    const y = index % 2 === 0 ? 12 : 88; // Alterna la altura para conservar zonas oscuras.
-    return `radial-gradient(ellipse at ${x}% ${y}%, ${color}33 0%, transparent 58%)`; // Difumina el color sin afectar la lectura.
-  });
-  document.body.style.setProperty("--portal-technology-glows", glowLayers.join(", ")); // Entrega únicamente el fondo a la hoja común.
-}
-
 const titles = {
   ejercicios: "🧪 Ejercicios y evaluaciones", // Encabezado general de prácticas.
   proyectos: "Proyectos Integradores", // Encabezado general del portafolio.
@@ -133,22 +121,33 @@ courses.forEach(course => {
   button.type = "button"; // Evita el envío accidental de formularios.
   button.className = "filter-btn"; // Reutiliza el estilo de los filtros existentes.
   button.dataset.filter = course.id; // Enlaza el botón al identificador del registro.
+  button.dataset.tech = course.theme || course.id; // El curso activa su paleta sin selectores dedicados.
   button.innerHTML = (course.icons || []).map(techBtnIcon).join(""); // Añade las marcas locales del curso.
   button.append(document.createTextNode(course.title)); // Añade el título como texto.
   filterAnchor.after(button); // Mantiene el orden del registro.
   filterAnchor = button; // El siguiente filtro se coloca detrás del actual.
 });
 const filterBtns = document.querySelectorAll(".filter-btn");
+// El fondo toma los colores de los filtros activos en el registro.
+const activeGlowColors = [...new Set(Array.from(filterBtns, button => {
+  if (!button.dataset.tech) return ""; // Las categorías generales no representan una tecnología.
+  const palette = getComputedStyle(button); // Lee los tokens del curso según la misma cascada del filtro.
+  return (palette.getPropertyValue("--tech-portal-glow") || palette.getPropertyValue("--tech-accent")).trim(); // Admite un tono de iluminación propio.
+}).filter(Boolean))]; // Mantiene el orden del registro y evita repetir colores.
+if (activeGlowColors.length) {
+  const glowLayers = activeGlowColors.map((color, index) => {
+    const x = 12 + (76 * index / Math.max(1, activeGlowColors.length - 1)); // Reparte los halos horizontalmente.
+    const y = index % 2 === 0 ? 12 : 88; // Alterna la altura entre tecnologías.
+    const translucent = /^#[\da-f]{6}$/i.test(color) ? color + "33" : `color-mix(in srgb, ${color} 20%, transparent)`; // Conserva la opacidad con cualquier formato de color.
+    return `radial-gradient(ellipse at ${x}% ${y}%, ${translucent} 0%, transparent 58%)`; // Difumina el halo sobre el fondo.
+  });
+  document.body.style.setProperty("--portal-technology-glows", glowLayers.join(", ")); // La hoja aplica la imagen de fondo.
+}
 // Parámetro ?filter= leído de la URL para permitir enlaces directos a un curso
 const urlFilter = new URLSearchParams(window.location.search).get("filter");
 // Filtro activo inicial: valida contra las categorías admitidas o usa "all" por defecto
 let activeFilter = urlFilter && ["all", ...window.ACADEMY_PORTAL_REGISTRY.navigation.map(item => item.id)].includes(urlFilter) ? urlFilter : "all";
 let projectSubFilter = "all"; // La sección Proyectos empieza mostrando todos los cursos.
-
-// Si la URL trajo un filtro válido, sincronizamos el botón activo en la barra de herramientas
-if (activeFilter !== "all") {
-  filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === activeFilter)); // Resalta el filtro recibido por URL
-}
 
 /**
  * Filtra y renderiza dinámicamente las secciones y tarjetas del catálogo en #portalContent.
@@ -221,7 +220,8 @@ function render() {
         const btn = document.createElement("button"); // Botón de subfiltro dentro de Proyectos
         btn.type = "button";
         btn.className = "filter-btn" + (projectSubFilter === opt.id ? " active" : "");
-        btn.dataset.accent = opt.id; // Color de acento de la categoría (lo lee style.css)
+        btn.dataset.accent = opt.id; // Conserva el identificador del subfiltro.
+        if (opt.group === "courses") btn.dataset.tech = opt.theme || opt.id; // Hereda la paleta registrada para el curso.
         btn.innerHTML = (opt.icons || []).map(techBtnIcon).join(""); // Usa las marcas locales declaradas para el curso.
         const label = document.createElement("span"); // Texto visible del botón
         label.textContent = opt.title; // Presenta el título como texto plano.
@@ -509,7 +509,8 @@ function createSidebarCard(item) {
   const btn = document.createElement("button"); // Control nativo accesible por teclado
   btn.type = "button"; // Evita envíos accidentales
   btn.className = "path-step" + (item.miniBadge ? " has-mini-badge" : ""); // Mantiene clase y diseño original
-  btn.dataset.jump = item.id; // Identificador de filtro compatible con style.css
+  btn.dataset.jump = item.id; // Identifica el filtro que activa la tarjeta.
+  if (item.group === "courses") btn.dataset.tech = item.theme || item.id; // Comparte el acento tecnológico con el filtro superior.
   btn.dataset.step = item.step; // Almacena paso para el tooltip contraído
   btn.dataset.title = item.title; // Almacena título para el tooltip contraído
   btn.dataset.desc = item.desc; // Almacena descripción para el tooltip contraído
@@ -674,9 +675,7 @@ topBtn.type = "button"; // Evita que el botón actúe como control de envío de 
 topBtn.className = "portal-top-btn"; // Vincula el botón con sus estilos de posición, apariencia y visibilidad.
 topBtn.setAttribute("aria-label", "Volver arriba"); // Proporciona un nombre accesible que describe la acción.
 topBtn.innerHTML = `${uiIcon("arrowUp")}<span>Subir</span>`; // Icono decorativo + texto visible
-topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" })); // Desplaza la ventana hasta el inicio mediante una transición suave.
-document.body.appendChild(topBtn); // Inserta el botón creado en el documento para hacerlo disponible.
-window.addEventListener("scroll", () => topBtn.classList.toggle("visible", window.scrollY > 420), { passive: true }); // Muestra el botón tras 420 px de desplazamiento; el listener no cancela el scroll.
+mountAcademyScrollTop(topBtn, 420); // Comparte el desplazamiento y conserva el umbral del portal.
 
 // Construye el menú lateral, sincroniza filtro inicial (?filter=...) y renderiza el catálogo
 renderSidebarNavigation(); // Construye las tarjetas del menú desde la configuración central.

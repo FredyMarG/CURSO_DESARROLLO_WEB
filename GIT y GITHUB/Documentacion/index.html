@@ -16,11 +16,12 @@
     <!-- Arranca después de ambos recursos, cuando ya existen docList, docTitle y docContent. -->
     <!-- El índice aporta contenido y rutas al lector Markdown reutilizable. -->
     <script src="../../RESOURCES COURSE/config/courses.js" defer></script>
-    <script src="docs-index.js" defer></script>
     <!-- Ejecuta la selección compartida antes de inicializar el lector. -->
     <script src="../../RESOURCES%20COURSE/js/clipboard.js" defer></script>
     <!-- El analizador compartido se carga antes del controlador de esta vista. -->
     <script src="../../RESOURCES COURSE/js/markdown.js" defer></script>
+    <!-- El lector comparte el comportamiento del botón Subir con el portal. -->
+    <script src="../../RESOURCES%20COURSE/js/scroll-controls.js" defer></script>
     <script src="../../RESOURCES COURSE/js/documentation.js" defer></script>
     <!-- Los rótulos del visor cargan la misma fuente local que el índice del curso antes de los estilos locales. -->
     <link rel="stylesheet" href="../../RESOURCES COURSE/css/academy.css">
@@ -31,7 +32,8 @@
     <!-- El registro declara los centros publicados. El selector resuelve sus rutas desde Resources. -->
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
 </head>
-<body data-tech="git">
+<!-- El registro común aporta las guías y el curso identifica su renderizador de diagramas. -->
+<body data-tech="git" data-course-id="git" data-docs-diagrams="CursoGitDiagrams">
     <!-- La cabecera identifica el visor y ofrece navegación hacia el catálogo general. -->
     <header class="topbar">
         <div class="brand academy-card-heading">

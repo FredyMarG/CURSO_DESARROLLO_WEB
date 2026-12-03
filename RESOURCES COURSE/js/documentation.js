@@ -12,15 +12,26 @@
  * Responsabilidades: Cargar las 13 guías desde `window.DOCS_CONTENT` (`docs-data.js`), convertir Markdown
  * (encabezados, listas, tablas, citas, bloques de código y diagramas Mermaid) a HTML seguro, generar
  * la tabla de contenidos lateral, filtrar guías en tiempo real y habilitar el botón "Copiar".
- * Dependencias: catálogo `ACADEMY_DOCS`, contenido `DOCS_CONTENT`, renderizador opcional
- * `ACADEMY_DOCS_RENDER_DIAGRAMS`, markdown.js, clipboard.js y elementos del visor.
+ * Dependencias: registro de cursos o catálogo explícito `ACADEMY_DOCS`, contenido `DOCS_CONTENT`
+ * y los motores compartidos de Markdown, portapapeles y desplazamiento.
  */
         // Activamos el modo estricto de JavaScript
         "use strict";
 
-        // Catálogo completo de las 13 guías Markdown en orden progresivo de aprendizaje con rutas canónicas hacia cada módulo
-        const DOCS = window.ACADEMY_DOCS; // Catálogo específico del curso, cargado antes del motor compartido.
+        const academyResourcesRoot = new URL('../', document.currentScript.src); // Resuelve recursos locales incluso con file://.
+        const academyRepositoryRoot = new URL('../', academyResourcesRoot); // Resuelve rutas del registro desde la raíz publicada.
+        const docsCourseId = document.body.dataset.courseId; // Identifica el itinerario que aporta las guías.
+        const registeredDocs = docsCourseId && window.ACADEMY_PORTAL_REGISTRY?.resources
+            .filter(item => item.courseId === docsCourseId && item.kind === 'module' && item.docFile) // Selecciona apuntes en orden pedagógico.
+            .map(item => ({
+                file: item.docFile, // Coincide con la clave del paquete Markdown local.
+                title: item.docTitle || item.title, // Conserva el rótulo específico del lector.
+                module: new URL(item.href, academyRepositoryRoot).href, // Vincula con el módulo canónico.
+            }));
+        const DOCS = registeredDocs || window.ACADEMY_DOCS; // Un curso registrado usa rutas actuales, la muestra puede declarar su propio catálogo.
         if (!Array.isArray(DOCS) || !DOCS.length) throw new Error('Catálogo de apuntes vacío');
+        window.ACADEMY_DOCS = DOCS; // Mantiene la API que los lectores anteriores exponían.
+        const renderDocsDiagrams = window[document.body.dataset.docsDiagrams] || window.ACADEMY_DOCS_RENDER_DIAGRAMS; // Usa la extensión pedagógica si la vista la declara.
 
         // Referencias a los elementos principales del DOM
         const docList = document.getElementById("docList"); // Lista lateral de apuntes
@@ -63,7 +74,7 @@
             docContent.innerHTML = html; // Inserta el contenido en el DOM
 
             // Expone las relaciones del diagrama como texto accesible mediante el lector local.
-            window.ACADEMY_DOCS_RENDER_DIAGRAMS?.(docContent); // Permite que el curso represente sus propios diagramas.
+            if (typeof renderDocsDiagrams === 'function') renderDocsDiagrams(docContent); // Permite que el curso represente sus propios diagramas.
 
             // Renderiza todos los enlaces del documento en la tabla de contenido derecha
             tocList.innerHTML = toc
@@ -167,13 +178,11 @@
     if (!topbar || topbar.querySelector('.docs-switcher')) return; // Evalúa condición lógica
 
     // La URL del script identifica la raíz incluso en un subdirectorio de publicación o en file://.
-    const resourcesRoot = new URL('../', document.currentScript.src);
-    const academyRoot = new URL('../', resourcesRoot);
     const courses = window.ACADEMY_PORTAL_REGISTRY?.navigation || []; // El lector puede abrirse sin centros registrados.
     const DOC_CENTERS = courses.filter(course => course.group === 'courses' && course.docs?.href).map(course => ({
         label: course.docs.label || course.title, // La etiqueta breve es opcional.
-        href: new URL(course.docs.href, academyRoot).href, // Conserva rutas con espacios y acentos.
-        icon: course.icons?.[0] ? new URL('assets/icons/' + course.icons[0], resourcesRoot).href : '',
+        href: new URL(course.docs.href, academyRepositoryRoot).href, // Conserva rutas con espacios y acentos.
+        icon: course.icons?.[0] ? new URL('assets/icons/' + course.icons[0], academyResourcesRoot).href : '', // Resuelve la marca del centro desde los recursos comunes.
         theme: course.theme, // El tema puede compartirse entre varios cursos.
     }));
 
@@ -186,25 +195,9 @@
         iconLink.href = activeCenter.icon;
     }
 
-    // Paleta de color acorde a cada tecnología con contraste alto sobre fondo oscuro (#070a13)
-    const THEME_BY_ID = {
-        git:     { primary: '#f05032', secondary: '#38bdf8', onPrimary: '#070a13' }, // Coral Git
-        html:    { primary: '#f97316', secondary: '#fb923c', onPrimary: '#070a13' }, // Naranja HTML
-        css:     { primary: '#38bdf8', secondary: '#7dd3fc', onPrimary: '#070a13' }, // Azul CSS
-        junior:  { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' }, // Amarillo oficial JS
-        mid:     { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' },
-        master:  { primary: '#facc15', secondary: '#fde047', onPrimary: '#070a13' },
-        node:    { primary: '#10b981', secondary: '#34d399', onPrimary: '#070a13' }  // Verde Node.js
-    };
-    const palette = THEME_BY_ID[activeCenter?.theme] || THEME_BY_ID.node; // Conserva el tema de respaldo de la plantilla.
-
-    // Aplica variables CSS de color y fuerza la misma tipografía ('Fira Code') en los números de índice
-    const rootStyle = document.documentElement.style; // Declara e inicializa variable local
-    rootStyle.setProperty('--primary', palette.primary);
-    rootStyle.setProperty('--cyan', palette.secondary);
-    rootStyle.setProperty('--mono', "'Fira Code', monospace");
-
-    rootStyle.setProperty("--docs-on-primary", palette.onPrimary); // Contraste para controles seleccionados.
+    const declaredTheme = activeCenter?.theme || document.body.dataset.tech || 'node'; // El centro, el HTML o la plantilla deciden la tecnología.
+    const theme = ['junior', 'mid', 'master'].includes(declaredTheme) ? 'js' : declaredTheme; // Los nombres históricos comparten la paleta JavaScript.
+    document.documentElement.dataset.tech = theme; // La hoja común resuelve los colores del lector desde la tecnología.
 
     // Construye el contenedor de navegación entre documentaciones
     const nav = document.createElement('nav'); // Declara e inicializa variable local
@@ -230,7 +223,7 @@
     if (!document.getElementById('readProgress')) { // Evalúa condición lógica
         const rp = document.createElement('div'); // Declara e inicializa variable local
         rp.id = 'readProgress';
-        rp.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--primary,#38bdf8),var(--cyan,#10b981));z-index:60;transition:width 0.1s linear;';
+        rp.setAttribute('aria-hidden', 'true'); // La barra visual complementa la navegación por encabezados.
         document.body.prepend(rp);
         window.addEventListener('scroll', () => { // Registra escuchador de evento en el DOM
             const max = document.documentElement.scrollHeight - window.innerHeight; // Declara e inicializa variable local
@@ -395,11 +388,7 @@
         topBtn.id = 'backToTopDocs';
         topBtn.type = 'button';
         topBtn.textContent = '↑ Subir'; // Actualiza texto plano en el DOM
-        topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        document.body.appendChild(topBtn);
-        window.addEventListener('scroll', () => { // Registra escuchador de evento en el DOM
-            topBtn.classList.toggle('visible', window.scrollY > 400);
-        }, { passive: true });
+        mountAcademyScrollTop(topBtn, 400); // Comparte el desplazamiento y conserva el umbral del lector.
     }
 
     // 4. Atajo de teclado ("/" o Ctrl+K) para enfocar #docSearch y Escape para limpiar
