@@ -35,9 +35,9 @@
         <!-- Identifica el requisito y la evidencia que se debe obtener. -->
         <!-- section delimita el enunciado y aria-label proporciona un nombre a la región para localizarla con tecnologías de asistencia. -->
         <section class="git-exercise-intro" aria-label="Enunciado y requisitos">
-        <p><strong>Fundamentos. Estudia antes:</strong> 01–02 y 04.</p>
-        <p><strong>Criterio de aprobación:</strong> Completa las cinco misiones y verifica la rama y el historial resultantes.</p>
-        <p class="sub">Practica snapshots, índice y ramas en un modelo local. La terminal interpreta solo las operaciones documentadas. Usa help para verlas y las flechas para recuperar comandos.</p>
+        <p><strong>Fundamentos. Estudia antes:</strong> 01–02 para el recorrido local; 04 para la misión de ramas y la aprobación completa.</p>
+        <p><strong>Criterio de aprobación:</strong> En M02, inicializa el repositorio, prepara los archivos, crea el primer commit y consulta el historial con git log. La misión de crear y activar otra rama se reserva para M04; vuelve entonces para completar las cinco misiones.</p>
+        <p class="sub">Practica snapshots e índice en M02 y ramas después de M04, en un modelo local. No necesitas programar los archivos de ejemplo. La terminal interpreta solo las operaciones documentadas. Usa help para verlas y las flechas para recuperar comandos.</p>
         </section>
         <!-- actividad.js calcula el porcentaje de misiones verdaderas y ajusta progressFill; el contador textual identifica la misma escala. -->
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -73,7 +73,7 @@
                     <button type="button" class="chip" data-cmd="git status">git status</button>
                     <button type="button" class="chip" data-cmd="git add .">git add .</button>
                     <button type="button" class="chip" data-cmd='git commit -m "feat: portada"'>git commit -m "feat: portada"</button>
-                    <button type="button" class="chip" data-cmd="git switch -c feat/ui">git switch -c feat/ui</button>
+                    <button type="button" class="chip" data-cmd="git switch -c feat/ui">git switch -c feat/ui (M04)</button>
                     <button type="button" class="chip" data-cmd="git log">git log</button>
                 </div>
 
@@ -108,7 +108,7 @@
         <section aria-labelledby="reto-autonomo">
             <h2 id="reto-autonomo">Reto autónomo · Historial y estado real</h2>
             <p><strong>Objetivo:</strong> resolver el caso con Git real en un repositorio temporal, sin modificar el curso.</p>
-            <p>En un repositorio temporal crea dos commits de documentación. Añade un archivo nuevo sin preparar y modifica uno rastreado. Predice status y log.</p>
+            <p>En Git Bash, prepara un repositorio temporal con identidad local ficticia y crea dos commits de documentación. Añade un archivo nuevo sin preparar y modifica uno rastreado. Predice status y log.</p>
             <p><strong>Entrega:</strong> predicción, comandos ejecutados, salida real y explicación. La comprobación es manual y no altera la nota del simulador.</p>
             <!-- details y summary revelan cada ayuda mediante un control nativo; no requieren JavaScript ni cambian la evaluación. -->
             <details>
