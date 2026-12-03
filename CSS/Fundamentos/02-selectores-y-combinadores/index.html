@@ -15,27 +15,102 @@
     <div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div>
     <header class="top-nav">
         <div class="nav-brand"><span class="brand-badge">CSS3 · FUNDAMENTOS · 02</span><div class="brand-title"><span>🎨</span><span>Selectores y combinadores</span></div></div>
-        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 11</div></div>
         <div class="nav-actions"><a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a><span data-academy-slide-actions></span></div></header>
     <main class="presentation-wrapper">
 <section class="slide active" data-slide="1" data-title="Introducción">
             <details class="course-learning-guide"><summary>Qué debes saber y qué practicarás</summary><p><strong>Prerrequisitos:</strong> HTML y los módulos anteriores de CSS.</p><p><strong>Competencia:</strong> Selectores simples, atributos, agrupación y combinadores.</p><p><strong>Práctica asociada:</strong> <a href="../../Documentacion/index.html">Guía de CSS</a> · <a href="../../Ejercicios/index.html">Ejercicios por nivel</a>.</p></details>
-<div class="hero-slide"><div class="hero-badges"><span class="badge badge-emerald">Módulo 02 · Fundamentos</span><span class="badge badge-cyan">CSS3</span></div><h1 class="hero-title"><span class="gradient-text">Selectores y combinadores</span></h1><p class="hero-subtitle">Selectores simples, atributos, agrupación y combinadores.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><div class="hero-card-icon">📘</div><h3>Conceptos</h3><p>Estudia la sintaxis y los ejemplos.</p></div><div class="hero-card" data-jump="3"><div class="hero-card-icon">🎯</div><h3>Aplicación</h3><p>Analiza las reglas paso a paso.</p></div></div><div class="glass-card"><p>Aprende a distinguir clases, identificadores, atributos y relaciones entre elementos.</p></div></div></section>
-<section class="slide" data-slide="2" data-title="Selectores simples"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 2</span><h2 class="slide-title">Tipo, clase, ID y atributo</h2></div><div class="glass-card"><p><code>p</code>, <code>.aviso</code>, <code>#principal</code> y <code>[required]</code> seleccionan según características diferentes.</p></div></section>
-<section class="slide" data-slide="3" data-title="Combinadores"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 3</span><h2 class="slide-title">Descendiente e hijo directo</h2></div><div class="glass-card"><p><code>nav a</code> incluye enlaces anidados; <code>nav &gt; a</code> solo los hijos directos.</p></div></section>
-<section class="slide" data-slide="4" data-title="Hermanos"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 4</span><h2 class="slide-title">Adyacente y general</h2></div><div class="glass-card"><p><code>h2 + p</code> selecciona el hermano inmediato; <code>h2 ~ p</code> todos los párrafos hermanos posteriores.</p></div></section>
-<section class="slide" data-slide="5" data-title="Agrupación"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 5</span><h2 class="slide-title">Listas y selectores compuestos</h2></div><div class="glass-card"><p><code>h1, h2</code> agrupa alternativas. <code>p.aviso</code> exige ambas condiciones.</p></div></section>
-<section class="slide" data-slide="6" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 6</span><h2 class="slide-title">Comprueba tu selección</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">Reiniciar Quiz</button></div><div class="quiz-question" data-answer="b" data-ok="Correcto: solo hijos directos." data-err="Revisa la diferencia entre descendiente e hijo."><div class="quiz-q-title">¿Qué selector excluye los enlaces anidados dentro de un div?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">nav a</button><button class="quiz-option" data-opt="b">nav &gt; a</button></div><div class="quiz-feedback"></div></div></div></div></section>
-<section class="slide" data-slide="7" data-title="Laboratorio" data-lab="true"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 7</span><h2 class="slide-title">Experimenta con combinadores</h2></div><div class="glass-card"><div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;style&gt;
-nav a { color: #075985; } /* Ambos enlaces. */
-nav &gt; a { font-weight: bold; } /* Solo hijo directo. */
+<div class="hero-slide"><div class="hero-badges"><span class="badge badge-emerald">Módulo 02 · Fundamentos</span><span class="badge badge-cyan">CSS3</span></div><h1 class="hero-title"><span class="gradient-text">Selectores y combinadores</span></h1><p class="hero-subtitle">Selectores simples, atributos, agrupación y combinadores.</p><div class="hero-grid"><div class="hero-card" data-jump="2"><div class="hero-card-icon">📘</div><h3>Conceptos</h3><p>Estudia la sintaxis y los ejemplos.</p></div><div class="hero-card" data-jump="5"><div class="hero-card-icon">🎯</div><h3>Aplicación</h3><p>Analiza las reglas paso a paso.</p></div></div><div class="glass-card"><p>Aprende a distinguir clases, identificadores, atributos y relaciones entre elementos.</p></div></div></section>
+<section class="slide" data-slide="2" data-title="Anatomía de un selector">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · CONCEPTO</span><h2 class="slide-title">Anatomía de un selector</h2></div>
+<div class="glass-card"><p>Un selector es un patrón que identifica elementos del árbol HTML. El navegador compara el patrón con cada elemento y aplica las declaraciones a los que coinciden.</p><pre class="code-block"><code>.aviso {
+  color: #075985; /* Cambia el color del texto de los elementos con clase aviso. */
+}</code></pre><ul><li><strong>Selector:</strong> .aviso determina qué elementos reciben la regla.</li><li><strong>Declaración:</strong> color: #075985 determina qué cambia.</li><li><strong>Coincidencia:</strong> depende del HTML, no del aspecto visual.</li></ul></div>
+</section>
+
+<section class="slide" data-slide="3" data-title="Tipo, clase, ID y selector universal">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · SELECTORES SIMPLES</span><h2 class="slide-title">Tipo, clase, ID y selector universal</h2></div>
+<div class="glass-card"><table class="compare-table"><thead><tr><th>Selector</th><th>Coincidencia</th><th>Uso</th></tr></thead><tbody><tr><td><code>p</code></td><td>Todos los párrafos</td><td>Estilo base</td></tr><tr><td><code>.aviso</code></td><td>Elementos con esa clase</td><td>Componentes reutilizables</td></tr><tr><td><code>#principal</code></td><td>Elemento con ese ID</td><td>Identificador único</td></tr><tr><td><code>*</code></td><td>Todos los elementos</td><td>Normalización controlada</td></tr></tbody></table><pre class="code-block"><code>p { color: #334155; } /* Selecciona los párrafos. */
+.aviso { font-weight: bold; } /* Resalta elementos con la clase. */
+#principal { padding: 1rem; } /* Añade espacio al elemento identificado. */</code></pre><div class="tip-box good">Usa clases reutilizables para componentes. No repitas un ID en el mismo documento.</div></div>
+</section>
+
+<section class="slide" data-slide="4" data-title="Selectores de atributo">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · ATRIBUTOS</span><h2 class="slide-title">Selectores de atributo</h2></div>
+<div class="glass-card"><p>Seleccionan elementos según la presencia o el valor de atributos HTML. No necesitan añadir una clase artificial.</p><pre class="code-block"><code>input[required] { border: 2px solid #075985; } /* Campo obligatorio. */
+input[type=&quot;email&quot;] { width: 100%; } /* Campo de correo. */
+a[href^=&quot;https://&quot;] { font-weight: bold; } /* Enlace HTTPS. */
+a[href$=&quot;.pdf&quot;] { text-decoration: underline; } /* Enlace a PDF. */</code></pre><ul><li><code>[attr]</code>: presencia.</li><li><code>[attr="valor"]</code>: valor exacto.</li><li><code>^=</code>: comienza; <code>$=</code>: termina; <code>*=</code>: contiene una subcadena.</li><li><code>~=</code>: contiene una palabra completa.</li></ul></div>
+</section>
+
+<section class="slide" data-slide="5" data-title="Descendiente e hijo directo">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · COMBINADORES</span><h2 class="slide-title">Descendiente e hijo directo</h2></div>
+<div class="glass-card"><p>La relación depende del árbol DOM. Un espacio permite cualquier profundidad; el símbolo <code>&gt;</code> exige que el elemento sea hijo inmediato.</p><pre class="code-block"><code>nav
+├── a (Inicio: hijo directo y descendiente)
+└── div
+    └── a (Contacto: descendiente, no hijo directo)</code></pre><pre class="code-block"><code>nav a { color: #075985; } /* Selecciona Inicio y Contacto. */
+nav &gt; a { font-weight: bold; } /* Solo Inicio. */</code></pre><table class="compare-table"><thead><tr><th>Selector</th><th>Inicio</th><th>Contacto</th></tr></thead><tbody><tr><td>nav a</td><td>Sí</td><td>Sí</td></tr><tr><td>nav &gt; a</td><td>Sí</td><td>No</td></tr></tbody></table><div class="tip-box good">Inspecciona el enlace Contacto en DevTools: su padre inmediato es div, no nav.</div></div>
+</section>
+
+<section class="slide" data-slide="6" data-title="Hermanos adyacentes y generales">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · RELACIONES</span><h2 class="slide-title">Hermanos adyacentes y generales</h2></div>
+<div class="glass-card"><p>Dos elementos son hermanos cuando comparten el mismo padre. Ambos combinadores buscan elementos posteriores, nunca anteriores.</p><pre class="code-block"><code>&lt;section&gt;
+  &lt;h2&gt;Noticias&lt;/h2&gt;
+  &lt;p&gt;Primera noticia&lt;/p&gt;
+  &lt;p&gt;Segunda noticia&lt;/p&gt;
+&lt;/section&gt;</code></pre><pre class="code-block"><code>h2 + p { font-weight: bold; } /* Solo la primera noticia. */
+h2 ~ p { padding: 8px; } /* Ambas noticias. */</code></pre><p>Si insertas un div inmediatamente después de h2, <code>h2 + p</code> deja de coincidir; <code>h2 ~ p</code> todavía encuentra los párrafos posteriores.</p></div>
+</section>
+
+<section class="slide" data-slide="7" data-title="Listas y selectores compuestos">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · AGRUPACIÓN</span><h2 class="slide-title">Listas y selectores compuestos</h2></div>
+<div class="glass-card"><pre class="code-block"><code>h1, h2 { color: #075985; } /* Alternativas: uno u otro. */
+p.aviso { font-weight: bold; } /* Párrafo que tiene clase aviso. */
+.aviso.destacado { padding: 1rem; } /* Elemento con ambas clases. */
+.aviso .destacado { color: #075985; } /* Descendiente de aviso. */</code></pre><p>La coma significa alternativas. Un selector compuesto sin espacio exige todas sus condiciones en el mismo elemento. El espacio cambia la relación a descendencia.</p><div class="tip-box bad">Error frecuente: escribir <code>p .aviso</code> cuando se desea seleccionar el propio párrafo con clase aviso.</div></div>
+</section>
+
+<section class="slide" data-slide="8" data-title="Depuración y buenas prácticas">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · DEVTOOLS</span><h2 class="slide-title">Depuración y buenas prácticas</h2></div>
+<div class="glass-card"><ol><li>Identifica el elemento en la pestaña Elements.</li><li>Comprueba su etiqueta, clases, atributos y padre.</li><li>Predice los elementos que coincidirán con la regla.</li><li>Escribe un selector limitado al componente.</li><li>Revisa las reglas activas en Styles y el valor final en Computed.</li></ol><p>Si dos reglas coinciden, no supongas que la última gana siempre. La cascada y especificidad se estudian en M03.</p><div class="tip-box good">Evita selectores demasiado dependientes de una estructura profunda. Prefiere una clase que describa el componente.</div></div>
+</section>
+
+<section class="slide" data-slide="9" data-title="Laboratorio: predice, modifica y comprueba" data-lab="true">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span><h2 class="slide-title">Laboratorio: predice, modifica y comprueba</h2></div>
+<div class="glass-card"><p>Antes de ejecutar, predice qué enlaces aparecerán en negrita y qué párrafo tendrá borde. Cambia una regla a la vez y compara el resultado.</p><div class="lab-panel"><div class="lab-split"><textarea id="labEditor" class="lab-editor" aria-label="Editor HTML y CSS" spellcheck="false">&lt;style&gt;
+/* Fondo y contraste exclusivos de la vista previa. */
+body { background: #f8fafc; color: #0f172a; padding: 16px; }
+nav a { color: #075985; } /* Ambos enlaces descendientes. */
+nav &gt; a { font-weight: bold; } /* Solo el hijo directo. */
+h2 + p { border-left: 4px solid #075985; } /* Primer párrafo. */
+h2 ~ p { padding: 8px; } /* Todos los párrafos posteriores. */
 &lt;/style&gt;
-&lt;nav&gt;&lt;a href='#a'&gt;Inicio&lt;/a&gt;&lt;div&gt;&lt;a href='#b'&gt;Contacto&lt;/a&gt;&lt;/div&gt;&lt;/nav&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
-nav a { color: #075985; } /* Ambos enlaces. */
-nav &gt; a { font-weight: bold; } /* Solo hijo directo. */
-&lt;/style&gt;
-&lt;nav&gt;&lt;a href='#a'&gt;Inicio&lt;/a&gt;&lt;div&gt;&lt;a href='#b'&gt;Contacto&lt;/a&gt;&lt;/div&gt;&lt;/nav&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div></div></section>
-<section class="slide" data-slide="8" data-title="Recursos"><div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 8</span><h2 class="slide-title">Practica y comprueba</h2></div><div class="glass-card"><p>Realiza el laboratorio con dos archivos descrito en la guía. El siguiente módulo explicará la cascada.</p><a class="file-card" href="../../Documentacion/index.html">Documentación CSS</a></div></section>
+&lt;nav&gt;
+  &lt;a href=&quot;#inicio&quot;&gt;Inicio&lt;/a&gt;
+  &lt;div&gt;&lt;a href=&quot;#contacto&quot;&gt;Contacto&lt;/a&gt;&lt;/div&gt;
+&lt;/nav&gt;
+&lt;section id=&quot;inicio&quot;&gt;
+  &lt;h2&gt;Noticias&lt;/h2&gt;
+  &lt;p&gt;Primera noticia&lt;/p&gt;
+  &lt;p&gt;Segunda noticia&lt;/p&gt;
+&lt;/section&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa de combinadores" sandbox referrerpolicy="no-referrer"></iframe></div></div><h3>Retos progresivos</h3><ol><li>Cambia nav &gt; a por nav a. Comprueba que ambos enlaces aparecen en negrita.</li><li>Inserta un div entre h2 y el primer párrafo. Identifica qué selector deja de coincidir.</li><li>Añade una clase aviso a la segunda noticia y selecciona únicamente p.aviso.</li></ol><details><summary>Solución y comprobación</summary><p>En el primer reto ambos enlaces son descendientes. En el segundo, el div rompe la adyacencia, no la relación de hermanos posteriores. En el tercero, p.aviso selecciona el párrafo con la clase; añade una declaración como color: #991b1b.</p></details><p>Repite el laboratorio con index.html y style.css separados en VS Code. Inspecciona las reglas aplicadas con DevTools.</p></div>
+</section>
+
+<section class="slide" data-slide="10" data-title="Comprueba lo aprendido">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+<div class="glass-card quiz-box quiz-container"><div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="b" data-ok="Correcto. El punto identifica una clase." data-err="El punto identifica una clase."><div class="quiz-q-title">1. ¿Qué selector identifica una clase reutilizable?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">#aviso</button><button type="button" class="quiz-option" data-opt="b">.aviso</button><button type="button" class="quiz-option" data-opt="c">aviso</button></div><div class="quiz-feedback" role="status"></div></div>
+<div class="quiz-question" data-answer="b" data-ok="Correcto. El combinador &gt; exige un padre inmediato." data-err="El combinador &gt; exige un padre inmediato."><div class="quiz-q-title">2. ¿Qué selector exige un hijo inmediato de nav?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">nav a</button><button type="button" class="quiz-option" data-opt="b">nav &gt; a</button><button type="button" class="quiz-option" data-opt="c">nav + a</button></div><div class="quiz-feedback" role="status"></div></div>
+<div class="quiz-question" data-answer="b" data-ok="Correcto. El signo + exige adyacencia y el mismo padre." data-err="El signo + exige adyacencia y el mismo padre."><div class="quiz-q-title">3. ¿Qué selecciona h2 + p?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Todos los párrafos</button><button type="button" class="quiz-option" data-opt="b">El párrafo hermano inmediatamente posterior</button><button type="button" class="quiz-option" data-opt="c">El padre de h2</button></div><div class="quiz-feedback" role="status"></div></div>
+<div class="quiz-question" data-answer="b" data-ok="Correcto. Sin espacio, ambas condiciones se aplican al mismo elemento." data-err="Sin espacio, ambas condiciones se aplican al mismo elemento."><div class="quiz-q-title">4. ¿Qué significa p.aviso?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Un aviso dentro de p</button><button type="button" class="quiz-option" data-opt="b">Un párrafo con clase aviso</button><button type="button" class="quiz-option" data-opt="c">Cualquier elemento aviso</button></div><div class="quiz-feedback" role="status"></div></div>
+<div class="quiz-question" data-answer="b" data-ok="Correcto. Los corchetes comprueban atributos." data-err="Los corchetes comprueban atributos."><div class="quiz-q-title">5. ¿Qué selector comprueba la presencia de required?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">.required</button><button type="button" class="quiz-option" data-opt="b">[required]</button><button type="button" class="quiz-option" data-opt="c">#required</button></div><div class="quiz-feedback" role="status"></div></div>
+<div class="quiz-question" data-answer="b" data-ok="Correcto. La coma separa alternativas." data-err="La coma separa alternativas."><div class="quiz-q-title">6. ¿Qué selecciona h1, h2?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Solo h2 dentro de h1</button><button type="button" class="quiz-option" data-opt="b">Ambos tipos de encabezado</button><button type="button" class="quiz-option" data-opt="c">Solo elementos con ambas etiquetas</button></div><div class="quiz-feedback" role="status"></div></div>
+<div class="quiz-question" data-answer="b" data-ok="Correcto. El combinador ~ no exige adyacencia; sí el mismo padre." data-err="El combinador ~ no exige adyacencia; sí el mismo padre."><div class="quiz-q-title">7. Si un div separa h2 y p, ¿qué selector puede seguir coincidiendo?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">h2 + p</button><button type="button" class="quiz-option" data-opt="b">h2 ~ p</button><button type="button" class="quiz-option" data-opt="c">h2 &gt; p</button></div><div class="quiz-feedback" role="status"></div></div></div>
+</section>
+
+<section class="slide" data-slide="11" data-title="Resumen y siguiente módulo">
+<div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · CIERRE</span><h2 class="slide-title">Resumen y siguiente módulo</h2></div>
+<div class="glass-card"><ul><li>Tipo, clase, ID y atributo seleccionan por características del elemento.</li><li>Espacio, &gt;, + y ~ expresan relaciones en el DOM.</li><li>La coma agrupa alternativas; un selector compuesto exige varias condiciones.</li></ul><p>Continúa cuando puedas predecir coincidencias sin ejecutar el código.</p><p><a class="nav-btn" href="../../Documentacion/index.html?doc=02-selectores-y-combinadores.md">Consultar guía completa</a> <a class="nav-btn" href="../03-cascada-especificidad-herencia/index.html">Módulo 03: Cascada y especificidad</a></p></div>
+</section>
 </main>
     <!-- El motor compartido monta la barra inferior y el mapa de diapositivas. -->
     <div data-academy-slide-controls="dots"></div>
