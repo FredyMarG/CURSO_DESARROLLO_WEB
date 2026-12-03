@@ -256,3 +256,12 @@ test('CSS: 24 módulos canónicos, apuntes offline y actividades iniciales regis
     }
     assert.equal(registry.activitySequences.css.laboratories.items.length >= 3, true);
 });
+
+
+test('La plantilla no genera una consola de navegación y CSS ordena simuladores por módulo', () => {
+    const engine = read(path.join(root, 'RESOURCES COURSE/js/academy.js'));
+    assert.doesNotMatch(engine, /jrConsoleLog|jrClearLog|jr-console-panel/);
+    const labs = read(path.join(root, 'CSS/Laboratorios/index.html'));
+    const order = ['lab-especificidad', 'lab-caja', 'lab-flex'].map(id => labs.indexOf('id="' + id + '"'));
+    assert.ok(order.every((position, index) => position >= 0 && (!index || position > order[index - 1])));
+});

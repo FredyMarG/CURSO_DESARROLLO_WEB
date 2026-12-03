@@ -4063,41 +4063,6 @@
     .challenge-feedback.ok:where(&, & *) { background: rgba(0, 255, 136, 0.12); border: 1px solid #00ff88; color: #00ff88; box-shadow: 0 0 14px rgba(0, 255, 136, 0.22); }
     .challenge-feedback.err:where(&, & *) { background: rgba(255, 51, 88, 0.12); border: 1px solid #ff3358; color: #ff3358; box-shadow: 0 0 14px rgba(255, 51, 88, 0.22); }
 
-    /* Panel de Consola en Vivo idéntico a Junior Level */
-    .jr-console-panel:where(&, & *) { /* Regla de estilo para .jr-console-panel */
-        background: var(--surface); /* Fondo o degradado */
-        border: 1px solid var(--border); /* Borde del contenedor */
-        border-radius: var(--radius); /* Redondeo de esquinas */
-        padding: 1.25rem 1.4rem; /* Relleno interior */
-    }
-
-    .jr-console-header:where(&, & *) { /* Regla de estilo para .jr-console-header */
-        display: flex; /* Define el tipo de caja/layout */
-        justify-content: space-between; /* Alineación en el eje principal */
-        align-items: center; /* Alineación en el eje cruzado */
-        margin-bottom: 0.75rem; /* Margen exterior inferior */
-    }
-
-    .jr-console-header h2:where(&, & *) { font-size: 1rem; color: #fff; }
-
-    .jr-console-log:where(&, & *) { /* Regla de estilo para .jr-console-log */
-        background: #020617; /* Fondo o degradado */
-        border: 1px solid var(--border); /* Borde del contenedor */
-        border-radius: 8px; /* Redondeo de esquinas */
-        padding: 0.85rem; /* Relleno interior */
-        font-family: "Fira Code", monospace; /* Familia tipográfica */
-        font-size: 0.82rem; /* Tamaño de fuente */
-        max-height: 190px; /* Alto máximo permitido */
-        overflow-y: auto; /* Control de desbordamiento vertical */
-        display: flex; /* Define el tipo de caja/layout */
-        flex-direction: column; /* Dirección del eje principal flex */
-        gap: 0.35rem; /* Separación entre filas y columnas */
-    }
-
-    .jr-log-line:where(&, & *) { color: #cbd5e1; }
-    .jr-log-line.ok:where(&, & *) { color: #00ff88; }
-    .jr-log-line.err:where(&, & *) { color: #ff3358; }
-
     @media (max-width: 720px) { /* Regla responsiva según tamaño de pantalla */
         .theme-dots:where(&, & *) { display: none; }
         .jr-main-grid:where(&, & *) { grid-template-columns: 1fr; }
@@ -7351,14 +7316,14 @@
         margin-top: 14px; /* Separa del formulario o actividad. */
     }
 
-    :is(.hc-hints-list, .academy-hints-list) details:where(&, & *) {
+    :is(.hc-hints-list, .academy-hints-list, .academy-card-panel) details:where(&, & *) {
         border: 1px solid rgba(255, 255, 255, 0.14); /* Borde discreto. */
         border-radius: 10px; /* Esquinas redondeadas. */
         padding: 10px 14px; /* Relleno interior. */
         background: rgba(7, 10, 19, 0.65); /* Fondo oscuro para diferenciar ayudas. */
     }
 
-    :is(.hc-hints-list, .academy-hints-list) summary:where(&, & *) {
+    :is(.hc-hints-list, .academy-hints-list, .academy-card-panel) summary:where(&, & *) {
         cursor: pointer; /* Indica interactividad. */
         font-weight: 600; /* Destaca el título del nivel de pista o solucionario. */
         color: #f8fafc; /* Alto contraste. */
@@ -12533,3 +12498,13 @@ html:root:root body[data-tech="css"].jr-unified .jr-card :is(.quiz-toolbar, .qui
 [data-tech="js"] .academy-js-simulator button { cursor: pointer; }
 [data-tech="js"] .academy-js-simulator :is(pre, .output, .console-log) { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; border: 1px solid var(--tech-accent-border, #8b7526); border-radius: .5rem; }
 [data-tech="js"] .academy-js-simulator .console-panel { margin-top: 1rem; }
+
+/* Notas y aclaraciones de prácticas: componente compartido, no un tema local. */
+html:root:root body .academy-practice .academy-card-panel details {
+    margin-block: .75rem; /* Separa las aclaraciones del texto principal. */
+    border-color: var(--tech-accent-border); /* Mantiene la identidad tecnológica. */
+}
+html:root:root body .academy-practice .academy-card-panel summary:focus-visible {
+    outline: 2px solid var(--tech-accent); /* Foco de teclado visible. */
+    outline-offset: 3px; /* Separa el foco del texto. */
+}

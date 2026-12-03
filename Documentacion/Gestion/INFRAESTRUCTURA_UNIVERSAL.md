@@ -62,3 +62,8 @@ Aplicar las vistas existentes de Git y HTML sin introducir variantes por curso. 
 - Preservar el contenido original hasta comprobar equivalencia, luego retirar copias históricas y referencias. La migración de código no equivale a aprobación visual o pedagógica. Documentar evidencia y pendientes reales en AUDITORIAS.md, ESTADO.md y TAREAS.md.
 
 JavaScript y Node.js están en migración; no se declaran aprobados. Se conservarán los tres niveles originales hasta verificar las nuevas rutas, y se corregirán los problemas de CI antes de cerrar la fase.
+
+
+### Navegación sin consola decorativa y progresión curricular
+
+Se retira del motor universal el registro visible de navegación (jr-console-panel), no las terminales o salidas necesarias para una actividad de programación. No se debe volver a generar una consola por defecto en ningún curso. Las notas y aclaraciones plegables reutilizan el estilo de ayudas de academy.css. Cada ejercicio o laboratorio se asocia con los módulos previos mediante moduleNumbers y los prerrequisitos del catálogo; la numeración de actividades no sustituye los números de módulo. Los simuladores complementarios de CSS se presentan en orden M03, M05, M11. Pendiente completar prácticas independientes de los módulos faltantes, revisar clamp() de M15 respecto de E07, y comprobar visualmente los apartados de notas y la paridad de los cinco cursos.

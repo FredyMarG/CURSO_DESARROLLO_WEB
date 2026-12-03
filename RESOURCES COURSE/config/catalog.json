@@ -1993,7 +1993,10 @@
       "css",
       "Box Model y Especificidad CSS"
     ],
-    "prerequisites": [],
+    "prerequisites": [
+      "css-doc-03",
+      "css-doc-05"
+    ],
     "difficulty": "Básico",
     "duration": "20 min",
     "offline": true,
@@ -2009,7 +2012,9 @@
       "css",
       "Position y Z-Index"
     ],
-    "prerequisites": [],
+    "prerequisites": [
+      "css-doc-09"
+    ],
     "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
@@ -2025,7 +2030,10 @@
       "css",
       "Reto Flexbox y Grid"
     ],
-    "prerequisites": [],
+    "prerequisites": [
+      "css-doc-11",
+      "css-doc-12"
+    ],
     "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
@@ -2041,7 +2049,9 @@
       "css",
       "Responsive Media y Clamp"
     ],
-    "prerequisites": [],
+    "prerequisites": [
+      "css-doc-14"
+    ],
     "difficulty": "Intermedio",
     "duration": "20 min",
     "offline": true,
@@ -2057,7 +2067,9 @@
       "css",
       "Variables CSS y Modo Oscuro"
     ],
-    "prerequisites": [],
+    "prerequisites": [
+      "css-doc-15"
+    ],
     "difficulty": "Avanzado",
     "duration": "20 min",
     "offline": true,
@@ -2073,7 +2085,9 @@
       "css",
       "Transiciones y Keyframes"
     ],
-    "prerequisites": [],
+    "prerequisites": [
+      "css-doc-17"
+    ],
     "difficulty": "Avanzado",
     "duration": "20 min",
     "offline": true,
@@ -2089,7 +2103,10 @@
       "css",
       "Container Queries y :has()"
     ],
-    "prerequisites": [],
+    "prerequisites": [
+      "css-doc-19",
+      "css-doc-20"
+    ],
     "difficulty": "Avanzado",
     "duration": "20 min",
     "offline": true,

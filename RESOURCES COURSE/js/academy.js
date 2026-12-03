@@ -1417,8 +1417,8 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             if (!fixedGitTheme && !body.dataset.courseProgressKey) return false; // Graba solo para módulos registrados.
             return window.AcademySlides?.recordReading(complete) ?? false; // Comparte la persistencia del motor de diapositivas.
         }
-        prevBtn.addEventListener('click', () => { showSlide(cur - 1); recordReading(); logConsole(`⬅ Diapositiva ${cur + 1}/${panes.length}`); });
-        nextBtn.addEventListener('click', () => { showSlide(cur + 1); recordReading(); logConsole(`➡ Diapositiva ${cur + 1}/${panes.length}`); });
+        prevBtn.addEventListener('click', () => { showSlide(cur - 1); recordReading(); });
+        nextBtn.addEventListener('click', () => { showSlide(cur + 1); recordReading(); });
         showSlide(0);
 
         // Visor integrado de la guía Markdown (.md) del módulo dentro de las diapositivas
@@ -1493,7 +1493,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                     mdToc.appendChild(btn);
                 });
                 mdLoaded = true;
-                logConsole(`📖 Guía teórica "${key}" cargada dentro de las diapositivas`, 'ok');
+
             } catch {
                 const link = document.createElement('a');
                 link.href = meta.docsHref;
@@ -1531,33 +1531,6 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     shell.appendChild(mainGrid);
 
-    // 5. Consola en Vivo (.jr-console-panel)
-    const consolePanel = document.createElement('section'); // Declara e inicializa variable local
-    consolePanel.className = 'jr-console-panel';
-    consolePanel.innerHTML = `
-        <div class="jr-console-header">
-            <h2>Registro de Consola en Vivo (también en DevTools)</h2>
-            <button type="button" class="jr-slide-btn" id="jrClearLog">Limpiar</button>
-        </div>
-        <div class="jr-console-log" id="jrConsoleLog"></div>
-    `;
-    // CSS enseña estilos, no necesita una consola de navegación visible.
-    if (tech !== 'css') shell.appendChild(consolePanel);
-
-    const logBox = consolePanel.querySelector('#jrConsoleLog'); // Declara e inicializa variable local
-    function logConsole(msg, type = '') { // Define función reutilizable
-        if (!logBox) return; // Evalúa condición lógica
-        const line = document.createElement('div'); // Declara e inicializa variable local
-        line.className = `jr-log-line ${type}`.trim();
-        const hora = new Date().toLocaleTimeString(); // Declara e inicializa variable local
-        line.textContent = `[${hora}] ${msg}`; // Actualiza contenido en el DOM
-        logBox.appendChild(line);
-        logBox.scrollTop = logBox.scrollHeight;
-    }
-    consolePanel.querySelector('#jrClearLog').addEventListener('click', () => { // Registra escuchador de evento en el DOM
-        logBox.innerHTML = ''; // Actualiza contenido en el DOM
-    });
-
     // Repite la navegación central al final de la lección sin duplicar los enlaces.
     if (currentModule) { // Solo los módulos registrados tienen navegación inferior.
         const { nav: bottomModNav, group: bottomLinks } = createAcademyDock(currentModule.title || topicFolder, 'Navegación entre módulos', true); // Reutiliza la cápsula universal.
@@ -1577,7 +1550,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     document.body.classList.add('jr-unified');
     document.body.prepend(shell);
-    logConsole(`🚀 Módulo "${topicFolder}" cargado con estructura compartida.`, 'ok');
+
 })();
 
 
