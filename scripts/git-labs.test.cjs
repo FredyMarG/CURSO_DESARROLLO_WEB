@@ -886,3 +886,53 @@ test('E16 y E20: contrasta comandos equivalentes y separa tres contenidos de una
     assert.match(git(repo, 'diff'), /\+TIMEOUT=30/);
     git(repo, 'fsck');
 });
+
+// M02: comprueba los casos nuevos contra Git real en repositorios aislados.
+test('M02: AM, MM, eliminación, ignorados y tres instantáneas', t => {
+    const {repo,git,file,commit} = lab(t); // Usa configuración ficticia y limpieza controlada.
+    commit(repo,'base.txt','V1'); // Registra una primera instantánea.
+    commit(repo,'eliminado.txt','original'); // Registra la ruta que se eliminará.
+    file(repo,'base.txt','V2'); // Edita la versión rastreada.
+    git(repo,'add','--','base.txt'); // Prepara V2.
+    file(repo,'base.txt','V3'); // Conserva V3 únicamente en disco.
+    file(repo,'nuevo.txt','A'); // Crea una ruta nueva.
+    git(repo,'add','--','nuevo.txt'); // Prepara su versión inicial.
+    file(repo,'nuevo.txt','B'); // Edita nuevamente tras preparar.
+    fs.unlinkSync(path.join(repo,'eliminado.txt')); // Elimina exclusivamente la ruta ficticia.
+    file(repo,'.gitignore','*.log'); // Excluye los registros nuevos.
+    file(repo,'borrador.log','ficticio'); // Crea un registro ignorado.
+    const status = git(repo,'status','--short','--ignored'); // Inspecciona los dos ámbitos.
+    for (const expected of ['MM base.txt','AM nuevo.txt',' D eliminado.txt','?? .gitignore','!! borrador.log']) assert.ok(status.includes(expected),status);
+    assert.equal(git(repo,'show',':base.txt'),'V2'); // Comprueba el índice.
+    assert.equal(git(repo,'show','HEAD:base.txt'),'V1'); // Comprueba el historial.
+    assert.equal(fs.readFileSync(path.join(repo,'base.txt'),'utf8'),'V3\n'); // Comprueba el disco.
+    git(repo,'add','--','eliminado.txt'); // Prepara la eliminación.
+    assert.match(git(repo,'diff','--staged','--name-status'),/D\teliminado\.txt/); // Verifica el cambio de ámbito.
+});
+test('P09: tres commits independientes y borrador excluido', t => {
+    const {repo,git,file} = lab(t); // Prepara un proyecto de documentación temporal.
+    file(repo,'README.md','Manual'); file(repo,'instalacion.txt','Instalación'); file(repo,'.gitignore','*.tmp'); file(repo,'notas.tmp','ficticio'); // Crea los cuatro recursos.
+    git(repo,'add','--','README.md','instalacion.txt','.gitignore'); git(repo,'commit','-m','docs: inicia manual'); // Confirma la base.
+    file(repo,'README.md','Manual ampliado'); file(repo,'instalacion.txt','Instalación ampliada'); // Simula dos solicitudes independientes.
+    git(repo,'add','--','README.md'); git(repo,'commit','-m','docs: explica objetivo'); // Confirma la primera mejora.
+    git(repo,'add','--','instalacion.txt'); git(repo,'commit','-m','docs: amplía instalación'); // Confirma la segunda mejora.
+    assert.equal(git(repo,'rev-list','--count','HEAD'),'3'); // Comprueba el historial.
+    assert.equal(git(repo,'diff-tree','--no-commit-id','--name-only','-r','HEAD'),'instalacion.txt'); // Comprueba el alcance del último commit.
+    assert.equal(git(repo,'diff-tree','--no-commit-id','--name-only','-r','HEAD~1'),'README.md'); // Comprueba la primera mejora.
+    assert.equal(git(repo,'ls-files','--','notas.tmp'),''); // El borrador no está rastreado.
+    assert.equal(git(repo,'status','--short','--ignored'),'!! notas.tmp'); // El único pendiente es ignorado.
+});
+test('P10: conserva cambios pendientes y retira un registro sin borrar el historial', t => {
+    const {repo,git,file} = lab(t); // Aísla la auditoría del repositorio del curso.
+    file(repo,'manual.txt','Inicial'); file(repo,'legacy.log','ficticio'); file(repo,'obsoleto.txt','Anterior'); // Crea la base.
+    git(repo,'add','--','manual.txt','legacy.log','obsoleto.txt'); git(repo,'commit','-m','docs: base'); // Confirma los archivos originales.
+    file(repo,'manual.txt','Autorizado'); git(repo,'add','--','manual.txt'); file(repo,'manual.txt','Autorizado\nPendiente'); // Separa dos ediciones.
+    fs.unlinkSync(path.join(repo,'obsoleto.txt')); file(repo,'nuevo.txt','Propuesta'); file(repo,'.gitignore','*.log'); file(repo,'temporal.log','ficticio'); // Genera pendientes y exclusiones.
+    git(repo,'rm','--cached','--','legacy.log'); git(repo,'add','--','.gitignore'); git(repo,'commit','-m','docs: entrega mejora y exclusión'); // Confirma únicamente lo autorizado.
+    assert.equal(git(repo,'show','HEAD:manual.txt'),'Autorizado'); // Comprueba la versión registrada.
+    assert.equal(fs.readFileSync(path.join(repo,'manual.txt'),'utf8'),'Autorizado\nPendiente\n'); // Conserva la edición pendiente.
+    assert.equal(git(repo,'show','HEAD~1:legacy.log'),'ficticio'); // Conserva el historial anterior.
+    assert.ok(fs.existsSync(path.join(repo,'legacy.log'))); assert.equal(git(repo,'ls-files','--','legacy.log'),''); // Conserva el disco, no el seguimiento.
+    const status = git(repo,'status','--short','--ignored'); // Comprueba los pendientes sin incluirlos en el commit.
+    assert.match(status, /M manual\.txt/); assert.ok(status.includes(' D obsoleto.txt')); assert.ok(status.includes('?? nuevo.txt')); assert.ok(status.includes('!! temporal.log')); // Verifica todos los pendientes.
+});
