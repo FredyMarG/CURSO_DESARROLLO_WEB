@@ -30,7 +30,7 @@
         <section class="jr-hero" aria-labelledby="titulo-tema">
             <span class="jr-hero-badge">GIT Y GITHUB · FUNDAMENTOS · 01</span>
             <h1 id="titulo-tema">01 · Repositorio personal y flujo base en Git</h1>
-            <p class="jr-hero-description"><strong>Fundamentos (Módulos 01–04).</strong> Administra un portafolio de archivos de texto con historial local, exclusiones con <code>.gitignore</code>, una rama de documentación e integración en un remoto local de práctica. Solo requiere Git instalado y una terminal (PowerShell o Git Bash); <strong>no requiere conocimientos de HTML, CSS ni JavaScript</strong>.</p>
+            <p class="jr-hero-description"><strong>Fundamentos (Módulos 01–04).</strong> Administra un portafolio de archivos de texto con historial local, exclusiones con <code>.gitignore</code>, una rama de documentación e integración en un remoto local de práctica. Solo requiere Git instalado y Git Bash; <strong>no requiere conocimientos de HTML, CSS ni JavaScript</strong>.</p>
             <details class="course-learning-guide">
                 <summary>Qué debes saber y qué practicarás</summary>
                 <p><strong>Prerrequisitos:</strong> Módulos 01–04 de Git y GitHub. No requiere conocimientos previos de HTML, CSS ni JS.</p>
@@ -43,13 +43,15 @@
         <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
         <section class="academy-card-panel" aria-labelledby="requisitos">
             <h2 id="requisitos">Requisitos del portafolio</h2>
+            <p>Construye el mismo proyecto por etapas: <strong>M01</strong>, identidad local; <strong>M02</strong>, primer commit y exclusión; <strong>M03</strong>, remoto local; <strong>M04</strong>, rama, integración y publicación. Conserva tu carpeta de práctica entre sesiones. La aprobación final requiere las cuatro etapas.</p>
+            <p><a href="documentacion/01-guia-construccion.md">Abrir guía progresiva</a> · <a href="../../../Fundamentos/02-primer-repositorio-y-commits/index.html">Repasar M02</a></p>
             <ol>
                 <li>Crea una carpeta temporal única y configura una identidad ficticia exclusivamente con <code>--local</code> e inicializa la rama <code>main</code>.</li>
                 <li>Añade un <code>README.md</code> y un <code>.gitignore</code> que deje fuera <code>notas.tmp</code>; comprueba con <code>git status -s</code> que <code>notas.tmp</code> no es rastreado.</li>
                 <li>Crea una rama de documentación, registra una mejora en un commit y realiza una integración de avance rápido (<code>--ff-only</code>) hacia <code>main</code>.</li>
                 <li>Publica <code>main</code> en un remoto local (<code>--bare</code> en carpeta temporal) y comprueba su historial desde un segundo clon sin necesidad de internet.</li>
             </ol>
-            <p>Sigue la <a href="documentacion/01-guia-construccion.md">guía paso a paso en PowerShell y Bash</a> y verifica tu entrega con la <a href="rubrica.json">rúbrica del proyecto</a>.</p>
+            <p>Sigue la <a href="documentacion/01-guia-construccion.md">guía paso a paso en Git Bash</a> y verifica tu entrega con la <a href="rubrica.json">rúbrica del proyecto</a>.</p>
         </section>
         <!-- Solucionario separado plegado para fomentar el intento autónomo antes de consultar la referencia. -->
         <details>
@@ -65,7 +67,7 @@
             <p><strong>Prerrequisitos:</strong> Módulos 01–04. Sin HTML, CSS ni JS.</p><p>Un equipo necesita versionar su manual de bienvenida. Crea un repositorio local con README.md, bienvenida.txt y un borrador notas.tmp que no debe publicarse. Integra una mejora de documentación desde una rama y entrega una copia verificable en un segundo clon.</p>
             <!-- La guía existente conserva el itinerario guiado y sus resultados esperados. -->
             <h3>1. Guiado</h3><p>Sigue la <a href="documentacion/01-guia-construccion.md">guía de construcción</a> y comprueba la <a href="rubrica.json">rúbrica original</a>.</p>
-            <h3>2. Semiguiado</h3><p>Inicializa el remoto bare con rama main y el repositorio de trabajo con identidad local. Decide qué preparar antes de confirmar. Crea una rama docs/bienvenida, añade una mejora y fusiona mediante avance rápido. Publica hacia el remoto local y clona para comprobar.</p>
+            <h3>2. Semiguiado</h3><p>Inicializa el repositorio de trabajo con identidad local y, tras el primer commit, el remoto bare con rama main. Decide qué preparar antes de confirmar. Crea una rama docs/bienvenida, añade una mejora y fusiona mediante avance rápido. Publica hacia el remoto local y clona para comprobar.</p>
             <!-- El control nativo details oculta las ayudas hasta que el estudiante las solicita. -->
             <!-- Los desplegables nativos permiten consultar una pista sin revelar automáticamente las demás ni modificar el progreso. -->
             <details>
@@ -76,7 +78,7 @@
                 <summary>Pista de herramientas</summary>
                 <p><code>git status -s; git log --oneline --graph --all; git branch -vv; git ls-files</code></p>
             </details>
-            <h3>3. Autónomo</h3><p>Un equipo nuevo recibe un manual incompleto y dos solicitudes independientes: actualizar bienvenida y añadir contactos. Entrega ambas mejoras con commits separados, un archivo temporal excluido, historial legible, integración verificable y segundo clon actualizado. Elige tú las ramas y mensajes.</p><p>Utiliza carpetas temporales desechables y datos ficticios. Los comandos Git son comunes a PowerShell y Git Bash; ejecútalos por separado y comprueba cada salida. No operes sobre el repositorio del curso.</p>
+            <h3>3. Autónomo</h3><p>Un equipo nuevo recibe un manual incompleto y dos solicitudes independientes: actualizar bienvenida y añadir contactos. Entrega ambas mejoras con commits separados, un archivo temporal excluido, historial legible, integración verificable y segundo clon actualizado. Elige tú las ramas y mensajes.</p><p>Utiliza carpetas temporales desechables y datos ficticios. Usa Git Bash; ejecútalos por separado y comprueba cada salida. No operes sobre el repositorio del curso.</p>
             <h3>Entregables y aprobación manual</h3><p>Presenta el repositorio de práctica, las salidas relevantes sin datos personales, un informe de decisiones y la verificación final.</p><p>La identidad es local; notas.tmp existe solo en la copia de trabajo y no está rastreado; el segundo clon contiene el manual y los commits requeridos; el historial muestra la integración y no contiene archivos temporales.</p>
             <!-- El solucionario se mantiene plegado para no anticipar la estrategia autónoma. -->
             <details>
