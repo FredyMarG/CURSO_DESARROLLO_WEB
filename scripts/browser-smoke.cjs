@@ -335,13 +335,8 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
     const sidebar = page().getElementById('portalSidebar');
     const toggleBtn = page().getElementById('sidebarToggleBtn');
     const sidebarCards = [...page().querySelectorAll('.portal-sidebar .path-step')];
-    check('Menú lateral: 5 tarjetas en orden (Git, HTML5, CSS3, Ejercicios, Proyectos) y Git sincronizado',
-      sidebarCards.length === 5 &&
-      sidebarCards[0].dataset.jump === 'git' &&
-      sidebarCards[1].dataset.jump === 'html' &&
-      sidebarCards[2].dataset.jump === 'css' &&
-      sidebarCards[3].dataset.jump === 'ejercicios' &&
-      sidebarCards[4].dataset.jump === 'proyectos' &&
+    check('Menú lateral: cinco cursos y dos secciones generales, con Git sincronizado',
+      sidebarCards.map(card => card.dataset.jump).join(',') === 'git,html,css,js,node,ejercicios,proyectos' &&
       sidebarCards[0].classList.contains('is-active') &&
       sidebarCards[0].getAttribute('aria-pressed') === 'true');
 

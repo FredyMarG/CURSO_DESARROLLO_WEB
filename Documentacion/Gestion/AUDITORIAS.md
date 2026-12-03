@@ -1722,3 +1722,8 @@ Se amplían las cuatro guías restantes de Fundamentos y se sincroniza el paquet
 ## 2026-12-03 · Paridad visual evaluaciones HTML/CSS
 
 Se comprueba la exclusión de data-css-quiz en seis selectores de academy.css. Se amplían los mismos selectores sin duplicar reglas. El índice CSS adopta assessment-compact y el marcado del índice HTML, con contenido y rutas CSS. Se mantienen preguntas, claves de progreso y rúbricas. CI y comparación visual pendientes.
+
+
+## 2026-12-03 · Homologación JavaScript y Node.js
+
+Se compara el marcado con los módulos piloto de Git/HTML y con templates/module.html. Node M01–M17 migrados en código y lector común; JS M01–M03 mantienen diez láminas teóricas y sus simuladores y se incorpora quiz con el contrato de slides.js. El paquete JavaScript contiene 68 claves originales. Se ajusta prueba del menú de 5 a 7 entradas tras la activación de JS/Node. La CI del commit ee1c8be falló; Pages publicó correctamente. La prueba de rutas tiene dependencias históricas aún sin resolver; no se declara aprobación visual ni funcional. Mantener originales hasta comprobar equivalencia.

@@ -793,3 +793,8 @@ Se amplían HTML M14, CSS M20/M21 y sus apuntes offline con conformidad, compati
 ## 2026-12-03 · Homologación de sonido y plantilla CSS
 
 Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD antiguos con rutas del curso combinado. El motor compartido slides.js conserva ahora la preferencia de sonido entre páginas y pestañas del mismo origen, con aria-pressed y tolerancia a almacenamiento bloqueado. Se conserva la navegación silenciosa aprobada; no se agregan tonos a botones anteriormente silenciosos. Pendiente comprobar navegador y completar migración de consumidores, HUD y documentación. El inventario incluye 100 páginas HTML de los tres niveles de CSS (no todas son presentaciones).
+
+
+## 2026-12-03 · Homologación JavaScript y Node.js
+
+Avance de homologación: Node 17/17 y JS 3/57 presentaciones migradas en código; índices nuevos publicados; lector Node compartido, paquete offline JS con 68 apuntes. Contrato registrado en INFRAESTRUCTURA_UNIVERSAL.md. Pendiente lector JS, módulos restantes, prácticas y proyectos, rutas y pruebas, retiro de duplicados y validación visual. No se modifica el estándar V1.0.
