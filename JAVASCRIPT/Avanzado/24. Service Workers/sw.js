@@ -9,7 +9,7 @@
 
 // Definimos el prefijo exclusivo y el nombre versionado de nuestra caché estática
 const CACHE_PREFIX = "sw-master-level-";
-const NOMBRE_CACHE = `${CACHE_PREFIX}v2`;
+const NOMBRE_CACHE = `${CACHE_PREFIX}v3`;
 
 // Listamos los recursos mínimos del App Shell a precargar en la instalación
 const RECURSOS_BASE = [
@@ -19,6 +19,7 @@ const RECURSOS_BASE = [
     "../../../RESOURCES%20COURSE/js/slides.js", // Motor compartido de diapositivas.
     "../../../RESOURCES%20COURSE/js/markdown.js", // Lectura de apuntes.
     "../../../RESOURCES%20COURSE/js/academy.js", // Controles y componentes comunes.
+    "../../../RESOURCES%20COURSE/assets/fonts/outfit-latin.woff2", // Fuente local utilizada por la plantilla.
     "../../../RESOURCES%20COURSE/assets/icons/js.svg", // Identidad visual de JavaScript.
     "../../Documentacion/docs-data.js" // Apuntes disponibles sin conexión.
 ];

@@ -360,3 +360,67 @@ test('JavaScript: todos los módulos usan exclusivamente la plantilla central', 
         assert.match(html,/data-lab="true"/,item.href);
     }
 });
+
+
+// Los módulos ya migrados no deben volver a incorporar sus antiguas hojas locales.
+test('JavaScript: CSS retirado y recursos offline del Service Worker válidos', () => {
+    const retired = [
+    "JAVASCRIPT/Avanzado/01. Modo Estricto/style.css",
+    "JAVASCRIPT/Avanzado/02. Operador Ternario/style.css",
+    "JAVASCRIPT/Avanzado/03. Funciones Flecha/style.css",
+    "JAVASCRIPT/Avanzado/04. Prototipos/style.css",
+    "JAVASCRIPT/Avanzado/05. Memoization/style.css",
+    "JAVASCRIPT/Avanzado/06. Objeto Date/style.css",
+    "JAVASCRIPT/Avanzado/07. Objeto Screen/style.css",
+    "JAVASCRIPT/Avanzado/08. Navigator/style.css",
+    "JAVASCRIPT/Avanzado/09. Matchmedia/style.css",
+    "JAVASCRIPT/Avanzado/10. Visibility Change/style.css",
+    "JAVASCRIPT/Avanzado/11. Historial/style.css",
+    "JAVASCRIPT/Avanzado/12. Geolocalization/style.css",
+    "JAVASCRIPT/Avanzado/13. Drag & Drop/style.css",
+    "JAVASCRIPT/Avanzado/14. File Reader/style.css",
+    "JAVASCRIPT/Avanzado/15. Canvas/style.css",
+    "JAVASCRIPT/Avanzado/16. Local Storage/style.css",
+    "JAVASCRIPT/Avanzado/17. Cookies/style.css",
+    "JAVASCRIPT/Avanzado/18. IndexedDB/style.css",
+    "JAVASCRIPT/Avanzado/19. Intersection Observer/style.css",
+    "JAVASCRIPT/Avanzado/20. Apis/style.css",
+    "JAVASCRIPT/Avanzado/21. Cache/style.css",
+    "JAVASCRIPT/Avanzado/22. Notifications/style.css",
+    "JAVASCRIPT/Avanzado/23. Web Workers/style.css",
+    "JAVASCRIPT/Avanzado/24. Service Workers/style.css",
+    "JAVASCRIPT/Fundamentos/01. Variables/style.css",
+    "JAVASCRIPT/Fundamentos/02. Operadores/style.css",
+    "JAVASCRIPT/Fundamentos/03. Concatenacion/style.css",
+    "JAVASCRIPT/Fundamentos/04. Condicionales/style.css",
+    "JAVASCRIPT/Fundamentos/05. Arrays/style.css",
+    "JAVASCRIPT/Fundamentos/06. Bucles/style.css",
+    "JAVASCRIPT/Fundamentos/07. For/style.css",
+    "JAVASCRIPT/Fundamentos/08. Funciones/style.css",
+    "JAVASCRIPT/Fundamentos/09. POO/style.css",
+    "JAVASCRIPT/Fundamentos/10. Cadenas(Metodos)/style.css",
+    "JAVASCRIPT/Fundamentos/11. Math/style.css",
+    "JAVASCRIPT/Fundamentos/12. Console.log/style.css",
+    "JAVASCRIPT/Fundamentos/13. Dom/style.css",
+    "JAVASCRIPT/Intermedio/07. Switch/style.css",
+    "JAVASCRIPT/Intermedio/08. Try-Catch/style.css",
+    "JAVASCRIPT/Intermedio/09. Temporizadores/style.css",
+    "JAVASCRIPT/Intermedio/10. Callbacks/style.css",
+    "JAVASCRIPT/Intermedio/11. Promesas/style.css",
+    "JAVASCRIPT/Intermedio/12. Async y Await/style.css",
+    "JAVASCRIPT/Intermedio/13. Datos Estructurados (JSON)/style.css",
+    "JAVASCRIPT/Intermedio/15. Peticiones HTTP/style.css",
+    "JAVASCRIPT/Intermedio/17. Fetch/style.css",
+    "JAVASCRIPT/Intermedio/19. Codigo Obsoleto/style.css"
+];
+    for (const file of retired) assert.equal(fs.existsSync(path.join(root,file)),false,file);
+    const workerPath=path.join(root,"JAVASCRIPT/Avanzado/24. Service Workers/sw.js");
+    const source=read(workerPath);
+    const resources=vm.runInNewContext(source+'\nRECURSOS_BASE;', {self:{addEventListener(){}}});
+    assert.ok(resources.some(resource=>resource.endsWith('/css/academy.css')));
+    assert.ok(!resources.includes('./style.css'));
+    for (const resource of resources) {
+        const target=path.resolve(path.dirname(workerPath),decodeURIComponent(resource));
+        assert.ok(fs.existsSync(target), 'Recurso offline inexistente: '+resource);
+    }
+});
