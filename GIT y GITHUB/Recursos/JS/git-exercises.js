@@ -71,7 +71,7 @@
         "Subir la llave privada a GitHub"
       ]
     ],
-    "solution": "La configuración local prevalece sobre la global y --show-origin identifica el archivo. Git funciona localmente y GitHub aloja remotos; command -v git diagnostican PATH; -c aplica solo a una invocación; init.defaultBranch main fija la rama inicial y siempre debes listar ~/.ssh antes de generar llaves.",
+    "solution": "La configuración local prevalece sobre la global y --show-origin identifica el archivo. Git funciona localmente y GitHub aloja remotos; command -v git diagnostica PATH; -c aplica solo a una invocación; init.defaultBranch main fija la rama inicial y siempre debes listar ~/.ssh antes de generar llaves.",
     "variant": "Vuelve a predecir el origen en un repositorio sin configuración local y comprueba git var GIT_EDITOR."
   },
   "8": {
@@ -400,6 +400,23 @@
     "variant": "Predice qué identificadores cambiarán si renombras solo b.txt."
   }
 };
+    // Amplía M02 sin cambiar las claves históricas ni crear fichas duplicadas.
+    cases["8"].fields.push(
+        ["Comando para preparar solo app.js", "text", "git add -- app.js", "git add app.js"],
+        ["Si editas app.js nuevamente después de prepararlo, ¿qué estado muestra?", "select", "MM", "AM", "??"],
+        ["Comando para ver las ediciones posteriores no preparadas", "text", "git diff", "git diff -- app.js", "git diff app.js"],
+        ["¿Qué versión de app.js registra el commit?", "select", "La versión del índice", "La última edición del disco", "Ambas versiones"],
+        ["Comando para consultar el contenido de app.js en el commit recién creado", "text", "git show HEAD:app.js", "git --no-pager show HEAD:app.js"]
+    ); // Evalúa producción de comandos y predicción de estados.
+    cases["8"].solution += " Si app.js vuelve a editarse después de add, aparece MM. git diff muestra la edición pendiente; el commit lee el índice y git show HEAD:app.js permite comprobar el contenido confirmado.";
+    cases["9"].fields.push(
+        ["Comando para identificar la regla que excluye new.log", "text", "git check-ignore -v -- new.log", "git check-ignore -v new.log"],
+        ["Comando para dejar de rastrear old.log sin borrar su archivo físico", "text", "git rm --cached -- old.log", "git rm --cached old.log"],
+        ["Estado de new.log con git status --short --ignored", "select", "!!", "??", "MM"],
+        ["Reglas que permiten conservar logs/conservar.log sin excluir el directorio padre", "select", "logs/* seguido de !logs/conservar.log", "logs/ seguido de !logs/conservar.log", "logs/ solamente"],
+        ["¿Qué ocurre con old.log en commits anteriores tras dejar de rastrearlo?", "select", "Permanece en el historial anterior", "Desaparece de todos los commits", "Se elimina del disco automáticamente"]
+    ); // Comprueba exclusión, diagnóstico y consecuencias históricas.
+    cases["9"].solution += " check-ignore -v identifica la regla de new.log; rm --cached retira old.log del índice sin borrar su copia física (confirma luego la retirada). La excepción requiere que el padre no esté excluido. Los commits previos no cambian.";
     // Asocia el caso integrador a final, que es el identificador de la página y de su progreso persistido.
     cases.final = {
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
