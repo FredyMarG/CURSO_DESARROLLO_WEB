@@ -1684,3 +1684,8 @@ Se sustituye HUD histórico y estilos duplicados por la plantilla de práctica, 
 ## 2026-12-03 · Regresión de catálogo de proyectos CSS
 
 CI 47172428015: academy.test falla por título sin numeración; browser-smoke falla porque el filtro de proyectos utiliza una expresión de rutas que excluye la tarjeta registrada bajo Fundamentos. Corrección: numeración 01 uniforme en catálogo, secuencia, exhibición, título y h1. La prueba del filtro comprueba ahora la pertenencia a la categoría proyectos en el registro real; no acepta rutas arbitrarias ni omite la prueba. Se conserva la ubicación histórica sin duplicar archivos. Pendiente ejecución de CI posterior.
+
+
+## 2026-12-03 · Migración de acordeones CSS
+
+Se migran dos proyectos al motor común, sin nuevos archivos. Nativo: nivel Intermedio, se retiran técnicas avanzadas de presentación y se conserva details/name, foco, Flexbox y Grid. Estados CSS: nivel Avanzado, :checked/:has/Grid/transiciones; se corrige label para asociarlo a un input único y se oculta contenido cerrado con visibility. Ambos incorporan guía, cuatro ayudas, modalidades y evidencias. Registro y numeración 02/03 provisionales dentro del conjunto ya integrado; la numeración global se revisará al incorporar los restantes proyectos. Se conservan CSS educativos separados y HUD histórico mientras existan consumidores. CI pendiente.

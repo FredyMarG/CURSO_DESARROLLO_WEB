@@ -1,222 +1,81 @@
-/*
- * CURSO_WEB_DOC_CSS v1
- * Archivo: HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/style.css
- * Propósito: estiliza el acordeón con divs y :checked en diseño dark-glass moderno.
- */
-
-/* Reset general */
-* {
-    box-sizing: border-box; /* Incluye padding y borde */
-    margin: 0; /* Sin márgenes externos */
-    padding: 0; /* Sin rellenos externos */
+/* CSS educativo de los controles de estado. No contiene estilos de la academia. */
+.accordion-demo .faq {
+    display: flex; /* Distribuye las preguntas en una dimensión. */
+    flex-direction: column; /* Apila las preguntas. */
+    gap: .75rem; /* Separa las opciones. */
 }
-
-/* Fondo oscuro con resplandores CSS3/HTML5 y cuadrícula sutil */
-body {
-    --bg: #070a13; /* Fondo base */
-    --card: rgba(15, 23, 42, 0.86); /* Tarjeta dark-glass */
-    --accent: #38bdf8; /* Azul CSS3 */
-    --html: #f97316; /* Naranja HTML5 */
-    min-height: 100vh; /* Altura mínima completa */
-    background:
-        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.16), transparent 40%),
-        radial-gradient(circle at 86% 84%, rgba(249, 115, 22, 0.15), transparent 42%),
-        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        var(--bg); /* Capas ambientales */
-    background-size: auto, auto, 26px 26px, auto; /* Escala de puntos */
-    color: #f8fafc; /* Texto claro */
-    font-family: 'Outfit', system-ui, sans-serif; /* Tipografía */
-    padding: 32px 16px 96px; /* Espacio inferior para el HUD */
+.accordion-demo .faq-option {
+    position: relative; /* Sirve de referencia al input visualmente oculto. */
+    background: #0f172a; /* Fondo del componente. */
+    color: #f8fafc; /* Texto claro. */
+    border: 1px solid #64748b; /* Borde de respaldo sin :has(). */
+    border-radius: .75rem; /* Redondea el contenedor. */
 }
-
-/* Contenedor principal centrado */
-.wrap {
-    max-width: 820px; /* Ancho máximo */
-    margin: 0 auto; /* Centrado horizontal */
+.accordion-demo .faq-option:has(input:checked) {
+    border-color: #38bdf8; /* Mejora visual cuando un hijo está marcado. */
 }
-
-/* Cabecera superior con insignia y subtítulo */
-.hero-head {
-    margin-bottom: 22px; /* Separación */
+.accordion-demo .faq-option > input {
+    position: absolute; /* Conserva el control sin ocupar espacio visual. */
+    width: 1px; /* Reduce la caja del input. */
+    height: 1px; /* Reduce su altura. */
+    opacity: 0; /* Oculta el dibujo nativo, no su semántica ni foco. */
 }
-
-.hero-badge {
-    display: inline-block; /* Píldora */
-    font-family: 'Fira Code', monospace; /* Fuente monoespaciada */
-    font-size: 0.74rem; /* Tamaño compacto */
-    font-weight: 700; /* Negrita */
-    color: var(--accent); /* Azul CSS3 */
-    background: rgba(56, 189, 248, 0.14); /* Fondo translúcido */
-    border: 1px solid rgba(56, 189, 248, 0.38); /* Borde azul */
-    padding: 4px 12px; /* Relleno */
-    border-radius: 999px; /* Redondeado */
-    margin-bottom: 10px; /* Margen inferior */
+.accordion-demo .faq-ask {
+    display: flex; /* Alinea número, pregunta e indicador. */
+    align-items: center; /* Centra transversalmente. */
+    gap: .75rem; /* Separa los elementos. */
+    padding: 1rem; /* Amplía el área pulsable del label. */
+    cursor: pointer; /* Identifica la interacción. */
+    font-weight: 600; /* Destaca la pregunta. */
 }
-
-.hero-head h1 {
-    font-size: clamp(1.75rem, 3.2vw, 2.3rem); /* Tipografía fluida */
-    font-weight: 800; /* Extra negrita */
-    margin-bottom: 6px; /* Separación */
+.accordion-demo input:focus-visible + .faq-ask {
+    outline: 2px solid #7dd3fc; /* El foco es visible incluso sin :has(). */
+    outline-offset: -2px; /* Evita cortar el contorno. */
 }
-
-.sub {
-    color: #94a3b8; /* Gris legible */
-    line-height: 1.55; /* Interlineado */
+.accordion-demo .num {
+    background: #7dd3fc; /* Fondo de la etiqueta numérica. */
+    color: #082f49; /* Contraste del texto. */
+    padding: .25rem .5rem; /* Espaciado interior. */
+    border-radius: .5rem; /* Esquinas redondeadas. */
 }
-
-.sub code {
-    font-family: 'Fira Code', monospace; /* Código */
-    color: var(--accent); /* Azul */
-    background: rgba(56, 189, 248, 0.12); /* Fondo sutil */
-    padding: 1px 6px; /* Relleno */
-    border-radius: 6px; /* Esquinas redondeadas */
+.accordion-demo .q-text {
+    flex: 1; /* Ocupa el espacio restante. */
+    min-width: 0; /* Permite reducir el ancho. */
+    overflow-wrap: break-word; /* Permite envolver preguntas largas. */
 }
-
-/* Lista vertical de opciones */
-.faq {
-    display: flex; /* Disposición vertical */
-    flex-direction: column; /* Apila opciones */
-    gap: 12px; /* Separación uniforme */
+.accordion-demo .chev {
+    color: #7dd3fc; /* Marca visual del estado. */
+    transition: transform .24s ease; /* Anima exclusivamente la rotación. */
 }
-
-/* Cada opción <label class="faq-option"> */
-.faq-option {
-    display: block; /* Ocupa todo el ancho */
-    background: var(--card); /* Fondo dark-glass */
-    border: 1px solid rgba(255, 255, 255, 0.12); /* Borde fino */
-    border-radius: 16px; /* Esquinas redondeadas */
-    backdrop-filter: blur(14px); /* Efecto cristal */
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); /* Sombra profunda */
-    overflow: hidden; /* Recorta bordes internos */
-    cursor: pointer; /* Cursor interactivo */
-    transition: border-color 0.2s ease; /* Transición */
+.accordion-demo input:checked ~ .faq-ask .chev {
+    transform: rotate(45deg); /* Cambia el signo + en ×. */
 }
-
-.faq-option:has(input:checked) {
-    border-color: rgba(56, 189, 248, 0.48); /* Resalta borde al estar abierto */
+.accordion-demo .content-wrap {
+    display: grid; /* Permite controlar una fila flexible. */
+    grid-template-rows: 0fr; /* Colapsa la altura disponible. */
+    visibility: hidden; /* Oculta contenido cerrado también para el foco. */
+    transition: grid-template-rows .24s ease; /* Anima la expansión. */
 }
-
-/* Oculta el input nativo conservando navegación por teclado */
-.faq-option input[type="checkbox"],
-.faq-option input[type="radio"] {
-    position: absolute; /* Sale del flujo visual */
-    opacity: 0; /* Invisible */
-    pointer-events: none; /* No intercepta clics */
+.accordion-demo input:checked ~ .content-wrap {
+    grid-template-rows: 1fr; /* Expande la fila al marcar el control. */
+    visibility: visible; /* Hace accesible el contenido abierto. */
 }
-
-.faq-option:has(input:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+.accordion-demo .content {
+    min-height: 0; /* Permite colapsar la fila. */
+    overflow: hidden; /* Recorta el contenido al cerrarse. */
+    padding-inline: 1rem; /* Mantiene separación horizontal. */
+    color: #cbd5e1; /* Texto secundario legible. */
+    line-height: 1.6; /* Espacia las líneas. */
+    overflow-wrap: break-word; /* Evita desbordamientos por texto. */
 }
-
-/* Cabecera de la pregunta */
-.faq-ask {
-    display: flex; /* Alinea número, pregunta y signo */
-    align-items: center; /* Centrado vertical */
-    gap: 12px; /* Separación */
-    padding: 16px 20px; /* Relleno */
-    font-weight: 700; /* Seminegrita */
-    font-size: 1.02rem; /* Tamaño legible */
-    user-select: none; /* Evita selección accidental */
-    transition: background-color 0.18s ease;
+.accordion-demo input:checked ~ .content-wrap .content {
+    padding-block-end: 1rem; /* Añade separación inferior solo al abrir. */
 }
-
-.faq-option:hover .faq-ask {
-    background: rgba(56, 189, 248, 0.08);
+.accordion-demo .faq-section {
+    margin-block-start: 1.5rem; /* Separa la variante de radios. */
 }
-
-/* Píldora numérica */
-.num {
-    font-family: 'Fira Code', monospace; /* Monoespaciada */
-    font-size: 0.78rem; /* Compacta */
-    color: #070a13; /* Texto oscuro */
-    background: var(--accent); /* Fondo azul */
-    padding: 3px 9px; /* Relleno */
-    border-radius: 999px; /* Píldora */
-}
-
-.q-text {
-    flex: 1; /* Ocupa espacio central */
-}
-
-.chev {
-    font-family: 'Fira Code', monospace; /* Monoespaciada */
-    font-size: 1.2rem; /* Tamaño visible */
-    color: var(--accent); /* Azul */
-    transition: transform 0.25s ease; /* Rotación suave */
-}
-
-/* Rota el signo cuando el checkbox hermano está marcado */
-.faq-option input:checked ~ .faq-ask .chev {
-    transform: rotate(45deg); /* + pasa a × */
-    color: var(--html); /* Naranja */
-}
-
-/* Contenido colapsado por defecto con transición fluida de altura mediante Grid */
-.content-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.24s ease;
-}
-
-.content {
-    overflow: hidden;
-    padding: 0 20px 0 62px; /* Alineado con el texto */
-    color: #cbd5e1; /* Gris claro */
-    line-height: 1.65; /* Interlineado */
-}
-
-/* Se muestra cuando el input hermano está marcado */
-.faq-option input:checked ~ .content-wrap {
-    grid-template-rows: 1fr;
-}
-
-.faq-option input:checked ~ .content-wrap .content {
-    padding-bottom: 18px;
-}
-
-.faq-section {
-    margin-top: 26px;
-}
-
-.section-label {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #cbd5e1;
-    margin-bottom: 12px;
-}
-
-.section-label code {
-    font-family: 'Fira Code', monospace;
-    color: var(--accent);
-}
-
-.faq--warm .faq-option:has(input:checked) {
-    border-color: rgba(249, 115, 22, 0.56);
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .faq-option, .faq-ask, .chev, .content-wrap {
-        transition: none;
+    .accordion-demo .chev, .accordion-demo .content-wrap {
+        transition: none; /* Respeta la preferencia de movimiento reducido. */
     }
-}
-
-@media (max-width: 560px) {
-    .content {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
-}
-
-.content code {
-    font-family: 'Fira Code', monospace; /* Monoespaciada */
-    color: #fb923c; /* Naranja claro */
-    background: rgba(249, 115, 22, 0.12); /* Fondo sutil */
-    padding: 1px 6px; /* Relleno */
-    border-radius: 6px; /* Esquinas redondeadas */
-}
-
-@keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
 }

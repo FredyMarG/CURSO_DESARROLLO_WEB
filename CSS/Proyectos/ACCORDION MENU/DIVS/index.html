@@ -1,106 +1,135 @@
-<!DOCTYPE html>
-<!-- CURSO_WEB_DOC_HTML v1
-     Archivo: HTML y CSS/PROYECTOS/ACCORDION MENU/DIVS/index.html
-     Título: Acordeón Interactivo (Divs + :checked)
-     Propósito: acordeón CSS puro sin JavaScript mediante checkbox oculto y selector hermano ~.
--->
-<html lang="es">
+<!doctype html>
+<!-- Proyecto educativo: el motor común monta la navegación desde el registro del curso. -->
+<html lang="es" data-academy-view="practice">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acordeón Interactivo (Divs + :checked) | HTML y CSS</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>03. Acordeón con estados CSS | CSS</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../ejercicios-hud.css">
-    <script src="../../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body data-hud-title="Acordeón (Divs + :checked)" data-hud-desc="Acordeón interactivo sin JavaScript usando inputs checkbox ocultos y el selector hermano ~ :checked." data-hud-back="../../index.html" data-hud-portal="../../../index.html" data-tech="css">
-    <main class="wrap">
-        <!-- Cabecera uniforme del proyecto -->
-        <header class="hero-head">
-            <span class="hero-badge">PROYECTO 02 · CSS3 · SELECTOR ~ :CHECKED</span>
-            <h1>📂 Acordeón Interactivo con Divs</h1>
-            <p class="sub">Controla la apertura y cierre de cada panel con CSS puro combinando <code>&lt;label&gt;</code>, <code>input:checked</code> y el selector hermano general <code>~</code>.</p>
-        </header>
-
-        <!-- Contenedor principal del acordeón -->
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/ACCORDION MENU/DIVS/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 03 · AVANZADO · CSS</span>
+        <nav class="academy-practice-menu" aria-label="Recursos del proyecto">
+            <a class="academy-pill-btn" href="../../../index.html">Curso CSS</a>
+            <a class="academy-pill-btn" href="../../index.html">Proyectos</a>
+            <a class="academy-pill-btn" href="../../../Documentacion/index.html">Documentación</a>
+            <a class="academy-pill-btn" href="style.css">Ver CSS comentado</a>
+        </nav>
+        <h1>03. Acordeón con estados CSS</h1>
+        <p class="academy-practice-description">Practica :checked, :has(), Grid, transiciones y limitaciones de accesibilidad.</p>
+    </header>
+    <section class="academy-card-panel">
+        <h2>Demostración funcional</h2>
+        <div class="accordion-demo">
+<!-- Contenedor principal del acordeón -->
         <section class="faq" aria-label="Preguntas frecuentes">
-            <label class="faq-option">
-                <input type="checkbox" checked>
-                <div class="faq-ask">
+            <div class="faq-option">
+                <input id="faq-state-1" type="checkbox" checked>
+                <label class="faq-ask" for="faq-state-1">
                     <span class="num">01</span>
                     <span class="q-text">¿Cómo funciona sin JavaScript?</span>
                     <span class="chev" aria-hidden="true">+</span>
-                </div>
+                </label>
                 <div class="content-wrap">
                     <div class="content">
-                        Al envolver el <code>&lt;input type="checkbox"&gt;</code> dentro de un <code>&lt;label&gt;</code>, cualquier clic alterna su estado <code>:checked</code> y CSS muestra <code>.content</code> mediante <code>input:checked ~ .content-wrap</code>.
+                        Al asociar el <code>&lt;label&gt;</code> con el identificador del <code>&lt;input type="checkbox"&gt;</code>, pulsar la etiqueta alterna su estado <code>:checked</code> y CSS muestra <code>.content</code> mediante <code>input:checked ~ .content-wrap</code>.
                     </div>
                 </div>
-            </label>
+            </div>
 
-            <label class="faq-option">
-                <input type="checkbox">
-                <div class="faq-ask">
+            <div class="faq-option">
+                <input id="faq-state-2" type="checkbox">
+                <label class="faq-ask" for="faq-state-2">
                     <span class="num">02</span>
                     <span class="q-text">¿Cómo logro que solo quede uno abierto?</span>
                     <span class="chev" aria-hidden="true">+</span>
-                </div>
+                </label>
                 <div class="content-wrap">
                     <div class="content">
-                        Cambia <code>type="checkbox"</code> por <code>type="radio"</code> con el mismo atributo <code>name="faq"</code> en todos los ítems.
+                        Cambia <code>type="checkbox"</code> por <code>type="radio"</code> con el mismo atributo <code>name="faq"</code> en todos los ítems. El radio seleccionado no se desmarca al pulsarlo otra vez.
                     </div>
                 </div>
-            </label>
+            </div>
 
-            <label class="faq-option">
-                <input type="checkbox">
-                <div class="faq-ask">
+            <div class="faq-option">
+                <input id="faq-state-3" type="checkbox">
+                <label class="faq-ask" for="faq-state-3">
                     <span class="num">03</span>
                     <span class="q-text">¿Qué ventaja tiene frente a display: none?</span>
                     <span class="chev" aria-hidden="true">+</span>
-                </div>
+                </label>
                 <div class="content-wrap">
                     <div class="content">
                         Usar <code>grid-template-rows: 0fr</code> a <code>1fr</code> permite animar la apertura de forma fluida con <code>transition</code> sin conocer la altura exacta.
                     </div>
                 </div>
-            </label>
+            </div>
         </section>
 
         <!-- Variante exclusiva con inputs tipo radio -->
         <section class="faq-section" aria-label="Variante exclusiva con radio buttons">
             <h2 class="section-label">Variante exclusiva (<code>type="radio" name="faq-radio"</code>)</h2>
             <div class="faq faq--warm">
-                <label class="faq-option">
-                    <input type="radio" name="faq-radio" checked>
-                    <div class="faq-ask">
+                <div class="faq-option">
+                <input id="faq-state-4" type="radio" name="faq-radio" checked>
+                <label class="faq-ask" for="faq-state-4">
                         <span class="num">R1</span>
                         <span class="q-text">¿Cómo funciona el selector :checked ~ ?</span>
                         <span class="chev" aria-hidden="true">+</span>
-                    </div>
-                    <div class="content-wrap">
+                    </label>
+                <div class="content-wrap">
                         <div class="content">
                             Cuando el input oculto recibe clic o foco+Espacio, pasa a <code>:checked</code> y el combinador de hermanos generales <code>~</code> activa los estilos de <code>.faq-ask</code> y <code>.content-wrap</code>.
                         </div>
                     </div>
-                </label>
+            </div>
 
-                <label class="faq-option">
-                    <input type="radio" name="faq-radio">
-                    <div class="faq-ask">
+                <div class="faq-option">
+                <input id="faq-state-5" type="radio" name="faq-radio">
+                <label class="faq-ask" for="faq-state-5">
                         <span class="num">R2</span>
                         <span class="q-text">Limitaciones frente al acordeón semántico</span>
                         <span class="chev" aria-hidden="true">+</span>
-                    </div>
-                    <div class="content-wrap">
+                    </label>
+                <div class="content-wrap">
                         <div class="content">
                             Un lector de pantalla interpreta los inputs como casillas o botones de radio, no como regiones FAQ colapsables (<code>aria-expanded</code>). Por ello, en producción se prefiere <code>&lt;details&gt;</code>.
                         </div>
                     </div>
-                </label>
+            </div>
             </div>
         </section>
-    </main>
+            </div>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada y solución razonada</h2>
+        <p>Prerrequisitos: CSS M10, M12, M16, M17 y M19. Este ejemplo estudia mecanismos de estado CSS; no sustituye un acordeón semántico accesible.</p>
+        <ol><li>Crea una caja por pregunta con un input checkbox, un label asociado por for/id y un panel hermano posterior. Usa identificadores únicos.</li><li>Aplica input:checked ~ .content-wrap para mostrar el panel. El combinador ~ exige el mismo padre y que el panel aparezca después del input.</li><li>Usa Grid con filas 0fr y 1fr para animar la altura, y visibility para evitar que el contenido cerrado permanezca accesible por teclado o lector de pantalla.</li><li>Prueba :has(input:checked) como mejora decorativa del contenedor y deja un foco visible mediante input:focus-visible + label.</li><li>Agrega radios del mismo name para selección exclusiva. Explica por qué un radio marcado no se cierra al pulsarlo de nuevo.</li><li>Respeta prefers-reduced-motion. Compara con la versión nativa y prueba sin soporte de :has().</li></ol>
+        <h3>Modalidad semiguiada</h3><p>Añade una pregunta y comprueba los selectores con DevTools. Conserva el funcionamiento sin :has().</p>
+        <h3>Modalidad autónoma</h3><p>Construye las dos variantes y explica con evidencias cuándo elegir details frente al mecanismo de casillas.</p>
+        <details><summary>1. Concepto</summary><p>El estado checked pertenece al control de formulario; no equivale semánticamente a expanded.</p></details>
+        <details><summary>2. Herramienta</summary><p>Inspecciona los selectores de hermanos, el estado del input y las filas de Grid.</p></details>
+        <details><summary>3. Procedimiento</summary><p>Implementa primero el estado sin animación; añade después la transición y la mejora decorativa.</p></details>
+        <details><summary>4. Solución</summary><p>Consulta el resultado y <a href="style.css">el CSS comentado</a>. El label asociado activa el input; el hermano posterior cambia de tamaño y visibilidad; el foco se mantiene visible.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-accordion-states">
+            <p><label><input type="checkbox" name="estructura"> Compruebo estructura semántica y asociación de controles.</label></p>
+            <p><label><input type="checkbox" name="estados"> Explico los selectores y compruebo ambos estados.</label></p>
+            <p><label><input type="checkbox" name="teclado"> Pruebo teclado, foco y ancho de 320px.</label></p>
+            <p><label><input type="checkbox" name="alternativas"> Comparo las alternativas y sus limitaciones.</label></p>
+            <label for="accordion-notes">Notas y resultados</label><textarea id="accordion-notes" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
+</main>
 </body>
 </html>

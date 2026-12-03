@@ -1,29 +1,33 @@
-<!DOCTYPE html>
-<!-- CURSO_WEB_DOC_HTML v1
-     Archivo: HTML y CSS/PROYECTOS/ACCORDION MENU/SUMMARY-DETAILS/index.html
-     Título: Acordeón Semántico (<details> y <summary>)
-     Propósito: preguntas frecuentes accesibles sin JavaScript usando etiquetas nativas HTML5.
--->
-<html lang="es">
+<!doctype html>
+<!-- Proyecto educativo: el motor común monta la navegación desde el registro del curso. -->
+<html lang="es" data-academy-view="practice">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acordeón Semántico (&lt;details&gt;) | HTML y CSS</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>02. Acordeón semántico nativo | CSS</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../ejercicios-hud.css">
-    <script src="../../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body data-hud-title="Acordeón Nativo (details)" data-hud-desc="Preguntas frecuentes accesibles usando únicamente las etiquetas semánticas <details data-tech="css"> y <summary>." data-hud-back="../../index.html" data-hud-portal="../../../index.html">
-    <main class="wrap">
-        <!-- Cabecera uniforme del proyecto -->
-        <header class="hero-head">
-            <span class="hero-badge">PROYECTO 01 · HTML5 &amp; CSS3 · &lt;DETAILS&gt; Y &lt;SUMMARY&gt;</span>
-            <h1>📂 Acordeón Semántico Nativo</h1>
-            <p class="sub">Componente FAQ accesible y desplegable sin una sola línea de JavaScript usando <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code> y transiciones CSS.</p>
-        </header>
-
-        <!-- Contenedor principal del acordeón -->
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/ACCORDION MENU/SUMMARY-DETAILS/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="intermedio">PROYECTO 02 · INTERMEDIO · CSS</span>
+        <nav class="academy-practice-menu" aria-label="Recursos del proyecto">
+            <a class="academy-pill-btn" href="../../../index.html">Curso CSS</a>
+            <a class="academy-pill-btn" href="../../index.html">Proyectos</a>
+            <a class="academy-pill-btn" href="../../../Documentacion/index.html">Documentación</a>
+            <a class="academy-pill-btn" href="style.css">Ver CSS comentado</a>
+        </nav>
+        <h1>02. Acordeón semántico nativo</h1>
+        <p class="academy-practice-description">Estiliza details y summary con estados, foco y Flexbox.</p>
+    </header>
+    <section class="academy-card-panel">
+        <h2>Demostración funcional</h2>
+        <div class="accordion-demo">
+<!-- Contenedor principal del acordeón -->
         <section class="faq" aria-label="Preguntas frecuentes">
             <details open>
                 <summary>
@@ -32,7 +36,7 @@
                     <span class="chev" aria-hidden="true">+</span>
                 </summary>
                 <div class="content">
-                    Sí, todo el material práctico de HTML5, CSS3, JavaScript, Git y Node.js está organizado paso a paso para practicar en local sin costo.
+                    El material local de los cursos publicados se puede consultar y practicar sin conexión.
                 </div>
             </details>
 
@@ -50,11 +54,11 @@
             <details>
                 <summary>
                     <span class="num">03</span>
-                    <span class="q-text">¿Cómo se anima la apertura del contenido?</span>
+                    <span class="q-text">¿Cómo se identifica el contenido abierto?</span>
                     <span class="chev" aria-hidden="true">+</span>
                 </summary>
                 <div class="content">
-                    Con el selector de atributo <code>details[open]</code> puedes rotar el icono indicador y animar suavemente la aparición del bloque <code>.content</code>.
+                    Con el selector de atributo <code>details[open]</code> puedes cambiar el indicador y el borde del bloque <code>.content</code>.
                 </div>
             </details>
 
@@ -65,7 +69,7 @@
                     <span class="chev" aria-hidden="true">+</span>
                 </summary>
                 <div class="content">
-                    Sí: en HTML moderno basta asignar el mismo atributo <code>name="faq"</code> a cada <code>&lt;details&gt;</code> para que al abrir uno se cierre el anterior.
+                    En navegadores compatibles, basta asignar el mismo atributo <code>name="faq"</code> a cada <code>&lt;details&gt;</code> para que al abrir uno se cierre el anterior.
                 </div>
             </details>
         </section>
@@ -81,7 +85,7 @@
                         <span class="chev" aria-hidden="true">+</span>
                     </summary>
                     <div class="content">
-                        El navegador expone automáticamente el rol de botón expandible, el estado <code>open</code> y el foco con <code>Tab</code>, <code>Enter</code> y <code>Espacio</code>.
+                        El navegador comunica la semántica de control desplegable y el estado <code>open</code> y el foco con <code>Tab</code>, <code>Enter</code> y <code>Espacio</code>.
                     </div>
                 </details>
                 <details name="exclusivo">
@@ -106,7 +110,7 @@
                     <ul>
                         <li>Semántica real y soporte nativo de lectores de pantalla.</li>
                         <li>Teclado listo de fábrica (<code>Tab</code>, <code>Enter</code>, <code>Espacio</code>).</li>
-                        <li>Soporta modo exclusivo con <code>name="..."</code> sin JS.</li>
+                        <li>En navegadores compatibles, soporta modo exclusivo con <code>name="..."</code> sin JS.</li>
                     </ul>
                 </article>
                 <article class="compare-card">
@@ -119,6 +123,31 @@
                 </article>
             </div>
         </aside>
-    </main>
+            </div>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada y solución razonada</h2>
+        <p>Prerrequisitos: HTML M11 y CSS M01–M14. No necesitas animaciones, filtros ni JavaScript para esta versión.</p>
+        <ol><li>Crea una sección con un encabezado y tres elementos details. Cada uno comienza con summary, que contiene la pregunta; después coloca la respuesta en un párrafo.</li><li>Añade una clase faq al contenedor. Usa display: flex y flex-direction: column con gap para separar las preguntas.</li><li>Define borde, relleno y contraste; conserva el indicador de apertura o crea uno decorativo cuyo estado cambie con details[open].</li><li>Aplica :focus-visible a summary. Comprueba que Tab, Enter y Espacio funcionan sin JavaScript.</li><li>Prueba una variante exclusiva con name compartido; si no está soportado, cada panel sigue funcionando de forma independiente.</li></ol>
+        <h3>Modalidad semiguiada</h3><p>Agrega preguntas de tu portafolio, una respuesta larga y un enlace real dentro de la respuesta. Prueba teclado y ancho de 320px.</p>
+        <h3>Modalidad autónoma</h3><p>Construye una FAQ completa a partir de un documento HTML sin estilos. Justifica cada selector y conserva los controles nativos.</p>
+        <details><summary>1. Concepto</summary><p>details controla la apertura; CSS solo modifica su presentación.</p></details>
+        <details><summary>2. Herramienta</summary><p>Inspecciona el atributo open y los estilos computados de summary.</p></details>
+        <details><summary>3. Procedimiento</summary><p>Aplica primero la regla base, luego el estado [open] y finalmente el foco.</p></details>
+        <details><summary>4. Solución</summary><p>Consulta la demostración y <a href="style.css">la hoja comentada</a>. El combinador de descendientes limita los estilos a la FAQ; el atributo open cambia la decoración sin alterar la interacción.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-accordion-native">
+            <p><label><input type="checkbox" name="estructura"> Compruebo estructura semántica y asociación de controles.</label></p>
+            <p><label><input type="checkbox" name="estados"> Explico los selectores y compruebo ambos estados.</label></p>
+            <p><label><input type="checkbox" name="teclado"> Pruebo teclado, foco y ancho de 320px.</label></p>
+            <p><label><input type="checkbox" name="alternativas"> Comparo las alternativas y sus limitaciones.</label></p>
+            <label for="accordion-notes">Notas y resultados</label><textarea id="accordion-notes" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
+</main>
 </body>
 </html>
