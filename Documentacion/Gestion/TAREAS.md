@@ -756,3 +756,8 @@ Incorporadas 20 preguntas M15–M24 y evidencia práctica de integración HTML/C
 ## 2026-12-03 · Modernización HTML/CSS y refuerzo de prácticas
 
 Se amplían HTML M14, CSS M20/M21 y sus apuntes offline con conformidad, compatibilidad, código histórico y refactorización. Se incorpora reto HTML con cuatro pistas y solución, reto CSS con código histórico y preset de refactorización mediante el motor existente. HTML E14 distingue dirección de arte SVG y cambio de resolución rasterizado; requisito y solución usan el formato real. Referencias WHATWG y MDN incorporadas. CI de b41f48e y 7a69afa aprobado. Pendiente CI del nuevo commit, verificación interactiva y auditoría global de cobertura. No se eliminan archivos educativos ni se declara cierre V1.0.
+
+
+## 2026-12-03 · Homologación de sonido y plantilla CSS
+
+Se detectaron controles estáticos en presentaciones CSS, iconos externos y HUD antiguos con rutas del curso combinado. El motor compartido slides.js conserva ahora la preferencia de sonido entre páginas y pestañas del mismo origen, con aria-pressed y tolerancia a almacenamiento bloqueado. Se conserva la navegación silenciosa aprobada; no se agregan tonos a botones anteriormente silenciosos. Pendiente comprobar navegador y completar migración de consumidores, HUD y documentación. El inventario incluye 100 páginas HTML de los tres niveles de CSS (no todas son presentaciones).

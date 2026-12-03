@@ -29,7 +29,13 @@
     // Modo de visualización activo: 'slides' (diapositivas) o 'guide' (documento continuo)
     let viewMode = 'slides';
     // Bandera booleana que indica si los efectos de audio están activados
-    let soundEnabled = true;
+    const soundPreferenceKey = 'academy_slide_sound_enabled'; // Comparte la preferencia entre tecnologías.
+    let soundEnabled = true; // Conserva el comportamiento aprobado si no existe una preferencia.
+    try {
+        soundEnabled = window.localStorage.getItem(soundPreferenceKey) !== 'false'; // Recupera la elección del estudiante.
+    } catch {
+        // El modo privado o file:// puede impedir el almacenamiento; la interfaz sigue funcionando.
+    }
 
     // Monta los botones compartidos antes de resolver sus IDs y registrar eventos.
     // El marcador es optativo: las páginas antiguas conservan sus controles estáticos.
@@ -113,7 +119,7 @@
             // Inicializa el contexto de audio la primera vez
             if (!this.ctx) this.ctx = new AudioCtx();
             // Reanuda el contexto si el navegador lo pausó por política de autoplay
-            if (this.ctx.state === 'suspended') this.ctx.resume();
+            if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); // Un bloqueo de audio no impide continuar la actividad.
 
             // Crea el oscilador (generador de onda) y el nodo de ganancia (volumen)
             const osc = this.ctx.createOscillator();
@@ -273,10 +279,26 @@
         });
     }
     if (btnToggleSound && soundIcon) {
-        // Alterna el estado de silencio y cambia el emoji del altavoz
+        function renderSoundPreference() {
+            soundIcon.textContent = soundEnabled ? '🔊' : '🔇'; // Representa la preferencia real.
+            btnToggleSound.setAttribute('aria-label', 'Sonidos de la presentación'); // Proporciona nombre accesible estable.
+            btnToggleSound.setAttribute('aria-pressed', String(soundEnabled)); // Comunica el estado a tecnologías de asistencia.
+            btnToggleSound.title = soundEnabled ? 'Silenciar efectos de sonido' : 'Activar efectos de sonido'; // Explica la acción siguiente.
+        }
+        renderSoundPreference(); // Sincroniza el botón al abrir cualquier módulo.
         btnToggleSound.addEventListener('click', () => {
-            soundEnabled = !soundEnabled;
-            soundIcon.textContent = soundEnabled ? '🔊' : '🔇'; // Actualiza contenido en el DOM
+            soundEnabled = !soundEnabled; // Alterna únicamente efectos de la academia.
+            try {
+                window.localStorage.setItem(soundPreferenceKey, String(soundEnabled)); // Conserva la elección entre páginas.
+            } catch {
+                // Permite usar el control aunque el navegador no permita persistencia.
+            }
+            renderSoundPreference(); // Actualiza icono, etiqueta y estado accesible.
+        });
+        window.addEventListener('storage', event => {
+            if (event.key !== soundPreferenceKey && event.key !== null) return; // Ignora datos ajenos.
+            soundEnabled = event.newValue !== 'false'; // Sincroniza las pestañas del mismo origen.
+            renderSoundPreference(); // Evita estados contradictorios.
         });
     }
     if (btnFullscreen) {
