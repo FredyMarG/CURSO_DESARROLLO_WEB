@@ -32,6 +32,9 @@
 // Activamos el modo estricto para garantizar código limpio y prevenir fallos silenciosos
 "use strict";
 
+// Aísla las declaraciones de la demostración de otros scripts de la presentación.
+(function ejecutarDemostracionGeografica() {
+
 // Función auxiliar para imprimir divisores pedagógicos en la consola
 function imprimirSeparador(numeroBloque, titulo) {
     // Imprime un salto de línea inicial y una línea horizontal divisoria de 78 caracteres de longitud
@@ -43,28 +46,22 @@ function imprimirSeparador(numeroBloque, titulo) {
 }
 
 // ==============================================================================
-// COMPATIBILIDAD UNIVERSAL: SIMULADOR DE GEOLOCATION API PARA NODE.JS
+// SIMULADOR LOCAL DE GEOLOCATION API PARA NAVEGADOR Y NODE.JS
 // ==============================================================================
-// En el navegador existe 'navigator.geolocation' de forma nativa.
-// Para que este archivo también pueda ejecutarse con 'node main.js' en la terminal
-// sin lanzar errores de 'navigator is not defined', creamos un simulador fiel
-// que emula tanto 'getCurrentPosition' como 'watchPosition' y 'clearWatch':
+// El simulador permite practicar sin conexión y sin acceder a la ubicación real.
+// Emula getCurrentPosition, watchPosition y clearWatch con datos ficticios.
 
-// Comprobamos si el objeto global navigator no existe en el entorno actual (ej. Node.js)
-if (typeof globalThis.navigator === "undefined") {
-    // Si no existe, inicializamos navigator como un objeto vacío en globalThis
-    globalThis.navigator = {};
-}
-
-// Comprobamos si la propiedad geolocation no está definida en navigator
-if (typeof globalThis.navigator.geolocation === "undefined") {
+// Las demostraciones automáticas usan coordenadas ficticias y nunca solicitan permisos.
+// Los botones de la presentación (app.js) conservan el acceso real voluntario.
+const navigator = { geolocation: null }; // Referencia local, no modifica navigator del navegador.
+{
     // Variable contadora para generar identificadores numéricos únicos crecientes para watchPosition
     let watchIdCounter = 0;
     // Mapa en memoria para asociar cada watchId con su respectivo timer intervalId interno
     const activeWatchers = new Map();
 
     // Declaración del objeto simulador de la API de Geolocalización
-    globalThis.navigator.geolocation = {
+    navigator.geolocation = {
         // 1. getCurrentPosition: Lectura única de ubicación
         getCurrentPosition(successCallback, errorCallback, options = {}) {
             // Simulamos la latencia asíncrona de consulta a satélites/red con un temporizador de 100 ms
@@ -316,7 +313,7 @@ const miWatchId = navigator.geolocation.watchPosition(
     // Callback de error
     (err) => {
         // Reporte de fallo en caso de ocurrir
-        console.error("Error en watchPosition:", err.message);
+        console.warn("Error en watchPosition:", err.message);
     },
     // Objeto de opciones de configuración
     { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
@@ -343,7 +340,7 @@ navigator.geolocation.getCurrentPosition(
         });
     },
     // Callback de error secundario
-    (err) => console.error(err)
+    (err) => console.warn(err)
 );
 
 
@@ -410,19 +407,19 @@ const manejarErrorGeolocalizacion = (error) => {
     switch (error.code) {
         // Caso 1: El usuario rechazó la solicitud de permisos
         case 1:
-            console.error("❌ Código 1: El usuario denegó el acceso a la ubicación.");
+            console.warn("❌ Código 1: El usuario denegó el acceso a la ubicación.");
             break;
         // Caso 2: El dispositivo no puede triangular su posición geográfica
         case 2:
-            console.error("❌ Código 2: Ubicación física no disponible en este momento.");
+            console.warn("❌ Código 2: Ubicación física no disponible en este momento.");
             break;
         // Caso 3: Se agotó el tiempo límite fijado en timeout
         case 3:
-            console.error("❌ Código 3: Se agotó el tiempo de espera de la consulta.");
+            console.warn("❌ Código 3: Se agotó el tiempo de espera de la consulta.");
             break;
         // Caso por defecto: Cualquier otro fallo no contemplado
         default:
-            console.error(`❌ Error no clasificado (${error.code}): ${error.message}`);
+            console.warn(`❌ Error no clasificado (${error.code}): ${error.message}`);
             break;
     }
 };
@@ -526,7 +523,7 @@ const iniciarRastreadorEnVivo = () => {
                 console.log(`🗺️ [En vivo] Posición: ${coords.latitude.toFixed(6)}, ${coords.longitude.toFixed(6)} | Ver mapa: ${osmUrl}`);
             },
             // Callback de captura de errores
-            (err) => console.error("Error en rastreador:", err.message),
+            (err) => console.warn("Error en rastreador:", err.message),
             // Opciones de alta precisión
             { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
         );
@@ -577,11 +574,11 @@ const gestorErrores = (err) => {
     // Evaluación del código de error
     switch (err.code) {
         // Caso 1
-        case 1: console.error("Permiso denegado por el usuario."); break;
+        case 1: console.warn("Permiso denegado por el usuario."); break;
         // Caso 2
-        case 2: console.error("Ubicación física no disponible."); break;
+        case 2: console.warn("Ubicación física no disponible."); break;
         // Caso 3
-        case 3: console.error("Se agotó el tiempo de espera."); break;
+        case 3: console.warn("Se agotó el tiempo de espera."); break;
     }
 };
 // Invocación con callback de éxito y gestor de errores
@@ -612,3 +609,5 @@ console.log("\n" + "=".repeat(78));
 console.log("🎯 [FIN DEL LABORATORIO]: Módulo de Geolocation API (con watchPosition) completado.");
 // Línea divisoria de fin
 console.log("=".repeat(78) + "\n");
+
+})(); // Finaliza la demostración aislada.
