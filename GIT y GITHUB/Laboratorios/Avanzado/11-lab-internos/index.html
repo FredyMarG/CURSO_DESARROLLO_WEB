@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/clipboard.js" defer></script>
     <script src="../../actividad.js" defer></script>
 </head>
 <body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Avanzado/11-lab-internos/index.html">
@@ -28,7 +29,14 @@
                 
       
       
-      <p><strong>Preparación</strong> Confirma dos archivos con exactamente el mismo contenido en un repositorio de práctica.</p>
+      <p><strong>Preparación</strong> Crea un repositorio temporal y confirma dos archivos con los mismos bytes. Compara los identificadores de ambos blobs sin editar .git.</p>
+        <div class="command"><code>base=$(mktemp -d) &amp;&amp; cd "$base" &amp;&amp; git init -b main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.name "Estudiante"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.email "estudiante@example.invalid"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>printf 'Contenido compartido\n' &gt; a.txt</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>cp a.txt b.txt</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git add -- a.txt b.txt</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git commit -m "docs: dos rutas"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git symbolic-ref HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git cat-file -p HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git ls-tree HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>

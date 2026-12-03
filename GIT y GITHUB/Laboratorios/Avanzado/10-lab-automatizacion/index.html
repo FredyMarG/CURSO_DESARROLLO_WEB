@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/clipboard.js" defer></script>
     <script src="../../actividad.js" defer></script>
 </head>
 <body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Avanzado/10-lab-automatizacion/index.html">
@@ -29,7 +30,13 @@
       
       
       <p><strong>Preparación</strong> Abre la raíz del curso y comprueba <code>node --version</code> (22 o superior). Crea una carpeta temporal aparte con un archivo <code>index.html</code> que enlace a un <code>detalle.html</code> inexistente. Usa <code>--root</code> con la ruta de esa carpeta para validar solo el caso. Crea después <code>detalle.html</code> y repite el mismo comando.</p>
-        <div class="command"><code>node scripts/check-links.cjs --root "RUTA_A_LA_CARPETA_TEMPORAL"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>tmp=$(mktemp -d)</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>printf '&lt;a href="detalle.html"&gt;Detalle&lt;/a&gt;\n' &gt; "$tmp/index.html"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>node scripts/check-links.cjs --root "$tmp"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>echo $?</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>printf '&lt;p&gt;OK&lt;/p&gt;\n' &gt; "$tmp/detalle.html"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>node scripts/check-links.cjs --root "$tmp"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>echo $?</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>node scripts/check-frontend-syntax.cjs</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       
             </article>
@@ -56,7 +63,7 @@
         </details>
         <details>
             <summary>4. Solución razonada</summary>
-            <p>La comprobación de enlaces debe fallar ante el destino inexistente y volver a pasar tras corregirlo. PowerShell: $LASTEXITCODE; Bash: echo $? inmediatamente después.</p>
+            <p>La comprobación de enlaces debe fallar ante el destino inexistente y volver a pasar tras corregirlo. Git Bash: ejecuta echo $? inmediatamente después.</p>
             <p><strong>Verificación:</strong> Conserva la primera salida fallida y la salida posterior. No necesitas entender ni modificar la implementación del validador.</p>
         </details>
       </details>
