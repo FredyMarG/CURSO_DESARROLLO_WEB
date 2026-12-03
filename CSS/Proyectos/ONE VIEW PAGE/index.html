@@ -1,71 +1,48 @@
-<!DOCTYPE html>
-<!-- CURSO_WEB_DOC_HTML v1
-     Archivo: HTML y CSS/PROYECTOS/ONE VIEW PAGE/index.html
-     Título: One View Page
-     Propósito: portada de pantalla completa con composición tipográfica dividida y animación vinculada al scroll.
--->
-<html lang="es">
+<!doctype html>
+<html lang="es" data-academy-view="practice">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One View Page — Portada Creativa</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>09. Portada animada con scroll | CSS</title>
+    <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../ejercicios-hud.css">
-    <script src="../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body data-hud-title="One View Page" data-hud-desc="Portada de pantalla completa con composición tipográfica dividida, rotación orbital y animación progresiva al hacer scroll." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
-    <!-- Escena principal con altura extendida para recorrer la animación con el scroll -->
-    <header class="one-view-stage">
-        <!-- Halo luminoso detrás de la esfera que se intensifica al bajar -->
-        <div class="stage-aura" aria-hidden="true"></div>
-        <!-- Esfera central fija que rota y crece según el porcentaje de scroll -->
-        <img src="img/world.png" alt="Ilustración esférica central">
-        <!-- Texto dividido animado en direcciones opuestas al hacer scroll -->
-        <div class="text-container">
-            <div class="left-text">WEB</div>
-            <div class="right-text">STUDIO</div>
-        </div>
-        <!-- Indicador flotante con barra de progreso en vivo -->
-        <div class="scroll-cue">
-            <span id="scrollCueText">Desliza para activar el efecto · 0%</span>
-            <span class="scroll-cue-bar"><i id="scrollCueFill"></i></span>
-        </div>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/ONE VIEW PAGE/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 09 · AVANZADO · CSS</span>
+        <nav class="academy-practice-menu" aria-label="Recursos del proyecto">
+            <a class="academy-pill-btn" href="../../index.html">Curso CSS</a>
+            <a class="academy-pill-btn" href="../index.html">Proyectos</a>
+            <a class="academy-pill-btn" href="../../Documentacion/index.html">Documentación</a>
+            <a class="academy-pill-btn" href="style.css">Ver CSS comentado</a>
+        </nav>
+        <h1>09. Portada animada con scroll</h1>
+        <p class="academy-practice-description">Animación vinculada al desplazamiento mediante scroll(), con respaldo estático.</p>
     </header>
-
-    <!-- Sección final revelada al completar el recorrido del scroll -->
-    <section class="scroll-reveal-panel">
-        <span class="reveal-pill">EFECTO COMPLETADO · SCROLL-DRIVEN CSS</span>
-        <h2>Composición dinámica con perspectiva y desplazamiento</h2>
-        <p>Al bajar, el progreso del scroll controla en tiempo real la apertura lateral de la tipografía, la rotación de la esfera y el resplandor HTML5/CSS3.</p>
+    <section class="academy-card-panel">
+        <h2>Demostración funcional</h2>
+        <p>Desplaza el panel interno con la rueda, el tacto o el teclado. La escena utiliza una animación CSS vinculada a su propio contenedor desplazable. Si no es compatible o prefieres movimiento reducido, el diseño permanece estático.</p><div class="orbit-scroll" tabindex="0" role="region" aria-label="Demostración desplazable de portada"><div class="orbit-track"><div class="orbit-stage"><div class="orbit-aura" aria-hidden="true"></div><img class="orbit-world" src="img/world.png" alt="Ilustración de una esfera"><div class="orbit-text"><strong class="orbit-left">WEB</strong><strong class="orbit-right">STUDIO</strong></div></div><p class="orbit-end">Fin de la demostración. Compara la posición inicial y final de la esfera y la tipografía.</p></div></div>
     </section>
-
-    <script>
-        /* Controla la variable CSS --p (0 a 1) según el desplazamiento vertical para potenciar el efecto en cualquier navegador */
-        (function () {
-            const root = document.documentElement; // Referencia al elemento raíz
-            const cueText = document.getElementById('scrollCueText'); // Texto del indicador
-            const cueFill = document.getElementById('scrollCueFill'); // Barra de progreso
-
-            // Actualiza el progreso de scroll de 0 a 1
-            const updateScroll = () => {
-                const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); // Recorrido máximo
-                const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll)); // Normaliza entre 0 y 1
-                root.style.setProperty('--p', progress.toFixed(4)); // Expone --p al CSS
-                const pct = Math.round(progress * 100); // Porcentaje entero
-                if (cueText) cueText.textContent = pct >= 95 ? `Efecto revelado · ${pct}% ✓` : `Desliza para revelar el efecto · ${pct}%`;
-                if (cueFill) cueFill.style.width = `${pct}%`; // Rellena la barra
-            };
-
-            let ticking = false; // Evita cálculos redundantes por frame
-            window.addEventListener('scroll', () => {
-                if (!ticking) {
-                    requestAnimationFrame(() => { updateScroll(); ticking = false; });
-                    ticking = true;
-                }
-            }, { passive: true });
-            updateScroll(); // Estado inicial
-        })();
-    </script>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada y solución razonada</h2>
+        <p>Prerrequisitos: M15–M18 y M20. La versión anterior usaba un evento scroll de JavaScript para calcular una variable global. Esta versión enseña la alternativa CSS nativa y evita alterar la interfaz de la academia.</p><ol><li>Crea un contenedor con altura acotada y overflow-y:auto. Añade contenido suficiente para que exista recorrido de desplazamiento.</li><li>Dentro del recorrido coloca una escena sticky. El elemento se mantiene en el límite superior de su contenedor hasta finalizar su recorrido.</li><li>Define los estados inicial y final de cada elemento con @keyframes. Usa transform para desplazar, rotar y escalar sin cambiar la distribución del texto.</li><li>Declara animation-timeline:scroll(nearest block) después de animation. La función vincula el progreso al desplazamiento del ancestro más cercano.</li><li>Encierra la animación en @supports y en prefers-reduced-motion:no-preference. Conserva una escena completa y legible si el efecto no está disponible.</li><li>Prueba desplazamiento por teclado, móvil y escritorio. Confirma que la escena no tapa la navegación ni requiere imágenes externas.</li></ol><h3>Semiguiado</h3><p>Modifica el ángulo final y los desplazamientos; compara la composición a mitad del recorrido.</p><h3>Autónomo</h3><p>Diseña una portada propia con una ilustración local, una frase legible y un respaldo estático. Evita efectos que bloqueen la lectura.</p><details><summary>1. Concepto</summary><p>Una línea temporal de scroll usa la posición de desplazamiento, no segundos transcurridos.</p></details><details><summary>2. Herramienta</summary><p>Comprueba scrollHeight, clientHeight y animation-timeline en DevTools.</p></details><details><summary>3. Procedimiento</summary><p>Construye el estado estático primero, después el recorrido y por último los keyframes.</p></details><details><summary>4. Solución</summary><p>La <a href="style.css">hoja comentada</a> limita todos los efectos a la escena. La línea temporal utiliza el contenedor de demostración, no la página completa.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-scroll-cover">
+            <p><label><input type="checkbox" name="estructura"> Explico estructura y alcance de los estilos.</label></p>
+            <p><label><input type="checkbox" name="efecto"> Compruebo y explico la transformación y sus estados.</label></p>
+            <p><label><input type="checkbox" name="responsive"> Compruebo móvil, escritorio y zoom al 200%.</label></p>
+            <p><label><input type="checkbox" name="accesibilidad"> Verifico teclado, foco, movimiento reducido y respaldo.</label></p>
+            <label for="project-notes">Notas y evidencias</label><textarea id="project-notes" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
+</main>
 </body>
 </html>

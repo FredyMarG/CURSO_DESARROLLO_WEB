@@ -1,278 +1,62 @@
-/*
- * CURSO_WEB_DOC_CSS v1
- * Archivo: HTML y CSS/PROYECTOS/FLIPPER CARD/style.css
- * Carpeta del tema: «FLIPPER CARD». Hoja: «style».
- * Propósito: define la apariencia 3D y el tema oscuro HTML5/CSS3 de las tarjetas giratorias.
- */
-
-/* Reset general: normaliza márgenes y box-sizing */
-* {
-    box-sizing: border-box; /* Incluye padding y borde en el ancho total */
-    font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Tipografía moderna */
-    margin: 0; /* Limpia márgenes por defecto */
-    padding: 0; /* Limpia rellenos por defecto */
+/* CSS educativo de tarjetas 3D; no redefine la interfaz de academia. */
+.flip-demo {
+    display: grid; /* Distribuye las tarjetas en una cuadrícula. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); /* Adapta columnas sin desbordar. */
+    gap: 1rem; /* Separa los ejemplos. */
 }
-
-/* Fondo oscuro HTML5 (naranja) y CSS3 (azul) con espacio inferior para el HUD */
-body {
-    --accent-orange: #f97316; /* Naranja HTML5 */
-    --accent-blue: #38bdf8; /* Azul CSS3 */
-    --card-bg: rgba(15, 23, 42, 0.92); /* Superficie oscura de tarjeta */
-    --text-main: #f8fafc; /* Texto principal claro */
-    --text-muted: #94a3b8; /* Texto secundario legible */
-    min-height: 100vh; /* Ocupa al menos toda la pantalla */
-    padding: 32px 20px 96px; /* Margen superior y espacio inferior para la cápsula HUD */
-    color: var(--text-main); /* Color de texto base */
-    background:
-        radial-gradient(circle at 12% 14%, rgba(249, 115, 22, 0.16), transparent 36%),
-        radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.14), transparent 38%),
-        #070a13; /* Fondo oscuro unificado */
+.flip-item {
+    min-width: 0; /* Permite reducir el ancho de la tarjeta. */
 }
-
-/* Contenedor centrado de tarjetas debajo del encabezado */
-.cards-stage {
-    max-width: 960px; /* Alineado con .ej-hero-head */
-    margin: 28px auto 0; /* Centrado horizontal con separación superior */
-    display: flex; /* Disposición flexible de tarjetas */
-    flex-wrap: wrap; /* Permite salto a nueva fila en pantallas pequeñas */
-    justify-content: center; /* Centra las tarjetas horizontalmente */
-    gap: 32px; /* Espacio uniforme entre tarjetas */
+.flip-toggle {
+    display: flex; /* Alinea casilla y texto. */
+    align-items: center; /* Centra ambos verticalmente. */
+    gap: .5rem; /* Separa la casilla de la etiqueta. */
+    margin-block: .75rem; /* Reserva espacio sobre la escena. */
 }
-
-/* Contenedor de tarjeta 3D con perspectiva */
-.card {
-    width: 100%; /* Ocupa el ancho disponible hasta el máximo */
-    max-width: 330px; /* Ancho máximo cómodo por tarjeta */
-    min-height: 420px; /* Altura consistente entre cara frontal y trasera */
-    position: relative; /* Referencia para posicionar el reverso */
-    perspective: 1100px; /* Profundidad de la rotación 3D */
+.flip-scene {
+    perspective: 1000px; /* Define distancia del observador para el efecto 3D. */
 }
-
-/* Estilos compartidos entre cara frontal y cara trasera */
-.card-front,
-.card-back {
-    backface-visibility: hidden; /* Oculta la cara invertida durante el giro */
-    transform-style: preserve-3d; /* Mantiene contexto 3D */
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); /* Giro suave */
-    background: var(--card-bg); /* Fondo oscuro cristal */
-    border: 1px solid rgba(56, 189, 248, 0.28); /* Borde sutil CSS3 */
-    border-radius: 20px; /* Esquinas redondeadas */
-    overflow: hidden; /* Recorta la imagen dentro del borde */
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); /* Sombra de elevación */
+.flip-inner {
+    display: grid; /* Permite superponer las caras en una celda. */
+    gap: .5rem; /* Separa caras en el respaldo estático. */
 }
-
-/* Rotación al pasar el ratón por encima de la tarjeta */
-.card:hover .card-front {
-    transform: rotateY(180deg); /* Gira el frente hacia atrás */
+.flip-front, .flip-back {
+    padding: 1rem; /* Separa el texto del borde. */
+    border: 1px solid #64748b; /* Delimita cada cara. */
+    border-radius: .75rem; /* Redondea las esquinas. */
+    background: #172554; /* Fondo de la cara frontal. */
+    color: #f8fafc; /* Texto claro. */
+    overflow-wrap: break-word; /* Evita desbordamiento por cadenas largas. */
 }
-
-/* Muestra la cara trasera al pasar el ratón */
-.card:hover .card-back {
-    transform: rotateY(360deg); /* Lleva el reverso al frente */
+.flip-back {
+    background: #0f172a; /* Distingue el reverso. */
 }
-
-/* Estado inicial de la cara frontal */
-.card-front {
-    position: relative; /* Mantiene la altura natural de la tarjeta */
-    height: 100%; /* Iguala altura con el reverso */
-    transform: rotateY(0deg); /* Ángulo inicial frontal */
-}
-
-/* Estado inicial de la cara trasera oculta a 180 grados */
-.card-back {
-    position: absolute; /* Superpuesta exactamente sobre el frente */
-    inset: 0; /* Cubre todo el contenedor */
-    display: flex; /* Apila título y barras de habilidad */
-    flex-direction: column; /* Dirección vertical */
-    justify-content: center; /* Centra verticalmente las barras */
-    gap: 12px; /* Separación entre filas */
-    padding: 22px; /* Relleno interior equilibrado */
-    transform: rotateY(180deg); /* Oculta inicialmente */
-    border-color: rgba(249, 115, 22, 0.36); /* Borde naranja HTML5 en el reverso */
-}
-
-/* Título del reverso */
-.card-back > span {
-    font-size: 1.25rem; /* Tamaño destacado */
-    font-weight: 800; /* Negrita fuerte */
-    color: var(--accent-orange); /* Naranja HTML5 */
-    letter-spacing: 0.04em; /* Espaciado elegante */
-    text-transform: uppercase; /* En mayúsculas */
-    margin-bottom: 4px; /* Separación inferior */
-}
-
-/* Contenedor de imagen de cabecera */
-.card-worker {
-    height: 165px; /* Alto fijo de cabecera */
-    overflow: hidden; /* Recorte limpio */
-    display: block; /* Evita espacio inferior fantasma */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Línea divisoria */
-}
-
-/* Imagen responsiva de la tarjeta */
-.card-worker img {
-    width: 100%; /* Cubre el ancho completo */
-    height: 100%; /* Cubre el alto de la cabecera */
-    object-fit: cover; /* Recorte proporcional */
-    display: block; /* Elimina espacio inline */
-}
-
-/* Bloque de datos del perfil */
-.card-data {
-    padding: 18px 20px 22px; /* Espaciado interior amplio */
-}
-
-/* Nombre de la persona en el frente */
-.card-data > span {
-    font-size: 1.3rem; /* Tamaño de nombre */
-    font-weight: 700; /* Seminegrita */
-    color: var(--text-main); /* Blanco nítido */
-    display: block; /* En línea propia */
-    margin-bottom: 4px; /* Separación con el rol */
-}
-
-/* Rol profesional bajo el nombre */
-.card-role {
-    display: block; /* Ocupa su propia línea */
-    font-size: 0.82rem; /* Tamaño compacto */
-    font-weight: 600; /* Seminegrita */
-    color: var(--accent-blue); /* Azul CSS3 */
-    margin-bottom: 12px; /* Separación con la descripción */
-}
-
-/* Párrafo descriptivo del perfil */
-.card-data p {
-    font-size: 0.9rem; /* Tamaño legible */
-    line-height: 1.55; /* Interlineado cómodo */
-    color: var(--text-muted); /* Gris azulado suave */
-}
-
-/* Pista exterior de barra de habilidad */
-.skill-bar {
-    background: rgba(255, 255, 255, 0.05); /* Carril oscuro sutil */
-    border: 1px solid rgba(56, 189, 248, 0.28); /* Borde azul CSS3 */
-    padding: 4px; /* Margen interior */
-    border-radius: 10px; /* Esquinas redondeadas */
-}
-
-/* Relleno degradado HTML5 -> CSS3 de cada barra */
-.skill-bar .bar {
-    background: linear-gradient(90deg, var(--accent-orange), var(--accent-blue)); /* Degradado HTML5 y CSS3 */
-    padding: 7px 10px; /* Relleno interno */
-    border-radius: 7px; /* Bordes suaves */
-    color: #070a13; /* Texto oscuro de alto contraste */
-    font-size: 0.82rem; /* Tamaño legible */
-    font-weight: 700; /* Negrita para lectura rápida */
-    white-space: nowrap; /* Evita saltos de línea */
-}
-
-/* Porcentaje visual de la barra 1 (HTML5) */
-.skill-bar:nth-child(2) .bar { width: 95%; }
-/* Porcentaje visual de la barra 2 (CSS3) */
-.skill-bar:nth-child(3) .bar { width: 88%; }
-/* Porcentaje visual de la barra 3 (JavaScript) */
-.skill-bar:nth-child(4) .bar { width: 80%; }
-/* Porcentaje visual de la barra 4 (SQL) */
-.skill-bar:nth-child(5) .bar { width: 68%; }
-/* Porcentaje visual de la barra 5 (Python) */
-.skill-bar:last-child .bar { width: 60%; }
-
-/* Soporte táctil y navegación por teclado para voltear la tarjeta */
-.card:focus-visible {
-    outline: 2px solid var(--accent-blue);
-    outline-offset: 6px;
-}
-
-.card:focus .card-front,
-.card:focus-within .card-front {
-    transform: perspective(1200px) rotateY(180deg);
-}
-
-.card:focus .card-back,
-.card:focus-within .card-back {
-    transform: perspective(1200px) rotateY(360deg);
-}
-
-/* Cabecera visual para la variante de producto */
-.product-cover {
-    height: 196px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 6px;
-    background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(56, 189, 248, 0.25)), #0b1120;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-}
-
-.product-tag {
-    align-self: flex-start;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.18);
-    color: var(--accent-blue);
-}
-
-.product-cover strong {
-    font-size: 1.25rem;
-    color: #f8fafc;
-}
-
-.product-cover small {
-    color: #cbd5e1;
-}
-
-/* Guía educativa inferior sobre las 4 propiedades 3D */
-.flip-guide {
-    max-width: 1020px;
-    margin: 28px auto 0;
-    padding: 18px 20px;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-}
-
-.flip-guide h2 {
-    font-size: 1rem;
-    margin-bottom: 12px;
-    color: #f8fafc;
-}
-
-.flip-guide-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px;
-}
-
-.flip-pill {
-    background: rgba(2, 6, 23, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.flip-pill code {
-    color: var(--accent-blue);
-    font-size: 0.84rem;
-    font-weight: 700;
-}
-
-.flip-pill span {
-    color: #94a3b8;
-    font-size: 0.84rem;
-    line-height: 1.45;
-}
-
-/* Respeta la preferencia del usuario para reducir animaciones */
-@media (prefers-reduced-motion: reduce) {
-    .card-front,
-    .card-back {
-        transition: none;
+@supports selector(:has(*)) {
+    .flip-inner {
+        transform-style: preserve-3d; /* Conserva las caras dentro del espacio 3D. */
+        transition: transform .55s ease; /* Anima únicamente el giro. */
     }
+    .flip-front, .flip-back {
+        grid-area: 1 / 1; /* Superpone las caras manteniendo altura natural. */
+        backface-visibility: hidden; /* No dibuja la superficie invertida. */
+    }
+    .flip-back {
+        transform: rotateY(180deg); /* Orienta el reverso hacia atrás. */
+        visibility: hidden; /* Excluye el contenido de la cara no activa. */
+    }
+    .flip-item:has(input:checked) .flip-inner {
+        transform: rotateY(180deg); /* Gira el contenedor con ambas caras. */
+    }
+    .flip-item:has(input:checked) .flip-front {
+        visibility: hidden; /* Oculta la cara frontal inactiva. */
+    }
+    .flip-item:has(input:checked) .flip-back {
+        visibility: visible; /* Muestra la cara activa. */
+    }
+}
+@supports not selector(:has(*)) {
+    .flip-toggle { display: none; /* Conserva ambas caras sin ofrecer control inoperante. */ }
+}
+@media (prefers-reduced-motion: reduce) {
+    .flip-inner { transition: none; /* Cambia de cara sin animación. */ }
 }

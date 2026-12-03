@@ -1689,3 +1689,8 @@ CI 47172428015: academy.test falla por título sin numeración; browser-smoke fa
 ## 2026-12-03 · Migración de acordeones CSS
 
 Se migran dos proyectos al motor común, sin nuevos archivos. Nativo: nivel Intermedio, se retiran técnicas avanzadas de presentación y se conserva details/name, foco, Flexbox y Grid. Estados CSS: nivel Avanzado, :checked/:has/Grid/transiciones; se corrige label para asociarlo a un input único y se oculta contenido cerrado con visibility. Ambos incorporan guía, cuatro ayudas, modalidades y evidencias. Registro y numeración 02/03 provisionales dentro del conjunto ya integrado; la numeración global se revisará al incorporar los restantes proyectos. Se conservan CSS educativos separados y HUD histórico mientras existan consumidores. CI pendiente.
+
+
+## 2026-12-03 · Tarjeta 3D y portada scroll
+
+Se migran dos proyectos existentes sin archivos nuevos; se sustituyen los HUD, fuentes e imágenes remotas de perfiles, y las reglas globales. Tarjeta 3D: casillas explícitas, caras dimensionadas por Grid, visibilidad de la cara activa y movimiento reducido. Portada: se reemplaza el cálculo JS global de scroll por animation-timeline local con respaldo estático; se conserva world.png. Se registra nivel avanzado y secuencia 08/09. El GIF de fondo queda sin referencia en esta página; no se elimina hasta verificar otros consumidores. CI y pruebas de interacción pendientes.

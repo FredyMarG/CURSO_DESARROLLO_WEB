@@ -1,107 +1,50 @@
-<!DOCTYPE html>
-<!-- CURSO_WEB_DOC_HTML v1
-     Archivo: HTML y CSS/PROYECTOS/FLIPPER CARD/index.html
-     Título: Flipper Card 3D
-     Propósito: estructura semántica y contenido; tarjetas giratorias 3D con HTML5 y CSS3.
-     Relación: clases e IDs enlazan con style.css y el HUD de proyectos.
--->
-<html lang="es">
+<!doctype html>
+<html lang="es" data-academy-view="practice">
 <head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Flipper Card 3D — Proyecto HTML &amp; CSS</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../ejercicios-hud.css" />
-    <script src="../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>08. Tarjeta reversible 3D | CSS</title>
+    <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body data-hud-title="Flipper Card 3D" data-hud-desc="Tarjeta giratoria 3D usando perspective, transform-style: preserve-3d, rotateY(180deg) y backface-visibility: hidden." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
-    <!-- Escenario centrado para las tarjetas 3D debajo del encabezado -->
-    <main class="cards-stage">
-        <!-- Tarjeta 1: perfil de Fredy Martínez (tabindex="0" habilita giro por teclado y toque) -->
-        <article class="card" tabindex="0" aria-label="Tarjeta de perfil de Fredy Martínez. Enfoca o pasa el cursor para ver habilidades.">
-            <div class="card-front">
-                <picture class="card-worker">
-                    <source srcset="https://picsum.photos/seed/fredy-dev/360/220" media="(max-width:600px)" />
-                    <img src="https://picsum.photos/seed/fredy-dev/400/240" alt="Retrato de Fredy Martínez" />
-                </picture>
-                <div class="card-data">
-                    <span>Fredy Martínez</span>
-                    <small class="card-role">Desarrollador Frontend · HTML5 &amp; CSS3</small>
-                    <p>Especialista en maquetación semántica, animaciones 3D en CSS, diseño responsivo con Flexbox/Grid y componentes reutilizables de alto contraste.</p>
-                </div>
-            </div>
-
-            <div class="card-back">
-                <span>Habilidades</span>
-                <div class="skill-bar"><div class="bar">HTML5 · 95%</div></div>
-                <div class="skill-bar"><div class="bar">CSS3 · 88%</div></div>
-                <div class="skill-bar"><div class="bar">JavaScript · 80%</div></div>
-                <div class="skill-bar"><div class="bar">SQL · 68%</div></div>
-                <div class="skill-bar"><div class="bar">Python · 60%</div></div>
-            </div>
-        </article>
-
-        <!-- Tarjeta 2: perfil de Nicolás Martínez -->
-        <article class="card" tabindex="0" aria-label="Tarjeta de perfil de Nicolás Martínez. Enfoca o pasa el cursor para ver habilidades.">
-            <div class="card-front">
-                <picture class="card-worker">
-                    <source srcset="https://picsum.photos/seed/nicolas-dev/360/220" media="(max-width:600px)" />
-                    <img src="https://picsum.photos/seed/nicolas-dev/400/240" alt="Retrato de Nicolás Martínez" />
-                </picture>
-                <div class="card-data">
-                    <span>Nicolás Martínez</span>
-                    <small class="card-role">Arquitecto UI · Sistemas de Diseño</small>
-                    <p>Enfocado en microinteracciones fluidas, transiciones 3D con GPU, accesibilidad web y sistemas visuales escalables centrados en la experiencia del usuario.</p>
-                </div>
-            </div>
-
-            <div class="card-back">
-                <span>Habilidades</span>
-                <div class="skill-bar"><div class="bar">HTML5 · 92%</div></div>
-                <div class="skill-bar"><div class="bar">CSS3 · 90%</div></div>
-                <div class="skill-bar"><div class="bar">JavaScript · 76%</div></div>
-                <div class="skill-bar"><div class="bar">SQL · 65%</div></div>
-                <div class="skill-bar"><div class="bar">Python · 55%</div></div>
-            </div>
-        </article>
-
-        <!-- Tarjeta 3: variante de Producto / Plan Académico -->
-        <article class="card card--product" tabindex="0" aria-label="Tarjeta de producto Curso Fullstack. Enfoca o pasa el cursor para ver especificaciones.">
-            <div class="card-front">
-                <div class="product-cover" aria-hidden="true">
-                    <span class="product-tag">VARIANTE PRODUCTO</span>
-                    <strong>Pack Desarrollo Web</strong>
-                    <small>HTML5 · CSS3 · JS Vanilla</small>
-                </div>
-                <div class="card-data">
-                    <span>Ruta Interactiva 2026</span>
-                    <small class="card-role">Acceso Offline · +55 Retos</small>
-                    <p>Diseñada para practicar maquetación moderna, accesibilidad real y APIs nativas del navegador paso a paso.</p>
-                </div>
-            </div>
-
-            <div class="card-back">
-                <span>Incluye</span>
-                <div class="skill-bar"><div class="bar">HTML5 &amp; Semántica · 100%</div></div>
-                <div class="skill-bar"><div class="bar">Flexbox &amp; Grid · 100%</div></div>
-                <div class="skill-bar"><div class="bar">JS Junior/Mid/Master · 100%</div></div>
-                <div class="skill-bar"><div class="bar">Modo Academia · Incluido</div></div>
-            </div>
-        </article>
-    </main>
-
-    <!-- Guía visual de propiedades 3D -->
-    <section class="flip-guide" aria-label="Propiedades CSS 3D explicadas">
-        <h2>Anatomía de la transformación 3D</h2>
-        <div class="flip-guide-grid">
-            <div class="flip-pill"><code>perspective</code><span>Define la distancia del observador en el eje Z para dar profundidad real.</span></div>
-            <div class="flip-pill"><code>transform-style: preserve-3d</code><span>Mantiene las caras hijas dentro del mismo espacio 3D sin aplanarlas.</span></div>
-            <div class="flip-pill"><code>rotateY(180deg)</code><span>Gira la cara trasera al inicio y la tarjeta completa al activar hover/focus.</span></div>
-            <div class="flip-pill"><code>backface-visibility: hidden</code><span>Oculta el reverso de cada cara para que no se vea invertida al girar.</span></div>
-        </div>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/FLIPPER CARD/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 08 · AVANZADO · CSS</span>
+        <nav class="academy-practice-menu" aria-label="Recursos del proyecto">
+            <a class="academy-pill-btn" href="../../index.html">Curso CSS</a>
+            <a class="academy-pill-btn" href="../index.html">Proyectos</a>
+            <a class="academy-pill-btn" href="../../Documentacion/index.html">Documentación</a>
+            <a class="academy-pill-btn" href="style.css">Ver CSS comentado</a>
+        </nav>
+        <h1>08. Tarjeta reversible 3D</h1>
+        <p class="academy-practice-description">Perspectiva, transformaciones 3D, estados y movimiento reducido.</p>
+    </header>
+    <section class="academy-card-panel">
+        <h2>Demostración funcional</h2>
+        <p>Marca cada casilla para girar su tarjeta. Los perfiles y el producto son ficticios; no hay indicadores de competencias reales. Las dos caras conservan su altura natural.</p><div class="flip-demo"><article class="flip-item"><h3>Alex Luna</h3><label class="flip-toggle"><input type="checkbox" id="flip-1"> Mostrar reverso</label><div class="flip-scene"><div class="flip-inner"><div class="flip-front"><strong>Maquetación web</strong><p>Construye componentes semánticos y adaptables.</p></div><div class="flip-back"><strong>Características</strong><p>HTML semántico, Flexbox y Grid.</p></div></div></div></article>
+<article class="flip-item"><h3>Cris Mora</h3><label class="flip-toggle"><input type="checkbox" id="flip-2"> Mostrar reverso</label><div class="flip-scene"><div class="flip-inner"><div class="flip-front"><strong>Diseño de interfaces</strong><p>Diseña componentes con jerarquía visual y foco visible.</p></div><div class="flip-back"><strong>Características</strong><p>Tipografía, contraste y estados CSS.</p></div></div></div></article>
+<article class="flip-item"><h3>Kit de componentes</h3><label class="flip-toggle"><input type="checkbox" id="flip-3"> Mostrar reverso</label><div class="flip-scene"><div class="flip-inner"><div class="flip-front"><strong>Producto ficticio</strong><p>Una tarjeta de producto con una segunda cara informativa.</p></div><div class="flip-back"><strong>Características</strong><p>Variantes, componentes y documentación.</p></div></div></div></article></div>
     </section>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada y solución razonada</h2>
+        <p>Prerrequisitos: M12, M16, M17 y M20. Practica perspectiva, rotación, transición y estados sin JavaScript de aplicación.</p><ol><li>Crea un article con título, casilla visible y dos caras dentro de un contenedor interno.</li><li>Superpone ambas caras en la misma celda Grid. La altura se calcula a partir de la cara más alta, sin recortar textos.</li><li>Aplica perspective al contenedor y transform-style: preserve-3d al elemento que gira. La perspectiva representa distancia; un valor menor suele intensificar la profundidad.</li><li>Gira inicialmente la cara trasera 180 grados sobre el eje Y y usa backface-visibility: hidden en ambas caras.</li><li>Mediante :has() y :checked gira el elemento interno. Alterna visibility para excluir la cara oculta de la lectura y del foco; no confíes solamente en backface-visibility.</li><li>Limita el movimiento mediante prefers-reduced-motion y conserva un respaldo estático con ambas caras visibles si no existe soporte de :has().</li></ol><h3>Semiguiado</h3><p>Añade una variante con texto más largo y comprueba que las dos caras se ajustan.</p><h3>Autónomo</h3><p>Diseña una tarjeta informativa con reverso, justificando por qué debe responder a un control explícito en vez de depender solo del hover.</p><details><summary>1. Concepto</summary><p>Perspective define profundidad; rotateY cambia el ángulo de la cara; preserve-3d mantiene el contexto tridimensional.</p></details><details><summary>2. Herramienta</summary><p>Inspecciona transform, visibility y backface-visibility en DevTools.</p></details><details><summary>3. Procedimiento</summary><p>Superpone las caras, prueba el estado estático y después incorpora el giro.</p></details><details><summary>4. Solución</summary><p>La <a href="style.css">hoja comentada</a> usa Grid para dimensionar, una casilla para alternar y un contenedor interno para rotar. Comprueba ambos estados con teclado y toque.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-flip-card">
+            <p><label><input type="checkbox" name="estructura"> Explico estructura y alcance de los estilos.</label></p>
+            <p><label><input type="checkbox" name="efecto"> Compruebo y explico la transformación y sus estados.</label></p>
+            <p><label><input type="checkbox" name="responsive"> Compruebo móvil, escritorio y zoom al 200%.</label></p>
+            <p><label><input type="checkbox" name="accesibilidad"> Verifico teclado, foco, movimiento reducido y respaldo.</label></p>
+            <label for="project-notes">Notas y evidencias</label><textarea id="project-notes" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
+</main>
 </body>
 </html>
