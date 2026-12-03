@@ -575,7 +575,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const attempts = {
         fundamentos: ['La versión del índice', 'git diff --staged', 'Las referencias descargadas',
             ['Crear el archivo', 'Preparar la ruta', 'Confirmar el snapshot'], 'Avance rápido',
-            'La terminal anterior conserva el PATH previo; se comprueba con Get-Command git -All o command -v git',
+            'La terminal anterior conserva el PATH previo; se comprueba con command -v git',
             'Temporal y después Equipo'],
         intermedio: ['git add -- titulo.txt', 'Añadir un commit con revert', 'git stash apply',
             ['Revisión del cambio publicado', 'Checks requeridos de la misma revisión'], 'v2.5.0'],
