@@ -104,9 +104,12 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     const labNav = [...labHeader.querySelectorAll('[data-academy-lab-nav] a')];
     // La marca del curso debe ser un recurso SVG local, no un emoji de libros.
     const coursePortalMark = labNav.find(link => link.textContent.trim() === 'Portal del curso')?.querySelector('img');
+    // Comprueba que el matraz compartido use una máscara local y el color del curso.
+    const laboratoryMark = labNav.find(link => link.textContent.trim() === 'Laboratorios')?.querySelector('.academy-lab-mark');
+    check('HTML: el icono de laboratorio utiliza el acento tecnológico', Boolean(laboratoryMark && browser().getComputedStyle(laboratoryMark).maskImage.includes('ui-lab.svg') && browser().getComputedStyle(laboratoryMark).backgroundColor === "rgb(249, 115, 22)"));
     check('HTML: Portal del curso utiliza la marca tecnológica local', Boolean(coursePortalMark && coursePortalMark.src.endsWith('/assets/icons/html5.svg') && coursePortalMark.complete && coursePortalMark.naturalWidth > 0));
     check('HTML: cabecera y navegación universales del centro',
-        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios' &&
+        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|Laboratorios' &&
         page().querySelector('[data-academy-lab-index]').dataset.mounted === 'true' &&
         page().body.dataset.tech === 'html');
     check('HTML: rejillas y etiquetas compartidas de los laboratorios',
@@ -123,7 +126,7 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
             const topLabels = [...page().querySelectorAll('.academy-practice-menu a')].map((a) => a.textContent.trim());
             const hudLabels = [...page().querySelectorAll('.academy-hud a')].map((a) => a.textContent.trim());
             check('HTML Lab 06: botonera superior respeta el contrato universal',
-                topLabels.join('|') === '⬅ Anterior|🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios|Siguiente ➡');
+                topLabels.join('|') === '⬅ Anterior|🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|Laboratorios|Siguiente ➡');
             check('HTML Lab 06: HUD inferior permite navegar Anterior / Índice / Siguiente',
                 hudLabels.includes('← Anterior: Lab 05') && hudLabels.includes('Índice de laboratorios') && hudLabels.includes('Siguiente: Lab 07 →'));
         }
