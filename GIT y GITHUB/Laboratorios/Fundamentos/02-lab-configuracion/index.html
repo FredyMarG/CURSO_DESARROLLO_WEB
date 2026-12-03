@@ -28,12 +28,19 @@
                 
       
       
-      <p><strong>Preparación reproducible (PowerShell y Git Bash)</strong> Crea dos entornos temporales aislados sin modificar tu configuración <code>--global</code> ni usar comandos de módulos posteriores.</p>
-        <div class="command"><code>git --version; Get-Command git -All</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git --version; command -v git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git init -b main; git symbolic-ref --short HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git config --local user.name "Estudiante Lab"; git config --local user.email "lab@ejemplo.local"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git config --show-scope --show-origin --get user.name; git var GIT_EDITOR</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p><strong>Preparación reproducible (PowerShell y Git Bash)</strong> Crea un entorno temporal mediante la preparación enlazada; confirma que estás en esa carpeta antes de continuar. Elige únicamente el comando de diagnóstico de tu terminal. Ejecuta cada orden por separado, detente ante errores y no modifiques tu configuración <code>--global</code>. El segundo entorno corresponde al reto integrador.</p>
+        <p>PowerShell:</p>
+        <div class="command"><code>Get-Command git -All</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <p>Git Bash:</p>
+        <div class="command"><code>command -v git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <p>Ambas terminales (una orden cada vez):</p>
+        <div class="command"><code>git --version</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git init -b main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git symbolic-ref --short HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.name "Estudiante Lab"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --local user.email "lab@ejemplo.local"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git config --show-scope --show-origin --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+        <div class="command"><code>git var GIT_EDITOR</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git -c user.name=Temporal config --show-scope --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git config --local --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       
@@ -57,12 +64,12 @@
         </details>
         <details>
             <summary>3. Pista de procedimiento</summary>
-            <p>En PowerShell usa <code>$env:TEMP</code> con <code>[guid]::NewGuid()</code> (y <code>Get-ChildItem "$HOME\.ssh"</code>); en Git Bash usa <code>mktemp -d</code> (y <code>ls -la ~/.ssh</code>). Inicializa ambos entornos, fija identidades distintas, prueba <code>-c</code> y anota el código de salida de la clave inexistente.</p>
+            <p>En PowerShell usa <code>$env:TEMP</code> con <code>[guid]::NewGuid()</code> (y <code>Get-ChildItem "$HOME\.ssh"</code>); en Git Bash usa <code>mktemp -d</code> (y <code>ls -la ~/.ssh</code>). Inicializa ambos entornos, fija identidades distintas, prueba <code>-c</code> y anota inmediatamente el código de salida de la clave inexistente (<code>$LASTEXITCODE</code> en PowerShell o <code>$?</code> en Git Bash). Si no existe la carpeta SSH, registra su ausencia; no necesitas crear llaves.</p>
         </details>
         <details>
             <summary>4. Solución razonada</summary>
             <p>La consulta temporal muestra <code>Temporal</code> sin alterar la identidad local. Una clave inexistente no devuelve valor y termina con código de salida <code>1</code>. Ambos entornos conservan identidades independientes sin tocar <code>--global</code>.</p>
-            <p><strong>Verificación:</strong> Comprueba rama <code>main</code>, origen <code>local</code> en <code>.git/config</code>, salida de <code>git var GIT_EDITOR</code> y revisión previa de <code>~/.ssh</code>.</p>
+            <p><strong>Verificación:</strong> Comprueba rama <code>main</code>, alcance <code>local</code> y origen <code>.git/config</code>, salida de <code>git var GIT_EDITOR</code> y revisión previa de <code>~/.ssh</code>.</p>
         </details>
       </details>
       <!-- La guía resalta el ejercicio relacionado mediante su ancla; el estudiante elige cuándo abrirlo. -->
