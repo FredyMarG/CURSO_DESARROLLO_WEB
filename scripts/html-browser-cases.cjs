@@ -105,6 +105,14 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     for (const route of labRoutes) {
         await go(route);
         check(`${route}: abre el laboratorio identificado`, Boolean(page().querySelector('main h1')));
+        if (route.includes('06-lab-optimizacion-y-formatos-de-imagen')) {
+            const topLabels = [...page().querySelectorAll('.academy-practice-menu a')].map((a) => a.textContent.trim());
+            const hudLabels = [...page().querySelectorAll('.academy-hud a')].map((a) => a.textContent.trim());
+            check('HTML Lab 06: botonera superior sigue orden Portal -> Curso -> Apuntes',
+                topLabels[0] === 'Portal HTML' && topLabels[1].includes('Curso HTML') && topLabels[2].includes('Apuntes'));
+            check('HTML Lab 06: HUD inferior permite navegar Anterior / Índice / Siguiente',
+                hudLabels.includes('← Anterior: Lab 05') && hudLabels.includes('Índice de laboratorios') && hudLabels.includes('Siguiente: Lab 07 →'));
+        }
         await checkWidths(page().title);
     }
 

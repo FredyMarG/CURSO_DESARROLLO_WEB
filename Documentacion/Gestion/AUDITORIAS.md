@@ -1338,6 +1338,18 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 - **Correcciones aplicadas:** cambiado el ámbito de [HTML/Laboratorios/index.html](../../HTML/Laboratorios/index.html) a `data-academy-view="project-index"`, añadida regla de enlace temático en `.hc-practice` dentro de [academy.css](../../RESOURCES%20COURSE/css/academy.css), aplicados botones `.hc-btn` a `Abrir la solución navegable` en Proyectos `01`–`03` y añadido `Portal` en Proyecto `03`, sin alterar las soluciones HTML puras.
 - **Pruebas de regresión añadidas:** `scripts/html-browser-cases.cjs` verifica ahora la rejilla y píldoras de `HTML/Laboratorios/index.html`, el color temático de enlaces en proyectos y el orden `01`–`15` + `3` evaluaciones / `01`–`04` proyectos en el portal.
 
+### Homologación de botonera superior y navegación secuencial en Laboratorios, Ejercicios y Proyectos HTML (sobre `7a549aa`)
+
+**Rol:** IA ejecutora técnica y de experiencia de usuario.
+
+- **Defectos resueltos:**
+  1. Los `15` laboratorios, `15` ejercicios y `4` proyectos carecían de navegación secuencial (`← Anterior` / `Índice` / `Siguiente →`) y de un orden uniforme de acceso hacia Portal, Curso y Apuntes.
+  2. Algunos índices (`Ejercicios`, `Laboratorios`, `Proyectos`, `Evaluaciones`, `Documentacion`) tenían el enlace `Portal HTML` en posiciones distintas.
+- **Correcciones aplicadas:**
+  - En [academy.js](../../RESOURCES%20COURSE/js/academy.js) se habilitó la secuencia progresiva para `Laboratorios/` (`01`–`15`), `Ejercicios/` (`01`–`15`) y `Proyectos/` (`01`–`04`) en `.academy-hud` (con clase `.academy-hud-btn`), reservando `padding-bottom: 72px` en `.hc-practice` dentro de [academy.css](../../RESOURCES%20COURSE/css/academy.css).
+  - Unificado el orden de la barra superior (`Portal HTML` → `Curso HTML` → `Apuntes` → sección/recurso) en todos los índices, evaluaciones, `15` ejercicios, `15` laboratorios y `4` proyectos de `HTML/`.
+  - Añadidas comprobaciones de orden de botonera superior y HUD secuencial en `scripts/html-browser-cases.cjs`.
+
 
 ### Reapertura visual y orden de prácticas HTML — 2026-12-02
 

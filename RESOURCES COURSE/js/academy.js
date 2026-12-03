@@ -287,8 +287,70 @@
     const currentRoute = body?.dataset?.courseRoute || body?.dataset?.hcRoute || ""; // Lee la ruta declarada.
     if (!currentRoute) return; // Sale limpiamente si la página no participa en la secuencia progresiva.
 
+    // Secuencias progresivas por sección cuando la vista HTML no inyecta ACADEMY_HUD_SEQUENCE manualmente.
+    const HTML_HUD_SEQUENCES = {
+        "Laboratorios/": {
+            indexRoute: "Laboratorios/index.html",
+            indexLabel: "Índice de laboratorios",
+            items: [
+                { route: "Laboratorios/Fundamentos/01-lab-entorno-vscode-y-live-server/index.html", label: "Lab 01", icon: "html5.svg" },
+                { route: "Laboratorios/Fundamentos/02-lab-documento-html5-valido/index.html", label: "Lab 02", icon: "html5.svg" },
+                { route: "Laboratorios/Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html", label: "Lab 03", icon: "html5.svg" },
+                { route: "Laboratorios/Fundamentos/04-lab-sitio-multipagina-enlazado/index.html", label: "Lab 04", icon: "html5.svg" },
+                { route: "Laboratorios/Fundamentos/05-lab-landing-semantica-accesible/index.html", label: "Lab 05", icon: "html5.svg" },
+                { route: "Laboratorios/Intermedio/06-lab-optimizacion-y-formatos-de-imagen/index.html", label: "Lab 06", icon: "html5.svg" },
+                { route: "Laboratorios/Intermedio/07-lab-medios-locales-y-pistas-vtt/index.html", label: "Lab 07", icon: "html5.svg" },
+                { route: "Laboratorios/Intermedio/08-lab-tabla-comparativa-con-scope/index.html", label: "Lab 08", icon: "html5.svg" },
+                { route: "Laboratorios/Intermedio/09-lab-encuesta-con-fieldset-y-datalist/index.html", label: "Lab 09", icon: "html5.svg" },
+                { route: "Laboratorios/Intermedio/10-lab-inspeccion-get-post-y-restricciones/index.html", label: "Lab 10", icon: "html5.svg" },
+                { route: "Laboratorios/Avanzado/11-lab-acordeon-dialog-y-popover-nativos/index.html", label: "Lab 11", icon: "html5.svg" },
+                { route: "Laboratorios/Avanzado/12-lab-recorrido-teclado-y-nombres-accesibles/index.html", label: "Lab 12", icon: "html5.svg" },
+                { route: "Laboratorios/Avanzado/13-lab-cabecera-seo-y-datos-estructurados/index.html", label: "Lab 13", icon: "html5.svg" },
+                { route: "Laboratorios/Avanzado/14-lab-picture-srcset-y-prioridad-de-carga/index.html", label: "Lab 14", icon: "html5.svg" },
+                { route: "Laboratorios/Avanzado/15-lab-auditoria-final-y-github-pages/index.html", label: "Lab 15", icon: "html5.svg" }
+            ]
+        },
+        "Ejercicios/": {
+            indexRoute: "Ejercicios/index.html",
+            indexLabel: "Índice de ejercicios",
+            items: [
+                { route: "Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html", label: "Ejercicio 01", icon: "html5.svg" },
+                { route: "Ejercicios/Fundamentos/02-estructura-base-y-metadatos/index.html", label: "Ejercicio 02", icon: "html5.svg" },
+                { route: "Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html", label: "Ejercicio 03", icon: "html5.svg" },
+                { route: "Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html", label: "Ejercicio 04", icon: "html5.svg" },
+                { route: "Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html", label: "Ejercicio 05", icon: "html5.svg" },
+                { route: "Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html", label: "Ejercicio 06", icon: "html5.svg" },
+                { route: "Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html", label: "Ejercicio 07", icon: "html5.svg" },
+                { route: "Ejercicios/Intermedio/08-tabla-academica-accesible/index.html", label: "Ejercicio 08", icon: "html5.svg" },
+                { route: "Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html", label: "Ejercicio 09", icon: "html5.svg" },
+                { route: "Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html", label: "Ejercicio 10", icon: "html5.svg" },
+                { route: "Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html", label: "Ejercicio 11", icon: "html5.svg" },
+                { route: "Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html", label: "Ejercicio 12", icon: "html5.svg" },
+                { route: "Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html", label: "Ejercicio 13", icon: "html5.svg" },
+                { route: "Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html", label: "Ejercicio 14", icon: "html5.svg" },
+                { route: "Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html", label: "Ejercicio 15", icon: "html5.svg" }
+            ]
+        },
+        "Proyectos/": {
+            indexRoute: "Proyectos/index.html",
+            indexLabel: "Índice de proyectos",
+            items: [
+                { route: "Proyectos/Fundamentos/01-sitio-informativo-personal/index.html", label: "Proyecto 01", icon: "html5.svg" },
+                { route: "Proyectos/Intermedio/02-portal-academico-multimedia-y-formularios/index.html", label: "Proyecto 02", icon: "html5.svg" },
+                { route: "Proyectos/Avanzado/03-portal-documental-accesible-y-seo/index.html", label: "Proyecto 03", icon: "html5.svg" },
+                { route: "Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html", label: "Proyecto 04", icon: "html5.svg" }
+            ]
+        }
+    };
+
+    const htmlSection = body.dataset.tech === "html"
+        ? Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1] || null
+        : null;
+
     // Permite que un curso nuevo inyecte su propia secuencia sin duplicar este controlador JS.
-    const sequence = Array.isArray(window.ACADEMY_HUD_SEQUENCE) ? window.ACADEMY_HUD_SEQUENCE : []; // Fuente activa.
+    const sequence = Array.isArray(window.ACADEMY_HUD_SEQUENCE)
+        ? window.ACADEMY_HUD_SEQUENCE
+        : (htmlSection ? htmlSection.items : []); // Fuente activa.
 
     const idx = sequence.findIndex((item) => item.route === currentRoute); // Localiza el paso actual en la ruta.
     if (idx === -1) return; // No monta el HUD si la ruta actual no está registrada.
@@ -296,7 +358,8 @@
     const depth = currentRoute.split("/").length - 1; // Calcula niveles de subcarpeta hasta la raíz del curso.
     const coursePrefix = "../".repeat(depth); // Prefijo relativo hacia la carpeta raíz del curso actual.
     const repoPrefix = "../".repeat(depth + 1); // Prefijo relativo hacia la raíz del repositorio (`RESOURCES COURSE/`).
-    const courseIndex = body.dataset.courseIndex || "index.html"; // Permite ubicar el índice en una ruta propia del curso.
+    const courseIndex = body.dataset.courseIndex || (htmlSection ? htmlSection.indexRoute : "index.html"); // Permite ubicar el índice en una ruta propia del curso.
+    const indexLabel = htmlSection ? htmlSection.indexLabel : "Índice del curso"; // Etiqueta del botón central.
 
     const prev = idx > 0 ? sequence[idx - 1] : null; // Paso inmediatamente anterior en el itinerario.
     const next = idx < sequence.length - 1 ? sequence[idx + 1] : null; // Paso inmediatamente siguiente.
@@ -308,6 +371,7 @@
     // Crea un enlace HTML con icono SVG local opcional y etiqueta legible.
     const makeLink = (href, text, iconName) => {
         const a = document.createElement("a"); // Crea el enlace de navegación.
+        a.className = "academy-hud-btn"; // Aplica el estilo de botón compacto del HUD inferior.
         a.href = href; // Asigna el destino relativo seguro para http:// y file://.
         if (iconName) {
             const img = document.createElement("img"); // Crea la marca SVG decorativa.
@@ -323,7 +387,7 @@
     };
 
     if (prev) nav.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
-    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, "Índice del curso", sequence[idx].icon)); // Acceso al índice configurado.
+    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, sequence[idx].icon)); // Acceso al índice configurado.
     if (next) nav.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
 
     body.appendChild(nav); // Inserta el HUD al final del cuerpo del documento.

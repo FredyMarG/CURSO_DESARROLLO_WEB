@@ -7270,6 +7270,7 @@
         width: 100%; /* Ocupa todo el ancho disponible hasta el límite máximo. */
         max-width: 75rem; /* Límite común de 1200 px homologado con Git y GitHub. */
         margin: 0 auto; /* Centra horizontalmente. */
+        padding-bottom: 72px; /* Reserva espacio inferior para que la barra flotante .academy-hud no tape el contenido. */
         display: grid; /* Apila banner y tarjetas con separación constante. */
         gap: 20px; /* Espacio uniforme de 20 px entre paneles. */
     }
