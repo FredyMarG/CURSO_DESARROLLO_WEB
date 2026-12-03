@@ -2333,12 +2333,12 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 /* Motor universal de formularios de práctica y evaluación. */
 (function (root) {
     'use strict';
-    // Acepta tanto argumentos simples entre comillas como los mismos argumentos sin comillas en ambas consolas.
+    // Acepta tanto argumentos simples entre comillas como los mismos argumentos sin comillas en Git Bash (incluidas referencias relativas a HEAD).
     function comparableText(text) {
         // Un control de texto admite una respuesta de una línea; los saltos no deben convertir dos órdenes en una.
         if (typeof text !== 'string' || /[\r\n]/.test(text)) return null;
         // Limita la equivalencia a tokens sin expansión ni espacios internos y preserva mayúsculas y rutas.
-        return text.trim().replace(/([ \t])(['"])([a-zA-Z0-9_./:%=,-]+)\2(?=[ \t]|$)/g, '$1$3')
+        return text.trim().replace(/([ \t])(['"])([a-zA-Z0-9_./:%=,~^-]+)\2(?=[ \t]|$)/g, '$1$3')
             .replace(/[ \t]+/g, ' ');
     }
 
