@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Laboratorio real de entorno Node.js: práctica local, sin simulación del runtime. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 01 · Entorno y CLI | Node.js</title>
+    <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/node.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="node" data-course-id="node" data-course-route="Laboratorios/Fundamentos/01-entorno-y-cli/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 01 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <h1>Lab 01 · Entorno y terminal</h1>
+            <p class="academy-practice-description">Después de M03 · Comprueba tu instalación y el entorno de ejecución real.</p>
+            <a class="academy-pill-btn" href="../../../Fundamentos/03.%20Instalacion/index.html">M03 · Instalación</a>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias">
+            <article class="academy-card-panel">
+                <h2>Preparación e instrucciones paso a paso</h2>
+                <p>Necesitas Node.js y npm instalados, PowerShell y VS Code. Puedes realizar la actividad sin conexión.</p>
+                <ol><li>Ejecuta node --version y npm --version; registra las salidas.</li><li>Crea una carpeta lab-01-node y ábrela en VS Code.</li><li>Crea entorno.js con el código mostrado.</li><li>Ejecuta node entorno.js.</li><li>Desde otro directorio, vuelve a ejecutar el archivo utilizando su ruta completa. Compara las salidas.</li></ol>
+                <h3>entorno.js</h3><pre class="code-block"><code>console.log("Versión:", process.version); // Lee la versión instalada.
+console.log("Carpeta:", process.cwd()); // Muestra el directorio de trabajo.
+console.log("Plataforma:", process.platform); // Identifica el sistema.
+console.log("DOM:", typeof document); // Comprueba que no existe el DOM.</code></pre>
+            </article>
+            <article class="academy-card-panel">
+                <h2>Comprobaciones, evidencias y transferencia</h2>
+                <p><strong>Resultado esperado:</strong> versión real, directorio actual, plataforma (win32 en Windows) y DOM: undefined.</p>
+                <p><strong>Evidencia:</strong> conserva el archivo y ambas ejecuciones. Explica por qué process.cwd() puede cambiar sin mover el archivo.</p>
+                <h3>Reto autónomo</h3><p>Agrega una comprobación de typeof window y compárala con la consola del navegador.</p>
+                <details><summary>Solución y diagnóstico</summary><pre class="code-block"><code>console.log(typeof window); // En Node.js devuelve undefined.</code></pre><p>Si node no se reconoce, comprueba la instalación y el PATH. Si no encuentra el archivo, verifica su nombre y ubicación.</p></details>
+            </article>
+        </section>
+        <section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Node.js no depende de una página HTML.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Utiliza Get-Location para comprobar la carpeta activa.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Compara process.cwd() antes y después de cambiar de directorio.</p></details><details><summary>Nivel 4 · Solución razonada</summary><p>process describe el proceso de Node.js; document y window pertenecen al entorno del navegador.</p></details></div></section>
+        <nav class="academy-pill-nav" aria-label="Continuar"><a class="academy-pill-btn" href="../../index.html">Centro de laboratorios</a><a class="academy-pill-btn" href="../../../Fundamentos/04.%20REPL/index.html">Siguiente módulo · REPL</a></nav>
+    </main>
+</body>
+</html>
