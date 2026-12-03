@@ -340,3 +340,21 @@ test('el generador Markdown integra los niveles sin sobreescribir nombres', () =
         assert.throws(() => child.execFileSync(process.execPath, [generator, temp], {stdio:'pipe'}));
     } finally { fs.rmSync(temp, {recursive:true,force:true}); }
 });
+
+// Comprueba el contrato de presentación de los 42 módulos migrados.
+test('JavaScript: las 42 presentaciones migradas usan exclusivamente la plantilla central', () => {
+    const context = {window:{}};
+    vm.runInNewContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), context);
+    const orders = [1,2,3,4,6,7,9,10,11,12,14,15,16,17,18,19,22,23,24,25,26,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,52,54,55,56,57];
+    const modules = context.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item => item.courseId === 'js' && item.kind === 'module' && orders.includes(item.studyOrder));
+    assert.equal(modules.length,42);
+    for (const item of modules) {
+        const html = read(path.join(root,item.href));
+        assert.match(html,/data-academy-view="modulo-template"/,item.href);
+        assert.match(html,/data-tech="js"/,item.href);
+        assert.match(html,/assets\\/icons\\/js\\.svg/,item.href);
+        assert.equal([...html.matchAll(/<link[^>]+rel="stylesheet"/g)].length,1,item.href);
+        assert.match(html,/<link[^>]+academy\\.css/,item.href);
+        assert.match(html,/data-academy-slide-controls/,item.href);
+    }
+});
