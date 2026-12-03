@@ -1645,6 +1645,28 @@
 
 
 
+/* Contrato visual de actividades: reutiliza los nodos originales sin reconstruir los formularios. */
+(() => {
+    'use strict'; // Evita asignaciones globales accidentales.
+    if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return; // Admite pruebas sin DOM.
+    function mountActivityModel() { // Normaliza las cabeceras declaradas de los distintos tipos de actividad.
+        const header = document.querySelector('[data-academy-activity-model]'); // Identifica únicamente las vistas migradas.
+        if (!header || header.dataset.activityMounted) return; // Impide montar dos veces la misma cabecera.
+        const type = header.dataset.academyActivityModel; // Lee la categoría pedagógica.
+        if (!['exercise', 'laboratory', 'assessment', 'project'].includes(type)) return; // Rechaza categorías no contempladas.
+        header.classList.add('academy-practice-header'); // Reutiliza la cabecera visual común.
+        const title = header.querySelector('h1'); // Conserva el encabezado semántico existente.
+        const badge = header.querySelector('[data-activity-badge]'); // Obtiene la etiqueta declarativa.
+        const description = header.querySelector('[data-activity-description]'); // Obtiene la descripción de la actividad.
+        if (title) title.classList.add('academy-card-title'); // Homologa la tipografía con el resto de la academia.
+        if (badge) badge.classList.add('academy-exercise-badge'); // Aplica la misma etiqueta en todos los modelos.
+        if (description) description.classList.add('academy-practice-description'); // Comparte el estilo descriptivo.
+        header.dataset.activityMounted = 'true'; // Registra el montaje finalizado.
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountActivityModel, { once: true }); // Espera el HTML.
+    else mountActivityModel(); // Monta inmediatamente cuando el documento está listo.
+})();
+
 /* Centro universal de laboratorios: presentación común de las prácticas declaradas. */
 (() => {
     'use strict'; // Evita variables globales accidentales.
