@@ -45,6 +45,8 @@ test('un commit toma una copia del índice y deja pendientes en disco', () => {
 test('retirar una ruta del índice no borra el archivo físico', () => {
     let state = commands(git.initial(), 'git init', 'git add .', 'git commit -m "base"', 'git rm --cached app.js');
     assert.match(git.execute(state, 'git diff --cached --name-status').message, /D\tapp\.js/);
+    assert.match(git.execute(state, 'git diff --staged --name-status').message, /D\tapp\.js/);
+    assert.match(git.execute(state, 'git diff --staged').message, /app\.js/);
     assert.ok(state.disk['app.js']);
     state = commands(state, 'git restore --staged -- app.js');
     assert.deepEqual(git.status(state), []);

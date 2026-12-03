@@ -368,18 +368,19 @@
             // Confirma que esta operación cambió la entrada de seguimiento y dejó intacta la copia de trabajo.
             return success('Ruta retirada del índice; el archivo físico permanece.');
         }
-        // Implementa `git diff` y `git diff --cached` (con o sin `--name-status`).
-        if (verb === 'diff' && ['--cached', '--cached --name-status', '--name-status', ''].includes(flags)) {
-            // `--cached` compara HEAD vs índice; sin `--cached` compara índice vs disco.
-            const before = flags.includes('--cached') ? base : draft.index;
-            // La comparación termina en el índice con --cached y en el disco sin esa opción.
-            const after = flags.includes('--cached') ? draft.index : draft.disk;
+        // Implementa `git diff`, `git diff --cached` y su sinónimo `git diff --staged` (con o sin `--name-status`).
+        if (verb === 'diff' && ['--cached', '--staged', '--cached --name-status', '--staged --name-status', '--name-status', ''].includes(flags)) {
+            const isStaged = flags.includes('--cached') || flags.includes('--staged');
+            // `--cached`/`--staged` compara HEAD vs índice; sin esas banderas compara índice vs disco.
+            const before = isStaged ? base : draft.index;
+            // La comparación termina en el índice con --cached/--staged y en el disco sin esa opción.
+            const after = isStaged ? draft.index : draft.disk;
             // La unión de rutas permite listar también los archivos ausentes en el estado de destino.
             const changes = routes(before, after).flatMap(file => {
                 // Calcula la letra que describe el cambio según presencia y contenido en los dos estados comparados.
                 const mark = change(before, after, file);
-                // Omite archivos sin cambios o archivos nuevos no rastreados (`A`) cuando no se usa `--cached`.
-                return mark === ' ' || (!flags.includes('--cached') && mark === 'A')
+                // Omite archivos sin cambios o archivos nuevos no rastreados (`A`) cuando no se usa `--cached`/`--staged`.
+                return mark === ' ' || (!isStaged && mark === 'A')
                     ? [] : [mark + '\t' + file];
             });
             // Una salida vacía de diferencias se explica de forma explícita en la simulación.

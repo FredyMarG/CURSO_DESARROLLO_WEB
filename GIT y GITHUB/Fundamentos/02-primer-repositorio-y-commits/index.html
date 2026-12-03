@@ -41,7 +41,7 @@
         <!-- Indicador de avance actualizado por slides-engine.js mediante #progressBar y #slideIndicator. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 10</div>
+            <div class="progress-label" id="slideIndicator">1 / 12</div>
         </div>
         <!-- Botonera superior enlazada por ID desde slides-engine.js. -->
         <div class="nav-actions">
@@ -51,7 +51,7 @@
         </div>
     </header>
 
-    <!-- Contenedor principal semántico que agrupa las 10 diapositivas (<section class="slide">). -->
+    <!-- Contenedor principal semántico que agrupa las 12 diapositivas (<section class="slide">). -->
     <main class="presentation-wrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: Primer Repositorio y Commits">
@@ -142,7 +142,8 @@ git status</code></pre>
             <div class="glass-card">
                 <pre class="code-box"><code># Ver archivos sin rastrear, modificados y en staging
 git status
-git status -s          # Formato corto (?? sin rastrear, M modificado, A añadido)
+git status -s          # ?? sin rastrear, A añadido, M modificado, AM/MM combinados
+git status -s --ignored # !! muestra rutas ignoradas por .gitignore
 
 # Ver diferencias en el directorio de trabajo (aún NO en staging)
 git diff

@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Auditoría y verificación de Módulo 02 en Git Bash Windows (2026-12-03)
+
+Base local y remota `9b63d5b` (cierre de Módulo 01 aprobado por ChatGPT con `CI #625` y despliegue `#391` exitosos). Se corrigió el indicador `1 / 10` → `1 / 12` en la presentación del Módulo 02, se amplió la lámina 4 (`AM`, `MM`, `git status -s --ignored`), se habilitó `git diff --staged` en `git-simulator.js`, se limpiaron abreviaturas internas (`M0x`/`P01`) en vistas del estudiante, se regeneró `docs-data.js` (`13` guías) y se ejecutaron literalmente todos los procedimientos en Git Bash real de Windows (`os.tmpdir()`). Validación local completa aprobada (`check-links`, `validate-catalog`, `check-frontend-syntax`, `git-pilot-audit`, `validators`, `progress`, `git-course`, `git-labs` `51/51` y `browser-smoke --git` `1.892/1.892`). Pendiente de auditoría independiente de ChatGPT antes de iniciar Módulo 03. [Evidencia](AUDITORIAS.md#h-20261203-ped-m02--auditoría-integral-corrección-y-ejecución-en-git-bash-de-módulo-02)
+
 ## Corrección acotada de CI #624 (2026-12-03)
 
 El error transitorio de la solución multimedia HTML quedó aislado a la espera del recorrido Chrome. El mismo SHA `1ece6c1` aprobó en la repetición de #624. La corrección elimina la dependencia del `load` completo para esa página y conserva verificaciones positivas del DOM y la imagen. La comprobación local de Git y HTML aprobó. [Reproducción y alcance](AUDITORIAS.md#h-20261203-ci624--espera-del-recorrido-multimedia-html)

@@ -1,5 +1,30 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-PED-M02 — Auditoría integral, corrección y ejecución en Git Bash de Módulo 02
+
+**Rol:** IA ejecutora y auditora. **Base:** `9b63d5ba64136327a92986dd26371fb21d1678ea` (cierre de Módulo 01 aprobado por ChatGPT con `CI #625` y despliegue `#391` exitosos).
+
+| Control del Estándar Maestro V1.0 | Contraste y corrección |
+| --- | --- |
+| Indicador y alineación de diapositivas | Se corrigió `#slideIndicator` en `GIT y GITHUB/Fundamentos/02-primer-repositorio-y-commits/index.html` de `1 / 10` a `1 / 12` (y comentario HTML `10` → `12` diapositivas). Se amplió la lámina 4 para incluir estados combinados (`AM`, `MM`) y `git status -s --ignored` (`!!`), alineando las 12 láminas con `PRIMER REPOSITORIO.md`. |
+| Simulador y comandos reales | Se corrigió `GIT y GITHUB/Recursos/JS/git-simulator.js` (`git diff`) para aceptar `--staged` y `--staged --name-status` como sinónimos equivalentes de `--cached` y `--cached --name-status`. Se añadió prueba de regresión en `scripts/git-course.test.cjs`. |
+| Lenguaje limpio en vistas del estudiante | Se sustituyeron abreviaturas internas (`M02`, `M04`, `M06`, `P01`) por denominaciones completas (`Módulo 02`, `Módulo 04`, `Módulo 06`, `Proyecto 01`) en `PRIMER REPOSITORIO.md`, `03-simulador-terminal-git/index.html` y `20-seleccion-de-fragmentos/index.html`. Se regeneró `GIT y GITHUB/Documentacion/docs-data.js` (`13 guías .md`). |
+| Actividades, nivel y prerrequisitos | Se verificaron las fichas de Fundamentos asociadas (`02-dominio-del-staging-area`, `03-simulador-terminal-git`, `04-archivos-ignorados-y-rastreados`, `20-seleccion-de-fragmentos`, `01-lab-fundamentos`, `03-lab-historial` y `01-repositorio-personal`): todas en Git Bash, con ayudas en `4` niveles, sin exigir conocimientos de Módulo 03, Módulo 04 ni desarrollo web. |
+
+### Evidencia literal en Git Bash real de Windows
+
+Ejecución literal en `"C:\Program Files\Git\bin\bash.exe"` sobre carpeta temporal aislada (`mktemp -d`), con limpieza automática al finalizar:
+
+| Procedimiento | Resultado observado |
+| --- | --- |
+| Estado inicial, `AM` y `diff` vs `diff --staged` | `?? README.md` → `A  README.md` → `AM README.md`; `git diff` muestra `+Linea 2` y `git diff --staged` muestra `+Linea 1`. |
+| Commit selectivo y `MM` | Primer commit conserva solo `Linea 1` en `HEAD:README.md` y deja ` M README.md`. Segundo ciclo produce `MM README.md`, confirma `Linea 1`..`Linea 3` y deja `Linea 4` sin preparar. |
+| `.gitignore` y archivo previamente rastreado | `git status -s --ignored` muestra `!! new.log`; `git rm --cached old.log` pasa a `D  old.log` y `!! old.log`, conservando `old.log` en disco tras el commit. |
+| Excepciones en directorios (`logs/` vs `logs/*`) | Con `logs/` + `!logs/conservar.log` la salida es `!! logs/` (no reabre). Con `logs/*` + `!logs/conservar.log` la salida es `!! logs/a.log` y `?? logs/`, y `git check-ignore -v -- logs/a.log` reporta `.gitignore:1:logs/*	logs/a.log`. |
+| Selección parcial con `git add -p` | `printf "y\nn\n" \| git add -p notas.txt` produce `MM notas.txt`, `git diff --staged --unified=0` incluye solo el bloque 1 y `git diff --unified=0` conserva el bloque 2 en disco. |
+
+**Validación local:** `check-links.cjs` (`287` archivos, `2.279` refs, `0` errores, `0` advertencias); `validate-catalog.cjs` (`106` entradas: `28` doc, `59` ej., `19` proy., `0` errores, `0` advertencias); `check-frontend-syntax.cjs` (`54` JS, `23` JSON, `0` errores); `git-pilot-audit.cjs` (`156` archivos, aprobado); `validators.test.cjs` (`15/15`); `progress.test.cjs` + `git-course.test.cjs` (aprobados); `git-labs.test.cjs` (`51/51`); `browser-smoke.cjs --git` (`1.892/1.892` comprobaciones en Chrome, `0` fallos, `0` errores de consola, `0` recursos faltantes).
+
 ## H-20261203-CI624 — Espera del recorrido multimedia HTML
 
 **Rol:** IA ejecutora. **Base:** `1ece6c1202ee41b0f5f3f495723faac97996af6c`. En el primer intento de [Actions #624](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47071218051), Windows, Ubuntu y las 1.892 comprobaciones de Git aprobaron. Chrome HTML falló tras 462 comprobaciones por un tiempo agotado de 20.000 ms en `HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/multimedia.html`, sin errores de consola ni recursos locales faltantes. El segundo intento del mismo SHA aprobó.
@@ -1543,6 +1568,7 @@ El propietario exige una única estructura reutilizable por tipo de vista, no so
 - **Ejercicio 01:** ampliado el caso `7` en [git-exercises.js](../../GIT%20y%20GITHUB/Recursos/JS/git-exercises.js) de `3` a `8` comprobaciones automáticas (Git vs GitHub, `PATH`, identidad/ámbitos, `--show-scope --show-origin`, `-c`, `init.defaultBranch main` y revisión previa de `~/.ssh`), y ampliado el reto autónomo en [01-configuracion-de-git/index.html](../../GIT%20y%20GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html) sin exigir comandos de módulos posteriores.
 - **Laboratorio 02 y Evaluación de Fundamentos:** ampliado [02-lab-configuracion/index.html](../../GIT%20y%20GITHUB/Laboratorios/Fundamentos/02-lab-configuracion/index.html) con instrucciones reproducibles en PowerShell y Git Bash y reto de auditoría de dos entornos con `4` niveles de ayuda; añadidas `2` preguntas específicas del Módulo 01 en [evaluaciones.js](../../GIT%20y%20GITHUB/Recursos/Datos/evaluaciones.js) (`fundamentos`: `7` preguntas).
 - **Ejecución real y pruebas:** comandos reales verificados en dos repositorios aislados en `os.tmpdir()` (`git version 2.52.0.windows.1`, rama `main`, `--local` separado, `-c` puntual, `git var GIT_EDITOR`, código de salida `1` en clave inexistente); `check-links.cjs` (`258` archivos, `2022` comprobadas, `0` errores), `validate-catalog.cjs` (`84` entradas, `0` errores), `check-frontend-syntax.cjs` (`54` JS, `17` JSON, `0` errores), `git-course.test.cjs` (`31/31`), `git-labs.test.cjs` (`46/46`) y `browser-smoke.cjs --git` (`1598/1598`, `0` fallos). Actualizada [MATRIZ_PEDAGOGICA_GIT.md](MATRIZ_PEDAGOGICA_GIT.md).
+- **Cierre aprobado de Módulo 01 (ChatGPT):** aprobado sobre el commit `9b63d5ba64136327a92986dd26371fb21d1678ea` con `CI #625` (`Comprobaciones del curso`) y despliegue `#391` (`Despliegue en GitHub Pages`) exitosos.
 
 ## Auditoría de equivalencia visual Git–HTML (2026-12-02)
 

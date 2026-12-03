@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-PED-M02 — Auditoría y verificación de Módulo 02
+
+- [x] Registrar el cierre aprobado de Módulo 01 sobre `9b63d5b` (`CI #625` y despliegue `#391` exitosos).
+- [x] Corregir el indicador inicial de diapositivas (`1 / 10` → `1 / 12`), alinear las 12 láminas con `PRIMER REPOSITORIO.md` y limpiar abreviaturas internas en vistas del estudiante.
+- [x] Añadir soporte de `git diff --staged` en `git-simulator.js` con prueba de regresión en `git-course.test.cjs` y regenerar `docs-data.js`.
+- [x] Ejecutar literalmente todos los procedimientos de Módulo 02 en Git Bash real de Windows (`os.tmpdir()`) y validar las suites (`check-links`, `validate-catalog`, `check-frontend-syntax`, `git-pilot-audit`, `validators`, `progress`, `git-course`, `git-labs` `51/51`, `browser-smoke --git` `1.892/1.892`).
+- [ ] Esperar auditoría independiente de ChatGPT sobre Módulo 02 antes de iniciar Módulo 03. [Evidencia](AUDITORIAS.md#h-20261203-ped-m02--auditoría-integral-corrección-y-ejecución-en-git-bash-de-módulo-02)
+
 ## H-20261203-CI624 — Espera del recorrido multimedia HTML
 
 - [x] Confirmar que #624 pasa al repetir el mismo SHA y reproducir el tiempo agotado con un subdocumento controlado.
