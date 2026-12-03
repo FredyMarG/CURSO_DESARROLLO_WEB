@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>16. Transformaciones | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="16. Transformaciones" data-course-path="CSS/Avanzado/16-transformaciones/index.html" data-course-progress-key="CSS/Avanzado/16-transformaciones/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="16-transformaciones.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · AVANZADO · 16</span><div class="brand-title"><span>🎨</span><span>Transformaciones</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="16. Transformaciones"><div class="slide-header"><span class="slide-kicker">AVANZADO · 1</span><h1 class="slide-title">16. Transformaciones</h1></div><div class="glass-card"><p>Modifica la representación visual sin reorganizar el flujo normal.</p><p>Prerrequisitos: módulos 01–15 y HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Transformaciones 2D"><div class="slide-header"><span class="slide-kicker">AVANZADO · 2</span><h2 class="slide-title">Transformaciones 2D</h2></div><div class="glass-card"><p>translate desplaza, rotate gira, scale escala y skew inclina. Las funciones de transform se componen; el orden modifica el resultado.</p></div></section>
+<section class="slide" data-slide="3" data-title="Origen"><div class="slide-header"><span class="slide-kicker">AVANZADO · 3</span><h2 class="slide-title">Origen</h2></div><div class="glass-card"><p>transform-origin define el punto de referencia para rotación o escala. La caja conserva su posición de flujo aunque se transforme visualmente.</p></div></section>
+<section class="slide" data-slide="4" data-title="3D"><div class="slide-header"><span class="slide-kicker">AVANZADO · 4</span><h2 class="slide-title">3D</h2></div><div class="glass-card"><p>perspective aporta profundidad; rotateX y rotateY giran en tres dimensiones. transform-style:preserve-3d mantiene descendientes en el espacio 3D cuando corresponde.</p></div></section>
+<section class="slide" data-slide="5" data-title="Apilamiento y accesibilidad"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Apilamiento y accesibilidad</h2></div><div class="glass-card"><p>transform distinto de none puede crear contexto de apilamiento y bloque contenedor. Evita tapar texto o controles y conserva orden del DOM.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">AVANZADO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Invierte el orden de las funciones y observa el resultado; comprueba que la caja no tape otros elementos.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+.tarjeta {
+  padding: 1rem; /* Reserva espacio interior. */
+  background: #e0f2fe; /* Hace visible la caja. */
+  color: #0c4a6e; /* Mantiene contraste. */
+  transform-origin: left center; /* Define el origen del giro. */
+  transform: translateX(1rem) rotate(5deg); /* Compone desplazamiento y giro. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot; tabindex=&quot;0&quot;&gt;&lt;h2&gt;Mi portafolio&lt;/h2&gt;&lt;p&gt;Ejemplo de aplicación CSS.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.tarjeta {
+  padding: 1rem; /* Reserva espacio interior. */
+  background: #e0f2fe; /* Hace visible la caja. */
+  color: #0c4a6e; /* Mantiene contraste. */
+  transform-origin: left center; /* Define el origen del giro. */
+  transform: translateX(1rem) rotate(5deg); /* Compone desplazamiento y giro. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot; tabindex=&quot;0&quot;&gt;&lt;h2&gt;Mi portafolio&lt;/h2&gt;&lt;p&gt;Ejemplo de aplicación CSS.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Aplicación y ejemplos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 7</span><h2 class="slide-title">Aplicación y ejemplos</h2></div><div class="glass-card"><p>Invierte el orden de las funciones y observa el resultado; comprueba que la caja no tape otros elementos.</p><ul><li><a href="../../Avanzado/08.%20Transform/transform.html">08. Transform · transform.html</a></li></ul><details><summary>Comprobación</summary><p>Inspecciona el resultado, comprueba las condiciones del reto y justifica las diferencias. Conserva el orden de lectura y los recursos locales.</p></details></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="transform-origin" data-err="Respuesta: transform-origin. Repasa los conceptos."><div class="quiz-q-title">¿Qué propiedad cambia el punto de giro?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">transform-origin</button><button type="button" class="quiz-option" data-opt="b">z-index</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

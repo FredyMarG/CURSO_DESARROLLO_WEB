@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>21. Arquitectura CSS | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="21. Arquitectura CSS" data-course-path="CSS/Avanzado/21-arquitectura-css/index.html" data-course-progress-key="CSS/Avanzado/21-arquitectura-css/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="21-arquitectura-css.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · AVANZADO · 21</span><div class="brand-title"><span>🎨</span><span>Arquitectura CSS</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="21. Arquitectura CSS"><div class="slide-header"><span class="slide-kicker">AVANZADO · 1</span><h1 class="slide-title">21. Arquitectura CSS</h1></div><div class="glass-card"><p>Organiza reglas para evitar duplicaciones y conflictos.</p><p>Prerrequisitos: módulos 01–20 y HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Responsabilidades"><div class="slide-header"><span class="slide-kicker">AVANZADO · 2</span><h2 class="slide-title">Responsabilidades</h2></div><div class="glass-card"><p>Separa reset, tokens, base, componentes y utilidades según necesidad. Mantén una sola fuente para reglas compartidas.</p></div></section>
+<section class="slide" data-slide="3" data-title="BEM"><div class="slide-header"><span class="slide-kicker">AVANZADO · 3</span><h2 class="slide-title">BEM</h2></div><div class="glass-card"><p>Bloque, elemento y modificador permiten identificar componentes y variantes sin depender de una estructura profunda del DOM.</p></div></section>
+<section class="slide" data-slide="4" data-title="Capas"><div class="slide-header"><span class="slide-kicker">AVANZADO · 4</span><h2 class="slide-title">Capas</h2></div><div class="glass-card"><p>@layer establece orden de capas para reglas normales antes de comparar especificidad; las reglas normales sin capa tienen prioridad sobre las capas. La prioridad de important se invierte entre capas.</p></div></section>
+<section class="slide" data-slide="5" data-title="Nesting y refactorización"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Nesting y refactorización</h2></div><div class="glass-card"><p>El anidamiento nativo facilita agrupar selectores, pero evita profundidad innecesaria. Antes de eliminar archivos comprueba referencias, páginas y pruebas.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">AVANZADO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Crea dos variantes, elimina una regla repetida y comprueba que ambas conservan su aspecto.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+@layer base, componentes; /* Declara el orden de capas. */
+@layer base {
+  body { font-family: system-ui; /* Define tipografía base. */ }
+}
+@layer componentes {
+  .tarjeta { padding: 1rem; /* Regla base del bloque. */ }
+  .tarjeta__titulo { color: #075985; /* Estilo del elemento. */ }
+  .tarjeta--destacada { border: 2px solid #075985; /* Variante del bloque. */ }
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta tarjeta--destacada&quot;&gt;&lt;h2 class=&quot;tarjeta__titulo&quot;&gt;Componente BEM&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+@layer base, componentes; /* Declara el orden de capas. */
+@layer base {
+  body { font-family: system-ui; /* Define tipografía base. */ }
+}
+@layer componentes {
+  .tarjeta { padding: 1rem; /* Regla base del bloque. */ }
+  .tarjeta__titulo { color: #075985; /* Estilo del elemento. */ }
+  .tarjeta--destacada { border: 2px solid #075985; /* Variante del bloque. */ }
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta tarjeta--destacada&quot;&gt;&lt;h2 class=&quot;tarjeta__titulo&quot;&gt;Componente BEM&lt;/h2&gt;&lt;p&gt;Contenido.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Aplicación y ejemplos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 7</span><h2 class="slide-title">Aplicación y ejemplos</h2></div><div class="glass-card"><p>Crea dos variantes, elimina una regla repetida y comprueba que ambas conservan su aspecto.</p><ul><li><a href="../../Intermedio/07.%20BEM/bem.html">07. BEM · bem.html</a></li><li><a href="../../Intermedio/13.%20Especificidad%20y%20Casacada/especificidad.html">13. Especificidad y Casacada · especificidad.html</a></li></ul><details><summary>Comprobación</summary><p>Inspecciona el resultado, comprueba las condiciones del reto y justifica las diferencias. Conserva el orden de lectura y los recursos locales.</p></details></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="@layer" data-err="Respuesta: @layer. Repasa los conceptos."><div class="quiz-q-title">¿Qué mecanismo establece el orden explícito de capas de cascada?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">@layer</button><button type="button" class="quiz-option" data-opt="b">@container</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

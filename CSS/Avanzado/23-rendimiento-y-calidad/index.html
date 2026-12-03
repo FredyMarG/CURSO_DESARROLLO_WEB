@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>23. Rendimiento y calidad | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="23. Rendimiento y calidad" data-course-path="CSS/Avanzado/23-rendimiento-y-calidad/index.html" data-course-progress-key="CSS/Avanzado/23-rendimiento-y-calidad/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="23-rendimiento-y-calidad.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · AVANZADO · 23</span><div class="brand-title"><span>🎨</span><span>Rendimiento y calidad</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="23. Rendimiento y calidad"><div class="slide-header"><span class="slide-kicker">AVANZADO · 1</span><h1 class="slide-title">23. Rendimiento y calidad</h1></div><div class="glass-card"><p>Mide y corrige problemas de rendimiento, accesibilidad y compatibilidad.</p><p>Prerrequisitos: módulos 01–22 y HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Diagnóstico"><div class="slide-header"><span class="slide-kicker">AVANZADO · 2</span><h2 class="slide-title">Diagnóstico</h2></div><div class="glass-card"><p>DevTools Network permite revisar recursos; Performance permite estudiar renderizado; Coverage identifica código no utilizado durante un recorrido, no prueba que sea innecesario globalmente.</p></div></section>
+<section class="slide" data-slide="3" data-title="Métricas"><div class="slide-header"><span class="slide-kicker">AVANZADO · 3</span><h2 class="slide-title">Métricas</h2></div><div class="glass-card"><p>LCP mide carga del contenido principal, INP capacidad de respuesta a interacciones y CLS estabilidad visual. Mide en condiciones reales y distingue laboratorio de datos de campo.</p></div></section>
+<section class="slide" data-slide="4" data-title="Recursos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 4</span><h2 class="slide-title">Recursos</h2></div><div class="glass-card"><p>Usa fuentes locales con licencias, formatos adecuados, dimensiones de imagen y CSS compartido. Elimina reglas solo tras comprobar todos los estados y rutas.</p></div></section>
+<section class="slide" data-slide="5" data-title="Calidad"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Calidad</h2></div><div class="glass-card"><p>Comprueba contraste, teclado, zoom, tamaños de pantalla, preferencias y respaldo. Repite las pruebas tras refactorizar y registra evidencias.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">AVANZADO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Inspecciona estilos, red y renderizado; documenta una mejora medible y repite la prueba.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+.tarjeta {
+  max-width: 40rem; /* Limita la longitud de lectura. */
+  padding: 1rem; /* Mantiene separación. */
+  background: #e0f2fe; /* Proporciona contraste de fondo. */
+  color: #0c4a6e; /* Mantiene texto legible. */
+}
+.tarjeta img {
+  max-width: 100%; /* Evita desbordamiento. */
+  height: auto; /* Conserva la proporción intrínseca. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot; tabindex=&quot;0&quot;&gt;&lt;h2&gt;Mi portafolio&lt;/h2&gt;&lt;p&gt;Ejemplo de aplicación CSS.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.tarjeta {
+  max-width: 40rem; /* Limita la longitud de lectura. */
+  padding: 1rem; /* Mantiene separación. */
+  background: #e0f2fe; /* Proporciona contraste de fondo. */
+  color: #0c4a6e; /* Mantiene texto legible. */
+}
+.tarjeta img {
+  max-width: 100%; /* Evita desbordamiento. */
+  height: auto; /* Conserva la proporción intrínseca. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot; tabindex=&quot;0&quot;&gt;&lt;h2&gt;Mi portafolio&lt;/h2&gt;&lt;p&gt;Ejemplo de aplicación CSS.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Aplicación y ejemplos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 7</span><h2 class="slide-title">Aplicación y ejemplos</h2></div><div class="glass-card"><p>Inspecciona estilos, red y renderizado; documenta una mejora medible y repite la prueba.</p><p>Aplica el reto al portafolio HTML/CSS existente y documenta antes y después.</p><details><summary>Comprobación</summary><p>Inspecciona el resultado, comprueba las condiciones del reto y justifica las diferencias. Conserva el orden de lectura y los recursos locales.</p></details></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="No, solo observa el recorrido medido" data-err="Respuesta: No, solo observa el recorrido medido. Repasa los conceptos."><div class="quiz-q-title">¿Coverage demuestra que una regla nunca se usa en todo el sitio?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">No, solo observa el recorrido medido</button><button type="button" class="quiz-option" data-opt="b">Sí, siempre</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

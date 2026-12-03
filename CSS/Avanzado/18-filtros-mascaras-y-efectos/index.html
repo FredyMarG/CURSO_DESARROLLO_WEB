@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>18. Filtros, máscaras y efectos | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="18. Filtros, máscaras y efectos" data-course-path="CSS/Avanzado/18-filtros-mascaras-y-efectos/index.html" data-course-progress-key="CSS/Avanzado/18-filtros-mascaras-y-efectos/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="18-filtros-mascaras-y-efectos.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · AVANZADO · 18</span><div class="brand-title"><span>🎨</span><span>Filtros, máscaras y efectos</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="18. Filtros, máscaras y efectos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 1</span><h1 class="slide-title">18. Filtros, máscaras y efectos</h1></div><div class="glass-card"><p>Aplica efectos visuales manteniendo una alternativa legible.</p><p>Prerrequisitos: módulos 01–17 y HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Filtros"><div class="slide-header"><span class="slide-kicker">AVANZADO · 2</span><h2 class="slide-title">Filtros</h2></div><div class="glass-card"><p>filter procesa la representación del elemento; blur, grayscale y brightness son ejemplos. No cambian la semántica ni sustituyen contraste suficiente.</p></div></section>
+<section class="slide" data-slide="3" data-title="Fondo"><div class="slide-header"><span class="slide-kicker">AVANZADO · 3</span><h2 class="slide-title">Fondo</h2></div><div class="glass-card"><p>backdrop-filter procesa lo que se ve detrás de una superficie; requiere transparencia parcial para apreciarse. Mantén un fondo sólido de respaldo.</p></div></section>
+<section class="slide" data-slide="4" data-title="Recorte"><div class="slide-header"><span class="slide-kicker">AVANZADO · 4</span><h2 class="slide-title">Recorte</h2></div><div class="glass-card"><p>clip-path delimita la región visible; no modifica el espacio de layout reservado. Evita recortar controles o indicadores de foco.</p></div></section>
+<section class="slide" data-slide="5" data-title="Máscaras"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Máscaras</h2></div><div class="glass-card"><p>mask-image modula visibilidad mediante alfa o luminancia según el caso. Aplica efectos decorativos con @supports y comprueba rendimiento.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">AVANZADO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Compara respaldo y efecto, cambia la transparencia y comprueba contraste.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+.tarjeta {
+  padding: 1rem; /* Separa texto del borde. */
+  background: #e0f2fe; /* Respaldo sólido y legible. */
+  color: #0c4a6e; /* Mantiene contraste. */
+}
+@supports (backdrop-filter: blur(6px)) {
+  .tarjeta {
+    background: rgb(224 242 254 / 85%); /* Permite ver el fondo. */
+    backdrop-filter: blur(6px); /* Difumina lo que hay detrás. */
+  }
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot; tabindex=&quot;0&quot;&gt;&lt;h2&gt;Mi portafolio&lt;/h2&gt;&lt;p&gt;Ejemplo de aplicación CSS.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+.tarjeta {
+  padding: 1rem; /* Separa texto del borde. */
+  background: #e0f2fe; /* Respaldo sólido y legible. */
+  color: #0c4a6e; /* Mantiene contraste. */
+}
+@supports (backdrop-filter: blur(6px)) {
+  .tarjeta {
+    background: rgb(224 242 254 / 85%); /* Permite ver el fondo. */
+    backdrop-filter: blur(6px); /* Difumina lo que hay detrás. */
+  }
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot; tabindex=&quot;0&quot;&gt;&lt;h2&gt;Mi portafolio&lt;/h2&gt;&lt;p&gt;Ejemplo de aplicación CSS.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Aplicación y ejemplos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 7</span><h2 class="slide-title">Aplicación y ejemplos</h2></div><div class="glass-card"><p>Compara respaldo y efecto, cambia la transparencia y comprueba contraste.</p><ul><li><a href="../../Avanzado/06.%20Filter%20y%20Backdrop/filter.html">06. Filter y Backdrop · filter.html</a></li><li><a href="../../Avanzado/07.%20Clip%20Path/clip.html">07. Clip Path · clip.html</a></li></ul><details><summary>Comprobación</summary><p>Inspecciona el resultado, comprueba las condiciones del reto y justifica las diferencias. Conserva el orden de lectura y los recursos locales.</p></details></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="backdrop-filter" data-err="Respuesta: backdrop-filter. Repasa los conceptos."><div class="quiz-q-title">¿Qué propiedad filtra lo que se ve detrás de una superficie?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">backdrop-filter</button><button type="button" class="quiz-option" data-opt="b">box-sizing</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

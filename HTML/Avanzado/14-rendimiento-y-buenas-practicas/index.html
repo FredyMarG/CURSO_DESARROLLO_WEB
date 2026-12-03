@@ -76,8 +76,8 @@
             <div class="glass-card">
                 <ul>
                     <li><code>loading="lazy"</code>: difiere imágenes fuera de pantalla (nunca en la imagen principal superior).</li>
-                    <li><code>fetchpriority="high"</code>: prioriza la imagen principal visible al instante.</li>
-                    <li><code>decoding="async"</code>: evita bloquear el pintado del texto mientras decodifica la imagen.</li>
+                    <li><code>fetchpriority="high"</code>: sugiere prioridad alta para una imagen crítica, como la candidata a LCP; no garantiza carga inmediata.</li>
+                    <li><code>decoding="async"</code>: sugiere decodificación asíncrona; el navegador conserva la decisión final.</li>
                 </ul>
             </div>
         </section>
@@ -99,7 +99,7 @@
         <section class="slide" data-slide="6" data-title="Resumen y último módulo">
             <div class="slide-header"><span class="slide-kicker">AVANZADO · CIERRE</span><h2 class="slide-title">Resumen del Módulo 14</h2></div>
             <div class="glass-card">
-                <p>Adapta imágenes con <code>picture</code>/<code>srcset</code> y prioriza la carga inicial. <a class="nav-btn" href="../15-validacion-y-publicacion-web/index.html">Continuar al Módulo 15: Validación y publicación web →</a></p>
+                <p>Adapta imágenes con <code>picture</code>/<code>srcset</code> y prioriza la carga inicial. Comprueba el recurso elegido mediante currentSrc, mide LCP y CLS, y compara el coste de red antes y después. <a class="nav-btn" href="../15-validacion-y-publicacion-web/index.html">Continuar al Módulo 15: Validación y publicación web →</a></p>
             </div>
         </section>
     </main>

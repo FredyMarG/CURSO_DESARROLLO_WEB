@@ -70,6 +70,56 @@
     "module": "../Intermedio/14-responsive-design/index.html"
   },
   {
+    "file": "15-variables-y-funciones-css.md",
+    "title": "15. Variables y funciones CSS",
+    "module": "../Avanzado/15-variables-y-funciones-css/index.html"
+  },
+  {
+    "file": "16-transformaciones.md",
+    "title": "16. Transformaciones",
+    "module": "../Avanzado/16-transformaciones/index.html"
+  },
+  {
+    "file": "17-transiciones-y-animaciones.md",
+    "title": "17. Transiciones y animaciones",
+    "module": "../Avanzado/17-transiciones-y-animaciones/index.html"
+  },
+  {
+    "file": "18-filtros-mascaras-y-efectos.md",
+    "title": "18. Filtros, máscaras y efectos",
+    "module": "../Avanzado/18-filtros-mascaras-y-efectos/index.html"
+  },
+  {
+    "file": "19-container-queries.md",
+    "title": "19. Container Queries",
+    "module": "../Avanzado/19-container-queries/index.html"
+  },
+  {
+    "file": "20-css-moderno.md",
+    "title": "20. CSS moderno",
+    "module": "../Avanzado/20-css-moderno/index.html"
+  },
+  {
+    "file": "21-arquitectura-css.md",
+    "title": "21. Arquitectura CSS",
+    "module": "../Avanzado/21-arquitectura-css/index.html"
+  },
+  {
+    "file": "22-design-systems.md",
+    "title": "22. Design Systems",
+    "module": "../Avanzado/22-design-systems/index.html"
+  },
+  {
+    "file": "23-rendimiento-y-calidad.md",
+    "title": "23. Rendimiento y calidad",
+    "module": "../Avanzado/23-rendimiento-y-calidad/index.html"
+  },
+  {
+    "file": "24-publicacion-web.md",
+    "title": "24. Publicación web",
+    "module": "../Avanzado/24-publicacion-web/index.html"
+  },
+  {
     "file": "CSS.md",
     "title": "Material complementario: Fundamentos de CSS",
     "module": "../Fundamentos/index.html"

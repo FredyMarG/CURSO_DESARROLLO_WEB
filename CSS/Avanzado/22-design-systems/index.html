@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" data-academy-view="modulo-template">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>22. Design Systems | Curso Desarrollo Web</title>
+        <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="mode-presentation" data-tech="css" data-course-id="css" data-course-module="22. Design Systems" data-course-path="CSS/Avanzado/22-design-systems/index.html" data-course-progress-key="CSS/Avanzado/22-design-systems/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="22-design-systems.md">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 · AVANZADO · 22</span><div class="brand-title"><span>🎨</span><span>Design Systems</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 8</div></div>
+        <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso CSS</a><span data-academy-slide-actions></span></div></header>
+    <main class="presentation-wrapper">
+<section class="slide active" data-slide="1" data-title="22. Design Systems"><div class="slide-header"><span class="slide-kicker">AVANZADO · 1</span><h1 class="slide-title">22. Design Systems</h1></div><div class="glass-card"><p>Construye una biblioteca de componentes y estados reutilizables.</p><p>Prerrequisitos: módulos 01–21 y HTML.</p></div></section>
+<section class="slide" data-slide="2" data-title="Tokens"><div class="slide-header"><span class="slide-kicker">AVANZADO · 2</span><h2 class="slide-title">Tokens</h2></div><div class="glass-card"><p>Define nombres semánticos para color, espacio, tipografía y radios. Separa valores primitivos de roles como --color-texto.</p></div></section>
+<section class="slide" data-slide="3" data-title="Componentes"><div class="slide-header"><span class="slide-kicker">AVANZADO · 3</span><h2 class="slide-title">Componentes</h2></div><div class="glass-card"><p>Documenta estructura HTML, clases, variantes y estados; un botón debe conservar su semántica y foco en todas las variantes.</p></div></section>
+<section class="slide" data-slide="4" data-title="Temas"><div class="slide-header"><span class="slide-kicker">AVANZADO · 4</span><h2 class="slide-title">Temas</h2></div><div class="glass-card"><p>Sobrescribe tokens mediante un atributo de tema o preferencias del usuario. Comprueba contraste en cada combinación, no solo en el tema base.</p></div></section>
+<section class="slide" data-slide="5" data-title="Gobernanza"><div class="slide-header"><span class="slide-kicker">AVANZADO · 5</span><h2 class="slide-title">Gobernanza</h2></div><div class="glass-card"><p>Mantén catálogo, ejemplos, criterios de aceptación y registro de cambios. Reutiliza patrones existentes antes de crear otro componente.</p></div></section>
+<section class="slide" data-slide="6" data-title="Laboratorio interactivo" data-lab="true"><div class="slide-header"><span class="slide-kicker">AVANZADO · 6</span><h2 class="slide-title">Laboratorio interactivo</h2></div><div class="glass-card"><p>Crea dos componentes que consuman los mismos tokens y modifica el tema desde un único lugar.</p><div class="lab-panel"><div class="lab-presets"><button type="button" class="preset-btn active" data-code="&lt;style&gt;
+:root {
+  --superficie: #e0f2fe; /* Token semántico de fondo. */
+  --texto: #0c4a6e; /* Token de texto. */
+  --radio: .75rem; /* Token de esquinas. */
+  --espacio: 1rem; /* Token de separación. */
+}
+.tarjeta {
+  background: var(--superficie); /* Consume el token. */
+  color: var(--texto); /* Reutiliza el color semántico. */
+  border-radius: var(--radio); /* Unifica esquinas. */
+  padding: var(--espacio); /* Unifica separación. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot; tabindex=&quot;0&quot;&gt;&lt;h2&gt;Mi portafolio&lt;/h2&gt;&lt;p&gt;Ejemplo de aplicación CSS.&lt;/p&gt;&lt;/article&gt;">Ejemplo base</button></div><div class="lab-split"><textarea id="labEditor" class="lab-editor" spellcheck="false" aria-label="Código de prueba">&lt;style&gt;
+:root {
+  --superficie: #e0f2fe; /* Token semántico de fondo. */
+  --texto: #0c4a6e; /* Token de texto. */
+  --radio: .75rem; /* Token de esquinas. */
+  --espacio: 1rem; /* Token de separación. */
+}
+.tarjeta {
+  background: var(--superficie); /* Consume el token. */
+  color: var(--texto); /* Reutiliza el color semántico. */
+  border-radius: var(--radio); /* Unifica esquinas. */
+  padding: var(--espacio); /* Unifica separación. */
+}
+&lt;/style&gt;
+&lt;article class=&quot;tarjeta&quot; tabindex=&quot;0&quot;&gt;&lt;h2&gt;Mi portafolio&lt;/h2&gt;&lt;p&gt;Ejemplo de aplicación CSS.&lt;/p&gt;&lt;/article&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox referrerpolicy="no-referrer"></iframe></div></div></div></section>
+<section class="slide" data-slide="7" data-title="Aplicación y ejemplos"><div class="slide-header"><span class="slide-kicker">AVANZADO · 7</span><h2 class="slide-title">Aplicación y ejemplos</h2></div><div class="glass-card"><p>Crea dos componentes que consuman los mismos tokens y modifica el tema desde un único lugar.</p><p>Aplica el reto al portafolio HTML/CSS existente y documenta antes y después.</p><details><summary>Comprobación</summary><p>Inspecciona el resultado, comprueba las condiciones del reto y justifica las diferencias. Conserva el orden de lectura y los recursos locales.</p></details></div></section>
+<section class="slide" data-slide="8" data-title="Autoevaluación"><div class="slide-header"><span class="slide-kicker">AVANZADO · 8</span><h2 class="slide-title">Autoevaluación</h2></div><div class="glass-card"><div class="quiz-container"><div class="quiz-header"><span class="quiz-score" aria-live="polite"></span><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div><div class="quiz-question" data-answer="a" data-ok="Tokens semánticos" data-err="Respuesta: Tokens semánticos. Repasa los conceptos."><div class="quiz-q-title">¿Qué conviene compartir entre componentes de un sistema de diseño?</div><div class="quiz-options"><button type="button" class="quiz-option" data-opt="a">Tokens semánticos</button><button type="button" class="quiz-option" data-opt="b">Copias independientes de cada regla</button></div><div class="quiz-feedback" role="status"></div></div></div><p><a href="../../Documentacion/index.html" class="file-card">Consultar guía y ejercicios</a></p></div></section>
+</main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

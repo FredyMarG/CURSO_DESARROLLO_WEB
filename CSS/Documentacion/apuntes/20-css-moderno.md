@@ -1,0 +1,63 @@
+# 20. CSS moderno
+
+Nivel: Avanzado. Prerrequisitos: módulos 01–19.
+
+## Objetivo
+Incorpora funciones modernas con mejora progresiva.
+
+## Conceptos
+### Colores
+color-mix() interpola colores en un espacio elegido; oklch expresa luminosidad, croma y tono. Mantén colores sRGB de respaldo y mide contraste.
+
+### Propiedades lógicas
+margin-inline, padding-block e inline-size siguen los ejes del modo de escritura. Evita asumir que inicio siempre significa izquierda.
+
+### Viewport
+svh representa viewport pequeño, lvh grande y dvh dinámico. Usa min-height con respaldo vh y evita alturas que impidan crecer al contenido.
+
+### Soporte
+@supports comprueba si el navegador acepta una declaración o selector, no garantiza ausencia de errores. initial-letter, scroll snap y funciones modernas requieren pruebas y respaldo.
+
+## Laboratorio paso a paso
+1. Crea un documento HTML válido con una hoja externa.
+2. Añade el fragmento dentro de body. Las clases identifican los componentes sin sustituir su semántica.
+
+```html
+<article class="tarjeta" tabindex="0"><h2>Mi portafolio</h2><p>Ejemplo de aplicación CSS.</p></article>
+```
+
+3. Copia las reglas en la hoja externa.
+
+```css
+.tarjeta {
+  background: #e0f2fe; /* Respaldo de color. */
+  color: #0c4a6e; /* Mantiene contraste. */
+  padding-inline: 1rem; /* Espacio según el eje en línea. */
+  padding-block: .75rem; /* Espacio según el eje de bloque. */
+}
+@supports (color: color-mix(in srgb, blue, white)) {
+  .tarjeta { background: color-mix(in srgb, #075985 12%, white); /* Mezcla progresiva. */ }
+}
+```
+
+4. Inspecciona el resultado en DevTools.
+5. Prueba dirección rtl, desactiva la declaración moderna y verifica el respaldo.
+
+## Ejercicios progresivos
+1. Reproduce el ejemplo y explica las declaraciones.
+2. Realiza el reto del laboratorio y registra las diferencias.
+3. Aplica la técnica al proyecto HTML/CSS con un respaldo cuando corresponda.
+
+## Pistas y solución
+Identifica la propiedad o condición que controla el resultado, cambia una declaración por vez, verifica estilos computados y compara capturas. La respuesta de autoevaluación es @supports. Para el reto abierto, contrasta el resultado con las condiciones indicadas y justifica cada decisión.
+
+## Autoevaluación
+¿Qué regla permite condicionar estilos a una declaración soportada?
+
+Respuesta: @supports.
+
+## Evidencias
+Conserva HTML, CSS y capturas. Comprueba teclado, contraste, zoom y diferentes anchos.
+
+## Referencias
+- https://developer.mozilla.org/en-US/docs/Web/CSS

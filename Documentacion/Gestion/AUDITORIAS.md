@@ -1649,3 +1649,8 @@ Integración inicial de Flexbox, Grid, formularios y diseño adaptable con guía
 ## 2026-12-03 · Evaluación CSS Intermedio y auditoría de duplicados
 
 Evaluación M08–M14 incorporada con 14 preguntas, retroalimentación, almacenamiento separado y evidencia práctica manual. HTML Intermedio aclara readonly/disabled en controles compatibles con name. Auditoría por SHA de blobs HTML/CSS: 10 grupos de recursos idénticos, 13 copias redundantes candidatas (6 fuentes y 7 imágenes). Se conservan hasta verificar dependencias y autonomía de los proyectos; no se eliminan recursos educativos por coincidencia de hash. CI de 4b9b43d aprobado; nueva evaluación pendiente de pruebas. No se certifica cierre.
+
+
+## 2026-12-03 · CSS M15–M24 y HTML avanzado
+
+Integración inicial de diez módulos avanzados mediante plantilla compartida, documentación offline y laboratorio. 21 referencias a ejemplos originales verificadas contra el árbol. HTML M12/M14/M15 refuerzan accesibilidad, rendimiento y publicación. Pendiente evaluación acumulativa, prácticas y proyectos completos, revisión de ejemplos históricos, pruebas CI/navegador y auditoría de duplicados con dependencias. No se certifica V1.0.
