@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Evaluación integral del Nivel 1 — Fundamentos de CSS3 (Módulos 01 a 07). -->
+<html lang="es" data-academy-view="assessment">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evaluación de Fundamentos | Curso CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css" />
+    <script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="course-page" data-tech="css" data-course-id="css" data-course-route="Evaluaciones/fundamentos.html">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <main class="academy-portal-main">
+        <header class="course-surface">
+            <div class="academy-topbar">
+                <span class="academy-badge">EVALUACIÓN INTEGRAL · FUNDAMENTOS (M01–M07)</span>
+                <nav class="academy-pill-nav" data-academy-practice-nav aria-label="Navegación de la evaluación"></nav>
+                <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="index.html">✅ Evaluaciones</a> <a class="academy-pill-btn" href="../Ejercicios/index.html">Ejercicios</a></div>
+            </div>
+            <div class="academy-hero">
+                <h1 class="academy-card-title">Evaluación de Fundamentos de CSS3</h1>
+                <p class="academy-hero-lead academy-card-description">Comprueba los siete módulos de CSS. La calificación teórica no sustituye la evidencia práctica. Mínimo requerido: 80 %.</p>
+            </div>
+        </header>
+
+        <form class="course-surface" data-css-quiz="fundamentos">
+            <fieldset class="academy-card-panel" data-question="1" data-kind="choice" data-answer="a" data-rationale="link con rel stylesheet carga la hoja externa mediante href.">
+                <legend>1. M01 · Vinculación — ¿Qué elemento vincula una hoja de estilos externa dentro de head?</legend>
+                <label><input type="radio" name="q1" value="a" /> &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</label><br />
+                <label><input type="radio" name="q1" value="b" /> &lt;script src=&quot;estilos.css&quot;&gt;</label><br />
+                <label><input type="radio" name="q1" value="c" /> &lt;style src=&quot;estilos.css&quot;&gt;</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="2" data-kind="choice" data-answer="b" data-rationale="&gt; expresa una relación de hijo directo.">
+                <legend>2. M02 · Selectores — ¿Qué selector elige únicamente los párrafos hijos directos de .tarjeta?</legend>
+                <label><input type="radio" name="q2" value="a" /> .tarjeta p</label><br />
+                <label><input type="radio" name="q2" value="b" /> .tarjeta &gt; p</label><br />
+                <label><input type="radio" name="q2" value="c" /> .tarjeta + p</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="3" data-kind="choice" data-answer="c" data-rationale="Un ID supera a una clase y a un selector de tipo.">
+                <legend>3. M03 · Cascada — En reglas normales del mismo origen y capa, ¿qué selector tiene mayor especificidad?</legend>
+                <label><input type="radio" name="q3" value="a" /> p</label><br />
+                <label><input type="radio" name="q3" value="b" /> .mensaje</label><br />
+                <label><input type="radio" name="q3" value="c" /> #mensaje</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="4" data-kind="choice" data-answer="a" data-rationale="color se hereda; margin y border no se heredan por defecto.">
+                <legend>4. M03 · Herencia — ¿Qué propiedad suele heredarse de forma predeterminada?</legend>
+                <label><input type="radio" name="q4" value="a" /> color</label><br />
+                <label><input type="radio" name="q4" value="b" /> margin</label><br />
+                <label><input type="radio" name="q4" value="c" /> border</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="5" data-kind="choice" data-answer="b" data-rationale="rem se calcula a partir del tamaño de fuente raíz: 20 × 1.5 = 30.">
+                <legend>5. M04 · Unidades — Con font-size raíz de 20px, ¿cuánto mide 1.5rem?</legend>
+                <label><input type="radio" name="q5" value="a" /> 20px</label><br />
+                <label><input type="radio" name="q5" value="b" /> 30px</label><br />
+                <label><input type="radio" name="q5" value="c" /> 15px</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="6" data-kind="choice" data-answer="c" data-rationale="El contraste mínimo general de texto normal es 4.5:1.">
+                <legend>6. M04 · Accesibilidad — ¿Qué contraste mínimo exige WCAG AA para texto normal, salvo excepciones?</legend>
+                <label><input type="radio" name="q6" value="a" /> 2:1</label><br />
+                <label><input type="radio" name="q6" value="b" /> 3:1</label><br />
+                <label><input type="radio" name="q6" value="c" /> 4.5:1</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="7" data-kind="choice" data-answer="a" data-rationale="200 + 16 × 2 + 2 × 2 = 236px.">
+                <legend>7. M05 · Diagnóstico — Una caja content-box tiene width: 200px, padding: 16px y border: 2px. ¿Cuál es su ancho exterior sin margen?</legend>
+                <label><input type="radio" name="q7" value="a" /> 236px</label><br />
+                <label><input type="radio" name="q7" value="b" /> 218px</label><br />
+                <label><input type="radio" name="q7" value="c" /> 200px</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="8" data-kind="choice" data-answer="b" data-rationale="border-box incluye padding y border, pero no margin.">
+                <legend>8. M05 · Dimensiones — ¿Qué declaración incluye borde y relleno dentro del ancho declarado?</legend>
+                <label><input type="radio" name="q8" value="a" /> display: block</label><br />
+                <label><input type="radio" name="q8" value="b" /> box-sizing: border-box</label><br />
+                <label><input type="radio" name="q8" value="c" /> overflow: hidden</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="9" data-kind="choice" data-answer="c" data-rationale="El número sin unidad se multiplica por el tamaño de fuente.">
+                <legend>9. M06 · Tipografía — ¿Qué declaración permite que el interlineado se adapte proporcionalmente al tamaño de fuente?</legend>
+                <label><input type="radio" name="q9" value="a" /> line-height: 24px</label><br />
+                <label><input type="radio" name="q9" value="b" /> line-height: 0</label><br />
+                <label><input type="radio" name="q9" value="c" /> line-height: 1.5</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="10" data-kind="choice" data-answer="a" data-rationale="background-color permanece disponible si no se aplica la imagen de fondo.">
+                <legend>10. M07 · Fondos — ¿Qué propiedad permite definir un fondo sólido de respaldo?</legend>
+                <label><input type="radio" name="q10" value="a" /> background-color</label><br />
+                <label><input type="radio" name="q10" value="b" /> box-shadow</label><br />
+                <label><input type="radio" name="q10" value="c" /> border-radius</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+
+            <fieldset class="academy-card-panel" data-question="11" data-kind="choice" data-answer="b" data-rationale="border-radius define los radios de esquina.">
+                <legend>11. M07 · Bordes y sombras — ¿Cuál de estas propiedades redondea las esquinas sin necesidad de modificar el HTML?</legend>
+                <label><input type="radio" name="q11" value="a" /> text-shadow</label><br />
+                <label><input type="radio" name="q11" value="b" /> border-radius</label><br />
+                <label><input type="radio" name="q11" value="c" /> font-weight</label>
+                <p class="academy-feedback" data-question-feedback></p>
+            </fieldset>
+            <div class="git-flex-row" data-html-quiz-actions><button type="submit" class="nav-btn">Calificar evaluación</button></div>
+            <div class="academy-feedback" data-css-quiz-summary role="status" aria-live="polite">Responde todas las preguntas y pulsa «Calificar».</div>
+            <button type="reset" class="nav-btn">Reiniciar respuestas</button>
+        </form>
+        <section class="course-surface" aria-labelledby="evidencia-css">
+            <h2 id="evidencia-css">Evidencia práctica obligatoria</h2>
+            <p>Reutiliza tu portafolio HTML. Aplica una hoja externa, selectores de clase, dimensiones adaptables, tipografía legible, fondo con respaldo y bordes. No cambies la estructura semántica para lograr un efecto visual.</p>
+            <ol><li>Comprueba el modelo de caja en DevTools y registra sus dimensiones.</li><li>Comprueba contraste y zoom al 200 %.</li><li>Guarda HTML, CSS y capturas antes y después; explica las decisiones y errores corregidos.</li></ol>
+            <details><summary>Rúbrica y solución orientativa</summary><p>Debe existir una hoja vinculada, estilos sin selectores innecesariamente específicos, dimensiones sin desbordamiento, texto legible y estados distinguibles. Revisa cada criterio con el navegador; no se acredita automáticamente con el cuestionario.</p></details>
+            <a class="academy-pill-btn" href="../Fundamentos/07-fondos-bordes-y-sombras/index.html">Repasar módulo 07</a>
+        </section>
+    </main>
+</body>
+</html>

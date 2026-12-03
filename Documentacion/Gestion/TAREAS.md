@@ -721,3 +721,8 @@ Se incorporan 06A–06F y P13–P14 en Fundamentos, con prácticas reproducibles
 ## 2026-12-03 · CSS M05–M07 y HTML M05
 
 Integración inicial de tres módulos de Fundamentos CSS con presentaciones, laboratorios, guías locales, autoevaluación y acceso a ocho ejemplos originales. Registro, índice y manifiesto sincronizados. HTML M05: se refuerza la separación semántica y visual y el prerrequisito de evaluación. Se preservan rutas históricas. Pendientes: ampliar prácticas y solucionarios, evaluación acumulativa de CSS, completar Intermedio/Avanzado y validar CI y navegador; no se declara cierre V1.0.
+
+
+## 2026-12-03 · Evaluación de Fundamentos CSS y HTML
+
+Se incorpora evaluación CSS M01–M07 con 11 preguntas, retroalimentación y evidencia práctica manual. Motor compartido, almacenamiento css_assessments separado de html_assessments. Se conecta al índice de evaluaciones, prácticas, registro y M07. Se corrige HTML M05: el verificador exige un h2 no vacío dentro de article y main. Pendiente comprobar CI y navegador, ampliar actividades de Fundamentos y completar Intermedio/Avanzado. No se declara cierre V1.0.
