@@ -1,13 +1,13 @@
 # Guía del Centro de Laboratorios Git
 
-> **Propósito:** Practicar operaciones reales de Git en una terminal (**Windows PowerShell** o **Git Bash**) sobre carpetas temporales desechables, sin riesgo para el repositorio `CURSO_DESARROLLO_WEB` ni para tu configuración `--global`.  
+> **Propósito:** Practicar operaciones reales de Git en una terminal (**Git Bash**) sobre carpetas temporales desechables, sin riesgo para el repositorio `CURSO_DESARROLLO_WEB` ni para tu configuración `--global`.  
 > **Prerrequisitos:** Terminal instalada con Git (`git --version`). **No requiere conocimientos de HTML, CSS ni JavaScript.**
 
 ---
 
 ## 1. Reglas de seguridad para todas las prácticas
 
-1. **Carpeta temporal única:** crea siempre una carpeta nueva dentro de `$env:TEMP` (PowerShell con `[guid]::NewGuid()`) o `/tmp` (`mktemp -d` en Bash) y verifica que exista antes de ejecutar `git init`.
+1. **Carpeta temporal única:** crea siempre una carpeta nueva con `mktemp -d` en Git Bash y verifica que exista antes de ejecutar `git init`.
 2. **Identidad local:** define `user.name` y `user.email` exclusivamente con `git config --local` dentro de la carpeta temporal.
 3. **Remotos locales (`--bare`):** para practicar `clone`, `fetch`, `pull` y `push` sin internet, usa un repositorio remoto local creado con `git init --bare` en otra carpeta temporal.
 4. **Prohibido ejecutar comandos destructivos** (`reset --hard`, `clean -fd`, `rm -rf`) dentro de `CURSO_DESARROLLO_WEB`.
@@ -43,7 +43,7 @@ Contrasta las evidencias con la [rúbrica](../rubrica.json). Explica qué cambi�
 
 ## 5. Escenarios de diagnóstico y recuperación
 
-Realiza cada escenario en una copia independiente. Los comandos de inspección se ejecutan uno por uno en PowerShell o Git Bash; los puntos y coma de las listas separan comandos, no indican ejecución condicional. Registra predicción, fallo, diagnóstico, corrección y comprobación. La verificación es manual y complementa la rúbrica anterior.
+Realiza cada escenario en una copia independiente. Los comandos de inspección se ejecutan uno por uno en Git Bash; los puntos y coma de las listas separan comandos, no indican ejecución condicional. Registra predicción, fallo, diagnóstico, corrección y comprobación. La verificación es manual y complementa la rúbrica anterior.
 
 ### Predecir el índice
 
@@ -141,7 +141,7 @@ Realiza cada escenario en una copia independiente. Los comandos de inspección s
 
 **Herramientas:** `node scripts/check-links.cjs`
 
-**Solución razonada:** La comprobación de enlaces debe fallar ante el destino inexistente y volver a pasar tras corregirlo. PowerShell: $LASTEXITCODE; Bash: echo $? inmediatamente después.
+**Solución razonada:** La comprobación de enlaces debe fallar ante el destino inexistente y volver a pasar tras corregirlo. Git Bash: echo $? inmediatamente después.
 
 **Evidencia de aprobación:** Conserva la primera salida fallida y la salida posterior. No necesitas entender ni modificar la implementación del validador.
 
