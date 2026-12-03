@@ -1,78 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre Almacenamiento Web: LocalStorage y SessionStorage en JavaScript - JavaScript Master Level." />
-    <title>LocalStorage y SessionStorage en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">💾</span>
-                <span class="title-text">LocalStorage y SessionStorage</span>
-            </div>
-        </div>
-
-        <!-- Progreso de la Presentación -->
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 13</div>
-        </div>
-
-        <!-- Controles de la Aplicación -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo (Slide 6)">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Documento">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span class="btn-icon" id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Ver cuadrícula de diapositivas (Tecla 'O')">
-                <span class="btn-icon">▦</span>
-            </button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla 'F')">
-                <span class="btn-icon">⛶</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Contenedor Principal de Diapositivas / Secciones -->
-    <main class="presentation-wrapper" id="presentationWrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>49. Local Storage | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="49. Local Storage" data-course-path="JAVASCRIPT/Avanzado/16. Local Storage/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/16. Local Storage/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="LOCALSTORAGE.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 49</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Local Storage</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 13</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper academy-js-module-content" id="presentationWrapper">
         <!-- ==============================================
              SLIDE 1: PORTADA & BIENVENIDA
              ============================================== -->
@@ -95,23 +24,23 @@
                     serializa objetos y arrays con <code>JSON.stringify()</code> y construye sistemas de preferencias listos para producción.
                 </p>
 
-                <div class="hero-card-grid">
-                    <div class="hero-mini-card" data-jump="2">
+                <div class="hero-card-grid hero-grid">
+                    <div class="hero-mini-card hero-card" data-jump="2">
                         <div class="mini-card-icon">💾</div>
                         <h3>5MB - 10MB en Cliente</h3>
                         <p>Persistencia local clave-valor sin enviar datos en cada petición HTTP.</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="3">
+                    <div class="hero-mini-card hero-card" data-jump="3">
                         <div class="mini-card-icon">🛠️</div>
                         <h3>Los 4 Métodos</h3>
                         <p><code>setItem()</code>, <code>getItem()</code>, <code>removeItem()</code> y <code>clear()</code>.</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="8">
+                    <div class="hero-mini-card hero-card" data-jump="8">
                         <div class="mini-card-icon">📂</div>
                         <h3>El Archivador 📂</h3>
                         <p>Analogía: Escritorio (RAM), Archivador (Local) y Bloc (Session).</p>
                     </div>
-                    <div class="hero-mini-card" data-jump="4">
+                    <div class="hero-mini-card hero-card" data-jump="4">
                         <div class="mini-card-icon">📦</div>
                         <h3>Serialización JSON</h3>
                         <p>Evita el error <code>"[object Object]"</code> y la trampa del string <code>"false"</code>.</p>
@@ -119,7 +48,7 @@
                 </div>
 
                 <div class="hero-cta-group">
-                    <button class="cta-btn primary-btn" id="btnStartPresentation">
+                    <button class="cta-btn primary-btn" id="btnStartPresentation" data-jump="2">
                         <span>Iniciar Presentación Interactiva</span>
                         <span class="arrow-icon">→</span>
                     </button>
@@ -137,18 +66,18 @@
         <section class="slide" id="slide-2" data-slide="2" data-title="¿Qué es Web Storage?">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Fundamento 01</span>
+                    <span class="section-tag slide-kicker">Fundamento 01</span>
                     <h2>¿Qué es el Almacenamiento Web (Web Storage)?</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Es una API nativa de los navegadores modernos que permite guardar datos localmente en el dispositivo
                         del usuario bajo un formato de <strong>clave-valor (key-value)</strong>:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Concepto -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-purple">Evolución frente a las Cookies</span>
                             </div>
@@ -188,7 +117,7 @@
 
                     <!-- Código Interactivo -->
                     <div class="code-column">
-                        <div class="code-panel">
+                        <div class="code-panel glass-card">
                             <div class="code-panel-header">
                                 <div class="terminal-dots">
                                     <span class="dot red"></span>
@@ -233,14 +162,14 @@
         <section class="slide" id="slide-3" data-slide="3" data-title="Local vs. Session &amp; Métodos">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Fundamento 02</span>
+                    <span class="section-tag slide-kicker">Fundamento 02</span>
                     <h2>LocalStorage vs. SessionStorage y Anatomía de los 4 Métodos</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Ambos mecanismos comparten exactamente la misma API de 4 métodos, pero difieren en su persistencia y ámbito:
                     </p>
                 </div>
 
-                <div class="comparison-grid">
+                <div class="comparison-grid academy-horizontal-grid">
                     <!-- Tarjeta 1: Los 4 Métodos -->
                     <div class="comparison-card card-constructor">
                         <div class="comp-header">
@@ -353,9 +282,9 @@
         <section class="slide" id="slide-4" data-slide="4" data-title="Conversión Implícita vs. JSON">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Manejo de Tipos de Datos</span>
+                    <span class="section-tag slide-kicker">Manejo de Tipos de Datos</span>
                     <h2>El Problema de la Conversión Implícita vs. Serialización JSON</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Web Storage <strong>solo almacena cadenas de texto (strings)</strong>. Observa qué sucede si guardas
                         objetos, arrays o booleanos sin serializar frente a la solución profesional con <code>JSON.stringify()</code> y <code>JSON.parse()</code>:
                     </p>
@@ -432,9 +361,9 @@
         <section class="slide" id="slide-5" data-slide="5" data-title="Flujo de Decisión y Seguridad">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Arquitectura y Blindaje</span>
+                    <span class="section-tag slide-kicker">Arquitectura y Blindaje</span>
                     <h2>Diagrama de Flujo de Decisión, Blindaje try...catch y Seguridad</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Aprende el árbol de decisiones para elegir el almacenamiento correcto y cómo proteger tu aplicación
                         frente a datos corruptos y vulnerabilidades:
                     </p>
@@ -532,9 +461,9 @@
         <section class="slide" id="slide-6" data-slide="6" data-title="Buenas Prácticas &amp; Errores">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Estándares de la Industria</span>
+                    <span class="section-tag slide-kicker">Estándares de la Industria</span>
                     <h2>Buenas Prácticas y Errores Comunes con Web Storage</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Evita los 4 tropiezos más frecuentes al trabajar con persistencia en el navegador:
                     </p>
                 </div>
@@ -609,17 +538,17 @@
         <section class="slide" id="slide-7" data-slide="7" data-title="Producción: Historial e Idioma">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Casos Reales de Producción</span>
+                    <span class="section-tag slide-kicker">Casos Reales de Producción</span>
                     <h2>Persistencia de Arrays (Historial) y Sistema de Preferencia de Idioma</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Observa cómo se implementan los patrones de almacenamiento más solicitados en aplicaciones reales:
                     </p>
                 </div>
 
-                <div class="two-columns-layout">
+                <div class="two-columns-layout academy-horizontal-grid">
                     <!-- Columna 1: Historial con Arrays -->
                     <div class="concept-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-purple">1. Guardar y Recuperar Arrays (Historial)</span>
                             </div>
@@ -647,7 +576,7 @@
 
                     <!-- Columna 2: Sistema de Idioma -->
                     <div class="code-column">
-                        <div class="info-card">
+                        <div class="info-card glass-card">
                             <div class="card-badge-header">
                                 <span class="badge badge-emerald">2. Sistema de Preferencia de Idioma (i18n)</span>
                             </div>
@@ -682,9 +611,9 @@
         <section class="slide" id="slide-8" data-slide="8" data-title="Analogía: El Archivador 📂">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Metáfora Visual 📂</span>
+                    <span class="section-tag slide-kicker">Metáfora Visual 📂</span>
                     <h2>La Analogía del Mundo Real: El Archivador del Escritorio</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Imagina que estás trabajando en tu oficina. Así se comportan la Memoria RAM (Variables JS),
                         el <strong>LocalStorage</strong> y el <strong>SessionStorage</strong>:
                     </p>
@@ -763,9 +692,9 @@
         <section class="slide" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio de Código">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="section-tag">Playground &amp; Sandbox</span>
+                    <span class="section-tag slide-kicker">Playground &amp; Sandbox</span>
                     <h2>Laboratorio de Código: Prueba LocalStorage y SessionStorage</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Ejecuta código real sobre el <code>localStorage</code> y <code>sessionStorage</code> de tu navegador.
                         Prueba los 6 ejemplos predefinidos o carga los 3 ejercicios oficiales resueltos:
                     </p>
@@ -844,9 +773,9 @@
         <section class="slide" id="slide-10" data-slide="10" data-title="Resumen &amp; Retos">
             <div class="slide-content summary-slide">
                 <div class="slide-header">
-                    <span class="section-tag">Cheat Sheet &amp; Solucionario</span>
+                    <span class="section-tag slide-kicker">Cheat Sheet &amp; Solucionario</span>
                     <h2>Resumen Maestro y Retos Oficiales Paso a Paso</h2>
-                    <p class="section-desc">
+                    <p class="section-desc academy-card-description">
                         Pon a prueba tu dominio de LocalStorage y SessionStorage con los 3 ejercicios prácticos de la guía:
                     </p>
                 </div>
@@ -1004,13 +933,13 @@ const inicializarIdioma = () => {
         <section class="slide" id="slide-11" data-slide="11" data-title="Evento storage entre Pestañas y Cheatsheet">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Nivel Avanzado & Referencia</span>
+                    <span class="slide-badge slide-kicker">Nivel Avanzado & Referencia</span>
                     <h2 class="slide-title">10. Sincronización Multi-Pestaña y Cheatsheet</h2>
-                    <p class="slide-description">Sincroniza preferencias o cierres de sesión en tiempo real entre todas las pestañas abiertas del mismo origen.</p>
+                    <p class="slide-description academy-card-description">Sincroniza preferencias o cierres de sesión en tiempo real entre todas las pestañas abiertas del mismo origen.</p>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
                     
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">🔄</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Evento storage en window</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>window.addEventListener('storage', (e) => {
@@ -1019,7 +948,7 @@ const inicializarIdioma = () => {
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Se dispara en las demás pestañas abiertas del mismo dominio al modificar datos.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">📦</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Serialización JSON</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>localStorage.setItem('cfg', JSON.stringify(obj));
@@ -1027,7 +956,7 @@ const cfg = JSON.parse(localStorage.getItem('cfg'));</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Web Storage solo guarda texto; convierte objetos con JSON.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">📋</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>localStorage -> persistente (~5-10 MB)
@@ -1074,57 +1003,17 @@ removeItem(k) / clear()</code></pre>
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   const usuario = { nombre: 'Fredy', tema: 'oscuro' };
   const serializado = JSON.stringify(usuario);
   document.getElementById('out').textContent = 'Guardable en localStorage: ' + serializado;
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-
-    <!-- Barra Inferior de Navegación Flotante -->
-    <nav class="bottom-controls" id="bottomControls">
-        <button class="ctrl-btn" id="btnPrevSlide" title="Diapositiva Anterior (Flecha Izquierda / 'A')">
-            <span class="ctrl-arrow">‹</span>
-            <span class="ctrl-text">Anterior</span>
-        </button>
-
-        <!-- Indicadores de bolitas clicables -->
-        <div class="slide-dots-container" id="slideDotsContainer">
-            <!-- Rellenado dinámicamente por JavaScript -->
-        </div>
-
-        <button class="ctrl-btn ctrl-btn-primary" id="btnNextSlide"
-            title="Diapositiva Siguiente (Flecha Derecha / Espacio / 'D')">
-            <span class="ctrl-text">Siguiente</span>
-            <span class="ctrl-arrow">›</span>
-        </button>
-    </nav>
-
-    <!-- Modal de Visión General (Overview Grid) -->
-    <div class="modal-overlay" id="overviewModal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h3>Índice Rápido de Diapositivas: LocalStorage y SessionStorage</h3>
-                <button class="btn-close-modal" id="btnCloseOverview">✕</button>
-            </div>
-            <div class="modal-grid" id="overviewGrid">
-                <!-- Generado dinámicamente -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Notificación Flotante (Toast) -->
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../15.%20Canvas/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=LOCALSTORAGE.md">Apuntes</a> <a class="nav-btn" href="../17.%20Cookies/index.html">Siguiente módulo</a></div></section>
     <div class="toast-notification" id="toastNotification">
         <span class="toast-icon" id="toastIcon">✔</span>
         <span class="toast-message" id="toastMsg">Mensaje</span>
-    </div>
-
-    <script src="main.js"></script>
-</body>
-
-</html>
+    </div></main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>

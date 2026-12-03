@@ -47,7 +47,7 @@ class SoundEffects { // Define clase
     // Reproduce un tono acústico con una frecuencia, tipo de onda, duración y ganancia determinadas
     static playTone(freq = 440, type = "sine", duration = 0.08, gainVal = 0.05) {
         // Si el sonido está silenciado por el usuario, salimos de inmediato
-        if (!AppState.soundEnabled) return; // Evalúa condición lógica
+        if (!window.AcademySlides.isSoundEnabled()) return; // Evalúa condición lógica
 
         try { // Inicia bloque protegido contra errores
             // Aseguramos que el AudioContext esté inicializado
@@ -394,191 +394,47 @@ aplicarTexturaPorDragDrop(texturasDOM[1]);`
 class AppController { // Define clase
     static init() {
         // Inicializamos los componentes visuales y escuchadores de eventos
-        this.renderDots();
-        this.renderOverviewGrid();
+
+
         this.bindEvents();
         this.bindLiveDragArenas();
-        this.updatePresentationState();
+
         this.loadPlaygroundPreset("preset-drag-1");
     }
 
     // Genera las bolitas (dots) de la barra inferior de navegación
-    static renderDots() {
-        const dotsContainer = document.getElementById("slideDotsContainer"); // Declara e inicializa variable local
-        if (!dotsContainer) return; // Evalúa condición lógica
-        dotsContainer.innerHTML = ""; // Actualiza contenido en el DOM
 
-        for (let i = 1; i <= AppState.totalSlides; i++) { // Itera sobre elementos o rango
-            const dot = document.createElement("button"); // Declara e inicializa variable local
-            dot.className = `slide-dot ${i === AppState.currentSlide ? "active" : ""}`;
-            dot.title = `Ir a la diapositiva ${i}`;
-            dot.setAttribute("data-slide-target", i);
-            dot.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.click();
-                this.goToSlide(i);
-            });
-            dotsContainer.appendChild(dot);
-        }
-    }
 
     // Genera las tarjetas clicables dentro del modal de Visión General (Overview Grid)
-    static renderOverviewGrid() {
-        const overviewGrid = document.getElementById("overviewGrid"); // Declara e inicializa variable local
-        if (!overviewGrid) return; // Evalúa condición lógica
-        overviewGrid.innerHTML = ""; // Actualiza contenido en el DOM
 
-        const slideElements = document.querySelectorAll(".slide"); // Declara e inicializa variable local
-        slideElements.forEach((slide, idx) => {
-            const slideNum = idx + 1; // Declara e inicializa variable local
-            const title = slide.getAttribute("data-title") || `Diapositiva ${slideNum}`; // Declara e inicializa variable local
-            const card = document.createElement("div"); // Declara e inicializa variable local
-            card.className = `overview-card ${slideNum === AppState.currentSlide ? "active" : ""}`;
-            card.innerHTML = `
-                <div class="ov-num">${slideNum}</div>
-                <div class="ov-title">${title}</div>
-            `;
-            card.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                SoundEffects.transition();
-                this.goToSlide(slideNum);
-                this.closeOverview();
-            });
-            overviewGrid.appendChild(card);
-        });
-    }
 
     // Actualiza el estado visual: diapositivas activas, barra de progreso e indicadores
-    static updatePresentationState() {
-        const slides = document.querySelectorAll(".slide"); // Declara e inicializa variable local
-        slides.forEach((slide) => {
-            const num = parseInt(slide.getAttribute("data-slide"), 10); // Declara e inicializa variable local
-            if (num === AppState.currentSlide) { // Evalúa condición lógica
-                slide.classList.add("active");
-            } else {
-                slide.classList.remove("active");
-            }
-        });
 
-        // Actualiza el indicador de texto: "X / 10"
-        const slideIndicator = document.getElementById("slideIndicator"); // Declara e inicializa variable local
-        if (slideIndicator) { // Evalúa condición lógica
-            slideIndicator.textContent = `${AppState.currentSlide} / ${AppState.totalSlides}`; // Actualiza contenido en el DOM
-        }
-
-        // Actualiza el ancho de la barra de progreso
-        const progressBar = document.getElementById("progressBar"); // Declara e inicializa variable local
-        if (progressBar) { // Evalúa condición lógica
-            const pct = (AppState.currentSlide / AppState.totalSlides) * 100; // Declara e inicializa variable local
-            progressBar.style.width = `${pct}%`;
-        }
-
-        // Actualiza las bolitas inferiores
-        const dots = document.querySelectorAll(".slide-dot"); // Declara e inicializa variable local
-        dots.forEach((dot, idx) => {
-            if (idx + 1 === AppState.currentSlide) { // Evalúa condición lógica
-                dot.classList.add("active");
-            } else {
-                dot.classList.remove("active");
-            }
-        });
-
-        // Actualiza el estado de las tarjetas en el modal overview
-        const ovCards = document.querySelectorAll(".overview-card"); // Declara e inicializa variable local
-        ovCards.forEach((card, idx) => {
-            if (idx + 1 === AppState.currentSlide) { // Evalúa condición lógica
-                card.classList.add("active");
-            } else {
-                card.classList.remove("active");
-            }
-        });
-
-        // Desplaza suavemente hacia arriba
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
 
     // Salta a una diapositiva específica
     static goToSlide(slideNum) {
-        if (slideNum < 1 || slideNum > AppState.totalSlides) return; // Evalúa condición lógica
-        AppState.currentSlide = slideNum;
-        SoundEffects.transition();
-        this.updatePresentationState();
+        // Delega el salto de los retos al motor de la academia.
+        window.AcademySlides.goToSlide(slideNum);
     }
 
-    static nextSlide() {
-        if (AppState.currentSlide < AppState.totalSlides) { // Evalúa condición lógica
-            this.goToSlide(AppState.currentSlide + 1);
-        }
-    }
 
-    static prevSlide() {
-        if (AppState.currentSlide > 1) { // Evalúa condición lógica
-            this.goToSlide(AppState.currentSlide - 1);
-        }
-    }
+
+
 
     // Alterna entre modo presentación (diapositivas) y modo documento corrido
-    static toggleMode() {
-        AppState.isPresentationMode = !AppState.isPresentationMode;
-        const body = document.body; // Declara e inicializa variable local
-        const modeText = document.getElementById("modeText"); // Declara e inicializa variable local
-        const modeIcon = document.getElementById("modeIcon"); // Declara e inicializa variable local
 
-        if (AppState.isPresentationMode) { // Evalúa condición lógica
-            body.classList.remove("mode-document");
-            body.classList.add("mode-presentation");
-            if (modeText) modeText.textContent = "Modo Guía"; // Evalúa condición lógica
-            if (modeIcon) modeIcon.textContent = "📑"; // Evalúa condición lógica
-            this.showToast("Modo Presentación activado");
-        } else {
-            body.classList.remove("mode-presentation");
-            body.classList.add("mode-document");
-            if (modeText) modeText.textContent = "Modo Diapo"; // Evalúa condición lógica
-            if (modeIcon) modeIcon.textContent = "🖼️"; // Evalúa condición lógica
-            this.showToast("Modo Documento Continuo activado");
-        }
-    }
 
     // Alterna sonido On/Off
-    static toggleSound() {
-        AppState.soundEnabled = !AppState.soundEnabled;
-        const soundIcon = document.getElementById("soundIcon"); // Declara e inicializa variable local
-        if (soundIcon) { // Evalúa condición lógica
-            soundIcon.textContent = AppState.soundEnabled ? "🔊" : "🔇"; // Actualiza contenido en el DOM
-        }
-        if (AppState.soundEnabled) { // Evalúa condición lógica
-            SoundEffects.success();
-            this.showToast("Efectos de audio activados");
-        } else {
-            this.showToast("Audio silenciado");
-        }
-    }
+
 
     // Abre el modal Overview
-    static openOverview() {
-        const modal = document.getElementById("overviewModal"); // Declara e inicializa variable local
-        if (modal) { // Evalúa condición lógica
-            modal.classList.add("active");
-            SoundEffects.click();
-        }
-    }
+
 
     // Cierra el modal Overview
-    static closeOverview() {
-        const modal = document.getElementById("overviewModal"); // Declara e inicializa variable local
-        if (modal) { // Evalúa condición lógica
-            modal.classList.remove("active");
-        }
-    }
+
 
     // Alterna pantalla completa
-    static toggleFullscreen() {
-        if (!document.fullscreenElement) { // Evalúa condición lógica
-            document.documentElement.requestFullscreen().catch(() => {});
-        } else {
-            if (document.exitFullscreen) { // Evalúa condición lógica
-                document.exitFullscreen();
-            }
-        }
-    }
+
 
     // Muestra una notificación flotante (Toast)
     static showToast(message, isError = false) {
@@ -846,86 +702,7 @@ class AppController { // Define clase
 
     // Vincula todos los escuchadores de eventos de la presentación
     static bindEvents() {
-        // Navegación con botones
-        const btnNext = document.getElementById("btnNextSlide"); // Declara e inicializa variable local
-        const btnPrev = document.getElementById("btnPrevSlide"); // Declara e inicializa variable local
-        if (btnNext) btnNext.addEventListener("click", () => this.nextSlide()); // Evalúa condición lógica
-        if (btnPrev) btnPrev.addEventListener("click", () => this.prevSlide()); // Evalúa condición lógica
-
-        // Botones de inicio en slide 1
-        const btnStart = document.getElementById("btnStartPresentation"); // Declara e inicializa variable local
-        if (btnStart) btnStart.addEventListener("click", () => this.goToSlide(2)); // Evalúa condición lógica
-
-        // Botones de salto [data-jump]
-        document.querySelectorAll("[data-jump]").forEach(btn => {
-            btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
-                const target = parseInt(btn.getAttribute("data-jump"), 10); // Declara e inicializa variable local
-                this.goToSlide(target);
-            });
-        });
-
-        // Controles de barra superior
-        const btnGoLab = document.getElementById("btnGoLab"); // Declara e inicializa variable local
-        if (btnGoLab) btnGoLab.addEventListener("click", () => this.goToSlide(6)); // Evalúa condición lógica
-
-        const btnToggleMode = document.getElementById("btnToggleMode"); // Declara e inicializa variable local
-        if (btnToggleMode) btnToggleMode.addEventListener("click", () => this.toggleMode()); // Evalúa condición lógica
-
-        const btnToggleSound = document.getElementById("btnToggleSound"); // Declara e inicializa variable local
-        if (btnToggleSound) btnToggleSound.addEventListener("click", () => this.toggleSound()); // Evalúa condición lógica
-
-        const btnOverview = document.getElementById("btnOverview"); // Declara e inicializa variable local
-        if (btnOverview) btnOverview.addEventListener("click", () => this.openOverview()); // Evalúa condición lógica
-
-        const btnCloseOverview = document.getElementById("btnCloseOverview"); // Declara e inicializa variable local
-        if (btnCloseOverview) btnCloseOverview.addEventListener("click", () => this.closeOverview()); // Evalúa condición lógica
-
-        const btnFullscreen = document.getElementById("btnFullscreen"); // Declara e inicializa variable local
-        if (btnFullscreen) btnFullscreen.addEventListener("click", () => this.toggleFullscreen()); // Evalúa condición lógica
-
-        // Cerrar modal al hacer clic en el backdrop
-        const overviewModal = document.getElementById("overviewModal"); // Declara e inicializa variable local
-        if (overviewModal) { // Evalúa condición lógica
-            overviewModal.addEventListener("click", (e) => { // Registra escuchador de evento en el DOM
-                if (e.target === overviewModal) this.closeOverview(); // Evalúa condición lógica
-            });
-        }
-
-        // Atajos de teclado
-        window.addEventListener("keydown", (e) => { // Registra escuchador de evento en el DOM
-            // Si está escribiendo dentro del textarea o input, no intervenir
-            if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") { // Evalúa condición lógica
-                // Ctrl + Enter para ejecutar código en playground
-                if (e.ctrlKey && e.key === "Enter") { // Evalúa condición lógica
-                    e.preventDefault();
-                    this.runPlaygroundCode();
-                }
-                return; // Retorna el resultado de la función
-            }
-
-            if (e.key === "ArrowRight" || e.key === " " || e.key === "d" || e.key === "D") { // Evalúa condición lógica
-                e.preventDefault();
-                this.nextSlide();
-            } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
-                e.preventDefault();
-                this.prevSlide();
-            } else if (e.key === "o" || e.key === "O") {
-                e.preventDefault();
-                const modal = document.getElementById("overviewModal"); // Declara e inicializa variable local
-                if (modal && modal.classList.contains("active")) { // Evalúa condición lógica
-                    this.closeOverview();
-                } else {
-                    this.openOverview();
-                }
-            } else if (e.key === "f" || e.key === "F") {
-                e.preventDefault();
-                this.toggleFullscreen();
-            } else if (e.key === "Escape") {
-                this.closeOverview();
-            }
-        });
-
-        // Botones de copiar código
+        // Navegación y atajos pertenecen al motor compartido.
         document.querySelectorAll(".btn-copy-code").forEach(btn => {
             btn.addEventListener("click", () => { // Registra escuchador de evento en el DOM
                 const targetId = btn.getAttribute("data-target"); // Declara e inicializa variable local
