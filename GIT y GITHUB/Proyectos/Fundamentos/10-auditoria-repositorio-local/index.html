@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Proyecto de terminal; usa el motor y los estilos compartidos. -->
+<html lang="es" data-academy-view="practice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Auditoría de un repositorio desorganizado | Git y GitHub</title>
+<link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body data-global-activity-nav class="git-course-page academy-practice-ui jr-unified" data-tech="git">
+<main class="git-practice">
+<header class="jr-top-nav">
+<span class="jr-nav-badge">GIT Y GITHUB · 10</span>
+<nav class="jr-nav-right academy-practice-menu" data-academy-practice-nav aria-label="Navegación superior"></nav>
+</header>
+<section class="jr-hero">
+<span class="jr-hero-badge">GIT Y GITHUB · FUNDAMENTOS · 10</span>
+<h1>10 · Auditoría de un repositorio desorganizado</h1><p class="jr-hero-description">Inspecciona cambios mezclados y entrega solo los autorizados.</p>
+<p>Prerrequisitos: M01 y <a href="../../../Fundamentos/02-primer-repositorio-y-commits/index.html">M02</a>. Git Bash, datos ficticios, carpeta temporal nueva. Sin programación.</p>
+</section>
+<section class="academy-card-panel"><h2>Construcción guiada</h2>
+<p>Consulta la <a href="documentacion/01-guia-construccion.md">guía completa</a> para preparar el entorno y ejecutar cada orden por separado.</p>
+<details><summary>Escenario inicial</summary><pre><code>printf 'Manual inicial\n' &gt; manual.txt
+printf 'Registro ficticio\n' &gt; legacy.log
+printf 'Archivo anterior\n' &gt; obsoleto.txt
+git add -- manual.txt legacy.log obsoleto.txt
+git commit -m "docs: establece base de auditoría"
+printf 'Mejora autorizada\n' &gt;&gt; manual.txt
+git add -- manual.txt
+printf 'Idea pendiente\n' &gt;&gt; manual.txt
+rm -- obsoleto.txt
+printf 'Nueva propuesta\n' &gt; nuevo.txt
+printf '*.log\n' &gt; .gitignore
+printf 'Temporal ficticio\n' &gt; temporal.log</code></pre></details>
+<details><summary>Solución guiada</summary><pre><code>git status --short --ignored
+git --no-pager diff
+git --no-pager diff --staged
+git ls-files -- legacy.log
+git check-ignore -v -- temporal.log
+git rm --cached -- legacy.log
+git add -- .gitignore
+git --no-pager diff --staged
+git commit -m "docs: entrega mejora y exclusión"
+git status --short --ignored
+git --no-pager show HEAD:manual.txt
+git --no-pager show HEAD~1:legacy.log</code></pre></details>
+<h2>Modalidad semiguiada</h2><p>Reproduce el escenario inicial. Decide cómo conservar las ediciones pendientes y retirar únicamente el registro rastreado, sin borrar su copia.</p>
+<h2>Modalidad autónoma</h2><p>Un equipo entrega un repositorio con cambios mezclados. Solo autoriza una mejora documental y la retirada de un registro ficticio. Conserva todas las demás modificaciones y justifica tus decisiones.</p>
+<details><summary>Solución razonada</summary><p>El índice ya contiene la primera edición del manual. No vuelvas a añadirlo. Retira legacy.log del índice, prepara .gitignore, revisa y confirma. Verifica el estado pendiente y el historial.</p></details>
+</section>
+<section class="academy-card-panel"><h2>Rúbrica y evidencias</h2><ul><li><strong>Solo cambios autorizados:</strong> El segundo commit incluye la primera edición de manual.txt, .gitignore y retirada del índice de legacy.log.</li><li><strong>Conservación de trabajo:</strong> La segunda edición de manual.txt, la eliminación de obsoleto.txt y nuevo.txt siguen pendientes; no se alteran sus estados.</li><li><strong>Registro conservado en disco:</strong> legacy.log existe, git ls-files -- legacy.log no lo lista; temporal.log está ignorado.</li><li><strong>Evidencia histórica:</strong> git show HEAD~1:legacy.log contiene el dato ficticio anterior; no se reescribe el historial.</li></ul><p><a href="rubrica.json">Rúbrica completa</a> · <a href="../../index.html">Exhibición de proyectos</a></p></section>
+</main>
+</body>
+</html>
