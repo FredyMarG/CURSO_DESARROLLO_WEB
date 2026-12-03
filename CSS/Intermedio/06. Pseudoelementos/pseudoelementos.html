@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8" /><!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pseudoelementos (::before, ::after) — Guía Interactiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" /><script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+</head>
+<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
+<body class="mode-presentation" data-theme="amber">
+    <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
+    <header class="top-nav">
+        <div class="nav-brand"><span class="brand-badge">CSS3 AVANZADO · DECORACIÓN</span><div class="brand-title"><span>✨</span><span>Pseudoelementos (::)</span></div></div>
+        <div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../index.html">⬅ <span class="btn-text">CSS Avanzado</span></a>
+            <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button><button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Pseudoelementos">
+            <div class="hero-slide">
+                <div class="hero-badges"><span class="badge badge-cyan">::before</span><span class="badge badge-purple">::after</span><span class="badge badge-emerald">::selection &amp; ::placeholder</span></div>
+                <h1 class="hero-title">Elementos Virtuales:<br /><span class="gradient-text">Pseudoelementos (::)</span></h1>
+                <p class="hero-subtitle">Inserta adornos, líneas, badges e iconos decorativos con <code>::before</code> y <code>::after</code> sin añadir etiquetas vacías al HTML.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">✨</div><h3>content: ""</h3><p>El requisito obligatorio de <code>::before</code> y <code>::after</code>.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">🧠</div><h3>Quiz Rápido</h3><p>Comprueba tu conocimiento.</p></div>
+                    <div class="hero-card" data-jump="4"><div class="hero-card-icon">🧪</div><h3>Laboratorio en Vivo</h3><p>Crea subrayados animados y citas con <code>::before</code>.</p></div>
+                </div>
+            </div>
+        </section>
+        <section class="slide" data-slide="2" data-title="¿Qué es Pseudoelementos (::)?">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS Y ANALOGÍA</span>
+                <h2 class="slide-title">¿Qué es Pseudoelementos (::) y para qué sirve?</h2>
+            </div>
+            <div class="glass-card">
+                <h3>🎯 Propósito en proyectos reales</h3>
+                <p style="line-height:1.65;">Inserta adornos, líneas, badges e iconos decorativos con <code>::before</code> y <code>::after</code> sin añadir etiquetas vacías al HTML. Entender la intención de cada etiqueta o propiedad te ayuda a escribir código más limpio, accesible y fácil de mantener.</p>
+            </div>
+            <div class="callout callout-analogy">
+                <strong>🧠 Modelo mental:</strong> Piensa siempre primero en la <strong>estructura y el significado</strong> (qué rol cumple este elemento para el usuario y los lectores de pantalla) y luego en su apariencia visual con CSS.
+            </div>
+        </section>
+        <section class="slide" data-slide="3" data-title="Pseudoelementos Esenciales">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · SINTAXIS</span><h2 class="slide-title">::before, ::after, ::selection y ::first-letter</h2></div>
+            <div class="grid-2">
+                <div class="glass-card"><h3>📌 Regla de oro</h3><pre class="code-block"><code>.titulo::after {
+  content: ""; /* ¡Obligatorio! */
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: #38bdf8;
+}</code></pre></div>
+                <div class="glass-card"><h3>🎨 Otros útiles</h3><ul class="styled-list">
+                    <li><code>::selection</code>: cambia el color al subrayar texto con el ratón.</li>
+                    <li><code>::placeholder</code>: estiliza el texto de ayuda en inputs.</li>
+                    <li><code>::first-letter</code>: letra capital en artículos.</li>
+                </ul></div>
+            </div>
+        </section>
+        <section class="slide" data-slide="4" data-title="Buenas Prácticas: Pseudoelementos (::)">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span>
+                <h2 class="slide-title">Buenas prácticas y errores comunes en Pseudoelementos (::)</h2>
+            </div>
+            <div class="callout callout-tip">
+                <strong>✅ Buena práctica:</strong> Verifica siempre tu código en el navegador con DevTools (<code>F12</code>), prueba la navegación con teclado (<code>Tab</code>) y mantén una estructura semántica clara.
+            </div>
+            <div class="callout callout-warn">
+                <strong>⚠️ Error frecuente:</strong> Usar etiquetas o propiedades únicamente por su aspecto visual por defecto, olvidando atributos clave de accesibilidad, contraste o validación.
+            </div>
+        </section>
+        
+        <!-- Diapositiva 5: Cómo decide CSS qué regla gana -->
+        <section class="slide" data-slide="5" data-title="Cómo decide CSS qué regla gana">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 5 · ESPECIFICIDAD Y CASCADA</span>
+                <h2 class="slide-title">Cómo decide CSS qué regla gana</h2>
+            </div>
+            <div class="glass-card">
+                <p>Al aplicar <strong>Pseudoelementos (::)</strong>, recuerda el orden de prioridad: estilos en línea &gt; ID (<code>#id</code>) &gt; clase/atributo/pseudoclase (<code>.clase</code>) &gt; etiqueta (<code>div</code>). Mantén la especificidad baja usando clases reutilizables.</p>
+            </div>
+        </section>
+
+        <!-- Diapositiva 6: Depurando estilos en vivo con el panel Computed -->
+        <section class="slide" data-slide="6" data-title="Depurando estilos en vivo con el panel Computed">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 6 · INSPECCIÓN EN DEVTOOLS</span>
+                <h2 class="slide-title">Depurando estilos en vivo con el panel Computed</h2>
+            </div>
+            <div class="glass-card">
+                <p>Si una propiedad de <strong>Pseudoelementos (::)</strong> no surte efecto, abre DevTools (<code>F12</code>) → pestaña <em>Styles</em> y revisa si aparece tachada o con un ícono de advertencia por valor inválido o conflicto de display.</p>
+            </div>
+        </section>
+
+        <!-- Diapositiva 7: Uso progresivo y @supports en navegadores -->
+        <section class="slide" data-slide="7" data-title="Uso progresivo y @supports en navegadores">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 7 · SOPORTE Y COMPATIBILIDAD</span>
+                <h2 class="slide-title">Uso progresivo y @supports en navegadores</h2>
+            </div>
+            <div class="glass-card">
+                <p>Antes de usar propiedades modernas en producción, verifica su soporte en <em>Can I Use</em> o envuelve mejoras opcionales dentro de <code>@supports (...)</code> para ofrecer un fallback sólido.</p>
+            </div>
+        </section>
+
+        <!-- Diapositiva 8: Variables CSS y tokens de diseño reutilizables -->
+        <section class="slide" data-slide="8" data-title="Variables CSS y tokens de diseño reutilizables">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 8 · ARQUITECTURA MANTENIBLE</span>
+                <h2 class="slide-title">Variables CSS y tokens de diseño reutilizables</h2>
+            </div>
+            <div class="glass-card">
+                <p>Combina <strong>Pseudoelementos (::)</strong> con variables CSS (<code>var(--espacio-md)</code>) para mantener consistencia visual entre componentes y facilitar temas claro/oscuro.</p>
+            </div>
+        </section>
+
+        <!-- Diapositiva 9: Contraste, foco visible y zoom al 200% -->
+        <section class="slide" data-slide="9" data-title="Contraste, foco visible y zoom al 200%">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 9 · ACCESIBILIDAD VISUAL</span>
+                <h2 class="slide-title">Contraste, foco visible y zoom al 200%</h2>
+            </div>
+            <div class="glass-card">
+                <p>Asegúrate de que tus estilos no recorten texto al ampliar el zoom del navegador al 200% y nunca elimines <code>outline</code> sin ofrecer un indicador de <code>:focus-visible</code> claro.</p>
+            </div>
+        </section>
+
+        
+        <!-- Diapositiva 10: Patrones de producción con Pseudoelementos (::) -->
+        <section class="slide" data-slide="10" data-title="Patrones de producción con Pseudoelementos (::)">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 10 · CASO DE USO REAL</span>
+                <h2 class="slide-title">Patrones de producción con Pseudoelementos (::)</h2>
+            </div>
+            <div class="glass-card">
+                <p>En proyectos reales, combina <strong>Pseudoelementos (::)</strong> con tokens de diseño (<code>--space-*</code>, <code>--radius-*</code>) y clases utilitarias claras para evitar duplicar reglas entre componentes.</p><div class="callout callout-tip" style="margin-top:12px;"><strong>💡 Consejo:</strong> Mantén tus componentes desacoplados del layout padre para reutilizarlos en cualquier sección.</div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 11: Validación visual y checklist de Pseudoelementos (::) -->
+        <section class="slide" data-slide="11" data-title="Validación visual y checklist de Pseudoelementos (::)">
+            <div class="slide-header">
+                <span class="slide-kicker">DIAPOSITIVA 11 · PRUEBAS Y MANTENIMIENTO</span>
+                <h2 class="slide-title">Validación visual y checklist de Pseudoelementos (::)</h2>
+            </div>
+            <div class="glass-card">
+                <ul class="bullet-list"><li>Prueba en anchos de <code>360px</code>, <code>768px</code> y <code>1280px</code> desde DevTools.</li><li>Verifica contraste y estados interactivos (<code>:hover</code>, <code>:focus-visible</code>).</li><li>Revisa en el panel <em>Computed</em> que no existan sobrescrituras accidentales.</li></ul>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="12" data-title="Quiz Pseudoelementos">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 2 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Sin la propiedad content (aunque sea vacía content: ''), el navegador no renderiza ::before ni ::after." data-err="content es obligatorio para que ::before y ::after existan visualmente.">
+                    <div class="quiz-q-title">1. ¿Qué propiedad es obligatoria para que <code>::before</code> o <code>::after</code> se muestren en pantalla?</div>
+                    <div class="quiz-options"><button class="quiz-option" data-opt="a">content: ""</button><button class="quiz-option" data-opt="b">display: block</button><button class="quiz-option" data-opt="c">position: absolute</button></div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="::selection estiliza el texto resaltado cuando el usuario lo selecciona con el cursor." data-err="::selection controla el fondo y color del texto seleccionado.">
+                    <div class="quiz-q-title">2. ¿Qué pseudoelemento personaliza el color de fondo cuando el usuario selecciona texto con el ratón?</div>
+                    <div class="quiz-options"><button class="quiz-option" data-opt="a">::highlight</button><button class="quiz-option" data-opt="b">::selection</button><button class="quiz-option" data-opt="c">::active</button></div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio Pseudoelementos">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 ::before, ::after y ::selection en Vivo</h2></div>
+            <div class="lab-panel">
+                <div class="lab-presets"><button class="preset-btn active" data-code="&lt;style&gt;
+  body { font-family: system-ui; padding: 20px; background: #0f172a; color: #f8fafc; }
+  ::selection { background: #38bdf8; color: #0f172a; }
+  h2::after { content: &quot;&quot;; display: block; width: 64px; height: 4px; background: #38bdf8; border-radius: 99px; margin-top: 6px; }
+  .cita::before { content: &quot;❝ &quot;; color: #818cf8; font-size: 1.4rem; }
+&lt;/style&gt;
+&lt;h2&gt;Subrayado con ::after&lt;/h2&gt;
+&lt;p class=&quot;cita&quot;&gt;Selecciona este texto con el ratón para ver ::selection.&lt;/p&gt;">Demo Pseudoelementos</button></div>
+                <div class="lab-split">
+                    <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;style&gt;
+  body { font-family: system-ui; padding: 20px; background: #0f172a; color: #f8fafc; }
+  ::selection { background: #38bdf8; color: #0f172a; }
+  h2::after { content: ""; display: block; width: 64px; height: 4px; background: #38bdf8; border-radius: 99px; margin-top: 6px; }
+  .cita::before { content: "❝ "; color: #818cf8; font-size: 1.4rem; }
+&lt;/style&gt;
+&lt;h2&gt;Subrayado con ::after&lt;/h2&gt;
+&lt;p class="cita"&gt;Selecciona este texto con el ratón para ver ::selection.&lt;/p&gt;</textarea>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                </div>
+            </div>
+        </section>
+        <section class="slide" data-slide="14" data-title="Volver al Módulo">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS</span><h2 class="slide-title">📂 Continúa con CSS Avanzado</h2></div>
+            <div class="glass-card"><div class="files-grid">
+                <a class="file-card" href="../index.html"><span class="file-name">⚡ Guía Completa CSS Avanzado</span><span class="file-path">index.html</span></a>
+                <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa</span><span class="file-path">Documentacion/index.html</span></a>
+            </div></div>
+        </section>
+    </main>
+    <div class="bottom-controls"><button class="ctrl-btn" id="btnPrev">⬅ Anterior</button><span class="ctrl-hint">Flechas ← → · Tecla O</span><button class="ctrl-btn" id="btnNext">Siguiente ➡</button></div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

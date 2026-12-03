@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: HTML y CSS/PROYECTOS/CHATBOX/index.html
+     Título: ChatBox Moderno
+     Propósito: interfaz de mensajería moderna con Flexbox, burbujas alineadas y barra de entrada.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbox Flexbox | HTML y CSS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../ejercicios-hud.css">
+    <script src="../ejercicios-hud.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+</head>
+<body data-hud-title="Chatbox Flexbox" data-hud-desc="Interfaz de mensajería moderna con burbujas alineadas mediante Flexbox (align-self) y diseño dark-glass." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
+    <div class="wrap">
+        <!-- Cabecera uniforme del proyecto -->
+        <header class="hero-head">
+            <span class="hero-badge">PROYECTO 03 · HTML5 &amp; CSS3 · FLEXBOX (ALIGN-SELF)</span>
+            <h1>💬 Chatbox Flexbox</h1>
+            <p class="sub">Interfaz de mensajería moderna construida con <code>display: flex</code>, <code>flex-direction: column</code> y alineación cruzada mediante <code>align-self</code>.</p>
+        </header>
+
+        <!-- Contenedor principal con lista de contactos (Flexbox) + conversación -->
+        <div class="chat-shell">
+            <aside class="chat-contacts" aria-label="Lista de contactos">
+                <h2 class="contacts-title">Contactos</h2>
+                <ul class="contacts-list">
+                    <li class="contact-item active">
+                        <img src="https://picsum.photos/seed/devteam/120" alt="Avatar de Laura Méndez">
+                        <div><strong>Laura Méndez</strong><small>En línea · Frontend</small></div>
+                    </li>
+                    <li class="contact-item">
+                        <img src="https://picsum.photos/seed/carlos-ui/120" alt="Avatar de Carlos Ruiz">
+                        <div><strong>Carlos Ruiz</strong><small>Hace 5 min · UI/UX</small></div>
+                    </li>
+                    <li class="contact-item">
+                        <img src="https://picsum.photos/seed/sofia-css/120" alt="Avatar de Sofía Vega">
+                        <div><strong>Sofía Vega</strong><small>Ausente · QA Web</small></div>
+                    </li>
+                </ul>
+            </aside>
+
+        <!-- Contenedor principal del chat -->
+        <main class="chat">
+            <!-- Cabecera de usuario con indicador en línea -->
+            <header class="chat-user">
+                <div class="avatar-wrap">
+                    <img src="https://picsum.photos/seed/devteam/200" alt="Avatar del contacto">
+                    <span class="status-dot" aria-hidden="true"></span>
+                </div>
+                <div class="user-meta">
+                    <span class="user-name">Laura Méndez · Frontend Lead</span>
+                    <small class="user-status">En línea ahora</small>
+                </div>
+            </header>
+
+            <!-- Área de mensajes con Flexbox vertical -->
+            <section class="chat-content" aria-label="Mensajes del chat">
+                <div class="msg">
+                    <p class="msg-content">¡Hola! ¿Ya pudiste revisar el Pull Request del diseño con Flexbox?</p>
+                    <span class="msg-time">10:14</span>
+                </div>
+
+                <div class="msg self">
+                    <p class="msg-content">Sí, justo acabo de hacer <code>git pull</code>. Las burbujas alineadas con <code>align-self</code> quedaron súper limpias.</p>
+                    <span class="msg-time">10:15 ✓✓</span>
+                </div>
+
+                <div class="msg">
+                    <p class="msg-content">Genial, recuerda dejar el <code>max-width</code> en porcentaje relativo para que responda bien en móvil.</p>
+                    <span class="msg-time">10:16</span>
+                </div>
+
+                <div class="msg self">
+                    <p class="msg-content">¡Listo! Ya pasé las pruebas en DevTools y subí el commit final a GitHub.</p>
+                    <span class="msg-time">10:17 ✓✓</span>
+                </div>
+            </section>
+
+            <!-- Barra inferior decorativa de escritura -->
+            <footer class="chat-composer">
+                <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje">
+                <button type="button" aria-label="Enviar mensaje">Enviar ➤</button>
+            </footer>
+        </main>
+        </div>
+    </div>
+</body>
+</html>

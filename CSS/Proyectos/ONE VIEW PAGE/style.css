@@ -1,0 +1,177 @@
+/*
+ * CURSO_WEB_DOC_CSS v1
+ * Archivo: HTML y CSS/PROYECTOS/ONE VIEW PAGE/style.css
+ * Propósito: portada creativa de pantalla completa con tipografía dividida y animación intensa al hacer scroll.
+ */
+
+/* Reset general y variable de progreso de scroll */
+:root {
+    --p: 0; /* Progreso del scroll entre 0 y 1 */
+}
+
+* {
+    box-sizing: border-box; /* Incluye padding y borde en el tamaño */
+    font-family: 'Outfit', system-ui, sans-serif; /* Tipografía moderna de alto impacto */
+    margin: 0; /* Sin márgenes externos */
+    padding: 0; /* Sin rellenos externos */
+}
+
+/* Fondo animado de la portada */
+body {
+    --bg-color: #070a13; /* Fondo oscuro unificado */
+    background-color: var(--bg-color); /* Aplica fondo base */
+    background-image: linear-gradient(180deg, rgba(7, 10, 19, 0.55), rgba(7, 10, 19, 0.86)), url("img/fondo.gif"); /* Capa oscura + GIF de fondo */
+    background-position: center; /* Centra el fondo */
+    background-size: cover; /* Cubre toda la pantalla */
+    background-attachment: fixed; /* Mantiene el fondo fijo al desplazar */
+    color: #f8fafc; /* Texto claro */
+    overflow-x: hidden; /* Evita desbordamiento horizontal al deslizar palabras */
+}
+
+/* Contenedor principal con altura amplia para disfrutar el recorrido del scroll */
+.one-view-stage {
+    min-height: 210dvh; /* Recorrido vertical amplio */
+    display: flex; /* Activa Flexbox */
+    justify-content: center; /* Centra la imagen horizontalmente */
+    position: relative; /* Referencia para el indicador */
+}
+
+/* Halo luminoso HTML5/CSS3 que crece detrás de la esfera */
+.stage-aura {
+    position: fixed; /* Fijo en el centro de la ventana */
+    top: 52%; /* Centro vertical */
+    left: 50%; /* Centro horizontal */
+    width: min(70vw, 520px); /* Tamaño proporcional */
+    height: min(70vw, 520px); /* Mantiene forma circular */
+    border-radius: 50%; /* Círculo perfecto */
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.36), rgba(249, 115, 22, 0.22) 55%, transparent 72%); /* Brillo CSS3 + HTML5 */
+    filter: blur(36px); /* Difuminado suave */
+    transform: translate(-50%, -50%) scale(calc(0.65 + var(--p) * 0.75)); /* Crece notablemente al bajar */
+    opacity: calc(0.35 + var(--p) * 0.65); /* Aumenta intensidad */
+    pointer-events: none; /* No bloquea clics */
+    z-index: 1; /* Detrás de la esfera y el texto */
+}
+
+/* Imagen central fija que rota y se acerca al hacer scroll */
+.one-view-stage img {
+    position: fixed; /* Permanece centrada mientras haces scroll */
+    top: 52%; /* Centro vertical */
+    left: 50%; /* Centro horizontal */
+    transform: translate(-50%, -50%) scale(calc(0.76 + var(--p) * 0.42)) rotate(calc(var(--p) * 240deg)); /* Rotación + zoom progresivo */
+    width: min(50vw, 390px); /* Tamaño adaptable */
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 28px rgba(56, 189, 248, 0.35)); /* Sombra y neón azul */
+    pointer-events: none; /* No interfiere con clics */
+    z-index: 2; /* Por encima del halo */
+    transition: transform 0.06s linear; /* Suaviza cada frame */
+}
+
+/* Contenedor de texto dividido izquierda/derecha */
+.text-container {
+    min-height: 100vh; /* Ocupa toda la altura visible */
+    position: fixed; /* Fijo sobre la portada */
+    top: 0; /* Alineado arriba */
+    left: 0; /* Alineado a la izquierda */
+    display: flex; /* Disposición horizontal */
+    font-size: clamp(2.4rem, 8.2vw, 9.2rem); /* Tipografía fluida gigante */
+    font-weight: 800; /* Extra negrita */
+    letter-spacing: 0.06em; /* Espaciado elegante */
+    justify-content: space-between; /* Separa ambos bloques a los extremos */
+    width: 100%; /* Ancho completo */
+    align-items: center; /* Centrado vertical */
+    padding: 4vw; /* Margen interno proporcional */
+    pointer-events: none; /* No bloquea el scroll ni enlaces */
+    z-index: 3; /* Encima de la esfera */
+}
+
+/* Palabra izquierda (WEB) que entra desde el centro y se expande */
+.left-text {
+    color: #fb923c; /* Naranja HTML5 luminoso */
+    text-shadow: 0 0 30px rgba(249, 115, 22, 0.45); /* Resplandor naranja */
+    transform: translateX(calc((1 - var(--p)) * 14vw)) scale(calc(0.72 + var(--p) * 0.36)); /* Desplazamiento notable hacia afuera */
+    opacity: calc(0.28 + var(--p) * 0.72); /* Aparece con fuerza */
+}
+
+/* Palabra derecha (STUDIO) que entra desde el centro hacia la derecha */
+.right-text {
+    color: #38bdf8; /* Azul CSS3 luminoso */
+    text-shadow: 0 0 30px rgba(56, 189, 248, 0.45); /* Resplandor azul */
+    transform: translateX(calc((1 - var(--p)) * -14vw)) scale(calc(0.72 + var(--p) * 0.36)); /* Desplazamiento opuesto */
+    opacity: calc(0.28 + var(--p) * 0.72); /* Aparece con fuerza */
+}
+
+/* Indicador inferior tipo píldora con barra de progreso */
+.scroll-cue {
+    position: fixed; /* Fijo sobre el HUD inferior */
+    bottom: 74px; /* Encima de la cápsula .ej-hud */
+    left: 50%; /* Centro horizontal */
+    transform: translateX(-50%); /* Centrado exacto */
+    z-index: 20; /* Visible encima del escenario */
+    display: flex; /* Apila etiqueta y barra */
+    flex-direction: column; /* Dirección vertical */
+    align-items: center; /* Centrado */
+    gap: 6px; /* Separación */
+    padding: 9px 18px; /* Relleno interno */
+    border-radius: 16px; /* Esquinas redondeadas */
+    background: rgba(7, 10, 19, 0.82); /* Fondo oscuro cristal */
+    border: 1px solid rgba(56, 189, 248, 0.38); /* Borde azul CSS3 */
+    backdrop-filter: blur(12px); /* Efecto esmerilado */
+    color: #f8fafc; /* Texto blanco */
+    font-size: 0.82rem; /* Tamaño compacto */
+    font-weight: 600; /* Seminegrita */
+}
+
+/* Pista de la barra de progreso del scroll */
+.scroll-cue-bar {
+    width: 180px; /* Ancho fijo de barra */
+    height: 5px; /* Grosor fino */
+    border-radius: 999px; /* Píldora */
+    background: rgba(255, 255, 255, 0.14); /* Carril sutil */
+    overflow: hidden; /* Recorta relleno */
+}
+
+/* Relleno dinámico de progreso HTML5 -> CSS3 */
+.scroll-cue-bar i {
+    display: block; /* Bloque medible */
+    height: 100%; /* Alto completo */
+    width: 0%; /* Actualizado por script */
+    background: linear-gradient(90deg, #f97316, #38bdf8); /* Degradado HTML5 a CSS3 */
+    border-radius: 999px; /* Píldora */
+}
+
+/* Tarjeta final revelada al terminar el scroll */
+.scroll-reveal-panel {
+    position: relative; /* Flujo normal al final del documento */
+    z-index: 10; /* Encima de la escena fija */
+    max-width: 760px; /* Ancho editorial */
+    margin: 0 auto 110px; /* Espacio para no chocar con el HUD */
+    padding: 28px 30px; /* Relleno cómodo */
+    border-radius: 22px; /* Esquinas redondeadas */
+    background: rgba(15, 23, 42, 0.92); /* Cristal oscuro */
+    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde azul CSS3 */
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); /* Elevación */
+    backdrop-filter: blur(16px); /* Desenfoque */
+}
+
+/* Insignia de la tarjeta final */
+.reveal-pill {
+    display: inline-block; /* Píldora */
+    font-family: 'Fira Code', monospace; /* Monoespaciada */
+    font-size: 0.72rem; /* Compacta */
+    font-weight: 700; /* Negrita */
+    color: #38bdf8; /* Azul CSS3 */
+    background: rgba(56, 189, 248, 0.14); /* Fondo azul sutil */
+    border: 1px solid rgba(56, 189, 248, 0.38); /* Borde azul */
+    padding: 4px 10px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    margin-bottom: 10px; /* Separación */
+}
+
+.scroll-reveal-panel h2 {
+    font-size: 1.45rem; /* Título claro */
+    margin-bottom: 8px; /* Separación */
+}
+
+.scroll-reveal-panel p {
+    color: #94a3b8; /* Gris legible */
+    line-height: 1.6; /* Interlineado cómodo */
+}

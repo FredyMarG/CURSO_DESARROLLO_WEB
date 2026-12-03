@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: HTML y CSS/PROYECTOS/SIDEBAR MENU/index.html
+     Título: Menú lateral
+     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
+     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+-->
+<!-- CURSO_WEB_HTML_STRUCT v1 -->
+
+
+<html lang="es">
+<head>
+<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
+
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú lateral</title>
+    <link rel="stylesheet" href="../ejercicios-hud.css">
+    <script src="../ejercicios-hud.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+</head>
+<body data-hud-title="Sidebar Menu Colapsable" data-hud-desc="Menú lateral desplegable con transiciones suaves de ancho y etiquetas que aparecen al expandir." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
+    <!-- Aquí comienza el contenido visible de la página. -->
+<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    <!-- Información complementaria o lateral. -->
+    <aside class="sidebar">
+<!-- Contenido complementario (aside), barras laterales o notas -->
+
+    <!-- Formulario para recoger datos del usuario. -->
+        <form class="sidebar-form">
+<!-- Formulario de envío de datos (form) -->
+
+            <input type="checkbox" id="open-menu">
+            <label class="material-symbols-outlined" for="open-menu">close</label>
+            <label class="material-symbols-outlined open-button" for="open-menu">arrow_forward_ios</label>
+        </form>
+        <picture class="sidebar-picture">
+            <!--imagen persona 128 x128-->
+            <source srcset="https://picsum.photos/200/100" media="(max-width:57.5rem)">
+            <img src="https://picsum.photos/400/200" alt="">
+        </picture>
+    <!-- Elemento de navegación con enlaces a otras secciones. -->
+        <nav class="sidebar-nav" aria-label="Navegación lateral principal">
+<!-- Menú o enlaces de navegación (nav) -->
+
+    <!-- Lista de elementos relacionados. -->
+            <ul>
+        <!-- Elemento individual dentro de la lista. -->
+                <li class="sidebar-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">Notifications</span>
+                    <a href="#" aria-current="page">Notifications</a>
+                </li>
+        <!-- Elemento individual dentro de la lista. -->
+                <li class="sidebar-item">
+                    <span class="material-symbols-outlined">mail</span>
+                    <a href="#">Messages</a>
+                </li>
+        <!-- Elemento individual dentro de la lista. -->
+                <li class="sidebar-item">
+                    <span class="material-symbols-outlined">Shopping_cart</span>
+                    <a href="#">Cart</a>
+                </li>
+        <!-- Elemento individual dentro de la lista. -->
+                <li class="sidebar-item">
+                    <span class="material-symbols-outlined">account_balance</span>
+                    <a href="#">Balance</a>
+                </li>
+        <!-- Elemento individual dentro de la lista. -->
+                <li class="sidebar-item">
+                    <span class="material-symbols-outlined">Settings</span>
+                    <a href="#">Settings</a>
+                </li>
+            </ul>
+        </nav>
+    <!-- Contenedor con clase(s) sidebar-profile para estilo o disposición. -->
+        <div class="sidebar-profile">
+    <!-- Lista de elementos relacionados. -->
+            <ul>
+        <!-- Elemento individual dentro de la lista. -->
+                <li class="sidebar-item item-profile">
+                    <img src="https://picsum.photos/128" alt="">
+                    <span class="profile-option">PROFILE</span>
+                </li>
+        <!-- Elemento individual dentro de la lista. -->
+                <li class="sidebar-item">
+                    <span class="material-symbols-outlined">logout</span>
+                    <a href="#">Log Out</a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+</body>
+<!-- Cierre del documento HTML -->
+</html>

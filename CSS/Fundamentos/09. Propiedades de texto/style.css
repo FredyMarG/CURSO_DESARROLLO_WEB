@@ -1,0 +1,19 @@
+/*
+ * CURSO_WEB_DOC_CSS v1
+ * Archivo: HTML y CSS/CSS Basico/Propiedades de texto/style.css
+ * Carpeta del tema: «Propiedades de texto». Hoja: «style».
+ * Propósito: demostrar el control sobre la tipografía, alineación y decoración de párrafos.
+ * Cómo leerlo: cada bloque `selector { ... }` aplica estilos a los elementos del HTML que cumplan el selector.
+ */
+
+
+/* Estilos del selector p: personalización de la lectura del párrafo. */
+p{ /* Selector de la etiqueta p, aplica estilos a todos los párrafos del documento. */
+    color: red; /* Establece el color del texto del párrafo en rojo. */
+    font-family: monserrat, sans-serif; /* Define la familia tipográfica 'Montserrat' con 'sans-serif' como alternativa. */
+    font-size: 18px; /* Establece el tamaño de la fuente en 18 píxeles. */
+    font-weight: 500; /* Aplica un grosor de fuente medio (semi-bold). */
+    font-style: oblique; /* Inclina el texto ligeramente, dándole un estilo oblicuo. */
+    text-align: justify; /* Alinea el texto de forma justificada, distribuyéndolo uniformemente entre los márgenes. */
+    text-decoration: none; /* Elimina cualquier decoración de texto, como subrayados o tachados. */
+}

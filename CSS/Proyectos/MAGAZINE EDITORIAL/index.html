@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: HTML y CSS/PROYECTOS/MAGAZINE EDITORIAL/index.html
+     Título: Magazine Editorial
+     Propósito: revista digital semántica con portada, grilla editorial, citas
+                tipografía fluida clamp() y lectura optimizada.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portada editorial y artículos en HTML5 semántico con CSS Grid y tipografía fluida." />
+  <title>Magazine Editorial | HTML y CSS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../ejercicios-hud.css" />
+  <script src="../ejercicios-hud.js" defer></script>
+</head>
+<body data-hud-title="Magazine Editorial" data-hud-desc="Revista digital semántica con jerarquía tipográfica clamp(), CSS Grid editorial y navegación accesible." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
+  <header class="mag-header">
+    <div class="mag-inner">
+      <span class="mag-kicker">EDICIÓN WEB · ARQUITECTURA &amp; CSS</span>
+      <h1>La Web Sin Frameworks</h1>
+      <nav aria-label="Secciones de la revista">
+        <a href="#portada">Portada</a>
+        <a href="#articulos">Artículos</a>
+        <a href="#cita">Manifiesto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mag-main">
+    <section id="portada" class="mag-feature">
+      <article>
+        <span class="mag-tag">ARTÍCULO PRINCIPAL</span>
+        <h2>Por qué dominar HTML semántico y CSS moderno sigue siendo tu mejor ventaja</h2>
+        <p class="lead">Antes de añadir abstracciones, entender cascada, Flexbox, Grid y accesibilidad nativa reduce la complejidad de cualquier interfaz.</p>
+        <p>El navegador moderno resuelve diálogos (<code>&lt;dialog&gt;</code>), acordeones (<code>&lt;details&gt;</code>), consultas de contenedor (<code>@container</code>) y tipografía fluida (<code>clamp()</code>) sin dependencias externas.</p>
+      </article>
+      <aside class="mag-quote" id="cita">
+        <blockquote>"La mejor línea de JavaScript para un layout es la que no tuviste que escribir porque CSS Grid ya la resolvió."</blockquote>
+        <cite>— Guía de Estudio CURSO_DESARROLLO_WEB</cite>
+      </aside>
+    </section>
+
+    <section id="articulos" class="mag-grid" aria-label="Artículos destacados">
+      <article class="mag-card">
+        <span class="mag-tag">LAYOUT</span>
+        <h3>Grid Areas para portadas editoriales</h3>
+        <p>Organiza columnas asimétricas en escritorio y lectura lineal en 320 px sin duplicar marcado.</p>
+      </article>
+      <article class="mag-card">
+        <span class="mag-tag">ACCESIBILIDAD</span>
+        <h3>Landmarks y foco visible</h3>
+        <p>Usa <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code> y <code>:focus-visible</code> para navegar sin ratón.</p>
+      </article>
+      <article class="mag-card">
+        <span class="mag-tag">RENDIMIENTO</span>
+        <h3>Tipografía fluida con clamp()</h3>
+        <p>Escala encabezados suavemente entre móvil y escritorio con una sola declaración CSS.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

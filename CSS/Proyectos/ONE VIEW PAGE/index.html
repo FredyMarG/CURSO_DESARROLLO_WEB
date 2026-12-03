@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: HTML y CSS/PROYECTOS/ONE VIEW PAGE/index.html
+     Título: One View Page
+     Propósito: portada de pantalla completa con composición tipográfica dividida y animación vinculada al scroll.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One View Page — Portada Creativa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../ejercicios-hud.css">
+    <script src="../ejercicios-hud.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+</head>
+<body data-hud-title="One View Page" data-hud-desc="Portada de pantalla completa con composición tipográfica dividida, rotación orbital y animación progresiva al hacer scroll." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
+    <!-- Escena principal con altura extendida para recorrer la animación con el scroll -->
+    <header class="one-view-stage">
+        <!-- Halo luminoso detrás de la esfera que se intensifica al bajar -->
+        <div class="stage-aura" aria-hidden="true"></div>
+        <!-- Esfera central fija que rota y crece según el porcentaje de scroll -->
+        <img src="img/world.png" alt="Ilustración esférica central">
+        <!-- Texto dividido animado en direcciones opuestas al hacer scroll -->
+        <div class="text-container">
+            <div class="left-text">WEB</div>
+            <div class="right-text">STUDIO</div>
+        </div>
+        <!-- Indicador flotante con barra de progreso en vivo -->
+        <div class="scroll-cue">
+            <span id="scrollCueText">Desliza para activar el efecto · 0%</span>
+            <span class="scroll-cue-bar"><i id="scrollCueFill"></i></span>
+        </div>
+    </header>
+
+    <!-- Sección final revelada al completar el recorrido del scroll -->
+    <section class="scroll-reveal-panel">
+        <span class="reveal-pill">EFECTO COMPLETADO · SCROLL-DRIVEN CSS</span>
+        <h2>Composición dinámica con perspectiva y desplazamiento</h2>
+        <p>Al bajar, el progreso del scroll controla en tiempo real la apertura lateral de la tipografía, la rotación de la esfera y el resplandor HTML5/CSS3.</p>
+    </section>
+
+    <script>
+        /* Controla la variable CSS --p (0 a 1) según el desplazamiento vertical para potenciar el efecto en cualquier navegador */
+        (function () {
+            const root = document.documentElement; // Referencia al elemento raíz
+            const cueText = document.getElementById('scrollCueText'); // Texto del indicador
+            const cueFill = document.getElementById('scrollCueFill'); // Barra de progreso
+
+            // Actualiza el progreso de scroll de 0 a 1
+            const updateScroll = () => {
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); // Recorrido máximo
+                const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll)); // Normaliza entre 0 y 1
+                root.style.setProperty('--p', progress.toFixed(4)); // Expone --p al CSS
+                const pct = Math.round(progress * 100); // Porcentaje entero
+                if (cueText) cueText.textContent = pct >= 95 ? `Efecto revelado · ${pct}% ✓` : `Desliza para revelar el efecto · ${pct}%`;
+                if (cueFill) cueFill.style.width = `${pct}%`; // Rellena la barra
+            };
+
+            let ticking = false; // Evita cálculos redundantes por frame
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => { updateScroll(); ticking = false; });
+                    ticking = true;
+                }
+            }, { passive: true });
+            updateScroll(); // Estado inicial
+        })();
+    </script>
+</body>
+</html>

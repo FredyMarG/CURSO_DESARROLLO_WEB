@@ -1,0 +1,259 @@
+/* ============================================================================
+   PRICING CARDS — ESTILOS DARK-GLASS HTML5 & CSS3 (SIN JAVASCRIPT)
+   Usa CSS Grid, Custom Properties y :has(:checked) para alternar precios.
+   Comentado línea por línea en español.
+   ============================================================================ */
+
+/* Reset base de modelo de caja, márgenes y rellenos */
+* {
+    box-sizing: border-box; /* Incluye padding y borde dentro del ancho */
+    margin: 0; /* Limpia márgenes por defecto */
+    padding: 0; /* Limpia rellenos por defecto */
+}
+
+/* Fondo oscuro HTML5 (naranja) + CSS3 (azul) y margen inferior para el HUD */
+body {
+    --html: #f97316; /* Naranja HTML5 */
+    --css: #38bdf8; /* Azul CSS3 */
+    --card-bg: rgba(15, 23, 42, 0.9); /* Superficie oscura translúcida */
+    --text: #f8fafc; /* Texto claro de alto contraste */
+    --muted: #94a3b8; /* Texto secundario legible */
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Tipografía principal */
+    color: var(--text); /* Color base de texto */
+    min-height: 100vh; /* Altura mínima de pantalla */
+    padding: 32px 20px 96px; /* Margen superior y espacio para cápsula HUD */
+    background:
+        radial-gradient(circle at 12% 14%, rgba(249, 115, 22, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 22%, rgba(56, 189, 248, 0.14), transparent 38%),
+        #070a13; /* Fondo oscuro unificado */
+}
+
+/* Contenedor principal alineado con .ej-hero-head */
+.pricing-wrap {
+    max-width: 1020px; /* Ancho cómodo para 3 columnas */
+    margin: 22px auto 0; /* Centrado con separación superior */
+}
+
+/* Barra centrada para el interruptor de facturación */
+.billing-bar {
+    display: flex; /* Disposición en fila */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    flex-wrap: wrap; /* Envuelve en pantallas pequeñas */
+    gap: 12px; /* Separación entre elementos */
+    margin-bottom: 28px; /* Espacio antes de las tarjetas */
+}
+
+/* Texto introductorio del selector */
+.billing-label {
+    color: var(--muted); /* Gris suave */
+    font-size: 0.9rem; /* Tamaño legible */
+    font-weight: 600; /* Seminegrita */
+}
+
+/* Contenedor clicable del switch Mensual / Anual */
+.billing-switch {
+    display: inline-flex; /* Alineado en línea */
+    align-items: center; /* Centrado vertical */
+    gap: 10px; /* Separación interna */
+    padding: 8px 16px; /* Relleno tipo píldora */
+    border-radius: 999px; /* Bordes completamente redondos */
+    background: var(--card-bg); /* Fondo oscuro */
+    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde azul CSS3 */
+    cursor: pointer; /* Manita interactiva */
+    user-select: none; /* Evita selección accidental de texto */
+    font-size: 0.9rem; /* Tamaño compacto */
+    font-weight: 600; /* Seminegrita */
+}
+
+/* Oculta visualmente el checkbox nativo manteniendo accesibilidad */
+.billing-input {
+    position: absolute; /* Sale del flujo visual */
+    opacity: 0; /* Invisible */
+    pointer-events: none; /* No intercepta clics directamente */
+}
+
+/* Carril del interruptor */
+.switch-track {
+    width: 48px; /* Ancho del carril */
+    height: 26px; /* Alto del carril */
+    border-radius: 999px; /* Forma de píldora */
+    background: rgba(255, 255, 255, 0.14); /* Fondo neutro */
+    padding: 3px; /* Margen interior para la bolita */
+    display: flex; /* Posiciona la bolita */
+    align-items: center; /* Centrado vertical */
+    transition: background 0.25s ease; /* Transición suave */
+}
+
+/* Bolita móvil del interruptor */
+.switch-thumb {
+    width: 20px; /* Diámetro */
+    height: 20px; /* Diámetro */
+    border-radius: 50%; /* Círculo perfecto */
+    background: var(--css); /* Azul CSS3 */
+    transition: transform 0.25s ease, background 0.25s ease; /* Deslizamiento suave */
+}
+
+/* Insignia de ahorro -20% */
+.save-pill {
+    font-style: normal; /* Quita cursiva de <em> */
+    font-family: 'Fira Code', monospace; /* Fuente monoespaciada */
+    font-size: 0.72rem; /* Compacta */
+    color: #fb923c; /* Naranja HTML5 */
+    background: rgba(249, 115, 22, 0.16); /* Fondo naranja sutil */
+    border: 1px solid rgba(249, 115, 22, 0.4); /* Borde naranja */
+    padding: 2px 7px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    margin-left: 4px; /* Separación */
+}
+
+/* Estado activo cuando el checkbox #billing-annual está marcado */
+.billing-switch:has(.billing-input:checked) .switch-track {
+    background: rgba(249, 115, 22, 0.35); /* Ilumina carril en naranja HTML5 */
+}
+
+/* Desliza la bolita hacia la derecha al activar facturación anual */
+.billing-switch:has(.billing-input:checked) .switch-thumb {
+    transform: translateX(22px); /* Desplazamiento horizontal */
+    background: var(--html); /* Cambia a naranja HTML5 */
+}
+
+/* Resalta la opción activa Mensual vs Anual */
+.opt-month { color: var(--css); }
+.opt-annual { color: var(--muted); }
+.billing-switch:has(.billing-input:checked) .opt-month { color: var(--muted); }
+.billing-switch:has(.billing-input:checked) .opt-annual { color: #fb923c; }
+
+/* Rejilla responsiva de las 3 tarjetas de precios */
+.plans-grid {
+    display: grid; /* Activa CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); /* 3 columnas adaptables */
+    gap: 22px; /* Separación uniforme */
+    align-items: stretch; /* Iguala alturas */
+}
+
+/* Tarjeta base de cada plan */
+.plan-card {
+    position: relative; /* Referencia para insignia recomendada */
+    display: flex; /* Disposición vertical interna */
+    flex-direction: column; /* Apila título, precio, lista y botón */
+    background: var(--card-bg); /* Fondo cristal oscuro */
+    border: 1px solid rgba(56, 189, 248, 0.25); /* Borde CSS3 */
+    border-radius: 22px; /* Esquinas amplias */
+    padding: 28px 24px; /* Relleno interior */
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4); /* Sombra de elevación */
+    transition: transform 0.22s ease, border-color 0.22s ease; /* Microinteracción */
+}
+
+.plan-card:hover {
+    transform: translateY(-4px); /* Elevación suave al pasar el ratón */
+    border-color: var(--css); /* Destello azul CSS3 */
+}
+
+/* Tarjeta destacada (Plan Pro) */
+.plan-card--featured {
+    border: 2px solid var(--html); /* Borde naranja HTML5 */
+    background: linear-gradient(180deg, rgba(249, 115, 22, 0.1), rgba(15, 23, 42, 0.94)); /* Sutil tinte cálido */
+    box-shadow: 0 0 36px rgba(249, 115, 22, 0.16), 0 22px 48px rgba(0, 0, 0, 0.45); /* Resplandor naranja */
+}
+
+/* Etiqueta flotante RECOMENDADO en el plan destacado */
+.plan-badge {
+    position: absolute; /* Flota sobre el borde superior */
+    top: -12px; /* Sobresale arriba */
+    right: 22px; /* Alineada a la derecha */
+    font-family: 'Fira Code', monospace; /* Monoespaciada */
+    font-size: 0.7rem; /* Compacta */
+    font-weight: 700; /* Negrita */
+    color: #070a13; /* Texto oscuro de máximo contraste */
+    background: linear-gradient(135deg, var(--html), #fb923c); /* Degradado naranja */
+    padding: 4px 10px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+}
+
+/* Categoría superior de la tarjeta */
+.plan-tier {
+    font-size: 0.78rem; /* Compacto */
+    font-weight: 700; /* Negrita */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.08em; /* Espaciado elegante */
+    color: var(--css); /* Azul CSS3 */
+    margin-bottom: 6px; /* Separación */
+}
+
+.plan-card h2 {
+    font-size: 1.45rem; /* Título claro */
+    margin-bottom: 6px; /* Separación */
+}
+
+.plan-desc {
+    color: var(--muted); /* Gris azulado */
+    font-size: 0.9rem; /* Legible */
+    margin-bottom: 18px; /* Separación con el precio */
+}
+
+/* Bloque de precio mensual / anual */
+.plan-price {
+    margin-bottom: 20px; /* Separación con la lista */
+    padding-bottom: 18px; /* Espacio antes de línea divisoria */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Línea divisoria */
+}
+
+.plan-price strong {
+    font-size: 2.5rem; /* Cifra protagonista */
+    font-weight: 800; /* Extra negrita */
+    color: #ffffff; /* Blanco puro */
+}
+
+.plan-price span {
+    font-size: 0.95rem; /* Unidad /mes */
+    font-weight: 500; /* Peso medio */
+    color: var(--muted); /* Gris suave */
+}
+
+/* Muestra precio mensual por defecto y oculta el anual */
+.price-year { display: none; }
+
+/* Cuando el checkbox anual está marcado dentro de .pricing-wrap, alterna precios sin JS */
+.pricing-wrap:has(#billing-annual:checked) .price-month { display: none; }
+.pricing-wrap:has(#billing-annual:checked) .price-year { display: inline; }
+
+/* Lista de características incluidas */
+.plan-list {
+    list-style: none; /* Sin viñetas */
+    display: grid; /* Espaciado uniforme */
+    gap: 10px; /* Separación entre filas */
+    margin-bottom: 24px; /* Espacio antes del botón */
+    color: #cbd5e1; /* Gris claro legible */
+    font-size: 0.92rem; /* Tamaño cómodo */
+    flex: 1; /* Empuja el botón hacia el fondo para alinear las 3 tarjetas */
+}
+
+/* Botón de acción inferior */
+.plan-btn {
+    display: block; /* Ocupa todo el ancho */
+    text-align: center; /* Texto centrado */
+    text-decoration: none; /* Sin subrayado */
+    padding: 12px 16px; /* Relleno cómodo */
+    border-radius: 12px; /* Esquinas redondeadas */
+    background: rgba(255, 255, 255, 0.08); /* Fondo sutil */
+    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde azul CSS3 */
+    color: #f8fafc; /* Texto claro */
+    font-weight: 700; /* Negrita */
+    transition: all 0.2s ease; /* Suavidad */
+}
+
+.plan-btn:hover {
+    background: rgba(56, 189, 248, 0.2); /* Fondo azul en hover */
+}
+
+/* Botón principal degradado del plan recomendado */
+.plan-btn--primary {
+    background: linear-gradient(135deg, var(--html), var(--css)); /* Degradado HTML5 -> CSS3 */
+    border: none; /* Sin borde */
+    color: #070a13; /* Contraste oscuro */
+}
+
+.plan-btn--primary:hover {
+    filter: brightness(1.08); /* Ligero brillo */
+}

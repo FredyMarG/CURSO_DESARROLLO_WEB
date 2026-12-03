@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: HTML y CSS/PROYECTOS/FLIPPER CARD/index.html
+     Título: Flipper Card 3D
+     Propósito: estructura semántica y contenido; tarjetas giratorias 3D con HTML5 y CSS3.
+     Relación: clases e IDs enlazan con style.css y el HUD de proyectos.
+-->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flipper Card 3D — Proyecto HTML &amp; CSS</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../ejercicios-hud.css" />
+    <script src="../ejercicios-hud.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+</head>
+<body data-hud-title="Flipper Card 3D" data-hud-desc="Tarjeta giratoria 3D usando perspective, transform-style: preserve-3d, rotateY(180deg) y backface-visibility: hidden." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
+    <!-- Escenario centrado para las tarjetas 3D debajo del encabezado -->
+    <main class="cards-stage">
+        <!-- Tarjeta 1: perfil de Fredy Martínez (tabindex="0" habilita giro por teclado y toque) -->
+        <article class="card" tabindex="0" aria-label="Tarjeta de perfil de Fredy Martínez. Enfoca o pasa el cursor para ver habilidades.">
+            <div class="card-front">
+                <picture class="card-worker">
+                    <source srcset="https://picsum.photos/seed/fredy-dev/360/220" media="(max-width:600px)" />
+                    <img src="https://picsum.photos/seed/fredy-dev/400/240" alt="Retrato de Fredy Martínez" />
+                </picture>
+                <div class="card-data">
+                    <span>Fredy Martínez</span>
+                    <small class="card-role">Desarrollador Frontend · HTML5 &amp; CSS3</small>
+                    <p>Especialista en maquetación semántica, animaciones 3D en CSS, diseño responsivo con Flexbox/Grid y componentes reutilizables de alto contraste.</p>
+                </div>
+            </div>
+
+            <div class="card-back">
+                <span>Habilidades</span>
+                <div class="skill-bar"><div class="bar">HTML5 · 95%</div></div>
+                <div class="skill-bar"><div class="bar">CSS3 · 88%</div></div>
+                <div class="skill-bar"><div class="bar">JavaScript · 80%</div></div>
+                <div class="skill-bar"><div class="bar">SQL · 68%</div></div>
+                <div class="skill-bar"><div class="bar">Python · 60%</div></div>
+            </div>
+        </article>
+
+        <!-- Tarjeta 2: perfil de Nicolás Martínez -->
+        <article class="card" tabindex="0" aria-label="Tarjeta de perfil de Nicolás Martínez. Enfoca o pasa el cursor para ver habilidades.">
+            <div class="card-front">
+                <picture class="card-worker">
+                    <source srcset="https://picsum.photos/seed/nicolas-dev/360/220" media="(max-width:600px)" />
+                    <img src="https://picsum.photos/seed/nicolas-dev/400/240" alt="Retrato de Nicolás Martínez" />
+                </picture>
+                <div class="card-data">
+                    <span>Nicolás Martínez</span>
+                    <small class="card-role">Arquitecto UI · Sistemas de Diseño</small>
+                    <p>Enfocado en microinteracciones fluidas, transiciones 3D con GPU, accesibilidad web y sistemas visuales escalables centrados en la experiencia del usuario.</p>
+                </div>
+            </div>
+
+            <div class="card-back">
+                <span>Habilidades</span>
+                <div class="skill-bar"><div class="bar">HTML5 · 92%</div></div>
+                <div class="skill-bar"><div class="bar">CSS3 · 90%</div></div>
+                <div class="skill-bar"><div class="bar">JavaScript · 76%</div></div>
+                <div class="skill-bar"><div class="bar">SQL · 65%</div></div>
+                <div class="skill-bar"><div class="bar">Python · 55%</div></div>
+            </div>
+        </article>
+
+        <!-- Tarjeta 3: variante de Producto / Plan Académico -->
+        <article class="card card--product" tabindex="0" aria-label="Tarjeta de producto Curso Fullstack. Enfoca o pasa el cursor para ver especificaciones.">
+            <div class="card-front">
+                <div class="product-cover" aria-hidden="true">
+                    <span class="product-tag">VARIANTE PRODUCTO</span>
+                    <strong>Pack Desarrollo Web</strong>
+                    <small>HTML5 · CSS3 · JS Vanilla</small>
+                </div>
+                <div class="card-data">
+                    <span>Ruta Interactiva 2026</span>
+                    <small class="card-role">Acceso Offline · +55 Retos</small>
+                    <p>Diseñada para practicar maquetación moderna, accesibilidad real y APIs nativas del navegador paso a paso.</p>
+                </div>
+            </div>
+
+            <div class="card-back">
+                <span>Incluye</span>
+                <div class="skill-bar"><div class="bar">HTML5 &amp; Semántica · 100%</div></div>
+                <div class="skill-bar"><div class="bar">Flexbox &amp; Grid · 100%</div></div>
+                <div class="skill-bar"><div class="bar">JS Junior/Mid/Master · 100%</div></div>
+                <div class="skill-bar"><div class="bar">Modo Academia · Incluido</div></div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Guía visual de propiedades 3D -->
+    <section class="flip-guide" aria-label="Propiedades CSS 3D explicadas">
+        <h2>Anatomía de la transformación 3D</h2>
+        <div class="flip-guide-grid">
+            <div class="flip-pill"><code>perspective</code><span>Define la distancia del observador en el eje Z para dar profundidad real.</span></div>
+            <div class="flip-pill"><code>transform-style: preserve-3d</code><span>Mantiene las caras hijas dentro del mismo espacio 3D sin aplanarlas.</span></div>
+            <div class="flip-pill"><code>rotateY(180deg)</code><span>Gira la cara trasera al inicio y la tarjeta completa al activar hover/focus.</span></div>
+            <div class="flip-pill"><code>backface-visibility: hidden</code><span>Oculta el reverso de cada cara para que no se vea invertida al girar.</span></div>
+        </div>
+    </section>
+</body>
+</html>

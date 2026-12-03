@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- Archivo: HTML y CSS/Ejercicios/09. Container Queries y Selector Has/index.html -->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título de la pestaña del navegador -->
+    <title>Ejercicio 09: Container Queries y :has() | HTML y CSS</title>
+    <!-- Preconexión y carga de tipografías Outfit y Fira Code -->
+    <!-- Favicon oficial de CSS3 desde Flaticon -->
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <!-- Estilos y script del HUD inferior para ejercicios HTML5 y CSS3 -->
+    <link rel="stylesheet" href="../../html-ejercicios-hud.css" />
+    <script src="../../html-ejercicios-hud.js" defer></script>
+    <style>
+        /* Variables visuales HTML5 (naranja) + CSS3 (azul) */
+        :root { --bg:#070a13; --card:rgba(15,23,42,.88); --border:rgba(56,189,248,.3); --css:#38bdf8; --html:#f97316; --text:#f8fafc; --muted:#94a3b8; }
+        /* Reset básico de caja, márgenes y rellenos */
+        * { box-sizing:border-box; margin:0; padding:0; }
+        /* Fondo oscuro con destellos naranja/azul y margen inferior para el HUD */
+        body {
+            background:radial-gradient(circle at 14% 12%, rgba(249,115,22,.15), transparent 40%),
+                       radial-gradient(circle at 86% 84%, rgba(56,189,248,.14), transparent 42%),
+                       var(--bg);
+            color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px;
+        }
+        /* Contenedor principal centrado */
+        .wrap { max-width:980px; margin:0 auto; }
+        /* Insignia superior en azul CSS3 */
+        .hero-badge { display:inline-block; font-family:'Fira Code',monospace; font-size:.74rem; font-weight:700; color:var(--css); background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.38); padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        /* Título principal fluido */
+        h1 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:6px; }
+        /* Subtítulo descriptivo */
+        .sub { color:var(--muted); margin-bottom:20px; }
+        /* Panel cristal para controles y vista previa */
+        .panel { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; margin-bottom:18px; backdrop-filter:blur(14px); }
+        /* Barra de controles del ancho del contenedor */
+        .controls { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:16px; }
+        /* Etiqueta de control deslizante */
+        .controls label { font-size:.9rem; font-weight:600; display:flex; align-items:center; gap:8px; }
+        /* Color de acento del control deslizante */
+        input[type="range"] { accent-color:var(--css); }
+
+        /* Contenedor padre con container-type para activar consultas @container */
+        .demo-container {
+            container-type: inline-size; /* Evalúa consultas según el ancho en línea */
+            container-name: cardbox; /* Nombre identificador del contenedor */
+            margin: 0 auto; /* Centra horizontalmente la caja */
+            border: 2px dashed rgba(56,189,248,.42); /* Borde guía para visualizar el límite */
+            border-radius: 16px; /* Esquinas redondeadas */
+            padding: 16px; /* Relleno interior */
+            transition: width .2s ease; /* Suaviza cambios de tamaño */
+        }
+
+        /* Tarjeta interna que comienza en una columna vertical */
+        .product-card {
+            display: grid; /* Activa CSS Grid */
+            grid-template-columns: 1fr; /* Una sola columna por defecto */
+            gap: 14px; /* Separación interna */
+            background: #04070f; /* Fondo oscuro profundo */
+            border: 1px solid rgba(255,255,255,.14); /* Borde neutro */
+            border-radius: 14px; /* Esquinas redondeadas */
+            padding: 16px; /* Relleno interior */
+            transition: all .25s ease; /* Transición suave para cambios de :has() */
+        }
+
+        /* Selector padre :has(): estiliza la tarjeta si el checkbox interno está marcado */
+        .product-card:has(.fav-check:checked) {
+            border-color: var(--html); /* Borde naranja HTML5 */
+            background: rgba(249,115,22,.1); /* Fondo cálido translúcido */
+            box-shadow: 0 0 26px rgba(249,115,22,.22); /* Resplandor naranja */
+        }
+
+        /* Consulta @container: cambia a diseño horizontal cuando el contenedor mide >= 480px */
+        @container cardbox (min-width: 480px) {
+            .product-card {
+                grid-template-columns: 140px 1fr; /* Miniatura izquierda + contenido derecho */
+                align-items: center; /* Centrado vertical */
+            }
+        }
+
+        /* Bloque visual de miniatura con degradado HTML5 -> CSS3 */
+        .thumb { height: 110px; border-radius: 10px; background: linear-gradient(135deg, var(--html), var(--css)); display:grid; place-items:center; font-weight:800; color:#070a13; }
+        /* Píldora interactiva para marcar el checkbox interno */
+        .fav-label { display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.07); cursor:pointer; font-size:.84rem; font-weight:600; }
+    </style>
+</head>
+<body data-tech="css">
+    <!-- Contenedor principal del ejercicio -->
+    <main class="wrap">
+        <span class="hero-badge">EJERCICIO 09 · CSS3 · @CONTAINER Y :HAS()</span>
+        <h1>📦 Container Queries y Selector :has()</h1>
+        <p class="sub">Ajusta el ancho del contenedor padre para disparar <code>@container (min-width: 480px)</code> y activa la casilla interna para estilizar al padre con <code>:has()</code>.</p>
+
+        <!-- Panel interactivo de demostración -->
+        <section class="panel">
+            <!-- Control deslizante para cambiar el ancho del contenedor -->
+            <div class="controls">
+                <label>Ancho del contenedor: <strong id="widthVal">620px</strong></label>
+                <input type="range" id="widthRange" min="280" max="860" value="620" />
+            </div>
+
+            <!-- Caja contenedor observada por @container -->
+            <div class="demo-container" id="demoBox" style="width:620px; max-width:100%;">
+                <article class="product-card">
+                    <div class="thumb">CSS3</div>
+                    <div>
+                        <h2 style="font-size:1.15rem;margin-bottom:4px;">Tarjeta Adaptativa Inteligente</h2>
+                        <p style="color:var(--muted);font-size:.9rem;">Por debajo de 480px de contenedor se apila verticalmente; desde 480px cambia a 2 columnas sin usar <code>@media</code>.</p>
+                        <label class="fav-label">
+                            <input type="checkbox" class="fav-check" />
+                            <span>Destacar tarjeta padre con <code>:has()</code></span>
+                        </label>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* Actualiza dinámicamente el ancho del contenedor para observar @container en vivo */
+        (() => {
+            const range = document.getElementById('widthRange'); // Control deslizante de ancho
+            const box = document.getElementById('demoBox'); // Contenedor con container-type
+            const val = document.getElementById('widthVal'); // Etiqueta numérica en píxeles
+
+            // Escucha cada movimiento del slider y actualiza el ancho real
+            range.addEventListener('input', () => {
+                box.style.width = `${range.value}px`; // Aplica el nuevo ancho al contenedor
+                val.textContent = `${range.value}px`; // Muestra el valor actual al usuario
+            });
+        })();
+    </script>
+</body>
+</html>

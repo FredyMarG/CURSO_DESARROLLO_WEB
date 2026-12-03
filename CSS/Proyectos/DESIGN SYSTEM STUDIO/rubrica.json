@@ -1,0 +1,12 @@
+{
+  "proyecto": "HTML y CSS Integrador",
+  "puntuacion_total": 100,
+  "dominio_minimo": 80,
+  "criterios": [
+    { "id": "semantica", "nombre": "HTML5 semántico y landmarks accesibles", "puntos": 25 },
+    { "id": "layout", "nombre": "CSS Grid / Flexbox y ausencia de overflow (320-1440px)", "puntos": 25 },
+    { "id": "tokens", "nombre": "Variables CSS (:root) y estados interactivos", "puntos": 20 },
+    { "id": "a11y", "nombre": "Contraste, :focus-visible y navegación por teclado", "puntos": 20 },
+    { "id": "docs", "nombre": "Comentarios técnicos y documentación", "puntos": 10 }
+  ]
+}

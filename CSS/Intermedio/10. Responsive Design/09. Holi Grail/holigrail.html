@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holy Grail Layout — Proyecto HTML &amp; CSS</title>
+    <link rel="stylesheet" href="../../../Proyectos/ejercicios-hud.css" />
+    <script src="../../../Proyectos/ejercicios-hud.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+            background: #070a13;
+            color: #e2e8f0;
+            min-height: 100dvh;
+            padding: 76px 18px 24px;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Contenedor principal del patrón Holy Grail con CSS Grid */
+        .holy-grail {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            /* Columnas laterales fijas (220px) y contenido central elástico (1fr) */
+            grid-template-columns: 220px 1fr 220px;
+            /* Cabecera y pie ajustados al contenido; fila central ocupa el alto restante */
+            grid-template-rows: auto 1fr auto;
+            /* Mapa visual de áreas nombradas para ubicar cada sección */
+            grid-template-areas:
+                "header header header"
+                "nav    main   aside"
+                "footer footer footer";
+            gap: 14px;
+        }
+        .hg-box {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+        .hg-header {
+            grid-area: header;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+        .hg-header h1 { font-size: 1.25rem; color: #38bdf8; }
+        .hg-badge {
+            font-family: monospace;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14);
+            color: #38bdf8;
+        }
+        .hg-nav { grid-area: nav; }
+        .hg-nav h2, .hg-aside h2 {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+        }
+        .hg-nav ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .hg-nav a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.04);
+            transition: background 0.2s, color 0.2s;
+        }
+        .hg-nav a:hover { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+        .hg-main { grid-area: main; line-height: 1.65; }
+        .hg-main h2 { color: #f8fafc; margin-bottom: 10px; }
+        .hg-main p { color: #cbd5e1; margin-bottom: 14px; }
+        .hg-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .hg-mini {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .hg-mini strong { color: #38bdf8; display: block; margin-bottom: 4px; }
+        .hg-aside { grid-area: aside; }
+        .hg-aside p { color: #94a3b8; font-size: 0.92rem; line-height: 1.55; }
+        .hg-footer {
+            grid-area: footer;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        /* Breakpoint móvil: apila las 5 áreas en una sola columna bajo 820px */
+        @media (max-width: 820px) {
+            .holy-grail {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                grid-template-areas:
+                    "header"
+                    "nav"
+                    "main"
+                    "aside"
+                    "footer";
+            }
+            /* Convierte la lista vertical de enlaces en barra horizontal envolvente */
+            .hg-nav ul { flex-direction: row; flex-wrap: wrap; }
+        }
+
+        /* Selector puro CSS entre versión Grid y versión Flexbox */
+        .hg-switcher {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+        .hg-tabs { display: flex; gap: 8px; }
+        .hg-tab-input { position: absolute; opacity: 0; pointer-events: none; }
+        .hg-tab-label {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #cbd5e1;
+            transition: background 0.18s, border-color 0.18s, color 0.18s;
+        }
+        body:has(#hgGrid:checked) label[for="hgGrid"],
+        body:has(#hgFlex:checked) label[for="hgFlex"] {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: #38bdf8;
+            color: #f8fafc;
+        }
+        /* Modo Flexbox alternativo controlado por :checked */
+        body:has(#hgFlex:checked) .holy-grail {
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+        }
+        body:has(#hgFlex:checked) .hg-header,
+        body:has(#hgFlex:checked) .hg-footer { flex: 1 0 100%; }
+        body:has(#hgFlex:checked) .hg-nav { flex: 0 0 220px; order: 1; }
+        body:has(#hgFlex:checked) .hg-main { flex: 1 1 320px; order: 2; }
+        body:has(#hgFlex:checked) .hg-aside { flex: 0 0 220px; order: 3; }
+        body:has(#hgFlex:checked) .hg-footer { order: 4; }
+        body:has(#hgFlex:checked) .hg-badge::after { content: " (Flexbox activo)"; }
+        @media (max-width: 820px) {
+            body:has(#hgFlex:checked) .hg-nav,
+            body:has(#hgFlex:checked) .hg-main,
+            body:has(#hgFlex:checked) .hg-aside { flex: 1 0 100%; }
+        }
+        .hg-compare {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+        .hg-compare-box {
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.86rem;
+        }
+        .hg-compare-box strong { color: #38bdf8; display: block; margin-bottom: 4px; }
+    </style>
+</head>
+<body data-hud-title="Holy Grail Layout" data-hud-desc="Comparativa práctica del patrón Holy Grail con CSS Grid (grid-template-areas) y Flexbox (flex-wrap + order)." data-hud-back="../../PROYECTOS/index.html" data-hud-portal="../../../index.html" data-tech="css">
+    <input class="hg-tab-input" type="radio" name="hgMode" id="hgGrid" checked>
+    <input class="hg-tab-input" type="radio" name="hgMode" id="hgFlex">
+    <div class="hg-switcher" role="region" aria-label="Selector de técnica CSS">
+        <span style="font-size:0.88rem;color:#94a3b8;">Alterna el motor de maquetación en vivo (CSS puro):</span>
+        <div class="hg-tabs">
+            <label class="hg-tab-label" for="hgGrid">📐 CSS Grid (Areas)</label>
+            <label class="hg-tab-label" for="hgFlex">↔️ Flexbox (Wrap + Order)</label>
+        </div>
+    </div>
+    <div class="holy-grail">
+        <header class="hg-box hg-header">
+            <h1>🏛️ Holy Grail Layout</h1>
+            <span class="hg-badge">CSS Grid · grid-template-areas</span>
+        </header>
+
+        <nav class="hg-box hg-nav" aria-label="Navegación del proyecto">
+            <h2>Navegación</h2>
+            <ul>
+                <li><a href="#estructura">Estructura</a></li>
+                <li><a href="#areas">Grid Areas</a></li>
+                <li><a href="#responsive">Responsive</a></li>
+                <li><a href="#footer">Pie de página</a></li>
+            </ul>
+        </nav>
+
+        <main class="hg-box hg-main" id="estructura">
+            <h2>Contenido Principal Fluido</h2>
+            <p>El <strong>Holy Grail Layout</strong> resuelve el patrón clásico de 3 columnas: barra lateral izquierda fija (<code>220px</code>), contenido central elástico (<code>1fr</code>) y barra lateral derecha fija (<code>220px</code>), con cabecera arriba y pie abajo.</p>
+            <p id="areas">Redimensiona la ventana por debajo de <code>820px</code> para comprobar cómo <code>grid-template-areas</code> reordena automáticamente las 5 regiones en una sola columna.</p>
+            <div class="hg-cards" id="responsive">
+                <div class="hg-mini"><strong>Header &amp; Footer</strong>Ocupan las 3 columnas completas.</div>
+                <div class="hg-mini"><strong>Main (1fr)</strong>Crece o se encoge ocupando el espacio libre.</div>
+                <div class="hg-mini"><strong>Mobile-Ready</strong>Se apila limpio con un solo media query.</div>
+            </div>
+            <div class="hg-compare">
+                <div class="hg-compare-box">
+                    <strong>✅ Ventajas de CSS Grid</strong>
+                    Control bidimensional explícito mediante <code>grid-template-areas</code>; reordena regiones sin depender del orden del DOM.
+                </div>
+                <div class="hg-compare-box">
+                    <strong>⚖️ Ventajas de Flexbox</strong>
+                    Ideal para flujos unidimensionales y componentes internos; requiere <code>flex-wrap</code> y <code>order</code> para simular 2D.
+                </div>
+            </div>
+        </main>
+
+        <aside class="hg-box hg-aside">
+            <h2>Sidebar Derecha</h2>
+            <p>Ideal para widgets, índice de contenidos, anuncios o tarjetas de resumen sin afectar el flujo del contenido principal.</p>
+        </aside>
+
+        <footer class="hg-box hg-footer" id="footer">
+            Footer fijo al fondo del layout gracias a <code>grid-template-rows: auto 1fr auto</code>.
+        </footer>
+    </div>
+</body>
+</html>
