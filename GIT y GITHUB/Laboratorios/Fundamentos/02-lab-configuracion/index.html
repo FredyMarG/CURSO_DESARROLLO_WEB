@@ -28,12 +28,10 @@
                 
       
       
-      <p><strong>Preparación reproducible (PowerShell y Git Bash)</strong> Crea un entorno temporal mediante la preparación enlazada; confirma que estás en esa carpeta antes de continuar. Elige únicamente el comando de diagnóstico de tu terminal. Ejecuta cada orden por separado, detente ante errores y no modifiques tu configuración <code>--global</code>. El segundo entorno corresponde al reto integrador.</p>
-        <p>PowerShell:</p>
-        <div class="command"><code>Get-Command git -All</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
+      <p><strong>Preparación reproducible (Git Bash)</strong> Crea un entorno temporal mediante la preparación enlazada; confirma que estás en esa carpeta antes de continuar. Ejecuta cada orden por separado, detente ante errores y no modifiques tu configuración <code>--global</code>. El segundo entorno corresponde al reto integrador.</p>
         <p>Git Bash:</p>
         <div class="command"><code>command -v git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <p>Ambas terminales (una orden cada vez):</p>
+        <p>Ejecuta una orden cada vez:</p>
         <div class="command"><code>git --version</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git init -b main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git symbolic-ref --short HEAD</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
@@ -64,7 +62,7 @@
         </details>
         <details>
             <summary>3. Pista de procedimiento</summary>
-            <p>En PowerShell usa <code>$env:TEMP</code> con <code>[guid]::NewGuid()</code> (y <code>Get-ChildItem "$HOME\.ssh"</code>); en Git Bash usa <code>mktemp -d</code> (y <code>ls -la ~/.ssh</code>). Inicializa ambos entornos, fija identidades distintas, prueba <code>-c</code> y anota inmediatamente el código de salida de la clave inexistente (<code>$LASTEXITCODE</code> en PowerShell o <code>$?</code> en Git Bash). Si no existe la carpeta SSH, registra su ausencia; no necesitas crear llaves.</p>
+            <p>En Git Bash usa <code>mktemp -d</code> (y <code>ls -la ~/.ssh</code>). Inicializa ambos entornos, fija identidades distintas, prueba <code>-c</code> y anota inmediatamente el código de salida de la clave inexistente (<code>echo $?</code>). Si no existe la carpeta SSH, registra su ausencia; no necesitas crear llaves.</p>
         </details>
         <details>
             <summary>4. Solución razonada</summary>
