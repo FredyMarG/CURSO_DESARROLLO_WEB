@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Funciones Avanzadas CSS — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/academy-card-labels.css" />
+    <title>Funciones Avanzadas CSS — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation" data-tech="css">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
@@ -72,7 +70,7 @@
         <!-- SLIDE 2 -->
         <section class="slide" data-slide="2" data-title="Variables CSS (Custom Properties)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 2 · TOKENS DE DISEÑO</span>
+                <span class="slide-kicker">AVANZADO · 2 · TOKENS DE DISEÑO</span>
                 <h2 class="slide-title">Variables CSS (<code>--nombre</code> y <code>var()</code>)</h2>
                 <p class="slide-lead">A diferencia de Sass, las variables nativas viven en tiempo de ejecución y pueden cambiar dinámicamente con media queries o JavaScript.</p>
             </div>
@@ -103,7 +101,7 @@
         <!-- SLIDE 3 -->
         <section class="slide" data-slide="3" data-title="calc(), min(), max() y clamp()">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 3 · MATEMÁTICAS EN CSS</span>
+                <span class="slide-kicker">AVANZADO · 3 · MATEMÁTICAS EN CSS</span>
                 <h2 class="slide-title">calc(), min(), max() y clamp()</h2>
                 <p class="slide-lead">Combina unidades distintas (como <code>100% - 2rem</code>) y establece límites seguros para que nada se rompa.</p>
             </div>
@@ -126,7 +124,7 @@
         <!-- SLIDE 4 -->
         <section class="slide" data-slide="4" data-title="Unidades Modernas del Viewport">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 4 · MÓVILES SIN BUGS</span>
+                <span class="slide-kicker">AVANZADO · 4 · MÓVILES SIN BUGS</span>
                 <h2 class="slide-title">Unidades del Viewport: vh vs dvh, svh, lvh</h2>
                 <p class="slide-lead">En móviles, la barra de direcciones del navegador cambia de altura al hacer scroll. <code>100vh</code> clásico suele cortar el contenido.</p>
             </div>
@@ -149,7 +147,7 @@
         <!-- SLIDE 5 -->
         <section class="slide" data-slide="5" data-title="Efectos Visuales: Filter, Backdrop y Clip-Path">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · EFECTOS MODERNOS</span>
+                <span class="slide-kicker">AVANZADO · 5 · EFECTOS MODERNOS</span>
                 <h2 class="slide-title">backdrop-filter, filter y clip-path</h2>
                 <p class="slide-lead">Consigue efectos de vidrio esmerilado (glassmorphism) y formas poligonales sin Photoshop.</p>
             </div>
@@ -175,7 +173,7 @@
         <!-- SLIDE 6 -->
         <section class="slide" data-slide="6" data-title="color-mix() y Transformaciones">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · COLORES Y GEOMETRÍA</span>
+                <span class="slide-kicker">AVANZADO · 6 · COLORES Y GEOMETRÍA</span>
                 <h2 class="slide-title">color-mix(), transform y initial-letter</h2>
                 <p class="slide-lead">Mezcla colores nativamente en CSS y crea variaciones de hover sin declarar decenas de códigos HEX.</p>
             </div>
@@ -299,7 +297,7 @@
         <!-- SLIDE 7: SIMULADOR CLAMP + COLOR-MIX -->
         <section class="slide" data-slide="11" data-title="Simulador de clamp() y color-mix()">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · EXPERIMENTA EN VIVO</span>
+                <span class="slide-kicker">AVANZADO · 11 · EXPERIMENTA EN VIVO</span>
                 <h2 class="slide-title">🎛️ Simulador de Tipografía Fluida <code>clamp()</code></h2>
                 <p class="slide-lead">Mueve el ancho simulado del viewport y observa cómo <code>clamp(18px, 4vw, 48px)</code> respeta el mínimo y máximo.</p>
             </div>
@@ -329,7 +327,7 @@
         <!-- SLIDE 8: QUIZ -->
         <section class="slide" data-slide="12" data-title="Quiz de Funciones Avanzadas">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span>
+                <span class="slide-kicker">AVANZADO · 12 · AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido de Funciones CSS</h2>
                 <p class="slide-lead">Comprueba tu comprensión de variables, funciones matemáticas y viewport moderno.</p>
             </div>
@@ -380,7 +378,7 @@
         <!-- SLIDE 9: LABORATORIO EN VIVO -->
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio Interactivo">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">AVANZADO · 13 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo en Vivo</h2>
                 <p class="slide-lead">Edita el código HTML y CSS a la izquierda o carga un ejemplo predefinido para ver el resultado al instante.</p>
             </div>
@@ -417,13 +415,13 @@
         <!-- SLIDE 10: PRÁCTICAS DE LA CARPETA Y DOCUMENTACIÓN -->
         <section class="slide" data-slide="14" data-title="Prácticas y Documentación">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS DEL MÓDULO</span>
+                <span class="slide-kicker">AVANZADO · 14 · RECURSOS DEL MÓDULO</span>
                 <h2 class="slide-title">📂 Prácticas de la Carpeta y Guía Completa</h2>
                 <p class="slide-lead">Explora cada archivo de práctica real dentro de esta carpeta o abre la documentación técnica.</p>
             </div>
             <div class="glass-card" style="margin-bottom: 18px;">
                 <h3>📘 Documentación de Referencia</h3>
-                <p style="margin-top:6px;">Consulta los apuntes en <a href="../../Documentacion/index.html" style="color:#38bdf8;font-weight:700;">Centro de Documentación</a> (<a href="../../Documentacion/apuntes/FUNCIONES_AVANZADAS.md" style="color:#38bdf8;">FUNCIONES_AVANZADAS.md</a>) o vuelve al <a href="../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
+                <p style="margin-top:6px;">Consulta los apuntes en <a href="../Documentacion/index.html" style="color:#38bdf8;font-weight:700;">Centro de Documentación</a> (<a href="../Documentacion/apuntes/FUNCIONES_AVANZADAS.md" style="color:#38bdf8;">FUNCIONES_AVANZADAS.md</a>) o vuelve al <a href="../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
             </div>
             <div class="glass-card">
                 <h3>🛠️ Archivos y Subcarpetas (10)</h3>

@@ -1,7 +1,4 @@
 /* Importa la interfaz compartida de ejercicios y los tokens por tecnología sin duplicar reglas. */
-@import url("../../RESOURCES COURSE/plantilla/tech-themes.css");
-@import url("../../RESOURCES COURSE/plantilla/academy-card-labels.css");
-@import url("../../RESOURCES COURSE/exercises/exercise-ui.css");
 
 /* ==========================================================================
    HUD FLOTANTE INFERIOR — EJERCICIOS HTML5 Y CSS3
@@ -19,13 +16,13 @@
 ::-webkit-scrollbar-track { background: #070a13; }
 /* Pulgar con degradado azul CSS3 y naranja HTML5 */
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(56, 189, 248, 0.7), rgba(249, 115, 22, 0.7));
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.7), rgba(3,105,161,0.7));
     border-radius: 999px;
     border: 2px solid #070a13;
 }
 /* Pulgar iluminado al pasar el ratón */
 ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #38bdf8, #f97316);
+    background: linear-gradient(180deg, #38bdf8, #0369a1);
 }
 
 /* Cápsula flotante fija en la esquina inferior derecha */

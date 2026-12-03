@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Unidades del Viewport — Guía Interactiva | Funciones Avanzadas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" /><script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+<link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
     <header class="top-nav">
         <div class="nav-brand"><span class="brand-badge">CSS3 · FUNCIONES</span><div class="brand-title"><span>📱</span><span>Unidades del Viewport</span></div></div>
@@ -42,22 +41,22 @@
             </div>
         </section>
         <section class="slide" data-slide="2" data-title="¿Qué es Unidades del Viewport y para qué sirve?">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Unidades del Viewport y para qué sirve?</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Unidades del Viewport y para qué sirve?</h2></div>
             <div class="glass-card"><h3>🎯 Propósito en el desarrollo real</h3><p style="line-height:1.65;">Evita que la barra de direcciones de los navegadores móviles corte tus secciones de pantalla completa. Dominar <strong>Unidades del Viewport</strong> te permite escribir menos código CSS, evitar hacks antiguos y construir interfaces predecibles en cualquier dispositivo.</p></div><div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Piensa siempre en la relación <strong>Padre → Hijos</strong>: primero define las reglas estructurales en el contenedor y luego ajusta los detalles puntuales en los elementos internos.</div>
         </section>
         <section class="slide" data-slide="3" data-title="vh vs dvh, svh y lvh">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · SINTAXIS Y PROPIEDADES</span><h2 class="slide-title">vh vs dvh, svh y lvh</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · 3 · SINTAXIS Y PROPIEDADES</span><h2 class="slide-title">vh vs dvh, svh y lvh</h2></div>
             <ul class="styled-list glass-card"><li><code>100dvh</code>: altura dinámica actual del viewport móvil.</li><li><code>100svh</code>: altura mínima segura (barra visible).</li><li><code>100lvh</code>: altura máxima (barra oculta).</li></ul>
         </section>
         <section class="slide" data-slide="4" data-title="Buenas prácticas y errores comunes en Unidades del Viewport">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Buenas prácticas y errores comunes en Unidades del Viewport</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Buenas prácticas y errores comunes en Unidades del Viewport</h2></div>
             <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> Combina estas propiedades con unidades relativas (<code>rem</code>, <code>fr</code>, <code>%</code>) y verifica siempre el resultado redimensionando la ventana o usando DevTools (<code>F12</code>).</div><div class="callout callout-warn"><strong>⚠️ Error frecuente:</strong> Copiar valores fijos en píxeles sin considerar pantallas pequeñas o olvidar que algunas propiedades van en el <em>contenedor padre</em> y otras en los <em>elementos hijos</em>.</div>
         </section>
         
         <!-- Diapositiva 5: Cómo decide CSS qué regla gana -->
         <section class="slide" data-slide="5" data-title="Cómo decide CSS qué regla gana">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · ESPECIFICIDAD Y CASCADA</span>
+                <span class="slide-kicker">AVANZADO · 5 · ESPECIFICIDAD Y CASCADA</span>
                 <h2 class="slide-title">Cómo decide CSS qué regla gana</h2>
             </div>
             <div class="glass-card">
@@ -68,7 +67,7 @@
         <!-- Diapositiva 6: Depurando estilos en vivo con el panel Computed -->
         <section class="slide" data-slide="6" data-title="Depurando estilos en vivo con el panel Computed">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · INSPECCIÓN EN DEVTOOLS</span>
+                <span class="slide-kicker">AVANZADO · 6 · INSPECCIÓN EN DEVTOOLS</span>
                 <h2 class="slide-title">Depurando estilos en vivo con el panel Computed</h2>
             </div>
             <div class="glass-card">
@@ -79,7 +78,7 @@
         <!-- Diapositiva 7: Uso progresivo y @supports en navegadores -->
         <section class="slide" data-slide="7" data-title="Uso progresivo y @supports en navegadores">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 7 · SOPORTE Y COMPATIBILIDAD</span>
+                <span class="slide-kicker">AVANZADO · 7 · SOPORTE Y COMPATIBILIDAD</span>
                 <h2 class="slide-title">Uso progresivo y @supports en navegadores</h2>
             </div>
             <div class="glass-card">
@@ -90,7 +89,7 @@
         <!-- Diapositiva 8: Variables CSS y tokens de diseño reutilizables -->
         <section class="slide" data-slide="8" data-title="Variables CSS y tokens de diseño reutilizables">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 8 · ARQUITECTURA MANTENIBLE</span>
+                <span class="slide-kicker">AVANZADO · 8 · ARQUITECTURA MANTENIBLE</span>
                 <h2 class="slide-title">Variables CSS y tokens de diseño reutilizables</h2>
             </div>
             <div class="glass-card">
@@ -101,7 +100,7 @@
         <!-- Diapositiva 9: Contraste, foco visible y zoom al 200% -->
         <section class="slide" data-slide="9" data-title="Contraste, foco visible y zoom al 200%">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 9 · ACCESIBILIDAD VISUAL</span>
+                <span class="slide-kicker">AVANZADO · 9 · ACCESIBILIDAD VISUAL</span>
                 <h2 class="slide-title">Contraste, foco visible y zoom al 200%</h2>
             </div>
             <div class="glass-card">
@@ -113,7 +112,7 @@
         <!-- Diapositiva 10: Patrones de producción con Unidades del Viewport -->
         <section class="slide" data-slide="10" data-title="Patrones de producción con Unidades del Viewport">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · CASO DE USO REAL</span>
+                <span class="slide-kicker">AVANZADO · 10 · CASO DE USO REAL</span>
                 <h2 class="slide-title">Patrones de producción con Unidades del Viewport</h2>
             </div>
             <div class="glass-card">
@@ -124,7 +123,7 @@
         <!-- Diapositiva 11: Validación visual y checklist de Unidades del Viewport -->
         <section class="slide" data-slide="11" data-title="Validación visual y checklist de Unidades del Viewport">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · PRUEBAS Y MANTENIMIENTO</span>
+                <span class="slide-kicker">AVANZADO · 11 · PRUEBAS Y MANTENIMIENTO</span>
                 <h2 class="slide-title">Validación visual y checklist de Unidades del Viewport</h2>
             </div>
             <div class="glass-card">
@@ -133,11 +132,11 @@
         </section>
 
         <section class="slide" data-slide="12" data-title="Quiz: Unidades del Viewport">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
             <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="a" data-ok="100dvh (Dynamic Viewport Height) se ajusta cuando aparece u oculta la barra del navegador." data-err="dvh es la unidad dinámica moderna del viewport."><div class="quiz-q-title">1. ¿Qué unidad reemplaza a <code>100vh</code> para adaptarse dinámicamente en móviles?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">100dvh</button><button class="quiz-option" data-opt="b">100px</button><button class="quiz-option" data-opt="c">100%</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: Unidades del Viewport">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;style&gt;
   body { font-family: system-ui; margin: 0; min-height: 100dvh; display: grid; place-items: center; background: linear-gradient(135deg, #0f172a, #1e1b4b); color: #fff; }
   .pill { padding: 14px 24px; border-radius: 999px; background: #38bdf8; color: #0f172a; font-weight: 800; }
@@ -151,10 +150,10 @@
                     <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div>
         </section>
         <section class="slide" data-slide="14" data-title="Volver al Módulo">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS</span><h2 class="slide-title">📂 Continúa con Funciones Avanzadas</h2></div>
+            <div class="slide-header"><span class="slide-kicker">AVANZADO · 14 · RECURSOS</span><h2 class="slide-title">📂 Continúa con Funciones Avanzadas</h2></div>
             <div class="glass-card"><div class="files-grid">
                 <a class="file-card" href="../index.html"><span class="file-name">📱 Guía Completa Funciones Avanzadas</span><span class="file-path">index.html</span></a>
-                <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa</span><span class="file-path">Documentacion/index.html</span></a>
+                <a class="file-card" href="../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa</span><span class="file-path">Documentacion/index.html</span></a>
                 <a class="file-card" href="../../../index.html"><span class="file-name">🏠 Portal Principal</span><span class="file-path">index.html</span></a>
             </div></div>
         </section>

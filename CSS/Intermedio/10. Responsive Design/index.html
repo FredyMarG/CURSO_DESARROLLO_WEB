@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Responsive Design — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/academy-card-labels.css" />
+    <title>Responsive Design — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation" data-tech="css">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
@@ -72,7 +70,7 @@
         <!-- SLIDE 2 -->
         <section class="slide" data-slide="2" data-title="Viewport y Mobile-First">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 2 · BASE OBLIGATORIA</span>
+                <span class="slide-kicker">INTERMEDIO · 2 · BASE OBLIGATORIA</span>
                 <h2 class="slide-title">Meta Viewport y Filosofía Mobile-First</h2>
                 <p class="slide-lead">Sin la etiqueta <code>viewport</code>, los teléfonos simulan una pantalla de 980px y encogen toda tu web.</p>
             </div>
@@ -101,7 +99,7 @@
         <!-- SLIDE 3 -->
         <section class="slide" data-slide="3" data-title="Media Queries y Feature Queries">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 3 · PUNTOS DE QUIEBRE</span>
+                <span class="slide-kicker">INTERMEDIO · 3 · PUNTOS DE QUIEBRE</span>
                 <h2 class="slide-title">@media y @supports (Feature Queries)</h2>
                 <p class="slide-lead">Adapta estilos según ancho de pantalla, orientación o soporte del navegador.</p>
             </div>
@@ -123,7 +121,7 @@
         <!-- SLIDE 4 -->
         <section class="slide" data-slide="4" data-title="Container Queries (@container)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 4 · CSS MODERNO</span>
+                <span class="slide-kicker">INTERMEDIO · 4 · CSS MODERNO</span>
                 <h2 class="slide-title">Container Queries (@container)</h2>
                 <p class="slide-lead">Una misma tarjeta puede estar en un sidebar estrecho o en el área principal ancha. Con <code>@container</code> se adapta a su propio padre.</p>
             </div>
@@ -149,7 +147,7 @@
         <!-- SLIDE 5 -->
         <section class="slide" data-slide="5" data-title="Multimedia Flexible">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · IMÁGENES Y VIDEOS</span>
+                <span class="slide-kicker">INTERMEDIO · 5 · IMÁGENES Y VIDEOS</span>
                 <h2 class="slide-title">Multimedia Flexible sin Desbordamientos</h2>
                 <p class="slide-lead">Evita que imágenes grandes rompan el diseño en pantallas pequeñas y mantén su proporción.</p>
             </div>
@@ -176,7 +174,7 @@
         <!-- SLIDE 6 -->
         <section class="slide" data-slide="6" data-title="Imágenes Adaptativas: srcset y picture">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · RENDIMIENTO MÓVIL</span>
+                <span class="slide-kicker">INTERMEDIO · 6 · RENDIMIENTO MÓVIL</span>
                 <h2 class="slide-title">srcset, sizes y &lt;picture&gt;</h2>
                 <p class="slide-lead">No envíes una foto de 4 MB a un teléfono móvil. Deja que el navegador elija la resolución o formato óptimo.</p>
             </div>
@@ -385,7 +383,7 @@ video {
         <!-- SLIDE 7: SIMULADOR DE BREAKPOINTS -->
         <section class="slide" data-slide="11" data-title="Simulador de Breakpoints">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · EXPERIMENTA EN VIVO</span>
+                <span class="slide-kicker">INTERMEDIO · 11 · EXPERIMENTA EN VIVO</span>
                 <h2 class="slide-title">🎛️ Simulador de Viewport y Breakpoints</h2>
                 <p class="slide-lead">Desliza el ancho de pantalla para ver cómo una maquetación Mobile-First pasa de 1 a 2 y 3 columnas.</p>
             </div>
@@ -420,7 +418,7 @@ video {
         <!-- SLIDE 8: QUIZ -->
         <section class="slide" data-slide="12" data-title="Quiz de Responsive Design">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 12 · AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido de Responsive Design</h2>
                 <p class="slide-lead">Comprueba tu dominio de Mobile-First, Container Queries e imágenes adaptativas.</p>
             </div>
@@ -471,7 +469,7 @@ video {
         <!-- SLIDE 9: LABORATORIO EN VIVO -->
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio Interactivo">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">INTERMEDIO · 13 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo en Vivo</h2>
                 <p class="slide-lead">Edita el código HTML y CSS a la izquierda o arrastra el contenedor para probar Container Queries.</p>
             </div>
@@ -507,7 +505,7 @@ video {
         <!-- SLIDE 10: PRÁCTICAS DE LA CARPETA Y DOCUMENTACIÓN -->
         <section class="slide" data-slide="14" data-title="Prácticas y Documentación">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS DEL MÓDULO</span>
+                <span class="slide-kicker">INTERMEDIO · 14 · RECURSOS DEL MÓDULO</span>
                 <h2 class="slide-title">📂 Prácticas de la Carpeta y Guía Completa</h2>
                 <p class="slide-lead">Explora cada archivo de práctica real dentro de esta carpeta o abre la documentación técnica.</p>
             </div>

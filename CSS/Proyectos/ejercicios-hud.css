@@ -1,5 +1,3 @@
-@import url("../../RESOURCES COURSE/plantilla/tech-themes.css");
-@import url("../../RESOURCES COURSE/plantilla/academy-card-labels.css");
 
 /* ==========================================================================
    HUD FLOTANTE DE EJERCICIOS — CSS3
@@ -17,13 +15,13 @@
 ::-webkit-scrollbar-track { background: #070a13; }
 /* Pulgar con degradado azul CSS3 y naranja HTML5 */
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(56, 189, 248, 0.7), rgba(249, 115, 22, 0.7));
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.7), rgba(3,105,161,0.7));
     border-radius: 999px;
     border: 2px solid #070a13;
 }
 /* Pulgar más luminoso al pasar el ratón */
 ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #38bdf8, #f97316);
+    background: linear-gradient(180deg, #38bdf8, #0369a1);
 }
 
 /* Cápsula flotante fija en la esquina inferior derecha */
@@ -69,7 +67,7 @@
 }
 
 .ej-hud-btn:hover { /* Regla de estilo para .ej-hud-btn:hover */
-    background: linear-gradient(135deg, #f97316, #38bdf8); /* Degradado HTML5 naranja + CSS3 azul */
+    background: linear-gradient(135deg, #0369a1, #38bdf8); /* Degradado HTML5 naranja + CSS3 azul */
     border-color: transparent; /* Sin borde en hover */
     color: #ffffff; /* Texto blanco de alto contraste */
 }

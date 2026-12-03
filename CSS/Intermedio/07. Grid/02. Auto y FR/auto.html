@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Auto y Unidad FR — Guía Interactiva | CSS Grid</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" /><script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+<link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
     <header class="top-nav">
         <div class="nav-brand"><span class="brand-badge">CSS3 · CSS GRID</span><div class="brand-title"><span>⚖️</span><span>Auto y Unidad FR</span></div></div>
@@ -42,22 +41,22 @@
             </div>
         </section>
         <section class="slide" data-slide="2" data-title="¿Qué es Auto y Unidad FR y para qué sirve?">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Auto y Unidad FR y para qué sirve?</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Auto y Unidad FR y para qué sirve?</h2></div>
             <div class="glass-card"><h3>🎯 Propósito en el desarrollo real</h3><p style="line-height:1.65;">Reparte el espacio sobrante de la cuadrícula proporcionalmente sin provocar desbordamientos. Dominar <strong>Auto y Unidad FR</strong> te permite escribir menos código CSS, evitar hacks antiguos y construir interfaces predecibles en cualquier dispositivo.</p></div><div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Piensa siempre en la relación <strong>Padre → Hijos</strong>: primero define las reglas estructurales en el contenedor y luego ajusta los detalles puntuales en los elementos internos.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Diferencia entre fr, auto y %">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · SINTAXIS Y PROPIEDADES</span><h2 class="slide-title">Diferencia entre fr, auto y %</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y PROPIEDADES</span><h2 class="slide-title">Diferencia entre fr, auto y %</h2></div>
             <table class="compare-table"><thead><tr><th>Unidad</th><th>Comportamiento</th></tr></thead><tbody><tr><td><code>1fr</code></td><td>Toma 1 parte del espacio libre restante (descontando el <code>gap</code>)</td></tr><tr><td><code>auto</code></td><td>Se ajusta al ancho mínimo del contenido</td></tr><tr><td><code>50%</code></td><td>50% del padre (puede desbordar si hay <code>gap</code>)</td></tr></tbody></table>
         </section>
         <section class="slide" data-slide="4" data-title="Buenas prácticas y errores comunes en Auto y Unidad FR">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Buenas prácticas y errores comunes en Auto y Unidad FR</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Buenas prácticas y errores comunes en Auto y Unidad FR</h2></div>
             <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> Combina estas propiedades con unidades relativas (<code>rem</code>, <code>fr</code>, <code>%</code>) y verifica siempre el resultado redimensionando la ventana o usando DevTools (<code>F12</code>).</div><div class="callout callout-warn"><strong>⚠️ Error frecuente:</strong> Copiar valores fijos en píxeles sin considerar pantallas pequeñas o olvidar que algunas propiedades van en el <em>contenedor padre</em> y otras en los <em>elementos hijos</em>.</div>
         </section>
         
         <!-- Diapositiva 5: Diferencia entre fr, % y auto en Grid -->
         <section class="slide" data-slide="5" data-title="Diferencia entre fr, % y auto en Grid">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · UNIDAD FRACCIONAL</span>
+                <span class="slide-kicker">INTERMEDIO · 5 · UNIDAD FRACCIONAL</span>
                 <h2 class="slide-title">Diferencia entre fr, % y auto en Grid</h2>
             </div>
             <div class="glass-card">
@@ -68,7 +67,7 @@
         <!-- Diapositiva 6: repeat(auto-fit, minmax(240px, 1fr)) -->
         <section class="slide" data-slide="6" data-title="repeat(auto-fit, minmax(240px, 1fr))">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · GRIDS SIN MEDIA QUERIES</span>
+                <span class="slide-kicker">INTERMEDIO · 6 · GRIDS SIN MEDIA QUERIES</span>
                 <h2 class="slide-title">repeat(auto-fit, minmax(240px, 1fr))</h2>
             </div>
             <div class="glass-card">
@@ -79,7 +78,7 @@
         <!-- Diapositiva 7: Líneas numéricas y span en grid-column / grid-row -->
         <section class="slide" data-slide="7" data-title="Líneas numéricas y span en grid-column / grid-row">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 7 · POSICIONAMIENTO EXPLÍCITO</span>
+                <span class="slide-kicker">INTERMEDIO · 7 · POSICIONAMIENTO EXPLÍCITO</span>
                 <h2 class="slide-title">Líneas numéricas y span en grid-column / grid-row</h2>
             </div>
             <div class="glass-card">
@@ -90,7 +89,7 @@
         <!-- Diapositiva 8: place-items vs place-content -->
         <section class="slide" data-slide="8" data-title="place-items vs place-content">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 8 · ALINEACIÓN EN 2D</span>
+                <span class="slide-kicker">INTERMEDIO · 8 · ALINEACIÓN EN 2D</span>
                 <h2 class="slide-title">place-items vs place-content</h2>
             </div>
             <div class="glass-card">
@@ -101,7 +100,7 @@
         <!-- Diapositiva 9: Cómo decide CSS qué regla gana -->
         <section class="slide" data-slide="9" data-title="Cómo decide CSS qué regla gana">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 9 · ESPECIFICIDAD Y CASCADA</span>
+                <span class="slide-kicker">INTERMEDIO · 9 · ESPECIFICIDAD Y CASCADA</span>
                 <h2 class="slide-title">Cómo decide CSS qué regla gana</h2>
             </div>
             <div class="glass-card">
@@ -113,7 +112,7 @@
         <!-- Diapositiva 10: Patrones de producción con Auto y Unidad FR -->
         <section class="slide" data-slide="10" data-title="Patrones de producción con Auto y Unidad FR">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · CASO DE USO REAL</span>
+                <span class="slide-kicker">INTERMEDIO · 10 · CASO DE USO REAL</span>
                 <h2 class="slide-title">Patrones de producción con Auto y Unidad FR</h2>
             </div>
             <div class="glass-card">
@@ -124,7 +123,7 @@
         <!-- Diapositiva 11: Validación visual y checklist de Auto y Unidad FR -->
         <section class="slide" data-slide="11" data-title="Validación visual y checklist de Auto y Unidad FR">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · PRUEBAS Y MANTENIMIENTO</span>
+                <span class="slide-kicker">INTERMEDIO · 11 · PRUEBAS Y MANTENIMIENTO</span>
                 <h2 class="slide-title">Validación visual y checklist de Auto y Unidad FR</h2>
             </div>
             <div class="glass-card">
@@ -133,11 +132,11 @@
         </section>
 
         <section class="slide" data-slide="12" data-title="Quiz: Auto y Unidad FR">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
             <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="b" data-ok="Divide el espacio disponible en 3 partes: 1/3 para la primera y 2/3 para la segunda." data-err="fr reparte el espacio disponible de forma proporcional."><div class="quiz-q-title">1. ¿Qué significa <code>grid-template-columns: 1fr 2fr;</code>?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">Dos columnas iguales</button><button class="quiz-option" data-opt="b">La segunda columna recibe el doble del espacio libre que la primera</button><button class="quiz-option" data-opt="c">Miden 1px y 2px</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: Auto y Unidad FR">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;style&gt;
   body { font-family: system-ui; padding: 14px; background: #0f172a; }
   .g { display: grid; grid-template-columns: auto 1fr 2fr; gap: 10px; }
@@ -153,7 +152,7 @@
                     <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div>
         </section>
         <section class="slide" data-slide="14" data-title="Volver al Módulo">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS</span><h2 class="slide-title">📂 Continúa con CSS Grid</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 14 · RECURSOS</span><h2 class="slide-title">📂 Continúa con CSS Grid</h2></div>
             <div class="glass-card"><div class="files-grid">
                 <a class="file-card" href="../index.html"><span class="file-name">⚖️ Guía Completa CSS Grid</span><span class="file-path">index.html</span></a>
                 <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa</span><span class="file-path">Documentacion/index.html</span></a>

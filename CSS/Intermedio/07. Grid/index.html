@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CSS Grid — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/academy-card-labels.css" />
+    <title>CSS Grid — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation" data-tech="css">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
@@ -72,7 +70,7 @@
         <!-- SLIDE 2: FLEXBOX VS GRID -->
         <section class="slide" data-slide="2" data-title="¿Grid o Flexbox?">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 2 · CUÁNDO USAR CADA UNO</span>
+                <span class="slide-kicker">INTERMEDIO · 2 · CUÁNDO USAR CADA UNO</span>
                 <h2 class="slide-title">Grid (2D) vs Flexbox (1D)</h2>
                 <p class="slide-lead">No compiten entre sí: se complementan. Grid estructura la página; Flexbox alinea el contenido dentro de cada componente.</p>
             </div>
@@ -94,7 +92,7 @@
         <!-- SLIDE 3: UNIDAD FR Y REPEAT -->
         <section class="slide" data-slide="3" data-title="Unidad fr, repeat() y minmax()">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 3 · COLUMNAS INTELIGENTES</span>
+                <span class="slide-kicker">INTERMEDIO · 3 · COLUMNAS INTELIGENTES</span>
                 <h2 class="slide-title">La magia de <code>fr</code>, <code>repeat()</code> y <code>minmax()</code></h2>
                 <p class="slide-lead">Olvídate de calcular <code>width: 33.33%</code> menos el <code>gap</code>. La unidad <code>fr</code> (fracción) lo hace automáticamente.</p>
             </div>
@@ -123,7 +121,7 @@
         <!-- SLIDE 4: ÁREAS Y POSICIONAMIENTO -->
         <section class="slide" data-slide="4" data-title="Líneas, Span y Template Areas">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 4 · POSICIONAMIENTO 2D</span>
+                <span class="slide-kicker">INTERMEDIO · 4 · POSICIONAMIENTO 2D</span>
                 <h2 class="slide-title">grid-column, span y grid-template-areas</h2>
                 <p class="slide-lead">Haz que cualquier elemento ocupe múltiples celdas o dibuja tu interfaz con nombres legibles.</p>
             </div>
@@ -154,7 +152,7 @@
         <!-- SLIDE 5: EXPLÍCITO VS IMPLÍCITO -->
         <section class="slide" data-slide="5" data-title="Grid Explícito, Implícito y Subgrid">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · ARQUITECTURA AVANZADA</span>
+                <span class="slide-kicker">INTERMEDIO · 5 · ARQUITECTURA AVANZADA</span>
                 <h2 class="slide-title">Grid Explícito vs Implícito y Subgrid</h2>
                 <p class="slide-lead">¿Qué ocurre cuando llegan más elementos de los que definiste en tu plantilla?</p>
             </div>
@@ -181,7 +179,7 @@
         <!-- SLIDE 6: ALINEACIÓN EN GRID -->
         <section class="slide" data-slide="6" data-title="Alineación en Grid">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · ALINEACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 6 · ALINEACIÓN</span>
                 <h2 class="slide-title">place-items y place-content</h2>
                 <p class="slide-lead">Centra cualquier elemento dentro de su celda con una sola propiedad.</p>
             </div>
@@ -247,7 +245,7 @@
         <!-- SLIDE 7: SIMULADOR VISUAL INTERACTIVO -->
         <section class="slide" data-slide="11" data-title="Simulador Visual Grid">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · EXPERIMENTA EN VIVO</span>
+                <span class="slide-kicker">INTERMEDIO · 11 · EXPERIMENTA EN VIVO</span>
                 <h2 class="slide-title">🎛️ Simulador Interactivo de CSS Grid</h2>
                 <p class="slide-lead">Ajusta columnas, espaciado y alineación para ver la cuadrícula en acción.</p>
             </div>
@@ -305,7 +303,7 @@
         <!-- SLIDE 8: QUIZ -->
         <section class="slide" data-slide="12" data-title="Quiz de CSS Grid">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 12 · AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido de CSS Grid</h2>
                 <p class="slide-lead">Comprueba tu dominio de pistas, fracciones y áreas.</p>
             </div>
@@ -356,7 +354,7 @@
         <!-- SLIDE 9: LABORATORIO EN VIVO -->
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio Interactivo">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">INTERMEDIO · 13 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo en Vivo</h2>
                 <p class="slide-lead">Edita el código HTML y CSS a la izquierda o carga un ejemplo predefinido para ver el resultado al instante.</p>
             </div>
@@ -408,7 +406,7 @@
         <!-- SLIDE 10: PRÁCTICAS DE LA CARPETA Y DOCUMENTACIÓN -->
         <section class="slide" data-slide="14" data-title="Prácticas y Documentación">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS DEL MÓDULO</span>
+                <span class="slide-kicker">INTERMEDIO · 14 · RECURSOS DEL MÓDULO</span>
                 <h2 class="slide-title">📂 Prácticas de la Carpeta y Guía Completa</h2>
                 <p class="slide-lead">Explora cada archivo de práctica real dentro de esta carpeta o abre la documentación técnica.</p>
             </div>

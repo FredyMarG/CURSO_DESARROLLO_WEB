@@ -1,18 +1,15 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CSS Básico: Padding y Margin — Guía Interactiva</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body class="mode-presentation" data-theme="amber">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
     <header class="top-nav">
         <div class="nav-brand"><span class="brand-badge">CSS3 · BÁSICO</span><div class="brand-title"><span>📦</span><span>padding y margin</span></div></div>
@@ -40,30 +37,30 @@
             </div>
         </section>
         <section class="slide" data-slide="2" data-title="Padding vs Margin">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · CONCEPTO</span><h2 class="slide-title">Padding vs Margin</h2></div>
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 2 · CONCEPTO</span><h2 class="slide-title">Padding vs Margin</h2></div>
             <div class="glass-card"><p style="line-height:1.65;"><strong>Padding</strong> es el relleno <em>interno</em> (entre el contenido y el borde; hereda el fondo). <strong>Margin</strong> es el espacio <em>externo</em> entre cajas.</p></div>
         </section>
         <section class="slide" data-slide="3" data-title="Atajos (Shorthand)">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · CONCEPTO</span><h2 class="slide-title">Atajos (Shorthand)</h2></div>
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 3 · CONCEPTO</span><h2 class="slide-title">Atajos (Shorthand)</h2></div>
             <div class="glass-card"><p style="line-height:1.65;"><pre class="code-block"><code>padding: 16px;            /* 4 lados */
 padding: 12px 24px;       /* arriba/abajo | izq/der */
 margin: 10px 20px 30px 0; /* arriba der abajo izq (reloj) */</code></pre></p></div>
         </section>
         <section class="slide" data-slide="4" data-title="Centrar bloques con margin: auto">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · CONCEPTO</span><h2 class="slide-title">Centrar bloques con margin: auto</h2></div>
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 4 · CONCEPTO</span><h2 class="slide-title">Centrar bloques con margin: auto</h2></div>
             <div class="glass-card"><p style="line-height:1.65;">Un bloque con ancho definido se centra horizontalmente con <code>margin: 0 auto;</code> (o <code>margin-inline: auto;</code>).</p></div>
         </section>
         <section class="slide" data-slide="5" data-title="Colapso de márgenes">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 5 · CONCEPTO</span><h2 class="slide-title">Colapso de márgenes</h2></div>
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 5 · CONCEPTO</span><h2 class="slide-title">Colapso de márgenes</h2></div>
             <div class="glass-card"><p style="line-height:1.65;">Dos márgenes verticales consecutivos se colapsan al mayor de ambos (no se suman). En Flexbox/Grid usa <code>gap</code> para evitar sorpresas.</p></div>
         </section>
         <section class="slide" data-slide="6" data-title="Quiz: 05. padding y margin">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 6 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 6 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
             <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
             <div class="quiz-question" data-answer="a" data-ok="Correcto: con 2 valores, el primero es vertical (arriba/abajo) y el segundo horizontal (izq/der)." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo."><div class="quiz-q-title">1. En `padding: 10px 20px;`, ¿a qué lados se aplican los `20px`?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">Izquierda y derecha</button><button class="quiz-option" data-opt="b">Arriba y abajo</button><button class="quiz-option" data-opt="c">Solo arriba</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="7" data-lab="true" data-title="Laboratorio: 05. padding y margin">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 7 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 7 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;style&gt;
   body { font-family: system-ui; background: #0f172a; padding: 16px; }
   .card { width: 260px; margin: 0 auto; padding: 18px 24px; background: #1e293b; border: 2px solid #10b981; border-radius: 12px; color: #f8fafc; text-align: center; }
@@ -75,7 +72,7 @@ margin: 10px 20px 30px 0; /* arriba der abajo izq (reloj) */</code></pre></p></d
 &lt;div class='card'&gt;Centrada con margin: 0 auto&lt;/div&gt;</textarea><iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div>
         </section>
         <section class="slide" data-slide="8" data-title="Volver a CSS Básico">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 8 · RECURSOS</span><h2 class="slide-title">📂 Continúa con CSS Básico</h2></div>
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · 8 · RECURSOS</span><h2 class="slide-title">📂 Continúa con CSS Básico</h2></div>
             <div class="glass-card"><div class="files-grid">
                 <a class="file-card" href="../index.html"><span class="file-name">🎨 Guía CSS Básico</span><span class="file-path">index.html</span></a>
                 <a class="file-card" href="style.css"><span class="file-name">📄 Hoja CSS original</span><span class="file-path">style.css</span></a>

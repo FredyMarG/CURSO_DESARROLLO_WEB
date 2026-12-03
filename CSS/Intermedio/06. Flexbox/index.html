@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Flexbox CSS — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/academy-card-labels.css" />
+    <title>Flexbox CSS — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation" data-tech="css">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
@@ -72,7 +70,7 @@
         <!-- SLIDE 2: EJES -->
         <section class="slide" data-slide="2" data-title="El Modelo de Ejes (Main y Cross)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 2 · CONCEPTO FUNDAMENTAL</span>
+                <span class="slide-kicker">INTERMEDIO · 2 · CONCEPTO FUNDAMENTAL</span>
                 <h2 class="slide-title">Eje Principal (Main Axis) y Eje Cruzado (Cross Axis)</h2>
                 <p class="slide-lead">Todo en Flexbox gira alrededor de dos ejes perpendiculares que se definen con <code>flex-direction</code>.</p>
             </div>
@@ -104,7 +102,7 @@
         <!-- SLIDE 3: ALINEACIÓN -->
         <section class="slide" data-slide="3" data-title="Alineación y Espaciado">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 3 · DISTRIBUCIÓN DEL ESPACIO</span>
+                <span class="slide-kicker">INTERMEDIO · 3 · DISTRIBUCIÓN DEL ESPACIO</span>
                 <h2 class="slide-title">justify-content, align-items y gap</h2>
                 <p class="slide-lead">Aprende a centrar elementos y repartir el espacio sobrante limpiamente.</p>
             </div>
@@ -137,7 +135,7 @@
         <!-- SLIDE 4: FLEX-GROW, SHRINK Y BASIS -->
         <section class="slide" data-slide="4" data-title="flex-grow, flex-shrink y flex-basis">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 4 · PROPIEDADES DE LOS HIJOS</span>
+                <span class="slide-kicker">INTERMEDIO · 4 · PROPIEDADES DE LOS HIJOS</span>
                 <h2 class="slide-title">flex-grow, flex-shrink y flex-basis</h2>
                 <p class="slide-lead">Mientras el padre define la dirección, los hijos deciden cómo repartirse el espacio disponible.</p>
             </div>
@@ -159,7 +157,7 @@
         <!-- SLIDE 5: WRAP, ORDER Y ALIGN-SELF -->
         <section class="slide" data-slide="5" data-title="Wrap, Order y Align-Self">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · CONTROL FINO</span>
+                <span class="slide-kicker">INTERMEDIO · 5 · CONTROL FINO</span>
                 <h2 class="slide-title">flex-wrap, order y align-self</h2>
                 <p class="slide-lead">Permite saltos de línea, reordenamiento visual y excepciones individuales.</p>
             </div>
@@ -182,7 +180,7 @@
         <!-- SLIDE 6: PATRONES REALES -->
         <section class="slide" data-slide="6" data-title="Patrones Reales con Flexbox">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · RECETAS DE PRODUCCIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 6 · RECETAS DE PRODUCCIÓN</span>
                 <h2 class="slide-title">3 Patrones que Usarás Todos los Días</h2>
                 <p class="slide-lead">Combina <code>margin-left: auto</code>, <code>flex: 1</code> y <code>min-height: 100dvh</code>.</p>
             </div>
@@ -327,7 +325,7 @@ main { flex: 1; } /* Empuja el footer al fondo */</code></pre>
         <!-- SLIDE 7: SIMULADOR VISUAL INTERACTIVO -->
         <section class="slide" data-slide="11" data-title="Simulador Visual Flexbox">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · EXPERIMENTA EN VIVO</span>
+                <span class="slide-kicker">INTERMEDIO · 11 · EXPERIMENTA EN VIVO</span>
                 <h2 class="slide-title">🎛️ Simulador Interactivo de Flexbox</h2>
                 <p class="slide-lead">Cambia las propiedades del contenedor y observa al instante cómo se comportan las cajas.</p>
             </div>
@@ -389,7 +387,7 @@ main { flex: 1; } /* Empuja el footer al fondo */</code></pre>
         <!-- SLIDE 8: QUIZ INTERACTIVO -->
         <section class="slide" data-slide="12" data-title="Quiz de Flexbox">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 12 · AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido de Flexbox</h2>
                 <p class="slide-lead">Valida lo que aprendiste antes de pasar al laboratorio de código.</p>
             </div>
@@ -440,7 +438,7 @@ main { flex: 1; } /* Empuja el footer al fondo */</code></pre>
         <!-- SLIDE 9: LABORATORIO EN VIVO -->
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio Interactivo">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">INTERMEDIO · 13 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo en Vivo</h2>
                 <p class="slide-lead">Edita el código HTML y CSS a la izquierda o carga un ejemplo predefinido para ver el resultado al instante.</p>
             </div>
@@ -480,7 +478,7 @@ main { flex: 1; } /* Empuja el footer al fondo */</code></pre>
         <!-- SLIDE 10: PRÁCTICAS DE LA CARPETA Y DOCUMENTACIÓN -->
         <section class="slide" data-slide="14" data-title="Prácticas y Documentación">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS DEL MÓDULO</span>
+                <span class="slide-kicker">INTERMEDIO · 14 · RECURSOS DEL MÓDULO</span>
                 <h2 class="slide-title">📂 Prácticas de la Carpeta y Guía Completa</h2>
                 <p class="slide-lead">Explora cada archivo de práctica real dentro de esta carpeta o abre la documentación técnica.</p>
             </div>

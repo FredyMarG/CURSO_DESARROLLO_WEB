@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Layout con Flexbox — Guía Interactiva | Flexbox</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" /><script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/732/732190.png" />
+<link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div><div class="bg-grid-pattern"></div>
     <header class="top-nav">
         <div class="nav-brand"><span class="brand-badge">CSS3 · FLEXBOX</span><div class="brand-title"><span>🧩</span><span>Layout con Flexbox</span></div></div>
@@ -42,24 +41,24 @@
             </div>
         </section>
         <section class="slide" data-slide="2" data-title="¿Qué es Layout con Flexbox y para qué sirve?">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Layout con Flexbox y para qué sirve?</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 2 · FUNDAMENTOS Y ANALOGÍA</span><h2 class="slide-title">¿Qué es Layout con Flexbox y para qué sirve?</h2></div>
             <div class="glass-card"><h3>🎯 Propósito en el desarrollo real</h3><p style="line-height:1.65;">Combina las propiedades de Flexbox para construir layouts completos de producción. Dominar <strong>Layout con Flexbox</strong> te permite escribir menos código CSS, evitar hacks antiguos y construir interfaces predecibles en cualquier dispositivo.</p></div><div class="callout callout-analogy"><strong>🧠 Modelo mental:</strong> Piensa siempre en la relación <strong>Padre → Hijos</strong>: primero define las reglas estructurales en el contenedor y luego ajusta los detalles puntuales en los elementos internos.</div>
         </section>
         <section class="slide" data-slide="3" data-title="Patrones de Layout en Flexbox">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · SINTAXIS Y PROPIEDADES</span><h2 class="slide-title">Patrones de Layout en Flexbox</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 3 · SINTAXIS Y PROPIEDADES</span><h2 class="slide-title">Patrones de Layout en Flexbox</h2></div>
             <div class="grid-2"><div class="glass-card"><h3>🧭 Navbar + Push</h3><pre class="code-block"><code>.nav { display: flex; align-items: center; gap: 14px; }
 .nav .login { margin-left: auto; }</code></pre></div><div class="glass-card"><h3>🦶 Sticky Footer</h3><pre class="code-block"><code>body { display: flex; flex-direction: column; min-height: 100dvh; }
 main { flex: 1; }</code></pre></div></div>
         </section>
         <section class="slide" data-slide="4" data-title="Buenas prácticas y errores comunes en Layout con Flexbox">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Buenas prácticas y errores comunes en Layout con Flexbox</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Buenas prácticas y errores comunes en Layout con Flexbox</h2></div>
             <div class="callout callout-tip"><strong>✅ Buena práctica:</strong> Combina estas propiedades con unidades relativas (<code>rem</code>, <code>fr</code>, <code>%</code>) y verifica siempre el resultado redimensionando la ventana o usando DevTools (<code>F12</code>).</div><div class="callout callout-warn"><strong>⚠️ Error frecuente:</strong> Copiar valores fijos en píxeles sin considerar pantallas pequeñas o olvidar que algunas propiedades van en el <em>contenedor padre</em> y otras en los <em>elementos hijos</em>.</div>
         </section>
         
         <!-- Diapositiva 5: Eje Principal (Main Axis) vs Eje Cruzado (Cross Axis) -->
         <section class="slide" data-slide="5" data-title="Eje Principal (Main Axis) vs Eje Cruzado (Cross Axis)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · EJES EN FLEXBOX</span>
+                <span class="slide-kicker">INTERMEDIO · 5 · EJES EN FLEXBOX</span>
                 <h2 class="slide-title">Eje Principal (Main Axis) vs Eje Cruzado (Cross Axis)</h2>
             </div>
             <div class="glass-card">
@@ -70,7 +69,7 @@ main { flex: 1; }</code></pre></div></div>
         <!-- Diapositiva 6: gap en Flexbox en lugar de márgenes manuales -->
         <section class="slide" data-slide="6" data-title="gap en Flexbox en lugar de márgenes manuales">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · ESPACIADO LIMPIO</span>
+                <span class="slide-kicker">INTERMEDIO · 6 · ESPACIADO LIMPIO</span>
                 <h2 class="slide-title">gap en Flexbox en lugar de márgenes manuales</h2>
             </div>
             <div class="glass-card">
@@ -81,7 +80,7 @@ main { flex: 1; }</code></pre></div></div>
         <!-- Diapositiva 7: flex: 1 vs flex: 0 0 auto -->
         <section class="slide" data-slide="7" data-title="flex: 1 vs flex: 0 0 auto">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 7 · FLEX SHORTHAND</span>
+                <span class="slide-kicker">INTERMEDIO · 7 · FLEX SHORTHAND</span>
                 <h2 class="slide-title">flex: 1 vs flex: 0 0 auto</h2>
             </div>
             <div class="glass-card">
@@ -92,7 +91,7 @@ main { flex: 1; }</code></pre></div></div>
         <!-- Diapositiva 8: Cuidado con order y el orden del DOM -->
         <section class="slide" data-slide="8" data-title="Cuidado con order y el orden del DOM">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 8 · ACCESIBILIDAD VISUAL</span>
+                <span class="slide-kicker">INTERMEDIO · 8 · ACCESIBILIDAD VISUAL</span>
                 <h2 class="slide-title">Cuidado con order y el orden del DOM</h2>
             </div>
             <div class="glass-card">
@@ -103,7 +102,7 @@ main { flex: 1; }</code></pre></div></div>
         <!-- Diapositiva 9: Cómo decide CSS qué regla gana -->
         <section class="slide" data-slide="9" data-title="Cómo decide CSS qué regla gana">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 9 · ESPECIFICIDAD Y CASCADA</span>
+                <span class="slide-kicker">INTERMEDIO · 9 · ESPECIFICIDAD Y CASCADA</span>
                 <h2 class="slide-title">Cómo decide CSS qué regla gana</h2>
             </div>
             <div class="glass-card">
@@ -115,7 +114,7 @@ main { flex: 1; }</code></pre></div></div>
         <!-- Diapositiva 10: Patrones de producción con Layout con Flexbox -->
         <section class="slide" data-slide="10" data-title="Patrones de producción con Layout con Flexbox">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · CASO DE USO REAL</span>
+                <span class="slide-kicker">INTERMEDIO · 10 · CASO DE USO REAL</span>
                 <h2 class="slide-title">Patrones de producción con Layout con Flexbox</h2>
             </div>
             <div class="glass-card">
@@ -126,7 +125,7 @@ main { flex: 1; }</code></pre></div></div>
         <!-- Diapositiva 11: Validación visual y checklist de Layout con Flexbox -->
         <section class="slide" data-slide="11" data-title="Validación visual y checklist de Layout con Flexbox">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · PRUEBAS Y MANTENIMIENTO</span>
+                <span class="slide-kicker">INTERMEDIO · 11 · PRUEBAS Y MANTENIMIENTO</span>
                 <h2 class="slide-title">Validación visual y checklist de Layout con Flexbox</h2>
             </div>
             <div class="glass-card">
@@ -135,11 +134,11 @@ main { flex: 1; }</code></pre></div></div>
         </section>
 
         <section class="slide" data-slide="12" data-title="Quiz: Layout con Flexbox">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
             <div class="quiz-container"><div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 1 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div><div class="quiz-question" data-answer="b" data-ok="margin-left: auto absorbe todo el espacio libre a su izquierda." data-err="En Flexbox, margin: auto consume el espacio sobrante en esa dirección."><div class="quiz-q-title">1. En una barra horizontal Flex, ¿qué hace <code>margin-left: auto</code> en el último botón?</div><div class="quiz-options"><button class="quiz-option" data-opt="a">Lo centra</button><button class="quiz-option" data-opt="b">Lo empuja completamente a la derecha</button><button class="quiz-option" data-opt="c">Lo oculta</button></div><div class="quiz-feedback"></div></div></div>
         </section>
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: Layout con Flexbox">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
             <div class="lab-panel"><div class="lab-presets"><button class="preset-btn active" data-code="&lt;style&gt;
   body { font-family: system-ui; margin: 0; min-height: 210px; display: flex; flex-direction: column; background: #0f172a; color: #fff; }
   header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #1e293b; }
@@ -163,7 +162,7 @@ main { flex: 1; }</code></pre></div></div>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe></div></div>
         </section>
         <section class="slide" data-slide="14" data-title="Volver al Módulo">
-            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS</span><h2 class="slide-title">📂 Continúa con Flexbox</h2></div>
+            <div class="slide-header"><span class="slide-kicker">INTERMEDIO · 14 · RECURSOS</span><h2 class="slide-title">📂 Continúa con Flexbox</h2></div>
             <div class="glass-card"><div class="files-grid">
                 <a class="file-card" href="../index.html"><span class="file-name">🧩 Guía Completa Flexbox</span><span class="file-path">index.html</span></a>
                 <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa</span><span class="file-path">Documentacion/index.html</span></a>

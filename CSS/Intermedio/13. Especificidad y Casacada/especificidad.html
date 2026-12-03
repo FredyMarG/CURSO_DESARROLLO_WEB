@@ -1,19 +1,16 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Especificidad, Cascada y Herencia en CSS3 — Guía Interactiva con calculador de pesos, !important, :where()/:is(), @layer, Quiz y Laboratorio en vivo." />
     <title>Especificidad y Cascada — Guía Interactiva | CSS Avanzado</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body class="mode-presentation" data-theme="amber">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
@@ -61,7 +58,7 @@
         <!-- SLIDE 2 -->
         <section class="slide" data-slide="2" data-title="¿Por qué un estilo no se aplica?">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 2 · CONCEPTO CLAVE</span>
+                <span class="slide-kicker">INTERMEDIO · 2 · CONCEPTO CLAVE</span>
                 <h2 class="slide-title">¿Por qué CSS decide qué regla gana?</h2>
             </div>
             <div class="glass-card">
@@ -75,7 +72,7 @@
         <!-- SLIDE 3 -->
         <section class="slide" data-slide="3" data-title="La fórmula de pesos (A, B, C)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 3 · PUNTUACIÓN DE SELECTORES</span>
+                <span class="slide-kicker">INTERMEDIO · 3 · PUNTUACIÓN DE SELECTORES</span>
                 <h2 class="slide-title">Cálculo de Especificidad: Columna A, B y C</h2>
             </div>
             <div class="glass-card">
@@ -95,7 +92,7 @@
         <!-- SLIDE 4 -->
         <section class="slide" data-slide="4" data-title="Ejemplos reales de comparación">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 4 · DUELOS DE SELECTORES</span>
+                <span class="slide-kicker">INTERMEDIO · 4 · DUELOS DE SELECTORES</span>
                 <h2 class="slide-title">¿Qué selector gana en cada caso?</h2>
             </div>
             <div class="glass-card">
@@ -116,7 +113,7 @@ a.activo { color: #38bdf8; }
         <!-- SLIDE 5 -->
         <section class="slide" data-slide="5" data-title="La Cascada y el Orden">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · EMPATES EN CASCADA</span>
+                <span class="slide-kicker">INTERMEDIO · 5 · EMPATES EN CASCADA</span>
                 <h2 class="slide-title">¿Qué ocurre cuando hay empate?</h2>
             </div>
             <div class="glass-card">
@@ -129,7 +126,7 @@ a.activo { color: #38bdf8; }
         <!-- SLIDE 6 -->
         <section class="slide" data-slide="6" data-title="El peligro de !important">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · BUENAS PRÁCTICAS</span>
+                <span class="slide-kicker">INTERMEDIO · 6 · BUENAS PRÁCTICAS</span>
                 <h2 class="slide-title">Por qué evitar <code>!important</code></h2>
             </div>
             <div class="glass-card">
@@ -144,7 +141,7 @@ a.activo { color: #38bdf8; }
         <!-- SLIDE 7 -->
         <section class="slide" data-slide="7" data-title=":where(), :is(), :not() y :has()">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 7 · CSS MODERNO</span>
+                <span class="slide-kicker">INTERMEDIO · 7 · CSS MODERNO</span>
                 <h2 class="slide-title">Especificidad en <code>:where()</code>, <code>:is()</code>, <code>:not()</code> y <code>:has()</code></h2>
             </div>
             <div class="glass-card">
@@ -162,7 +159,7 @@ button:not(.secundario) { background: #38bdf8; }
         <!-- SLIDE 8 -->
         <section class="slide" data-slide="8" data-title="Cascade Layers (@layer)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 8 · ARQUITECTURA CON @LAYER</span>
+                <span class="slide-kicker">INTERMEDIO · 8 · ARQUITECTURA CON @LAYER</span>
                 <h2 class="slide-title">Capas de Cascada con <code>@layer</code></h2>
             </div>
             <div class="glass-card">
@@ -181,7 +178,7 @@ button:not(.secundario) { background: #38bdf8; }
         <!-- SLIDE 9 -->
         <section class="slide" data-slide="9" data-title="Herencia vs Cascada">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 9 · HERENCIA Y RESET</span>
+                <span class="slide-kicker">INTERMEDIO · 9 · HERENCIA Y RESET</span>
                 <h2 class="slide-title">Herencia y valores <code>inherit</code> / <code>initial</code> / <code>unset</code></h2>
             </div>
             <div class="glass-card">
@@ -192,7 +189,7 @@ button:not(.secundario) { background: #38bdf8; }
         <!-- SLIDE 10: QUIZ -->
         <section class="slide" data-slide="10" data-title="Quiz: Especificidad y Cascada">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 10 · AUTOEVALUACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 10 · AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido de Especificidad</h2>
             </div>
             <div class="quiz-container">
@@ -230,7 +227,7 @@ button:not(.secundario) { background: #38bdf8; }
         <!-- SLIDE 11: LAB -->
         <section class="slide" data-slide="11" data-lab="true" data-title="Laboratorio: Especificidad en Vivo">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">INTERMEDIO · 11 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio de Especificidad en Vivo</h2>
             </div>
             <div class="lab-panel">
@@ -267,12 +264,12 @@ button:not(.secundario) { background: #38bdf8; }
         <!-- SLIDE 12: RECURSOS -->
         <section class="slide" data-slide="12" data-title="Volver a CSS Avanzado">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 12 · RECURSOS</span>
+                <span class="slide-kicker">INTERMEDIO · 12 · RECURSOS</span>
                 <h2 class="slide-title">📂 Continúa con CSS Avanzado</h2>
             </div>
             <div class="glass-card"><div class="files-grid">
                 <a class="file-card" href="../index.html"><span class="file-name">🎨 Guía CSS Avanzado</span><span class="file-path">index.html</span></a>
-                <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación CSS</span><span class="file-path">Documentacion/index.html</span></a>
+                <a class="file-card" href="../../Documentacion/index.html"><span class="file-name">📘 Documentación CSS</span><span class="file-path">Documentacion/index.html</span></a>
                 <a class="file-card" href="../../../index.html"><span class="file-name">🏠 Portal Principal</span><span class="file-path">index.html</span></a>
             </div></div>
         </section>

@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CSS Avanzado — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/academy-card-labels.css" />
+    <title>CSS Avanzado — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation" data-tech="css">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
@@ -72,7 +70,7 @@
         <!-- SLIDE 2 -->
         <section class="slide" data-slide="2" data-title="Especificidad, Cascada y Herencia">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 2 · REGLAS DE PRIORIDAD</span>
+                <span class="slide-kicker">INTERMEDIO · 2 · REGLAS DE PRIORIDAD</span>
                 <h2 class="slide-title">Especificidad, Cascada y Herencia</h2>
                 <p class="slide-lead">Cuando múltiples reglas aplican al mismo elemento, CSS decide el ganador usando un sistema de puntos.</p>
             </div>
@@ -95,7 +93,7 @@
         <!-- SLIDE 3 -->
         <section class="slide" data-slide="3" data-title="Display, Overflow y Object-Fit">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 3 · COMPORTAMIENTO DE CAJAS</span>
+                <span class="slide-kicker">INTERMEDIO · 3 · COMPORTAMIENTO DE CAJAS</span>
                 <h2 class="slide-title">Display, Overflow y Object-Fit</h2>
                 <p class="slide-lead">Controla cómo fluyen los elementos, qué pasa cuando el contenido se desborda y cómo se recortan las imágenes.</p>
             </div>
@@ -124,7 +122,7 @@
         <!-- SLIDE 4 -->
         <section class="slide" data-slide="4" data-title="Posicionamiento (Position y Z-Index)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 4 · SACAR ELEMENTOS DEL FLUJO</span>
+                <span class="slide-kicker">INTERMEDIO · 4 · SACAR ELEMENTOS DEL FLUJO</span>
                 <h2 class="slide-title">Position: Relative, Absolute, Fixed y Sticky</h2>
                 <p class="slide-lead">Coloca badges, modales, barras fijas y encabezados pegajosos exactamente donde los necesitas.</p>
             </div>
@@ -154,7 +152,7 @@
         <!-- SLIDE 5 -->
         <section class="slide" data-slide="5" data-title="Pseudoclases y Pseudoelementos">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · ESTADOS Y DECORACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 5 · ESTADOS Y DECORACIÓN</span>
                 <h2 class="slide-title">Pseudoclases (<code>:</code>) vs Pseudoelementos (<code>::</code>)</h2>
                 <p class="slide-lead">Reacciona a estados del usuario e inserta elementos decorativos sin ensuciar el HTML.</p>
             </div>
@@ -183,7 +181,7 @@
         <!-- SLIDE 6 -->
         <section class="slide" data-slide="6" data-title="Metodología BEM">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · CÓDIGO ESCALABLE</span>
+                <span class="slide-kicker">INTERMEDIO · 6 · CÓDIGO ESCALABLE</span>
                 <h2 class="slide-title">Metodología BEM (Block, Element, Modifier)</h2>
                 <p class="slide-lead">Evita colisiones de nombres y mantén la especificidad plana (siempre 1 clase) en proyectos grandes.</p>
             </div>
@@ -241,7 +239,7 @@
         <!-- SLIDE 7: SIMULADOR POSITION -->
         <section class="slide" data-slide="11" data-title="Simulador de Position y Z-Index">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · EXPERIMENTA EN VIVO</span>
+                <span class="slide-kicker">INTERMEDIO · 11 · EXPERIMENTA EN VIVO</span>
                 <h2 class="slide-title">🎛️ Simulador de Position y Capas</h2>
                 <p class="slide-lead">Cambia el <code>position</code> del badge y mueve sus coordenadas <code>top</code> y <code>left</code> respecto a la tarjeta.</p>
             </div>
@@ -289,7 +287,7 @@
         <!-- SLIDE 8: QUIZ -->
         <section class="slide" data-slide="12" data-title="Quiz de CSS Avanzado">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span>
+                <span class="slide-kicker">INTERMEDIO · 12 · AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido de CSS Avanzado</h2>
                 <p class="slide-lead">Evalúa tu conocimiento sobre especificidad, position y BEM.</p>
             </div>
@@ -340,7 +338,7 @@
         <!-- SLIDE 9: LABORATORIO EN VIVO -->
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio Interactivo">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">INTERMEDIO · 13 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo en Vivo</h2>
                 <p class="slide-lead">Edita el código HTML y CSS a la izquierda o carga un ejemplo predefinido para ver el resultado al instante.</p>
             </div>
@@ -376,7 +374,7 @@
         <!-- SLIDE 10: PRÁCTICAS DE LA CARPETA Y DOCUMENTACIÓN -->
         <section class="slide" data-slide="14" data-title="Ejercicios y Subtemas Unidos">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 14 · EJERCICIOS Y RECURSOS DEL MÓDULO</span>
+                <span class="slide-kicker">INTERMEDIO · 14 · EJERCICIOS Y RECURSOS DEL MÓDULO</span>
                 <h2 class="slide-title">🛠️ Ejercicios Prácticos y Subtemas Unidos</h2>
                 <p class="slide-lead">Todas las subcarpetas de CSS Avanzado están integradas aquí. Carga la Ventana Modal en el laboratorio o abre cada práctica individual.</p>
             </div>
@@ -396,7 +394,7 @@
     &lt;form method=&quot;dialog&quot;&gt;&lt;button class=&quot;modal__close-button&quot;&gt;X&lt;/button&gt;&lt;/form&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;">🧪 Cargar Ventana Modal en el Lab</button>
-                <p style="margin-top:12px;">Apuntes en <a href="../../Documentacion/index.html" style="color:#38bdf8;font-weight:700;">Centro de Documentación</a> (<a href="../../Documentacion/apuntes/CSS.md" style="color:#38bdf8;">CSS.md</a>) · <a href="../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
+                <p style="margin-top:12px;">Apuntes en <a href="../Documentacion/index.html" style="color:#38bdf8;font-weight:700;">Centro de Documentación</a> (<a href="../Documentacion/apuntes/CSS.md" style="color:#38bdf8;">CSS.md</a>) · <a href="../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
             </div>
             <div class="glass-card">
                 <h3>📂 Prácticas de la Carpeta (17)</h3>

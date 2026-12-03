@@ -44,5 +44,5 @@ Inspecciona el h1 en DevTools > Styles, cambia el color y localiza el archivo de
 Cambia únicamente el título a otro azul oscuro y añade un segundo párrafo. Verifica que los dos párrafos reciben la misma declaración. Solución: modifica `color` dentro de `h1` y añade el elemento `p` en HTML; no repitas la regla CSS. Explica por qué el contenido sigue visible sin la hoja de estilos.
 
 ## Referencia y ampliación
-- [Material original de fundamentos](apuntes/CSS.md).
-- [Curso CSS](../index.html).
+- [Material original de fundamentos](CSS.md).
+- [Curso CSS](../../index.html).

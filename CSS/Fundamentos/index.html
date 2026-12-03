@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="modulo-template">
 <head>
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" />
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CSS Básico — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/slides-engine.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
-    <link rel="stylesheet" href="../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/tech-themes.css" />
-    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/plantilla/academy-card-labels.css" />
+    <title>CSS Básico — Guía Dinámica e Interactiva | HTML5 y CSS3</title>    <link rel="icon" type="image/svg+xml" href="../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css">
+<script src="../../RESOURCES%20COURSE/config/courses.js" defer></script>
+<script src="../../RESOURCES%20COURSE/js/slides.js" defer></script>
+<script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation" data-tech="css">
+<body class="mode-presentation" data-tech="css" data-course-id="css">
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
     <div class="bg-grid-pattern"></div>
@@ -72,7 +70,7 @@
         <!-- SLIDE 2 -->
         <section class="slide" data-slide="2" data-title="Anatomía de una Regla CSS">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 2 · SINTAXIS Y SELECTORES</span>
+                <span class="slide-kicker">FUNDAMENTOS · 2 · SINTAXIS Y SELECTORES</span>
                 <h2 class="slide-title">¿Cómo funciona una regla CSS?</h2>
                 <p class="slide-lead">CSS selecciona elementos del HTML y les aplica pares de <code>propiedad: valor;</code>.</p>
             </div>
@@ -103,7 +101,7 @@
         <!-- SLIDE 3 -->
         <section class="slide" data-slide="3" data-title="El Modelo de Caja (Box Model)">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 3 · CONCEPTO REY DE CSS</span>
+                <span class="slide-kicker">FUNDAMENTOS · 3 · CONCEPTO REY DE CSS</span>
                 <h2 class="slide-title">El Modelo de Caja (Box Model)</h2>
                 <p class="slide-lead">Cada elemento HTML es una caja compuesta por cuatro capas concéntricas de adentro hacia afuera.</p>
             </div>
@@ -133,7 +131,7 @@
         <!-- SLIDE 4 -->
         <section class="slide" data-slide="4" data-title="Unidades de Medida">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 4 · TAMAÑOS Y ESCALADO</span>
+                <span class="slide-kicker">FUNDAMENTOS · 4 · TAMAÑOS Y ESCALADO</span>
                 <h2 class="slide-title">Unidades Absolutas vs Relativas</h2>
                 <p class="slide-lead">Elegir la unidad correcta hace que tu diseño sea legible y accesible en cualquier pantalla.</p>
             </div>
@@ -153,7 +151,7 @@
         <!-- SLIDE 5 -->
         <section class="slide" data-slide="5" data-title="Tipografía y Colores">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 5 · ESTÉTICA Y LEGIBILIDAD</span>
+                <span class="slide-kicker">FUNDAMENTOS · 5 · ESTÉTICA Y LEGIBILIDAD</span>
                 <h2 class="slide-title">Propiedades de Texto y Sistemas de Color</h2>
                 <p class="slide-lead">La buena tipografía y el contraste adecuado definen el 80% de la calidad visual de una web.</p>
             </div>
@@ -180,7 +178,7 @@
         <!-- SLIDE 6 -->
         <section class="slide" data-slide="6" data-title="Fondos, Bordes y Sombras">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 6 · PROFUNDIDAD VISUAL</span>
+                <span class="slide-kicker">FUNDAMENTOS · 6 · PROFUNDIDAD VISUAL</span>
                 <h2 class="slide-title">Gradientes, Border-Radius y Box-Shadow</h2>
                 <p class="slide-lead">Crea tarjetas modernas con profundidad sutil sin recurrir a imágenes pesadas.</p>
             </div>
@@ -238,7 +236,7 @@
         <!-- SLIDE 7: SIMULADOR BOX MODEL -->
         <section class="slide" data-slide="11" data-title="Simulador del Box Model">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 11 · EXPERIMENTA EN VIVO</span>
+                <span class="slide-kicker">FUNDAMENTOS · 11 · EXPERIMENTA EN VIVO</span>
                 <h2 class="slide-title">🎛️ Simulador del Modelo de Caja</h2>
                 <p class="slide-lead">Ajusta <code>padding</code>, <code>border</code>, <code>margin</code> y observa cómo cambia el tamaño total según <code>box-sizing</code>.</p>
             </div>
@@ -282,7 +280,7 @@
         <!-- SLIDE 8: QUIZ -->
         <section class="slide" data-slide="12" data-title="Quiz de CSS Básico">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span>
+                <span class="slide-kicker">FUNDAMENTOS · 12 · AUTOEVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz Rápido de CSS Básico</h2>
                 <p class="slide-lead">Verifica que dominas el Box Model, selectores y unidades.</p>
             </div>
@@ -333,7 +331,7 @@
         <!-- SLIDE 9: LABORATORIO EN VIVO -->
         <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio Interactivo">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span>
+                <span class="slide-kicker">FUNDAMENTOS · 13 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo en Vivo</h2>
                 <p class="slide-lead">Edita el código HTML y CSS a la izquierda o carga un ejemplo predefinido para ver el resultado al instante.</p>
             </div>
@@ -366,7 +364,7 @@
         <!-- SLIDE 10: EJERCICIOS Y SUBTEMAS UNIDOS -->
         <section class="slide" data-slide="14" data-title="Ejercicios y Subtemas Unidos">
             <div class="slide-header">
-                <span class="slide-kicker">DIAPOSITIVA 14 · EJERCICIOS Y RECURSOS DEL MÓDULO</span>
+                <span class="slide-kicker">FUNDAMENTOS · 14 · EJERCICIOS Y RECURSOS DEL MÓDULO</span>
                 <h2 class="slide-title">🛠️ Ejercicios Prácticos y Subtemas Unidos</h2>
                 <p class="slide-lead">Todas las subcarpetas de CSS Básico están integradas en esta guía. Carga el ejercicio real en el laboratorio o inspecciona cada hoja de estilos.</p>
             </div>
@@ -384,7 +382,7 @@
 &lt;/style&gt;
 &lt;div class=&quot;card&quot;&gt;&lt;h1 class=&quot;card_title&quot;&gt;Fredy Martinez&lt;/h1&gt;&lt;h2 class=&quot;card_subtitle&quot;&gt;Programador de desarrollo web&lt;/h2&gt;&lt;p class=&quot;card_content&quot;&gt;Tarjeta de presentación aplicando padding, margin: auto, border-radius y box-shadow.&lt;/p&gt;&lt;/div&gt;
 &lt;div class=&quot;card red-card&quot;&gt;&lt;h1 class=&quot;card_title&quot;&gt;Variante Coral&lt;/h1&gt;&lt;h2 class=&quot;card_subtitle&quot;&gt;.red-card&lt;/h2&gt;&lt;p class=&quot;card_content&quot;&gt;Reutilización de clase base .card con modificador de color.&lt;/p&gt;&lt;/div&gt;">🧪 Cargar Ejercicio en el Laboratorio</button>
-                <p style="margin-top:12px;">Apuntes completos en <a href="../../Documentacion/index.html" style="color:#38bdf8;font-weight:700;">Centro de Documentación</a> (<a href="../../Documentacion/apuntes/CSS.md" style="color:#38bdf8;">CSS.md</a>) · <a href="../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
+                <p style="margin-top:12px;">Apuntes completos en <a href="../Documentacion/index.html" style="color:#38bdf8;font-weight:700;">Centro de Documentación</a> (<a href="../Documentacion/apuntes/CSS.md" style="color:#38bdf8;">CSS.md</a>) · <a href="../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
             </div>
             <div class="glass-card">
                 <h3>📂 Hojas de Estilos de Subcarpetas (11)</h3>
