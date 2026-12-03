@@ -265,3 +265,23 @@ test('La plantilla no genera una consola de navegación y CSS ordena simuladores
     const order = ['lab-especificidad', 'lab-caja', 'lab-flex'].map(id => labs.indexOf('id="' + id + '"'));
     assert.ok(order.every((position, index) => position >= 0 && (!index || position > order[index - 1])));
 });
+
+// Comprueba el itinerario completo sin exigir el traslado prematuro de carpetas históricas.
+test('JavaScript publica los 57 módulos una sola vez y en el orden curricular', () => {
+    const context = {window:{}}; // El registro no necesita el DOM.
+    vm.runInNewContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), context);
+    const registry = context.window.ACADEMY_PORTAL_REGISTRY;
+    const entries = registry.resources.filter(item => item.courseId === 'js' && item.kind === 'module').sort(registry.curricularCompare);
+    assert.equal(entries.length, 57);
+    assert.equal(new Set(entries.map(item => item.href)).size, 57);
+    const html = read(path.join(root, 'JAVASCRIPT/index.html'));
+    const links = [...html.matchAll(/<li data-tech="js"><a href="([^"]+)"/g)].map(match => 'JAVASCRIPT/' + decodeURIComponent(match[1].replaceAll('&amp;', '&')));
+    assert.equal(links.length, 57);
+    entries.forEach((item, index) => {
+        assert.equal(item.studyOrder, index + 1); // Numeración continua.
+        assert.equal(item.href, links[index]); // Guía y catálogo comparten el orden.
+        assert.ok(fs.existsSync(path.join(root, item.href)), item.href); // Ruta canónica existente.
+        assert.equal(item.tag, index < 18 ? 'Fundamentos' : index < 40 ? 'Intermedio' : 'Avanzado');
+    });
+    for (const id of ['css','js','node']) assert.equal(registry.resources.find(item => item.courseId === id && item.cat === id).tag, 'Índice'); // La guía siempre precede a la teoría.
+});
