@@ -40,4 +40,39 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
     }
   }
   check('JavaScript: recorrido completo sin fallos: ' + failures.join(' | '), failures.length === 0);
+
+  // Verifica todas las fronteras curriculares y una muestra representativa de aplicaciones reales.
+  const seq = registry.activitySequences.js;
+  const sections = [
+    [seq.activities, 'laboratories', [3, 12, 23, 33]],
+    [seq.laboratories, 'projects', [0, 5]],
+    [seq.projects, 'nextCourse', [0, 15]],
+  ];
+  for (const [section, stage, indices] of sections) {
+    for (const index of indices) {
+      const item = section.items[index];
+      try {
+        frame.style.width = '1366px';
+        await go('JAVASCRIPT/' + item.route);
+        await waitFor(item.label + ' navegación compartida', () => page().querySelector('.academy-hud') && page().querySelector('[data-academy-practice-nav][data-mounted="true"]'));
+        const docks = [...page().querySelectorAll('.academy-hud')];
+        const links = [...docks[0].querySelectorAll('a')].map(a => decodeURIComponent(new URL(a.href).pathname));
+        const route = x => x?.startsWith('../') ? '/curso/' + x.slice(3) : '/curso/JAVASCRIPT/' + x;
+        const next = section.items[index+1] || registry.stageRoute('js',stage);
+        if (docks.length !== 1 || !links.includes(route(section.indexRoute)) || !links.includes(route(next.route))) throw new Error('HUD duplicado o destino incorrecto');
+        if (index && !links.includes(route(section.items[index-1].route))) throw new Error('Falta el destino anterior');
+        if (browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() !== '#facc15') throw new Error('Tema incorrecto');
+        frame.style.width = '375px';
+        await new Promise(resolve => setTimeout(resolve,50));
+        const dock = docks[0].getBoundingClientRect();
+        if (dock.width > browser().innerWidth + 1) throw new Error('HUD demasiado ancho en móvil');
+        check('Actividad JS · ' + item.label + ' · navegación progresiva y tema', true);
+      } catch (error) {
+        check('Actividad JS · ' + item.label + ': ' + error.message, false);
+      }
+    }
+  }
+  await go('JAVASCRIPT/Proyectos/index.html');
+  const exhibition = page().querySelector('[data-exhibition-continuation]');
+  check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));
 };
