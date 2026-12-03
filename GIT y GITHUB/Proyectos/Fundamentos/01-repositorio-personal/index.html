@@ -6,8 +6,8 @@
     <meta charset="utf-8">
     <!-- Ajuste responsivo para móvil y escritorio. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Título de la pestaña del navegador que identifica el proyecto dentro de Fundamentos. -->
-    <title>Proyecto 01 · Repositorio personal | Git y GitHub</title>
+    <!-- Título de la pestaña del navegador que identifica el tema dentro de Fundamentos. -->
+    <title>01 · Repositorio personal | Git y GitHub</title>
     <!-- Estilos compartidos de prácticas y proyectos de terminal del curso Git y GitHub. -->
     <link rel="stylesheet" href="../../../../RESOURCES COURSE/css/academy.css">
     <!-- Estilos y lógica del HUD inferior de navegación entre proyectos del curso. -->
@@ -19,19 +19,19 @@
 <body class="git-course-page academy-practice-ui" data-tech="git">
     <!-- Contenedor principal semántico del proyecto integrador de Fundamentos. -->
     <main class="git-practice">
-        <!-- Cabecera universal: conserva los controles y el contenido original del proyecto. -->
+        <!-- Cabecera homologada al modelo de módulo: insignia curso/nivel/número, barra superior estándar, título, descripción y guía de aprendizaje. -->
         <header class="academy-practice-header">
-            <span class="academy-exercise-badge" data-level="fundamentos">PROYECTO 01 · FUNDAMENTOS</span>
-            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
-            <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a> <a class="academy-pill-btn" href="../../../Evaluaciones/fundamentos.html">✅ Evaluación de Fundamentos</a></div>
-            <h1>Proyecto 01 · Repositorio personal</h1>
-            <p class="academy-practice-description"><strong>Fundamentos (tras Módulo 04).</strong> Administra un portafolio de archivos de texto con historial local, exclusiones con <code>.gitignore</code>, una rama de documentación e integración en un remoto local de práctica. Solo requiere Git instalado y una terminal (PowerShell o Git Bash); <strong>no requiere conocimientos de HTML, CSS ni JavaScript</strong>.</p>
+            <span class="academy-exercise-badge" data-level="fundamentos">GIT Y GITHUB · FUNDAMENTOS · 01</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación superior"></nav>
+            <h1>01 · Repositorio personal y flujo base en Git</h1>
+            <p class="academy-practice-description"><strong>Fundamentos (Módulos 01–04).</strong> Administra un portafolio de archivos de texto con historial local, exclusiones con <code>.gitignore</code>, una rama de documentación e integración en un remoto local de práctica. Solo requiere Git instalado y una terminal (PowerShell o Git Bash); <strong>no requiere conocimientos de HTML, CSS ni JavaScript</strong>.</p>
+            <details class="course-learning-guide academy-practice-description">
+                <summary>Qué debes saber y qué practicarás</summary>
+                <p><strong>Prerrequisitos:</strong> Módulos 01–04 de Git y GitHub. No requiere conocimientos previos de HTML, CSS ni JS.</p>
+                <p><strong>Competencia:</strong> Inicializar repositorios con <code>main</code>, excluir temporales con <code>.gitignore</code>, integrar ramas con <code>--ff-only</code> y verificar clones desde un remoto local.</p>
+                <p><strong>Práctica asociada:</strong> <a href="../../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html">Ejercicio 01</a>, <a href="../../../Laboratorios/index.html">Laboratorios</a>, <a href="documentacion/01-guia-construccion.md">guía paso a paso</a> y <a href="rubrica.json">rúbrica de verificación</a>.</p>
+            </details>
         </header>
-
-        <!-- Barra de navegación semántica hacia el índice de proyectos y la evaluación de Fundamentos. -->
-        
-        
-        <!-- Título principal del proyecto. -->
         
         
         <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
@@ -78,6 +78,16 @@
                 <p>Crea .gitignore antes de preparar notas.tmp. Si se preparó accidentalmente antes del primer commit, retíralo del índice sin borrar el archivo mediante git rm --cached cuando corresponda. Trabaja con git add explícito. Usa git init --bare -b main, git init -b main, switch -c, merge --ff-only y push -u hacia el remoto local. Verifica que el clon reproduce el contenido. Si --ff-only falla en la variante autónoma, inspecciona el grafo y elige merge normal si las puntas divergen y no hay conflicto.</p>
                 <p>Se aceptan procedimientos alternativos si cumplen todos los requisitos y sus resultados son reproducibles.</p>
             </details>
+        </section>
+
+        <!-- Recursos secundarios reubicados fuera del hero principal. -->
+        <section class="academy-card-panel" aria-labelledby="recursos-secundarios">
+            <h2 id="recursos-secundarios">Recursos complementarios</h2>
+            <p>Consulta el catálogo completo o valida tus conocimientos del nivel Fundamentos cuando termines la práctica:</p>
+            <div class="academy-project-actions" role="group" aria-label="Recursos complementarios">
+                <a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a>
+                <a class="academy-pill-btn" href="../../../Evaluaciones/fundamentos.html">✅ Evaluación de Fundamentos</a>
+            </div>
         </section>
     </main>
 </body>
