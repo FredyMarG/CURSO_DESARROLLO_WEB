@@ -1985,7 +1985,7 @@
   },
   {
     "id": "css-ex-01",
-    "title": "03. Box Model y Especificidad CSS",
+    "title": "04. Box Model y Especificidad CSS",
     "level": "CSS",
     "type": "ejercicio",
     "path": "CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html",
@@ -2001,7 +2001,7 @@
   },
   {
     "id": "css-ex-02",
-    "title": "04. Position y Z-Index",
+    "title": "05. Position y Z-Index",
     "level": "CSS",
     "type": "ejercicio",
     "path": "CSS/Ejercicios/Intermedio/05. Position y Z-Index/index.html",
@@ -2017,7 +2017,7 @@
   },
   {
     "id": "css-ex-03",
-    "title": "05. Reto Flexbox y Grid",
+    "title": "06. Reto Flexbox y Grid",
     "level": "CSS",
     "type": "ejercicio",
     "path": "CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html",
@@ -2033,7 +2033,7 @@
   },
   {
     "id": "css-ex-04",
-    "title": "06. Responsive Media y Clamp",
+    "title": "07. Responsive Media y Clamp",
     "level": "CSS",
     "type": "ejercicio",
     "path": "CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html",
@@ -2049,7 +2049,7 @@
   },
   {
     "id": "css-ex-05",
-    "title": "07. Variables CSS y Modo Oscuro",
+    "title": "08. Variables CSS y Modo Oscuro",
     "level": "CSS",
     "type": "ejercicio",
     "path": "CSS/Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html",
@@ -2065,7 +2065,7 @@
   },
   {
     "id": "css-ex-06",
-    "title": "08. Transiciones y Keyframes",
+    "title": "09. Transiciones y Keyframes",
     "level": "CSS",
     "type": "ejercicio",
     "path": "CSS/Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html",
@@ -2081,7 +2081,7 @@
   },
   {
     "id": "css-ex-07",
-    "title": "09. Container Queries y :has()",
+    "title": "10. Container Queries y :has()",
     "level": "CSS",
     "type": "ejercicio",
     "path": "CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html",
@@ -2843,6 +2843,43 @@
     ],
     "prerequisites": [
       "css-ex-m02"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-m03",
+    "title": "03. Cascada y herencia",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Fundamentos/03-cascada-y-herencia/index.html",
+    "topics": [
+      "css",
+      "cascada"
+    ],
+    "prerequisites": [
+      "css-doc-03"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m03",
+    "title": "Lab 03 · Cascada y DevTools",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Fundamentos/03-lab-cascada-y-devtools/index.html",
+    "topics": [
+      "css",
+      "cascada",
+      "laboratorio"
+    ],
+    "prerequisites": [
+      "css-ex-m03"
     ],
     "difficulty": "Básico",
     "duration": "35 min",

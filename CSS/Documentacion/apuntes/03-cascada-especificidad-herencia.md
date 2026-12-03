@@ -112,3 +112,9 @@ Explica la diferencia entre cascada, especificidad y herencia. Guarda el HTML y 
 ## Referencias
 - https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Cascade
 - https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity
+
+## Práctica independiente y evidencia de dominio
+- [Ejercicio 03 — Cascada y herencia](../../Ejercicios/Fundamentos/03-cascada-y-herencia/index.html)
+- [Laboratorio 03 — Cascada y DevTools](../../Laboratorios/Fundamentos/03-lab-cascada-y-devtools/index.html)
+
+Entrega los archivos HTML y CSS y una tabla de colores calculados, reglas ganadoras y motivos. Distingue declaraciones directas, herencia, importancia, especificidad y orden. Resuelve el conflicto sin ID ni !important innecesario; el corrector verifica resultados, no certifica la estrategia completa.

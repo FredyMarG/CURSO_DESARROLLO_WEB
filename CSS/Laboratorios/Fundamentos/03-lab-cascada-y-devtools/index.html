@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Actividad de CSS con plantilla y controlador compartidos. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 03 · Cascada y DevTools | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Fundamentos/03-lab-cascada-y-devtools/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 03 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Ejercicios/Fundamentos/03-cascada-y-herencia/index.html">Ejercicio 03</a> <a class="academy-pill-btn" href="../../../Fundamentos/03-cascada-especificidad-herencia/index.html">Módulo 03</a></div>
+            <h1>Lab 03 · Cascada y DevTools</h1>
+            <p class="academy-practice-description">Predice los valores aplicados, distingue cascada de herencia y resuelve conflictos sin aumentar innecesariamente la especificidad.</p>
+        </header>
+<section class="academy-horizontal-grid" aria-label="Pasos y evidencias"><article class="academy-card-panel"><h2>Laboratorio en archivos reales</h2><p>Utiliza VS Code y el navegador; Live Server es opcional si ya está instalado.</p><ol><li>Crea lab-03-css con index.html y style.css.</li><li>Copia los archivos y predice los tres colores antes de abrirlos.</li><li>Inspecciona cada elemento y localiza la declaración ganadora.</li><li>Añade al final p { color: #166534; }. Comprueba que la clase mensaje conserva su color.</li><li>Añade otra regla .mensaje con color azul. Comprueba el desempate por orden.</li><li>Retira las reglas nuevas y sustituye el color de p por inherit. Comprueba el segundo párrafo.</li></ol><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Laboratorio de cascada&lt;/title&gt;
+    &lt;!-- Carga la hoja externa de esta práctica. --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- El panel contiene tres elementos para comparar herencia y cascada. --&gt;
+&lt;section class=&quot;panel&quot;&gt;
+    &lt;p id=&quot;aviso&quot; class=&quot;mensaje&quot;&gt;Aviso importante&lt;/p&gt;
+    &lt;p class=&quot;secundario&quot;&gt;Texto secundario&lt;/p&gt;
+    &lt;span&gt;Texto heredado&lt;/span&gt;
+&lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3>style.css</h3><pre class="code-block"><code>.panel {
+    color: #075985; /* Color heredable del panel. */
+}
+p {
+    color: #334155; /* Declaración directa para los párrafos. */
+}
+.mensaje {
+    color: #991b1b; /* La clase supera al tipo en igual precedencia. */
+}</code></pre></article><article class="academy-card-panel"><h2>Evidencias y transferencia</h2><p>Entrega ambos archivos y una tabla con elemento, declaración ganadora, color computado y motivo antes y después de cada cambio.</p><details><summary>Resultados esperados</summary><p>Inicialmente rojo, gris y azul. La nueva regla de tipo cambia el párrafo secundario, no el aviso. La última clase gana frente a la clase anterior. Al restaurar y usar inherit, el segundo párrafo recibe azul.</p></details><h3>Reto autónomo</h3><p>Añade un estilo en línea normal al aviso, predice el resultado y después retíralo. Explica por qué una declaración importante de autor podría superarlo y por qué no conviene depender de esa técnica.</p><h3>Criterios de dominio</h3><ul><li>Distingo importancia, especificidad, orden y herencia.</li><li>Justifico cada resultado mediante Styles y Computed.</li><li>Resuelvo conflictos sin cadenas de ID ni !important innecesario.</li></ul></article></section>
+<section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Una declaración directa evita recurrir a la herencia ordinaria.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona Styles y Computed. Identifica el origen de color para cada elemento.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Define color en .panel, p y .mensaje. Compara la clase con el selector de tipo.</p></details><details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>.panel {
+    color: #075985; /* Color heredable del panel. */
+}
+p {
+    color: #334155; /* Declaración directa para los párrafos. */
+}
+.mensaje {
+    color: #991b1b; /* La clase supera al tipo en igual precedencia. */
+}</code></pre><p>El span hereda el azul; el párrafo secundario recibe gris directamente; la clase mensaje supera al selector p en igualdad de precedencia. No se necesita ID ni !important.</p></details></div></section>
+    </main>
+</body>
+</html>

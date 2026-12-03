@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Actividad de CSS con plantilla y controlador compartidos. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>03. Cascada y herencia | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Ejercicios/Fundamentos/03-cascada-y-herencia/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 03 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Laboratorios/Fundamentos/03-lab-cascada-y-devtools/index.html">Laboratorio 03</a> <a class="academy-pill-btn" href="../../../Fundamentos/03-cascada-especificidad-herencia/index.html">Módulo 03</a></div>
+            <h1>03. Cascada y herencia</h1>
+            <p class="academy-practice-description">Predice los valores aplicados, distingue cascada de herencia y resuelve conflictos sin aumentar innecesariamente la especificidad.</p>
+        </header>
+<section class="academy-horizontal-grid" aria-label="Práctica interactiva"><article class="academy-card-panel"><h2>Contexto e instrucciones</h2><p>El HTML permanece fijo. Modifica solo CSS y predice el color de cada texto.</p><ol><li>Define #075985 en .panel.</li><li>Asigna #334155 a los párrafos.</li><li>Aplica #991b1b mediante la clase mensaje, sin ID ni !important.</li></ol><pre class="code-block"><code>&lt;section class=&quot;panel&quot;&gt;
+    &lt;p id=&quot;aviso&quot; class=&quot;mensaje&quot;&gt;Aviso importante&lt;/p&gt;
+    &lt;p class=&quot;secundario&quot;&gt;Texto secundario&lt;/p&gt;
+    &lt;span&gt;Texto heredado&lt;/span&gt;
+&lt;/section&gt;</code></pre><p>El corrector verifica los colores calculados; revisa en DevTools que realmente se cumpla la estrategia de selectores solicitada.</p></article><article class="academy-card-panel" data-css-check="css-fundamentos-03" data-css-expect="[[&quot;Aviso rojo oscuro&quot;,&quot;#aviso&quot;,&quot;color&quot;,&quot;rgb(153, 27, 27)&quot;],[&quot;Párrafo secundario gris oscuro&quot;,&quot;.secundario&quot;,&quot;color&quot;,&quot;rgb(51, 65, 85)&quot;],[&quot;Span hereda azul&quot;,&quot;.panel span&quot;,&quot;color&quot;,&quot;rgb(7, 89, 133)&quot;]]"><h2>Editor y comprobación inmediata</h2><template data-css-markup><section class="panel">
+    <p id="aviso" class="mensaje">Aviso importante</p>
+    <p class="secundario">Texto secundario</p>
+    <span>Texto heredado</span>
+</section></template><label for="css-editor-03">Escribe tu CSS</label><textarea id="css-editor-03" data-css-editor rows="12" spellcheck="false">/* Establece el color heredable del panel. */
+.panel {
+}
+/* Aplica una declaración directa a los párrafos. */
+p {
+}
+/* Resuelve el aviso mediante una clase. */
+.mensaje {
+}</textarea><div class="git-flex-row"><button type="button" class="nav-btn" data-css-preview>Vista previa</button><button type="button" class="nav-btn" data-css-run>Comprobar solución</button><button type="button" class="nav-btn" data-css-reset>Restaurar código inicial</button></div><div class="academy-feedback" data-css-feedback role="status" aria-live="polite">Completa las reglas y comprueba el resultado.</div><iframe sandbox="" title="Vista previa aislada" data-css-frame></iframe></article></section>
+<section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Concepto</summary><p>Una declaración directa evita recurrir a la herencia ordinaria.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona Styles y Computed. Identifica el origen de color para cada elemento.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Define color en .panel, p y .mensaje. Compara la clase con el selector de tipo.</p></details><details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>.panel {
+    color: #075985; /* Color heredable del panel. */
+}
+p {
+    color: #334155; /* Declaración directa para los párrafos. */
+}
+.mensaje {
+    color: #991b1b; /* La clase supera al tipo en igual precedencia. */
+}</code></pre><p>El span hereda el azul; el párrafo secundario recibe gris directamente; la clase mensaje supera al selector p en igualdad de precedencia. No se necesita ID ni !important.</p></details></div></section>
+    </main>
+</body>
+</html>
