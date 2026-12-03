@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Centro de prácticas de Git real. Cada bloque trabaja sobre un repositorio temporal. -->
-<html lang="es" data-academy-view="laboratories">
+<html lang="es" data-academy-view="project-index">
 <head>
   <meta charset="UTF-8" />
   <!-- El viewport usa el ancho del dispositivo para que el layout responda a pantallas estrechas. -->
@@ -13,55 +13,62 @@
   <!-- La fuente local mantiene los rótulos de la ruta disponibles sin red. -->
   <!-- Los estilos locales se limitan al índice y a los renglones de comandos. -->
   <link rel="icon" href="../../RESOURCES COURSE/assets/icons/git.svg" type="image/svg+xml">
+  <script src="../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body class="jr-unified lab-page" data-theme="rose" data-tech="git">
+<body class="course-page" data-tech="git">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
   <!-- El mismo contenedor de los módulos alinea barra, portada y prácticas a un ancho común. -->
-  <main class="jr-app-shell">
-    <nav class="jr-top-nav" aria-label="Navegación del curso">
-      <span class="academy-card-label">Git y GitHub</span>
-      <div class="jr-nav-right">
-        <!-- Los botones usan las paletas del módulo. aria-pressed señala la selección incluso sin color. -->
-        <div class="theme-dots" role="group" aria-label="Color del laboratorio">
-          <button class="theme-dot" type="button" data-set-theme="cyan" aria-label="Cian" aria-pressed="false"></button>
-          <button class="theme-dot" type="button" data-set-theme="purple" aria-label="Morado" aria-pressed="false"></button>
-          <button class="theme-dot" type="button" data-set-theme="emerald" aria-label="Esmeralda" aria-pressed="false"></button>
-          <button class="theme-dot" type="button" data-set-theme="amber" aria-label="Ámbar" aria-pressed="false"></button>
-          <button class="theme-dot active" type="button" data-set-theme="rose" aria-label="Rosa" aria-pressed="true"></button>
+  <main class="academy-portal-main">
+        <!-- La portada consume el mismo contrato que los demás centros de laboratorios. -->
+        <header class="course-surface" data-academy-lab-header>
+            <div class="academy-topbar">
+                <span class="academy-badge">GIT Y GITHUB · 12 LABORATORIOS REALES</span>
+                <nav data-academy-lab-nav></nav>
+            </div>
+            <div class="academy-hero">
+                <div class="academy-card-heading">
+                    <h1 class="academy-card-title">Centro de Laboratorios Git</h1>
+                    <span class="academy-card-label" data-level="fundamentos">Práctica real</span>
+                </div>
+                <p class="academy-hero-lead academy-card-description">Ejecuta un laboratorio por vez en una carpeta temporal nueva. Los ejemplos de terminal actúan sobre el directorio que tengas abierto.</p>
+            </div>
+        </header>
+        <!-- Los destinos históricos apuntan a las prácticas originales, sin duplicar sus instrucciones. -->
+        <div id="indice-practicas" data-academy-lab-index>
+        <section data-lab-level="fundamentos" aria-labelledby="labs-fundamentos">
+            <div class="git-level-heading"><h2 id="labs-fundamentos">Fundamentos (01–04)</h2></div>
+            <ol start="1">
+                <li><a href="#fundamentos"><strong>Lab 01 · Fundamentos</strong><p>Comprueba qué snapshot se preparó.</p></a></li>
+                <li><a href="#configuracion"><strong>Lab 02 · Configuración</strong><p>Localiza el origen de la identidad.</p></a></li>
+                <li><a href="#historial"><strong>Lab 03 · Historial</strong><p>Relaciona padre y snapshot.</p></a></li>
+                <li><a href="#remotos"><strong>Lab 04 · Remotos</strong><p>Inspecciona un servidor bare sin internet.</p></a></li>
+            </ol>
+        </section>
+        <section data-lab-level="intermedio" aria-labelledby="labs-intermedio">
+            <div class="git-level-heading"><h2 id="labs-intermedio">Intermedio (05–08)</h2></div>
+            <ol start="5">
+                <li><a href="#ramas"><strong>Lab 05 · Ramas</strong><p>Compara una fusión explícita con avance directo.</p></a></li>
+                <li><a href="#conflictos"><strong>Lab 06 · Conflictos</strong><p>Inspecciona add/add antes de resolver.</p></a></li>
+                <li><a href="#recuperacion"><strong>Lab 07 · Recuperación</strong><p>Cancela una eliminación preparada conservando el archivo físico.</p></a></li>
+                <li><a href="#colaboracion"><strong>Lab 08 · Colaboración</strong><p>Compara trabajo concurrente en dos clones.</p></a></li>
+            </ol>
+        </section>
+        <section data-lab-level="avanzado" aria-labelledby="labs-avanzado">
+            <div class="git-level-heading"><h2 id="labs-avanzado">Avanzado (09–12)</h2></div>
+            <ol start="9">
+                <li><a href="#seguridad"><strong>Lab 09 · Seguridad</strong><p>Distingue exclusión y rastreo.</p></a></li>
+                <li><a href="#automatizacion"><strong>Lab 10 · Automatización</strong><p>Reproduce validaciones en una copia de práctica.</p></a></li>
+                <li><a href="#internos"><strong>Lab 11 · Internos</strong><p>Localiza árboles y blobs de un commit.</p></a></li>
+                <li><a href="#entrega"><strong>Lab 12 · Entrega</strong><p>Crea una etiqueta anotada en una carpeta temporal.</p></a></li>
+            </ol>
+        </section>
         </div>
-        <a class="jr-nav-link" href="../index.html">🔀 Git y GitHub</a>
-        <a class="jr-nav-link" href="../Documentacion/index.html">📘 Apuntes</a>
-        <a class="jr-nav-link" href="../Proyectos/index.html">🚀 Proyectos</a>
-        <a class="jr-nav-link primary" href="../../index.html">🏠 Portal Principal</a>
-      </div>
-    </nav>
-    <!-- La portada utiliza la jerarquía tipográfica de las presentaciones. -->
-    <header class="jr-hero">
-      <div class="academy-card-heading"><h1 class="academy-card-title">Centro de Laboratorios Git</h1><span class="academy-card-label">Laboratorios</span></div>
-      <p class="academy-card-description">Ejecuta un laboratorio por vez en una carpeta temporal nueva. Los ejemplos de terminal actúan sobre el directorio que tengas abierto.</p>
-      <nav class="lab-links" aria-label="Recursos del laboratorio">
-        <a class="jr-nav-link primary" href="#preparacion">Preparar mi entorno</a>
-        <a class="jr-nav-link" href="../Ejercicios/index.html">Continuar a la guía de ejercicios <span aria-hidden="true">→</span></a>
-        <a class="jr-nav-link" href="documentacion/01-guia-construccion.md">Guía del centro</a>
-      </nav>
-    </header>
-    <!-- Los enlaces por fragmento permiten saltar a cada actividad y volver al índice con el historial. -->
-    <nav class="jr-doc-slides lab-index" id="indice-practicas" aria-labelledby="titulo-practicas">
-      <div class="jr-slides-bar academy-card-heading"><h2 class="academy-card-title" id="titulo-practicas">Prácticas disponibles</h2><span class="academy-card-label" data-level="fundamentos">Índice</span></div>
-      <ul>
-        <li><a class="jr-nav-link" href="#fundamentos">Fundamentos</a></li>
-        <li><a class="jr-nav-link" href="#configuracion">Configuración</a></li>
-        <li><a class="jr-nav-link" href="#historial">Historial</a></li>
-        <li><a class="jr-nav-link" href="#remotos">Remotos</a></li>
-        <li><a class="jr-nav-link" href="#ramas">Ramas</a></li>
-        <li><a class="jr-nav-link" href="#conflictos">Conflictos</a></li>
-        <li><a class="jr-nav-link" href="#recuperacion">Recuperación</a></li>
-        <li><a class="jr-nav-link" href="#colaboracion">Colaboración</a></li>
-        <li><a class="jr-nav-link" href="#seguridad">Seguridad</a></li>
-        <li><a class="jr-nav-link" href="#automatizacion">Automatización</a></li>
-        <li><a class="jr-nav-link" href="#internos">Internos</a></li>
-        <li><a class="jr-nav-link" href="#entrega">Entrega</a></li>
-      </ul>
-    </nav>
+        <div class="jr-app-shell lab-page">
+          <nav class="lab-links" aria-label="Recursos del laboratorio">
+            <a class="jr-nav-link primary" href="#preparacion">Preparar mi entorno</a>
+            <a class="jr-nav-link" href="documentacion/01-guia-construccion.md">Guía del centro</a>
+          </nav>
     <section class="jr-card lab-step" id="preparacion">
       <h2 class="academy-card-title">Preparar una carpeta segura</h2>
       <h3>PowerShell</h3>
@@ -544,6 +551,7 @@
       <!-- Enlace directo al exhibidor de proyectos integradores del curso. -->
       <a class="jr-nav-link primary" href="../Proyectos/index.html">Continuar a Proyectos <span aria-hidden="true">→</span></a>
     </nav>
+        </div>
   </main>
   <!-- Este script usa los controles anteriores una vez creados en el documento. -->
   <script src="actividad.js"></script>
