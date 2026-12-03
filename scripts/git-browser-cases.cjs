@@ -673,6 +673,17 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         check('Git: proyecto ' + number + ' alinea título, encabezado y rúbrica',
             page().title.includes(number) && read('main h1').includes(number) &&
             Boolean(get('main a[href="rubrica.json"]')));
+        if (number === '09' || number === '10') {
+            const evidence = get('[data-project-evidence]'); // Comprueba el componente real de registro.
+            check('Git: proyecto ' + number + ' ofrece cuatro criterios y bitácora', evidence?.querySelectorAll('input[type=checkbox]').length === 4 && Boolean(evidence.querySelector('textarea')));
+            evidence.querySelector('input').checked = true;
+            evidence.querySelector('textarea').value = 'Salida ficticia de prueba';
+            evidence.querySelector('button[type=submit]').click();
+            check('Git: proyecto ' + number + ' guarda evidencias', evidence.querySelector('[role=status]').textContent.includes('Registro guardado'));
+            await go(course + 'Proyectos/' + link.getAttribute('href'));
+            check('Git: proyecto ' + number + ' recupera su evidencia', get('[data-project-evidence] input').checked && get('[data-project-evidence] textarea').value === 'Salida ficticia de prueba');
+            get('[data-project-evidence] button[type=reset]').click();
+        }
         await responsive('proyecto ' + number);
     }
     await go('index.html?filter=proyectos');
