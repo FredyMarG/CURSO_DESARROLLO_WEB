@@ -219,6 +219,32 @@
  * ==========================================================================
  */
 
+/* Navegación superior universal de actividades: independiente del catálogo de cada curso. */
+(() => {
+    'use strict'; // Evita asignaciones globales accidentales.
+    if (typeof window === 'undefined' || typeof document === 'undefined') return; // Compatible con las pruebas Node.
+    window.AcademyPracticeNavigation = Object.freeze({ // Expone un contrato único para los controladores de curso.
+        mount({ coursePrefix, repoPrefix, previous, following, documentation = 'Documentacion/index.html' }) { // Recibe los destinos ya resueltos por el catálogo.
+            if (typeof document.querySelector !== 'function') return; // Omite entornos sin DOM completo.
+            const menu = document.querySelector('[data-academy-practice-nav]'); // Localiza el punto de montaje.
+            if (!menu || menu.dataset.mounted) return; // Evita duplicados o cambios en vistas no migradas.
+            const routes = []; // Almacena destinos en orden de lectura.
+            if (previous) routes.push([coursePrefix + previous, '⬅ Anterior']); // Omite el extremo inicial.
+            routes.push([repoPrefix + 'index.html', '🏠 Portal principal'], [coursePrefix + 'index.html', '📚 Portal del curso'], [coursePrefix + documentation, '📘 Documentación'], [coursePrefix + 'Ejercicios/index.html', '🧩 Ejercicios'], [coursePrefix + 'Laboratorios/index.html', '🧪 Laboratorios']); // Orden aprobado.
+            if (following) routes.push([coursePrefix + following, 'Siguiente ➡']); // Omite el extremo final.
+            menu.classList.add('academy-practice-menu'); // Mantiene el contenedor común.
+            for (const [href, label] of routes) { // Recorre los destinos declarados.
+                const link = document.createElement('a'); // Usa navegación HTML nativa.
+                link.className = 'academy-pill-btn'; // Comparte la apariencia de los centros.
+                link.href = href; // Conserva rutas locales y parámetros de documentación.
+                link.textContent = label; // Inserta texto sin interpretar HTML.
+                menu.appendChild(link); // Mantiene el orden de navegación por teclado.
+            }
+            menu.dataset.mounted = 'true'; // Registra el montaje único.
+        }
+    });
+})();
+
 "use strict";
 
 (function () {
@@ -392,23 +418,10 @@
 
     body.appendChild(nav); // Inserta el HUD al final del cuerpo del documento.
 
-    // La barra superior utiliza la secuencia existente; no mantiene otro listado de actividades.
-    const practiceMenu = document.querySelector('[data-academy-practice-nav]'); // Activa el montaje solo en las vistas migradas.
-    if (practiceMenu) { // Conserva intactas las páginas que aún usan su navegación histórica.
-        const append = (href, label) => { // Construye un destino mediante el mismo creador de enlaces.
-            const link = makeLink(href, label); // Mantiene texto seguro y rutas relativas.
-            link.className = 'academy-pill-btn'; // Aplica la apariencia compartida de los centros.
-            practiceMenu.appendChild(link); // Respeta el orden de lectura y teclado.
-        };
-        practiceMenu.classList.add('academy-practice-menu'); // Conserva el contenedor de las actividades.
-        if (prev) append(coursePrefix + prev.route, '⬅ Anterior'); // Omite el extremo inicial si no existe.
-        append(repoPrefix + 'index.html', '🏠 Portal principal'); // Abre el portal general.
-        append(coursePrefix + 'index.html', '📚 Portal del curso'); // Abre el índice del curso.
-        append(coursePrefix + 'Documentacion/index.html', '📘 Documentación'); // Abre el centro de apuntes.
-        append(coursePrefix + 'Ejercicios/index.html', '🧩 Ejercicios'); // Abre el centro de ejercicios.
-        append(coursePrefix + 'Laboratorios/index.html', '🧪 Laboratorios'); // Abre el centro de laboratorios.
-        if (next) append(coursePrefix + next.route, 'Siguiente ➡'); // Omite el extremo final si no existe.
-    }
+    // La barra superior consume el constructor universal y la secuencia del curso.
+    window.AcademyPracticeNavigation.mount({ // Entrega rutas calculadas sin duplicar el catálogo.
+        coursePrefix, repoPrefix, previous: prev?.route, following: next?.route
+    }); // Monta únicamente las vistas declaradas.
 
 })();
 
