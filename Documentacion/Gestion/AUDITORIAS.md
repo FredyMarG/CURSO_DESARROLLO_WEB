@@ -1354,3 +1354,8 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 ### Reapertura visual y orden de prácticas HTML — 2026-12-02
 
 **Rol:** ChatGPT, IA auditora y ejecutora. El propietario detecta una vista de ejercicios/proyectos sin presentación adecuada y evaluaciones antes de ejercicios. En `portal.js`, los títulos sin número reciben posición 0 si no declaran `studyOrder`; las tres evaluaciones HTML carecían de ese campo. Se asignan posiciones 16–18, conservando ejercicios 01–15 y orden Git. Pendiente verificar CI y reproducir visualmente la vista denunciada; no se declara cierre integral. Las soluciones de HTML puro deben permanecer sin CSS educativo; distinguirlas de la interfaz de la academia.
+
+
+### Homologación estructural de la plantilla — 2026-12-02
+
+El propietario exige una única estructura reutilizable por tipo de vista, no solamente una hoja CSS común. Comparación directa de los índices de proyectos Git y HTML: HTML omitía `card`, `academy-card-heading`, `academy-card-title card-title`, `academy-card-label`, `academy-card-description` e icono en sus cuatro tarjetas. Se adopta el marcado aprobado de Git sin agregar CSS ni modificar soluciones educativas. Esta corrección puntual no certifica la centralización de todas las plantillas; queda pendiente eliminar duplicación estructural y verificar navegador/CI.
