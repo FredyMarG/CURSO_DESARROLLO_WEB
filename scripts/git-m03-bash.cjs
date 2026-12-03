@@ -115,7 +115,7 @@ for(const [id,name,folder,guideChecks,slideChecks] of remaining){
     if(id==='10'){
         // El log de bisect debe identificar el primer commit malo, no solo finalizar.
         g=after(g,'git bisect log','test "$(git rev-parse refs/bisect/bad)" = "$(git rev-parse main~1)"');
-        h=before(h,'git bisect bad && git bisect reset','test "$(cat estado.txt)" = ERROR');
+        h=after(h,'git bisect log','test "$(git rev-parse refs/bisect/bad)" = "$(git rev-parse main~1)"');
     }
     scenarios.push(['Guía M'+id,g],['Presentación M'+id,h]);
 }

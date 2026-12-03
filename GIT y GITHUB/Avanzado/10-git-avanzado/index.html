@@ -278,11 +278,12 @@ good=$(git rev-parse HEAD)
 printf "OK2\n" > estado.txt &amp;&amp; git commit -am "c2: ok"
 printf "ERROR\n" > estado.txt &amp;&amp; git commit -am "c3: fallo"
 printf "ERROR2\n" > estado.txt &amp;&amp; git commit -am "c4: sigue fallo"
-git bisect start HEAD "$good" &amp;&amp; cat estado.txt
-# El punto intermedio contiene OK2: márcalo como bueno.
-git bisect good &amp;&amp; cat estado.txt
-# El siguiente punto contiene ERROR: márcalo como malo.
-git bisect bad &amp;&amp; git bisect reset
+git bisect start HEAD "$good"
+# Clasifica según el contenido real, no según el orden de selección.
+git bisect run sh -c 'grep -Eq "^OK[0-9]*$" estado.txt; case $? in 0) exit 0 ;; 1) exit 1 ;; *) exit 125 ;; esac'
+git bisect log
+# El primer commit malo debe ser c3: fallo.
+git bisect reset
 git worktree add "$lab/hotfix-m10" -b hotfix &amp;&amp; git worktree list &amp;&amp; git worktree remove "$lab/hotfix-m10"</code></pre>
                 <p class="git-subnote">Resultado esperado: <code>git bisect reset</code> devuelve a <code>main</code> tras inspeccionar el commit candidato y <code>git worktree list</code> muestra ambos árboles antes de retirar <code>hotfix-m10</code>. Más detalles en <a href="../../Documentacion/index.html?doc=GIT%20AVANZADO.md">Apuntes: Git Avanzado</a> y el <a href="../../Laboratorios/index.html">Centro de Laboratorios Git</a>.</p>
             </div>
