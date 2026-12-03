@@ -9,10 +9,19 @@
 
 // Definimos el prefijo exclusivo y el nombre versionado de nuestra caché estática
 const CACHE_PREFIX = "sw-master-level-";
-const NOMBRE_CACHE = `${CACHE_PREFIX}v1`;
+const NOMBRE_CACHE = `${CACHE_PREFIX}v2`;
 
 // Listamos los recursos mínimos del App Shell a precargar en la instalación
-const RECURSOS_BASE = ["./", "./index.html", "./style.css", "./app.js"];
+const RECURSOS_BASE = [
+    "./", "./index.html", "./app.js", "./main.js", // Contenido y demostraciones del módulo.
+    "../../../RESOURCES%20COURSE/css/academy.css", // Plantilla visual única.
+    "../../../RESOURCES%20COURSE/config/courses.js", // Registro del itinerario.
+    "../../../RESOURCES%20COURSE/js/slides.js", // Motor compartido de diapositivas.
+    "../../../RESOURCES%20COURSE/js/markdown.js", // Lectura de apuntes.
+    "../../../RESOURCES%20COURSE/js/academy.js", // Controles y componentes comunes.
+    "../../../RESOURCES%20COURSE/assets/icons/js.svg", // Identidad visual de JavaScript.
+    "../../Documentacion/docs-data.js" // Apuntes disponibles sin conexión.
+];
 
 // 1. EVENTO INSTALL: Se dispara al registrar por primera vez o actualizar sw.js
 self.addEventListener("install", (event) => {
@@ -47,7 +56,7 @@ self.addEventListener("fetch", (event) => {
 
     // Respondemos desde caché si existe; de lo contrario consultamos la red
     event.respondWith(
-        caches.match(event.request).then((respuestaCache) => respuestaCache || fetch(event.request))
+        caches.open(NOMBRE_CACHE).then((cache) => cache.match(event.request)).then((respuestaCache) => respuestaCache || fetch(event.request))
     );
 });
 
