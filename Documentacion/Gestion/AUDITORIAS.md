@@ -2,7 +2,7 @@
 
 ## H-20261203-PED-M04 — Ramas e integración
 
-`5327d72`: precisión de guía, presentación y copia offline; CI #632 y despliegue #398 aprobados. `163499f`: seis ayudas específicas, simulador con avance rápido explícito, rechazo divergente y reinicio; CI #633 y despliegue #399 aprobados. `83cecd5`: laboratorio 05 compara estrategias desde la misma base, proyectos 13 y 14 verifican ascendencia y árboles, proyecto 01 precisa exclusiones, evaluación explica las respuestas M04. Se amplía el generador Bash existente con 12 escenarios de M04 y Fundamentos, incluyendo los seis ejercicios complementarios y el proyecto integrador 01. No se certifica M04 hasta comprobar la ejecución en ambas plataformas y el resto de CI.
+`5327d72`: precisión de guía, presentación y copia offline; CI #632 y despliegue #398 aprobados. `163499f`: seis ayudas específicas, simulador con avance rápido explícito, rechazo divergente y reinicio; CI #633 y despliegue #399 aprobados. `83cecd5`: laboratorio 05 compara estrategias desde la misma base, proyectos 13 y 14 verifican ascendencia y árboles, proyecto 01 precisa exclusiones, evaluación explica las respuestas M04. Se amplía el generador Bash existente con 12 escenarios de M04 y Fundamentos, incluyendo los seis ejercicios complementarios y el proyecto integrador 01. CI #635 detectó extracción incorrecta de guías con párrafo introductorio; `2a42669` corrigió la extracción y las aserciones. CI #636 aprobó Windows, Ubuntu y Chrome; despliegue #402 exitoso. Registros individuales: 17/17 escenarios en cada plataforma, incluidos los 12 nuevos y el proyecto integrador 01. M04 y Fundamentos cerrados. [CI #636](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47147142583).
 
 ## H-20261203-PED-M03 — Remotos y seguimiento
 

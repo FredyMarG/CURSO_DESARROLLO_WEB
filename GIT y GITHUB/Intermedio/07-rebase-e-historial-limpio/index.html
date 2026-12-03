@@ -245,18 +245,7 @@ git cherry-pick &lt;hash-del-commit&gt;</code></pre>
             </div>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Reaplica una rama privada sobre el avance de <code>main</code> con <code>git rebase</code> y observa los nuevos hashes en una <strong>carpeta temporal única</strong>:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
-$lab = Join-Path $env:TEMP ("lab-git-m07-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
-Set-Location $lab; git init -b main
-git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
-Set-Content base.txt "v1"; git add base.txt; git commit -m "chore: base"
-git switch -c feat/privada; Set-Content feat.txt "cambio"; git add feat.txt; git commit -m "feat: privada"
-git switch main; Set-Content hotfix.txt "parche"; git add hotfix.txt; git commit -m "fix: main"
-git switch feat/privada; git log --oneline -n 1; git rebase main
-git log --graph --oneline --all
-
-# Git Bash / Linux / macOS (carpeta única con mktemp)
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp)
 lab=$(mktemp -d -t lab-git-m07-XXXXXX)
 cd "$lab" &amp;&amp; git init -b main
 git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"

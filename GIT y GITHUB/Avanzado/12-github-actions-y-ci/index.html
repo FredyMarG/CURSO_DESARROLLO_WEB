@@ -263,15 +263,7 @@ jobs:
             </div>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Reproduce localmente el validador de enlaces del curso sobre una <strong>carpeta temporal única</strong> (requiere Node.js 22+) para observar el código de salida <code>1</code> al fallar y <code>0</code> al corregir:</p>
-                <pre class="code-box"><code># Windows PowerShell (desde la raíz del curso)
-$tmp = Join-Path $env:TEMP ("lab-ci-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $tmp -ErrorAction Stop | Out-Null
-Set-Content "$tmp\index.html" '&lt;a href="detalle.html"&gt;Detalle&lt;/a&gt;'
-node scripts/check-links.cjs --root $tmp; Write-Output "Codigo fallo: $LASTEXITCODE"
-Set-Content "$tmp\detalle.html" '&lt;p&gt;OK&lt;/p&gt;'
-node scripts/check-links.cjs --root $tmp; Write-Output "Codigo ok: $LASTEXITCODE"
-
-# Git Bash / Linux / macOS (desde la raíz del curso)
+                <pre class="code-box"><code># Git Bash (desde la raíz del curso)
 tmp=$(mktemp -d -t lab-ci-XXXXXX)
 printf '&lt;a href="detalle.html"&gt;Detalle&lt;/a&gt;\n' > "$tmp/index.html"
 node scripts/check-links.cjs --root "$tmp" || echo "Codigo fallo: $?"

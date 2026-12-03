@@ -4,7 +4,7 @@
 
 - [x] Corregir precisión de guía, presentación y documentación offline.
 - [x] Auditar y corregir simulador, ejercicios, laboratorio 05, proyectos 01, 13 y 14, y solucionario de evaluación (`163499f`, `83cecd5`).
-- [ ] Ejecutar bloques publicados en Bash Windows y Ubuntu; confirmar CI y cierre.
+- [x] Ejecutados 17 escenarios de M03 y M04 por plataforma en CI #636; despliegue #402 aprobado. M04 y Fundamentos cerrados sobre `2a42669`.
 
 ## H-20261203-PED-M03 — Validación de remotos
 

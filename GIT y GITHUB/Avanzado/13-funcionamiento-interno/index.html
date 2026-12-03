@@ -252,16 +252,7 @@ git hash-object a.txt</code></pre>
             </div>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Inspecciona <code>HEAD</code>, el árbol del commit y la deduplicación de <em>blobs</em> con comandos <em>plumbing</em> en una <strong>carpeta temporal única</strong>:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
-$lab = Join-Path $env:TEMP ("lab-git-m13-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
-Set-Location $lab; git init -b main
-git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
-Set-Content a.txt "mismo contenido"; Set-Content b.txt "mismo contenido"
-git add a.txt b.txt; git commit -m "chore: dos rutas, un blob"
-git symbolic-ref HEAD; git cat-file -t HEAD; git ls-tree HEAD
-
-# Git Bash / Linux / macOS (carpeta única con mktemp)
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp)
 lab=$(mktemp -d -t lab-git-m13-XXXXXX)
 cd "$lab" &amp;&amp; git init -b main
 git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"

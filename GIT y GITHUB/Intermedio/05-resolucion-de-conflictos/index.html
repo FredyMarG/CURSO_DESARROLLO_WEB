@@ -264,27 +264,15 @@ const titulo = "Curso Full Stack + Git";
             </div>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Provoca un conflicto real en una <strong>carpeta temporal única</strong>, inspecciona las etapas del índice y resuélvelo preservando ambas aportaciones:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
-$lab = Join-Path $env:TEMP ("lab-git-m05-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
-Set-Location $lab; git init -b main
-git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
-Set-Content config.txt "modo=base"; git add config.txt; git commit -m "chore: base"
-git switch -c feat/puerto; Set-Content config.txt "puerto=8080"; git commit -am "feat: puerto"
-git switch main; Set-Content config.txt "host=localhost"; git commit -am "fix: host"
-git merge feat/puerto
-git status -s; git ls-files --stage config.txt
-Set-Content config.txt "host=localhost`npuerto=8080"
-git add config.txt; git commit --no-edit; git log --oneline -n 3
-
-# Git Bash / Linux / macOS (carpeta única con mktemp)
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp)
 lab=$(mktemp -d -t lab-git-m05-XXXXXX)
 cd "$lab" &amp;&amp; git init -b main
 git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"
 printf "modo=base\n" > config.txt &amp;&amp; git add config.txt &amp;&amp; git commit -m "chore: base"
 git switch -c feat/puerto &amp;&amp; printf "puerto=8080\n" > config.txt &amp;&amp; git commit -am "feat: puerto"
 git switch main &amp;&amp; printf "host=localhost\n" > config.txt &amp;&amp; git commit -am "fix: host"
-git merge feat/puerto || true
+git merge feat/puerto
+# El conflicto es esperado; verifica las etapas antes de continuar.
 git status -s &amp;&amp; git ls-files --stage config.txt
 printf "host=localhost\npuerto=8080\n" > config.txt
 git add config.txt &amp;&amp; git commit --no-edit &amp;&amp; git log --oneline -n 3</code></pre>

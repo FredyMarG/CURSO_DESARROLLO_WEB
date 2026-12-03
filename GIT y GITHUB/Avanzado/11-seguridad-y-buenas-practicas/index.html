@@ -254,17 +254,7 @@ git tag -v v1.0.0</code></pre>
             </div>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Comprueba exclusión de un <code>.env</code> ficticio con <code>git check-ignore</code> y retiro del índice con <code>git rm --cached</code> en una <strong>carpeta temporal única</strong>:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
-$lab = Join-Path $env:TEMP ("lab-git-m11-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
-Set-Location $lab; git init -b main
-git config --local user.name "Estudiante"; git config --local user.email "est@ejemplo.local"
-Set-Content .env "TOKEN=FICTICIO_SIN_VALOR"; git add .env; git commit -m "oops: archivo temporal"
-Set-Content .gitignore ".env"; git add .gitignore; git check-ignore -v --no-index -- .env
-git rm --cached -- .env; git commit -m "chore: deja de rastrear .env"
-git status -s; git log --oneline -- .env
-
-# Git Bash / Linux / macOS (carpeta única con mktemp)
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp)
 lab=$(mktemp -d -t lab-git-m11-XXXXXX)
 cd "$lab" &amp;&amp; git init -b main
 git config --local user.name "Estudiante" &amp;&amp; git config --local user.email "est@ejemplo.local"

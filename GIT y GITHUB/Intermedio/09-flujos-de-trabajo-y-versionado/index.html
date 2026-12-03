@@ -267,17 +267,7 @@ git push origin v1.0.0</code></pre>
             </div>
             <div class="git-terminal-lab">
                 <p class="git-slide-intro">Crea etiquetas anotadas SemVer y verifica la publicación hacia un remoto <code>--bare</code> en una <strong>carpeta temporal única</strong>:</p>
-                <pre class="code-box"><code># Windows PowerShell (carpeta única con GUID)
-$lab = Join-Path $env:TEMP ("lab-git-m09-" + [guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Path $lab -ErrorAction Stop | Out-Null
-Set-Location $lab; git init --bare --initial-branch=main origin.git
-git clone origin.git repo; Set-Location "$lab\repo"
-git config --local user.name "Release"; git config --local user.email "rel@ejemplo.local"
-Set-Content CHANGELOG.md "## v1.0.0"; git add CHANGELOG.md; git commit -m "feat: primera version estable"
-git tag -a v1.0.0 -m "Entrega inicial v1.0.0"
-git push -u origin main; git push origin v1.0.0; git show v1.0.0 --stat
-
-# Git Bash / Linux / macOS (carpeta única con mktemp)
+                <pre class="code-box"><code># Git Bash (carpeta única con mktemp)
 lab=$(mktemp -d -t lab-git-m09-XXXXXX)
 cd "$lab" &amp;&amp; git init --bare --initial-branch=main origin.git &amp;&amp; git clone origin.git repo
 cd "$lab/repo" &amp;&amp; git config --local user.name "Release" &amp;&amp; git config --local user.email "rel@ejemplo.local"
