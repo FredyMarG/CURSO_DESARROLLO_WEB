@@ -305,7 +305,8 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         check('Git: anterior y siguiente del módulo ' + (index + 1),
             previousModule?.href === moduleDestinations[index - 1] &&
             nextModule?.href === moduleDestinations[index + 1] &&
-            moduleLinks.map(l => l.textContent.trim()).join('|') === expectedLabels.join('|') &&
+            moduleLinks.map(l => l.textContent.trim()).join('|') === [...expectedLabels.slice(0, index < moduleDestinations.length - 1 ? -1 : expectedLabels.length), 'Índice de proyectos', ...(index < moduleDestinations.length - 1 ? ['Siguiente ➡'] : [])].join('|') &&
+            moduleLinks.some(l => l.textContent.trim() === 'Índice de proyectos' && pathOf(l) === '/curso/' + course + 'Proyectos/index.html') &&
             topModuleLinks.map(l => l.textContent.trim()).join('|') === expectedLabels.join('|'));
         check('Git: presentación ' + (index + 1) + ' permite recorrer varias láminas de teoría', slides.length >= 2);
         for (const [step, slide] of slides.entries()) {

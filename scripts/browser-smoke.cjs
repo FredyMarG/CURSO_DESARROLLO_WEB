@@ -494,6 +494,26 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       const next = [...hud.querySelectorAll('a')].find(link => link.textContent.startsWith('Siguiente:'));
       if (next) await navigate(() => next.click());
     }
+    // Cambia la tecnología sobre la misma plantilla: comprueba el acento calculado, no solo el CSS escrito.
+    const themeBody = page().body;
+    const originalTech = themeBody.dataset.tech;
+    const themeDock = page().querySelector('.academy-hud');
+    const themeButton = themeDock.querySelector('a');
+    const themeGeometry = ['borderRadius', 'paddingTop', 'paddingLeft', 'gap', 'fontFamily'];
+    const originalGeometry = themeGeometry.map(key => browser().getComputedStyle(themeDock)[key]);
+    const themeBackgrounds = new Set();
+    for (const [technology, accent] of Object.entries({git:'#f05032',html:'#f97316',css:'#38bdf8',js:'#facc15',node:'#10b981'})) {
+      themeBody.dataset.tech = technology;
+      const dockStyle = browser().getComputedStyle(themeDock);
+      const buttonStyle = browser().getComputedStyle(themeButton);
+      themeBackgrounds.add(buttonStyle.backgroundImage);
+      check('Tema universal: barra y botón heredan ' + technology,
+        dockStyle.getPropertyValue('--academy-accent').trim() === accent &&
+        buttonStyle.getPropertyValue('--academy-accent').trim() === accent &&
+        themeGeometry.every((key, index) => dockStyle[key] === originalGeometry[index]));
+    }
+    check('Tema universal: cinco fondos de botón derivados del acento', themeBackgrounds.size === 5);
+    themeBody.dataset.tech = originalTech;
     const practiceIndex = [...page().querySelectorAll('.academy-hud a')]
       .find(link => link.textContent === 'Índice del curso');
     await navigate(() => practiceIndex.click());
