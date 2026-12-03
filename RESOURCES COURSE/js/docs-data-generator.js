@@ -24,12 +24,26 @@ if (!fs.existsSync(apuntesDir)) {
   process.exit(1);
 }
 
-// Lee todos los archivos .md en orden alfabético y construye el mapa JSON
-const mdFiles = fs.readdirSync(apuntesDir).filter(f => f.toLowerCase().endsWith('.md')).sort();
-const contentMap = {};
+// Recorre también las carpetas de nivel, manteniendo las claves históricas por nombre de archivo.
+function collectMarkdown(directory) {
+  // Recupera las entradas con su tipo para distinguir archivos y subcarpetas.
+  const entries = fs.readdirSync(directory, { withFileTypes: true });
+  // Recorre únicamente carpetas y archivos Markdown, sin seguir enlaces simbólicos.
+  return entries.flatMap(entry => {
+    const target = path.join(directory, entry.name); // Construye la ruta física del recurso.
+    if (entry.isDirectory()) return collectMarkdown(target); // Desciende a cada nivel.
+    return entry.isFile() && entry.name.toLowerCase().endsWith('.md') ? [target] : []; // Conserva solo apuntes.
+  });
+}
+
+// Ordena las rutas relativas para que el paquete sea reproducible.
+const mdFiles = collectMarkdown(apuntesDir).sort();
+const contentMap = {}; // Conserva las claves utilizadas por los lectores existentes.
 
 for (const file of mdFiles) {
-  contentMap[file] = fs.readFileSync(path.join(apuntesDir, file), 'utf8');
+  const key = path.basename(file); // La clave coincide con docFile en el registro.
+  if (Object.hasOwn(contentMap, key)) throw new Error(`Nombre de apunte duplicado: ${key}`); // Evita sobreescrituras silenciosas.
+  contentMap[key] = fs.readFileSync(file, 'utf8'); // Integra el contenido real del archivo.
 }
 
 const manifestPath = path.join(docsRoot, 'docs-manifest.json');

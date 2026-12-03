@@ -318,3 +318,25 @@ test('JavaScript: los módulos homologados comparten estructura, tema, icono y c
         assert.match(html, /class="quiz-question"/);
     }
 });
+
+// Verifica que el generador conserva apuntes organizados en subcarpetas.
+test('el generador Markdown integra los niveles sin sobreescribir nombres', () => {
+    const os = require('node:os'); // Prepara un espacio temporal aislado.
+    const child = require('node:child_process'); // Ejecuta el generador real.
+    const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'academy-docs-'));
+    try {
+        const notes = path.join(temp, 'apuntes');
+        fs.mkdirSync(path.join(notes, 'Fundamentos'), {recursive:true});
+        fs.mkdirSync(path.join(notes, 'Avanzado'), {recursive:true});
+        fs.writeFileSync(path.join(notes, 'Fundamentos', 'UNO.md'), '# Uno');
+        fs.writeFileSync(path.join(notes, 'Avanzado', 'DOS.md'), '# Dos');
+        const generator = path.join(root, 'RESOURCES COURSE/js/docs-data-generator.js');
+        child.execFileSync(process.execPath, [generator, temp]);
+        const context = {window:{}};
+        vm.runInNewContext(read(path.join(temp,'docs-data.js')), context);
+        assert.equal(context.window.DOCS_CONTENT['UNO.md'], '# Uno');
+        assert.equal(context.window.DOCS_CONTENT['DOS.md'], '# Dos');
+        fs.writeFileSync(path.join(notes, 'Avanzado', 'UNO.md'), '# Duplicado');
+        assert.throws(() => child.execFileSync(process.execPath, [generator, temp], {stdio:'pipe'}));
+    } finally { fs.rmSync(temp, {recursive:true,force:true}); }
+});
