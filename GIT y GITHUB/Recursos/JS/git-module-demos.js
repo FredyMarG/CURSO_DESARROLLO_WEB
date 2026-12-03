@@ -246,6 +246,19 @@
         byId('brCommitFeat').onclick = () => createOn(feature(), 'ui.txt', 'Cambio en feature');
         // El segundo control introduce una modificación en main para que ambas ramas puedan divergir.
         byId('brCommitMain').onclick = () => createOn(run(repo, ['git switch main']), 'principal.txt', 'Cambio en main');
+        // Permite predecir y comprobar un avance rápido sin integrar automáticamente una divergencia.
+        const fastForward = byId('brFastForward');
+        if (fastForward) fastForward.onclick = () => {
+            // Vuelve a main y aplica la estrategia explícita, conservando las puntas si se rechaza.
+            const result = run(repo, ['git switch main', 'git merge --ff-only feat/ui']);
+            repo = result.state; // Conserva el estado alcanzado, incluso si el merge no fue posible.
+            show(result.message); // Anuncia el resultado en la región accesible.
+        };
+        const reset = byId('brReset');
+        if (reset) reset.onclick = () => {
+            repo = base(); // Recupera únicamente el escenario simulado, no el progreso del estudiante.
+            show('Escenario reiniciado. Crea una rama y predice la integración.');
+        };
         byId('brMerge').onclick = () => {
             // Regresa a main antes de integrar la rama para que la fusión mueva la referencia prevista.
             const result = run(repo, ['git switch main', 'git merge feat/ui']);

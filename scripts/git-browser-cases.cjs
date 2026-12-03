@@ -445,7 +445,14 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
 
     await go(course + 'Fundamentos/04-ramas-y-merge/index.html');
     click('#brCommitFeat');
+    click('#brFastForward');
+    check('Git M04: avance rápido conserva el commit y su padre', /HEAD: main → c002/.test(read('#brOut')) && /Padres de HEAD: c001\n/.test(read('#brOut')));
+    click('#brReset');
+    click('#brCommitFeat');
     click('#brCommitMain');
+    const branchRefs = read('#brOut').split('\n').slice(0, 4).join('\n');
+    click('#brFastForward');
+    check('Git M04: rechazo de avance rápido conserva ambas puntas', read('#brOut').includes('no hay avance rápido') && read('#brOut').split('\n').slice(0, 4).join('\n') === branchRefs);
     click('#brMerge');
     check('Git: la demostración de ramas conserva los dos padres', /Padres de HEAD: c003, c002/.test(read('#brOut')));
 
