@@ -1694,3 +1694,8 @@ Se migran dos proyectos al motor común, sin nuevos archivos. Nativo: nivel Inte
 ## 2026-12-03 · Tarjeta 3D y portada scroll
 
 Se migran dos proyectos existentes sin archivos nuevos; se sustituyen los HUD, fuentes e imágenes remotas de perfiles, y las reglas globales. Tarjeta 3D: casillas explícitas, caras dimensionadas por Grid, visibilidad de la cara activa y movimiento reducido. Portada: se reemplaza el cálculo JS global de scroll por animation-timeline local con respaldo estático; se conserva world.png. Se registra nivel avanzado y secuencia 08/09. El GIF de fondo queda sin referencia en esta página; no se elimina hasta verificar otros consumidores. CI y pruebas de interacción pendientes.
+
+
+## 2026-12-03 · Homologación de índice CSS y consolidación documental inicial
+
+Se adopta el patrón HTML para ruta, diagnóstico, navegación de niveles, evaluación por nivel, matriz y alcance de prácticas. Se conservan enlaces y claves de progreso. M11/M12 incorporan el contenido técnico útil de FLEXBOX.md/GRID.md, corregido y ampliado con cálculos, ejemplos comentados, analogías, errores y referencia. Se sincroniza el paquete offline. Los apuntes históricos se mantienen temporalmente hasta verificar referencias y completar la consolidación de todo el material; no se eliminan aún. Las 30 hojas CSS locales requieren análisis de consumidores antes de retirar estilos de interfaz y preservar demostraciones educativas. CI pendiente.

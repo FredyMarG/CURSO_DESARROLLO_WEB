@@ -13,6 +13,8 @@
     <script src="../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <body class="course-page" data-tech="css" data-course-id="css">
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
     <main class="academy-portal-main">
         <header class="course-surface">
             <div class="academy-topbar">
@@ -28,17 +30,41 @@
                 </nav>
             </div>
             <div class="academy-hero">
-                <div class="academy-card-heading"><h1 class="academy-card-title">CSS</h1><span class="academy-card-label">Índice</span></div>
+                <div class="academy-card-heading"><h1 class="academy-card-title">CSS3: estilos y maquetación adaptable</h1><span class="academy-card-label" data-level="fundamentos">Índice</span></div>
                 <p class="academy-hero-lead academy-card-description">Estilos, cascada, Flexbox, Grid, diseño responsive, animaciones y Design Systems. Aprovecha el proyecto final de HTML para continuar el portafolio.</p>
-                <a id="courseResumeLink" class="academy-resume-btn" href="Fundamentos/01. Inicio/index.html" hidden>▶ Continuar donde lo dejaste</a>
+                <p><a class="git-resume-btn" id="courseResumeLink" href="Fundamentos/01. Inicio/index.html" hidden>Continuar el último módulo</a></p>
             </div>
         </header>
 
         <!-- Itinerario oficial de 24 módulos (MATRIZ_PEDAGOGICA_CSS.md), en reconstrucción progresiva tras HTML. -->
+        <section class="course-surface" aria-labelledby="ruta-css">
+            <h2 id="ruta-css">Ruta de aprendizaje</h2>
+            <ul class="academy-route-grid">
+                <li><strong>Fundamentos · 01–07.</strong> Conecta hojas, selecciona elementos, interpreta la cascada, calcula cajas y aplica color, tipografía y decoración.</li>
+                <li><strong>Intermedio · 08–14.</strong> Controla flujo, posicionamiento, estados, Flexbox, Grid, formularios y diseño adaptable.</li>
+                <li><strong>Avanzado · 15–24.</strong> Aplica funciones, transformaciones, animaciones, filtros, consultas de contenedor, arquitectura, sistemas de diseño, calidad y publicación.</li>
+            </ul>
+            <p>Continúa desde el curso HTML. Las prácticas se realizan localmente sin JavaScript de aplicación; las consultas externas y la publicación requieren red cuando corresponda.</p>
+            <details><summary>Diagnóstico rápido para elegir por dónde empezar</summary>
+                <details><summary>¿Por qué no siempre gana el selector más específico?</summary><p>La cascada compara origen, importancia y capas antes que especificidad. <a href="Fundamentos/03-cascada-especificidad-herencia/index.html">Módulo 03</a>.</p></details>
+                <details><summary>¿Qué distingue Flexbox y Grid?</summary><p>Flexbox distribuye elementos por líneas; Grid coordina pistas de filas y columnas. <a href="Intermedio/11-flexbox/index.html">Módulo 11</a> y <a href="Intermedio/12-grid/index.html">Módulo 12</a>.</p></details>
+                <details><summary>¿Cómo comprobar que un componente es adaptable?</summary><p>Prueba anchos estrechos y amplios, zoom, texto largo, teclado y ausencia de contenido perdido. <a href="Intermedio/14-responsive-design/index.html">Módulo 14</a>.</p></details>
+            </details>
+        </section>
         <section class="course-surface" aria-labelledby="modulos-css">
-            <h2 id="modulos-css">Módulos del curso</h2>
+            <div class="academy-topbar">
+                <h2 id="modulos-css">Módulos del curso</h2>
+                <nav class="academy-pill-nav" aria-label="Elegir nivel">
+                    <a class="academy-pill-btn" href="#nivel-fundamentos">Fundamentos (01–07)</a>
+                    <a class="academy-pill-btn" href="#nivel-intermedio">Intermedio (08–14)</a>
+                    <a class="academy-pill-btn" href="#nivel-avanzado">Avanzado (15–24)</a>
+                </nav>
+            </div>
 
-            <div class="academy-level-heading"><h3>Fundamentos</h3></div>
+            <div class="git-level-heading">
+                <h3 id="nivel-fundamentos">Fundamentos</h3>
+                <a class="academy-pill-btn" href="Evaluaciones/fundamentos.html">Evaluar Fundamentos</a>
+            </div>
             <ol class="course-module-grid" start="1">
                 <li data-tech="css"><a href="Fundamentos/01. Inicio/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">01. Introducción a CSS</strong><span class="course-level academy-card-label" data-level="fundamentos">Fundamentos</span></div><p class="academy-card-description">Sintaxis, reglas, vinculación, DevTools y estilos del navegador</p><small data-course-progress="CSS/Fundamentos/01. Inicio/index.html">Consultar presentación</small></a></li>
                 <li data-tech="css"><a href="Fundamentos/02-selectores-y-combinadores/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">02. Selectores y combinadores</strong><span class="course-level academy-card-label" data-level="fundamentos">Fundamentos</span></div><p class="academy-card-description">Tipo, clase, ID, atributo, descendiente, hijo y hermanos</p><small data-course-progress="CSS/Fundamentos/02-selectores-y-combinadores/index.html">Consultar presentación</small></a></li>
@@ -49,7 +75,10 @@
                 <li data-tech="css"><a href="Fundamentos/07-fondos-bordes-y-sombras/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">07. Fondos, bordes y sombras</strong><span class="course-level academy-card-label" data-level="fundamentos">Fundamentos</span></div><p class="academy-card-description">Background, gradientes, border-radius, box-shadow y text-shadow</p><small data-course-progress="CSS/Fundamentos/07-fondos-bordes-y-sombras/index.html">Consultar presentación</small></a></li>
             </ol>
 
-            <div class="academy-level-heading"><h3>Intermedio</h3></div>
+            <div class="git-level-heading">
+                <h3 id="nivel-intermedio">Intermedio</h3>
+                <a class="academy-pill-btn" href="Evaluaciones/intermedio.html">Evaluar Intermedio</a>
+            </div>
             <ol class="course-module-grid" start="8">
                 <li data-tech="css"><a href="Intermedio/08-flujo-y-display/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">08. Flujo y Display</strong><span class="course-level academy-card-label" data-level="intermedio">Intermedio</span></div><p class="academy-card-description">Block, inline, inline-block, none, visibility, float/clear, overflow y tamaños intrínsecos</p><small data-course-progress="CSS/Intermedio/08-flujo-y-display/index.html">Consultar presentación</small></a></li>
                 <li data-tech="css"><a href="Intermedio/09-posicionamiento/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">09. Posicionamiento</strong><span class="course-level academy-card-label" data-level="intermedio">Intermedio</span></div><p class="academy-card-description">Static, relative, absolute, fixed, sticky, containing block, z-index y stacking context</p><small data-course-progress="CSS/Intermedio/09-posicionamiento/index.html">Consultar presentación</small></a></li>
@@ -60,7 +89,10 @@
                 <li data-tech="css"><a href="Intermedio/14-responsive-design/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">14. Responsive Design</strong><span class="course-level academy-card-label" data-level="intermedio">Intermedio</span></div><p class="academy-card-description">Mobile first, media queries, breakpoints por contenido, imágenes fluidas y object-fit</p><small data-course-progress="CSS/Intermedio/14-responsive-design/index.html">Consultar presentación</small></a></li>
             </ol>
 
-            <div class="academy-level-heading"><h3>Avanzado</h3></div>
+            <div class="git-level-heading">
+                <h3 id="nivel-avanzado">Avanzado</h3>
+                <a class="academy-pill-btn" href="Evaluaciones/avanzado.html">Evaluar Avanzado</a>
+            </div>
             <ol class="course-module-grid" start="15">
                 <li data-tech="css"><a href="Avanzado/15-variables-y-funciones-css/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">15. Variables y funciones CSS</strong><span class="course-level academy-card-label" data-level="avanzado">Avanzado</span></div><p class="academy-card-description">Custom properties, fallback, alcance, calc(), min(), max(), clamp() y @property</p><small data-course-progress="CSS/Avanzado/15-variables-y-funciones-css/index.html">Consultar presentación</small></a></li>
                 <li data-tech="css"><a href="Avanzado/16-transformaciones/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">16. Transformaciones</strong><span class="course-level academy-card-label" data-level="avanzado">Avanzado</span></div><p class="academy-card-description">Translate, rotate, scale, skew, transform-origin, 3D y perspective</p><small data-course-progress="CSS/Avanzado/16-transformaciones/index.html">Consultar presentación</small></a></li>
@@ -77,7 +109,7 @@
 
         <!-- Material previo conservado y accesible durante la redistribución curricular. -->
         <section class="course-surface" aria-labelledby="material-css-previo">
-            <div class="academy-topbar"><h2 id="material-css-previo">Material previo conservado (7 carpetas)</h2></div>
+            <div class="academy-topbar"><h2 id="material-css-previo">Material complementario en revisión</h2></div>
             <ol class="course-module-grid">
                 <li data-tech="css"><a href="Fundamentos/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">CSS Básico (previo)</strong><span class="course-level academy-card-label" data-level="fundamentos">Fundamentos</span></div><p class="academy-card-description">Selectores, colores, unidades, modelo de caja y tipografía</p><small>Abrir material conservado</small></a></li>
                 <li data-tech="css"><a href="Intermedio/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">CSS Avanzado (previo)</strong><span class="course-level academy-card-label" data-level="intermedio">Intermedio</span></div><p class="academy-card-description">Especificidad, pseudoclases, flujo y posicionamiento</p><small>Abrir material conservado</small></a></li>
@@ -87,6 +119,53 @@
                 <li data-tech="css"><a href="Avanzado/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Funciones Avanzadas (previo)</strong><span class="course-level academy-card-label" data-level="avanzado">Avanzado</span></div><p class="academy-card-description">calc(), clamp(), variables y :has()</p><small>Abrir material conservado</small></a></li>
                 <li data-tech="css"><a href="Intermedio/10.%20Responsive%20Design/index.html"><div class="academy-card-heading"><strong class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Responsive Design (previo)</strong><span class="course-level academy-card-label" data-level="intermedio">Intermedio</span></div><p class="academy-card-description">Media queries, container queries y multimedia adaptable</p><small>Abrir material conservado</small></a></li>
             </ol>
+        </section>
+        <section class="course-surface" aria-labelledby="matriz-css">
+            <h2 id="matriz-css">Matriz de competencias</h2>
+            <div class="git-competency-grid">
+                <article class="git-competency-card">
+                    <div class="academy-card-heading"><h3 class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Sintaxis, selección y cascada</h3><span class="academy-card-label" data-level="fundamentos">Fundamentos</span></div>
+                    <div class="git-competency-group"><h4>Competencia</h4><p>Conectar, seleccionar e inspeccionar estilos; explicar conflictos antes de corregirlos.</p></div>
+                    <div class="git-competency-group"><h4>Módulos</h4><ul><li><a href="Fundamentos/01. Inicio/index.html">Comenzar bloque</a></li><li><a href="Fundamentos/03-cascada-especificidad-herencia/index.html">Último módulo del bloque</a></li></ul></div>
+                    <div class="git-competency-group git-competency-actions"><h4>Práctica y evaluación</h4><ul><li><a class="academy-pill-btn" href="Ejercicios/index.html">Ejercicios</a></li><li><a class="academy-pill-btn" href="Laboratorios/index.html">Laboratorios</a></li><li><a class="academy-pill-btn" href="Proyectos/index.html">Proyectos</a></li><li><a class="academy-pill-btn" href="Evaluaciones/fundamentos.html">Evaluación Fundamentos</a></li></ul></div>
+                </article>
+                <article class="git-competency-card">
+                    <div class="academy-card-heading"><h3 class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Color, tipografía y cajas</h3><span class="academy-card-label" data-level="fundamentos">Fundamentos</span></div>
+                    <div class="git-competency-group"><h4>Competencia</h4><p>Calcular tamaños y crear componentes legibles, con contraste y espaciado.</p></div>
+                    <div class="git-competency-group"><h4>Módulos</h4><ul><li><a href="Fundamentos/04-colores-y-unidades/index.html">Comenzar bloque</a></li><li><a href="Fundamentos/07-fondos-bordes-y-sombras/index.html">Último módulo del bloque</a></li></ul></div>
+                    <div class="git-competency-group git-competency-actions"><h4>Práctica y evaluación</h4><ul><li><a class="academy-pill-btn" href="Ejercicios/index.html">Ejercicios</a></li><li><a class="academy-pill-btn" href="Laboratorios/index.html">Laboratorios</a></li><li><a class="academy-pill-btn" href="Proyectos/index.html">Proyectos</a></li><li><a class="academy-pill-btn" href="Evaluaciones/fundamentos.html">Evaluación Fundamentos</a></li></ul></div>
+                </article>
+                <article class="git-competency-card">
+                    <div class="academy-card-heading"><h3 class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Flujo y distribución</h3><span class="academy-card-label" data-level="intermedio">Intermedio</span></div>
+                    <div class="git-competency-group"><h4>Competencia</h4><p>Elegir flujo, posicionamiento, Flexbox o Grid según la estructura.</p></div>
+                    <div class="git-competency-group"><h4>Módulos</h4><ul><li><a href="Intermedio/08-flujo-y-display/index.html">Comenzar bloque</a></li><li><a href="Intermedio/12-grid/index.html">Último módulo del bloque</a></li></ul></div>
+                    <div class="git-competency-group git-competency-actions"><h4>Práctica y evaluación</h4><ul><li><a class="academy-pill-btn" href="Ejercicios/index.html">Ejercicios</a></li><li><a class="academy-pill-btn" href="Laboratorios/index.html">Laboratorios</a></li><li><a class="academy-pill-btn" href="Proyectos/index.html">Proyectos</a></li><li><a class="academy-pill-btn" href="Evaluaciones/intermedio.html">Evaluación Intermedio</a></li></ul></div>
+                </article>
+                <article class="git-competency-card">
+                    <div class="academy-card-heading"><h3 class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Formularios y diseño adaptable</h3><span class="academy-card-label" data-level="intermedio">Intermedio</span></div>
+                    <div class="git-competency-group"><h4>Competencia</h4><p>Mantener controles nativos, foco visible y distribución adaptable.</p></div>
+                    <div class="git-competency-group"><h4>Módulos</h4><ul><li><a href="Intermedio/13-estilos-de-formularios/index.html">Comenzar bloque</a></li><li><a href="Intermedio/14-responsive-design/index.html">Último módulo del bloque</a></li></ul></div>
+                    <div class="git-competency-group git-competency-actions"><h4>Práctica y evaluación</h4><ul><li><a class="academy-pill-btn" href="Ejercicios/index.html">Ejercicios</a></li><li><a class="academy-pill-btn" href="Laboratorios/index.html">Laboratorios</a></li><li><a class="academy-pill-btn" href="Proyectos/index.html">Proyectos</a></li><li><a class="academy-pill-btn" href="Evaluaciones/intermedio.html">Evaluación Intermedio</a></li></ul></div>
+                </article>
+                <article class="git-competency-card">
+                    <div class="academy-card-heading"><h3 class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Funciones, efectos y CSS moderno</h3><span class="academy-card-label" data-level="avanzado">Avanzado</span></div>
+                    <div class="git-competency-group"><h4>Competencia</h4><p>Crear variantes, efectos y mejoras progresivas con respaldo.</p></div>
+                    <div class="git-competency-group"><h4>Módulos</h4><ul><li><a href="Avanzado/15-variables-y-funciones-css/index.html">Comenzar bloque</a></li><li><a href="Avanzado/20-css-moderno/index.html">Último módulo del bloque</a></li></ul></div>
+                    <div class="git-competency-group git-competency-actions"><h4>Práctica y evaluación</h4><ul><li><a class="academy-pill-btn" href="Ejercicios/index.html">Ejercicios</a></li><li><a class="academy-pill-btn" href="Laboratorios/index.html">Laboratorios</a></li><li><a class="academy-pill-btn" href="Proyectos/index.html">Proyectos</a></li><li><a class="academy-pill-btn" href="Evaluaciones/avanzado.html">Evaluación Avanzado</a></li></ul></div>
+                </article>
+                <article class="git-competency-card">
+                    <div class="academy-card-heading"><h3 class="academy-card-title"><img class="academy-card-icon" src="../RESOURCES%20COURSE/assets/icons/css3.svg" alt="" width="16" height="16">Arquitectura, calidad y publicación</h3><span class="academy-card-label" data-level="avanzado">Avanzado</span></div>
+                    <div class="git-competency-group"><h4>Competencia</h4><p>Centralizar tokens, verificar componentes y preparar un despliegue reproducible.</p></div>
+                    <div class="git-competency-group"><h4>Módulos</h4><ul><li><a href="Avanzado/21-arquitectura-css/index.html">Comenzar bloque</a></li><li><a href="Avanzado/24-publicacion-web/index.html">Último módulo del bloque</a></li></ul></div>
+                    <div class="git-competency-group git-competency-actions"><h4>Práctica y evaluación</h4><ul><li><a class="academy-pill-btn" href="Ejercicios/index.html">Ejercicios</a></li><li><a class="academy-pill-btn" href="Laboratorios/index.html">Laboratorios</a></li><li><a class="academy-pill-btn" href="Proyectos/index.html">Proyectos</a></li><li><a class="academy-pill-btn" href="Evaluaciones/avanzado.html">Evaluación Avanzado</a></li></ul></div>
+                </article>
+            </div>
+        </section>
+        <section class="git-practice" aria-labelledby="alcance-css">
+            <h2 id="alcance-css">Alcance de las prácticas</h2>
+            <p>El código de cada demostración enseña CSS; los estilos de navegación, tarjetas, fondos y controles pertenecen a la plantilla compartida. Los simuladores no sustituyen la creación de archivos propios ni la comprobación en DevTools.</p>
+            <p>Realiza los ejercicios y laboratorios, conserva evidencias y completa los proyectos del nivel antes de avanzar. JavaScript de aplicación se estudia después de CSS.</p>
+            <div class="academy-project-actions"><a class="academy-pill-btn" href="Laboratorios/index.html">Laboratorios</a><a class="academy-pill-btn" href="Proyectos/index.html">Exhibición de proyectos</a><a class="academy-pill-btn" href="Evaluaciones/index.html">Evaluaciones</a></div>
         </section>
     </main>
 </body>

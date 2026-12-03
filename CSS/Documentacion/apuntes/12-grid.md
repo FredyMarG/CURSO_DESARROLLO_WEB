@@ -18,6 +18,68 @@ grid-column y grid-row indican líneas; grid-template-areas nombra regiones rect
 ### Alineación y subgrid
 justify-items y align-items alinean elementos dentro de sus áreas. subgrid permite heredar pistas del grid padre en el eje correspondiente; usa un diseño básico como respaldo si no está disponible.
 
+## Objetivos y criterios de dominio
+- Distingue celda, línea, pista, área y cuadrícula implícita.
+- Elige tamaños de pistas y explica cómo se distribuye el espacio.
+- Construye un diseño con áreas nombradas y conserva el orden del documento.
+
+## Analogía y diagrama
+Grid se parece a una hoja cuadriculada donde puedes definir el ancho de cada columna y el alto de cada fila.
+
+```text
+          línea 1     línea 2     línea 3
+fila 1    [       A       ][     B     ]
+fila 2    [       C       ][     D     ]
+          ← pista columna → 
+```
+
+## Tamaños y colocación
+| Concepto | Explicación |
+| --- | --- |
+| auto | Tamaño calculado a partir de contenido, espacio y alineación. |
+| fr | Factor flexible del espacio disponible tras tamaños no flexibles y gaps. |
+| repeat(3, 1fr) | Tres pistas explícitas de factor igual; sus mínimos pueden ser diferentes. |
+| minmax(0, 1fr) | Permite reducir una pista hasta cero y repartir espacio. |
+| auto-fill | Crea tantas pistas como quepan; conserva las vacías. |
+| auto-fit | Colapsa las pistas repetidas vacías tras colocar ítems. |
+| grid-column: 1 / span 2 | Ocupa dos pistas desde la línea uno. |
+| grid-auto-rows | Dimensiona filas implícitas. |
+| grid-auto-flow: dense | Intenta rellenar huecos; puede cambiar el orden visual respecto al DOM. |
+
+## Cálculo razonado
+Una cuadrícula de 720px con columnas 200px 1fr 2fr y gap de 20px deja 480px para las pistas flexibles: 160 y 320px, si los mínimos no obligan a ampliar las pistas. En contenido largo, minmax(0,1fr) evita que la pista imponga su mínimo automático; también debes decidir cómo envolver o desplazar el contenido.
+
+## Áreas nombradas y diseño móvil
+```css
+.page-layout {
+  display: grid; /* Activa filas y columnas. */
+  grid-template-columns: minmax(0, 1fr); /* Comienza con una columna adaptable. */
+  grid-template-areas: "header" "nav" "main" "aside" "footer"; /* Mantiene la lectura lógica. */
+  gap: 1rem; /* Separa las regiones. */
+}
+.page-layout > header { grid-area: header; } /* Asigna la cabecera. */
+.page-layout > nav { grid-area: nav; } /* Asigna la navegación. */
+.page-layout > main { grid-area: main; } /* Asigna el contenido principal. */
+.page-layout > aside { grid-area: aside; } /* Asigna información complementaria. */
+.page-layout > footer { grid-area: footer; } /* Asigna el pie. */
+@media (min-width: 60rem) {
+  .page-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); /* Divide espacio en tres pistas. */
+    grid-template-areas: "header header header" "nav main aside" "footer footer footer"; /* Dibuja regiones rectangulares. */
+  }
+}
+```
+Las áreas deben ser rectangulares; un punto representa una celda sin nombre. El HTML debe seguir siendo legible sin estilos. Compara este patrón con el proyecto Holy Grail.
+
+## Alineación y subgrid
+justify-items y align-items alinean elementos dentro de su área en los ejes en línea y de bloque. place-items combina ambos. justify-content y align-content distribuyen las pistas cuando sobra espacio. place-self cambia la alineación de un ítem. Subgrid reutiliza las pistas del padre en el eje declarado, no copia arbitrariamente toda la cuadrícula; por ejemplo, una tarjeta que abarca tres filas puede alinear su encabezado, descripción y acción con tarjetas vecinas mediante grid-template-rows:subgrid.
+
+## DevTools, errores y buenas prácticas
+Activa la superposición Grid, muestra líneas, áreas y tamaños. Compara pistas explícitas e implícitas al añadir elementos. No uses auto-repeat con una pista flexible sin tamaño fijo válido; utiliza un mínimo acotado como minmax(min(100%, 16rem),1fr). Evita alturas fijas que corten texto y dense en secuencias cuyo orden sea significativo. Grid y Flexbox se complementan: estructura bidimensional y distribución interna.
+
+## Hoja de trucos
+Contenedor: grid-template-columns/rows, grid-template-areas, gap, grid-auto-flow, grid-auto-rows, place-items. Ítem: grid-column, grid-row, grid-area, place-self. Adaptación: repeat, minmax, auto-fit, auto-fill y subgrid.
+
 ## Laboratorio paso a paso
 1. Crea un HTML válido con lang, meta viewport y una hoja CSS externa vinculada.
 2. Dentro de body, añade el fragmento de práctica. Los elementos se eligen por su significado; class permite seleccionar sin alterar la semántica.
