@@ -7303,7 +7303,7 @@
         font-family: ui-monospace, monospace; /* Distingue el código y las rutas de las consignas. */
     }
 
-    [data-html-quiz-actions]:where(&, & *) {
+    :is([data-html-quiz-actions], [data-css-quiz-actions]):where(&, & *) {
         margin-top: 16px; /* Separa las acciones de la última consigna. */
     }
 
