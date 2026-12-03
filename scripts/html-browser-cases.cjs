@@ -102,6 +102,9 @@ module.exports = async function visitHtml({ go, page, browser, frame, check, wai
     // Comprueba el mismo contrato que utiliza el centro de Git.
     const labHeader = page().querySelector('[data-academy-lab-header]');
     const labNav = [...labHeader.querySelectorAll('[data-academy-lab-nav] a')];
+    // La marca del curso debe ser un recurso SVG local, no un emoji de libros.
+    const coursePortalMark = labNav.find(link => link.textContent.trim() === 'Portal del curso')?.querySelector('img');
+    check('HTML: Portal del curso utiliza la marca tecnológica local', Boolean(coursePortalMark && coursePortalMark.src.endsWith('/assets/icons/html5.svg') && coursePortalMark.complete && coursePortalMark.naturalWidth > 0));
     check('HTML: cabecera y navegación universales del centro',
         labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|🧪 Laboratorios' &&
         page().querySelector('[data-academy-lab-index]').dataset.mounted === 'true' &&
