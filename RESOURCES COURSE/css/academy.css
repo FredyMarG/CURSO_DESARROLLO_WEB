@@ -14448,3 +14448,40 @@ html:root:root body:is(.git-exercise-ui, .academy-practice-ui, .hc-practice-ui) 
         --academy-content-gutter: 16px; /* Mantiene el mismo margen móvil en todas las tecnologías. */
     }
 }
+
+/* Fondo universal: referencia Git, con la misma intensidad y geometría en todos los cursos. */
+html:root:root body:is([data-tech], [data-git-module]) {
+    --academy-accent: var(--tech-accent, #f05032); /* Selecciona el color propio de la tecnología. */
+    --academy-light: var(--tech-accent-2, #fb923c); /* Conserva el tono luminoso de su familia cromática. */
+    --academy-surface: color-mix(in srgb, var(--academy-light) 6%, #10141d); /* Usa la misma mezcla de superficie que Git. */
+    --academy-grid-color: color-mix(in srgb, var(--academy-light) 29%, transparent); /* Iguala la intensidad de las líneas. */
+    --academy-glow-color: color-mix(in srgb, var(--academy-light) 38%, #0b1019); /* Iguala la intensidad del halo. */
+    --academy-edge: color-mix(in srgb, var(--academy-light) 32%, #171a24); /* Conserva el contorno temático uniforme. */
+    background-color: #0b1019 !important; /* Fija una base común de luminosidad. */
+    background-image: linear-gradient(180deg, transparent, rgba(11, 16, 25, .62)), linear-gradient(90deg, var(--academy-grid-color) 1px, transparent 1px), linear-gradient(0deg, var(--academy-grid-color) 1px, transparent 1px), radial-gradient(ellipse at var(--academy-glow-x, 24%) 20%, var(--academy-glow-color), #0b1019 85%) !important; /* Conserva el patrón aprobado de Git. */
+    background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100% !important; /* Fija las dimensiones de la cuadrícula. */
+    background-attachment: fixed !important; /* Mantiene el fondo durante el desplazamiento. */
+    animation: academy-ambient-drift 36s ease-in-out infinite alternate; /* Iguala el movimiento ambiental. */
+}
+html:root:root body:is([data-tech], [data-git-module]) > :is(.bg-grid-pattern, .bg-glow, .glow, .glow-1, .glow-2) {
+    display: none !important; /* Impide superponer halos históricos con intensidades diferentes. */
+}
+html:root:root body.jr-unified:is([data-tech], [data-git-module]) :is(.jr-top-nav, .jr-hero, .jr-doc-slides) {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--academy-light) 5%, var(--academy-surface)), var(--academy-surface)) !important; /* Extiende el degradado aprobado de Git a las demás tecnologías. */
+    border-color: var(--academy-edge) !important; /* Usa el mismo contraste del contorno. */
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .25); /* Reproduce la profundidad del panel de referencia. */
+}
+html:root:root body.jr-unified:is([data-tech], [data-git-module]) :is(.jr-doc-slide, .jr-md-panel) {
+    background: var(--academy-surface) !important; /* Iguala el fondo de la teoría y documentación integrada. */
+    border-color: var(--academy-edge) !important; /* Conserva el borde del tema. */
+}
+html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .academy-practice-header, .git-exercise-header, .academy-card-panel, .git-practice > section, .git-practice > form) {
+    background: var(--academy-surface) !important; /* Igual luminosidad en los paneles principales de aprendizaje. */
+    border-color: var(--academy-edge) !important; /* Aplica el contorno común sin alterar estados de evaluación. */
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root:root body:is([data-tech], [data-git-module]) {
+        animation: none; /* Desactiva el movimiento cuando lo solicita el usuario. */
+        --academy-glow-x: 50%; /* Centra la luz ambiental en modo estático. */
+    }
+}
