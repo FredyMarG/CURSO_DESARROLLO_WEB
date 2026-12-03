@@ -646,3 +646,8 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 - [ ] Confirmar visualmente el diseño inferior publicado con el propietario.
 - Pendientes pedagógicos de HTML (incluidos quizzes M06–M15) y verificaciones de exhibidores se conservan para su resolución durante el avance; no se consideran aprobados por esta auditoría.
 - Refactorizaciones internas sin error demostrado quedan aplazadas. No se amplía el estándar ni se declara equivalencia integral de todas las vistas.
+
+
+## 2026-12-03 · Ampliación M02
+
+Se crean cinco prácticas complementarias (07A–07E), dos proyectos locales (P09–P10) con guía y rúbrica, y se integran en catálogo, exhibición, secuencias y documentación. Se conserva numeración histórica. Pendientes: validar CI, ejecutar prácticas reales, completar fase progresiva de P01 y evaluación de M02. No declarar cierre anticipado.
