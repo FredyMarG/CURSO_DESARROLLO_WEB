@@ -1608,3 +1608,42 @@
 })();
 
 
+
+
+/* Centro universal de laboratorios: presentación común de las prácticas declaradas. */
+(() => {
+    'use strict'; // Evita variables globales accidentales.
+    if (typeof document === 'undefined') return; // Permite las pruebas Node.
+    function mountLaboratoryCenter() { // Comparte el montaje entre cursos.
+        const source = document.querySelector('[data-academy-lab-index]'); // Localiza el índice declarativo.
+        const header = document.querySelector('[data-academy-lab-header]'); // Localiza la portada.
+        const nav = header?.querySelector('[data-academy-lab-nav]'); // Localiza la navegación.
+        if (!source || !nav || source.dataset.mounted) return; // Evita montajes incompletos o repetidos.
+        const routes = [['../../index.html', '🏠 Portal principal'], ['../index.html', '📚 Portal del curso'], ['../Documentacion/index.html', '📘 Documentación'], ['../Ejercicios/index.html', '🧩 Ejercicios'], ['../Laboratorios/index.html', '🧪 Laboratorios']]; // Orden universal y rutas offline.
+        nav.className = 'academy-pill-nav'; // Aplica el componente de navegación compartido.
+        nav.setAttribute('aria-label', 'Navegación del curso'); // Nombra la región accesible.
+        for (const [href, label] of routes) { // Recorre los destinos en orden.
+            const link = document.createElement('a'); // Crea un enlace nativo.
+            link.className = 'academy-pill-btn'; // Reutiliza el estilo de botón.
+            link.href = href; // Resuelve la ruta relativa.
+            link.textContent = label; // Evita interpretar HTML.
+            nav.appendChild(link); // Conserva el orden declarado.
+        }
+        for (const group of source.querySelectorAll('[data-lab-level]')) { // Homologa los niveles.
+            group.classList.add('course-surface'); // Aplica el panel existente.
+            const list = group.querySelector('ol'); // Conserva la numeración semántica.
+            if (!list) continue; // Omite grupos vacíos.
+            list.classList.add('course-module-grid'); // Reutiliza la rejilla.
+            for (const link of list.querySelectorAll('li > a')) { // Presenta las tarjetas declaradas.
+                const label = document.createElement('span'); // Construye la etiqueta.
+                label.className = 'course-level'; // Reutiliza el estilo existente.
+                label.dataset.level = group.dataset.labLevel; // Selecciona el nivel.
+                label.textContent = group.dataset.labLevel.charAt(0).toUpperCase() + group.dataset.labLevel.slice(1); // Capitaliza el nombre.
+                link.querySelector('strong')?.after(label); // Sitúa la etiqueta después del título.
+            }
+        }
+        source.dataset.mounted = 'true'; // Registra el montaje.
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountLaboratoryCenter, { once: true }); // Espera el documento.
+    else mountLaboratoryCenter(); // Monta si el documento está listo.
+})();
