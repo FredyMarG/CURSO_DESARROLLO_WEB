@@ -631,6 +631,15 @@
         "variant": "Comprueba las reglas y el índice antes y después de confirmar."
     }
 });
+    // M03: diagnóstico de seguimiento, configuración y publicación sin sobrescritura.
+    cases["13"].fields.push(
+        ["Comando que lista las direcciones de origin", "text", "git remote -v"],
+        ["Comando que muestra la rama de seguimiento", "text", "git branch -vv"],
+        ["Publica main y establece seguimiento", "text", "git push -u origin main", "git push --set-upstream origin main"],
+        ["Tras fetch, ¿qué ocurre con HEAD local?", "select", "Permanece igual", "Avanza automáticamente", "Se elimina"],
+        ["Si las dos puntas tienen commits exclusivos", "select", "Conservar ambas puntas y estudiar la integración", "Forzar push", "Borrar la copia local"]
+    ); // Evalúa los conceptos de M03 antes de las fusiones avanzadas.
+    cases["13"].solution += " remote -v permite comprobar la dirección; branch -vv muestra seguimiento; push -u lo establece. Fetch no mueve HEAD. Si diverge, conserva ambas puntas y continúa en M04.";
     // Asocia el caso integrador a final, que es el identificador de la página y de su progreso persistido.
     cases.final = {
         // Ofrece una orientación breve antes de mostrar la respuesta completa.
