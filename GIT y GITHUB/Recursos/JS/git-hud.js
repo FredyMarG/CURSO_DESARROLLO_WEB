@@ -159,6 +159,20 @@
         // Object.keys obtiene los símbolos admitidos y find devuelve el primero situado al inicio o final de la etiqueta, o undefined si no existe.
         const symbol = Object.keys(navIcons).find(key => label.startsWith(key + ' ') || label.endsWith(' ' + key));
         if (!symbol) { element.textContent = label; return; } // Conserva etiquetas que no tienen símbolo.
+        const clean = label.replace(symbol, '').trim(); // Conserva el nombre de destino.
+        if (symbol === '🚀' || symbol === '🧪') {
+            // Usa máscara CSS para que tanto Proyectos como Laboratorios hereden el color llamativo del tema en la barra inferior.
+            const mark = document.createElement('span');
+            mark.className = 'academy-lab-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            if (mark.style && typeof mark.style.setProperty === 'function') {
+                const baseHref = (typeof window !== 'undefined' && window.location && window.location.href) ? window.location.href : 'http://localhost/curso/';
+                const iconUrl = new URL('RESOURCES%20COURSE/assets/icons/ui-' + navIcons[symbol] + '.svg', new URL(toPortalRoot, baseHref)).href;
+                mark.style.setProperty('--academy-lab-mask', `url("${iconUrl}")`);
+            }
+            element.append(mark, document.createTextNode(clean));
+            return;
+        }
         const icon = document.createElement('img'); // Crea un icono decorativo sin HTML dinámico.
         // Reutiliza el tamaño y alineación de los iconos definidos por la hoja de navegación.
         icon.className = 'course-nav-icon';
@@ -166,7 +180,6 @@
         icon.alt = ''; // La etiqueta visible ya comunica el propósito del enlace.
         // Excluye la imagen decorativa del árbol accesible: el texto contiguo ya nombra el destino.
         icon.setAttribute('aria-hidden', 'true');
-        const clean = label.replace(symbol, '').trim(); // Conserva el nombre de destino.
         if (symbol === '➡') element.append(document.createTextNode(clean), icon); // Flecha siguiente al final.
         else element.append(icon, document.createTextNode(clean)); // Resto de iconos antes del texto.
     };
