@@ -196,22 +196,13 @@
     const titleEl = document.createElement('span');
     // La clase separa visualmente el nombre de la actividad de los enlaces de navegación.
     titleEl.className = 'ej-hud-title';
-    // El icono es decorativo porque el nombre de la actividad ya aparece a su lado.
-    const techMark = document.createElement('img');
-    techMark.className = 'course-nav-icon course-tech-mark'; // Comparte tamaño y alineación con los otros iconos del HUD.
-    // Reconoce contenidos de colaboración en GitHub por su etiqueta; el resto de actividades usan el rombo de Git.
+    // Conserva el favicon contextual, independiente del título de la barra.
     const tabIconName = /github|pull.requests?/i.test(current?.label || '') ? 'github' : 'git';
-    // Resuelve el SVG desde la raíz del portal y codifica los espacios para que funcione también desde disco.
-    const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg');
-    techMark.src = localIcon; // Carga directamente el archivo del curso, sin petición externa ni espera de un fallo de red.
-    techMark.alt = ''; // El texto contiguo ya explica el significado de la marca.
-    // Reutiliza el favicon declarado por el HTML, o crea uno en head si esta actividad carece de él.
-    const tabLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' });
-    tabLink.type = 'image/svg+xml'; // Actualiza el tipo si el favicon que reemplazamos usaba otro formato.
-    tabLink.href = localIcon; // Comparte el archivo con el HUD para que las dos marcas coincidan.
-    techMark.setAttribute('aria-hidden', 'true'); // Oculta el icono del árbol accesible y deja el nombre de la actividad.
-    // Un nodo de texto evita interpretar el nombre como HTML y admite páginas sin registro mediante document.title.
-    titleEl.append(techMark, document.createTextNode(current ? current.label : document.title));
+    const localIcon = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/' + tabIconName + '.svg'); // Resuelve el recurso local.
+    const tabLink = document.querySelector('link[rel~="icon"]') || Object.assign(document.head.appendChild(document.createElement('link')), { rel: 'icon' }); // Recupera o crea el favicon.
+    tabLink.type = 'image/svg+xml'; // Identifica el formato del recurso.
+    tabLink.href = localIcon; // Conserva la marca en la pestaña del navegador.
+    titleEl.textContent = current ? current.label : document.title; // Muestra únicamente el nombre de la actividad.
     // Coloca primero el nombre de la actividad para dar contexto a los enlaces siguientes.
     hud.appendChild(titleEl);
 
