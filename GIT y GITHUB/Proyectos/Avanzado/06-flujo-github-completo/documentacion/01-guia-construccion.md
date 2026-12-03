@@ -1,4 +1,4 @@
-# Proyecto 06 · Flujo GitHub Completo (Guía Completa)
+# Proyecto 12 · Flujo GitHub Completo (Guía Completa)
 
 > **Nivel:** Avanzado (cierre integrador tras completar los Módulos 01–12)  
 > **Duración estimada:** 75 min  

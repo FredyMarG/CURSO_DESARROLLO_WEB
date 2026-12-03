@@ -1,4 +1,4 @@
-# Proyecto 14 · Laboratorio de integración de versiones
+# Proyecto 07 · Laboratorio de integración de versiones
 
 **Nivel:** Fundamentos · módulo 04. **Prerrequisitos:** Módulos 01–04. **Terminal:** Git Bash. Sin conexión ni programación.
 

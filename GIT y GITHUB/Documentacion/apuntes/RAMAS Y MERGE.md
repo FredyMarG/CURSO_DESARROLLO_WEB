@@ -207,7 +207,7 @@ git status --short --branch
 - [Documentación oficial de `git-branch`](https://git-scm.com/docs/git-branch)
 - [Documentación oficial de `git-switch`](https://git-scm.com/docs/git-switch)
 - [Documentación oficial de `git-merge`](https://git-scm.com/docs/git-merge)
-- Práctica de este módulo: [Ejercicio 06 — Comparación de versiones](../../Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html). Tras el Módulo 05, retoma el tema en [Ejercicio 08 — Estrategias de Merge](../../Ejercicios/Intermedio/07-estrategias-de-merge/index.html).
+- Práctica de este módulo: [Ejercicio 06 — Comparación de versiones](../../Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html). Tras el Módulo 05, retoma el tema en [Ejercicio 07 — Estrategias de Merge](../../Ejercicios/Intermedio/07-estrategias-de-merge/index.html).
 
 ## Ampliación de dominio: Predicción de grafos
 
@@ -256,5 +256,5 @@ En un repositorio temporal crea una rama sin upstream con un commit propio. Regr
 - [06E. Integración de ramas divergentes](../../Ejercicios/Fundamentos/37-integracion-divergente/index.html)
 - [06F. Eliminación segura de ramas](../../Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html)
 
-- [Proyecto 13 · Gestor de ramas de desarrollo](../../Proyectos/Fundamentos/13-gestor-de-ramas/index.html)
-- [Proyecto 14 · Laboratorio de integración de versiones](../../Proyectos/Fundamentos/14-integracion-de-versiones/index.html)
+- [Proyecto 06 · Gestor de ramas de desarrollo](../../Proyectos/Fundamentos/13-gestor-de-ramas/index.html)
+- [Proyecto 07 · Laboratorio de integración de versiones](../../Proyectos/Fundamentos/14-integracion-de-versiones/index.html)

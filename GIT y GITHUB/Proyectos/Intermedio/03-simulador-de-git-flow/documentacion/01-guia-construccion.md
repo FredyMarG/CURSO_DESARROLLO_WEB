@@ -1,4 +1,4 @@
-# Proyecto 03 · Simulador de Git Flow (Guía Completa)
+# Proyecto 09 · Simulador de Git Flow (Guía Completa)
 
 > **Nivel:** Intermedio (tras completar el Módulo 09: Flujos de trabajo y versionado)  
 > **Duración estimada:** 60 min  

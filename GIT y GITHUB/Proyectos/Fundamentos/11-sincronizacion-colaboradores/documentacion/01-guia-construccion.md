@@ -1,4 +1,4 @@
-# Proyecto 11 · Sincronización entre colaboradores
+# Proyecto 04 · Sincronización entre colaboradores
 
 **Prerrequisitos:** Módulos 01–03. **Terminal:** Git Bash. **Modalidad:** offline. Sin programación.
 

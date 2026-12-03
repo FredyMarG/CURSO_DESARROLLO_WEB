@@ -1,4 +1,4 @@
-# Proyecto 09 · Sistema de documentación versionada
+# Proyecto 02 · Sistema de documentación versionada
 
 **Nivel:** Fundamentos, después de M02. **Terminal:** Git Bash. **Modalidad:** offline, sin programación.
 

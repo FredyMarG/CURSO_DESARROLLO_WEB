@@ -1,4 +1,4 @@
-# Proyecto 10 · Auditoría de un repositorio desorganizado
+# Proyecto 03 · Auditoría de un repositorio desorganizado
 
 **Nivel:** Fundamentos, después de M02. **Terminal:** Git Bash. **Modalidad:** offline, sin programación.
 

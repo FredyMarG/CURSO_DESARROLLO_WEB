@@ -180,7 +180,7 @@ git rev-parse 'v1.1.1^{commit}'
 
 - [Especificación oficial de SemVer 2.0.0](https://semver.org/spec/v2.0.0.html)
 - [Documentación oficial de `git-tag`](https://git-scm.com/docs/git-tag)
-- Prácticas integradoras asociadas: [Proyecto 03 — Simulador de Git Flow](../../Proyectos/Intermedio/03-simulador-de-git-flow/index.html) y [Proyecto 06 — Flujo GitHub Completo](../../Proyectos/Avanzado/06-flujo-github-completo/index.html)
+- Prácticas integradoras asociadas: [Proyecto 09 — Simulador de Git Flow](../../Proyectos/Intermedio/03-simulador-de-git-flow/index.html) y [Proyecto 12 — Flujo GitHub Completo](../../Proyectos/Avanzado/06-flujo-github-completo/index.html)
 
 ## Ampliación de dominio: Versionar con criterio
 

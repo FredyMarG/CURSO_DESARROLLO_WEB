@@ -1,4 +1,4 @@
-# Proyecto 05 · Git Rescue Center (Guía Completa)
+# Proyecto 11 · Git Rescue Center (Guía Completa)
 
 > **Nivel:** Avanzado (tras completar los Módulos 06 y 10: Deshacer cambios, Stash, Reflog, Bisect y Worktree)  
 > **Duración estimada:** 60 min  

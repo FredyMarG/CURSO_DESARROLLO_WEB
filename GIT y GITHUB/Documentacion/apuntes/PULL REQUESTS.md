@@ -178,7 +178,7 @@ En tu repositorio real de práctica en GitHub (sin requerir conocimientos de pro
 
 - [Documentación oficial de GitHub — About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 - [Documentación oficial de GitHub — Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
-- Práctica interactiva asociada: [Proyecto 04 — GitHub Team Collaboration Studio](../../Proyectos/Intermedio/04-github-team-collaboration-studio/index.html)
+- Práctica interactiva asociada: [Proyecto 10 — GitHub Team Collaboration Studio](../../Proyectos/Intermedio/04-github-team-collaboration-studio/index.html)
 
 ## Ampliación de dominio: Revisión profesional
 

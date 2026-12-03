@@ -176,7 +176,7 @@ git worktree remove "$lab/wt-hotfix"
 - [Documentación oficial de `git-bisect`](https://git-scm.com/docs/git-bisect)
 - [Documentación oficial de `git-worktree`](https://git-scm.com/docs/git-worktree)
 - [Documentación oficial de `gitsubmodules`](https://git-scm.com/docs/gitsubmodules)
-- Práctica interactiva asociada: [Ejercicio 17 — Cherry-pick y Git Bisect](../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html)
+- Práctica interactiva asociada: [Ejercicio 16 — Cherry-pick y Git Bisect](../../Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html)
 
 ## Ampliación de dominio: Investigación de regresiones
 
