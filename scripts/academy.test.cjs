@@ -219,3 +219,14 @@ test('proyectos: orden curricular y numeración visible consecutiva',()=>{
         }
     }
 });
+
+// Impide reintroducir la navegación histórica paralela del curso CSS.
+test('CSS no depende de los HUD locales retirados', () => {
+    const cssRoot = path.join(root, 'CSS'); // Examina todos los recursos del curso.
+    const retired = ["CSS/Ejercicios/html-ejercicios-hud.css","CSS/Ejercicios/html-ejercicios-hud.js","CSS/Proyectos/ejercicios-hud.css","CSS/Proyectos/ejercicios-hud.js"]; // Conserva la lista exacta de archivos retirados.
+    for (const file of retired) assert.equal(fs.existsSync(path.join(root, file)), false, file); // No admite copias antiguas.
+    for (const file of fs.readdirSync(cssRoot, { recursive: true })) {
+        if (!/\.(html|js|css)$/i.test(file)) continue; // Examina solo recursos ejecutables o visuales.
+        assert.doesNotMatch(read(path.join(cssRoot, file)), /(?:html-)?ejercicios-hud\.(?:css|js)/i, file); // Detecta dependencias obsoletas.
+    }
+});
