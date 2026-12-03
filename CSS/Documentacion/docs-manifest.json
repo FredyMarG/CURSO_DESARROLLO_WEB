@@ -1,37 +1,57 @@
 [
   {
+    "file": "01-introduccion-css.md",
+    "title": "01. Introducción a CSS",
+    "module": "../Fundamentos/01.%20Inicio/index.html"
+  },
+  {
+    "file": "02-selectores-y-combinadores.md",
+    "title": "02. Selectores y combinadores",
+    "module": "../Fundamentos/02-selectores-y-combinadores/index.html"
+  },
+  {
+    "file": "03-cascada-especificidad-herencia.md",
+    "title": "03. Cascada, especificidad y herencia",
+    "module": "../Fundamentos/03-cascada-especificidad-herencia/index.html"
+  },
+  {
+    "file": "04-colores-y-unidades.md",
+    "title": "04. Colores y unidades",
+    "module": "../Fundamentos/04-colores-y-unidades/index.html"
+  },
+  {
     "file": "CSS.md",
-    "title": "01. Fundamentos de CSS",
-    "module": "../03.%20CSS%20BASICO/index.html"
+    "title": "Material complementario: Fundamentos de CSS",
+    "module": "../Fundamentos/index.html"
   },
   {
     "file": "FLEXBOX.md",
-    "title": "02. Flexbox",
-    "module": "../06.%20Flexbox/index.html"
+    "title": "Material complementario: Flexbox",
+    "module": "../Intermedio/06.%20Flexbox/index.html"
   },
   {
     "file": "GRID.md",
-    "title": "03. CSS Grid",
-    "module": "../07.%20Grid/index.html"
+    "title": "Material complementario: CSS Grid",
+    "module": "../Intermedio/07.%20Grid/index.html"
   },
   {
     "file": "RESPONSIVE.md",
-    "title": "04. Diseño Responsive",
-    "module": "../10.%20Responsive%20Design/index.html"
+    "title": "Material complementario: Diseño Responsive",
+    "module": "../Intermedio/10.%20Responsive%20Design/index.html"
   },
   {
     "file": "ANIMACIONES.md",
-    "title": "05. Animaciones CSS",
-    "module": "../08.%20Animaciones/index.html"
+    "title": "Material complementario: Animaciones CSS",
+    "module": "../Avanzado/01.%20Animaciones/animaciones.html"
   },
   {
     "file": "FUNCIONES_AVANZADAS.md",
-    "title": "06. Funciones Avanzadas CSS",
-    "module": "../09.%20Funciones%20Avanzadas/index.html"
+    "title": "Material complementario: Funciones Avanzadas CSS",
+    "module": "../Avanzado/index.html"
   },
   {
     "file": "HOSTING.md",
-    "title": "07. Publicación y Hosting",
+    "title": "Material complementario: Publicación y Hosting",
     "module": "../index.html"
   }
 ]
