@@ -339,3 +339,21 @@ En una carpeta temporal nueva de Git Bash, inicializa main con identidad local f
 4. **Solución razonada:** antes del segundo commit README.md aparece como MM, .gitignore como A, borrador.txt como ?? y temporal.log como !!. Después, README.md queda como modificación sin preparar, el borrador sigue sin rastrear y el registro permanece ignorado. El segundo commit incluye solo README.md preparado y .gitignore. Aprueba cuando puedes reproducir y explicar cada estado.
 
 Este reto prepara la fase local del [Proyecto 01](../../Proyectos/Fundamentos/01-repositorio-personal/index.html), que se completa después de M04.
+
+
+## 15. Prácticas complementarias de M02
+
+Realiza estas actividades después de los fundamentos locales, antes de la evaluación de nivel. Los identificadores 07A–07E conservan la numeración histórica del curso.
+
+- [07A. Interpretación de estados](../../Ejercicios/Fundamentos/23-interpretacion-de-estados/index.html): Predice y reproduce estados combinados.
+- [07B. Construcción de commits atómicos](../../Ejercicios/Fundamentos/24-commits-atomicos/index.html): Separa modificaciones según su propósito.
+- [07C. Inspección de instantáneas](../../Ejercicios/Fundamentos/25-inspeccion-de-instantaneas/index.html): Contrasta disco, índice y HEAD.
+- [07D. Diagnóstico de un repositorio desordenado](../../Ejercicios/Fundamentos/26-repositorio-desordenado/index.html): Organiza cambios sin perder información.
+- [07E. Auditoría de archivos rastreados](../../Ejercicios/Fundamentos/27-auditoria-de-rastreo/index.html): Corrige exclusiones y comprueba el historial.
+
+### Proyectos de aplicación local
+
+- [09. Sistema de documentación versionada](../../Proyectos/Fundamentos/09-documentacion-versionada/index.html): Construye un manual con commits atómicos y borradores excluidos.
+- [10. Auditoría de un repositorio desorganizado](../../Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html): Inspecciona cambios mezclados y entrega solo los autorizados.
+
+Estos proyectos no necesitan remotos ni ramas adicionales. P01 se completa después de M04.
