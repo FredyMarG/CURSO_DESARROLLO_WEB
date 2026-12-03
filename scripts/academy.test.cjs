@@ -301,3 +301,20 @@ test('JavaScript conecta los 57 módulos y todos los apuntes locales al lector',
     assert.match(reader, /data-academy-view="documentation"/);
     assert.match(reader, /data-tech="js"/);
 });
+
+test('JavaScript: los módulos homologados comparten estructura, tema, icono y controles', () => {
+    const context = {window:{}};
+    vm.runInNewContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), context);
+    const modules = context.window.ACADEMY_PORTAL_REGISTRY.resources.filter(item => item.courseId === 'js' && item.kind === 'module');
+    for (const item of modules.filter(item => [1,2,3,4,6,9].includes(item.studyOrder))) {
+        const html = read(path.join(root,item.href));
+        assert.match(html, /data-academy-view="modulo-template"/);
+        assert.match(html, /data-tech="js"/);
+        assert.match(html, /assets\/icons\/js\.svg/);
+        assert.equal([...html.matchAll(/<link[^>]+rel="stylesheet"/g)].length,1);
+        assert.doesNotMatch(html, /course-polish|junior-theme|href="style\.css"/);
+        assert.match(html, /data-academy-slide-controls/);
+        assert.match(html, /data-lab="true"/);
+        assert.match(html, /class="quiz-question"/);
+    }
+});
