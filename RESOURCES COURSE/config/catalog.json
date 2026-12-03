@@ -1982,5 +1982,117 @@
     "duration": "45 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-01",
+    "title": "01. Box Model y Especificidad CSS",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html",
+    "topics": [
+      "css",
+      "Box Model y Especificidad CSS"
+    ],
+    "prerequisites": [],
+    "difficulty": "Básico",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-02",
+    "title": "02. Position y Z-Index",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Intermedio/05. Position y Z-Index/index.html",
+    "topics": [
+      "css",
+      "Position y Z-Index"
+    ],
+    "prerequisites": [],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-03",
+    "title": "03. Reto Flexbox y Grid",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html",
+    "topics": [
+      "css",
+      "Reto Flexbox y Grid"
+    ],
+    "prerequisites": [],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-04",
+    "title": "04. Responsive Media y Clamp",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html",
+    "topics": [
+      "css",
+      "Responsive Media y Clamp"
+    ],
+    "prerequisites": [],
+    "difficulty": "Intermedio",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-05",
+    "title": "05. Variables CSS y Modo Oscuro",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html",
+    "topics": [
+      "css",
+      "Variables CSS y Modo Oscuro"
+    ],
+    "prerequisites": [],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-06",
+    "title": "06. Transiciones y Keyframes",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html",
+    "topics": [
+      "css",
+      "Transiciones y Keyframes"
+    ],
+    "prerequisites": [],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-07",
+    "title": "07. Container Queries y :has()",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html",
+    "topics": [
+      "css",
+      "Container Queries y :has()"
+    ],
+    "prerequisites": [],
+    "difficulty": "Avanzado",
+    "duration": "20 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]

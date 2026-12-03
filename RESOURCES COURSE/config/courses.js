@@ -3,6 +3,13 @@
 (function () {
 // Inventario de recursos activos; conserva rutas y claves históricas de progreso.
 const resources = [
+  {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"01. Box Model y Especificidad CSS","tag":"Fundamentos","desc":"Compara dimensiones de cajas y especificidad.","href":"CSS/Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"02. Position y Z-Index","tag":"Intermedio","desc":"Experimenta con posicionamiento y capas.","href":"CSS/Ejercicios/Intermedio/05. Position y Z-Index/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"03. Reto Flexbox y Grid","tag":"Intermedio","desc":"Resuelve retos de maquetación flexible y cuadrículas.","href":"CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"04. Responsive Media y Clamp","tag":"Intermedio","desc":"Simula anchos y tipografía adaptable.","href":"CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"05. Variables CSS y Modo Oscuro","tag":"Avanzado","desc":"Modifica propiedades personalizadas y temas.","href":"CSS/Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"06. Transiciones y Keyframes","tag":"Avanzado","desc":"Compara curvas de animación.","href":"CSS/Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html"},
+  {"courseId":"css","icons":["css3.svg"],"cat":"ejercicios","title":"07. Container Queries y :has()","tag":"Avanzado","desc":"Adapta componentes al contenedor y selecciona estados.","href":"CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"Ruta del curso CSS3","tag":"Índice","desc":"24 módulos planificados; integración pedagógica progresiva.","href":"CSS/index.html"},
   {"courseId":"css","icons":["css3.svg"],"cat":"css","title":"01. Introducción a CSS","tag":"Fundamentos","desc":"Conecta una hoja externa, interpreta reglas y utiliza DevTools.","href":"CSS/Fundamentos/01. Inicio/index.html","kind":"module","docFile":"01-introduccion-css.md","docTitle":"01. Introducción a CSS","progressKey":"CSS/Fundamentos/01. Inicio/index.html"},
 
@@ -1166,7 +1173,7 @@ html: {
             { route: 'Proyectos/Avanzado/04-proyecto-integrador-final-html/index.html', label: 'Proyecto 04', icon: 'html5.svg' }
         ]
     }
-} };
+}, css: {"activities":{"indexRoute":"Ejercicios/index.html","indexLabel":"Índice de ejercicios","items":[{"route":"Ejercicios/Fundamentos/04. Box Model y Especificidad CSS/index.html","label":"01. Box Model y Especificidad CSS","icon":"css3.svg"},{"route":"Ejercicios/Intermedio/05. Position y Z-Index/index.html","label":"02. Position y Z-Index","icon":"css3.svg"},{"route":"Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html","label":"03. Reto Flexbox y Grid","icon":"css3.svg"},{"route":"Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html","label":"04. Responsive Media y Clamp","icon":"css3.svg"},{"route":"Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html","label":"05. Variables CSS y Modo Oscuro","icon":"css3.svg"},{"route":"Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html","label":"06. Transiciones y Keyframes","icon":"css3.svg"},{"route":"Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html","label":"07. Container Queries y :has()","icon":"css3.svg"}]},"projects":{"indexRoute":"Proyectos/index.html","indexLabel":"Índice de proyectos","items":[]},"laboratories":{"indexRoute":"Laboratorios/index.html","indexLabel":"Índice de laboratorios","items":[]}} };
 // Equivalencias históricas para restaurar avances sin perder datos.
 const legacyRoutes = { git: {
         '01. Introduccion y Configuracion/index.html': 'Fundamentos/01-introduccion-y-configuracion/index.html',

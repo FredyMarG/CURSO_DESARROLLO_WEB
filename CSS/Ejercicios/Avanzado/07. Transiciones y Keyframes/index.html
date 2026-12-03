@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-academy-view="practice">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Transiciones y Keyframes | HTML y CSS</title>
-    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
-    <link rel="stylesheet" href="../../html-ejercicios-hud.css" />
-    <script src="../../html-ejercicios-hud.js" defer></script>
+    <title>06. Transiciones y Keyframes | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <style>
         /* Estilos para :root */
         :root { --bg:#070a13; --card:rgba(15,23,42,.86); --border:rgba(56,189,248,.26); --css:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
         * { box-sizing:border-box; margin:0; padding:0; }
         /* Estilos para body */
-        body { background:radial-gradient(circle at 14% 12%, rgba(56,189,248,.16), transparent 40%), radial-gradient(circle at 86% 84%, rgba(249,115,22,.14), transparent 42%), var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
+        body { background:var(--bg); color:var(--text); font-family:'Outfit',system-ui,sans-serif; min-height:100vh; padding:28px 16px 96px; }
         /* Estilos para .wrap */
         .wrap { max-width:960px; margin:0 auto; }
         /* Estilos para .hero-badge */
@@ -40,10 +41,10 @@
         select { background:#04070f; color:#fff; border:1px solid var(--border); border-radius:8px; padding:8px 12px; }
     </style>
 </head>
-<body data-tech="css">
+<body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html" class="academy-practice-ui">
     <div class="wrap">
-        <span class="hero-badge">EJERCICIO 07 · CSS3 · ANIMACIONES 60 FPS</span>
-        <h1>🎬 Transiciones, Curvas y Keyframes</h1>
+        <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 06 · AVANZADO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
+        <h1>06. Transiciones y Keyframes</h1></header>
         <p class="sub">Prueba curvas de aceleración (<code>linear</code>, <code>ease-in-out</code>, <code>cubic-bezier</code>) animando únicamente <code>transform</code>.</p>
 
         <section class="card">

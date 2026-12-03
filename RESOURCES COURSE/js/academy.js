@@ -389,13 +389,14 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     // Lee secuencias centralizadas desde courses.js cuando esté cargado en la página.
     const registrySeq = window.ACADEMY_PORTAL_REGISTRY?.activitySequences;
     // El registro central es la única fuente de itinerarios por curso y sección.
+    const currentCourse = registrySeq?.[body.dataset.courseId || body.dataset.tech]; // Selecciona el registro del curso activo.
     const HTML_HUD_SEQUENCES = {
-        "Laboratorios/": registrySeq?.html?.laboratories,
-        "Ejercicios/": registrySeq?.html?.activities,
-        "Proyectos/": registrySeq?.html?.projects
+        "Laboratorios/": currentCourse?.laboratories,
+        "Ejercicios/": currentCourse?.activities,
+        "Proyectos/": currentCourse?.projects
     };
     const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: registrySeq?.git?.laboratories || [] };
-    const htmlSection = body.dataset.tech === "html"
+    const htmlSection = ["html","css"].includes(body.dataset.tech)
         ? (currentRoute.startsWith("Evaluaciones/") ? HTML_HUD_SEQUENCES["Ejercicios/"] : Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1]) || null
         : (body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/") ? gitLaboratories : null);
 
