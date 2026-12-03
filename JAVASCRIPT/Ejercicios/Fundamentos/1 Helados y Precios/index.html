@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/1 Helados y Precios/index.html
+     Título: Ejercicio 1
+     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
+     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+-->
+<!-- CURSO_WEB_HTML_STRUCT v1 -->
+
+
+<html lang="es">
+<head>
+<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
+
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8">
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Helados y Precios | JS Junior</title>
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/exercises/ejercicios-neon.css">
+    <script src="../../../../RESOURCES COURSE/exercises/ejercicios-neon.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+</head>
+<body>
+<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    <div class="enunciado">
+        <h1 class="title">🍦 Helados y Precios — Condicionales</h1>
+        <p >3 chicos de 23 años perfectamente normales entran a una heladeria a comprar un helado pero hay un problema: los precios no
+        estan al lado de cada estante con su respectivo helado.
+        Ellos quieren comprar el helado mas caro que puedan con la plata que tienen, así que... veamos como podemos ayudarlos.</p>
+        <p>Los precios de helados son los siguientes:</p>
+        <ul>
+            <li>Palito de helado de agua: $0.6 USD</li>
+            <li>Palito de helado de crema: $1 USD</li>
+            <li>Bombón helado marca heladix: $1.6 USD</li>
+            <li>Bombón helado marca heladovich: 1.7 USD</li>
+            <li>Bombón helado marca helardo: $1.8 USD</li>
+            <li>Potecito de helado con confites: $2.9 USD</li>
+            <li>Pote de 1/4 KG: $2.9 USD</li>
+        </ul>
+
+        <ol type="A">
+            <li>Pedirles que ingresen el monto que tienen y mostrarles el helado mas caro que pueden comprar.</li>
+            <li>Si hay 2 o mas con el mismo precio, mostrar ámbos.</li>
+            <li>Cofla quiere saber cuanto es el vuelto</li>
+        </ol>
+        <label for="mostrar" onclick="solucion()">Solucion</label>
+    </div>
+    
+    <input type="checkbox" id="mostrar">
+    <div class="sol">
+        <h2>Resultados</h2>
+        <ul>
+            <li id="roberto">Roberto tiene 3 USD</li>
+            <li id="pedro">Roberto tiene 3 USD</li>
+            <li id="cofla">Roberto tiene 3 USD</li>
+        </ul>
+        <div class="result">
+            <p id="roberto_helado">Comprate el x helado</p>
+            <p id="pedro_helado">Comprate el x helado</p>
+            <p id="cofla_helado">Comprate el x helado</p>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+<!-- Cierre del documento HTML -->
+</html>

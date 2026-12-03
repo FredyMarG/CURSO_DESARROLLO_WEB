@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 160 160">
+  <defs>
+    <pattern id="hex" width="40" height="34.64" patternUnits="userSpaceOnUse">
+      <polygon points="20,0 40,10 40,24.64 20,34.64 0,24.64 0,10" fill="#0b0f19" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.75"/>
+      <polygon points="20,6 33,12.5 33,22.14 20,28.64 7,22.14 7,12.5" fill="none" stroke="#facc15" stroke-width="0.9" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="160" height="160" fill="url(#hex)"/>
+</svg>

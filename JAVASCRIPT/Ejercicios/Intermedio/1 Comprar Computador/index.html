@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: JAVASCRIPT MID LEVEL/EJERCICIOS/1 Comprar Computador/index.html
+     Título: Ejercicio 1
+     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
+     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
+-->
+<!-- CURSO_WEB_HTML_STRUCT v1 -->
+
+
+<html lang="es">
+
+<head>
+<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
+
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comprar Computador | JS Mid</title>
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/exercises/ejercicios-neon.css">
+    <script src="../../../../RESOURCES COURSE/exercises/ejercicios-neon.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+</head>
+
+<body>
+<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
+
+    <div class="enunciado">
+        <h1 class="title">💻 Comprar Computador — Objetos y Presupuesto</h1>
+        <p>
+            Despues de aprobar, cofla se compra una mejor computadora para poder programar mejor y hacer todo de una forma mas óptima pero necesita una resolución óptima para poder trabajarla.
+        </p>
+        <ol type="A">
+            <li>
+                Debe ser al menos full HD
+            </li>
+            <li>
+                Cuando la este por comprar, preguntarle si está seguro de eso.
+            </li>
+        </ol>
+    </div>
+
+    <div class="ask">
+        <h2>El computador correcto</h2>
+        <p class="validacion">
+            
+        </p>
+        <button class="aceptar">✅ Aceptar</button>
+        <button class="cancelar">❌ Cancelar</button>
+    </div>
+
+    <div id="solucion" class="solucion">
+        <h2>Solución</h2>
+        <p id="msg-respuesta" class="resultado-msg"></p>
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+
+<!-- Cierre del documento HTML -->
+</html>
