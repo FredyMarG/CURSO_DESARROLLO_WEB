@@ -301,3 +301,21 @@ Revisión focal, no certificación exhaustiva de H-081.
 | Archivo | Responsabilidad y evidencia | Comprobación actual por archivo |
 |---|---|---|
 | `GIT y GITHUB/Laboratorios/Fundamentos/05-lab-ramas/index.html` | Laboratorio M04 Fundamentos; ruta canónica | CI pendiente; antigua ruta conservada como redirección |
+
+
+## Recursos complementarios M04 — 2026-12-03
+
+| Archivo | Responsabilidad y evidencia | Comprobación actual por archivo |
+|---|---|---|
+| `GIT y GITHUB/Ejercicios/Fundamentos/33-administracion-de-ramas/index.html` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/34-inspector-de-head/index.html` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/35-prediccion-de-grafos/index.html` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/36-integracion-fast-forward/index.html` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/37-integracion-divergente/index.html` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Ejercicios/Fundamentos/38-eliminacion-segura-de-ramas/index.html` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/index.html` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/documentacion/01-guia-construccion.md` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/13-gestor-de-ramas/rubrica.json` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/index.html` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/documentacion/01-guia-construccion.md` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |
+| `GIT y GITHUB/Proyectos/Fundamentos/14-integracion-de-versiones/rubrica.json` | Práctica M04; interfaz, guía o rúbrica | Implementado; CI pendiente |

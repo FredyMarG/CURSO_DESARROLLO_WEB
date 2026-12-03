@@ -537,9 +537,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const exerciseCards = groups.flatMap(group => [...group.querySelectorAll('li a')]);
     const activityPaths = [...page().querySelectorAll('main section a')].map(pathOf);
     // El número visible se deriva del orden de estudio. Las carpetas mantienen sus nombres para conservar enlaces y progreso.
-    const exerciseNumbers = [...Array.from({length:5}, (_,i)=>String(i+1).padStart(2,'0')), '05A','05B','05C','05D','05E','06','07','07A','07B','07C','07D','07E', ...Array.from({length:15}, (_,i)=>String(i+8).padStart(2,'0'))]; // Conserva identificadores históricos y ampliaciones M02.
-    check('Git: 32 ejercicios identificados por nivel',
-        exerciseCards.length === 32 && groups.length === 3 && groups.every((group, index) =>
+    const exerciseNumbers = ['01','02','03','04','07','07A','07B','07C','07D','07E','05','05A','05B','05C','05D','05E','06','06A','06B','06C','06D','06E','06F', ...Array.from({length:15}, (_,i)=>String(i+8).padStart(2,'0'))]; // Conserva identificadores históricos y ampliaciones M02.
+    check('Git: 38 ejercicios identificados por nivel',
+        exerciseCards.length === 38 && groups.length === 3 && groups.every((group, index) =>
             group.start === [1, 8, 16][index] && group.lastElementChild.textContent.includes('Reto autónomo')) &&
         exerciseCards.every((link, index) => link.textContent.startsWith(exerciseNumbers[index] + '. ')));
     await responsive('índice de ejercicios');
@@ -560,7 +560,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         }
         await responsive('ejercicio ' + number);
     }
-    check('Git: se recorrieron 23 fichas de respuestas', worksheets === 23);
+    check('Git: se recorrieron 29 fichas de respuestas', worksheets === 29);
     await go(course + 'Evaluaciones/avanzado.html');
     await waitFor('Falta la evaluación', () => page().querySelectorAll('fieldset').length === 7);
     check('Git: evaluación integradora con solucionario separado', get('[data-git-solution]')?.open === false);
@@ -577,7 +577,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         fundamentos: ['La versión del índice', 'git diff --staged', 'Las referencias descargadas',
             ['Crear el archivo', 'Preparar la ruta', 'Confirmar el snapshot'], 'Avance rápido',
             'La terminal anterior conserva el PATH previo; se comprueba con command -v git',
-            'Temporal y después Equipo', 'MM', 'git show :notas.txt', 'git rm --cached -- legacy.log', 'Permanece en el historial anterior', 'git remote -v', 'git branch -vv', 'git pull --ff-only'],
+            'Temporal y después Equipo', 'MM', 'git show :notas.txt', 'git rm --cached -- legacy.log', 'Permanece en el historial anterior', 'git remote -v', 'git branch -vv', 'git pull --ff-only', 'git branch docs', 'git switch --detach HEAD~1', '2', 'git branch -d feature'],
         intermedio: ['git add -- titulo.txt', 'Añadir un commit con revert', 'git stash apply',
             ['Revisión del cambio publicado', 'Checks requeridos de la misma revisión'], 'v2.5.0'],
         final: ['git restore --staged -- app.js', 'Hacer fetch e inspeccionar el grafo', 'git ls-files -u',
@@ -651,7 +651,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         .filter(path => /\/GIT y GITHUB\/(Ejercicios|Evaluaciones)\//.test(path));
     check('Git: el portal y el índice ofrecen las mismas actividades en orden progresivo',
         JSON.stringify(shownExercises) === JSON.stringify(activityPaths));
-    check('Git: el portal muestra la numeración histórica y ampliaciones', portalExercises.length === 32 &&
+    check('Git: el portal muestra la numeración histórica y ampliaciones', portalExercises.length === 38 &&
         portalExercises.every((link, index) => link.querySelector('.card-title').textContent.trim()
             .startsWith(exerciseNumbers[index] + '. ')));
 
@@ -660,9 +660,9 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const projectPaths = projectCards.map(pathOf);
     check('Git: el contador público coincide con el catálogo de proyectos',
         Number(read('.section-title .count')) === projectCards.length);
-    const projectNumbers = ['01','09','10','11','12','02','03','04','05','06','07','08']; // Identidades estables, orden por nivel.
-    check('Git: doce proyectos en orden curricular',
-        projectCards.length === 12 && projectCards.every((link, index) =>
+    const projectNumbers = ['01','09','10','11','12','13','14','02','03','04','05','06','07','08']; // Identidades estables, orden por nivel.
+    check('Git: catorce proyectos en orden curricular',
+        projectCards.length === 14 && projectCards.every((link, index) =>
             link.querySelector('.card-title').textContent.startsWith(projectNumbers[index] + '. ')));
     check('Git: Portal del curso en exhibición usa su marca tecnológica', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => link.textContent.trim() === 'Portal del curso' && link.querySelector('img.course-tech-mark')?.src.endsWith('/assets/icons/git.svg')));
     check('Git: exhibición continúa al primer módulo HTML', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => pathOf(link)?.includes('/HTML/Fundamentos/01-')));
@@ -674,7 +674,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         check('Git: proyecto ' + number + ' alinea título, encabezado y rúbrica',
             page().title.includes(number) && read('main h1').includes(number) &&
             Boolean(get('main a[href="rubrica.json"]')));
-        if (['09','10','11','12'].includes(number)) {
+        if (['09','10','11','12','13','14'].includes(number)) {
             const evidence = get('[data-project-evidence]'); // Comprueba el componente real de registro.
             check('Git: proyecto ' + number + ' ofrece cuatro criterios y bitácora', evidence?.querySelectorAll('input[type=checkbox]').length === 4 && Boolean(evidence.querySelector('textarea')));
             evidence.querySelector('input').checked = true;
@@ -690,7 +690,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     await go('index.html?filter=proyectos');
     const shownProjects = [...page().querySelectorAll('#portalContent a.card')].map(pathOf)
         .filter(path => path.includes('/GIT y GITHUB/Proyectos/') && !path.endsWith('/Proyectos/index.html'));
-    check('Git: el portal ofrece los doce proyectos del índice',
+    check('Git: el portal ofrece los catorce proyectos del índice',
         JSON.stringify(shownProjects) === JSON.stringify(projectPaths));
 
     await go(course + 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html');

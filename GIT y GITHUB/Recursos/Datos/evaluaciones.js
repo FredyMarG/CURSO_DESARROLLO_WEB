@@ -53,7 +53,12 @@
                 // M03: diagnóstico, seguimiento e integración segura.
                 ['Consulta las direcciones de los remotos.', 'text', 'git remote -v'],
                 ['Comprueba el seguimiento de las ramas locales.', 'text', 'git branch -vv'],
-                ['Sincroniza solo si es posible avanzar sin divergencia.', 'text', 'git pull --ff-only']
+                ['Sincroniza solo si es posible avanzar sin divergencia.', 'text', 'git pull --ff-only'],
+                // M04: distingue punteros, HEAD separado e integración segura.
+                ['Crea docs sin cambiar de rama.', 'text', 'git branch docs'],
+                ['Consulta el commit anterior sin activar rama.', 'text', 'git switch --detach HEAD~1'],
+                ['¿Cuántos padres tiene un merge exitoso de dos ramas divergentes?', 'number', '2'],
+                ['Elimina feature tras comprobar que está integrada.', 'text', 'git branch -d feature']
             ],
             // Explicación separada que justifica cada respuesta correcta al abrir el solucionario.
             solution: 'El commit lee el índice. diff --cached compara ese índice con HEAD. Fetch actualiza referencias descargadas. Crea el archivo, prepara la ruta y confirma. Con ascendencia directa, el avance rápido mueve la referencia. Una terminal abierta conserva el PATH previo (verifica en una nueva con command -v git) y -c aplica solo a esa invocación sin sobrescribir --local. MM indica cambios preparados y pendientes; git show :notas.txt consulta el índice. rm --cached retira el seguimiento sin borrar el archivo físico; los commits anteriores no se modifican. remote -v muestra direcciones; branch -vv muestra seguimiento y pull --ff-only rechaza divergencias.',

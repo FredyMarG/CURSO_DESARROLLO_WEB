@@ -968,3 +968,32 @@ test('M03: corrige origin sin alterar HEAD y sincroniza dos clones', t => {
     assert.match(git(repo,'rev-list','--left-right','--count','HEAD...origin/main'),/^1\s+1$/);
     assert.equal(git(repo,'rev-parse','HEAD'),local); // Conserva ambas puntas para M04.
 });
+
+// M04: compara los resultados reales de las estrategias sin perder trabajo.
+test('M04: avance rápido, merge explícito, squash y borrado seguro', t => {
+    const {repo,git,run,commit} = lab(t); // Aísla la práctica de otros repositorios.
+    const initial = commit(repo,'README.md','Base');
+    for (const branch of ['escenario-ff','escenario-merge','escenario-squash']) git(repo,'branch',branch);
+    git(repo,'switch','-c','feature');
+    const tip = commit(repo,'mejora.txt','Mejora');
+    git(repo,'switch','main');
+    assert.notEqual(run(repo,'branch','-d','feature').status,0); // Protege el aporte no integrado.
+    git(repo,'switch','--detach',initial);
+    assert.equal(git(repo,'branch','--show-current'),'');
+    git(repo,'switch','escenario-ff');
+    git(repo,'merge','--ff-only','feature');
+    assert.equal(git(repo,'rev-parse','HEAD'),tip);
+    git(repo,'switch','escenario-merge');
+    git(repo,'merge','--no-ff','feature','-m','merge: mejora');
+    assert.equal(git(repo,'show','-s','--format=%P','HEAD').split(/\s+/).length,2);
+    git(repo,'switch','escenario-squash');
+    git(repo,'merge','--squash','feature');
+    git(repo,'commit','-m','docs: mejora');
+    assert.equal(git(repo,'show','-s','--format=%P','HEAD').split(/\s+/).length,1);
+    assert.equal(git(repo,'diff','escenario-ff','escenario-merge'),'');
+    assert.equal(git(repo,'diff','escenario-ff','escenario-squash'),'');
+    git(repo,'switch','main');
+    git(repo,'merge','--ff-only','feature');
+    git(repo,'branch','-d','feature');
+    assert.equal(git(repo,'rev-parse','HEAD'),tip);
+});
