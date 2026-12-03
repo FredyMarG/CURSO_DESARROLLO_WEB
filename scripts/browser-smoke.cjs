@@ -495,7 +495,8 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
       // Ejecuta las soluciones y los intentos incorrectos con el corrector CSS real.
       const cssCases = [
         ['01-primera-hoja-de-estilos', 'h1 { color: #075985; } p { font-size: 16px; }'],
-        ['02-selectores-y-combinadores', 'nav a { color: #075985; } nav > a { font-weight: bold; } h2 + p { border-left: 4px solid #075985; } p.aviso { color: #991b1b; }']
+        ['02-selectores-y-combinadores', 'nav a { color: #075985; } nav > a { font-weight: bold; } h2 + p { border-left: 4px solid #075985; } p.aviso { color: #991b1b; }'],
+        ['03-cascada-y-herencia', '.panel { color: #075985; } p { color: #334155; } .mensaje { color: #991b1b; }']
       ];
       for (const [route, solution] of cssCases) {
         await go('CSS/Ejercicios/Fundamentos/' + route + '/index.html');

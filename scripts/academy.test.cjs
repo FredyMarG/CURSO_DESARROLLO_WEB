@@ -247,12 +247,12 @@ test('CSS: 24 módulos canónicos, apuntes offline y actividades iniciales regis
         assert.match(html, /course-learning-guide/, module.href);
         assert.match(html, /data-lab="true"/, module.href);
     }
-    for (const module of modules.slice(0,2)) {
+    for (const module of modules.slice(0,3)) {
         const html = read(path.join(root,module.href));
         assert.match(html, /href="[^"]*Ejercicios\/Fundamentos\//);
         assert.match(html, /href="[^"]*Laboratorios\/Fundamentos\//);
         assert.match(html, /<iframe[^>]*sandbox/);
         assert.ok((html.match(/class="quiz-question"/g)||[]).length > 1);
     }
-    assert.equal(registry.activitySequences.css.laboratories.items.length >= 2, true);
+    assert.equal(registry.activitySequences.css.laboratories.items.length >= 3, true);
 });
