@@ -8,13 +8,13 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\
 const decode = text => text.replace(/&amp;/g, '&').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&quot;/g, '"');
 const block = (text, regex) => {
     const result = text.match(regex);
-    assert.ok(result, 'No se encontró el bloque publicado');
+    assert.ok(result, 'No se encontró el bloque publicado: ' + regex);
     return result[1].trim();
 };
 const guide = block(read('Documentacion/apuntes/REMOTOS Y GITHUB.md'), /### Git Bash[\s\S]*?```bash\n([\s\S]*?)```/);
 const slide = decode(block(read('Fundamentos/03-repositorios-remotos-y-github/index.html'), /<pre[^>]*><code>(# Git Bash \(carpeta única con mktemp\)[\s\S]*?)<\/code><\/pre>/));
 const lab = [...read('Laboratorios/Fundamentos/04-lab-remotos/index.html').matchAll(/<div class="command"><code>(.*?)<\/code>/g)].map(match => decode(match[1])).join('\n');
-const project = folder => block(read('Proyectos/Fundamentos/' + folder + '/documentacion/01-guia-construccion.md'), /## Modalidad guiada\s*```bash\n([\s\S]*?)```/);
+const project = folder => block(read('Proyectos/Fundamentos/' + folder + '/documentacion/01-guia-construccion.md'), /## Modalidad guiada[^\n]*\n(?:(?!^## )[\s\S])*?^```bash\n([\s\S]*?)^```/m);
 const p11 = project('11-sincronizacion-colaboradores');
 const p12 = project('12-diagnostico-de-remotos');
 // El rechazo esperado debe ser explícito; cualquier otro fallo detiene la prueba.
@@ -57,8 +57,8 @@ g4 = before(g4,"printf 'Carpeta:",parents(2)+'\n'+clean+'\ntest -f ui.txt');
 let l4 = after(lab4,'git merge --ff-only feature',same('HEAD','feature')+'\n'+parents(1));
 l4 += '\n'+parents(2)+'\n'+clean+'\ngit diff --exit-code escenario-ff main';
 let p13 = after(project('13-gestor-de-ramas'),'git merge --ff-only docs/portada',same('HEAD','docs/portada')+'\n'+parents(1));
-p13 = before(p13,'git branch -d docs/contacto',parents(2)+'\ntest -f contacto.txt && test -f indice.txt && test -f portada.txt');
-p13 += '\n'+clean+'\ntest "$(git branch --format=%\\(refname:short\\))" = main';
+p13 = before(p13,'git branch -d docs/contacto',parents(2)+'\ntest -f contacto.txt\ntest -f indice.txt\ntest -f portada.txt');
+p13 += '\n'+clean+'\ntest "$(git branch --show-current)" = main\ntest "$(git branch --list | wc -l | xargs)" = 1';
 let p14 = after(project('14-integracion-de-versiones'),'git merge --ff-only feature',same('HEAD','feature')+'\n'+parents(1));
 p14 = after(p14,'git merge --no-ff feature -m "merge: integra mejora"',parents(2));
 p14 = before(p14,'git merge --squash feature','old_tip=$(git rev-parse HEAD)');
@@ -75,9 +75,9 @@ let eC = after(exercise('35-prediccion-de-grafos'),'git commit -m "docs: base"',
 eC += '\ntest "$(git merge-base main feature)" = "$initial"';
 const eD = exercise('36-integracion-fast-forward')+'\n'+same('HEAD','feature')+'\n'+parents(1);
 let eE = inject(exercise('37-integracion-divergente'),'git merge --ff-only feature','initial=$(git rev-parse HEAD)\n'+expectFailure('git merge --ff-only feature')+'\ntest "$(git rev-parse HEAD)" = "$initial"');
-eE += '\n'+parents(2)+'\ntest -f main.txt && test -f feature.txt\n'+clean;
+eE += '\n'+parents(2)+'\ntest -f main.txt\ntest -f feature.txt\n'+clean;
 let eF = inject(exercise('38-eliminacion-segura-de-ramas'),'git branch -d feature',expectFailure('git branch -d feature'));
-eF += '\ntest "$(git branch --format=%\\(refname:short\\))" = main\n'+clean;
+eF += '\ntest "$(git branch --show-current)" = main\ntest "$(git branch --list | wc -l | xargs)" = 1\n'+clean;
 // La guía del proyecto integrador tiene cinco bloques Bash consecutivos.
 const portfolio = [...read('Proyectos/Fundamentos/01-repositorio-personal/documentacion/01-guia-construccion.md').matchAll(/```bash\n([\s\S]*?)```/g)].map(match => match[1].trim());
 assert.equal(portfolio.length,5,'Cambió el itinerario del proyecto integrador');
