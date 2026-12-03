@@ -1512,3 +1512,8 @@ Rol: IA auditora y ejecutora. Inventario real: 13 módulos Git y 15 HTML; los 28
 ## Preparación funcional para CSS (2026-12-03)
 
 CI #497 sobre `9df5162`: Windows, Ubuntu y Chrome aprobados, despliegue correcto. Los logs confirman cinco temas efectivos de barra y botón y cinco fondos distintos, Git 1587/1587, HTML 539/539, conjunto 2467/2467, cero fallos, errores de navegador o recursos locales faltantes. Se identifica el desplazamiento raíz exclusivo de HTML y se generaliza a cinco tecnologías, manteniendo el acento de paneles y una prueba de color calculado. La validación de esta intervención queda pendiente de la nueva CI. No se afirma revisión visual manual ni cierre pedagógico de HTML.
+
+
+## 2026-12-03 · Ampliación M02
+
+Se crean cinco prácticas complementarias (07A–07E), dos proyectos locales (P09–P10) con guía y rúbrica, y se integran en catálogo, exhibición, secuencias y documentación. Se conserva numeración histórica. Pendientes: validar CI, ejecutar prácticas reales, completar fase progresiva de P01 y evaluación de M02. No declarar cierre anticipado.
