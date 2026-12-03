@@ -58,3 +58,23 @@ Referencia visual aprobada: portales de Git y HTML, especialmente la matriz de c
 - Mantener la navegación inferior centrada con título de actividad, icono contextual y destinos secuenciales reales. Portal del curso usa la marca tecnológica; módulos usan libros y laboratorios el matraz temático.
 - Verificar enlaces, navegación, contraste, adaptación de 320 a 1920 px y funcionamiento offline antes de aprobar cada curso. No considerar la migración cerrada solo por publicar el código.
 
+
+## Referencias aprobadas para homologación transversal
+
+La selección se mantiene fija durante la migración y no amplía el Estándar Maestro V1.0. Se conserva el contenido, las rutas, las claves de progreso y la funcionalidad específica de cada curso.
+
+| Componente | Referencia | Aplicación |
+|---|---|---|
+| Portal y matriz de competencias | Git | Misma estructura; competencias propias de cada tecnología. |
+| Presentaciones y teoría | Git | Progresión, ejemplos explicados, práctica integrada y quiz con retroalimentación. |
+| Laboratorios individuales | HTML | Cabecera común, tarjetas horizontales, navegación y contenido específico. |
+| Ejercicios interactivos | Git | Enunciado, práctica, pistas, solución y comprobación apropiada al tema. |
+| Exhibición y visor de soluciones | HTML | Tarjetas, acciones distribuidas y demostraciones reales cuando existan. |
+| Navegación inferior | Git + HTML | Título contextual de Git y cápsula centrada de HTML. |
+| Botones | HTML | Diseño aprobado, distribución uniforme y acento de tecnología. |
+
+### Exhibidor compartido en integración
+
+`templates/exhibition.html?course=git` y `templates/exhibition.html?course=html` consumen el mismo montaje de `academy.js` y las entradas `exhibition` de `config/courses.js`. Cada recurso de proyecto declara nivel, descripción y acciones con rutas reales relativas al repositorio. Los exhibidores históricos se conservan hasta verificar equivalencia visual, navegación, enlaces y ejecución offline. No se declara cerrada la migración mientras no se complete esa verificación.
+
+Para los siguientes cursos se registrarán datos nuevos, no copias del motor ni del diseño. La lógica de un simulador, el código de una solución y las actividades específicas del currículo permanecen independientes.
