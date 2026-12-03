@@ -305,6 +305,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             const routes = []; // Almacena destinos en orden de lectura.
             if (previous) routes.push([coursePrefix + previous, '⬅ Anterior']); // Omite el extremo inicial.
             routes.push([repoPrefix + 'index.html', '🏠 Portal principal'], [coursePrefix + 'index.html', '📚 Portal del curso'], [coursePrefix + documentation, '📘 Documentación'], [coursePrefix + 'Ejercicios/index.html', '🧩 Ejercicios'], [coursePrefix + 'Laboratorios/index.html', '🧪 Laboratorios']); // Orden aprobado.
+            if (document.body.dataset.tech === 'js') routes.push([coursePrefix + 'Evaluaciones/index.html', 'Evaluaciones'], [coursePrefix + 'Proyectos/index.html', 'Proyectos']); // Completa los accesos del curso JS.
             if (following) routes.push([coursePrefix + following, 'Siguiente ➡']); // Omite el extremo final.
             menu.classList.add('academy-practice-menu'); // Mantiene el contenedor común.
             for (const [href, label] of routes) { // Recorre los destinos declarados.
@@ -383,7 +384,17 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 (function () {
     if (typeof document === "undefined") return;
     const body = document.body; // Obtiene el elemento raíz visible del documento actual.
-    const currentRoute = body?.dataset?.courseRoute || body?.dataset?.hcRoute || ""; // Lee la ruta declarada.
+    let currentRoute = body?.dataset?.courseRoute || body?.dataset?.hcRoute || ""; // Lee la ruta declarada.
+    // Las fichas históricas JS se identifican por la ruta real, sin duplicar metadatos por ejercicio.
+    if (!currentRoute && body?.dataset?.tech === "js" && typeof location !== "undefined") {
+        const pathname = decodeURIComponent(location.pathname); // Normaliza espacios y acentos.
+        const marker = "/JAVASCRIPT/"; // Conserva prefijos GitHub Pages y file://.
+        const start = pathname.lastIndexOf(marker);
+        if (start >= 0) {
+            currentRoute = pathname.slice(start + marker.length);
+            if (currentRoute.endsWith("/")) currentRoute += "index.html";
+        }
+    }
     if (!currentRoute) return; // Sale limpiamente si la página no participa en la secuencia progresiva.
 
     // Lee secuencias centralizadas desde courses.js cuando esté cargado en la página.
@@ -396,7 +407,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         "Proyectos/": currentCourse?.projects
     };
     const gitLaboratories = { indexRoute: "Laboratorios/index.html", indexLabel: "Índice de laboratorios", items: registrySeq?.git?.laboratories || [] };
-    const htmlSection = ["html","css"].includes(body.dataset.tech)
+    const htmlSection = ["html","css","js"].includes(body.dataset.tech)
         ? (currentCourse?.projects?.items?.some(item => item.route === currentRoute) ? HTML_HUD_SEQUENCES["Proyectos/"] : currentRoute.startsWith("Evaluaciones/") ? HTML_HUD_SEQUENCES["Ejercicios/"] : Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1]) || null
         : (body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/") ? gitLaboratories : null);
 
@@ -420,7 +431,26 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const stage = htmlSection === HTML_HUD_SEQUENCES['Proyectos/'] || currentRoute.startsWith('Proyectos/') ? 'nextCourse' : currentRoute.startsWith('Laboratorios/') ? 'projects' : 'laboratories'; // Conecta las etapas sin saltos.
     const next = idx < sequence.length - 1 ? sequence[idx + 1] : (Array.isArray(window.ACADEMY_HUD_SEQUENCE) ? null : window.ACADEMY_PORTAL_REGISTRY?.stageRoute(courseId, stage)); // Usa únicamente destinos registrados.
 
-    const activityTitle = document.querySelector('main h1')?.textContent.trim() || sequence[idx].label; // Conserva el título visible.
+    // Las fichas JavaScript comparten las reglas de navegación de las prácticas HTML/CSS.
+    if (courseId === "js") {
+        body.dataset.courseRoute = currentRoute; // Declara la ruta resuelta para estilos y diagnósticos.
+        const html = document.documentElement;
+        const scopes = new Set((html.dataset.academyView || "").split(/\\s+/).filter(Boolean));
+        scopes.add("ejercicio-template"); // Reutiliza la infraestructura de la barra, sin cambiar el DOM del simulador.
+        html.dataset.academyView = [...scopes].join(" ");
+        if (!document.querySelector("[data-academy-practice-nav]")) {
+            const menu = document.createElement("nav"); // Región accesible de navegación superior.
+            menu.dataset.academyPracticeNav = "";
+            menu.className = "academy-practice-menu academy-js-activity-menu";
+            menu.setAttribute("aria-label", "Navegación de la actividad");
+            if (currentRoute.startsWith("Evaluaciones/")) {
+                const existing = document.querySelector("header .academy-pill-nav");
+                if (existing) existing.replaceWith(menu); // Sustituye los enlaces estáticos de evaluación.
+                else body.prepend(menu);
+            } else body.prepend(menu); // No mueve controles, formularios ni vistas de demostración.
+        }
+    }
+    const activityTitle = courseId === "js" ? sequence[idx].label : (document.querySelector('main h1')?.textContent.trim() || sequence[idx].label); // Usa el nombre curricular.
     const { nav, group } = createAcademyDock(activityTitle, 'Navegación progresiva del módulo'); // Usa la cápsula universal.
 
     const makeLink = (href, text, iconName) => createAcademyHudLink(href, text, iconName, repoPrefix); // Usa el componente común.
@@ -430,7 +460,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         ? "ui-lab.svg"
         : (htmlSection === HTML_HUD_SEQUENCES["Proyectos/"] ? "ui-folder.svg" : sequence[idx].icon);
     group.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, indexIcon)); // Acceso al índice configurado.
-    if (body.dataset.tech === 'html' && !currentRoute.startsWith('Proyectos/') || body.dataset.tech === 'git' && currentRoute.startsWith('Laboratorios/')) {
+    if (["html","js"].includes(body.dataset.tech) && !currentRoute.startsWith("Proyectos/") || body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/")) {
         group.appendChild(makeLink(`${coursePrefix}Proyectos/index.html`, "Índice de proyectos", "ui-folder.svg")); // Acceso directo al índice de proyectos HTML.
     }
     if (next) group.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.

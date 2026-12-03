@@ -15278,3 +15278,22 @@ body[data-tech="js"] .academy-js-module-content :is(.code-preview, .console-pane
 body[data-tech="js"] .academy-js-module-content :is(input, select, textarea, button) { max-width: 100%; }
 body[data-tech="js"] .academy-js-module-content :is(.toast-notification) { position: fixed; z-index: 30; right: 1rem; bottom: 5rem; max-width: calc(100% - 2rem); padding: .75rem 1rem; border: 1px solid var(--tech-accent-border); border-radius: .75rem; background: #111827; visibility: hidden; }
 body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.active,.visible) { visibility: visible; }
+
+/* Las actividades JS históricas consumen el HUD universal sin remaquetar su aplicación. */
+:where([data-academy-view~="ejercicio-template"]) {
+    body[data-tech="js"][data-course-route]:where(&, & *) {
+        --hc-line: var(--tech-accent-border); /* Borde amarillo del tema activo. */
+        --hc-accent: var(--tech-accent); /* Acento común, no un color local. */
+        --hc-ink: #f8fafc; /* Texto legible de la navegación. */
+        padding-bottom: max(96px, 6rem); /* Reserva espacio para el HUD. */
+    }
+    .academy-js-activity-menu:where(&, & *) {
+        width: min(100%, 75rem); /* Respeta el ancho de la plantilla. */
+        box-sizing: border-box; /* Incluye bordes y relleno en el ancho. */
+        margin: 12px auto 16px; /* Centra la navegación independiente. */
+        padding: 8px; /* Mantiene aire entre botones y aplicación. */
+        justify-content: center; /* Distribuye accesos de forma equilibrada. */
+        position: relative; /* Permite situarla por encima de fondos ambientales. */
+        z-index: 2; /* Evita que la decoración intercepte los enlaces. */
+    }
+}

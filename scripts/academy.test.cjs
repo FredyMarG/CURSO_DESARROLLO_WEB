@@ -183,7 +183,7 @@ test('portal e itinerario de actividades coinciden en todos los cursos activos',
         const cards=registry.resources.filter(item=>item.courseId===id&&item.cat==='ejercicios'&&expected.includes(item.href)).sort(registry.activityCompare);
         assert.deepEqual(Array.from(cards,item=>item.href),expected,id+' orden de portal');
         const html=read(path.join(root,base,'Ejercicios/index.html'));
-        const links=[...html.matchAll(/href="((?:Fundamentos|Intermedio|Avanzado)\/[^"\n]+\/index\.html|\.\.\/Evaluaciones\/(?:fundamentos|intermedio|avanzado)\.html)"/g)].map(([,href])=>path.posix.normalize(base+'Ejercicios/'+href));
+        const links=[...html.matchAll(/href="((?:Fundamentos|Intermedio|Avanzado)\/[^"\n]+\/index\.html|\.\.\/Evaluaciones\/(?:fundamentos|intermedio|avanzado)\.html)"/g)].map(([,href])=>path.posix.normalize(base+'Ejercicios/'+decodeURIComponent(href.replaceAll('&amp;', '&'))));
         assert.deepEqual(links,expected,id+' orden de índice');
         const numbers=cards.filter(item=>item.href.includes('/Ejercicios/')).map(item=>item.title.match(/^\d+[A-Z]?/)?.[0]);
         assert.ok(numbers.every((number,i)=>number&&(i===0||number.localeCompare(numbers[i-1], 'en', {numeric:true})>0)),id+' numeración visible decreciente');
@@ -423,4 +423,22 @@ test('JavaScript: CSS retirado y recursos offline del Service Worker válidos', 
         const target=path.resolve(path.dirname(workerPath),decodeURIComponent(resource));
         assert.ok(fs.existsSync(target), 'Recurso offline inexistente: '+resource);
     }
+});
+
+
+// La secuencia JavaScript conecta todas las actividades existentes sin duplicar rutas.
+test('JavaScript: itinerario de ejercicios, evaluaciones, laboratorios y proyectos completo', () => {
+    const context = {window:{}};
+    vm.runInNewContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
+    const registry=context.window.ACADEMY_PORTAL_REGISTRY;
+    const seq=registry.activitySequences.js;
+    assert.equal(seq.activities.items.length,34); // 31 ejercicios y 3 evaluaciones.
+    assert.equal(seq.laboratories.items.length,6);
+    assert.equal(seq.projects.items.length,16);
+    const routes=[...seq.activities.items,...seq.laboratories.items,...seq.projects.items].map(item=>item.route);
+    assert.equal(new Set(routes).size,routes.length);
+    for(const route of routes) assert.ok(fs.existsSync(path.join(root,'JAVASCRIPT',route)),route);
+    for(const [stage,section] of [['activities','activities'],['laboratories','laboratories'],['firstProject','projects']]) assert.equal(registry.stageRoute('js',stage).route,seq[section].items[0].route);
+    assert.equal(registry.stageRoute('js','projects').route,'Proyectos/index.html');
+    assert.ok(registry.stageRoute('js','nextCourse').route.startsWith('../NODE/'));
 });
