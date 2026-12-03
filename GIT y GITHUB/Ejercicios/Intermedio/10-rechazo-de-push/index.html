@@ -11,6 +11,8 @@
     <script src="../../../Recursos/JS/git-exercises.js" defer></script>
     <!-- Coloca la barra de rutas anterior y siguiente y adapta sus controles cuando hay poco ancho. -->
     <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
+    <!-- El motor universal se carga antes del itinerario específico de Git. -->
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <body class="academy-practice-ui git-course-page" data-tech="git">
@@ -20,11 +22,7 @@
         
         <!-- header reúne el título y la descripción de la ficha; h1 identifica el contenido principal. -->
         <header class="academy-practice-header">
-            <nav class="academy-practice-menu" aria-label="Navegación del ejercicio">
-            <a href="../../index.html">🧩 Índice de ejercicios</a>
-            <a href="../../../Documentacion/index.html?doc=REMOTOS%20Y%20GITHUB.md">📘 Apuntes</a>
-            <a href="../../../../index.html?filter=git"><img class="course-nav-icon course-tech-mark" src="../../../../RESOURCES COURSE/assets/icons/git.svg" alt="" width="16" height="16">Portal Git</a>
-        </nav>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
             <span class="academy-exercise-badge">EJERCICIO 11 · GIT Y GITHUB · INTERMEDIO</span>
             <h1><span aria-hidden="true">🚧</span> 11. Rechazo de Push</h1>
             <p class="academy-practice-description">Diagnostica rechazos de push y sincroniza cambios sin sobrescribir trabajo ajeno.</p>
