@@ -2,7 +2,7 @@
 
 > **Nivel:** Fundamentos (Módulo 01 de 13)  
 > **Duración estimada:** 45–60 min  
-> **Prerrequisitos:** Saber abrir una terminal (**Git Bash**), ver la ruta actual (`pwd`), moverte entre carpetas (`cd`) y crear una carpeta temporal de práctica. **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
+> **Prerrequisitos:** Ninguno de terminal: aprenderás a abrir Git Bash, orientarte y crear una carpeta temporal en la sección 3B. **No requiere conocimientos previos de HTML, CSS ni JavaScript.**
 
 ---
 
@@ -84,6 +84,8 @@ Antes de ejecutar comandos de Git, necesitas orientarte en la **terminal** (vent
 
 ### Diagnóstico de `PATH` y versión
 
+`PATH` es una lista de directorios que Bash consulta para encontrar programas. `command -v git` muestra qué ejecutable se resolverá; `type -a git` enumera las coincidencias disponibles. En Windows, abre Git Bash desde Inicio después de instalar Git. Si `command -v git` no imprime una ruta, vuelve a abrir la terminal y verifica la instalación.
+
 ```bash
 # En Git Bash / Linux / macOS: muestra la ruta activa del binario y su versión
 command -v git
@@ -136,7 +138,7 @@ git config --global core.autocrlf true
 
 ### Aclaraciones técnicas clave
 - **Gráfica de contribuciones en GitHub:** usar un correo verificado en tu cuenta de GitHub es **necesario** para asociar tus commits, pero **no garantiza por sí solo** que todos aparezcan en la gráfica (GitHub exige además condiciones como que el commit esté en la rama por defecto o en `gh-pages` y en un repositorio elegible). Puedes usar el correo privado *noreply* que ofrece GitHub.
-- **Editor:** Comprueba con `code --version` que el lanzador de VS Code está en el `PATH` antes de configurar `core.editor`. `--wait` mantiene el proceso abierto hasta que cierres los archivos que Git pidió editar, para que Git pueda leer lo que guardaste. Si el comando no está disponible, conserva el editor predeterminado o configura uno que tu terminal pueda abrir. `git var GIT_EDITOR` muestra el editor efectivo.
+- **Editor:** Comprueba con `code --version` que el lanzador de VS Code está en el `PATH` antes de configurar `core.editor`. `--wait` mantiene el proceso abierto hasta que cierres los archivos que Git pidió editar, para que Git pueda leer lo que guardaste. Si el comando no está disponible, conserva el editor predeterminado o configura uno que tu terminal pueda abrir. `git var GIT_EDITOR` muestra el editor efectivo; si falla en una terminal sin editor disponible, registra el diagnóstico y selecciona un editor instalado. Por ejemplo, si `command -v vi` devuelve una ruta, puedes configurar `git config --local core.editor vi` dentro del repositorio temporal y repetir la consulta.
 - **Rama inicial:** `main` es una convención. `init.defaultBranch` selecciona un nombre predeterminado para nuevos repositorios. En la carpeta temporal usa `git init -b main` y comprueba el nombre con `git symbolic-ref --short HEAD`. Puede decir `main` aunque todavía no exista un primer commit.
 - **Saltos de línea:** `LF` y `CRLF` son dos maneras de marcar dónde acaba una línea. Cuando la política de Git trata un archivo como texto, `core.autocrlf=true` normaliza a LF al preparar el contenido con `git add` y escribe CRLF al volver a materializarlo en el directorio de trabajo. Con `input` solo se aplica la conversión de entrada. El sistema operativo por sí solo no determina cómo se guardó un archivo.
 - **Política del equipo:** `.gitattributes` permite versionar reglas por ruta. `* text=auto` activa la detección de texto y su normalización, pero no fija por sí solo el formato que se verá en el disco de todos. Si el equipo requiere LF también en los archivos de trabajo para un tipo concreto, puede declarar, por ejemplo, `*.sh text eol=lf`. Si un cambio parece modificar todo el archivo sin alterar sus palabras, consulta `git ls-files --eol -- ruta.txt` para comparar el índice (`i/`), el archivo de trabajo (`w/`) y los atributos efectivos. Revisa la política del repositorio antes de cambiar la configuración. [Atributos y finales de línea en Git](https://git-scm.com/docs/gitattributes)
@@ -338,7 +340,8 @@ Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](h
 3. Configura identidades `--local` distintas en cada repositorio (`user.name` y `user.email` ficticios) sin modificar `--global`.
 4. Audita ambos entornos con `git config --show-scope --show-origin --list` y consulta el editor efectivo con `git var GIT_EDITOR`.
 5. Ejecuta en `entorno-equipo` una consulta puntual con `git -c user.name="Invitado" config --show-scope --show-origin --get user.name`, verifica después que `git config --local --get user.name` sigue intacto y comprueba qué ocurre al consultar una clave inexistente (`git config --get user.inexistente`). Consulta inmediatamente `echo $?`: el valor esperado es `1` si la clave no existe.
-6. Verifica en `~/.ssh` si existen llaves previas antes de plantear cualquier creación futura.
+6. Verifica si existe `~/.ssh` con `ls -la ~/.ssh`; si no existe, registra su ausencia. No crees llaves en M01.
+7. Antes de iniciar los dos repositorios y después de terminar, compara la configuración global sin divulgarla: ejecuta `antes=$(git config --global --list 2>/dev/null | sha256sum)` al inicio y `despues=$(git config --global --list 2>/dev/null | sha256sum)` al final, en la misma sesión. `test "$antes" = "$despues" && echo "Configuración global intacta"` compara las huellas del listado. Una configuración global ausente produce un listado vacío; no confundas este caso con un error de lectura. `sha256sum` genera una huella del texto y `test` compara ambas cadenas. No publiques el listado completo ni credenciales.
 
 ### Pistas progresivas (4 niveles)
 1. **Nivel 1 · Pista conceptual:** Cada carpeta inicializada con Git tiene su propio archivo `.git/config`; lo que configuras con `--local` en una no afecta a la otra ni a tu usuario global.
