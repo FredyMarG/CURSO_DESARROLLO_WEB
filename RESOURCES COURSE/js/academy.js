@@ -1763,7 +1763,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
  * Propósito: inyectar la barra flotante inferior de navegación (HUD) en ejercicios, evaluaciones
  *   y proyectos de Git y GitHub, conectando Anterior, Apuntes, Índice, Portal y Siguiente.
  * Responsabilidades:
- *   1. Mantener la secuencia de ocho proyectos y el itinerario de 22 ejercicios con una evaluación al final de cada nivel.
+ *   1. Mantener la secuencia de proyectos y el itinerario de ejercicios registrados con una evaluación al final de cada nivel.
  *   2. Calcular dinámicamente las rutas relativas hacia GIT y GITHUB/ y la raíz de la academia.
  *   3. Construir el HUD de forma segura con createElement/textContent sin innerHTML.
  * Dependencias: window.location.pathname, sessionStorage (cursoProjectScope opcional) y academy.css.
@@ -1774,7 +1774,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     if (typeof window === 'undefined' || typeof document === 'undefined') return; // Admite pruebas sin navegador.
     if (!window.ACADEMY_PORTAL_REGISTRY?.activitySequences?.git) return; // Requiere el catálogo local.
 
-    // Catálogo ordenado de los 8 proyectos oficiales del curso y su guía Markdown asociada.
+    // Catálogo ordenado de los proyectos oficiales del curso y su guía Markdown asociada.
     const GIT_PROJECTS = window.ACADEMY_PORTAL_REGISTRY?.activitySequences?.git?.projects || [];
 
     // Orden pedagógico: cada reto autónomo cierra la práctica de su nivel antes de la evaluación.
@@ -1818,7 +1818,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             const badge = document.createElement('span'); // Crea la insignia de contexto.
             badge.className = 'academy-exercise-badge'; // Reutiliza la forma de píldora del curso.
             // El número y nivel proceden del catálogo, no de textos particulares de cada simulador.
-            const number = current?.label.match(/^\d{2}/)?.[0];
+            const number = current?.label.match(/^\d{2}[A-E]?/)?.[0];
             // Construye una etiqueta de contexto uniendo número, tecnología y nivel; no cambia el título original.
             badge.textContent = [number ? 'EJERCICIO ' + number : 'EJERCICIO', 'GIT Y GITHUB', level.toUpperCase()].join(' · ');
             // Oculta exclusivamente la insignia original contigua para evitar duplicados.
@@ -2858,4 +2858,44 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountExhibitionContinuation, { once: true }); // Espera al montaje del contenido.
     else mountExhibitionContinuation(); // Admite carga inmediata.
+})();
+
+/* Registro local de evidencias de proyectos: autoevaluación, no certificación automática. */
+(() => {
+    'use strict'; // Evita variables globales accidentales.
+    if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return; // Admite pruebas sin navegador completo.
+    function mountProjectEvidence() {
+        const form = document.querySelector('[data-project-evidence]'); // Solo activa proyectos con evidencia declarada.
+        if (!form || form.dataset.mounted === 'true') return; // Evita duplicar escuchadores.
+        form.dataset.mounted = 'true'; // Marca el montaje.
+        const key = 'academy_project_evidence_v1_' + form.dataset.projectEvidence; // Clave aislada por proyecto.
+        const fields = [...form.querySelectorAll('input[type="checkbox"]')]; // Criterios declarados por la ficha.
+        const notes = form.querySelector('textarea'); // Bitácora de evidencias del estudiante.
+        const status = form.querySelector('[role="status"]'); // Mensaje accesible de progreso.
+        function render() {
+            const count = fields.filter(field => field.checked).length; // Cuenta criterios autoevaluados.
+            status.textContent = count + '/' + fields.length + ' criterios marcados. Autoevaluación; la aprobación exige revisar las evidencias reales.'; // No atribuye dominio automático.
+        }
+        try {
+            const saved = JSON.parse(localStorage.getItem(key) || 'null'); // Recupera solo datos de esta práctica.
+            if (saved && Array.isArray(saved.checked)) fields.forEach(field => { field.checked = saved.checked.includes(field.name); }); // Restaura criterios conocidos.
+            if (typeof saved?.notes === 'string') notes.value = saved.notes.slice(0, 12000); // Limita el texto restaurado.
+        } catch { /* El formulario funciona aunque el almacenamiento esté bloqueado. */ }
+        form.addEventListener('submit', event => {
+            event.preventDefault(); // Conserva la página sin recarga.
+            try {
+                localStorage.setItem(key, JSON.stringify({checked: fields.filter(field => field.checked).map(field => field.name), notes: notes.value.slice(0,12000)})); // Guarda únicamente las marcas y notas declaradas.
+                render(); // Actualiza el recuento.
+                status.textContent += ' Registro guardado en este navegador.'; // Confirma únicamente tras guardar.
+            } catch { render(); status.textContent += ' No se pudo guardar; copia tus evidencias antes de salir.'; } // Explica el bloqueo real.
+        });
+        form.addEventListener('change', render); // Actualiza el recuento al marcar un criterio.
+        form.addEventListener('reset', () => {
+            try { localStorage.removeItem(key); } catch { /* No afecta al resto del progreso. */ } // Borra únicamente esta práctica.
+            queueMicrotask(render); // Espera el restablecimiento nativo.
+        });
+        render(); // Muestra el estado inicial.
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountProjectEvidence, {once:true}); // Espera el HTML.
+    else mountProjectEvidence(); // Admite carga inmediata.
 })();
