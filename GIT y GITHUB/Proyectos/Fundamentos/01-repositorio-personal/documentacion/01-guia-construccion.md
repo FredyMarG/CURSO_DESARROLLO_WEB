@@ -114,7 +114,7 @@ flowchart LR
 ```
 
 ## 7. Resultados esperados y puntos de verificación
-1. `git status -s` nunca muestra `notas.tmp` como `??`.
+1. Después de crear `.gitignore`, `git status -s` no muestra `notas.tmp` como `??`; `git ls-files -- notas.tmp` queda vacío y `git status --short --ignored` muestra `!! notas.tmp`.
 2. `git branch -vv` muestra `main ... [origin/main]`.
 3. `git -C clon-verificacion log --oneline` lista exactamente los **2** commits creados y `clon-verificacion` **no** contiene `notas.tmp`.
 
@@ -176,6 +176,6 @@ Cada requisito debe demostrarse mediante evidencia reproducible; si falta una ev
 
 ### Solucionario de referencia (consulta después del intento)
 
-Crea .gitignore antes de preparar notas.tmp. Si se preparó accidentalmente antes del primer commit, retíralo del índice sin borrar el archivo mediante git rm --cached cuando corresponda. Trabaja con git add explícito. Usa git init --bare -b main, git init -b main, switch -c, merge --ff-only y push -u hacia el remoto local. Verifica que el clon reproduce el contenido. Si --ff-only falla en la variante autónoma, inspecciona el grafo y elige merge normal si las puntas divergen y no hay conflicto.
+Crea .gitignore antes de preparar notas.tmp. Si se preparó accidentalmente antes del primer commit, retíralo del índice sin borrar el archivo mediante git rm --cached cuando corresponda. Si un borrador ya fue confirmado, excluirlo no lo elimina del historial. Trabaja con git add explícito. Usa git init --bare -b main, git init -b main, switch -c, merge --ff-only y push -u hacia el remoto local. Verifica que el clon reproduce el contenido. Si --ff-only falla en la variante autónoma, inspecciona el grafo y elige merge normal si las puntas divergen y no hay conflicto.
 
 Se admiten alternativas técnicamente válidas que satisfagan los requisitos y preserven la información.

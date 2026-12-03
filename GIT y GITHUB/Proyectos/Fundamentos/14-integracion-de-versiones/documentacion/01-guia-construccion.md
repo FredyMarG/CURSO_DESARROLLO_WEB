@@ -1,6 +1,6 @@
 # Proyecto 14 · Laboratorio de integración de versiones
 
-**Nivel:** Fundamentos · M04. **Prerrequisitos:** M01–M04. **Terminal:** Git Bash. Sin conexión ni programación.
+**Nivel:** Fundamentos · módulo 04. **Prerrequisitos:** Módulos 01–04. **Terminal:** Git Bash. Sin conexión ni programación.
 
 ## Modalidad guiada
 
@@ -22,12 +22,15 @@ git add -- mejora.txt
 git commit -m "docs: mejora"
 git switch escenario-ff
 git merge --ff-only feature
+git rev-parse HEAD feature
 git show -s --format=%P HEAD
 git switch escenario-merge
 git merge --no-ff feature -m "merge: integra mejora"
 git show -s --format=%P HEAD
 git switch escenario-squash
+git rev-parse HEAD
 git merge --squash feature
+git rev-parse HEAD
 git diff --staged
 git commit -m "docs: integra mejora"
 git show -s --format=%P HEAD
@@ -51,6 +54,8 @@ Repite con dos commits en feature; explica por qué contenido idéntico no impli
 3. Contrasta grafo, SHA, padres y contenido.
 
 ## Solucionario y rúbrica
+
+Los tres escenarios parten del mismo commit. escenario-ff termina en la punta exacta de feature; escenario-merge tiene dos padres. Squash prepara la mejora sin mover HEAD hasta confirmar y crea un commit de un padre. Las dos comparaciones finales con git diff no imprimen diferencias: los árboles coinciden, pero sus historiales son distintos.
 
 - Tres escenarios parten de la misma base
 - FF conserva la punta de feature
