@@ -6,7 +6,7 @@
  *   1. Aplicar la paleta elegida y escuchar clics de copia mediante delegación en el documento.
  *   2. Leer textContent del elemento <code> anterior sin ejecutar el comando.
  *   3. Mostrar el resultado en el botón y anunciarlo en #copy-state.
- * Dependencias: una fila .command con código, botón .copy-btn y la región #copy-state.
+ * Dependencias: una fila .command con código, botón .copy-btn, región #copy-state y clipboard.js.
  */
 // WeakMap usa elementos DOM como claves sin impedir que el navegador libere un botón retirado; cada valor identifica su temporizador.
 const copyTimers = new WeakMap();
@@ -80,21 +80,11 @@ document.addEventListener('click', async event => {
             showCopyResult(button, feedback, 'No copiado', 'No se pudo copiar.', attempt);
             return;
         }
-        // Respaldo accesible cuando se abre en file:// o el navegador restringe el portapapeles:
-        // Crea un rango DOM limitado al código para que el atajo manual no copie el panel completo.
-        const range = document.createRange();
-        // Selecciona los nodos internos sin incluir el botón ni las instrucciones circundantes.
-        range.selectNodeContents(code);
-        // Obtiene la selección activa de la ventana.
-        const selection = window.getSelection();
-        if (!selection) {
+        // Usa la selección compartida cuando el navegador restringe el portapapeles.
+        if (!selectAcademyCopyText(code)) {
             showCopyResult(button, feedback, 'No copiado', 'Selecciona y copia el comando manualmente.', attempt);
             return;
         }
-        // Limpia selecciones previas para evitar mezclar texto ajeno.
-        selection.removeAllRanges();
-        // Aplica el rango del comando para que el estudiante pueda copiarlo con Ctrl+C.
-        selection.addRange(range);
         // Indica claramente que el texto quedó seleccionado para copia manual.
         showCopyResult(button, feedback, 'Seleccionado', 'Comando seleccionado. Usa el atajo de copiar del navegador.', attempt);
     }

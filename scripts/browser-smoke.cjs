@@ -153,11 +153,14 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       'Documentacion/index.html', 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html',
       'Laboratorios/index.html', 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html',
       'Evaluaciones/avanzado.html',
-    ].map(route => course + route)];
-    const selectors = 'body, header, main, h1, nav, button, .card, .tag, .academy-card-label, nav a, pre';
+      'Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html',
+      'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html',
+    ].map(route => course + route), 'HTML/index.html', 'HTML/Fundamentos/02-sintaxis-y-estructura-html/index.html',
+    'HTML/Documentacion/index.html', 'HTML/Laboratorios/index.html', 'HTML/Proyectos/index.html'];
+    const selectors = 'body, header, main, h1, nav, button, .card, .tag, .academy-card-label, nav a, pre, .academy-hud, .academy-hud a';
     const properties = ['color', 'backgroundColor', 'backgroundImage', 'borderTopColor',
       'borderTopWidth', 'borderRadius', 'fontFamily', 'fontSize', 'fontWeight', 'marginTop',
-      'paddingTop', 'animationName', 'transitionDuration'];
+      'paddingTop', 'animationName', 'transitionDuration', 'fontVariationSettings', 'outlineColor'];
     // Los nombres anteriores de la misma fuente local son equivalentes en esta comparación.
     const normalize = value => value.replace(/["']?(Academia Outfit|Outfit Git|Outfit HC)["']?(?:, Outfit)?/g, 'Outfit');
     const widths = [320, 375, 390, 768, 1024, 1366, 1920];
@@ -224,16 +227,16 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
     }
     const differences = [];
     for (const route of routes) {
+      // Inicia ambas visitas con el mismo ancho, antes de cargar los scripts de la página.
+      frame.style.width = widths[0] + 'px';
       await go(route);
-      const sheet = page().querySelector('link[rel="stylesheet"]');
-      if (!cssInventory.current) cssInventory.current = inventory(sheet.sheet);
+      const sheet = () => page().querySelector('link[rel="stylesheet"]').sheet;
+      if (!cssInventory.current) cssInventory.current = inventory(sheet());
       const current = await snapshots();
-      await new Promise((resolve, reject) => {
-        sheet.onload = resolve;
-        sheet.onerror = reject;
-        sheet.href += '?reference=1';
-      });
-      if (!cssInventory.reference) cssInventory.reference = inventory(sheet.sheet);
+      // Una visita nueva evita medir las transiciones que dispara reemplazar una hoja activa.
+      frame.style.width = widths[0] + 'px';
+      await go(route + (route.includes('?') ? '&' : '?') + 'css-reference=1');
+      if (!cssInventory.reference) cssInventory.reference = inventory(sheet());
       const reference = await snapshots();
       for (const [index, width] of widths.entries()) {
         const label = 'CSS de referencia: ' + route + ' a ' + width + ' px';
@@ -509,10 +512,13 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       themeBackgrounds.add(buttonStyle.backgroundImage);
       const rgb = accent.slice(1).match(/../g).map(part => parseInt(part, 16)).join(', ');
       const scrollAccent = 'rgb(' + rgb + ')';
+      // Chromium usa el pulgar WebKit para que el hover se aplique. Firefox usa scrollbar-color.
+      const supportsWebKitScrollbar = browser().CSS.supports('selector(::-webkit-scrollbar-thumb)');
+      const themedScrollbar = node => supportsWebKitScrollbar
+        ? browser().getComputedStyle(node, '::-webkit-scrollbar-thumb').backgroundColor === scrollAccent
+        : browser().getComputedStyle(node).scrollbarColor.startsWith(scrollAccent);
       check('Tema universal: desplazamiento del documento y paneles en ' + technology,
-        browser().getComputedStyle(page().documentElement).scrollbarColor.startsWith(scrollAccent) &&
-        browser().getComputedStyle(themeBody).scrollbarColor.startsWith(scrollAccent) &&
-        dockStyle.scrollbarColor.startsWith(scrollAccent));
+        [page().documentElement, themeBody, themeDock].every(themedScrollbar));
       check('Tema universal: barra y botón heredan ' + technology,
         dockStyle.getPropertyValue('--academy-accent').trim() === accent &&
         buttonStyle.getPropertyValue('--academy-accent').trim() === accent &&
@@ -590,6 +596,9 @@ async function serve(request, response, failures) {
       ? (await readFile(file, 'utf8')).replace(/<head\b[^>]*>/i, head =>
         head + '<script>(' + capturePageErrors.toString() + ')()</script>')
       : await readFile(file);
+    if (referenceCss && ext === '.html' && searchParams.get('css-reference') === '1') {
+      body = body.replace(/(href="[^"]*\/academy\.css)"/, '$1?reference=1"'); // Carga la referencia desde la primera pintura.
+    }
     // Sirve datos sintéticos solo en el proceso de prueba y mantiene intactos los motores reales.
     if (relative === 'index.html' && searchParams.get('fixture') === 'registro') {
       body = body.replace(/(<script src="[^"]+courses\.js" defer><\/script>)/,
@@ -652,8 +661,25 @@ function runBrowser(browser, profile, url) {
   });
 }
 
+// Firefox usa un controlador opcional instalado fuera del repositorio.
+async function runFirefox(firefox, url) {
+  const browser = await firefox.launch(); // Abre una sesión desechable.
+  try {
+    const page = await browser.newPage({ viewport: { width: 1500, height: 900 } }); // Iguala la ventana de Chromium.
+    await page.route('**/*', route => new URL(route.request().url()).origin === new URL(url).origin
+      ? route.continue() : route.abort()); // Permite únicamente solicitudes al servidor local de prueba.
+    await page.goto(url); // Ejecuta el mismo recorrido de Git y HTML.
+    await page.waitForFunction(() => document.getElementById('report').textContent, null, { timeout: 150000 }); // Espera el informe completo.
+    return { output: await page.content(), stderr: '' }; // Conserva el formato de salida del ejecutor Chromium.
+  } finally {
+    await browser.close(); // Libera el perfil y los procesos del navegador.
+  }
+}
+
 async function main() {
-  const browser = findBrowser();
+  const firefoxModule = process.env.ACADEMY_FIREFOX_PLAYWRIGHT; // La ruta explícita mantiene la prueba normal libre de paquetes.
+  const firefox = firefoxModule ? require(path.resolve(firefoxModule)).firefox : null; // Carga Playwright solo en la variante Gecko.
+  const browser = firefox ? firefox.executablePath() : findBrowser(); // Identifica el binario realmente usado.
   const tempDir = path.resolve(os.tmpdir());
   const profile = await mkdtemp(path.join(tempDir, 'curso-browser-'));
   const failures = new Set();
@@ -664,7 +690,7 @@ async function main() {
       server.listen(0, '127.0.0.1', resolve);
     });
     const url = 'http://127.0.0.1:' + server.address().port + HARNESS;
-    const { output, stderr } = await runBrowser(browser, profile, url);
+    const { output, stderr } = firefox ? await runFirefox(firefox, url) : await runBrowser(browser, profile, url);
     const payload = output.match(/<pre id="report">([^<]+)<\/pre>/)?.[1];
     if (!payload) throw new Error('El navegador terminó sin entregar los resultados del recorrido.');
     const report = JSON.parse(decodeURIComponent(payload));

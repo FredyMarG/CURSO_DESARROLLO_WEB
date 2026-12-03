@@ -685,6 +685,27 @@ test('evaluación final ofrece un enlace HTML directo a Proyectos de Git y GitHu
 });
 
 
+// Modela el Range aplicado para probar el respaldo real con ambos controladores.
+function mockCopySelection(document, onSelect) {
+    let current;
+    document.createRange = () => ({
+        selectNodeContents(node) { this.node = node; },
+        compareBoundaryPoints(_, other) { return this.node === other.node ? 0 : 1; },
+        toString() { return this.node.textContent; },
+    });
+    document.defaultView = {
+        Range: { START_TO_START: 0, END_TO_END: 2 },
+        getSelection: () => ({
+            get rangeCount() { return current ? 1 : 0; },
+            getRangeAt: () => current,
+            removeAllRanges() { current = null; onSelect(null); },
+            addRange(range) { current = range; onSelect(range.node); },
+        }),
+    };
+}
+
+const clipboardSource = fs.readFileSync(path.join(__dirname, '../RESOURCES COURSE/js/clipboard.js'), 'utf8');
+
 // Ejecuta el controlador real del kit con un portapapeles controlable, sin permisos del sistema.
 test('P06: confirma copia, ofrece selección manual y descarta resultados anteriores', async () => {
     const vm = require('node:vm');
@@ -694,10 +715,11 @@ test('P06: confirma copia, ofrece selección manual y descarta resultados anteri
     const timers = new Map();
     let timerId = 0;
     let selected = null;
-    const selection = { removeAllRanges() { selected = null; }, addRange(range) { selected = range.node; } };
     const navigator = {clipboard: {writeText(text) { return new Promise((resolve, reject) => requests.push({text, resolve, reject})); }}};
-    const document = {getElementById: id => fields[id], createRange: () => ({selectNodeContents(node) {this.node = node;}})};
-    vm.runInNewContext(source, {document, navigator, window: {getSelection: () => selection}, setTimeout(fn) {timers.set(++timerId, fn); return timerId;}, clearTimeout(id) {timers.delete(id);}});
+    const document = {getElementById: id => fields[id]};
+    mockCopySelection(document, node => { selected = node; });
+    fields.kitOut.ownerDocument = document;
+    vm.runInNewContext(clipboardSource + '\n' + source, {document, navigator, setTimeout(fn) {timers.set(++timerId, fn); return timerId;}, clearTimeout(id) {timers.delete(id);}});
     for (const [stack, expected, excluded] of [['web', '.vscode/', 'node_modules/'], ['node', 'node_modules/', '.vscode/']]) {
         fields.projStack.value = stack;
         // Evalúa el resultado de cambiar el selector antes de probar el flujo de copia.
@@ -742,11 +764,14 @@ test('laboratorios: el último intento controla el anuncio y la selección', asy
     const requests = [];
     const selected = [];
     let click;
-    const document = {addEventListener(type, fn) {click = fn;}, getElementById: () => feedback, createRange: () => ({selectNodeContents(node) {this.node = node;}})};
-    const selection = {removeAllRanges() {selected.length = 0;}, addRange(range) {selected.push(range.node);}};
+    const document = {addEventListener(type, fn) {click = fn;}, getElementById: () => feedback};
+    mockCopySelection(document, node => {
+        selected.length = 0;
+        if (node) selected.push(node);
+    });
     const navigator = {clipboard: {writeText(text) {return new Promise((resolve, reject) => requests.push({text, resolve, reject}));}}};
-    vm.runInNewContext(source, {document, navigator, window: {getSelection: () => selection}, setTimeout: () => 1, clearTimeout() {}});
-    const button = text => ({textContent: 'Copiar', previousElementSibling: {textContent: text}});
+    vm.runInNewContext(clipboardSource + '\n' + source, {document, navigator, setTimeout: () => 1, clearTimeout() {}});
+    const button = text => ({textContent: 'Copiar', previousElementSibling: {textContent: text, ownerDocument: document}});
     const first = button('git status');
     const second = button('git log');
     const invoke = node => click({target: {closest: selector => selector === '.copy-btn' ? node : null}});

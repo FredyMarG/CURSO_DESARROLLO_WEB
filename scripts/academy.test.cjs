@@ -13,6 +13,25 @@ const root = path.resolve(__dirname, '..'); // La prueba puede ejecutarse desde 
 const sheet = path.join(root, 'RESOURCES COURSE', 'css', 'academy.css'); // Identifica la hoja de infraestructura.
 const read = file => fs.readFileSync(file, 'utf8'); // El repositorio guarda código y HTML en UTF-8.
 
+test('el analizador Markdown conserva los contratos del lector y de la guía integrada', () => {
+    const source = read(path.join(root, 'RESOURCES COURSE/js/markdown.js'));
+    const render = vm.runInNewContext(source + '\nrenderAcademyMarkdown;', { URL });
+    const note = ['# Apunte', '## `Ejemplo`', '1. **Paso**', '| A |', '|---|', '| <B> |',
+        '[local](../index.html)', '[fuera](../../../index.html)', '```js', '<script>', '```'].join('\r\n');
+    const reader = render(note, 'file:///curso/Documentacion/index.html');
+    const integrated = render(note);
+    assert.equal(JSON.stringify(reader.toc), '[{"id":"s-2","lvl":2,"text":"Ejemplo"}]');
+    assert.match(reader.html, /<ol><li><strong>Paso<\/strong><\/li><\/ol>/);
+    assert.match(reader.html, /href="file:\/\/\/curso\/Documentacion\/index\.html"/);
+    assert.match(reader.html, /\[fuera\]\(\.\.\/\.\.\/\.\.\/index\.html\)/);
+    assert.match(reader.html, /<button class="copy-btn">Copiar<\/button><pre><code>&lt;script&gt;\n/);
+    assert.match(integrated.html, /<h2 data-md-sec="1"><code>Ejemplo<\/code><\/h2>/);
+    assert.match(integrated.html, /<ul>\n<li><strong>Paso<\/strong><\/li>\n<\/ul>/);
+    assert.match(integrated.html, /\[local\]\(\.\.\/index\.html\)/);
+    assert.match(integrated.html, /<pre><code>&lt;script&gt;<\/code><\/pre>/);
+    for (const result of [reader, integrated]) assert.match(result.html, /<th>A<\/th>.*<td>&lt;B&gt;<\/td>/s);
+});
+
 test('las vistas que usan estilos enlazan una sola vez academy.css y declaran un ámbito válido', () => {
     const css = read(sheet); // Comprueba el CSS servido al navegador.
     assert.doesNotMatch(css, /^\s*@import\b/m); // Una sola petición entrega todos los estilos generales.

@@ -1,5 +1,44 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-REF — Infraestructura compartida de Git y HTML
+
+**Roles:** IA técnica, ejecutora y auditora. Fecha 2026-12-03. Línea base `babd0395bc913822827c6be03fb034e6752339ad` en `main`, confirmada con GitHub. El árbol estaba limpio y avanzó desde `0bee56e` por fast-forward de seis commits.
+
+### Inventario
+
+Se enumeraron y calcularon hashes SHA-256 de los 300 archivos rastreados, incluidos los binarios. El agrupamiento no encontró duplicados de archivo completo. Para identificar consumidores se consultaron referencias, atributos de vista, catálogos y recorridos del navegador.
+
+| Área | Archivos | Responsabilidad y dependencias |
+| --- | ---: | --- |
+| Git y GitHub | 122 | 13 módulos, 22 ejercicios, 3 evaluaciones, 8 proyectos, laboratorios, guías y soluciones. `Recursos/JS/` alberga simuladores Git, inspector, rescate, flujo y diagramas. `Recursos/Datos/` aporta preguntas. |
+| HTML | 105 | 15 módulos y ejercicios, evaluaciones, laboratorios, 4 proyectos y sus soluciones. `Documentacion/` aporta índice y datos offline. `Proyectos/visor-solucion.js` alterna HTML puro y presentación de la academia. `Recursos/Media/` aporta SVG, MP4, WAV y WebVTT. |
+| Recursos comunes | 35 | Una hoja CSS, cinco scripts, tres configuraciones, siete archivos de plantilla, 18 recursos y README. `academy.js` compone HUD, progreso, práctica y navegación. `slides.js` presenta módulos. `portal.js` controla menú, filtros y tarjetas. `documentation.js` representa apuntes y `docs-data-generator.js` prepara paquetes offline. |
+| Gestión e infraestructura | 38 | 16 documentos de gestión, 15 archivos para validación y fixture, dos flujos de GitHub Actions y cinco archivos de raíz. |
+
+El portal y las plantillas consumen `config/courses.js`. El catálogo y la matriz registran rutas y evidencia pedagógica. `course.html`, `module.html`, `documentation.html`, `practice.html` y `exhibition.html` consumen la tipografía local, iconos, fondos, tarjetas, botones, menús y navegación compartidos. Los cinco temas se prueban mediante `data-tech`. Se actualizaron comentarios que apuntaban a antiguas hojas CSS y a `git-hud.js`. No se acreditó una ruta huérfana cuyo retiro fuera seguro considerando consumidores dinámicos y enlaces externos.
+
+### Hallazgos y correcciones
+
+| ID | Evidencia | Corrección y estado |
+| --- | --- | --- |
+| REF-01 | `course-background` y `git-ui-utils` tenían tres cuerpos iguales cada uno. `course-labels`, `course-layout`, `academy-card-labels` y `git-label-font` tenían dos. `git-hud` tenía dos con una declaración distinta de peso de fuente variable. | Consolidación por ámbitos de vista de especificidad cero en `academy.css`. La primera comparación detectó diferencias de altura y color en un ejercicio y una evaluación Git. El HUD consolidado quedó en la posición de precedencia posterior y su peso particular en los tres ámbitos originales. |
+| REF-02 | Lector, laboratorio y kit de proyecto implementaban por separado la selección manual del código. | `js/clipboard.js` comparte y comprueba la selección. Los controladores conservan sus avisos, temporizadores y orden de intentos. La prueba del lector y las dos pruebas unitarias de copia cubren el respaldo y las respuestas tardías. |
+| REF-03 | La prueba de temas esperaba `scrollbar-color` en Chromium pese al uso de pseudoelementos WebKit. Firefox expuso diferencias al sustituir una hoja CSS activa durante la medición. | `browser-smoke.cjs` comprueba el color según el motor y compara visitas independientes. El modo opcional de Firefox ejecuta el mismo recorrido mediante Playwright externo y admite solicitudes HTTP solo al servidor local. |
+| REF-04 | `documentation.js` y `academy.js` duplicaban el reconocimiento de tablas, listas, citas, encabezados, cercas y formato en línea. El lector genera anclas, enlaces y copia. La guía integrada usa `data-md-sec` y una estructura reducida. | `js/markdown.js` comparte el reconocimiento y conserva los dos contratos de presentación. Se comparó la salida completa de ambos modos contra la anterior en los 28 apuntes. La prueba nueva cubre anclas, tablas, listas, enlaces relativos, límites del curso y escape de código. |
+
+Archivos modificados: `RESOURCES COURSE/css/academy.css`, `RESOURCES COURSE/js/{academy.js,documentation.js}`, `RESOURCES COURSE/templates/{documentation.html,module.html}`, los índices de documentación y los 28 HTML de módulo de Git y HTML, `GIT y GITHUB/Laboratorios/{index.html,actividad.js}`, `GIT y GITHUB/Proyectos/Avanzado/06-flujo-github-completo/{index.html,actividad.js}`, `scripts/{academy.test.cjs,git-course.test.cjs,browser-smoke.cjs}` y los tres registros de gestión. Se agregaron `RESOURCES COURSE/js/{clipboard.js,markdown.js}`. Archivos rastreados eliminados: 0.
+
+### Pruebas observadas
+
+- CSSOM en Chromium: 1.907 → 1.684 reglas, 51 → 43 bloques de vista y 8 → 0 cuerpos de vista repetidos. Se conservaron 127 variables, siete animaciones y una fuente.
+- Chrome 158, Edge 158 y Firefox 159 de Playwright completaron 2.577 comprobaciones cada uno con el CSS, la selección para copia y Markdown finales. Se cubrieron 320, 375, 390, 768, 1024, 1366 y 1920 px, con 105 comparaciones de estilos calculados frente a la línea base en cada navegador, cero fallos, cero errores de consola y cero recursos locales faltantes.
+- Cinco suites de academia, validadores, progreso y cursos: 59 aprobadas. Laboratorios Git: 46 aprobadas fuera de sandbox. Laboratorios HTML: 18 aprobadas fuera de sandbox tras un primer intento que agotó 90 s en sandbox.
+- Catálogo: 84 entradas, sin errores ni advertencias. Sintaxis: 55 JavaScript y 17 JSON, sin errores. Enlaces: 2.014 comprobaciones, sin errores ni advertencias.
+- Chrome, Edge y Firefox abrieron mediante `file://` con conexión deshabilitada el portal, ambos índices, lectores y centros de laboratorio, con hoja local y sin excepciones. Tras incorporar Markdown, se repitió la comprobación en ambos lectores y se abrió la guía integrada en un módulo de cada curso en los tres navegadores.
+- Los laboratorios HTML comprobaron el árbol AX, el foco y la navegación por teclado. Queda pendiente la comprobación con un lector de pantalla y el cotejo manual de todos los estados interactivos.
+
+Para repetir la prueba en Gecko, indicar en `ACADEMY_FIREFOX_PLAYWRIGHT` la ruta absoluta de una instalación local de Playwright con Firefox disponible y ejecutar `node scripts/browser-smoke.cjs --git --html`. `BROWSER_BIN` selecciona Chrome o Edge. `ACADEMY_REFERENCE_CSS` activa la comparación de hojas usando una copia externa de `academy.css` de la línea base.
+
 ## Auditoría 01 y 02 — Línea Base sobre `b82a582` (ChatGPT + Antigravity)
 - **Commit auditado:** `b82a582 revisa`
 - **Responsables:** ChatGPT (`H-001`..`H-010`) y Antigravity (`H-011`..`H-012`)

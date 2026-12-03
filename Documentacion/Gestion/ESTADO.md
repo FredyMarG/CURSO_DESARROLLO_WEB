@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Refactorización compartida de Git y HTML (2026-12-03)
+
+Línea base de `main` confirmada con GitHub en `babd039`, con 300 archivos y árbol inicial limpio. En el árbol de trabajo se consolidaron siete familias de `academy.css`, la selección de texto para copia manual y el analizador Markdown. La refactorización integral sigue abierta para la revisión manual de accesibilidad e interacción. [AUDITORIAS.md](AUDITORIAS.md#h-20261203-ref--infraestructura-compartida-de-git-y-html) · [TAREAS.md](TAREAS.md#h-20261203-ref--refactorización-compartida).
+
 ## Estado vigente — Preparación funcional para CSS (2026-12-03)
 
 Base verificada: `9df5162`, CI #497 completa en éxito (Windows, Ubuntu y Chrome), Git 1587/1587, HTML 539/539, conjunto 2467/2467, cero fallos, errores o recursos faltantes. Cinco plantillas disponibles; barra inferior basada en el diseño HTML original, con constructor y botones comunes y cinco acentos tecnológicos comprobados. El ajuste de desplazamiento temático posterior queda pendiente de CI. No se inicia contenido CSS en este lote. Se conserva el estándar V1.0 y los pendientes pedagógicos y visuales no verificados; se aplazan refactorizaciones sin impacto demostrado para priorizar el aprendizaje. Los estados anteriores son históricos.

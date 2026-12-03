@@ -1,5 +1,15 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-REF — Refactorización compartida
+
+- [x] REF-01. Consolidar las siete familias CSS medidas, con pruebas de cascada y evidencia en Chrome y Edge.
+- [x] REF-02. Compartir el respaldo de copia entre documentación, laboratorio y proyecto. Conservar el orden de intentos y comprobar los cinco consumidores.
+- [x] REF-03. Comparar cargas independientes y validar la equivalencia CSS en Firefox, Chrome y Edge.
+- [x] REF-04. Compartir el analizador Markdown y cotejar ambos contratos de salida en los 28 apuntes.
+- [ ] Completar la revisión manual de estados interactivos y la sesión con lector de pantalla.
+
+El inventario, los límites, los archivos afectados y las pruebas figuran en [H-20261203-REF](AUDITORIAS.md#h-20261203-ref--infraestructura-compartida-de-git-y-html).
+
 ## Revisión de conformidad del curso HTML (2026-12-02)
 
 - [x] **HTML-A05 · CI multiplataforma:** corregida la ruta fija de Chrome en `html-labs.test.cjs` reutilizando `findBrowser()` de `browser-smoke.cjs`; confirmado el arranque y la ejecución de las 17 subpruebas en Ubuntu (run `46992705558`, 16 aprobadas y una multimedia fallida).

@@ -1430,80 +1430,6 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             .replace(/[^a-z0-9]+/g, ' ')
             .trim();
 
-        // Escapa caracteres HTML peligrosos antes de convertir sintaxis Markdown
-        const escHtml = (s) => String(s)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-
-        // Convierte formato Markdown en línea (`código`, **negrita**, *cursiva*)
-        const inlineMd = (s) => escHtml(s)
-            .replace(/`([^`]+)`/g, '<code>$1</code>')
-            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-            .replace(/\*([^*]+)\*/g, '<em>$1</em>');
-
-        // Convierte texto Markdown completo (encabezados, tablas, bloques de código, listas y citas) a HTML seguro
-        function renderMarkdownSimple(md) {
-            const lines = md.replace(/\r\n/g, '\n').split('\n');
-            const out = [];
-            let inCode = false;
-            let codeBuf = [];
-            let inList = false;
-            let inTable = false;
-            let tableHeaderDone = false;
-
-            const closeList = () => { if (inList) { out.push('</ul>'); inList = false; } };
-            const closeTable = () => { if (inTable) { out.push('</tbody></table>'); inTable = false; tableHeaderDone = false; } };
-
-            for (const line of lines) {
-                if (line.trim().startsWith('```')) {
-                    closeList(); closeTable();
-                    if (!inCode) { inCode = true; codeBuf = []; }
-                    else { out.push(`<pre><code>${escHtml(codeBuf.join('\n'))}</code></pre>`); inCode = false; }
-                    continue;
-                }
-                if (inCode) { codeBuf.push(line); continue; }
-
-                const t = line.trim(); // Declara e inicializa variable local
-                if (!t) { closeList(); closeTable(); continue; }
-                if (/^---+$/.test(t)) { closeList(); closeTable(); out.push('<hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:12px 0;">'); continue; }
-
-                if (t.startsWith('|') && t.endsWith('|')) { // Evalúa condición lógica
-                    closeList();
-                    const cells = t.slice(1, -1).split('|').map(c => c.trim()); // Declara e inicializa variable local
-                    if (cells.every(c => /^:?-{2,}:?$/.test(c))) { tableHeaderDone = true; continue; }
-                    if (!inTable) { // Evalúa condición lógica
-                        inTable = true;
-                        out.push('<table><thead><tr>' + cells.map(c => `<th>${inlineMd(c)}</th>`).join('') + '</tr></thead><tbody>');
-                        continue;
-                    }
-                    out.push('<tr>' + cells.map(c => `<td>${inlineMd(c)}</td>`).join('') + '</tr>');
-                    continue;
-                } else {
-                    closeTable();
-                }
-
-                const hMatch = t.match(/^(#{1,3})\s+(.+)$/); // Declara e inicializa variable local
-                if (hMatch) { // Evalúa condición lógica
-                    closeList();
-                    const lvl = hMatch[1].length; // Declara e inicializa variable local
-                    const idAttr = lvl === 2 ? ` data-md-sec="${out.length}"` : ''; // Declara e inicializa variable local
-                    out.push(`<h${lvl}${idAttr}>${inlineMd(hMatch[2])}</h${lvl}>`);
-                    continue;
-                }
-                if (t.startsWith('> ')) { closeList(); out.push(`<blockquote>${inlineMd(t.slice(2))}</blockquote>`); continue; }
-                if (/^[-*]\s+/.test(t) || /^\d+\.\s+/.test(t)) { // Evalúa condición lógica
-                    if (!inList) { out.push('<ul>'); inList = true; }
-                    out.push(`<li>${inlineMd(t.replace(/^([-*]|\d+\.)\s+/, ''))}</li>`);
-                    continue;
-                }
-                closeList();
-                out.push(`<p>${inlineMd(t)}</p>`);
-            }
-            closeList(); closeTable();
-            return out.join('\n'); // Retorna el resultado de la función
-        }
-
         function resolveDocKey(docsMap) { // Define función reutilizable
             const keys = Object.keys(docsMap || {}); // Declara e inicializa variable local
             if (keys.length === 0) return null; // Evalúa condición lógica
@@ -1550,7 +1476,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                     mdBody.innerHTML = `<p>No se encontró una guía .md asociada. Puedes abrir <a href="${meta.docsHref}" style="color:#38bdf8;">Apuntes ↗</a>.</p>`; // Actualiza estructura HTML interna
                     return; // Retorna el resultado de la función
                 }
-                mdBody.innerHTML = renderMarkdownSimple(docsMap[key]); // Actualiza estructura HTML interna
+                mdBody.innerHTML = renderAcademyMarkdown(docsMap[key]).html; // Actualiza estructura HTML interna
                 const h2s = Array.from(mdBody.querySelectorAll('h2')); // Declara e inicializa variable local
                 mdToc.innerHTML = ''; // Actualiza estructura HTML interna
                 h2s.forEach(h2 => {

@@ -6,7 +6,7 @@
  *   1. Normalizar el nombre del proyecto en formato slug seguro (solo minúsculas, números, '-' y '_').
  *   2. Adaptar las reglas .gitignore sugeridas según el stack seleccionado (#projStack).
  *   3. Copiar el kit generado con Clipboard API y mostrar confirmación temporal en #copyMsg.
- * Dependencias: #projName, #projStack, #kitOut, #copyKit y #copyMsg en index.html.
+ * Dependencias: #projName, #projStack, #kitOut, #copyKit y #copyMsg en index.html y clipboard.js.
  */
 // Activa el modo estricto de JavaScript para prevenir asignaciones implícitas.
 "use strict";
@@ -76,18 +76,8 @@ document.getElementById("copyKit").onclick = async () => {
     } catch {
         // Un rechazo antiguo no debe reemplazar el mensaje ni la selección del intento vigente.
         if (attempt !== copyAttempt) return;
-        // Selecciona exclusivamente el kit, sin copiar encabezados o botones.
-        const range = document.createRange();
-        // Limita el rango a los hijos del contenedor del kit, no a toda la página.
-        range.selectNodeContents(kitOut);
-        // Recupera la selección visible del documento para ofrecer una alternativa a Clipboard API.
-        const selection = window.getSelection();
-        // Si no existe selección disponible, indica el procedimiento manual.
-        if (selection) {
-            // Elimina selecciones anteriores para que Ctrl+C no incluya otro fragmento.
-            selection.removeAllRanges();
-            // Aplica el rango preparado; seleccionar no equivale a escribir en el portapapeles.
-            selection.addRange(range);
+        // Usa clipboard.js para seleccionar y comprobar el rango del kit.
+        if (selectAcademyCopyText(kitOut)) {
             // Comunica el paso manual que aún debe realizar el estudiante.
             message.textContent = "Kit seleccionado. Usa Ctrl+C para copiarlo.";
         } else {
