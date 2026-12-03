@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-PED-M03 — Remotos y seguimiento
+
+Auditoría independiente y ejecución de cambios por ChatGPT: M02 aprobado en `1d825e5`, CI #626 y despliegue #392. M03: `cff3b52` ajustó presentación; `f7e4156` alineó guía y documentación offline (CI #628); `1ebf9c4` corrigió simulador, ejercicios y pruebas (CI #629); `76e4267` reforzó laboratorio y proyectos (CI #630 y despliegue #396). Los trabajos Windows, Ubuntu y navegador de #630 finalizaron correctamente. El caso M03 de la evaluación ya exige evidencia de fetch, avance rápido y divergencia. Se añade un generador técnico de pruebas que extrae los bloques publicados de la guía, diapositiva, laboratorio y proyectos 11 y 12; se ejecutará en la matriz existente con configuración aislada y protocolo local. Resultado de esa ejecución pendiente: no se certifica Git Bash Windows hasta comprobar los registros correspondientes.
+
 ## H-20261203-PED-M02 — Auditoría integral, corrección y ejecución en Git Bash de Módulo 02
 
 **Rol:** IA ejecutora y auditora. **Base:** `9b63d5ba64136327a92986dd26371fb21d1678ea` (cierre de Módulo 01 aprobado por ChatGPT con `CI #625` y despliegue `#391` exitosos).

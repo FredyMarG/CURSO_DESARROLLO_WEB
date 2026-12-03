@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Estado vigente — M02 cerrado y M03 en validación final (2026-12-03)
+
+M02 aprobado mediante auditoría independiente del commit `1d825e5`, CI #626 y despliegue #392 exitosos. M03 corregido en presentación, guía, documentación offline, simulador, seis ejercicios, laboratorio y dos proyectos; base `76e4267`, CI #630 y despliegue #396 exitosos. Se incorpora la ejecución literal de los bloques publicados en Bash de Windows y Ubuntu al flujo existente. M03 permanece pendiente hasta confirmar esa nueva evidencia; no se inicia M04. Los estados anteriores son históricos.
+
 ## Auditoría y verificación de Módulo 02 en Git Bash Windows (2026-12-03)
 
 Base local y remota `9b63d5b` (cierre de Módulo 01 aprobado por ChatGPT con `CI #625` y despliegue `#391` exitosos). Se corrigió el indicador `1 / 10` → `1 / 12` en la presentación del Módulo 02, se amplió la lámina 4 (`AM`, `MM`, `git status -s --ignored`), se habilitó `git diff --staged` en `git-simulator.js`, se limpiaron abreviaturas internas (`M0x`/`P01`) en vistas del estudiante, se regeneró `docs-data.js` (`13` guías) y se ejecutaron literalmente todos los procedimientos en Git Bash real de Windows (`os.tmpdir()`). Validación local completa aprobada (`check-links`, `validate-catalog`, `check-frontend-syntax`, `git-pilot-audit`, `validators`, `progress`, `git-course`, `git-labs` `51/51` y `browser-smoke --git` `1.892/1.892`). Pendiente de auditoría independiente de ChatGPT antes de iniciar Módulo 03. [Evidencia](AUDITORIAS.md#h-20261203-ped-m02--auditoría-integral-corrección-y-ejecución-en-git-bash-de-módulo-02)

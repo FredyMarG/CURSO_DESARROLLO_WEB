@@ -1,12 +1,20 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-PED-M03 — Validación de remotos
+
+- [x] Alinear presentación, guía, versión offline, simulador y seis ejercicios.
+- [x] Corregir laboratorio 04 y proyectos 11 y 12; revisar evaluación de Fundamentos.
+- [x] Confirmar CI #630 y despliegue #396 del lote pedagógico.
+- [x] Incorporar comprobación literal de cinco bloques publicados al flujo existente.
+- [ ] Confirmar ejecución literal en Git Bash Windows y Bash Ubuntu y cerrar M03.
+
 ## H-20261203-PED-M02 — Auditoría y verificación de Módulo 02
 
 - [x] Registrar el cierre aprobado de Módulo 01 sobre `9b63d5b` (`CI #625` y despliegue `#391` exitosos).
 - [x] Corregir el indicador inicial de diapositivas (`1 / 10` → `1 / 12`), alinear las 12 láminas con `PRIMER REPOSITORIO.md` y limpiar abreviaturas internas en vistas del estudiante.
 - [x] Añadir soporte de `git diff --staged` en `git-simulator.js` con prueba de regresión en `git-course.test.cjs` y regenerar `docs-data.js`.
 - [x] Ejecutar literalmente todos los procedimientos de Módulo 02 en Git Bash real de Windows (`os.tmpdir()`) y validar las suites (`check-links`, `validate-catalog`, `check-frontend-syntax`, `git-pilot-audit`, `validators`, `progress`, `git-course`, `git-labs` `51/51`, `browser-smoke --git` `1.892/1.892`).
-- [ ] Esperar auditoría independiente de ChatGPT sobre Módulo 02 antes de iniciar Módulo 03. [Evidencia](AUDITORIAS.md#h-20261203-ped-m02--auditoría-integral-corrección-y-ejecución-en-git-bash-de-módulo-02)
+- [x] Auditoría independiente de ChatGPT sobre Módulo 02 aprobada en `1d825e5` (CI #626 y despliegue #392). [Evidencia](AUDITORIAS.md#h-20261203-ped-m02--auditoría-integral-corrección-y-ejecución-en-git-bash-de-módulo-02)
 
 ## H-20261203-CI624 — Espera del recorrido multimedia HTML
 

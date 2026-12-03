@@ -40,6 +40,14 @@ jobs:
       - run: node --test scripts/html-course.test.cjs
       # Pruebas reales con Git en carpetas temporales desechables.
       - run: node --test scripts/git-labs.test.cjs
+      # Ejecuta literalmente los bloques publicados de M03 en Bash, también en Git for Windows.
+      - name: Prácticas publicadas de M03 en Bash
+        shell: bash
+        run: |
+          script=$(mktemp)
+          trap 'rm -f -- "$script"' EXIT
+          node scripts/git-m03-bash.cjs > "$script"
+          bash "$script"
       # Auditoría de inventario, hashes y comentarios del curso piloto Git y GitHub.
       - run: node scripts/git-pilot-audit.cjs
 
