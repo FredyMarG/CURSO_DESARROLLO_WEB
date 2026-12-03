@@ -1025,5 +1025,47 @@ const activitySequences = { git: { projects: [
         { path: 'Ejercicios/Avanzado/22-investigacion-de-regresiones-no-clasificables/index.html', label: '22. Bisect con revisiones no clasificables', doc: 'GIT AVANZADO.md', desc: 'Investiga regresiones cuando algunas revisiones no pueden clasificarse.' },
         { path: 'Evaluaciones/avanzado.html', label: '03. Evaluación integradora', doc: 'GIT AVANZADO.md' },
     ] } };
-window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences };
+// Equivalencias históricas para restaurar avances sin perder datos.
+const legacyRoutes = { git: {
+        '01. Introduccion y Configuracion/index.html': 'Fundamentos/01-introduccion-y-configuracion/index.html',
+        '02. Primer Repositorio y Commits/index.html': 'Fundamentos/02-primer-repositorio-y-commits/index.html',
+        '03. Repositorios Remotos y GitHub/index.html': 'Fundamentos/03-repositorios-remotos-y-github/index.html',
+        '04. Ramas y Merge/index.html': 'Fundamentos/04-ramas-y-merge/index.html',
+        '05. Resolucion de Conflictos/index.html': 'Intermedio/05-resolucion-de-conflictos/index.html',
+        '06. Deshacer Cambios y Stash/index.html': 'Intermedio/06-deshacer-cambios-y-stash/index.html',
+        '07. Rebase e Historial Limpio/index.html': 'Intermedio/07-rebase-e-historial-limpio/index.html',
+        '08. Pull Requests y Colaboracion/index.html': 'Intermedio/08-pull-requests-y-colaboracion/index.html',
+        '09. Flujos de Trabajo y Versionado/index.html': 'Intermedio/09-flujos-de-trabajo-y-versionado/index.html',
+        '10. Git Avanzado/index.html': 'Avanzado/10-git-avanzado/index.html',
+        '11. Seguridad y Buenas Practicas/index.html': 'Avanzado/11-seguridad-y-buenas-practicas/index.html',
+        '12. GitHub Actions y CI/index.html': 'Avanzado/12-github-actions-y-ci/index.html',
+        '13. Funcionamiento Interno/index.html': 'Avanzado/13-funcionamiento-interno/index.html',
+        'Ejercicios/01. Simulador Terminal Git/index.html': 'Ejercicios/Fundamentos/03-simulador-terminal-git/index.html',
+        'Ejercicios/02. Resuelve el Conflicto/index.html': 'Ejercicios/Intermedio/09-resolucion-de-conflictos/index.html',
+        'Ejercicios/03. Rescate con Stash y Reset/index.html': 'Ejercicios/Intermedio/11-recuperacion-con-stash-reset-y-reflog/index.html',
+        'Ejercicios/04. Rebase y Pull Request/index.html': 'Ejercicios/Intermedio/12-rebase-y-preparacion-de-pull-requests/index.html',
+        'Ejercicios/05. Cherry-Pick y Git Bisect/index.html': 'Ejercicios/Avanzado/15-cherry-pick-y-git-bisect/index.html',
+        'Ejercicios/06. Diagnostico e Internos Git/index.html': 'Ejercicios/Avanzado/19-diagnostico-de-staging-remoto-y-worktree/index.html',
+        'Ejercicios/07. Configuración de Git/index.html': 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html',
+        'Ejercicios/08. Dominio del Staging Area/index.html': 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html',
+        'Ejercicios/09. Archivos Ignorados y Rastreados/index.html': 'Ejercicios/Fundamentos/04-archivos-ignorados-y-rastreados/index.html',
+        'Ejercicios/12. Ramas Divergentes/index.html': 'Ejercicios/Intermedio/08-ramas-divergentes/index.html',
+        'Ejercicios/13. Fetch Pull y Push/index.html': 'Ejercicios/Fundamentos/05-fetch-pull-y-push/index.html',
+        'Ejercicios/14. Estrategias de Merge/index.html': 'Ejercicios/Intermedio/07-estrategias-de-merge/index.html',
+        'Ejercicios/18. Investigación con Blame y Grep/index.html': 'Ejercicios/Avanzado/14-investigacion-con-blame-y-grep/index.html',
+        'Ejercicios/19. Comparación de Versiones/index.html': 'Ejercicios/Fundamentos/06-comparacion-de-versiones/index.html',
+        'Ejercicios/20. Conventional Commits y SemVer/index.html': 'Ejercicios/Intermedio/13-conventional-commits-y-semver/index.html',
+        'Ejercicios/21. Protección de Secretos/index.html': 'Ejercicios/Avanzado/16-proteccion-de-secretos/index.html',
+        'Ejercicios/22. Diagnóstico de GitHub Actions/index.html': 'Ejercicios/Avanzado/17-diagnostico-de-github-actions/index.html',
+        'Ejercicios/23. Rechazo de Push/index.html': 'Ejercicios/Intermedio/10-rechazo-de-push/index.html',
+        'Ejercicios/24. Objetos Internos de Git/index.html': 'Ejercicios/Avanzado/18-objetos-internos-de-git/index.html',
+        'Ejercicios/evaluacion-final.html': 'Evaluaciones/avanzado.html',
+        'Proyectos/02. Simulador de Git Flow/index.html': 'Proyectos/Intermedio/03-simulador-de-git-flow/index.html',
+        'Proyectos/03. Inspector de .gitignore y Conventional Commits/index.html': 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html',
+        'Proyectos/04. Centro de Laboratorios Git/index.html': 'Laboratorios/index.html',
+        'Proyectos/05. GitHub Team Collaboration Studio/index.html': 'Proyectos/Intermedio/04-github-team-collaboration-studio/index.html',
+        'Proyectos/06. Git Rescue Center/index.html': 'Proyectos/Avanzado/05-git-rescue-center/index.html',
+        'Proyectos/Flujo GitHub Completo/index.html': 'Proyectos/Avanzado/06-flujo-github-completo/index.html'
+    } };
+window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences, legacyRoutes };
 })();
