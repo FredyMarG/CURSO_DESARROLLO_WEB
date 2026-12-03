@@ -244,6 +244,28 @@ function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios') { // Recib
     link.prepend(mark, ' '); // Sitúa la marca antes de la etiqueta.
 }
 
+// Identifica la actividad actual en la cápsula inferior sin duplicar su encabezado principal.
+function appendAcademyDockTitle(nav, label, root, technology, kind) { // Recibe el nombre y la categoría declarada.
+    const title = document.createElement('span'); // Crea una etiqueta informativa no interactiva.
+    title.className = 'academy-hud-title'; // Comparte el aspecto con la identificación de Git.
+    const icons = { git: 'git.svg', html: 'html5.svg', css: 'css3.svg', js: 'js.svg', node: 'node.svg' }; // Identidades locales.
+    if (kind === 'laboratory') setAcademyLaboratoryIcon(title, root, label); // Distingue los laboratorios con el matraz temático.
+    else { // Los módulos muestran libros y las demás actividades conservan su marca tecnológica.
+        const iconName = kind === 'module' ? 'ui-book.svg' : icons[technology]; // Selecciona el símbolo del contexto.
+        if (iconName) { // Omite marcas no registradas.
+            const mark = document.createElement('img'); // Crea un icono decorativo.
+            mark.src = new URL('RESOURCES%20COURSE/assets/icons/' + iconName, root).href; // Resuelve el SVG local.
+            mark.alt = ''; // La etiqueta ya expresa la identidad.
+            mark.width = 18; // Uniforma el tamaño.
+            mark.height = 18; // Conserva la proporción.
+            mark.className = kind === 'module' ? 'course-nav-icon academy-module-mark' : 'course-nav-icon course-tech-mark'; // Separa símbolos de marcas.
+            title.appendChild(mark); // Antecede el símbolo al nombre.
+        }
+        title.appendChild(document.createTextNode(label)); // Inserta texto plano sin interpretar HTML.
+    }
+    nav.appendChild(title); // Mantiene la identificación antes de los controles.
+}
+
 /* Navegación superior universal de actividades: independiente del catálogo de cada curso. */
 (() => {
     'use strict'; // Evita asignaciones globales accidentales.
@@ -438,6 +460,8 @@ function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios') { // Recib
     const nav = document.createElement("nav"); // Crea el contenedor semántico de navegación progresiva.
     nav.className = "academy-hud"; // Usa las reglas compartidas de navegación en academy.css.
     nav.setAttribute("aria-label", "Navegación progresiva del módulo"); // Etiqueta accesible para lectores.
+    const activityTitle = document.querySelector('main h1')?.textContent.trim() || sequence[idx].label; // Conserva el nombre visible de la actividad.
+    appendAcademyDockTitle(nav, activityTitle, new URL(repoPrefix, location.href), body.dataset.tech, currentRoute.startsWith('Laboratorios/') ? 'laboratory' : 'activity'); // Aplica la identificación de la barra Git.
 
     // Crea un enlace HTML con icono SVG local opcional y etiqueta legible.
     const makeLink = (href, text, iconName) => {
@@ -1676,11 +1700,13 @@ function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios') { // Recib
     // Repite la navegación central al final de la lección sin duplicar los enlaces.
     if (currentModule) { // Solo los módulos registrados tienen navegación inferior.
         const bottomModNav = document.createElement('nav'); // Crea una segunda región navegable.
-        bottomModNav.className = 'jr-top-nav'; // Comparte el estilo de la cabecera.
+        bottomModNav.className = 'academy-module-dock'; // Usa la cápsula centrada de los proyectos HTML.
         bottomModNav.setAttribute('aria-label', 'Navegación entre módulos'); // Identifica la región inferior.
         const bottomLinks = document.createElement('div'); // Agrupa los mismos destinos.
         bottomLinks.className = 'jr-nav-right'; // Reutiliza distribución y espaciado.
+        appendAcademyDockTitle(bottomModNav, currentModule.title || topicFolder, academyRoot, tech, 'module'); // Identifica el módulo activo con libros.
         fillModuleNavigation(bottomLinks); // Aplica el mismo orden y las mismas rutas.
+        for (const link of bottomLinks.querySelectorAll('a')) link.classList.add('academy-hud-btn'); // Comparte los controles de la cápsula inferior.
         bottomModNav.appendChild(bottomLinks); // Añade los enlaces al contenedor inferior.
         shell.appendChild(bottomModNav); // Añade la barra al final del contenedor principal
     }
