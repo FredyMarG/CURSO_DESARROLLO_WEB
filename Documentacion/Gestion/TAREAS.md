@@ -605,3 +605,14 @@ H-082 requiere un entorno de práctica alojado autorizado. H-122 a H-124 conserv
 
 - [x] Retirar la copia del generador y corrector de Git; conservar únicamente datos y adaptador.
 - [ ] Validar la retirada en Windows, Ubuntu y Chrome.
+
+## Cierre funcional para iniciar CSS (2026-12-03)
+
+- [x] Centralizar las 49 rutas de actividades Git/HTML en el registro y retirar sus listas de respaldo.
+- [x] Conservar el diseño inferior HTML y compartir sus constructores de barra y botones.
+- [x] Verificar navegación y cinco acentos efectivos de la barra y sus botones (CI #497, `9df5162`).
+- [x] Documentar reutilización de las cinco plantillas existentes.
+- [ ] Validar en CI la corrección temática de desplazamiento de documento y paneles.
+- [ ] Confirmar visualmente el diseño inferior publicado con el propietario.
+- Pendientes pedagógicos de HTML (incluidos quizzes M06–M15) y verificaciones de exhibidores se conservan para su resolución durante el avance; no se consideran aprobados por esta auditoría.
+- Refactorizaciones internas sin error demostrado quedan aplazadas. No se amplía el estándar ni se declara equivalencia integral de todas las vistas.

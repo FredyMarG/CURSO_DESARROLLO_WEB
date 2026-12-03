@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Estado vigente — Preparación funcional para CSS (2026-12-03)
+
+Base verificada: `9df5162`, CI #497 completa en éxito (Windows, Ubuntu y Chrome), Git 1587/1587, HTML 539/539, conjunto 2467/2467, cero fallos, errores o recursos faltantes. Cinco plantillas disponibles; barra inferior basada en el diseño HTML original, con constructor y botones comunes y cinco acentos tecnológicos comprobados. El ajuste de desplazamiento temático posterior queda pendiente de CI. No se inicia contenido CSS en este lote. Se conserva el estándar V1.0 y los pendientes pedagógicos y visuales no verificados; se aplazan refactorizaciones sin impacto demostrado para priorizar el aprendizaje. Los estados anteriores son históricos.
+
 ## Estado vigente — Curso HTML5 en validación final (2026-12-02)
 
 **INFRAESTRUCTURA UNIVERSAL Y GIT APROBADOS; HTML5 APROBADO TÉCNICAMENTE, PENDIENTE DE CIERRE EXTERNO** sobre `main`. CI del commit `805925dbfeeeddbab37663eae4063a52af3dd29c`, run `46995126837`, completada con éxito: frontend Windows y Ubuntu, Chrome Git 1427/1427, Chrome HTML 493/493 y laboratorios HTML 18/18, sin errores de navegador ni recursos faltantes. No se ha iniciado CSS.

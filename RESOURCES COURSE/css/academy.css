@@ -12565,12 +12565,6 @@
     [data-tech="postgresql"]:where(&, & *) { --tech-accent: #336791; --tech-accent-2: #60a5fa; --tech-accent-soft: rgba(51, 103, 145, 0.18); --tech-accent-border: rgba(96, 165, 250, 0.45); --tech-on-accent: #ffffff; }
     [data-tech="docker"]:where(&, & *) { --tech-accent: #2496ed; --tech-accent-2: #38bdf8; --tech-accent-soft: rgba(36, 150, 237, 0.16); --tech-accent-border: rgba(56, 189, 248, 0.45); --tech-on-accent: #070a13; }
 
-    /* Propaga el acento naranja HTML5 al elemento raíz para teñir también la barra de desplazamiento del documento. */
-    html:has(body[data-tech="html"]):where(&, & *) {
-        --polish-accent: #f97316; /* Pulgar naranja principal HTML5 en la barra de desplazamiento raíz. */
-        --polish-accent-2: #fb923c; /* Pulgar naranja claro al interactuar con la barra. */
-        scrollbar-color: #f97316 #0b1120; /* Color de barra estándar en Firefox y navegadores modernos. */
-    }
 
     /* Puente unificado para presentaciones (las reglas de diapositivas) según la tecnología declarada en body[data-tech]. */
     body[data-tech="html"]:where(&, & *) {
@@ -14339,4 +14333,20 @@ html:root:root body:is([data-tech], [data-git-module]) :is(.course-surface, .aca
         animation: none; /* Desactiva el movimiento cuando lo solicita el usuario. */
         --academy-glow-x: 50%; /* Centra la luz ambiental en modo estático. */
     }
+}
+
+/* Desplazamiento universal: el documento y sus paneles respetan el tema activo. */
+html:root:has(body[data-tech="git"]) { --academy-scroll-accent: #f05032; } /* Acento raíz git. */
+html:root:has(body[data-tech="html"]) { --academy-scroll-accent: #f97316; } /* Acento raíz html. */
+html:root:has(body[data-tech="css"]) { --academy-scroll-accent: #38bdf8; } /* Acento raíz css. */
+html:root:has(body[data-tech="js"]) { --academy-scroll-accent: #facc15; } /* Acento raíz js. */
+html:root:has(body[data-tech="node"]) { --academy-scroll-accent: #10b981; } /* Acento raíz node. */
+html:root:has(body[data-tech]) {
+    scrollbar-color: var(--academy-scroll-accent, #f97316) #0b1019; /* Tiñe la barra del documento. */
+    scrollbar-width: thin; /* Mantiene un ancho uniforme. */
+}
+html:root:root body[data-tech],
+html:root:root body[data-tech] * {
+    scrollbar-color: var(--tech-accent, var(--academy-accent)) #0b1019; /* Hereda el tema en paneles internos. */
+    scrollbar-width: thin; /* Conserva el tamaño compartido. */
 }

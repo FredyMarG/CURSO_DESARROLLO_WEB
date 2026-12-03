@@ -507,6 +507,12 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       const dockStyle = browser().getComputedStyle(themeDock);
       const buttonStyle = browser().getComputedStyle(themeButton);
       themeBackgrounds.add(buttonStyle.backgroundImage);
+      const rgb = accent.slice(1).match(/../g).map(part => parseInt(part, 16)).join(', ');
+      const scrollAccent = 'rgb(' + rgb + ')';
+      check('Tema universal: desplazamiento del documento y paneles en ' + technology,
+        browser().getComputedStyle(page().documentElement).scrollbarColor.startsWith(scrollAccent) &&
+        browser().getComputedStyle(themeBody).scrollbarColor.startsWith(scrollAccent) &&
+        dockStyle.scrollbarColor.startsWith(scrollAccent));
       check('Tema universal: barra y botón heredan ' + technology,
         dockStyle.getPropertyValue('--academy-accent').trim() === accent &&
         buttonStyle.getPropertyValue('--academy-accent').trim() === accent &&

@@ -23,6 +23,7 @@ RESOURCES COURSE/
     module.html             # Plantilla maestra de módulo interactivo
     documentation.html      # Plantilla maestra de visor de documentación
     practice.html           # Plantilla maestra configurable para ejercicios, laboratorios, proyectos y evaluaciones
+    exhibition.html        # Exhibidor de proyectos compartido
     docs-example.js         # Datos de ejemplo offline para documentation.html
     guia-apuntes-template.md # Estructura pedagógica estándar para apuntes Markdown
   assets/
@@ -82,3 +83,9 @@ Para los siguientes cursos se registrarán datos nuevos, no copias del motor ni 
 ### Contrato visual compartido de módulos
 
 Los módulos Git y HTML usan `academy.js` y `academy.css`, Outfit, ancho máximo 1220 px y márgenes laterales de 24 px (16 px en móvil). El fondo usa el único SVG local `assets/constellation.svg`, con intensidad por tipo de actividad y color según `data-tech`. La cabecera superior, insignias, títulos, descripciones, controles y navegación inferior mantienen el mismo modelo; la longitud del contenido puede modificar la altura. No duplicar estilos por curso ni crear nuevos archivos CSS para variantes cromáticas. La prueba de equivalencia en `scripts/browser-smoke.cjs --git --html` recorre el registro real a siete resoluciones. La conformidad final requiere resultados efectivos de Chrome, no únicamente revisión del código.
+
+## Base funcional V1.0 para continuar con CSS (2026-12-03)
+
+La referencia visual de la barra inferior es HTML anterior a la homologación; los constructores `createAcademyDock` y `createAcademyHudLink` comparten su estructura y botones. El atributo `data-tech` selecciona el acento sin cambiar geometría: Git #f05032, HTML #f97316, CSS #38bdf8, JS #facc15, Node #10b981. No copiar CSS ni controladores para nuevos cursos. Instanciar las cinco plantillas existentes, declarar rutas y contenido en el registro y utilizar validadores específicos cuando corresponda. Para CSS usar `data-tech="css"` y `data-course-id="css"` en las vistas de curso, con rutas reales registradas antes de publicar; usar el exhibidor con el curso registrado. Mantener recursos locales y ejecutar las pruebas existentes. Las refactorizaciones internas sin impacto funcional se aplazan; los errores demostrados se corrigen durante el avance pedagógico.
+
+Evidencia de la base anterior: `9df5162`, CI #497 (Windows, Ubuntu, Chrome y despliegue aprobados), Git 1587/1587, HTML 539/539, recorrido conjunto 2467/2467, sin errores ni recursos faltantes. La corrección de scrollbars y su nueva prueba requieren la CI del commit posterior.
