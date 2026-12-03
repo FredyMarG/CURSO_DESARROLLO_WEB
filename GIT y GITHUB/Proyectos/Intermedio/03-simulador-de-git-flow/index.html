@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../../../../RESOURCES COURSE/css/academy.css">
     <!-- Coloca la barra de rutas anterior y siguiente y adapta sus controles cuando hay poco ancho. -->
     <!-- Añade los enlaces anterior y siguiente siguiendo la secuencia del curso y conserva las rutas relativas. -->
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
 </head>
@@ -19,6 +20,8 @@
     <div class="glow glow-2"></div>
     <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
     <main class="wrap">
+        <!-- La navegación superior consume el motor universal. -->
+        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
         <span class="hero-badge">PROYECTO 03 · FLUJO DE RAMAS</span>
         <h1>Proyecto 03 · Simulador Visual de Git Flow</h1>
         <p class="git-lead-muted">Coordina entregas planificadas entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code>.</p>
