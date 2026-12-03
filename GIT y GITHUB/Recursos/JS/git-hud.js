@@ -215,28 +215,39 @@
     // Coloca primero el nombre de la actividad para dar contexto a los enlaces siguientes.
     hud.appendChild(titleEl);
 
-    // Inserta el botón "Anterior" si existe un elemento previo en la secuencia.
-    if (prevItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + prevItem.path), `⬅ ${prevItem.label}`, `Anterior: ${prevItem.label}`));
-    // Construye el parámetro ?doc=... para abrir directamente la guía asociada en el visor de apuntes.
+    // Conserva el contrato de apuntes específicos para la navegación superior.
     const docQuery = current?.doc ? `?doc=${encodeURIComponent(current.doc)}` : '';
-    // Añade el enlace directo a los apuntes del curso.
-    hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Documentacion/index.html`) + docQuery, '📘 Apuntes'));
-    // Añade el enlace al índice de Ejercicios o de Proyectos según corresponda.
-    if (isAssessment) {
-        // Las evaluaciones regresan a su índice y conservan acceso a los ejercicios.
-        hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Evaluaciones/index.html`), '📋 Evaluaciones'));
-        hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
-    } else if (isExercise) {
-        // El índice de ejercicios incluye las prácticas y las evaluaciones del curso.
-        hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
+    if (!isExercise) { // Los proyectos comparten la estructura compacta de HTML.
+        hud.classList.add('academy-hud'); // Aplica la cápsula universal de proyectos.
+        titleEl.classList.add('academy-hud-title'); // Conserva el título original de Git.
+        if (prevItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + prevItem.path), '⬅ Anterior: ' + prevItem.label, 'Anterior: ' + prevItem.label)); // Abre el proyecto previo.
+        hud.appendChild(makeBtn(encodeURI(toGitRoot + 'Proyectos/index.html'), '🚀 Índice de proyectos')); // Regresa al índice de entregas.
+        if (nextItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + nextItem.path), 'Siguiente: ' + nextItem.label + ' ➡', 'Siguiente: ' + nextItem.label)); // Abre el proyecto siguiente.
+        for (const link of hud.querySelectorAll('a')) link.classList.add('academy-hud-btn'); // Homologa los controles con HTML.
     } else {
-        // El índice de proyectos permite regresar al conjunto de entregas sin perder la ruta actual.
-        hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Proyectos/index.html`), '🚀 Proyectos'));
+        // Inserta el botón "Anterior" si existe un elemento previo en la secuencia.
+        if (prevItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + prevItem.path), `⬅ ${prevItem.label}`, `Anterior: ${prevItem.label}`));
+        // Construye el parámetro ?doc=... para abrir directamente la guía asociada en el visor de apuntes.
+        // Añade el enlace directo a los apuntes del curso.
+        hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Documentacion/index.html`) + docQuery, '📘 Apuntes'));
+        // Añade el enlace al índice de Ejercicios o de Proyectos según corresponda.
+        if (isAssessment) {
+            // Las evaluaciones regresan a su índice y conservan acceso a los ejercicios.
+            hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Evaluaciones/index.html`), '📋 Evaluaciones'));
+            hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
+        } else if (isExercise) {
+            // El índice de ejercicios incluye las prácticas y las evaluaciones del curso.
+            hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Ejercicios/index.html`), '🧪 Ejercicios'));
+        } else {
+            // El índice de proyectos permite regresar al conjunto de entregas sin perder la ruta actual.
+            hud.appendChild(makeBtn(encodeURI(`${toGitRoot}Proyectos/index.html`), '🚀 Proyectos'));
+        }
+        // Añade el enlace de retorno al portal principal de la academia.
+        hud.appendChild(makeBtn(encodeURI(`${toPortalRoot}index.html`), '🏠 Portal'));
+        // Inserta el botón "Siguiente" si existe un paso posterior.
+        if (nextItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + nextItem.path), `${nextItem.label} ➡`, `Siguiente: ${nextItem.label}`));
+
     }
-    // Añade el enlace de retorno al portal principal de la academia.
-    hud.appendChild(makeBtn(encodeURI(`${toPortalRoot}index.html`), '🏠 Portal'));
-    // Inserta el botón "Siguiente" si existe un paso posterior.
-    if (nextItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + nextItem.path), `${nextItem.label} ➡`, `Siguiente: ${nextItem.label}`));
 
     // Delega la barra superior al motor universal sin modificar el itinerario de Git.
     window.AcademyPracticeNavigation?.mount({ // Las páginas históricas siguen funcionando sin el motor nuevo.
