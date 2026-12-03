@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Estado vigente — Auditoría pedagógica de Git y HTML (2026-12-03)
+
+Infraestructura homologada: CI y despliegue de `6c66970` aprobados; audición física confirmada por el propietario. No iniciar CSS hasta completar la auditoría pedagógica de ambos cursos. M01 en revisión: ampliación de ejercicio (ocho campos), evaluación (siete preguntas y seis casos prácticos), reto de dos entornos y migración a Git Bash como terminal única. Último lote de contenido `51baff7`; verificación CI y ejecución literal en Windows Git Bash pendientes. Conservar históricos y no interpretar aprobación técnica como dominio individual.
+
 ## Continuación de la refactorización compartida (2026-12-03)
 
 Línea base local y remota `c2235ee`. El commit `bd9396d` comparte los controles de los módulos, los índices de documentación y la paleta del lector y el portal. El inventario reproduce 447 apariciones de cuerpos CSS repetidos. Se consolidaron siete redundancias de reglas y se retiraron dos adaptadores de índices sustituidos. Chrome, Edge y Firefox aprobaron 2.611 comprobaciones cada uno. Sigue abierta la comprobación manual con lector de pantalla y el cotejo del recuento original de 526. [Evidencia](AUDITORIAS.md#h-20261203-ref-02--estructuras-coincidencias-y-temas-de-la-plantilla)
