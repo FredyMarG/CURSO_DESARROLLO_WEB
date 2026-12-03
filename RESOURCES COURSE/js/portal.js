@@ -138,8 +138,8 @@ if (activeGlowColors.length) {
   const glowLayers = activeGlowColors.map((color, index) => {
     const x = 12 + (76 * index / Math.max(1, activeGlowColors.length - 1)); // Reparte los halos horizontalmente.
     const y = index % 2 === 0 ? 12 : 88; // Alterna la altura entre tecnologías.
-    const translucent = /^#[\da-f]{6}$/i.test(color) ? color + "33" : `color-mix(in srgb, ${color} 20%, transparent)`; // Conserva la opacidad con cualquier formato de color.
-    return `radial-gradient(ellipse at ${x}% ${y}%, ${translucent} 0%, transparent 58%)`; // Difumina el halo sobre el fondo.
+    const translucent = /^#[\da-f]{6}$/i.test(color) ? color + "4D" : `color-mix(in srgb, ${color} 30%, transparent)`; // Refuerza el halo al 30 % sin cambiar el tono tecnológico.
+    return `radial-gradient(ellipse at ${x}% ${y}%, ${translucent} 0%, transparent 65%)`; // Extiende suavemente el difuminado sin introducir bordes visibles.
   });
   document.body.style.setProperty("--portal-technology-glows", glowLayers.join(", ")); // La hoja aplica la imagen de fondo.
 }

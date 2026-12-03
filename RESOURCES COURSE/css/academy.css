@@ -12201,7 +12201,7 @@ html:root:root body:has(.portal-shell) {
 /* Portada principal: fondo oscuro con halos de las tecnologías activas, sin constelación. */
 html:root:root[data-academy-view="portal"] body:has(> .portal-shell) {
     background-color: #070a13 !important; /* Recupera la base oscura original. */
-    background-image: var(--portal-technology-glows, radial-gradient(ellipse at 12% 12%, #f0503233, transparent 58%), radial-gradient(ellipse at 88% 88%, #f9731633, transparent 58%)) !important; /* Usa los halos del registro con respaldo inicial naranja. */
+    background-image: var(--portal-technology-glows, radial-gradient(ellipse at 12% 12%, #f050324D, transparent 65%), radial-gradient(ellipse at 88% 88%, #f973164D, transparent 65%)) !important; /* Usa los halos del registro con respaldo inicial naranja. */
 }
 html:root:root[data-academy-view="portal"] body:has(> .portal-shell)::before {
     content: none; /* Elimina la constelación solo en la portada general. */
