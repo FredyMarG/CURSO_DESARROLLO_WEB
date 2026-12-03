@@ -222,6 +222,10 @@
 
     // La interfaz de navegación comparte la clave y la persistencia del motor.
     window.AcademySlides = {
+        // Los simuladores pueden saltar a su diapositiva sin duplicar la navegación.
+        goToSlide,
+        // Comparte la elección de sonido con los simuladores del curso.
+        isSoundEnabled: () => soundEnabled,
         recordReading(complete = false) {
             const patch = { readingVisited: true }; // Registra lectura al cambiar de diapositiva.
             if (complete) patch.readingCompleted = true; // Una acción explícita acredita que se terminó de leer.
