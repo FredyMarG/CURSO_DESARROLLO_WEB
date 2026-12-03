@@ -1287,5 +1287,39 @@ const guidedLessons = { git: [
             distractors: [['Buscar los nombres dentro del blob', 'Los nombres se registran en el árbol.'], ['Equiparar el índice al árbol de HEAD', 'El índice puede contener cambios preparados para otro snapshot.']]
         }
     ] };
-window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences, legacyRoutes, guidedLessons };
+// Resuelve las conexiones entre etapas a partir de los cursos realmente publicados.
+function stageDestination(id, stage) {
+    const own = resources.filter(item => item.courseId === id); // Limita la búsqueda al curso actual.
+    const home = own.find(item => item.tag === 'Índice'); // Identifica la raíz del curso.
+    if (!home) return null; // No inventa rutas para cursos inexistentes.
+    const base = home.href.slice(0, home.href.lastIndexOf('/') + 1); // Obtiene el prefijo del curso.
+    const sequences = activitySequences[id]; // Recupera las listas de actividades declaradas.
+    const first = section => (Array.isArray(section) ? section : section?.items)?.[0]; // Admite ambos formatos registrados.
+    const firstResource = section => { // Convierte una actividad local en destino del registro.
+        const item = first(section); // Selecciona el primer paso pedagógico.
+        return item ? { href: base + (item.route || item.path), title: item.label } : null; // Conserva su ruta real.
+    };
+    if (stage === 'activities') return firstResource(sequences?.activities); // Continúa desde el último módulo.
+    if (stage === 'laboratories') return firstResource(sequences?.laboratories); // Comienza las prácticas reales.
+    if (stage === 'projects') return own.find(item => item.kind === 'exhibition') || null; // Abre la exhibición.
+    if (stage === 'firstProject') return firstResource(sequences?.projects); // Inicia la construcción guiada.
+    if (stage === 'nextCourse') {
+        const ids = navigation.filter(item => item.group === 'courses').map(item => item.id); // Respeta el orden curricular.
+        const index = ids.indexOf(id); // Localiza el curso actual.
+        if (index < 0) return null; // No continúa desde identificadores desconocidos.
+        const nextId = ids[index + 1]; // Selecciona exclusivamente el curso inmediatamente posterior.
+        return resources.find(item => item.courseId === nextId && item.kind === 'module') || null; // No enlaza cursos aún no publicados.
+    }
+    return null; // Ignora etapas no reconocidas.
+}
+// Convierte una transición registrada a ruta relativa desde la raíz del curso.
+function stageRoute(id, stage) {
+    const destination = stageDestination(id, stage); // Obtiene un destino existente.
+    const home = resources.find(item => item.courseId === id && item.tag === 'Índice'); // Localiza el portal del curso.
+    if (!destination || !home) return null; // No crea enlaces vacíos.
+    const base = home.href.slice(0, home.href.lastIndexOf('/') + 1); // Obtiene la carpeta registrada.
+    const route = destination.href.startsWith(base) ? destination.href.slice(base.length) : '../' + destination.href; // Resuelve transiciones internas y entre cursos.
+    return { route, path: route, label: destination.title }; // Compatibilidad con los dos consumidores históricos.
+}
+window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute };
 })();
