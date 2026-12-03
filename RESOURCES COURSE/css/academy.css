@@ -14409,3 +14409,42 @@ html:root:root body .course-module-grid > li > .academy-project-actions > .acade
     white-space: normal; /* Permite envolver el texto en lugar de recortarlo. */
     overflow-wrap: anywhere; /* Evita desbordamientos en tarjetas estrechas. */
 }
+
+/* Geometría universal de la academia: mismo ancho útil con independencia del tema. */
+html:root {
+    --academy-content-width: 1220px; /* Conserva el ancho de referencia de los módulos Git. */
+    --academy-content-gutter: 24px; /* Reserva el mismo margen lateral en escritorio. */
+}
+html:root:root body.jr-unified {
+    box-sizing: border-box; /* Incluye los márgenes interiores en el ancho de la ventana. */
+    padding-inline: var(--academy-content-gutter) !important; /* Iguala el espacio exterior de todos los módulos. */
+}
+html:root:root body.jr-unified .jr-app-shell {
+    width: 100%; /* Aprovecha el espacio útil de la ventana. */
+    max-width: var(--academy-content-width); /* Sustituye los límites antiguos de 1100 y 1220 px. */
+    box-sizing: border-box; /* Incluye los bordes en el ancho común. */
+    margin-inline: auto; /* Centra el contenido de cualquier tecnología. */
+    gap: 20px; /* Mantiene la separación uniforme de los paneles. */
+}
+html:root:root body.course-page > :is(.academy-portal-main, .git-portal-main, .hc-portal-main) {
+    width: calc(100% - 2 * var(--academy-content-gutter)); /* Reserva el mismo margen exterior de los módulos. */
+    max-width: var(--academy-content-width); /* Iguala los índices de cursos, laboratorios y exhibidores. */
+    box-sizing: border-box; /* Impide que el relleno amplíe la dimensión. */
+    padding-inline: 0; /* Evita descontar dos veces los márgenes laterales. */
+    margin-inline: auto; /* Centra la composición. */
+}
+html:root:root body:is(.git-exercise-ui, .academy-practice-ui, .hc-practice-ui) {
+    box-sizing: border-box; /* Conserva el modelo de caja común. */
+    padding-inline: var(--academy-content-gutter); /* Iguala el margen exterior de todas las prácticas. */
+}
+html:root:root body:is(.git-exercise-ui, .academy-practice-ui, .hc-practice-ui) > :is(main.wrap, main.git-practice, main.academy-practice, main.hc-practice, details.wrap) {
+    width: 100%; /* Ocupa el ancho interior disponible. */
+    max-width: var(--academy-content-width); /* Iguala ejercicios, proyectos, laboratorios y evaluaciones. */
+    box-sizing: border-box; /* Contabiliza el relleno y los bordes. */
+    margin-inline: auto; /* Alinea las tarjetas principales y soluciones. */
+}
+@media (max-width: 700px) {
+    html:root {
+        --academy-content-gutter: 16px; /* Mantiene el mismo margen móvil en todas las tecnologías. */
+    }
+}
