@@ -412,7 +412,9 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const indexLabel = htmlSection ? htmlSection.indexLabel : "Índice del curso"; // Etiqueta del botón central.
 
     const prev = idx > 0 ? sequence[idx - 1] : null; // Paso inmediatamente anterior en el itinerario.
-    const next = idx < sequence.length - 1 ? sequence[idx + 1] : (currentRoute === "Evaluaciones/avanzado.html" && body.dataset.tech === "html" ? { route: "Proyectos/index.html", label: "Proyectos integradores" } : null); // Paso inmediatamente siguiente.
+    const courseId = body.dataset.courseId || body.dataset.tech; // Identifica el curso propietario de la actividad.
+    const stage = currentRoute.startsWith('Laboratorios/') ? 'projects' : currentRoute.startsWith('Proyectos/') ? 'nextCourse' : 'laboratories'; // Conecta las etapas sin saltos.
+    const next = idx < sequence.length - 1 ? sequence[idx + 1] : window.ACADEMY_PORTAL_REGISTRY?.stageRoute(courseId, stage); // Usa únicamente destinos registrados.
 
     const activityTitle = document.querySelector('main h1')?.textContent.trim() || sequence[idx].label; // Conserva el título visible.
     const { nav, group } = createAcademyDock(activityTitle, 'Navegación progresiva del módulo'); // Usa la cápsula universal.
@@ -1255,7 +1257,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const sequence = currentModule ? registeredModules.filter(item => item.courseId === currentModule.courseId) : []; // Evita saltar entre cursos.
     const moduleIndex = sequence.indexOf(currentModule); // Determina la posición real dentro del itinerario.
     const previous = moduleIndex > 0 ? sequence[moduleIndex - 1] : null; // Omite el anterior en el primer módulo.
-    const following = moduleIndex >= 0 ? sequence[moduleIndex + 1] : null; // Omite el siguiente en el último módulo.
+    const following = moduleIndex >= 0 ? (sequence[moduleIndex + 1] || window.ACADEMY_PORTAL_REGISTRY?.stageDestination(currentModule.courseId, 'activities')) : null; // El último módulo conduce a la primera actividad.
 
     function fillModuleNavigation(container) { // Reutiliza exactamente el mismo orden arriba y abajo.
         const appendLink = (href, label, title = label, primary = false) => { // Construye un enlace sin interpolar HTML.
@@ -1866,9 +1868,9 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     // Solo ofrece Siguiente si la página actual pertenece al catálogo y existe otro elemento después.
     let nextItem = curIdx !== -1 && curIdx < list.length - 1 ? list[curIdx + 1] : null;
 
-    // Al cerrar el recorrido de ejercicios/evaluaciones, enlaza con la galería de proyectos integradores de Git.
-    if (isExercise && curIdx === list.length - 1) {
-        nextItem = { path: 'Proyectos/index.html', label: 'Proyectos Git' };
+    // El cierre de cada etapa consulta el mismo contrato que los demás cursos.
+    if (curIdx === list.length - 1) {
+        nextItem = window.ACADEMY_PORTAL_REGISTRY?.stageRoute('git', isExercise ? 'laboratories' : 'nextCourse'); // Continúa al laboratorio o al siguiente curso.
     }
 
     const makeBtn = (href, text, title = '') => { // Conserva los destinos y usa el botón original de HTML.
@@ -2821,3 +2823,34 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     root.AcademyHtmlEvaluator = Object.freeze({ meetsRequirement, renderAssessmentBadges, initCodeCheckers, initQuizzes });
 })(globalThis);
+
+/* Continuación universal desde la exhibición, tanto en las portadas existentes como en la plantilla. */
+(() => {
+    'use strict'; // Evita variables globales accidentales.
+    if (typeof document === 'undefined') return; // Permite pruebas sin DOM.
+    function mountExhibitionContinuation() {
+        const root = document.querySelector('[data-academy-project-exhibition]'); // Identifica la lista real de proyectos.
+        if (!root || document.querySelector('[data-exhibition-continuation]')) return; // No duplica la navegación.
+        const registry = window.ACADEMY_PORTAL_REGISTRY; // Lee el registro de cursos.
+        const id = document.body.dataset.courseId || new URLSearchParams(location.search).get('course') || document.body.dataset.tech; // Admite portadas estáticas y plantilla.
+        const exhibition = registry?.stageDestination(id, 'projects'); // Confirma que el curso tiene exhibición registrada.
+        if (!exhibition) return; // No crea rutas para páginas no registradas.
+        const base = new URL('../../', location.href); // Las portadas y la plantilla comparten profundidad.
+        const { nav, group } = createAcademyDock(exhibition.title, 'Continuación de proyectos'); // Reutiliza la barra universal.
+        nav.dataset.exhibitionContinuation = ''; // Evita montajes repetidos.
+        const first = registry.stageDestination(id, 'firstProject'); // Obtiene el primer proyecto.
+        const next = registry.stageDestination(id, 'nextCourse'); // Obtiene el siguiente curso publicado.
+        const home = registry.resources.find(item => item.courseId === id && item.tag === 'Índice'); // Obtiene el portal registrado.
+        const laboratories = registry.resources.find(item => item.courseId === id && item.tag === 'Laboratorios'); // Conserva el regreso a las prácticas.
+        const append = (item, label, icon) => { // Agrega solo enlaces existentes.
+            if (item) group.appendChild(createAcademyHudLink(new URL(item.href, base).href, label, icon, base.href)); // Reutiliza el botón y los iconos locales.
+        };
+        append(laboratories, 'Índice de laboratorios', 'ui-lab.svg'); // Acceso de repaso.
+        append(home, 'Portal del curso', 'ui-home.svg'); // Regreso al índice.
+        append(first, 'Comenzar proyectos →'); // Inicia el itinerario de construcción.
+        append(next, next ? 'Siguiente curso: ' + next.title + ' →' : ''); // No enlaza cursos sin contenido.
+        document.body.appendChild(nav); // Añade la barra sin alterar las tarjetas.
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountExhibitionContinuation, { once: true }); // Espera al montaje del contenido.
+    else mountExhibitionContinuation(); // Admite carga inmediata.
+})();
