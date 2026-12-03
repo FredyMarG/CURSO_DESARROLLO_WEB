@@ -12,15 +12,24 @@
     <script src="../../../Recursos/JS/git-hud.js" defer>
         </script>
     </head>
-    <body class="git-course-page" data-tech="git">
+    <body class="git-course-page academy-practice-ui" data-tech="git">
         <!-- main delimita el contenido y aplica la presentación compartida. -->
         <main class="git-practice">
+        <!-- Cabecera universal: conserva los controles y el contenido original del proyecto. -->
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 07 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
-        <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a></div>
+            <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a></div>
             <h1>07. Auditoría de integración continua</h1>
-            <p><strong>Avanzado.</strong> Diagnosticar una validación fallida y asociar cada evidencia al commit comprobado.</p>
+            <p class="academy-practice-description"><strong>Avanzado.</strong> Diagnosticar una validación fallida y asociar cada evidencia al commit comprobado.</p>
+        </header>
+
+            
+        
+            
+            
             <!-- Cada sección separa una modalidad de aprendizaje. -->
-            <section>
+            <section class="academy-card-panel">
                 <h2>Preparación segura</h2>
                 <p><strong>Prerrequisitos:</strong> Módulos 02, 04, 08 y 12. Practicarás commits, ramas, revisión y diagnóstico de CI por SHA.</p>
                 <p>En una copia temporal del curso, verifica Git y Node.js 22. Usa el validador preparado, sin programarlo. No modifiques el original.</p>
@@ -28,7 +37,7 @@
                 <p><a href="../../../Laboratorios/index.html#preparacion">Preparar laboratorio</a> · <a href="documentacion/01-guia-construccion.md">Guía</a> · <a href="rubrica.json">Rúbrica</a>
                 </p>
             </section>
-            <section>
+            <section class="academy-card-panel">
                 <h2>Modalidad guiada</h2>
                 <ol>
                     <li>Ejecuta node scripts/check-links.cjs desde la raíz de la copia. Registra la salida y git rev-parse HEAD. Si la línea base falla, diagnostica antes de continuar.</li>
@@ -38,17 +47,17 @@
                     <li>Lee .github/workflows/checks.yml y localiza eventos, jobs, runners, pasos y permisos. Distingue ejecución local de GitHub Actions alojado.</li>
                 </ol>
             </section>
-            <section>
+            <section class="academy-card-panel">
                 <h2>Modalidad semiguiada</h2>
                 <p>Repite con otro enlace. Descarta tres hipótesis: destino incorrecto, directorio de trabajo incorrecto y herramienta ausente.</p>
             </section>
-            <section>
+            <section class="academy-card-panel">
                 <h2>Modalidad autónoma</h2>
                 <p>Recibe una copia defectuosa con un check anterior aprobado. Reproduce, diagnostica y corrige sin receta; entrega un informe por SHA. La práctica en GitHub real es opcional y requiere un repositorio autorizado.</p>
             </section>
             <!-- details oculta las ayudas hasta que se solicitan, también mediante teclado. -->
             <!-- details y summary ofrecen pistas nativas independientes, sin scripts ni modificación de la evaluación. -->
-            <section>
+            <section class="academy-card-panel">
                 <h2>Ayudas progresivas</h2>
                 <details>
                     <summary>Concepto</summary>
@@ -67,7 +76,7 @@
                     <p>El validador debe fallar ante el enlace inexistente y pasar tras restaurarlo si la línea base era válida. Un check antiguo no acredita un SHA nuevo. Una ruta incorrecta requiere corregir el destino; una herramienta ausente requiere preparar el entorno; un permiso insuficiente requiere identificar el alcance mínimo, no conceder permisos globales.</p>
                 </details>
             </section>
-            <section>
+            <section class="academy-card-panel">
                 <h2>Rúbrica manual</h2>
                 <ul>
                     <li><strong>Línea base:</strong> SHA y código de salida inicial.</li>

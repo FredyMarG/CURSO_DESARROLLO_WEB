@@ -12,14 +12,23 @@
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
-<body class="git-course-page">
+<body class="git-course-page academy-practice-ui" data-tech="git">
     <!-- Contenedor principal del laboratorio interactivo Git Rescue Center -->
     <main class="git-practice">
-        <h1>05. Git Rescue Center</h1>
+        <!-- Cabecera universal: conserva los controles y el contenido original del proyecto. -->
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 05 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+            <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a> <a class="academy-pill-btn" href="documentacion/01-guia-construccion.md">📐 Guía de construcción</a> <a class="academy-pill-btn" href="rubrica.json">📋 Criterios de aprobación</a></div>
+            <h1>05. Git Rescue Center</h1>
+            <p class="academy-practice-description">Investiga incidentes, conserva evidencia y verifica el estado final. Los comandos operan sobre un repositorio simulado.</p>
+        </header>
+
+        
         <!-- Navegación hacia el índice de proyectos, apuntes teóricos y guía de construcción -->
-        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
-        <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a> <a class="academy-pill-btn" href="documentacion/01-guia-construccion.md">📐 Guía de construcción</a> <a class="academy-pill-btn" href="rubrica.json">📋 Criterios de aprobación</a></div>
-        <p>Investiga incidentes, conserva evidencia y verifica el estado final. Los comandos operan sobre un repositorio simulado.</p>
+        
+        
+        
         <!-- Guías desplegables de aprendizaje, desafío, pista y solucionario -->
         <details open>
             <summary>Aprendizaje</summary>
@@ -72,7 +81,7 @@
     
         <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
         <!-- aria-labelledby identifica esta región mediante su h2; las modalidades separan ejecución guiada, práctica con pistas y trabajo autónomo. -->
-        <section aria-labelledby="modalidades-proyecto">
+        <section class="academy-card-panel" aria-labelledby="modalidades-proyecto">
             <h2 id="modalidades-proyecto">Modalidades de aprendizaje · Recuperación de un incidente múltiple</h2>
             <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
             <p><strong>Prerrequisitos:</strong> Módulos 01–10. Solo repositorios desechables.</p><p>Una rama perdió su último commit, hay un borrador guardado en stash y una revisión anterior introdujo una regresión. Recupera los datos y documenta el incidente sin destruir evidencia.</p>

@@ -15,16 +15,25 @@
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
 </head>
-<body>
+<body class="academy-practice-ui" data-tech="git">
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
     <main class="wrap">
+        <!-- Cabecera universal: conserva los controles y el contenido original del proyecto. -->
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="intermedio">PROYECTO 03 · INTERMEDIO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+            
+            <h1>Proyecto 03 · Simulador Visual de Git Flow</h1>
+            <p class="academy-practice-description">Coordina entregas planificadas entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code>.</p>
+        </header>
+
         <!-- La navegación superior consume el motor universal. -->
-        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
-        <span class="hero-badge">PROYECTO 03 · FLUJO DE RAMAS</span>
-        <h1>Proyecto 03 · Simulador Visual de Git Flow</h1>
-        <p class="git-lead-muted">Coordina entregas planificadas entre <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>release/*</code> y <code>hotfix/*</code>.</p>
+        
+        
+        
+        
 
         <!-- El reto define evidencia observable antes de abrir el simulador y su solución. -->
         <details class="card">
@@ -33,7 +42,7 @@
             <p>Entrega una versión y un hotfix en Git Flow. Repite el cambio en Trunk-Based y explica qué ramas y etiquetas aparecen en cada caso.</p>
         </details>
         <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
-        <section class="card" aria-label="Demostración de estrategias de integración">
+        <section class="card academy-card-panel" aria-label="Demostración de estrategias de integración">
             <!-- La etiqueta explica el control. for coincide con el id del campo para darle nombre y enfocar la entrada al pulsarla. -->
             <label for="flow-policy">Política del equipo</label>
             <!-- La lista nativa limita la entrada a opciones visibles y su id permite vincular la etiqueta y la lógica. -->
@@ -62,7 +71,7 @@
     
         <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
         <!-- aria-labelledby identifica esta región mediante su h2; las modalidades separan ejecución guiada, práctica con pistas y trabajo autónomo. -->
-        <section aria-labelledby="modalidades-proyecto">
+        <section class="academy-card-panel" aria-labelledby="modalidades-proyecto">
             <h2 id="modalidades-proyecto">Modalidades de aprendizaje · Entrega y corrección de emergencia</h2>
             <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
             <p><strong>Prerrequisitos:</strong> Módulos 01–09. El simulador es apoyo opcional.</p><p>Mantienes un manual que se entrega mediante versiones. Una mejora planificada y una corrección urgente deben llegar a las ramas apropiadas sin perder información.</p>

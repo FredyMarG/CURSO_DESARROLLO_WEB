@@ -16,17 +16,26 @@
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
 </head>
 <!-- git-course-page aplica el tema oscuro y tipografía estándar del curso. -->
-<body class="git-course-page">
+<body class="git-course-page academy-practice-ui" data-tech="git">
     <!-- Contenedor principal semántico del proyecto integrador de Fundamentos. -->
     <main class="git-practice">
+        <!-- Cabecera universal: conserva los controles y el contenido original del proyecto. -->
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">PROYECTO 01 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+            <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a> <a class="academy-pill-btn" href="../../../Evaluaciones/fundamentos.html">✅ Evaluación de Fundamentos</a></div>
+            <h1>Proyecto 01 · Repositorio personal</h1>
+            <p class="academy-practice-description"><strong>Fundamentos (tras Módulo 04).</strong> Administra un portafolio de archivos de texto con historial local, exclusiones con <code>.gitignore</code>, una rama de documentación e integración en un remoto local de práctica. Solo requiere Git instalado y una terminal (PowerShell o Git Bash); <strong>no requiere conocimientos de HTML, CSS ni JavaScript</strong>.</p>
+        </header>
+
         <!-- Barra de navegación semántica hacia el índice de proyectos y la evaluación de Fundamentos. -->
-        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
-        <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a> <a class="academy-pill-btn" href="../../../Evaluaciones/fundamentos.html">✅ Evaluación de Fundamentos</a></div>
+        
+        
         <!-- Título principal del proyecto. -->
-        <h1>Proyecto 01 · Repositorio personal</h1>
-        <p><strong>Fundamentos (tras Módulo 04).</strong> Administra un portafolio de archivos de texto con historial local, exclusiones con <code>.gitignore</code>, una rama de documentación e integración en un remoto local de práctica. Solo requiere Git instalado y una terminal (PowerShell o Git Bash); <strong>no requiere conocimientos de HTML, CSS ni JavaScript</strong>.</p>
+        
+        
         <!-- Esta sección agrupa una práctica. Su nombre accesible permite distinguirla de las regiones vecinas. -->
-        <section aria-labelledby="requisitos">
+        <section class="academy-card-panel" aria-labelledby="requisitos">
             <h2 id="requisitos">Requisitos del portafolio</h2>
             <ol>
                 <li>Crea una carpeta temporal única y configura una identidad ficticia exclusivamente con <code>--local</code> e inicializa la rama <code>main</code>.</li>
@@ -44,7 +53,7 @@
     
         <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
         <!-- aria-labelledby identifica esta región mediante su h2; las modalidades separan ejecución guiada, práctica con pistas y trabajo autónomo. -->
-        <section aria-labelledby="modalidades-proyecto">
+        <section class="academy-card-panel" aria-labelledby="modalidades-proyecto">
             <h2 id="modalidades-proyecto">Modalidades de aprendizaje · Portafolio de documentación</h2>
             <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
             <p><strong>Prerrequisitos:</strong> Módulos 01–04. Sin HTML, CSS ni JS.</p><p>Un equipo necesita versionar su manual de bienvenida. Crea un repositorio local con README.md, bienvenida.txt y un borrador notas.tmp que no debe publicarse. Integra una mejora de documentación desde una rama y entrega una copia verificable en un segundo clon.</p>

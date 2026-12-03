@@ -12,15 +12,24 @@
     <script src="../../../Recursos/JS/git-hud.js" defer>
         </script>
     </head>
-    <body class="git-course-page" data-tech="git">
+    <body class="git-course-page academy-practice-ui" data-tech="git">
         <!-- main delimita el contenido y aplica la presentación compartida. -->
         <main class="git-practice">
+        <!-- Cabecera universal: conserva los controles y el contenido original del proyecto. -->
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 08 · AVANZADO</span>
             <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
-        <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a></div>
+            <div class="academy-practice-description" role="group" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../index.html">🚀 Proyectos</a></div>
             <h1>08. Mantenimiento de múltiples versiones</h1>
-            <p><strong>Avanzado.</strong> Mantener dos versiones y trasladar una corrección sin mezclar funcionalidades incompatibles.</p>
+            <p class="academy-practice-description"><strong>Avanzado.</strong> Mantener dos versiones y trasladar una corrección sin mezclar funcionalidades incompatibles.</p>
+        </header>
+
+            
+        
+            
+            
             <!-- Cada sección separa una modalidad de aprendizaje. -->
-            <section>
+            <section class="academy-card-panel">
                 <h2>Preparación segura</h2>
                 <p><strong>Prerrequisitos:</strong> Módulos 03–05, 09–10 y 13. Practicarás publicación, ramas, conflictos, etiquetas, <code>worktree</code>, <code>cherry-pick</code> e inspección de árboles.</p>
                 <p>Crea un repositorio temporal con git init -b main e identidad local ficticia. Crea manual.txt con una errata y version.txt con 1.0.0; confirma ambos.</p>
@@ -28,7 +37,7 @@
                 <p><a href="../../../Laboratorios/index.html#preparacion">Preparar laboratorio</a> · <a href="documentacion/01-guia-construccion.md">Guía</a> · <a href="rubrica.json">Rúbrica</a>
                 </p>
             </section>
-            <section>
+            <section class="academy-card-panel">
                 <h2>Modalidad guiada</h2>
                 <ol>
                     <li>Etiqueta el commit inicial: git tag -a v1.0.0 -m &quot;Versión inicial&quot;. Crea la rama mantenimiento/1.x. En main cambia version.txt a 2.0.0, crea novedades.txt, confirma y etiqueta v2.0.0.</li>
@@ -39,17 +48,17 @@
                     <li>Crea un remoto bare local mediante git init --bare -b main en una carpeta hermana. Configura origin hacia su ruta, publica ambas ramas y las cuatro etiquetas explícitamente. Comprueba git ls-remote --heads --tags origin y un segundo clon. Elimina el worktree limpio con git worktree remove ../manual-mantenimiento desde el directorio principal.</li>
                 </ol>
             </section>
-            <section>
+            <section class="academy-card-panel">
                 <h2>Modalidad semiguiada</h2>
                 <p>Repite con otra errata. Comprueba que novedades.txt no aparece en mantenimiento/1.x.</p>
             </section>
-            <section>
+            <section class="academy-card-panel">
                 <h2>Modalidad autónoma</h2>
                 <p>Recibe dos requisitos: una mejora exclusiva de 2.x y una corrección compartida. Diseña ramas, selección de commits, etiquetas y verificación remota sin receta.</p>
             </section>
             <!-- details oculta las ayudas hasta que se solicitan, también mediante teclado. -->
             <!-- details y summary ofrecen pistas nativas independientes, sin scripts ni modificación de la evaluación. -->
-            <section>
+            <section class="academy-card-panel">
                 <h2>Ayudas progresivas</h2>
                 <details>
                     <summary>Concepto</summary>
@@ -68,7 +77,7 @@
                     <p>Cherry-pick reaplica el parche seleccionado, normalmente con otro SHA. Ambas versiones contienen la corrección, pero solo 2.x contiene novedades.txt. Las etiquetas apuntan a commits concretos. No muevas etiquetas publicadas para ocultar errores.</p>
                 </details>
             </section>
-            <section>
+            <section class="academy-card-panel">
                 <h2>Rúbrica manual</h2>
                 <ul>
                     <li><strong>Separación:</strong> git worktree list y ramas correctas.</li>

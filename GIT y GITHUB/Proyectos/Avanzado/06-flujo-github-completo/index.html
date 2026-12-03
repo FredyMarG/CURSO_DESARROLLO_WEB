@@ -15,20 +15,29 @@
     <script src="../../../Recursos/JS/git-hud.js" defer></script>
     <!-- La hoja externa aplica estilos a las clases de esta vista y respeta el orden de carga de la cascada. -->
 </head>
-<body>
+<body class="academy-practice-ui" data-tech="git">
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
     <!-- main conserva las clases de la vista y permite saltar a su contenido. -->
     <main class="wrap">
+        <!-- Cabecera universal: conserva los controles y el contenido original del proyecto. -->
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 06 · AVANZADO</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+            
+            <h1>Proyecto 06 · Flujo GitHub Completo</h1>
+            <p class="academy-practice-description">Practica el ciclo profesional de principio a fin con grafo visual de ramas y genera los archivos base listos para tu próximo repositorio en GitHub.</p>
+        </header>
+
         <!-- La navegación superior consume el motor universal. -->
-        <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
-        <span class="hero-badge">PROYECTO 06 · ENTREGA CON GITHUB FLOW</span>
-        <h1>Proyecto 06 · Flujo GitHub Completo</h1>
-        <p class="git-lead-muted">Practica el ciclo profesional de principio a fin con grafo visual de ramas y genera los archivos base listos para tu próximo repositorio en GitHub.</p>
+        
+        
+        
+        
 
         <div class="grid">
-            <section class="card">
+            <section class="card academy-card-panel">
                 <h2 class="git-h-md">Simulador de entrega con GitHub Flow y SemVer</h2>
                 <p>Utiliza una rama corta y revisión antes de integrar. Para comparar políticas, usa el <a href="../../Intermedio/03-simulador-de-git-flow/index.html">Simulador de Git Flow</a>.</p>
                 <p>Ejecuta todo en un escenario local. Desde Liderazgo crea el repo y el issue. Como autor guarda una edición de app.js con la línea <code>const version = 2;</code>, prepara, confirma, publica y abre PR. Completa revisión, CI y merge antes de etiquetar.</p>
@@ -40,7 +49,7 @@
                 </details>
             </section>
 
-            <section class="card">
+            <section class="card academy-card-panel">
                 <h2 class="git-h-md">2. Generador de Kit Inicial de Repositorio</h2>
                 <p>Guarda cada bloque en su archivo dentro de la copia de práctica. Antes de confirmar, revisa el resultado de <code>git diff --cached</code>. Usa los comandos de remoto y publicación solo con tu repositorio de práctica autorizado.</p>
                 <!-- La etiqueta envuelve el campo, le da su nombre accesible y lo enfoca al pulsar el texto. -->
@@ -67,7 +76,7 @@
     
         <!-- Modalidades de aprendizaje: complementan el simulador o guía existente con evidencias manuales de Git real. No alteran su evaluación automática. -->
         <!-- aria-labelledby identifica esta región mediante su h2; las modalidades separan ejecución guiada, práctica con pistas y trabajo autónomo. -->
-        <section aria-labelledby="modalidades-proyecto">
+        <section class="academy-card-panel" aria-labelledby="modalidades-proyecto">
             <h2 id="modalidades-proyecto">Modalidades de aprendizaje · Entrega profesional y auditoría de CI</h2>
             <!-- Los prerrequisitos y el contexto delimitan la tecnología que se evalúa. -->
             <p><strong>Prerrequisitos:</strong> Módulos 01–12. Para validar enlaces en las modalidades semiguiada y autónoma, usa Node.js y el comprobador del módulo 12. <a href="documentacion/01-guia-construccion.md">Consulta el comando en la guía</a>.</p>
