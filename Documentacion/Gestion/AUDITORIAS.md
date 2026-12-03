@@ -1,5 +1,34 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-PED-M01-WIN — Ejecución y contraste final de M01
+
+**Rol:** IA ejecutora. **Base:** `7068012bed7d9b9ed421853f9a6dd44a9e739c55`, rama `main` limpia y SHA confirmado en GitHub. Las comprobaciones y el despliegue de la línea base constan como completados con éxito.
+
+| Control del Estándar Maestro V1.0 | Contraste y corrección |
+| --- | --- |
+| Comprensión y prerrequisitos | Guía, 12 diapositivas y simulador cubren qué es Git, GitHub, terminal, PATH, autoría, ámbitos y precedencia. Se aclara qué se practica localmente y qué sirve como introducción. Editor, saltos de línea y autenticación son contexto. SSH real corresponde a M03. Staging y commits corresponden a M02. |
+| Aplicación y predicción | Lab 02, diapositiva 10 y apunte usan carpetas temporales y configuración local. Se distingue preparación directa de la preparación general del centro, que ya inicializa el repositorio. `init.defaultBranch` afecta a repositorios nuevos sin `-b`. El caso de Fundamentos pide justificar el efecto en uno existente. |
+| Diagnóstico, ayuda y transferencia | El ejercicio tiene ocho campos, laboratorio con ayudas en cuatro niveles y reto manual separado. Se verificaron valor efectivo, origen, precedencia de `-c`, clave inexistente y persistencia local. Se corrigió la dependencia omitida de `clipboard.js` en el Lab 02 para la selección manual. |
+| Continuidad | Solo la preparación de P01 corresponde a M01. Se verificaron las fronteras con el Lab 01, que exige staging de M02, y P09–P14, cuyos prerrequisitos incluyen módulos posteriores. No se añadieron prácticas ni se modificaron M02 o los estilos. |
+| Inventario y contenido offline | 38 fichas de ejercicios con índice aparte, 14 proyectos con rúbrica y tres evaluaciones de nivel. El README de Git ahora concuerda con los índices y usa Git Bash. Se regeneraron las 13 guías offline desde Markdown. |
+
+### Evidencia literal en Windows
+
+Binario Git Bash de Git for Windows, `MINGW64_NT`, Git `2.52.0.windows.1`. Se ejecutaron los bloques de los archivos publicados con configuración de sistema excluida, un global centinela y repositorios bajo la carpeta temporal del sistema. El global centinela conservó exactamente sus bytes.
+
+| Procedimiento | Resultado observado |
+| --- | --- |
+| Apunte §9 y §10D | Salida 0. Nombre y correo de práctica en `local file:.git/config`. Consulta temporal `Prueba Puntual`, seguida de `Perfil Practica`. |
+| Diapositiva 10 | Salida 0. Identidad local ficticia y origen `.git/config`. |
+| Lab 02 y preparación/configuración del centro | Salida 0 en ambos recorridos. `main`, `command Temporal` y `Estudiante Lab` conservado. |
+| P01, preparación M01 | Salida 0. Carpeta `portafolio`, rama `main` e identidad local `Estudiante Portafolio`. |
+| Reto de dos entornos | Salida 0 del recorrido. Identidades A y B independientes, `command ... Invitado`, clave ausente con código 1 y huella global intacta. |
+| No retroactividad | Salida 0. La carpeta existente conservó `master`; la nueva usó `main` con un `init.defaultBranch` de invocación. |
+
+La cuenta y las llaves SSH reales quedaron fuera de la práctica obligatoria. El cierre de ejecución queda disponible para auditoría independiente. Las verificaciones de mantenimiento no acreditan el dominio individual.
+
+**Validación local:** 58 pruebas de academia, validadores, progreso y curso aprobadas. Chrome completó 1.892 comprobaciones del recorrido Git con 0 errores de consola y 0 recursos locales faltantes. El recorrido visita las 12 láminas, valida entradas aceptadas y rechazadas del simulador, respuestas correctas e incorrectas de las cuatro preguntas, reinicio, selección manual de comandos, revelado de las ayudas y corrección de los ocho campos del ejercicio. Los validadores confirmaron 2.277 enlaces, 106 entradas de catálogo, 54 archivos JavaScript y 23 JSON, sin incidencias. `git diff --check` sin errores.
+
 ## H-20261203-PED-M01 — Auditoría pedagógica y terminal única
 
 Rol: IA auditora y ejecutora. Base revisada `8f7c730`. El ejercicio ampliado tiene ocho campos; Fundamentos tiene siete preguntas automáticas. Se corrigió el enunciado de evaluación y se añadió un sexto caso práctico específico de configuración. Se precisaron consultas, evidencias y seguridad del laboratorio y reto autónomo. Por decisión del propietario se adoptó Git Bash exclusivamente en contenido educativo; se actualizaron AGENTS.md, ESTANDARES.md, guía y paquete offline (igualdad comprobada al generar), presentación, simulador, bancos de preguntas, ejercicio, laboratorio individual, centro de laboratorios y guía general. Se conservan pruebas de seguridad y rechazo de terminal no admitida. Último commit de contenido `51baff7`. No se modificó CSS ni la arquitectura compartida. La confirmación de audición física de la infraestructura procede del propietario. Pruebas de CI y ejecución literal en Git Bash Windows pendientes de evidencia de este lote; no se acredita cierre pedagógico ni dominio del estudiante. Los demás módulos se migrarán progresivamente.

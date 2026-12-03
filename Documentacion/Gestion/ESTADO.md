@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Verificación de M01 en Git Bash Windows (2026-12-03)
+
+Base local y remota `7068012`. Se contrastaron guía, 12 diapositivas, simulador, ejercicio, Lab 02, caso de Fundamentos y preparación P01. Git Bash de Windows ejecutó los bloques de M01 con configuración aislada. El candidato queda acotado a M01, listo para revisión independiente tras publicar y verificar la CI. [Evidencia](AUDITORIAS.md#h-20261203-ped-m01-win--ejecución-y-contraste-final-de-m01)
+
 ## Estado vigente — Auditoría pedagógica de Git y HTML (2026-12-03)
 
 Infraestructura homologada: CI y despliegue de `6c66970` aprobados; audición física confirmada por el propietario. No iniciar CSS hasta completar la auditoría pedagógica de ambos cursos. M01 en revisión: ampliación de ejercicio (ocho campos), evaluación (siete preguntas y seis casos prácticos), reto de dos entornos y migración a Git Bash como terminal única. Último lote de contenido `51baff7`; verificación CI y ejecución literal en Windows Git Bash pendientes. Conservar históricos y no interpretar aprobación técnica como dominio individual.

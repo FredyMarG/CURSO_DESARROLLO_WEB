@@ -14,7 +14,7 @@
 - **Escenario real:** Vas a gestionar la documentación de tu portafolio personal en tu equipo antes de subirlo a la nube, asegurando que borradores (`notas.tmp`) nunca entren al historial y que todo cambio pase por una rama de trabajo y un respaldo remoto local.
 - **Herramientas:** Git instalado (`git --version`), terminal **Git Bash**, y editor de texto plano.
 
-## 3. Preparación segura del entorno — M01 y M02
+## 3. Preparación segura del entorno — M01
 
 Ejecuta exclusivamente en Git Bash. Crea una carpeta nueva; detente si falla la preparación. Conserva la ruta para retomar el proyecto después de cada módulo.
 
@@ -27,7 +27,7 @@ git config --local user.name "Estudiante Portafolio" &&
 git config --local user.email "portafolio@example.invalid"
 ```
 
-Comprueba `pwd`, `git status` y `git config --local --get user.name`. Guarda la ruta de trabajo en tus apuntes. En otra sesión de Bash, vuelve a esa carpeta con `cd "ruta-anotada"`; no repitas la inicialización.
+Comprueba `pwd`, `git symbolic-ref --short HEAD` y `git config --local --get user.name`. Debes estar dentro de `portafolio` y ver `main` y `Estudiante Portafolio`. Eso completa la preparación de M01. Guarda la ruta de trabajo en tus apuntes. En otra sesión de Git Bash, vuelve a esa carpeta con `cd "ruta-anotada"`; no repitas la inicialización. Retoma el resto del proyecto desde M02.
 
 ## 4. Estructura esperada al finalizar M04
 ```text

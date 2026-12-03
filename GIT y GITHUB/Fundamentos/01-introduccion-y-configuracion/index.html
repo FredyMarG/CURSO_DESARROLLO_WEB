@@ -176,7 +176,7 @@ git config --global init.defaultBranch main
 
 # Solo si code --version funciona, elegir VS Code como editor
 git config --global core.editor "code --wait"</code></pre>
-                <p><code>main</code> es un nombre convencional. <code>init.defaultBranch</code> se aplica al inicializar repositorios sin un nombre de rama explícito. En una práctica, <code>git init -b main</code> elige el nombre para esa carpeta sin cambiar preferencias ni renombrar ramas existentes.</p>
+                <p><code>main</code> es un nombre convencional. <code>init.defaultBranch</code> solo se aplica al crear repositorios nuevos sin un nombre de rama explícito. Si una carpeta existente usa <code>master</code>, seguirá en <code>master</code> aunque cambies la preferencia a <code>main</code>. En la práctica, <code>git init -b main</code> elige el nombre para la carpeta nueva sin modificar la configuración personal.</p>
                 <p>Antes de configurar VS Code, ejecuta <code>code --version</code> para comprobar que el lanzador está en el <code>PATH</code>. Con <code>--wait</code>, Git espera a que cierres el archivo que te pidió editar. Consulta el editor efectivo con <code>git var GIT_EDITOR</code>.</p>
             </div>
         </section>

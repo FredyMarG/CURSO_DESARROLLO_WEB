@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+    <!-- La copia manual reutiliza la selección compartida si el navegador deniega el portapapeles. -->
+    <script src="../../../../RESOURCES%20COURSE/js/clipboard.js" defer></script>
     <script src="../../actividad.js" defer></script>
 </head>
 <body class="academy-practice-ui" data-tech="git" data-course-route="Laboratorios/Fundamentos/02-lab-configuracion/index.html">
@@ -28,7 +30,8 @@
                 
       
       
-      <p><strong>Preparación reproducible (Git Bash)</strong> Crea un entorno temporal mediante la preparación enlazada; confirma que estás en esa carpeta antes de continuar. Ejecuta cada orden por separado, detente ante errores y no modifiques tu configuración <code>--global</code>. El segundo entorno corresponde al reto integrador.</p>
+      <p><strong>Preparación reproducible (Git Bash)</strong> Crea aquí una carpeta nueva. <code>mktemp -d</code> devuelve su ruta y <code>pwd</code> muestra dónde estás. Si alguna orden falla, detente. El bloque enlazado del centro es una alternativa completa de preparación y ya ejecuta <code>git init</code>.</p>
+        <div class="command"><code>lab=$(mktemp -d -t m01-config-XXXXXX) &amp;&amp; cd "$lab" &amp;&amp; pwd</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <p>Git Bash:</p>
         <div class="command"><code>command -v git</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <p>Ejecuta una orden cada vez:</p>
@@ -38,7 +41,6 @@
         <div class="command"><code>git config --local user.name "Estudiante Lab"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git config --local user.email "lab@ejemplo.local"</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git config --show-scope --show-origin --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git var GIT_EDITOR</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git -c user.name=Temporal config --show-scope --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
         <div class="command"><code>git config --local --get user.name</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       
@@ -46,11 +48,12 @@
             <article class="academy-card-panel">
                 <h2>Comprobaciones, evidencias y transferencia</h2>
                 <p class="lab-result"><strong>Resultado esperado</strong> La rama inicial es <code>main</code>, la consulta temporal muestra <code>command Temporal</code>, el valor local sigue siendo <code>Estudiante Lab</code> con origen <code>.git/config</code> y <code>--global</code> permanece intacto.</p>
+        <p><strong>Consulta opcional:</strong> <code>git var GIT_EDITOR</code> muestra el editor que Git intentaría usar. Solo es una lectura y no necesitas instalar ni cambiar un editor para completar el laboratorio.</p>
     
       <!-- El reto de diagnóstico complementa el procedimiento original con un fallo controlado y una recuperación verificable. -->
       <details>
         <summary>Reto integrador · Auditoría de dos entornos Git y diagnóstico de clave inexistente</summary>
-        <p>Prepara dos carpetas temporales independientes (<code>entorno-personal</code> y <code>entorno-equipo</code>) con <code>git init -b main</code> e identidades <code>--local</code> distintas. Audita ambos con <code>--show-scope --show-origin --list</code>, ejecuta una consulta puntual con <code>-c</code>, provoca la consulta de una clave inexistente y comprueba tus llaves en <code>~/.ssh</code> sin sobrescribirlas.</p>
+        <p>Prepara dos carpetas temporales independientes (<code>entorno-personal</code> y <code>entorno-equipo</code>) con <code>git init -b main</code> e identidades <code>--local</code> distintas. Audita ambos con <code>--show-scope --show-origin --list</code>, ejecuta una consulta puntual con <code>-c</code> y diagnostica la consulta de una clave inexistente.</p>
         <!-- Cada bloque de ayuda se abre por separado para revelar solo lo necesario tras el intento. -->
         <details>
             <summary>1. Pista conceptual</summary>
@@ -67,7 +70,7 @@
         <details>
             <summary>4. Solución razonada</summary>
             <p>La consulta temporal muestra <code>Temporal</code> sin alterar la identidad local. Una clave inexistente no devuelve valor y termina con código de salida <code>1</code>. Ambos entornos conservan identidades independientes sin tocar <code>--global</code>.</p>
-            <p><strong>Verificación:</strong> Comprueba rama <code>main</code>, alcance <code>local</code> y origen <code>.git/config</code>, salida de <code>git var GIT_EDITOR</code> y revisión previa de <code>~/.ssh</code>.</p>
+            <p><strong>Verificación:</strong> Comprueba rama <code>main</code>, alcance <code>local</code> y origen <code>.git/config</code>. La consulta de <code>~/.ssh</code> es una introducción opcional. No muestres el contenido de archivos ni crees llaves para esta práctica.</p>
         </details>
       </details>
       <!-- La guía resalta el ejercicio relacionado mediante su ancla; el estudiante elige cuándo abrirlo. -->

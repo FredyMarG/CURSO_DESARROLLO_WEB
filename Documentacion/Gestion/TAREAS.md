@@ -1,5 +1,13 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-PED-M01-WIN — Verificación de ejecución de M01
+
+- [x] Contrastar las 12 diapositivas, guía, prácticas, controles y prerequisitos del proyecto. Mantener Git Bash como terminal de enseñanza y actualizar el inventario del README.
+- [x] Ejecutar los laboratorios de M01 en Git Bash real de Windows y comprobar identidad local, precedencia, clave ausente y rama inicial sin cambios personales.
+- [ ] Registrar el resultado de GitHub Actions del candidato publicado y efectuar la auditoría independiente antes de iniciar M02.
+
+[Auditoría y evidencias](AUDITORIAS.md#h-20261203-ped-m01-win--ejecución-y-contraste-final-de-m01)
+
 ## H-20261203-PED-M01 — Auditoría y migración a Git Bash
 
 - [x] Adoptar Git Bash como única terminal pedagógica en AGENTS.md y ESTANDARES.md.

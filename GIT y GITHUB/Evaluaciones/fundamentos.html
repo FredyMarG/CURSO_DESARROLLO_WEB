@@ -88,9 +88,11 @@
         <!-- Este caso verifica la competencia de M01 mediante evidencia real, independiente del cuestionario. -->
         <article>
             <h3>6. Configuración y diagnóstico (M01)</h3>
+            <p>Explica además qué sucede con un repositorio que ya usa <code>master</code> si cambias el valor predeterminado a <code>main</code>. Responde sin cambiar tu configuración personal.</p>
             <p>En una carpeta temporal nueva, verifica la versión y ruta de Git, inicializa un repositorio con rama main y configura una identidad local ficticia. Predice y comprueba el valor efectivo con una consulta temporal que no modifique la identidad guardada. Justifica por qué la identidad de autoría no autentica tu cuenta en GitHub.</p>
             <details>
                 <summary>Solución de referencia y criterio</summary>
+                <p>El repositorio existente conserva <code>master</code>. <code>init.defaultBranch</code> solo se consulta para repositorios nuevos inicializados sin <code>-b</code>.</p>
                 <p>Usa <code>git --version</code> y <code>command -v git</code> en Git Bash. Ejecuta <code>git init -b main</code> solo en la carpeta temporal, establece nombre y correo con <code>git config --local</code>, consulta <code>git config --show-scope --show-origin --get user.name</code> y repite con <code>git -c user.name=Temporal config --get user.name</code>. La lectura local posterior conserva el nombre original. El nombre y correo son metadatos, no credenciales. Entrega salidas sin datos personales y confirma que no cambiaste la configuración global.</p>
             </details>
         </article>

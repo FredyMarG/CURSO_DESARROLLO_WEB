@@ -4,7 +4,7 @@ Aprende a explicar qué cambia en disco, índice, historial y remoto antes de ej
 
 ## Comienza aquí
 
-Abre el [índice del curso](index.html). Para las prácticas reales instala Git y ejecuta `git --version` en PowerShell o Bash. En cada laboratorio, verifica la carpeta antes de crear o cambiar un repositorio. Consulta [Instalación y configuración](Documentacion/index.html?doc=INTRODUCCION%20Y%20CONFIGURACION.md) si es tu primer uso.
+Abre el [índice del curso](index.html). Si es tu primer uso, sigue [Instalación y configuración](Documentacion/index.html?doc=INTRODUCCION%20Y%20CONFIGURACION.md) y comprueba `git --version` en Git Bash. En cada laboratorio, verifica la carpeta antes de crear o cambiar un repositorio.
 
 | Tramo | Requisitos de entrada | Resultado |
 | --- | --- | --- |
@@ -40,7 +40,6 @@ GIT y GITHUB/
 ├── Evaluaciones/
 ├── Laboratorios/
 └── Recursos/
-    ├── CSS/
     ├── JS/
     └── Datos/
 ```
@@ -50,11 +49,11 @@ Los nombres nuevos de actividades usan dos dígitos y palabras en minúsculas se
 ## Responsabilidades del código
 
 - `RESOURCES COURSE/css/academy.css` contiene los estilos compartidos del portal, módulos, prácticas y navegación.
-- `RESOURCES COURSE/config/courses.js` declara los ocho proyectos y los 22 ejercicios con tres evaluaciones. `RESOURCES COURSE/js/academy.js` monta su navegación. Se preservan las rutas históricas; `RESOURCES COURSE/js/academy.js` conserva las claves de progreso. La evaluación integradora continúa hacia los proyectos Git.
+- `RESOURCES COURSE/config/courses.js` registra 38 ejercicios, 14 proyectos y tres evaluaciones de nivel. `RESOURCES COURSE/js/academy.js` monta su navegación y conserva las claves de progreso. La evaluación integradora continúa hacia los proyectos Git.
 - `Recursos/JS/git-simulator.js` calcula el estado del repositorio de práctica. `git-module-demos.js`, `git-workflow.js` y `git-rescue.js` usan ese estado en demostraciones, proyectos y diagnósticos.
 - `RESOURCES COURSE/js/academy.js` verifica decisiones por módulo. `git-exercises.js` construye y corrige fichas y evaluaciones. `Recursos/Datos/evaluaciones.js` describe las preguntas por nivel.
 - `Recursos/JS/git-inspector.js` analiza el subconjunto de patrones documentado y genera mensajes y resultados SemVer. `git-diagramas.js` muestra las relaciones de los diagramas locales.
-- `Documentacion/docs-data.js` se genera automáticamente desde `Documentacion/apuntes/` mediante `RESOURCES COURSE/plantilla/docs-data-generator.js`. Para editar una guía, cambia primero el Markdown y regenera el paquete.
+- `Documentacion/docs-data.js` se genera automáticamente desde `Documentacion/apuntes/` mediante `RESOURCES COURSE/js/docs-data-generator.js`. Para editar una guía, cambia primero el Markdown y regenera el paquete.
 
 ## Estudiar sin conexión
 
@@ -72,8 +71,8 @@ Las prácticas locales acreditan las operaciones de Git. La práctica alojada re
 
 Desde la raíz del repositorio, ejecuta:
 
-```powershell
-node "RESOURCES COURSE/plantilla/docs-data-generator.js" "GIT y GITHUB/Documentacion"
+```bash
+node "RESOURCES COURSE/js/docs-data-generator.js" "GIT y GITHUB/Documentacion"
 node --test scripts/git-course.test.cjs scripts/git-labs.test.cjs scripts/progress.test.cjs
 node scripts/browser-smoke.cjs --git
 ```

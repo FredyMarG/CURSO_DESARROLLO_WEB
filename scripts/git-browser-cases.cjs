@@ -135,6 +135,39 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         browser().location.search === '?ref=marcador' && browser().location.hash === '#labEditor');
     check('Git: M01 vincula la preparación del Proyecto 01 de Fundamentos',
         Boolean(get('.course-learning-guide a[href$="/01-repositorio-personal/index.html"]')));
+    const simulatorField = (id, value) => {
+        const field = page().getElementById(id); // Usa los eventos reales que escucha el simulador.
+        field.value = value;
+        field.dispatchEvent(new (browser().Event)('input', { bubbles: true }));
+        field.dispatchEvent(new (browser().Event)('change', { bubbles: true }));
+    };
+    simulatorField('gitEmail', 'sin-arroba');
+    check('Git M01: rechaza correo inválido', Boolean(read('#gitCfgWarn').trim()) && !read('#gitCfgOut').includes('sin-arroba'));
+    simulatorField('gitName', 'Ana Practica');
+    simulatorField('gitEmail', 'ana@example.invalid');
+    simulatorField('gitBranch', 'master');
+    check('Git M01: actualiza las órdenes y mantiene SSH separado',
+        read('#gitCfgOut').includes('ana@example.invalid') && read('#gitCfgOut').includes('init.defaultBranch master') &&
+        !read('#gitCfgOut').includes('ssh-keygen') && read('#gitSshOut').includes('ssh-keygen'));
+    for (const question of page().querySelectorAll('.jr-main-grid .quiz-question')) {
+        question.querySelector('[data-opt]:not([data-opt="' + question.dataset.answer + '"])').click();
+        check('Git M01: quiz informa una respuesta incorrecta', question.querySelector('.quiz-feedback').textContent.includes(question.dataset.err));
+        click('.jr-main-grid .quiz-reset-btn');
+        question.querySelector('[data-opt="' + question.dataset.answer + '"]').click();
+        check('Git M01: quiz explica la respuesta correcta', question.querySelector('.quiz-feedback').textContent.includes(question.dataset.ok));
+        click('.jr-main-grid .quiz-reset-btn');
+    }
+    await go(course + 'Laboratorios/Fundamentos/02-lab-configuracion/index.html');
+    Object.defineProperty(browser().navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject() } });
+    click('.command .copy-btn');
+    await waitFor('Git M01: el laboratorio no ofrece selección manual', () => read('#copy-state').includes('Comando seleccionado'));
+    check('Git M01: la selección manual contiene la orden completa',
+        browser().getSelection().toString() === read('.command code'));
+    delete browser().navigator.clipboard;
+    for (const summary of page().querySelectorAll('main details > summary')) {
+        summary.click();
+        check('Git M01: se abre la ayuda del laboratorio', summary.parentElement.open);
+    }
     await go(course + 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html');
     await waitFor('No cargó el ejercicio de configuración', () => get('main form input[type=text]'));
     const configSelects = [...page().querySelectorAll('main form select')];
