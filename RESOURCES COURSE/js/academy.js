@@ -1794,3 +1794,106 @@ function appendAcademyDockTitle(nav, label, root, technology, kind) { // Recibe 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountLaboratoryCenter, { once: true }); // Espera el documento.
     else mountLaboratoryCenter(); // Monta si el documento está listo.
 })();
+
+/* Exhibición universal: los cursos aportan datos, no copias del diseño. */
+(() => {
+    'use strict'; // Evita variables globales accidentales.
+    if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return; // Admite pruebas sin DOM.
+    function mountExhibition() { // Compone la vista compartida cuando existe su punto de montaje.
+        const root = document.querySelector('[data-exhibition-root]'); // Localiza el contenido de la plantilla.
+        if (!root || root.dataset.mounted) return; // Evita montar dos veces la misma página.
+        const registry = window.ACADEMY_PORTAL_REGISTRY; // Consume el registro local ya cargado.
+        const id = new URLSearchParams(location.search).get('course'); // Identifica el curso solicitado.
+        const course = registry?.navigation.find(item => item.group === 'courses' && item.id === id); // Valida el identificador.
+        const exhibition = registry?.resources.find(item => item.courseId === id && item.kind === 'exhibition'); // Obtiene la portada.
+        if (!course || !exhibition?.exhibition) return; // Conserva el enlace de retorno si no existe el curso.
+        const projects = registry.resources.filter(item => item.courseId === id && item.cat === 'proyectos' && item.kind !== 'exhibition' && item.exhibition); // Selecciona exclusivamente proyectos declarados.
+        const base = new URL('../../', location.href); // Resuelve la raíz desde la plantilla única.
+        const iconName = course.icons?.[0]; // Mantiene la marca tecnológica principal.
+        document.body.dataset.tech = course.theme || id; // Activa la paleta del curso.
+        document.title = exhibition.title + ' | Academia Web'; // Identifica la pestaña.
+        if (iconName) document.querySelector('link[rel="icon"]').href = new URL('RESOURCES%20COURSE/assets/icons/' + iconName, base).href; // Actualiza el favicon.
+        function node(tag, cls, label) { // Crea nodos sin interpretar cadenas como HTML.
+            const element = document.createElement(tag); // Usa elementos semánticos.
+            if (cls) element.className = cls; // Asigna el componente visual.
+            if (label) element.textContent = label; // Conserva texto seguro.
+            return element; // Devuelve el nodo listo.
+        }
+        function link(href, label, cls = 'academy-pill-btn') { // Construye accesos locales reutilizables.
+            const element = node('a', cls, label); // Reutiliza el botón aprobado.
+            element.href = new URL(href, base).href; // Mantiene rutas absolutas respecto del repositorio.
+            return element; // Entrega el enlace.
+        }
+        const home = registry.resources.find(item => item.courseId === id && item.tag === 'Índice'); // Localiza el portal real.
+        const header = node('header', 'course-surface'); // Crea la portada común.
+        const bar = node('div', 'academy-topbar'); // Agrupa distintivo y navegación.
+        bar.appendChild(node('span', 'academy-badge', exhibition.exhibition.badge)); // Presenta el distintivo del curso.
+        const nav = node('nav', 'academy-pill-nav'); // Crea una región de navegación.
+        nav.setAttribute('aria-label', 'Recursos del curso'); // Proporciona un nombre accesible.
+        nav.appendChild(link('index.html', '🏠 Portal principal')); // Regresa al portal general.
+        if (home) { // Solo ofrece destinos registrados.
+            const homeLink = link(home.href, 'Portal del curso'); // Prepara el acceso al curso.
+            setAcademyCoursePortalIcon(homeLink, base, id); // Aplica su marca tecnológica.
+            nav.appendChild(homeLink); // Inserta el acceso.
+            const courseBase = home.href.slice(0, home.href.lastIndexOf('/') + 1); // Resuelve los recursos del curso.
+            for (const [route, label] of [['Documentacion/index.html', '📘 Apuntes'], ['Ejercicios/index.html', '🧩 Ejercicios'], ['Laboratorios/index.html', 'Laboratorios'], ['Evaluaciones/index.html', '✅ Evaluaciones']]) { // Mantiene los destinos comunes.
+                const access = link(courseBase + route, label); // Crea el enlace al recurso.
+                if (label === 'Laboratorios') setAcademyLaboratoryIcon(access, base); // Conserva el matraz temático.
+                nav.appendChild(access); // Mantiene el orden.
+            }
+        }
+        bar.appendChild(nav); // Completa la barra superior.
+        header.appendChild(bar); // Inserta la navegación.
+        const hero = node('div', 'academy-hero'); // Crea la introducción.
+        const heading = node('div', 'academy-card-heading'); // Alinea título y etiqueta.
+        const badge = node('span', 'academy-card-label', 'Portafolio'); // Conserva la etiqueta aprobada.
+        badge.dataset.level = 'fundamentos'; // Aplica la variante existente.
+        heading.append(node('h1', 'academy-card-title', exhibition.title), badge); // Compone la cabecera.
+        hero.append(heading, node('p', 'academy-hero-lead academy-card-description', exhibition.exhibition.description)); // Añade la descripción.
+        header.appendChild(hero); // Completa la portada.
+        const section = node('section', 'course-surface'); // Agrupa los proyectos.
+        section.setAttribute('aria-labelledby', 'lista-proyectos'); // Vincula la región con su título.
+        const top = node('div', 'academy-topbar'); // Aloja título y accesos relacionados.
+        const title = node('h2', 'section-title', 'Proyectos Integradores ('); // Inicia el encabezado.
+        title.id = 'lista-proyectos'; // Identifica el encabezado.
+        title.append(node('span', 'count', String(projects.length)), ')'); // Calcula el total real.
+        const related = node('nav', 'academy-pill-nav'); // Agrupa exhibidores.
+        related.setAttribute('aria-label', 'Exhibidores relacionados'); // Identifica la navegación.
+        related.appendChild(link('index.html?filter=proyectos', 'Todos los proyectos')); // Abre el portafolio general.
+        for (const other of registry.resources.filter(item => item.kind === 'exhibition' && item.courseId !== id)) { // Incluye los demás cursos activos.
+            related.appendChild(link(other.href, other.title)); // Conserva la ruta compatible.
+        }
+        top.append(title, related); // Completa el encabezado.
+        const list = node('ol', 'course-module-grid'); // Reutiliza la cuadrícula aprobada.
+        list.dataset.academyProjectExhibition = ''; // Identifica el contrato visual.
+        for (const project of projects) { // Construye cada ficha del registro.
+            const item = node('li'); // Mantiene la semántica de lista.
+            const card = link(project.href, '', 'card'); // Crea la tarjeta principal navegable.
+            const cardHeading = node('div', 'academy-card-heading'); // Alinea título y nivel.
+            const name = node('strong', 'academy-card-title card-title', project.title); // Usa el nombre registrado.
+            if (iconName) { // Añade la marca local cuando está disponible.
+                const img = node('img', 'academy-card-icon'); // Crea el icono decorativo.
+                img.src = new URL('RESOURCES%20COURSE/assets/icons/' + iconName, base).href; // Resuelve el archivo local.
+                img.alt = ''; // El texto contiguo identifica el recurso.
+                img.width = img.height = 16; // Conserva las dimensiones aprobadas.
+                name.prepend(img); // Coloca la marca antes del título.
+            }
+            const level = node('span', 'course-level academy-card-label', project.exhibition.label); // Presenta el nivel pedagógico.
+            level.dataset.level = project.exhibition.level; // Selecciona su color.
+            cardHeading.append(name, level); // Completa la cabecera.
+            card.append(cardHeading, node('p', 'academy-card-description', project.exhibition.description), node('small', '', 'Abrir proyecto')); // Presenta la ficha.
+            const actions = node('div', 'academy-project-actions'); // Crea acciones independientes sin enlaces anidados.
+            actions.setAttribute('role', 'group'); // Agrupa recursos relacionados.
+            actions.setAttribute('aria-label', 'Recursos de ' + project.title); // Identifica el proyecto.
+            for (const action of project.exhibition.actions || []) actions.appendChild(link(action.href, action.label)); // Ofrece únicamente destinos declarados.
+            item.append(card, actions); // Conserva la distribución de HTML.
+            list.appendChild(item); // Añade la ficha a la cuadrícula.
+        }
+        section.append(top, list); // Completa el portafolio.
+        root.replaceChildren(header, section); // Sustituye el mensaje inicial.
+        root.dataset.mounted = 'true'; // Registra el montaje correcto.
+        try { sessionStorage.setItem('cursoProjectScope', id); } catch (_) {} // Conserva el ámbito sin exigir almacenamiento.
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountExhibition, { once: true }); // Espera los datos y el DOM.
+    else mountExhibition(); // Permite montaje inmediato.
+})();
