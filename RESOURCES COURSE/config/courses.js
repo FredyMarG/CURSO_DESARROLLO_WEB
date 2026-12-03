@@ -877,6 +877,7 @@ const resources = [
     icons: ["html5.svg"],
     cat: "ejercicios",
     title: "Evaluación HTML — Fundamentos",
+    studyOrder: 16, // Sitúa la evaluación después de los quince ejercicios numerados.
     tag: "Evaluación HTML",
     desc: "Evaluación integral de los módulos 01 al 05 (comprensión, diagnóstico y código).",
     href: "HTML/Evaluaciones/fundamentos.html",
@@ -886,6 +887,7 @@ const resources = [
     icons: ["html5.svg"],
     cat: "ejercicios",
     title: "Evaluación HTML — Intermedio",
+    studyOrder: 17, // Sitúa la evaluación después de los quince ejercicios numerados.
     tag: "Evaluación HTML",
     desc: "Evaluación integral de los módulos 06 al 10 (imágenes, medios, tablas y formularios).",
     href: "HTML/Evaluaciones/intermedio.html",
@@ -895,6 +897,7 @@ const resources = [
     icons: ["html5.svg"],
     cat: "ejercicios",
     title: "Evaluación HTML — Avanzado",
+    studyOrder: 18, // Sitúa la evaluación después de los quince ejercicios numerados.
     tag: "Evaluación HTML",
     desc: "Evaluación integral de los módulos 11 al 15 (interacción nativa, WCAG, SEO y publicación).",
     href: "HTML/Evaluaciones/avanzado.html",

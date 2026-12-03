@@ -1327,3 +1327,8 @@ La publicación del apartado 30 queda abierta junto con el cierre. El estado de 
 - **SHA desplegado y flujo:** `b411baf5c6c3464d84b531d7e6050b57118db65c`, ejecución [47001433167](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47001433167) (`Despliegue en GitHub Pages`, `.github/workflows/pages.yml` con `lfs: true`), `completed / success`.
 - **Comprobación real por HTTPS (`200 OK`, `0` errores `404`):** `index.html` (`9.637` B), `HTML/index.html` (`12.919` B), `HTML/Documentacion/index.html` (`2.565` B), `docs-data.js` (`64.651` B), `RESOURCES%20COURSE/css/academy.css` (`811.965` B), `RESOURCES%20COURSE/js/academy.js` (`78.523` B), las `4` páginas de `HTML/Proyectos/Avanzado/04-proyecto-integrador-final-html/solucion/` (`index.html`, `catalogo.html`, `multimedia.html`, `inscripcion.html`), `flores.mp4` (`1.128.375` bytes reales Git LFS, `video/mp4`), `dos-tonos.wav` (`32.044` bytes, `audio/wav`) y `flores-es.vtt` (`63` bytes, `text/vtt`).
 - **Pendiente físico restante:** audición real con Narrador de Windows / NVDA por el propietario.
+
+
+### Reapertura visual y orden de prácticas HTML — 2026-12-02
+
+**Rol:** ChatGPT, IA auditora y ejecutora. El propietario detecta una vista de ejercicios/proyectos sin presentación adecuada y evaluaciones antes de ejercicios. En `portal.js`, los títulos sin número reciben posición 0 si no declaran `studyOrder`; las tres evaluaciones HTML carecían de ese campo. Se asignan posiciones 16–18, conservando ejercicios 01–15 y orden Git. Pendiente verificar CI y reproducir visualmente la vista denunciada; no se declara cierre integral. Las soluciones de HTML puro deben permanecer sin CSS educativo; distinguirlas de la interfaz de la academia.
