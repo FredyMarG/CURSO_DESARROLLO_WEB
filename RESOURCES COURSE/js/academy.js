@@ -1357,7 +1357,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         const ind = docBox.querySelector('#jrSlideInd'); // Declara e inicializa variable local
         const prevBtn = docBox.querySelector('#jrPrevBtn'); // Declara e inicializa variable local
         const nextBtn = docBox.querySelector('#jrNextBtn'); // Declara e inicializa variable local
-        if (tech === 'html') {
+        if (tech === 'html' || tech === 'css') {
             // Añade el índice a la barra que el estudiante usa en el carrusel reconstruido.
             const indexBtn = document.createElement('button');
             indexBtn.type = 'button';
@@ -1527,7 +1527,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const practice = document.querySelector('[data-course-practice], [data-git-lesson]');
     if (practice) mainGrid.appendChild(practice); // Conserva la posición de la práctica entre laboratorio y evaluación.
 
-    quizSlides.forEach(slide => appendModuleCard(slide, 'jr-card')); // El cuestionario se monta al final, después de la práctica.
+    quizSlides.forEach(slide => appendModuleCard(slide, tech === 'css' ? 'jr-card full-span' : 'jr-card')); // El cuestionario se monta al final, después de la práctica.
 
     shell.appendChild(mainGrid);
 
@@ -1541,7 +1541,8 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         </div>
         <div class="jr-console-log" id="jrConsoleLog"></div>
     `;
-    shell.appendChild(consolePanel);
+    // CSS enseña estilos, no necesita una consola de navegación visible.
+    if (tech !== 'css') shell.appendChild(consolePanel);
 
     const logBox = consolePanel.querySelector('#jrConsoleLog'); // Declara e inicializa variable local
     function logConsole(msg, type = '') { // Define función reutilizable
@@ -1576,7 +1577,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     document.body.classList.add('jr-unified');
     document.body.prepend(shell);
-    logConsole(`🚀 Módulo "${topicFolder}" cargado con estructura unificada Junior Level.`, 'ok');
+    logConsole(`🚀 Módulo "${topicFolder}" cargado con estructura compartida.`, 'ok');
 })();
 
 

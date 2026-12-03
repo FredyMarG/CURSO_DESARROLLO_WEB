@@ -12493,3 +12493,34 @@ html:has(body.git-course-page:not([data-tech])), html:has(body[data-git-module]:
 @media (forced-colors: active) {
     :root, :root * { scrollbar-color: auto; } /* Respeta los colores de accesibilidad del sistema. */
 }
+
+/* Los módulos CSS aprovechan toda la fila sin alterar el diseño aprobado de otros cursos. */
+html:root:root body[data-tech="css"].jr-unified .jr-main-grid {
+    grid-template-columns: minmax(0, 1fr); /* Apila laboratorio y autoevaluación. */
+    align-items: start; /* Evita estiramientos verticales sin contenido. */
+}
+html:root:root body[data-tech="css"].jr-unified .jr-doc-slide {
+    min-width: 0; /* Permite que el contenido se ajuste a la pantalla. */
+    padding: clamp(1rem, 2vw, 1.5rem); /* Mantiene separación uniforme. */
+}
+html:root:root body[data-tech="css"].jr-unified .jr-doc-slide .slide-title {
+    font-size: clamp(1.3rem, 2vw, 1.8rem); /* Prioriza la jerarquía de lectura. */
+}
+html:root:root body[data-tech="css"].jr-unified .jr-card > .glass-card:has(> .lab-panel),
+html:root:root body[data-tech="css"].jr-unified .jr-card > .glass-card:has(> .quiz-container) {
+    padding: 0; /* Elimina la caja intermedia redundante. */
+    border: 0; /* Conserva solo la delimitación de la actividad. */
+    background: transparent; /* Evita superponer superficies. */
+    box-shadow: none; /* Elimina el relieve duplicado. */
+}
+html:root:root body[data-tech="css"].jr-unified .jr-card .quiz-container {
+    display: grid; /* Distribuye las preguntas en filas completas. */
+    grid-template-columns: minmax(0, 1fr); /* Una pregunta por fila. */
+    gap: 1rem; /* Separa las preguntas de forma uniforme. */
+}
+html:root:root body[data-tech="css"].jr-unified .jr-card :is(.quiz-toolbar, .quiz-header) {
+    display: flex; /* Alinea marcador y reinicio. */
+    flex-wrap: wrap; /* Adapta el control a móvil. */
+    justify-content: space-between; /* Aprovecha la fila. */
+    align-items: center; /* Alinea los controles verticalmente. */
+}

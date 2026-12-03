@@ -474,17 +474,19 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
       await go('CSS/index.html');
       const registry = browser().ACADEMY_PORTAL_REGISTRY;
       const modules = registry.resources.filter(item => item.courseId === 'css' && item.kind === 'module');
-      const projects = registry.activitySequences.css.projects.items;
+      const projectSequence = registry.activitySequences.css.projects;
+      const projects = Array.isArray(projectSequence) ? projectSequence : projectSequence.items;
       check('CSS: inventario de 24 módulos y 14 proyectos', modules.length === 24 && projects.length === 14);
       for (const item of modules) {
         await go(item.href);
         check('CSS: portada, guía y controles ' + item.title,
-          !!page().querySelector('.slide.active .hero-slide') &&
-          !!page().querySelector('.course-learning-guide') &&
-          !!page().querySelector('[data-academy-slide-controls]'));
+          !!page().querySelector('.jr-hero h1') &&
+          !!page().querySelector('.jr-hero .course-learning-guide') &&
+          !!page().querySelector('.jr-top-nav') &&
+          !page().querySelector('.jr-console-panel'));
       }
       for (const item of projects) {
-        await go('CSS/' + item.route);
+        await go('CSS/' + (item.path || item.route));
         check('CSS: navegación del proyecto ' + item.label,
           !!page().querySelector('.academy-practice-header') &&
           !!page().querySelector('.academy-hud') &&
