@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8">
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Junior — Guía Interactiva de Funciones</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css">
+    <script src="../../../../RESOURCES COURSE/plantilla/junior-theme.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+</head>
+<body>
+    <div class="app-shell">
+                <nav class="jr-top-nav" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding:10px 16px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);border-radius:14px;backdrop-filter:blur(12px);">
+            <span style="font-family:monospace;font-size:0.78rem;color:#38bdf8;font-weight:700;">🌱 JS JUNIOR LEVEL</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <a href="../../Documentacion/index.html" style="color:#cbd5e1;text-decoration:none;font-size:0.84rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);">📘 Apuntes</a>
+                <a href="../../../../index.html" style="color:#070a13;text-decoration:none;font-size:0.84rem;font-weight:700;padding:6px 14px;border-radius:999px;background:#38bdf8;">🏠 Portal Principal</a>
+            </div>
+        </nav>
+        <header class="hero">
+            <span class="badge">Módulo 10 · Modularidad y Scope</span>
+            <h1>Funciones, Callbacks y Closures</h1>
+            <p>Explora funciones declaradas vs flecha, parámetros por defecto y Rest (<code>...args</code>), callbacks, closures con estado privado y listeners de un solo uso.</p>
+        </header>
+
+        
+        <section id="jrDocSlides" class="card" style="margin-bottom:20px;border:1px solid rgba(56,189,248,0.35);background:rgba(15,23,42,0.88);padding:20px;border-radius:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1);">
+                <div>
+                    <span style="font-family:monospace;font-size:0.75rem;color:#38bdf8;">📘 TEORÍA DESDE DOCUMENTACIÓN (FUNCIONES.md)</span>
+                    <div id="jrSlideInd" style="font-size:0.82rem;color:#94a3b8;margin-top:2px;">Diapositiva 1 / 10</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button type="button" id="jrPrevBtn" class="secondary" style="padding:6px 12px;cursor:pointer;">⬅ Anterior</button>
+                    <button type="button" id="jrNextBtn" style="padding:6px 12px;cursor:pointer;">Siguiente ➡</button>
+                    <a href="../../Documentacion/index.html" style="color:#38bdf8;font-size:0.84rem;font-weight:600;text-decoration:none;margin-left:6px;">Ver Apuntes ↗</a>
+                </div>
+            </div>
+            
+            <div class="jr-slide" data-idx="0" style="display:block;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">1. Formas de Definir Funciones</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><h4 style="margin:10px 0 4px;color:#38bdf8;">A. Declaración de Función (*Function Declaration*)</h4>
+<p style="margin:6px 0;line-height:1.6;">Tiene <strong>Hoisting completo</strong>: puedes invocarla incluso líneas antes de su definición.</p>
+<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>console.log(saludar(&quot;Ana&quot;)); // ✅ Funciona por hoisting
+
+function saludar(nombre) {
+    return `Hola, ${nombre}`;
+}</code></pre>
+<h4 style="margin:10px 0 4px;color:#38bdf8;">B. Expresión de Función (*Function Expression*)</h4>
+<p style="margin:6px 0;line-height:1.6;">Se asigna a una variable (<code>const</code>). No tiene hoisting usable antes de su línea (está en la TDZ).</p>
+<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>const sumar = function (a, b) {
+    return a + b;
+};</code></pre>
+<h4 style="margin:10px 0 4px;color:#38bdf8;">C. Funciones Flecha (*Arrow Functions* — ES6+)</h4>
+<p style="margin:6px 0;line-height:1.6;">Sintaxis concisa, ideal para callbacks y funciones cortas.</p>
+<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>// Forma completa
+const multiplicar = (a, b) =&gt; {
+    return a * b;
+};
+
+// Retorno implícito (sin llaves)
+const doble = n =&gt; n * 2;
+
+// ⚠️ Para retornar implícitamente un objeto literal, envuélvelo en paréntesis:
+const crearUsuario = (nombre, rol) =&gt; ({ nombre, rol });</code></pre>
+<p style="margin:6px 0;line-height:1.6;"><strong>Diferencia clave (<code>this</code>):</strong> Las *Arrow Functions* no crean su propio contexto <code>this</code>; heredan el <code>this</code> del ámbito donde fueron creadas. Además, no poseen el objeto <code>arguments</code> ni pueden usarse como constructores con <code>new</code>.</p></div>
+            </div>
+            <div class="jr-slide" data-idx="1" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">2. Parámetros Modernos: Por Defecto y Rest (...)</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><h4 style="margin:10px 0 4px;color:#38bdf8;">Parámetros por Defecto (ES6)</h4>
+<p style="margin:6px 0;line-height:1.6;">Se aplican cuando el argumento no se envía o es <code>undefined</code>:</p>
+<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>function crearSaludo(nombre = &quot;Invitado&quot;, idioma = &quot;es&quot;) {
+    return idioma === &quot;es&quot; ? `Hola, ${nombre}` : `Hello, ${nombre}`;
+}</code></pre>
+<h4 style="margin:10px 0 4px;color:#38bdf8;">Parámetros Rest (<code>...args</code>)</h4>
+<p style="margin:6px 0;line-height:1.6;">Agrupa un número indefinido de argumentos en un <strong>array real</strong>:</p>
+<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>function sumarTodos(...numeros) {
+    return numeros.reduce((total, n) =&gt; total + n, 0);
+}
+
+console.log(sumarTodos(10, 20, 30, 40)); // 100</code></pre></div>
+            </div>
+            <div class="jr-slide" data-idx="2" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">3. return y Retorno Temprano (Early Return)</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Toda función sin <code>return</code> explícito devuelve <code>undefined</code>. Usar <code>return</code> al inicio para descartar casos inválidos evita anidar <code>if/else</code> innecesarios:</p>
+<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>function dividir(a, b) {
+    if (typeof a !== &quot;number&quot; || typeof b !== &quot;number&quot;) return null;
+    if (b === 0) return Infinity;
+    return a / b;
+}</code></pre></div>
+            </div>
+            <div class="jr-slide" data-idx="3" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">4. Callbacks (Introducción)</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Un <strong>callback</strong> es una función que se pasa como argumento a otra función para que esta la ejecute en el momento adecuado:</p>
+<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>function procesarOperacion(a, b, operacionCallback) {
+    return operacionCallback(a, b);
+}
+
+const resultado = procesarOperacion(5, 3, (x, y) =&gt; x * y); // 15</code></pre>
+<p style="margin:6px 0;line-height:1.6;">Los callbacks son la base de eventos del DOM (<code>addEventListener</code>), temporizadores (<code>setTimeout</code>) y métodos de array (<code>.map()</code>, <code>.filter()</code>).</p></div>
+            </div>
+            <div class="jr-slide" data-idx="4" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">5. Closures (Introducción)</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Un <strong>closure</strong> (clausura) ocurre cuando una función interna recuerda y puede acceder a las variables de su función padre, incluso después de que la función padre haya terminado de ejecutarse:</p>
+<pre class="code-preview" style="margin:10px 0;overflow-x:auto;"><code>function crearContador(inicial = 0) {
+    let cuenta = inicial; // Variable privada protegida por el closure
+
+    return function incrementar() {
+        cuenta++;
+        return cuenta;
+    };
+}
+
+const contadorA = crearContador(10);
+console.log(contadorA()); // 11
+console.log(contadorA()); // 12</code></pre></div>
+            </div>
+
+            <div class="jr-slide" data-idx="5" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">⚠️ Errores Comunes</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+<li><strong>Confundir referencia con invocación:</strong> Pasar <code>miFuncion()</code> en lugar de <code>miFuncion</code> a un <code>addEventListener</code> la ejecuta inmediatamente en lugar de esperar al clic.</li>
+<li><strong>Olvidar paréntesis al retornar un objeto en Arrow Function:</strong> <code>x =&gt; { id: x }</code> interpreta <code>{}</code> como bloque de función y devuelve <code>undefined</code>. Usa <code>x =&gt; ({ id: x })</code>.</li>
+<li><strong>Mutar parámetros u objetos externos sin intención:</strong> Modificar un objeto recibido por parámetro afecta al objeto original fuera de la función (efectos secundarios).</li>
+<li><strong>Olvidar <code>return</code>:</strong> Si una función calcula un valor pero no tiene <code>return</code>, devolverá <code>undefined</code>.</li>
+</ul></div>
+            </div>
+            <div class="jr-slide" data-idx="6" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">✅ Buenas Prácticas</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+<li><strong>Responsabilidad única:</strong> Cada función debe hacer una sola tarea bien definida y tener un nombre verbal claro (<code>calcularTotal</code>, <code>validarEmail</code>).</li>
+<li>Usa <code>const</code> para declarar expresiones y <em>arrow functions</em>.</li>
+<li>Prefiere funciones puras (mismos argumentos → mismo resultado, sin efectos secundarios) siempre que sea posible.</li>
+<li>Limita los parámetros a 2 o 3; si necesitas más, pasa un objeto de opciones con destructuring: <code>function crear({ nombre, edad, rol = "user" }) {}</code>.</li>
+</ul></div>
+            </div>
+            <div class="jr-slide" data-idx="7" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">Hoja de Trucos (Cheatsheet) — Funciones</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><table class="compare-table"><thead><tr><th>Concepto</th><th>Sintaxis</th><th>Característica clave</th></tr></thead><tbody>
+<tr><td><strong>Declaración</strong></td><td><code>function fn(a) { return a; }</code></td><td>Tiene hoisting completo</td></tr>
+<tr><td><strong>Expresión</strong></td><td><code>const fn = function(a) { return a; };</code></td><td>Sin hoisting usable antes de la línea</td></tr>
+<tr><td><strong>Arrow Function</strong></td><td><code>const fn = a =&gt; a * 2;</code></td><td>Retorno implícito y <code>this</code> léxico</td></tr>
+<tr><td><strong>Retornar objeto</strong></td><td><code>const fn = id =&gt; ({ id });</code></td><td>Paréntesis obligatorios alrededor de <code>{}</code></td></tr>
+<tr><td><strong>Valor por defecto</strong></td><td><code>function fn(x = 10) {}</code></td><td>Se usa si <code>x</code> es <code>undefined</code></td></tr>
+<tr><td><strong>Parámetro Rest</strong></td><td><code>function fn(...args) {}</code></td><td>Recibe N argumentos como Array</td></tr>
+<tr><td><strong>Callback</strong></td><td><code>arr.map(item =&gt; item * 2)</code></td><td>Función pasada como argumento</td></tr>
+<tr><td><strong>Closure</strong></td><td>Función interna que recuerda su scope</td><td>Permite estado privado sin clases</td></tr>
+</tbody></table></div>
+            </div>
+            <div class="jr-slide" data-idx="8" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">9. Buenas Prácticas y Errores Comunes (Funciones)</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><ul style="margin:6px 0 8px 18px;line-height:1.6;">
+          <li>Usa <code>"use strict"</code> o ES Modules para detectar errores silenciosos al instante.</li>
+          <li>Prefiere <code>const</code> por defecto y nombres descriptivos antes de optimizar.</li>
+          <li>Prueba tus casos límite (<code>null</code>, <code>undefined</code>, strings vacíos y arreglos vacíos) en el laboratorio inferior.</li>
+        </ul></div>
+            </div>
+            <div class="jr-slide" data-idx="9" style="display:none;">
+                <h3 style="margin:0 0 8px;color:#38bdf8;font-size:1.15rem;">10. Guía Completa y Autoevaluación (Funciones)</h3>
+                <div style="font-size:0.94rem;color:#cbd5e1;"><p style="margin:6px 0;line-height:1.6;">Usa el botón <strong>📖 Guía</strong> de esta misma barra para revisar la documentación completa (<code>FUNCIONES.md</code>) sin salir de la lección, y valida lo aprendido en la consola interactiva de abajo.</p></div>
+            </div>
+        </section>
+        <script>
+        (function(){
+            const box = document.getElementById('jrDocSlides');
+            if(!box) return;
+            const slides = Array.from(box.querySelectorAll('.jr-slide'));
+            const ind = document.getElementById('jrSlideInd');
+            const prev = document.getElementById('jrPrevBtn');
+            const next = document.getElementById('jrNextBtn');
+            let cur = 0;
+            function show(n){
+                cur = Math.max(0, Math.min(slides.length - 1, n));
+                slides.forEach((s, i) => s.style.display = i === cur ? 'block' : 'none');
+                ind.textContent = `Diapositiva ${cur + 1} / ${slides.length}`;
+                prev.disabled = cur === 0;
+                next.disabled = cur === slides.length - 1;
+            }
+            prev.addEventListener('click', () => show(cur - 1));
+            next.addEventListener('click', () => show(cur + 1));
+            show(0);
+        })();
+        </script>
+
+        <main class="grid">
+            <!-- Tarjeta 1: Parámetros por defecto y Arrow -->
+            <section class="card" aria-labelledby="fn1">
+                <h2 id="fn1">1. Parámetros por Defecto & Arrow Functions</h2>
+                <p class="note">Si dejas el nombre vacío, la función usa el valor por defecto <code>"Invitado"</code>.</p>
+                <div class="controls">
+                    <div>
+                        <label for="fn-nombre">Nombre (opcional):</label>
+                        <input id="fn-nombre" type="text" placeholder="Déjalo vacío para probar el default">
+                    </div>
+                    <button id="btn-saludar" type="button">Invocar saludar(nombre)</button>
+                </div>
+                <pre class="code-preview">const saludar = (nombre = "Invitado") => `¡Hola, ${nombre}!`;</pre>
+                <div id="out-saludar" class="output" aria-live="polite">Pulsa el botón para invocar la función.</div>
+            </section>
+
+            <!-- Tarjeta 2: Parámetros Rest + Callbacks -->
+            <section class="card" aria-labelledby="fn2">
+                <h2 id="fn2">2. Parámetros Rest (<code>...nums</code>) & Callbacks</h2>
+                <p class="note">Ingresa números separados por coma y elige qué operación callback aplicar sobre ellos.</p>
+                <div class="controls">
+                    <div>
+                        <label for="fn-nums">Números (separados por coma):</label>
+                        <input id="fn-nums" type="text" value="10, 25, 15, 50">
+                    </div>
+                    <div class="row">
+                        <button type="button" data-cb="sumar">Callback: Sumar</button>
+                        <button type="button" data-cb="promedio" class="secondary">Callback: Promedio</button>
+                    </div>
+                </div>
+                <pre class="code-preview">const operar = (cb, ...nums) => cb(nums);</pre>
+                <div id="out-rest" class="output" aria-live="polite">Elige un callback para procesar los números.</div>
+            </section>
+
+            <!-- Tarjeta 3: Closures -->
+            <section class="card" aria-labelledby="fn3">
+                <h2 id="fn3">3. Closures (Estado Privado)</h2>
+                <p class="note">Cada contador recuerda su propia variable <code>cuenta</code> interna gracias a su closure léxico.</p>
+                <div class="row">
+                    <button id="btn-closure-inc" type="button">Incrementar Closure (+1)</button>
+                    <button id="btn-closure-reset" type="button" class="secondary">Reiniciar</button>
+                </div>
+                <pre class="code-preview">function crearContador() {
+  let cuenta = 0;
+  return () => ++cuenta;
+}</pre>
+                <div id="out-closure" class="output" aria-live="polite">Cuenta actual: 0</div>
+            </section>
+
+            <!-- Tarjeta 4: Listener único (main.js) -->
+            <section class="card" aria-labelledby="fn4">
+                <h2 id="fn4">4. Evento Único (<code>removeEventListener</code>)</h2>
+                <p class="note">El botón inferior ejecuta su saludo solo en el <strong>primer clic</strong> y luego se auto-elimina con <code>removeEventListener</code>.</p>
+                <div class="row">
+                    <button class="button" type="button">Probar Listener Único</button>
+                </div>
+                <pre class="code-preview">btn.addEventListener("click", saludarUnaVez);</pre>
+                <div id="out-listener" class="output" aria-live="polite">Haz clic en el botón (1ª vez saluda y se desuscribe).</div>
+            </section>
+        </main>
+
+        <section class="console-panel" aria-label="Consola en vivo">
+            <div class="console-header">
+                <h2>Registro de Consola en Vivo</h2>
+                <button id="btn-limpiar-log" type="button" class="secondary">Limpiar</button>
+            </div>
+            <div id="live-console" class="console-log" aria-live="polite"></div>
+        </section>
+    </div>
+
+    <script src="funciones.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
+
+

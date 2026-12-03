@@ -1,0 +1,8 @@
+{
+  "name": "Offline Productivity PWA",
+  "short_name": "FocusPWA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070a13",
+  "theme_color": "#facc15"
+}

@@ -1,0 +1,85 @@
+# GUÍA DE ESTUDIO — Módulo 16: Autenticación, Sesiones y JWT en Node.js
+
+> **Nivel:** Backend Seguridad | **Modalidad:** Teoría + Flujo Auth | **Requisitos:** Módulos 13, 14 y 16
+
+## 1. Autenticación vs Autorización
+
+- **Autenticación (AuthN):** Verificar **quién eres** (ej. comprobar correo y contraseña al iniciar sesión).
+- **Autorización (AuthZ):** Verificar **qué puedes hacer** según tu rol o propiedad del recurso (ej. solo `admin` puede borrar cursos; un usuario solo edita sus propias tareas).
+
+## 2. Registro y Verificación Segura de Contraseñas
+
+Nunca guardes contraseñas en texto plano ni con `SHA-256` simple. Usa `crypto.scrypt` con sal aleatoria por usuario y `crypto.timingSafeEqual` al verificar (como vimos en el Módulo 13):
+
+```js
+import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
+
+const scryptAsync = promisify(scrypt);
+
+export async function hashPassword(password) {
+  const salt = randomBytes(16).toString('hex');
+  const derived = await scryptAsync(password, salt, 64);
+  return `${salt}:${derived.toString('hex')}`;
+}
+
+export async function verifyPassword(password, storedHash) {
+  const [salt, keyHex] = storedHash.split(':');
+  const keyBuf = Buffer.from(keyHex, 'hex');
+  const derived = await scryptAsync(password, salt, 64);
+  return timingSafeEqual(keyBuf, derived);
+}
+```
+
+## 3. Sesiones con Cookies `HttpOnly` vs JWT (Stateless)
+
+| Enfoque | Cómo funciona | Ventajas | Precauciones |
+| :--- | :--- | :--- | :--- |
+| **Sesiones + Cookie `HttpOnly`** | El servidor guarda la sesión en BD/Redis y envía un `session_id` en cookie | Fácil de revocar al instante; JS del navegador no puede leerla | Proteger contra CSRF (`SameSite=Lax` o `Strict`) |
+| **JWT (JSON Web Token)** | Token firmado (`Header.Payload.Signature`) que viaja en `Authorization: Bearer <token>` | Sin estado en servidor (*stateless*); ideal para APIs móviles/microservicios | Expiración corta (`exp`); nunca guardar secretos en el Payload |
+
+## 4. Anatomía de un JWT y Verificación
+
+Un JWT tiene 3 partes separadas por puntos (`header.payload.signature`) codificadas en Base64URL:
+- **Header:** algoritmo (`HS256`) y tipo (`JWT`).
+- **Payload:** *claims* como `sub` (ID usuario), `rol`, `iat` (emitido) y `exp` (expiración). **El payload NO está cifrado, solo codificado** — cualquiera puede leerlo.
+- **Signature:** firma HMAC con `process.env.JWT_SECRET` para garantizar que nadie alteró el token.
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+function base64url(input) {
+  return Buffer.from(input).toString('base64url');
+}
+
+export function firmarJWT(payload, secret, ttlSeg = 3600) {
+  const header = base64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const body = base64url(JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + ttlSeg }));
+  const firma = createHmac('sha256', secret).update(`${header}.${body}`).digest('base64url');
+  return `${header}.${body}.${firma}`;
+}
+```
+
+## 5. Flujo de Protección de Rutas (Middleware)
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente
+    participant M as Middleware Auth
+    participant R as Ruta Protegida
+    C->>M: GET /api/perfil (Authorization: Bearer token)
+    M->>M: Verificar firma y expiración (exp)
+    alt Token inválido o expirado
+        M-->>C: 401 Unauthorized
+    else Token válido
+        M->>R: Adjuntar req.user y continuar
+        R-->>C: 200 OK + Datos del usuario
+    end
+```
+
+## 6. Checklist de Seguridad Auth
+
+- [ ] Contraseñas hasheadas con `scrypt` / `argon2` / `bcrypt` y sal única.
+- [ ] Tokens con expiración corta (`15m`–`1h`) y `JWT_SECRET` largo en variable de entorno.
+- [ ] Cookies de sesión con `HttpOnly; Secure; SameSite=Lax`.
+- [ ] Devolver siempre `401` si falta autenticación y `403` si falta permiso/rol.

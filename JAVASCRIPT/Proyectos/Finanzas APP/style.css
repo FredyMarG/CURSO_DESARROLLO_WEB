@@ -1,0 +1,266 @@
+/* ==========================================================================
+   ESTILOS DE FINANZAS APP — DASHBOARD DARK-GLASS AMARILLO JAVASCRIPT
+   Comentado línea a línea en español.
+   ========================================================================== */
+
+/* Variables CSS globales del dashboard financiero */
+:root {
+  --fondo-tarjeta: rgba(20, 16, 6, 0.88); /* Superficie cristal oscura cálida */
+  --fondo-input: #0b0904; /* Fondo oscuro profundo para campos */
+  --borde-sutil: rgba(250, 204, 21, 0.28); /* Borde suave amarillo JS */
+  --amarillo: #facc15; /* Amarillo principal JS */
+  --esmeralda: #10b981; /* Verde para ingresos */
+  --rosa: #fb7185; /* Rosa/rojo para gastos */
+  --texto-principal: #fefce8; /* Blanco cálido de alto contraste */
+  --texto-secundario: #e5ddc0; /* Texto secundario legible */
+}
+
+/* Reset básico de caja, márgenes y rellenos */
+* {
+  box-sizing: border-box; /* Incluye padding y border dentro del tamaño */
+  margin: 0; /* Limpia márgenes por defecto */
+  padding: 0; /* Limpia rellenos por defecto */
+}
+
+/* Contenedor principal centrado debajo de .js-hero-header */
+.container {
+  width: 100%; /* Ancho fluido */
+  max-width: 780px; /* Ancho cómodo para dashboard financiero */
+  margin: 0 auto 48px; /* Centrado horizontal con espacio inferior */
+  background: var(--fondo-tarjeta); /* Fondo oscuro cristal */
+  border: 1px solid var(--borde-sutil); /* Borde amarillo JS */
+  border-radius: 20px; /* Esquinas redondeadas */
+  padding: 26px; /* Relleno interior uniforme */
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); /* Sombra de elevación */
+  backdrop-filter: blur(12px); /* Efecto cristal esmerilado */
+}
+
+/* Rejilla de 3 tarjetas métricas (Balance, Ingresos, Gastos) */
+.resumen {
+  display: grid; /* Activa CSS Grid */
+  grid-template-columns: repeat(3, 1fr); /* Tres columnas iguales */
+  gap: 12px; /* Separación entre tarjetas */
+  margin-bottom: 20px; /* Espacio inferior */
+}
+
+/* Tarjeta métrica individual */
+.resumen > div {
+  background: rgba(255, 255, 255, 0.04); /* Fondo sutil */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Borde fino */
+  border-radius: 14px; /* Esquinas redondeadas */
+  padding: 14px 12px; /* Relleno interno */
+  display: flex; /* Apila etiqueta y cifra */
+  flex-direction: column; /* Dirección vertical */
+  align-items: center; /* Centrado horizontal */
+  gap: 6px; /* Separación vertical */
+  font-size: 0.85rem; /* Etiqueta compacta */
+  color: var(--texto-secundario); /* Tono cálido */
+}
+
+/* Cifras numéricas alineadas tabularmente */
+.resumen span {
+  font-size: 1.2rem; /* Destacado */
+  font-weight: 800; /* Extra negrita */
+  font-variant-numeric: tabular-nums; /* Mantiene ancho uniforme de dígitos */
+  color: var(--amarillo); /* Amarillo JS por defecto */
+}
+
+/* Colores semánticos por tipo de métrica */
+#balance.balance-pos,
+#ingresos { color: var(--esmeralda); }
+#balance.balance-neg,
+#gastos { color: var(--rosa); }
+
+/* Tarjeta del gráfico Canvas y leyenda */
+.grafico-card {
+  background: rgba(0, 0, 0, 0.28); /* Fondo oscuro interno */
+  border: 1px solid rgba(250, 204, 21, 0.2); /* Borde sutil */
+  border-radius: 14px; /* Esquinas redondeadas */
+  padding: 18px; /* Relleno */
+  margin-bottom: 20px; /* Separación */
+  display: flex; /* Canvas y leyenda lado a lado */
+  align-items: center; /* Centrado vertical */
+  justify-content: center; /* Centrado horizontal */
+  flex-wrap: wrap; /* Adaptable en móviles */
+  gap: 26px; /* Espacio entre donut y leyenda */
+}
+
+#grafico-resumen {
+  width: 156px; /* Ancho visual */
+  height: 156px; /* Alto visual */
+  flex-shrink: 0; /* Evita compresión */
+}
+
+/* Leyenda del gráfico */
+.leyenda-grafico {
+  display: flex; /* Apila indicadores */
+  flex-direction: column; /* Dirección vertical */
+  gap: 10px; /* Separación entre filas */
+  font-size: 0.92rem; /* Legible */
+  color: var(--texto-secundario); /* Texto cálido */
+}
+
+.leyenda-item {
+  display: flex; /* Punto + texto */
+  align-items: center; /* Centrado vertical */
+  gap: 8px; /* Separación */
+}
+
+.leyenda-item strong { color: var(--texto-principal); }
+
+/* Puntos indicadores de color */
+.punto-color { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.punto-ingresos { background-color: var(--esmeralda); }
+.punto-gastos { background-color: var(--rosa); }
+.punto-ahorro { background-color: var(--amarillo); }
+
+/* Formulario de registro en cuadrícula */
+#form-transaccion {
+  display: grid; /* Activa CSS Grid */
+  grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+  gap: 12px; /* Separación */
+  margin-bottom: 20px; /* Espacio inferior */
+}
+
+#concepto,
+#form-transaccion button[type="submit"] {
+  grid-column: 1 / -1; /* Ocupa el ancho completo */
+}
+
+#form-transaccion input,
+#form-transaccion select,
+.buscar-input {
+  width: 100%; /* Ancho completo */
+  background: var(--fondo-input); /* Fondo oscuro */
+  color: var(--texto-principal); /* Texto claro */
+  border: 1px solid rgba(250, 204, 21, 0.28); /* Borde amarillo suave */
+  border-radius: 10px; /* Esquinas redondeadas */
+  padding: 10px 13px; /* Relleno cómodo */
+  font-family: inherit; /* Tipografía heredada */
+  font-size: 0.92rem; /* Legible */
+  outline: none; /* Sin contorno azul nativo */
+  transition: border-color 0.2s ease; /* Suavidad */
+}
+
+#form-transaccion input:focus,
+#form-transaccion select:focus,
+.buscar-input:focus {
+  border-color: var(--amarillo); /* Destello amarillo JS al enfocar */
+}
+
+/* Botón principal de envío */
+#form-transaccion button[type="submit"] {
+  background: linear-gradient(135deg, #facc15, #f59e0b); /* Degradado amarillo JS */
+  color: #0b0904; /* Contraste oscuro */
+  border: none; /* Sin borde */
+  border-radius: 10px; /* Esquinas redondeadas */
+  padding: 11px 16px; /* Relleno cómodo */
+  font-weight: 800; /* Negrita */
+  font-size: 0.95rem; /* Legible */
+  cursor: pointer; /* Manita */
+}
+
+/* Barra superior de búsqueda, filtros y acciones CSV/Limpiar */
+.toolbar-movs {
+  display: flex; /* Disposición horizontal */
+  flex-wrap: wrap; /* Envuelve en móviles */
+  gap: 10px; /* Separación */
+  align-items: center; /* Centrado vertical */
+  margin-bottom: 12px; /* Espacio inferior */
+}
+
+.buscar-input { flex: 1; min-width: 180px; }
+
+.filtros-lista,
+.acciones-lista {
+  display: flex; /* Botones en fila */
+  gap: 6px; /* Separación */
+}
+
+/* Botones de filtro y acciones secundarias */
+.filtro-btn,
+.btn-sec {
+  background: rgba(255, 255, 255, 0.06); /* Fondo sutil */
+  color: var(--texto-principal); /* Texto claro */
+  border: 1px solid rgba(255, 255, 255, 0.16); /* Borde fino */
+  border-radius: 999px; /* Píldora */
+  padding: 6px 12px; /* Relleno compacto */
+  font-size: 0.8rem; /* Compacto */
+  font-weight: 700; /* Negrita */
+  cursor: pointer; /* Manita */
+}
+
+.filtro-btn.activo {
+  background: linear-gradient(135deg, #facc15, #f59e0b); /* Amarillo activo */
+  color: #0b0904; /* Contraste oscuro */
+  border-color: transparent; /* Sin borde */
+}
+
+.btn-danger:hover { border-color: var(--rosa); color: var(--rosa); }
+
+/* Mensaje breve de estado */
+.estado-finanzas {
+  font-size: 0.84rem;
+  color: var(--amarillo);
+  min-height: 1.2em;
+  margin-bottom: 8px;
+}
+
+/* Lista de transacciones */
+#lista {
+  list-style: none; /* Sin viñetas */
+  display: grid; /* Apila tarjetas */
+  gap: 8px; /* Separación vertical */
+  max-height: 310px; /* Alto máximo */
+  overflow-y: auto; /* Scroll si hay muchos registros */
+}
+
+/* Fila individual de movimiento */
+#lista li {
+  display: flex; /* Disposición horizontal */
+  justify-content: space-between; /* Separa datos y botón eliminar */
+  align-items: center; /* Centrado vertical */
+  gap: 10px; /* Separación */
+  padding: 10px 12px; /* Relleno */
+  border-radius: 12px; /* Esquinas redondeadas */
+  background: rgba(0, 0, 0, 0.34); /* Fondo profundo */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Borde base */
+}
+
+/* Borde izquierdo semántico para ingresos y gastos */
+#lista li.item-ingreso { border-left: 4px solid var(--esmeralda); }
+#lista li.item-gasto { border-left: 4px solid var(--rosa); }
+
+.item-info { display: flex; flex-direction: column; gap: 3px; }
+.item-meta { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; color: var(--texto-secundario); }
+
+/* Píldora de categoría */
+.badge-cat {
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  color: #fde047;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.item-right { display: flex; align-items: center; gap: 10px; }
+.item-ingreso .monto-item { color: var(--esmeralda); }
+.item-gasto .monto-item { color: var(--rosa); }
+
+/* Botón eliminar movimiento */
+.btn-del-mov {
+  background: rgba(251, 113, 133, 0.14);
+  color: var(--rosa);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Adaptación en móviles pequeños */
+@media (max-width: 600px) {
+  .resumen { grid-template-columns: 1fr; }
+  #form-transaccion { grid-template-columns: 1fr; }
+}

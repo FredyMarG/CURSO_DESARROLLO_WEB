@@ -1,0 +1,2354 @@
+/* ==========================================================================
+   PROTOTIPOS EN JAVASCRIPT - MASTER LEVEL
+   Estilos Visuales Premium, Dinámicos y Modernos
+   Documentación detallada línea por línea para fines pedagógicos
+   ========================================================================== */
+
+/* --- 1. Variables Globales & Sistema de Diseño (:root) --- */
+/* :root representa el elemento raíz del documento (HTML) y se usa para definir variables globales accesibles en todo el CSS */
+:root { /* Regla de estilo para :root */
+    /* Color de fondo principal: tono azul muy oscuro cercano al negro azabache */
+    --bg-dark: #070a13; /* Variable CSS personalizada (--bg-dark) */
+    /* Color de fondo secundario para superficies intermedias y barras elevadas */
+    --bg-surface: #0e1526; /* Variable CSS personalizada (--bg-surface) */
+    /* Color de fondo para tarjetas translúcidas (75% de opacidad para permitir efecto vidrio/glassmorphism) */
+    --bg-card: rgba(16, 24, 42, 0.75); /* Variable CSS personalizada (--bg-card) */
+    /* Color de fondo de tarjeta al pasar el cursor (hover), más brillante y con 85% de opacidad */
+    --bg-card-hover: rgba(23, 34, 58, 0.85); /* Variable CSS personalizada (--bg-card-hover) */
+    /* Tinte sutil blanco con 3% de opacidad para crear reflejos de cristal */
+    --bg-glass: rgba(255, 255, 255, 0.03); /* Variable CSS personalizada (--bg-glass) */
+
+    /* Borde casi imperceptible con 8% de opacidad blanca para delimitar sin saturar */
+    --border-subtle: rgba(255, 255, 255, 0.08); /* Variable CSS personalizada (--border-subtle) */
+    /* Borde más visible con 16% de opacidad blanca para elementos activos o hovered */
+    --border-light: rgba(255, 255, 255, 0.16); /* Variable CSS personalizada (--border-light) */
+    /* Borde con acento violeta índigo para resaltar elementos seleccionados */
+    --border-accent: rgba(99, 102, 241, 0.4); /* Variable CSS personalizada (--border-accent) */
+
+    /* Color primario: Índigo vibrante moderno */
+    --primary: #6366f1; /* Variable CSS personalizada (--primary) */
+    /* Resplandor o sombra neón asociada al color primario */
+    --primary-glow: rgba(99, 102, 241, 0.35); /* Variable CSS personalizada (--primary-glow) */
+    /* Variante más oscura del primario para estados de pulsación o hover */
+    --primary-hover: #4f46e5; /* Variable CSS personalizada (--primary-hover) */
+
+    /* Color secundario: Cian neón tecnológico */
+    --cyan: #06b6d4; /* Variable CSS personalizada (--cyan) */
+    /* Resplandor luminoso color cian */
+    --cyan-glow: rgba(6, 182, 212, 0.3); /* Variable CSS personalizada (--cyan-glow) */
+    /* Variante más oscura del cian al interactuar */
+    --cyan-hover: #0891b2; /* Variable CSS personalizada (--cyan-hover) */
+
+    /* Color semántico de éxito: Verde esmeralda */
+    --emerald: #10b981; /* Variable CSS personalizada (--emerald) */
+    /* Resplandor asociado al verde esmeralda */
+    --emerald-glow: rgba(16, 185, 129, 0.3); /* Variable CSS personalizada (--emerald-glow) */
+
+    /* Color semántico de advertencia o llamada de atención: Ámbar / Dorado */
+    --amber: #f59e0b; /* Variable CSS personalizada (--amber) */
+    /* Resplandor asociado al ámbar */
+    --amber-glow: rgba(245, 158, 11, 0.3); /* Variable CSS personalizada (--amber-glow) */
+
+    /* Color semántico de error o peligro: Rosa carmesí */
+    --rose: #f43f5e; /* Variable CSS personalizada (--rose) */
+    /* Resplandor asociado al tono rosa carmesí */
+    --rose-glow: rgba(244, 63, 94, 0.3); /* Variable CSS personalizada (--rose-glow) */
+
+    /* Color principal de texto: blanco hueso de alta legibilidad */
+    --text-main: #f1f5f9; /* Variable CSS personalizada (--text-main) */
+    /* Color de texto secundario: gris azulado para descripciones y subtítulos */
+    --text-muted: #94a3b8; /* Variable CSS personalizada (--text-muted) */
+    /* Color de texto terciario: gris atenuado para notas secundarias y metadatos */
+    --text-dim: #64748b; /* Variable CSS personalizada (--text-dim) */
+
+    /* Familia tipográfica principal: 'Outfit' con respaldo en fuentes del sistema */
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* Variable CSS personalizada (--font-sans) */
+    /* Familia tipográfica monoespaciada: 'Fira Code' para código fuente y métricas */
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; /* Variable CSS personalizada (--font-mono) */
+
+    /* Altura fija calculada para la barra de navegación superior */
+    --header-height: 72px; /* Variable CSS personalizada (--header-height) */
+    /* Altura asignada para el área de control flotante inferior */
+    --bottom-height: 80px; /* Variable CSS personalizada (--bottom-height) */
+    /* Radio de borde pequeño (8px) para etiquetas y botones compactos */
+    --radius-sm: 8px; /* Variable CSS personalizada (--radius-sm) */
+    /* Radio de borde mediano (14px) para botones principales y paneles */
+    --radius-md: 14px; /* Variable CSS personalizada (--radius-md) */
+    /* Radio de borde grande (20px) para las tarjetas principales de diapositiva */
+    --radius-lg: 20px; /* Variable CSS personalizada (--radius-lg) */
+    /* Radio de borde completo para píldoras y badges circulares */
+    --radius-pill: 9999px; /* Variable CSS personalizada (--radius-pill) */
+
+    /* Transición rápida para micro-interacciones al pasar el ratón (hover) */
+    --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1); /* Variable CSS personalizada (--transition-fast) */
+    /* Transición fluida para cambios de diapositiva y apertura de modales */
+    --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1); /* Variable CSS personalizada (--transition-smooth) */
+}
+
+/* --- 2. Reset y Configuración Base --- */
+/* Selector universal para todos los elementos y sus pseudo-elementos ::before y ::after */
+*, *::before, *::after { /* Regla de estilo para *, *::before, *::after */
+    /* El modelo de caja incluye el relleno (padding) y borde dentro del ancho y alto total */
+    box-sizing: border-box; /* Cálculo del tamaño total de la caja */
+    /* Elimina márgenes externos por defecto impuestos por el navegador */
+    margin: 0; /* Margen exterior */
+    /* Elimina rellenos internos por defecto del navegador */
+    padding: 0; /* Relleno interior */
+}
+
+/* Configuración de las etiquetas principales html y body */
+html, body { /* Regla de estilo para html, body */
+    /* Ocupa el 100% del ancho del viewport */
+    width: 100%; /* Ancho del elemento */
+    /* Ocupa al menos el 100% de la altura de la ventana visible */
+    min-height: 100%; /* Alto mínimo permitido */
+    /* Establece el color de fondo oscuro de base */
+    background-color: var(--bg-dark); /* Color de fondo */
+    /* Establece el color de texto general */
+    color: var(--text-main); /* Color del texto */
+    /* Aplica la fuente moderna Outfit */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    /* Altura de línea óptima de 1.6 para lectura confortable */
+    line-height: 1.6; /* Altura de línea del texto */
+    /* Oculta desbordamientos horizontales accidentales */
+    overflow-x: hidden; /* Control de desbordamiento horizontal */
+    /* Suavizado tipográfico subpixel para navegadores WebKit/Blink */
+    -webkit-font-smoothing: antialiased; /* Propiedad CSS: -webkit-font-smoothing */
+}
+
+/* Personalización del carril de la barra de desplazamiento */
+::-webkit-scrollbar { /* Regla de estilo para ::-webkit-scrollbar */
+    /* Ancho de la barra de scroll vertical */
+    width: 8px; /* Ancho del elemento */
+    /* Altura de la barra de scroll horizontal */
+    height: 8px; /* Alto del elemento */
+}
+/* Fondo del carril por donde se desliza la barra */
+::-webkit-scrollbar-track { /* Regla de estilo para ::-webkit-scrollbar-track */
+    /* Fondo oscuro semitransparente */
+    background: rgba(0, 0, 0, 0.3); /* Fondo o degradado */
+}
+/* Manija (cursor) deslizable de la barra de scroll */
+::-webkit-scrollbar-thumb { /* Regla de estilo para ::-webkit-scrollbar-thumb */
+    /* Color gris sutil */
+    background: var(--border-light); /* Fondo o degradado */
+    /* Bordes redondeados en forma de píldora */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+}
+/* Efecto al pasar el cursor sobre la manija del scroll */
+::-webkit-scrollbar-thumb:hover { /* Regla de estilo para ::-webkit-scrollbar-thumb:hover */
+    /* Se ilumina con el color primario índigo */
+    background: var(--primary); /* Fondo o degradado */
+}
+
+/* --- 3. Efectos de Fondo Ambientales (Luces de Neón & Malla) --- */
+/* Clase base para los círculos de luz difusa ambiental */
+.bg-glow { /* Regla de estilo para .bg-glow */
+    /* Fijado en la ventana para que no se mueva con el scroll */
+    position: fixed; /* Define el esquema de posicionamiento */
+    /* Forma circular perfecta */
+    border-radius: 50%; /* Redondeo de esquinas */
+    /* Desenfoque gaussiano masivo para crear aura difusa */
+    filter: blur(120px); /* Filtro gráfico aplicado al elemento */
+    /* Permite hacer clic a través de este elemento sin bloquear botones */
+    pointer-events: none; /* Control de interacción con el puntero */
+    /* Se posiciona detrás de todo el contenido interactivo */
+    z-index: 0; /* Orden de apilamiento en el eje Z */
+    /* Opacidad moderada del 45% */
+    opacity: 0.45; /* Nivel de transparencia */
+    /* Animación continua de pulso y respiración de 12 segundos alternada */
+    animation: pulseAmbient 12s ease-in-out infinite alternate; /* Animación con keyframes */
+}
+/* Primer foco de luz: Esquina superior izquierda en color primario */
+.glow-1 { /* Regla de estilo para .glow-1 */
+    /* Ancho de 550 píxeles */
+    width: 550px; /* Ancho del elemento */
+    /* Alto de 550 píxeles */
+    height: 550px; /* Alto del elemento */
+    /* Desplazado ligeramente fuera del borde superior */
+    top: -10%; /* Desplazamiento superior */
+    /* Desplazado ligeramente fuera del borde izquierdo */
+    left: -10%; /* Desplazamiento izquierdo */
+    /* Gradiente radial desde el centro índigo hacia transparente */
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%); /* Fondo o degradado */
+}
+/* Segundo foco de luz: Esquina inferior derecha en color cian */
+.glow-2 { /* Regla de estilo para .glow-2 */
+    /* Ancho de 600 píxeles */
+    width: 600px; /* Ancho del elemento */
+    /* Alto de 600 píxeles */
+    height: 600px; /* Alto del elemento */
+    /* Desplazado fuera del borde inferior */
+    bottom: -10%; /* Desplazamiento inferior */
+    /* Desplazado fuera del borde derecho */
+    right: -10%; /* Desplazamiento derecho */
+    /* Gradiente radial cian a transparente */
+    background: radial-gradient(circle, var(--cyan) 0%, transparent 70%); /* Fondo o degradado */
+    /* Desfase de tiempo de -4 segundos para movimiento orgánico no sincronizado */
+    animation-delay: -4s; /* Propiedad CSS: animation-delay */
+}
+/* Tercer foco de luz: Centro en tono púrpura */
+.glow-3 { /* Regla de estilo para .glow-3 */
+    /* Ancho de 400 píxeles */
+    width: 400px; /* Ancho del elemento */
+    /* Alto de 400 píxeles */
+    height: 400px; /* Alto del elemento */
+    /* Posicionado cerca del 40% vertical */
+    top: 40%; /* Desplazamiento superior */
+    /* Posicionado cerca del 45% horizontal */
+    left: 45%; /* Desplazamiento izquierdo */
+    /* Gradiente radial púrpura a transparente */
+    background: radial-gradient(circle, #8b5cf6 0%, transparent 70%); /* Fondo o degradado */
+    /* Desfase de -8 segundos */
+    animation-delay: -8s; /* Propiedad CSS: animation-delay */
+}
+
+/* Definición de la animación de pulso ambiental */
+@keyframes pulseAmbient { /* Definición de animación por fotogramas clave */
+    /* Estado inicial: escala normal, sin desplazamiento y opacidad del 35% */
+    0% { transform: scale(1) translate(0, 0); opacity: 0.35; }
+    /* Punto medio: se expande 15%, se traslada y aumenta su brillo al 55% */
+    50% { transform: scale(1.15) translate(30px, 20px); opacity: 0.55; }
+    /* Estado final: se contrae levemente y se desplaza en sentido contrario */
+    100% { transform: scale(0.95) translate(-20px, -20px); opacity: 0.4; }
+}
+
+/* Cuadrícula geométrica de fondo (Grid Pattern) estilo Sci-Fi */
+.bg-grid-pattern { /* Regla de estilo para .bg-grid-pattern */
+    /* Posición fija fija en toda la pantalla */
+    position: fixed; /* Define el esquema de posicionamiento */
+    /* Cubre los 4 extremos (top:0, right:0, bottom:0, left:0) */
+    inset: 0; /* Desplazamiento en los cuatro lados */
+    /* Dibuja líneas tenues horizontales y verticales cada 40 píxeles */
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px); /* Regla CSS */
+    /* Tamaño de cada celda de la cuadrícula: 40x40px */
+    background-size: 40px 40px; /* Escalado del fondo */
+    /* No intercepta clics del ratón */
+    pointer-events: none; /* Control de interacción con el puntero */
+    /* En la capa z=0 de fondo */
+    z-index: 0; /* Orden de apilamiento en el eje Z */
+}
+
+/* --- 4. Barra Superior (Top Nav) --- */
+/* Encabezado fijo en la parte superior */
+.top-nav { /* Regla de estilo para .top-nav */
+    /* Se mantiene anclado al desplazarse */
+    position: fixed; /* Define el esquema de posicionamiento */
+    /* Al ras superior */
+    top: 0; /* Desplazamiento superior */
+    /* Al ras izquierdo */
+    left: 0; /* Desplazamiento izquierdo */
+    /* Cubre el 100% del ancho */
+    width: 100%; /* Ancho del elemento */
+    /* Altura definida por la variable (72px) */
+    height: var(--header-height); /* Alto del elemento */
+    /* Fondo oscuro semitransparente para efecto glassmorphic */
+    background: rgba(7, 10, 19, 0.75); /* Fondo o degradado */
+    /* Desenfoque de fondo estándar */
+    backdrop-filter: blur(16px); /* Filtro aplicado al fondo detrás del elemento */
+    /* Desenfoque de fondo para Safari */
+    -webkit-backdrop-filter: blur(16px); /* Propiedad CSS: -webkit-backdrop-filter */
+    /* Delgada línea divisoria inferior */
+    border-bottom: 1px solid var(--border-subtle); /* Borde inferior */
+    /* Alinea sus elementos en una fila flexible */
+    display: flex; /* Define el tipo de caja/layout */
+    /* Centra los elementos verticalmente */
+    align-items: center; /* Alineación en el eje cruzado */
+    /* Separa los extremos: marca a la izquierda, controles a la derecha */
+    justify-content: space-between; /* Alineación en el eje principal */
+    /* Espaciado interno horizontal de 2 rem (32px) */
+    padding: 0 2rem; /* Relleno interior */
+    /* Elevado sobre las diapositivas (z=100) */
+    z-index: 100; /* Orden de apilamiento en el eje Z */
+}
+
+/* Contenedor del logotipo y nombre del curso */
+.nav-brand { /* Regla de estilo para .nav-brand */
+    /* Disposición flexible en fila */
+    display: flex; /* Define el tipo de caja/layout */
+    /* Centrado vertical */
+    align-items: center; /* Alineación en el eje cruzado */
+    /* Separación de 1rem entre insignia y texto */
+    gap: 1rem; /* Separación entre filas y columnas */
+}
+
+/* Insignia que indica el nivel del curso (JS MASTER LEVEL) */
+.brand-badge { /* Regla de estilo para .brand-badge */
+    /* Fondo con gradiente índigo-cian translúcido */
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.2)); /* Fondo o degradado */
+    /* Borde resaltado con acento */
+    border: 1px solid var(--border-accent); /* Borde del contenedor */
+    /* Color de texto cian */
+    color: var(--cyan); /* Color del texto */
+    /* Tamaño de letra compacto */
+    font-size: 0.75rem; /* Tamaño de fuente */
+    /* Peso de fuente negrita */
+    font-weight: 700; /* Grosor de la fuente */
+    /* Espaciado entre letras para aspecto profesional */
+    letter-spacing: 0.08em; /* Espaciado entre letras */
+    /* Relleno vertical de 0.3rem y horizontal de 0.7rem */
+    padding: 0.3rem 0.7rem; /* Relleno interior */
+    /* Bordes completamente redondeados */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    /* Texto en mayúsculas */
+    text-transform: uppercase; /* Transformación de mayúsculas/minúsculas */
+}
+
+/* Agrupador del icono y el texto del título */
+.brand-title { /* Regla de estilo para .brand-title */
+    /* Fila flexible */
+    display: flex; /* Define el tipo de caja/layout */
+    /* Centrado vertical */
+    align-items: center; /* Alineación en el eje cruzado */
+    /* Separación de medio rem */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+}
+/* Icono de rayo energético */
+.icon-proto { /* Regla de estilo para .icon-proto */
+    /* Tamaño del icono */
+    font-size: 1.25rem; /* Tamaño de fuente */
+    /* Color ámbar brillante */
+    color: #fbbf24; /* Color del texto */
+    /* Sombra difusa resplandeciente */
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5)); /* Filtro gráfico aplicado al elemento */
+}
+/* Texto del título en la barra */
+.title-text { /* Regla de estilo para .title-text */
+    /* Tamaño de texto equilibrado */
+    font-size: 1.1rem; /* Tamaño de fuente */
+    /* Peso fuerte */
+    font-weight: 700; /* Grosor de la fuente */
+    /* Ajuste de espacio entre caracteres */
+    letter-spacing: -0.01em; /* Espaciado entre letras */
+    /* Color blanco principal */
+    color: var(--text-main); /* Color del texto */
+}
+
+/* Contenedor de la barra de progreso */
+.nav-progress-container { /* Regla de estilo para .nav-progress-container */
+    /* Disposición en fila */
+    display: flex; /* Define el tipo de caja/layout */
+    /* Centrado vertical */
+    align-items: center; /* Alineación en el eje cruzado */
+    /* Espacio entre barra y número */
+    gap: 1rem; /* Separación entre filas y columnas */
+    /* Ocupa hasta 360px según disponibilidad */
+    flex: 0 1 360px; /* Factor de crecimiento, encogimiento y base flex */
+}
+/* Carril gris de la barra de progreso */
+.progress-bar-bg { /* Regla de estilo para .progress-bar-bg */
+    /* Ocupa todo el espacio disponible */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    /* Altura delgada de 6px */
+    height: 6px; /* Alto del elemento */
+    /* Fondo blanco al 8% de opacidad */
+    background: rgba(255, 255, 255, 0.08); /* Fondo o degradado */
+    /* Píldora redondeada */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    /* Oculta esquinas sobrantes */
+    overflow: hidden; /* Control de contenido desbordado */
+}
+/* Relleno animado de progreso */
+.progress-bar-fill { /* Regla de estilo para .progress-bar-fill */
+    /* Ocupa toda la altura del carril */
+    height: 100%; /* Alto del elemento */
+    /* Ancho inicial (10% = Diapositiva 1 de 10) */
+    width: 10%; /* Ancho del elemento */
+    /* Gradiente suave de índigo a cian */
+    background: linear-gradient(90deg, var(--primary), var(--cyan)); /* Fondo o degradado */
+    /* Píldora redondeada */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    /* Transición suave al cambiar de diapositiva */
+    transition: width var(--transition-smooth); /* Transición suave de propiedades */
+    /* Resplandor neón en el extremo de avance */
+    box-shadow: 0 0 10px var(--cyan-glow); /* Sombra proyectada */
+}
+/* Indicador numérico (ej. 1 / 10) */
+.progress-label { /* Regla de estilo para .progress-label */
+    /* Fuente tipográfica de código */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    /* Tamaño legible */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    /* Color atenuado */
+    color: var(--text-muted); /* Color del texto */
+    /* Ancho mínimo para que no baile el texto al cambiar dígitos */
+    min-width: 50px; /* Ancho mínimo permitido */
+    /* Alineado a la derecha */
+    text-align: right; /* Alineación horizontal del texto */
+}
+
+/* Grupo de botones de acciones en la barra superior */
+.nav-actions { /* Regla de estilo para .nav-actions */
+    /* Fila flexible */
+    display: flex; /* Define el tipo de caja/layout */
+    /* Centrado vertical */
+    align-items: center; /* Alineación en el eje cruzado */
+    /* Espacio de 0.5rem entre botones */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+}
+
+/* Botones de navegación en la cabecera */
+.nav-btn { /* Regla de estilo para .nav-btn */
+    /* Fondo translúcido sutil */
+    background: rgba(255, 255, 255, 0.04); /* Fondo o degradado */
+    /* Borde sutil */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    /* Texto blanco principal */
+    color: var(--text-main); /* Color del texto */
+    /* Relleno interno */
+    padding: 0.5rem 0.85rem; /* Relleno interior */
+    /* Esquinas redondeadas */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    /* Cursor de puntero al pasar el ratón */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    /* Tipografía Outfit */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    /* Tamaño de texto */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    /* Peso intermedio */
+    font-weight: 500; /* Grosor de la fuente */
+    /* Disposición en línea flexible */
+    display: inline-flex; /* Define el tipo de caja/layout */
+    /* Centrado vertical */
+    align-items: center; /* Alineación en el eje cruzado */
+    /* Espacio entre icono y texto */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+    /* Transición rápida en todas las propiedades */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+/* Estado hover de los botones superiores */
+.nav-btn:hover { /* Regla de estilo para .nav-btn:hover */
+    /* Aumenta el brillo del fondo */
+    background: rgba(255, 255, 255, 0.08); /* Fondo o degradado */
+    /* Aclara el borde */
+    border-color: var(--border-light); /* Color del borde */
+    /* Eleva el botón 1 pixel hacia arriba */
+    transform: translateY(-1px); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+/* Estado de clic presionado */
+.nav-btn:active { /* Regla de estilo para .nav-btn:active */
+    /* Vuelve a su posición original */
+    transform: translateY(0); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+/* Tamaño de icono dentro del botón */
+.btn-icon { /* Regla de estilo para .btn-icon */
+    font-size: 1rem; /* Tamaño de fuente */
+}
+
+/* --- 5. Contenedor de Presentación / Modos (Presentation vs Document) --- */
+/* Envoltorio principal de las diapositivas */
+.presentation-wrapper { /* Regla de estilo para .presentation-wrapper */
+    /* Posición relativa para ubicar capas */
+    position: relative; /* Define el esquema de posicionamiento */
+    /* Por encima de la cuadrícula y luces de fondo */
+    z-index: 10; /* Orden de apilamiento en el eje Z */
+    /* Margen superior igual a la altura de la cabecera para no quedar oculto detrás */
+    margin-top: var(--header-height); /* Margen exterior superior */
+    /* Margen inferior para no chocar con la barra de navegación flotante */
+    margin-bottom: var(--bottom-height); /* Margen exterior inferior */
+    /* Altura mínima calculada descontando cabecera y barra inferior */
+    min-height: calc(100vh - var(--header-height) - var(--bottom-height)); /* Alto mínimo permitido */
+    /* Ancho al 100% */
+    width: 100%; /* Ancho del elemento */
+    /* Ancho máximo contenido en 1400px para pantallas grandes */
+    max-width: 1400px; /* Ancho máximo permitido */
+    /* Centrado horizontal automático */
+    margin-left: auto; /* Margen exterior izquierdo */
+    margin-right: auto; /* Margen exterior derecho */
+    /* Espaciado interno general */
+    padding: 2rem 2.5rem; /* Relleno interior */
+    /* Flexbox centrado */
+    display: flex; /* Define el tipo de caja/layout */
+    /* Centra horizontalmente */
+    align-items: center; /* Alineación en el eje cruzado */
+    /* Centra verticalmente */
+    justify-content: center; /* Alineación en el eje principal */
+}
+
+/* REGLAS PARA EL MODO PRESENTACIÓN (Diapositivas individuales) */
+/* Oculta por defecto todas las diapositivas */
+body.mode-presentation .slide { /* Regla de estilo para body.mode-presentation .slide */
+    display: none; /* Define el tipo de caja/layout */
+    /* Totalmente transparente */
+    opacity: 0; /* Nivel de transparencia */
+    /* Ligeramente reducida en escala y desplazada hacia abajo */
+    transform: scale(0.97) translateY(12px); /* Transformación 2D/3D (escala, rotación, traslación) */
+    /* Transición suave de entrada */
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Transición suave de propiedades */
+    /* Ocupa todo el ancho */
+    width: 100%; /* Ancho del elemento */
+}
+/* Muestra únicamente la diapositiva que tiene la clase .active */
+body.mode-presentation .slide.active { /* Regla de estilo para body.mode-presentation .slide.active */
+    /* Hace visible el bloque */
+    display: block; /* Define el tipo de caja/layout */
+    /* Opacidad completa */
+    opacity: 1; /* Nivel de transparencia */
+    /* Escala original en su posición natural */
+    transform: scale(1) translateY(0); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+
+/* REGLAS PARA EL MODO GUÍA / DOCUMENTO COMPLETO (Lectura continua) */
+/* El contenedor pasa a flujo de bloque continuo con scroll */
+body.mode-document .presentation-wrapper { /* Regla de estilo para body.mode-document .presentation-wrapper */
+    display: block; /* Define el tipo de caja/layout */
+    /* Espacio extra al final para lectura cómoda */
+    padding-bottom: 5rem; /* Relleno interior inferior */
+}
+/* Todas las diapositivas se vuelven visibles sucesivamente */
+body.mode-document .slide { /* Regla de estilo para body.mode-document .slide */
+    display: block !important; /* Define el tipo de caja/layout */
+    opacity: 1 !important; /* Nivel de transparencia */
+    transform: none !important; /* Transformación 2D/3D (escala, rotación, traslación) */
+    /* Separación amplia entre secciones */
+    margin-bottom: 4rem; /* Margen exterior inferior */
+    padding-bottom: 3rem; /* Relleno interior inferior */
+    /* Línea divisoria elegante entre temas */
+    border-bottom: 1px solid var(--border-subtle); /* Borde inferior */
+}
+/* Elimina el borde de la última diapositiva */
+body.mode-document .slide:last-child { /* Regla de estilo para body.mode-document .slide:last-child */
+    border-bottom: none; /* Borde inferior */
+}
+/* En modo documento se oculta la barra flotante de diapositivas */
+body.mode-document .bottom-controls { /* Regla de estilo para body.mode-document .bottom-controls */
+    display: none; /* Define el tipo de caja/layout */
+}
+
+/* --- 6. Componentes Comunes de las Diapositivas --- */
+/* Tarjeta principal contenedora de cada diapositiva */
+.slide-content { /* Regla de estilo para .slide-content */
+    /* Fondo translúcido tipo tarjeta */
+    background: var(--bg-card); /* Fondo o degradado */
+    /* Efecto de cristal esmerilado */
+    backdrop-filter: blur(20px); /* Filtro aplicado al fondo detrás del elemento */
+    -webkit-backdrop-filter: blur(20px); /* Propiedad CSS: -webkit-backdrop-filter */
+    /* Borde fino */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    /* Esquinas curvas de 20px */
+    border-radius: var(--radius-lg); /* Redondeo de esquinas */
+    /* Relleno generoso de 3rem (48px) */
+    padding: 3rem; /* Relleno interior */
+    /* Sombra profunda y reflejo superior para relieve tridimensional */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05); /* Sombra proyectada */
+    /* Ocupa el 100% de su contenedor */
+    width: 100%; /* Ancho del elemento */
+}
+
+/* Cabecera interna de cada diapositiva */
+.slide-header { /* Regla de estilo para .slide-header */
+    /* Margen inferior para separar del contenido */
+    margin-bottom: 2rem; /* Margen exterior inferior */
+}
+/* Etiqueta superior que indica el número de fundamento o módulo */
+.section-tag { /* Regla de estilo para .section-tag */
+    /* Comportamiento de bloque en línea */
+    display: inline-block; /* Define el tipo de caja/layout */
+    /* Color cian tecnológico */
+    color: var(--cyan); /* Color del texto */
+    /* Fuente monoespaciada */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    /* Tamaño compacto */
+    font-size: 0.8rem; /* Tamaño de fuente */
+    /* Negrita */
+    font-weight: 600; /* Grosor de la fuente */
+    /* En mayúsculas */
+    text-transform: uppercase; /* Transformación de mayúsculas/minúsculas */
+    /* Espaciado amplio entre letras */
+    letter-spacing: 0.1em; /* Espaciado entre letras */
+    /* Separación inferior */
+    margin-bottom: 0.5rem; /* Margen exterior inferior */
+}
+/* Título de nivel 2 (H2) de cada diapositiva */
+.slide-header h2 { /* Regla de estilo para .slide-header h2 */
+    /* Tamaño de título prominente */
+    font-size: 2.2rem; /* Tamaño de fuente */
+    /* Negrita */
+    font-weight: 700; /* Grosor de la fuente */
+    /* Condensación ligera entre letras */
+    letter-spacing: -0.02em; /* Espaciado entre letras */
+    /* Blanco puro */
+    color: #fff; /* Color del texto */
+    /* Margen inferior de medio rem */
+    margin-bottom: 0.5rem; /* Margen exterior inferior */
+}
+/* Párrafo explicativo debajo del título */
+.section-desc { /* Regla de estilo para .section-desc */
+    /* Color secundario legible */
+    color: var(--text-muted); /* Color del texto */
+    /* Tamaño de texto confortable */
+    font-size: 1.05rem; /* Tamaño de fuente */
+    /* Ancho máximo de línea para legibilidad ergonómica */
+    max-width: 900px; /* Ancho máximo permitido */
+}
+
+/* ESTILOS DE INSIGNIAS (BADGES) */
+.badge { /* Regla de estilo para .badge */
+    /* En línea flexible */
+    display: inline-flex; /* Define el tipo de caja/layout */
+    /* Centrado vertical */
+    align-items: center; /* Alineación en el eje cruzado */
+    /* Relleno compacto */
+    padding: 0.35rem 0.8rem; /* Relleno interior */
+    /* Forma de píldora */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    /* Tamaño de fuente pequeño */
+    font-size: 0.75rem; /* Tamaño de fuente */
+    /* Seminegrita */
+    font-weight: 600; /* Grosor de la fuente */
+    /* Espaciado entre caracteres */
+    letter-spacing: 0.03em; /* Espaciado entre letras */
+}
+/* Insignia color púrpura */
+.badge-purple { /* Regla de estilo para .badge-purple */
+    background: rgba(99, 102, 241, 0.15); /* Fondo o degradado */
+    color: #a5b4fc; /* Color del texto */
+    border: 1px solid rgba(99, 102, 241, 0.35); /* Borde del contenedor */
+}
+/* Insignia color cian */
+.badge-cyan { /* Regla de estilo para .badge-cyan */
+    background: rgba(6, 182, 212, 0.15); /* Fondo o degradado */
+    color: #67e8f9; /* Color del texto */
+    border: 1px solid rgba(6, 182, 212, 0.35); /* Borde del contenedor */
+}
+/* Insignia color verde esmeralda */
+.badge-emerald { /* Regla de estilo para .badge-emerald */
+    background: rgba(16, 185, 129, 0.15); /* Fondo o degradado */
+    color: #6ee7b7; /* Color del texto */
+    border: 1px solid rgba(16, 185, 129, 0.35); /* Borde del contenedor */
+}
+/* Insignia color dorado ámbar */
+.badge-amber { /* Regla de estilo para .badge-amber */
+    background: rgba(245, 158, 11, 0.15); /* Fondo o degradado */
+    color: #fcd34d; /* Color del texto */
+    border: 1px solid rgba(245, 158, 11, 0.35); /* Borde del contenedor */
+}
+
+/* BOTONES DE LLAMADA A LA ACCIÓN (CTA) */
+.cta-btn { /* Regla de estilo para .cta-btn */
+    /* Disposición flexible en línea */
+    display: inline-flex; /* Define el tipo de caja/layout */
+    /* Centrado horizontal y vertical */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: center; /* Alineación en el eje principal */
+    /* Espacio entre texto e icono */
+    gap: 0.6rem; /* Separación entre filas y columnas */
+    /* Relleno amplio para ergonomía táctil */
+    padding: 0.85rem 1.75rem; /* Relleno interior */
+    /* Esquinas curvas */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    /* Tipografía Outfit */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    /* Tamaño de texto de 1rem (16px) */
+    font-size: 1rem; /* Tamaño de fuente */
+    /* Seminegrita */
+    font-weight: 600; /* Grosor de la fuente */
+    /* Cursor de mano */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    /* Transición fluida */
+    transition: all var(--transition-smooth); /* Transición suave de propiedades */
+    /* Sin borde por defecto */
+    border: none; /* Borde del contenedor */
+    /* Sin subrayado en caso de ser enlace <a> */
+    text-decoration: none; /* Decoración del texto */
+}
+/* Botón principal primario con gradiente y sombra neón */
+.primary-btn { /* Regla de estilo para .primary-btn */
+    /* Gradiente índigo a lavanda */
+    background: linear-gradient(135deg, var(--primary), #818cf8); /* Fondo o degradado */
+    /* Texto blanco */
+    color: #ffffff; /* Color del texto */
+    /* Sombra de resplandor */
+    box-shadow: 0 4px 20px var(--primary-glow); /* Sombra proyectada */
+}
+/* Efecto hover del botón primario */
+.primary-btn:hover { /* Regla de estilo para .primary-btn:hover */
+    /* Se eleva 2 píxeles */
+    transform: translateY(-2px); /* Transformación 2D/3D (escala, rotación, traslación) */
+    /* Sombra más amplia y brillante */
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5); /* Sombra proyectada */
+    /* Gradiente más saturado */
+    background: linear-gradient(135deg, #4f46e5, #6366f1); /* Fondo o degradado */
+}
+/* Botón secundario con borde translúcido */
+.secondary-btn { /* Regla de estilo para .secondary-btn */
+    /* Fondo muy translúcido */
+    background: rgba(255, 255, 255, 0.05); /* Fondo o degradado */
+    /* Borde definido */
+    border: 1px solid var(--border-light); /* Borde del contenedor */
+    /* Texto blanco principal */
+    color: var(--text-main); /* Color del texto */
+}
+/* Hover del botón secundario */
+.secondary-btn:hover { /* Regla de estilo para .secondary-btn:hover */
+    background: rgba(255, 255, 255, 0.1); /* Fondo o degradado */
+    border-color: rgba(255, 255, 255, 0.3); /* Color del borde */
+    transform: translateY(-2px); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+
+/* GRADIENTE DE TEXTO TRICOLOR (Lavanda -> Azul Cielo -> Esmeralda) */
+.gradient-text { /* Regla de estilo para .gradient-text */
+    /* Define el gradiente lineal en 135 grados */
+    background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #34d399 100%); /* Fondo o degradado */
+    /* Recorta el fondo con la silueta exacta del texto */
+    background-clip: text; /* Propiedad CSS: background-clip */
+    /* Vuelve transparente el color del texto para revelar el gradiente inferior */
+    -webkit-text-fill-color: transparent; /* Propiedad CSS: -webkit-text-fill-color */
+}
+
+/* ETIQUETA CODE EN LÍNEA */
+code { /* Regla de estilo para code */
+    /* Fuente monoespaciada */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    /* Tamaño proporcional al 90% */
+    font-size: 0.9em; /* Tamaño de fuente */
+    /* Fondo oscuro semitransparente */
+    background: rgba(255, 255, 255, 0.08); /* Fondo o degradado */
+    /* Relleno compacto */
+    padding: 0.2rem 0.4rem; /* Relleno interior */
+    /* Bordes sutilmente redondeados */
+    border-radius: 4px; /* Redondeo de esquinas */
+    /* Color azul cielo tecnológico */
+    color: #38bdf8; /* Color del texto */
+}
+
+/* --- 7. SLIDE 1: PORTADA & BIENVENIDA --- */
+/* Diapositiva de entrada centrada */
+.hero-slide { /* Regla de estilo para .hero-slide */
+    /* Centrado de texto */
+    text-align: center; /* Alineación horizontal del texto */
+    /* Relleno vertical ampliado */
+    padding: 4rem 3rem; /* Relleno interior */
+}
+/* Fila de insignias centrada */
+.hero-badges { /* Regla de estilo para .hero-badges */
+    display: flex; /* Define el tipo de caja/layout */
+    justify-content: center; /* Alineación en el eje principal */
+    gap: 0.75rem; /* Separación entre filas y columnas */
+    margin-bottom: 1.5rem; /* Margen exterior inferior */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+/* Gran título de bienvenida H1 */
+.hero-title { /* Regla de estilo para .hero-title */
+    /* Tamaño tipográfico masivo (56px) */
+    font-size: 3.5rem; /* Tamaño de fuente */
+    /* Extra negrita */
+    font-weight: 800; /* Grosor de la fuente */
+    /* Altura de línea ajustada para títulos */
+    line-height: 1.15; /* Altura de línea del texto */
+    /* Condensación de caracteres */
+    letter-spacing: -0.03em; /* Espaciado entre letras */
+    /* Margen inferior */
+    margin-bottom: 1.5rem; /* Margen exterior inferior */
+    /* Ancho máximo contenido */
+    max-width: 950px; /* Ancho máximo permitido */
+    /* Centrado horizontal automático */
+    margin-left: auto; /* Margen exterior izquierdo */
+    margin-right: auto; /* Margen exterior derecho */
+}
+/* Subtítulo de bienvenida */
+.hero-subtitle { /* Regla de estilo para .hero-subtitle */
+    /* Tamaño legible */
+    font-size: 1.25rem; /* Tamaño de fuente */
+    /* Color atenuado */
+    color: var(--text-muted); /* Color del texto */
+    /* Ancho óptimo */
+    max-width: 780px; /* Ancho máximo permitido */
+    /* Centrado automático y margen inferior */
+    margin: 0 auto 3rem auto; /* Margen exterior */
+    /* Peso normal */
+    font-weight: 400; /* Grosor de la fuente */
+}
+/* Énfasis en blanco dentro del subtítulo */
+.hero-subtitle strong { /* Regla de estilo para .hero-subtitle strong */
+    color: #fff; /* Color del texto */
+}
+
+/* Cuadrícula de 4 tarjetas destacadas de la portada */
+.hero-card-grid { /* Regla de estilo para .hero-card-grid */
+    /* Cuadrícula CSS automática */
+    display: grid; /* Define el tipo de caja/layout */
+    /* Columnas responsivas que se ajustan solas (mínimo 240px cada una) */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* Definición de columnas de la grilla */
+    /* Espacio entre tarjetas */
+    gap: 1.25rem; /* Separación entre filas y columnas */
+    /* Margen inferior antes de los botones */
+    margin-bottom: 3rem; /* Margen exterior inferior */
+}
+/* Mini tarjetas interactivas de la portada */
+.hero-mini-card { /* Regla de estilo para .hero-mini-card */
+    /* Fondo tenue */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    /* Borde sutil */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    /* Esquinas curvas */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    /* Relleno interno */
+    padding: 1.5rem; /* Relleno interior */
+    /* Texto alineado a la izquierda */
+    text-align: left; /* Alineación horizontal del texto */
+    /* Cursor de clic */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    /* Transición suave */
+    transition: all var(--transition-smooth); /* Transición suave de propiedades */
+}
+/* Hover en mini tarjetas */
+.hero-mini-card:hover { /* Regla de estilo para .hero-mini-card:hover */
+    background: rgba(255, 255, 255, 0.06); /* Fondo o degradado */
+    border-color: var(--border-accent); /* Color del borde */
+    /* Se eleva 4px */
+    transform: translateY(-4px); /* Transformación 2D/3D (escala, rotación, traslación) */
+    /* Sombra de elevación */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Sombra proyectada */
+}
+/* Icono emoji dentro de la mini tarjeta */
+.mini-card-icon { /* Regla de estilo para .mini-card-icon */
+    font-size: 2rem; /* Tamaño de fuente */
+    margin-bottom: 0.75rem; /* Margen exterior inferior */
+}
+/* Título de la mini tarjeta */
+.hero-mini-card h3 { /* Regla de estilo para .hero-mini-card h3 */
+    font-size: 1.1rem; /* Tamaño de fuente */
+    margin-bottom: 0.35rem; /* Margen exterior inferior */
+    color: #fff; /* Color del texto */
+}
+/* Descripción de la mini tarjeta */
+.hero-mini-card p { /* Regla de estilo para .hero-mini-card p */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+}
+/* Contenedor de botones de inicio */
+.hero-cta-group { /* Regla de estilo para .hero-cta-group */
+    display: flex; /* Define el tipo de caja/layout */
+    justify-content: center; /* Alineación en el eje principal */
+    gap: 1.25rem; /* Separación entre filas y columnas */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+/* Flecha o etiqueta decorativa en los botones */
+.arrow-icon, .code-tag { /* Regla de estilo para .arrow-icon, .code-tag */
+    font-weight: 700; /* Grosor de la fuente */
+}
+
+/* --- 8. SLIDE 2: DEFINICIÓN & MITO VS REALIDAD --- */
+/* Disposición en 2 columnas: concepto a la izquierda, código a la derecha */
+.two-columns-layout { /* Regla de estilo para .two-columns-layout */
+    display: grid; /* Define el tipo de caja/layout */
+    grid-template-columns: 1fr 1fr; /* Definición de columnas de la grilla */
+    gap: 2.5rem; /* Separación entre filas y columnas */
+    align-items: start; /* Alineación en el eje cruzado */
+}
+/* Tarjeta informativa */
+.info-card { /* Regla de estilo para .info-card */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.5rem; /* Relleno interior */
+    margin-bottom: 1.5rem; /* Margen exterior inferior */
+}
+.card-badge-header { /* Regla de estilo para .card-badge-header */
+    margin-bottom: 1rem; /* Margen exterior inferior */
+}
+.info-card p { /* Regla de estilo para .info-card p */
+    margin-bottom: 1rem; /* Margen exterior inferior */
+    color: #cbd5e1; /* Color del texto */
+}
+/* Bloque de aviso destacado con barra lateral violeta */
+.highlight-callout { /* Regla de estilo para .highlight-callout */
+    background: rgba(99, 102, 241, 0.08); /* Fondo o degradado */
+    border-left: 3px solid var(--primary); /* Borde izquierdo */
+    padding: 0.85rem 1rem; /* Relleno interior */
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0; /* Redondeo de esquinas */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    color: #e2e8f0; /* Color del texto */
+}
+
+/* Comparativa Clases vs Prototipos */
+.vs-container { /* Regla de estilo para .vs-container */
+    display: grid; /* Define el tipo de caja/layout */
+    grid-template-columns: 1fr 1fr; /* Definición de columnas de la grilla */
+    gap: 1rem; /* Separación entre filas y columnas */
+}
+.vs-box { /* Regla de estilo para .vs-box */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.25rem; /* Relleno interior */
+}
+/* Caja de Clases tradicionales (rojo/rosado) */
+.class-box { /* Regla de estilo para .class-box */
+    background: rgba(244, 63, 94, 0.05); /* Fondo o degradado */
+    border: 1px solid rgba(244, 63, 94, 0.2); /* Borde del contenedor */
+}
+.class-box h4 { /* Regla de estilo para .class-box h4 */
+    color: #fda4af; /* Color del texto */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    margin-bottom: 0.75rem; /* Margen exterior inferior */
+}
+/* Caja de Prototipos de JS (verde esmeralda) */
+.proto-box { /* Regla de estilo para .proto-box */
+    background: rgba(16, 185, 129, 0.05); /* Fondo o degradado */
+    border: 1px solid rgba(16, 185, 129, 0.2); /* Borde del contenedor */
+}
+.proto-box h4 { /* Regla de estilo para .proto-box h4 */
+    color: #6ee7b7; /* Color del texto */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    margin-bottom: 0.75rem; /* Margen exterior inferior */
+}
+.vs-box ul { /* Regla de estilo para .vs-box ul */
+    list-style: none; /* Propiedad CSS: list-style */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+}
+.vs-box li { /* Regla de estilo para .vs-box li */
+    margin-bottom: 0.5rem; /* Margen exterior inferior */
+    position: relative; /* Define el esquema de posicionamiento */
+    padding-left: 1rem; /* Relleno interior izquierdo */
+}
+.vs-box li::before { /* Regla de estilo para .vs-box li::before */
+    content: "•"; /* Contenido generado para pseudoelemento */
+    position: absolute; /* Define el esquema de posicionamiento */
+    left: 0; /* Desplazamiento izquierdo */
+    color: var(--text-dim); /* Color del texto */
+}
+
+/* PANELES DE CÓDIGO ESTILIZADOS */
+.code-panel { /* Regla de estilo para .code-panel */
+    background: #030712; /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    overflow: hidden; /* Control de contenido desbordado */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6); /* Sombra proyectada */
+}
+/* Cabecera del panel de código tipo ventana de terminal */
+.code-panel-header { /* Regla de estilo para .code-panel-header */
+    background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
+    padding: 0.75rem 1rem; /* Relleno interior */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    border-bottom: 1px solid var(--border-subtle); /* Borde inferior */
+}
+/* Botones redondos de ventana (rojo, amarillo, verde) */
+.terminal-dots { /* Regla de estilo para .terminal-dots */
+    display: flex; /* Define el tipo de caja/layout */
+    gap: 6px; /* Separación entre filas y columnas */
+    margin-right: 1rem; /* Margen exterior derecho */
+}
+.terminal-dots .dot { /* Regla de estilo para .terminal-dots .dot */
+    width: 10px; /* Ancho del elemento */
+    height: 10px; /* Alto del elemento */
+    border-radius: 50%; /* Redondeo de esquinas */
+}
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #f59e0b; }
+.dot.green { background: #10b981; }
+
+.file-name { /* Regla de estilo para .file-name */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.8rem; /* Tamaño de fuente */
+    color: var(--text-dim); /* Color del texto */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+}
+/* Botón para copiar código */
+.btn-copy-code { /* Regla de estilo para .btn-copy-code */
+    background: transparent; /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    color: var(--text-muted); /* Color del texto */
+    font-size: 0.75rem; /* Tamaño de fuente */
+    padding: 0.25rem 0.6rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.btn-copy-code:hover { /* Regla de estilo para .btn-copy-code:hover */
+    background: rgba(255, 255, 255, 0.08); /* Fondo o degradado */
+    color: #fff; /* Color del texto */
+}
+
+/* Bloque <pre> donde se muestra el código */
+.code-block { /* Regla de estilo para .code-block */
+    padding: 1.25rem; /* Relleno interior */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.88rem; /* Tamaño de fuente */
+    line-height: 1.6; /* Altura de línea del texto */
+    overflow-x: auto; /* Control de desbordamiento horizontal */
+    color: #e2e8f0; /* Color del texto */
+}
+
+/* RESALTADO DE SINTAXIS (SYNTAX HIGHLIGHTING) */
+.c-keyword { color: #f43f5e; font-weight: 600; } /* Palabras clave como const, let, function */
+.c-variable { color: #fcd34d; }                   /* Nombres de variables */
+.c-prop { color: #38bdf8; }                       /* Propiedades y claves de objeto */
+.c-string { color: #34d399; }                     /* Cadenas de texto entre comillas */
+.c-func { color: #a78bfa; }                       /* Nombres de funciones y métodos */
+.c-comment { color: #64748b; font-style: italic; }/* Comentarios explicativos */
+
+/* Barra inferior interactiva de prueba rápida */
+.interactive-test-bar { /* Regla de estilo para .interactive-test-bar */
+    padding: 0.85rem 1.25rem; /* Relleno interior */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border-top: 1px solid var(--border-subtle); /* Borde superior */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: space-between; /* Alineación en el eje principal */
+}
+.btn-run-action { /* Regla de estilo para .btn-run-action */
+    background: rgba(99, 102, 241, 0.2); /* Fondo o degradado */
+    border: 1px solid var(--primary); /* Borde del contenedor */
+    color: #c7d2fe; /* Color del texto */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor de la fuente */
+    padding: 0.5rem 1rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.btn-run-action:hover { /* Regla de estilo para .btn-run-action:hover */
+    background: var(--primary); /* Fondo o degradado */
+    color: #fff; /* Color del texto */
+    box-shadow: 0 0 15px var(--primary-glow); /* Sombra proyectada */
+}
+.run-status { /* Regla de estilo para .run-status */
+    font-size: 0.8rem; /* Tamaño de fuente */
+    color: var(--text-dim); /* Color del texto */
+    font-family: var(--font-mono); /* Familia tipográfica */
+}
+
+/* Mini pantalla de consola */
+.mini-console { /* Regla de estilo para .mini-console */
+    background: #02040a; /* Fondo o degradado */
+    border-top: 1px dashed var(--border-subtle); /* Borde superior */
+    padding: 0.85rem 1.25rem; /* Relleno interior */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.82rem; /* Tamaño de fuente */
+    color: #38bdf8; /* Color del texto */
+    min-height: 60px; /* Alto mínimo permitido */
+}
+.console-prompt { /* Regla de estilo para .console-prompt */
+    color: var(--text-dim); /* Color del texto */
+}
+
+/* --- 9. SLIDE 3: PROTOTYPE OBJECT vs __proto__ --- */
+.comparison-grid { /* Regla de estilo para .comparison-grid */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 1.5rem; /* Separación entre filas y columnas */
+    margin-bottom: 2rem; /* Margen exterior inferior */
+}
+.comparison-card { /* Regla de estilo para .comparison-card */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 2rem; /* Relleno interior */
+    transition: transform var(--transition-smooth); /* Transición suave de propiedades */
+}
+.comparison-card:hover { /* Regla de estilo para .comparison-card:hover */
+    transform: translateY(-3px); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+.card-constructor { /* Regla de estilo para .card-constructor */
+    border-top: 3px solid var(--cyan); /* Borde superior */
+}
+.card-instance { /* Regla de estilo para .card-instance */
+    border-top: 3px solid var(--emerald); /* Borde superior */
+}
+.comp-badge { /* Regla de estilo para .comp-badge */
+    margin-bottom: 0.75rem; /* Margen exterior inferior */
+}
+.comparison-card h3 { /* Regla de estilo para .comparison-card h3 */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 1.35rem; /* Tamaño de fuente */
+    color: #fff; /* Color del texto */
+    margin-bottom: 0.25rem; /* Margen exterior inferior */
+}
+.comp-subtitle { /* Regla de estilo para .comp-subtitle */
+    display: block; /* Define el tipo de caja/layout */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    color: var(--text-dim); /* Color del texto */
+    margin-bottom: 1.25rem; /* Margen exterior inferior */
+}
+.comp-body p { /* Regla de estilo para .comp-body p */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+    margin-bottom: 1.25rem; /* Margen exterior inferior */
+}
+
+/* Caja de previsualización visual con icono */
+.visual-box { /* Regla de estilo para .visual-box */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 1rem; /* Separación entre filas y columnas */
+    background: rgba(0, 0, 0, 0.3); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    padding: 0.85rem; /* Relleno interior */
+}
+.vis-icon { /* Regla de estilo para .vis-icon */
+    font-size: 1.75rem; /* Tamaño de fuente */
+}
+.vis-text strong { /* Regla de estilo para .vis-text strong */
+    display: block; /* Define el tipo de caja/layout */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    color: #fff; /* Color del texto */
+}
+.vis-text small { /* Regla de estilo para .vis-text small */
+    color: var(--text-dim); /* Color del texto */
+    font-size: 0.8rem; /* Tamaño de fuente */
+}
+
+/* Puente animado con flecha entre constructor e instancia */
+.comparison-bridge { /* Regla de estilo para .comparison-bridge */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: center; /* Alineación en el eje principal */
+    gap: 0.25rem; /* Separación entre filas y columnas */
+    padding: 0 0.5rem; /* Relleno interior */
+}
+.bridge-arrow { /* Regla de estilo para .bridge-arrow */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    align-items: center; /* Alineación en el eje cruzado */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    font-weight: 700; /* Grosor de la fuente */
+    color: var(--amber); /* Color del texto */
+}
+.arrow-flow { /* Regla de estilo para .arrow-flow */
+    font-size: 1.5rem; /* Tamaño de fuente */
+    animation: flowRight 1.5s infinite; /* Animación con keyframes */
+}
+.bridge-caption { /* Regla de estilo para .bridge-caption */
+    font-size: 0.75rem; /* Tamaño de fuente */
+    color: var(--text-dim); /* Color del texto */
+    white-space: nowrap; /* Control de espacios y saltos de línea */
+}
+
+@keyframes flowRight { /* Definición de animación por fotogramas clave */
+    0%, 100% { transform: translateX(0); opacity: 0.6; }
+    50% { transform: translateX(6px); opacity: 1; }
+}
+
+/* Comprobador interactivo de identidad de punteros de memoria */
+.identity-checker { /* Regla de estilo para .identity-checker */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border: 1px dashed var(--border-light); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.25rem 2rem; /* Relleno interior */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: space-between; /* Alineación en el eje principal */
+    gap: 1.5rem; /* Separación entre filas y columnas */
+    margin-bottom: 2rem; /* Margen exterior inferior */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+.identity-expr code { /* Regla de estilo para .identity-expr code */
+    font-size: 1rem; /* Tamaño de fuente */
+    color: #e2e8f0; /* Color del texto */
+}
+.btn-check-identity { /* Regla de estilo para .btn-check-identity */
+    background: rgba(16, 185, 129, 0.15); /* Fondo o degradado */
+    border: 1px solid var(--emerald); /* Borde del contenedor */
+    color: #6ee7b7; /* Color del texto */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    font-weight: 600; /* Grosor de la fuente */
+    padding: 0.6rem 1.25rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.btn-check-identity:hover { /* Regla de estilo para .btn-check-identity:hover */
+    background: var(--emerald); /* Fondo o degradado */
+    color: #000; /* Color del texto */
+    box-shadow: 0 0 15px var(--emerald-glow); /* Sombra proyectada */
+}
+.identity-result { /* Regla de estilo para .identity-result */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+}
+
+/* Tabla comparativa formal de prototipos */
+.proto-table { /* Regla de estilo para .proto-table */
+    width: 100%; /* Ancho del elemento */
+    border-collapse: collapse; /* Propiedad CSS: border-collapse */
+    margin-top: 1rem; /* Margen exterior superior */
+    font-size: 0.9rem; /* Tamaño de fuente */
+}
+.proto-table th, .proto-table td { /* Regla de estilo para .proto-table th, .proto-table td */
+    padding: 0.85rem 1rem; /* Relleno interior */
+    text-align: left; /* Alineación horizontal del texto */
+    border-bottom: 1px solid var(--border-subtle); /* Borde inferior */
+}
+.proto-table th { /* Regla de estilo para .proto-table th */
+    background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
+    color: var(--text-main); /* Color del texto */
+    font-weight: 600; /* Grosor de la fuente */
+}
+.proto-table td { /* Regla de estilo para .proto-table td */
+    color: var(--text-muted); /* Color del texto */
+}
+.proto-table tr:hover td { /* Regla de estilo para .proto-table tr:hover td */
+    background: rgba(255, 255, 255, 0.015); /* Fondo o degradado */
+}
+
+/* --- 10. SLIDE 4: PROTOTYPE CHAIN & SIMULADOR --- */
+.chain-simulator-container { /* Regla de estilo para .chain-simulator-container */
+    background: rgba(0, 0, 0, 0.3); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 2rem; /* Relleno interior */
+}
+.simulator-controls { /* Regla de estilo para .simulator-controls */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 1rem; /* Separación entre filas y columnas */
+    margin-bottom: 2.5rem; /* Margen exterior inferior */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+.sim-label { /* Regla de estilo para .sim-label */
+    font-weight: 600; /* Grosor de la fuente */
+    color: var(--text-muted); /* Color del texto */
+    font-size: 0.9rem; /* Tamaño de fuente */
+}
+.sim-buttons-group { /* Regla de estilo para .sim-buttons-group */
+    display: flex; /* Define el tipo de caja/layout */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+.sim-prop-btn { /* Regla de estilo para .sim-prop-btn */
+    background: rgba(255, 255, 255, 0.04); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    color: var(--text-muted); /* Color del texto */
+    padding: 0.45rem 0.9rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.sim-prop-btn:hover { /* Regla de estilo para .sim-prop-btn:hover */
+    background: rgba(255, 255, 255, 0.08); /* Fondo o degradado */
+    color: #fff; /* Color del texto */
+    border-color: var(--border-light); /* Color del borde */
+}
+.sim-prop-btn.active { /* Regla de estilo para .sim-prop-btn.active */
+    background: rgba(99, 102, 241, 0.2); /* Fondo o degradado */
+    border-color: var(--primary); /* Color del borde */
+    color: #c7d2fe; /* Color del texto */
+    box-shadow: 0 0 10px var(--primary-glow); /* Sombra proyectada */
+}
+.btn-run-chain { /* Regla de estilo para .btn-run-chain */
+    margin-left: auto; /* Margen exterior izquierdo */
+}
+
+/* Pista visual que contiene los nodos eslabones */
+.chain-visual-track { /* Regla de estilo para .chain-visual-track */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: space-between; /* Alineación en el eje principal */
+    position: relative; /* Define el esquema de posicionamiento */
+    padding: 1.5rem 0; /* Relleno interior */
+    overflow-x: auto; /* Control de desbordamiento horizontal */
+}
+
+/* Tarjeta individual de cada nodo de la cadena */
+.chain-node { /* Regla de estilo para .chain-node */
+    background: #0f172a; /* Fondo o degradado */
+    border: 2px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.25rem; /* Relleno interior */
+    min-width: 190px; /* Ancho mínimo permitido */
+    position: relative; /* Define el esquema de posicionamiento */
+    transition: all var(--transition-smooth); /* Transición suave de propiedades */
+}
+/* Nodo actualmente evaluado (animación de búsqueda en curso) */
+.chain-node.current-step { /* Regla de estilo para .chain-node.current-step */
+    border-color: var(--amber); /* Color del borde */
+    box-shadow: 0 0 20px var(--amber-glow); /* Sombra proyectada */
+    transform: translateY(-4px); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+/* Nodo donde sí se encontró la propiedad */
+.chain-node.found-here { /* Regla de estilo para .chain-node.found-here */
+    border-color: var(--emerald); /* Color del borde */
+    box-shadow: 0 0 25px var(--emerald-glow); /* Sombra proyectada */
+    background: rgba(16, 185, 129, 0.1); /* Fondo o degradado */
+    transform: translateY(-4px) scale(1.03); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+/* Nodo donde no existía la propiedad */
+.chain-node.not-found-here { /* Regla de estilo para .chain-node.not-found-here */
+    border-color: rgba(244, 63, 94, 0.5); /* Color del borde */
+    opacity: 0.6; /* Nivel de transparencia */
+}
+
+.node-badge { /* Regla de estilo para .node-badge */
+    font-size: 0.7rem; /* Tamaño de fuente */
+    font-weight: 700; /* Grosor de la fuente */
+    text-transform: uppercase; /* Transformación de mayúsculas/minúsculas */
+    color: var(--text-dim); /* Color del texto */
+    letter-spacing: 0.05em; /* Espaciado entre letras */
+    margin-bottom: 0.35rem; /* Margen exterior inferior */
+}
+.node-title { /* Regla de estilo para .node-title */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor de la fuente */
+    color: #fff; /* Color del texto */
+    margin-bottom: 0.75rem; /* Margen exterior inferior */
+}
+.node-props { /* Regla de estilo para .node-props */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    gap: 0.35rem; /* Separación entre filas y columnas */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.8rem; /* Tamaño de fuente */
+}
+.prop-item { /* Regla de estilo para .prop-item */
+    background: rgba(255, 255, 255, 0.04); /* Fondo o degradado */
+    padding: 0.25rem 0.5rem; /* Relleno interior */
+    border-radius: 4px; /* Redondeo de esquinas */
+    color: var(--text-muted); /* Color del texto */
+}
+/* Resaltado verde cuando la propiedad coincide */
+.prop-item.prop-highlight { /* Regla de estilo para .prop-item.prop-highlight */
+    background: var(--emerald); /* Fondo o degradado */
+    color: #000; /* Color del texto */
+    font-weight: 700; /* Grosor de la fuente */
+    box-shadow: 0 0 10px var(--emerald-glow); /* Sombra proyectada */
+}
+
+.node-proto-link { /* Regla de estilo para .node-proto-link */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.7rem; /* Tamaño de fuente */
+    color: var(--cyan); /* Color del texto */
+    margin-top: 0.75rem; /* Margen exterior superior */
+    text-align: center; /* Alineación horizontal del texto */
+}
+
+/* Enlace o cable físico entre nodos */
+.chain-link { /* Regla de estilo para .chain-link */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    height: 4px; /* Alto del elemento */
+    background: var(--border-subtle); /* Fondo o degradado */
+    position: relative; /* Define el esquema de posicionamiento */
+    min-width: 30px; /* Ancho mínimo permitido */
+    margin: 0 0.5rem; /* Margen exterior */
+}
+.chain-link.link-active { /* Regla de estilo para .chain-link.link-active */
+    background: linear-gradient(90deg, var(--cyan), var(--primary)); /* Fondo o degradado */
+    box-shadow: 0 0 8px var(--cyan-glow); /* Sombra proyectada */
+}
+.link-pulse { /* Regla de estilo para .link-pulse */
+    position: absolute; /* Define el esquema de posicionamiento */
+    width: 10px; /* Ancho del elemento */
+    height: 10px; /* Alto del elemento */
+    border-radius: 50%; /* Redondeo de esquinas */
+    background: #fff; /* Fondo o degradado */
+    top: -3px; /* Desplazamiento superior */
+    left: 0; /* Desplazamiento izquierdo */
+    opacity: 0; /* Nivel de transparencia */
+}
+.chain-link.link-active .link-pulse { /* Regla de estilo para .chain-link.link-active .link-pulse */
+    opacity: 1; /* Nivel de transparencia */
+    animation: pulseTravel 0.8s ease-in-out forwards; /* Animación con keyframes */
+}
+
+@keyframes pulseTravel { /* Definición de animación por fotogramas clave */
+    0% { left: 0%; transform: scale(1); }
+    100% { left: 100%; transform: scale(1.3); }
+}
+
+/* Panel de narración en vivo */
+.chain-live-feedback { /* Regla de estilo para .chain-live-feedback */
+    margin-top: 2rem; /* Margen exterior superior */
+    padding: 1rem 1.5rem; /* Relleno interior */
+    background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.75rem; /* Separación entre filas y columnas */
+}
+.feedback-icon { /* Regla de estilo para .feedback-icon */
+    font-size: 1.25rem; /* Tamaño de fuente */
+}
+.feedback-text { /* Regla de estilo para .feedback-text */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    color: #e2e8f0; /* Color del texto */
+}
+
+/* --- 11. SLIDE 5: 6 CARACTERÍSTICAS FUNDAMENTALES --- */
+.characteristics-container { /* Regla de estilo para .characteristics-container */
+    display: grid; /* Define el tipo de caja/layout */
+    grid-template-columns: 280px 1fr; /* Definición de columnas de la grilla */
+    gap: 2rem; /* Separación entre filas y columnas */
+    align-items: start; /* Alineación en el eje cruzado */
+}
+.char-tabs { /* Regla de estilo para .char-tabs */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+}
+.char-tab-btn { /* Regla de estilo para .char-tab-btn */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 0.85rem 1rem; /* Relleno interior */
+    text-align: left; /* Alineación horizontal del texto */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.75rem; /* Separación entre filas y columnas */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.char-tab-btn:hover { /* Regla de estilo para .char-tab-btn:hover */
+    background: rgba(255, 255, 255, 0.05); /* Fondo o degradado */
+    border-color: var(--border-light); /* Color del borde */
+}
+.char-tab-btn.active { /* Regla de estilo para .char-tab-btn.active */
+    background: rgba(99, 102, 241, 0.15); /* Fondo o degradado */
+    border-color: var(--primary); /* Color del borde */
+    box-shadow: 0 4px 15px var(--primary-glow); /* Sombra proyectada */
+}
+.char-num { /* Regla de estilo para .char-num */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.8rem; /* Tamaño de fuente */
+    font-weight: 700; /* Grosor de la fuente */
+    color: var(--cyan); /* Color del texto */
+}
+.char-title { /* Regla de estilo para .char-title */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor de la fuente */
+    color: var(--text-main); /* Color del texto */
+}
+
+.char-display-panel { /* Regla de estilo para .char-display-panel */
+    background: rgba(0, 0, 0, 0.3); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 2rem; /* Relleno interior */
+    min-height: 420px; /* Alto mínimo permitido */
+}
+.char-detail-view { /* Regla de estilo para .char-detail-view */
+    display: none; /* Define el tipo de caja/layout */
+    animation: fadeIn 0.3s ease; /* Animación con keyframes */
+}
+.char-detail-view.active { /* Regla de estilo para .char-detail-view.active */
+    display: block; /* Define el tipo de caja/layout */
+}
+
+@keyframes fadeIn { /* Definición de animación por fotogramas clave */
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.char-view-header { /* Regla de estilo para .char-view-header */
+    margin-bottom: 1.25rem; /* Margen exterior inferior */
+}
+.char-view-header h3 { /* Regla de estilo para .char-view-header h3 */
+    font-size: 1.4rem; /* Tamaño de fuente */
+    color: #fff; /* Color del texto */
+    margin-top: 0.5rem; /* Margen exterior superior */
+}
+.char-text { /* Regla de estilo para .char-text */
+    font-size: 1rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+    margin-bottom: 1.75rem; /* Margen exterior inferior */
+    line-height: 1.7; /* Altura de línea del texto */
+}
+
+.char-interactive-card { /* Regla de estilo para .char-interactive-card */
+    background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.5rem; /* Relleno interior */
+}
+.card-demo-top { /* Regla de estilo para .card-demo-top */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: space-between; /* Alineación en el eje principal */
+    margin-bottom: 1rem; /* Margen exterior inferior */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+    gap: 1rem; /* Separación entre filas y columnas */
+}
+.instance-pill code { /* Regla de estilo para .instance-pill code */
+    font-size: 0.95rem; /* Tamaño de fuente */
+}
+.mutation-result-box { /* Regla de estilo para .mutation-result-box */
+    background: #030712; /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    padding: 1rem; /* Relleno interior */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: #38bdf8; /* Color del texto */
+}
+.output-pre { /* Regla de estilo para .output-pre */
+    background: #030712; /* Fondo o degradado */
+    padding: 1rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: #34d399; /* Color del texto */
+    margin-top: 1rem; /* Margen exterior superior */
+    overflow-x: auto; /* Control de desbordamiento horizontal */
+}
+
+/* CALCULADORA INTERACTIVA DE MEMORIA RAM */
+.memory-calc-widget { /* Regla de estilo para .memory-calc-widget */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.5rem; /* Relleno interior */
+}
+.calc-row { /* Regla de estilo para .calc-row */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 1.25rem; /* Separación entre filas y columnas */
+    margin-bottom: 1.5rem; /* Margen exterior inferior */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+.calc-row label { /* Regla de estilo para .calc-row label */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+}
+.calc-row input[type="range"] { /* Regla de estilo para .calc-row input[type="range"] */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    min-width: 180px; /* Ancho mínimo permitido */
+    accent-color: var(--primary); /* Propiedad CSS: accent-color */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+}
+.slider-val { /* Regla de estilo para .slider-val */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-weight: 700; /* Grosor de la fuente */
+    color: var(--amber); /* Color del texto */
+}
+
+.memory-comparison-bars { /* Regla de estilo para .memory-comparison-bars */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    gap: 1.25rem; /* Separación entre filas y columnas */
+}
+.mem-bar-group span { /* Regla de estilo para .mem-bar-group span */
+    display: block; /* Define el tipo de caja/layout */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+    margin-bottom: 0.35rem; /* Margen exterior inferior */
+}
+.mem-progress { /* Regla de estilo para .mem-progress */
+    height: 14px; /* Alto del elemento */
+    background: rgba(255, 255, 255, 0.05); /* Fondo o degradado */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    overflow: hidden; /* Control de contenido desbordado */
+    margin-bottom: 0.35rem; /* Margen exterior inferior */
+}
+.mem-progress.bad .bar-fill { /* Regla de estilo para .mem-progress.bad .bar-fill */
+    height: 100%; /* Alto del elemento */
+    background: linear-gradient(90deg, #f43f5e, #fb7185); /* Fondo o degradado */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    transition: width 0.3s ease; /* Transición suave de propiedades */
+}
+.mem-progress.good .bar-fill { /* Regla de estilo para .mem-progress.good .bar-fill */
+    height: 100%; /* Alto del elemento */
+    background: linear-gradient(90deg, var(--emerald), #34d399); /* Fondo o degradado */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+}
+.mem-bar-group strong { /* Regla de estilo para .mem-bar-group strong */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    font-family: var(--font-mono); /* Familia tipográfica */
+}
+.text-emerald { /* Regla de estilo para .text-emerald */
+    color: #34d399; /* Color del texto */
+}
+
+/* Arquetipos de Familia */
+.archetype-showcase { /* Regla de estilo para .archetype-showcase */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 1.5rem; /* Separación entre filas y columnas */
+}
+.archetype-card { /* Regla de estilo para .archetype-card */
+    background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.25rem 1.75rem; /* Relleno interior */
+    text-align: center; /* Alineación horizontal del texto */
+}
+.archetype-parent { /* Regla de estilo para .archetype-parent */
+    border-color: var(--primary); /* Color del borde */
+    box-shadow: 0 0 15px var(--primary-glow); /* Sombra proyectada */
+}
+.arch-badge { /* Regla de estilo para .arch-badge */
+    font-size: 0.7rem; /* Tamaño de fuente */
+    text-transform: uppercase; /* Transformación de mayúsculas/minúsculas */
+    color: var(--cyan); /* Color del texto */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    letter-spacing: 0.05em; /* Espaciado entre letras */
+    display: block; /* Define el tipo de caja/layout */
+    margin-bottom: 0.25rem; /* Margen exterior inferior */
+}
+.archetype-children { /* Regla de estilo para .archetype-children */
+    display: flex; /* Define el tipo de caja/layout */
+    gap: 1.5rem; /* Separación entre filas y columnas */
+    width: 100%; /* Ancho del elemento */
+}
+.archetype-child { /* Regla de estilo para .archetype-child */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+}
+
+/* --- 12. SLIDE 6: ANALOGÍA (CAJA DE HERRAMIENTAS) --- */
+.toolbox-interactive-wrapper { /* Regla de estilo para .toolbox-interactive-wrapper */
+    background: rgba(0, 0, 0, 0.3); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 2rem; /* Relleno interior */
+}
+.tool-picker { /* Regla de estilo para .tool-picker */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 1.25rem; /* Separación entre filas y columnas */
+    margin-bottom: 2.5rem; /* Margen exterior inferior */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+.picker-label { /* Regla de estilo para .picker-label */
+    font-weight: 600; /* Grosor de la fuente */
+    color: var(--text-muted); /* Color del texto */
+    font-size: 0.95rem; /* Tamaño de fuente */
+}
+.tools-btn-row { /* Regla de estilo para .tools-btn-row */
+    display: flex; /* Define el tipo de caja/layout */
+    gap: 0.75rem; /* Separación entre filas y columnas */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+.tool-btn { /* Regla de estilo para .tool-btn */
+    background: rgba(255, 255, 255, 0.04); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    color: var(--text-main); /* Color del texto */
+    padding: 0.6rem 1.1rem; /* Relleno interior */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    font-weight: 500; /* Grosor de la fuente */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.tool-btn:hover { /* Regla de estilo para .tool-btn:hover */
+    background: rgba(255, 255, 255, 0.08); /* Fondo o degradado */
+    transform: translateY(-2px); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+.tool-btn.active { /* Regla de estilo para .tool-btn.active */
+    background: rgba(245, 158, 11, 0.15); /* Fondo o degradado */
+    border-color: var(--amber); /* Color del borde */
+    color: #fde68a; /* Color del texto */
+    box-shadow: 0 0 15px var(--amber-glow); /* Sombra proyectada */
+}
+
+.family-workshops { /* Regla de estilo para .family-workshops */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: space-between; /* Alineación en el eje principal */
+    gap: 1rem; /* Separación entre filas y columnas */
+    margin-bottom: 2rem; /* Margen exterior inferior */
+}
+.workshop-card { /* Regla de estilo para .workshop-card */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    background: #0f172a; /* Fondo o degradado */
+    border: 2px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.5rem; /* Relleno interior */
+    text-align: center; /* Alineación horizontal del texto */
+    transition: all var(--transition-smooth); /* Transición suave de propiedades */
+}
+.workshop-card.ws-active-search { /* Regla de estilo para .workshop-card.ws-active-search */
+    border-color: var(--amber); /* Color del borde */
+    box-shadow: 0 0 20px var(--amber-glow); /* Sombra proyectada */
+    transform: translateY(-4px); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+.workshop-card.ws-found { /* Regla de estilo para .workshop-card.ws-found */
+    border-color: var(--emerald); /* Color del borde */
+    box-shadow: 0 0 25px var(--emerald-glow); /* Sombra proyectada */
+    background: rgba(16, 185, 129, 0.08); /* Fondo o degradado */
+    transform: translateY(-6px) scale(1.02); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+.ws-avatar { /* Regla de estilo para .ws-avatar */
+    font-size: 2.5rem; /* Tamaño de fuente */
+    margin-bottom: 0.5rem; /* Margen exterior inferior */
+}
+.ws-header h3 { /* Regla de estilo para .ws-header h3 */
+    font-size: 1.1rem; /* Tamaño de fuente */
+    color: #fff; /* Color del texto */
+}
+.ws-sub { /* Regla de estilo para .ws-sub */
+    font-size: 0.75rem; /* Tamaño de fuente */
+    color: var(--text-dim); /* Color del texto */
+    display: block; /* Define el tipo de caja/layout */
+    margin-bottom: 1rem; /* Margen exterior inferior */
+}
+.ws-items { /* Regla de estilo para .ws-items */
+    min-height: 60px; /* Alto mínimo permitido */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    gap: 0.35rem; /* Separación entre filas y columnas */
+    margin-bottom: 1rem; /* Margen exterior inferior */
+}
+.ws-item { /* Regla de estilo para .ws-item */
+    background: rgba(255, 255, 255, 0.05); /* Fondo o degradado */
+    padding: 0.4rem 0.6rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+}
+.ws-item.highlight-item { /* Regla de estilo para .ws-item.highlight-item */
+    background: var(--emerald); /* Fondo o degradado */
+    color: #000; /* Color del texto */
+    font-weight: 700; /* Grosor de la fuente */
+}
+.ws-status { /* Regla de estilo para .ws-status */
+    font-size: 0.8rem; /* Tamaño de fuente */
+    color: var(--text-dim); /* Color del texto */
+    font-family: var(--font-mono); /* Familia tipográfica */
+}
+
+.ws-arrow-flow { /* Regla de estilo para .ws-arrow-flow */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.25rem; /* Separación entre filas y columnas */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.75rem; /* Tamaño de fuente */
+    color: var(--cyan); /* Color del texto */
+}
+.arrow-beam { /* Regla de estilo para .arrow-beam */
+    font-size: 1.5rem; /* Tamaño de fuente */
+}
+
+.toolbox-result-banner { /* Regla de estilo para .toolbox-result-banner */
+    background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1rem 1.5rem; /* Relleno interior */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.85rem; /* Separación entre filas y columnas */
+}
+.banner-icon { /* Regla de estilo para .banner-icon */
+    font-size: 1.5rem; /* Tamaño de fuente */
+}
+.banner-text { /* Regla de estilo para .banner-text */
+    font-size: 1rem; /* Tamaño de fuente */
+    color: #e2e8f0; /* Color del texto */
+}
+
+/* --- 13. SLIDE 7: BUENAS PRÁCTICAS & ERRORES --- */
+.best-practices-grid { /* Regla de estilo para .best-practices-grid */
+    display: grid; /* Define el tipo de caja/layout */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Definición de columnas de la grilla */
+    gap: 1.5rem; /* Separación entre filas y columnas */
+}
+.practice-card { /* Regla de estilo para .practice-card */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.5rem; /* Relleno interior */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    justify-content: space-between; /* Alineación en el eje principal */
+}
+.practice-card.good { /* Regla de estilo para .practice-card.good */
+    border-top: 3px solid var(--emerald); /* Borde superior */
+}
+.practice-card.bad { /* Regla de estilo para .practice-card.bad */
+    border-top: 3px solid var(--rose); /* Borde superior */
+}
+.status-pill { /* Regla de estilo para .status-pill */
+    font-size: 0.7rem; /* Tamaño de fuente */
+    font-weight: 700; /* Grosor de la fuente */
+    letter-spacing: 0.05em; /* Espaciado entre letras */
+    padding: 0.2rem 0.5rem; /* Relleno interior */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    display: inline-block; /* Define el tipo de caja/layout */
+    margin-bottom: 0.75rem; /* Margen exterior inferior */
+}
+.pill-good { /* Regla de estilo para .pill-good */
+    background: rgba(16, 185, 129, 0.15); /* Fondo o degradado */
+    color: #6ee7b7; /* Color del texto */
+}
+.pill-bad { /* Regla de estilo para .pill-bad */
+    background: rgba(244, 63, 94, 0.15); /* Fondo o degradado */
+    color: #fda4af; /* Color del texto */
+}
+.practice-card h4 { /* Regla de estilo para .practice-card h4 */
+    font-size: 1.05rem; /* Tamaño de fuente */
+    color: #fff; /* Color del texto */
+    margin-bottom: 0.5rem; /* Margen exterior inferior */
+}
+.practice-card p { /* Regla de estilo para .practice-card p */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+    margin-bottom: 1rem; /* Margen exterior inferior */
+}
+.code-snippet-tiny { /* Regla de estilo para .code-snippet-tiny */
+    background: #030712; /* Fondo o degradado */
+    padding: 0.6rem 0.8rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.78rem; /* Tamaño de fuente */
+}
+
+.interactive-bug-card { /* Regla de estilo para .interactive-bug-card */
+    background: rgba(244, 63, 94, 0.03); /* Fondo o degradado */
+}
+.btn-trigger-bug { /* Regla de estilo para .btn-trigger-bug */
+    background: rgba(244, 63, 94, 0.2); /* Fondo o degradado */
+    border: 1px solid var(--rose); /* Borde del contenedor */
+    color: #fecdd3; /* Color del texto */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor de la fuente */
+    padding: 0.5rem 1rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    width: 100%; /* Ancho del elemento */
+    margin-bottom: 0.75rem; /* Margen exterior inferior */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.btn-trigger-bug:hover { /* Regla de estilo para .btn-trigger-bug:hover */
+    background: var(--rose); /* Fondo o degradado */
+    color: #fff; /* Color del texto */
+    box-shadow: 0 0 15px var(--rose-glow); /* Sombra proyectada */
+}
+.bug-sim-output { /* Regla de estilo para .bug-sim-output */
+    background: #030712; /* Fondo o degradado */
+    padding: 0.6rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.78rem; /* Tamaño de fuente */
+    color: #fda4af; /* Color del texto */
+    min-height: 48px; /* Alto mínimo permitido */
+}
+
+/* --- 14. SLIDE 8: PLAYGROUND / SANDBOX --- */
+.playground-layout { /* Regla de estilo para .playground-layout */
+    display: grid; /* Define el tipo de caja/layout */
+    grid-template-columns: 1.15fr 0.85fr; /* Definición de columnas de la grilla */
+    gap: 1.5rem; /* Separación entre filas y columnas */
+    height: 520px; /* Alto del elemento */
+}
+.editor-pane, .console-pane { /* Regla de estilo para .editor-pane, .console-pane */
+    background: #030712; /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    overflow: hidden; /* Control de contenido desbordado */
+}
+.editor-toolbar, .console-toolbar { /* Regla de estilo para .editor-toolbar, .console-toolbar */
+    background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
+    padding: 0.6rem 1rem; /* Relleno interior */
+    border-bottom: 1px solid var(--border-subtle); /* Borde inferior */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: space-between; /* Alineación en el eje principal */
+}
+.preset-dropdown { /* Regla de estilo para .preset-dropdown */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+}
+.preset-dropdown select { /* Regla de estilo para .preset-dropdown select */
+    background: rgba(255, 255, 255, 0.05); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    color: #fff; /* Color del texto */
+    padding: 0.35rem 0.6rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    font-size: 0.82rem; /* Tamaño de fuente */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+}
+.preset-dropdown select:focus { /* Regla de estilo para .preset-dropdown select:focus */
+    outline: none; /* Contorno de enfoque accesible */
+    border-color: var(--primary); /* Color del borde */
+}
+
+.editor-actions { /* Regla de estilo para .editor-actions */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+}
+.btn-toolbar { /* Regla de estilo para .btn-toolbar */
+    background: transparent; /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    color: var(--text-muted); /* Color del texto */
+    font-size: 0.8rem; /* Tamaño de fuente */
+    padding: 0.4rem 0.75rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+}
+.btn-toolbar:hover { /* Regla de estilo para .btn-toolbar:hover */
+    background: rgba(255, 255, 255, 0.08); /* Fondo o degradado */
+    color: #fff; /* Color del texto */
+}
+.btn-run-editor { /* Regla de estilo para .btn-run-editor */
+    padding: 0.45rem 1rem; /* Relleno interior */
+    font-size: 0.85rem; /* Tamaño de fuente */
+}
+
+.textarea-container { /* Regla de estilo para .textarea-container */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    position: relative; /* Define el esquema de posicionamiento */
+}
+#liveCodeEditor { /* Regla de estilo para #liveCodeEditor */
+    width: 100%; /* Ancho del elemento */
+    height: 100%; /* Alto del elemento */
+    background: transparent; /* Fondo o degradado */
+    border: none; /* Borde del contenedor */
+    color: #e2e8f0; /* Color del texto */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    line-height: 1.55; /* Altura de línea del texto */
+    padding: 1.25rem; /* Relleno interior */
+    resize: none; /* Propiedad CSS: resize */
+    outline: none; /* Contorno de enfoque accesible */
+    white-space: pre; /* Control de espacios y saltos de línea */
+    tab-size: 4; /* Propiedad CSS: tab-size */
+}
+
+.console-title { /* Regla de estilo para .console-title */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: var(--text-dim); /* Color del texto */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+}
+.btn-clear-console { /* Regla de estilo para .btn-clear-console */
+    background: transparent; /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    color: var(--text-dim); /* Color del texto */
+    font-size: 0.75rem; /* Tamaño de fuente */
+    padding: 0.25rem 0.5rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+}
+.btn-clear-console:hover { /* Regla de estilo para .btn-clear-console:hover */
+    color: #fff; /* Color del texto */
+}
+.console-logs-container { /* Regla de estilo para .console-logs-container */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    overflow-y: auto; /* Control de desbordamiento vertical */
+    padding: 1rem; /* Relleno interior */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.84rem; /* Tamaño de fuente */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    gap: 0.4rem; /* Separación entre filas y columnas */
+}
+.log-line { /* Regla de estilo para .log-line */
+    padding: 0.35rem 0.5rem; /* Relleno interior */
+    border-radius: 4px; /* Redondeo de esquinas */
+    word-break: break-all; /* Control de quiebre de palabras */
+    border-left: 2px solid transparent; /* Borde izquierdo */
+}
+.log-line.info-line { /* Regla de estilo para .log-line.info-line */
+    color: #38bdf8; /* Color del texto */
+    background: rgba(6, 182, 212, 0.05); /* Fondo o degradado */
+}
+.log-line.log-normal { /* Regla de estilo para .log-line.log-normal */
+    color: #e2e8f0; /* Color del texto */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+}
+.log-line.log-error { /* Regla de estilo para .log-line.log-error */
+    color: #fda4af; /* Color del texto */
+    background: rgba(244, 63, 94, 0.1); /* Fondo o degradado */
+    border-left-color: var(--rose); /* Propiedad CSS: border-left-color */
+}
+.log-line.log-success { /* Regla de estilo para .log-line.log-success */
+    color: #6ee7b7; /* Color del texto */
+    background: rgba(16, 185, 129, 0.1); /* Fondo o degradado */
+    border-left-color: var(--emerald); /* Propiedad CSS: border-left-color */
+}
+.log-time { /* Regla de estilo para .log-time */
+    color: var(--text-dim); /* Color del texto */
+    margin-right: 0.5rem; /* Margen exterior derecho */
+    font-size: 0.75rem; /* Tamaño de fuente */
+}
+
+/* --- 15. SLIDE 9: EJERCICIOS & RETOS --- */
+.exercises-wrapper { /* Regla de estilo para .exercises-wrapper */
+    display: grid; /* Define el tipo de caja/layout */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Definición de columnas de la grilla */
+    gap: 1.5rem; /* Separación entre filas y columnas */
+}
+.exercise-card { /* Regla de estilo para .exercise-card */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.75rem; /* Relleno interior */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+}
+.ex-header { /* Regla de estilo para .ex-header */
+    margin-bottom: 1rem; /* Margen exterior inferior */
+}
+.ex-level { /* Regla de estilo para .ex-level */
+    margin-bottom: 0.5rem; /* Margen exterior inferior */
+}
+.ex-header h3 { /* Regla de estilo para .ex-header h3 */
+    font-size: 1.2rem; /* Tamaño de fuente */
+    color: #fff; /* Color del texto */
+}
+.ex-desc { /* Regla de estilo para .ex-desc */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+    margin-bottom: 1.5rem; /* Margen exterior inferior */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    line-height: 1.6; /* Altura de línea del texto */
+}
+.ex-footer { /* Regla de estilo para .ex-footer */
+    display: flex; /* Define el tipo de caja/layout */
+    gap: 0.75rem; /* Separación entre filas y columnas */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+.btn-ex-action, .btn-ex-solution { /* Regla de estilo para .btn-ex-action, .btn-ex-solution */
+    flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+    background: rgba(255, 255, 255, 0.04); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    color: var(--text-main); /* Color del texto */
+    padding: 0.6rem 0.8rem; /* Relleno interior */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    font-size: 0.82rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor de la fuente */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.btn-ex-action:hover { /* Regla de estilo para .btn-ex-action:hover */
+    background: rgba(99, 102, 241, 0.2); /* Fondo o degradado */
+    border-color: var(--primary); /* Color del borde */
+    color: #c7d2fe; /* Color del texto */
+}
+.btn-ex-solution:hover { /* Regla de estilo para .btn-ex-solution:hover */
+    background: rgba(255, 255, 255, 0.1); /* Fondo o degradado */
+}
+.ex-solution-box { /* Regla de estilo para .ex-solution-box */
+    display: none; /* Define el tipo de caja/layout */
+    margin-top: 1rem; /* Margen exterior superior */
+    background: #030712; /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-sm); /* Redondeo de esquinas */
+    padding: 0.75rem; /* Relleno interior */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.78rem; /* Tamaño de fuente */
+    color: #38bdf8; /* Color del texto */
+    overflow-x: auto; /* Control de desbordamiento horizontal */
+    animation: fadeIn 0.3s ease; /* Animación con keyframes */
+}
+.ex-solution-box.visible { /* Regla de estilo para .ex-solution-box.visible */
+    display: block; /* Define el tipo de caja/layout */
+}
+
+/* --- 16. SLIDE 10: RESUMEN MAESTRO --- */
+.summary-slide { /* Regla de estilo para .summary-slide */
+    text-align: center; /* Alineación horizontal del texto */
+}
+.summary-slide .slide-header { /* Regla de estilo para .summary-slide .slide-header */
+    max-width: 700px; /* Ancho máximo permitido */
+    margin-left: auto; /* Margen exterior izquierdo */
+    margin-right: auto; /* Margen exterior derecho */
+}
+.summary-cards-grid { /* Regla de estilo para .summary-cards-grid */
+    display: grid; /* Define el tipo de caja/layout */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Definición de columnas de la grilla */
+    gap: 1.25rem; /* Separación entre filas y columnas */
+    margin-bottom: 3rem; /* Margen exterior inferior */
+}
+.summary-card { /* Regla de estilo para .summary-card */
+    background: rgba(255, 255, 255, 0.02); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.5rem; /* Relleno interior */
+    text-align: left; /* Alineación horizontal del texto */
+    transition: transform var(--transition-smooth); /* Transición suave de propiedades */
+}
+.summary-card:hover { /* Regla de estilo para .summary-card:hover */
+    transform: translateY(-4px); /* Transformación 2D/3D (escala, rotación, traslación) */
+    border-color: var(--border-accent); /* Color del borde */
+}
+.sum-icon { /* Regla de estilo para .sum-icon */
+    font-size: 1.75rem; /* Tamaño de fuente */
+    margin-bottom: 0.5rem; /* Margen exterior inferior */
+}
+.summary-card h4 { /* Regla de estilo para .summary-card h4 */
+    font-size: 1.05rem; /* Tamaño de fuente */
+    color: #fff; /* Color del texto */
+    margin-bottom: 0.35rem; /* Margen exterior inferior */
+}
+.summary-card p { /* Regla de estilo para .summary-card p */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    color: var(--text-muted); /* Color del texto */
+}
+.summary-actions-bar { /* Regla de estilo para .summary-actions-bar */
+    display: flex; /* Define el tipo de caja/layout */
+    justify-content: center; /* Alineación en el eje principal */
+    gap: 1.25rem; /* Separación entre filas y columnas */
+    flex-wrap: wrap; /* Salto de línea en contenedor flex */
+}
+
+/* --- 17. Barra Flotante de Navegación Inferior --- */
+.bottom-controls { /* Regla de estilo para .bottom-controls */
+    position: fixed; /* Define el esquema de posicionamiento */
+    bottom: 1.5rem; /* Desplazamiento inferior */
+    left: 50%; /* Desplazamiento izquierdo */
+    transform: translateX(-50%); /* Transformación 2D/3D (escala, rotación, traslación) */
+    background: rgba(14, 21, 38, 0.85); /* Fondo o degradado */
+    backdrop-filter: blur(20px); /* Filtro aplicado al fondo detrás del elemento */
+    -webkit-backdrop-filter: blur(20px); /* Propiedad CSS: -webkit-backdrop-filter */
+    border: 1px solid var(--border-light); /* Borde del contenedor */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    padding: 0.5rem 0.85rem; /* Relleno interior */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 1.5rem; /* Separación entre filas y columnas */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); /* Sombra proyectada */
+    z-index: 99; /* Orden de apilamiento en el eje Z */
+}
+.ctrl-btn { /* Regla de estilo para .ctrl-btn */
+    background: rgba(255, 255, 255, 0.05); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    color: var(--text-main); /* Color del texto */
+    padding: 0.5rem 1.25rem; /* Relleno interior */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+    font-family: var(--font-sans); /* Familia tipográfica */
+    font-size: 0.9rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor de la fuente */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    display: inline-flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.ctrl-btn:hover { /* Regla de estilo para .ctrl-btn:hover */
+    background: rgba(255, 255, 255, 0.12); /* Fondo o degradado */
+    transform: translateY(-1px); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+.ctrl-btn-primary { /* Regla de estilo para .ctrl-btn-primary */
+    background: var(--primary); /* Fondo o degradado */
+    border-color: var(--primary); /* Color del borde */
+    box-shadow: 0 0 15px var(--primary-glow); /* Sombra proyectada */
+}
+.ctrl-btn-primary:hover { /* Regla de estilo para .ctrl-btn-primary:hover */
+    background: var(--primary-hover); /* Fondo o degradado */
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.6); /* Sombra proyectada */
+}
+
+.slide-dots-container { /* Regla de estilo para .slide-dots-container */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.5rem; /* Separación entre filas y columnas */
+}
+.slide-dot { /* Regla de estilo para .slide-dot */
+    width: 10px; /* Ancho del elemento */
+    height: 10px; /* Alto del elemento */
+    border-radius: 50%; /* Redondeo de esquinas */
+    background: rgba(255, 255, 255, 0.2); /* Fondo o degradado */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    transition: all var(--transition-smooth); /* Transición suave de propiedades */
+}
+.slide-dot:hover { /* Regla de estilo para .slide-dot:hover */
+    background: rgba(255, 255, 255, 0.5); /* Fondo o degradado */
+    transform: scale(1.2); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+.slide-dot.active { /* Regla de estilo para .slide-dot.active */
+    background: var(--cyan); /* Fondo o degradado */
+    box-shadow: 0 0 10px var(--cyan-glow); /* Sombra proyectada */
+    width: 24px; /* Ancho del elemento */
+    border-radius: var(--radius-pill); /* Redondeo de esquinas */
+}
+
+/* --- 18. Modal de Visión General (Overview Grid) --- */
+.modal-overlay { /* Regla de estilo para .modal-overlay */
+    position: fixed; /* Define el esquema de posicionamiento */
+    inset: 0; /* Desplazamiento en los cuatro lados */
+    background: rgba(0, 0, 0, 0.85); /* Fondo o degradado */
+    backdrop-filter: blur(12px); /* Filtro aplicado al fondo detrás del elemento */
+    -webkit-backdrop-filter: blur(12px); /* Propiedad CSS: -webkit-backdrop-filter */
+    z-index: 1000; /* Orden de apilamiento en el eje Z */
+    display: none; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: center; /* Alineación en el eje principal */
+    padding: 2rem; /* Relleno interior */
+    opacity: 0; /* Nivel de transparencia */
+    transition: opacity 0.25s ease; /* Transición suave de propiedades */
+}
+.modal-overlay.active { /* Regla de estilo para .modal-overlay.active */
+    display: flex; /* Define el tipo de caja/layout */
+    opacity: 1; /* Nivel de transparencia */
+}
+.modal-window { /* Regla de estilo para .modal-window */
+    background: #0d1322; /* Fondo o degradado */
+    border: 1px solid var(--border-light); /* Borde del contenedor */
+    border-radius: var(--radius-lg); /* Redondeo de esquinas */
+    width: 100%; /* Ancho del elemento */
+    max-width: 1000px; /* Ancho máximo permitido */
+    max-height: 85vh; /* Alto máximo permitido */
+    display: flex; /* Define el tipo de caja/layout */
+    flex-direction: column; /* Dirección del eje principal flex */
+    overflow: hidden; /* Control de contenido desbordado */
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8); /* Sombra proyectada */
+}
+.modal-header { /* Regla de estilo para .modal-header */
+    padding: 1.25rem 2rem; /* Relleno interior */
+    border-bottom: 1px solid var(--border-subtle); /* Borde inferior */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: space-between; /* Alineación en el eje principal */
+}
+.modal-header h3 { /* Regla de estilo para .modal-header h3 */
+    font-size: 1.25rem; /* Tamaño de fuente */
+    color: #fff; /* Color del texto */
+}
+.btn-close-modal { /* Regla de estilo para .btn-close-modal */
+    background: transparent; /* Fondo o degradado */
+    border: none; /* Borde del contenedor */
+    color: var(--text-dim); /* Color del texto */
+    font-size: 1.25rem; /* Tamaño de fuente */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    padding: 0.25rem; /* Relleno interior */
+}
+.btn-close-modal:hover { /* Regla de estilo para .btn-close-modal:hover */
+    color: #fff; /* Color del texto */
+}
+.modal-grid { /* Regla de estilo para .modal-grid */
+    padding: 2rem; /* Relleno interior */
+    overflow-y: auto; /* Control de desbordamiento vertical */
+    display: grid; /* Define el tipo de caja/layout */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Definición de columnas de la grilla */
+    gap: 1.25rem; /* Separación entre filas y columnas */
+}
+.overview-thumb { /* Regla de estilo para .overview-thumb */
+    background: rgba(255, 255, 255, 0.03); /* Fondo o degradado */
+    border: 1px solid var(--border-subtle); /* Borde del contenedor */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    padding: 1.25rem; /* Relleno interior */
+    cursor: pointer; /* Estilo del puntero al pasar encima */
+    transition: all var(--transition-fast); /* Transición suave de propiedades */
+}
+.overview-thumb:hover { /* Regla de estilo para .overview-thumb:hover */
+    background: rgba(99, 102, 241, 0.15); /* Fondo o degradado */
+    border-color: var(--primary); /* Color del borde */
+    transform: translateY(-3px); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+.overview-thumb.current { /* Regla de estilo para .overview-thumb.current */
+    border-color: var(--cyan); /* Color del borde */
+    box-shadow: 0 0 15px var(--cyan-glow); /* Sombra proyectada */
+}
+.thumb-num { /* Regla de estilo para .thumb-num */
+    font-family: var(--font-mono); /* Familia tipográfica */
+    font-size: 0.8rem; /* Tamaño de fuente */
+    color: var(--cyan); /* Color del texto */
+    margin-bottom: 0.35rem; /* Margen exterior inferior */
+    display: block; /* Define el tipo de caja/layout */
+}
+.thumb-title { /* Regla de estilo para .thumb-title */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor de la fuente */
+    color: #fff; /* Color del texto */
+}
+
+/* --- 19. Notificación Toast Flotante --- */
+.toast-notification { /* Regla de estilo para .toast-notification */
+    position: fixed; /* Define el esquema de posicionamiento */
+    bottom: 2rem; /* Desplazamiento inferior */
+    right: 2rem; /* Desplazamiento derecho */
+    background: #111827; /* Fondo o degradado */
+    border: 1px solid var(--border-light); /* Borde del contenedor */
+    border-left: 4px solid var(--emerald); /* Borde izquierdo */
+    color: #fff; /* Color del texto */
+    padding: 0.85rem 1.5rem; /* Relleno interior */
+    border-radius: var(--radius-md); /* Redondeo de esquinas */
+    display: flex; /* Define el tipo de caja/layout */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 0.75rem; /* Separación entre filas y columnas */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); /* Sombra proyectada */
+    z-index: 1200; /* Orden de apilamiento en el eje Z */
+    opacity: 0; /* Nivel de transparencia */
+    transform: translateY(20px); /* Transformación 2D/3D (escala, rotación, traslación) */
+    pointer-events: none; /* Control de interacción con el puntero */
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); /* Transición suave de propiedades */
+}
+.toast-notification.active { /* Regla de estilo para .toast-notification.active */
+    opacity: 1; /* Nivel de transparencia */
+    transform: translateY(0); /* Transformación 2D/3D (escala, rotación, traslación) */
+}
+.toast-icon { /* Regla de estilo para .toast-icon */
+    color: var(--emerald); /* Color del texto */
+    font-size: 1.1rem; /* Tamaño de fuente */
+}
+
+/* --- 20. Consultas de Medios Responsivas (Media Queries) --- */
+/* Dispositivos con pantallas menores a 1024px (Tablets y Laptops pequeñas) */
+@media (max-width: 1024px) { /* Regla responsiva según tamaño de pantalla */
+    /* Las columnas dobles pasan a una sola columna vertical */
+    .two-columns-layout,
+    .playground-layout,
+    .characteristics-container { /* Regla de estilo para .characteristics-container */
+        grid-template-columns: 1fr; /* Definición de columnas de la grilla */
+    }
+    .playground-layout { /* Regla de estilo para .playground-layout */
+        height: auto; /* Alto del elemento */
+    }
+    .editor-pane, .console-pane { /* Regla de estilo para .editor-pane, .console-pane */
+        height: 380px; /* Alto del elemento */
+    }
+    .comparison-grid { /* Regla de estilo para .comparison-grid */
+        flex-direction: column; /* Dirección del eje principal flex */
+    }
+    .comparison-bridge { /* Regla de estilo para .comparison-bridge */
+        transform: rotate(90deg); /* Transformación 2D/3D (escala, rotación, traslación) */
+        padding: 1rem 0; /* Relleno interior */
+    }
+    .hero-title { /* Regla de estilo para .hero-title */
+        font-size: 2.5rem; /* Tamaño de fuente */
+    }
+}
+
+/* Dispositivos con pantallas menores a 768px (Teléfonos móviles) */
+@media (max-width: 768px) { /* Regla responsiva según tamaño de pantalla */
+    .top-nav { /* Regla de estilo para .top-nav */
+        padding: 0 1rem; /* Relleno interior */
+    }
+    /* Se oculta la barra de progreso en pantallas pequeñas para dar espacio */
+    .nav-progress-container { /* Regla de estilo para .nav-progress-container */
+        display: none; /* Define el tipo de caja/layout */
+    }
+    .presentation-wrapper { /* Regla de estilo para .presentation-wrapper */
+        padding: 1rem; /* Relleno interior */
+    }
+    .slide-content { /* Regla de estilo para .slide-content */
+        padding: 1.5rem; /* Relleno interior */
+    }
+    .hero-title { /* Regla de estilo para .hero-title */
+        font-size: 2rem; /* Tamaño de fuente */
+    }
+    .bottom-controls { /* Regla de estilo para .bottom-controls */
+        gap: 0.75rem; /* Separación entre filas y columnas */
+        padding: 0.4rem 0.6rem; /* Relleno interior */
+    }
+    /* Se oculta el texto "Anterior/Siguiente" dejando solo los símbolos ‹ y › */
+    .ctrl-text { /* Regla de estilo para .ctrl-text */
+        display: none; /* Define el tipo de caja/layout */
+    }
+    .family-workshops { /* Regla de estilo para .family-workshops */
+        flex-direction: column; /* Dirección del eje principal flex */
+    }
+    .ws-arrow-flow { /* Regla de estilo para .ws-arrow-flow */
+        transform: rotate(90deg); /* Transformación 2D/3D (escala, rotación, traslación) */
+        margin: 0.5rem 0; /* Margen exterior */
+    }
+}

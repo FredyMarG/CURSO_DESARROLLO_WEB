@@ -1,0 +1,238 @@
+/*
+ * CURSO_WEB_DOC_CSS v1
+ * Archivo: JAVASCRIPT JUNIOR LEVEL/EJERCICIOS/8 Materias y Profesores/style.css
+ * Carpeta del tema: «8 Materias y Profesores». Hoja: «style».
+ * Propósito: define la apariencia (colores, tipografía, cajas, disposición) de la página enlazada.
+ * Cómo leerlo: cada bloque `selector { ... }` aplica estilos a los elementos del HTML que cumplan el selector.
+ */
+
+/* RESET */
+* {
+    box-sizing: border-box; /* Incluye el padding y el borde en el ancho/alto total del elemento */
+    margin: 0;              /* Elimina los márgenes externos por defecto del navegador */
+    padding: 0;             /* Elimina el relleno interno por defecto del navegador */
+    font-family: 'Segoe UI', Tahoma, sans-serif; /* Establece la fuente principal del sitio */
+}
+
+body {
+    /* Gradiente de fondo para evitar colores planos y aburridos */
+    background: linear-gradient(135deg, #eef2f7, #dfe6f0);
+    min-height: 100vh; /* Asegura que el cuerpo ocupe al menos el 100% de la altura de la pantalla */
+}
+
+/* 🔹 CONTENEDOR PRINCIPAL */
+.enunciado {
+    width: 90%;             /* El contenedor ocupa el 90% del ancho disponible en pantallas pequeñas */
+    max-width: 1200px;      /* Limita el ancho máximo en pantallas grandes para que no se estire demasiado */
+    margin: 30px auto;      /* 30px de margen arriba/abajo y centrado horizontalmente (auto) */
+    background: #ffffff;    /* Color de fondo blanco sólido */
+    padding: 25px;          /* Espacio interno entre el borde y el contenido */
+    border-radius: 18px;    /* Redondea las esquinas del contenedor */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* Añade una sombra suave para dar profundidad */
+    transition: 0.3s;       /* Define la duración de las transiciones (como al hacer hover) */
+}
+
+.enunciado:hover {
+    transform: translateY(-3px); /* Eleva el contenedor 3px hacia arriba al pasar el mouse */
+}
+
+/* 🔹 TITULO */
+.title {
+    text-align: center;      /* Centra el texto horizontalmente */
+    margin-bottom: 15px;     /* Espacio inferior para separar del siguiente elemento */
+    color: #1e3a8a;
+    font-weight: bold; /* Texto en negrita */
+    letter-spacing: 1px; /* Espaciado entre letras */
+}
+
+/* 🔹 TEXTO */
+.enunciado p {
+    margin: 10px 0; /* Margen superior/inferior de 10px */
+    line-height: 1.7; /* Altura de línea para mejor legibilidad */
+    color: #555; /* Color de texto gris oscuro */
+}
+
+/* 🔹 LISTA */
+ol {
+    margin: 15px 25px; /* Margen para listas ordenadas */
+}
+
+li {
+    margin: 8px 0; /* Espacio vertical entre los elementos de la lista */
+    color: #444; /* Color de texto gris */
+}
+
+ul > li {
+    /*
+       SELECTOR DE HIJO DIRECTO (>)
+       Aplica estilos solo a los 'li' que son hijos directos de un 'ul'.
+    */
+    list-style-type: square; /* Cambia el estilo del marcador de lista a un cuadrado */
+    margin-left: 20px; /* Sangría a la izquierda para los ítems de lista */
+}
+
+/* 🔹 BOTÓN CONTENEDOR */
+.ask {
+    text-align: center; /* Centra el contenido horizontalmente */
+    margin-top: 20px;   /* Separa el botón del contenido de arriba */
+}
+
+/* 🔥 BOTÓN PRO */
+.btn {
+    padding: 12px 25px;   /* Espacio interno (relleno) del botón */
+    border: none;         /* Elimina el borde por defecto del botón */
+    border-radius: 12px;  /* Redondea las esquinas del botón */
+    /* Fondo degradado para el botón */
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;         /* Color del texto del botón */
+    font-size: 16px;      /* Tamaño de la letra */
+    font-weight: bold;    /* Texto en negrita */
+    cursor: pointer;      /* Cambia el cursor a "mano" al pasar por encima */
+    transition: 0.3s; /* Transición suave para efectos interactivos */
+    /* Sombra para el botón */
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+}
+
+.btn:hover {
+    /* Levanta el botón ligeramente al pasar el ratón */
+    transform: translateY(-2px); 
+    /* Aumenta la sombra al pasar el ratón */
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4); 
+}
+
+.btn:active {
+    transform: scale(0.95); /* Reduce ligeramente el tamaño al hacer clic para simular presión */
+}
+
+/* 🔹 RESULTADO */
+.sol {
+    width: 90%;              /* Mismo ancho que el enunciado */
+    max-width: 1200px; /* Ancho máximo */
+    margin: 30px auto; /* Centrado horizontalmente con margen superior/inferior */
+    padding: 25px; /* Relleno interno */
+    border-radius: 18px; /* Bordes redondeados */
+    background: #fff; /* Fondo blanco */
+    /* Sombra más pronunciada para la sección de resultados */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1); 
+    display: none; /* Oculta la sección por defecto */
+    /* Aplica una animación de aparición */
+    animation: aparecer 0.5s ease; 
+}
+
+/* 🔹 TITULO RESULTADO */
+.sol h2 {
+    text-align: center;   /* Centra el título del resultado */
+    margin-bottom: 20px;  /* Espacio inferior */
+    color: #1e40af;
+}
+
+/* 🔥 TABLA PRO */
+/* 🔥 TABLA PRO */
+table {
+    width: 100%; /* La tabla ocupa todo el ancho disponible */
+    /*
+       BORDER-COLLAPSE: SEPARATE
+       Permite usar 'border-spacing' y 'border-radius' en la tabla.
+       Si fuera 'collapse', los bordes de las celdas se fusionarían.
+    */
+    border-collapse: separate; 
+    border-spacing: 0; /* Elimina el espacio entre celdas */
+    border-radius: 12px; /* Bordes redondeados para la tabla */
+    overflow: hidden; /* Asegura que los bordes redondeados se apliquen correctamente al contenido */
+
+    /* 🔵 BORDE GENERAL */
+    border: 1px solid #2563eb;
+    margin: 20px 0; /* Margen superior/inferior para la tabla */
+}
+
+/* 🔹 ENCABEZADO GENERAL */
+thead {
+    /* Fondo degradado para el encabezado de la tabla */
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #eee; /* Color de texto claro */
+}
+
+/* 🔥 TITULO "CARACTERISTICAS" */
+thead .title {
+    font-size: 16px; /* Tamaño de fuente */
+    letter-spacing: 1px; /* Espaciado entre letras */
+    color: #fff; /* Color de texto blanco */
+    padding: 14px; /* Relleno interno */
+    text-align: center; /* Centrado de texto */
+    /* Fondo degradado para el título específico del encabezado */
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+}
+
+/* 🔹 ENCABEZADOS */
+thead th {
+    padding: 12px;      /* Espacio interno de las celdas del encabezado */
+    text-align: center; /* Centra el contenido */
+    font-size: 14px;    /* Tamaño de letra más pequeño para el header */
+    /*
+       BORDER-BOTTOM
+       Crea una línea azul en la parte inferior de cada celda de encabezado.
+    */
+    border-bottom: 1px solid #2563eb; 
+}
+
+/* 🔹 FILAS */
+
+tbody td::first-letter{
+    text-transform: uppercase; /* Convierte la primera letra de cada celda a mayúscula */
+}
+
+tbody tr {
+    transition: 0.2s; /* Suaviza el cambio de color al hacer hover */
+}
+
+/* 🔥 SEPARADOR ENTRE FILAS */
+tbody td {
+    padding: 12px;      /* Espacio interno de las celdas de datos */
+    text-align: center; /* Centra el contenido */
+    font-size: 14px;    /* Tamaño de letra de los datos */
+
+    /* 🔵 LÍNEA INFERIOR */
+    /*
+       BORDER-BOTTOM
+       Crea una línea azul en la parte inferior de cada celda de datos.
+    */
+    border-bottom: 1px solid #2563eb; 
+}
+
+/* 🔹 FILAS PARES */
+tbody tr:nth-child(even) {
+    /*
+       PSEUDOCLASE :nth-child(even)
+       Selecciona todas las filas pares (2da, 4ta, etc.) dentro del tbody.
+    */
+    background: #f4f7ff; /* Fondo ligeramente azulado para filas pares */
+}
+
+/* 🔹 HOVER */
+tbody tr:hover {
+    background: #eaf1ff; /* Cambia el fondo al pasar el ratón */
+    transform: scale(1.01); /* Escala ligeramente la fila al pasar el ratón */
+}
+
+/* 🔹 ÚLTIMA FILA SIN BORDE */
+tbody tr:last-child td {
+    border-bottom: none; /* Quita el borde de la última fila para que no choque con el redondeo de la tabla */
+}
+
+/* ANIMACIÓN */
+/*
+   KEYFRAMES
+   Define los estados clave de una animación CSS.
+*/
+
+/* --- Animación (@keyframes aparecer) --- */
+@keyframes aparecer {
+    from { /* Estado inicial de la animación */
+        opacity: 0; /* Completamente transparente */
+        transform: translateY(15px); /* Desplazado 15px hacia abajo */
+    }
+    to { /* Estado final de la animación */
+        opacity: 1; /* Completamente opaco */
+        transform: translateY(0); /* Vuelve a su posición original */
+    }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- CURSO_WEB_DOC_HTML v1
+     Archivo: JAVASCRIPT/PROYECTOS/Quiz Tecnico/index.html
+     Título: Quiz Técnico Interactivo
+     Propósito: evaluación cronometrada de HTML5, CSS3 y JavaScript con racha y top de puntajes en localStorage.
+-->
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar acentos, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Técnico — Proyecto JavaScript</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../../../RESOURCES COURSE/exercises/ejercicios-neon.css" />
+    <script src="../../../RESOURCES COURSE/exercises/ejercicios-neon.js" defer></script>
+    <script src="app.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+</head>
+<body>
+    <!-- Contenedor principal del Quiz Técnico (ejercicios-neon.js añade arriba .js-hero-header) -->
+    <main class="quiz-shell">
+        <h1 class="title">⏱️ Quiz Técnico — HTML, CSS y JS</h1>
+
+        <!-- Selector de Modo (Examen, Estudio, Refuerzo) y Módulo -->
+        <div class="quiz-toolbar" role="region" aria-label="Configuración del quiz">
+            <div class="quiz-modes" role="group" aria-label="Modo de práctica">
+                <button type="button" class="mode-pill is-active" data-mode="exam">⏱️ Examen</button>
+                <button type="button" class="mode-pill" data-mode="study">📖 Estudio</button>
+                <button type="button" class="mode-pill" data-mode="review">🔁 Refuerzo (<span id="reviewCount">0</span>)</button>
+            </div>
+            <select id="topicFilter" class="quiz-select" aria-label="Filtrar por módulo">
+                <option value="ALL">Todos los módulos (15)</option>
+                <option value="HTML5">HTML5</option>
+                <option value="CSS3">CSS3</option>
+                <option value="JavaScript">JS Junior / Mid</option>
+                <option value="JS Master">JS Master (APIs)</option>
+            </select>
+        </div>
+
+        <div class="quiz-layout">
+            <!-- Tarjeta principal del cuestionario -->
+            <section class="quiz-card" aria-label="Área de preguntas">
+                <!-- Barra superior con progreso, puntuación, racha y temporizador -->
+                <div class="quiz-stats">
+                    <span class="stat-chip" id="qProgress">Pregunta 1 / 10</span>
+                    <span class="stat-chip" id="qScore">Puntos: 0</span>
+                    <span class="stat-chip" id="qStreak">Racha: 0 🔥</span>
+                    <span class="stat-chip stat-timer" id="qTimer">⏳ 15s</span>
+                </div>
+
+                <!-- Barra visual de avance del quiz -->
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+                <!-- Enunciado de la pregunta actual -->
+                <div id="questionStage">
+                    <span class="q-topic" id="qTopic">HTML5</span>
+                    <h2 class="q-text" id="qText">Cargando pregunta...</h2>
+                    <div class="options-grid" id="optionsGrid"></div>
+                    <p class="q-feedback" id="qFeedback" aria-live="polite"></p>
+                    <p class="q-explanation" id="qExplanation" hidden></p>
+                    <button type="button" class="btn-next" id="btnNext" hidden>Siguiente pregunta ➡</button>
+                </div>
+
+                <!-- Pantalla final de resultados y guardado en ranking -->
+                <div id="resultStage" hidden>
+                    <h2 class="result-title" id="resultTitle">¡Quiz completado!</h2>
+                    <p class="result-desc" id="resultDesc"></p>
+                    <div class="save-score-row">
+                        <input type="text" id="playerName" class="quiz-input" placeholder="Tu nombre para el ranking..." maxlength="24" />
+                        <button type="button" class="btn-next" id="btnSaveScore">Guardar puntaje</button>
+                    </div>
+                    <button type="button" class="btn-restart" id="btnRestart">↻ Volver a intentar</button>
+                </div>
+            </section>
+
+            <!-- Panel lateral con los 5 mejores puntajes guardados en localStorage -->
+            <aside class="rank-card" aria-label="Mejores puntajes">
+                <h2>🏆 Top 5 Puntajes</h2>
+                <p class="rank-sub">Guardado localmente en <code>localStorage</code>.</p>
+                <ol class="rank-list" id="rankList"></ol>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Flow (Capturing & Bubbling) — Guía Interactiva | JS Mid Level</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <link rel="stylesheet" href="../../../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+</head>
+<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
+<body class="mode-presentation">
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">EVENTOS DEL DOM · FLUJO</span>
+            <div class="brand-title"><span>🎯</span><span>Event Flow (Capturing & Bubbling)</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../index.html">⬅ <span class="btn-text">Eventos</span></a>
+            <a class="nav-btn" href="../../../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Event Flow (Capturing & Bubbling)">
+            <div class="hero-slide">
+                <div class="hero-badges"><span class="badge badge-cyan">Capturing</span><span class="badge badge-cyan">Target</span><span class="badge badge-cyan">Bubbling</span><span class="badge badge-cyan">stopPropagation()</span></div>
+                <h1 class="hero-title">Eventos del DOM:<br /><span class="gradient-text">Event Flow (Capturing & Bubbling)</span></h1>
+                <p class="hero-subtitle">Comprende cómo viajan los eventos por el árbol del DOM desde window hasta el elemento destino y de regreso.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Fundamentos</h3><p>Concepto, fases y analogía clara.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">📐</div><h3>2. Sintaxis y API</h3><p>Propiedades clave y ejemplos reales.</p></div>
+                    <div class="hero-card" data-jump="11"><div class="hero-card-icon">🎛️</div><h3>3. Simulador</h3><p>Prueba interactiva en tiempo real.</p></div>
+                    <div class="hero-card" data-jump="13"><div class="hero-card-icon">🧪</div><h3>4. Laboratorio</h3><p>Edita y ejecuta código en vivo.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="¿Qué es el Event Flow?">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS</span><h2 class="slide-title">¿Qué es el Event Flow?</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;margin-bottom:12px;">Cuando haces clic en un botón dentro de un <code>&lt;div&gt;</code>, el evento no ocurre solo en ese botón: viaja a través de toda la jerarquía de ancestros en <strong>3 fases</strong>.</p>
+      <ul class="styled-list">
+        <li><strong>1. Fase Capturing (Captura):</strong> desciende desde <code>window → document → html → body → padre → hijo</code>.</li>
+        <li><strong>2. Fase Target (Objetivo):</strong> alcanza el elemento exacto donde ocurrió la interacción (<code>e.target</code>).</li>
+        <li><strong>3. Fase Bubbling (Burbujeo):</strong> asciende de regreso desde el hijo hacia sus ancestros (comportamiento por defecto).</li>
+      </ul></div>
+            <div class="callout callout-analogy" style="margin-top:16px;"><strong>🌊 Analogía de la piedra en el estanque:</strong> Primero la piedra cae hasta el fondo (<em>Capturing</em>), toca la base (<em>Target</em>) y luego las ondas suben hasta la superficie (<em>Bubbling</em>).</div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Sintaxis: { capture } y stopPropagation()">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · SINTAXIS Y PROPIEDADES</span><h2 class="slide-title">Sintaxis: { capture } y stopPropagation()</h2></div>
+            <div class="glass-card"><pre class="code-block"><code>// Por defecto (capture: false) escucha en Bubbling
+padre.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+  console.log(&#x27;Padre en Bubbling. Target real:&#x27;, e.target);
+});
+
+// Con { capture: true } escucha antes, al descender
+abuelo.addEventListener(&#x27;click&#x27;, () =&gt; {
+  console.log(&#x27;Abuelo en Capturing&#x27;);
+}, { capture: true });
+
+// Detener la propagación hacia otros ancestros
+hijo.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+  e.stopPropagation();
+});</code></pre></div>
+            <div class="glass-card" style="margin-top:16px;">
+                <table class="compare-table">
+                    <thead><tr><th>Elemento / API</th><th>Descripción</th></tr></thead>
+                    <tbody><tr><td><code>e.target</code></td><td>Elemento real donde se originó el clic</td></tr><tr><td><code>e.currentTarget</code></td><td>Elemento que tiene adjunto el listener actual</td></tr><tr><td><code>{ capture: true }</code></td><td>Ejecuta el listener en la fase de descenso</td></tr><tr><td><code>e.stopPropagation()</code></td><td>Frena el viaje del evento a los demás niveles</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Buenas Prácticas">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
+            <div class="callout callout-tip"><strong>✅ Delegación de eventos:</strong> Gracias al <em>Bubbling</em> puedes poner un único <code>addEventListener</code> en un contenedor padre para manejar clics de decenas de botones hijos.</div>
+            <div class="callout callout-warn" style="margin-top:14px;"><strong>⚠️ Cuidado con stopPropagation():</strong> Abusar de <code>e.stopPropagation()</code> puede romper analíticas globales, menús desplegables que cierran al hacer clic fuera o atajos de teclado.</div>
+        </section>
+
+        
+    <!-- Diapositiva 5: Fase de Captura (Capturing Phase) -->
+    <section class="slide" data-slide="5" data-title="Fase de Captura (Capturing Phase)">
+      <div class="slide-header">
+        <span class="eyebrow">Flujo descendente</span>
+        <h2>Fase de Captura (Capturing Phase)</h2>
+      </div>
+      <p>Antes de llegar al elemento objetivo, el evento viaja desde <code>window</code> → <code>document</code> → <code>html</code> → <code>body</code> hasta el padre directo.</p>
+      <pre class="code-box">// Activar captura pasando true o { capture: true }
+contenedor.addEventListener('click', (e) => {
+  console.log('Interceptado antes de llegar al hijo');
+}, { capture: true });</pre>
+    </section>
+
+    <!-- Diapositiva 6: Fase Target y Fase de Burbujeo -->
+    <section class="slide" data-slide="6" data-title="Fase Target y Fase de Burbujeo">
+      <div class="slide-header">
+        <span class="eyebrow">Flujo ascendente</span>
+        <h2>Fase Target y Fase de Burbujeo</h2>
+      </div>
+      <p>Al alcanzar <code>e.target</code> comienza el <strong>Bubbling</strong>: el evento sube por todos los ancestros hasta <code>window</code>.</p>
+      <ul class="bullet-list" style="margin-top:12px">
+        <li>La mayoría de eventos de UI (<code>click</code>, <code>input</code>, <code>keydown</code>) burbujean por defecto.</li>
+        <li>Eventos como <code>focus</code>, <code>blur</code>, <code>mouseenter</code> y <code>mouseleave</code> <strong>no</strong> burbujean (usa <code>focusin</code>/<code>focusout</code> si necesitas burbujeo).</li>
+      </ul>
+    </section>
+
+    <!-- Diapositiva 7: stopPropagation vs stopImmediatePropagation -->
+    <section class="slide" data-slide="7" data-title="stopPropagation vs stopImmediatePropagation">
+      <div class="slide-header">
+        <span class="eyebrow">Control del flujo</span>
+        <h2>stopPropagation vs stopImmediatePropagation</h2>
+      </div>
+      <p>Ambas detienen el viaje hacia los ancestros, pero con una diferencia crucial cuando hay varios listeners en el mismo nodo:</p>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card">
+          <h4><code>e.stopPropagation()</code></h4>
+          <p>Evita que el evento suba a los padres, pero los demás listeners del mismo elemento siguen ejecutándose.</p>
+        </div>
+        <div class="card">
+          <h4><code>e.stopImmediatePropagation()</code></h4>
+          <p>Corta el burbujeo Y cancela cualquier otro listener registrado después en el mismo elemento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 8: Delegación de Eventos (Event Delegation) -->
+    <section class="slide" data-slide="8" data-title="Delegación de Eventos (Event Delegation)">
+      <div class="slide-header">
+        <span class="eyebrow">Patrón arquitectónico</span>
+        <h2>Delegación de Eventos (Event Delegation)</h2>
+      </div>
+      <p>En lugar de adjuntar 500 listeners a 500 botones, adjunta <strong>uno solo</strong> al contenedor padre y filtra con <code>e.target.closest()</code>.</p>
+      <pre class="code-box">lista.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action="delete"]');
+  if (!btn) return;
+  btn.closest('li').remove();
+});</pre>
+      <p style="margin-top:10px">Funciona incluso para elementos agregados dinámicamente después de cargar la página.</p>
+    </section>
+
+    <!-- Diapositiva 9: e.composedPath() y Shadow DOM -->
+    <section class="slide" data-slide="9" data-title="e.composedPath() y Shadow DOM">
+      <div class="slide-header">
+        <span class="eyebrow">Inspección de ruta</span>
+        <h2>e.composedPath() y Shadow DOM</h2>
+      </div>
+      <p><code>e.composedPath()</code> devuelve el array exacto de nodos que recorrerá el evento desde el target hasta <code>window</code>.</p>
+      <p style="margin-top:10px">Es muy útil para detectar clics fuera de un menú desplegable (<em>click outside</em>) sin depender de comprobaciones frágiles.</p>
+    </section>
+
+    <!-- Diapositiva 10: Buenas prácticas en el flujo de eventos -->
+    <section class="slide" data-slide="10" data-title="Buenas prácticas en el flujo de eventos">
+      <div class="slide-header">
+        <span class="eyebrow">Resumen</span>
+        <h2>Buenas prácticas en el flujo de eventos</h2>
+      </div>
+      <ul class="bullet-list">
+        <li>Evita abusar de <code>stopPropagation()</code> porque puede romper analíticas o cierres globales de modales.</li>
+        <li>Usa <code>closest(selector)</code> en delegación para soportar íconos o <code>&lt;span&gt;</code> dentro de botones.</li>
+        <li>Prefiere <code>focusin</code>/<code>focusout</code> cuando delegues validaciones de formularios en el padre.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-slide="11" data-lab="true" data-title="Simulador Visual de Propagación">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · SIMULADOR INTERACTIVO</span><h2 class="slide-title">🎛️ Simulador Visual de Propagación</h2></div>
+            <div class="grid-layout" style="padding:0;">
+      <section class="card">
+        <h2>1. Simulador Visual de Propagación</h2>
+        <div class="controls">
+          <label class="inline-check"><input id="chkCapture" type="checkbox"> Activar fase <strong>Capturing</strong> (<code>{ capture: true }</code>)</label>
+          <label class="inline-check"><input id="chkStop" type="checkbox"> Detener en Contenedor Azul (<code>e.stopPropagation()</code>)</label>
+        </div>
+        <div id="abuelo" class="box abuelo">Abuelo (Contenedor Rojo)
+          <div id="padre" class="box padre">Padre (Contenedor Azul)
+            <button type="button" id="hijo" class="btn primary">Hijo (Botón)</button>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="terminal-header"><h2>Orden de Ejecución</h2><button type="button" id="btnClear" class="btn small">Limpiar</button></div>
+        <div id="flowLog" class="terminal" aria-live="polite">Haz clic en el botón "Hijo" para observar el flujo.</div>
+      </section>
+    </div>
+        </section>
+
+        <section class="slide" data-slide="12" data-title="Quiz: Event Flow (Capturing & Bubbling)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 2 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: por defecto capture es false, por lo que escuchan en Bubbling (de hijo a padre)." data-err="Por defecto addEventListener escucha en Bubbling.">
+                    <div class="quiz-q-title">1. ¿En qué fase se ejecutan por defecto los listeners de <code>addEventListener</code>?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Capturing</button>
+                        <button class="quiz-option" data-opt="b">Bubbling</button>
+                        <button class="quiz-option" data-opt="c">Target únicamente</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Exacto: stopPropagation() detiene la propagación; preventDefault() cancela la acción nativa." data-err="preventDefault() cancela la acción por defecto (ej. enviar un form), no la propagación.">
+                    <div class="quiz-q-title">2. ¿Qué método impide que el evento siga propagándose a los contenedores padres?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">e.stopPropagation()</button>
+                        <button class="quiz-option" data-opt="b">e.preventDefault()</button>
+                        <button class="quiz-option" data-opt="c">e.removeEvent()</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: Event Flow (Capturing & Bubbling)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
+            <div class="lab-panel">
+                <div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id=&quot;padre&quot; style=&quot;padding:16px;border:1px dashed #38bdf8;border-radius:10px;&quot;&gt;
+  Padre &lt;button id=&quot;hijo&quot; style=&quot;margin-left:10px;padding:6px 12px;cursor:pointer;&quot;&gt;Hijo&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id=&quot;out&quot; style=&quot;margin-top:10px;font-family:monospace;&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const out = document.getElementById(&#x27;out&#x27;);
+  document.getElementById(&#x27;padre&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; out.innerHTML += &#x27;&lt;div&gt;2. Padre (Bubbling)&lt;/div&gt;&#x27;);
+  document.getElementById(&#x27;hijo&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; { out.innerHTML = &#x27;&lt;div&gt;1. Hijo (Target)&lt;/div&gt;&#x27;; });
+&lt;/script&gt;">Ejemplo en Vivo</button></div>
+                <div class="lab-split">
+                    <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;padre&quot; style=&quot;padding:16px;border:1px dashed #38bdf8;border-radius:10px;&quot;&gt;
+  Padre &lt;button id=&quot;hijo&quot; style=&quot;margin-left:10px;padding:6px 12px;cursor:pointer;&quot;&gt;Hijo&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id=&quot;out&quot; style=&quot;margin-top:10px;font-family:monospace;&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const out = document.getElementById(&#x27;out&#x27;);
+  document.getElementById(&#x27;padre&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; out.innerHTML += &#x27;&lt;div&gt;2. Padre (Bubbling)&lt;/div&gt;&#x27;);
+  document.getElementById(&#x27;hijo&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; { out.innerHTML = &#x27;&lt;div&gt;1. Hijo (Target)&lt;/div&gt;&#x27;; });
+&lt;/script&gt;</textarea>
+                    <!-- title describe el iframe para accesibilidad -->
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="14" data-title="Recursos y Navegación">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS DEL MÓDULO</span><h2 class="slide-title">📂 Continúa Aprendiendo</h2></div>
+            <div class="glass-card"><div class="files-grid">
+                <a class="file-card" href="../index.html"><span class="file-name">⬅ Volver al Módulo Eventos</span><span class="file-path">../index.html</span></a>
+                <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa JS Mid</span><span class="file-path">DOCUMENTACION/index.html</span></a>
+                <a class="file-card" href="../../../../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
+            </div></div>
+        </section>
+    </main>
+
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

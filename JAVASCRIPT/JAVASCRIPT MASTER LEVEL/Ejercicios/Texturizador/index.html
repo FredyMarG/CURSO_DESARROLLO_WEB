@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8">
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts: Outfit para diseño editorial y Fira Code para etiquetas técnicas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Texturizador Interactivo con Drag &amp; Drop | Master Level</title>
+    <link rel="stylesheet" href="../../../../RESOURCES COURSE/exercises/ejercicios-neon.css">
+    <script src="../../../../RESOURCES COURSE/exercises/ejercicios-neon.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+</head>
+<body>
+    <!-- Luces ambientales de fondo estilo Glassmorphism -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <!-- Contenedor principal del laboratorio del Texturizador -->
+    <main class="panel-texturizador">
+        <span class="badge-modulo">JAVASCRIPT MASTER LEVEL</span>
+        <!-- Píldora superior que refleja en tiempo real el estado de dataTransfer -->
+        <span class="badge-transfer" id="estadoTransfer">
+            e.dataTransfer.getData("textura") ➔ esperando arrastre...
+        </span>
+
+        <h1>Texturizador Interactivo</h1>
+        <p class="descripcion">
+            Arrastra cualquiera de las miniaturas de <code>.texturas</code> y suéltala sobre la <code>.zona</code> inferior para aplicar su imagen de fondo mediante la API nativa de <strong>Drag &amp; Drop</strong>.
+        </p>
+
+        <!-- Selector de texturas (estructura original del ejercicio con atributo draggable="true") -->
+        <div class="texturas">
+            <div class="textura1" draggable="true" title="Arrastra o haz clic en Textura 1"></div>
+            <div class="textura2" draggable="true" title="Arrastra o haz clic en Textura 2"></div>
+            <div class="textura3" draggable="true" title="Arrastra o haz clic en Textura 3"></div>
+            <div class="textura4" draggable="true" title="Arrastra o haz clic en Textura 4 (Hexagonal)"></div>
+            <div class="textura5" draggable="true" title="Arrastra o haz clic en Textura 5 (Carbono)"></div>
+            <div class="textura6" draggable="true" title="Arrastra o haz clic en Textura 6 (Ondas)"></div>
+            <div class="textura7" draggable="true" title="Arrastra o haz clic en Textura 7 (Circuito)"></div>
+            <div class="textura8" draggable="true" title="Arrastra o haz clic en Textura 8 (Mármol)"></div>
+        </div>
+
+        <!-- Zona receptora (Drop Zone original del ejercicio) -->
+        <div class="zona" data-mensaje="Arrastra y suelta una textura aquí"></div>
+
+        <!-- Barra inferior de acciones para reiniciar la zona de pruebas -->
+        <div class="acciones-zona">
+            <button type="button" class="btn-reset" id="btnResetZona">
+                ↺ Limpiar textura del lienzo
+            </button>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

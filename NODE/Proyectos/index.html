@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exhibición de Proyectos — Node.js | Curso Desarrollo Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968322.png" />
+    <style>
+        /* Variables globales de diseño oscuro Node.js */
+        :root {
+            --bg: #070a13;
+            --card: rgba(16, 24, 42, 0.85);
+            --border: rgba(255, 255, 255, 0.1);
+            --emerald: #10b981;
+            --cyan: #38bdf8;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* Barras de desplazamiento personalizadas en verde Node.js */
+        * { scrollbar-width: thin; scrollbar-color: rgba(16, 185, 129, 0.55) #070a13; }
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #070a13; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(16, 185, 129, 0.7), rgba(74, 222, 128, 0.65)); border-radius: 999px; border: 2px solid #070a13; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #10b981, #4ade80); }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', system-ui, sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .bg-glow {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-1 { background: var(--emerald); top: -140px; left: -140px; }
+        .glow-2 { background: var(--cyan); bottom: -140px; right: -140px; }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 20px 64px;
+            position: relative;
+            z-index: 1;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 34px;
+            padding: 12px 18px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            backdrop-filter: blur(12px);
+        }
+        .nav-badge {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--emerald);
+        }
+        .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn {
+            text-decoration: none;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn:hover { border-color: var(--emerald); color: var(--emerald); }
+        .btn-primary { background: var(--emerald); color: #04130d; border-color: var(--emerald); }
+        .btn-primary:hover { color: #04130d; filter: brightness(1.08); }
+        header { text-align: center; margin-bottom: 40px; }
+        .hero-badge {
+            display: inline-block;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        header h1 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            color: var(--muted);
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .count {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--emerald);
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.16);
+        }
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .card-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+        .card-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .card-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-top: 8px; }
+        .card-cta { color: var(--cyan); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+        .card-cta:hover { text-decoration: underline; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .chip {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: var(--cyan);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .cmd-box {
+            background: rgba(2, 6, 23, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            color: #6ee7b7;
+            line-height: 1.55;
+        }
+        .card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    </style>
+</head>
+<body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="container">
+        <nav class="topbar">
+            <span class="nav-badge">🟢 NODE.JS · EXHIBICIÓN DE PROYECTOS</span>
+            <div class="nav-actions">
+                <a class="btn" href="../Documentacion/index.html">📘 Documentación</a>
+                <a class="btn" href="../../index.html?filter=node">🟢 Módulos Node.js</a>
+                <a class="btn" href="../../index.html?filter=proyectos">🚀 Todos los Proyectos</a>
+                <a class="btn btn-primary" href="../../index.html">🏠 Portal Principal</a>
+            </div>
+        </nav>
+
+        <!-- Navegación directa entre los 4 exhibidores de proyectos del curso -->
+        <nav class="topbar" aria-label="Navegación entre exhibidores" style="margin-top:-20px;margin-bottom:30px;padding:9px 16px;">
+            <span class="nav-badge" style="color:var(--muted);">EXHIBIDORES:</span>
+            <div class="nav-actions">
+                <a class="btn" href="../../GIT%20y%20GITHUB/Proyectos/index.html">🔀 Git y GitHub</a>
+                <a class="btn" href="../../HTML%20y%20CSS/PROYECTOS/index.html">🎨 HTML y CSS</a>
+                <a class="btn" href="../../JAVASCRIPT/PROYECTOS/index.html">⬅ JavaScript</a>
+                <span class="btn btn-primary" style="cursor:default;">🟢 Node.js</span>
+            </div>
+        </nav>
+
+        <header>
+            <span class="hero-badge">BACKEND NATIVO · NODE:HTTP + FS + EVENTEMITTER + TESTING</span>
+            <h1>Exhibición de Proyectos Node.js</h1>
+            <p class="subtitle">
+                Proyecto integrador de backend construido sin frameworks externos: servidor HTTP nativo, persistencia JSON, bitácora de auditoría NDJSON, bus de eventos y pruebas automatizadas con <code>node:test</code>.
+            </p>
+        </header>
+
+        <section>
+            <h2 class="section-title">⚙️ Aplicaciones Backend &amp; Full Stack <span class="count">1</span></h2>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-title">📋 Gestor de Tareas</span>
+                            <span class="card-tag">Node Nativo</span>
+                        </div>
+                        <p class="card-desc">
+                            API REST con <code>node:http</code>, persistencia JSON, auditoría NDJSON, <code>EventEmitter</code> y pruebas unitarias con <code>node:test</code>.
+                        </p>
+                    </div>
+
+                    <div class="card-actions" style="justify-content:space-between;align-items:center;">
+                        <a class="card-cta" href="Tareas/public/index.html">Abrir demo →</a>
+                        <a class="card-cta" href="Tareas/Guia_Completa_Tareas_new.pdf" style="color:var(--emerald);">📄 Guía PDF</a>
+                        <p>Para usar la API y guardar en disco, ejecuta <code>npm run web</code> desde <code>NODE/Proyectos/Tareas</code> y abre <code>http://127.0.0.1:3000</code>.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+    <script>
+        // Marca el ámbito Node.js para respetar el filtro al navegar desde esta exhibición
+        try { sessionStorage.setItem('cursoProjectScope', 'node'); } catch (_) {}
+    </script>
+</body>
+</html>

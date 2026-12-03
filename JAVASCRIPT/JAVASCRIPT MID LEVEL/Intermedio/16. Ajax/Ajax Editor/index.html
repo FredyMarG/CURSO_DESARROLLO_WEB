@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
+    <meta charset="UTF-8" />
+    <!-- Ajuste responsivo al ancho real del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajax Editor (XMLHttpRequest & FormData) — Guía Interactiva | JS Mid Level</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../../../RESOURCES COURSE/plantilla/slides-engine.css" />
+    <script src="../../../../../RESOURCES COURSE/plantilla/slides-engine.js" defer></script>
+    <link rel="stylesheet" href="../../../../../RESOURCES COURSE/plantilla/course-polish.css" />
+    <script src="../../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
+</head>
+<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
+<body class="mode-presentation">
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge">AJAX · SIMULADOR XHR</span>
+            <div class="brand-title"><span>📡</span><span>Ajax Editor (XMLHttpRequest & FormData)</span></div>
+        </div>
+        <div class="nav-progress-container">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-label" id="slideIndicator">1 / 14</div>
+        </div>
+        <div class="nav-actions">
+            <a class="nav-btn" href="../index.html">⬅ <span class="btn-text">Ajax</span></a>
+            <a class="nav-btn" href="../../../../../index.html">🏠 <span class="btn-text">Portal</span></a>
+            <button class="nav-btn" id="btnGoLab">🧪 <span class="btn-text">Lab</span></button>
+            <button class="nav-btn" id="btnToggleMode"><span id="modeIcon">📑</span> <span class="btn-text" id="modeText">Modo Guía</span></button>
+            <button class="nav-btn" id="btnToggleSound"><span id="soundIcon">🔊</span></button>
+            <button class="nav-btn" id="btnOverview">▦</button>
+            <button class="nav-btn" id="btnFullscreen">⛶</button>
+        </div>
+    </header>
+
+    <main class="presentation-wrapper">
+        <section class="slide active" data-slide="1" data-title="Inicio: Ajax Editor (XMLHttpRequest & FormData)">
+            <div class="hero-slide">
+                <div class="hero-badges"><span class="badge badge-cyan">XMLHttpRequest</span><span class="badge badge-cyan">readyState 0-4</span><span class="badge badge-cyan">onload</span><span class="badge badge-cyan">FormData</span></div>
+                <h1 class="hero-title">Ajax:<br /><span class="gradient-text">Ajax Editor (XMLHttpRequest & FormData)</span></h1>
+                <p class="hero-subtitle">Domina el ciclo de vida completo de XMLHttpRequest, escucha de eventos clásica vs moderna y envío de formularios con FormData.</p>
+                <div class="hero-grid">
+                    <div class="hero-card" data-jump="2"><div class="hero-card-icon">🧠</div><h3>1. Fundamentos</h3><p>Concepto, flujo y analogía clara.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">📐</div><h3>2. Sintaxis y API</h3><p>Métodos clave y ejemplos reales.</p></div>
+                    <div class="hero-card" data-jump="11"><div class="hero-card-icon">🎛️</div><h3>3. Simulador</h3><p>Práctica interactiva en tiempo real.</p></div>
+                    <div class="hero-card" data-jump="13"><div class="hero-card-icon">🧪</div><h3>4. Laboratorio</h3><p>Edita y ejecuta código en vivo.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="2" data-title="¿Qué es AJAX y XMLHttpRequest?">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · FUNDAMENTOS</span><h2 class="slide-title">¿Qué es AJAX y XMLHttpRequest?</h2></div>
+            <div class="glass-card"><p style="line-height:1.65;margin-bottom:12px;"><strong>AJAX</strong> permite intercambiar datos con el servidor en segundo plano sin recargar la página completa usando <code>XMLHttpRequest</code>.</p>
+      <ul class="styled-list">
+        <li><strong>Asincronía real:</strong> la interfaz sigue respondiendo mientras la red procesa la petición.</li>
+        <li><strong>Estados <code>readyState</code>:</strong> avanza de <code>0 (UNSENT)</code> hasta <code>4 (DONE)</code>.</li>
+        <li><strong><code>FormData</code>:</strong> empaqueta campos de formulario automáticamente sin serializar JSON manual.</li>
+      </ul></div>
+            <div class="callout callout-analogy" style="margin-top:16px;"><strong>📬 Analogía del mensajero:</strong> Creas al mensajero (<code>new XMLHttpRequest()</code>), defines la ruta (<code>open</code>), dejas instrucciones (<code>onload</code>) y lo envías (<code>send</code>).</div>
+        </section>
+
+        <section class="slide" data-slide="3" data-title="Sintaxis Moderna vs Clásica">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · SINTAXIS Y PROPIEDADES</span><h2 class="slide-title">Sintaxis Moderna vs Clásica</h2></div>
+            <div class="glass-card"><pre class="code-block"><code>const xhr = new XMLHttpRequest();
+xhr.open(&#x27;GET&#x27;, &#x27;/api/usuarios&#x27;);
+xhr.onload = () =&gt; {
+  if (xhr.status === 200) console.log(JSON.parse(xhr.responseText));
+};
+xhr.send();</code></pre></div>
+            <div class="glass-card" style="margin-top:16px;">
+                <table class="compare-table">
+                    <thead><tr><th>Elemento / API</th><th>Descripción</th></tr></thead>
+                    <tbody><tr><td><code>xhr.open(metodo, url)</code></td><td>Configura el verbo HTTP y endpoint</td></tr><tr><td><code>xhr.onload</code></td><td>Se dispara al completar la transferencia (<code>readyState === 4</code>)</td></tr><tr><td><code>xhr.status</code></td><td>Código HTTP de respuesta (200, 201, 404...)</td></tr><tr><td><code>new FormData(form)</code></td><td>Serializa automáticamente campos y archivos de un formulario</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="4" data-title="Buenas Prácticas">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · BUENAS PRÁCTICAS</span><h2 class="slide-title">Consejos y Errores Comunes</h2></div>
+            <div class="callout callout-tip"><strong>✅ Regla de oro con FormData:</strong> Nunca configures manualmente el header <code>Content-Type</code> cuando envíes un <code>FormData</code>; el navegador añade el boundary automáticamente.</div>
+            <div class="callout callout-warn" style="margin-top:14px;"><strong>⚠️ Servidor local obligatorio:</strong> Las peticiones AJAX fallarán por CORS si abres el HTML con <code>file:///</code>; usa Live Server o XAMPP.</div>
+        </section>
+
+        
+    <!-- Diapositiva 5: XMLHttpRequest vs Fetch: evolución histórica -->
+    <section class="slide" data-slide="5" data-title="XMLHttpRequest vs Fetch: evolución histórica">
+      <div class="slide-header">
+        <span class="eyebrow">Contexto</span>
+        <h2>XMLHttpRequest vs Fetch: evolución histórica</h2>
+      </div>
+      <p><code>XMLHttpRequest</code> (XHR) introdujo las peticiones asíncronas sin recargar la página (AJAX) usando callbacks basados en eventos.</p>
+      <p style="margin-top:10px">Aunque hoy preferimos <code>fetch()</code> basado en Promesas, XHR sigue siendo relevante para monitorear <strong>progreso de subida</strong> (<code>xhr.upload.onprogress</code>) y mantener código legado.</p>
+    </section>
+
+    <!-- Diapositiva 6: Los 5 estados de readyState -->
+    <section class="slide" data-slide="6" data-title="Los 5 estados de readyState">
+      <div class="slide-header">
+        <span class="eyebrow">Ciclo de vida XHR</span>
+        <h2>Los 5 estados de readyState</h2>
+      </div>
+      <p>Cada cambio de fase dispara <code>readystatechange</code> con un valor numérico del 0 al 4:</p>
+      <ul class="bullet-list" style="margin-top:12px">
+        <li><code>0 (UNSENT)</code>: Objeto creado, aún sin <code>open()</code>.</li>
+        <li><code>1 (OPENED)</code>: Se llamó a <code>open()</code>.</li>
+        <li><code>2 (HEADERS_RECEIVED)</code>: Llegaron cabeceras y código HTTP.</li>
+        <li><code>3 (LOADING)</code>: Descargando cuerpo de la respuesta.</li>
+        <li><code>4 (DONE)</code>: Operación completada (éxito o error HTTP).</li>
+      </ul>
+    </section>
+
+    <!-- Diapositiva 7: Códigos HTTP y responseType -->
+    <section class="slide" data-slide="7" data-title="Códigos HTTP y responseType">
+      <div class="slide-header">
+        <span class="eyebrow">Lectura segura</span>
+        <h2>Códigos HTTP y responseType</h2>
+      </div>
+      <p>Que <code>readyState === 4</code> sea verdadero no significa éxito: siempre valida <code>xhr.status >= 200 && xhr.status < 300</code>.</p>
+      <pre class="code-box">const xhr = new XMLHttpRequest();
+xhr.responseType = 'json'; // Parsea automáticamente si es JSON válido
+xhr.onload = () => {
+  if (xhr.status === 200) render(xhr.response);
+};</pre>
+    </section>
+
+    <!-- Diapositiva 8: Envío de datos POST y Cabeceras -->
+    <section class="slide" data-slide="8" data-title="Envío de datos POST y Cabeceras">
+      <div class="slide-header">
+        <span class="eyebrow">Peticiones de escritura</span>
+        <h2>Envío de datos POST y Cabeceras</h2>
+      </div>
+      <p>Al enviar JSON con XHR debes configurar la cabecera <code>Content-Type</code> después de <code>open()</code> y antes de <code>send()</code>:</p>
+      <pre class="code-box">xhr.open('POST', '/api/usuarios');
+xhr.setRequestHeader('Content-Type', 'application/json');
+xhr.send(JSON.stringify({ nombre: 'Ana', rol: 'dev' }));</pre>
+    </section>
+
+    <!-- Diapositiva 9: Progreso de subida, timeout y abort() -->
+    <section class="slide" data-slide="9" data-title="Progreso de subida, timeout y abort()">
+      <div class="slide-header">
+        <span class="eyebrow">Control de red</span>
+        <h2>Progreso de subida, timeout y abort()</h2>
+      </div>
+      <ul class="bullet-list">
+        <li><code>xhr.timeout = 5000</code> corta la petición si supera 5 segundos y dispara <code>ontimeout</code>.</li>
+        <li><code>xhr.abort()</code> cancela una descarga en curso si el usuario cambia de vista.</li>
+        <li><code>xhr.upload.onprogress</code> entrega <code>e.loaded</code> y <code>e.total</code> para barras de carga reales.</li>
+      </ul>
+    </section>
+
+    <!-- Diapositiva 10: CORS y errores de red -->
+    <section class="slide" data-slide="10" data-title="CORS y errores de red">
+      <div class="slide-header">
+        <span class="eyebrow">Diagnóstico</span>
+        <h2>CORS y errores de red</h2>
+      </div>
+      <p>El evento <code>xhr.onerror</code> solo se dispara ante fallos de red (sin internet, DNS caído o bloqueo <strong>CORS</strong>), nunca ante un <code>404</code> o <code>500</code> del servidor.</p>
+      <div class="callout-info" style="margin-top:12px">
+        Si ves status <code>0</code> en consola junto a un error de origen cruzado, el servidor destino no envió la cabecera <code>Access-Control-Allow-Origin</code>.
+      </div>
+    </section>
+
+    <section class="slide" data-slide="11" data-lab="true" data-title="Simulador Completo AJAX & FormData">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · SIMULADOR INTERACTIVO</span><h2 class="slide-title">🎛️ Simulador Completo AJAX & FormData</h2></div>
+            <nav class="tabs-nav"> <!-- Barra de navegación para alternar entre las pestañas del simulador -->
+            <button class="tab-btn active" id="tabReadyState" data-target="readystate-tab">Ciclo readyState &amp; Eventos</button> <!-- Botón para activar la pestaña del ciclo de vida y eventos XHR -->
+            <button class="tab-btn" id="tabFormData" data-target="formdata-tab">ActiveXObject &amp; FormData</button> <!-- Botón para activar la pestaña de compatibilidad histórica y FormData -->
+        </nav> <!-- Cierre de la barra de navegación de pestañas -->
+
+        <section class="info-card"> <!-- Sección de tarjeta principal que envuelve el simulador y las explicaciones -->
+            <div class="status-badge">Laboratorio AJAX Activo</div> <!-- Insignia superior que indica el estado operativo del simulador -->
+
+            <!-- Etiqueta Informativa de Servidor Local XAMPP -->
+            <label class="xampp-info-label"> <!-- Etiqueta interactiva informativa para recordar la ruta de trabajo en el servidor local -->
+                <span class="xampp-icon">📁</span> <!-- Icono de carpeta de archivos para representar el directorio del servidor local -->
+                <div class="xampp-content"> <!-- Contenedor de los textos informativos de la etiqueta -->
+                    <span class="xampp-title">Servidor Local XAMPP Requerido</span> <!-- Título distintivo de la etiqueta informativa -->
+                    <span class="xampp-text">Revisar en <strong>XAMPP</strong> <code>htdocs</code> la carpeta <code>codigo</code> para los archivos del backend</span> <!-- Texto explicativo con la ruta de la carpeta de código en htdocs -->
+                </div> <!-- Cierre del contenedor de textos -->
+            </label> <!-- Cierre de la etiqueta informativa de XAMPP -->
+
+            <!-- Pestaña 1: Ciclo readyState & Eventos XHR -->
+            <div id="readystate-tab" class="tab-content"> <!-- Contenedor de la pestaña del ciclo de vida y eventos de XMLHttpRequest -->
+                <h2>¿Qué es AJAX y cómo funciona XMLHttpRequest?</h2> <!-- Título explicativo de la primera sección conceptual -->
+                <p><strong>AJAX</strong> (<em>Asynchronous JavaScript And XML</em>) es un conjunto de técnicas de desarrollo web que permite a las aplicaciones solicitar o enviar datos a un servidor en segundo plano y actualizar secciones específicas del DOM <strong>sin necesidad de recargar la página completa</strong>.</p> <!-- Párrafo sobre el concepto y utilidad de AJAX -->
+                <p>El corazón tradicional de AJAX es el objeto <code>XMLHttpRequest</code> (XHR). Al instanciarlo, este objeto pasa por <strong>5 estados progresivos</strong> representados por la propiedad <code>readyState</code> (desde <code>0</code> hasta <code>4</code>). En los inicios de la web se capturaba el evento <code>onreadystatechange</code> evaluando si se alcanzaba el estado final <code>4 (DONE)</code>, mientras que los estándares modernos permiten usar el evento directo <code>onload</code>.</p> <!-- Explicación del funcionamiento de XHR y sus eventos -->
+
+                <!-- Analogía Didáctica del Mensajero de Correspondencia -->
+                <div class="messenger-box"> <!-- Tarjeta destacada con la analogía del mensajero para afianzar el concepto -->
+                    <div class="messenger-icon">📬</div> <!-- Icono de buzón y correspondencia -->
+                    <div class="messenger-content"> <!-- Contenedor de los textos de la analogía -->
+                        <h3>La Analogía del Mensajero de Oficina</h3> <!-- Título de la analogía didáctica -->
+                        <p>Creas al mensajero (<code>new XMLHttpRequest()</code>), le indicas a dónde ir y qué traer (<code>xhr.open()</code>), dejas una nota en tu puerta con instrucciones para cuando él vuelva (<code>xhr.onload</code>), y le ordenas salir a la calle (<code>xhr.send()</code>). Mientras él viaja tú sigues trabajando en tu computadora sin pausar tu actividad (<strong>Asincronía</strong>).</p> <!-- Descripción paso a paso de la analogía -->
+                    </div> <!-- Cierre del contenido de la analogía -->
+                </div> <!-- Cierre de la tarjeta del mensajero -->
+
+                <div class="spam-alert"> <!-- Cuadro de advertencia técnica sobre entornos locales y errores de CORS -->
+                    <span>⚠️</span> <!-- Icono de advertencia de seguridad -->
+                    <p><strong>Requisito de Servidor Local:</strong> Las peticiones AJAX fallarán por políticas de seguridad (CORS) si abres este archivo con doble clic directo (<code>file:///C:/...</code>). Debes utilizar un servidor local como <strong>Live Server</strong> en VS Code o <code>http-server</code> en Node.js.</p> <!-- Explicación sobre la necesidad de usar un servidor local -->
+                </div> <!-- Cierre del cuadro de alerta informativa -->
+
+                <div class="demo-panel"> <!-- Panel interactivo con controles de configuración para probar peticiones AJAX -->
+                    <div class="controls-row"> <!-- Fila contenedora para organizar los selectores de control en paralelo -->
+                        <div class="control-group"> <!-- Grupo de control para configurar la petición y endpoint -->
+                            <label for="ajaxEndpointSelect">Petición / Endpoint a Probar</label> <!-- Etiqueta descriptiva del selector de endpoint -->
+                            <select id="ajaxEndpointSelect" class="form-select"> <!-- Lista desplegable con endpoints y métodos simulados -->
+                                <option value="get-users" selected>GET /api/usuarios (Lista - Responde 200 OK)</option> <!-- Petición GET para colección general -->
+                                <option value="get-user-1">GET /api/usuarios/1 (Detalle - Responde 200 OK)</option> <!-- Petición GET para recurso individual -->
+                                <option value="post-json">POST /api/usuarios (JSON Body - Responde 201 Created)</option> <!-- Petición POST con cabecera Content-Type JSON -->
+                                <option value="get-error">GET /api/recurso-inexistente (Error 404 Not Found)</option> <!-- Petición que fuerza código de error 404 -->
+                            </select> <!-- Cierre del selector de endpoint -->
+                        </div> <!-- Cierre del grupo de endpoint -->
+
+                        <div class="control-group"> <!-- Grupo de control para elegir la técnica de escucha del evento -->
+                            <label for="eventSelect">Técnica de Escucha</label> <!-- Etiqueta descriptiva del método de escucha de eventos -->
+                            <select id="eventSelect" class="form-select"> <!-- Lista desplegable con eventos clásico y moderno -->
+                                <option value="onload" selected>xhr.onload (XHR Nivel 2 Moderno)</option> <!-- Opción moderna que dispara solo al terminar -->
+                                <option value="onreadystatechange">xhr.onreadystatechange (Forma Clásica: readyState 4)</option> <!-- Opción clásica que monitorea cada estado -->
+                            </select> <!-- Cierre del selector de evento -->
+                        </div> <!-- Cierre del grupo de evento -->
+
+                        <div class="control-group"> <!-- Grupo de control para configurar la latencia simulada -->
+                            <label for="ajaxDelaySelect">Latencia de Red (ms)</label> <!-- Etiqueta descriptiva del retardo de conexión -->
+                            <select id="ajaxDelaySelect" class="form-select"> <!-- Lista desplegable con velocidades de simulación -->
+                                <option value="500">500 ms (Rápida)</option> <!-- Latencia baja -->
+                                <option value="1500" selected>1500 ms (Estándar)</option> <!-- Latencia media típica -->
+                                <option value="3000">3000 ms (Lenta / Conexión Móvil)</option> <!-- Latencia alta para apreciar las fases -->
+                            </select> <!-- Cierre del selector de latencia -->
+                        </div> <!-- Cierre del grupo de latencia -->
+                    </div> <!-- Cierre de la fila de controles -->
+
+                    <button class="btn" id="sendAjaxBtn">Enviar Petición AJAX 📡</button> <!-- Botón interactivo para disparar la petición XMLHttpRequest -->
+
+                    <div class="promise-visualizer"> <!-- Monitor visual de progreso y estado del tráfico AJAX -->
+                        <div class="visualizer-header">Monitor de Comunicación XMLHttpRequest</div> <!-- Título del monitor visual de red -->
+                        <div class="promise-status-row"> <!-- Fila que alinea el indicador circular con el texto de estado -->
+                            <div id="promiseIndicator" class="promise-indicator state-idle"></div> <!-- Círculo indicador de estado dinámico (idle, pending, fulfilled, rejected) -->
+                            <span id="promiseStateText" class="state-idle-text">En espera de emitir llamada AJAX...</span> <!-- Texto descriptivo del estado actual -->
+                        </div> <!-- Cierre de la fila de estado -->
+                        <div class="progress-bar-container"> <!-- Carril de fondo para la barra de carga de transferencia -->
+                            <div id="progressBar" class="progress-bar"></div> <!-- Barra interna de progreso que muestra el avance en tiempo real -->
+                        </div> <!-- Cierre del contenedor de la barra de progreso -->
+                    </div> <!-- Cierre del monitor de comunicación -->
+
+                    <div class="output-box"> <!-- Caja contenedora de la respuesta recibida mediante AJAX -->
+                        <p id="result">Presiona "Enviar Petición AJAX" para consultar el recurso...</p> <!-- Texto principal con la respuesta del servidor o mensaje de error -->
+                        <p id="demoNote">Estado XHR: Inactivo | readyState: 0 (UNSENT)</p> <!-- Nota secundaria con el código de estado y readyState -->
+                    </div> <!-- Cierre de la caja de respuestas -->
+
+                    <!-- Visualizador de Pasos (Timeline de las 5 Fases de readyState) -->
+                    <div class="steps-timeline"> <!-- Contenedor de la línea de tiempo vertical para mostrar las transiciones de readyState -->
+                        <!-- Paso 1: UNSENT y OPENED -->
+                        <div class="timeline-step" id="step1"> <!-- Componente contenedor del paso 1 -->
+                            <div class="step-indicator-wrapper"> <!-- Envoltorio del círculo indicador y la línea vertical -->
+                                <div class="step-circle state-idle" id="step1Circle">1</div> <!-- Círculo con el número 1 indicando la apertura -->
+                                <div class="step-line"></div> <!-- Línea vertical conectora hacia el paso 2 -->
+                            </div> <!-- Cierre del envoltorio -->
+                            <div class="step-info"> <!-- Bloque informativo con la descripción del paso 1 -->
+                                <div class="step-title">readyState 1: OPENED (xhr.open)</div> <!-- Título del paso mostrando el método de inicialización -->
+                                <div class="step-desc">Se instancia el objeto (estado 0: UNSENT) y se llama a xhr.open() indicando método y endpoint (estado 1).</div> <!-- Explicación detallada de la fase OPENED -->
+                                <div class="step-status-text state-idle-text" id="step1Status">En espera...</div> <!-- Estado en tiempo real del primer paso -->
+                            </div> <!-- Cierre de la información del paso 1 -->
+                        </div> <!-- Cierre del componente paso 1 -->
+
+                        <!-- Paso 2: HEADERS_RECEIVED & LOADING -->
+                        <div class="timeline-step" id="step2"> <!-- Componente contenedor del paso 2 -->
+                            <div class="step-indicator-wrapper"> <!-- Envoltorio del círculo indicador y la línea vertical -->
+                                <div class="step-circle state-idle" id="step2Circle">2</div> <!-- Círculo con el número 2 indicando el envío y descarga -->
+                                <div class="step-line"></div> <!-- Línea vertical conectora hacia el paso 3 -->
+                            </div> <!-- Cierre del envoltorio -->
+                            <div class="step-info"> <!-- Bloque informativo con la descripción del paso 2 -->
+                                <div class="step-title">readyState 2 y 3: HEADERS_RECEIVED &amp; LOADING (xhr.send)</div> <!-- Título del paso mostrando la transmisión física -->
+                                <div class="step-desc">El mensaje se envía a la red (send). Se reciben las cabeceras HTTP del servidor (estado 2) y se descarga el paquete (estado 3).</div> <!-- Explicación de los estados 2 y 3 -->
+                                <div class="step-status-text state-idle-text" id="step2Status">En espera...</div> <!-- Estado en tiempo real del segundo paso -->
+                            </div> <!-- Cierre de la información del paso 2 -->
+                        </div> <!-- Cierre del componente paso 2 -->
+
+                        <!-- Paso 3: DONE -->
+                        <div class="timeline-step" id="step3"> <!-- Componente contenedor del paso 3 -->
+                            <div class="step-indicator-wrapper"> <!-- Envoltorio del círculo del paso 3 (sin línea descendente) -->
+                                <div class="step-circle state-idle" id="step3Circle">3</div> <!-- Círculo con el número 3 indicando la culminación -->
+                            </div> <!-- Cierre del envoltorio -->
+                            <div class="step-info"> <!-- Bloque informativo con la descripción del paso 3 -->
+                                <div class="step-title">readyState 4: DONE (xhr.status 200/201 &amp; responseText)</div> <!-- Título del paso mostrando la finalización de la petición -->
+                                <div class="step-desc">Operación completada al 100%. Los datos están listos en xhr.responseText y el evento onload o onreadystatechange se ejecuta.</div> <!-- Explicación del estado DONE -->
+                                <div class="step-status-text state-idle-text" id="step3Status">En espera...</div> <!-- Estado en tiempo real del tercer paso -->
+                            </div> <!-- Cierre de la información del paso 3 -->
+                        </div> <!-- Cierre del componente paso 3 -->
+                    </div> <!-- Cierre de la línea de tiempo de pasos -->
+                </div> <!-- Cierre del panel de demostración interactiva -->
+
+                <div class="code-preview"> <!-- Contenedor de visualización de código para comparar las dos formas de captura -->
+                    <div class="code-header">Comparativa técnica: onreadystatechange (Clásica) vs onload (Moderna):</div> <!-- Cabecera del bloque de código -->
+                    <pre><code id="codeBlock">// 1. FORMA CLÁSICA (Histórica con readyState):
+const xhrAntiguo = new XMLHttpRequest();
+xhrAntiguo.open("GET", "/api/usuarios", true);
+xhrAntiguo.onreadystatechange = function() {
+    // Es obligatorio evaluar manualmente si se alcanzó el estado final 4
+    if (xhrAntiguo.readyState === 4 && xhrAntiguo.status === 200) {
+        const datos = JSON.parse(xhrAntiguo.responseText);
+        console.log("Datos recibidos:", datos);
+    }
+};
+xhrAntiguo.send();
+
+// 2. FORMA MODERNA (XHR Nivel 2 con onload):
+const xhrModerno = new XMLHttpRequest();
+xhrModerno.open("GET", "/api/usuarios");
+// onload solo se dispara automáticamente cuando la operación ya culminó (estado DONE)
+xhrModerno.onload = function() {
+    if (xhrModerno.status === 200) {
+        console.log("Respuesta lista:", JSON.parse(xhrModerno.responseText));
+    }
+};
+xhrModerno.send();</code></pre> <!-- Bloque preformateado de código JavaScript formativo -->
+                </div> <!-- Cierre del contenedor de vista previa de código -->
+            </div> <!-- Cierre de la Pestaña 1 -->
+
+            <!-- Pestaña 2: ActiveXObject & FormData -->
+            <div id="formdata-tab" class="tab-content hidden"> <!-- Contenedor de la pestaña de compatibilidad histórica y FormData -->
+                <h2>Compatibilidad Histórica (ActiveXObject) y Formularios (FormData)</h2> <!-- Título descriptivo de la segunda pestaña -->
+                <p>En los inicios de los años 2000, la técnica AJAX fue inventada por Microsoft e introducida en Internet Explorer 5 a través de un control propietario llamado <code>ActiveXObject("Microsoft.XMLHTTP")</code>. Para que una página funcionara en cualquier navegador antiguo, era obligatorio usar una condición de detección cruzada:</p> <!-- Explicación histórica del origen de AJAX en Internet Explorer -->
+
+                <div class="code-preview" style="margin-bottom: 1.5rem;"> <!-- Bloque de código con la detección histórica de ActiveXObject -->
+                    <div class="code-header">Detección universal de compatibilidad histórica:</div> <!-- Cabecera del bloque -->
+                    <pre><code>// Patrón canónico de compatibilidad multiplataforma de principios de los 2000:
+var xhr;
+if (window.XMLHttpRequest) {
+    xhr = new XMLHttpRequest(); // Navegadores estándar (Mozilla, Safari, Chrome, IE7+)
+} else {
+    xhr = new ActiveXObject("Microsoft.XMLHTTP"); // Internet Explorer 5 y 6
+}</code></pre> <!-- Código JavaScript de compatibilidad histórica -->
+                </div> <!-- Cierre del bloque de código -->
+
+                <h2>Envío de Formularios Dinámicos con FormData</h2> <!-- Subtítulo para la sección de FormData -->
+                <p>Construir cadenas JSON manualmente al enviar formularios con muchos campos puede ser propenso a errores. El objeto nativo <code>FormData</code> compila automáticamente los campos en pares clave-valor (formato <code>multipart/form-data</code>).</p> <!-- Párrafo sobre la utilidad de FormData -->
+
+                <div class="spam-alert"> <!-- Cuadro de consejo de oro técnico para desarrolladores -->
+                    <span>⭐</span> <!-- Icono de estrella dorada -->
+                    <p><strong>Regla de Oro:</strong> Al enviar un objeto <code>FormData</code> con <code>xhr.send(formData)</code>, <strong>NUNCA</strong> debes configurar manualmente la cabecera <code>Content-Type</code>. El navegador la calcula automáticamente junto con el delimitador (<em>boundary</em>) del paquete.</p> <!-- Consejo técnico sobre Content-Type en FormData -->
+                </div> <!-- Cierre del cuadro de alerta informativa -->
+
+                <!-- Formulario Simulado con FormData -->
+                <div class="demo-panel"> <!-- Panel de demostración interactiva con formulario dinámico -->
+                    <div class="db-title">Formulario de Registro Asíncrono (Sin recarga de pantalla)</div> <!-- Título del formulario interactivo -->
+                    
+                    <form id="ajaxForm" onsubmit="return false;"> <!-- Elemento formulario con envío bloqueado para gestionar por AJAX -->
+                        <div class="form-row"> <!-- Fila de campos de formulario -->
+                            <div class="control-group"> <!-- Grupo de control para el nombre del usuario -->
+                                <label for="inputNombre">Nombre Completo</label> <!-- Etiqueta descriptiva del nombre -->
+                                <input type="text" id="inputNombre" class="form-input" placeholder="Ej: Diana Prince" value="Diana Prince"> <!-- Campo de entrada de texto -->
+                            </div> <!-- Cierre del grupo de nombre -->
+
+                            <div class="control-group"> <!-- Grupo de control para el correo del usuario -->
+                                <label for="inputCorreo">Correo Electrónico</label> <!-- Etiqueta descriptiva del correo -->
+                                <input type="email" id="inputCorreo" class="form-input" placeholder="diana@correo.com" value="diana@correo.com"> <!-- Campo de entrada de email -->
+                            </div> <!-- Cierre del grupo de correo -->
+                        </div> <!-- Cierre de la fila de campos -->
+
+                        <div class="form-row"> <!-- Segunda fila de controles del formulario -->
+                            <div class="control-group"> <!-- Grupo de control para el rol profesional -->
+                                <label for="inputRol">Especialidad / Perfil</label> <!-- Etiqueta descriptiva de la especialidad -->
+                                <select id="inputRol" class="form-select"> <!-- Lista desplegable de perfiles disponibles -->
+                                    <option value="Arquitecta de Software" selected>Arquitecta de Software</option> <!-- Opción 1 -->
+                                    <option value="Desarrolladora Fullstack">Desarrolladora Fullstack</option> <!-- Opción 2 -->
+                                    <option value="Ingeniera DevOps">Ingeniera DevOps</option> <!-- Opción 3 -->
+                                </select> <!-- Cierre del selector de perfil -->
+                            </div> <!-- Cierre del grupo de perfil -->
+                        </div> <!-- Cierre de la segunda fila -->
+
+                        <button class="btn" id="sendFormDataBtn" style="margin-top: 0.5rem;">Enviar con FormData y POST 📤</button> <!-- Botón para emitir el formulario dinámico -->
+                    </form> <!-- Cierre del formulario -->
+
+                    <!-- Base de Datos en Memoria que se Actualiza en Tiempo Real -->
+                    <div class="db-section" style="margin-top: 1.5rem;"> <!-- Sección para visualizar los registros del servidor remoto -->
+                        <div class="db-title">Base de Datos del Servidor (Se actualiza en vivo con AJAX sin refrescar)</div> <!-- Título explicativo de la tabla de datos -->
+                        <div class="db-container"> <!-- Contenedor con borde y fondo oscuro para la tabla -->
+                            <table class="db-table"> <!-- Estructura de tabla para mostrar registros del servidor -->
+                                <thead> <!-- Cabecera de columnas de la tabla -->
+                                    <tr> <!-- Fila de la cabecera -->
+                                        <th>ID</th> <!-- Columna del identificador numérico de cada registro -->
+                                        <th>Nombre</th> <!-- Columna del nombre del usuario -->
+                                        <th>Correo</th> <!-- Columna del correo de contacto -->
+                                        <th>Especialidad</th> <!-- Columna con el rol o profesión -->
+                                    </tr> <!-- Cierre de la fila de cabecera -->
+                                </thead> <!-- Cierre de la cabecera de la tabla -->
+                                <tbody id="ajaxDbTableBody"> <!-- Cuerpo de la tabla que contiene los registros que se llenan en tiempo real -->
+                                    <tr id="ajax-row-0"> <!-- Registro inicial 0 -->
+                                        <td>0</td> <!-- Celda de ID 0 -->
+                                        <td>Fredy</td> <!-- Celda de nombre Fredy -->
+                                        <td>fredy@correo.com</td> <!-- Celda de correo -->
+                                        <td>Desarrollador Web</td> <!-- Celda de especialidad -->
+                                    </tr> <!-- Cierre de fila 0 -->
+                                    <tr id="ajax-row-1"> <!-- Registro inicial 1 -->
+                                        <td>1</td> <!-- Celda de ID 1 -->
+                                        <td>Ana</td> <!-- Celda de nombre Ana -->
+                                        <td>ana@correo.com</td> <!-- Celda de correo -->
+                                        <td>Arquitecta Cloud</td> <!-- Celda de especialidad -->
+                                    </tr> <!-- Cierre de fila 1 -->
+                                </tbody> <!-- Cierre del cuerpo de la tabla -->
+                            </table> <!-- Cierre de la tabla de registros -->
+                        </div> <!-- Cierre del contenedor de la tabla -->
+                    </div> <!-- Cierre de la sección de base de datos -->
+
+                    <div class="output-box"> <!-- Caja contenedora de la respuesta del envío con FormData -->
+                        <p id="formResult">Diligencia los campos y presiona "Enviar con FormData" para actualizar la tabla...</p> <!-- Texto principal con el resultado del envío -->
+                        <p id="formDemoNote">Formulario: Listo | Petición AJAX pendiente</p> <!-- Nota secundaria con el diagnóstico del envío -->
+                    </div> <!-- Cierre de la caja de resultados -->
+
+                    <!-- Consola Terminal Virtual de AJAX (XHR Inspector) -->
+                    <div class="virtual-terminal"> <!-- Contenedor con diseño de consola terminal para inspeccionar los logs de AJAX -->
+                        <div class="terminal-header"> <!-- Cabecera de la ventana de la terminal con controles de estilo moderno -->
+                            <div class="terminal-dots"> <!-- Contenedor para los círculos de control de la ventana -->
+                                <div class="terminal-dot dot-close"></div> <!-- Botón circular rojo (cerrar ventana) -->
+                                <div class="terminal-dot dot-min"></div> <!-- Botón circular amarillo (minimizar ventana) -->
+                                <div class="terminal-dot dot-max"></div> <!-- Botón circular verde (maximizar ventana) -->
+                            </div> <!-- Cierre de los círculos de control -->
+                            <div class="terminal-title">CONSOLA AJAX — XHR &amp; FORMDATA INSPECTOR</div> <!-- Título central de la consola de inspección de AJAX -->
+                        </div> <!-- Cierre de la cabecera de la terminal -->
+                        <div class="terminal-body" id="ajaxTerminal"> <!-- Cuerpo de la terminal con soporte de desplazamiento para mostrar logs de red -->
+                            <div class="terminal-line info"><span class="terminal-prompt">&gt;</span>[AJAX Engine] Monitor de tráfico XHR inicializado. Listo para registrar eventos.</div> <!-- Mensaje inicial informando que el motor está preparado -->
+                        </div> <!-- Cierre del cuerpo de la terminal -->
+                    </div> <!-- Cierre de la consola terminal virtual -->
+                </div> <!-- Cierre del panel de demostración de FormData -->
+            </div> <!-- Cierre de la Pestaña 2 -->
+        </section> <!-- Cierre de la sección de tarjeta principal -->
+    
+        </section>
+
+        <section class="slide" data-slide="12" data-title="Quiz: Ajax Editor (XMLHttpRequest & FormData)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
+            <div class="quiz-container">
+                <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 2 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
+                
+                <div class="quiz-question" data-answer="c" data-ok="Correcto: readyState === 4 significa DONE." data-err="El estado final completado es 4 (DONE).">
+                    <div class="quiz-q-title">1. ¿Qué valor de <code>readyState</code> indica que la petición AJAX ha finalizado?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">1 (OPENED)</button>
+                        <button class="quiz-option" data-opt="b">2 (HEADERS_RECEIVED)</button>
+                        <button class="quiz-option" data-opt="c">4 (DONE)</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Exacto: el navegador genera multipart/form-data con su boundary exacto." data-err="El navegador necesita calcular el boundary de multipart/form-data.">
+                    <div class="quiz-q-title">2. ¿Por qué NO debes fijar Content-Type manualmente al enviar FormData?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-opt="a">Porque el navegador calcula el boundary automáticamente</button>
+                        <button class="quiz-option" data-opt="b">Porque FormData solo funciona con GET</button>
+                        <button class="quiz-option" data-opt="c">Porque XMLHttpRequest lo prohíbe en HTTP</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="13" data-lab="true" data-title="Laboratorio: Ajax Editor (XMLHttpRequest & FormData)">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 13 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio JS en Vivo</h2></div>
+            <div class="lab-panel">
+                <div class="lab-presets"><button class="preset-btn active" data-code="&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const xhr = new XMLHttpRequest();
+  document.getElementById(&#x27;out&#x27;).textContent = &#x27;Instancia XHR creada. readyState inicial: &#x27; + xhr.readyState;
+&lt;/script&gt;">Ejemplo en Vivo</button></div>
+                <div class="lab-split">
+                    <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
+                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:12px;&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  const xhr = new XMLHttpRequest();
+  document.getElementById(&#x27;out&#x27;).textContent = &#x27;Instancia XHR creada. readyState inicial: &#x27; + xhr.readyState;
+&lt;/script&gt;</textarea>
+                    <!-- title describe el iframe para accesibilidad -->
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="14" data-title="Recursos y Navegación">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 14 · RECURSOS DEL MÓDULO</span><h2 class="slide-title">📂 Continúa Aprendiendo</h2></div>
+            <div class="glass-card"><div class="files-grid">
+                <a class="file-card" href="../index.html"><span class="file-name">⬅ Volver al Módulo Ajax</span><span class="file-path">../index.html</span></a>
+                <a class="file-card" href="../../../Documentacion/index.html"><span class="file-name">📘 Documentación Completa JS Mid</span><span class="file-path">DOCUMENTACION/index.html</span></a>
+                <a class="file-card" href="../../../../../index.html"><span class="file-name">🏠 Portal Principal del Curso</span><span class="file-path">index.html</span></a>
+            </div></div>
+        </section>
+    </main>
+
+    <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
+        <span class="ctrl-hint">Flechas ← → · Tecla O</span>
+        <button class="ctrl-btn" id="btnNext">Siguiente ➡</button>
+    </div>
+    <div class="overview-modal" id="overviewModal"><div class="overview-grid" id="overviewGrid"></div></div>
+</body>
+</html>

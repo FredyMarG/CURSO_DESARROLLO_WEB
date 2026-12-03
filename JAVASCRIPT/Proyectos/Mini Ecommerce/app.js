@@ -1,0 +1,263 @@
+/**
+ * ============================================================================
+ * MINI E-COMMERCE — LÓGICA DE CATÁLOGO, CARRITO, STOCK, ORDEN Y CUPÓN
+ * Usa localStorage, Intl.NumberFormat y delegación de eventos con closest().
+ * Comentado línea por línea en español.
+ * ============================================================================
+ */
+(() => {
+    'use strict'; // Activa modo estricto
+
+    // Clave única en localStorage para persistir el carrito entre recargas
+    const STORAGE_KEY = 'curso_mini_ecommerce_cart_v1';
+
+    // Catálogo base de productos tecnológicos con stock e ilustración SVG dedicada
+    const PRODUCTS = [
+        { id: 1, name: 'Teclado Mecánico RGB', category: 'Periféricos', price: 89, stock: 5, img: 'img/teclado.svg' },
+        { id: 2, name: 'Mouse Inalámbrico Pro', category: 'Periféricos', price: 54, stock: 6, img: 'img/mouse.svg' },
+        { id: 3, name: 'Monitor IPS 27" QHD', category: 'Pantallas', price: 279, stock: 3, img: 'img/monitor-qhd.svg' },
+        { id: 4, name: 'Monitor Curvo 34"', category: 'Pantallas', price: 420, stock: 2, img: 'img/monitor-curvo.svg' },
+        { id: 5, name: 'SSD NVMe 1 TB Gen4', category: 'Almacenamiento', price: 95, stock: 7, img: 'img/ssd-nvme.svg' },
+        { id: 6, name: 'SSD Externo USB-C 2 TB', category: 'Almacenamiento', price: 149, stock: 4, img: 'img/ssd-externo.svg' }
+    ];
+
+    // Formateador de moneda USD legible con Intl.NumberFormat
+    const moneyFmt = new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+    });
+
+    // Referencias a elementos del DOM
+    const catalogEl = document.getElementById('catalogGrid');
+    const cartEl = document.getElementById('cartItems');
+    const countEl = document.getElementById('cartCount');
+    const subEl = document.getElementById('sumSub');
+    const discRowEl = document.getElementById('discountRow');
+    const discEl = document.getElementById('sumDisc');
+    const taxEl = document.getElementById('sumTax');
+    const totalEl = document.getElementById('sumTotal');
+    const msgEl = document.getElementById('checkoutMsg');
+    const searchEl = document.getElementById('searchInput');
+    const sortEl = document.getElementById('sortSelect');
+    const catPillsEl = document.getElementById('catPills');
+    const couponInputEl = document.getElementById('couponInput');
+
+    // Estado de la aplicación
+    let activeCategory = 'Todos'; // Categoría activa
+    let searchTerm = ''; // Término de búsqueda actual
+    let sortMode = 'default'; // Ordenamiento activo
+    let discountRate = 0; // Tasa de descuento (0.10 con cupón DEV10)
+    let cart = loadCart(); // Carga inicial desde localStorage
+
+    // Lee el carrito guardado en localStorage de forma segura
+    function loadCart() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    // Guarda el estado actual del carrito en localStorage
+    function saveCart() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        } catch (_) {}
+    }
+
+    // Calcula unidades disponibles restantes de un producto según lo que ya está en el carrito
+    function getRemainingStock(product) {
+        const inCart = cart.find((it) => it.id === product.id)?.qty || 0;
+        return Math.max(0, product.stock - inCart);
+    }
+
+    // Renderiza los productos filtrados y ordenados con su stock actualizado
+    function renderCatalog() {
+        const filtered = PRODUCTS.filter((p) => {
+            const matchesCat = activeCategory === 'Todos' || p.category === activeCategory;
+            const matchesText = p.name.toLowerCase().includes(searchTerm);
+            return matchesCat && matchesText;
+        });
+
+        // Aplica ordenamiento por precio si el usuario lo seleccionó
+        if (sortMode === 'asc') filtered.sort((a, b) => a.price - b.price);
+        else if (sortMode === 'desc') filtered.sort((a, b) => b.price - a.price);
+
+        catalogEl.innerHTML = '';
+        if (filtered.length === 0) {
+            catalogEl.innerHTML = '<p style="color:#e5ddc0;">No hay productos que coincidan con tu búsqueda.</p>';
+            return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((p) => {
+            const left = getRemainingStock(p); // Stock restante real
+            const card = document.createElement('article');
+            card.className = 'prod-card';
+            card.innerHTML = `
+                <div class="prod-media">
+                    <img src="${p.img}" alt="${p.name}" loading="lazy" />
+                </div>
+                <div class="prod-meta">
+                    <span class="prod-cat">${p.category}</span>
+                    <span class="prod-stock">${left > 0 ? `Stock: ${left}` : 'Sin stock'}</span>
+                </div>
+                <h3>${p.name}</h3>
+                <div class="prod-price">${moneyFmt.format(p.price)}</div>
+                <button type="button" class="btn-add" data-add-id="${p.id}" ${left === 0 ? 'disabled' : ''}>
+                    ${left > 0 ? '➕ Agregar al carrito' : 'Stock agotado'}
+                </button>
+            `;
+            frag.appendChild(card);
+        });
+        catalogEl.appendChild(frag);
+    }
+
+    // Renderiza el carrito y recalcula Subtotal, Descuento, IVA y Total
+    function renderCart() {
+        cartEl.innerHTML = '';
+
+        if (cart.length === 0) {
+            cartEl.innerHTML = '<p style="color:#e5ddc0;font-size:.9rem;">Tu carrito está vacío. Agrega productos del catálogo.</p>';
+        } else {
+            const frag = document.createDocumentFragment();
+            cart.forEach((item) => {
+                const prod = PRODUCTS.find((p) => p.id === item.id);
+                const thumb = prod?.img || item.img || '';
+                const maxStock = prod?.stock ?? 99;
+                const row = document.createElement('div');
+                row.className = 'cart-row';
+                row.innerHTML = `
+                    <div class="cart-item-info">
+                        <img class="cart-thumb" src="${thumb}" alt="${item.name}" loading="lazy" />
+                        <div>
+                            <strong style="font-size:.9rem;display:block;">${item.name}</strong>
+                            <small style="color:#facc15;">${moneyFmt.format(item.price)} c/u</small>
+                        </div>
+                    </div>
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+                        <span>${item.qty}</span>
+                        <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}" ${item.qty >= maxStock ? 'disabled' : ''}>+</button>
+                        <button type="button" class="qty-btn" data-action="del" data-id="${item.id}" title="Eliminar">✕</button>
+                    </div>
+                `;
+                frag.appendChild(row);
+            });
+            cartEl.appendChild(frag);
+        }
+
+        // Cálculos de totales con .reduce()
+        const totalUnits = cart.reduce((acc, it) => acc + it.qty, 0);
+        const subtotal = cart.reduce((acc, it) => acc + it.price * it.qty, 0);
+        const discount = Math.round(subtotal * discountRate);
+        const taxableBase = Math.max(0, subtotal - discount);
+        const tax = Math.round(taxableBase * 0.19); // IVA del 19%
+        const total = taxableBase + tax;
+
+        countEl.textContent = String(totalUnits);
+        subEl.textContent = moneyFmt.format(subtotal);
+        discRowEl.hidden = discount <= 0;
+        discEl.textContent = `-${moneyFmt.format(discount)}`;
+        taxEl.textContent = moneyFmt.format(tax);
+        totalEl.textContent = moneyFmt.format(total);
+        saveCart();
+        renderCatalog(); // Actualiza botones y stock restante en el catálogo
+    }
+
+    // Agrega un producto respetando su stock máximo disponible
+    function addToCart(productId) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        if (!prod || getRemainingStock(prod) <= 0) return;
+        const existing = cart.find((it) => it.id === productId);
+        if (existing) existing.qty += 1;
+        else cart.push({ ...prod, qty: 1 });
+        msgEl.textContent = '';
+        renderCart();
+    }
+
+    // Delegación de eventos en el catálogo para añadir productos
+    catalogEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add-id]');
+        if (!btn || btn.disabled) return;
+        addToCart(Number(btn.dataset.addId));
+    });
+
+    // Delegación de eventos en el carrito para +, - y eliminar
+    cartEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn || btn.disabled) return;
+        const id = Number(btn.dataset.id);
+        const action = btn.dataset.action;
+        const idx = cart.findIndex((it) => it.id === id);
+        if (idx === -1) return;
+
+        const maxStock = PRODUCTS.find((p) => p.id === id)?.stock ?? 99;
+        if (action === 'inc' && cart[idx].qty < maxStock) cart[idx].qty += 1;
+        else if (action === 'dec') {
+            cart[idx].qty -= 1;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        } else if (action === 'del') {
+            cart.splice(idx, 1);
+        }
+        renderCart();
+    });
+
+    // Delegación en píldoras de categoría
+    catPillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCategory = btn.dataset.cat;
+        catPillsEl.querySelectorAll('.cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderCatalog();
+    });
+
+    // Búsqueda y ordenamiento en vivo
+    searchEl.addEventListener('input', () => {
+        searchTerm = searchEl.value.trim().toLowerCase();
+        renderCatalog();
+    });
+    sortEl.addEventListener('change', () => {
+        sortMode = sortEl.value;
+        renderCatalog();
+    });
+
+    // Validación del cupón promocional DEV10 (-10%)
+    document.getElementById('btnApplyCoupon').addEventListener('click', () => {
+        const code = couponInputEl.value.trim().toUpperCase();
+        if (code === 'DEV10') {
+            discountRate = 0.1;
+            msgEl.textContent = '🎟️ Cupón DEV10 aplicado: 10% de descuento.';
+        } else {
+            discountRate = 0;
+            msgEl.textContent = code ? '❌ Cupón inválido. Prueba con DEV10.' : '';
+        }
+        renderCart();
+    });
+
+    // Botón para vaciar todo el carrito
+    document.getElementById('btnClearCart').addEventListener('click', () => {
+        cart = [];
+        msgEl.textContent = '';
+        renderCart();
+    });
+
+    // Botón de finalizar compra simulada
+    document.getElementById('btnCheckout').addEventListener('click', () => {
+        if (cart.length === 0) {
+            msgEl.textContent = 'Agrega al menos 1 producto antes de finalizar.';
+            return;
+        }
+        const paid = totalEl.textContent;
+        cart = [];
+        discountRate = 0;
+        couponInputEl.value = '';
+        renderCart();
+        msgEl.textContent = `✅ ¡Pedido confirmado por ${paid}! Gracias por tu compra.`;
+    });
+
+    // Inicializa carrito (que a su vez renderiza el catálogo con stock sincronizado)
+    renderCart();
+})();
