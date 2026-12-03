@@ -14206,7 +14206,7 @@ html:root:root body .hc-exercise-badge {
 }
 
 /* Botonera universal: acabado oscuro, marca tecnológica y relieve sutil. */
-html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn) {
+html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn, .jr-slide-btn:not(.active):not(:disabled), .jr-nav-link:not(.active):not(.primary), .nav-btn:not(.active):not(.primary):not(:disabled), .ctrl-btn:not(.active):not(.primary):not(:disabled), .lab-run-btn, .lab-reset-btn) {
     display: inline-flex; /* Alinea el icono y el texto en la misma fila. */
     align-items: center; /* Centra verticalmente el contenido. */
     justify-content: center; /* Equilibra el contenido del botón. */
@@ -14226,7 +14226,7 @@ html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu
 }
 
 /* La misma respuesta visual se aplica al puntero y a la navegación con teclado. */
-html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn):is(:hover, :focus-visible) {
+html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn, .jr-slide-btn:not(.active):not(:disabled), .jr-nav-link:not(.active):not(.primary), .nav-btn:not(.active):not(.primary):not(:disabled), .ctrl-btn:not(.active):not(.primary):not(:disabled), .lab-run-btn, .lab-reset-btn):is(:hover, :focus-visible) {
     text-decoration: none; /* Conserva el acabado limpio durante la interacción. */
     border: 1px solid transparent !important; /* Mantiene exactamente un píxel de contorno. */
     background: linear-gradient(#202635, #141a25) padding-box, conic-gradient(from var(--academy-border-angle, 0deg), var(--academy-accent, #f97316), var(--academy-light, #fdba74), var(--academy-accent, #f97316)) border-box !important; /* Dibuja el degradado temático en el perímetro. */
@@ -14253,7 +14253,7 @@ html:root body .academy-lab-mark {
 }
 
 /* La marca SVG local conserva una proporción común en todas las botoneras. */
-html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn) img {
+html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn, .jr-slide-btn:not(.active):not(:disabled), .jr-nav-link:not(.active):not(.primary), .nav-btn:not(.active):not(.primary):not(:disabled), .ctrl-btn:not(.active):not(.primary):not(:disabled), .lab-run-btn, .lab-reset-btn) img {
     width: 18px; /* Mantiene el icono visible sin dominar el texto. */
     height: 18px; /* Reserva el mismo alto para todas las tecnologías. */
     object-fit: contain; /* Respeta la proporción original de cada SVG. */
@@ -14261,13 +14261,13 @@ html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu
 }
 
 /* El foco no depende exclusivamente del color ni del movimiento del borde. */
-html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn):focus-visible {
+html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn, .jr-slide-btn:not(.active):not(:disabled), .jr-nav-link:not(.active):not(.primary), .nav-btn:not(.active):not(.primary):not(:disabled), .ctrl-btn:not(.active):not(.primary):not(:disabled), .lab-run-btn, .lab-reset-btn):focus-visible {
     outline: 2px solid var(--academy-light, #fdba74); /* Identifica el control seleccionado por teclado. */
     outline-offset: 3px; /* Separa el foco del contorno decorativo. */
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn):is(:hover, :focus-visible) {
+    html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-hud-btn, .ej-hud-btn, .jr-slide-btn:not(.active):not(:disabled), .jr-nav-link:not(.active):not(.primary), .nav-btn:not(.active):not(.primary):not(:disabled), .ctrl-btn:not(.active):not(.primary):not(:disabled), .lab-run-btn, .lab-reset-btn):is(:hover, :focus-visible) {
         animation: none; /* Mantiene estático el degradado si se prefiere menos movimiento. */
         transition: none; /* Evita transiciones innecesarias. */
     }
@@ -14321,4 +14321,34 @@ html:root:root body .ej-hud-btn:is(:hover, :focus-visible) > .course-nav-icon {
         max-width: 100%; /* Permite adaptarse incluso a 320 píxeles. */
         margin: 20px auto 12px; /* Centra la barra al final del contenido. */
     }
+}
+
+/* Acciones de tarjetas: distribución universal sin modificar el diseño aprobado de cada botón. */
+html:root:root body .course-module-grid > li:has(> .academy-project-actions) {
+    display: flex; /* Coloca la ficha principal y sus acciones en una columna. */
+    flex-direction: column; /* Mantiene las acciones bajo su tarjeta correspondiente. */
+    gap: 10px; /* Separa los botones del borde inferior de la tarjeta padre. */
+    min-width: 0; /* Permite encoger la columna en pantallas estrechas. */
+    height: 100%; /* Alinea las fichas dentro de la misma fila. */
+}
+html:root:root body .course-module-grid > li:has(> .academy-project-actions) > a.card {
+    flex: 1 1 auto; /* Iguala la altura disponible de las tarjetas de una fila. */
+    min-width: 0; /* Evita que los títulos largos ensanchen la cuadrícula. */
+}
+html:root:root body .course-module-grid > li > .academy-project-actions {
+    display: flex; /* Reparte las acciones sobre todo el ancho de la ficha. */
+    flex-wrap: wrap; /* Permite saltar de fila cuando el texto no cabe. */
+    gap: 8px; /* Conserva separación horizontal y vertical uniforme. */
+    align-items: stretch; /* Iguala la altura de los botones de cada fila. */
+    width: 100%; /* Alinea los extremos de la botonera con su tarjeta padre. */
+    margin: auto 0 0; /* Mantiene las acciones al pie de todas las fichas. */
+}
+html:root:root body .course-module-grid > li > .academy-project-actions > .academy-pill-btn {
+    flex: 1 1 0; /* Distribuye equitativamente el espacio entre las acciones. */
+    min-width: min(100%, 88px); /* Mantiene una anchura útil y admite filas adicionales. */
+    min-height: 44px; /* Proporciona una superficie táctil uniforme. */
+    padding: 9px 10px; /* Ajusta el relleno al ancho de la tarjeta. */
+    text-align: center; /* Centra las etiquetas cortas o de varias líneas. */
+    white-space: normal; /* Permite envolver el texto en lugar de recortarlo. */
+    overflow-wrap: anywhere; /* Evita desbordamientos en tarjetas estrechas. */
 }
