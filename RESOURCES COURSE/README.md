@@ -45,3 +45,16 @@ RESOURCES COURSE/
 ## Centro universal de laboratorios
 
 Los índices de Git y HTML utilizan el mismo montaje de `academy.js`. Cada índice conserva sus enlaces pedagógicos y declara una portada mediante `data-academy-lab-header`, `data-lab-title`, `data-lab-badge` y `data-lab-description`. El contenedor `data-academy-lab-index` agrupa secciones `data-lab-level` con listas ordenadas de enlaces, títulos y descripciones. El motor genera la navegación, la cabecera, la rejilla y las etiquetas compartidas sin solicitar recursos externos. Git conserva sus fragmentos y comandos; HTML conserva sus páginas individuales. La validación de ambos recorridos de navegador es obligatoria antes de cerrar la migración.
+
+## Modelo obligatorio para los siguientes cursos: portal y exhibición
+
+Referencia visual aprobada: portales de Git y HTML, especialmente la matriz de competencias al final de `HTML/index.html` y el exhibidor de `HTML/Proyectos/index.html`.
+
+- Cada portal incluye, después de los módulos, una matriz de competencias que vincula guías, módulos, ejercicios, laboratorios, proyectos y evaluaciones reales. Agrupar por competencias y niveles según el currículo, no copiar contenido de otra tecnología.
+- Cerrar el portal con una explicación del alcance de las prácticas, sus límites y las condiciones de trabajo offline o con conexión.
+- Registrar un recurso `kind: "exhibition"`, `cat: "proyectos"` por curso. Mostrarlo después del centro de laboratorios en la misma cuadrícula del portal y en el filtro general Proyectos.
+- El exhibidor reutiliza tarjetas con título, icono tecnológico, nivel, descripción y acciones independientes debajo de cada tarjeta. Las acciones ocupan todo el ancho disponible, con separación de 8 px entre botones y 10 px respecto de la tarjeta, altura mínima de 44 px y adaptación móvil. Ofrecer solamente recursos existentes: práctica, demostración o solución, rúbrica y guía según corresponda.
+- Usar `academy.css` y los controladores compartidos; no duplicar estilos por tecnología. Mantener naranja Git, naranja HTML, azul CSS, amarillo JavaScript y verde Node.js.
+- Mantener la navegación inferior centrada con título de actividad, icono contextual y destinos secuenciales reales. Portal del curso usa la marca tecnológica; módulos usan libros y laboratorios el matraz temático.
+- Verificar enlaces, navegación, contraste, adaptación de 320 a 1920 px y funcionamiento offline antes de aprobar cada curso. No considerar la migración cerrada solo por publicar el código.
+
