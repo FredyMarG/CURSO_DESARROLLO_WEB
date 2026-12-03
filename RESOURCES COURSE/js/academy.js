@@ -1623,7 +1623,13 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 label.className = 'course-level'; // Reutiliza el estilo existente.
                 label.dataset.level = group.dataset.labLevel; // Selecciona el nivel.
                 label.textContent = group.dataset.labLevel.charAt(0).toUpperCase() + group.dataset.labLevel.slice(1); // Capitaliza el nombre.
-                link.querySelector('strong')?.after(label); // Sitúa la etiqueta después del título.
+                const title = link.querySelector('strong'); // Localiza el título sin alterar la descripción ni la ruta.
+                if (title) { // Conserva las tarjetas que no declaran título fuerte.
+                    if (!title.querySelector('.academy-lab-mark')) { // Evita duplicar un icono ya presente.
+                        setAcademyLaboratoryIcon(title, new URL('../../', location.href), title.textContent.trim()); // Reutiliza el matraz SVG temático sin fondo.
+                    }
+                    title.after(label); // Sitúa la etiqueta después del título.
+                }
             }
         }
         source.dataset.mounted = 'true'; // Registra el montaje.
