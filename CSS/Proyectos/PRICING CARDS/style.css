@@ -1,39 +1,11 @@
-/* ============================================================================
-   PRICING CARDS — ESTILOS DARK-GLASS HTML5 & CSS3 (SIN JAVASCRIPT)
-   Usa CSS Grid, Custom Properties y :has(:checked) para alternar precios.
-   Comentado línea por línea en español.
-   ============================================================================ */
-
-/* Reset base de modelo de caja, márgenes y rellenos */
-* {
-    box-sizing: border-box; /* Incluye padding y borde dentro del ancho */
-    margin: 0; /* Limpia márgenes por defecto */
-    padding: 0; /* Limpia rellenos por defecto */
-}
-
-/* Fondo oscuro HTML5 (naranja) + CSS3 (azul) y margen inferior para el HUD */
-body {
+/* CSS educativo del comparador; estilos de academia compartidos. */
+.pricing-wrap {
     --html: #f97316; /* Naranja HTML5 */
     --css: #38bdf8; /* Azul CSS3 */
     --card-bg: rgba(15, 23, 42, 0.9); /* Superficie oscura translúcida */
     --text: #f8fafc; /* Texto claro de alto contraste */
     --muted: #94a3b8; /* Texto secundario legible */
-    font-family: 'Outfit', system-ui, -apple-system, sans-serif; /* Tipografía principal */
-    color: var(--text); /* Color base de texto */
-    min-height: 100vh; /* Altura mínima de pantalla */
-    padding: 32px 20px 96px; /* Margen superior y espacio para cápsula HUD */
-    background:
-        radial-gradient(circle at 12% 14%, rgba(249, 115, 22, 0.16), transparent 36%),
-        radial-gradient(circle at 86% 22%, rgba(56, 189, 248, 0.14), transparent 38%),
-        #070a13; /* Fondo oscuro unificado */
 }
-
-/* Contenedor principal alineado con .ej-hero-head */
-.pricing-wrap {
-    max-width: 1020px; /* Ancho cómodo para 3 columnas */
-    margin: 22px auto 0; /* Centrado con separación superior */
-}
-
 /* Barra centrada para el interruptor de facturación */
 .billing-bar {
     display: flex; /* Disposición en fila */
@@ -127,7 +99,7 @@ body {
 /* Rejilla responsiva de las 3 tarjetas de precios */
 .plans-grid {
     display: grid; /* Activa CSS Grid */
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); /* 3 columnas adaptables */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); /* 3 columnas adaptables */
     gap: 22px; /* Separación uniforme */
     align-items: stretch; /* Iguala alturas */
 }
@@ -181,7 +153,7 @@ body {
     margin-bottom: 6px; /* Separación */
 }
 
-.plan-card h2 {
+.plan-card h3 {
     font-size: 1.45rem; /* Título claro */
     margin-bottom: 6px; /* Separación */
 }
@@ -212,7 +184,11 @@ body {
 }
 
 /* Muestra precio mensual por defecto y oculta el anual */
-.price-year { display: none; }
+/* Respaldo sin :has(): se mantienen visibles los dos importes. */
+.price-year { display: block; /* Conserva el precio anual sin selector relacional. */ }
+@supports selector(:has(*)) {
+    .price-year { display: none; /* Oculta el anual mientras no se seleccione. */ }
+}
 
 /* Cuando el checkbox anual está marcado dentro de .pricing-wrap, alterna precios sin JS */
 .pricing-wrap:has(#billing-annual:checked) .price-month { display: none; }
@@ -240,7 +216,7 @@ body {
     border: 1px solid rgba(56, 189, 248, 0.35); /* Borde azul CSS3 */
     color: #f8fafc; /* Texto claro */
     font-weight: 700; /* Negrita */
-    transition: all 0.2s ease; /* Suavidad */
+    transition: background-color 0.2s ease; /* Suavidad */
 }
 
 .plan-btn:hover {
@@ -256,4 +232,31 @@ body {
 
 .plan-btn--primary:hover {
     filter: brightness(1.08); /* Ligero brillo */
+}
+
+.pricing-wrap .billing-input:focus-visible + .switch-track {
+    outline: 2px solid #7dd3fc; /* Indica foco del checkbox. */
+    outline-offset: 3px; /* Separa el contorno del interruptor. */
+}
+.pricing-wrap .billing-switch {
+    flex-wrap: wrap; /* Evita desbordar al ampliar el texto. */
+}
+.pricing-wrap .plan-price strong span {
+    display: block; /* Separa unidad y total de la cifra principal. */
+    overflow-wrap: break-word; /* Permite partir texto si falta espacio. */
+}
+.pricing-wrap .plan-list {
+    padding-inline-start: 0; /* Elimina sangría de la lista de prestaciones. */
+}
+@supports not selector(:has(*)) {
+    .pricing-wrap .billing-bar { display: none; /* No ofrece un control que no puede cambiar precios. */ }
+    .pricing-wrap .price-month, .pricing-wrap .price-year { display: block; /* Muestra ambos importes. */ }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pricing-wrap *, .pricing-wrap *::before, .pricing-wrap *::after {
+        transition: none; /* Elimina movimiento no necesario. */
+    }
+    .pricing-wrap .plan-card:hover {
+        transform: none; /* Evita el desplazamiento del panel. */
+    }
 }

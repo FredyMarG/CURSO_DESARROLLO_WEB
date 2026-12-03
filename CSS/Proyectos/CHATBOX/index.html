@@ -1,54 +1,56 @@
-<!DOCTYPE html>
-<!-- CURSO_WEB_DOC_HTML v1
-     Archivo: HTML y CSS/PROYECTOS/CHATBOX/index.html
-     Título: ChatBox Moderno
-     Propósito: interfaz de mensajería moderna con Flexbox, burbujas alineadas y barra de entrada.
--->
-<html lang="es">
+<!doctype html>
+<html lang="es" data-academy-view="practice">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chatbox Flexbox | HTML y CSS</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>03. Chatbox con Flexbox | CSS</title>
+    <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../ejercicios-hud.css">
-    <script src="../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body data-hud-title="Chatbox Flexbox" data-hud-desc="Interfaz de mensajería moderna con burbujas alineadas mediante Flexbox (align-self) y diseño dark-glass." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
-    <div class="wrap">
-        <!-- Cabecera uniforme del proyecto -->
-        <header class="hero-head">
-            <span class="hero-badge">PROYECTO 03 · HTML5 &amp; CSS3 · FLEXBOX (ALIGN-SELF)</span>
-            <h1>💬 Chatbox Flexbox</h1>
-            <p class="sub">Interfaz de mensajería moderna construida con <code>display: flex</code>, <code>flex-direction: column</code> y alineación cruzada mediante <code>align-self</code>.</p>
-        </header>
-
-        <!-- Contenedor principal con lista de contactos (Flexbox) + conversación -->
-        <div class="chat-shell">
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/CHATBOX/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="intermedio">PROYECTO 03 · INTERMEDIO · CSS</span>
+        <nav class="academy-practice-menu" aria-label="Recursos del proyecto">
+            <a class="academy-pill-btn" href="../../index.html">Curso CSS</a>
+            <a class="academy-pill-btn" href="../index.html">Proyectos</a>
+            <a class="academy-pill-btn" href="../../Documentacion/index.html">Documentación</a>
+            <a class="academy-pill-btn" href="style.css">Ver CSS comentado</a>
+        </nav>
+        <h1>03. Chatbox con Flexbox</h1>
+        <p class="academy-practice-description">Maquetación de una conversación local con Flexbox, align-self y media queries.</p>
+    </header>
+    <section class="academy-card-panel">
+        <h2>Demostración</h2>
+        <p>Maqueta estática: los contactos y mensajes son ficticios. No envía mensajes ni cambia de conversación; esos comportamientos pertenecen al curso de JavaScript.</p>
+<div class="chat-shell">
             <aside class="chat-contacts" aria-label="Lista de contactos">
                 <h2 class="contacts-title">Contactos</h2>
                 <ul class="contacts-list">
                     <li class="contact-item active">
-                        <img src="https://picsum.photos/seed/devteam/120" alt="Avatar de Laura Méndez">
+                        <span class="chat-avatar" aria-hidden="true">LM</span>
                         <div><strong>Laura Méndez</strong><small>En línea · Frontend</small></div>
                     </li>
                     <li class="contact-item">
-                        <img src="https://picsum.photos/seed/carlos-ui/120" alt="Avatar de Carlos Ruiz">
+                        <span class="chat-avatar" aria-hidden="true">CR</span>
                         <div><strong>Carlos Ruiz</strong><small>Hace 5 min · UI/UX</small></div>
                     </li>
                     <li class="contact-item">
-                        <img src="https://picsum.photos/seed/sofia-css/120" alt="Avatar de Sofía Vega">
+                        <span class="chat-avatar" aria-hidden="true">SV</span>
                         <div><strong>Sofía Vega</strong><small>Ausente · QA Web</small></div>
                     </li>
                 </ul>
             </aside>
 
         <!-- Contenedor principal del chat -->
-        <main class="chat">
+        <section class="chat" aria-label="Conversación de ejemplo">
             <!-- Cabecera de usuario con indicador en línea -->
             <header class="chat-user">
                 <div class="avatar-wrap">
-                    <img src="https://picsum.photos/seed/devteam/200" alt="Avatar del contacto">
+                    <span class="chat-avatar" aria-hidden="true">LM</span>
                     <span class="status-dot" aria-hidden="true"></span>
                 </div>
                 <div class="user-meta">
@@ -82,11 +84,29 @@
 
             <!-- Barra inferior decorativa de escritura -->
             <footer class="chat-composer">
-                <input type="text" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje">
-                <button type="button" aria-label="Enviar mensaje">Enviar ➤</button>
+                <input type="text" placeholder="Campo de ejemplo" aria-label="Campo de ejemplo" disabled>
+                <button type="button" disabled>Enviar (demo)</button>
             </footer>
-        </main>
+        </section>
         </div>
-    </div>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada y solución razonada</h2>
+        <p>Prerrequisitos: M01–M14. El componente usa Flexbox y media queries; no requiere filtros, variables propias ni JavaScript.</p><ol><li>Estructura una lista de contactos y una sección de conversación con cabecera, mensajes y barra inferior.</li><li>Aplica display:flex al contenedor y flex:1 con min-width:0 a la conversación para ocupar espacio sin forzar desbordamientos.</li><li>En los mensajes usa flex-direction:column. El eje principal es vertical y el eje cruzado horizontal. Compara align-self:flex-start y flex-end.</li><li>Limita el ancho de cada burbuja y permite partir palabras largas con overflow-wrap. No fijes su altura.</li><li>Con media queries cambia la distribución horizontal por vertical; comprueba el scroll local de contactos y el ancho de la barra de escritura.</li><li>Representa el avatar con iniciales: no necesitas descargar imágenes ni fuentes.</li></ol><h3>Semiguiado</h3><p>Añade un contacto y un mensaje largo, y comprueba las burbujas a 320px.</p><h3>Autónomo</h3><p>Construye una maqueta de conversación desde cero; explica cada eje y el efecto de min-width:0.</p><details><summary>1. Concepto</summary><p>Flexbox distribuye en un eje principal y alinea en el eje cruzado.</p></details><details><summary>2. Herramienta</summary><p>Activa el inspector Flexbox de DevTools y mide el ancho de cada burbuja.</p></details><details><summary>3. Procedimiento</summary><p>Primero crea el flujo vertical; después aplica align-self y finalmente cambia la distribución del contenedor en móvil.</p></details><details><summary>4. Solución</summary><p>Consulta el HTML de esta demostración y el <a href="style.css">CSS comentado</a>. El compositor deshabilitado señala de forma explícita que no existe servicio de mensajería.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-chatbox">
+            <p><label><input type="checkbox" name="estructura"> Estructura semántica y CSS separado.</label></p>
+            <p><label><input type="checkbox" name="layout"> Explico el algoritmo de distribución y los selectores.</label></p>
+            <p><label><input type="checkbox" name="responsive"> Compruebo 320px, 768px, escritorio y zoom al 200%.</label></p>
+            <p><label><input type="checkbox" name="interaccion"> Compruebo los estados, el foco y las limitaciones de la demostración.</label></p>
+            <label for="project-notes">Notas, medidas y evidencias</label>
+            <textarea id="project-notes" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
+</main>
 </body>
 </html>

@@ -1,41 +1,4 @@
-/*
- * CURSO_WEB_DOC_CSS v1
- * Archivo: HTML y CSS/PROYECTOS/CHATBOX/style.css
- * Propósito: estiliza la interfaz de mensajería moderna con diseño dark-glass HTML5/CSS3 y Flexbox.
- */
-
-/* Reset general: normaliza márgenes y modelo de caja */
-* {
-    box-sizing: border-box; /* Incluye padding y borde en el ancho total */
-    font-family: 'Outfit', system-ui, sans-serif; /* Tipografía moderna */
-    margin: 0; /* Sin márgenes externos por defecto */
-    padding: 0; /* Sin rellenos por defecto */
-}
-
-/* Fondo oscuro con resplandores HTML5 (naranja) + CSS3 (azul) y cuadrícula sutil */
-body {
-    --bg-color: #070a13; /* Fondo oscuro principal */
-    --cb-color: rgba(15, 23, 42, 0.88); /* Fondo translúcido de la tarjeta */
-    --accent: #38bdf8; /* Azul CSS3 */
-    --html: #f97316; /* Naranja HTML5 */
-    --border: rgba(255, 255, 255, 0.12); /* Borde sutil semitransparente */
-    min-height: 100vh; /* Ocupa toda la altura de la ventana */
-    background:
-        radial-gradient(circle at 14% 12%, rgba(249, 115, 22, 0.16), transparent 40%),
-        radial-gradient(circle at 86% 84%, rgba(56, 189, 248, 0.16), transparent 42%),
-        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        var(--bg-color); /* Capas de luz ambiental y puntos */
-    background-size: auto, auto, 26px 26px, auto; /* Escala de cuadrícula */
-    color: #f8fafc; /* Color de texto claro */
-    padding: 32px 16px 96px; /* Espacio inferior para el HUD */
-}
-
-/* Contenedor principal alineado con la cabecera */
-.wrap {
-    max-width: 960px; /* Espacio cómodo para lista de contactos + chat */
-    margin: 0 auto; /* Centrado horizontal */
-}
-
+/* CSS educativo de Chatbox. La interfaz pertenece a academy.css. */
 /* Distribución Flexbox responsive: contactos a la izquierda + conversación a la derecha */
 .chat-shell {
     display: flex; /* Disposición horizontal */
@@ -46,7 +9,7 @@ body {
 .chat-contacts {
     width: 260px; /* Ancho fijo en escritorio */
     flex-shrink: 0; /* Evita compresión */
-    background: var(--chat-bg-color); /* Cristal oscuro */
+    background: #0f172a; /* Cristal oscuro */
     border: 1px solid rgba(56, 189, 248, 0.24); /* Borde azul CSS3 */
     border-radius: 22px; /* Esquinas redondeadas */
     padding: 16px; /* Relleno interior */
@@ -82,11 +45,10 @@ body {
     border-color: rgba(56, 189, 248, 0.35); /* Borde CSS3 */
 }
 
-.contact-item img {
+.contact-item .chat-avatar {
     width: 38px; /* Ancho avatar */
     height: 38px; /* Alto avatar */
     border-radius: 50%; /* Círculo */
-    object-fit: cover; /* Recorte proporcional */
 }
 
 .contact-item strong { display: block; font-size: 0.9rem; color: #f8fafc; }
@@ -102,51 +64,13 @@ body {
     .contact-item { flex-shrink: 0; }
 }
 
-/* Cabecera uniforme del proyecto */
-.hero-head {
-    margin-bottom: 22px; /* Separación respecto al chat */
-}
-
-.hero-badge {
-    display: inline-block; /* Píldora ajustada al texto */
-    font-family: 'Fira Code', monospace; /* Tipografía monoespaciada */
-    font-size: 0.74rem; /* Compacta */
-    font-weight: 700; /* Negrita */
-    color: #fb923c; /* Naranja HTML5 */
-    background: rgba(249, 115, 22, 0.14); /* Fondo translúcido naranja */
-    border: 1px solid rgba(249, 115, 22, 0.4); /* Borde naranja */
-    padding: 4px 12px; /* Relleno */
-    border-radius: 999px; /* Píldora */
-    margin-bottom: 10px; /* Espacio inferior */
-}
-
-.hero-head h1 {
-    font-size: clamp(1.75rem, 3.2vw, 2.3rem); /* Tipografía fluida */
-    font-weight: 800; /* Extra negrita */
-    margin-bottom: 6px; /* Separación */
-}
-
-.sub {
-    color: #94a3b8; /* Gris legible */
-    line-height: 1.55; /* Interlineado */
-}
-
-.sub code {
-    font-family: 'Fira Code', monospace; /* Monoespaciada */
-    color: var(--accent); /* Azul CSS3 */
-    background: rgba(56, 189, 248, 0.12); /* Fondo sutil */
-    padding: 1px 6px; /* Relleno */
-    border-radius: 6px; /* Esquinas redondeadas */
-}
-
 /* Contenedor principal de la ventana de chat */
 .chat {
     width: 100%; /* Ocupa el ancho de .wrap */
-    background: var(--cb-color); /* Fondo glassmorphism */
+    background: #0f172a; /* Fondo glassmorphism */
     border-radius: 22px; /* Esquinas redondeadas */
-    border: 1px solid var(--border); /* Borde fino */
+    border: 1px solid #64748b; /* Borde fino */
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); /* Sombra profunda */
-    backdrop-filter: blur(16px); /* Desenfoque de fondo */
     overflow: hidden; /* Recorta esquinas internas */
 }
 
@@ -157,7 +81,7 @@ body {
     gap: 12px; /* Separación entre avatar y texto */
     padding: 14px 18px; /* Relleno interno */
     background: rgba(255, 255, 255, 0.03); /* Fondo ligeramente más claro */
-    border-bottom: 1px solid var(--border); /* Línea divisoria inferior */
+    border-bottom: 1px solid #64748b; /* Línea divisoria inferior */
 }
 
 /* Contenedor relativo del avatar para posicionar el punto verde */
@@ -168,12 +92,11 @@ body {
 }
 
 /* Imagen circular de perfil */
-.chat-user img {
+.chat-user .chat-avatar {
     width: 100%; /* Ocupa todo el contenedor */
     height: 100%; /* Mantiene proporción cuadrada */
-    object-fit: cover; /* Recorta sin deformar */
     border-radius: 50%; /* Forma circular */
-    border: 2px solid var(--accent); /* Aro de color */
+    border: 2px solid #38bdf8; /* Aro de color */
 }
 
 /* Indicador de estado en línea */
@@ -217,7 +140,7 @@ body {
     align-self: flex-start; /* Alinea a la izquierda del eje cruzado */
     max-width: 78%; /* Evita que la burbuja ocupe todo el ancho */
     background: rgba(30, 41, 59, 0.9); /* Fondo oscuro azulado */
-    border: 1px solid var(--border); /* Borde sutil */
+    border: 1px solid #64748b; /* Borde sutil */
     padding: 11px 14px; /* Relleno cómodo */
     border-radius: 16px 16px 16px 4px; /* Esquina inferior izquierda en punta */
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); /* Sombra ligera */
@@ -226,7 +149,7 @@ body {
 /* Burbuja propia (alineada a la derecha con align-self) */
 .msg.self {
     align-self: flex-end; /* Mueve la burbuja al extremo derecho */
-    background: linear-gradient(135deg, #0284c7, #2563eb); /* Degradado azul CSS3 */
+    background: linear-gradient(135deg, #075985, #1e40af); /* Degradado azul CSS3 */
     border-color: rgba(56, 189, 248, 0.45); /* Borde luminoso */
     border-radius: 16px 16px 4px 16px; /* Esquina inferior derecha en punta */
 }
@@ -260,29 +183,55 @@ body {
     gap: 10px; /* Espacio entre ambos */
     padding: 14px 18px; /* Relleno interno */
     background: rgba(2, 6, 23, 0.55); /* Fondo más oscuro */
-    border-top: 1px solid var(--border); /* Borde superior */
+    border-top: 1px solid #64748b; /* Borde superior */
 }
 
 .chat-composer input {
     flex: 1; /* Ocupa todo el espacio disponible */
     background: rgba(255, 255, 255, 0.06); /* Fondo translúcido */
-    border: 1px solid var(--border); /* Borde fino */
+    border: 1px solid #64748b; /* Borde fino */
     border-radius: 999px; /* Forma de píldora */
     padding: 10px 16px; /* Relleno interno */
     color: #fff; /* Texto blanco */
-    outline: none; /* Quita borde por defecto */
+    outline-offset: 2px; /* Conserva el foco nativo. */
 }
 
 .chat-composer input:focus {
-    border-color: var(--accent); /* Resalta al enfocar */
+    border-color: #38bdf8; /* Resalta al enfocar */
 }
 
 .chat-composer button {
-    background: linear-gradient(135deg, #ea580c, #f97316); /* Degradado naranja HTML5 */
+    background: #075985; /* Degradado naranja HTML5 */
     color: #ffffff; /* Texto blanco de alto contraste */
     border: none; /* Sin borde */
     border-radius: 999px; /* Botón tipo píldora */
     padding: 10px 18px; /* Relleno horizontal */
     font-weight: 700; /* Negrita */
-    cursor: pointer; /* Cursor interactivo */
+    cursor: not-allowed; /* La maqueta no envía mensajes. */
+}
+
+.chat-shell .chat-avatar {
+    display: inline-block; /* Mantiene el avatar como una caja. */
+    text-align: center; /* Centra las iniciales. */
+    line-height: 36px; /* Centra verticalmente las iniciales. */
+    flex-shrink: 0; /* Evita deformar el avatar. */
+    background: #172554; /* Fondo azul oscuro. */
+    color: #f8fafc; /* Texto claro. */
+}
+.chat-shell .msg, .chat-shell .user-meta {
+    min-width: 0; /* Permite encogimiento dentro de Flexbox. */
+    overflow-wrap: break-word; /* Evita desbordar por palabras largas. */
+}
+.chat-shell .chat-composer {
+    flex-wrap: wrap; /* Permite apilar controles si falta espacio. */
+}
+.chat-shell .chat-composer input {
+    min-width: 0; /* Permite reducir el campo flexible. */
+}
+.chat-shell .contacts-list {
+    padding: 0; /* Elimina el relleno de la lista de contactos. */
+    margin: 0; /* Evita márgenes heredados. */
+}
+.chat-shell .msg-content {
+    margin: 0; /* Mantiene el espacio de la burbuja bajo control. */
 }

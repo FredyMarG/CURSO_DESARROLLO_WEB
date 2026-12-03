@@ -1,32 +1,39 @@
 <!doctype html>
-<!-- CURSO_WEB_DOC_HTML v1
-     Archivo: HTML y CSS/PROYECTOS/PRICING CARDS/index.html
-     Título: Pricing Cards Comparativas
-     Propósito: tarjetas de planes mensuales/anuales con cambio de estado en CSS puro (:has y :checked).
--->
-<html lang="es">
+<html lang="es" data-academy-view="practice">
 <head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pricing Cards — Proyecto HTML &amp; CSS</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../ejercicios-hud.css" />
-    <script src="../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>05. Tarjetas de precios | CSS</title>
+    <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body data-hud-title="Pricing Cards" data-hud-desc="Tabla comparativa de planes en CSS Grid con switch Mensual/Anual interactivo sin JavaScript usando :has() y :checked." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
-    <!-- Escenario principal centrado debajo del banner .ej-hero-head -->
-    <main class="pricing-wrap">
-        <!-- Selector Mensual / Anual controlado únicamente con CSS (:has + :checked) -->
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/PRICING CARDS/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 05 · AVANZADO · CSS</span>
+        <nav class="academy-practice-menu" aria-label="Recursos del proyecto">
+            <a class="academy-pill-btn" href="../../index.html">Curso CSS</a>
+            <a class="academy-pill-btn" href="../index.html">Proyectos</a>
+            <a class="academy-pill-btn" href="../../Documentacion/index.html">Documentación</a>
+            <a class="academy-pill-btn" href="style.css">Ver CSS comentado</a>
+        </nav>
+        <h1>05. Tarjetas de precios</h1>
+        <p class="academy-practice-description">Comparador de planes ficticios con Grid, propiedades personalizadas y estados CSS.</p>
+    </header>
+    <section class="academy-card-panel">
+        <h2>Demostración</h2>
+        <p>Precios ficticios en USD; no existe compra ni contratación. La opción anual muestra el equivalente mensual y el total anual.</p>
+<div class="pricing-wrap"><!-- Selector Mensual / Anual controlado únicamente con CSS (:has + :checked) -->
         <div class="billing-bar">
             <span class="billing-label">Facturación:</span>
             <label class="billing-switch" for="billing-annual">
                 <span class="opt-month">Mensual</span>
-                <input type="checkbox" id="billing-annual" class="billing-input" />
+                <input type="checkbox" id="billing-annual" class="billing-input" aria-label="Activar facturación anual" />
                 <span class="switch-track" aria-hidden="true"><i class="switch-thumb"></i></span>
-                <span class="opt-annual">Anual <em class="save-pill">-20%</em></span>
+                <span class="opt-annual">Anual <em class="save-pill">Ahorro variable</em></span>
             </label>
         </div>
 
@@ -35,11 +42,11 @@
             <!-- Plan Básico -->
             <article class="plan-card" id="plan-starter">
                 <span class="plan-tier">Starter</span>
-                <h2>Plan Básico</h2>
+                <h3>Plan Básico</h3>
                 <p class="plan-desc">Ideal para portafolios personales y sitios estáticos ligeros.</p>
                 <div class="plan-price">
                     <strong class="price-month">$12<span>/mes</span></strong>
-                    <strong class="price-year">$9<span>/mes</span></strong>
+                    <strong class="price-year">$9<span>/mes · $108/año</span></strong>
                 </div>
                 <ul class="plan-list">
                     <li>✔ 3 sitios web publicados</li>
@@ -47,18 +54,18 @@
                     <li>✔ 10 GB de ancho de banda</li>
                     <li>✖ Dominio personalizado</li>
                 </ul>
-                <a href="#plan-starter" class="plan-btn">Elegir Básico</a>
+                <span class="plan-btn">Plan de ejemplo</span>
             </article>
 
             <!-- Plan Pro (destacado) -->
             <article class="plan-card plan-card--featured" id="plan-pro">
                 <span class="plan-badge">RECOMENDADO</span>
                 <span class="plan-tier">Profesional</span>
-                <h2>Plan Pro</h2>
+                <h3>Plan Pro</h3>
                 <p class="plan-desc">Pensado para desarrolladores freelance y aplicaciones en producción.</p>
                 <div class="plan-price">
                     <strong class="price-month">$29<span>/mes</span></strong>
-                    <strong class="price-year">$23<span>/mes</span></strong>
+                    <strong class="price-year">$23<span>/mes · $276/año</span></strong>
                 </div>
                 <ul class="plan-list">
                     <li>✔ Sitios y previews ilimitados</li>
@@ -66,17 +73,17 @@
                     <li>✔ 250 GB de ancho de banda</li>
                     <li>✔ Copias de seguridad diarias</li>
                 </ul>
-                <a href="#plan-pro" class="plan-btn plan-btn--primary">Comenzar con Pro</a>
+                <span class="plan-btn plan-btn--primary">Plan de ejemplo</span>
             </article>
 
             <!-- Plan Equipo -->
             <article class="plan-card" id="plan-team">
                 <span class="plan-tier">Empresas</span>
-                <h2>Plan Equipo</h2>
+                <h3>Plan Equipo</h3>
                 <p class="plan-desc">Colaboración multiusuario, roles y soporte prioritario 24/7.</p>
                 <div class="plan-price">
                     <strong class="price-month">$65<span>/mes</span></strong>
-                    <strong class="price-year">$52<span>/mes</span></strong>
+                    <strong class="price-year">$52<span>/mes · $624/año</span></strong>
                 </div>
                 <ul class="plan-list">
                     <li>✔ Hasta 15 miembros de equipo</li>
@@ -84,9 +91,28 @@
                     <li>✔ 1 TB de ancho de banda</li>
                     <li>✔ SLA garantizado del 99.99%</li>
                 </ul>
-                <a href="#plan-team" class="plan-btn">Contactar Ventas</a>
+                <span class="plan-btn">Plan de ejemplo</span>
             </article>
         </section>
-    </main>
+    </div>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada y solución razonada</h2>
+        <p>Prerrequisitos: M12, M13, M15–M17, M20. Practicarás :has(), propiedades personalizadas y Grid adaptable.</p><ol><li>Crea tres article con el mismo marcado: nombre, descripción, precio, lista de prestaciones y etiqueta de demostración.</li><li>Aplica Grid con repeat(auto-fit,minmax(min(100%,17rem),1fr)). Explica por qué el mínimo acotado evita desbordar contenedores estrechos.</li><li>Usa Flexbox vertical dentro de cada plan y flex:1 en la lista para alinear las etiquetas inferiores.</li><li>Asocia un checkbox con su label. Mediante :has(#billing-annual:checked) cambia qué precio se muestra. Conserva el foco visible.</li><li>Incluye el total anual: multiplica el equivalente mensual por 12. No anuncies porcentajes iguales cuando los importes no lo justifican.</li><li>Comprueba el respaldo sin :has(), en el que se muestran ambos precios, y respeta la preferencia de movimiento reducido.</li></ol><h3>Semiguiado</h3><p>Añade un cuarto plan, calcula sus importes y comprueba la rejilla.</p><h3>Autónomo</h3><p>Construye un comparador para servicios ficticios, con foco visible, precios coherentes y diseño adaptable.</p><details><summary>1. Concepto</summary><p>:has() permite que un contenedor responda al estado de un descendiente.</p></details><details><summary>2. Herramienta</summary><p>Inspecciona el checkbox, los estilos computados y el número de columnas de Grid.</p></details><details><summary>3. Procedimiento</summary><p>Primero muestra ambos importes, después activa el cambio únicamente con soporte de :has().</p></details><details><summary>4. Solución</summary><p>Consulta la demostración y <a href="style.css">la hoja CSS comentada</a>. Grid organiza planes; Flexbox alinea su contenido y el selector relacional modifica la presentación sin JavaScript.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-pricing">
+            <p><label><input type="checkbox" name="estructura"> Estructura semántica y CSS separado.</label></p>
+            <p><label><input type="checkbox" name="layout"> Explico el algoritmo de distribución y los selectores.</label></p>
+            <p><label><input type="checkbox" name="responsive"> Compruebo 320px, 768px, escritorio y zoom al 200%.</label></p>
+            <p><label><input type="checkbox" name="interaccion"> Compruebo los estados, el foco y las limitaciones de la demostración.</label></p>
+            <label for="project-notes">Notas, medidas y evidencias</label>
+            <textarea id="project-notes" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
+</main>
 </body>
 </html>
