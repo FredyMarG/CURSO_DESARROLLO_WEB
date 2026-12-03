@@ -94,3 +94,13 @@ Inspecciona cada elemento con DevTools. Identifica las reglas coincidentes. No c
 
 ## Siguiente módulo
 La cascada y la especificidad explicarán qué declaración gana cuando dos reglas coinciden.
+
+## Práctica independiente y dominio
+- [Ejercicio 02 — Selectores y combinadores](../../Ejercicios/Fundamentos/02-selectores-y-combinadores/index.html)
+- [Laboratorio 02 — Selectores y árbol DOM](../../Laboratorios/Fundamentos/02-lab-selectores-y-dom/index.html)
+
+Entrega los archivos y una tabla selector → elementos coincidentes antes y después de insertar el div. Explica por qué cambia el resultado.
+
+**Transferencia:** Añade un tercer enlace anidado y un párrafo aviso fuera de section. Limita el selector a section p.aviso y justifica la diferencia.
+
+**Criterio de dominio:** Colorea ambos enlaces con #075985. Aplica negrita exclusivamente a Inicio. Añade borde izquierdo sólido de 4px y color #075985 al primer párrafo. Colorea el párrafo aviso con #991b1b. Explica por qué funciona sin depender del color solamente.

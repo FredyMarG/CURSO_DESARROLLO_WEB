@@ -94,3 +94,13 @@ Cambia únicamente el título a otro azul oscuro y añade un segundo párrafo. V
 ## Referencia y ampliación
 - [Material original de fundamentos](CSS.md).
 - [Curso CSS](../../index.html).
+
+## Práctica independiente y dominio
+- [Ejercicio 01 — Primera hoja de estilos](../../Ejercicios/Fundamentos/01-primera-hoja-de-estilos/index.html)
+- [Laboratorio 01 — CSS externo y DevTools](../../Laboratorios/Fundamentos/01-lab-css-externo-y-devtools/index.html)
+
+Entrega ambos archivos, captura de Styles con el origen de color y explicación del fallo de ruta. La simulación no sustituye la comprobación de la hoja externa.
+
+**Transferencia:** Añade otra página en una subcarpeta y enlaza la misma hoja mediante ../style.css; verifica la carga.
+
+**Criterio de dominio:** Aplica #075985 únicamente al título mediante una regla h1. Configura font-size: 16px para los dos párrafos con una regla p. Conserva el contenido HTML y verifica que la regla se reutiliza. Explica por qué funciona sin depender del color solamente.

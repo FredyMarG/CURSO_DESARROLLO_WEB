@@ -2755,6 +2755,54 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         });
     }
 
+    /** Comprueba CSS real mediante valores calculados en un documento aislado del curso. */
+    function initCssCheckers() {
+        document.querySelectorAll('[data-css-check]').forEach(block => {
+            const editor = block.querySelector('[data-css-editor]'); // CSS editable, no HTML arbitrario.
+            const markup = block.querySelector('[data-css-markup]'); // Escenario HTML fijo del ejercicio.
+            const frame = block.querySelector('[data-css-frame]'); // Vista sin permisos de scripts.
+            const feedback = block.querySelector('[data-css-feedback]'); // Resultado accesible.
+            if (!editor || !markup || !frame || !feedback) return;
+            const rules = JSON.parse(block.dataset.cssExpect || '[]'); // Criterios declarativos por actividad.
+            // Impide que el código CSS cierre la etiqueta style o introduzca marcado.
+            const source = () => '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><style>body{background:white;color:#0f172a;font:16px system-ui;padding:12px}'+ editor.value.replace(/</g, '\\3c ') + '</style>' + markup.innerHTML;
+            function preview() { frame.srcdoc = source(); } // Renderiza sin conceder ejecución de scripts.
+            block.querySelector('[data-css-preview]')?.addEventListener('click', preview);
+            block.querySelector('[data-css-reset]')?.addEventListener('click', () => {
+                editor.value = editor.defaultValue; // Recupera el punto de partida.
+                feedback.textContent = 'Código inicial restaurado.';
+                preview();
+                editor.focus();
+            });
+            block.querySelector('[data-css-run]')?.addEventListener('click', () => {
+                preview(); // Muestra el resultado al estudiante.
+                const probe = document.createElement('iframe'); // Documento temporal para medir CSS real.
+                probe.setAttribute('sandbox', 'allow-same-origin'); // Permite leer estilos, no ejecutar scripts.
+                probe.setAttribute('title', 'Comprobación temporal de CSS');
+                probe.hidden = true; // No agrega una segunda vista al diseño.
+                probe.addEventListener('load', () => {
+                    try {
+                        const doc = probe.contentDocument; // Acceso limitado al escenario fijo.
+                        const missing = rules.filter(([label, selector, property, expected]) => {
+                            const nodes = [...doc.querySelectorAll(selector)];
+                            return !nodes.length || nodes.some(node => probe.contentWindow.getComputedStyle(node)[property] !== expected);
+                        }).map(rule => rule[0]); // Contrasta todos los elementos coincidentes.
+                        feedback.textContent = missing.length ? 'Faltan requisitos: ' + missing.join('; ') : 'Correcto: se cumplen los valores calculados del escenario. Verifica también la solución en archivos reales.';
+                        if (!missing.length) {
+                            const store = readStore(PRACTICE_KEY); // Reutiliza la persistencia existente.
+                            store[block.dataset.cssCheck] = { completedAt: new Date().toISOString() };
+                            writeStore(PRACTICE_KEY, store); // No certifica el dominio completo.
+                        }
+                    } catch { feedback.textContent = 'No se pudo comprobar el escenario.'; }
+                    finally { probe.remove(); } // Retira el documento temporal.
+                }, { once: true });
+                probe.srcdoc = source();
+                document.body.appendChild(probe);
+            });
+            preview(); // Presenta el ejemplo inicial.
+        });
+    }
+
     /** Inicializa los cuestionarios integrales por nivel ([data-html-quiz]). */
     function initQuizzes() {
         const form = document.querySelector("[data-html-quiz], [data-css-quiz]"); // Reutiliza el formulario integral.
@@ -2821,6 +2869,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         if (typeof document.querySelectorAll !== "function") return;
         renderAssessmentBadges();
         initCodeCheckers();
+        initCssCheckers(); // Monta los ejercicios CSS con el mismo motor de prácticas.
         initQuizzes();
     };
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Actividad de CSS: interfaz global y contenido pedagógico local. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 02 · Selectores y árbol DOM | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Fundamentos/02-lab-selectores-y-dom/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 02 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Ejercicios/Fundamentos/02-selectores-y-combinadores/index.html">Ejercicio 02</a> <a class="academy-pill-btn" href="../../../Fundamentos/02-selectores-y-combinadores/index.html">Módulo 02</a></div>
+            <h1>Lab 02 · Selectores y árbol DOM</h1>
+            <p class="academy-practice-description">Predice coincidencias y distingue descendientes, hijos directos y hermanos.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio"><article class="academy-card-panel"><h2>Preparación e instrucciones paso a paso</h2><p>Requiere VS Code y un navegador. Puede realizarse sin conexión; Live Server es opcional si ya está instalado.</p><ol><li>Crea lab-02-css con index.html y style.css.</li><li>Copia ambos archivos y abre el HTML.</li><li>Antes de abrirlo, predice las coincidencias de cada selector.</li><li>Inspecciona Inicio y Contacto; verifica la regla de negrita.</li><li>Inserta un div vacío después del h2; comprueba que el borde deja de aparecer.</li><li>Cambia h2 + p por h2 ~ p; observa que ambos párrafos reciben borde. Restaura el ejemplo.</li></ol><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Laboratorio de selectores&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;#inicio&quot;&gt;Inicio&lt;/a&gt;
+        &lt;div&gt;&lt;a href=&quot;#contacto&quot;&gt;Contacto&lt;/a&gt;&lt;/div&gt;
+    &lt;/nav&gt;
+    &lt;section id=&quot;inicio&quot;&gt;
+        &lt;h2&gt;Noticias&lt;/h2&gt;
+        &lt;p&gt;Primera noticia&lt;/p&gt;
+        &lt;p class=&quot;aviso&quot; id=&quot;contacto&quot;&gt;Segunda noticia&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3>style.css</h3><pre class="code-block"><code>nav a {
+    color: #075985; /* Ambos enlaces descendientes. */
+}
+nav &gt; a {
+    font-weight: bold; /* Solo el enlace hijo directo. */
+}
+h2 + p {
+    border-left: 4px solid #075985; /* Primer párrafo hermano. */
+}
+p.aviso {
+    color: #991b1b; /* Párrafo con la clase aviso. */
+}</code></pre></article><article class="academy-card-panel"><h2>Comprobaciones, evidencias y transferencia</h2><p><strong>Resultado esperado:</strong> Predice coincidencias y distingue descendientes, hijos directos y hermanos.</p><p><strong>Evidencia:</strong> Entrega los archivos y una tabla selector → elementos coincidentes antes y después de insertar el div. Explica por qué cambia el resultado.</p><h3>Reto autónomo</h3><p>Añade un tercer enlace anidado y un párrafo aviso fuera de section. Limita el selector a section p.aviso y justifica la diferencia.</p><details><summary>Solución y diagnóstico</summary><p>Usa nav a, nav > a, h2 + p y p.aviso sin confundir espacio con selector compuesto. Comprueba el archivo cargado y las reglas activas en Styles. Si una regla no coincide, inspecciona el HTML y verifica el selector antes de cambiar la declaración.</p></details><h3>Lista de comprobación personal</h3><ul><li>Conservo HTML semántico y la hoja externa.</li><li>Identifico los valores aplicados mediante DevTools.</li><li>Explico el resultado con mis palabras y guardo evidencia.</li></ul></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Orientación conceptual</summary><p>Un espacio admite cualquier profundidad; &gt; exige un hijo inmediato.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona el padre de cada enlace y el hermano que sigue a h2.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Usa nav a, nav &gt; a, h2 + p y p.aviso sin confundir espacio con selector compuesto.</p></details><details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>nav a {
+    color: #075985; /* Ambos enlaces descendientes. */
+}
+nav &gt; a {
+    font-weight: bold; /* Solo el enlace hijo directo. */
+}
+h2 + p {
+    border-left: 4px solid #075985; /* Primer párrafo hermano. */
+}
+p.aviso {
+    color: #991b1b; /* Párrafo con la clase aviso. */
+}</code></pre><p>Predice coincidencias y distingue descendientes, hijos directos y hermanos. Comprueba los valores calculados, no solo la apariencia.</p></details></div></section>
+    </main>
+</body>
+</html>

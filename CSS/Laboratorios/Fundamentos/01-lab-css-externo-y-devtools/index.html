@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Actividad de CSS: interfaz global y contenido pedagógico local. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 01 · CSS externo y DevTools | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Fundamentos/01-lab-css-externo-y-devtools/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 01 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Ejercicios/Fundamentos/01-primera-hoja-de-estilos/index.html">Ejercicio 01</a> <a class="academy-pill-btn" href="../../../Fundamentos/01.%20Inicio/index.html">Módulo 01</a></div>
+            <h1>Lab 01 · CSS externo y DevTools</h1>
+            <p class="academy-practice-description">Vincula HTML y CSS, interpreta una regla y comprueba los valores aplicados.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio"><article class="academy-card-panel"><h2>Preparación e instrucciones paso a paso</h2><p>Requiere VS Code y un navegador. Puede realizarse sin conexión; Live Server es opcional si ya está instalado.</p><ol><li>Crea una carpeta lab-01-css y ábrela en VS Code.</li><li>Crea index.html y style.css. Copia el código completo mostrado.</li><li>Abre index.html directamente o con Live Server si ya está instalado.</li><li>Inspecciona el título en Styles y localiza style.css; confirma color en Computed.</li><li>Cambia el color a #166534, guarda, recarga y comprueba.</li><li>Renombra style.css temporalmente, comprueba que el contenido sigue visible y restaura el nombre.</li></ol><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Primera hoja CSS&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Mi portafolio&lt;/h1&gt;
+    &lt;p&gt;Aprendo CSS.&lt;/p&gt;
+    &lt;p&gt;Segundo párrafo.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3>style.css</h3><pre class="code-block"><code>h1 {
+    color: #075985; /* Azul oscuro legible sobre blanco. */
+}
+p {
+    font-size: 16px; /* Mismo tamaño en los dos párrafos. */
+}</code></pre></article><article class="academy-card-panel"><h2>Comprobaciones, evidencias y transferencia</h2><p><strong>Resultado esperado:</strong> Vincula HTML y CSS, interpreta una regla y comprueba los valores aplicados.</p><p><strong>Evidencia:</strong> Entrega ambos archivos, captura de Styles con el origen de color y explicación del fallo de ruta. La simulación no sustituye la comprobación de la hoja externa.</p><h3>Reto autónomo</h3><p>Añade otra página en una subcarpeta y enlaza la misma hoja mediante ../style.css; verifica la carga.</p><details><summary>Solución y diagnóstico</summary><p>Escribe h1 { color: #075985; } y completa la regla p. Comprueba el archivo cargado y las reglas activas en Styles. Si una regla no coincide, inspecciona el HTML y verifica el selector antes de cambiar la declaración.</p></details><h3>Lista de comprobación personal</h3><ul><li>Conservo HTML semántico y la hoja externa.</li><li>Identifico los valores aplicados mediante DevTools.</li><li>Explico el resultado con mis palabras y guardo evidencia.</li></ul></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Orientación conceptual</summary><p>El selector identifica los elementos; la propiedad describe lo que cambia.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona h1 y p en DevTools, pestañas Styles y Computed.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Escribe h1 { color: #075985; } y completa la regla p.</p></details><details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>h1 {
+    color: #075985; /* Azul oscuro legible sobre blanco. */
+}
+p {
+    font-size: 16px; /* Mismo tamaño en los dos párrafos. */
+}</code></pre><p>Vincula HTML y CSS, interpreta una regla y comprueba los valores aplicados. Comprueba los valores calculados, no solo la apariencia.</p></details></div></section>
+    </main>
+</body>
+</html>

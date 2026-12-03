@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Actividad de CSS: interfaz global y contenido pedagógico local. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>02. Selectores y combinadores | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Ejercicios/Fundamentos/02-selectores-y-combinadores/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 02 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Laboratorios/Fundamentos/02-lab-selectores-y-dom/index.html">Laboratorio 02</a> <a class="academy-pill-btn" href="../../../Fundamentos/02-selectores-y-combinadores/index.html">Módulo 02</a></div>
+            <h1>02. Selectores y combinadores</h1>
+            <p class="academy-practice-description">Predice coincidencias y distingue descendientes, hijos directos y hermanos.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva"><article class="academy-card-panel"><h2>Contexto e instrucciones</h2><p>El HTML de prueba permanece fijo; modifica exclusivamente CSS.</p><ol><li>Colorea ambos enlaces con #075985.</li><li>Aplica negrita exclusivamente a Inicio.</li><li>Añade borde izquierdo sólido de 4px y color #075985 al primer párrafo.</li><li>Colorea el párrafo aviso con #991b1b.</li></ol><h3>HTML de prueba</h3><pre class="code-block"><code>&lt;nav&gt;
+  &lt;a href=&quot;#inicio&quot;&gt;Inicio&lt;/a&gt;
+  &lt;div&gt;&lt;a href=&quot;#contacto&quot;&gt;Contacto&lt;/a&gt;&lt;/div&gt;
+&lt;/nav&gt;
+&lt;section&gt;
+  &lt;h2&gt;Noticias&lt;/h2&gt;
+  &lt;p&gt;Primera noticia&lt;/p&gt;
+  &lt;p class=&quot;aviso&quot;&gt;Segunda noticia&lt;/p&gt;
+&lt;/section&gt;</code></pre><p><strong>Verificación real:</strong> reproduce la solución en el laboratorio asociado. El corrector solo comprueba los valores definidos en el escenario.</p></article><article class="academy-card-panel" data-css-check="css-fundamentos-02" data-css-expect="[[&quot;Ambos enlaces son azules&quot;,&quot;nav a&quot;,&quot;color&quot;,&quot;rgb(7, 89, 133)&quot;],[&quot;Solo Inicio está en negrita&quot;,&quot;nav &gt; a&quot;,&quot;fontWeight&quot;,&quot;700&quot;],[&quot;Contacto no está en negrita&quot;,&quot;nav div a&quot;,&quot;fontWeight&quot;,&quot;400&quot;],[&quot;Primer párrafo tiene borde de 4px&quot;,&quot;h2 + p&quot;,&quot;borderLeftWidth&quot;,&quot;4px&quot;],[&quot;Segundo párrafo no tiene borde&quot;,&quot;p.aviso&quot;,&quot;borderLeftWidth&quot;,&quot;0px&quot;],[&quot;Aviso rojo&quot;,&quot;p.aviso&quot;,&quot;color&quot;,&quot;rgb(153, 27, 27)&quot;]]"><h2>Editor y comprobación inmediata</h2><template data-css-markup><nav>
+  <a href="#inicio">Inicio</a>
+  <div><a href="#contacto">Contacto</a></div>
+</nav>
+<section>
+  <h2>Noticias</h2>
+  <p>Primera noticia</p>
+  <p class="aviso">Segunda noticia</p>
+</section></template><label for="css-editor-02">Escribe tu código CSS</label><textarea id="css-editor-02" data-css-editor rows="12" spellcheck="false">nav a {
+    /* Colorea ambos enlaces. */
+}
+nav &gt; a {
+    /* Resalta solo el hijo directo. */
+}
+h2 + p {
+    /* Añade un borde solo al primer párrafo. */
+}
+p.aviso {
+    /* Colorea el aviso. */
+}</textarea><div class="git-flex-row"><button type="button" class="nav-btn" data-css-preview>Vista previa</button><button type="button" class="nav-btn" data-css-run>Comprobar solución</button><button type="button" class="nav-btn" data-css-reset>Restaurar código inicial</button></div><div class="academy-feedback" data-css-feedback role="status" aria-live="polite">Completa el código y comprueba los resultados.</div><iframe sandbox="" title="Vista previa aislada del ejercicio" data-css-frame></iframe></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Orientación conceptual</summary><p>Un espacio admite cualquier profundidad; &gt; exige un hijo inmediato.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona el padre de cada enlace y el hermano que sigue a h2.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Usa nav a, nav &gt; a, h2 + p y p.aviso sin confundir espacio con selector compuesto.</p></details><details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>nav a {
+    color: #075985; /* Ambos enlaces descendientes. */
+}
+nav &gt; a {
+    font-weight: bold; /* Solo el enlace hijo directo. */
+}
+h2 + p {
+    border-left: 4px solid #075985; /* Primer párrafo hermano. */
+}
+p.aviso {
+    color: #991b1b; /* Párrafo con la clase aviso. */
+}</code></pre><p>Predice coincidencias y distingue descendientes, hijos directos y hermanos. Comprueba los valores calculados, no solo la apariencia.</p></details></div></section>
+    </main>
+</body>
+</html>

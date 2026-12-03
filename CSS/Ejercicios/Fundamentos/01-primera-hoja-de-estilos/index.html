@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Actividad de CSS: interfaz global y contenido pedagógico local. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>01. Primera hoja de estilos | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Ejercicios/Fundamentos/01-primera-hoja-de-estilos/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">EJERCICIO 01 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Laboratorios/Fundamentos/01-lab-css-externo-y-devtools/index.html">Laboratorio 01</a> <a class="academy-pill-btn" href="../../../Fundamentos/01.%20Inicio/index.html">Módulo 01</a></div>
+            <h1>01. Primera hoja de estilos</h1>
+            <p class="academy-practice-description">Vincula HTML y CSS, interpreta una regla y comprueba los valores aplicados.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Área de práctica interactiva"><article class="academy-card-panel"><h2>Contexto e instrucciones</h2><p>El HTML de prueba permanece fijo; modifica exclusivamente CSS.</p><ol><li>Aplica #075985 únicamente al título mediante una regla h1.</li><li>Configura font-size: 16px para los dos párrafos con una regla p.</li><li>Conserva el contenido HTML y verifica que la regla se reutiliza.</li></ol><h3>HTML de prueba</h3><pre class="code-block"><code>&lt;h1&gt;Mi portafolio&lt;/h1&gt;
+&lt;p&gt;Aprendo CSS.&lt;/p&gt;
+&lt;p&gt;Segundo párrafo.&lt;/p&gt;</code></pre><p><strong>Verificación real:</strong> reproduce la solución en el laboratorio asociado. El corrector solo comprueba los valores definidos en el escenario.</p></article><article class="academy-card-panel" data-css-check="css-fundamentos-01" data-css-expect="[[&quot;El encabezado tiene el color solicitado&quot;,&quot;h1&quot;,&quot;color&quot;,&quot;rgb(7, 89, 133)&quot;],[&quot;Los dos párrafos tienen 16px&quot;,&quot;p&quot;,&quot;fontSize&quot;,&quot;16px&quot;]]"><h2>Editor y comprobación inmediata</h2><template data-css-markup><h1>Mi portafolio</h1>
+<p>Aprendo CSS.</p>
+<p>Segundo párrafo.</p></template><label for="css-editor-01">Escribe tu código CSS</label><textarea id="css-editor-01" data-css-editor rows="12" spellcheck="false">/* Aplica las reglas solicitadas. */
+h1 {
+    /* Añade el color del título. */
+}
+p {
+    /* Añade el tamaño del texto. */
+}</textarea><div class="git-flex-row"><button type="button" class="nav-btn" data-css-preview>Vista previa</button><button type="button" class="nav-btn" data-css-run>Comprobar solución</button><button type="button" class="nav-btn" data-css-reset>Restaurar código inicial</button></div><div class="academy-feedback" data-css-feedback role="status" aria-live="polite">Completa el código y comprueba los resultados.</div><iframe sandbox="" title="Vista previa aislada del ejercicio" data-css-frame></iframe></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list"><details><summary>Nivel 1 · Orientación conceptual</summary><p>El selector identifica los elementos; la propiedad describe lo que cambia.</p></details><details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona h1 y p en DevTools, pestañas Styles y Computed.</p></details><details><summary>Nivel 3 · Procedimiento</summary><p>Escribe h1 { color: #075985; } y completa la regla p.</p></details><details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>h1 {
+    color: #075985; /* Azul oscuro legible sobre blanco. */
+}
+p {
+    font-size: 16px; /* Mismo tamaño en los dos párrafos. */
+}</code></pre><p>Vincula HTML y CSS, interpreta una regla y comprueba los valores aplicados. Comprueba los valores calculados, no solo la apariencia.</p></details></div></section>
+    </main>
+</body>
+</html>
