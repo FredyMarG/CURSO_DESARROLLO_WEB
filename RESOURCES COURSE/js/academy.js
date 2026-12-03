@@ -345,16 +345,19 @@
                 { route: "Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html", label: "Ejercicio 03", icon: "html5.svg" },
                 { route: "Ejercicios/Fundamentos/04-navegacion-y-rutas-relativas/index.html", label: "Ejercicio 04", icon: "html5.svg" },
                 { route: "Ejercicios/Fundamentos/05-maquetado-semantico-completo/index.html", label: "Ejercicio 05", icon: "html5.svg" },
+                { route: "Evaluaciones/fundamentos.html", label: "Evaluación 1", icon: "html5.svg" },
                 { route: "Ejercicios/Intermedio/06-galeria-con-figure-y-alt/index.html", label: "Ejercicio 06", icon: "html5.svg" },
                 { route: "Ejercicios/Intermedio/07-reproductor-multimedia-y-subtitulos/index.html", label: "Ejercicio 07", icon: "html5.svg" },
                 { route: "Ejercicios/Intermedio/08-tabla-academica-accesible/index.html", label: "Ejercicio 08", icon: "html5.svg" },
                 { route: "Ejercicios/Intermedio/09-formulario-de-registro-semantico/index.html", label: "Ejercicio 09", icon: "html5.svg" },
                 { route: "Ejercicios/Intermedio/10-validacion-nativa-sin-javascript/index.html", label: "Ejercicio 10", icon: "html5.svg" },
+                { route: "Evaluaciones/intermedio.html", label: "Evaluación 2", icon: "html5.svg" },
                 { route: "Ejercicios/Avanzado/11-componentes-interactivos-nativos/index.html", label: "Ejercicio 11", icon: "html5.svg" },
                 { route: "Ejercicios/Avanzado/12-auditoria-y-correccion-wcag/index.html", label: "Ejercicio 12", icon: "html5.svg" },
                 { route: "Ejercicios/Avanzado/13-metadatos-seo-y-open-graph/index.html", label: "Ejercicio 13", icon: "html5.svg" },
                 { route: "Ejercicios/Avanzado/14-imagenes-responsivas-y-carga/index.html", label: "Ejercicio 14", icon: "html5.svg" },
-                { route: "Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html", label: "Ejercicio 15", icon: "html5.svg" }
+                { route: "Ejercicios/Avanzado/15-validacion-y-preparacion-publicacion/index.html", label: "Ejercicio 15", icon: "html5.svg" },
+                { route: "Evaluaciones/avanzado.html", label: "Evaluación 3", icon: "html5.svg" }
             ]
         },
         "Proyectos/": {
@@ -370,7 +373,7 @@
     };
 
     const htmlSection = body.dataset.tech === "html"
-        ? Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1] || null
+        ? (currentRoute.startsWith("Evaluaciones/") ? HTML_HUD_SEQUENCES["Ejercicios/"] : Object.entries(HTML_HUD_SEQUENCES).find(([prefix]) => currentRoute.startsWith(prefix))?.[1]) || null
         : null;
 
     // Permite que un curso nuevo inyecte su propia secuencia sin duplicar este controlador JS.
@@ -388,7 +391,7 @@
     const indexLabel = htmlSection ? htmlSection.indexLabel : "Índice del curso"; // Etiqueta del botón central.
 
     const prev = idx > 0 ? sequence[idx - 1] : null; // Paso inmediatamente anterior en el itinerario.
-    const next = idx < sequence.length - 1 ? sequence[idx + 1] : null; // Paso inmediatamente siguiente.
+    const next = idx < sequence.length - 1 ? sequence[idx + 1] : (currentRoute === "Evaluaciones/avanzado.html" && body.dataset.tech === "html" ? { route: "Proyectos/index.html", label: "Proyectos integradores" } : null); // Paso inmediatamente siguiente.
 
     const nav = document.createElement("nav"); // Crea el contenedor semántico de navegación progresiva.
     nav.className = "academy-hud"; // Usa las reglas compartidas de navegación en academy.css.
