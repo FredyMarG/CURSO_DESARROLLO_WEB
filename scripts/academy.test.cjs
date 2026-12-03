@@ -147,11 +147,26 @@ test('los recursos curriculares conservan nivel y secuencia de aprendizaje', () 
         for (const key of ['activities','laboratories','projects']) {
             const section = sections[key]; // Admite listas y registros con items.
             const entries = Array.isArray(section) ? section : section?.items || [];
-            const levels = entries.map(item=>levelOf(item.path || item.route || '')).filter(level=>level!==undefined);
+            const levels = entries.map(item=>{
+                const route=item.path || item.route || '';
+                const resource=registry.resources.find(r=>r.courseId===courseId&&r.href.endsWith('/'+route));
+                if(key==='projects'&&resource?.exhibition) return registry.curricularLevel(resource);
+                return levelOf(route);
+            }).filter(level=>level!==undefined);
             assert.ok(levels.every((level,i)=>i===0 || level>=levels[i-1]),courseId+' / '+key+' desordenado por nivel');
         }
         const projects = registry.resources.filter(item=>item.courseId===courseId && item.cat==='proyectos' && item.kind!=='exhibition' && item.exhibition);
-        for (const project of projects) assert.equal(registry.curricularLevel(project),levelOf(project.href),project.href+' nivel incompatible');
+        for (const project of projects) {
+            const folderLevel=levelOf(project.href);
+            const declared=({fundamentos:0,intermedio:1,avanzado:2})[project.exhibition.level];
+            assert.notEqual(declared,undefined,project.href+' nivel no declarado');
+            assert.equal(registry.curricularLevel(project),declared,project.href+' nivel incompatible');
+            if(folderLevel!==undefined) assert.equal(declared,folderLevel,project.href+' carpeta incompatible');
+            else {
+                const page=read(path.join(root,project.href));
+                assert.ok(page.includes('data-level="'+project.exhibition.level+'"'),project.href+' etiqueta visible incompatible');
+            }
+        }
     }
 });
 

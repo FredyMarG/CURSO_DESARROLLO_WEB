@@ -1,97 +1,65 @@
-<!DOCTYPE html>
-<!-- CURSO_WEB_DOC_HTML v1
-     Archivo: HTML y CSS/PROYECTOS/SIDEBAR MENU/index.html
-     Título: Menú lateral
-     Propósito: estructura semántica y contenido; el navegador interpreta estas etiquetas para mostrar la página.
-     Relación: clases e IDs enlazan con archivos .css y .js de esta misma carpeta o rutas indicadas.
--->
-<!-- CURSO_WEB_HTML_STRUCT v1 -->
-
-
-<html lang="es">
+<!doctype html>
+<html lang="es" data-academy-view="practice">
 <head>
-<!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
-
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menú lateral</title>
-    <link rel="stylesheet" href="../ejercicios-hud.css">
-    <script src="../ejercicios-hud.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>07. Menú lateral adaptable | CSS</title>
+    <link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
-<body data-hud-title="Sidebar Menu Colapsable" data-hud-desc="Menú lateral desplegable con transiciones suaves de ancho y etiquetas que aparecen al expandir." data-hud-back="../index.html" data-hud-portal="../../index.html" data-tech="css">
-    <!-- Aquí comienza el contenido visible de la página. -->
-<!-- Cuerpo (body): contenido visible en la ventana del navegador -->
-
-    <!-- Información complementaria o lateral. -->
-    <aside class="sidebar">
-<!-- Contenido complementario (aside), barras laterales o notas -->
-
-    <!-- Formulario para recoger datos del usuario. -->
-        <form class="sidebar-form">
-<!-- Formulario de envío de datos (form) -->
-
-            <input type="checkbox" id="open-menu">
-            <label class="material-symbols-outlined" for="open-menu">close</label>
-            <label class="material-symbols-outlined open-button" for="open-menu">arrow_forward_ios</label>
-        </form>
-        <picture class="sidebar-picture">
-            <!--imagen persona 128 x128-->
-            <source srcset="https://picsum.photos/200/100" media="(max-width:57.5rem)">
-            <img src="https://picsum.photos/400/200" alt="">
-        </picture>
-    <!-- Elemento de navegación con enlaces a otras secciones. -->
-        <nav class="sidebar-nav" aria-label="Navegación lateral principal">
-<!-- Menú o enlaces de navegación (nav) -->
-
-    <!-- Lista de elementos relacionados. -->
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/SIDEBAR MENU/index.html">
+<main class="academy-practice">
+    <header class="academy-practice-header">
+        <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 07 · AVANZADO · CSS</span>
+        <nav class="academy-practice-menu" aria-label="Recursos del proyecto">
+            <a class="academy-pill-btn" href="../../index.html">Curso CSS</a>
+            <a class="academy-pill-btn" href="../../Proyectos/index.html">Proyectos</a>
+            <a class="academy-pill-btn" href="../../Documentacion/index.html">Documentación</a>
+        </nav>
+        <h1>07. Menú lateral adaptable</h1>
+        <p class="academy-practice-description">Menú expandible con estados CSS, enlaces reales, Flexbox y foco visible.</p>
+    </header>
+    <section class="academy-card-panel">
+        <h2>Demostración funcional</h2>
+        <p>Panel de navegación local. Activa la casilla para compactarlo. Los enlaces conducen a secciones reales de esta misma demostración.</p>
+<div class="sidebar-demo">
+    <label class="sidebar-toggle"><input type="checkbox" id="compact-sidebar"> Vista compacta</label>
+    <div class="sidebar-layout">
+        <nav class="sidebar" aria-label="Navegación de ejemplo">
+            <p class="sidebar-brand"><span aria-hidden="true">W</span><span class="sidebar-label">Web Studio</span></p>
             <ul>
-        <!-- Elemento individual dentro de la lista. -->
-                <li class="sidebar-item">
-                    <span class="material-symbols-outlined" aria-hidden="true">Notifications</span>
-                    <a href="#" aria-current="page">Notifications</a>
-                </li>
-        <!-- Elemento individual dentro de la lista. -->
-                <li class="sidebar-item">
-                    <span class="material-symbols-outlined">mail</span>
-                    <a href="#">Messages</a>
-                </li>
-        <!-- Elemento individual dentro de la lista. -->
-                <li class="sidebar-item">
-                    <span class="material-symbols-outlined">Shopping_cart</span>
-                    <a href="#">Cart</a>
-                </li>
-        <!-- Elemento individual dentro de la lista. -->
-                <li class="sidebar-item">
-                    <span class="material-symbols-outlined">account_balance</span>
-                    <a href="#">Balance</a>
-                </li>
-        <!-- Elemento individual dentro de la lista. -->
-                <li class="sidebar-item">
-                    <span class="material-symbols-outlined">Settings</span>
-                    <a href="#">Settings</a>
-                </li>
+                <li><a href="#sidebar-inicio"><span aria-hidden="true">⌂</span><span class="sidebar-label">Inicio</span></a></li>
+                <li><a href="#sidebar-mensajes"><span aria-hidden="true">✉</span><span class="sidebar-label">Mensajes</span></a></li>
+                <li><a href="#sidebar-ajustes"><span aria-hidden="true">⚙</span><span class="sidebar-label">Ajustes</span></a></li>
             </ul>
         </nav>
-    <!-- Contenedor con clase(s) sidebar-profile para estilo o disposición. -->
-        <div class="sidebar-profile">
-    <!-- Lista de elementos relacionados. -->
-            <ul>
-        <!-- Elemento individual dentro de la lista. -->
-                <li class="sidebar-item item-profile">
-                    <img src="https://picsum.photos/128" alt="">
-                    <span class="profile-option">PROFILE</span>
-                </li>
-        <!-- Elemento individual dentro de la lista. -->
-                <li class="sidebar-item">
-                    <span class="material-symbols-outlined">logout</span>
-                    <a href="#">Log Out</a>
-                </li>
-            </ul>
+        <div class="sidebar-content">
+            <section id="sidebar-inicio"><h3>Inicio</h3><p>Resumen de un panel ficticio.</p></section>
+            <section id="sidebar-mensajes"><h3>Mensajes</h3><p>No hay mensajes; esta sección ilustra la navegación.</p></section>
+            <section id="sidebar-ajustes"><h3>Ajustes</h3><p>La casilla modifica la presentación, no una cuenta real.</p></section>
         </div>
-    </aside>
+    </div>
+</div>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Construcción guiada y solución razonada</h2>
+        <p>Prerrequisitos: M10–M17 y M20. Practicarás estados, variables, posicionamiento, Flexbox y :has().</p><ol><li>Crea nav con una lista de enlaces a secciones identificadas. Usa texto comprensible y un icono decorativo con aria-hidden.</li><li>Construye la distribución con Flexbox. Acota el ancho del menú y deja que el contenido se adapte con min-width:0.</li><li>Añade una casilla visible y usa .sidebar-demo:has(#compact-sidebar:checked) para modificar el ancho.</li><li>En vista compacta oculta las etiquetas solo visualmente, sin display:none, para conservar el nombre accesible de cada enlace.</li><li>En pantallas estrechas apila navegación y contenido. Mantén el foco visible y prueba el orden de Tab.</li><li>Añade transición de ancho solo cuando el usuario no prefiera movimiento reducido. Sin soporte de :has(), conserva el menú completo y oculta la casilla inoperante.</li></ol><h3>Semiguiado</h3><p>Agrega una cuarta sección real y verifica que el enlace funciona en ambas vistas.</p><h3>Autónomo</h3><p>Diseña la navegación de un panel propio sin recursos remotos ni JavaScript de aplicación.</p><details><summary>1. Concepto</summary><p>El estado de un descendiente puede modificar su contenedor mediante :has().</p></details><details><summary>2. Herramienta</summary><p>Inspecciona el nombre accesible del enlace y los estilos computados en cada estado.</p></details><details><summary>3. Procedimiento</summary><p>Construye primero el menú completo; agrega después el modo compacto y finalmente la transición.</p></details><details><summary>4. Solución</summary><p>Consulta la demostración y <a href="style.css">la hoja comentada</a>. El texto compacto sigue disponible para tecnologías de asistencia.</p></details>
+    </section>
+    <section class="academy-card-panel">
+        <h2>Comprobación y evidencias</h2>
+        <form data-project-evidence="css-sidebar">
+            <p><label><input type="checkbox" name="estructura"> Compruebo estructura y orden del documento.</label></p>
+            <p><label><input type="checkbox" name="layout"> Explico las reglas de distribución y sus estados.</label></p>
+            <p><label><input type="checkbox" name="responsive"> Compruebo 320px, 768px y escritorio sin desbordamiento.</label></p>
+            <p><label><input type="checkbox" name="teclado"> Pruebo navegación por teclado, foco y zoom al 200%.</label></p>
+            <label for="project-notes">Notas y medidas</label><textarea id="project-notes" rows="5"></textarea>
+            <button class="academy-btn academy-btn-primary" type="submit">Guardar evidencias</button>
+            <p role="status" aria-live="polite">Autoevaluación pendiente.</p>
+        </form>
+    </section>
+</main>
 </body>
-<!-- Cierre del documento HTML -->
 </html>
