@@ -14,15 +14,19 @@
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
 </head>
-<body data-tech="css" data-course-id="css" data-course-route="Proyectos/WEB PAGE/index.html">
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/WEB PAGE/index.html">
     <!-- Navegación del curso: reutiliza el registro y los componentes de la academia. -->
+    <main class="academy-practice">
     <header class="academy-practice-header">
         <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 10 · AVANZADO · CSS</span>
         <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <h1>10. Portafolio editorial</h1>
         <p class="academy-practice-description">10. Portafolio editorial — Variables CSS, tipografía fluida y maquetación adaptable.</p>
         <a class="academy-pill-btn" href="../index.html">Proyectos</a>
         <a class="academy-pill-btn" href="style.css">Ver CSS del proyecto</a>
     </header>
+    <!-- Los estilos educativos se limitan a este escenario. -->
+    <div class="css-project-demo">
     <!-- Cabecera fija con navegación adaptativa sin JavaScript -->
     <header class="site-header">
         <div class="container header-inner">
@@ -46,14 +50,14 @@
     </header>
 
     <!-- Bloque principal de presentación personal -->
-    <main class="container hero-section" id="profile">
+    <section class="container hero-section" id="profile">
         <div class="hero-card">
             <div class="hero-media">
                 <img src="img/profile.jpg" class="hero-photo" alt="Retrato profesional de Fredy" />
             </div>
             <div class="hero-body">
                 <span class="eyebrow">DESARROLLO FRONTEND &amp; ARQUITECTURA WEB</span>
-                <h1>10. ¿Quién es Fredy?</h1>
+                <h2>10. ¿Quién es Fredy?</h2>
                 <p class="hero-lead">
                     Desarrollador web enfocado en construir interfaces claras, accesibles y rápidas usando HTML5 semántico, CSS Grid, Flexbox y JavaScript moderno.
                 </p>
@@ -64,7 +68,7 @@
                 </div>
             </div>
         </div>
-    </main>
+    </section>
 
     <!-- Sección de competencias técnicas con barras limpias -->
     <section class="container skills-section" id="skills">
@@ -171,5 +175,7 @@
     <footer class="site-footer">
         <strong>Fredy Martínez</strong> · Sitio Web Editorial HTML5 &amp; CSS3
     </footer>
+    </div>
+    </main>
 </body>
 </html>

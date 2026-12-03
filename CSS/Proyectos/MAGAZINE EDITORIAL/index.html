@@ -17,19 +17,23 @@
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
 </head>
-<body data-tech="css" data-course-id="css" data-course-route="Proyectos/MAGAZINE EDITORIAL/index.html">
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/MAGAZINE EDITORIAL/index.html">
     <!-- Navegación del curso: reutiliza el registro y los componentes de la academia. -->
+    <main class="academy-practice">
     <header class="academy-practice-header">
         <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 12 · AVANZADO · CSS</span>
         <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <h1>12. Revista editorial</h1>
         <p class="academy-practice-description">12. Revista editorial — Composición editorial con Grid y tipografía fluida.</p>
         <a class="academy-pill-btn" href="../index.html">Proyectos</a>
         <a class="academy-pill-btn" href="style.css">Ver CSS del proyecto</a>
     </header>
+    <!-- Los estilos educativos se limitan a este escenario. -->
+    <div class="css-project-demo">
   <header class="mag-header">
     <div class="mag-inner">
       <span class="mag-kicker">EDICIÓN WEB · ARQUITECTURA &amp; CSS</span>
-      <h1>12. La Web Sin Frameworks</h1>
+      <h2>12. La Web Sin Frameworks</h2>
       <nav aria-label="Secciones de la revista">
         <a href="#portada">Portada</a>
         <a href="#articulos">Artículos</a>
@@ -38,7 +42,7 @@
     </div>
   </header>
 
-  <main class="mag-main">
+  <section class="mag-main">
     <section id="portada" class="mag-feature">
       <article>
         <span class="mag-tag">ARTÍCULO PRINCIPAL</span>
@@ -69,6 +73,8 @@
         <p>Escala encabezados suavemente entre móvil y escritorio con una sola declaración CSS.</p>
       </article>
     </section>
-  </main>
+  </section>
+    </div>
+    </main>
 </body>
 </html>

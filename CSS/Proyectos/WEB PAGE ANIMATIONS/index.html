@@ -13,15 +13,19 @@
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/css3.svg" />
 </head>
-<body data-tech="css" data-course-id="css" data-course-route="Proyectos/WEB PAGE ANIMATIONS/index.html">
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Proyectos/WEB PAGE ANIMATIONS/index.html">
     <!-- Navegación del curso: reutiliza el registro y los componentes de la academia. -->
+    <main class="academy-practice">
     <header class="academy-practice-header">
         <span class="academy-exercise-badge" data-level="avanzado">PROYECTO 13 · AVANZADO · CSS</span>
         <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+        <h1>13. Portafolio animado</h1>
         <p class="academy-practice-description">13. Portafolio animado — Animaciones CSS y alternativa de movimiento reducido.</p>
         <a class="academy-pill-btn" href="../index.html">Proyectos</a>
         <a class="academy-pill-btn" href="style.css">Ver CSS del proyecto</a>
     </header>
+    <!-- Los estilos educativos se limitan a este escenario. -->
+    <div class="css-project-demo">
     <!-- Barra de progreso superior ligada al scroll -->
     <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -49,7 +53,7 @@
     </header>
 
     <!-- Sección Hero / Perfil con avatar orbital y gradiente animado -->
-    <main class="hero" id="profile">
+    <section class="hero" id="profile">
         <div class="hero__grid">
             <div class="hero__avatar-wrap">
                 <div class="hero__orbit" aria-hidden="true"></div>
@@ -61,9 +65,9 @@
                     <span class="status-pill__dot"></span>
                     Disponible para proyectos UI &amp; Motion
                 </span>
-                <h1 class="hero__title">13. 
+                <h2 class="hero__title">13. 
                     Diseño Web con <span class="kinetic-text">Animaciones CSS</span> a 60 FPS
-                </h1>
+                </h2>
                 <p class="hero__desc">
                     Construyo interfaces modernas combinando <code>@keyframes</code>, transformaciones 3D aceleradas por GPU, transiciones fluidas y <code>scroll-driven animations</code> sin depender de librerías pesadas.
                 </p>
@@ -73,7 +77,7 @@
                 </div>
             </div>
         </div>
-    </main>
+    </section>
 
     <!-- Cinta infinita (Marquee) con tecnologías -->
     <div class="marquee" aria-label="Tecnologías dominadas">
@@ -194,5 +198,7 @@
     <footer class="footer">
         <strong>Fredy Martínez</strong> · Portfolio Animado CSS3 (60 FPS &amp; Accesible)
     </footer>
+    </div>
+    </main>
 </body>
 </html>
