@@ -177,7 +177,7 @@
         };
         // Conecta los botones de publicación (`push`) e integración con la referencia descargada.
         byId('remPush').onclick = () => apply('git push origin main');
-        byId('remPull').onclick = () => apply('git merge origin/main');
+        byId('remPull').onclick = () => apply('git merge --ff-only origin/main'); // En Fundamentos solo se integra por avance rápido.
         // `Fetch` tiene un botón propio para experimentar que descargar referencias no cambia `main`.
         const fetchButton = root.document.createElement('button');
         // Este control acciona el modelo y no envía ningún formulario.

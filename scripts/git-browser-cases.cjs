@@ -406,9 +406,24 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     click('#remFetch');
     click('#remPush');
     check('Git: descargar referencias todavía exige integrar', read('#remStage').includes('non-fast-forward'));
+    // La divergencia se diagnostica en M03 sin modificar ninguna de las tres puntas.
+    const divergentRefs = read('#remStage').split('\n').slice(0, 3).join('\n');
     click('#remPull');
+    check('Git M03: avance rápido rechaza divergencia sin mover referencias',
+        read('#remStage').includes('no hay avance rápido') &&
+        read('#remStage').split('\n').slice(0, 3).join('\n') === divergentRefs);
     click('#remPush');
-    check('Git: la demostración remota integra antes de publicar', read('#remStage').includes('El remoto simulado avanzó'));
+    check('Git M03: la publicación sigue rechazada después de diagnosticar', read('#remStage').includes('non-fast-forward'));
+
+    // En una visita nueva solo avanza el otro clon, por lo que la integración sí es posible.
+    await go(course + 'Fundamentos/03-repositorios-remotos-y-github/index.html');
+    click('#remTeamCommit');
+    click('#remFetch');
+    click('#remPull');
+    check('Git M03: integra por avance rápido cuando solo avanzó el remoto', read('#remStage').includes('Avance rápido'));
+    click('#remLocalCommit');
+    click('#remPush');
+    check('Git M03: publica un commit local sobre el historial integrado', read('#remStage').includes('El remoto simulado avanzó'));
 
     await go(course + 'Intermedio/08-pull-requests-y-colaboracion/index.html');
     check('Git: el borrador de PR no inventa pruebas aprobadas', read('#prPreview').includes('[ ]'));
