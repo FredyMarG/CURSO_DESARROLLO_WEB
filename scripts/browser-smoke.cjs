@@ -112,7 +112,8 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
     throw new Error(label);
   }
 
-  function navigate(action) {
+  // Mantiene el límite habitual; las páginas con multimedia local reciben un margen explícito de carga.
+  function navigate(action, timeoutMs = 6000) {
     return new Promise((resolve, reject) => {
       const onLoad = () => {
         clearTimeout(timer);
@@ -120,15 +121,17 @@ async function visitCourse(visitGit, visitHtml, compareCss) {
       };
       const timer = setTimeout(() => {
         frame.removeEventListener('load', onLoad);
-        reject(new Error('Tiempo de carga agotado: ' + frame.src));
-      }, 6000);
+        reject(new Error('Tiempo de carga agotado (' + timeoutMs + ' ms): ' + frame.src));
+      }, timeoutMs);
       frame.addEventListener('load', onLoad, { once: true });
       action();
     });
   }
 
   const go = async relative => {
-    await navigate(() => { frame.src = new URL(relative, location.origin + '/curso/'); });
+    // La página integra vídeo, audio y un iframe sandbox; conserva la espera de carga completa.
+    const multimediaPage = /\/solucion\/multimedia\.html(?:[?#]|$)/.test(relative);
+    await navigate(() => { frame.src = new URL(relative, location.origin + '/curso/'); }, multimediaPage ? 20000 : 6000);
     // Navigation Timing y Resource Timing pertenecen a la página, no al iframe anterior.
     const performance = browser().performance;
     const nav = performance.getEntriesByType('navigation')[0];
