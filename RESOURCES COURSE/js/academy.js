@@ -2566,3 +2566,275 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
     root.document.getElementById('jrSlideInd')?.setAttribute('role', 'status');
     mount(host, scenario, key);
 })(globalThis);
+
+
+/* Motor universal de formularios de práctica y evaluación. */
+(function (root) {
+    'use strict';
+    // Acepta tanto argumentos simples entre comillas como los mismos argumentos sin comillas en ambas consolas.
+    function comparableText(text) {
+        // Un control de texto admite una respuesta de una línea; los saltos no deben convertir dos órdenes en una.
+        if (typeof text !== 'string' || /[\r\n]/.test(text)) return null;
+        // Limita la equivalencia a tokens sin expansión ni espacios internos y preserva mayúsculas y rutas.
+        return text.trim().replace(/([ \t])(['"])([a-zA-Z0-9_./:%=,-]+)\2(?=[ \t]|$)/g, '$1$3')
+            .replace(/[ \t]+/g, ' ');
+    }
+
+    /**
+     * Evalúa las respuestas según el significado del control.
+     * @param {Array[]} fields Preguntas con tipo, valor esperado y opciones.
+     * @param {Array<string|string[]>} answers Valores recogidos en el mismo orden.
+     * @returns {boolean[]} Resultado independiente por pregunta.
+     */
+    function evaluate(fields, answers) {
+        // map genera un booleano por pregunta sin modificar fields; el índice vincula cada definición con su respuesta.
+        return fields.map((field, index) => {
+            // Desestructura tipo de control (`kind`), respuesta esperada (`expected`) y variantes alternativas (`options`).
+            const [, kind, expected, ...options] = field;
+            // El índice empareja una respuesta con su pregunta aunque falte alguna al final.
+            const answer = answers[index];
+            // Una secuencia (`order`) exige coincidencia exacta en el orden de sus elementos.
+            if (kind === 'order') return Array.isArray(answer) && answer.length === expected.length &&
+                expected.every((step, position) => answer[position] === step);
+            // Una selección múltiple (`checks`) exige el mismo conjunto de valores sin importar el orden.
+            if (kind === 'checks') return Array.isArray(answer) && answer.length === expected.length &&
+                expected.every(choice => answer.includes(choice));
+            // Un selector (`select`) compara el valor elegido exactamente contra la opción esperada.
+            if (kind === 'select') return answer === expected;
+            // Los conteos son enteros en decimal. 02 y 2.0 expresan la misma cantidad, pero 2e0 o 2.5 quedan fuera.
+            if (kind === 'number') return typeof answer === 'string' && /^\d+(?:\.0+)?$/.test(answer.trim()) &&
+                Number(answer) === Number(expected);
+            // Solo se comparan las alternativas que la pregunta declara equivalentes; el texto nunca se ejecuta.
+            const value = comparableText(answer);
+            return kind === 'text' && value !== null && [expected, ...options].some(option => comparableText(option) === value);
+        });
+    }
+
+    // El curso aporta el caso, las pistas y la clave; el motor conserva los controles y la corrección.
+    function mount(host, exercise, config) {
+        if (!host || !exercise || !config || host.dataset.academyExerciseMounted === 'true') return;
+        if (!Array.isArray(exercise.fields) || !Array.isArray(config.hints) || !config.storageKey) return;
+        host.dataset.academyExerciseMounted = 'true'; // Evita formularios duplicados.
+        const id = config.id;
+        /** Crea un elemento HTML y asigna texto plano seguro mediante `textContent`. */
+        function node(tag, text) {
+            // Crea un nodo desconectado para que el llamador pueda configurarlo antes de mostrarlo.
+            const element = document.createElement(tag);
+            // Permite crear nodos vacíos y evita que un argumento ausente se convierta en el texto «undefined».
+            if (text !== undefined) element.textContent = text;
+            // Devuelve el nodo para que el llamador decida en qué padre insertarlo.
+            return element;
+        }
+    
+        /** Construye un bloque `<details>` colapsable para pista, solución o variante de práctica. */
+        function details(title, text) {
+            // details empieza plegado; el estudiante decide cuándo consultar la ayuda.
+            const element = node('details');
+            // summary funciona con teclado de forma nativa y su texto identifica la ayuda sin abrirla.
+            element.append(node('summary', title), node('p', text));
+            // El llamador coloca la ayuda junto al formulario de su propia ficha.
+            return element;
+        }
+    
+        // Crea el formulario principal, la lista de lectores/reiniciadores de controles y el mensaje de estado.
+        const form = node('form');
+        // El índice de cada control coincide con el de su pregunta y permite asignarle su propia corrección.
+        const controls = [];
+        // Reserva un párrafo independiente para comunicar el resultado global.
+        const feedback = node('p');
+        // role=status permite anunciar el resultado sin sacar el foco del botón de comprobación.
+        feedback.setAttribute('role', 'status');
+        // Clave única en `localStorage` para recordar si la ficha o evaluación ya fue superada.
+        const storageKey = config.storageKey;
+        // Distingue las evaluaciones por nivel (`data-git-assessment`) de las fichas de práctica.
+        const isAssessment = config.isAssessment === true;
+        // En un perfil nuevo o sin almacenamiento disponible, el formulario parte sin aprobación previa.
+        let complete = false;
+        // La lectura puede lanzar una excepción según el origen o la política de privacidad; la ficha sigue siendo utilizable.
+        try { complete = localStorage.getItem(storageKey) === 'completado'; } catch {}
+        // Cada pregunta aporta el lector (`read`) y el reinicio (`reset`) que necesita su control nativo.
+        for (const [index, field] of exercise.fields.entries()) {
+            // La desestructuración separa enunciado, tipo y respuesta; el operador rest reúne las opciones adicionales.
+            const [label, kind, expected, ...options] = field;
+            // Agrupa cada pregunta dentro de `<fieldset>` con su `<legend>` para accesibilidad de teclado y lectores.
+            const wrapper = node('fieldset');
+            // legend nombra el grupo completo, incluso cuando la pregunta presenta varios controles.
+            wrapper.append(node('legend', label));
+            // Este párrafo muestra la corrección junto a la pregunta a la que pertenece.
+            const info = node('p');
+            // El identificador une la explicación con el grupo semántico aunque el enfoque esté en uno de sus controles.
+            info.id = 'resultado-' + index;
+            // Referencia el párrafo por ID para que la descripción del grupo incluya la corrección asociada.
+            wrapper.setAttribute('aria-describedby', info.id);
+            // Cada rama agrega read y reset con la misma interfaz, aunque sus controles HTML sean diferentes.
+            const control = { info };
+            // En una pregunta de orden, el dato que importa es la secuencia de los elementos.
+            if (kind === 'order') {
+                // Lista ordenada con botones "Subir" para reordenar pasos sin arrastrar con el ratón.
+                const list = node('ol');
+                // Anuncia el nuevo lugar tras mover una fila; el botón enfocado sigue siendo el mismo nodo.
+                info.setAttribute('role', 'status');
+                // options[0] contiene la secuencia inicial que se muestra y se recupera al reiniciar.
+                for (const item of options[0]) {
+                    // El nodo de texto deja un espacio antes del botón y mantiene la instrucción como texto plano.
+                    const entry = node('li', item + ' ');
+                    // Guarda la instrucción sin el espacio ni el texto del botón, para comparar solo la respuesta.
+                    entry.dataset.value = item;
+                    // Un botón nativo permite cambiar la secuencia con teclado, ratón o toque.
+                    const up = node('button', 'Subir');
+                    // type=button evita que ajustar un paso envíe y califique el formulario.
+                    up.type = 'button';
+                    // El nombre accesible incluye el paso para distinguir varios botones que visualmente dicen «Subir».
+                    up.setAttribute('aria-label', 'Subir: ' + item);
+                    // El cierre conserva entry y list de esta iteración para mover siempre el paso correspondiente.
+                    up.addEventListener('click', () => {
+                        // Mover la entrada real actualiza de una vez el orden visual y el que lee el formulario.
+                        if (entry.previousElementSibling) {
+                            // insertBefore mueve el nodo existente delante de su hermano; no crea una copia ni pierde listeners.
+                            list.insertBefore(entry, entry.previousElementSibling);
+                            // El índice visual se cuenta desde uno para coincidir con la lista ordenada.
+                            info.textContent = item + '. Posición ' + ([...list.children].indexOf(entry) + 1) + ' de ' + list.children.length + '.';
+                        }
+                        // Mantiene el foco en el botón para facilitar varios desplazamientos seguidos por teclado.
+                        up.focus();
+                    });
+                    // El botón viaja con su instrucción cuando se mueve la entrada.
+                    entry.append(up);
+                    // Agrega el paso en el orden inicial elegido por el ejercicio.
+                    list.append(entry);
+                }
+                // Presenta la secuencia dentro del grupo que identifica su pregunta.
+                wrapper.append(list);
+                // Lee el orden actual de los nodos tras los movimientos y extrae solo las instrucciones guardadas.
+                control.read = () => [...list.children].map(entry => entry.dataset.value);
+                // append mueve cada nodo existente al final en el orden original, conservando su botón y su evento.
+                control.reset = () => options[0].forEach(item => list.append([...list.children].find(entry => entry.dataset.value === item)));
+            } else if (kind === 'checks') {
+                // Casillas de verificación múltiple en orden invertido para no mostrar siempre primero las correctas.
+                const inputs = [];
+                // Combina respuestas y distractores antes de invertir su orden de presentación.
+                for (const value of [...expected, ...options].reverse()) {
+                    // Envuelve casilla y texto para que ambos puedan seleccionarse con el mismo gesto.
+                    const choice = node('label');
+                    // Crea el control nativo que permite seleccionar varias respuestas en este grupo.
+                    const input = node('input');
+                    // Las casillas son independientes y permiten comprobar conjuntos sin depender del orden.
+                    input.type = 'checkbox';
+                    // El valor interno identifica la alternativa aunque cambie su posición visual.
+                    input.value = value;
+                    // Asocia la descripción a la casilla al situar ambos dentro de su etiqueta.
+                    choice.append(input, ' ' + value);
+                    // El salto separa visualmente las opciones de un mismo grupo.
+                    wrapper.append(choice, node('br'));
+                    // Conserva una referencia a cada casilla para leer checked y restaurarlo sin buscar otra vez en el DOM.
+                    inputs.push(input);
+                }
+                // Lee el valor original de cada casilla marcada sin incluir las opciones descartadas.
+                control.read = () => inputs.filter(input => input.checked).map(input => input.value);
+                // Devuelve todas las casillas al estado inicial sin cambiar su orden.
+                control.reset = () => inputs.forEach(input => { input.checked = false; });
+            } else {
+                // Selector `<select>` o campo `<input>` (texto/número) con validación nativa obligatoria.
+                const input = node(kind === 'select' ? 'select' : 'input');
+                // Incluye el índice en el identificador para distinguir preguntas de la misma ficha.
+                input.id = 'respuesta-' + index;
+                // Proporciona al control un nombre accesible a partir del enunciado de la pregunta.
+                input.setAttribute('aria-label', label);
+                // Los campos individuales deben contener una respuesta para que el navegador permita enviar.
+                input.required = true;
+                // El selector ofrece valores previstos y los demás tipos dejan al estudiante producir su respuesta.
+                if (kind === 'select') {
+                    // La opción vacía orienta y mantiene el selector sin respuesta hasta una elección real.
+                    input.append(new Option('Selecciona una opción', ''));
+                    // Reúne la respuesta y los distractores como opciones del mismo control.
+                    const choices = [expected, ...options];
+                    // Rota las opciones según el identificador o índice para evitar patrones predecibles.
+                    const offset = (Number(id) || index) % choices.length;
+                    // Rota y revierte la lista para distribuir la opción esperada en distintas posiciones.
+                    for (const value of [...choices.slice(offset), ...choices.slice(0, offset)].reverse()) {
+                        // La opción muestra el texto y devuelve exactamente el mismo valor al corrector.
+                        input.append(new Option(value, value));
+                    }
+                } else {
+                    // Distingue un conteo decimal de una orden o una versión que deba permanecer como texto.
+                    input.type = kind === 'number' ? 'number' : 'text';
+                    // Evita que respuestas de otras fichas aparezcan como sugerencias del navegador.
+                    input.autocomplete = 'off';
+                    // Acota la respuesta textual al tamaño de una orden o versión de práctica.
+                    if (kind !== 'number') input.maxLength = 512;
+                }
+                // Coloca el control dentro del grupo identificado por el enunciado.
+                wrapper.append(input);
+                // Entrega el valor real para decidir equivalencias sin consultar otra vez el DOM.
+                control.read = () => input.value;
+                // Restablece el campo vacío sin eliminar su nodo ni el logro persistido de intentos anteriores.
+                control.reset = () => { input.value = ''; };
+            }
+            // Muestra el resultado junto al grupo al que se refiere la corrección.
+            wrapper.append(info);
+            // Mantiene la correspondencia por índice entre campos, lectores, reinicios y resultados.
+            controls.push(control);
+            // Deja los grupos en el mismo orden que los datos de la ficha.
+            form.append(wrapper);
+        }
+        // Botones de comprobación y reinicio del formulario.
+        const submit = node('button', 'Comprobar');
+        // El reinicio limpia los controles de este intento sin borrar logros ya guardados.
+        const reset = node('button', 'Reiniciar');
+        // Usa un botón independiente para que reiniciar no envíe el formulario.
+        reset.type = 'button';
+        // Sitúa las acciones al final de las preguntas y reserva la región global para el resultado.
+        form.append(submit, reset, feedback);
+        // Si ya figuraba como completado en `localStorage`, muestra el recordatorio inicial.
+        if (complete) feedback.textContent = isAssessment ? 'Cuestionario automático aprobado anteriormente.' : 'Ya verificaste este ejercicio.';
+        // Al enviar el formulario, evalúa todas las preguntas y guarda el logro si todas son correctas.
+        form.addEventListener('submit', event => {
+            // Impide el envío HTTP y la recarga: el corrector trabaja localmente con las respuestas de esta ficha.
+            event.preventDefault();
+            // Los lectores devuelven datos simples; la evaluación no depende del DOM y puede probarse por separado.
+            const results = evaluate(exercise.fields, controls.map(control => control.read()));
+            // filter(Boolean) conserva solo los resultados verdaderos y length obtiene su cantidad; no confunde una respuesta escrita con una respuesta correcta.
+            const score = results.filter(Boolean).length;
+            // Asocia el resultado de cada índice con su grupo, sin cambiar la respuesta que el estudiante escribió.
+            controls.forEach((control, index) => { control.info.textContent = results[index] ? 'Correcto' : 'Revisa este resultado'; });
+            // Expone cuántas comprobaciones se lograron y cuántas se evaluaron.
+            feedback.textContent = score + ' / ' + results.length + ' verificaciones superadas.';
+            // Solo una ficha completamente correcta genera la marca de finalización.
+            if (score === results.length) {
+                // Distingue la acreditación automática de la evidencia práctica que revisa una persona.
+                if (isAssessment) feedback.textContent += ' Cuestionario automático aprobado. Conserva la evidencia práctica por separado.';
+                // Guarda solo la aprobación completa; si storage está bloqueado, el resultado sigue visible pero no se promete persistencia.
+                try { localStorage.setItem(storageKey, 'completado'); } catch {}
+            }
+        });
+        // Limpia las respuestas y mensajes individuales al reiniciar.
+        reset.addEventListener('click', () => {
+            // Llama al reinicio específico de cada control y quita su mensaje del intento anterior.
+            for (const control of controls) { control.reset(); control.info.textContent = ''; }
+            // El estado global informa de la restauración incluso si alguna respuesta ya estaba vacía.
+            feedback.textContent = 'Estado inicial restaurado.';
+        });
+        // Construye un bloque con el cuestionario y sus ayudas antes de modificar el DOM.
+        const guided = document.createDocumentFragment();
+        // El título distingue las respuestas automáticas de las evidencias manuales de Git real.
+        guided.append(node('h2', isAssessment ? 'Evaluación automática' : 'Práctica interactiva'));
+        // Desestructura las pistas de herramienta y procedimiento en dos variables para insertarlas después de la pista conceptual.
+        const [tool, procedure] = config.hints;
+        // La solución es un desplegable separado de las pistas; abrirlo no cambia la puntuación.
+        const solution = details('4. Solución razonada', exercise.solution);
+        // El atributo permite probar y localizar el solucionario aunque cambien los títulos o las ayudas anteriores.
+        solution.dataset.academySolution = ''; // Identificador universal de la solución.
+        if (config.legacyGit) solution.dataset.gitSolution = ''; // Conserva el contrato de las fichas históricas.
+        // Agrupa formulario, ayudas graduadas y variante en un fragmento antes de insertarlos en la página.
+        guided.append(form, details('1. Pista conceptual', exercise.hint), details('2. Pista de herramienta', tool),
+            details('3. Pista de procedimiento', procedure), solution, details('Variante de práctica', exercise.variant));
+        // Busca la ampliación manual dentro de esta ficha; las páginas antiguas pueden no contenerla.
+        const manual = host.querySelector('section[aria-labelledby="reto-autonomo"], section[aria-labelledby="evaluacion-practica"]');
+        // Inserta antes de la actividad autónoma para respetar la progresión guiada → autónoma.
+        if (manual && manual.parentNode === host) host.insertBefore(guided, manual);
+        // Si no hay ampliación, conserva el comportamiento anterior al final de la ficha.
+        else host.append(guided);
+    
+    }
+    root.AcademyExercise = Object.freeze({ evaluate, mount });
+})(globalThis);

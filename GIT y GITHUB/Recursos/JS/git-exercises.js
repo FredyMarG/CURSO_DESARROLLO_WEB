@@ -468,6 +468,12 @@
     // Detiene el montaje si la página comparte el script pero carece de una ficha registrada.
     if (!exercise) return;
 
+    // Delega la interfaz al motor universal cuando la página lo solicita.
+    if (host.hasAttribute('data-academy-exercise')) {
+        if (!root.AcademyExercise) throw new Error('Falta el motor global de ejercicios');
+        root.AcademyExercise.mount(host, exercise, {id, hints: steps[id], storageKey: 'curso_git_ficha_v1_' + id, isAssessment: host.hasAttribute('data-git-assessment'), legacyGit: true});
+        return;
+    }
     /** Crea un elemento HTML y asigna texto plano seguro mediante `textContent`. */
     function node(tag, text) {
         // Crea un nodo desconectado para que el llamador pueda configurarlo antes de mostrarlo.
