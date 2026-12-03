@@ -677,3 +677,7 @@ La auditoría sobre `2f03022` corroboró el inventario de 15 módulos, 15 guías
 - **Evidencia posterior.** 103 pruebas Node aprobadas. La regresión de Git superó 1.427 comprobaciones Chrome con cero fallos. El visor HTML mostró sus 15 guías por `file://` con resolución externa bloqueada.
 - **Estado de publicación.** La rama remota `main` apuntaba a `2f03022` en la consulta. Las correcciones de esta revisión están en el espacio de trabajo.
 - **Seguimiento de prácticas.** Prueba local reproducible de los 15 laboratorios y dos escenarios adicionales de accesibilidad. El recorrido conjunto de Git y HTML superó 1.846 comprobaciones Chrome con cero fallos, errores o recursos locales faltantes. La [matriz de HTML](MATRIZ_PEDAGOGICA_HTML.md) distingue el resultado observado de la cobertura aún pendiente.
+
+## Homologación visual transversal en ejecución (2026-12-02)
+
+Alcance autorizado: Git, HTML e infraestructura común. Inspección estática de 28/28 módulos, 13 Git y 15 HTML, con CSS y motor compartidos; sin etiquetas style incrustadas. Corrección b633107 y prueba transversal 70d045b; expectativas de fondo actualizadas en 6a6a505. CI 47034768544 consultada en ejecución. No se declara equivalencia visual ni cierre hasta obtener resultados de navegador. Los módulos HTML 06–15 carecen de quiz integrado; se conserva su contenido y se registra la tarea.
