@@ -1,5 +1,15 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-PED-M01 — Auditoría y migración a Git Bash
+
+- [x] Adoptar Git Bash como única terminal pedagógica en AGENTS.md y ESTANDARES.md.
+- [x] Migrar guía M01, paquete offline, presentación, ejercicio, simulador, laboratorio 02, preparación general y evaluación de Fundamentos.
+- [x] Precisar seguridad de configuración global y evidencias del reto de dos repositorios; añadir caso práctico M01 a evaluación.
+- [ ] Confirmar CI del último lote y ejecutar las instrucciones de aprendizaje en Git Bash real de Windows; contrastar guía y presentación completas y cerrar M01 antes de avanzar M02.
+- [ ] Migrar el resto de cursos y proyectos progresivamente durante la auditoría pedagógica. CSS no se inicia hasta aprobar Git y HTML.
+
+La audición física con lector de pantalla de la infraestructura fue confirmada por el propietario en conversación el 2026-12-03; no se reabre la homologación visual sin defecto demostrado.
+
 ## H-20261203-REF-02 — Coincidencias, módulos y temas
 
 - [x] REF2-01. Inventariar las coincidencias CSS reproducibles y consolidar las redundancias verificadas. Conservar la diferencia entre el recuento obtenido y la cifra 526 citada.
@@ -34,7 +44,7 @@ El inventario, los límites, los archivos afectados y las pruebas figuran en [H-
 - [x] **HTML-A04** · Acreditar la cobertura completa de las rúbricas, incluidos los casos de imágenes adaptativas, publicación y recepción de formularios POST. Completadas las soluciones de referencia de los `4` proyectos (`<article>`/`<aside>` en P01, `<tfoot>` en P02, `<meta name="robots">` y `srcset`/`sizes` en P03, y `canonical`/`robots`/`og:*`/`srcset`/`sizes` en P04) con `0` errores en Nu Html Checker para las `12` páginas de solución.
 - [x] **HTML-A05 (técnico y automatizado)** · Reproducir las `15` prácticas locales en Chrome (`html-labs.test.cjs`, `18/18` aprobadas e integrado en `.github/workflows/checks.yml`), ejecutar Nu Html Checker (`12/12` páginas de solución de proyectos, `HTML/index.html`, `M11` y `M15` con `0` errores) y verificar el árbol de accesibilidad y teclado en Chrome.
 - [x] **HTML-A05 (GitHub Pages y Git LFS)** · Configurado y ejecutado el despliegue real en GitHub Pages (`https://fredymarg.github.io/CURSO_DESARROLLO_WEB/`, SHA `b411baf5c6c3464d84b531d7e6050b57118db65c`, run `47001433167`, `completed / success`). Verificados por HTTPS con `200 OK` el portal, índice HTML, documentación, `4` páginas del integrador y entrega real de `flores.mp4` (`1.128.375` bytes Git LFS), `dos-tonos.wav` (`32.044` bytes) y `flores-es.vtt`.
-- [ ] **HTML-A05 (audición física pendiente del propietario)** · Ejecutar audición física con lector de pantalla real (Narrador de Windows / NVDA) siguiendo la §7 de `MATRIZ_PEDAGOGICA_HTML.md`.
+- [x] **HTML-A05 (audición física)** · Confirmada por el propietario en conversación el 2026-12-03; no se atribuye a una ejecución de la IA.
 - [x] **HTML-A10 (limpieza de módulos y refinamiento visual)** · Retirado el montaje indebido de `.acad-launcher`/`.acad-drawer` fuera de vistas `panel` en `RESOURCES COURSE/js/academy.js` (eliminando el HTML sobrante debajo de los `15` módulos y corrigiendo el espaciado de `<br>` en títulos), corregido el scrollbar raíz naranja (`#f97316`) y los estilos de `.nav-btn`/`.git-pill-btn` en `assessment` en `RESOURCES COURSE/css/academy.css`, y aplicado `padding: 20px` + esquinas redondeadas al menú lateral del portal (`index.html`).
 - [x] **HTML-A06** · Permitir salto de línea en la URL de ejemplo que desbordaba el laboratorio 15 a 320 px.
 - [x] **HTML-A07** · Actualizar la apertura declarativa de diálogos y comprobar las respuestas HTML de las tres evaluaciones mediante DOM.
