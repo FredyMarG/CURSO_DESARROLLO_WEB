@@ -1613,7 +1613,7 @@
 /* Centro universal de laboratorios: presentación común de las prácticas declaradas. */
 (() => {
     'use strict'; // Evita variables globales accidentales.
-    if (typeof document === 'undefined') return; // Permite las pruebas Node.
+    if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return; // Omite entornos Node sin DOM completo.
     function mountLaboratoryCenter() { // Comparte el montaje entre cursos.
         const source = document.querySelector('[data-academy-lab-index]'); // Localiza el índice declarativo.
         const header = document.querySelector('[data-academy-lab-header]'); // Localiza la portada.
