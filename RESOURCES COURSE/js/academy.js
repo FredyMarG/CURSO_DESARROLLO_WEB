@@ -2846,7 +2846,12 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             if (item) group.appendChild(createAcademyHudLink(new URL(item.href, base).href, label, icon, base.href)); // Reutiliza el botón y los iconos locales.
         };
         append(laboratories, 'Índice de laboratorios', 'ui-lab.svg'); // Acceso de repaso.
-        append(home, 'Portal del curso', 'ui-home.svg'); // Regreso al índice.
+        if (home) { // El portal del curso utiliza su identidad tecnológica, no el icono de Inicio.
+            const homeLink = createAcademyHudLink(new URL(home.href, base).href, 'Portal del curso', undefined, base.href); // Conserva el botón universal.
+            const technology = registry.navigation.find(item => item.group === 'courses' && item.id === id)?.theme || id; // Resuelve la tecnología registrada.
+            setAcademyCoursePortalIcon(homeLink, base, technology); // Comparte exactamente la marca del resto de la plataforma.
+            group.appendChild(homeLink); // Mantiene el orden aprobado.
+        }
         append(first, 'Comenzar proyectos →'); // Inicia el itinerario de construcción.
         append(next, next ? 'Siguiente curso: ' + next.title + ' →' : ''); // No enlaza cursos sin contenido.
         document.body.appendChild(nav); // Añade la barra sin alterar las tarjetas.
