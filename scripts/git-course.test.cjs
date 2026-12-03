@@ -337,7 +337,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const modulo01Simulador = require('../GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/actividad.js');
 
-test('el simulador del Módulo 01 diferencia ejemplos de personalizados, separa SSH y escapa comillas/Unicode en Bash y PowerShell', () => {
+test('el simulador del Módulo 01 diferencia ejemplos de personalizados, separa SSH y escapa comillas/Unicode en Git Bash', () => {
     const ejemplo = modulo01Simulador.construirComandosGit({
         nombre: 'Ana García',
         correo: 'ana@ejemplo.com',
@@ -361,25 +361,19 @@ test('el simulador del Módulo 01 diferencia ejemplos de personalizados, separa 
     assert.ok(bash.textoComandos.includes('Comandos personalizados válidos'));
     assert.ok(bash.textoComandos.includes(`user.name 'José O'\\''Connor "Ñoño"'`));
 
-    const ps = modulo01Simulador.construirComandosGit({
-        nombre: 'José O\'Connor "Ñoño"',
-        correo: 'jose@ejemplo.com',
-        rama: 'master',
-        terminal: 'powershell'
-    });
-    assert.equal(ps.valido, true);
-    assert.ok(ps.textoComandos.includes(`user.name 'José O''Connor "Ñoño"'`));
-    assert.ok(ps.textoSshOpcional.includes('Get-ChildItem'));
+    assert.ok(bash.textoSshOpcional.includes('ls -la ~/.ssh'));
+    const noAdmitida = modulo01Simulador.construirComandosGit({ nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'powershell' });
+    assert.equal(noAdmitida.valido, false);
 });
 
 test('el simulador del Módulo 01 rechaza entradas inválidas sin generar comandos listos para ejecutar', () => {
     const casosInvalidos = [
         { nombre: '   ', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'bash' },
-        { nombre: '--exec=calc', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'powershell' },
+        { nombre: '--exec=calc', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'bash' },
         { nombre: 'Ana\nrm -rf /', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'bash' },
-        { nombre: 'Ana ‘Tipográfica’', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'powershell' },
+        { nombre: 'Ana ‘Tipográfica’', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'bash' },
         { nombre: 'Ana García', correo: '-correo@ejemplo.com', rama: 'main', terminal: 'bash' },
-        { nombre: 'Ana García', correo: 'correo-sin-arroba', rama: 'main', terminal: 'powershell' },
+        { nombre: 'Ana García', correo: 'correo-sin-arroba', rama: 'main', terminal: 'bash' },
         { nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'rama-invalida', terminal: 'bash' },
         { nombre: 'Ana García', correo: 'ana@ejemplo.com', rama: 'main', terminal: 'terminal-desconocida' }
     ];
