@@ -235,12 +235,12 @@ function setAcademyCoursePortalIcon(link, root, technology) { // Recibe el enlac
 }
 
 // Utiliza una sola silueta SVG como máscara para heredar el acento de cualquier curso.
-function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios') { // Recibe el enlace, la raíz y el texto accesible.
+function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios', iconFile = 'ui-lab.svg') { // Recibe el enlace, la raíz, el texto accesible y el icono SVG.
     link.textContent = label; // Sustituye el emoji sin perder el nombre del destino.
     const mark = document.createElement('span'); // Crea el elemento decorativo de la marca.
     mark.className = 'academy-lab-mark'; // Comparte tamaño, contraste y color desde CSS.
     mark.setAttribute('aria-hidden', 'true'); // Evita repetir el nombre al lector de pantalla.
-    mark.style.setProperty('--academy-lab-mask', 'url("' + new URL('RESOURCES%20COURSE/assets/icons/ui-lab.svg', root).href + '")'); // Resuelve el recurso local desde cualquier profundidad.
+    mark.style.setProperty('--academy-lab-mask', 'url("' + new URL('RESOURCES%20COURSE/assets/icons/' + iconFile, root).href + '")'); // Resuelve el recurso local desde cualquier profundidad.
     link.prepend(mark, ' '); // Sitúa la marca antes de la etiqueta.
 }
 
@@ -453,8 +453,8 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         const a = document.createElement("a"); // Crea el enlace de navegación.
         a.className = "academy-hud-btn"; // Aplica el estilo de botón compacto del HUD inferior.
         a.href = href; // Asigna el destino relativo seguro para http:// y file://.
-        if (iconName === "ui-lab.svg") { // El índice de laboratorios usa la misma marca temática.
-            setAcademyLaboratoryIcon(a, new URL(repoPrefix, location.href), text); // Conserva la etiqueta del índice.
+        if (iconName === "ui-lab.svg" || iconName === "ui-folder.svg") { // Los índices de laboratorios y proyectos usan la misma marca temática.
+            setAcademyLaboratoryIcon(a, new URL(repoPrefix, location.href), text, iconName); // Conserva la etiqueta del índice.
             return a; // Evita añadir dos veces el texto.
         }
         if (iconName) {
@@ -471,7 +471,13 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
     };
 
     if (prev) nav.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
-    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, currentRoute.startsWith("Laboratorios/") ? "ui-lab.svg" : sequence[idx].icon)); // Acceso al índice configurado.
+    const indexIcon = currentRoute.startsWith("Laboratorios/")
+        ? "ui-lab.svg"
+        : (currentRoute.startsWith("Proyectos/") ? "ui-folder.svg" : sequence[idx].icon);
+    nav.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, indexIcon)); // Acceso al índice configurado.
+    if (body.dataset.tech === "html" && !currentRoute.startsWith("Proyectos/")) {
+        nav.appendChild(makeLink(`${coursePrefix}Proyectos/index.html`, "Índice de proyectos", "ui-folder.svg")); // Acceso directo al índice de proyectos HTML.
+    }
     if (next) nav.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
 
     body.appendChild(nav); // Inserta el HUD al final del cuerpo del documento.
