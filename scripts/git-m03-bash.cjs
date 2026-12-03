@@ -84,7 +84,64 @@ assert.equal(portfolio.length,5,'Cambió el itinerario del proyecto integrador')
 const p01checks = 'test "$(git -C portafolio rev-parse HEAD)" = "$(git -C clon-verificacion rev-parse HEAD)"\ntest "$(git -C portafolio rev-list --count HEAD)" = 2\ntest -f portafolio/notas.tmp\ntest ! -e clon-verificacion/notas.tmp\ntest -z "$(git -C portafolio ls-files -- notas.tmp)"';
 scenarios.push(['Guía M04',g4],['M04 diapositiva 10',slide4+'\n'+parents(2)+'\n'+clean],['Laboratorio 05',l4],['Proyecto 13',p13],['Proyecto 14',p14],['M04 ejercicio 06A',eA],['M04 ejercicio 06B',eB],['M04 ejercicio 06C',eC],['M04 ejercicio 06D',eD],['M04 ejercicio 06E',eE],['M04 ejercicio 06F',eF],['Proyecto integrador 01',portfolio.join('\n')+'\n'+p01checks]);
 
-console.log('set -euo pipefail\nexport LC_ALL=C GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL=file\nunset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_CONFIG GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES\nsandbox=$(mktemp -d)\ntrap \'rm -rf -- "$sandbox"\' EXIT\nexport TMPDIR="$sandbox"\ntouch "$sandbox/config-vacia"\nif command -v cygpath >/dev/null 2>&1; then export GIT_CONFIG_GLOBAL="$(cygpath -m "$sandbox/config-vacia")"; else export GIT_CONFIG_GLOBAL="$sandbox/config-vacia"; fi\ngit --version\nuname -s');
+
+// Intermedio y Avanzado: verifica los bloques reales, sin reescribir las recetas.
+const remaining = [
+    ['05','RESOLUCION DE CONFLICTOS','Intermedio/05-resolucion-de-conflictos','grep -Fx "timeout=20" config.txt\n'+parents(2)+'\n'+clean,'grep -Fx "host=localhost" config.txt\ngrep -Fx "puerto=8080" config.txt\n'+parents(2)+'\n'+clean],
+    ['06','DESHACER Y STASH','Intermedio/06-deshacer-cambios-y-stash','test "$(git show rescate:app.txt)" = borrador\ntest "$(git show rescate:notas.txt)" = pendiente\ntest -n "$(git stash list)"','grep -Fx v2 app.txt\ngrep -Fx wip borrador.txt\ntest -z "$(git stash list)"'],
+    ['07','REBASE E HISTORIAL','Intermedio/07-rebase-e-historial-limpio','git merge-base --is-ancestor main HEAD\ngit diff --exit-code respaldo HEAD -- api.txt\n'+clean,'git merge-base --is-ancestor main HEAD\ntest -f feat.txt\ntest -f hotfix.txt\n'+clean],
+    ['08','PULL REQUESTS','Intermedio/08-pull-requests-y-colaboracion',parents(2)+'\n'+same('HEAD','origin/main')+'\ngrep -Fx listo estado.txt','test "$(git show origin/feat/pr-docs:guia.md)" = "guia pr"\ntest "$(git rev-list --count main..origin/feat/pr-docs)" = 1'],
+    ['09','FLUJOS Y VERSIONADO','Intermedio/09-flujos-de-trabajo-y-versionado','test "$(git cat-file -t v1.1.1)" = tag\n'+same('HEAD','v1.1.1^{commit}')+'\ntest "$(git tag -l | wc -l | xargs)" = 3','test "$(git cat-file -t v1.0.0)" = tag\n'+same('HEAD','v1.0.0^{commit}')+'\ntest -n "$(git ls-remote --tags origin v1.0.0)"'],
+    ['10','GIT AVANZADO','Avanzado/10-git-avanzado','test "$(git branch --show-current)" = main\ntest ! -d "$lab/wt-hotfix"\n'+clean,'test "$(git branch --show-current)" = main\ntest ! -d "$lab/hotfix-m10"\n'+clean],
+    ['11','SEGURIDAD Y BUENAS PRACTICAS','Avanzado/11-seguridad-y-buenas-practicas','test -f .env\ntest -z "$(git ls-files -- .env)"\ngit check-ignore -q -- .env\ntest -n "$(git log --format=%H -- .env)"\n'+clean,'test -f .env\ntest -z "$(git ls-files -- .env)"\ngit check-ignore -q -- .env\ntest -n "$(git log --format=%H -- .env)"'],
+    ['12','GITHUB ACTIONS Y CI','Avanzado/12-github-actions-y-ci','',''],
+    ['13','FUNCIONAMIENTO INTERNO','Avanzado/13-funcionamiento-interno','test "$(git rev-parse HEAD~1:a.txt)" = "$(git rev-parse HEAD~1:b.txt)"\ntest "$(git rev-parse HEAD:a.txt)" != "$(git rev-parse HEAD:b.txt)"\ngit fsck','test "$(git rev-parse HEAD:a.txt)" = "$(git rev-parse HEAD:b.txt)"\ngit fsck']
+];
+const publishedGuide = name => block(read('Documentacion/apuntes/'+name+'.md'), /### Git Bash[\s\S]*?```bash\n([\s\S]*?)```/);
+const publishedSlide = folder => decode(block(read(folder+'/index.html'), /<pre[^>]*><code>(# Git Bash \([^\n]*\)[\s\S]*?)<\/code><\/pre>/));
+for(const [id,name,folder,guideChecks,slideChecks] of remaining){
+    let g=publishedGuide(name);
+    let h=publishedSlide(folder);
+    // Las guías envuelven la sesión en una subshell: inserta la evidencia antes del cierre.
+    if(id==='12'){
+        g='cd "$course_root"\n'+g;
+        h='cd "$course_root"\n'+inject(h,'node scripts/check-links.cjs --root "$tmp" || echo "Codigo fallo: $?"',expectFailure('node scripts/check-links.cjs --root "$tmp"'));
+    } else {
+        assert.ok(g.endsWith('\n)'), 'Falta subshell de M'+id);
+        g=g.slice(0,-2)+'\n'+guideChecks+'\n)';
+        h+='\n'+slideChecks;
+    }
+    if(id==='05') h=inject(h,'git merge feat/puerto',expectFailure('git merge feat/puerto')+'\ntest -n "$(git ls-files -u -- config.txt)"');
+    if(id==='10'){
+        // El log de bisect debe identificar el primer commit malo, no solo finalizar.
+        g=after(g,'git bisect log','test "$(git rev-parse refs/bisect/bad)" = "$(git rev-parse main~1)"');
+        h=before(h,'git bisect bad && git bisect reset','test "$(cat estado.txt)" = ERROR');
+    }
+    scenarios.push(['Guía M'+id,g],['Presentación M'+id,h]);
+}
+const publishedLab = folder => [...read('Laboratorios/'+folder+'/index.html').matchAll(/<div class="command"><code>(.*?)<\/code>/g)].map(m=>decode(m[1])).join('\n');
+let l6=inject(publishedLab('Intermedio/06-lab-conflictos'),'git merge --no-edit feature',expectFailure('git merge --no-edit feature')+'\ntest "$(git ls-files -u | wc -l | xargs)" = 2');
+scenarios.push(['Laboratorio 06',l6+'\n'+parents(2)+'\n'+clean+'\ngrep -Fx "host=localhost" config.txt\ngrep -Fx "puerto=8080" config.txt']);
+scenarios.push(['Laboratorio 07',publishedLab('Intermedio/07-lab-recuperacion')+'\n'+clean+'\ntest -f app.js\ntest "$(git ls-files -- app.js)" = app.js']);
+let l8=after(publishedLab('Intermedio/08-lab-colaboracion'),'git rev-list --left-right --count HEAD...origin/main','test "$(git rev-list --left-right --count HEAD...origin/main | xargs)" = "1 1"');
+scenarios.push(['Laboratorio 08',l8+'\n'+sync+'\ntest -f local.txt\ntest -f equipo.txt']);
+scenarios.push(['Laboratorio 09',publishedLab('Avanzado/09-lab-seguridad')+'\ngit check-ignore -q -- .env\ntest -z "$(git ls-files -- .env)"']);
+let l10=inject(publishedLab('Avanzado/10-lab-automatizacion'),'node scripts/check-links.cjs --root "$tmp"\necho $?',expectFailure('node scripts/check-links.cjs --root "$tmp"'));
+scenarios.push(['Laboratorio 10','cd "$course_root"\n'+l10]);
+scenarios.push(['Laboratorio 11',publishedLab('Avanzado/11-lab-internos')+'\ntest "$(git rev-parse HEAD:a.txt)" = "$(git rev-parse HEAD:b.txt)"']);
+scenarios.push(['Laboratorio 12',publishedLab('Avanzado/12-lab-entrega')+'\n'+same('HEAD','v1.0.0^{commit}')+'\ntest "$(git cat-file -t v1.0.0)" = tag']);
+const projectBlocks=folder=>[...read('Proyectos/'+folder+'/documentacion/01-guia-construccion.md').matchAll(/```bash\n([\s\S]*?)```/g)].map(m=>m[1].trim()).join('\n');
+scenarios.push(['Proyecto 02',projectBlocks('Intermedio/02-inspector-de-gitignore-y-conventional-commits')+'\ntest -f legacy.log\ntest -z "$(git ls-files -- legacy.log)"\ngit check-ignore -q -- .env\ntest "$(git ls-files -- .env.example)" = .env.example']);
+scenarios.push(['Proyecto 03',projectBlocks('Intermedio/03-simulador-de-git-flow')+'\ngit merge-base --is-ancestor hotfix/1.1.1 main\ngit merge-base --is-ancestor hotfix/1.1.1 develop\n'+same('main','v1.1.1^{commit}')]);
+scenarios.push(['Proyecto 04',projectBlocks('Intermedio/04-github-team-collaboration-studio')+'\n'+parents(2)+'\n'+same('HEAD','origin/main')+'\ngrep -Fx "cambio revisado" entrega.txt']);
+scenarios.push(['Proyecto 05',projectBlocks('Avanzado/05-git-rescue-center')+'\n'+same('HEAD','backup-rescate')+'\ngrep -Fx v2 app.txt']);
+scenarios.push(['Proyecto 06',projectBlocks('Avanzado/06-flujo-github-completo')+'\ngrep -Fx "ok=true" servicio.txt\n'+same('HEAD','v1.0.1^{commit}')+'\ntest -z "$(git ls-files -- .env)"']);
+let p07=projectBlocks('Avanzado/07-auditoria-de-integracion-continua');
+p07=inject(p07,'git commit -m \'docs: reproduce un enlace roto\'\ngit rev-parse HEAD\nnode scripts/check-links.cjs\necho "$?"','git commit -m \'docs: reproduce un enlace roto\'\ngit rev-parse HEAD\n'+expectFailure('node scripts/check-links.cjs'));
+scenarios.push(['Proyecto 07','cd "$course_root"\n'+p07+'\n'+clean]);
+scenarios.push(['Proyecto 08',projectBlocks('Avanzado/08-mantenimiento-de-multiples-versiones')+'\ntest "$(git show v1.0.1:manual.txt)" = "$(git show v2.0.1:manual.txt)"\ntest "$(git show v1.0.1:version.txt)" = 1.0.1\ntest "$(git show v2.0.1:version.txt)" = 2.0.1\ntest -z "$(git ls-tree --name-only v1.0.1 -- novedades.txt)"\ntest "$(git ls-tree --name-only v2.0.1 -- novedades.txt)" = novedades.txt\ntest "$(git -C ../verificacion tag -l | wc -l | xargs)" = 4\ntest ! -d ../manual-mantenimiento']);
+
+console.log('set -euo pipefail\nexport LC_ALL=C GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL=file\nunset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_CONFIG GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES\ncourse_root=$PWD\nsandbox=$(mktemp -d)\ntrap \'rm -rf -- "$sandbox"\' EXIT\nexport TMPDIR="$sandbox"\ntouch "$sandbox/config-vacia"\nif command -v cygpath >/dev/null 2>&1; then export GIT_CONFIG_GLOBAL="$(cygpath -m "$sandbox/config-vacia")"; else export GIT_CONFIG_GLOBAL="$sandbox/config-vacia"; fi\ngit --version\nuname -s');
 for (const [name, commands] of scenarios) {
     console.log('\necho "Validando ' + name + '"\n(\ncd "$sandbox"\n' + commands + '\n)\necho "OK: ' + name + '"');
 }
