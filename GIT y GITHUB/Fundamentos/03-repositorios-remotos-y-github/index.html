@@ -40,7 +40,7 @@
         <!-- El motor actualiza progressBar como indicador visual y slideIndicator como contador de posición. No representan aprobación del curso. -->
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 10</div>
+            <div class="progress-label" id="slideIndicator">1 / 12</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../../index.html">🏠 <span class="btn-text">Portal</span></a>
@@ -311,7 +311,10 @@ cd "$lab/clon-a" &amp;&amp; git fetch origin &amp;&amp; git rev-list --left-righ
         <!-- Ampliación de teoría: el encabezado identifica la competencia y la tarjeta reutiliza los estilos del curso. -->
         <section class="slide" data-slide="11" data-title="Seguimiento y divergencia">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 11 · PROFUNDIZACIÓN</span><h2 class="slide-title">Seguimiento y divergencia</h2></div>
-            <div class="glass-card"><p class="git-slide-intro">origin/main representa la información local sobre la rama remota; main es una rama local. Fetch actualiza referencias sin integrar cambios. El upstream establece la rama de seguimiento habitual.</p><pre class="code-box"><code>git branch -vv</code></pre><p><a href="https://git-scm.com/docs/git-fetch">Referencia oficial (consulta en línea opcional)</a></p></div>
+            <div class="glass-card"><p class="git-slide-intro"><code>origin</code> es el nombre del remoto configurado; <code>main</code> es una rama local y <code>origin/main</code> es una referencia local de seguimiento, no la rama que vive en el servidor. <code>git fetch</code> actualiza las referencias descargadas sin integrar cambios en tu rama actual. El upstream es la rama que tu rama local tiene configurada para seguimiento habitual.</p><pre class="code-box"><code># Inspeccionar la rama local y su seguimiento configurado
+git branch -vv
+# Consultar el upstream de la rama actual (si existe)
+git rev-parse --abbrev-ref --symbolic-full-name @{u}</code></pre><p>Por ejemplo, <code>[origin/main: ahead 1, behind 2]</code> indica un commit local exclusivo y dos commits exclusivos de la referencia descargada. Si no hay upstream, la segunda consulta falla: no implica que hayas perdido commits. Ejecuta <code>git fetch origin</code> antes de interpretar la distancia. Con divergencia, <code>git pull --ff-only</code> se detiene; la integración mediante merge o rebase se estudia más adelante.</p><p><a href="https://git-scm.com/docs/git-fetch">Referencia oficial (consulta en línea opcional)</a></p></div>
         </section>
         <!-- Reto autónomo: details y summary permiten revelar cada ayuda con ratón o teclado, sin ejecutar comandos del estudiante. -->
         <section class="slide" data-slide="12" data-title="Práctica autónoma: Seguimiento y divergencia">
