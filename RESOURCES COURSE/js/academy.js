@@ -254,6 +254,26 @@ function createAcademyNavigationLink(href, label, className, title = '') {
     return link;
 }
 
+// Enlace inferior compartido: conserva exactamente la presentación original de HTML.
+function createAcademyHudLink(href, text, iconName, repoPrefix, title = '') {
+    const a = createAcademyNavigationLink(href, '', 'academy-hud-btn', title); // Comparte el enlace base sin duplicar la etiqueta.
+    if (iconName === "ui-lab.svg" || iconName === "ui-folder.svg") { // Los índices de laboratorios y proyectos usan la misma marca temática.
+        setAcademyLaboratoryIcon(a, new URL(repoPrefix, location.href), text, iconName); // Conserva la etiqueta del índice.
+        return a; // Evita añadir dos veces el texto.
+    }
+    if (iconName) {
+        const img = document.createElement("img"); // Crea la marca SVG decorativa.
+        img.src = `${repoPrefix}RESOURCES%20COURSE/assets/icons/${iconName}`; // Ruta centralizada en RESOURCES COURSE.
+        img.alt = ""; // Decorativa: el texto adyacente describe el enlace.
+        img.width = 16; // Anchura fija para evitar saltos de diseño.
+        img.height = 16; // Altura fija proporcional 1:1.
+        img.className = "academy-card-icon"; // Aplica tamaño y alineación uniforme.
+        a.appendChild(img); // Inserta el icono antes del texto.
+    }
+    a.appendChild(document.createTextNode(text)); // Añade texto plano seguro sin innerHTML.
+    return a; // Devuelve el elemento <a> listo para montar.
+}
+
 // La barra original de HTML es la referencia visual para todos los cursos.
 function createAcademyDock(label, ariaLabel, isModule = false) {
     const nav = document.createElement('nav'); // Crea una región de navegación semántica.
@@ -397,25 +417,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const activityTitle = document.querySelector('main h1')?.textContent.trim() || sequence[idx].label; // Conserva el título visible.
     const { nav, group } = createAcademyDock(activityTitle, 'Navegación progresiva del módulo'); // Usa la cápsula universal.
 
-    // Crea un enlace HTML con icono SVG local opcional y etiqueta legible.
-    const makeLink = (href, text, iconName) => {
-        const a = createAcademyNavigationLink(href, '', 'academy-hud-btn'); // Comparte el enlace base sin duplicar la etiqueta.
-        if (iconName === "ui-lab.svg" || iconName === "ui-folder.svg") { // Los índices de laboratorios y proyectos usan la misma marca temática.
-            setAcademyLaboratoryIcon(a, new URL(repoPrefix, location.href), text, iconName); // Conserva la etiqueta del índice.
-            return a; // Evita añadir dos veces el texto.
-        }
-        if (iconName) {
-            const img = document.createElement("img"); // Crea la marca SVG decorativa.
-            img.src = `${repoPrefix}RESOURCES%20COURSE/assets/icons/${iconName}`; // Ruta centralizada en RESOURCES COURSE.
-            img.alt = ""; // Decorativa: el texto adyacente describe el enlace.
-            img.width = 16; // Anchura fija para evitar saltos de diseño.
-            img.height = 16; // Altura fija proporcional 1:1.
-            img.className = "academy-card-icon"; // Aplica tamaño y alineación uniforme.
-            a.appendChild(img); // Inserta el icono antes del texto.
-        }
-        a.appendChild(document.createTextNode(text)); // Añade texto plano seguro sin innerHTML.
-        return a; // Devuelve el elemento <a> listo para montar.
-    };
+    const makeLink = (href, text, iconName) => createAcademyHudLink(href, text, iconName, repoPrefix); // Usa el componente común.
 
     if (prev) group.appendChild(makeLink(`${coursePrefix}${prev.route}`, `← Anterior: ${prev.label}`)); // Botón previo.
     const indexIcon = currentRoute.startsWith("Laboratorios/")
@@ -1951,42 +1953,11 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         nextItem = { path: 'Proyectos/index.html', label: 'Proyectos Git' };
     }
 
-    // Construye un enlace seguro del HUD usando textContent para evitar interpretación HTML.
-    // Sustituye únicamente los emojis de navegación por SVG locales, manteniendo las etiquetas textuales.
-    const navIcons = {'📘':'book','🏠':'home','🧪':'lab','🚀':'folder','📋':'clipboard','⬅':'left','➡':'right'};
-    const addNavLabel = (element, label) => {
-        // Object.keys obtiene los símbolos admitidos y find devuelve el primero situado al inicio o final de la etiqueta, o undefined si no existe.
-        const symbol = Object.keys(navIcons).find(key => label.startsWith(key + ' ') || label.endsWith(' ' + key));
-        if (!symbol) { element.textContent = label; return; } // Conserva etiquetas que no tienen símbolo.
-        const clean = label.replace(symbol, '').trim(); // Conserva el nombre de destino.
-        if (symbol === '🚀' || symbol === '🧪') {
-            // Usa máscara CSS para que tanto Proyectos como Laboratorios hereden el color llamativo del tema en la barra inferior.
-            const mark = document.createElement('span');
-            mark.className = 'academy-lab-mark';
-            mark.setAttribute('aria-hidden', 'true');
-            if (mark.style && typeof mark.style.setProperty === 'function') {
-                const baseHref = (typeof window !== 'undefined' && window.location && window.location.href) ? window.location.href : 'http://localhost/curso/';
-                const iconUrl = new URL('RESOURCES%20COURSE/assets/icons/ui-' + navIcons[symbol] + '.svg', new URL(toPortalRoot, baseHref)).href;
-                mark.style.setProperty('--academy-lab-mask', `url("${iconUrl}")`);
-            }
-            element.append(mark, document.createTextNode(clean));
-            return;
-        }
-        const icon = document.createElement('img'); // Crea un icono decorativo sin HTML dinámico.
-        // Reutiliza el tamaño y alineación de los iconos definidos por la hoja de navegación.
-        icon.className = 'course-nav-icon';
-        icon.src = encodeURI(toPortalRoot + 'RESOURCES COURSE/assets/icons/ui-' + navIcons[symbol] + '.svg'); // Archivo local compatible con offline.
-        icon.alt = ''; // La etiqueta visible ya comunica el propósito del enlace.
-        // Excluye la imagen decorativa del árbol accesible: el texto contiguo ya nombra el destino.
-        icon.setAttribute('aria-hidden', 'true');
-        if (symbol === '➡') element.append(document.createTextNode(clean), icon); // Flecha siguiente al final.
-        else element.append(icon, document.createTextNode(clean)); // Resto de iconos antes del texto.
-    };
-    const makeBtn = (href, text, titleAttr = '') => {
-        const a = createAcademyNavigationLink(href, '', 'academy-hud-btn', titleAttr); // Reutiliza el constructor común.
-        addNavLabel(a, text); // Conserva texto accesible y usa iconos SVG locales.
-        // Devuelve el nodo listo para insertar en el contenedor HUD.
-        return a;
+    const makeBtn = (href, text, title = '') => { // Conserva los destinos y usa el botón original de HTML.
+        const icons = {'📘':'ui-book.svg','🏠':'ui-home.svg','🧪':'ui-lab.svg','🚀':'ui-folder.svg','📋':'ui-clipboard.svg'};
+        const symbol = Object.keys(icons).find(key => text.startsWith(key + ' ')); // Localiza el icono de índice.
+        const label = symbol ? text.slice(symbol.length).trim() : text.replace(/^⬅ /, '← ').replace(/ ➡$/, ' →'); // Usa las flechas de texto de HTML.
+        return createAcademyHudLink(href, label, symbol ? icons[symbol] : undefined, toPortalRoot, title);
     };
 
     const { nav: hud, group } = createAcademyDock(current.label, 'Navegación de actividades de Git'); // Usa la misma estructura que HTML.

@@ -599,7 +599,8 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
     const linkStart = academySource.indexOf('// Constructor común de enlaces:');
     const linkEnd = academySource.indexOf('/* Navegación superior universal', linkStart);
     assert.ok(linkStart >= 0 && linkEnd > linkStart, 'Falta el constructor común de enlaces');
-    const source = registrySource + '\n' + academySource.slice(linkStart, linkEnd) + '\n' + academySource.slice(academySource.indexOf(marker));
+    const iconStart = academySource.indexOf('function setAcademyLaboratoryIcon(');
+    const source = registrySource + '\n' + academySource.slice(iconStart, linkEnd) + '\n' + academySource.slice(academySource.indexOf(marker));
     // El orden esperado procede del índice visible, no del mismo catálogo JavaScript que se prueba.
     const exerciseIndex = fs.readFileSync(path.join(root, git, 'Ejercicios/index.html'), 'utf8');
     const numbers = [...exerciseIndex.matchAll(/href="(?:Fundamentos|Intermedio|Avanzado)\/[^"]+\/index\.html"><span class="git-guide-number">(\d{2})\. <\/span>/g)];
@@ -622,6 +623,8 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
                 children,
                 appendChild(node) { children.push(node); return node; },
                 append(...nodes) { children.push(...nodes); },
+                prepend(...nodes) { children.unshift(...nodes); },
+                style: {setProperty() {}},
                 // Registra con EventTarget nativo los escuchadores del HUD de HTML/CSS.
                 addEventListener: events.addEventListener.bind(events),
                 get textContent() { return children.map(child => child.textContent).join(''); },
@@ -646,6 +649,7 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
             text: link.textContent,
             target: decodeURIComponent(new URL(link.href, 'https://local.invalid/' + encodeURI(page)).pathname.slice(1)),
             doc: new URL(link.href, 'https://local.invalid/' + encodeURI(page)).searchParams.get('doc'),
+            title: link.title || '',
             // Las flechas son imágenes decorativas y su dirección ya no forma parte de textContent.
             icon: link.children.find(child => child.alt === '')?.src
         }));
@@ -662,8 +666,8 @@ test('navegación de Git: 22 ejercicios, tres evaluaciones y transición a Proye
                 assert.ok(fs.existsSync(path.join(root, decodeURIComponent(asset.pathname.slice(1)))), asset.pathname);
             }
         }
-        if (i > 0) assert.equal(links.find(link => link.icon?.endsWith('/ui-left.svg'))?.target, routes[i - 1], page + ' anterior');
-        if (i < routes.length - 1) assert.equal(links.find(link => link.icon?.endsWith('/ui-right.svg'))?.target, routes[i + 1], page + ' siguiente');
+        if (i > 0) assert.equal(links.find(link => link.title.startsWith('Anterior:'))?.target, routes[i - 1], page + ' anterior');
+        if (i < routes.length - 1) assert.equal(links.find(link => link.title.startsWith('Siguiente:'))?.target, routes[i + 1], page + ' siguiente');
     });
 });
 
