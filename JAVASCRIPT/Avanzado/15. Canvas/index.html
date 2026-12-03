@@ -1,73 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre HTML5 Canvas 2D API en JavaScript - JavaScript Master Level." />
-    <title>HTML5 Canvas 2D API en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-    <script src="main.js" defer></script>
-
-    <!-- Google Fonts: Fira Code para código y métricas, Outfit para diseño editorial -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <!-- Hojas de estilos y motor unificado -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales Glassmorphism -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">🎨</span>
-                <span class="title-text">HTML5 Canvas 2D</span>
-            </div>
-        </div>
-
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 12</div>
-        </div>
-
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Guía">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Vista general de diapositivas (Tecla O)">▦</button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla F)">⛶</button>
-        </div>
-    </header>
-
-    <main class="presentation-wrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>48. Canvas | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="48. Canvas" data-course-path="JAVASCRIPT/Avanzado/15. Canvas/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/15. Canvas/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="CANVAS.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 48</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Canvas</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 12</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper academy-js-module-content" id="presentationWrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" data-slide="1" data-title="Inicio: HTML5 Canvas 2D">
             <div class="hero-slide">
@@ -295,7 +229,7 @@ requestAnimationFrame(animar);</code></pre>
         </section>
 
         <!-- SLIDE 9: LABORATORIO INTERACTIVO -->
-        <section class="slide" data-slide="9" data-lab="true" data-title="Laboratorio Interactivo Canvas 2D">
+        <section class="slide academy-js-simulator" data-slide="9" data-lab="true" data-title="Laboratorio Interactivo Canvas 2D">
             <div class="slide-header">
                 <span class="slide-kicker">DIAPOSITIVA 9 · PRÁCTICA EN VIVO</span>
                 <h2 class="slide-title">🧪 Laboratorio Interactivo HTML5 Canvas</h2>
@@ -311,7 +245,7 @@ requestAnimationFrame(animar);</code></pre>
                     <button type="button" class="nav-btn" id="btnClearCanvas">🧹 Limpiar</button>
                 </div>
                 <div class="canvas-stage-wrap">
-                    <canvas id="canvasLab" width="760" height="280"></canvas>
+                    <canvas aria-label="Lienzo de dibujo; usa los botones para crear figuras con teclado" id="canvasLab" width="760" height="280"></canvas>
                 </div>
                 <div class="canvas-status-bar">
                     <span id="cvCoords">Cursor: (x: 0, y: 0) — Arrastra sobre el lienzo para dibujar libremente</span>
@@ -325,30 +259,30 @@ requestAnimationFrame(animar);</code></pre>
                 <span class="slide-kicker">DIAPOSITIVA 10 · EVALUACIÓN</span>
                 <h2 class="slide-title">🧠 Quiz: HTML5 Canvas 2D</h2>
             </div>
-            <div class="quiz-container" id="canvasQuiz">
+            <div class="quiz-container" id="canvasQuiz"><div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
                 <div class="quiz-question" data-answer="b">
                     <p><strong>1. ¿Dónde se ubica la coordenada de origen <code>(0, 0)</code> en un Canvas 2D?</strong></p>
                     <div class="quiz-options">
-                        <button type="button" class="quiz-opt" data-opt="a">En el centro exacto del lienzo</button>
-                        <button type="button" class="quiz-opt" data-opt="b">En la esquina superior izquierda</button>
-                        <button type="button" class="quiz-opt" data-opt="c">En la esquina inferior izquierda</button>
-                    </div>
+                        <button type="button" class="quiz-option" data-opt="a">En el centro exacto del lienzo</button>
+                        <button type="button" class="quiz-option" data-opt="b">En la esquina superior izquierda</button>
+                        <button type="button" class="quiz-option" data-opt="c">En la esquina inferior izquierda</button>
+                    </div><p class="quiz-feedback" role="status"></p>
                 </div>
                 <div class="quiz-question" data-answer="a">
                     <p><strong>2. ¿Qué método evita que una nueva figura herede o vuelva a trazar rutas anteriores?</strong></p>
                     <div class="quiz-options">
-                        <button type="button" class="quiz-opt" data-opt="a"><code>ctx.beginPath()</code></button>
-                        <button type="button" class="quiz-opt" data-opt="b"><code>ctx.clearRect()</code></button>
-                        <button type="button" class="quiz-opt" data-opt="c"><code>ctx.strokeStyle</code></button>
-                    </div>
+                        <button type="button" class="quiz-option" data-opt="a"><code>ctx.beginPath()</code></button>
+                        <button type="button" class="quiz-option" data-opt="b"><code>ctx.clearRect()</code></button>
+                        <button type="button" class="quiz-option" data-opt="c"><code>ctx.strokeStyle</code></button>
+                    </div><p class="quiz-feedback" role="status"></p>
                 </div>
                 <div class="quiz-question" data-answer="c">
                     <p><strong>3. ¿Qué método limpia un área rectangular del lienzo entre cuadros de animación?</strong></p>
                     <div class="quiz-options">
-                        <button type="button" class="quiz-opt" data-opt="a"><code>ctx.moveTo()</code></button>
-                        <button type="button" class="quiz-opt" data-opt="b"><code>ctx.closePath()</code></button>
-                        <button type="button" class="quiz-opt" data-opt="c"><code>ctx.clearRect(0, 0, w, h)</code></button>
-                    </div>
+                        <button type="button" class="quiz-option" data-opt="a"><code>ctx.moveTo()</code></button>
+                        <button type="button" class="quiz-option" data-opt="b"><code>ctx.closePath()</code></button>
+                        <button type="button" class="quiz-option" data-opt="c"><code>ctx.clearRect(0, 0, w, h)</code></button>
+                    </div><p class="quiz-feedback" role="status"></p>
                 </div>
                 <div class="quiz-result" id="quizResult">Responde las preguntas para ver tu puntuación.</div>
             </div>
@@ -371,7 +305,7 @@ requestAnimationFrame(animar);</code></pre>
         </section>
     
         <!-- LABORATORIO INTERACTIVO -->
-        <section class="slide" data-slide="12" data-lab="true" data-title="Laboratorio: 15. Canvas">
+        <section class="slide academy-js-simulator" data-slide="12" data-lab="true" data-title="Laboratorio: 15. Canvas">
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Canvas</h2>
@@ -388,7 +322,7 @@ requestAnimationFrame(animar);</code></pre>
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;canvas id='c' width='260' height='100' style='background:#0f172a;border-radius:8px;'&gt;&lt;/canvas&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;canvas id='c' width='260' height='100' style='background:#0f172a;border-radius:8px;'&gt;&lt;/canvas&gt;
 &lt;script&gt;
   const ctx = document.getElementById('c').getContext('2d');
   ctx.fillStyle = '#38bdf8';
@@ -396,11 +330,8 @@ requestAnimationFrame(animar);</code></pre>
   ctx.fillStyle = '#10b981';
   ctx.beginPath(); ctx.arc(180, 50, 30, 0, Math.PI * 2); ctx.fill();
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-</body>
-
-</html>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../14.%20File%20Reader/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=CANVAS.md">Apuntes</a> <a class="nav-btn" href="../16.%20Local%20Storage/index.html">Siguiente módulo</a></div></section>
+    </main><div data-academy-slide-controls="dots"></div><script src="main.js" defer></script></body></html>

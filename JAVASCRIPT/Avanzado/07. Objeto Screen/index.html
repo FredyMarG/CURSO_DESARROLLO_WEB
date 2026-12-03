@@ -1,80 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre el objeto window.screen en JavaScript - JavaScript Master Level." />
-    <title>Objeto Screen (window.screen) en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-    <script src="main.js" defer></script>
-
-    <!-- Google Fonts: Fira Code para código y métricas, Outfit para diseño editorial -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <!-- Hoja de estilos vinculada -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales Glassmorphism -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">🖥️</span>
-                <span class="title-text">Objeto Screen</span>
-            </div>
-        </div>
-
-        <!-- Progreso de la Presentación -->
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
-        </div>
-
-        <!-- Controles de la Aplicación -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo (Slide 9)">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Guía">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span class="btn-icon" id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Ver cuadrícula de diapositivas (Tecla 'O')">
-                <span class="btn-icon">▦</span>
-            </button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla 'F')">
-                <span class="btn-icon">⛶</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Contenedor Principal de Diapositivas -->
-    <main class="presentation-wrapper" id="presentationWrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>27. Objeto Screen | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="27. Objeto Screen" data-course-path="JAVASCRIPT/Avanzado/07. Objeto Screen/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/07. Objeto Screen/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="OBJETO SCREEN.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · INTERMEDIO · 27</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Objeto Screen</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 11</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper academy-js-module-content" id="presentationWrapper">
 
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" id="slide-1" data-slide="1" data-title="Inicio: Objeto Screen">
@@ -131,7 +58,7 @@
                     <code>window.screen</code> (o simplemente <code>screen</code>) forma parte del <strong>Browser Object Model (BOM)</strong> y expone propiedades de solo lectura sobre la pantalla física donde se muestra el navegador.
                 </p>
 
-                <div class="comparison-grid">
+                <div class="comparison-grid academy-horizontal-grid">
                     <div class="glass-card border-cyan">
                         <h3>🖥️ Qué SÍ mide</h3>
                         <ul class="styled-list">
@@ -188,7 +115,7 @@ console.log(`Barra del SO: ${altoBarraSO}px`);</code></pre>
                     <h2><code>colorDepth</code> y <code>pixelDepth</code></h2>
                 </div>
 
-                <div class="comparison-grid">
+                <div class="comparison-grid academy-horizontal-grid">
                     <div class="glass-card border-cyan">
                         <h3>🎨 <code>screen.colorDepth</code></h3>
                         <p>Devuelve el número de bits empleados para representar cada color en un píxel. En pantallas actuales suele ser <code>24</code> (16.7 millones de colores) o <code>30</code> (HDR).</p>
@@ -295,7 +222,7 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
                     <h2>Errores Frecuentes y Buenas Prácticas</h2>
                 </div>
 
-                <div class="comparison-grid">
+                <div class="comparison-grid academy-horizontal-grid">
                     <div class="glass-card border-rose">
                         <h3>⚠️ Errores comunes</h3>
                         <ul class="styled-list">
@@ -317,7 +244,7 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
         </section>
 
         <!-- SLIDE 9: LABORATORIO EN VIVO -->
-        <section class="slide" id="slide-9" data-slide="9" data-lab="true" data-title="Laboratorio de Screen">
+        <section class="slide academy-js-simulator" id="slide-9" data-slide="9" data-lab="true" data-title="Laboratorio de Screen">
             <div class="slide-content">
                 <div class="slide-header">
                     <span class="slide-tag">08 / LABORATORIO EN VIVO</span>
@@ -358,37 +285,37 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
                     <h2>🧠 Quiz Rápido del Objeto Screen</h2>
                 </div>
 
-                <div class="quiz-box" id="quizBox">
-                    <p id="quizScore" style="font-weight:700;margin-bottom:14px;color:#38bdf8;">Puntaje: 0 / 3</p>
+                <div class="quiz-container" id="quizBox">
+                    <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
 
-                    <div class="glass-card" style="margin-bottom:12px;" data-answer="b">
+                    <div class="quiz-question" data-answer="b">
                         <p><strong>1. ¿Qué propiedad descuenta la barra de tareas o el Dock del sistema operativo?</strong></p>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                            <button type="button" class="nav-btn quiz-opt" data-opt="a">screen.width y screen.height</button>
-                            <button type="button" class="nav-btn quiz-opt" data-opt="b">screen.availWidth y screen.availHeight</button>
-                            <button type="button" class="nav-btn quiz-opt" data-opt="c">screen.colorDepth</button>
+                            <button type="button" class="quiz-option" data-opt="a">screen.width y screen.height</button>
+                            <button type="button" class="quiz-option" data-opt="b">screen.availWidth y screen.availHeight</button>
+                            <button type="button" class="quiz-option" data-opt="c">screen.colorDepth</button>
                         </div>
-                        <p class="quiz-msg" style="margin-top:8px;font-size:0.88rem;"></p>
+                        <p class="quiz-feedback" role="status"></p>
                     </div>
 
-                    <div class="glass-card" style="margin-bottom:12px;" data-answer="a">
+                    <div class="quiz-question" data-answer="a">
                         <p><strong>2. ¿Qué mide <code>screen.colorDepth</code>?</strong></p>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                            <button type="button" class="nav-btn quiz-opt" data-opt="a">La cantidad de bits usados por píxel para representar colores</button>
-                            <button type="button" class="nav-btn quiz-opt" data-opt="b">El brillo actual del monitor en porcentaje</button>
-                            <button type="button" class="nav-btn quiz-opt" data-opt="c">La frecuencia de refresco en Hz</button>
+                            <button type="button" class="quiz-option" data-opt="a">La cantidad de bits usados por píxel para representar colores</button>
+                            <button type="button" class="quiz-option" data-opt="b">El brillo actual del monitor en porcentaje</button>
+                            <button type="button" class="quiz-option" data-opt="c">La frecuencia de refresco en Hz</button>
                         </div>
-                        <p class="quiz-msg" style="margin-top:8px;font-size:0.88rem;"></p>
+                        <p class="quiz-feedback" role="status"></p>
                     </div>
 
-                    <div class="glass-card" data-answer="c">
+                    <div class="quiz-question" data-answer="c">
                         <p><strong>3. ¿Cuál es la propiedad recomendada para saber el ancho visible actual de la pestaña web al redimensionarla?</strong></p>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                            <button type="button" class="nav-btn quiz-opt" data-opt="a">screen.width</button>
-                            <button type="button" class="nav-btn quiz-opt" data-opt="b">screen.availWidth</button>
-                            <button type="button" class="nav-btn quiz-opt" data-opt="c">window.innerWidth</button>
+                            <button type="button" class="quiz-option" data-opt="a">screen.width</button>
+                            <button type="button" class="quiz-option" data-opt="b">screen.availWidth</button>
+                            <button type="button" class="quiz-option" data-opt="c">window.innerWidth</button>
                         </div>
-                        <p class="quiz-msg" style="margin-top:8px;font-size:0.88rem;"></p>
+                        <p class="quiz-feedback" role="status"></p>
                     </div>
                 </div>
             </div>
@@ -402,39 +329,17 @@ console.log(`Hardware Físico: ${fisicoAncho}x${fisicoAlto}`);</code></pre>
                     <h2>📂 Documentación y Práctica en Consola</h2>
                 </div>
 
-                <div class="comparison-grid">
+                <div class="comparison-grid academy-horizontal-grid">
                     <div class="glass-card">
                         <h3>📘 Guía Markdown Completa</h3>
-                        <p>Repasa la teoría extendida, ejercicios y solucionario en <a href="../../Documentacion/apuntes/OBJETO%20SCREEN.md" style="color:#38bdf8;font-weight:700;">DOCUMENTACION/apuntes/OBJETO SCREEN.md</a>.</p>
+                        <p>Repasa la teoría extendida, ejercicios y solucionario en <a href="../../Documentacion/index.html?doc=OBJETO%20SCREEN.md" style="color:#38bdf8;font-weight:700;">DOCUMENTACION/apuntes/OBJETO SCREEN.md</a>.</p>
                     </div>
                     <div class="glass-card">
                         <h3>💻 Script Pedagógico (Consola / Node)</h3>
-                        <p>Explora los ejemplos paso a paso en <a href="main.js" style="color:#38bdf8;font-weight:700;">Objeto Screen/main.js</a> o vuelve al <a href="../../../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
+                        <p>Explora los ejemplos paso a paso en <a href="main.js" style="color:#38bdf8;font-weight:700;">Objeto Screen/main.js</a> o vuelve al <a href="../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
                     </div>
                 </div>
             </div>
-        </section>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../../Intermedio/04.%20Screen%20y%20Scroll/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=OBJETO%20SCREEN.md">Apuntes</a> <a class="nav-btn" href="../08.%20Navigator/index.html">Siguiente módulo</a></div></section>
 
-    </main>
-
-    <!-- Controles Inferiores de Navegación -->
-    <footer class="bottom-nav">
-        <button class="ctrl-btn" id="btnPrev">⬅ Anterior</button>
-        <div class="nav-hints">Flechas ← → · Tecla O (Índice) · Tecla F (Pantalla completa)</div>
-        <button class="ctrl-btn primary" id="btnNext">Siguiente ➡</button>
-    </footer>
-
-    <!-- Modal de Índice Rápido (Overview) -->
-    <div class="overview-modal" id="overviewModal">
-        <div class="overview-content">
-            <div class="overview-header">
-                <h3>Mapa de Diapositivas — Objeto Screen</h3>
-                <button class="nav-btn" id="btnCloseOverview">✕</button>
-            </div>
-            <div class="overview-grid" id="overviewGrid"></div>
-        </div>
-    </div>
-    <script src="main.js"></script>
-</body>
-
-</html>
+    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>

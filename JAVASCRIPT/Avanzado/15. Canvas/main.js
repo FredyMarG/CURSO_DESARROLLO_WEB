@@ -118,14 +118,14 @@
     }
 
     // Eventos de dibujo libre con el ratón sobre el lienzo
-    canvas.addEventListener('mousedown', (e) => { // Al presionar el botón del ratón
+    canvas.addEventListener('pointerdown', (e) => { // Al presionar el botón del ratón
         dibujando = true; // Activa estado de dibujo
         const { x, y } = obtenerCoords(e); // Obtiene coordenadas iniciales
         ctx.beginPath(); // Inicia un nuevo trazo limpio
         ctx.moveTo(x, y); // Coloca el lápiz en el punto inicial
     });
 
-    canvas.addEventListener('mousemove', (e) => { // Al mover el ratón sobre el lienzo
+    canvas.addEventListener('pointermove', (e) => { // Al mover el ratón sobre el lienzo
         const { x, y } = obtenerCoords(e); // Calcula posición actual
         if (coordsLabel) coordsLabel.textContent = `Cursor: (x: ${x}, y: ${y})`; // Muestra coordenadas en vivo
         if (!dibujando) return; // No pinta si el botón no está presionado
@@ -137,38 +137,10 @@
         ctx.stroke(); // Dibuja el segmento
     });
 
-    window.addEventListener('mouseup', () => { dibujando = false; }); // Finaliza el trazo al soltar
+    window.addEventListener('pointerup', () => { dibujando = false; }); // Finaliza el trazo al soltar
 
-    // Lógica interactiva del Quiz de 3 preguntas
-    const quizBox = document.getElementById('canvasQuiz'); // Contenedor del quiz
-    if (quizBox) { // Si existe el quiz en el DOM
-        const questions = Array.from(quizBox.querySelectorAll('.quiz-question')); // Lista de preguntas
-        const resultEl = document.getElementById('quizResult'); // Elemento para mostrar puntaje
-        let hits = 0; // Contador de aciertos
-
-        questions.forEach((q) => { // Recorre cada pregunta
-            const correct = q.dataset.answer; // Respuesta correcta esperada
-            q.querySelectorAll('.quiz-opt').forEach((btn) => { // Recorre opciones
-                btn.addEventListener('click', () => { // Al hacer clic en una opción
-                    if (q.dataset.answered === '1') return; // Evita responder dos veces
-                    q.dataset.answered = '1'; // Marca pregunta como respondida
-                    const chosen = btn.dataset.opt; // Opción seleccionada
-                    if (chosen === correct) { // Si acertó
-                        btn.classList.add('correct'); // Estilo verde
-                        hits++; // Incrementa aciertos
-                    } else { // Si falló
-                        btn.classList.add('wrong'); // Estilo rojo
-                        q.querySelector(`[data-opt="${correct}"]`)?.classList.add('correct'); // Muestra la correcta
-                    }
-                    const totalDone = questions.filter(x => x.dataset.answered === '1').length; // Respondidas
-                    if (resultEl) { // Actualiza resumen de puntuación
-                        resultEl.textContent = `Puntuación: ${hits} / ${questions.length} (${totalDone} respondidas)`;
-                    }
-                });
-            });
-        });
-    }
-
+    // La evaluación utiliza el motor común slides.js.
+    window.addEventListener('pointercancel', () => { dibujando = false; }); // Termina el trazo si se interrumpe el gesto.
     // Dibuja una escena inicial de bienvenida al cargar el módulo
     dibujarRejilla(); // Pinta rejilla guía inicial
     ctx.fillStyle = '#00f0ff'; // Color neón inicial
