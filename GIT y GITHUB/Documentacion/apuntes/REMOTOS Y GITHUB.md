@@ -9,10 +9,10 @@
 ## 1. Objetivos de aprendizaje y mapa de alcance
 
 Al terminar este módulo serás capaz de:
-1. Distinguir claramente entre tu **repositorio local** (`main`), el **repositorio remoto** (`origin`) y la **referencia de seguimiento** descargada localmente (`origin/main`).
+1. Distinguir claramente entre tu **rama local** (`main`), el **nombre del remoto configurado** (`origin`) y la **referencia local de seguimiento** (`origin/main`), sin confundirlas con la rama `main` almacenada en el repositorio remoto.
 2. Conectar un repositorio local existente con un remoto (`git remote add origin <url>`), inspeccionar remotos (`git remote -v`) y clonar repositorios existentes (`git clone`).
 3. Diferenciar **`git fetch`** (descarga y actualiza referencias de seguimiento), **`git merge origin/main`** (integra lo que ya descargaste), **`git pull`** (descarga y aplica la política de integración) y **`git push`** (publica si la actualización respeta el historial y las reglas del remoto).
-4. Diagnosticar por qué Git rechaza un `push` (*non-fast-forward*) usando `git log --oneline --left-right HEAD...origin/main` y resolverlo sin sobrescribir trabajo ajeno.
+4. Diagnosticar por qué Git rechaza un `push` (*non-fast-forward*) usando `git log --oneline --left-right HEAD...origin/main` y decidir si es posible un avance rápido o si debes conservar ambas puntas hasta estudiar la integración en el módulo 04.
 5. Practicar todo el ciclo remoto **100% offline** usando un repositorio `--bare` en carpeta temporal segura.
 
 ### Clasificación de alcance del módulo
@@ -26,7 +26,7 @@ Al terminar este módulo serás capaz de:
 
 ---
 
-## 2. Cuatro entornos distintos que debes diferenciar (`H-053`)
+## 2. Cuatro entornos distintos que debes diferenciar
 
 | Entorno | Dónde se ejecuta | ¿Requiere internet? | Para qué sirve |
 |---|---|---|---|
@@ -93,7 +93,7 @@ git log --oneline --left-right HEAD...origin/main
 
 - **`<` (izquierda):** commits que solo existen en tu `HEAD` local.
 - **`>` (derecha):** commits que existen en `origin/main` y aún no integraste.
-- **Solución segura:** después de descargar, compara con `git log --oneline --left-right HEAD...origin/main`. Las marcas `<` y `>` identifican commits exclusivos de cada lado. Si solo estás por detrás, `git merge --ff-only origin/main` adelanta tu rama. Si ambos lados avanzaron, detente: conserva las dos puntas y continúa en M04 para aprender la integración, y en M05 si aparecen conflictos. En este módulo no fuerces ni reescribas el remoto.
+- **Solución segura:** después de descargar, compara con `git log --oneline --left-right HEAD...origin/main`. Las marcas `<` y `>` identifican commits exclusivos de cada lado. Si solo estás por detrás, `git merge --ff-only origin/main` adelanta tu rama. Si ambos lados avanzaron, detente: conserva las dos puntas y continúa en módulo 04 para aprender la integración, y en módulo 05 si aparecen conflictos. En este módulo no fuerces ni reescribas el remoto.
 
 ---
 
@@ -105,8 +105,9 @@ flowchart TD
     B --> C["git push origin main -> Rechazado (non-fast-forward)"]
     C --> D["git fetch origin -> Actualiza origin/main sin tocar tus archivos"]
     D --> E["git log --left-right HEAD...origin/main -> Inspecciona < y >"]
-    E --> F["git merge origin/main -> Integra ambos linajes"]
-    F --> G["git push origin main -> Publicación aceptada"]
+    E --> F{"¿Hay commits exclusivos de ambos lados?"}
+    F -- "Sí" --> G["Conserva las puntas; estudia integración en el módulo 04"]
+    F -- "No; solo detrás" --> H["git merge --ff-only origin/main -> Avance rápido"]
 ```
 
 ---
@@ -114,7 +115,7 @@ flowchart TD
 ## 6. Errores frecuentes y buenas prácticas
 
 ### Errores frecuentes
-1. **Usar `git push --force` en `main` tras un rechazo:** sobrescribe commits publicados por el equipo.
+1. **Forzar una publicación tras un rechazo:** puede dejar commits del equipo fuera de la historia de la rama remota. No lo hagas en Fundamentos; inspecciona primero y conserva el trabajo.
 2. **Olvidar `git fetch` antes de diagnosticar:** sin `fetch`, `git status` y `origin/main` muestran información desactualizada.
 3. **Subir archivos generados o credenciales:** revisa también los commits que publicarás, no solo el estado actual. `.gitignore` no elimina secretos del historial.
 
@@ -192,7 +193,7 @@ Cuando quieras dar el salto del remoto local `--bare` a **GitHub real** (no requ
 ## 8. Ejercicios, retos y autoevaluación
 
 1. **Predicción:** Si `git log --oneline --left-right HEAD...origin/main` imprime dos líneas con `<` y una línea con `>`, ¿cuántos commits exclusivos tiene tu rama local y cuántos tiene el remoto?
-2. **Reto práctico:** En `clon-a` crea un archivo `local.txt` y confírmalo sin hacer `push`; en `clon-b` crea `equipo.txt`, confírmalo y haz `push`. Vuelve a `clon-a`, intenta `git push origin main` y registra el rechazo. Ejecuta `git fetch origin` y `git log --oneline --left-right HEAD...origin/main`. Identifica un commit exclusivo de cada lado y conserva los clones en ese estado. La integración continúa en el [apunte de M04](RAMAS%20Y%20MERGE.md).
+2. **Reto práctico:** En `clon-a` crea un archivo `local.txt` y confírmalo sin hacer `push`; en `clon-b` crea `equipo.txt`, confírmalo y haz `push`. Vuelve a `clon-a`, intenta `git push origin main` y registra el rechazo. Ejecuta `git fetch origin` y `git log --oneline --left-right HEAD...origin/main`. Identifica un commit exclusivo de cada lado y conserva los clones en ese estado. La integración continúa en el [apunte del módulo 04](RAMAS%20Y%20MERGE.md).
 3. **Autoevaluación rápida:**
    - ¿Qué comando actualiza `origin/main` sin tocar tu directorio de trabajo ni tus commits?
    - ¿Qué opción de `git push` registra la rama remota por defecto para futuros `push`/`pull`?
@@ -202,7 +203,7 @@ Cuando quieras dar el salto del remoto local `--bare` a **GitHub real** (no requ
 ## 9. Solucionario separado
 
 - **Pregunta 1:** `<` indica **2 commits exclusivos en tu `HEAD` local** y `>` indica **1 commit exclusivo en `origin/main`**. Como ambos lados avanzaron, no es posible un *fast-forward*; debes integrar con `merge` (o coordinar `rebase` en ramas privadas).
-- **Reto 2:** El remoto rechaza la publicación porque `clon-a` no contiene el commit de `clon-b`. Después de `fetch`, el log muestra `<` para el commit de `local.txt` y `>` para el de `equipo.txt`. `HEAD` sigue en la punta local. Ese es el estado inicial de la integración de M04.
+- **Reto 2:** El remoto rechaza la publicación porque `clon-a` no contiene el commit de `clon-b`. Después de `fetch`, el log muestra `<` para el commit de `local.txt` y `>` para el de `equipo.txt`. `HEAD` sigue en la punta local. Ese es el estado inicial de la integración del módulo 04.
 - **Autoevaluación 3:** `git fetch` (o `git fetch origin`); la opción de seguimiento es `-u` (`--set-upstream`).
 
 ---
@@ -217,6 +218,10 @@ Cuando quieras dar el salto del remoto local `--bare` a **GitHub real** (no requ
 | `git fetch origin` | Descarga referencias del remoto sin modificar tu rama |
 | `git log --oneline --left-right HEAD...origin/main` | Compara commits exclusivos locales (`<`) vs remotos (`>`) |
 | `git push -u origin main` | Publica `main` y guarda su seguimiento |
+| `git branch -vv` | Inspecciona ramas locales y seguimiento configurado |
+| `git rev-parse --abbrev-ref --symbolic-full-name @{u}` | Consulta el upstream de la rama actual si existe |
+| `git pull --ff-only` | Descarga e integra únicamente mediante avance rápido; rechaza divergencias |
+| `git merge --ff-only origin/main` | Integra la referencia ya descargada solo si es posible un avance rápido |
 
 - [Documentación oficial de `git-remote`](https://git-scm.com/docs/git-remote)
 - [Documentación oficial de `git-fetch`](https://git-scm.com/docs/git-fetch)
@@ -225,11 +230,16 @@ Cuando quieras dar el salto del remoto local `--bare` a **GitHub real** (no requ
 
 ## Ampliación de dominio: Seguimiento y divergencia
 
-origin/main representa la información local sobre la rama remota; main es una rama local. Fetch actualiza referencias sin integrar cambios. El upstream establece la rama de seguimiento habitual.
+`origin/main` es la referencia local de seguimiento de la rama remota; `main` es una rama local. `origin` es el nombre configurado del remoto. `git fetch` actualiza las referencias descargadas sin integrar cambios. El upstream es la rama configurada para el seguimiento habitual de una rama local.
 
 ```bash
+# Inspeccionar las ramas locales y su seguimiento configurado
 git branch -vv
+# Consultar el upstream de la rama actual, si existe
+git rev-parse --abbrev-ref --symbolic-full-name @{u}
 ```
+
+Por ejemplo, `[origin/main: ahead 1, behind 2]` indica un commit exclusivo de la rama local y dos exclusivos de la referencia descargada. Ejecuta `git fetch origin` antes de interpretar esa distancia. Si no hay upstream, la segunda consulta falla; esto no significa que hayas perdido commits. `git pull --ff-only` rechaza una divergencia. La integración mediante merge o rebase se estudia en módulos posteriores.
 
 **Reto autónomo:** Con dos clones de un remoto bare de práctica, confirma un cambio diferente en cada clon desde una base común, publica el primero y ejecuta fetch en el segundo. Predice `git merge --ff-only origin/main`. Esta opción solo mueve la rama si su punta actual es antepasado de `origin/main`. Si ambas ramas avanzaron por separado, se detiene. El grafo y otras estrategias se estudian en el módulo 04.
 
@@ -256,13 +266,13 @@ Entrega evidencias equivalentes y justifica tu decisión. [Referencia oficial](h
 | Repository not found | git remote -v | Comprueba URL, existencia y permisos. No compartas credenciales. |
 | main sin upstream | git branch -vv | Tras publicar correctamente, usa git push -u origin main o configura seguimiento existente. |
 | src refspec main does not match any | git status; git log --oneline | Verifica el nombre de rama y que exista un primer commit. |
-| non-fast-forward | git fetch origin; git log --oneline --left-right HEAD...origin/main | Si hay divergencia, detente y continúa en M04. |
+| non-fast-forward | git fetch origin; git log --oneline --left-right HEAD...origin/main | Si hay divergencia, detente y continúa en módulo 04. |
 
 ### Reto de inspección sin integración
 
 Desde clon-a, antes de fetch, anota el SHA con `git rev-parse HEAD` y la referencia con `git rev-parse origin/main`. Haz que clon-b publique un cambio. Comprueba que origin/main de A sigue desactualizada hasta fetch. Después de fetch, demuestra que HEAD y README.md no cambiaron. Si A no tiene commits propios nuevos y su árbol está limpio, usa `git pull --ff-only` para sincronizar. Anota los SHA y compara ambos clones. No se necesitan ramas adicionales ni credenciales reales.
 
-**Criterio:** distinguir las tres ubicaciones, demostrar la diferencia entre descarga e integración y explicar por qué un rechazo protege el historial. En una variante divergente, conserva ambas puntas y aplaza la integración hasta M04.
+**Criterio:** distinguir las tres ubicaciones, demostrar la diferencia entre descarga e integración y explicar por qué un rechazo protege el historial. En una variante divergente, conserva ambas puntas y aplaza la integración hasta módulo 04.
 
 
 ## 12. Prácticas complementarias
