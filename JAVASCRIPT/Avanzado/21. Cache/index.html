@@ -1,79 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre Cache API (caches) en JavaScript - JavaScript Master Level." />
-    <title>Cache API (caches) en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-
-    <!-- Google Fonts: Fira Code para código y métricas, Outfit para diseño editorial -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <!-- Hoja de estilos vinculada -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales Glassmorphism -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">📦</span>
-                <span class="title-text">Cache API</span>
-            </div>
-        </div>
-
-        <!-- Progreso de la Presentación -->
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 14</div>
-        </div>
-
-        <!-- Controles de la Aplicación -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo (Slide 9)">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Documento">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span class="btn-icon" id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Ver cuadrícula de diapositivas (Tecla 'O')">
-                <span class="btn-icon">▦</span>
-            </button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla 'F')">
-                <span class="btn-icon">⛶</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Contenedor Principal de Diapositivas / Secciones -->
-    <main class="presentation-wrapper" id="presentationWrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>56. Cache | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="56. Cache" data-course-path="JAVASCRIPT/Avanzado/21. Cache/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/21. Cache/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="CACHE.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 56</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Cache</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper" id="presentationWrapper">
         <!-- SLIDE 1: PORTADA -->
         <section class="slide active" id="slide-1" data-slide="1" data-title="Inicio: Cache API">
             <div class="slide-content hero-slide">
@@ -121,15 +49,15 @@
         <section class="slide" id="slide-2" data-slide="2" data-title="Cache API vs localStorage">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Arquitectura de Almacenamiento</span>
+                    <span class="slide-badge slide-kicker">Arquitectura de Almacenamiento</span>
                     <h2 class="slide-title">1. ¿Qué es la Cache API y en qué supera a `localStorage`?</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Diseñada específicamente para almacenar respuestas de red completas, sin bloquear el hilo principal.
                     </p>
                 </div>
 
-                <div class="comparison-grid">
-                    <div class="comp-card card-bad">
+                <div class="comparison-grid academy-horizontal-grid">
+                    <div class="comp-card card-bad glass-card">
                         <div class="comp-badge badge-danger">⚠️ localStorage</div>
                         <h3>Solo Texto Síncrono (~5 MB)</h3>
                         <ul class="comp-list">
@@ -138,7 +66,7 @@
                             <li>❌ No disponible dentro de Service Workers.</li>
                         </ul>
                     </div>
-                    <div class="comp-card card-good">
+                    <div class="comp-card card-good glass-card">
                         <div class="comp-badge badge-success">✅ Cache API (caches)</div>
                         <h3>Pares Request / Response Asíncronos</h3>
                         <ul class="comp-list">
@@ -155,14 +83,14 @@
         <section class="slide" id="slide-3" data-slide="3" data-title="caches.open() y Versionado">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Gestión de Almacenes</span>
+                    <span class="slide-badge slide-kicker">Gestión de Almacenes</span>
                     <h2 class="slide-title">2. Apertura de Almacenes con `caches.open()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Si el almacén indicado no existe, el navegador lo crea automáticamente de forma persistente.
                     </p>
                 </div>
 
-                <div class="pattern-box">
+                <div class="pattern-box glass-card">
                     <div class="pattern-header">
                         <span class="badge badge-emerald">Apertura con Versión</span>
                         <span class="code-file-label">cache.js</span>
@@ -179,9 +107,9 @@
         <section class="slide" id="slide-4" data-slide="4" data-title="add(), addAll() y put()">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Escritura en Caché</span>
+                    <span class="slide-badge slide-kicker">Escritura en Caché</span>
                     <h2 class="slide-title">3. Almacenar Recursos: `add()`, `addAll()` y `put()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Tres métodos especializados según si deseas descargar automáticamente o guardar una respuesta manual.
                     </p>
                 </div>
@@ -213,9 +141,9 @@
         <section class="slide" id="slide-5" data-slide="5" data-title="match(), matchAll() y keys()">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Lectura de Caché</span>
+                    <span class="slide-badge slide-kicker">Lectura de Caché</span>
                     <h2 class="slide-title">4. Consultar Información: `match()`, `matchAll()` y `keys()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Recupera una respuesta puntual, múltiples coincidencias en arreglo o inspecciona todas las llaves guardadas.
                     </p>
                 </div>
@@ -247,26 +175,26 @@
         <section class="slide" id="slide-6" data-slide="6" data-title="cache.delete() y caches.delete()">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Limpieza &amp; Versionado</span>
+                    <span class="slide-badge slide-kicker">Limpieza &amp; Versionado</span>
                     <h2 class="slide-title">5. Eliminar Información: `cache.delete()` y `caches.delete()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Mantén el almacenamiento limpio eliminando archivos puntuales o versiones antiguas completas.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <div class="card-icon">🗑️</div>
                         <h3>Borrar 1 Recurso: `cache.delete()`</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const cache = await caches.open("archivos.estaticos");<br>
                             const ok = await cache.delete("/api/saludo");</code>
                         </div>
                     </div>
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <div class="card-icon">💥</div>
                         <h3>Borrar Almacén: `caches.delete()`</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const nombres = await caches.keys();<br>
                             await Promise.all(nombres.map(n =&gt; n !== "v2" ? caches.delete(n) : null));</code>
                         </div>
@@ -279,9 +207,9 @@
         <section class="slide" id="slide-7" data-slide="7" data-title="Estrategias de Caché">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Patrones PWA</span>
+                    <span class="slide-badge slide-kicker">Patrones PWA</span>
                     <h2 class="slide-title">6. Estrategias Profesionales de Caché</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Elige la estrategia adecuada según la frecuencia con que cambian tus recursos.
                     </p>
                 </div>
@@ -310,22 +238,22 @@
         <section class="slide" id="slide-8" data-slide="8" data-title="Analogías y Buenas Prácticas">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Comprensión &amp; Calidad</span>
+                    <span class="slide-badge slide-kicker">Comprensión &amp; Calidad</span>
                     <h2 class="slide-title">7. Analogías y Buenas Prácticas</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Evita los errores clásicos con <code>Response.clone()</code>, métodos <code>POST</code> y rutas rotas en <code>addAll()</code>.
                     </p>
                 </div>
 
-                <div class="analogy-wrapper">
-                    <div class="analogy-card analogy-good">
+                <div class="analogy-wrapper academy-horizontal-grid">
+                    <div class="analogy-card analogy-good glass-card">
                         <div class="analogy-avatar">🥫</div>
                         <h3>La Despensa y Cajas de Mudanza</h3>
                         <p>
                             Ir al súper cada vez es <code>fetch()</code>; guardar básicos en la despensa es <code>cache.addAll()</code>. Cada versión de tu app es una caja sellada (<code>"app-v1"</code>) que desechas completa con <code>caches.delete()</code>.
                         </p>
                     </div>
-                    <div class="analogy-card analogy-good">
+                    <div class="analogy-card analogy-good glass-card">
                         <div class="analogy-avatar">🛡️</div>
                         <h3>Reglas de Oro</h3>
                         <p>
@@ -337,12 +265,12 @@
         </section>
 
         <!-- SLIDE 9: LABORATORIO INTERACTIVO EN VIVO -->
-        <section class="slide" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
+        <section class="slide academy-js-simulator" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Gestor Real de CacheStorage</span>
+                    <span class="slide-badge slide-kicker">Gestor Real de CacheStorage</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: `archivos.estaticos`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Almacena respuestas con <code>cache.put()</code>, consúltalas con <code>caches.match()</code>, lista llaves y purga el almacén en vivo.
                     </p>
                 </div>
@@ -398,14 +326,14 @@
         <section class="slide" id="slide-10" data-slide="10" data-title="Proyecto: Gestor Offline">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Caso de Uso Real</span>
+                    <span class="slide-badge slide-kicker">Caso de Uso Real</span>
                     <h2 class="slide-title">9. Proyecto Integrador: Gestor de Recursos Offline</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Flujo completo con <code>caches.open()</code>, <code>cache.put()</code>, <code>cache.keys()</code> y limpieza.
                     </p>
                 </div>
 
-                <div class="pattern-box">
+                <div class="pattern-box glass-card">
                     <div class="pattern-header">
                         <span class="badge badge-cyan">Gestor Asíncrono Completo</span>
                         <span class="code-file-label">gestor-cache.js</span>
@@ -422,28 +350,28 @@
         <section class="slide" id="slide-11" data-slide="11" data-title="Ejercicios y Solucionario">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Autoevaluación</span>
+                    <span class="slide-badge slide-kicker">Autoevaluación</span>
                     <h2 class="slide-title">10. Ejercicios Prácticos y Solucionario</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Domina la apertura, lectura JSON desde caché y limpieza de versiones antiguas.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <span class="badge badge-cyan">Nivel 1 &amp; Nivel 2</span>
                         <h3>put() y match() con JSON</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const c = await caches.open("archivos.estaticos");<br>
                             await c.put("/api/user", new Response(JSON.stringify({ nombre: "Ana" })));<br>
                             const res = await caches.match("/api/user");<br>
                             console.log(await res.json());</code>
                         </div>
                     </div>
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <span class="badge badge-emerald">Nivel 3: Purgar Versiones</span>
                         <h3>Limpiar Cachés Obsoletas</h3>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const limpiar = async (actual) =&gt; {<br>
                             &nbsp;&nbsp;const keys = await caches.keys();<br>
                             &nbsp;&nbsp;await Promise.all(keys.map(k =&gt; k !== actual ? caches.delete(k) : null));<br>
@@ -458,9 +386,9 @@
         <section class="slide" id="slide-12" data-slide="12" data-title="Resumen & Cheatsheet">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Síntesis Final</span>
+                    <span class="slide-badge slide-kicker">Síntesis Final</span>
                     <h2 class="slide-title">11. Resumen Técnico y Hoja de Trucos</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Referencia rápida de métodos esenciales de la Cache API.
                     </p>
                 </div>
@@ -510,7 +438,7 @@
             </div>
         </section>
         <!-- LABORATORIO INTERACTIVO -->
-        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 21. Cache">
+        <section class="slide academy-js-simulator" data-slide="14" data-lab="true" data-title="Laboratorio: 21. Cache">
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Cache</h2>
@@ -523,40 +451,12 @@
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById('out').textContent = 'Cache API disponible (HTTPS/localhost): ' + ('caches' in window);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-
-    <!-- Barra Inferior de Navegación Flotante -->
-    <nav class="bottom-controls" id="bottomControls">
-        <button class="ctrl-btn" id="btnPrevSlide" title="Diapositiva Anterior (Flecha Izquierda / 'A')">
-            <span class="ctrl-arrow">‹</span>
-            <span class="ctrl-text">Anterior</span>
-        </button>
-        <div class="slide-dots-container" id="slideDotsContainer"></div>
-        <button class="ctrl-btn ctrl-btn-primary" id="btnNextSlide" title="Diapositiva Siguiente (Flecha Derecha / Espacio / 'D')">
-            <span class="ctrl-text">Siguiente</span>
-            <span class="ctrl-arrow">›</span>
-        </button>
-    </nav>
-
-    <!-- Modal de Visión General -->
-    <div class="modal-overlay" id="overviewModal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h3>Índice Rápido de Diapositivas: Cache API</h3>
-                <button class="btn-close-modal" id="btnCloseOverview">✕</button>
-            </div>
-            <div class="overview-grid" id="overviewGrid"></div>
-        </div>
-    </div>
-
-    <script src="main.js"></script>
-</body>
-</html>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../23.%20Web%20Workers/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=CACHE.md">Apuntes</a> <a class="nav-btn" href="../24.%20Service%20Workers/index.html">Siguiente módulo</a></div></section>
+    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>

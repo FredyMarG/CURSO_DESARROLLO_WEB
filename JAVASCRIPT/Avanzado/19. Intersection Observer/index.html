@@ -1,79 +1,7 @@
 <!doctype html>
-<html lang="es">
-
-<head>
-    <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
-    <meta charset="UTF-8" />
-    <!-- Ajuste responsivo al ancho real del dispositivo -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Descripción del contenido para buscadores y accesibilidad -->
-    <meta name="description"
-        content="Guía y laboratorio interactivo completo sobre Intersection Observer API en JavaScript - JavaScript Master Level." />
-    <title>Intersection Observer en JavaScript | Master Level</title>
-    <script src="app.js" defer></script>
-
-    <!-- Google Fonts: Fira Code para código y métricas, Outfit para diseño editorial -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-
-    <!-- Hoja de estilos vinculada -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="../../../../RESOURCES COURSE/plantilla/course-polish.css" />
-    <script src="../../../../RESOURCES COURSE/plantilla/course-polish.js" defer></script>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" />
-</head>
-
-<!-- mode-presentation inicia en vista de diapositivas (alternable a Modo Guía) -->
-<body class="mode-presentation">
-    <!-- Elementos de Fondo Ambientales Glassmorphism -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
-    <div class="bg-grid-pattern"></div>
-
-    <!-- Barra Superior de Navegación & Control -->
-    <header class="top-nav" id="topNav">
-        <div class="nav-brand">
-            <span class="brand-badge">JS MASTER LEVEL</span>
-            <div class="brand-title">
-                <span class="icon-proto">👁️</span>
-                <span class="title-text">IntersectionObserver</span>
-            </div>
-        </div>
-
-        <!-- Progreso de la Presentación -->
-        <div class="nav-progress-container">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-label" id="slideIndicator">1 / 14</div>
-        </div>
-
-        <!-- Controles de la Aplicación -->
-        <div class="nav-actions">
-            <a class="nav-btn" href="../../../../index.html" title="Volver al Portal Principal" style="text-decoration:none;">🏠 Portal</a>
-            <button class="nav-btn" id="btnGoLab" title="Ir directo al Laboratorio Interactivo (Slide 9)">🧪 Lab</button>
-            <button class="nav-btn" id="btnToggleMode" title="Alternar entre Modo Diapositivas y Modo Documento">
-                <span class="btn-icon" id="modeIcon">📑</span>
-                <span class="btn-text" id="modeText">Modo Guía</span>
-            </button>
-            <button class="nav-btn" id="btnToggleSound" title="Activar/Desactivar efectos de audio">
-                <span class="btn-icon" id="soundIcon">🔊</span>
-            </button>
-            <button class="nav-btn" id="btnOverview" title="Ver cuadrícula de diapositivas (Tecla 'O')">
-                <span class="btn-icon">▦</span>
-            </button>
-            <button class="nav-btn" id="btnFullscreen" title="Pantalla completa (Tecla 'F')">
-                <span class="btn-icon">⛶</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Contenedor Principal de Diapositivas / Secciones -->
-    <main class="presentation-wrapper" id="presentationWrapper">
+<!-- Módulo homologado: teoría y simuladores conservados, navegación y apariencia compartidas. -->
+<html lang="es" data-academy-view="modulo-template"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>52. Intersection Observer | Curso Desarrollo Web</title><link rel="icon" href="../../../RESOURCES%20COURSE/assets/icons/js.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css"><script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script><script src="../../../RESOURCES%20COURSE/js/slides.js" defer></script><script src="../../../RESOURCES%20COURSE/js/markdown.js" defer></script><script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script></head>
+<body class="mode-presentation" data-tech="js" data-course-id="js" data-course-module="52. Intersection Observer" data-course-path="JAVASCRIPT/Avanzado/19. Intersection Observer/index.html" data-course-progress-key="JAVASCRIPT/Avanzado/19. Intersection Observer/index.html" data-course-docs="../../Documentacion/index.html" data-course-docs-data="../../Documentacion/docs-data.js" data-course-doc-file="INTERSECTION OBSERVER.md"><div class="bg-glow glow-1" aria-hidden="true"></div><div class="bg-glow glow-2" aria-hidden="true"></div><div class="bg-grid-pattern" aria-hidden="true"></div><header class="top-nav"><div class="nav-brand"><span class="brand-badge">JAVASCRIPT · AVANZADO · 52</span><div class="brand-title"><img class="academy-card-icon" src="../../../RESOURCES%20COURSE/assets/icons/js.svg" alt="" width="24" height="24"><span>Intersection Observer</span></div></div><div class="nav-progress-container"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div><div class="progress-label" id="slideIndicator">1 / 14</div></div><div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header><main class="presentation-wrapper" id="presentationWrapper">
         <!-- ==============================================
              SLIDE 1: PORTADA & BIENVENIDA
              ============================================== -->
@@ -129,15 +57,15 @@
         <section class="slide" id="slide-2" data-slide="2" data-title="Rendimiento: scroll vs Observer">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Arquitectura de Rendimiento</span>
+                    <span class="slide-badge slide-kicker">Arquitectura de Rendimiento</span>
                     <h2 class="slide-title">1. ¿Por qué `IntersectionObserver` supera al evento `scroll`?</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Compara cómo el navegador resuelve la detección de visibilidad entre el enfoque síncrono clásico y la API asíncrona moderna.
                     </p>
                 </div>
 
-                <div class="comparison-grid">
-                    <div class="comp-card card-bad">
+                <div class="comparison-grid academy-horizontal-grid">
+                    <div class="comp-card card-bad glass-card">
                         <div class="comp-badge badge-danger">⚠️ Enfoque Antiguo: evento scroll</div>
                         <h3>Cálculos Costosos en el Hilo Principal</h3>
                         <p>Cada pixel desplazado invoca funciones pesadas que obligan al navegador a recalcular el diseño completo (<em>Layout Reflow</em>).</p>
@@ -146,14 +74,14 @@
                             <li>❌ <code>getBoundingClientRect()</code> fuerza cálculos sincrónicos de geometría.</li>
                             <li>❌ Provoca tirones visuales (<em>jank</em>) y alto consumo de batería en móviles.</li>
                         </ul>
-                        <div class="code-snippet danger-snippet">
+                        <div class="code-snippet danger-snippet code-block">
                             <code>window.addEventListener("scroll", () => {<br>
                             &nbsp;&nbsp;const rect = el.getBoundingClientRect(); // 💥 Reflow continuo<br>
                             });</code>
                         </div>
                     </div>
 
-                    <div class="comp-card card-good">
+                    <div class="comp-card card-good glass-card">
                         <div class="comp-badge badge-success">✅ Moderno: IntersectionObserver</div>
                         <h3>Vigilancia Asíncrona en el Motor del Navegador</h3>
                         <p>Delega el seguimiento geométrico al navegador fuera del hilo principal y ejecuta el <em>callback</em> solo al cruzar el umbral.</p>
@@ -162,7 +90,7 @@
                             <li>✔️ Entrega métricas ya calculadas sin forzar <em>reflow</em>.</li>
                             <li>✔️ Soporta múltiples objetivos con una sola instancia ligera.</li>
                         </ul>
-                        <div class="code-snippet success-snippet">
+                        <div class="code-snippet success-snippet code-block">
                             <code>const io = new IntersectionObserver(callback, options);<br>
                             io.observe(elemento); // 🚀 Vigilancia asíncrona óptima</code>
                         </div>
@@ -177,14 +105,14 @@
         <section class="slide" id="slide-3" data-slide="3" data-title="El Constructor y .observe()">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Sintaxis Fundamental</span>
+                    <span class="slide-badge slide-kicker">Sintaxis Fundamental</span>
                     <h2 class="slide-title">2. El Constructor `new IntersectionObserver()` y `.observe()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Para comenzar a vigilar elementos del DOM, primero instanciamos el observador con sus reglas y luego le asignamos uno o más objetivos.
                     </p>
                 </div>
 
-                <div class="pattern-box">
+                <div class="pattern-box glass-card">
                     <div class="pattern-header">
                         <span class="badge badge-emerald">Estructura Base de Creación</span>
                         <span class="code-file-label">observador.js</span>
@@ -218,15 +146,15 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <section class="slide" id="slide-4" data-slide="4" data-title="entries e isIntersecting">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Anatomía de la Respuesta</span>
+                    <span class="slide-badge slide-kicker">Anatomía de la Respuesta</span>
                     <h2 class="slide-title">3. Parámetros del `callback`: `entries` e `isIntersecting`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Cada vez que un elemento observado cruza un umbral, el <em>callback</em> recibe un arreglo de objetos <code>IntersectionObserverEntry</code>.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <div class="card-icon">📦</div>
                         <h3>Propiedades de cada `entry`</h3>
                         <div class="property-table">
@@ -249,11 +177,11 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                         </div>
                     </div>
 
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <div class="card-icon">🎯</div>
                         <h3>Validación Obligatoria</h3>
                         <p>El <em>callback</em> se dispara tanto al <strong>entrar</strong> como al <strong>salir</strong> de pantalla. Usa siempre <code>entry.isIntersecting</code>:</p>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const callback = (entries) => {<br>
                             &nbsp;&nbsp;entries.forEach(entry => {<br>
                             &nbsp;&nbsp;&nbsp;&nbsp;if (entry.isIntersecting) {<br>
@@ -275,9 +203,9 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <section class="slide" id="slide-5" data-slide="5" data-title="Configuración de options">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Control Milimétrico</span>
+                    <span class="slide-badge slide-kicker">Control Milimétrico</span>
                     <h2 class="slide-title">4. Configuración de `options`: `root`, `rootMargin` y `threshold`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         El segundo argumento del constructor personaliza el marco de visión, la zona de anticipación y el porcentaje necesario para disparar la detección.
                     </p>
                 </div>
@@ -305,7 +233,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     </div>
                 </div>
 
-                <div class="code-snippet" style="margin-top: 1rem;">
+                <div class="code-snippet code-block" style="margin-top: 1rem;">
                     <code>const options = { root: null, rootMargin: "150px", threshold: 0.25 };</code>
                 </div>
             </div>
@@ -317,9 +245,9 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <section class="slide" id="slide-6" data-slide="6" data-title="Métodos: observe, unobserve, disconnect">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Gestión de Memoria</span>
+                    <span class="slide-badge slide-kicker">Gestión de Memoria</span>
                     <h2 class="slide-title">5. Métodos de Control: `observe()`, `unobserve()` y `disconnect()`</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Controla con exactitud cuándo iniciar, pausar o destruir la vigilancia para evitar fugas de memoria y ejecuciones redundantes.
                     </p>
                 </div>
@@ -355,15 +283,15 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <section class="slide" id="slide-7" data-slide="7" data-title="Analogías del Mundo Real">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Comprensión Intuitiva</span>
+                    <span class="slide-badge slide-kicker">Comprensión Intuitiva</span>
                     <h2 class="slide-title">6. Analogías del Mundo Real</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Comprende cómo trabajan juntos <code>IntersectionObserver</code>, <code>root</code>, <code>rootMargin</code> y <code>threshold</code>.
                     </p>
                 </div>
 
-                <div class="analogy-wrapper">
-                    <div class="analogy-card analogy-good">
+                <div class="analogy-wrapper academy-horizontal-grid">
+                    <div class="analogy-card analogy-good glass-card">
                         <div class="analogy-avatar">🚪</div>
                         <h3>1. El Sensor de una Puerta Automática</h3>
                         <p>
@@ -373,7 +301,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                         </p>
                     </div>
 
-                    <div class="analogy-card analogy-good">
+                    <div class="analogy-card analogy-good glass-card">
                         <div class="analogy-avatar">🖼️</div>
                         <h3>2. El Marco de una Fotografía</h3>
                         <p>
@@ -392,9 +320,9 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <section class="slide" id="slide-8" data-slide="8" data-title="Buenas Prácticas y Errores">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Calidad de Software</span>
+                    <span class="slide-badge slide-kicker">Calidad de Software</span>
                     <h2 class="slide-title">7. Buenas Prácticas y Errores Comunes</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Sigue estas recomendaciones para escribir observadores eficientes, libres de fugas y sin comportamientos inesperados.
                     </p>
                 </div>
@@ -454,12 +382,12 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <!-- ==============================================
              SLIDE 9: LABORATORIO INTERACTIVO EN VIVO
              ============================================== -->
-        <section class="slide" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
+        <section class="slide academy-js-simulator" data-lab="true" id="slide-9" data-slide="9" data-title="Laboratorio Interactivo en Vivo">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Simulador Real en el DOM</span>
+                    <span class="slide-badge slide-kicker">Simulador Real en el DOM</span>
                     <h2 class="slide-title">8. Laboratorio Interactivo: `IntersectionObserver` en Tiempo Real</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Desplaza la barra de scroll dentro del marco azul (<code>root</code>) y observa cómo el observador nativo calcula <code>isIntersecting</code> y <code>intersectionRatio</code>.
                     </p>
                 </div>
@@ -579,19 +507,19 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <section class="slide" id="slide-10" data-slide="10" data-title="Ejemplo Real: Lazy Loading">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Caso de Uso Real</span>
+                    <span class="slide-badge slide-kicker">Caso de Uso Real</span>
                     <h2 class="slide-title">9. Proyecto Práctico: Lazy Loading de Imágenes</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Implementación profesional donde las imágenes guardan su URL real en <code>data-src</code> y solo se descargan cuando el usuario está a <code>150px</code> de verlas.
                     </p>
                 </div>
 
-                <div class="two-col-layout">
-                    <div class="col-card">
+                <div class="two-col-layout academy-horizontal-grid">
+                    <div class="col-card glass-card">
                         <span class="badge badge-cyan">HTML Declarativo</span>
                         <h3>Atributo `data-src`</h3>
                         <p>Mantenemos <code>src</code> vacío o con un placeholder ligero para no saturar la red al cargar la página.</p>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>&lt;div class="galeria"&gt;<br>
                             &nbsp;&nbsp;&lt;img class="lazy-img" data-src="foto-hd-1.jpg" alt="Paisaje 1"&gt;<br>
                             &nbsp;&nbsp;&lt;img class="lazy-img" data-src="foto-hd-2.jpg" alt="Paisaje 2"&gt;<br>
@@ -600,11 +528,11 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                         </div>
                     </div>
 
-                    <div class="col-card">
+                    <div class="col-card glass-card">
                         <span class="badge badge-emerald">JavaScript Moderno</span>
                         <h3>Precarga + Unobserve</h3>
                         <p>Descargamos bajo demanda y desconectamos la vigilancia inmediatamente después.</p>
-                        <div class="code-snippet">
+                        <div class="code-snippet code-block">
                             <code>const opciones = { rootMargin: "0px 0px 150px 0px", threshold: 0.1 };<br>
                             const cargarImagen = (entries, observer) =&gt; {<br>
                             &nbsp;&nbsp;entries.forEach(entry =&gt; {<br>
@@ -627,9 +555,9 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <section class="slide" id="slide-11" data-slide="11" data-title="Resumen Maestro">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Síntesis Final</span>
+                    <span class="slide-badge slide-kicker">Síntesis Final</span>
                     <h2 class="slide-title">10. Resumen Técnico del Módulo</h2>
-                    <p class="slide-description">
+                    <p class="slide-description academy-card-description">
                         Conceptos clave para aplicar <code>IntersectionObserver</code> con solvencia en proyectos de producción.
                     </p>
                 </div>
@@ -672,13 +600,13 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
         <section class="slide" id="slide-12" data-slide="12" data-title="Scroll Infinito, Video y Cheatsheet">
             <div class="slide-content">
                 <div class="slide-header">
-                    <span class="slide-badge">Nivel Avanzado & Referencia</span>
+                    <span class="slide-badge slide-kicker">Nivel Avanzado & Referencia</span>
                     <h2 class="slide-title">11. Scroll Infinito, Control de Video y Cheatsheet</h2>
-                    <p class="slide-description">Aplica centinelas para carga infinita y pausa automática de multimedia fuera de pantalla.</p>
+                    <p class="slide-description academy-card-description">Aplica centinelas para carga infinita y pausa automática de multimedia fuera de pantalla.</p>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
                     
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">♾️</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Scroll Infinito con Centinela</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const io = new IntersectionObserver(entries => {
@@ -687,14 +615,14 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Observa un div vacío al final de la lista para precargar antes de llegar al fondo.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">🎬</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Auto-Pausa de Video</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>entries.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause());</code></pre>
                         <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Ahorra ancho de banda y batería pausando videos cuando salen del viewport.</p>
                     </div>
 
-                    <div class="col-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div style="font-size: 1.6rem;">📋</div>
                         <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
                         <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>root: null (viewport) | Element
@@ -726,7 +654,7 @@ threshold: 0..1 | [0, 0.5, 1]</code></pre>
             </div>
         </section>
         <!-- LABORATORIO INTERACTIVO -->
-        <section class="slide" data-slide="14" data-lab="true" data-title="Laboratorio: 19. Intersection Observer">
+        <section class="slide academy-js-simulator" data-slide="14" data-lab="true" data-title="Laboratorio: 19. Intersection Observer">
             <div class="slide-header">
                 <span class="slide-kicker">PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Intersection Observer</h2>
@@ -739,46 +667,12 @@ threshold: 0..1 | [0, 0.5, 1]</code></pre>
 &lt;/script&gt;">Ejemplo Base</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:12px;'&gt;&lt;/div&gt;
 &lt;script&gt;
   document.getElementById('out').textContent = 'IntersectionObserver disponible: ' + ('IntersectionObserver' in window);
 &lt;/script&gt;</textarea>
-                    <iframe id="labPreview" class="lab-preview" title="Vista previa"></iframe>
+                    <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                 </div>
             </div>
-        </section>
-    </main>
-
-    <!-- Barra Inferior de Navegación Flotante -->
-    <nav class="bottom-controls" id="bottomControls">
-        <button class="ctrl-btn" id="btnPrevSlide" title="Diapositiva Anterior (Flecha Izquierda / 'A')">
-            <span class="ctrl-arrow">‹</span>
-            <span class="ctrl-text">Anterior</span>
-        </button>
-
-        <!-- Indicadores de bolitas clicables de diapositivas -->
-        <div class="slide-dots-container" id="slideDotsContainer"></div>
-
-        <button class="ctrl-btn ctrl-btn-primary" id="btnNextSlide" title="Diapositiva Siguiente (Flecha Derecha / Espacio / 'D')">
-            <span class="ctrl-text">Siguiente</span>
-            <span class="ctrl-arrow">›</span>
-        </button>
-    </nav>
-
-    <!-- Modal de Visión General (Overview Grid) -->
-    <div class="modal-overlay" id="overviewModal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h3>Índice Rápido de Diapositivas: IntersectionObserver</h3>
-                <button class="btn-close-modal" id="btnCloseOverview">✕</button>
-            </div>
-            <div class="overview-grid" id="overviewGrid">
-                <!-- Se rellena dinámicamente con tarjetas en miniatura de cada diapositiva -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Script de la guía práctica y consola -->
-    <script src="main.js"></script>
-</body>
-</html>
+        <div class="glass-card"><h3>Continuar el recorrido</h3><a class="nav-btn" href="../18.%20IndexedDB/index.html">Módulo anterior</a> <a class="nav-btn" href="../../Documentacion/index.html?doc=INTERSECTION%20OBSERVER.md">Apuntes</a> <a class="nav-btn" href="../20.%20Apis/index.html">Siguiente módulo</a></div></section>
+    </main><div data-academy-slide-controls="dots"></div><script src="app.js" defer></script><script src="main.js" defer></script></body></html>
