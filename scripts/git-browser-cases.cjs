@@ -660,15 +660,16 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const projectPaths = projectCards.map(pathOf);
     check('Git: el contador público coincide con el catálogo de proyectos',
         Number(read('.section-title .count')) === projectCards.length);
-    check('Git: doce proyectos numerados del 01 al 12',
+    const projectNumbers = ['01','09','10','11','12','02','03','04','05','06','07','08']; // Identidades estables, orden por nivel.
+    check('Git: doce proyectos en orden curricular',
         projectCards.length === 12 && projectCards.every((link, index) =>
-            link.querySelector('.card-title').textContent.startsWith(String(index + 1).padStart(2, '0') + '. ')));
+            link.querySelector('.card-title').textContent.startsWith(projectNumbers[index] + '. ')));
     check('Git: Portal del curso en exhibición usa su marca tecnológica', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => link.textContent.trim() === 'Portal del curso' && link.querySelector('img.course-tech-mark')?.src.endsWith('/assets/icons/git.svg')));
     check('Git: exhibición continúa al primer módulo HTML', [...page().querySelectorAll('[data-exhibition-continuation] a')].some(link => pathOf(link)?.includes('/HTML/Fundamentos/01-')));
     await responsive('índice de proyectos');
     for (const [index, link] of projectCards.entries()) {
         await go(course + 'Proyectos/' + link.getAttribute('href'));
-        const number = String(index + 1).padStart(2, '0');
+        const number = projectNumbers[index];
         checkNeighbors(projectPaths, index, 'proyecto ' + number);
         check('Git: proyecto ' + number + ' alinea título, encabezado y rúbrica',
             page().title.includes(number) && read('main h1').includes(number) &&
@@ -690,7 +691,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     const shownProjects = [...page().querySelectorAll('#portalContent a.card')].map(pathOf)
         .filter(path => path.includes('/GIT y GITHUB/Proyectos/') && !path.endsWith('/Proyectos/index.html'));
     check('Git: el portal ofrece los doce proyectos del índice',
-        JSON.stringify(shownProjects.sort()) === JSON.stringify([...projectPaths].sort()));
+        JSON.stringify(shownProjects) === JSON.stringify(projectPaths));
 
     await go(course + 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html');
     await responsive('inspector antes de editar');

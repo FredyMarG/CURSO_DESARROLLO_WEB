@@ -1002,20 +1002,20 @@ const navigation = [
 // Expone exclusivamente datos; el motor conserva la responsabilidad de renderizar.
 // Itinerarios de actividades: datos pedagógicos independientes de la interfaz.
 const activitySequences = { git: { projects: [
+        // Proyecto avanzado con evidencias manuales de Git real.
+        // Proyecto avanzado con evidencias manuales de Git real.
         { path: 'Proyectos/Fundamentos/01-repositorio-personal/index.html', label: '01. Repositorio personal', doc: 'PRIMER REPOSITORIO.md' },
+        { path: 'Proyectos/Fundamentos/09-documentacion-versionada/index.html', label: '09. Sistema de documentación versionada', doc: 'PRIMER REPOSITORIO.md' },
+        { path: 'Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html', label: '10. Auditoría de un repositorio desorganizado', doc: 'PRIMER REPOSITORIO.md' },
+        { path: 'Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html', label: '11. Sincronización entre colaboradores', doc: 'REMOTOS Y GITHUB.md' },
+        { path: 'Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html', label: '12. Centro de diagnóstico de remotos', doc: 'REMOTOS Y GITHUB.md' },
         { path: 'Proyectos/Intermedio/02-inspector-de-gitignore-y-conventional-commits/index.html', label: '02. Inspector de .gitignore y Conventional Commits', doc: 'FLUJOS Y VERSIONADO.md' },
         { path: 'Proyectos/Intermedio/03-simulador-de-git-flow/index.html', label: '03. Simulador de Git Flow', doc: 'FLUJOS Y VERSIONADO.md' },
         { path: 'Proyectos/Intermedio/04-github-team-collaboration-studio/index.html', label: '04. GitHub Team Collaboration Studio', doc: 'PULL REQUESTS.md' },
         { path: 'Proyectos/Avanzado/05-git-rescue-center/index.html', label: '05. Git Rescue Center', doc: 'DESHACER Y STASH.md' },
         { path: 'Proyectos/Avanzado/06-flujo-github-completo/index.html', label: '06. Flujo GitHub Completo', doc: 'GITHUB ACTIONS Y CI.md' },
-        // Proyecto avanzado con evidencias manuales de Git real.
         { path: 'Proyectos/Avanzado/07-auditoria-de-integracion-continua/index.html', label: '07. Auditoría de integración continua', doc: 'GITHUB ACTIONS Y CI.md' },
-        // Proyecto avanzado con evidencias manuales de Git real.
         { path: 'Proyectos/Avanzado/08-mantenimiento-de-multiples-versiones/index.html', label: '08. Mantenimiento de múltiples versiones', doc: 'GIT AVANZADO.md' },
-        { path: 'Proyectos/Fundamentos/09-documentacion-versionada/index.html', label: '09. Sistema de documentación versionada', doc: 'PRIMER REPOSITORIO.md' },
-        { path: 'Proyectos/Fundamentos/10-auditoria-repositorio-local/index.html', label: '10. Auditoría de un repositorio desorganizado', doc: 'PRIMER REPOSITORIO.md' },
-        { path: 'Proyectos/Fundamentos/11-sincronizacion-colaboradores/index.html', label: '11. Sincronización entre colaboradores', doc: 'REMOTOS Y GITHUB.md' },
-        { path: 'Proyectos/Fundamentos/12-diagnostico-de-remotos/index.html', label: '12. Centro de diagnóstico de remotos', doc: 'REMOTOS Y GITHUB.md' },
     ], activities: [
         { path: 'Ejercicios/Fundamentos/01-configuracion-de-git/index.html', label: '01. Configuración de Git', doc: 'INTRODUCCION Y CONFIGURACION.md', desc: 'Diagnostica la configuración efectiva de Git, sus ámbitos y el origen de cada ajuste.' },
         { path: 'Ejercicios/Fundamentos/02-dominio-del-staging-area/index.html', label: '02. Dominio del staging area', doc: 'PRIMER REPOSITORIO.md', desc: 'Distingue el directorio de trabajo, el índice y HEAD para preparar cambios de forma selectiva.' },
@@ -1349,5 +1349,18 @@ function stageRoute(id, stage) {
     const route = destination.href.startsWith(base) ? destination.href.slice(base.length) : '../' + destination.href; // Resuelve transiciones internas y entre cursos.
     return { route, path: route, label: destination.title }; // Compatibilidad con los dos consumidores históricos.
 }
-window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute };
+// El nivel curricular precede al identificador histórico; las rutas y claves no cambian.
+function curricularLevel(item) {
+    const route = item.href || item.path || item.route || ''; // Usa la ruta declarada del recurso.
+    const level = route.match(/(?:^|\/)(Fundamentos|Intermedio|Avanzado)(?:\/|$)/i)?.[1]?.toLowerCase(); // Extrae el nivel de su carpeta.
+    const declared = item.exhibition?.level || level; // La etiqueta de exhibición debe coincidir con la carpeta.
+    return ({fundamentos:0,intermedio:1,avanzado:2})[declared] ?? -1; // Las entradas generales preceden a los niveles.
+}
+function curricularCompare(a,b) {
+    const level = curricularLevel(a) - curricularLevel(b); // Primero se estudian los fundamentos.
+    if (level) return level;
+    const position = item => item.studyOrder ?? (Number.parseInt(item.title || item.label,10) || 0); // Orden explícito dentro del nivel.
+    return position(a) - position(b); // Conserva el identificador como desempate por defecto.
+}
+window.ACADEMY_PORTAL_REGISTRY = { resources, navigation, activitySequences, legacyRoutes, guidedLessons, stageDestination, stageRoute, curricularLevel, curricularCompare };
 })();

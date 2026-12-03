@@ -707,3 +707,8 @@ Se crean cinco prácticas complementarias (07A–07E), dos proyectos locales (P0
 ## 2026-12-03 · Ampliación M03
 
 Base fac7804: CI y despliegue exitosos. Se incorporan 05A–05E y P11–P12, con correctores, guías, rúbricas, progreso local, catálogo, navegación y documentación offline. Evaluación de Fundamentos ampliada a 14 preguntas y 8 casos prácticos. Inventario: 32 ejercicios, 12 proyectos. Se añaden comprobaciones de Git real y navegador. Validación de este lote pendiente; la integración divergente corresponde a M04. No se certifica todavía el dominio del estudiante.
+
+
+## 2026-12-03 · Orden curricular obligatorio
+
+Se ordena la exhibición y la secuencia de proyectos Git por nivel (5 Fundamentos, 3 Intermedio, 4 Avanzado), sin renombrar rutas ni claves de progreso. Regla universal registrada en AGENTS.md; comparador de nivel compartido y comprobaciones automáticas de secuencias. Validación CI pendiente.

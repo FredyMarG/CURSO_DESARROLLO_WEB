@@ -136,3 +136,21 @@ test('FASE 09: curso temporal aislado reutiliza plantillas, CSS y JS sin interfe
         fs.rmSync(tmpCourse, { recursive: true, force: true });
     }
 });
+
+// Comprueba la progresión por nivel en cada curso publicado, sin depender de conteos fijos.
+test('los recursos curriculares conservan nivel y secuencia de aprendizaje', () => {
+    const context = vm.createContext({window:{}}); // Carga el registro real.
+    vm.runInContext(read(path.join(root,'RESOURCES COURSE/config/courses.js')),context);
+    const registry = context.window.ACADEMY_PORTAL_REGISTRY;
+    const levelOf = route => ({Fundamentos:0,Intermedio:1,Avanzado:2})[route.match(/(?:^|\/)(Fundamentos|Intermedio|Avanzado)(?:\/|$)/)?.[1]];
+    for (const [courseId,sections] of Object.entries(registry.activitySequences)) {
+        for (const key of ['activities','laboratories','projects']) {
+            const section = sections[key]; // Admite listas y registros con items.
+            const entries = Array.isArray(section) ? section : section?.items || [];
+            const levels = entries.map(item=>levelOf(item.path || item.route || '')).filter(level=>level!==undefined);
+            assert.ok(levels.every((level,i)=>i===0 || level>=levels[i-1]),courseId+' / '+key+' desordenado por nivel');
+        }
+        const projects = registry.resources.filter(item=>item.courseId===courseId && item.cat==='proyectos' && item.kind!=='exhibition' && item.exhibition);
+        for (const project of projects) assert.equal(registry.curricularLevel(project),levelOf(project.href),project.href+' nivel incompatible');
+    }
+});

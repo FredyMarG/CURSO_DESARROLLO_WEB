@@ -1669,7 +1669,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         const course = registry?.navigation.find(item => item.group === 'courses' && item.id === id); // Valida el identificador.
         const exhibition = registry?.resources.find(item => item.courseId === id && item.kind === 'exhibition'); // Obtiene la portada.
         if (!course || !exhibition?.exhibition) return; // Conserva el enlace de retorno si no existe el curso.
-        const projects = registry.resources.filter(item => item.courseId === id && item.cat === 'proyectos' && item.kind !== 'exhibition' && item.exhibition); // Selecciona exclusivamente proyectos declarados.
+        const projects = registry.resources.filter(item => item.courseId === id && item.cat === 'proyectos' && item.kind !== 'exhibition' && item.exhibition).sort(registry.curricularCompare); // Orden curricular compartido de los proyectos declarados.
         const base = new URL('../../', location.href); // Resuelve la raíz desde la plantilla única.
         const iconName = course.icons?.[0]; // Mantiene la marca tecnológica principal.
         document.body.dataset.tech = course.theme || id; // Activa la paleta del curso.

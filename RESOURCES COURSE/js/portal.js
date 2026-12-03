@@ -195,7 +195,7 @@ function render() {
     if (cat === "ejercicios" || cat === "proyectos") {
       const position = (item) => item.studyOrder ?? (Number.parseInt(item.title, 10) || 0); // Los demás recursos conservan su orden numérico por título.
       items.sort((a, b) => {
-        return position(a) - position(b);
+        return cat === 'proyectos' && a.courseId === b.courseId && window.ACADEMY_PORTAL_REGISTRY?.curricularCompare ? window.ACADEMY_PORTAL_REGISTRY.curricularCompare(a,b) : position(a) - position(b);
       });
     }
 

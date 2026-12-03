@@ -77,3 +77,8 @@ Antes de cerrar una fase o solicitar auditoría independiente, ejecutar y regist
 
 ## 13. Continuidad curricular universal
 - Todos los cursos y proyectos deben conectar módulos → ejercicios y evaluaciones → laboratorios → exhibición de proyectos → primer módulo del siguiente curso publicado. Los proyectos conservan su orden interno y acceso a guía, solución y rúbrica. El último proyecto continúa al siguiente curso cuando exista. No crear rutas ficticias ni marcar dominio por visitar páginas. Usar el registro y el motor compartidos; verificar cada frontera y los destinos offline antes de aprobar un curso.
+
+
+## 14. Orden curricular obligatorio de todos los recursos
+
+Antes de crear, ampliar o publicar cualquier tema, módulo, ejercicio, laboratorio, proyecto o evaluación, identificar nivel (Fundamentos, Intermedio, Avanzado), competencias y prerrequisitos reales. Ubicarlo en la carpeta y etapa correctas; ordenar primero por nivel y después por dependencia pedagógica, nunca por fecha de creación. Mantener rutas e identificadores históricos para no romper enlaces ni progreso; si hace falta, usar studyOrder para ordenar dentro del nivel. Revisar portal, buscador, índices, exhibición, secuencias anterior/siguiente, guías, catálogo, inventario y evaluaciones. No exigir conceptos de módulos posteriores; diferenciar ampliaciones opcionales. Toda incorporación debe superar las comprobaciones de orden curricular y navegación antes de considerarse terminada. Aplica a Git, HTML, CSS, JavaScript, Node.js y futuros cursos, bajo el Estándar Maestro V1.0.
