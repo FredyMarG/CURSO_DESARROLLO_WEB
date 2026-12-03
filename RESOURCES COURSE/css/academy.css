@@ -14272,3 +14272,53 @@ html:root:root body :is(.academy-pill-btn, .git-pill-btn, .academy-practice-menu
         transition: none; /* Evita transiciones innecesarias. */
     }
 }
+
+/* Navegación inferior universal: referencia visual de los proyectos HTML. */
+html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) {
+    position: fixed; /* Mantiene accesible el recorrido mientras se estudia. */
+    inset: auto auto 16px 50%; /* Centra todas las barras respecto a la ventana. */
+    transform: translateX(-50%); /* Compensa el ancho real del contenedor. */
+    z-index: 50; /* Superpone la barra sin anteponerse a los diálogos. */
+    display: flex; /* Distribuye los destinos en una fila flexible. */
+    flex-wrap: wrap; /* Permite ajustar etiquetas largas. */
+    align-items: center; /* Centra iconos y etiquetas verticalmente. */
+    justify-content: center; /* Mantiene simetría en la cápsula. */
+    gap: 8px; /* Separa los controles de forma uniforme. */
+    width: max-content; /* Adapta la cápsula a sus enlaces. */
+    max-width: calc(100% - 32px); /* Respeta los márgenes de la ventana. */
+    margin: 0; /* Elimina diferencias de posición heredadas. */
+    padding: 8px 12px; /* Reproduce el espacio interior del proyecto HTML. */
+    box-sizing: border-box; /* Incluye el contorno en el ancho disponible. */
+    border: 1px solid var(--academy-edge, var(--tech-accent, #f97316)); /* Hereda la identidad activa. */
+    border-radius: 14px; /* Conserva el radio de la referencia HTML. */
+    background: rgba(7, 10, 19, .94); /* Mantiene el fondo oscuro de la referencia. */
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .55); /* Separa la cápsula del contenido. */
+}
+html:root:root body .academy-module-dock .jr-nav-right {
+    flex: 0 1 auto; /* Ajusta el grupo de enlaces a la cápsula. */
+    justify-content: center; /* Centra los destinos de los módulos. */
+}
+html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) :is(.academy-hud-btn, .ej-hud-btn, .jr-nav-link) {
+    font-size: .82rem; /* Uniforma el tamaño de letra de las tres barras. */
+    white-space: normal; /* Permite envolver etiquetas extensas. */
+    overflow-wrap: anywhere; /* Evita que un nombre largo desborde la barra. */
+    color: #f8fafc !important; /* Mantiene legibilidad también durante el hover. */
+}
+html:root:root body .ej-hud-btn:is(:hover, :focus-visible) > .course-nav-icon {
+    filter: none; /* Impide oscurecer los iconos sobre la superficie oscura. */
+}
+@media (min-width: 901px) {
+    html:root:root body:has(:is(.academy-hud, .ej-hud, .academy-module-dock)) {
+        padding-bottom: max(120px, 7rem); /* Reserva espacio para que la cápsula no tape el contenido final. */
+    }
+}
+@media (max-width: 900px) {
+    html:root:root body :is(.academy-hud, .ej-hud, .academy-module-dock) {
+        position: static; /* Evita cubrir formularios o ejercicios en pantallas estrechas. */
+        inset: auto; /* Desactiva el anclaje a la ventana. */
+        transform: none; /* Elimina el desplazamiento del centrado fijo. */
+        width: fit-content; /* Mantiene la apariencia compacta cuando hay espacio. */
+        max-width: 100%; /* Permite adaptarse incluso a 320 píxeles. */
+        margin: 20px auto 12px; /* Centra la barra al final del contenido. */
+    }
+}
