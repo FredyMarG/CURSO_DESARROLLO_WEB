@@ -1274,9 +1274,7 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
         headingClone.querySelectorAll('br').forEach((br) => br.replaceWith(' ')); // Evita unir palabras separadas por <br>
         heroTitle = headingClone.textContent.replace(/\s+/g, ' ').trim() || topicFolder; // Normaliza espacios múltiples
     }
-    const heroDesc = (fixedGitTheme
-        ? (heroSlide.querySelector('.hero-subtitle, .lead-text') || [...heroSlide.querySelectorAll('p')].find(p => !p.closest('.course-learning-guide')))
-        : heroSlide.querySelector('.hero-subtitle, .lead-text, p'))?.textContent.trim() || ''; // Prioriza la descripción real y evita duplicar los requisitos plegables. // Declara e inicializa variable local
+    const heroDesc = (heroSlide.querySelector('.hero-subtitle, .lead-text') || [...heroSlide.querySelectorAll('p')].find(p => !p.closest('.course-learning-guide')))?.textContent.trim() || ''; // Prioriza la descripción real y evita duplicar los requisitos plegables. // Declara e inicializa variable local
     const heroBadgeText = document.querySelector('.brand-badge')?.textContent.trim() || meta.badge; // Declara e inicializa variable local
 
     // Separa diapositivas de teoría vs Lab y Quiz
@@ -1348,14 +1346,12 @@ function appendAcademyDockTitle(nav, label) { // Recibe el nombre de la activida
     h1El.textContent = heroTitle; // Actualiza texto plano en el DOM
     const pEl = document.createElement('p'); // Declara e inicializa variable local
     pEl.textContent = heroDesc; // Actualiza texto plano en el DOM
-    if (fixedGitTheme) pEl.className = 'jr-hero-description'; // Permite distinguir la introducción de los requisitos del módulo.
+    pEl.className = 'jr-hero-description'; // Comparte la descripción de portada entre todas las tecnologías.
     hero.append(badgeEl, h1El, pEl);
     shell.appendChild(hero);
-    if (fixedGitTheme) {
-        // Conserva los requisitos de la portada dentro de la interfaz reconstruida.
-        const readingGuide = heroSlide.querySelector('.course-learning-guide');
-        if (readingGuide) hero.appendChild(readingGuide);
-    }
+    // Conserva los requisitos originales de cualquier módulo, sin inventar contenido pedagógico.
+    const readingGuide = heroSlide.querySelector('.course-learning-guide'); // Recupera la guía declarada en la portada.
+    if (readingGuide) hero.appendChild(readingGuide); // Mantiene visible la guía en la plantilla compartida.
 
     // 3. Carrusel de teoría (#jrDocSlides)
     if (theorySlides.length > 0) { // Evalúa condición lógica
