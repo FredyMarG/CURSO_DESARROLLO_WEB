@@ -14254,6 +14254,11 @@ html:root:root body.jr-unified .jr-top-nav .jr-nav-badge {
     letter-spacing: normal; /* Evita separaciones heredadas. */
     color: var(--academy-accent) !important; /* Cambia únicamente el acento. */
 }
+html:root:root body.jr-unified .jr-top-nav :is(.jr-nav-right, nav.academy-practice-menu) {
+    margin: 0; /* Evita márgenes heredados de menús antiguos dentro de .jr-top-nav. */
+    padding: 0; /* Elimina el relleno inferior que separaba el divisor. */
+    border-bottom: 0; /* Quita la línea gris sobrante debajo de los botones superiores. */
+}
 html:root:root body.jr-unified .jr-top-nav .jr-nav-link {
     font-family: "Outfit", system-ui, sans-serif !important; /* Iguala la fuente de los botones. */
     font-size: .82rem; /* Mantiene la escala de navegación. */
