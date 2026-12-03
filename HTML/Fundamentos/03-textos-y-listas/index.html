@@ -30,7 +30,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 7</div>
+            <div class="progress-label" id="slideIndicator">1 / 8</div>
         </div>
         <div class="nav-actions">
             <a class="nav-btn" href="../../index.html">🏠 <span class="btn-text">Curso</span></a>
@@ -129,18 +129,92 @@
             </div>
         </section>
 
-        <section class="slide" data-slide="6" data-title="Laboratorio y ejercicio" data-lab="true">
+        <!-- Mini laboratorio integrado: editor y vista previa aislada del motor compartido. -->
+        <section class="slide" data-slide="6" data-title="Construye un artículo y glosario" data-lab="true">
             <div class="slide-header">
-                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA REAL</span>
-                <h2 class="slide-title">Artículo técnico y glosario</h2>
+                <span class="slide-kicker">FUNDAMENTOS · PRÁCTICA INTEGRADA</span>
+                <h2 class="slide-title">Construye un artículo y glosario</h2>
             </div>
             <div class="glass-card">
+                <p>Modifica el ejemplo y contrasta el resultado en la vista previa.</p>
+                <div class="lab-panel">
+                    <div class="lab-split">
+                        <!-- El editor contiene HTML escapado y admite cambios del estudiante. -->
+                        <textarea id="labEditor" class="lab-editor" aria-label="Editor HTML del mini laboratorio" spellcheck="false">&lt;h1&gt;Aprender HTML&lt;/h1&gt;
+&lt;p&gt;HTML describe contenido &lt;strong&gt;importante&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2&gt;Pasos&lt;/h2&gt;
+&lt;ul&gt;
+    &lt;li&gt;Leer&lt;/li&gt;
+    &lt;li&gt;Practicar&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Glosario&lt;/h2&gt;
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Lenguaje de marcado.&lt;/dd&gt;
+&lt;/dl&gt;</textarea>
+                        <!-- El iframe aislado no concede permisos de ejecución de scripts. -->
+                        <iframe id="labPreview" class="lab-preview" title="Vista previa del mini laboratorio" sandbox referrerpolicy="no-referrer"></iframe>
+                    </div>
+                </div>
+                <h3>Ejercicios de aplicación</h3>
+                <ol>
+                    <li>Convierte los pasos en una lista ordenada.</li>
+                    <li>Añade una lista anidada dentro de un elemento li.</li>
+                    <li>Añade una definición y una cita con blockquote.</li>
+                </ol>
+                <details><summary>Solución y comprobación</summary><p>Usa ol para pasos secuenciales, listas anidadas dentro de li y pares dt/dd para términos y definiciones.</p></details>
+
                 <p>Practica la combinación de encabezados, citas, entidades y listas anidadas en el ejercicio interactivo y el laboratorio en VS Code.</p>
                 <p><a class="nav-btn" href="../../Ejercicios/Fundamentos/03-jerarquia-de-textos-y-listas/index.html">🧩 Abrir Ejercicio 03</a> <a class="nav-btn" href="../../Laboratorios/Fundamentos/03-lab-articulo-tecnico-y-glosario/index.html">🧪 Abrir Laboratorio 03</a></p>
+            
             </div>
         </section>
 
-        <section class="slide" data-slide="7" data-title="Resumen y siguiente módulo">
+        <!-- Autoevaluación declarativa con el controlador común de puntuación y reinicio. -->
+        <section class="slide" data-slide="7" data-title="Autoevaluación del módulo">
+            <div class="slide-header"><span class="slide-kicker">FUNDAMENTOS · EVALUACIÓN RÁPIDA</span><h2 class="slide-title">Comprueba lo aprendido</h2></div>
+            <div class="glass-card quiz-box quiz-container">
+                <div class="quiz-toolbar"><p class="quiz-score" aria-live="polite"></p><button type="button" class="quiz-reset-btn">Reiniciar quiz</button></div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. strong expresa importancia." data-err="strong expresa importancia.">
+                    <div class="quiz-q-title">1. ¿Qué etiqueta representa importancia semántica?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">strong</button>
+                        <button type="button" class="quiz-option" data-opt="b">div</button>
+                        <button type="button" class="quiz-option" data-opt="c">br</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="b" data-ok="Correcto. ol conserva el orden de los elementos." data-err="ol conserva el orden de los elementos.">
+                    <div class="quiz-q-title">2. ¿Qué lista representa una secuencia?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">ul</button>
+                        <button type="button" class="quiz-option" data-opt="b">ol</button>
+                        <button type="button" class="quiz-option" data-opt="c">dl</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="c" data-ok="Correcto. dd describe el término de dt." data-err="dd describe el término de dt.">
+                    <div class="quiz-q-title">3. ¿Qué elemento contiene una definición?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">dt</button>
+                        <button type="button" class="quiz-option" data-opt="b">li</button>
+                        <button type="button" class="quiz-option" data-opt="c">dd</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+                <div class="quiz-question" data-answer="a" data-ok="Correcto. La entidad &amp;lt; representa el carácter menor que." data-err="La entidad &amp;lt; representa el carácter menor que.">
+                    <div class="quiz-q-title">4. ¿Cómo se escribe el símbolo menor que como texto HTML?</div>
+                    <div class="quiz-options">
+                        <button type="button" class="quiz-option" data-opt="a">&amp;lt;</button>
+                        <button type="button" class="quiz-option" data-opt="b">&lt;br&gt;</button>
+                        <button type="button" class="quiz-option" data-opt="c">&lt;meta&gt;</button>
+                    </div>
+                    <div class="quiz-feedback" role="status"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-slide="8" data-title="Resumen y siguiente módulo">
             <div class="slide-header">
                 <span class="slide-kicker">FUNDAMENTOS · CIERRE</span>
                 <h2 class="slide-title">Resumen del Módulo 03</h2>
