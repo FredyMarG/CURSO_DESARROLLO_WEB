@@ -230,3 +230,29 @@ test('CSS no depende de los HUD locales retirados', () => {
         assert.doesNotMatch(read(path.join(cssRoot, file)), /(?:html-)?ejercicios-hud\.(?:css|js)/i, file); // Detecta dependencias obsoletas.
     }
 });
+
+// Contrato de cobertura y sincronización de la documentación CSS, sin confundirlo con dominio pedagógico.
+test('CSS: 24 módulos canónicos, apuntes offline y actividades iniciales registradas', () => {
+    const context = vm.createContext({window:{}});
+    vm.runInContext(read(path.join(root, 'RESOURCES COURSE/config/courses.js')), context);
+    vm.runInContext(read(path.join(root, 'CSS/Documentacion/docs-data.js')), context);
+    const registry = context.window.ACADEMY_PORTAL_REGISTRY;
+    const modules = registry.resources.filter(item => item.courseId === 'css' && item.kind === 'module');
+    assert.equal(modules.length, 24);
+    for (const module of modules) {
+        const html = read(path.join(root, module.href));
+        const doc = html.match(/data-course-doc-file="([^"]+)"/)?.[1];
+        assert.ok(doc, module.href + ' apunte declarado');
+        assert.equal(context.window.DOCS_CONTENT[doc]?.replace(/\r\n/g,'\n'), read(path.join(root,'CSS/Documentacion/apuntes',doc)).replace(/\r\n/g,'\n'), doc);
+        assert.match(html, /course-learning-guide/, module.href);
+        assert.match(html, /data-lab="true"/, module.href);
+    }
+    for (const module of modules.slice(0,2)) {
+        const html = read(path.join(root,module.href));
+        assert.match(html, /href="[^"]*Ejercicios\/Fundamentos\//);
+        assert.match(html, /href="[^"]*Laboratorios\/Fundamentos\//);
+        assert.match(html, /<iframe[^>]*sandbox/);
+        assert.ok((html.match(/class="quiz-question"/g)||[]).length > 1);
+    }
+    assert.equal(registry.activitySequences.css.laboratories.items.length >= 2, true);
+});

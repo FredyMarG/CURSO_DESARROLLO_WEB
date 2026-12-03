@@ -492,6 +492,32 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
           !!page().querySelector('.academy-hud') &&
           browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() === '#38bdf8');
       }
+      // Ejecuta las soluciones y los intentos incorrectos con el corrector CSS real.
+      const cssCases = [
+        ['01-primera-hoja-de-estilos', 'h1 { color: #075985; } p { font-size: 16px; }'],
+        ['02-selectores-y-combinadores', 'nav a { color: #075985; } nav > a { font-weight: bold; } h2 + p { border-left: 4px solid #075985; } p.aviso { color: #991b1b; }']
+      ];
+      for (const [route, solution] of cssCases) {
+        await go('CSS/Ejercicios/Fundamentos/' + route + '/index.html');
+        const editor = page().querySelector('[data-css-editor]');
+        const feedback = page().querySelector('[data-css-feedback]');
+        check('CSS: ejercicio registrado y navegación ' + route, !!editor && !!page().querySelector('.academy-hud'));
+        editor.value = '/* Sin resolver */';
+        page().querySelector('[data-css-run]').click();
+        await waitFor('CSS: rechaza intento incompleto ' + route, () => feedback.textContent.startsWith('Faltan requisitos'));
+        check('CSS: detecta intento incompleto ' + route, true);
+        editor.value = solution;
+        page().querySelector('[data-css-run]').click();
+        await waitFor('CSS: acepta solución correcta ' + route, () => feedback.textContent.startsWith('Correcto:'));
+        check('CSS: comprueba solución real ' + route, true);
+        page().querySelector('[data-css-reset]').click();
+        check('CSS: restauración del editor ' + route, editor.value === editor.defaultValue);
+      }
+      for (const item of registry.activitySequences.css.laboratories.items) {
+        await go('CSS/' + item.route);
+        check('CSS: laboratorio con navegación y código ' + item.label,
+          !!page().querySelector('.academy-hud') && page().querySelectorAll('pre code').length >= 2);
+      }
       for (const level of ['fundamentos', 'intermedio', 'avanzado']) {
         await go('CSS/Evaluaciones/' + level + '.html');
         check('CSS: evaluación ' + level, !!page().querySelector('[data-css-quiz] button[type="submit"]'));
