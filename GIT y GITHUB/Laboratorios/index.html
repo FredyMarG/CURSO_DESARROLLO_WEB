@@ -59,13 +59,7 @@
           </nav>
     <section class="jr-card lab-step" id="preparacion">
       <h2 class="academy-card-title">Preparar una carpeta segura</h2>
-      <h3>PowerShell</h3>
-        <div class="command"><code>$lab = Join-Path $env:TEMP ('curso-git-' + [guid]::NewGuid().ToString('N'))</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>$repo = Join-Path $lab 'repo'; [IO.Directory]::CreateDirectory($repo) | Out-Null; Set-Location -LiteralPath $repo -ErrorAction Stop</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git init -b main</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git config --local user.name 'Estudiante Lab'</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-        <div class="command"><code>git config --local user.email 'laboratorio@example.invalid'</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
-      <h3>Git Bash, Linux o macOS</h3>
+      <h3>Git Bash</h3>
         <div class="command"><code>lab=$(mktemp -d) &amp;&amp; mkdir "$lab/repo" &amp;&amp; cd "$lab/repo" &amp;&amp; git init -b main &amp;&amp; git config --local user.name 'Estudiante Lab' &amp;&amp; git config --local user.email 'laboratorio@example.invalid'</code><button type="button" class="jr-nav-link copy-btn">Copiar</button></div>
       <p>Comprueba la ruta mostrada por <code>git rev-parse --show-toplevel</code>. Los comandos de reset, borrado o publicación se reservan para estas copias.</p>
     </section>
@@ -442,7 +436,7 @@
         </details>
         <details>
             <summary>4. Solución razonada</summary>
-            <p>La comprobación de enlaces debe fallar ante el destino inexistente y volver a pasar tras corregirlo. PowerShell: $LASTEXITCODE; Bash: echo $? inmediatamente después.</p>
+            <p>La comprobación de enlaces debe fallar ante el destino inexistente y volver a pasar tras corregirlo. Git Bash: echo $? inmediatamente después.</p>
             <p><strong>Verificación:</strong> Conserva la primera salida fallida y la salida posterior. No necesitas entender ni modificar la implementación del validador.</p>
         </details>
       </details>
