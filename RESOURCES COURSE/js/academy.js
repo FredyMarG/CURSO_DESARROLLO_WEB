@@ -2827,7 +2827,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 /* Continuación universal desde la exhibición, tanto en las portadas existentes como en la plantilla. */
 (() => {
     'use strict'; // Evita variables globales accidentales.
-    if (typeof document === 'undefined') return; // Permite pruebas sin DOM.
+    if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return; // Permite pruebas sin DOM completo.
     function mountExhibitionContinuation() {
         const root = document.querySelector('[data-academy-project-exhibition]'); // Identifica la lista real de proyectos.
         if (!root || document.querySelector('[data-exhibition-continuation]')) return; // No duplica la navegación.
