@@ -2618,12 +2618,14 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     /** Muestra el estado guardado de cada evaluación dentro de HTML/Evaluaciones/index.html. */
     function renderAssessmentBadges() {
-        const badges = document.querySelectorAll("[data-html-assessment-result], [data-css-assessment-result]");
+        const badges = document.querySelectorAll("[data-html-assessment-result], [data-css-assessment-result], [data-academy-assessment-result]"); // Admite JavaScript y Node.js.
         if (!badges.length) return;
         badges.forEach((badge) => {
             const isCss = badge.hasAttribute("data-css-assessment-result"); // Distingue la tecnología de la tarjeta.
-            const stored = readStore(isCss ? CSS_ASSESSMENT_KEY : ASSESSMENT_KEY); // Lee solo sus resultados.
-            const level = isCss ? badge.dataset.cssAssessmentResult : badge.dataset.htmlAssessmentResult; // Obtiene el nivel declarado.
+            const course = badge.hasAttribute("data-academy-assessment-result") ? document.body.dataset.courseId : ""; // Identifica el curso genérico.
+            if (badge.hasAttribute("data-academy-assessment-result") && !["js", "node"].includes(course)) return; // Evita claves no previstas.
+            const stored = readStore(course ? `${course}_assessments` : isCss ? CSS_ASSESSMENT_KEY : ASSESSMENT_KEY); // Lee solo sus resultados.
+            const level = course ? badge.dataset.academyAssessmentResult : isCss ? badge.dataset.cssAssessmentResult : badge.dataset.htmlAssessmentResult; // Obtiene el nivel declarado.
             const entry = stored[level];
             if (!entry) {
                 badge.textContent = "Pendiente de evaluación";
@@ -2784,12 +2786,14 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     /** Inicializa los cuestionarios integrales por nivel ([data-html-quiz]). */
     function initQuizzes() {
-        const form = document.querySelector("[data-html-quiz], [data-css-quiz]"); // Reutiliza el formulario integral.
+        const form = document.querySelector("[data-html-quiz], [data-css-quiz], [data-academy-quiz]"); // Reutiliza el formulario integral.
         if (!form) return;
         const isCss = form.hasAttribute("data-css-quiz"); // Detecta la tecnología sin modificar HTML existente.
-        const level = isCss ? form.dataset.cssQuiz : form.dataset.htmlQuiz; // Obtiene el nivel.
-        const assessmentKey = isCss ? CSS_ASSESSMENT_KEY : ASSESSMENT_KEY; // Aísla los resultados por curso.
-        const summary = form.querySelector("[data-html-quiz-summary], [data-css-quiz-summary]"); // Comparte la región de resultados.
+        const course = form.hasAttribute("data-academy-quiz") ? document.body.dataset.courseId : ""; // Obtiene el curso activo.
+        if (form.hasAttribute("data-academy-quiz") && !["js", "node"].includes(course)) return; // Valida el identificador del curso.
+        const level = course ? form.dataset.academyQuiz : isCss ? form.dataset.cssQuiz : form.dataset.htmlQuiz; // Obtiene el nivel.
+        const assessmentKey = course ? `${course}_assessments` : isCss ? CSS_ASSESSMENT_KEY : ASSESSMENT_KEY; // Aísla los resultados por curso.
+        const summary = form.querySelector("[data-html-quiz-summary], [data-css-quiz-summary], [data-academy-quiz-summary]"); // Comparte la región de resultados.
         const initialMessage = summary?.textContent;
         form.addEventListener("reset", () => {
             form.querySelectorAll("[data-question-feedback]").forEach((note) => { note.textContent = ""; });
@@ -2838,7 +2842,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             writeStore(assessmentKey, store); // No sobrescribe el progreso del otro curso.
 
             if (summary) {
-                const successMessage = level === "avanzado" ? `Evaluación final de ${isCss ? "CSS" : "HTML"} aprobada.` : "Nivel aprobado. Puedes continuar al siguiente bloque.";
+                const successMessage = level === "avanzado" ? `Evaluación final de ${course === "node" ? "Node.js" : course === "js" ? "JavaScript" : isCss ? "CSS" : "HTML"} aprobada.` : "Nivel aprobado. Puedes continuar al siguiente bloque.";
                 summary.textContent = `Resultado: ${score}/${total} (${percent}%). ${passed ? successMessage : "Repasa los apuntes indicados y vuelve a intentarlo (mínimo 80%)."}`;
             }
         });
