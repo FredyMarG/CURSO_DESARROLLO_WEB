@@ -1,5 +1,12 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Cierre de la revisión pedagógica de Git y GitHub — 2026-12-03
+
+Base funcional `7591c36`. CI #645: Windows, Ubuntu y Chrome completados con éxito; 49/49 escenarios de bloques publicados por plataforma (98/98 ejecuciones), 2.809 comprobaciones conjuntas Chrome Git/HTML, cero fallos, errores de navegador y recursos locales faltantes; despliegue #411 aprobado. Navegación comprobada: 13 módulos, 38 ejercicios, tres evaluaciones, laboratorios y exhibición de proyectos, con transición al primer módulo HTML. Se conserva la evidencia externa H-082 y la prueba auditiva H-083 previamente registrada. El cierre corresponde al alcance curricular V1.0 y a las pruebas disponibles, no a una garantía de ausencia absoluta de defectos. Las extensiones opcionales se difieren; solo regresiones demostradas justifican reabrir Git. HTML continúa como siguiente auditoría pedagógica; CSS queda sujeto al cierre de HTML y autorización acordada.
+
+**Dictamen: 13/13 módulos cerrados dentro del alcance V1.0.** El registro más reciente prevalece sobre estados históricos. La aprobación técnica no sustituye el aprendizaje ni los entregables manuales del estudiante.
+
+
 ## Estado vigente — Fundamentos cerrado (2026-12-03)
 
 M01–M04 aprobados. M04 y proyecto integrador 01 validados en `2a42669`: CI #636 completa, despliegue #402 exitoso, 17 escenarios publicados de M03 y M04 en cada plataforma (Windows Git Bash y Ubuntu). Auditoría semántica de M05–M13 en curso; contadores corregidos en `6f53bba` y migración de las nueve presentaciones a Git Bash. No se inicia HTML pedagógico ni CSS hasta completar las etapas acordadas.

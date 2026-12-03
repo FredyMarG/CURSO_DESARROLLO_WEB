@@ -1,5 +1,14 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261203-CIERRE-GIT — Evidencia de cierre de la revisión V1.0
+
+Correcciones: `6f53bba` contadores; `409b555` presentaciones; `862bb81` guías y copia offline; `bff575f` laboratorios; `0174574` ejercicios; `6ebfdbd` guías de proyectos; `4e615a5` ampliación de pruebas. CI #643 detectó clasificación fija de bisect en M10, corregida en `f139995`. CI #644 detectó comprobaciones prematuras en Lab 08, corregidas en `7591c36`. CI #645 verifica ambos arreglos sin relajar aserciones.
+
+Base funcional `7591c36`. CI #645: Windows, Ubuntu y Chrome completados con éxito; 49/49 escenarios de bloques publicados por plataforma (98/98 ejecuciones), 2.809 comprobaciones conjuntas Chrome Git/HTML, cero fallos, errores de navegador y recursos locales faltantes; despliegue #411 aprobado. Navegación comprobada: 13 módulos, 38 ejercicios, tres evaluaciones, laboratorios y exhibición de proyectos, con transición al primer módulo HTML. Se conserva la evidencia externa H-082 y la prueba auditiva H-083 previamente registrada. El cierre corresponde al alcance curricular V1.0 y a las pruebas disponibles, no a una garantía de ausencia absoluta de defectos. Las extensiones opcionales se difieren; solo regresiones demostradas justifican reabrir Git. HTML continúa como siguiente auditoría pedagógica; CSS queda sujeto al cierre de HTML y autorización acordada.
+
+[CI #645](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47149755668) · [Despliegue #411](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47149755121).
+
+
 ## H-20261203-PED-M04 — Ramas e integración
 
 `5327d72`: precisión de guía, presentación y copia offline; CI #632 y despliegue #398 aprobados. `163499f`: seis ayudas específicas, simulador con avance rápido explícito, rechazo divergente y reinicio; CI #633 y despliegue #399 aprobados. `83cecd5`: laboratorio 05 compara estrategias desde la misma base, proyectos 13 y 14 verifican ascendencia y árboles, proyecto 01 precisa exclusiones, evaluación explica las respuestas M04. Se amplía el generador Bash existente con 12 escenarios de M04 y Fundamentos, incluyendo los seis ejercicios complementarios y el proyecto integrador 01. CI #635 detectó extracción incorrecta de guías con párrafo introductorio; `2a42669` corrigió la extracción y las aserciones. CI #636 aprobó Windows, Ubuntu y Chrome; despliegue #402 exitoso. Registros individuales: 17/17 escenarios en cada plataforma, incluidos los 12 nuevos y el proyecto integrador 01. M04 y Fundamentos cerrados. [CI #636](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47147142583).

@@ -1,5 +1,16 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261203-CIERRE-GIT — Cierre de revisión pedagógica V1.0
+
+- [x] M01–M04 aprobados y registrados.
+- [x] M05–M13: guías, presentaciones, documentación offline, ejercicios, laboratorios, proyectos y evaluaciones revisados; correcciones publicadas.
+- [x] CI #645: 49/49 escenarios Bash en cada plataforma; Chrome y despliegue #411 aprobados.
+- [x] Transiciones y orden de avance comprobados.
+- [x] Cierre del alcance acordado; P3 opcionales diferidos. Conservar evidencias de las actividades manuales como requisito del estudiante, no como defecto pendiente del curso.
+
+Base funcional `7591c36`. CI #645: Windows, Ubuntu y Chrome completados con éxito; 49/49 escenarios de bloques publicados por plataforma (98/98 ejecuciones), 2.809 comprobaciones conjuntas Chrome Git/HTML, cero fallos, errores de navegador y recursos locales faltantes; despliegue #411 aprobado. Navegación comprobada: 13 módulos, 38 ejercicios, tres evaluaciones, laboratorios y exhibición de proyectos, con transición al primer módulo HTML. Se conserva la evidencia externa H-082 y la prueba auditiva H-083 previamente registrada. El cierre corresponde al alcance curricular V1.0 y a las pruebas disponibles, no a una garantía de ausencia absoluta de defectos. Las extensiones opcionales se difieren; solo regresiones demostradas justifican reabrir Git. HTML continúa como siguiente auditoría pedagógica; CSS queda sujeto al cierre de HTML y autorización acordada.
+
+
 ## H-20261203-PED-M04 — Ramas e integración
 
 - [x] Corregir precisión de guía, presentación y documentación offline.
