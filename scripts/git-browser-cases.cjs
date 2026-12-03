@@ -560,7 +560,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         }
         await responsive('ejercicio ' + number);
     }
-    check('Git: se recorrieron 13 fichas de respuestas', worksheets === 13);
+    check('Git: se recorrieron 18 fichas de respuestas', worksheets === 18);
     await go(course + 'Evaluaciones/avanzado.html');
     await waitFor('Falta la evaluación', () => page().querySelectorAll('fieldset').length === 7);
     check('Git: evaluación integradora con solucionario separado', get('[data-git-solution]')?.open === false);
