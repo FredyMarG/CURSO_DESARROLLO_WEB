@@ -81,6 +81,11 @@ jobs:
           BROWSER_REPORT: ${{ runner.temp }}/homologacion-browser-report.json
       - name: Pruebas locales y accesibilidad HTML5 en Chrome
         run: node --test scripts/html-labs.test.cjs
+      - name: Recorrido Chrome de las 57 presentaciones JavaScript
+        if: always()
+        run: node scripts/browser-smoke.cjs --js
+        env:
+          BROWSER_REPORT: ${{ runner.temp }}/js-browser-report.json
       # Conserva el informe JSON del navegador como artefacto descargable incluso si hay fallos.
       - name: Conservar evidencia del navegador
         if: always()
@@ -91,4 +96,5 @@ jobs:
             ${{ runner.temp }}/git-browser-report.json
             ${{ runner.temp }}/html-browser-report.json
             ${{ runner.temp }}/homologacion-browser-report.json
+            ${{ runner.temp }}/js-browser-report.json
           if-no-files-found: warn

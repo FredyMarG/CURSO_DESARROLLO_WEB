@@ -12,6 +12,7 @@ const REFERENCE_BASE = '/referencia/'; // Sirve una revisión completa bajo una 
 const HARNESS = '/__browser_smoke__';
 const gitChecks = process.argv.includes('--git') ? require('./git-browser-cases.cjs') : null;
 const htmlChecks = process.argv.includes('--html') ? require('./html-browser-cases.cjs') : null;
+const jsChecks = process.argv.includes('--js') ? require('./js-browser-cases.cjs') : null;
 // Una ruta local opcional permite comparar la hoja actual con una revisión anterior.
 const referenceCss = process.env.ACADEMY_REFERENCE_CSS;
 const referenceRoot = process.env.ACADEMY_REFERENCE_ROOT; // Permite comparar cambios que trasladan trabajo entre CSS, HTML y JS.
@@ -80,7 +81,7 @@ function capturePageErrors() {
   window.addEventListener('unhandledrejection', event => record(String(event.reason)));
 }
 
-async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
+async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visitJs) {
   const checks = [];
   const frame = document.querySelector('iframe');
   const page = () => frame.contentDocument;
@@ -268,6 +269,9 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
   }
 
   try {
+    if (visitJs) {
+      await visitJs({ go, page, browser, frame, check, waitFor });
+    } else {
     await go('index.html');
     await waitFor('El catálogo del portal no se cargó', () => links().length > 0);
     check('Carga del portal y catálogo', Boolean(page().getElementById('searchInput')));
@@ -635,6 +639,7 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase) {
       currentPath().endsWith('/course.html') &&
       JSON.stringify(browser().localStorage) === storageBeforePractice);
     if (compareCss) await compareStyles();
+    }
     await pending(100);
   } catch (error) {
     failure = error.message;
@@ -672,7 +677,8 @@ async function serve(request, response, failures) {
         '<pre id="report"></pre><script>(' + visitCourse.toString() + ')(' +
         (gitChecks ? '(' + gitChecks.toString() + ')' : 'null') + ',' +
         (htmlChecks ? '(' + htmlChecks.toString() + ')' : 'null') + ',' +
-        Boolean(referenceCss || referenceRoot) + ',' + JSON.stringify(referenceRoot ? REFERENCE_BASE : null) + ')</script>');
+        Boolean(referenceCss || referenceRoot) + ',' + JSON.stringify(referenceRoot ? REFERENCE_BASE : null) + ',' +
+        (jsChecks ? '(' + jsChecks.toString() + ')' : 'null') + ')</script>');
       return;
     }
 
@@ -737,7 +743,7 @@ function runBrowser(browser, profile, url) {
     const child = spawn(browser, [
       '--headless', '--disable-gpu', '--no-first-run', '--disable-background-networking',
       '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-      '--dump-dom', '--virtual-time-budget=' + ((gitChecks || htmlChecks) ? 120000 : 25000), '--window-size=1500,900',
+      '--dump-dom', '--virtual-time-budget=' + ((gitChecks || htmlChecks || jsChecks) ? 120000 : 25000), '--window-size=1500,900',
       '--enable-logging=stderr', '--user-data-dir=' + profile, url,
     ], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     let output = '';
@@ -746,7 +752,7 @@ function runBrowser(browser, profile, url) {
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill();
-    }, (gitChecks || htmlChecks) ? 150000 : 45000);
+    }, (gitChecks || htmlChecks || jsChecks) ? 150000 : 45000);
 
     child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk; });
     child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
