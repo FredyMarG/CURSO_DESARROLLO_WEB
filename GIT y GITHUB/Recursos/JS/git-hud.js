@@ -238,6 +238,15 @@
     // Inserta el botón "Siguiente" si existe un paso posterior.
     if (nextItem) hud.appendChild(makeBtn(encodeURI(toGitRoot + nextItem.path), `${nextItem.label} ➡`, `Siguiente: ${nextItem.label}`));
 
+    // Delega la barra superior al motor universal sin modificar el itinerario de Git.
+    window.AcademyPracticeNavigation?.mount({ // Las páginas históricas siguen funcionando sin el motor nuevo.
+        coursePrefix: toGitRoot, // Prefijo relativo del curso.
+        repoPrefix: toPortalRoot, // Prefijo relativo del portal.
+        previous: prevItem?.path, // Incluye las evaluaciones intercaladas del catálogo.
+        following: nextItem?.path, // Respeta el siguiente paso pedagógico existente.
+        documentation: 'Documentacion/index.html' + docQuery // Conserva la guía específica de la actividad.
+    }); // Monta solo los consumidores que declaran la barra universal.
+
     // Inserta el HUD al final del <body> una vez construido por completo.
     document.body.appendChild(hud);
 })();
