@@ -249,6 +249,35 @@
         documentation: 'Documentacion/index.html' + docQuery // Conserva la guía específica de la actividad.
     }); // Monta solo los consumidores que declaran la barra universal.
 
-    // Inserta el HUD al final del <body> una vez construido por completo.
+    // Reutiliza los mismos enlaces y componentes visuales de la barra de módulos HTML.
+    const sharedMenu = document.querySelector('[data-academy-practice-nav][data-mounted="true"]'); // Obtiene la navegación universal ya montada.
+    if (sharedMenu) { // Mantiene la barra histórica como respaldo de páginas antiguas.
+        const legacyLinks = [...hud.querySelectorAll('a')]; // Conserva los destinos contextuales que no figuran en el menú común.
+        const group = document.createElement('div'); // Replica la agrupación de enlaces del módulo HTML.
+        group.className = 'jr-nav-right'; // Comparte la distribución responsive de la barra de módulos.
+        for (const source of sharedMenu.querySelectorAll('a')) { // Reutiliza orden, iconos y destinos del menú universal.
+            const link = source.cloneNode(true); // Copia el enlace nativo, sin duplicar controladores.
+            link.className = 'jr-nav-link academy-hud-btn'; // Aplica únicamente los estilos de botón del modelo HTML.
+            const legacy = legacyLinks.find(item => item.href === link.href && /^(Anterior|Siguiente):/.test(item.title)); // Recupera el nombre del destino anterior o siguiente.
+            if (legacy) link.title = legacy.title; // Conserva la información accesible y el contrato de navegación existente.
+            group.appendChild(link); // Mantiene el mismo orden que en los módulos.
+        }
+        // Conserva el acceso al índice específico cuando no existe en el menú universal.
+        const contextualIndex = isAssessment ? 'Evaluaciones/index.html' : !isExercise ? 'Proyectos/index.html' : null;
+        if (contextualIndex) { // No añade controles redundantes en ejercicios.
+            const indexHref = new URL(toGitRoot + contextualIndex, location.href).href;
+            const existing = legacyLinks.find(item => item.href === indexHref);
+            if (existing && ![...group.querySelectorAll('a')].some(item => item.href === indexHref)) {
+                existing.className = 'jr-nav-link academy-hud-btn'; // Conserva la ruta contextual con el diseño común.
+                const nextLink = [...group.querySelectorAll('a')].find(item => item.title.startsWith('Siguiente:'));
+                group.insertBefore(existing, nextLink || null); // Mantiene Siguiente en el extremo derecho.
+            }
+        }
+        hud.classList.add('academy-module-dock'); // Usa la misma cápsula que muestra HTML.
+        titleEl.classList.add('academy-hud-title'); // Conserva el título sin iconos.
+        hud.replaceChildren(titleEl, group); // Elimina la botonera duplicada y conserva una sola barra inferior.
+    }
+
+    // Inserta el HUD al final del cuerpo del documento.
     document.body.appendChild(hud);
 })();
