@@ -20294,3 +20294,10 @@ html:root:root body .academy-font-monospace { font-family: monospace; /* Conserv
 html:root:root body .academy-text-084 { font-size: .84rem; /* Mantiene el tamaño del resultado de consola. */ }
 html:root:root body .academy-text-085 { font-size: .85rem; /* Mantiene el tamaño del ejemplo de código. */ }
 html:root:root body .academy-p-14 { padding: 14px; /* Conserva el espacio interior del ejemplo. */ }
+
+
+/* Variantes compartidas de lectura y cuadrículas adaptables. */
+html:root:root body .academy-text-dim { color: var(--text-dim); /* Conserva el texto secundario del tema. */ }
+html:root:root body .academy-text-080 { font-size: .8rem; /* Conserva el tamaño de notas auxiliares. */ }
+html:root:root body .academy-grid-min-240 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); /* Conserva pistas de 240px sin desbordar un contenedor estrecho. */ }
+html:root:root body .academy-grid-min-235 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); /* Conserva pistas de 235px con límite adaptable. */ }
