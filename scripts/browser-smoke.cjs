@@ -677,6 +677,27 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           linkPath(menu.querySelector('[aria-current="page"]'))==='/curso/'+course+'/'+section);
       }
     }
+    // Contrato de portada basado en HTML y Git: diagnóstico, niveles y acceso a evaluación.
+    for (const course of ['GIT y GITHUB','HTML','CSS','JAVASCRIPT','NODE']) {
+      await go(course+'/index.html');
+      const doc = page();
+      const levels = [...doc.querySelectorAll('.git-level-heading')].filter(node=>node.querySelector('h3'));
+      check('Portada '+course+': diagnóstico y reanudación',
+        !!doc.querySelector('#courseResumeLink,[data-git-resume]') && doc.querySelectorAll('main > section details').length>=4);
+      check('Portada '+course+': selector y evaluación de los tres niveles',
+        doc.querySelectorAll('nav[aria-label="Elegir nivel"] a').length===3 &&
+        levels.slice(0,3).length===3 && levels.slice(0,3).every(node=>node.querySelector('a[href*="Evaluaciones/"]')));
+    }
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/1 Helados y Precios/index.html',doc=>!!doc.querySelector('main.academy-legacy-practice-main'));
+    check('JS práctica histórica: contenedor, cabecera y controles originales',
+      page().querySelectorAll('main').length===1 &&
+      !!page().querySelector('main > header.academy-practice-header h1') &&
+      !!page().querySelector('main #main-sol') && !!page().querySelector('main .enunciado button'));
+    await go('CSS/Proyectos/ACCORDION MENU/SUMMARY-DETAILS/index.html',doc=>!!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]'));
+    check('Proyecto CSS: navegación común y recurso comentado conservado',
+      page().querySelector('[data-academy-practice-nav]').querySelectorAll('a').length>=7 &&
+      !!page().querySelector('header a[href="style.css"]') &&
+      !!page().querySelector('#accordion-notes'));
     // Comprueba el mismo contrato de botones e iconos en los cinco centros.
     for (const course of ['GIT y GITHUB','HTML','CSS','JAVASCRIPT','NODE']) {
       await go(course+'/Laboratorios/index.html',doc=>!!doc.querySelector('[data-academy-lab-index][data-mounted="true"]'));
