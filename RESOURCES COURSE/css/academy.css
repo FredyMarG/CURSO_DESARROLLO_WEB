@@ -840,9 +840,9 @@
     .quiz-score:where(&, & *) { font-family: var(--font-mono); font-weight: 700; color: var(--primary); font-size: 0.95rem; }
     /* Botón para reiniciar todas las preguntas */
     .quiz-reset-btn:where(&, & *) {
-        background: rgba(56, 189, 248, 0.14);
+        background: var(--tech-accent-soft); /* Usa el tema activo, no azul fijo. */
         color: #fff;
-        border: 1px solid rgba(56, 189, 248, 0.4);
+        border: 1px solid var(--tech-accent-border); /* Borde derivado de la tecnología. */
         border-radius: 8px;
         padding: 6px 12px;
         font-family: var(--font-sans);
@@ -877,7 +877,7 @@
         transition: all 0.2s;
     }
     /* Hover sobre opciones aún disponibles */
-    .quiz-option:hover:not(:disabled):where(&, & *) { border-color: var(--primary); background: rgba(56, 189, 248, 0.1); }
+    .quiz-option:hover:not(:disabled):where(&, & *) { border-color: var(--primary); background: var(--tech-accent-soft); }
     /* Estilo verde neón cuando la opción marcada es la correcta */
     .quiz-option.is-correct:where(&, & *) { border-color: var(--emerald); background: rgba(0, 255, 136, 0.16); color: #fff; box-shadow: 0 0 16px rgba(0, 255, 136, 0.32); }
     /* Estilo rojo neón cuando la opción elegida es incorrecta */
@@ -11087,7 +11087,7 @@
     }
 
     /* Las preguntas comparten un patrón de dos tarjetas condicionado al espacio de la evaluación. */
-    .git-lesson-grid .quiz-container:where(&, & *),
+    .jr-main-grid .quiz-container:where(&, & *),
     :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])):where(&, & *) {
         container: academy-assessment / inline-size; /* Mide el contenido disponible dentro del quiz o formulario, en vez de medir la ventana. */
         display: grid; /* Permite que las preguntas se alineen sin cambiar el orden del DOM ni el del teclado. */
@@ -11095,16 +11095,16 @@
         gap: 1rem; /* Separa preguntas y controles según el tamaño base de letra. */
         align-items: start; /* Cada tarjeta acaba al terminar su contenido, incluida su propia retroalimentación. */
     }
-    .git-lesson-grid .quiz-container > *:where(&, & *),
+    .jr-main-grid .quiz-container > *:where(&, & *),
     :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])) > *:where(&, & *) {
         grid-column: 1 / -1; /* En espacios estrechos, cada bloque ocupa el ancho completo, incluidas las preguntas. */
         min-inline-size: 0; /* Permite que fieldset y texto largo se ajusten al ancho de su pista. */
         overflow-wrap: anywhere; /* Admite saltos en comandos o rutas más largos que la tarjeta. */
     }
-    .git-lesson-grid .quiz-options:where(&, & *) {
+    .jr-main-grid .quiz-options:where(&, & *) {
         grid-template-columns: minmax(0, 1fr); /* Apila las respuestas en el orden de lectura y libera el mínimo fijo de la plantilla. */
     }
-    .git-lesson-grid .quiz-toolbar:where(&, & *) {
+    .jr-main-grid .quiz-toolbar:where(&, & *) {
         display: flex; /* Agrupa marcador y reinicio en la fila superior de ancho completo. */
         flex-wrap: wrap; /* Permite que el botón baje a otra línea cuando el marcador y el botón no caben juntos. */
         justify-content: space-between; /* Mantiene el marcador al inicio y el reinicio al extremo opuesto cuando caben. */
@@ -11116,11 +11116,11 @@
         grid-template-columns: minmax(0, 1fr); /* Usa toda la superficie horizontal para cada pregunta. */
     }
     @container academy-assessment (min-width: 44rem) {
-        .git-lesson-grid .quiz-container > .quiz-question:where(&, & *),
+        .jr-main-grid .quiz-container > .quiz-question:where(&, & *),
         [data-git-assessment] > form > fieldset:where(&, & *) {
             grid-column: auto; /* Con al menos 44 rem de contenido, cada tarjeta ocupa una de las dos pistas. */
         }
-        .git-lesson-grid .quiz-container > .quiz-question:nth-child(odd of .quiz-question):nth-last-child(1 of .quiz-question):where(&, & *),
+        .jr-main-grid .quiz-container > .quiz-question:nth-child(odd of .quiz-question):nth-last-child(1 of .quiz-question):where(&, & *),
         :is([data-git-assessment] > form, :is([data-html-quiz], [data-css-quiz])) > fieldset:nth-child(odd of fieldset):last-of-type:where(&, & *) {
             grid-column: 1 / -1; /* La última pregunta impar aprovecha ambas pistas, aunque después haya pistas o botones. */
         }
@@ -12530,31 +12530,26 @@ html:has(body.git-course-page:not([data-tech])), html:has(body[data-git-module]:
     :root, :root * { scrollbar-color: auto; } /* Respeta los colores de accesibilidad del sistema. */
 }
 
-/* Los módulos CSS aprovechan toda la fila sin alterar el diseño aprobado de otros cursos. */
-html:root:root body[data-tech="css"].jr-unified .jr-main-grid {
+/* Geometría de módulos compartida: el tema cambia, la estructura no. */
+html:root:root body.jr-unified .jr-main-grid {
     grid-template-columns: minmax(0, 1fr); /* Apila laboratorio y autoevaluación. */
     align-items: start; /* Evita estiramientos verticales sin contenido. */
 }
-html:root:root body[data-tech="css"].jr-unified .jr-doc-slide {
+html:root:root body.jr-unified .jr-doc-slide {
     min-width: 0; /* Permite que el contenido se ajuste a la pantalla. */
     padding: clamp(1rem, 2vw, 1.5rem); /* Mantiene separación uniforme. */
 }
-html:root:root body[data-tech="css"].jr-unified .jr-doc-slide .slide-title {
+html:root:root body.jr-unified .jr-doc-slide .slide-title {
     font-size: clamp(1.3rem, 2vw, 1.8rem); /* Prioriza la jerarquía de lectura. */
 }
-html:root:root body[data-tech="css"].jr-unified .jr-card > .glass-card:has(> .lab-panel),
-html:root:root body[data-tech="css"].jr-unified .jr-card > .glass-card:has(> .quiz-container) {
+html:root:root body.jr-unified .jr-card > .glass-card:has(> .lab-panel),
+html:root:root body.jr-unified .jr-card > .glass-card:has(> .quiz-container) {
     padding: 0; /* Elimina la caja intermedia redundante. */
     border: 0; /* Conserva solo la delimitación de la actividad. */
     background: transparent; /* Evita superponer superficies. */
     box-shadow: none; /* Elimina el relieve duplicado. */
 }
-html:root:root body[data-tech="css"].jr-unified .jr-card .quiz-container {
-    display: grid; /* Distribuye las preguntas en filas completas. */
-    grid-template-columns: minmax(0, 1fr); /* Una pregunta por fila. */
-    gap: 1rem; /* Separa las preguntas de forma uniforme. */
-}
-html:root:root body[data-tech="css"].jr-unified .jr-card :is(.quiz-toolbar, .quiz-header) {
+html:root:root body.jr-unified .jr-card :is(.quiz-toolbar, .quiz-header) {
     display: flex; /* Alinea marcador y reinicio. */
     flex-wrap: wrap; /* Adapta el control a móvil. */
     justify-content: space-between; /* Aprovecha la fila. */
