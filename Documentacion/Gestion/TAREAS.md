@@ -1,5 +1,11 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-DEUDA-81-LOTE-02
+
+- [x] Centralizar estilos estáticos de las 17 presentaciones Node.
+- [ ] Validar CI y revisar proyecto Tareas sin alterar su aplicación.
+
+
 ## H-20261204-DEUDA-81-LOTE-01
 
 - [x] Recuperar artefacto CI #867 y clasificar seis motores legítimos por familia; conservar contrato de motor único.

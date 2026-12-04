@@ -81,7 +81,7 @@
                 <h2 class="slide-title">Anatomía de <code>http.createServer(req, res)</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Todo framework como Express o Fastify se apoya sobre <code>node:http</code>. En cada petición recibes <code>req</code> (un <em>Readable Stream</em> con método, URL y cabeceras) y <code>res</code> (un <em>Writable Stream</em> para responder):
                 </p>
                 <pre class="code-block"><code>import http from 'node:http';
@@ -102,7 +102,7 @@ server.listen(3000, () => console.log('API lista en :3000'));</code></pre>
                 <h2 class="slide-title">Rutas y <em>Query Params</em> con <code>new URL()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Evita cortar <code>req.url</code> a mano con <code>split('?')</code>. La clase global <code>URL</code> separa limpiamente la ruta base (<code>pathname</code>) de los parámetros de consulta (<code>searchParams</code>):
                 </p>
                 <pre class="code-block"><code>const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
@@ -121,7 +121,7 @@ const limite = Number(searchParams.get('limite')) || 10;</code></pre>
                 <h2 class="slide-title">Leer el Cuerpo <code>POST/PATCH</code> por <em>Chunks</em></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     En <code>node:http</code> el cuerpo JSON no llega en una sola variable: llega en fragmentos por el stream <code>req</code>. Debes juntarlos imponiendo un límite máximo (ej. 1 MB) para proteger la memoria del servidor:
                 </p>
                 <pre class="code-block"><code>function leerBodyJson(req, maxBytes = 1e6) {
@@ -147,7 +147,7 @@ const limite = Number(searchParams.get('limite')) || 10;</code></pre>
                 <h2 class="slide-title">Métodos REST y Códigos de Estado Semánticos</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Una API REST usa el mismo recurso (<code>/api/tareas</code>) y distingue la acción mediante el método HTTP y el código numérico de respuesta:
                 </p>
                 <table class="compare-table">
@@ -169,7 +169,7 @@ const limite = Number(searchParams.get('limite')) || 10;</code></pre>
                 <h2 class="slide-title">CORS (<em>Cross-Origin</em>) y Preflight <code>OPTIONS</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Si tu frontend corre en otro puerto (ej. <code>:5500</code>) y llama a tu API Node.js (<code>:3000</code>), el navegador exige cabeceras <code>Access-Control-Allow-*</code> y envía antes una petición de permiso <code>OPTIONS</code>:
                 </p>
                 <pre class="code-block"><code>const CORS = {
@@ -188,7 +188,7 @@ if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }</c
                 <h2 class="slide-title">Servir Estáticos y Proteger contra <em>Path Traversal</em></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Si tu servidor entrega archivos HTML/CSS/JS desde una carpeta <code>public/</code>, valida siempre que la ruta resuelta empiece por <code>PUBLIC_DIR</code> para impedir que un cliente lea archivos del sistema con <code>../../</code>:
                 </p>
                 <pre class="code-block"><code>const ruta = path.resolve(PUBLIC_DIR, relPath);
@@ -206,7 +206,7 @@ if (!ruta.startsWith(PUBLIC_DIR)) {
                 <h2 class="slide-title">Probar tu API en Puerto Efímero (<code>listen(0)</code>) + <code>fetch()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     En tus tests automáticos usa <code>server.listen(0)</code> para que el sistema asigne un puerto libre automáticamente, consulta con <code>fetch()</code> y cierra con <code>t.after(() => server.close())</code>:
                 </p>
                 <pre class="code-block"><code>await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -216,7 +216,7 @@ const res = await fetch(`http://127.0.0.1:${port}/api/tareas`);
 assert.equal(res.status, 200);</code></pre>
             </div>
         
-            <div class="callout callout-tip" style="margin-top:14px;">
+            <div class="callout callout-tip academy-mt-14">
                 <strong>⏱️ Timeout seguro en backend:</strong> usa <code>fetch(url, { signal: AbortSignal.timeout(5000) })</code> para evitar que una API externa lenta bloquee tu servidor.
             </div>
         </section>
@@ -228,7 +228,7 @@ assert.equal(res.status, 200);</code></pre>
                 <h2 class="slide-title">Buenas Prácticas en APIs Node.js</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Aplica estas reglas en cualquier API HTTP (con <code>node:http</code> o Express):
                 </p>
                 <table class="compare-table">
@@ -250,7 +250,7 @@ assert.equal(res.status, 200);</code></pre>
                 <h2 class="slide-title">Mapear Errores de Negocio a Códigos HTTP (<code>400</code>, <code>404</code>, <code>500</code>)</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Si tu capa de negocio etiqueta errores con <code>error.code</code> (<code>'validation'</code>, <code>'not_found'</code>), el servidor HTTP los traduce en un único <code>catch</code> central sin repetir bloques de respuesta en cada ruta:
                 </p>
                 <pre class="code-block"><code>const STATUS_POR_CODIGO = { validation: 400, not_found: 404, unauthorized: 401 };
@@ -259,7 +259,7 @@ const status = STATUS_POR_CODIGO[error.code] || 500;
 enviarJson(res, status, { error: error.message });</code></pre>
             </div>
         
-            <div class="callout callout-warn" style="margin-top:14px;">
+            <div class="callout callout-warn academy-mt-14">
                 <strong>⚠️ Error clásico <code>ERR_HTTP_HEADERS_SENT</code>:</strong> ocurre al intentar enviar cabeceras o llamar <code>res.end()</code> dos veces. Usa siempre <code>return res.end(...)</code> tras responder.
             </div>
         </section>
@@ -271,7 +271,7 @@ enviarJson(res, status, { error: error.message });</code></pre>
                 <h2 class="slide-title">3 Ejercicios Clave de APIs REST con <code>node:http</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Consolida tu dominio del servidor HTTP nativo antes de pasar a frameworks:
                 </p>
                 <table class="compare-table">
@@ -304,7 +304,7 @@ enviarJson(res, status, { error: error.message });</code></pre>
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="httpSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="httpSimStage"></div>
                     <pre class="sim-code" id="httpSimCode"></pre>
                 </div>
             </div>

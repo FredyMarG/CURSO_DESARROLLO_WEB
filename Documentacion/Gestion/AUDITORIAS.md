@@ -1,5 +1,11 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-DEUDA-81-LOTE-02 — Node: presentaciones de los 17 módulos
+
+- Se migran 187 atributos de estilos estáticos de las 17 presentaciones de Node (fundamentos 1–8, intermedio 9–14, avanzado 15–17). Los componentes de lectura, tipografía monoespaciada, espacios y escenarios se reutilizan desde academy.css, sin intervenir el comportamiento de los scripts ni los proyectos. Commits previos e75228e y c51bcaa.
+- Previsión acumulada: 42 rutas pendientes de deuda (59 menos 17). Confirmar en el contrato y navegador de la CI antes de cerrar la fase. No se considera migrado el proyecto Tareas, que requiere aislamiento de la aplicación.
+
+
 ## H-20261204-DEUDA-81-LOTE-01 — Clasificación y migración de módulos JS
 
 - Base 9101a74a9d7981ff09850ba9935bb95b345d15b0; CI #867: cuatro trabajos aprobados. Artefacto infrastructure-report: 341 rutas, 0 regresiones, 81 con deuda (58 JS, 19 Node, un lector HTML, uno CSS, uno Git y el portal). Se verificaron las seis vistas especializadas: una academy.css y un portal.js o documentation.js según corresponda. El detector exige el motor compartido correcto por familia y conserva el bloqueo de ausencia o duplicación.

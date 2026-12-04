@@ -87,7 +87,7 @@
                 <h2 class="slide-title"><code>randomUUID()</code> y <code>randomBytes()</code></h2>
             </div>
             <div class="glass-card">
-                <ul class="styled-list" style="margin-bottom:12px;">
+                <ul class="styled-list academy-mb-12">
                     <li><strong><code>randomUUID()</code>:</strong> genera un UUID v4 único para identificar registros, pedidos o trazas (no es un secreto).</li>
                     <li><strong><code>randomBytes(32)</code>:</strong> genera 32 bytes aleatorios criptográficamente seguros ideales para tokens de sesión, sales o API keys.</li>
                 </ul>
@@ -96,7 +96,7 @@
 const idPedido = randomUUID();
 const tokenSesion = randomBytes(32).toString('hex'); // 64 caracteres hex
 console.log({ idPedido, tokenSesion });</code></pre>
-                <div class="tip-box warn" style="margin-top:12px;">
+                <div class="tip-box warn academy-mt-12">
                     <strong>⚠️ Nunca uses <code>Math.random()</code> para seguridad:</strong> Es predecible y no sirve para tokens, códigos de recuperación ni claves.
                 </div>
             </div>
@@ -109,10 +109,10 @@ console.log({ idPedido, tokenSesion });</code></pre>
                 <h2 class="slide-title"><code>createHash('sha256')</code> vs <code>createHmac()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Un <strong>hash</strong> como <code>SHA-256</code> siempre produce la misma huella para un texto y solo sirve para verificar que un archivo no cambió. Para autenticar mensajes o <em>webhooks</em> necesitas <code>HMAC</code> (hash + clave secreta compartida).
                 </p>
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Herramienta</th><th>Qué garantiza</th><th>Uso típico</th></tr>
                     </thead>
@@ -135,10 +135,10 @@ const firma = createHmac('sha256', 'mi-secreto').update('evento=pago').digest('h
                 <h2 class="slide-title">Derivación de Contraseñas con <code>scrypt</code> y Sal Única</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     A diferencia de <code>SHA-256</code> (diseñado para ser rapidísimo), las contraseñas requieren funciones lentas y costosas en memoria/CPU como <code>scrypt</code> combinadas con una <strong>sal aleatoria única</strong> por usuario, evitando ataques de fuerza bruta y tablas arcoíris.
                 </p>
-                <pre class="code-block" style="margin-bottom:12px;"><code>import { scryptSync, randomBytes } from 'node:crypto';
+                <pre class="code-block academy-mb-12"><code>import { scryptSync, randomBytes } from 'node:crypto';
 
 function hashPassword(password) {
   const sal = randomBytes(16).toString('hex'); // Sal única por usuario
@@ -158,7 +158,7 @@ function hashPassword(password) {
                 <h2 class="slide-title">Comparación en Tiempo Constante: <code>timingSafeEqual()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     El operador <code>===</code> se detiene en el primer byte distinto, lo que permite filtrar secretos midiendo tiempos. Usa <code>timingSafeEqual()</code> con dos <code>Buffer</code> de igual longitud:
                 </p>
                 <pre class="code-block"><code>import { scryptSync, timingSafeEqual } from 'node:crypto';
@@ -202,7 +202,7 @@ function verificarPassword(password, guardado) {
                 <h2 class="slide-title">Cifrado Autenticado con <code>AES-256-GCM</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Un <strong>hash</strong> es irreversible (no se puede descifrar). Cuando sí necesitas recuperar el dato original (ej. cifrar un token OAuth en base de datos), usa cifrado simétrico autenticado <code>aes-256-gcm</code> con una clave de 32 bytes, un <code>iv</code> único de 12 bytes y su <code>authTag</code>:
                 </p>
                 <pre class="code-block"><code>import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
@@ -222,7 +222,7 @@ const tag = cipher.getAuthTag();</code></pre>
                 <h2 class="slide-title">Validar Webhooks Externos con <code>HMAC</code> + <code>timingSafeEqual</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Servicios como Stripe o GitHub firman sus peticiones con <code>HMAC-SHA256</code>. Tu servidor recalcula la firma sobre el cuerpo crudo (<em>raw body</em>) usando el secreto compartido y la compara en tiempo constante:
                 </p>
                 <pre class="code-block"><code>import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -242,7 +242,7 @@ function firmaValida(rawBody, firmaRecibidaHex, secreto) {
                 <h2 class="slide-title">¿Qué Herramienta de <code>node:crypto</code> Elegir?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Elegir mal una primitiva criptográfica (como usar <code>SHA-256</code> para contraseñas o <code>Math.random()</code> para tokens) es una vulnerabilidad crítica. Usa esta tabla como referencia rápida:
                 </p>
                 <table class="compare-table">
@@ -264,7 +264,7 @@ function firmaValida(rawBody, firmaRecibidaHex, secreto) {
                 <h2 class="slide-title">Calcular <code>SHA-256</code> de Archivos Grandes con Streams</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     <code>createHash('sha256')</code> también funciona como un stream o recibiendo fragmentos: puedes calcular la huella digital de un instalador o respaldo de gigabytes sin cargarlo entero en RAM:
                 </p>
                 <pre class="code-block"><code>import { createHash } from 'node:crypto';
@@ -285,7 +285,7 @@ console.log('SHA-256:', hash.digest('hex'));</code></pre>
                 <h2 class="slide-title">3 Ejercicios Clave de Seguridad con <code>node:crypto</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Aplica cada primitiva criptográfica en su caso de uso correcto:
                 </p>
                 <table class="compare-table">
@@ -318,7 +318,7 @@ console.log('SHA-256:', hash.digest('hex'));</code></pre>
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="cryptoSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="cryptoSimStage"></div>
                     <pre class="sim-code" id="cryptoSimCode"></pre>
                 </div>
             </div>

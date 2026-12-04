@@ -71,7 +71,7 @@
                 <span class="slide-kicker">DIAPOSITIVA 3 · REGISTRO SEGURO</span>
                 <h2 class="slide-title">Hash de Contraseñas con scrypt y Sal</h2>
             </div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:10px;">Nunca guardes contraseñas en texto plano ni con <code>SHA-256</code> simple. Usa <code>scrypt</code> con una sal aleatoria por usuario:</p>
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Nunca guardes contraseñas en texto plano ni con <code>SHA-256</code> simple. Usa <code>scrypt</code> con una sal aleatoria por usuario:</p>
         <pre class="code-block"><code>import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 const scryptAsync = promisify(scrypt);
@@ -100,7 +100,7 @@ const hash = (await scryptAsync(password, salt, 64)).toString('hex');
                 <span class="slide-kicker">DIAPOSITIVA 5 · JSON WEB TOKEN</span>
                 <h2 class="slide-title">Anatomía de un JWT (Header.Payload.Signature)</h2>
             </div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:10px;">Un JWT tiene 3 partes en Base64URL separadas por puntos. <strong>¡Ojo! El Payload NO está cifrado</strong>, cualquiera puede decodificarlo: solo la firma garantiza que no fue alterado.</p>
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Un JWT tiene 3 partes en Base64URL separadas por puntos. <strong>¡Ojo! El Payload NO está cifrado</strong>, cualquiera puede decodificarlo: solo la firma garantiza que no fue alterado.</p>
         <pre class="code-block"><code>// Header.Payload.Signature
 // Payload típico:
 { "sub": "usr_42", "rol": "admin", "iat": 1730000000, "exp": 1730003600 }</code></pre></div>
@@ -116,7 +116,7 @@ const hash = (await scryptAsync(password, salt, 64)).toString('hex');
 const firma = createHmac('sha256', process.env.JWT_SECRET)
   .update(`${header}.${payload}`)
   .digest('base64url');</code></pre>
-        <p style="margin-top:10px;">Compara siempre la firma usando <code>timingSafeEqual()</code> y valida que <code>exp</code> no haya expirado.</p></div>
+        <p class="academy-mt-10">Compara siempre la firma usando <code>timingSafeEqual()</code> y valida que <code>exp</code> no haya expirado.</p></div>
         </section>
 
         <!-- SLIDE 7 -->

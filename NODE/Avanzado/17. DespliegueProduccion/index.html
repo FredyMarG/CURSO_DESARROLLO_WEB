@@ -72,7 +72,7 @@
                 <span class="slide-kicker">DIAPOSITIVA 3 · GESTIÓN DE SECRETOS</span>
                 <h2 class="slide-title">Variables de Entorno (.env y --env-file)</h2>
             </div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:10px;">Guarda claves API, <code>DATABASE_URL</code> y <code>JWT_SECRET</code> en variables de entorno. Añade <code>.env</code> a <code>.gitignore</code> y comparte solo un archivo plantilla <code>.env.example</code>:</p>
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Guarda claves API, <code>DATABASE_URL</code> y <code>JWT_SECRET</code> en variables de entorno. Añade <code>.env</code> a <code>.gitignore</code> y comparte solo un archivo plantilla <code>.env.example</code>:</p>
         <pre class="code-block"><code>// En local con Node 20.6+:
 // node --env-file=.env src/index.js
 const PORT = Number(process.env.PORT ?? 3000);
@@ -85,7 +85,7 @@ const HOST = process.env.HOST ?? '0.0.0.0';</code></pre></div>
                 <span class="slide-kicker">DIAPOSITIVA 4 · OBSERVABILIDAD</span>
                 <h2 class="slide-title">Endpoint de Salud (/health)</h2>
             </div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:10px;">Las plataformas cloud consultan periódicamente <code>GET /health</code> para comprobar que el proceso responde antes de enviarle usuarios:</p>
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Las plataformas cloud consultan periódicamente <code>GET /health</code> para comprobar que el proceso responde antes de enviarle usuarios:</p>
         <pre class="code-block"><code>if (req.url === '/health') {
   res.writeHead(200, { 'Content-Type': 'application/json' });
   return res.end(JSON.stringify({ ok: true, uptime: Math.round(process.uptime()) }));
@@ -98,7 +98,7 @@ const HOST = process.env.HOST ?? '0.0.0.0';</code></pre></div>
                 <span class="slide-kicker">DIAPOSITIVA 5 · APAGADO ELEGANTE</span>
                 <h2 class="slide-title">Graceful Shutdown (SIGTERM y SIGINT)</h2>
             </div>
-            <div class="glass-card"><p style="line-height:1.65;margin-bottom:10px;">Al desplegar una nueva versión, el sistema envía <code>SIGTERM</code>. Cierra el servidor para dejar terminar las peticiones en curso antes de salir:</p>
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Al desplegar una nueva versión, el sistema envía <code>SIGTERM</code>. Cierra el servidor para dejar terminar las peticiones en curso antes de salir:</p>
         <pre class="code-block"><code>function apagar(signal) {
   console.log(`Señal ${signal} recibida, cerrando...`);
   server.close(() => process.exit(0));
@@ -155,7 +155,7 @@ CMD ["node", "src/index.js"]</code></pre></div>
                 <span class="slide-kicker">DIAPOSITIVA 9 · CIERRE DEL BLOQUE</span>
                 <h2 class="slide-title">Próximo Paso: Proyectos Full Stack</h2>
             </div>
-            <div class="glass-card"><p style="line-height:1.65;">Con HTML/CSS, JavaScript y los 17 módulos de Node.js ya tienes la base completa para diseñar, programar, probar, asegurar y desplegar aplicaciones web Full Stack de principio a fin.</p></div>
+            <div class="glass-card"><p class="academy-leading-165">Con HTML/CSS, JavaScript y los 17 módulos de Node.js ya tienes la base completa para diseñar, programar, probar, asegurar y desplegar aplicaciones web Full Stack de principio a fin.</p></div>
         </section>
 
         <!-- SLIDE 10: QUIZ -->

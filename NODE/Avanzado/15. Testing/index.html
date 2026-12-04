@@ -81,7 +81,7 @@
                 <h2 class="slide-title">¿Por qué Usar <code>node:test</code> y <code>node:assert/strict</code>?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Node.js incluye su propio corredor de pruebas nativo. Ejecuta archivos <code>*.test.js</code> en paralelo, soporta ES Modules y <code>async/await</code> sin configurar Babel ni instalar cientos de paquetes:
                 </p>
                 <pre class="code-block"><code>import test from 'node:test';
@@ -102,7 +102,7 @@ test('calcula el total con IVA incluido', () => {
                 <h2 class="slide-title"><code>equal</code> vs <code>deepEqual</code> vs <code>ok</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Importa siempre <code>node:assert/strict</code> (nunca el modo antiguo no estricto) para evitar que <code>1 == '1'</code> pase por válido. Usa cada aserción según el tipo de dato:
                 </p>
                 <table class="compare-table">
@@ -123,7 +123,7 @@ test('calcula el total con IVA incluido', () => {
                 <h2 class="slide-title"><code>assert.throws()</code> vs <code>assert.rejects()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Probar solo el "camino feliz" no basta: debes verificar que tus validaciones rechacen entradas inválidas. Usa <code>throws</code> para funciones síncronas y <code>await assert.rejects()</code> para funciones <code>async</code>:
                 </p>
                 <pre class="code-block"><code>// 1) Síncrono: pasa una función envolvente () => ...
@@ -144,7 +144,7 @@ await assert.rejects(
                 <h2 class="slide-title">Suites (<code>describe</code>/<code>it</code>) y Hooks (<code>beforeEach</code>)</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Cuando un archivo prueba muchas funciones de un mismo módulo, agrúpalas con <code>describe()</code> e <code>it()</code> y reinicia datos compartidos antes de cada prueba con <code>beforeEach()</code>:
                 </p>
                 <pre class="code-block"><code>import { describe, it, beforeEach } from 'node:test';
@@ -169,7 +169,7 @@ describe('Repositorio en memoria', () => {
                 <h2 class="slide-title">Aislar Pruebas de Disco con <code>mkdtemp()</code> y <code>t.after()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Nunca ensucies tus archivos reales en <code>data/</code> al correr tests. Crea una carpeta temporal única en <code>os.tmpdir()</code> y bórrala automáticamente al terminar la prueba con <code>t.after()</code>:
                 </p>
                 <pre class="code-block"><code>test('escribe sin tocar data/ real', async (t) => {
@@ -190,7 +190,7 @@ describe('Repositorio en memoria', () => {
                 <h2 class="slide-title">Espías y <em>Mocks</em> Nativos con <code>t.mock.fn()</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Si quieres verificar que una función llamó a un servicio externo (ej. enviar un email) sin enviarlo de verdad durante el test, usa <code>t.mock.fn()</code> e inspecciona <code>mock.callCount()</code> y <code>mock.calls</code>:
                 </p>
                 <pre class="code-block"><code>test('envía bienvenida 1 vez', (t) => {
@@ -210,7 +210,7 @@ describe('Repositorio en memoria', () => {
                 <h2 class="slide-title">Patrón <strong>AAA</strong> y Cobertura Nativa de Código</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Toda prueba clara sigue tres pasos: <strong>Arrange</strong> (preparar datos), <strong>Act</strong> (ejecutar) y <strong>Assert</strong> (comprobar). Además, Node.js mide qué porcentaje de tu código cubren los tests:
                 </p>
                 <pre class="code-block"><code># Ejecutar todas las pruebas con reporte de cobertura nativo
@@ -225,7 +225,7 @@ node --test --experimental-test-coverage</code></pre>
                 <h2 class="slide-title">Buenas Prácticas y Errores Comunes al Testear</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Evita pruebas frágiles siguiendo estas 4 reglas de oro:
                 </p>
                 <table class="compare-table">
@@ -247,7 +247,7 @@ node --test --experimental-test-coverage</code></pre>
                 <h2 class="slide-title">Simular Relojes y <code>setTimeout</code> con <code>t.mock.timers</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Si una función expira un token tras 60 segundos, no quieres que tu test tarde 60 segundos reales. Con <code>t.mock.timers</code> adelantas el reloj virtual al instante:
                 </p>
                 <pre class="code-block"><code>test('expira el token tras 60s al instante', (t) => {
@@ -267,7 +267,7 @@ node --test --experimental-test-coverage</code></pre>
                 <h2 class="slide-title">3 Ejercicios Clave con <code>node:test</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Practica pruebas unitarias y de integración sin dependencias externas:
                 </p>
                 <table class="compare-table">
@@ -300,7 +300,7 @@ node --test --experimental-test-coverage</code></pre>
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="testSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="testSimStage"></div>
                     <pre class="sim-code" id="testSimCode"></pre>
                 </div>
             </div>
