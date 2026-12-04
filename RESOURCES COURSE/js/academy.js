@@ -395,7 +395,16 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         if (!raw) return; // No muestra el botón si todavía no hay historial registrado.
         const parsed = JSON.parse(raw); // Deserializa el objeto { title, href }.
         if (parsed && typeof parsed.href === "string" && parsed.href) {
-            resumeLink.href = parsed.href; // Restaura el destino del último módulo visitado.
+            const root = document.currentScript?.src ? new URL("../../", document.currentScript.src) : null; // Resuelve la raíz del curso también en Pages y file://.
+            const modules = window.ACADEMY_PORTAL_REGISTRY?.resources?.filter(item => item.kind === "module" && item.courseId === courseId) || []; // Limita la reanudación al curso activo.
+            if (root && modules.length) {
+                const destination = new URL(parsed.href, root); // Las rutas del catálogo se guardan relativas al portal.
+                const registered = modules.find(item => new URL(item.href, root).href === destination.href); // Verifica que el módulo exista y pertenezca al curso.
+                if (!registered) return; // No muestra destinos antiguos, externos o pertenecientes a otra tecnología.
+                resumeLink.href = new URL(registered.href, root).href; // Evita duplicar la carpeta del curso al resolver desde su índice.
+            } else {
+                resumeLink.href = parsed.href; // Conserva las rutas propias de la plantilla de demostración.
+            }
             resumeLink.textContent = `▶ Continuar: ${parsed.title || "Módulo en curso"}`; // Muestra nombre legible.
             resumeLink.hidden = false; // Hace visible el botón al confirmar datos válidos.
         }
