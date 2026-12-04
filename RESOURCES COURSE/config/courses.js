@@ -1373,13 +1373,21 @@ activitySequences.js = {
     laboratories: { indexRoute:'Laboratorios/index.html', indexLabel:'Índice de laboratorios', items:resources.filter(item => item.courseId === 'js' && item.href.startsWith('JAVASCRIPT/Laboratorios/') && item.studyOrder && item.href.endsWith('/index.html')).sort((a,b)=>a.studyOrder-b.studyOrder).map(item=>({route:item.href.slice('JAVASCRIPT/'.length),label:item.title,icon:'ui-lab.svg'})) }
 };
 // Los recursos reales de Node.js participan en la navegación común.
+resources.push(
+    {"courseId":"node","icons":["node.svg"],"title":"01. Primer programa","tag":"Fundamentos","href":"NODE/Ejercicios/Fundamentos/01-primer-programa/index.html","cat":"ejercicios","desc":"Ejecuta un programa real en la terminal."},
+    {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Fundamentos","tag":"Evaluación","href":"NODE/Evaluaciones/fundamentos.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
+    {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Intermedio","tag":"Evaluación","href":"NODE/Evaluaciones/intermedio.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
+    {"courseId":"node","icons":["node.svg"],"title":"Evaluación de Avanzado","tag":"Evaluación","href":"NODE/Evaluaciones/avanzado.html","cat":"ejercicios","desc":"Comprueba el aprendizaje del nivel."},
+    {"courseId":"node","icons":["node.svg"],"title":"01. Gestor de tareas","tag":"Avanzado","href":"NODE/Proyectos/Tareas/public/index.html","cat":"proyectos","desc":"Proyecto integrador de HTTP y persistencia."}
+);
 activitySequences.node = {
     activities: {indexRoute:'Ejercicios/index.html',indexLabel:'Índice de ejercicios',items:[
-        {route:'Ejercicios/Fundamentos/01-primer-programa/index.html',label:'Primer programa · Fundamentos',icon:'node.svg'},
+        {route:'Ejercicios/Fundamentos/01-primer-programa/index.html',label:'01. Primer programa · Fundamentos',icon:'node.svg'},
         {route:'Evaluaciones/fundamentos.html',label:'Evaluación de Fundamentos',icon:'ui-clipboard.svg'},
         {route:'Evaluaciones/intermedio.html',label:'Evaluación de Intermedio',icon:'ui-clipboard.svg'},
         {route:'Evaluaciones/avanzado.html',label:'Evaluación de Avanzado',icon:'ui-clipboard.svg'}
     ]},
+    projects: {indexRoute:'Proyectos/index.html',indexLabel:'Índice de proyectos',items:[{route:'Proyectos/Tareas/public/index.html',label:'01. Gestor de tareas · Avanzado',icon:'ui-folder.svg'}]},
     laboratories: {indexRoute:'Laboratorios/index.html',indexLabel:'Índice de laboratorios',items:[
         {route:'Laboratorios/Fundamentos/01-entorno-y-cli/index.html',label:'Entorno y terminal · Fundamentos',icon:'ui-lab.svg'}
     ]}
@@ -1665,7 +1673,8 @@ window.ACADEMY_PORTAL_REGISTRY = { moduleReferenceLabel, describeModuleReference
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     const mount = () => {
         const tech = document.body?.dataset.courseId || document.body?.dataset.tech;
-        const brand = navigation.find(item=>item.id===tech)?.icons?.[0]; // Marca oficial del curso.
+        const registry = window.ACADEMY_PORTAL_REGISTRY; // Lee el registro exportado, no window.navigation.
+        const brand = registry.navigation.find(item=>item.id===tech)?.icons?.[0]; // Marca oficial del curso.
         const selectors = '.academy-pill-nav a, .academy-practice-menu a, .jr-top-nav .jr-nav-link, .academy-module-dock a, .academy-hud a, .topbar .git-flex-row a.btn';
         for (const link of document.querySelectorAll(selectors)) {
             if (link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')) continue; // No duplica iconos ya homologados.
@@ -1699,7 +1708,7 @@ window.ACADEMY_PORTAL_REGISTRY = { moduleReferenceLabel, describeModuleReference
         }
         // Sustituye referencias aisladas en textos de navegación y centros, nunca en código o identificadores.
         for (const node of document.querySelectorAll('[data-academy-lab-index] p, .academy-practice-description, .academy-card-description, .course-module-grid h2, .academy-pill-nav a, .academy-practice-header > a')) {
-            for (const child of node.childNodes) if (child.nodeType===3) child.nodeValue=describeModuleReferences(tech,child.nodeValue);
+            for (const child of node.childNodes) if (child.nodeType===3) child.nodeValue=registry.describeModuleReferences(tech,child.nodeValue);
         }
     };
     document.addEventListener('DOMContentLoaded',()=>queueMicrotask(mount),{once:true});
