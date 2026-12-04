@@ -15,61 +15,11 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <style>
-        /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .controls { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:16px; }
-        /* Etiqueta de control deslizante */
-        .controls label { font-size:.9rem; font-weight:600; display:flex; align-items:center; gap:8px; }
-        /* Color de acento del control deslizante */
-        input[type="range"] { accent-color:#38bdf8; }
-
-        /* Contenedor padre con container-type para activar consultas @container */
-        .demo-container {
-            container-type: inline-size; /* Evalúa consultas según el ancho en línea */
-            container-name: cardbox; /* Nombre identificador del contenedor */
-            margin: 0 auto; /* Centra horizontalmente la caja */
-            border: 2px dashed rgba(56,189,248,.42); /* Borde guía para visualizar el límite */
-            border-radius: 16px; /* Esquinas redondeadas */
-            padding: 16px; /* Relleno interior */
-            transition: width .2s ease; /* Suaviza cambios de tamaño */
-        }
-
-        /* Tarjeta interna que comienza en una columna vertical */
-        .product-card {
-            display: grid; /* Activa CSS Grid */
-            grid-template-columns: 1fr; /* Una sola columna por defecto */
-            gap: 14px; /* Separación interna */
-            background: #04070f; /* Fondo oscuro profundo */
-            border: 1px solid rgba(255,255,255,.14); /* Borde neutro */
-            border-radius: 14px; /* Esquinas redondeadas */
-            padding: 16px; /* Relleno interior */
-            transition: all .25s ease; /* Transición suave para cambios de :has() */
-        }
-
-        /* Selector padre :has(): estiliza la tarjeta si el checkbox interno está marcado */
-        .product-card:has(.fav-check:checked) {
-            border-color: #f97316; /* Borde naranja HTML5 */
-            background: rgba(249,115,22,.1); /* Fondo cálido translúcido */
-            box-shadow: 0 0 26px rgba(249,115,22,.22); /* Resplandor naranja */
-        }
-
-        /* Consulta @container: cambia a diseño horizontal cuando el contenedor mide >= 480px */
-        @container cardbox (min-width: 480px) {
-            .product-card {
-                grid-template-columns: 140px 1fr; /* Miniatura izquierda + contenido derecho */
-                align-items: center; /* Centrado vertical */
-            }
-        }
-
-        /* Bloque visual de miniatura con degradado HTML5 -> CSS3 */
-        .thumb { height: 110px; border-radius: 10px; background: linear-gradient(135deg, #f97316, #38bdf8); display:grid; place-items:center; font-weight:800; color:#070a13; }
-        /* Píldora interactiva para marcar el checkbox interno */
-        .fav-label { display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.07); cursor:pointer; font-size:.84rem; font-weight:600; }
-    </style>
+    
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html" class="academy-practice-ui">
     <!-- Contenedor principal del ejercicio -->
-    <main class="academy-practice">
+    <main class="academy-practice" data-css-exercise="container-queries-y-selector-has">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 10 · AVANZADO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
         <h1>10. Container Queries y :has()</h1><p class="academy-practice-description">Ajusta el ancho del contenedor padre para disparar <code>@container (min-width: 480px)</code> y activa la casilla interna para estilizar al padre con <code>:has()</code>.</p></header>
 
@@ -82,12 +32,12 @@
             </div>
 
             <!-- Caja contenedor observada por @container -->
-            <div class="demo-container" id="demoBox" style="width:620px; max-width:100%;">
+            <div class="demo-container academy-demo-14" id="demoBox">
                 <article class="product-card">
                     <div class="thumb">CSS3</div>
                     <div>
-                        <h2 style="font-size:1.15rem;margin-bottom:4px;">Tarjeta Adaptativa Inteligente</h2>
-                        <p style="color:var(--platform-muted, #94a3b8);font-size:.9rem;">Por debajo de 480px de contenedor se apila verticalmente; desde 480px cambia a 2 columnas sin usar <code>@media</code>.</p>
+                        <h2 class="academy-demo-15">Tarjeta Adaptativa Inteligente</h2>
+                        <p class="academy-demo-16">Por debajo de 480px de contenedor se apila verticalmente; desde 480px cambia a 2 columnas sin usar <code>@media</code>.</p>
                         <label class="fav-label">
                             <input type="checkbox" class="fav-check" />
                             <span>Destacar tarjeta padre con <code>:has()</code></span>

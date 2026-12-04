@@ -8,17 +8,10 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <style>
-        /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .parent-box { position:relative; height:190px; background:#04070f; border:2px dashed rgba(56,189,248,.45); border-radius:14px; display:flex; align-items:center; justify-content:center; }
-        /* Estilos para .badge-dot */
-        .badge-dot { position:absolute; top:12px; right:12px; background:#f97316; color:#fff; font-weight:700; font-size:.8rem; padding:5px 11px; border-radius:999px; }
-        /* Estilos para .layer */
-        .layer { position:absolute; width:120px; height:80px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:700; }
-    </style>
+    
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Intermedio/05. Position y Z-Index/index.html" class="academy-practice-ui">
-    <main class="academy-practice">
+    <main class="academy-practice" data-css-exercise="position-y-z-index">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 05 · INTERMEDIO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
         <h1>05. Position y Z-Index</h1><p class="academy-practice-description">Experimenta cómo <code>relative</code> sirve de ancla a <code>absolute</code> y cómo <code>z-index</code> controla qué capa queda encima.</p></header>
 
@@ -30,7 +23,7 @@
                     <option value="top:12px;left:12px;">Esquina Superior Izquierda</option>
                     <option value="bottom:12px;right:12px;">Esquina Inferior Derecha</option>
                 </select>
-                <div class="parent-box" style="margin-top:10px;">
+                <div class="parent-box academy-demo-4">
                     <span>Tarjeta Contenedora (relative)</span>
                     <span id="badgeDot" class="badge-dot">NUEVO</span>
                 </div>
@@ -40,9 +33,9 @@
                 <h2 >2. Batalla de <code>z-index</code></h2>
                 <label>z-index Capa Azul: <input id="zA" type="number" value="2" min="0" max="10" /></label>
                 <label>z-index Capa Naranja: <input id="zB" type="number" value="1" min="0" max="10" /></label>
-                <div style="position:relative;height:140px;background:#04070f;border-radius:14px;margin-top:10px;">
-                    <div id="layerA" class="layer" style="top:20px;left:30px;background:#0284c7;z-index:2;">Azul</div>
-                    <div id="layerB" class="layer" style="top:45px;left:85px;background:#ea580c;z-index:1;">Naranja</div>
+                <div class="academy-demo-5">
+                    <div id="layerA" class="layer academy-demo-6">Azul</div>
+                    <div id="layerB" class="layer academy-demo-7">Naranja</div>
                 </div>
             </section>
         </div>

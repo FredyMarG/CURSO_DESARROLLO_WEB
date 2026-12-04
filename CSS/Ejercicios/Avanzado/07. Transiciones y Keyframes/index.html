@@ -8,25 +8,10 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <style>
-        /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .track { height:120px; background:#04070f; border-radius:14px; border:1px solid rgba(56,189,248,.26); display:flex; align-items:center; padding:18px; margin-top:14px; }
-        /* Estilos para .ball */
-        .ball { width:64px; height:64px; border-radius:16px; background:linear-gradient(135deg, #38bdf8, #f97316); display:flex; align-items:center; justify-content:center; font-weight:800; }
-        /* Estilos para @keyframes slideBounce */
-        @keyframes slideBounce {
-            /* Estilos para 0% */
-            0% { transform: translateX(0) rotate(0deg); }
-            /* Estilos para 50% */
-            50% { transform: translateX(min(260px, 35vw)) rotate(180deg) scale(1.1); }
-            /* Estilos para 100% */
-            100% { transform: translateX(0) rotate(360deg); }
-        }
-        
-    </style>
+    
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html" class="academy-practice-ui">
-    <main class="academy-practice">
+    <main class="academy-practice" data-css-exercise="transiciones-y-keyframes">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 09 · AVANZADO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
         <h1>09. Transiciones y Keyframes</h1><p class="academy-practice-description">Prueba curvas de aceleración (<code>linear</code>, <code>ease-in-out</code>, <code>cubic-bezier</code>) animando únicamente <code>transform</code>.</p></header>
 
@@ -39,7 +24,7 @@
                 </select>
             </label>
             <div class="track">
-                <div id="ball" class="ball" style="animation: slideBounce 2.2s ease-in-out infinite;">CSS</div>
+                <div id="ball" class="ball academy-demo-13">CSS</div>
             </div>
         </section>
     </main>

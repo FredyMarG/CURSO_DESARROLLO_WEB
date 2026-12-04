@@ -20060,3 +20060,158 @@ main[data-css-project="holy-grail"] {
 @keyframes css-demo-web-page-animations-borderFlow {
     to { background-position: 0 0, 250% center; }
 }
+
+/* Estados iniciales y disposición de los simuladores CSS. Los valores dinámicos siguen bajo control de sus scripts. */
+main[data-css-exercise] .academy-demo-1 { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-2 { color:var(--platform-muted, #94a3b8);font-size:.92rem;line-height:1.5; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-3 { display:flex;gap:8px;flex-wrap:wrap; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-4 { margin-top:10px; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-5 { position:relative;height:140px;background:#04070f;border-radius:14px;margin-top:10px; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-6 { top:20px;left:30px;background:#0284c7;z-index:2; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-7 { top:45px;left:85px;background:#ea580c;z-index:1; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-8 { width:100%;margin-top:8px;accent-color:var(--tech-accent); } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-9 { width:768px;max-width:100%; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-10 { margin-bottom:10px; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-11 { display:flex;gap:12px;flex-wrap:wrap;align-items:center; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-12 { margin-top:6px; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-13 { animation:css-exercise-slideBounce 2.2s ease-in-out infinite; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-14 { width:620px;max-width:100%; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-15 { font-size:1.15rem;margin-bottom:4px; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-16 { color:var(--platform-muted, #94a3b8);font-size:.9rem; } /* Estado inicial del ejemplo. */
+
+/* Simulador Fundamentos/04. Box Model y Especificidad CSS: los estilos se limitan a esta práctica. */
+main[data-css-exercise="box-model-y-especificidad-css"] {
+/* Demostración educativa: el motor compartido proporciona el resto de la interfaz. */
+        .box-model-demo-scroll {
+            overflow-x: auto; /* Permite inspeccionar cajas anchas sin desbordar la página. */
+            padding-block: .5rem; /* Reserva espacio vertical para la demostración. */
+        }
+        .demo-box {
+            margin-block-start: .75rem; /* Separa la caja de los controles. */
+            background: rgba(56,189,248,.22); /* Distingue el área de la caja. */
+            border: 6px solid #38bdf8; /* Borde fijo usado en el cálculo. */
+            text-align: center; /* Centra el texto de muestra. */
+            border-radius: .625rem; /* Suaviza las esquinas de la caja de ejemplo. */
+        }
+}
+
+
+/* Simulador Intermedio/01. Reto Flexbox y Grid: los estilos se limitan a esta práctica. */
+main[data-css-exercise="reto-flexbox-y-grid"] {
+/* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
+        .stage { min-height:210px; background:#04070f; border:1px dashed rgba(56,189,248,.4); border-radius:14px; padding:14px; }
+        /* Estilos para .box */
+        .box { background:linear-gradient(135deg, rgba(56,189,248,.22), rgba(249,115,22,.22)); border:1px solid rgba(56,189,248,.45); border-radius:10px; padding:14px 18px; font-weight:700; text-align:center; }
+        /* Estilos para .fb */
+        .fb { margin-top:10px; padding:10px 12px; border-radius:10px; font-size:.9rem; display:none; }
+        /* Estilos para .fb.ok */
+        .fb.ok { display:block; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; }
+        /* Estilos para .fb.err */
+        .fb.err { display:block; background:rgba(248,113,113,.15); border:1px solid rgba(248,113,113,.45); color:#fca5a5; }
+}
+
+
+/* Simulador Intermedio/05. Position y Z-Index: los estilos se limitan a esta práctica. */
+main[data-css-exercise="position-y-z-index"] {
+/* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
+        .parent-box { position:relative; height:190px; background:#04070f; border:2px dashed rgba(56,189,248,.45); border-radius:14px; display:flex; align-items:center; justify-content:center; }
+        /* Estilos para .badge-dot */
+        .badge-dot { position:absolute; top:12px; right:12px; background:#f97316; color:#fff; font-weight:700; font-size:.8rem; padding:5px 11px; border-radius:999px; }
+        /* Estilos para .layer */
+        .layer { position:absolute; width:120px; height:80px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+}
+
+
+/* Simulador Intermedio/08. Responsive Media y Clamp: los estilos se limitan a esta práctica. */
+main[data-css-exercise="responsive-media-y-clamp"] {
+/* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
+        .vp-frame { margin:14px auto 0; background:#04070f; border:2px solid rgba(56,189,248,.4); border-radius:14px; padding:16px; transition:width .2s ease; }
+        /* Estilos para .vp-grid */
+        .vp-grid { display:grid; gap:10px; }
+        /* Estilos para .vp-item */
+        .vp-item { background:rgba(56,189,248,.16); border:1px solid rgba(56,189,248,.35); border-radius:10px; padding:14px; text-align:center; font-weight:700; }
+}
+
+
+/* Simulador Avanzado/06. Variables CSS y Modo Oscuro: los estilos se limitan a esta práctica. */
+main[data-css-exercise="variables-css-y-modo-oscuro"] {
+/* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
+        .theme-preview { --pv-bg:#f8fafc; --pv-text:#0f172a; --pv-accent:#0284c7; background:var(--pv-bg); color:var(--pv-text); border-radius:14px; padding:22px; margin-top:14px; transition:all .25s ease; }
+        /* Estilos para .theme-preview[data-theme="dark"] */
+        .theme-preview[data-theme="dark"] { --pv-bg:#0f172a; --pv-text:#f8fafc; }
+        /* Estilos para .pv-btn */
+        .pv-btn { background:var(--pv-accent); color:#fff; border:none; border-radius:10px; padding:9px 16px; font-weight:700; margin-top:10px; cursor:pointer; }
+}
+
+
+/* Simulador Avanzado/07. Transiciones y Keyframes: los estilos se limitan a esta práctica. */
+main[data-css-exercise="transiciones-y-keyframes"] {
+/* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
+        .track { height:120px; background:#04070f; border-radius:14px; border:1px solid rgba(56,189,248,.26); display:flex; align-items:center; padding:18px; margin-top:14px; }
+        /* Estilos para .ball */
+        .ball { width:64px; height:64px; border-radius:16px; background:linear-gradient(135deg, #38bdf8, #f97316); display:flex; align-items:center; justify-content:center; font-weight:800; }
+        /* Estilos para @keyframes slideBounce */
+}
+
+
+/* Simulador Avanzado/09. Container Queries y Selector Has: los estilos se limitan a esta práctica. */
+main[data-css-exercise="container-queries-y-selector-has"] {
+/* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
+        .controls { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:16px; }
+        /* Etiqueta de control deslizante */
+        .controls label { font-size:.9rem; font-weight:600; display:flex; align-items:center; gap:8px; }
+        /* Color de acento del control deslizante */
+        input[type="range"] { accent-color:#38bdf8; }
+
+        /* Contenedor padre con container-type para activar consultas @container */
+        .demo-container {
+            container-type: inline-size; /* Evalúa consultas según el ancho en línea */
+            container-name: cardbox; /* Nombre identificador del contenedor */
+            margin: 0 auto; /* Centra horizontalmente la caja */
+            border: 2px dashed rgba(56,189,248,.42); /* Borde guía para visualizar el límite */
+            border-radius: 16px; /* Esquinas redondeadas */
+            padding: 16px; /* Relleno interior */
+            transition: width .2s ease; /* Suaviza cambios de tamaño */
+        }
+
+        /* Tarjeta interna que comienza en una columna vertical */
+        .product-card {
+            display: grid; /* Activa CSS Grid */
+            grid-template-columns: 1fr; /* Una sola columna por defecto */
+            gap: 14px; /* Separación interna */
+            background: #04070f; /* Fondo oscuro profundo */
+            border: 1px solid rgba(255,255,255,.14); /* Borde neutro */
+            border-radius: 14px; /* Esquinas redondeadas */
+            padding: 16px; /* Relleno interior */
+            transition: all .25s ease; /* Transición suave para cambios de :has() */
+        }
+
+        /* Selector padre :has(): estiliza la tarjeta si el checkbox interno está marcado */
+        .product-card:has(.fav-check:checked) {
+            border-color: #f97316; /* Borde naranja HTML5 */
+            background: rgba(249,115,22,.1); /* Fondo cálido translúcido */
+            box-shadow: 0 0 26px rgba(249,115,22,.22); /* Resplandor naranja */
+        }
+
+        /* Consulta @container: cambia a diseño horizontal cuando el contenedor mide >= 480px */
+        @container cardbox (min-width: 480px) {
+            .product-card {
+                grid-template-columns: 140px 1fr; /* Miniatura izquierda + contenido derecho */
+                align-items: center; /* Centrado vertical */
+            }
+        }
+
+        /* Bloque visual de miniatura con degradado HTML5 -> CSS3 */
+        .thumb { height: 110px; border-radius: 10px; background: linear-gradient(135deg, #f97316, #38bdf8); display:grid; place-items:center; font-weight:800; color:#070a13; }
+        /* Píldora interactiva para marcar el checkbox interno */
+        .fav-label { display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.07); cursor:pointer; font-size:.84rem; font-weight:600; }
+}
+
+@keyframes css-exercise-slideBounce {
+            /* Estilos para 0% */
+            0% { transform: translateX(0) rotate(0deg); }
+            /* Estilos para 50% */
+            50% { transform: translateX(min(260px, 35vw)) rotate(180deg) scale(1.1); }
+            /* Estilos para 100% */
+            100% { transform: translateX(0) rotate(360deg); }
+        }

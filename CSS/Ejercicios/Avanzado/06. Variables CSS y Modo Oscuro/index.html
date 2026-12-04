@@ -8,29 +8,21 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <style>
-        /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .theme-preview { --pv-bg:#f8fafc; --pv-text:#0f172a; --pv-accent:#0284c7; background:var(--pv-bg); color:var(--pv-text); border-radius:14px; padding:22px; margin-top:14px; transition:all .25s ease; }
-        /* Estilos para .theme-preview[data-theme="dark"] */
-        .theme-preview[data-theme="dark"] { --pv-bg:#0f172a; --pv-text:#f8fafc; }
-        /* Estilos para .pv-btn */
-        .pv-btn { background:var(--pv-accent); color:#fff; border:none; border-radius:10px; padding:9px 16px; font-weight:700; margin-top:10px; cursor:pointer; }
-        
-    </style>
+    
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Avanzado/06. Variables CSS y Modo Oscuro/index.html" class="academy-practice-ui">
-    <main class="academy-practice">
+    <main class="academy-practice" data-css-exercise="variables-css-y-modo-oscuro">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="avanzado">EJERCICIO 08 · AVANZADO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
         <h1>08. Variables CSS y Modo Oscuro</h1><p class="academy-practice-description">Controla un componente completo cambiando <code>[data-theme="dark"]</code> y el valor de <code>--pv-accent</code> en tiempo real.</p></header>
 
         <section class="academy-card-panel">
-            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <div class="academy-demo-11">
                 <button type="button" class="academy-btn" id="toggleTheme">🌓 Alternar Claro / Oscuro</button>
                 <label>Color primario (<code>--pv-accent</code>): <input type="color" id="accentPick" value="#0284c7" /></label>
             </div>
             <div class="theme-preview" id="preview" data-theme="light">
                 <h2>Tarjeta Tematizada con Variables CSS</h2>
-                <p style="margin-top:6px;">Este bloque lee <code>var(--pv-bg)</code>, <code>var(--pv-text)</code> y <code>var(--pv-accent)</code>.</p>
+                <p class="academy-demo-12">Este bloque lee <code>var(--pv-bg)</code>, <code>var(--pv-text)</code> y <code>var(--pv-accent)</code>.</p>
                 <button type="button" class="pv-btn">Botón Principal</button>
             </div>
         </section>

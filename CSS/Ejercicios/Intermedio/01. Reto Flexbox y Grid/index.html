@@ -9,33 +9,22 @@
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-    <style>
-        /* Reglas exclusivas de la demostración; la interfaz se hereda de academy.css. */
-        .stage { min-height:210px; background:#04070f; border:1px dashed rgba(56,189,248,.4); border-radius:14px; padding:14px; }
-        /* Estilos para .box */
-        .box { background:linear-gradient(135deg, rgba(56,189,248,.22), rgba(249,115,22,.22)); border:1px solid rgba(56,189,248,.45); border-radius:10px; padding:14px 18px; font-weight:700; text-align:center; }
-        /* Estilos para .fb */
-        .fb { margin-top:10px; padding:10px 12px; border-radius:10px; font-size:.9rem; display:none; }
-        /* Estilos para .fb.ok */
-        .fb.ok { display:block; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.45); color:#6ee7b7; }
-        /* Estilos para .fb.err */
-        .fb.err { display:block; background:rgba(248,113,113,.15); border:1px solid rgba(248,113,113,.45); color:#fca5a5; }
-    </style>
+    
 </head>
 <body data-tech="css" data-course-id="css" data-course-route="Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html" class="academy-practice-ui">
-    <main class="academy-practice">
+    <main class="academy-practice" data-css-exercise="reto-flexbox-y-grid">
         <header class="academy-practice-header"><span class="academy-exercise-badge" data-level="intermedio">EJERCICIO 06 · INTERMEDIO · CSS3</span><nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del ejercicio"></nav>
         <h1>06. Reto Flexbox y Grid</h1><p class="academy-practice-description">Escribe las propiedades CSS para completar los 2 retos de maquetación moderna y observa el resultado en vivo.</p></header>
 
         <div class="academy-horizontal-grid">
             <section class="academy-card-panel">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <div class="academy-demo-1">
                     <button type="button" class="btn academy-btn academy-btn-primary active" data-ch="0">Reto 1: Navbar Flexbox</button>
                     <button type="button" class="btn academy-btn" data-ch="1">Reto 2: Galería CSS Grid</button>
                 </div>
-                <p id="chDesc" style="color:var(--platform-muted, #94a3b8);font-size:.92rem;line-height:1.5;"></p>
+                <p id="chDesc" class="academy-demo-2"></p>
                 <textarea rows="8" id="cssInput" spellcheck="false"></textarea>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div class="academy-demo-3">
                     <button type="button" class="academy-btn academy-btn-primary" id="runBtn">▶ Aplicar y Verificar</button>
                     <button type="button" class="academy-btn" id="hintBtn">💡 Ver Pista</button>
                 </div>
