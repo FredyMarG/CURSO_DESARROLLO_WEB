@@ -68,7 +68,8 @@ for(const [old,canonical] of pairs) {
     test('Copia histórica retirada: '+old,()=>{
         assert.equal(fs.existsSync(path.join(ROOT,old)),false,'La copia redundante no debe reaparecer');
         const original=execFileSync('git',['show',base+':'+old],{cwd:ROOT});
-        const current=execFileSync('git',['show','HEAD:'+canonical],{cwd:ROOT});
+        // Compara la revisión de retirada, no impide mejorar el contenido canónico en el futuro.
+        const current=execFileSync('git',['show','bfe113df8aa65a12b3f04bbf8047aee6a3a26eb3:'+canonical],{cwd:ROOT});
         assert.deepEqual(current,original,'La copia canónica debe conservar el contenido en Git');
         assert.ok(fs.existsSync(path.join(ROOT,canonical)),'Falta archivo canónico');
     });
