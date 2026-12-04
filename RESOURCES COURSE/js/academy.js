@@ -595,8 +595,8 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         ? "ui-lab.svg"
         : (htmlSection === HTML_HUD_SEQUENCES["Proyectos/"] ? "ui-folder.svg" : sequence[idx].icon);
     group.appendChild(makeLink(`${coursePrefix}${courseIndex}`, indexLabel, indexIcon)); // Acceso al índice configurado.
-    if (["html","js"].includes(body.dataset.tech) && !currentRoute.startsWith("Proyectos/") || body.dataset.tech === "git" && currentRoute.startsWith("Laboratorios/")) {
-        group.appendChild(makeLink(`${coursePrefix}Proyectos/index.html`, "Índice de proyectos", "ui-folder.svg")); // Acceso directo al índice de proyectos HTML.
+    if (currentCourse && /^(Ejercicios|Evaluaciones|Laboratorios)\//.test(currentRoute)) {
+        group.appendChild(makeLink(`${coursePrefix}Proyectos/index.html`, "Índice de proyectos", "ui-folder.svg")); // Acceso común al índice de proyectos del curso registrado.
     }
     if (next) group.appendChild(makeLink(`${coursePrefix}${next.route}`, `Siguiente: ${next.label} →`)); // Botón siguiente.
 
@@ -1023,9 +1023,8 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     drawer.setAttribute("role", "dialog");
     drawer.setAttribute("aria-modal", "true");
     drawer.setAttribute("aria-label", "Guía de Academia y Rúbrica");
-    // En HTML el panel cerrado mantiene sus controles fuera del orden de foco.
-    const htmlDrawer = document.body.dataset.tech === "html";
-    if (htmlDrawer) drawer.inert = true;
+    // El panel cerrado mantiene sus controles fuera del orden de foco en todas las tecnologías.
+    drawer.inert = true;
 
     drawer.innerHTML = `
       <div class="acad-header">
@@ -1262,7 +1261,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     }
 
     function openDrawer() {
-      if (htmlDrawer) drawer.inert = false; // Reactiva controles al mostrar el panel.
+      drawer.inert = false; // Reactiva controles al mostrar el panel.
       backdrop.classList.add("is-open");
       drawer.classList.add("is-open");
       launcher.setAttribute("aria-expanded", "true");
@@ -1274,7 +1273,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
       drawer.classList.remove("is-open");
       launcher.setAttribute("aria-expanded", "false");
       launcher.focus();
-      if (htmlDrawer) drawer.inert = true; // Retira controles ocultos después de devolver el foco.
+      drawer.inert = true; // Retira controles ocultos después de devolver el foco.
     }
 
     launcher.addEventListener("click", openDrawer);
@@ -1548,7 +1547,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         const ind = docBox.querySelector('#jrSlideInd'); // Declara e inicializa variable local
         const prevBtn = docBox.querySelector('#jrPrevBtn'); // Declara e inicializa variable local
         const nextBtn = docBox.querySelector('#jrNextBtn'); // Declara e inicializa variable local
-        if (tech === 'html' || tech === 'css') {
+        if (theorySlides.length) {
             // Añade el índice a la barra que el estudiante usa en el carrusel reconstruido.
             const indexBtn = document.createElement('button');
             indexBtn.type = 'button';
