@@ -71,7 +71,7 @@ test('el gestor, el portal y la API funcionan en el mismo servidor', async (t) =
     ['/RESOURCES%20COURSE/config/courses.js', 'Gestor de tareas'],
     ['/RESOURCES%20COURSE/css/academy.css', 'data-node-demo="tasks"'],
     ['/RESOURCES%20COURSE/js/academy.js', 'AcademyPracticeNavigation'],
-    ['/CSS/Avanzado/08.%20Animaciones/05.%20Scroll/View/view.html', '<html'],
+    ['/CSS/Avanzado/05.%20Scroll/View/view.html', '<html'],
   ]) {
     const respuesta = await fetch(base + ruta);
     assert.equal(respuesta.status, 200, ruta);
