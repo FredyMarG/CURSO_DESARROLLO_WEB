@@ -7,13 +7,13 @@
 -->
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
-<html lang="es" data-academy-view="exercise-ui"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
     <!-- Cabecera (head): metadatos técnicos, título de la pestaña y enlaces a hojas de estilo externas -->
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" /> <!-- Especifica la codificación de caracteres UTF-8 para admitir acentos y caracteres especiales. -->
-    <link rel="stylesheet" href="style.css" /> <!-- Enlaza los estilos CSS para la interfaz, tarjetas y animaciones. -->
+    <!-- Enlaza los estilos CSS para la interfaz, tarjetas y animaciones. -->
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Asegura un escalado y diseño responsivo en dispositivos móviles. -->
     <title>19. Notas de Cofla | JS Mid</title> <!-- Título visible en la pestaña del navegador. -->
@@ -42,12 +42,12 @@
     <!-- TARJETA 2: Sección de interacción previa -->
     <div class="ask"> <!-- Contenedor para el llamado a la acción inicial. -->
         <p>Realizaremos una tabla donde veremos la materia y la nota de Cofla</p> <!-- Mensaje explicativo. -->
-        <button class="aceptar" id="aceptar">👀 Solución</button> <!-- Botón disparador que activa la consulta asíncrona en main.js. -->
+        <button type="button" class="btn aceptar" id="aceptar">👀 Solución</button> <!-- Botón disparador que activa la consulta asíncrona en main.js. -->
     </div>
 
     <!-- TARJETA 3: Sección de resultados (Solución) -->
-    <div id="solucion" class="solucion"> <!-- Panel inicialmente oculto que se visualiza con animación al hacer clic en el botón. -->
-        <div class="materias"> <!-- Contenedor en el cual main.js insertará dinámicamente las filas de cada materia y calificación. -->
+    <div id="solucion" class="solucion" hidden> <!-- Panel inicialmente oculto que se visualiza con animación al hacer clic en el botón. -->
+        <div class="materias" aria-live="polite"> <!-- Contenedor en el cual main.js insertará dinámicamente las filas de cada materia y calificación. -->
             <h2>Notas Cofla</h2> <!-- Encabezado de la tabla de calificaciones. -->
         </div>
     </div>

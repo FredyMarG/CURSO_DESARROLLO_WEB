@@ -1,109 +1,54 @@
-/**
- * @file main.js
- * @description Sistema de gestión de recuperación académica. 
- * Maneja la carga dinámica de alumnos, validación de formularios y actualización de interfaz.
- */
-
-// --- Referencias al DOM ---
-const show = document.querySelector(".aceptar");
-const sol = document.querySelector(".solucion");
-const boton = document.querySelector(".guardar");
-const gridContainer = document.querySelector(".grid-container");
-
-/** 
- * @type {Array<Object>} Listado de alumnos inscritos en el sistema de recuperación 
- */
-const alumnos = [{
-    nombre: "Juan Perez",
-    email: "juan@example.com",
-    materia: "Matemáticas"
-},{
-    nombre: "Ana Gomez",
-    email: "ana@example.com",
-    materia: "Calculo 2"
-},{
-    nombre: "Facundo Lopez",
-    email: "facundo@example.com",
-    materia: "Fisica 1"
+/** Asigna semanas de recuperación a estudiantes de ejemplo. */
+const panel = document.getElementById("solucion"); // Panel de solución.
+const grid = document.querySelector(".grid-container"); // Lista de estudiantes.
+const confirmar = document.getElementById("confirmar"); // Acción de confirmación.
+const resultado = document.getElementById("resultado"); // Mensaje accesible.
+const alumnos = [
+    {nombre:"Juan Perez",email:"juan@example.com",materia:"Matemáticas"},
+    {nombre:"Ana Gomez",email:"ana@example.com",materia:"Cálculo 2"},
+    {nombre:"Facundo Lopez",email:"facundo@example.com",materia:"Física 1"}
+]; // Datos ficticios para la práctica.
+let confirmado = false; // Mantiene el estado al volver a abrir el panel.
+function renderizar() {
+    if (grid.children.length) return; // Evita duplicar filas o perder selecciones.
+    for (const alumno of alumnos) { // Recorre los registros.
+        for (const campo of ["nombre","email","materia"]) { // Crea las tres columnas de datos.
+            const celda = document.createElement("div"); // Contenedor de la celda.
+            celda.className = campo; // Identifica el tipo de dato.
+            celda.textContent = alumno[campo]; // Inserta texto seguro.
+            grid.append(celda); // Agrega la celda.
+        }
+        const celda = document.createElement("div"); // Contenedor de selección.
+        celda.className = "semana"; // Identifica la cuarta columna.
+        const select = document.createElement("select"); // Control nativo.
+        select.className = "semana-elegida"; // Permite recuperar las selecciones.
+        select.setAttribute("aria-label","Semana para "+alumno.nombre); // Nombre accesible.
+        for (const [value,label] of [["","Selecciona la semana"],["Semana 1","Semana 1"],["Semana 2","Semana 2"]]) { // Opciones permitidas.
+            select.add(new Option(label,value)); // Añade cada opción.
+        }
+        celda.append(select); // Agrega el control a la celda.
+        grid.append(celda); // Completa el registro.
+    }
 }
-];
-
-/** @type {number} ID del temporizador para el feedback visual */
-let timerOcultarMensaje;
-
-/**
- * Inyecta la lista de alumnos en el contenedor GRID y visualiza el formulario.
- */
-show.addEventListener("click", () => {
-    // Control de clases para efectos de transición CSS
-    sol.classList.remove("ocultar", "solucion");
-    sol.classList.add("mostrar");
-    gridContainer.innerHTML = ""; // Limpieza de seguridad antes de renderizar
-
-    // Iteración sobre la colección para construir el template HTML sin IDs duplicados
-    for (let datos of alumnos) {
-        let { nombre, email, materia } = datos;
-        let html = `
-        <div class="nombre">${nombre}</div>
-        <div class="email">${email}</div>
-        <div class="materia">${materia}</div>
-        <div class="semana">
-            <select name="semana" aria-label="Semana para ${nombre}" class="semana-elegida">
-                <option value="0" selected disabled>Selecciona la semana</option>
-                <option value="Semana 1">Semana 1</option>
-                <option value="Semana 2">Semana 2</option>
-            </select>
-        </div>`;
-        gridContainer.innerHTML += html; // Actualiza contenido en el DOM
-    }
+document.getElementById("aceptar").addEventListener("click",()=> {
+    renderizar(); // Crea los registros una sola vez.
+    panel.hidden = false; // Muestra la solución.
 });
-
-/**
- * Procesa la validación de las semanas seleccionadas y confirma el guardado.
- */
-boton.addEventListener("click", () => {
-    clearTimeout(timerOcultarMensaje); // Reiniciar timer si el usuario hace clicks rápidos
-    
-    const elementos = document.querySelectorAll(".semana");
-    const semanaElegida = document.querySelectorAll(".semana-elegida");
-    const resultadoDiv = document.getElementById("resultado");
-
-    // --- Fase de Validación ---
-    // Verificamos si algún select tiene el valor por defecto "0"
-    let faltaSeleccion = false;
-    for (let select of semanaElegida) {
-        if (select.value === "0") {
-            faltaSeleccion = true;
-            break;
-        }
+confirmar.addEventListener("click",()=> {
+    if (confirmado) return; // Evita una segunda confirmación.
+    const selects = [...grid.querySelectorAll("select")]; // Recupera los controles.
+    resultado.hidden = false; // Muestra la respuesta.
+    if (selects.length !== alumnos.length || selects.some(s=>!s.value)) { // Verifica todas las selecciones.
+        resultado.className = "resultado-msg error"; // Estado de error.
+        resultado.textContent = "Selecciona una semana para cada alumno."; // Indica la corrección necesaria.
+        return;
     }
-
-    if (faltaSeleccion) {
-            // Mostrar feedback de error
-            resultadoDiv.style.display = "block";
-            resultadoDiv.innerHTML = "<p>Por favor, selecciona una semana para cada alumno.</p>"; // Actualiza contenido en el DOM
-            resultadoDiv.classList.add("resultado-msg", "error");
-            resultadoDiv.classList.remove("success", "ocultar");
-
-            // El mensaje desaparece tras 1.5s para no ensuciar la UI
-            timerOcultarMensaje = setTimeout(() => {
-                resultadoDiv.classList.add("ocultar");
-                resultadoDiv.classList.remove("resultado-msg", "error", "success");
-                // Retraso para que la animación de ocultar termine antes de poner display:none
-                resultadoDiv.style.display = "none";
-            }, 1500);
-    } else {
-        // Reemplaza los selects por la semana confirmada usando textContent seguro
-        for (let i = 0; i < elementos.length; i++) {
-            const contenedorSemana = elementos[i];
-            contenedorSemana.textContent = semanaElegida[i].value;
-            contenedorSemana.classList.add("success");
-        }
-
-        // Muestra mensaje de confirmación en verde neón y oculta el botón confirmar
-        resultadoDiv.style.display = "block";
-        resultadoDiv.textContent = "✅ Semanas de recuperación asignadas y guardadas correctamente.";
-        resultadoDiv.className = "resultado-msg success";
-        boton.style.display = "none";
+    for (const [i,select] of selects.entries()) { // Guarda los datos validados.
+        alumnos[i].semana = select.value; // Actualiza el estado en memoria.
+        select.parentElement.textContent = select.value; // Reemplaza el control por la semana.
     }
+    confirmado = true; // Marca el estado final.
+    confirmar.hidden = true; // Impide cambios accidentales.
+    resultado.className = "resultado-msg success"; // Estado positivo.
+    resultado.textContent = "Semanas asignadas en esta sesión."; // No afirma persistencia en un servidor.
 });

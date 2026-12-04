@@ -15594,3 +15594,27 @@ body[data-tech="js"] .academy-js-module-content .toast-notification:is(.show,.ac
     .ask input[type="submit"]:where(&, & *) { background: var(--tech-accent); /* Acción primaria. */ color: var(--tech-on-accent); /* Contraste. */ font-weight: 700; /* Destaca la acción. */ cursor: pointer; /* Control interactivo. */ }
     .ask .btn:where(&, & *) { margin: 4px; /* Separa las acciones. */ }
 }
+
+/* Resultados académicos y consultas de Intermedio, sobre el panel compartido. */
+:where([data-academy-view~="js-feedback-practice"]) {
+    #solucion .btn:where(&, & *) { padding: 12px 18px; /* Área de acción. */ border: 1px solid var(--tech-accent); /* Borde tecnológico. */ border-radius: 10px; /* Radio común. */ background: var(--tech-accent); /* Acción primaria. */ color: var(--tech-on-accent); /* Contraste. */ font: inherit; /* Tipografía común. */ font-weight: 700; /* Jerarquía. */ cursor: pointer; /* Interacción. */ }
+    #solucion .grid-container:where(&, & *) { display: grid; /* Organiza cuatro campos por estudiante. */ grid-template-columns: repeat(4,minmax(0,1fr)); /* Columnas adaptables. */ gap: 8px; /* Separación. */ margin-block: 16px; /* Espacio del panel. */ }
+    #solucion .grid-container > div:where(&, & *) { min-width: 0; /* Permite contraer. */ overflow-wrap: anywhere; /* Ajusta correos largos. */ padding: 10px; /* Área de lectura. */ border: 1px solid var(--tech-accent-border); /* Contorno. */ border-radius: 8px; /* Radio común. */ }
+    #solucion :is(select,input):where(&, & *) { width: 100%; /* Control adaptable. */ min-width: 0; /* Evita desbordamiento. */ padding: 10px; /* Área de edición. */ background: #0b1120; /* Fondo del control. */ color: #f8fafc; /* Texto legible. */ border: 1px solid var(--tech-accent-border); /* Borde tecnológico. */ border-radius: 8px; /* Radio común. */ font: inherit; /* Fuente local. */ }
+    #solucion .nota-form:where(&, & *) { display: grid; /* Ordena la entrada de nota. */ gap: 12px; /* Espacio entre controles. */ }
+    #solucion .materia:where(&, & *) { display: flex; /* Alinea materia y nota. */ justify-content: space-between; /* Distribuye datos. */ gap: 12px; /* Separación. */ flex-wrap: wrap; /* Ajuste a móvil. */ padding: 12px; /* Área de lectura. */ border-bottom: 1px solid var(--tech-accent-border); /* Separa filas. */ }
+    #solucion .nota:where(&, & *) { color: var(--tech-accent); /* Destaca la calificación. */ font-weight: 700; /* Jerarquía. */ }
+    .modal-bg:where(&, & *) { margin: auto; /* Centra diálogo nativo. */ width: min(90%,32rem); /* Ancho adaptable. */ max-height: 90vh; /* Respeta viewport. */ overflow: auto; /* Permite leer resultados largos. */ border: 1px solid var(--tech-accent-border); /* Borde tecnológico. */ border-radius: 16px; /* Radio común. */ background: #101827; /* Superficie del diálogo. */ color: #f8fafc; /* Contraste. */ padding: 24px; /* Espacio interno. */ }
+    .modal-bg::backdrop { background: rgba(2,6,23,.75); /* Atenúa el fondo modal. */ }
+    .modal__close-button:where(&, & *) { float: right; /* Cierre visible. */ padding: 8px 12px; /* Área táctil. */ border: 1px solid var(--tech-accent-border); /* Contorno. */ border-radius: 8px; /* Radio común. */ background: #1e293b; /* Acción secundaria. */ color: #f8fafc; /* Contraste. */ cursor: pointer; /* Botón de cierre. */ }
+    .success-res:where(&, & *) { color: #86efac; /* Resultado positivo. */ }
+    .error-res:where(&, & *) { color: #fda4af; /* Resultado negativo. */ }
+    .aviso-servidor:where(&, & *) { width: min(100%,75rem); /* Ancho común. */ box-sizing: border-box; /* Contiene borde. */ margin: 16px auto; /* Centra aviso. */ padding: 16px; /* Espacio de lectura. */ border: 1px solid var(--tech-accent-border); /* Contorno tecnológico. */ border-radius: 12px; /* Radio común. */ background: #101827; /* Panel común. */ overflow-wrap: anywhere; /* Ajusta rutas. */ }
+    .aviso-servidor a:where(&, & *) { color: var(--tech-accent); /* Enlace tecnológico. */ }
+    #solucion :is(.aprobados,.desaprobados,.error-msg):where(&, & *) { padding: 12px; /* Área de resultado. */ overflow-wrap: anywhere; /* Ajusta texto. */ }
+    #solucion .aprobados:where(&, & *) { color: #86efac; /* Estado positivo. */ }
+    #solucion .desaprobados:where(&, & *) { color: #fda4af; /* Estado negativo. */ }
+    @media(max-width: 720px) {
+        #solucion .grid-container:where(&, & *) { grid-template-columns: 1fr; /* Apila registros en móvil. */ }
+    }
+}

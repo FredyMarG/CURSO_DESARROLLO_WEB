@@ -8,14 +8,14 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" /> <!-- Especifica la codificación de caracteres para evitar problemas con tildes y eñes. -->
-    <link rel="stylesheet" href="style.css" /> <!-- Enlaza el archivo CSS externo para aplicar estilos a la página. -->
+    <!-- Enlaza el archivo CSS externo para aplicar estilos a la página. -->
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Configura la vista para dispositivos móviles, asegurando responsividad. -->
     <title>17. Promedio de Notas | JS Mid</title> <!-- Define el título que aparece en la pestaña del navegador. -->
@@ -44,35 +44,35 @@
                 Se debe promediar la nota del profesor, con otras 2 notas de trabajos anteriores
             </li>
             <li>
-                Si el promedio es mayor a 7/10-> Aprobó la materia
+                Si el promedio es mayor o igual a 7/10-> Aprobó la materia
             </li>
         </ol>
     </div>
 
     <div class="ask"> <!-- Sección para la pregunta o interacción inicial. -->
         <p>Realizaremos un formulario donde ingresaremos la nota del alumno y donde se mostrará el resultado</p>
-        <button class="aceptar" id="aceptar">👀 Solución</button>
+        <button type="button" class="btn aceptar" id="aceptar">👀 Solución</button>
     </div>
 
-    <div id="solucion" class="solucion"> <!-- Sección del formulario -->
+    <div id="solucion" class="solucion" hidden> <!-- Sección del formulario -->
         <form class="nota-form">
             <h2>Introduce la nota del alumno</h2>
-            <input type="number" id="nota" placeholder="Nota del alumno" min="0" max="10" required />
+            <input type="number" id="nota" aria-label="Nota del alumno" step="any" placeholder="Nota del alumno" min="0" max="10" required />
             <button type="button" id="guardar" class="guardar">Guardar nota</button>
         </form>
     </div>
 
-    <div class="modal-bg"> <!-- Modal movido fuera para que sea 100% independiente -->
+    <dialog class="modal-bg" aria-labelledby="resultado-nota"> <!-- Modal movido fuera para que sea 100% independiente -->
         <div class="modal">
-            <button class="modal__close-button">X</button>
-            <h3 class="resultado"></h3>
+            <button type="button" class="modal__close-button" aria-label="Cerrar resultado">×</button>
+            <h3 class="resultado" id="resultado-nota"></h3>
             <p class="primera"></p>
             <p class="segunda"></p>
             <p class="tercera"></p>
             <p class="promedio"></p>
             <p class="mensaje"></p>
         </div>
-    </div>
+    </dialog>
 
     <script src="main.js"></script> <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->
 

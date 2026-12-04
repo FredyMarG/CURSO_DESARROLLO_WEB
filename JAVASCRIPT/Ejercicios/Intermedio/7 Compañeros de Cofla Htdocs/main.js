@@ -14,7 +14,7 @@ const errorMsg = document.querySelector(".error-msg");
 // Al hacer clic en "Solución", añade la clase que hace visible el panel.
 aceptar.addEventListener("click", () => {
     // La clase .mostrar activa la animación CSS y revela el panel.
-    solucion.classList.add("mostrar");
+    solucion.hidden = false;
 });
 
 // Respaldo local equivalente a informacion.txt para funcionar sin servidor HTTP o sin conexión
@@ -22,6 +22,8 @@ const RESPALDO_OFFLINE = { aprobados: 1456, desaprobados: 34 };
 
 // Al hacer clic en "Obtener Info", solicita los datos y actualiza la página.
 botonInfo.addEventListener("click", async () => {
+    if (botonInfo.disabled) return; // Impide solicitudes simultáneas.
+    botonInfo.disabled = true;
     let data = null;
     let origen = "servidor";
 
@@ -34,6 +36,7 @@ botonInfo.addEventListener("click", async () => {
             if (!res.ok) throw new Error("HTTP " + res.status);
             data = await res.json();
         }
+        if (![data?.aprobados,data?.desaprobados].every(n => Number.isInteger(n) && n >= 0)) throw new Error("Datos inválidos");
     } catch (error) {
         // Si se abre con file:// o sin servidor local, activa respaldo offline educativo
         console.warn("Usando respaldo offline porque informacion.txt no es accesible vía HTTP:", error);
@@ -41,6 +44,7 @@ botonInfo.addEventListener("click", async () => {
         origen = "offline";
     }
 
+    botonInfo.disabled = false;
     aprobados.replaceChildren("Aprobados: ");
     const totalAprobados = document.createElement("b");
     totalAprobados.textContent = data.aprobados;

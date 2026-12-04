@@ -8,14 +8,14 @@
 <!-- CURSO_WEB_HTML_STRUCT v1 -->
 
 
-<html lang="es" data-academy-view="exercise-ui"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
+<html lang="es" data-academy-view="exercise-ui js-basic-practice js-feedback-practice"> <!-- Define el idioma principal del documento como español para accesibilidad y SEO. -->
 
 <head>
 <!-- Cabecera (head): metadatos, título y enlaces a CSS, JS o fuentes -->
 
     <!-- Codificación UTF-8 para soportar tildes, ñ y emojis -->
     <meta charset="UTF-8" /> <!-- Especifica la codificación de caracteres para evitar problemas con tildes y eñes. -->
-    <link rel="stylesheet" href="style.css" /> <!-- Enlaza el archivo CSS externo para aplicar estilos a la página. -->
+    <!-- Enlaza el archivo CSS externo para aplicar estilos a la página. -->
     <!-- Ajuste responsivo al ancho real del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Configura la vista para dispositivos móviles, asegurando responsividad. -->
     <title>16. Recuperación por Docente | JS Mid</title> <!-- Define el título que aparece en la pestaña del navegador. -->
@@ -51,16 +51,16 @@
 
     <div class="ask"> <!-- Sección para la pregunta o interacción inicial. -->
         <p>Realizaremos una tabla con los datos que nos estan pidiendo y la semana que le corresponde a cada alumno.</p>
-        <button class="aceptar" id="aceptar">👀 Solución</button>
+        <button type="button" class="btn aceptar" id="aceptar">👀 Solución</button>
     </div>
 
-    <div id="solucion" class="solucion">
+    <div id="solucion" class="solucion" hidden>
         <h2 id="sol-res">Materias a Recuperar y Tiempo de Recuperación</h2>
         <div class="grid-container">
         
         </div>
-        <div class="" style="display: none;" id="resultado"></div>
-        <button class="guardar" id="confirmar">✅ Confirmar</button>
+        <div class="" hidden id="resultado" role="status"></div>
+        <button type="button" class="btn guardar" id="confirmar">✅ Confirmar</button>
     </div>
 
     <script src="main.js"></script> <!-- Enlaza el archivo JavaScript externo para la lógica interactiva. -->

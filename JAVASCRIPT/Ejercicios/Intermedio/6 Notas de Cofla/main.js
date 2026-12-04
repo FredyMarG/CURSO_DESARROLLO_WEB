@@ -72,7 +72,7 @@ const obtenerMateria = (id) => {
 
         // Verificamos si la materia no existe (índice fuera de rango)
         if (materia == undefined) {
-            reject("La materia no existe");
+            reject(new Error("La materia no existe"));
         } else {
             // Emulamos tiempo de respuesta del servidor (entre 0 y 1400 milisegundos)
             setTimeout(() => {
@@ -132,12 +132,12 @@ button.addEventListener("click", async () => {
     cargandoMaterias = true;
     button.disabled = true;
 
-    solucion.style.visibility = "visible";
-    solucion.style.display = "block";
-    solucion.classList.add("mostrar");
+    solucion.hidden = false; // Muestra el panel común.
 
     try {
         await devolverMaterias();
+    } catch (error) {
+        materiasHTML.textContent = "No se pudieron consultar las notas: " + error.message;
     } finally {
         cargandoMaterias = false;
         button.disabled = false;

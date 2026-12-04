@@ -22,7 +22,7 @@ const nota2 = Math.floor(Math.random() * 10) + 1;
  * Muestra la sección de "solución" final en el documento.
  */
 btnAceptar.addEventListener("click", () => {
-    solucionSection.style.display = "block";
+    solucionSection.hidden = false;
 });
 
 /**
@@ -47,7 +47,7 @@ sendButton.addEventListener("click", () => {
         
         // 2. Validación de datos: Comprobamos que sea número en el rango [0, 10]
         if (raw === "" || Number.isNaN(prevRes) || prevRes < 0 || prevRes > 10) {
-            throw "La nota debe ser un número entre 0 y 10";
+            throw new Error("La nota debe ser un número entre 0 y 10");
         }
 
         // 3. Procesamiento: Cálculo del promedio aritmético simple
@@ -63,8 +63,8 @@ sendButton.addEventListener("click", () => {
     } catch (error) {
         // Manejo de excepciones: Captura errores de validación y los muestra al usuario
         resultado = "Error";
-        mensaje = error;
-        abrirModal(resultado, mensaje, 0, 0);
+        mensaje = error.message;
+        abrirModal(resultado, mensaje, null, null);
     }
 });
 
@@ -77,9 +77,10 @@ sendButton.addEventListener("click", () => {
 const definirMensaje = (pr) => {
     let resultado;
     switch (Math.round(pr)) {
+        case 0:  resultado = "Sin logro suficiente"; break;
         case 1:  resultado = "Muy deficiente"; break;
-        case 2:  resultado = "Eres muy malo en la materia"; break;
-        case 3:  resultado = "No sabes casi nada"; break;
+        case 2:  resultado = "Necesita refuerzo"; break;
+        case 3:  resultado = "Comprensión inicial"; break;
         case 4:  resultado = "Muy mal"; break;
         case 5:  resultado = "Mal"; break;
         case 6:  resultado = "Regular"; break;
@@ -123,8 +124,8 @@ const abrirModal = (res, msg, prevRes, promedio) => {
     // Actualización de texto en la vista
     document.querySelector(".primera").textContent = `Nota 1: ${nota1}`;
     document.querySelector(".segunda").textContent = `Nota 2: ${nota2}`;
-    document.querySelector(".tercera").textContent = `Nota 3: ${prevRes}`;
-    document.querySelector(".promedio").textContent = `Promedio: ${promedio.toFixed(2)}`;
+    document.querySelector(".tercera").textContent = prevRes === null ? "" : `Nota 3: ${prevRes}`;
+    document.querySelector(".promedio").textContent = promedio === null ? "" : `Promedio: ${promedio.toFixed(2)}`;
     
     const resElement = document.querySelector(".resultado");
     const msgElement = document.querySelector(".mensaje");
@@ -148,7 +149,7 @@ const abrirModal = (res, msg, prevRes, promedio) => {
     }
 
     // Activa la visualización del modal
-    modal.style.display = "flex";
+    if (!modal.open) modal.showModal(); // Diálogo nativo con gestión de foco.
 };
 
 /**
@@ -158,6 +159,6 @@ const abrirModal = (res, msg, prevRes, promedio) => {
  */
 modal.addEventListener("click", (e) => {
     if (e.target === modal || e.target.classList.contains("modal__close-button")) {
-        modal.style.display = "none";
+        modal.close();
     }
 });
