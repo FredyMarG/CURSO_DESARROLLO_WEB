@@ -7608,8 +7608,8 @@
     }
 
     /* Tarjeta interactiva completa dentro de cada celda de cuadrícula. */
-    :is(.hc-portal-main, .academy-portal-main) .course-module-grid li a:where(&, & *),
-    :is(.hc-portal-main, .academy-portal-main) .course-module-grid li article:is(.hc-planned-card, .academy-planned-card):where(&, & *) {
+    :is(.hc-portal-main, .academy-portal-main) .course-module-grid li > a:where(&, & *),
+    :is(.hc-portal-main, .academy-portal-main) .course-module-grid li > article:is(.hc-planned-card, .academy-planned-card):where(&, & *) {
         display: grid; /* Organiza cabecera, descripción y pie manteniendo alturas iguales en la fila. */
         grid-template-rows: auto 1fr auto; /* La descripción absorbe el espacio sobrante. */
         gap: 10px; /* Separación vertical uniforme. */
@@ -12104,20 +12104,23 @@ html:root:root body .course-module-grid > li > .academy-project-actions {
     margin: auto 0 0; /* Mantiene las acciones al pie de todas las fichas. */
 }
 html:root:root body .course-module-grid > li > .academy-project-actions > .academy-pill-btn {
-    flex: 1 1 0; /* Distribuye equitativamente el espacio entre las acciones. */
+    flex: 1 1 auto; /* Distribuye equitativamente el espacio entre las acciones. */
     display: inline-flex; /* Alinea icono SVG sólido y etiqueta en una fila centrada. */
+    flex-direction: row; /* Mantiene icono a la izquierda y texto a la derecha. */
     align-items: center; /* Centra verticalmente icono y texto. */
     justify-content: center; /* Centra el contenido dentro del botón. */
-    gap: 8px; /* Separa el icono SVG del texto. */
+    gap: 6px; /* Separa el icono SVG del texto. */
+    height: auto; /* Evita heredar altura de tarjeta. */
     min-width: min(100%, 88px); /* Mantiene una anchura útil y admite filas adicionales. */
-    min-height: 44px; /* Proporciona una superficie táctil uniforme. */
-    padding: 9px 10px; /* Ajusta el relleno al ancho de la tarjeta. */
+    min-height: 40px; /* Proporciona una superficie táctil compacta y uniforme. */
+    padding: 8px 12px; /* Relleno horizontal y vertical proporcionado tipo píldora. */
     border: 1px solid color-mix(in srgb, var(--tech-accent, #f97316) 28%, rgba(255, 255, 255, 0.14)); /* Borde uniforme de 1 px con acento sutil. */
+    border-radius: 10px; /* Esquinas redondeadas de píldora. */
     background: rgba(15, 23, 42, 0.72); /* Fondo oscuro sutil compartido. */
-    text-align: center; /* Centra las etiquetas cortas o de varias líneas. */
+    text-align: center; /* Centra las etiquetas cortas. */
     text-decoration: none; /* Evita subrayados en enlaces de acción. */
-    white-space: normal; /* Permite envolver el texto en lugar de recortarlo. */
-    overflow-wrap: anywhere; /* Evita desbordamientos en tarjetas estrechas. */
+    white-space: nowrap; /* Mantiene la píldora en una sola línea limpia. */
+    overflow-wrap: normal; /* Evita cortes raros por palabra. */
     transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease; /* Transición suave para hover y foco. */
 }
 html:root:root body .course-module-grid > li > .academy-project-actions > .academy-pill-btn:hover {
