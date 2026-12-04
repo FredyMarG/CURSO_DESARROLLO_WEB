@@ -502,7 +502,10 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
         ['03-cascada-y-herencia', '.panel { color: #075985; } p { color: #334155; } .mensaje { color: #991b1b; }']
       ];
       for (const [route, solution] of cssCases) {
-        await go('CSS/Ejercicios/Fundamentos/' + route + '/index.html');
+        // El editor usa una vista previa iframe; esperar load de todos los descendientes puede bloquearse.
+        // Espera el documento correcto y los controles reales montados; conserva todas las pruebas del corrector.
+        await go('CSS/Ejercicios/Fundamentos/' + route + '/index.html',
+          doc => Boolean(doc.querySelector('[data-css-editor]') && doc.querySelector('[data-css-run]') && doc.querySelector('.academy-hud')));
         const editor = page().querySelector('[data-css-editor]');
         const feedback = page().querySelector('[data-css-feedback]');
         check('CSS: ejercicio registrado y navegación ' + route, !!editor && !!page().querySelector('.academy-hud'));
