@@ -124,7 +124,10 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
         by('pSku').value='CI-001';by('pName').value='Prueba CI';by('pPrice').value='10';by('pStock').value='2';submit('invForm');
         ok(by('invList').textContent.includes('CI-001'),'Registro de inventario');
       }else if(name==='Notes Workspace'){
-        by('btnNewNote').click();await waitFor('Nueva nota',()=>by('noteStatus').textContent.includes('creada'));ok(by('notesList').children.length>0,'Nota no creada');
+        await waitFor('IndexedDB inicializado',()=>by('notesList').children.length>0 && by('noteTitle').value.length>0);
+        by('btnNewNote').click();
+        await waitFor('Nueva nota visible',()=>by('noteStatus').textContent.includes('creada') && [...by('notesList').querySelectorAll('.note-item')].some(note=>note.textContent.includes('Nueva nota')));
+        ok(by('noteTitle').value==='Nueva nota','Nota no seleccionada');
       }else if(name==='Object-Oriented RPG'){
         by('btnReset').click();ok(by('heroStats').textContent.includes('HP:') && by('enemyStats').textContent.includes('HP:'),'Reinicio de combate');
       }else if(name==='Offline Productivity PWA'){
