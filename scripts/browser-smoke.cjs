@@ -662,6 +662,22 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
     check('Práctica temporal: regresa al índice y conserva el progreso de los cursos',
       currentPath().endsWith('/course.html') &&
       JSON.stringify(browser().localStorage) === storageBeforePractice);
+    // Comprueba el mismo contrato de botones e iconos en los cinco centros.
+    for (const course of ['GIT y GITHUB','HTML','CSS','JAVASCRIPT','NODE']) {
+      await go(course+'/Laboratorios/index.html',doc=>!!doc.querySelector('[data-academy-lab-index][data-mounted="true"]'));
+      const menu=page().querySelector('[data-academy-lab-nav]');
+      const expected=['/index.html','/'+course+'/index.html','/'+course+'/Documentacion/index.html','/'+course+'/Ejercicios/index.html','/'+course+'/Evaluaciones/index.html','/'+course+'/Laboratorios/index.html','/'+course+'/Proyectos/index.html'];
+      await waitFor('Iconos incompletos del centro '+course,()=>[...menu.querySelectorAll('a')].every(link=>link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')));
+      const buttons=[...menu.querySelectorAll('a')];
+      check('Centro '+course+': siete destinos e iconos locales',buttons.length===expected.length && buttons.every((link,i)=>linkPath(link)==='/curso'+expected[i] && !!link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')));
+      check('Centro '+course+': nombres pedagógicos en vez de códigos',!(/\bM\d{2}\b/).test(page().querySelector('[data-academy-lab-index]').textContent));
+    }
+    for(const route of ['Ejercicios/Fundamentos/01-primer-programa/index.html','Evaluaciones/fundamentos.html','Laboratorios/Fundamentos/01-entorno-y-cli/index.html']) {
+      await go('NODE/'+route,doc=>!!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]') && !!doc.querySelector('.academy-hud'));
+      const menu=page().querySelector('[data-academy-practice-nav]');
+      await waitFor('Iconos Node incompletos',()=>[...menu.querySelectorAll('a')].every(link=>link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')));
+      check('Node: botones superiores y HUD compartidos '+route,menu.querySelectorAll('a').length>=7 && page().querySelectorAll('.academy-hud').length===1);
+    }
     if (compareCss) await compareStyles();
     }
     await pending(100);
