@@ -1,5 +1,27 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-VISUAL-COMPARE-5TECH — Comparación visual exhaustiva de las 5 tecnologías (referencia: HTML)
+
+**Rol:** IA auditora y ejecutora. **Base:** `dd4206f6` (`main` sincronizado; `CI #831` `completed / success` y `Despliegue #597` `completed / success`). **Alcance:** `55` vistas equivalentes (`11` tipos × `5` cursos) inspeccionadas en Google Chrome headless vía CDP en las `8` resoluciones (`320`, `375`, `390`, `768`, `1024`, `1366`, `1440`, `1920` px), con `0` desbordamientos horizontales y `0` errores `404` de red. Capturas comparativas guardadas en el directorio de trabajo de la sesión (`scratch/screenshots/{tech}-{kind}.png`).
+
+### Vistas 100 % homologadas en los 5 cursos (a `1366` px y `320`–`1920` px)
+- **Documentación (`*/Documentacion/index.html`):** `view=documentation`, `mainW=762`, `h1=27.2px`, `font=Outfit`, `ov=[]`, `net404=0`.
+- **Índices de ejercicios (`*/Ejercicios/index.html`):** `view=exercise-index`, `mainW=1220`, `h1=48px`, `topH=76(7)`, `font=Outfit`, `ov=[]`.
+- **Índices de evaluaciones (`*/Evaluaciones/index.html`):** `view=assessment-compact`, `mainW=1220`, `h1=48px`, `topH=76(7)`, `font=Outfit`, `ov=[]`.
+- **Centros de laboratorios (`*/Laboratorios/index.html`):** `view=project-index laboratories`, `mainW=1220`, `h1=48px`, `topH=76(7)`, `font=Outfit`, `ov=[]`.
+- **Exhibiciones de proyectos (`*/Proyectos/index.html`):** `view=project-index`, `mainW=1220`, `h1=48px`, `topH=76(7)`, `hudH=56`, `ov=[]`.
+- **Laboratorios individuales (`Lab 01`):** `view=ejercicio-template`, `mainW=1220`, `h1=36px`, `topH=84(8)`, `hudH=56`, `cardR=20px`, `ov=[]`.
+
+### Diferencias reproducibles detectadas respecto a HTML (referencia)
+
+| ID | Vista | Tecnología(s) | Ruta(s) | Propiedades medidas vs HTML | Archivo(s) responsable(s) |
+| --- | --- | --- | --- | --- | --- |
+| `VIS-01` | Portada de curso (`course-index`) | `NODE`, `GIT`, `JS` | `NODE/index.html`, `GIT y GITHUB/index.html`, `JAVASCRIPT/index.html` | HTML: `topH=76(7)`, `hasResume=true`, `details=4`. Node: `topH=41(7)` (badge corto no envuelve a 2 filas). Git: `hasResume=false` (sin enlace de reanudación `#courseResumeLink`). JS y Node: `details=0`. | `NODE/index.html`, `GIT y GITHUB/index.html`, `JAVASCRIPT/index.html`, `RESOURCES COURSE/js/academy.js` |
+| `VIS-02` | Módulos (`module`) | `JS`, `NODE`, `GIT` | `JAVASCRIPT/Fundamentos/01. Variables/index.html`, `NODE/Fundamentos/01. Introduccion/index.html`, `GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html` | HTML: `view=modulo-template`, `ta=true`, `if=true`, `details=2`. Git usa `view=module-01` (`details=8`). JS M01 carece de mini-laboratorio (`ta=false`, `if=false`, `cardR=20px`) y JS/Node M01 tienen `details=0` (sin guía plegable inicial). | `JAVASCRIPT/Fundamentos/01. Variables/index.html`, `NODE/Fundamentos/01. Introduccion/index.html`, `GIT y GITHUB/Fundamentos/01-introduccion-y-configuracion/index.html` |
+| `VIS-03` | Ejercicios (`exercise`) | `GIT`, `JS` | `GIT y GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html`, `JAVASCRIPT/Ejercicios/Fundamentos/1 Helados y Precios/index.html` | HTML: `view=ejercicio-template`, `mainW=1220`, `topH=84(8)`, `cardR=20px`, `details=4`. Git: `view=practice`, `topH=38(8)` (cabecera compacta sin segunda fila de píldoras). JS: carece de `<main>` (`mainW=0`), `cardR=null` y `details=0` (sin pistas de 4 niveles). | `GIT y GITHUB/Ejercicios/Fundamentos/01-configuracion-de-git/index.html`, `JAVASCRIPT/Ejercicios/Fundamentos/1 Helados y Precios/index.html`, `RESOURCES COURSE/css/academy.css` |
+| `VIS-04` | Evaluaciones (`assessment`) | `GIT` (y estructura de cabecera) | `GIT y GITHUB/Evaluaciones/fundamentos.html` | HTML/CSS/Node: `topH=178(10–11)` (`course-surface` + `academy-topbar` + `academy-hero`), `cardR=20px`. Git: `topH=86(9)` (usa `.academy-practice-header` en lugar de `.course-surface` + `.academy-topbar`). JS: `topH=171(9)` y `view="assessment ejercicio-template"`. | `GIT y GITHUB/Evaluaciones/fundamentos.html`, `JAVASCRIPT/Evaluaciones/fundamentos.html`, `RESOURCES COURSE/css/academy.css` |
+| `VIS-05` | Proyectos individuales (`project`) | `GIT`, `CSS`, `JS`, `NODE` | `GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html`, `CSS/Proyectos/ACCORDION MENU/SUMMARY-DETAILS/index.html`, `JAVASCRIPT/Proyectos/Calculator Pro/index.html`, `NODE/Proyectos/Tareas/public/index.html` | HTML: `view=ejercicio-template`, `mainW=1220`, `h1=36px`, `topH=84(8)`, `hudH=56`, `cardR=20px`, `css=["academy.css"]`. Git: `view=practice`, `h1=37.6px`, `topH=99(8)`, `cardR=16px`. CSS: `view=practice`, `topH=38(4)` (solo 4 enlaces), carga `style.css` local y `<textarea>` con fondo blanco `rgb(255, 255, 255)`. JS: `mainW=820`, `h1=32px`, `cardR=16px`, `details=0`. Node (`Tareas/public/index.html`): app autónoma (`view=null`, `mainW=0`, `h1=23.2px`, `topH=0`, `hudH=0`, carga Google Fonts `css2` + `styles.css`). | `CSS/Proyectos/ACCORDION MENU/SUMMARY-DETAILS/style.css`, `JAVASCRIPT/Proyectos/Calculator Pro/index.html`, `GIT y GITHUB/Proyectos/Fundamentos/01-repositorio-personal/index.html`, `NODE/Proyectos/Tareas/public/index.html`, `RESOURCES COURSE/css/academy.css` |
+
 ## H-20261204-HTML-FUND-PAGES — Cierre de HTML Fundamentos (M01–M05), Pages JS/Node y botones a 320–375 px
 
 **Rol:** IA auditora y ejecutora. **Base:** `b1cda6a2d2f78dcb03cd2bdaf8c73cb2765da774` (`CI #821` con `3/3` trabajos en `success`: `browser`, `frontend (ubuntu-latest)` y `frontend (windows-latest)`; despliegue `#587` `success`).
