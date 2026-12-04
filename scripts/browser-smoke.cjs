@@ -688,6 +688,13 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       check('Guía inicial común: '+item.href,
         !!guide && guide.tagName==='DETAILS' && !!guide.querySelector('summary') &&
         guide.querySelectorAll('p').length>=2);
+      const slides=page().querySelectorAll('.jr-doc-slide');
+      if (slides.length) {
+        const indexButton=[...page().querySelectorAll('.jr-slides-bar button')].find(button=>button.textContent.trim()==='Índice de diapositivas');
+        const dialog=page().querySelector('dialog.jr-slide-index');
+        check('Índice de diapositivas compartido: '+item.href,
+          !!indexButton && !!dialog && dialog.querySelectorAll('ol > li > button').length===slides.length);
+      }
       const grid=page().querySelector('.jr-main-grid');
       const quizCards=[...grid?.querySelectorAll(':scope > .jr-card') || []].filter(card=>card.querySelector('.quiz-container,.quiz-box'));
       if (item.href.includes('Service Workers/')) check('Service Workers: autoevaluación registrada',quizCards.length>0);
@@ -734,6 +741,13 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       const buttons=[...menu.querySelectorAll('a')];
       check('Centro '+course+': siete destinos e iconos locales',buttons.length===expected.length && buttons.every((link,i)=>linkPath(link)==='/curso'+expected[i] && !!link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')));
       check('Centro '+course+': nombres pedagógicos en vez de códigos',!(/\bM\d{2}\b/).test(page().querySelector('[data-academy-lab-index]').textContent));
+    }
+    for(const course of ['CSS','NODE']) {
+      const route=course==='CSS'?'Ejercicios/Fundamentos/01-primera-hoja-de-estilos/index.html':'Ejercicios/Fundamentos/01-primer-programa/index.html';
+      await go(course+'/'+route,doc=>!!doc.querySelector('.academy-hud'));
+      const hud=page().querySelector('.academy-hud');
+      check('HUD '+course+': acceso al índice de proyectos',
+        [...hud.querySelectorAll('a')].some(link=>link.textContent.trim()==='Índice de proyectos' && linkPath(link)==='/curso/'+course+'/Proyectos/index.html'));
     }
     for(const route of ['Ejercicios/Fundamentos/01-primer-programa/index.html','Evaluaciones/fundamentos.html','Laboratorios/Fundamentos/01-entorno-y-cli/index.html']) {
       await go('NODE/'+route,doc=>!!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]') && !!doc.querySelector('.academy-hud'));
