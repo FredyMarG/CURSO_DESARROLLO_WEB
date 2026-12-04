@@ -521,6 +521,24 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const stage = htmlSection === HTML_HUD_SEQUENCES['Proyectos/'] || currentRoute.startsWith('Proyectos/') ? 'nextCourse' : currentRoute.startsWith('Laboratorios/') ? 'projects' : 'laboratories'; // Conecta las etapas sin saltos.
     const next = idx < sequence.length - 1 ? sequence[idx + 1] : (Array.isArray(window.ACADEMY_HUD_SEQUENCE) ? null : window.ACADEMY_PORTAL_REGISTRY?.stageRoute(courseId, stage)); // Usa únicamente destinos registrados.
 
+    // Los proyectos CSS registrados conservan sus recursos de demostración y delegan los destinos comunes.
+    if (courseId === "css" && currentRoute.startsWith("Proyectos/") && !document.querySelector("[data-academy-practice-nav]")) {
+        const menu = document.querySelector("header .academy-practice-menu"); // Recupera la barra histórica del proyecto.
+        if (menu) {
+            const common = new Set([repoPrefix + "index.html", ...["index.html", "Documentacion/index.html", "Ejercicios/index.html", "Evaluaciones/index.html", "Laboratorios/index.html", "Proyectos/index.html"].map(route => coursePrefix + route)].map(route => new URL(route, location.href).pathname)); // Distingue rutas comunes de recursos específicos.
+            const resources = [...menu.querySelectorAll("a")].filter(link => !common.has(new URL(link.href).pathname)); // Preserva código comentado, guías y otras acciones propias.
+            if (resources.length) {
+                const group = document.createElement("div"); // Separa los recursos de la navegación general.
+                group.className = "academy-project-actions"; // Usa el componente compartido.
+                group.setAttribute("role", "group"); group.setAttribute("aria-label", "Recursos del proyecto");
+                group.append(...resources); // Conserva los enlaces originales.
+                menu.parentElement.appendChild(group);
+            }
+            menu.replaceChildren(); // Evita duplicar los destinos comunes.
+            menu.dataset.academyPracticeNav = ""; // Activa el montaje de los siete destinos universales.
+        }
+    }
+
     // Las fichas JavaScript comparten las reglas de navegación de las prácticas HTML/CSS.
     if (courseId === "js") {
         body.dataset.courseRoute = currentRoute; // Declara la ruta resuelta para estilos y diagnósticos.
