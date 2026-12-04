@@ -2,31 +2,37 @@
 
 ## H-20261204-VISUAL-COMPARE-5TECH-ALL — Auditoría completa de las 339 rutas registradas (5 tecnologías)
 
-**Rol:** IA auditora. **Base:** `c738a3b6` (`main` sincronizado con las correcciones de ChatGPT: `321ad205`, `42a818ec`, `704ae3c6`, `76bdc919`, `0eb1260a`, `c738a3b6`). **Referencias:** HTML (`55` rutas) y Git y GitHub (`85` rutas). **Cobertura total:** `339` rutas `.html` (`55` HTML, `85` Git, `57` CSS, `116` JS, `26` Node) inspeccionadas en Chrome headless a `1366` px y `320` px (`0` errores `404` y `0` excepciones de consola en las `339` rutas).
+**Rol:** IA auditora. **Base:** `d9182490` (incluye `b5f363df` con `CI #841` `completed / success` y `Despliegue #607` `completed / success`, además de `f8ad60b7`, `b3bb4739`, `c656d9c5` y `d9182490`). **Referencias:** HTML (`55` rutas) y Git y GitHub (`85` rutas). **Cobertura total:** `339` rutas `.html` (`55` HTML, `85` Git, `57` CSS, `116` JS, `26` Node) inspeccionadas en Chrome headless en las **`8` resoluciones (`320`, `375`, `390`, `768`, `1024`, `1366`, `1440`, `1920` px; `2.712` comprobaciones de viewport)**, con `0` errores `404` y `0` excepciones de consola.
 
-### Verificación de correcciones recientes de ChatGPT
-- **Portadas de curso (`*/index.html`):** `0` desbordamientos, `academy.css` cargado en las `5`, diagnóstico y niveles homologados.
-- **Proyectos CSS (`57` rutas) y prácticas JS (`116` rutas):** `0` rutas sin `academy.css`, `0` rutas sin barra superior y `0` rutas sin HUD inferior en ejercicios/evaluaciones/laboratorios/proyectos (excepto `NODE/Proyectos/Tareas/public/index.html`, app backend autónoma).
+### Verificación de correcciones recientes de ChatGPT (`b5f363df`..`d9182490`)
+- **Guía inicial compartida (`.course-learning-guide`) en los `126` módulos:** `126/126` aprobados (`57/57` JS, `17/17` Node.js, `24/24` CSS, `13/13` Git y `15/15` HTML; guías originales de HTML, Git y CSS intactas).
+- **Portadas de curso (`*/index.html`):** `0` desbordamientos en las `8` resoluciones, `academy.css` cargado en las `5`, diagnóstico y niveles homologados.
+- **Proyectos CSS (`57` rutas) y prácticas JS (`116` rutas):** `0` rutas sin `academy.css`, `0` rutas sin barra superior y `0` rutas sin HUD inferior en ejercicios/evaluaciones/laboratorios/proyectos (salvo `NODE/Proyectos/Tareas/public/index.html`, app backend autónoma de `src/server.js`).
+- **Comprobación `339` rutas × `8` resoluciones:** `331/339` rutas presentan `0` desbordamiento horizontal en todos los anchos (`0` desbordamientos en `HTML`, `GIT y GITHUB` y `NODE`, y `0` en `768`–`1920` px en todo el repositorio).
 
-### Diferencias concretas y causas por tecnología (frente a HTML y Git/GitHub)
+### Diagnóstico exacto de los 8 desbordamientos móviles (`320`–`390` px)
 
-1. **Desbordamiento horizontal a `320` px (`8` rutas; `0` a `1366` px):**
-   - **CSS (`4`):** `CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html` (`+16` px), `CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html` (`+3` px), `CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html` (`+3` px), `CSS/Proyectos/CHATBOX/index.html` (`+2` px). **Causa:** contenedores o demostraciones internas sin `min-width: 0` / `max-width: 100%` en `320` px.
-   - **JS (`4`):** `JAVASCRIPT/Ejercicios/Avanzado/IndexedDB/index.html` (`+58` px), `JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/index.html` (`+44` px), `JAVASCRIPT/Ejercicios/Avanzado/Reloj/index.html` (`+10` px), `JAVASCRIPT/Proyectos/Offline Productivity PWA/index.html` (`+24` px). **Causa:** paneles/tablas/botones de ejercicios históricos que exceden `320` px.
-2. **`<textarea>` con fondo blanco `rgb(255, 255, 255)` (`21` rutas):**
-   - **JS (`11` módulos Avanzado, ej. `01. Modo Estricto`..`13. Drag & Drop`):** los `<textarea>` del editor/ejemplo heredan el fondo blanco por defecto del navegador al no coincidir con `.lab-editor` / `textarea[data-html-editor]`.
-   - **CSS (`9` rutas: `Tarjeta de presentacion`, `Holi Grail` y `7` proyectos como `SUMMARY-DETAILS`, `CHATBOX`, `DIVS`, `PRICING CARDS`, `SIDEBAR MENU`, `FLIPPER CARD`):** distinguir los `<textarea>` pertenecientes a demostraciones educativas (ej. formularios de ejemplo) de los editores de práctica.
-   - **Git (`1`):** `GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html` (campo `<textarea>` sin fondo oscuro del tema).
-3. **Guía desplegable inicial en presentaciones (`.course-learning-guide`):**
-   - Presente en `100 %` de HTML (`15/15`), Git (`13/13`) y CSS canónico (`24/24`).
-   - **Ausente (`0 %`)** en JavaScript (`57/57` módulos) y Node.js (`17/17` módulos).
-4. **Pistas y soluciones plegables (`<details>`) en ejercicios:**
-   - Presente en `100 %` de HTML, Git y Node.js.
-   - **Ausente** en `7` ejercicios históricos de CSS (`04. Box Model`, `05. Position`, `01. Reto Flexbox y Grid`, `08. Responsive Media y Clamp`, `06. Variables CSS`, `07. Transiciones`, `09. Container Queries`) y `30` ejercicios históricos de JavaScript (`1 Helados y Precios`..`8 Materias y Profesores`, etc.).
-5. **Landmark `<main>` faltante en `9` ejercicios históricos de JS:**
-   - `4 Calculadora Básica`, `7 Calculadora Avanzada`, `6 Metodos de Arrays`, `7 Delegacion de Eventos`, `8 Fetch`, `Drag & Drop File Reader`, `IndexedDB`, `Reloj`, etc. (`0` faltantes en HTML, Git, CSS).
-6. **App autónoma Node.js (`NODE/Proyectos/Tareas/public/index.html`):**
-   - Carece de `academy.css`, `<main>`, barra superior y HUD porque es la interfaz web servida por `src/server.js` (distinta de las fichas envolventes de la academia).
+| Tecnología | Ruta | Anchos afectados | Elemento DOM y propiedades CSS responsables |
+| --- | --- | --- | --- |
+| CSS | `CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html` | `320` (`+16`) | `DIV.box` (`right: 336`, `w: 111`, `min-width: auto`, `max-width: none`) dentro de la vista previa. |
+| CSS | `CSS/Ejercicios/Intermedio/08. Responsive Media y Clamp/index.html` | `320`, `375`, `390` (`+3`) | `DIV#vpFrame.vp-frame` (`w: 290`, `right: 323`, `max-width: 100%` con borde/relleno). |
+| CSS | `CSS/Ejercicios/Avanzado/09. Container Queries y Selector Has/index.html` | `320`, `375`, `390` (`+3`) | `DIV#demoBox.demo-container` (`w: 290`, `right: 323`, `max-width: 100%`). |
+| CSS | `CSS/Proyectos/CHATBOX/index.html` | `320`, `375`, `390` (`+2`) | `ASIDE.chat-contacts` (`right: 322`, `min-width: auto`) y `LI.contact-item` (`right: 394` / `568`, `display: flex`) dentro de la demostración educativa sin `overflow-x: auto` / `min-width: 0`. |
+| JS | `JAVASCRIPT/Ejercicios/Avanzado/IndexedDB/index.html` | `320` (`+58`), `375` (`+3`) | `BUTTON#add` (`right: 378`, `w: 88`, `min-width: auto`) en fila sin `flex-wrap`. |
+| JS | `JAVASCRIPT/Ejercicios/Avanzado/Intersection Objects Lazyload/index.html` | `320` (`+43`) | `INPUT.enviar` (`right: 364`, `w: 95`, `min-width: 95px`, `white-space: pre`). |
+| JS | `JAVASCRIPT/Ejercicios/Avanzado/Reloj/index.html` | `320` (`+10`) | `DIV.contenedor-app` (`right: 330`, `w: 340`, `max-width: none`, `display: flex`). |
+| JS | `JAVASCRIPT/Proyectos/Offline Productivity PWA/index.html` | `320` (`+24`) | `SECTION.card` (`right: 344`, `w: 328`, `min-width: auto`, `max-width: none`). |
+
+### Diagnóstico exacto de los campos `<textarea>` con fondo blanco (`rgb(255, 255, 255)`)
+Todos los casos detectados pertenecen a **componentes de la academia** (editores de código y notas de práctica), **no** a demostraciones educativas:
+- **Git (`1`):** `GIT y GITHUB/Ejercicios/Fundamentos/03-simulador-terminal-git/index.html` → `textarea#fileEditor.git-max-w-full` dentro de `.card` (editor de archivos del simulador).
+- **CSS (`9`):** `textarea#card-evidence` (`CSS/Fundamentos/11. Ejercicios/Tarjeta de presentacion/index.html`), `textarea#accordion-notes` (`ACCORDION MENU/SUMMARY-DETAILS` y `DIVS`), `textarea#project-notes` (`Holi Grail`, `CHATBOX`, `PRICING CARDS`, `SIDEBAR MENU`, `FLIPPER CARD`, `ONE VIEW PAGE`).
+- **JS (`11` módulos Avanzado):** `textarea#liveCodeEditor` dentro de `.textarea-container` / `.jr-card.full-span` (`01. Modo Estricto`, `02. Operador Ternario`, `03. Funciones Flecha`, `04. Prototipos`, `06. Objeto Date`, `11. Historial`, `12. Geolocalization`, `13. Drag & Drop`, `14. File Reader`, `16. Local Storage`, `20. APIs`).
+
+### Otros pendientes de homologación de componentes (sin cambios respecto al corte anterior)
+- **Pistas y soluciones plegables (`<details>`):** ausentes en `7` ejercicios históricos de CSS y `30` ejercicios históricos de JS.
+- **Landmark `<main>`:** ausente en `9` ejercicios históricos de JS (`4 Calculadora Básica`, `7 Calculadora Avanzada`, `6 Metodos de Arrays`, `7 Delegacion de Eventos`, `8 Fetch`, `Drag & Drop File Reader`, `IndexedDB`, `Reloj`, etc.).
+- **App autónoma Node.js (`NODE/Proyectos/Tareas/public/index.html`):** interfaz web propia de `src/server.js` (sin `academy.css` ni HUD).
 
 ## H-20261204-VISUAL-COMPARE-5TECH — Comparación visual exhaustiva de las 5 tecnologías (referencia: HTML)
 
