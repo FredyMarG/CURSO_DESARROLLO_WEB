@@ -677,6 +677,18 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           linkPath(menu.querySelector('[aria-current="page"]'))==='/curso/'+course+'/'+section);
       }
     }
+    // Cada presentación registrada debe exponer su guía inicial en la plantilla común.
+    await go('index.html');
+    const registeredGuides = browser().ACADEMY_PORTAL_REGISTRY.resources
+      .filter(item=>item.kind==='module' && ['git','html','css','js','node'].includes(item.courseId))
+      .map(item=>({href:item.href,title:item.title}));
+    for (const item of registeredGuides) {
+      await go(item.href,doc=>!!doc.querySelector('.jr-hero'));
+      const guide=page().querySelector('.jr-hero .course-learning-guide');
+      check('Guía inicial común: '+item.href,
+        !!guide && guide.tagName==='DETAILS' && !!guide.querySelector('summary') &&
+        guide.querySelectorAll('p').length>=2);
+    }
     // Contrato de portada basado en HTML y Git: diagnóstico, niveles y acceso a evaluación.
     for (const course of ['GIT y GITHUB','HTML','CSS','JAVASCRIPT','NODE']) {
       await go(course+'/index.html');
