@@ -1,0 +1,27 @@
+{
+  "projectId": "node-proyecto-01",
+  "title": "01. Gestor de tareas",
+  "level": "Avanzado",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "API REST nativa con node:http (GET, POST, PATCH, DELETE) y códigos HTTP correctos",
+      "weight": 30
+    },
+    {
+      "id": "c2",
+      "description": "Persistencia real en data/tareas.json y bitácora en data/eventos.ndjson",
+      "weight": 30
+    },
+    {
+      "id": "c3",
+      "description": "Desacoplamiento mediante EventEmitter y pruebas automatizadas con node:test",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Interfaz web adaptable, accesible y con degradación clara sin servidor activo",
+      "weight": 20
+    }
+  ]
+}

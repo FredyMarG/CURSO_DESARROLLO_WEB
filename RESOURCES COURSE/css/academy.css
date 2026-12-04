@@ -7278,8 +7278,18 @@
         resize: vertical; /* Permite ampliar el editor sin forzar un ancho mayor al panel. */
     }
 
+    :is(.academy-card-panel, .hc-split, .lab-split):where(&, & *),
+    :is(.academy-card-panel, .hc-split, .lab-split) > *:where(&, & *) {
+        min-width: 0; /* Permite que editores e iframes encojan dentro de rejillas a 320 px. */
+        max-width: 100%; /* Evita desbordamientos horizontales en pantallas estrechas. */
+    }
+
     iframe[data-html-frame]:where(&, & *) {
+        display: block; /* Evita espacio en línea y respeta el ancho del contenedor. */
         width: 100%; /* La vista previa se ajusta a la columna. */
+        max-width: 100%; /* Impide que el marco desborde pantallas de 320 px. */
+        min-width: 0; /* Permite encoger dentro de rejillas y paneles flexibles. */
+        box-sizing: border-box; /* Incluye el borde de 1 px dentro del 100 % de ancho. */
         min-height: 150px; /* Reserva espacio para inspeccionar el resultado inicial. */
         background: #fff; /* Mantiene la superficie de la vista previa del ejemplo. */
         border: 1px solid var(--hc-line); /* Usa el borde temático del panel. */
@@ -11637,17 +11647,17 @@
         backdrop-filter: blur(12px); /* Mantiene el efecto cristal coherente con las demás tarjetas. */
     }
     body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > nav:is(.git-exercise-menu, .academy-practice-menu):where(&, & *) {
-        grid-column: 2; /* Ubica la barra de botones en la columna derecha del banner. */
-        grid-row: 1; /* Coloca los botones en la fila superior junto a la insignia. */
-        justify-self: end; /* Alinea los botones de navegación al borde derecho del banner. */
-        justify-content: flex-end; /* Mantiene los enlaces pegados a la derecha cuando hay varias líneas. */
+        grid-column: 1 / -1; /* Ocupa todo el ancho superior para mantener una sola fila en escritorio como en HTML. */
+        grid-row: 1; /* Ubica la botonera en la primera fila sin competir con la insignia. */
+        justify-self: stretch; /* Extiende la barra de extremo a extremo del encabezado. */
+        justify-content: flex-start; /* Alinea los botones de navegación de forma uniforme. */
         margin: 0; /* Evita márgenes externos dentro del banner. */
         padding: 0; /* Elimina el relleno inferior heredado del menú independiente. */
         border: 0; /* Retira la línea divisoria porque el banner ya delimita el bloque. */
     }
     body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > :is(.git-exercise-badge, .academy-exercise-badge):where(&, & *) {
-        grid-column: 1; /* Ubica la insignia identificativa en la esquina superior izquierda. */
-        grid-row: 1; /* Comparte la fila superior con los botones de navegación. */
+        grid-column: 1 / -1; /* Ubica la insignia debajo de la barra superior, igual que en HTML. */
+        grid-row: 2; /* Comparte la jerarquía visual de la plantilla de referencia. */
         justify-self: start; /* Ajusta la cápsula exactamente a su contenido sin estirarla. */
         margin: 0; /* El espaciado respecto al título lo controla el gap del grid. */
         vertical-align: top; /* Evita diferencias por el descenso de la línea base. */
@@ -11655,6 +11665,10 @@
     body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > h1:where(&, & *) {
         grid-column: 1 / -1; /* Extiende el título principal a todo el ancho del banner debajo de la barra superior. */
         margin: 4px 0 0; /* Deja un respiro sutil debajo de la fila superior. */
+    }
+    html[data-academy-view="assessment"] body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > h1:where(&, & *) {
+        font-size: clamp(2.1rem, 4vw, 3rem); /* Iguala los 48 px de las evaluaciones de HTML, CSS, JS y Node. */
+        line-height: 1.08; /* Mantiene proporción vertical uniforme entre cursos. */
     }
     body:is(.git-exercise-ui, .academy-practice-ui) > main > :is(.git-exercise-header, .academy-practice-header) > :is(.git-exercise-description, .academy-practice-description):where(&, & *) {
         grid-column: 1 / -1; /* Extiende la descripción del ejercicio a todo el ancho del banner. */
@@ -12084,12 +12098,29 @@ html:root:root body .course-module-grid > li > .academy-project-actions {
 }
 html:root:root body .course-module-grid > li > .academy-project-actions > .academy-pill-btn {
     flex: 1 1 0; /* Distribuye equitativamente el espacio entre las acciones. */
+    display: inline-flex; /* Alinea icono SVG sólido y etiqueta en una fila centrada. */
+    align-items: center; /* Centra verticalmente icono y texto. */
+    justify-content: center; /* Centra el contenido dentro del botón. */
+    gap: 8px; /* Separa el icono SVG del texto. */
     min-width: min(100%, 88px); /* Mantiene una anchura útil y admite filas adicionales. */
     min-height: 44px; /* Proporciona una superficie táctil uniforme. */
     padding: 9px 10px; /* Ajusta el relleno al ancho de la tarjeta. */
+    border: 1px solid color-mix(in srgb, var(--tech-accent, #f97316) 28%, rgba(255, 255, 255, 0.14)); /* Borde uniforme de 1 px con acento sutil. */
+    background: rgba(15, 23, 42, 0.72); /* Fondo oscuro sutil compartido. */
     text-align: center; /* Centra las etiquetas cortas o de varias líneas. */
+    text-decoration: none; /* Evita subrayados en enlaces de acción. */
     white-space: normal; /* Permite envolver el texto en lugar de recortarlo. */
     overflow-wrap: anywhere; /* Evita desbordamientos en tarjetas estrechas. */
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease; /* Transición suave para hover y foco. */
+}
+html:root:root body .course-module-grid > li > .academy-project-actions > .academy-pill-btn:hover {
+    border-color: var(--tech-accent, #f97316); /* Resalta el borde con el color de la tecnología. */
+    color: var(--tech-accent-2, var(--tech-accent, #fb923c)); /* Aplica el acento tecnológico al texto e icono. */
+    background: color-mix(in srgb, var(--tech-accent, #f97316) 14%, rgba(15, 23, 42, 0.92)); /* Realce sutil en hover. */
+}
+html:root:root body .course-module-grid > li > .academy-project-actions > .academy-pill-btn:focus-visible {
+    outline: 2px solid var(--tech-accent-2, var(--tech-accent, #fb923c)); /* Foco accesible visible por teclado. */
+    outline-offset: 2px; /* Separa el anillo del borde de 1 px. */
 }
 
 /* Geometría universal de la academia: mismo ancho útil con independencia del tema. */

@@ -1,5 +1,19 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-QA-5TECH-CIERRE — Resolución integral de QA-01 a QA-07 y fallo de navegación CI
+
+**Rol:** IA ejecutora. **Base:** `e87c38f` (`main`).
+
+- **`QA-01` (Node.js Gestor de Tareas):** integrado `data-tech="node"` e identidad verde en `NODE/Proyectos/Tareas/public/index.html` y `styles.css`; corregido el desbordamiento en `320`, `375` y `390` px (`0` px de exceso); eliminada la simulación en `localStorage` y evitada la petición `404` a `/api/tareas` en publicación estática (`app.js`), manteniendo intacta la API real de `src/server.js`.
+- **`QA-02` (Node.js M01):** añadidos `for="introMode"`, `for="introArg"` y `aria-label` en `#labEditor` dentro de `NODE/Fundamentos/01. Introduccion/index.html`; `0` controles sin nombre en `AXTree`.
+- **`QA-03` (CSS Ejercicios):** añadidos `min-width: 0`, `max-width: 100%` y `box-sizing: border-box` al contenedor e `iframe[data-html-frame]` en `RESOURCES COURSE/css/academy.css`; `0` desbordamiento a `320` px.
+- **`QA-04` (Homologación de barras y cabeceras):** ajustada la rejilla de `.academy-practice-header` en `RESOURCES COURSE/css/academy.css` para que la botonera ocupe toda la fila superior y los encabezados `h1` de evaluación compartan el tamaño de referencia HTML.
+- **`QA-05` (Componente global de acciones de proyecto):** unificado en `RESOURCES COURSE/js/academy.js` (`enhanceAcademyExhibitionPage` + `setAcademyNavigationSymbol`) y `RESOURCES COURSE/css/academy.css` (`.academy-project-actions > .academy-pill-btn`) con iconos SVG sólidos locales (`ui-folder.svg`, `ui-clipboard.svg`, `ui-book.svg`, `ui-lab.svg`), altura mínima uniforme (`44 px`), borde de `1 px`, fondo oscuro sutil, hover con `--tech-accent` y foco `:focus-visible`. Creadas `30` `rubrica.json` y `26` `documentacion/01-guia-construccion.md` específicas para CSS, JS y Node.js.
+- **`QA-06` y `QA-07`:** eliminados códigos internos visibles (`Tema: M02` en `GIT y GITHUB/Proyectos/index.html` y rangos `M01–Mxx` en `RESOURCES COURSE/config/courses.js`) y homologado `<title>Exhibición de Proyectos — CSS3 | Curso Desarrollo Web</title>` en `CSS/Proyectos/index.html`.
+- **Fallo de CI en navegación Git M01 y laboratorios:** confirmado como expectativa obsoleta de emojis (`⬅ Anterior`, `🏠 Portal principal`, `← Anterior:`) tras la migración a iconos SVG; actualizadas `scripts/git-browser-cases.cjs` y `scripts/html-browser-cases.cjs` conservando verificación de rutas, orden, iconos SVG/máscara y navegación.
+
+**Validación local tras las últimas ediciones:** `check-links.cjs` (`884` archivos, `5.558` refs, `0` errores, `0` advertencias), `validate-catalog.cjs` (`0` errores), `check-frontend-syntax.cjs` (`0` errores), `74/74` pruebas unitarias Node (`validators`, `progress`, `git-course`, `academy`), `69/69` pruebas de laboratorios (`git-labs`, `html-labs`), y recorridos Chrome (`browser-smoke.cjs --git` `1.914/1.914`, `--html` `245/245`, `--js` `94/94`).
+
 ## H-20261204-QA-5TECH — Auditoría integral QA, UX/UI, accesibilidad y funcional (5 tecnologías)
 
 **Rol:** Especialista sénior en QA, UX/UI, accesibilidad y pruebas funcionales. **Base:** `4bf0cc43fcd2c13a2d7254d979fae411ec99708f` (`main` sincronizado con `origin/main`, árbol limpio, sin trabajo simultáneo). **Navegador:** Google Chrome headless vía CDP sobre servidor HTTP local, en `8` resoluciones (`320`, `375`, `390`, `768`, `1024`, `1366`, `1440`, `1920` px) y emulación `prefers-reduced-motion: reduce`. *Nota de accesibilidad:* la audición física con Narrador de Windows no se ejecutó en este entorno y no se declara realizada; la accesibilidad se auditó mediante `Accessibility.getFullAXTree`, tabulación por teclado, indicadores de foco y semántica DOM.

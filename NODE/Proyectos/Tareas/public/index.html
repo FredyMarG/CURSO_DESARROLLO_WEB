@@ -22,7 +22,7 @@
   <!-- Navegación unificada entre proyectos de Node.js y el resto del curso -->
   <script src="../../node-projects-nav.js" defer></script>
 </head>
-<body>
+<body data-tech="node">
   <!-- Contenedor principal centrado con ancho máximo de 1040px -->
   <div class="container">
     <!-- Barra superior: título del proyecto, badge de modo activo y botones de navegación -->
@@ -50,7 +50,7 @@
         <!-- Formulario conectado al listener 'submit' en public/app.js -->
         <form class="task-form" id="taskForm">
           <!-- Campo de texto para escribir la descripción de la nueva tarea -->
-          <input id="taskInput" type="text" placeholder="Escribe una tarea (ej. Practicar Node.js)..." autocomplete="off" />
+          <input id="taskInput" type="text" aria-label="Nueva tarea" placeholder="Escribe una tarea (ej. Practicar Node.js)..." autocomplete="off" />
           <!-- Botón de envío del formulario -->
           <button class="btn-add" type="submit">+ Agregar</button>
         </form>

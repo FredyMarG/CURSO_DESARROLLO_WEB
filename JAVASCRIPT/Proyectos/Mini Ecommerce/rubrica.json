@@ -1,0 +1,27 @@
+{
+  "projectId": "js-proyecto-09",
+  "title": "09. Mini E-Commerce",
+  "level": "Intermedio",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Lógica principal y casos borde resueltos correctamente en 09. Mini E-Commerce",
+      "weight": 35
+    },
+    {
+      "id": "c2",
+      "description": "Manipulación segura del DOM, eventos y estado para Catálogo con búsqueda, filtros por categoría y carrito persistente en localStorage.",
+      "weight": 25
+    },
+    {
+      "id": "c3",
+      "description": "Validación de entradas, manejo de errores y mensajes claros al usuario",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Código modular legible, sin errores de consola ni desbordamiento móvil",
+      "weight": 20
+    }
+  ]
+}

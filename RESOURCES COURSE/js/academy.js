@@ -249,8 +249,21 @@ function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios', iconFile =
 
 // Traduce los pictogramas decorativos a una etiqueta estable y un icono de la plantilla.
 function setAcademyNavigationSymbol(link, root, technology) {
-    const label = link.textContent.trim().replace(/^(?:🏠|📚|📘|🧩|🧪|✅|🚀|⬅️?)\s*/u, '').replace(/\s*➡️?$/u, ''); // Retira únicamente los pictogramas del menú.
-    const icons = { 'Portal principal': 'ui-home.svg', 'Documentación': 'ui-book.svg', 'Apuntes': 'ui-book.svg', 'Ejercicios': 'ui-clipboard.svg', 'Proyectos': 'ui-folder.svg' }; // Reutiliza activos locales.
+    const label = link.textContent.trim().replace(/^(?:🏠|📚|📘|🧩|🧪|✅|🚀|📋|🎨|⬅️?)\s*/u, '').replace(/\s*➡️?$/u, ''); // Retira únicamente los pictogramas del menú.
+    const icons = {
+        'Portal principal': 'ui-home.svg',
+        'Documentación': 'ui-book.svg',
+        'Apuntes': 'ui-book.svg',
+        'Ejercicios': 'ui-clipboard.svg',
+        'Proyectos': 'ui-folder.svg',
+        'Abrir práctica': 'ui-folder.svg',
+        'Abrir proyecto': 'ui-folder.svg',
+        'HTML puro': 'ui-folder.svg',
+        'Ver demostración': 'ui-lab.svg',
+        'Rúbrica': 'ui-clipboard.svg',
+        'Guía': 'ui-book.svg',
+        'Guía PDF': 'ui-book.svg'
+    }; // Reutiliza activos locales.
     const paths = { 'Anterior': 'M13 5l-7 7 7 7v-5h7v-4h-7z', 'Siguiente': 'M11 5l7 7-7 7v-5H4v-4h7z', 'Evaluaciones': 'M5 3h14v18H5z M8 11l3 3 5-6-1.5-1.3-3.6 4.3-1.5-1.5z' }; // Siluetas compactas para los destinos restantes.
     if (label === 'Portal del curso') { // Mantiene el logotipo de la tecnología, no una casa genérica.
         if (!link.querySelector('img')) setAcademyCoursePortalIcon(link, root, technology); // Reutiliza el constructor aprobado.
@@ -339,7 +352,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             const routes = []; // Almacena destinos en orden de lectura.
             if (previous) routes.push([coursePrefix + previous, '⬅ Anterior']); // Omite el extremo inicial.
             routes.push([repoPrefix + 'index.html', '🏠 Portal principal'], [coursePrefix + 'index.html', '📚 Portal del curso'], [coursePrefix + documentation, '📘 Documentación'], [coursePrefix + 'Ejercicios/index.html', '🧩 Ejercicios'], [coursePrefix + 'Laboratorios/index.html', '🧪 Laboratorios']); // Orden aprobado.
-            if (['js','node'].includes(document.body.dataset.tech)) routes.push([coursePrefix + 'Evaluaciones/index.html', 'Evaluaciones'], [coursePrefix + 'Proyectos/index.html', 'Proyectos']); // Completa los accesos del curso JS.
+            if (['js','node'].includes(document.body.dataset.tech)) routes.push([coursePrefix + 'Evaluaciones/index.html', 'Evaluaciones'], [coursePrefix + 'Proyectos/index.html', 'Proyectos']); // Completa los accesos de JS y Node.
             if (following) routes.push([coursePrefix + following, 'Siguiente ➡']); // Omite el extremo final.
             menu.classList.add('academy-practice-menu'); // Mantiene el contenedor común.
             for (const [href, label] of routes) { // Recorre los destinos declarados.
@@ -1813,7 +1826,11 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             const actions = node('div', 'academy-project-actions'); // Crea acciones independientes sin enlaces anidados.
             actions.setAttribute('role', 'group'); // Agrupa recursos relacionados.
             actions.setAttribute('aria-label', 'Recursos de ' + project.title); // Identifica el proyecto.
-            for (const action of project.exhibition.actions || []) actions.appendChild(link(action.href, action.label)); // Ofrece únicamente destinos declarados.
+            for (const action of project.exhibition.actions || []) {
+                const actionLink = link(action.href, action.label, 'academy-pill-btn academy-project-action'); // Componente global uniforme de acciones.
+                setAcademyNavigationSymbol(actionLink, base, id); // Sustituye emojis por iconos SVG sólidos locales.
+                actions.appendChild(actionLink);
+            }
             item.append(card, actions); // Conserva la distribución de HTML.
             list.appendChild(item); // Añade la ficha a la cuadrícula.
         }
@@ -1822,8 +1839,58 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         root.dataset.mounted = 'true'; // Registra el montaje correcto.
         try { sessionStorage.setItem('cursoProjectScope', id); } catch (_) {} // Conserva el ámbito sin exigir almacenamiento.
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountExhibition, { once: true }); // Espera los datos y el DOM.
-    else mountExhibition(); // Permite montaje inmediato.
+    function enhanceAcademyExhibitionPage() {
+        const list = document.querySelector('[data-academy-project-exhibition]');
+        if (!list) return;
+        const tech = document.body?.dataset?.tech || '';
+        const base = new URL('../../', location.href);
+        for (const navLink of document.querySelectorAll('.academy-topbar .academy-pill-nav a')) {
+            setAcademyNavigationSymbol(navLink, base, tech);
+        }
+        for (const li of list.querySelectorAll(':scope > li')) {
+            const card = li.querySelector(':scope > a.card');
+            if (!card) continue;
+            const rawHref = card.getAttribute('href') || '';
+            const title = card.querySelector('.academy-card-title')?.textContent?.trim() || 'Proyecto';
+            let actions = li.querySelector(':scope > .academy-project-actions');
+            if (!actions) {
+                actions = document.createElement('div');
+                actions.className = 'academy-project-actions';
+                actions.setAttribute('role', 'group');
+                actions.setAttribute('aria-label', 'Recursos de ' + title);
+                li.appendChild(actions);
+            }
+            if (['css', 'js', 'node'].includes(tech) && rawHref) {
+                const decoded = decodeURIComponent(rawHref);
+                const dir = tech === 'node' && decoded.includes('Tareas/public/')
+                    ? 'Tareas'
+                    : decoded.replace(/\/[^/]+$/, '');
+                const prefix = dir ? dir + '/' : '';
+                const items = [
+                    { href: rawHref, label: 'Abrir práctica' },
+                    { href: encodeURI(prefix + 'rubrica.json'), label: 'Rúbrica' },
+                    { href: encodeURI(prefix + 'documentacion/01-guia-construccion.md'), label: 'Guía' }
+                ];
+                actions.replaceChildren(...items.map(it => {
+                    const a = document.createElement('a');
+                    a.className = 'academy-pill-btn academy-project-action';
+                    a.href = it.href;
+                    a.textContent = it.label;
+                    return a;
+                }));
+            }
+            for (const a of actions.querySelectorAll('a')) {
+                a.classList.add('academy-pill-btn', 'academy-project-action');
+                setAcademyNavigationSymbol(a, base, tech);
+            }
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => { mountExhibition(); enhanceAcademyExhibitionPage(); }, { once: true });
+    } else {
+        mountExhibition();
+        enhanceAcademyExhibitionPage();
+    }
 })();
 
 

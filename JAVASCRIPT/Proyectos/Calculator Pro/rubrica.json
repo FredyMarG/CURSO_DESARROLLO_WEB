@@ -1,0 +1,27 @@
+{
+  "projectId": "js-proyecto-01",
+  "title": "01. Calculator Pro",
+  "level": "Fundamentos",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Lógica principal y casos borde resueltos correctamente en 01. Calculator Pro",
+      "weight": 35
+    },
+    {
+      "id": "c2",
+      "description": "Manipulación segura del DOM, eventos y estado para Resuelve operaciones con teclado e historial.",
+      "weight": 25
+    },
+    {
+      "id": "c3",
+      "description": "Validación de entradas, manejo de errores y mensajes claros al usuario",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Código modular legible, sin errores de consola ni desbordamiento móvil",
+      "weight": 20
+    }
+  ]
+}

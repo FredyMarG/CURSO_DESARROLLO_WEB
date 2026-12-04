@@ -1,0 +1,27 @@
+{
+  "projectId": "css-proyecto-09",
+  "title": "09. Portada animada con scroll",
+  "level": "Avanzado",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Maquetación y jerarquía visual fiel al objetivo de 09. Portada animada con scroll",
+      "weight": 30
+    },
+    {
+      "id": "c2",
+      "description": "Uso correcto de propiedades CSS del nivel Avanzado (Animación vinculada al desplazamiento mediante scroll(), con respaldo estático.)",
+      "weight": 30
+    },
+    {
+      "id": "c3",
+      "description": "Comportamiento adaptable sin desbordamiento horizontal entre 320 px y 1920 px",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Foco visible por teclado, contraste legible y código CSS organizado",
+      "weight": 20
+    }
+  ]
+}

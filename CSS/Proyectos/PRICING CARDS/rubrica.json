@@ -1,0 +1,27 @@
+{
+  "projectId": "css-proyecto-06",
+  "title": "06. Tarjetas de precios",
+  "level": "Avanzado",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Maquetación y jerarquía visual fiel al objetivo de 06. Tarjetas de precios",
+      "weight": 30
+    },
+    {
+      "id": "c2",
+      "description": "Uso correcto de propiedades CSS del nivel Avanzado (Comparador de planes ficticios con Grid, propiedades personalizadas y estados CSS.)",
+      "weight": 30
+    },
+    {
+      "id": "c3",
+      "description": "Comportamiento adaptable sin desbordamiento horizontal entre 320 px y 1920 px",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Foco visible por teclado, contraste legible y código CSS organizado",
+      "weight": 20
+    }
+  ]
+}

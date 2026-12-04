@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Cierre de hallazgos QA-01 a QA-07 y homologación de acciones (2026-12-04)
+
+Sobre `e87c38f`, se corrigieron los `7` hallazgos de `H-20261204-QA-5TECH` (`QA-01`–`QA-07`) y las expectativas obsoletas de emojis en `git-browser-cases.cjs` y `html-browser-cases.cjs` tras la migración a iconos SVG. Se creó el componente global de acciones de proyecto con SVG locales (`Abrir práctica`, `Rúbrica`, `Guía`), se añadieron `30` rúbricas y `26` guías específicas para CSS, JS y Node, y aprobaron todas las suites locales (`check-links`, `validate-catalog`, `check-frontend-syntax`, `74/74` unitarias, `69/69` laboratorios y Chrome `--git`, `--html`, `--js`). [Evidencia](AUDITORIAS.md#h-20261204-qa-5tech-cierre--resolución-integral-de-qa-01-a-qa-07-y-fallo-de-navegación-ci)
+
 ## Alcance vigente — HTML y CSS en paralelo (2026-12-03)
 
 El propietario autoriza el perfeccionamiento simultáneo de HTML y CSS; Git permanece cerrado pedagógicamente salvo regresiones. Primero se garantiza la numeración, los niveles, las evaluaciones y las transiciones. CSS aún no tiene archivos publicados en main a la fecha de esta comprobación; su incorporación y activación dependen de la auditoría de las carpetas reales. No iniciar JavaScript ni Node.js. Las restricciones anteriores sobre trabajo paralelo en CSS quedan sustituidas por esta autorización, sin cambiar el orden de estudio HTML → CSS.

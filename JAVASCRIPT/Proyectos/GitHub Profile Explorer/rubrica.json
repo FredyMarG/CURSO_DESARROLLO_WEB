@@ -1,0 +1,27 @@
+{
+  "projectId": "js-proyecto-11",
+  "title": "11. GitHub Profile Explorer",
+  "level": "Intermedio",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Lógica principal y casos borde resueltos correctamente en 11. GitHub Profile Explorer",
+      "weight": 35
+    },
+    {
+      "id": "c2",
+      "description": "Manipulación segura del DOM, eventos y estado para Consulta perfiles y repositorios públicos de GitHub.",
+      "weight": 25
+    },
+    {
+      "id": "c3",
+      "description": "Validación de entradas, manejo de errores y mensajes claros al usuario",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Código modular legible, sin errores de consola ni desbordamiento móvil",
+      "weight": 20
+    }
+  ]
+}

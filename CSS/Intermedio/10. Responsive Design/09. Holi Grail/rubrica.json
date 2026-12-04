@@ -1,0 +1,27 @@
+{
+  "projectId": "css-proyecto-04",
+  "title": "04. Holy Grail: Grid y Flexbox",
+  "level": "Intermedio",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Maquetación y jerarquía visual fiel al objetivo de 04. Holy Grail: Grid y Flexbox",
+      "weight": 30
+    },
+    {
+      "id": "c2",
+      "description": "Uso correcto de propiedades CSS del nivel Intermedio (Comparación de Grid y Flexbox con controles radio, selectores de hermanos y media queries.)",
+      "weight": 30
+    },
+    {
+      "id": "c3",
+      "description": "Comportamiento adaptable sin desbordamiento horizontal entre 320 px y 1920 px",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Foco visible por teclado, contraste legible y código CSS organizado",
+      "weight": 20
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-QA-5TECH — Cierre de hallazgos QA-01 a QA-07 y pruebas CI
+
+- [x] `QA-01`: corregir desbordamiento móvil (`320`–`390` px), identidad verde Node.js y gestión estática sin `404` ni simulación en `NODE/Proyectos/Tareas/public/`.
+- [x] `QA-02`: añadir nombres accesibles (`for` / `aria-label`) a los tres controles de `NODE/Fundamentos/01. Introduccion/index.html`.
+- [x] `QA-03`: corregir desbordamiento de `iframe` en ejercicios CSS a `320` px desde `RESOURCES COURSE/css/academy.css`.
+- [x] `QA-04`: homologar rejilla superior y tamaño `h1` de evaluaciones/ejercicios con la referencia HTML.
+- [x] `QA-05`: unificar componente global de acciones de proyecto con iconos SVG sólidos locales y crear `30` `rubrica.json` y `26` `01-guia-construccion.md` faltantes.
+- [x] `QA-06` y `QA-07`: sustituir códigos internos visibles (`M02`, `M01–Mxx`) y homologar `<title>` de `CSS/Proyectos/index.html`.
+- [x] Actualizar expectativas obsoletas de emojis por SVG en `scripts/git-browser-cases.cjs` y `scripts/html-browser-cases.cjs` y validar todas las suites y GitHub Actions.
+
 ## H-20261203-CSS-CATALOGO — Integración y dependencias CSS
 
 - [x] Registrar 24 apuntes canónicos y 14 proyectos en el catálogo; conservar dos rutas históricas mediante excepción exacta del validador.

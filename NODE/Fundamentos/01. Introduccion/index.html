@@ -320,14 +320,14 @@ console.log('Carpeta actual:', process.cwd());
             <div class="sim-panel">
                 <div class="sim-controls">
                     <div class="sim-control">
-                        <label>Modo de Simulación</label>
+                        <label for="introMode">Modo de Simulación</label>
                         <select id="introMode">
                             <option value="env">Navegador vs Node.js (APIs disponibles)</option>
                             <option value="argv">Inspección de process.argv (node hola.js Ana)</option>
                         </select>
                     </div>
                     <div class="sim-control">
-                        <label>Argumento CLI (usuario)</label>
+                        <label for="introArg">Argumento CLI (usuario)</label>
                         <select id="introArg">
                             <option value="Ana">Ana</option>
                             <option value="Carlos">Carlos</option>
@@ -419,7 +419,7 @@ console.log('Carpeta actual:', process.cwd());
                 </div>
                 <div class="lab-split">
                     <!-- spellcheck="false" desactiva la corrección ortográfica sobre el código -->
-                    <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
+                    <textarea id="labEditor" class="lab-editor" aria-label="Editor de código del laboratorio" spellcheck="false">&lt;div id=&quot;out&quot; style=&quot;font-family:monospace;padding:14px;line-height:1.7&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
   // Simulación de process.argv[2] al ejecutar: node hola.js &lt;nombre&gt;
   function saludarCLI(argv) {

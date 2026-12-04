@@ -1,0 +1,27 @@
+{
+  "projectId": "js-proyecto-08",
+  "title": "08. Algorithm Visualizer",
+  "level": "Intermedio",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Lógica principal y casos borde resueltos correctamente en 08. Algorithm Visualizer",
+      "weight": 35
+    },
+    {
+      "id": "c2",
+      "description": "Manipulación segura del DOM, eventos y estado para Visualiza los pasos de ordenamiento y búsqueda.",
+      "weight": 25
+    },
+    {
+      "id": "c3",
+      "description": "Validación de entradas, manejo de errores y mensajes claros al usuario",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Código modular legible, sin errores de consola ni desbordamiento móvil",
+      "weight": 20
+    }
+  ]
+}

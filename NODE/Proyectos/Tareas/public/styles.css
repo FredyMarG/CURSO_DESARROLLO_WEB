@@ -4,13 +4,13 @@
 
 /* Variables CSS globales para mantener una paleta oscuro-neón coherente */
 :root { /* Regla para :root */
-  --bg: #0b1120;                       /* Fondo base azul noche profundo */
-  --card: rgba(15, 23, 42, 0.85);      /* Fondo translúcido para paneles */
-  --border: rgba(56, 189, 248, 0.22);  /* Borde sutil en tono cian */
+  --bg: #071310;                       /* Fondo base verde oscuro profundo de Node.js */
+  --card: rgba(10, 25, 21, 0.88);      /* Fondo translúcido para paneles */
+  --border: rgba(16, 185, 129, 0.28);  /* Borde sutil en tono verde Node.js */
   --text: #e2e8f0;                     /* Color principal del texto */
   --muted: #94a3b8;                    /* Texto secundario / metadatos */
-  --accent: #10b981;                   /* Verde esmeralda para acciones positivas */
-  --cyan: #38bdf8;                     /* Cian neón para títulos y foco */
+  --accent: #10b981;                   /* Verde esmeralda principal de Node.js */
+  --cyan: #34d399;                     /* Verde menta claro para títulos y foco */
   --danger: #f43f5e;                   /* Rojo coral para eliminar y errores */
   --font: 'Outfit', system-ui, sans-serif; /* Tipografía principal de interfaz */
   --mono: 'Fira Code', monospace;          /* Tipografía monoespaciada para JSON/IDs */
@@ -58,10 +58,11 @@ html,
 /* Fondo general con degradado radial y espaciado exterior */
 body { /* Regla para body */
   font-family: var(--font); /* Familia tipográfica aplicada al texto */
-  background: radial-gradient(circle at top right, #0f2942, var(--bg) 55%); /* Fondo (color, degradado o imagen) */
+  background: radial-gradient(circle at top right, #064e3b, var(--bg) 55%); /* Fondo degradado verde Node.js */
   color: var(--text); /* Color del texto */
   min-height: 100vh; /* Altura mínima garantizada */
-  padding: 24px; /* Relleno interior del elemento */
+  padding: clamp(12px, 3vw, 24px); /* Relleno adaptable sin desbordar en 320px */
+  overflow-x: hidden; /* Evita desbordamiento horizontal accidental */
 }
 
 /* Contenedor centrado de la aplicación */
@@ -131,16 +132,16 @@ body { /* Regla para body */
   color: var(--cyan); /* Color del texto */
 }
 
-/* Estilo destacado cian para el botón que lleva a la sección Proyectos */
+/* Estilo destacado verde Node.js para el botón que lleva a la sección Proyectos */
 .btn-projects { /* Regla para .btn-projects */
-  background: rgba(56, 189, 248, 0.14); /* Fondo (color, degradado o imagen) */
-  border-color: rgba(56, 189, 248, 0.45); /* Color del borde */
+  background: rgba(16, 185, 129, 0.14); /* Fondo (color, degradado o imagen) */
+  border-color: rgba(16, 185, 129, 0.45); /* Color del borde */
   color: var(--cyan); /* Color del texto */
 }
 
 /* Hover más intenso en el botón de Proyectos */
 .btn-projects:hover { /* Regla para .btn-projects:hover */
-  background: rgba(56, 189, 248, 0.25); /* Fondo (color, degradado o imagen) */
+  background: rgba(16, 185, 129, 0.25); /* Fondo (color, degradado o imagen) */
   border-color: var(--cyan); /* Color del borde */
   color: #fff; /* Color del texto */
 }
@@ -161,10 +162,11 @@ body { /* Regla para body */
 
 /* Tarjeta contenedora para cada sección */
 .panel { /* Regla para .panel */
+  min-width: 0; /* Evita que el contenido preformateado ensanche la columna en Grid */
   background: var(--card); /* Fondo (color, degradado o imagen) */
   border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
   border-radius: 14px; /* Redondeo de esquinas */
-  padding: 18px; /* Relleno interior del elemento */
+  padding: clamp(14px, 3vw, 18px); /* Relleno adaptable */
   display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
   flex-direction: column; /* Dirección del eje principal en Flexbox */
   gap: 14px; /* Separación uniforme entre filas y columnas */
@@ -179,12 +181,14 @@ body { /* Regla para body */
 /* Fila del formulario de nueva tarea */
 .task-form { /* Regla para .task-form */
   display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+  flex-wrap: wrap; /* Permite apilar el botón en pantallas de 320px */
   gap: 10px; /* Separación uniforme entre filas y columnas */
 }
 
 /* Caja de texto para escribir la tarea */
 .task-form input { /* Regla para .task-form input */
-  flex: 1; /* Factor de crecimiento, encogimiento y base flex */
+  flex: 1 1 180px; /* Permite encoger sin desbordar en móviles estrechos */
+  min-width: 0; /* Evita ancho mínimo intrínseco mayor que la tarjeta */
   padding: 11px 14px; /* Relleno interior del elemento */
   border-radius: 10px; /* Redondeo de esquinas */
   border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
@@ -227,6 +231,7 @@ body { /* Regla para body */
 /* Cada fila de tarea individual */
 .task-item { /* Regla para .task-item */
   display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+  flex-wrap: wrap; /* Evita desbordamiento en 320px */
   justify-content: space-between; /* Alineación en el eje principal */
   align-items: center; /* Alineación en el eje cruzado */
   gap: 10px; /* Separación uniforme entre filas y columnas */

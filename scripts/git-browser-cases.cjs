@@ -331,22 +331,25 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
         const moduleLinks = [...moduleNav.querySelectorAll('a')];
         const topModuleLinks = [...topModuleNav.querySelectorAll('a')];
         const expectedLabels = [
-            ...(index > 0 ? ['⬅ Anterior'] : []),
-            '🏠 Portal principal',
+            ...(index > 0 ? ['Anterior'] : []),
+            'Portal principal',
             'Portal del curso',
-            '📘 Documentación',
-            '🧩 Ejercicios',
+            'Documentación',
+            'Ejercicios',
             'Laboratorios',
-            'Siguiente ➡'
+            'Siguiente'
         ];
-        const previousModule = moduleLinks.find(link => link.textContent.trim() === '⬅ Anterior');
-        const nextModule = moduleLinks.find(link => link.textContent.trim() === 'Siguiente ➡');
+        const previousModule = moduleLinks.find(link => link.textContent.trim() === 'Anterior');
+        const nextModule = moduleLinks.find(link => link.textContent.trim() === 'Siguiente');
+        const hasNavIcons = links => links.every(l => Boolean(l.querySelector('svg, img, .academy-nav-symbol, .academy-lab-mark')));
         check('Git: anterior y siguiente del módulo ' + (index + 1),
             previousModule?.href === moduleDestinations[index - 1] &&
             nextModule?.href === (moduleDestinations[index + 1] || new URL('../../Ejercicios/Fundamentos/01-configuracion-de-git/index.html', moduleDestinations[0]).href) &&
-            moduleLinks.map(l => l.textContent.trim()).join('|') === [...expectedLabels.slice(0, -1), 'Índice de proyectos', 'Siguiente ➡'].join('|') &&
+            moduleLinks.map(l => l.textContent.trim()).join('|') === [...expectedLabels.slice(0, -1), 'Índice de proyectos', 'Siguiente'].join('|') &&
             moduleLinks.some(l => l.textContent.trim() === 'Índice de proyectos' && pathOf(l) === '/curso/' + course + 'Proyectos/index.html') &&
-            topModuleLinks.map(l => l.textContent.trim()).join('|') === expectedLabels.join('|'));
+            topModuleLinks.map(l => l.textContent.trim()).join('|') === expectedLabels.join('|') &&
+            hasNavIcons(moduleLinks) &&
+            hasNavIcons(topModuleLinks));
         check('Git: presentación ' + (index + 1) + ' permite recorrer varias láminas de teoría', slides.length >= 2);
         for (const [step, slide] of slides.entries()) {
             check('Git: módulo ' + (index + 1) + ', teoría ' + (step + 1),
@@ -843,7 +846,8 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
     check('Git: el icono de laboratorio utiliza el acento tecnológico', Boolean(laboratoryMark && browser().getComputedStyle(laboratoryMark).maskImage.includes('ui-lab.svg') && browser().getComputedStyle(laboratoryMark).backgroundColor === "rgb(240, 80, 50)"));
     check('Git: Portal del curso utiliza la marca tecnológica local', Boolean(coursePortalMark && coursePortalMark.src.endsWith('/assets/icons/git.svg') && coursePortalMark.complete && coursePortalMark.naturalWidth > 0));
     check('Git: el centro usa la cabecera y navegación universales',
-        labNav.map(link => link.textContent.trim()).join('|') === '🏠 Portal principal|Portal del curso|📘 Documentación|🧩 Ejercicios|Laboratorios' &&
+        labNav.map(link => link.textContent.trim()).join('|') === 'Portal principal|Portal del curso|Documentación|Ejercicios|Evaluaciones|Laboratorios|Proyectos' &&
+        labNav.every(link => Boolean(link.querySelector('svg, img, .academy-nav-symbol, .academy-lab-mark'))) &&
         get('[data-academy-lab-index]').dataset.mounted === 'true' &&
         page().body.dataset.tech === 'git');
     check('Git: las tarjetas de laboratorios comparten la rejilla y etiquetas de nivel',
@@ -872,7 +876,7 @@ module.exports = async function visitGit({ go, page, browser, frame, check, wait
                 hint.querySelector('summary').textContent.startsWith((step + 1) + '. ')));
         const dock = get('.academy-hud');
         const links = [...dock.querySelectorAll('a')];
-        const previous = links.find(link => link.textContent.trim().startsWith('← Anterior:'));
+        const previous = links.find(link => /^(?:←\s*)?Anterior:/.test(link.textContent.trim()));
         const next = links.find(link => link.textContent.trim().startsWith('Siguiente:'));
         const expected = target => target ? '/curso/' + course + target : null;
         check('Git: laboratorio ' + number + ' conserva título, índice y secuencia inferior',

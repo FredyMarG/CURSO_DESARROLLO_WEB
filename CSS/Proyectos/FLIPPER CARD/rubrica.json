@@ -1,0 +1,27 @@
+{
+  "projectId": "css-proyecto-08",
+  "title": "08. Tarjeta reversible 3D",
+  "level": "Avanzado",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Maquetación y jerarquía visual fiel al objetivo de 08. Tarjeta reversible 3D",
+      "weight": 30
+    },
+    {
+      "id": "c2",
+      "description": "Uso correcto de propiedades CSS del nivel Avanzado (Perspectiva, transformaciones 3D, estados y movimiento reducido.)",
+      "weight": 30
+    },
+    {
+      "id": "c3",
+      "description": "Comportamiento adaptable sin desbordamiento horizontal entre 320 px y 1920 px",
+      "weight": 20
+    },
+    {
+      "id": "c4",
+      "description": "Foco visible por teclado, contraste legible y código CSS organizado",
+      "weight": 20
+    }
+  ]
+}
