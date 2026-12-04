@@ -90,7 +90,15 @@ function run() {
         if (!tracked.has(file)) { errors.push(file+': ruta registrada no versionada'); continue; } // No acepta recursos fantasma.
         const current = signature(file,fs.readFileSync(path.join(ROOT,file),'utf8')); // Lee la página actual.
         const previous = baseFiles.has(file) ? signature(file,git(['show',BASE+':'+file])) : null; // Recupera solo deuda existente.
-        for (const problem of violations(current,previous)) errors.push(file+': '+problem); // Bloquea regresiones.
+        for (const problem of violations(current,previous)) errors.push(file+': '+problem);
+        // CSS ya migró sus vistas registradas: no puede recuperar deuda visual histórica.
+        if (file.startsWith('CSS/') && (current.sheet!==1 || current.other.length || current.inline.length)) {
+            errors.push(file+': CSS exige una sola hoja global y cero estilos estáticos independientes');
+        }
+        // Los 16 proyectos JS migrados no pueden recuperar hojas locales ni remotas.
+        if (/^JAVASCRIPT\/Proyectos\/[^/]+\/index\.html$/.test(file) && (current.sheet!==1 || current.other.length)) {
+            errors.push(file+': proyecto JavaScript exige academy.css como única hoja');
+        } // Bloquea regresiones.
         if (current.other.length || current.inline.length || current.sheet!==1 || current.motor!==1) debt.push({file,other:current.other,inline:current.inline.length,sheet:current.sheet,motor:current.motor}); // No declara la deuda cerrada.
     }
     for (const file of baseRoutes) if (!currentRoutes.has(file)) errors.push(file+': ruta retirada del registro; revisar migración y compatibilidad'); // No oculta problemas retirando cobertura.

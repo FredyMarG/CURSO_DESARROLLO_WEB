@@ -504,9 +504,32 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           !!page().querySelector('.jr-hero .course-learning-guide') &&
           !!page().querySelector('.jr-top-nav') &&
           !page().querySelector('.jr-console-panel'));
+        const doc=page();
+        check('CSS: módulo '+item.title+' usa exclusivamente la hoja global',
+          doc.querySelectorAll('link[rel="stylesheet"]').length===1 &&
+          doc.querySelector('link[rel="stylesheet"]').href.endsWith('/academy.css'));
+        for (const width of [320,375,390,768,1024,1366,1440,1920]) {
+          frame.style.width=width+'px';
+          await waitFor('CSS módulo viewport '+width,()=>browser().innerWidth===width);
+          check('CSS: módulo '+item.title+' sin desbordamiento a '+width,
+            doc.documentElement.scrollWidth<=width+1);
+        }
+        frame.style.width='1366px';
       }
       for (const item of projects) {
         await go('CSS/' + (item.path || item.route));
+        const doc=page();
+        check('CSS: única hoja global en '+item.label,
+          doc.querySelectorAll('link[rel="stylesheet"]').length===1 &&
+          doc.querySelector('link[rel="stylesheet"]').href.endsWith('/academy.css') &&
+          doc.querySelectorAll('style').length===0);
+        for (const width of [320,375,390,768,1024,1366,1440,1920]) {
+          frame.style.width=width+'px';
+          await waitFor('CSS proyecto viewport '+width,()=>browser().innerWidth===width);
+          check('CSS: proyecto '+item.label+' sin desbordamiento a '+width,
+            doc.documentElement.scrollWidth<=width+1);
+        }
+        frame.style.width='1366px';
         check('CSS: navegación del proyecto ' + item.label,
           !!page().querySelector('.academy-practice-header') &&
           !!page().querySelector('.academy-hud') &&
