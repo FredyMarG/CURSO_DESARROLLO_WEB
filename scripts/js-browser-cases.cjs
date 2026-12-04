@@ -102,4 +102,28 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       check('BOM: URL analizada', page().getElementById('urlOutput').textContent.includes('curso.dev'));
     }
   }
+
+  // Inscripción: valida campos, duplicados y renderizado seguro de entradas.
+  await go('JAVASCRIPT/Ejercicios/Fundamentos/9 Inscripción de Materias/index.html');
+  const enroll = (name,subject) => {
+    page().getElementById('nombre').value=name;
+    page().getElementById('materia').value=subject;
+    page().getElementById('inscripcion-form').dispatchEvent(new (browser().Event)('submit',{cancelable:true,bubbles:true}));
+    return page().getElementById('resultado');
+  };
+  check('Fundamentos: inscripción rechaza campos incompletos', enroll('','').classList.contains('error'));
+  check('Fundamentos: inscripción rechaza duplicado sin distinguir mayúsculas', enroll('carlos','matematicas').classList.contains('warning'));
+  const name='<b>Prueba</b>';
+  check('Fundamentos: inscripción segura y válida', enroll(name,'matematicas').classList.contains('success') && page().getElementById('after').textContent.includes(name) && !page().querySelector('#after b'));
+  // Las cuatro fichas y la solución deben utilizar solo academy.css.
+  for(const item of ['10 Nota Final Consola/index.html','11 Ordenar Tareas/index.html','12 La LLave Correcta/index.html','12 La LLave Correcta/solucion.html']) {
+    await go('JAVASCRIPT/Ejercicios/Fundamentos/'+item);
+    const sheets=[...page().querySelectorAll('link[rel="stylesheet"]')];
+    check('Fundamentos: plantilla única '+item,sheets.length===1 && sheets[0].href.endsWith('/academy.css'));
+  }
+  const keys=[...page().querySelectorAll('.flex-item')];
+  check('Fundamentos: catálogo offline contiene veinte modelos',keys.length===20 && keys.every(key=>key.querySelector('img').src.startsWith('data:image/svg+xml')));
+  keys[0].click();
+  page().getElementById('keyForm').dispatchEvent(new (browser().Event)('submit',{cancelable:true,bubbles:true}));
+  check('Fundamentos: selección de llave confirmada',keys[0].getAttribute('aria-pressed')==='true' && page().getElementById('resultBox').classList.contains('ok'));
 };

@@ -465,3 +465,20 @@ test('JavaScript: identidad de actividades y demostraciones BOM centralizadas', 
         assert.ok(html.includes('css/academy.css') && html.includes('href="index.html"'),file);
     }
 });
+
+
+test('JavaScript: Fundamentos no depende de CSS local y planificación cumple el enunciado', () => {
+    const dir=path.join(root,'JAVASCRIPT/Ejercicios/Fundamentos');
+    for(const entry of fs.readdirSync(dir,{withFileTypes:true})) {
+        if(!entry.isDirectory()) continue;
+        for(const file of fs.readdirSync(path.join(dir,entry.name))) assert.ok(!file.endsWith('.css'),entry.name+'/'+file);
+    }
+    const source=read(path.join(dir,'11 Ordenar Tareas/main.js'));
+    const plan=vm.runInNewContext(source.slice(0,source.indexOf('const tareas ='))+'\ncrearPlan();',{});
+    assert.equal(plan.length,14);
+    for(const day of plan) {
+        assert.equal(Object.values(day).reduce((a,b)=>a+b,0),8);
+        assert.ok(Object.values(day).every(hours=>hours>=0&&hours<=4));
+    }
+    for(const [name,total] of Object.entries({estudio:24,practicos:24,trabajo:56,casa:8})) assert.equal(plan.reduce((n,day)=>n+day[name],0),total);
+});

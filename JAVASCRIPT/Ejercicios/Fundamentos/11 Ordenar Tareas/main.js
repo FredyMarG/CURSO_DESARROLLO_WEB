@@ -1,78 +1,46 @@
-/**
- * EJERCICIO: planificador de tareas en consola y en el DOM (dos semanas).
- */
-
-let tareas = document.getElementById("container-work");
-
-let tp = "1 hora y 40 minutos de hacer trabajos practicos";
-let estudio = "2 horas de estudio";
-let trabajo = "4 horas de trabajo";
-let homework = "30 minutos de cosas de la casa";
-let descanso = "10 minutos de descanso";
-
-let diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-
-console.log("%cTAREAS", "color: orange; font-size:16px; font-weight:bold;"); // Imprime salida en consola
-
-for (let i = 0; i < 14; i++) {
-
-    let nombreDia = diasSemana[i % 7];
-
-    // 🗂 Semana
-    if (i === 0 || i === 7) {
-
-        let numeroSemana = (i === 0) ? 1 : 2;
-
-        console.groupCollapsed(
-            `%cSemana ${numeroSemana}`,
-            "color: cyan; font-weight: bold;"
-        );
-
-        tareas.innerHTML += `
-            <details class="week">
-                <summary>Semana ${numeroSemana}</summary>
-                <div class="dias"></div>
-            </details>  
-        `;
+/** Planificador de dos semanas: 8 horas diarias, bloques de hasta 4 horas. */
+function crearPlan() {
+    const plan = []; // Guarda los catorce días.
+    for (let i = 0; i < 14; i++) { // Recorre ambas semanas.
+        const estudio = i < 6 || i >= 10 ? 2 : 1; // Distribuye 24 horas de estudio.
+        const practicos = i < 10 ? 2 : 1; // Distribuye 24 horas de práctica.
+        const casa = i < 6 ? 0 : 1; // Distribuye 8 horas de tareas domésticas.
+        plan.push({ estudio, practicos, trabajo: 4, casa }); // Cuatro horas de trabajo cada día.
     }
-
-    let semanas = document.querySelectorAll(".dias");
-    let contenedorDias = semanas[semanas.length - 1];
-
-    // 🎨 Color dinámico
-    let color = "green";
-    if (i % 3 === 0) color = "orange";
-    if (i % 5 === 0) color = "red";
-
-    // 🔥 Consola con nombre del día
-    console.groupCollapsed(
-        `%c${nombreDia} (Día ${i + 1})`,
-        `color:${color}; font-weight:bold;`
-    );
-
-    console.log("%cTrabajo practico: " + tp, "color: lightblue;"); // Imprime salida en consola
-    console.log("%cEstudio: " + estudio, "color: yellow;"); // Imprime salida en consola
-    console.log("%cTrabajo: " + trabajo, "color: violet;"); // Imprime salida en consola
-    console.log("%cCosas de la casa: " + homework, "color: pink;"); // Imprime salida en consola
-    console.log("%cDescanso: " + descanso, "color: gray;"); // Imprime salida en consola
-
-    console.groupEnd(); // Imprime salida en consola
-
-    // 🌐 HTML
-    contenedorDias.innerHTML += `
-        <div class="dia ${color}">
-            <h4>${nombreDia}</h4>
-            <small>Día ${i + 1}</small>
-            <p>${tp}</p>
-            <p>${estudio}</p>
-            <p>${trabajo}</p>
-            <p>${homework}</p>
-            <p>${descanso}</p>
-        </div>
-    `;
-
-    // 🔚 cerrar semana consola
-    if (i === 6 || i === 13) {
-        console.groupEnd(); // Imprime salida en consola
-    }
+    return plan; // Entrega una planificación verificable.
 }
+
+const tareas = document.getElementById("container-work"); // Localiza el contenedor.
+const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]; // Nombres de los días.
+const plan = crearPlan(); // Construye el horario.
+let semana; // Referencia al contenedor de la semana actual.
+
+plan.forEach((dia, i) => { // Recorre las actividades por día.
+    if (i % 7 === 0) { // Abre una semana cada siete días.
+        const detalle = document.createElement("details"); // Crea un bloque expandible.
+        detalle.className = "week"; // Aplica el componente común.
+        const titulo = document.createElement("summary"); // Crea su encabezado accesible.
+        titulo.textContent = "Semana " + (Math.floor(i / 7) + 1); // Numera la semana.
+        semana = document.createElement("div"); // Crea la lista de días.
+        semana.className = "dias"; // Declara el contenedor.
+        detalle.append(titulo, semana); // Agrupa los elementos.
+        tareas.appendChild(detalle); // Añade la semana al documento.
+    }
+    const tarjeta = document.createElement("div"); // Crea una tarjeta diaria.
+    tarjeta.className = "dia green"; // Usa el estado semántico de planificación.
+    const titulo = document.createElement("h4"); // Encabezado del día.
+    titulo.textContent = diasSemana[i % 7] + " (día " + (i + 1) + ")"; // Identifica el día.
+    tarjeta.appendChild(titulo); // Inserta el encabezado.
+    console.groupCollapsed(titulo.textContent); // Agrupa la salida educativa en consola.
+    for (const [actividad, horas] of Object.entries(dia)) { // Recorre las cuatro categorías.
+        if (!horas) continue; // Omite actividades sin horas asignadas.
+        const texto = actividad + ": " + horas + " h"; // Formatea la asignación.
+        const linea = document.createElement("p"); // Crea una línea de texto.
+        linea.textContent = texto; // Renderiza sin HTML dinámico.
+        tarjeta.appendChild(linea); // Inserta la actividad.
+        console.log(texto); // Muestra la misma información en consola.
+    }
+    console.groupEnd(); // Cierra el grupo diario.
+    semana.appendChild(tarjeta); // Añade el día a su semana.
+});
+console.table(plan); // Permite comprobar el reparto completo.
