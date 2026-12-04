@@ -1,5 +1,10 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CI893-AJAX-HTDOCS — cierre prematuro del simulador
+
+- CI #893: inventario, Ubuntu y Windows aprobados; recorrido previo Git, HTML, homologación y JavaScript aprobado; 78 comprobaciones de compatibilidad aprobadas, una fallida en AJAX Htdocs. El simulador AJAX Editor ya supera la prueba.
+- Causa: cierre `</section>` prematuro tras el aviso XAMPP, dejando fuera de la diapositiva el formulario, la respuesta y la explicación. La plantilla movía solo el aviso y ocultaba los controles restantes. Se retira el cierre sobrante, conservando el contenido completo y el cierre final existente. Se mantiene la prueba original de controles visibles. Corrección directamente en main por autorización expresa. Pendiente CI posterior y despliegue; no autorizar pull seguro.
+
 ## H-20261204-MAIN — Integración autorizada
 
 Rol: IA ejecutora y auditora. El propietario solicita trabajar exclusivamente desde main. Comparación previa: 36 commits por delante, 0 por detrás, main ancestro de consolidación. Se actualizó main por fast-forward no forzado y con SHA esperado, de `ca51c4a` a `78aa00d`. GitHub confirmó PR #2 fusionado. Se conservan ambos historiales y la rama de respaldo. CI final aún en ejecución al integrar; se mantiene prohibición de recomendar pull hasta confirmar CI y despliegue. No se amplía V1.0.
