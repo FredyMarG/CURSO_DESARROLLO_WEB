@@ -44,7 +44,7 @@ console.log(res.data); // Ya viene parseado como objeto</code></pre></div>
                 <h2 class="slide-title">Nivel 3</h2>
             </div>
             <div class="glass-card"><p>Desarrolla una función de búsqueda avanzada que reciba dos argumentos de texto: <code>genero</code> y <code>anio</code>. La función debe despachar una petición <code>GET</code> utilizando Axios hacia la ruta <code>/peliculas</code>, inyectando de forma limpia ambos argumentos a través del objeto de configuración <code>params</code>. Envuelve la lógica en un bloque <code>try/catch</code> profesional capaz de desglosar el mensaje de error si la petición falla.</p>
-<h3 style="color:var(--tech-accent)">Resumen</h3>
+<h3 class="academy-text-accent">Resumen</h3>
 <ul class="styled-list">
 <li>*   <strong>Axios</strong> es un cliente HTTP isomórfico y moderno basado íntegramente en el ecosistema de <strong>Promesas</strong> de JavaScript.</li>
 <li>*   Automatiza la <strong>serialización y deserialización</strong> de datos, abstrayendo al desarrollador del uso de procesos manuales como <code>JSON.stringify()</code> o <code>.json()</code>.</li>
@@ -52,7 +52,7 @@ console.log(res.data); // Ya viene parseado como objeto</code></pre></div>
 <li>*   El método <strong><code>post()</code></strong> inyecta objetos complejos directamente como segundo parámetro para ser transmitidos en el cuerpo del mensaje.</li>
 <li>*   Posee un <strong>sistema automático de control de errores</strong> que desvía de forma inmediata cualquier respuesta de estado HTTP fuera del rango exitoso (<code>2xx</code>) hacia el bloque <code>catch</code>.</li>
 </ul>
-<h3 style="color:var(--tech-accent)">Hoja de Trucos (Cheatsheet)</h3>
+<h3 class="academy-text-accent">Hoja de Trucos (Cheatsheet)</h3>
 <table class="compare-table"><thead><tr><th>API / Patrón</th><th>Propósito</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>axios.create(config)</code></td><td>Crea una instancia aislada con <code>baseURL</code>, <code>timeout</code> y <code>headers</code>.</td><td><code>const api = axios.create({ baseURL: &quot;/api&quot; })</code></td></tr><tr><td><code>api.get(url, { params })</code></td><td>Envía <code>GET</code> con query params serializados automáticamente.</td><td><code>await api.get(&quot;/users&quot;, { params: { page: 2 } })</code></td></tr><tr><td><code>api.post(url, data)</code></td><td>Envía <code>POST</code> serializando <code>data</code> a JSON automáticamente.</td><td><code>await api.post(&quot;/users&quot;, { name: &quot;Ana&quot; })</code></td></tr><tr><td><code>api.put</code> / <code>patch</code> / <code>delete</code></td><td>Métodos abreviados para actualizar o eliminar recursos.</td><td><code>await api.delete(&quot;/users/5&quot;)</code></td></tr><tr><td><code>interceptors.request.use</code></td><td>Intercepta peticiones antes de salir (ej. inyectar JWT).</td><td><code>api.interceptors.request.use(cfg =&gt; ...)</code></td></tr><tr><td><code>interceptors.response.use</code></td><td>Intercepta respuestas/errores globales (ej. <code>401</code>).</td><td><code>api.interceptors.response.use(res =&gt; res, err =&gt; ...)</code></td></tr><tr><td><code>signal: controller.signal</code></td><td>Cancela peticiones con <code>AbortController</code> (estándar actual).</td><td><code>api.get(&quot;/search&quot;, { signal: controller.signal })</code></td></tr><tr><td><code>axios.isAxiosError(err)</code></td><td>Verifica de forma segura si el error proviene de Axios.</td><td><code>if (axios.isAxiosError(err)) { ... }</code></td></tr><tr><td><code>axios.isCancel(err)</code></td><td>Comprueba si el error se debe a una cancelación con <code>AbortController</code>.</td><td><code>if (axios.isCancel(err)) return;</code></td></tr><tr><td><code>err.response</code> / <code>err.request</code></td><td>Distingue error HTTP del servidor vs. fallo de red sin respuesta.</td><td><code>err.response?.status</code></td></tr></tbody></table>
 </div>
         </section>
@@ -68,7 +68,7 @@ console.log(res.data); // Ya viene parseado como objeto</code></pre></div>
       <div class="sim-control"><label>Estado del servidor</label><select id="axSt"><option value="200">200 OK</option><option value="403">403 Forbidden</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:10px;justify-content:center"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>

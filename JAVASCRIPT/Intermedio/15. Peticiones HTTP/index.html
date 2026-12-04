@@ -46,7 +46,7 @@
 <p>1. El libro solicitado no existe.</p>
 <p>2. El libro se registró con éxito.</p>
 <p>3. El usuario intentó borrar un libro sin haber iniciado sesión.</p>
-<h3 style="color:var(--tech-accent)">Resumen</h3>
+<h3 class="academy-text-accent">Resumen</h3>
 <ul class="styled-list">
 <li>*   El <strong>Modelo Cliente-Servidor</strong> dicta que el cliente siempre inicia una petición y el servidor devuelve una respuesta.</li>
 <li>*   HTTP es <strong>Stateless (sin estado)</strong> por diseño para ser eficiente y escalable; cada petición se procesa de forma independiente.</li>
@@ -54,7 +54,7 @@
 <li>*   Los <strong>Métodos HTTP</strong> (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>) aportan un estándar de comportamiento semántico a las acciones web.</li>
 <li>*   Los <strong>Códigos de Estado</strong> le informan al navegador el destino de la operación de forma estandarizada mediante números de 3 dígitos divididos en familias del <code>100</code> al <code>500</code>.</li>
 </ul>
-<h3 style="color:var(--tech-accent)">Hoja de Trucos (Cheatsheet)</h3>
+<h3 class="academy-text-accent">Hoja de Trucos (Cheatsheet)</h3>
 <table class="compare-table"><thead><tr><th>Concepto / Código</th><th>Significado / Uso</th><th>Ejemplo práctico</th></tr></thead><tbody><tr><td><code>GET</code> / <code>POST</code></td><td>Leer recurso / Crear nuevo recurso.</td><td><code>GET /api/users</code> · <code>POST /api/users</code></td></tr><tr><td><code>PUT</code> / <code>PATCH</code> / <code>DELETE</code></td><td>Reemplazar completo / Modificar parcial / Eliminar.</td><td><code>PATCH /api/users/1</code> · <code>DELETE /api/users/1</code></td></tr><tr><td><code>200</code> / <code>201</code> / <code>204</code></td><td>OK / Creado / Éxito sin contenido en body.</td><td>Respuesta tras <code>DELETE</code> → <code>204</code></td></tr><tr><td><code>301</code> / <code>304</code></td><td>Redirección permanente / Usar caché local.</td><td>Optimización de recursos estáticos</td></tr><tr><td><code>400</code> / <code>401</code> / <code>403</code></td><td>Petición inválida / Sin autenticar / Sin permisos.</td><td>Falta token JWT → <code>401</code></td></tr><tr><td><code>404</code> / <code>409</code> / <code>422</code> / <code>429</code></td><td>No existe / Conflicto / Validación fallida / Rate limit.</td><td>Email duplicado → <code>409</code></td></tr><tr><td><code>500</code> / <code>502</code> / <code>503</code></td><td>Error interno del servidor / Bad Gateway / No disponible.</td><td>Excepción no controlada en backend</td></tr><tr><td><code>Content-Type</code> / <code>Authorization</code></td><td>Tipo de formato del body y credenciales Bearer/JWT.</td><td><code>Content-Type: application/json</code></td></tr><tr><td><code>CORS</code> + <code>OPTIONS</code></td><td>Permiso entre orígenes distintos (preflight automático).</td><td><code>Access-Control-Allow-Origin: *</code></td></tr></tbody></table>
 </div>
         </section>
@@ -70,7 +70,7 @@
       <div class="sim-control"><label>Código de Estado</label><select id="htCode"><option value="200">200 OK</option><option value="201">201 Created</option><option value="400">400 Bad Request</option><option value="404">404 Not Found</option><option value="500">500 Internal Server Error</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:10px;justify-content:center"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>

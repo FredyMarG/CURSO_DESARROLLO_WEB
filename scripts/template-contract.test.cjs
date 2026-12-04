@@ -26,3 +26,18 @@ test('permite reducir deuda, pero no sustituirla por otra regla',()=>{
     const changed=signature(file,html.replace('<body>','<body style="color:blue">'));
     assert.equal(violations(changed,old).length,1); // El conteo idéntico no oculta una regla nueva.
 });
+
+// Las vistas especializadas requieren su propio motor único.
+test('el portal y los lectores exigen sus controladores compartidos correspondientes',()=>{
+    const portal = '<html><head><link rel="stylesheet" href="RESOURCES%20COURSE/css/academy.css"><script src="RESOURCES%20COURSE/js/portal.js"></script></head></html>';
+    const docs = '<html><head><link rel="stylesheet" href="../../RESOURCES%20COURSE/css/academy.css"><script src="../../RESOURCES%20COURSE/js/documentation.js"></script></head></html>';
+    for (const [route,source] of [['index.html',portal],['CSS/Documentacion/index.html',docs]]) {
+        const valid=signature(route,source); // Comprueba el motor real de la familia.
+        assert.equal(valid.motor,1);
+        assert.deepEqual(violations(valid,null),[]);
+        const missing=signature(route,source.replace(/<script[^>]*><\/script>/,'')); // Un motor ausente sigue siendo un defecto.
+        assert.equal(violations(missing,valid).length,1);
+        const duplicated=signature(route,source.replace('</head>',source.match(/<script[^>]*><\/script>/)[0]+'</head>')); // Impide cargar dos veces el controlador.
+        assert.equal(violations(duplicated,valid).length,1);
+    }
+});

@@ -46,7 +46,7 @@ xhr.send();</code></pre></div>
                 <h2 class="slide-title">Nivel 3</h2>
             </div>
             <div class="glass-card"><p>Escribe un script de JavaScript que capture el envío de un formulario de registro HTML utilizando <code>e.preventDefault()</code>, extraiga todos sus inputs usando un objeto <code>FormData</code>, agregue dinámicamente un token de seguridad adicional con <code>.append()</code> y despacha toda la carga hacia una API simulada mediante un método <code>POST</code> usando <code>XMLHttpRequest</code>.</p>
-<h3 style="color:var(--tech-accent)">Resumen</h3>
+<h3 class="academy-text-accent">Resumen</h3>
 <ul class="styled-list">
 <li>*   <strong>AJAX</strong> permite actualizar secciones de una página web pidiendo datos asíncronos en segundo plano sin interrumpir la experiencia del usuario.</li>
 <li>*   <strong><code>XMLHttpRequest</code></strong> es el objeto nativo histórico que orquesta este flujo de comunicación mediante eventos de estado (<code>readyState</code>).</li>
@@ -54,7 +54,7 @@ xhr.send();</code></pre></div>
 <li>*   El evento moderno <strong><code>.onload</code></strong> simplifica la lectura de respuestas al activarse únicamente cuando la operación de red se ha completado.</li>
 <li>*   <strong><code>FormData</code></strong> permite agrupar y serializar colecciones complejas de inputs de formularios y archivos binarios nativos de forma automática y transparente antes de ser despachados mediante una petición <code>POST</code>.</li>
 </ul>
-<h3 style="color:var(--tech-accent)">Hoja de Trucos (Cheatsheet)</h3>
+<h3 class="academy-text-accent">Hoja de Trucos (Cheatsheet)</h3>
 <table class="compare-table"><thead><tr><th>Elemento / Método</th><th>Descripción rápida</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>new XMLHttpRequest()</code></td><td>Crea una nueva instancia XHR.</td><td><code>const xhr = new XMLHttpRequest();</code></td></tr><tr><td><code>xhr.open(metodo, url)</code></td><td>Configura verbo HTTP y destino.</td><td><code>xhr.open(&quot;GET&quot;, &quot;/api/datos&quot;);</code></td></tr><tr><td><code>xhr.setRequestHeader()</code></td><td>Define cabecera HTTP antes de <code>send()</code>.</td><td><code>xhr.setRequestHeader(&quot;Content-Type&quot;, &quot;application/json&quot;);</code></td></tr><tr><td><code>xhr.send(body)</code></td><td>Envía la petición por la red.</td><td><code>xhr.send(JSON.stringify(datos));</code></td></tr><tr><td><code>xhr.onload</code></td><td>Se ejecuta al completar la descarga (<code>readyState === 4</code>).</td><td><code>xhr.onload = () =&gt; { ... };</code></td></tr><tr><td><code>xhr.onerror</code></td><td>Se ejecuta ante fallo de red / CORS.</td><td><code>xhr.onerror = () =&gt; console.error(&quot;Sin red&quot;);</code></td></tr><tr><td><code>xhr.timeout</code> / <code>ontimeout</code></td><td>Tiempo máximo en ms y su manejador.</td><td><code>xhr.timeout = 5000;</code></td></tr><tr><td><code>xhr.upload.onprogress</code></td><td>Mide el progreso de subida de archivos.</td><td><code>xhr.upload.onprogress = (e) =&gt; { ... };</code></td></tr><tr><td><code>xhr.abort()</code></td><td>Cancela una petición en curso.</td><td><code>xhr.abort();</code></td></tr><tr><td><code>xhr.status</code> / <code>responseText</code></td><td>Código HTTP y texto devuelto por el servidor.</td><td><code>if (xhr.status === 200) JSON.parse(xhr.responseText);</code></td></tr><tr><td><code>new FormData(form)</code></td><td>Serializa campos y archivos de un <code>&lt;form&gt;</code>.</td><td><code>const fd = new FormData(formEl);</code></td></tr></tbody></table>
 </div>
         </section>
@@ -70,7 +70,7 @@ xhr.send();</code></pre></div>
       <div class="sim-control"><label>HTTP Status simulado</label><select id="axStatus"><option value="200">200 OK</option><option value="404">404 Not Found</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:10px;justify-content:center"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>

@@ -1,5 +1,12 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-DEUDA-81-LOTE-01 — Clasificación y migración de módulos JS
+
+- Base 9101a74a9d7981ff09850ba9935bb95b345d15b0; CI #867: cuatro trabajos aprobados. Artefacto infrastructure-report: 341 rutas, 0 regresiones, 81 con deuda (58 JS, 19 Node, un lector HTML, uno CSS, uno Git y el portal). Se verificaron las seis vistas especializadas: una academy.css y un portal.js o documentation.js según corresponda. El detector exige el motor compartido correcto por familia y conserva el bloqueo de ausencia o duplicación.
+- Se migraron 43 atributos estáticos en 16 módulos JS Intermedio mediante utilidades globales semánticas. Commits previos baa2c9a y d99dfdb. Rutas: Window, Barprop, Location, Screen y Scroll, Resize y Move, Expresiones Regulares, Código Obsoleto, Temporizadores, Callbacks, Promesas, Async y Await, JSON, Peticiones HTTP, Ajax, Fetch y Axios. No se alteraron los ejemplos generados por JS ni se eliminaron archivos.
+- Reducción esperada: 81 a 59 rutas (16 migradas y seis reclasificadas), pendiente confirmar en CI. No constituye cierre visual ni fusión con main.
+
+
 ## H-20261204-CONSOLIDACION-CI863 — Corrección de regresiones de contrato
 
 - Rol: IA auditora y ejecutora. Rama consolidacion-plantilla-v1; base 7a547e7ffdf5d9443ce1f3105d895833c66e4405. CI #863: navegador aprobado, inventario y suites frontend fallidas. Contrato: 341 rutas, 3 regresiones, 84 rutas con deuda. Los tres hallazgos son Holy Grail (texto inline), Portafolio animado (cinco barras con variables inline) y Design System Studio (cuatro muestras inline).

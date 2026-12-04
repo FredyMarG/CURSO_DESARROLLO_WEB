@@ -13,6 +13,8 @@ const BASE = '4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f'; // Fija la línea base 
 const REGISTRY = 'RESOURCES COURSE/config/courses.js'; // Identifica el registro que consume la academia.
 const SHEET = 'RESOURCES COURSE/css/academy.css'; // Única hoja estructural permitida.
 const MOTOR = 'RESOURCES COURSE/js/academy.js'; // Motor de navegación y montaje compartido.
+const PORTAL_MOTOR = 'RESOURCES COURSE/js/portal.js'; // Motor especializado de la portada general.
+const DOCS_MOTOR = 'RESOURCES COURSE/js/documentation.js'; // Motor común de los cinco lectores.
 const COURSES = {git:'GIT y GITHUB',html:'HTML',css:'CSS',js:'JAVASCRIPT',node:'NODE'}; // Rutas canónicas actuales.
 const git = args => execFileSync('git',args,{cwd:ROOT,encoding:'utf8',maxBuffer:32*1024*1024}); // Respeta rutas con espacios.
 const normalize = value => value.replace(/\r\n/g,'\n').trim(); // Evita diferencias falsas por CRLF.
@@ -47,11 +49,16 @@ class TemplatePage extends Page {
         super.handleEndTag(tag);
     }
 }
+function expectedMotor(file) {
+    if (file === 'index.html') return PORTAL_MOTOR; // El portal no monta actividades individuales.
+    if (Object.values(COURSES).some(folder => file === folder + '/Documentacion/index.html')) return DOCS_MOTOR; // Los lectores usan un único motor compartido.
+    return MOTOR; // Las demás vistas conservan academy.js.
+}
 function signature(file,content) {
     const page = new TemplatePage(content); // Analiza solo marcado real.
     const styles = (page.styles || []).map(href=>resolveRef(file,href)); // Resuelve dependencias físicas.
     const scripts = (page.motors || []).map(src=>resolveRef(file,src)); // Resuelve el controlador compartido.
-    return {sheet:styles.filter(x=>x===SHEET).length,motor:scripts.filter(x=>x===MOTOR).length,other:styles.filter(x=>x!==SHEET),inline:page.inline||[]}; // Firma del contrato.
+    return {sheet:styles.filter(x=>x===SHEET).length,motor:scripts.filter(x=>x===expectedMotor(file)).length,other:styles.filter(x=>x!==SHEET),inline:page.inline||[]}; // Firma del contrato.
 }
 function excess(current, previous) {
     const remaining = previous.slice(); // Permite retirar deuda sin introducir declaraciones adicionales.
@@ -75,7 +82,7 @@ function routes(source) {
 function violations(current, previous) {
     const errors = []; // Registra solo regresiones respecto a la línea base.
     if (current.sheet > 1 || (previous ? previous.sheet===1 && current.sheet!==1 : current.sheet!==1)) errors.push('academy.css debe cargarse una sola vez');
-    if (current.motor > 1 || (previous ? previous.motor===1 && current.motor!==1 : current.motor!==1)) errors.push('academy.js debe cargarse una sola vez');
+    if (current.motor > 1 || (previous ? previous.motor===1 && current.motor!==1 : current.motor!==1)) errors.push('el controlador compartido correspondiente debe cargarse una sola vez');
     if (excess(current.other,previous?.other||[]).length) errors.push('nueva dependencia de estilos independiente');
     if (excess(current.inline,previous?.inline||[]).length) errors.push('nuevo estilo inline o bloque style; aislar demostración o migrar a la plantilla');
     return errors; // Los estilos históricos aún requieren migración.
@@ -91,6 +98,7 @@ function run() {
         const current = signature(file,fs.readFileSync(path.join(ROOT,file),'utf8')); // Lee la página actual.
         const previous = baseFiles.has(file) ? signature(file,git(['show',BASE+':'+file])) : null; // Recupera solo deuda existente.
         for (const problem of violations(current,previous)) errors.push(file+': '+problem);
+        if (expectedMotor(file) !== MOTOR && current.motor !== 1) errors.push(file+': falta o se duplica el motor especializado compartido'); // No permite ocultar deuda mediante una excepción.
         // CSS ya migró sus vistas registradas: no puede recuperar deuda visual histórica.
         if (file.startsWith('CSS/') && (current.sheet!==1 || current.other.length || current.inline.length)) {
             errors.push(file+': CSS exige una sola hoja global y cero estilos estáticos independientes');

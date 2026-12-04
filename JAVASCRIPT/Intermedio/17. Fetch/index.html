@@ -45,14 +45,14 @@ const data = await res.json();</code></pre></div>
                 <h2 class="slide-title">Nivel 3</h2>
             </div>
             <div class="glass-card"><p>Toma el ejercicio anterior de registro de usuarios mediante <code>POST</code> y realízalo utilizando la sintaxis condensada y moderna de la biblioteca <strong>Axios</strong>. Asegúrate de simular una respuesta de error del servidor de tipo <code>403 Forbidden</code> para demostrar cómo es interceptado directamente por el bloque del <code>catch</code>.</p>
-<h3 style="color:var(--tech-accent)">Resumen</h3>
+<h3 class="academy-text-accent">Resumen</h3>
 <ul class="styled-list">
 <li>*   <strong>API Fetch</strong> es el estándar moderno basado en <strong>Promesas</strong> para realizar peticiones asíncronas de manera nativa en el navegador, reemplazando el esquema antiguo de XHR.</li>
 <li>*   Fetch opera en <strong>dos fases</strong>: la verificación inicial de la llegada del mensaje y la descarga/conversión posterior del cuerpo.</li>
 <li>*   El cuerpo de las respuestas de Fetch debe procesarse mediante lectores asíncronos específicos: <strong><code>json()</code></strong>, <strong><code>text()</code></strong>, <strong><code>blob()</code></strong>, <strong><code>formData()</code></strong> o <strong><code>arrayBuffer()</code></strong>.</li>
 <li>*   <strong>Axios</strong> es una potente librería externa que simplifica la experiencia de desarrollo al automatizar el parseo a JSON, rechazar promesas en errores HTTP (4xx/5xx) y empaquetar herramientas como interceptores globales.</li>
 </ul>
-<h3 style="color:var(--tech-accent)">Hoja de Trucos (Cheatsheet)</h3>
+<h3 class="academy-text-accent">Hoja de Trucos (Cheatsheet)</h3>
 <table class="compare-table"><thead><tr><th>Elemento / API</th><th>Propósito</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>fetch(url, options)</code></td><td>Inicia una petición HTTP basada en Promesas.</td><td><code>await fetch(&quot;/api/users&quot;, { method: &quot;GET&quot; })</code></td></tr><tr><td><code>res.ok</code> / <code>res.status</code></td><td>Verifica éxito HTTP (<code>200–299</code>) y código numérico.</td><td><code>if (!res.ok) throw new Error(res.status)</code></td></tr><tr><td><code>res.json()</code> / <code>res.text()</code></td><td>Lee el stream del cuerpo como JSON o texto plano.</td><td><code>const data = await res.json()</code></td></tr><tr><td><code>res.blob()</code> / <code>res.arrayBuffer()</code></td><td>Lee datos binarios (imágenes, PDFs, audio).</td><td><code>const img = await res.blob()</code></td></tr><tr><td><code>res.clone()</code></td><td>Clona una <code>Response</code> para leer el cuerpo dos veces.</td><td><code>const copy = res.clone()</code></td></tr><tr><td><code>new Headers(obj)</code></td><td>Manipula cabeceras HTTP de forma segura.</td><td><code>headers.set(&quot;Authorization&quot;, &quot;Bearer ...&quot;)</code></td></tr><tr><td><code>new Request(url, init)</code></td><td>Encapsula una petición reutilizable.</td><td><code>const req = new Request(url, { method: &quot;POST&quot; })</code></td></tr><tr><td><code>new FormData(form)</code></td><td>Envía formularios y archivos <code>multipart/form-data</code>.</td><td><code>fetch(url, { method: &quot;POST&quot;, body: formData })</code></td></tr><tr><td><code>new AbortController()</code></td><td>Permite cancelar manualmente una o más peticiones.</td><td><code>fetch(url, { signal: controller.signal })</code></td></tr><tr><td><code>AbortSignal.timeout(ms)</code></td><td>Cancela automáticamente si supera <code>ms</code> milisegundos.</td><td><code>fetch(url, { signal: AbortSignal.timeout(4000) })</code></td></tr></tbody></table>
 </div>
         </section>
@@ -68,7 +68,7 @@ const data = await res.json();</code></pre></div>
       <div class="sim-control"><label>Validar if (!res.ok)</label><select id="ftCheck"><option value="yes">Sí (buena práctica)</option><option value="no">No (trampa clásica)</option></select></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:10px;justify-content:center"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10 academy-align-main-center" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>

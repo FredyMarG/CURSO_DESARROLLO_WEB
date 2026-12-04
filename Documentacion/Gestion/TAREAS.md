@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-DEUDA-81-LOTE-01
+
+- [x] Recuperar artefacto CI #867 y clasificar seis motores legítimos por familia; conservar contrato de motor único.
+- [x] Migrar 16 módulos JS Intermedio con utilidades globales.
+- [ ] Verificar nuevo informe de contrato y navegador; continuar módulos JS restantes, ejercicios JS y Node.
+
+
 ## H-20261204-CONSOLIDACION-CI863
 
 - [x] Corregir las tres rutas con estilos inline restantes y el contrato de fuentes de la CI #863.

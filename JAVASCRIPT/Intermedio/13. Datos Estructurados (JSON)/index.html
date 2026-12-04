@@ -44,7 +44,7 @@ const obj = JSON.parse(texto);</code></pre></div>
                 <h2 class="slide-title">Nivel 3</h2>
             </div>
             <div class="glass-card"><p>Simula la recepción de una respuesta de API corrupta usando una cadena de texto mal formateada (por ejemplo, omitiendo una comilla doble). Escribe un bloque <code>try/catch</code> capaz de interceptar el <code>SyntaxError</code>, mostrando un mensaje amigable en la consola que diga <code>&quot;Error: Los datos del servidor están dañados&quot;</code>.</p>
-<h3 style="color:var(--tech-accent)">Resumen</h3>
+<h3 class="academy-text-accent">Resumen</h3>
 <ul class="styled-list">
 <li>*   <strong>JSON</strong> es un formato de texto plano universal para el intercambio de datos, estrictamente basado en comillas dobles y tipos de datos primitivos.</li>
 <li>*   <strong><code>JSON.stringify()</code></strong> realiza la <strong>serialización</strong>: transforma estructuras vivas de memoria en strings planos aptos para viajar por la red.</li>
@@ -52,7 +52,7 @@ const obj = JSON.parse(texto);</code></pre></div>
 <li>*   Cualquier fallo de formato al usar <code>.parse()</code> disparará un <strong><code>SyntaxError</code></strong> que debe ser controlado.</li>
 <li>*   Históricamente se usaban <strong>JSON Polyfills</strong> para dotar de soporte de parseo nativo a los navegadores que carecían de estas herramientas globales.</li>
 </ul>
-<h3 style="color:var(--tech-accent)">Hoja de Trucos (Cheatsheet)</h3>
+<h3 class="academy-text-accent">Hoja de Trucos (Cheatsheet)</h3>
 <table class="compare-table"><thead><tr><th>Método / Concepto</th><th>Descripción</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>JSON.stringify(obj)</code></td><td>Convierte objeto JS a string JSON.</td><td><code>JSON.stringify({ a: 1 })</code> → <code>&#x27;{&quot;a&quot;:1}&#x27;</code></td></tr><tr><td><code>JSON.stringify(obj, null, 2)</code></td><td>Serializa con indentación legible de 2 espacios.</td><td><code>JSON.stringify(user, null, 2)</code></td></tr><tr><td><code>JSON.stringify(obj, replacer)</code></td><td>Filtra o transforma claves al serializar.</td><td><code>JSON.stringify(obj, [&quot;id&quot;, &quot;name&quot;])</code></td></tr><tr><td><code>JSON.parse(str)</code></td><td>Convierte string JSON válido en objeto JS.</td><td><code>JSON.parse(&#x27;{&quot;ok&quot;:true}&#x27;)</code></td></tr><tr><td><code>JSON.parse(str, reviver)</code></td><td>Transforma valores al deserializar (ej. <code>Date</code>).</td><td><code>JSON.parse(str, (k, v) =&gt; ...)</code></td></tr><tr><td><code>structuredClone(obj)</code></td><td>Copia profunda moderna (preserva <code>Date</code>, <code>Map</code>, <code>Set</code>).</td><td><code>const copia = structuredClone(original)</code></td></tr><tr><td><code>[...set]</code> / <code>Object.fromEntries(map)</code></td><td>Prepara <code>Set</code> y <code>Map</code> antes de serializar a JSON.</td><td><code>JSON.stringify([...miSet])</code></td></tr><tr><td><code>try { JSON.parse(...) } catch</code></td><td>Evita que un JSON corrupto detenga la app (<code>SyntaxError</code>).</td><td><code>try { return JSON.parse(raw); } catch { return null; }</code></td></tr></tbody></table>
 </div>
         </section>
@@ -68,7 +68,7 @@ const obj = JSON.parse(texto);</code></pre></div>
       <div class="sim-control"><label>Espacios de indentación <span id="jsSpVal">2</span></label><input type="range" id="jsSp" min="0" max="4" step="2" value="2" /></div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="simStage" style="display:flex;flex-direction:column;gap:10px"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-10" id="simStage"></div>
                     <pre class="sim-code" id="simCode"></pre>
                 </div>
             </div>
