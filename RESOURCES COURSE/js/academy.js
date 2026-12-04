@@ -1476,9 +1476,34 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     pEl.className = 'jr-hero-description'; // Comparte la descripción de portada entre todas las tecnologías.
     hero.append(badgeEl, h1El, pEl);
     shell.appendChild(hero);
-    // Conserva los requisitos originales de cualquier módulo, sin inventar contenido pedagógico.
-    const readingGuide = heroSlide.querySelector('.course-learning-guide'); // Recupera la guía declarada en la portada.
-    if (readingGuide) hero.appendChild(readingGuide); // Mantiene visible la guía en la plantilla compartida.
+    // Conserva las guías originales y monta un respaldo común a partir del catálogo real.
+    let readingGuide = heroSlide.querySelector('.course-learning-guide'); // Prioriza los requisitos pedagógicos escritos para el módulo.
+    if (!readingGuide && currentModule && courseRoot) { // Los módulos registrados sin guía reciben el mismo componente de HTML.
+        readingGuide = document.createElement('details'); // Usa el control nativo accesible de la plantilla.
+        readingGuide.className = 'course-learning-guide'; // Comparte geometría, tema y comportamiento.
+        readingGuide.dataset.academyGuide = 'catalog'; // Distingue el respaldo de una guía pedagógica específica.
+        const summary = document.createElement('summary'); // Identifica el desplegable.
+        summary.textContent = 'Qué debes saber y qué practicarás';
+        readingGuide.appendChild(summary);
+        const paragraph = (label, content) => { // Construye cada apartado con texto seguro y nodos reales.
+            const p = document.createElement('p');
+            const strong = document.createElement('strong');
+            strong.textContent = label + ': ';
+            p.append(strong, content);
+            readingGuide.appendChild(p);
+            return p;
+        };
+        if (previous) { // Recomienda el orden de estudio sin inventar requisitos obligatorios.
+            const prior = createAcademyNavigationLink(new URL(previous.href, academyRoot).href, previous.title, '');
+            paragraph('Repaso recomendado', prior);
+        } else {
+            paragraph('Preparación', 'Consulta la ruta de aprendizaje y los requisitos del curso antes de comenzar.');
+        }
+        paragraph('Competencia', heroDesc || currentModule.desc || currentModule.title); // Recupera el objetivo real de la portada o del catálogo.
+        const practice = paragraph('Práctica del curso', 'Consulta las actividades disponibles: ');
+        practice.append(createAcademyNavigationLink(new URL('Ejercicios/index.html', courseRoot).href, 'Ejercicios', ''), ' y ', createAcademyNavigationLink(new URL('Laboratorios/index.html', courseRoot).href, 'Laboratorios', ''), '.'); // No inventa asociaciones individuales.
+    }
+    if (readingGuide) hero.appendChild(readingGuide); // Mantiene la misma posición y estructura en los cinco cursos.
 
     // 3. Carrusel de teoría (#jrDocSlides)
     if (theorySlides.length > 0) { // Evalúa condición lógica
