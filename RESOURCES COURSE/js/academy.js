@@ -385,8 +385,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             if (!menu || menu.dataset.mounted) return; // Evita duplicados o cambios en vistas no migradas.
             const routes = []; // Almacena destinos en orden de lectura.
             if (previous) routes.push([coursePrefix + previous, '⬅ Anterior']); // Omite el extremo inicial.
-            routes.push([repoPrefix + 'index.html', '🏠 Portal principal'], [coursePrefix + 'index.html', '📚 Portal del curso'], [coursePrefix + documentation, '📘 Documentación'], [coursePrefix + 'Ejercicios/index.html', '🧩 Ejercicios'], [coursePrefix + 'Laboratorios/index.html', '🧪 Laboratorios']); // Orden aprobado.
-            if (['js','node'].includes(document.body.dataset.tech)) routes.push([coursePrefix + 'Evaluaciones/index.html', 'Evaluaciones'], [coursePrefix + 'Proyectos/index.html', 'Proyectos']); // Completa los accesos de JS y Node.
+            routes.push([repoPrefix + 'index.html', '🏠 Portal principal'], [coursePrefix + 'index.html', '📚 Portal del curso'], [coursePrefix + documentation, '📘 Documentación'], [coursePrefix + 'Ejercicios/index.html', '🧩 Ejercicios'], [coursePrefix + 'Evaluaciones/index.html', 'Evaluaciones'], [coursePrefix + 'Laboratorios/index.html', '🧪 Laboratorios'], [coursePrefix + 'Proyectos/index.html', 'Proyectos']); // Los siete destinos se comparten sin excepciones por tecnología.
             if (following) routes.push([coursePrefix + following, 'Siguiente ➡']); // Omite el extremo final.
             menu.classList.add('academy-practice-menu'); // Mantiene el contenedor común.
             for (const [href, label] of routes) { // Recorre los destinos declarados.
