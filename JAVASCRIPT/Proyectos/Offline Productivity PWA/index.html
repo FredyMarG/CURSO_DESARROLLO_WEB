@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,42 +9,50 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing:border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:900px; margin:0 auto; display:grid; gap:16px; }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
-    .btn { border:0; border-radius:9px; padding:9px 15px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
-    input { padding:9px 12px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; flex:1; }
-    .task-row { display:flex; justify-content:space-between; align-items:center; padding:10px; border-radius:8px; background:rgba(2,6,23,.6); margin-top:8px; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Offline Productivity PWA/index.html" data-level="avanzado">
-  <main class="shell">
-    <section class="card">
-      <h1>16. ⚡ Offline Productivity PWA (Alcance Aislado)</h1>
-      <p id="netBadge" style="color:#34d399;font-size:.88rem;"></p>
-      <p id="swBadge" style="color:#94a3b8;font-size:.84rem;margin-top:4px;"></p>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Offline Productivity PWA/index.html" data-level="avanzado">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="avanzado">PROYECTO · AVANZADO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>16. Offline Productivity PWA (Alcance Aislado)</h1>
+      <p class="academy-practice-description">Offline Productivity PWA con tareas, temporizador Pomodoro, estado de red y Service Worker con alcance aislado.</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace" data-project-demo="offline-productivity-pwa">
+
+    <section class="card academy-card-panel">
+      
+      <p id="netBadge" class="demo-color-hex-34d399-font-size-88rem"></p>
+      <p id="swBadge" class="demo-color-hex-94a3b8-font-size-84rem-margin-top-4px"></p>
     </section>
 
-    <section class="card">
+    <section class="card academy-card-panel">
       <h2>⏱️ Temporizador Focus (25:00)</h2>
-      <p id="pomoDisplay" style="font-family:monospace;font-size:2rem;color:#facc15;margin:10px 0;">25:00</p>
-      <div style="display:flex;gap:10px;">
+      <p id="pomoDisplay" class="demo-font-family-monospace-font-size-2rem-color-hex-facc15-margin-10px-0">25:00</p>
+      <div class="demo-display-flex-gap-10px">
         <button type="button" class="btn" id="btnPomoStart">▶ Iniciar</button>
-        <button type="button" class="btn" id="btnPomoReset" style="background:#38bdf8;">↺ Reiniciar</button>
+        <button type="button" class="btn demo-background-hex-38bdf8" id="btnPomoReset">↺ Reiniciar</button>
       </div>
     </section>
 
-    <section class="card">
+    <section class="card academy-card-panel">
       <h2>✅ Tareas Offline</h2>
-      <form id="pwaTaskForm" style="display:flex;gap:8px;margin-top:10px;">
+      <form id="pwaTaskForm" class="demo-display-flex-gap-8px-margin-top-10px">
         <input id="pwaTaskInput" type="text" placeholder="Nueva tarea..." required />
         <button type="submit" class="btn">Agregar</button>
       </form>
       <div id="pwaTaskList"></div>
     </section>
+  
+    </div>
   </main>
 
   <script>

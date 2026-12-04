@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,26 +8,29 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing:border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:960px; margin:0 auto; display:grid; gap:16px; }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; align-items:end; }
-    label { display:flex; flex-direction:column; gap:6px; font-size:.85rem; color:#cbd5e1; }
-    input, select { padding:9px 11px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; }
-    .btn { border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
-    .cita-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px; border-radius:10px; background:rgba(2,6,23,.6); border:1px solid rgba(255,255,255,.08); margin-bottom:8px; }
-    .err { color:#fda4af; font-size:.88rem; margin-top:8px; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Appointment Scheduler/index.html" data-level="intermedio">
-  <main class="shell">
-    <section class="card">
-      <h1>06. 📅 Appointment Scheduler (JavaScript Mid)</h1>
-      <p style="color:#94a3b8;">Agenda citas por fecha y franja horaria con detección automática de solapamientos y persistencia local.</p>
-      <form id="citaForm" class="grid" style="margin-top:14px;">
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Appointment Scheduler/index.html" data-level="intermedio">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="intermedio">PROYECTO · INTERMEDIO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>06. Appointment Scheduler</h1>
+      <p class="academy-practice-description">Planificador de citas en JS Mid con detección de solapamientos horarios, persistencia y pruebas.</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-GUIA-CONSTRUCCION.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace" data-project-demo="appointment-scheduler">
+
+    <section class="card academy-card-panel">
+      
+      <p class="demo-color-hex-94a3b8">Agenda citas por fecha y franja horaria con detección automática de solapamientos y persistencia local.</p>
+      <form id="citaForm" class="grid demo-margin-top-14px">
         <label>Título<input id="cTitle" type="text" placeholder="Revisión de PR" required /></label>
         <label>Fecha<input id="cDate" type="date" required /></label>
         <label>Inicio<input id="cStart" type="time" value="09:00" required /></label>
@@ -40,10 +43,12 @@
       <p id="cErr" class="err" role="alert"></p>
     </section>
 
-    <section class="card">
+    <section class="card academy-card-panel">
       <h2>Citas Programadas (<span id="cCount">0</span>)</h2>
-      <div id="cList" style="margin-top:12px;"></div>
+      <div id="cList" class="demo-margin-top-12px"></div>
     </section>
+  
+    </div>
   </main>
 
   <script src="logic.js"></script>

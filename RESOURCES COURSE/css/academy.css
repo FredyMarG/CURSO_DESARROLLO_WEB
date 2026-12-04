@@ -15749,3 +15749,130 @@ html:root body :is(.academy-pill-btn,.academy-hud-btn,.jr-nav-link,.academy-prac
     outline: 2px solid var(--tech-accent, #38bdf8); /* Garantiza anillo de foco visible al navegar con teclado. */
     outline-offset: 2px; /* Separa el contorno del borde de la píldora. */
 }
+
+/* Espacio práctico común: la geometría no depende del curso. */
+html:root:root body .academy-project-workspace {
+    display: grid; /* Distribuye paneles. */
+    grid-template-columns: minmax(0,1fr); /* Ancho completo por defecto. */
+    gap: 16px; /* Separa paneles. */
+    min-width: 0; /* Permite reducir el contenido. */
+    width: 100%; /* Aprovecha la plantilla. */
+}
+html:root:root body .academy-project-workspace.split { grid-template-columns: repeat(2,minmax(0,1fr)); /* Dos paneles equivalentes. */ }
+html:root:root body .academy-project-workspace.sidebar { grid-template-columns: minmax(0,280px) minmax(0,1fr); /* Lista y editor. */ }
+html:root:root body .academy-project-workspace > * { min-width: 0; /* Evita desbordamiento. */ }
+html:root:root body .academy-project-workspace :is(.grid,.form-grid) {
+    display: grid; /* Distribuye campos. */
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); /* Adapta columnas. */
+    gap: 12px; /* Separa campos. */
+    align-items: end; /* Alinea acciones. */
+}
+html:root:root body .academy-project-workspace label { display: flex; flex-direction: column; gap: 6px; color: var(--hc-muted,#cbd5e1); /* Etiqueta encima del control con contraste. */ }
+html:root:root body .academy-project-workspace :is(input,select,textarea):not([type="checkbox"],[type="radio"],[type="range"]) {
+    min-width: 0; /* Evita ampliar la tarjeta. */
+    max-width: 100%; /* Respeta el panel. */
+    box-sizing: border-box; /* Incluye bordes. */
+    padding: 10px 12px; /* Área de edición común. */
+    border-radius: 10px; /* Radio compartido. */
+    border: 1px solid var(--tech-accent-border); /* Tema activo. */
+    background: #0b1120; /* Superficie oscura. */
+    color: #f8fafc; /* Contraste. */
+    font: inherit; /* Tipografía común. */
+}
+html:root:root body .academy-project-workspace textarea { width: 100%; resize: vertical; /* Editor adaptable. */ }
+html:root:root body .academy-project-workspace :is(.btn,.btn-sm) {
+    display: inline-flex; /* Alinea acciones. */
+    align-items: center; /* Centrado vertical. */
+    justify-content: center; /* Centrado horizontal. */
+    min-height: 40px; /* Altura común. */
+    padding: 8px 13px; /* Área interactiva. */
+    border: 1px solid var(--tech-accent-border); /* Acento del tema. */
+    border-radius: 10px; /* Radio común. */
+    background: var(--tech-accent-soft); /* Fondo temático. */
+    color: #f8fafc; /* Texto legible. */
+    font: inherit; /* Tipografía común. */
+    font-weight: 600; /* Jerarquía de acción. */
+    cursor: pointer; /* Identifica control. */
+}
+html:root:root body .academy-project-workspace :is(.btn,.btn-sm):is(:hover,:focus-visible) { border-color: var(--tech-accent); /* Resalta interacción. */ }
+html:root:root body .academy-project-workspace button:disabled { opacity: .5; cursor: not-allowed; /* Distingue acciones no disponibles. */ }
+@media (max-width:780px) {
+    html:root:root body .academy-project-workspace:is(.split,.sidebar) { grid-template-columns: minmax(0,1fr); /* Apila en móvil. */ }
+}
+/* Utilidades de contenido de demostración deduplicadas; no modifican cabecera ni HUD. */
+html:root:root body .academy-project-workspace .demo-color-hex-94a3b8 { color:#94a3b8; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-width-90px { width:90px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-font-size-84rem-color-hex-cbd5e1 { font-size:.84rem;color:#cbd5e1; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-background-hex-34d399 { background:#34d399; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-background-hex-38bdf8 { background:#38bdf8; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-margin-top-10px-color-hex-fde047-font-size-9rem { margin-top:10px;color:#fde047;font-size:.9rem; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-margin-top-12px-font-size-86rem-color-hex-cbd5e1 { margin-top:12px;font-size:.86rem;color:#cbd5e1; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-margin-top-14px { margin-top:14px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-margin-top-12px { margin-top:12px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-color-hex-fda4af-font-size-85rem-margin-top-8px { color:#fda4af;font-size:.85rem;margin-top:8px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-color-hex-94a3b8-font-size-86rem { color:#94a3b8;font-size:.86rem; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-display-flex-gap-10px-flex-wrap-wrap-margin-top-10px { display:flex;gap:10px;flex-wrap:wrap;margin-top:10px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-margin-top-10px-font-size-86rem-color-hex-38bdf8 { margin-top:10px;font-size:.86rem;color:#38bdf8; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-display-flex-justify-content-space-between-align-items-center-flex-wrap-wrap-gap-10px-margin-bottom-12px { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-margin-top-10px-color-hex-6ee7b7-font-size-84rem-white-space-pre-wrap { margin-top:10px;color:#6ee7b7;font-size:.84rem;white-space:pre-wrap; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-margin-top-10px { margin-top:10px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-display-flex-gap-8px-margin-top-10px { display:flex;gap:8px;margin-top:10px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-display-grid-gap-10px { display:grid;gap:10px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-display-flex-gap-8px-flex-wrap-wrap { display:flex;gap:8px;flex-wrap:wrap; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-background-hex-fb7185 { background:#fb7185; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-font-size-85rem-color-hex-38bdf8 { font-size:.85rem;color:#38bdf8; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-width-100pct { width:100%; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-width-100pct-background-hex-fb7185 { width:100%;background:#fb7185; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-color-hex-34d399-font-size-88rem { color:#34d399;font-size:.88rem; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-color-hex-94a3b8-font-size-84rem-margin-top-4px { color:#94a3b8;font-size:.84rem;margin-top:4px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-font-family-monospace-font-size-2rem-color-hex-facc15-margin-10px-0 { font-family:monospace;font-size:2rem;color:#facc15;margin:10px 0; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-display-flex-gap-10px { display:flex;gap:10px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-min-width-220px { min-width:220px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-display-flex-justify-content-space-between-align-items-center-flex-wrap-wrap-gap-10px { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px; } /* Disposición o estado visual de la demostración. */
+html:root:root body .academy-project-workspace .demo-margin-top-10px-color-hex-cbd5e1-font-size-84rem-white-space-pre-wrap { margin-top:10px;color:#cbd5e1;font-size:.84rem;white-space:pre-wrap; } /* Disposición o estado visual de la demostración. */
+/* Estilos de demostración limitados a su espacio práctico. */
+html:root:root body [data-project-demo="algorithm-visualizer"] .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; } /* Comportamiento visual propio de Algorithm Visualizer. */
+html:root:root body [data-project-demo="algorithm-visualizer"] .bars { display:flex; align-items:flex-end; gap:8px; height:220px; padding:16px; background:#020617; border-radius:12px; border:1px solid rgba(255,255,255,.08); } /* Comportamiento visual propio de Algorithm Visualizer. */
+html:root:root body [data-project-demo="algorithm-visualizer"] .bar { flex:1; background:#38bdf8; border-radius:6px 6px 0 0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; font-size:.8rem; font-weight:700; color:#070a13; transition:height .16s, background .16s; } /* Comportamiento visual propio de Algorithm Visualizer. */
+html:root:root body [data-project-demo="algorithm-visualizer"] .bar.active { background:var(--tech-accent); } /* Comportamiento visual propio de Algorithm Visualizer. */
+html:root:root body [data-project-demo="algorithm-visualizer"] .bar.sorted { background:#34d399; } /* Comportamiento visual propio de Algorithm Visualizer. */
+html:root:root body [data-project-demo="algorithm-visualizer"] .bar.found { background:#fb7185; color:#fff; } /* Comportamiento visual propio de Algorithm Visualizer. */
+html:root:root body [data-project-demo="appointment-scheduler"] .cita-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px; border-radius:10px; background:rgba(2,6,23,.6); border:1px solid rgba(255,255,255,.08); margin-bottom:8px; } /* Comportamiento visual propio de Appointment Scheduler. */
+html:root:root body [data-project-demo="appointment-scheduler"] .err { color:#fda4af; font-size:.88rem; margin-top:8px; } /* Comportamiento visual propio de Appointment Scheduler. */
+html:root:root body [data-project-demo="calculator-pro"] .display { width:100%; padding:14px; border-radius:10px; background:#020617; border:1px solid var(--tech-accent-border); color:var(--tech-accent); font-family:monospace; font-size:1.5rem; text-align:right; margin-bottom:12px; } /* Comportamiento visual propio de Calculator Pro. */
+html:root:root body [data-project-demo="calculator-pro"] .keys { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; } /* Comportamiento visual propio de Calculator Pro. */
+html:root:root body [data-project-demo="calculator-pro"] .k { padding:12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1120; color:#fff; font-weight:700; cursor:pointer; font-size:1rem; } /* Comportamiento visual propio de Calculator Pro. */
+html:root:root body [data-project-demo="calculator-pro"] .k.op { background:var(--tech-accent-soft); color:var(--tech-accent-2); } /* Comportamiento visual propio de Calculator Pro. */
+html:root:root body [data-project-demo="calculator-pro"] .k.eq { background:var(--tech-accent); color:#070a13; grid-column:span 2; } /* Comportamiento visual propio de Calculator Pro. */
+html:root:root body [data-project-demo="calculator-pro"] .hist { list-style:none; padding:0; margin:10px 0 0; display:grid; gap:6px; font-family:monospace; font-size:.86rem; color:#cbd5e1; } /* Comportamiento visual propio de Calculator Pro. */
+html:root:root body [data-project-demo="data-analytics-studio"] .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 140px),1fr)); gap:10px; margin-top:12px; } /* Comportamiento visual propio de Data Analytics Studio. */
+html:root:root body [data-project-demo="data-analytics-studio"] .stat { background:rgba(2,6,23,.65); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:12px; } /* Comportamiento visual propio de Data Analytics Studio. */
+html:root:root body [data-project-demo="data-analytics-studio"] .stat strong { display:block; font-size:1.3rem; color:#38bdf8; } /* Comportamiento visual propio de Data Analytics Studio. */
+html:root:root body [data-project-demo="data-analytics-studio"] canvas { width:100%; max-height:220px; background:#020617; border-radius:10px; margin-top:12px; } /* Comportamiento visual propio de Data Analytics Studio. */
+html:root:root body [data-project-demo="github-profile-explorer"] .row { display:flex; flex-wrap:wrap; gap:10px; } /* Comportamiento visual propio de GitHub Profile Explorer. */
+html:root:root body [data-project-demo="github-profile-explorer"] .repo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px),1fr)); gap:12px; margin-top:12px; } /* Comportamiento visual propio de GitHub Profile Explorer. */
+html:root:root body [data-project-demo="github-profile-explorer"] .repo { background:rgba(2,6,23,.65); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:14px; } /* Comportamiento visual propio de GitHub Profile Explorer. */
+html:root:root body [data-project-demo="inventory-manager"] .btn-sm { padding:5px 10px; border-radius:6px; font-size:.82rem; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; cursor:pointer; } /* Comportamiento visual propio de Inventory Manager. */
+html:root:root body [data-project-demo="inventory-manager"] .inv-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px; border-radius:10px; background:rgba(2,6,23,.6); border:1px solid rgba(255,255,255,.08); margin-bottom:8px; } /* Comportamiento visual propio de Inventory Manager. */
+html:root:root body [data-project-demo="inventory-manager"] .err { color:#fda4af; font-size:.88rem; margin-top:8px; } /* Comportamiento visual propio de Inventory Manager. */
+html:root:root body [data-project-demo="notes-workspace"] .note-item { padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,.08); background:rgba(2,6,23,.55); margin-top:8px; cursor:pointer; } /* Comportamiento visual propio de Notes Workspace. */
+html:root:root body [data-project-demo="notes-workspace"] .note-item.is-active { border-color:var(--tech-accent); background:var(--tech-accent-soft); } /* Comportamiento visual propio de Notes Workspace. */
+html:root:root body [data-project-demo="notes-workspace"] .preview { padding:14px; border-radius:10px; background:#020617; border:1px solid rgba(255,255,255,.08); margin-top:12px; white-space:pre-wrap; line-height:1.6; } /* Comportamiento visual propio de Notes Workspace. */
+html:root:root body [data-project-demo="object-oriented-rpg"] .arena { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 250px),1fr)); gap:14px; } /* Comportamiento visual propio de Object-Oriented RPG. */
+html:root:root body [data-project-demo="object-oriented-rpg"] .hp-bar { height:12px; border-radius:999px; background:#0b1120; overflow:hidden; margin:10px 0; } /* Comportamiento visual propio de Object-Oriented RPG. */
+html:root:root body [data-project-demo="object-oriented-rpg"] .hp-fill { height:100%; background:linear-gradient(90deg,#34d399,var(--tech-accent)); transition:width .2s; } /* Comportamiento visual propio de Object-Oriented RPG. */
+html:root:root body [data-project-demo="object-oriented-rpg"] .actions { display:flex; flex-wrap:wrap; gap:10px; } /* Comportamiento visual propio de Object-Oriented RPG. */
+html:root:root body [data-project-demo="object-oriented-rpg"] .btn:disabled { opacity:.45; cursor:not-allowed; } /* Comportamiento visual propio de Object-Oriented RPG. */
+html:root:root body [data-project-demo="object-oriented-rpg"] .log { max-height:180px; overflow-y:auto; font-family:monospace; font-size:.85rem; color:#cbd5e1; display:flex; flex-direction:column; gap:6px; } /* Comportamiento visual propio de Object-Oriented RPG. */
+html:root:root body [data-project-demo="offline-productivity-pwa"] .task-row { display:flex; justify-content:space-between; align-items:center; padding:10px; border-radius:8px; background:rgba(2,6,23,.6); margin-top:8px; } /* Comportamiento visual propio de Offline Productivity PWA. */
+html:root:root body [data-project-demo="spreadsheet-lite"] table { width:100%; border-collapse:collapse; margin-top:12px; } /* Comportamiento visual propio de Spreadsheet Lite. */
+html:root:root body [data-project-demo="spreadsheet-lite"] th,
+html:root:root body [data-project-demo="spreadsheet-lite"] td { border:1px solid rgba(148,163,184,.25); padding:6px; text-align:center; } /* Comportamiento visual propio de Spreadsheet Lite. */
+html:root:root body [data-project-demo="spreadsheet-lite"] th { background:#0b1120; color:var(--tech-accent); } /* Comportamiento visual propio de Spreadsheet Lite. */
+html:root:root body [data-project-demo="spreadsheet-lite"] td input { width:100%; background:transparent; border:0; color:#fff; text-align:center; padding:6px; font-family:monospace; } /* Comportamiento visual propio de Spreadsheet Lite. */
+html:root:root body [data-project-demo="spreadsheet-lite"] td input:focus { outline:2px solid #38bdf8; border-radius:4px; } /* Comportamiento visual propio de Spreadsheet Lite. */
+html:root:root body [data-project-demo="student-manager"] .btn-ghost { background:rgba(56,189,248,.16); color:#38bdf8; border:1px solid rgba(56,189,248,.35); } /* Comportamiento visual propio de Student Manager. */
+html:root:root body [data-project-demo="student-manager"] .student-list { display:grid; gap:10px; } /* Comportamiento visual propio de Student Manager. */
+html:root:root body [data-project-demo="student-manager"] .student-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 14px; border-radius:10px; background:rgba(2,6,23,.6); border:1px solid rgba(255,255,255,.08); } /* Comportamiento visual propio de Student Manager. */
+html:root:root body [data-project-demo="student-manager"] .pill { font-size:.78rem; font-weight:700; padding:3px 10px; border-radius:999px; background:var(--tech-accent-soft); color:var(--tech-accent-2); } /* Comportamiento visual propio de Student Manager. */
+html:root:root body [data-project-demo="student-manager"] .err { color:#fda4af; font-size:.88rem; margin-top:8px; } /* Comportamiento visual propio de Student Manager. */

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,46 +8,51 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing:border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:1040px; margin:0 auto; display:grid; grid-template-columns:280px 1fr; gap:16px; }
-    @media (max-width:780px){ .shell{ grid-template-columns:1fr; } }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:18px; }
-    input, textarea { width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; font-family:inherit; }
-    .btn { border:0; border-radius:9px; padding:8px 13px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; font-size:.85rem; }
-    .note-item { padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,.08); background:rgba(2,6,23,.55); margin-top:8px; cursor:pointer; }
-    .note-item.is-active { border-color:#facc15; background:rgba(250,204,21,.12); }
-    .preview { padding:14px; border-radius:10px; background:#020617; border:1px solid rgba(255,255,255,.08); margin-top:12px; white-space:pre-wrap; line-height:1.6; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Notes Workspace/index.html" data-level="avanzado">
-  <main class="shell">
-    <aside class="card">
-      <h1>14. 📝 Notes Workspace</h1>
-      <input id="noteSearch" type="search" placeholder="Buscar por título o etiqueta..." style="margin-top:10px;" />
-      <div style="display:flex;gap:8px;margin-top:10px;">
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Notes Workspace/index.html" data-level="avanzado">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="avanzado">PROYECTO · AVANZADO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>14. Notes Workspace</h1>
+      <p class="academy-practice-description">Notes Workspace en JS Master con etiquetas, búsqueda, favoritos, IndexedDB y exportación JSON.</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace sidebar" data-project-demo="notes-workspace">
+
+    <aside class="card academy-card-panel">
+      
+      <input id="noteSearch" type="search" placeholder="Buscar por título o etiqueta..."  class="demo-margin-top-10px" />
+      <div class="demo-display-flex-gap-8px-margin-top-10px">
         <button type="button" class="btn" id="btnNewNote">+ Nueva</button>
-        <button type="button" class="btn" id="btnExportNotes" style="background:#38bdf8;">⬇️ JSON</button>
+        <button type="button" class="btn demo-background-hex-38bdf8" id="btnExportNotes">⬇️ JSON</button>
       </div>
       <div id="notesList"></div>
     </aside>
 
-    <section class="card">
-      <div style="display:grid;gap:10px;">
+    <section class="card academy-card-panel">
+      <div class="demo-display-grid-gap-10px">
         <input id="noteTitle" type="text" placeholder="Título de la nota..." />
         <input id="noteTag" type="text" placeholder="Etiqueta (ej. arquitectura, js, ideas)..." />
         <textarea id="noteBody" rows="8" placeholder="Escribe tu nota en texto plano seguro..."></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="demo-display-flex-gap-8px-flex-wrap-wrap">
           <button type="button" class="btn" id="btnSaveNote">💾 Guardar en IndexedDB</button>
-          <button type="button" class="btn" id="btnFavNote" style="background:#34d399;">⭐ Favorita</button>
-          <button type="button" class="btn" id="btnDelNote" style="background:#fb7185;">🗑️ Eliminar</button>
+          <button type="button" class="btn demo-background-hex-34d399" id="btnFavNote">⭐ Favorita</button>
+          <button type="button" class="btn demo-background-hex-fb7185" id="btnDelNote">🗑️ Eliminar</button>
         </div>
-        <p id="noteStatus" style="font-size:.85rem;color:#38bdf8;"></p>
+        <p id="noteStatus" class="demo-font-size-85rem-color-hex-38bdf8"></p>
       </div>
       <div class="preview" id="notePreview">Vista previa segura (textContent)</div>
     </section>
+  
+    </div>
   </main>
 
   <script>

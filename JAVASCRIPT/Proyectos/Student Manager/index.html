@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,29 +8,29 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:960px; margin:0 auto; display:grid; gap:18px; }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
-    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; align-items:end; }
-    label { display:flex; flex-direction:column; gap:6px; font-size:.86rem; color:#cbd5e1; }
-    input { padding:10px 12px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; }
-    .btn { border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
-    .btn-ghost { background:rgba(56,189,248,.16); color:#38bdf8; border:1px solid rgba(56,189,248,.35); }
-    .student-list { display:grid; gap:10px; }
-    .student-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 14px; border-radius:10px; background:rgba(2,6,23,.6); border:1px solid rgba(255,255,255,.08); }
-    .pill { font-size:.78rem; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(250,204,21,.18); color:#fde047; }
-    .err { color:#fda4af; font-size:.88rem; margin-top:8px; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Student Manager/index.html" data-level="intermedio">
-  <main class="shell">
-    <section class="card">
-      <h1>03. 🎓 Student Manager (JavaScript Junior)</h1>
-      <p style="color:#94a3b8;">Registra estudiantes con notas (0–10), calcula promedios sin mutar arreglos y valida casos límite.</p>
-      <form id="studentForm" class="form-grid" style="margin-top:14px;">
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Student Manager/index.html" data-level="intermedio">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="intermedio">PROYECTO · INTERMEDIO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>03. Student Manager</h1>
+      <p class="academy-practice-description">Sistema de gestión de estudiantes en JS Junior con funciones puras, validación de rangos y pruebas unitarias.</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-GUIA-CONSTRUCCION.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace" data-project-demo="student-manager">
+
+    <section class="card academy-card-panel">
+      
+      <p class="demo-color-hex-94a3b8">Registra estudiantes con notas (0–10), calcula promedios sin mutar arreglos y valida casos límite.</p>
+      <form id="studentForm" class="form-grid demo-margin-top-14px">
         <label>Estudiante<input id="stName" type="text" placeholder="Ej. Sofía López" required /></label>
         <label>Materia<input id="stSubject" type="text" placeholder="Ej. Algoritmos" required /></label>
         <label>Notas (separadas por coma)<input id="stGrades" type="text" placeholder="8, 9.5, 7" required /></label>
@@ -39,21 +39,23 @@
       <p id="stError" class="err" role="alert"></p>
     </section>
 
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+    <section class="card academy-card-panel">
+      <div class="demo-display-flex-justify-content-space-between-align-items-center-flex-wrap-wrap-gap-10px-margin-bottom-12px">
         <h2>Listado (<span id="stCount">0</span>)</h2>
-        <input id="stSearch" type="search" placeholder="Buscar por nombre o materia..." style="min-width:220px;" />
+        <input id="stSearch" type="search" placeholder="Buscar por nombre o materia..."  class="demo-min-width-220px" />
       </div>
       <div id="stList" class="student-list"></div>
     </section>
 
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <section class="card academy-card-panel">
+      <div class="demo-display-flex-justify-content-space-between-align-items-center-flex-wrap-wrap-gap-10px">
         <h2>🧪 Pruebas Unitarias Integradas</h2>
         <button type="button" id="btnRunTests" class="btn btn-ghost">▶ Ejecutar pruebas</button>
       </div>
-      <pre id="testOut" style="margin-top:10px;color:#cbd5e1;font-size:.84rem;white-space:pre-wrap;"></pre>
+      <pre id="testOut" class="demo-margin-top-10px-color-hex-cbd5e1-font-size-84rem-white-space-pre-wrap"></pre>
     </section>
+  
+    </div>
   </main>
 
   <script src="logic.js"></script>

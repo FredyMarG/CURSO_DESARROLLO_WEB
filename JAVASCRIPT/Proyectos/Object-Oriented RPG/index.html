@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,49 +8,53 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:860px; margin:0 auto; display:grid; gap:16px; }
-    .arena { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:18px; }
-    .hp-bar { height:12px; border-radius:999px; background:#0b1120; overflow:hidden; margin:10px 0; }
-    .hp-fill { height:100%; background:linear-gradient(90deg,#34d399,#facc15); transition:width .2s; }
-    .actions { display:flex; flex-wrap:wrap; gap:10px; }
-    .btn { border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
-    .btn:disabled { opacity:.45; cursor:not-allowed; }
-    .log { max-height:180px; overflow-y:auto; font-family:monospace; font-size:.85rem; color:#cbd5e1; display:flex; flex-direction:column; gap:6px; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Object-Oriented RPG/index.html" data-level="fundamentos">
-  <main class="shell">
-    <section class="card">
-      <h1>02. ⚔️ Object-Oriented RPG (JavaScript Junior)</h1>
-      <p style="color:#94a3b8;">Modelado de clases, encapsulamiento de vida (<code>0..vidaMax</code>) y validación de acciones por turno.</p>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Object-Oriented RPG/index.html" data-level="fundamentos">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="fundamentos">PROYECTO · FUNDAMENTOS</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>02. Object-Oriented RPG</h1>
+      <p class="academy-practice-description">Combate RPG por turnos en JS Junior aplicando Programación Orientada a Objetos (clases, métodos e invariantes).</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace" data-project-demo="object-oriented-rpg">
+
+    <section class="card academy-card-panel">
+      
+      <p class="demo-color-hex-94a3b8">Modelado de clases, encapsulamiento de vida (<code>0..vidaMax</code>) y validación de acciones por turno.</p>
     </section>
 
     <section class="arena">
-      <article class="card">
+      <article class="card academy-card-panel">
         <h2 id="heroName">🛡️ Heroína</h2>
-        <div class="hp-bar"><div id="heroHpBar" class="hp-fill" style="width:100%"></div></div>
+        <div class="hp-bar"><div id="heroHpBar" class="hp-fill demo-width-100pct"></div></div>
         <p id="heroStats"></p>
       </article>
-      <article class="card">
+      <article class="card academy-card-panel">
         <h2 id="enemyName">🐉 Bug Ancestral</h2>
-        <div class="hp-bar"><div id="enemyHpBar" class="hp-fill" style="width:100%;background:#fb7185;"></div></div>
+        <div class="hp-bar"><div id="enemyHpBar" class="hp-fill demo-width-100pct-background-hex-fb7185"></div></div>
         <p id="enemyStats"></p>
       </article>
     </section>
 
-    <section class="card">
+    <section class="card academy-card-panel">
       <div class="actions">
         <button type="button" class="btn" id="btnAttack">⚔️ Atacar</button>
         <button type="button" class="btn" id="btnHeal">🧪 Curar</button>
-        <button type="button" class="btn" id="btnReset" style="background:#38bdf8;">↻ Reiniciar</button>
+        <button type="button" class="btn demo-background-hex-38bdf8" id="btnReset">↻ Reiniciar</button>
       </div>
-      <div id="battleLog" class="log" style="margin-top:14px;"></div>
+      <div id="battleLog" class="log demo-margin-top-14px"></div>
     </section>
+  
+    </div>
   </main>
 
   <script src="logic.js"></script>

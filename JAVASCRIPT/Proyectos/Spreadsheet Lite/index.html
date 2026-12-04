@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,29 +8,35 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing:border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:900px; margin:0 auto; display:grid; gap:16px; }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
-    table { width:100%; border-collapse:collapse; margin-top:12px; }
-    th, td { border:1px solid rgba(148,163,184,.25); padding:6px; text-align:center; }
-    th { background:#0b1120; color:#facc15; }
-    td input { width:100%; background:transparent; border:0; color:#fff; text-align:center; padding:6px; font-family:monospace; }
-    td input:focus { outline:2px solid #38bdf8; border-radius:4px; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Spreadsheet Lite/index.html" data-level="avanzado">
-  <main class="shell">
-    <section class="card">
-      <h1>15. 🧮 Spreadsheet Lite (Sin <code>eval()</code>)</h1>
-      <p style="color:#94a3b8;">Soporta números, fórmulas como <code>=A1+B1</code> o <code>=SUM(A1:A3)</code> y detecta referencias circulares (<code>#CICLO!</code>).</p>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Spreadsheet Lite/index.html" data-level="avanzado">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="avanzado">PROYECTO · AVANZADO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>15. Spreadsheet Lite (Sin <code>eval()</code>)</h1>
+      <p class="academy-practice-description">Spreadsheet Lite en JS Master sin eval() con parser seguro, SUM(), referencias y detección de ciclos.</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-GUIA-CONSTRUCCION.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace" data-project-demo="spreadsheet-lite">
+
+    <section class="card academy-card-panel">
+      
+      <p class="demo-color-hex-94a3b8">Soporta números, fórmulas como <code>=A1+B1</code> o <code>=SUM(A1:A3)</code> y detecta referencias circulares (<code>#CICLO!</code>).</p>
       <table>
         <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
         <tbody id="sheetBody"></tbody>
       </table>
     </section>
+  
+    </div>
   </main>
 
   <script src="../Data Analytics Studio/logic.js"></script>

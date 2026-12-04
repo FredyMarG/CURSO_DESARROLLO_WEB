@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,27 +8,28 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing:border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:980px; margin:0 auto; display:grid; gap:16px; }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
-    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
-    select, input { padding:8px 12px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; }
-    .btn { border:0; border-radius:10px; padding:9px 14px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
-    .bars { display:flex; align-items:flex-end; gap:8px; height:220px; padding:16px; background:#020617; border-radius:12px; border:1px solid rgba(255,255,255,.08); }
-    .bar { flex:1; background:#38bdf8; border-radius:6px 6px 0 0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; font-size:.8rem; font-weight:700; color:#070a13; transition:height .16s, background .16s; }
-    .bar.active { background:#facc15; }
-    .bar.sorted { background:#34d399; }
-    .bar.found { background:#fb7185; color:#fff; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Algorithm Visualizer/index.html" data-level="intermedio">
-  <main class="shell">
-    <section class="card">
-      <h1>08. 📊 Algorithm Visualizer (Ordenamiento y Búsqueda)</h1>
-      <p style="color:#94a3b8;">Explora comparaciones, intercambios y complejidad de algoritmos reales con cancelación limpia al reiniciar.</p>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Algorithm Visualizer/index.html" data-level="intermedio">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="intermedio">PROYECTO · INTERMEDIO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>08. Algorithm Visualizer (Ordenamiento y Búsqueda)</h1>
+      <p class="academy-practice-description">Visualizador paso a paso de Bubble, Selection, Insertion, Quick Sort y Búsqueda Lineal/Binaria en JS Mid.</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace" data-project-demo="algorithm-visualizer">
+
+    <section class="card academy-card-panel">
+      
+      <p class="demo-color-hex-94a3b8">Explora comparaciones, intercambios y complejidad de algoritmos reales con cancelación limpia al reiniciar.</p>
       <div class="controls">
         <select id="algoSelect" aria-label="Algoritmo">
           <option value="bubble">Bubble Sort — O(n²)</option>
@@ -38,21 +39,23 @@
           <option value="linear">Búsqueda Lineal — O(n)</option>
           <option value="binary">Búsqueda Binaria — O(log n)</option>
         </select>
-        <input id="targetVal" type="number" value="56" style="width:90px;" title="Valor a buscar" aria-label="Valor a buscar" />
-        <label style="font-size:.84rem;color:#cbd5e1;">Velocidad
+        <input id="targetVal" type="number" value="56" title="Valor a buscar" aria-label="Valor a buscar"  class="demo-width-90px" />
+        <label class="demo-font-size-84rem-color-hex-cbd5e1">Velocidad
           <input id="speedRange" type="range" min="40" max="320" value="140" />
         </label>
         <button type="button" class="btn" id="btnStart">▶ Ejecutar</button>
-        <button type="button" class="btn" id="btnRandom" style="background:#34d399;">🎲 Aleatorio</button>
-        <button type="button" class="btn" id="btnReset" style="background:#38bdf8;">↻ Reiniciar</button>
+        <button type="button" class="btn demo-background-hex-34d399" id="btnRandom">🎲 Aleatorio</button>
+        <button type="button" class="btn demo-background-hex-38bdf8" id="btnReset">↻ Reiniciar</button>
       </div>
-      <p id="algoStatus" style="margin-top:10px;color:#fde047;font-size:.9rem;"></p>
+      <p id="algoStatus" class="demo-margin-top-10px-color-hex-fde047-font-size-9rem"></p>
     </section>
 
-    <section class="card">
+    <section class="card academy-card-panel">
       <div id="bars" class="bars"></div>
-      <p id="algoNotes" style="margin-top:12px;font-size:.86rem;color:#cbd5e1;"></p>
+      <p id="algoNotes" class="demo-margin-top-12px-font-size-86rem-color-hex-cbd5e1"></p>
     </section>
+  
+    </div>
   </main>
 
   <script>

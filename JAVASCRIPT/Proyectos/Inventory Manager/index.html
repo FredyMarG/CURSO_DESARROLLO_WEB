@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,27 +8,29 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:960px; margin:0 auto; display:grid; gap:18px; }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
-    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; align-items:end; }
-    label { display:flex; flex-direction:column; gap:6px; font-size:.86rem; color:#cbd5e1; }
-    input { padding:10px 12px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; }
-    .btn { border:0; border-radius:10px; padding:9px 14px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
-    .btn-sm { padding:5px 10px; border-radius:6px; font-size:.82rem; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; cursor:pointer; }
-    .inv-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px; border-radius:10px; background:rgba(2,6,23,.6); border:1px solid rgba(255,255,255,.08); margin-bottom:8px; }
-    .err { color:#fda4af; font-size:.88rem; margin-top:8px; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Inventory Manager/index.html" data-level="intermedio">
-  <main class="shell">
-    <section class="card">
-      <h1>04. 📦 Inventory Manager (JavaScript Junior)</h1>
-      <p style="color:#94a3b8;">Control de entradas/salidas con validación estricta: nunca permite stock negativo ni SKUs repetidos.</p>
-      <form id="invForm" class="form-grid" style="margin-top:14px;">
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Inventory Manager/index.html" data-level="intermedio">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="intermedio">PROYECTO · INTERMEDIO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>04. Inventory Manager</h1>
+      <p class="academy-practice-description">Gestor de inventario en JS Junior con control de stock no negativo, detección de duplicados y pruebas unitarias.</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace" data-project-demo="inventory-manager">
+
+    <section class="card academy-card-panel">
+      
+      <p class="demo-color-hex-94a3b8">Control de entradas/salidas con validación estricta: nunca permite stock negativo ni SKUs repetidos.</p>
+      <form id="invForm" class="form-grid demo-margin-top-14px">
         <label>SKU<input id="pSku" type="text" placeholder="TEC-01" required /></label>
         <label>Producto<input id="pName" type="text" placeholder="Teclado Mecánico" required /></label>
         <label>Precio ($)<input id="pPrice" type="number" step="0.01" min="0" value="49.99" required /></label>
@@ -38,14 +40,16 @@
       <p id="invErr" class="err" role="alert"></p>
     </section>
 
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+    <section class="card academy-card-panel">
+      <div class="demo-display-flex-justify-content-space-between-align-items-center-flex-wrap-wrap-gap-10px-margin-bottom-12px">
         <h2>Inventario · Valor Total: $<span id="invTotal">0</span></h2>
         <button type="button" id="btnTestInv" class="btn-sm">▶ Ejecutar pruebas</button>
       </div>
       <div id="invList"></div>
-      <pre id="invTestOut" style="margin-top:10px;color:#6ee7b7;font-size:.84rem;white-space:pre-wrap;"></pre>
+      <pre id="invTestOut" class="demo-margin-top-10px-color-hex-6ee7b7-font-size-84rem-white-space-pre-wrap"></pre>
     </section>
+  
+    </div>
   </main>
 
   <script src="logic.js"></script>

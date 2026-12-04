@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-academy-view="exercise-ui">
+<html lang="es" data-academy-view="exercise-ui ejercicio-template">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,36 +8,41 @@
   <link rel="stylesheet" href="../../../RESOURCES%20COURSE/css/academy.css" />
   <script src="../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../RESOURCES%20COURSE/js/academy.js" defer></script>
-  <style>
-    * { box-sizing:border-box; }
-    body { background:#070a13; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 16px 96px; }
-    .shell { max-width:960px; margin:0 auto; display:grid; gap:16px; }
-    .card { background:rgba(15,23,42,.86); border:1px solid rgba(250,204,21,.25); border-radius:16px; padding:20px; }
-    textarea { width:100%; padding:10px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:#0b1120; color:#fff; font-family:monospace; }
-    .btn { border:0; border-radius:9px; padding:9px 15px; font-weight:700; cursor:pointer; background:#facc15; color:#070a13; }
-    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:12px; }
-    .stat { background:rgba(2,6,23,.65); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:12px; }
-    .stat strong { display:block; font-size:1.3rem; color:#38bdf8; }
-    canvas { width:100%; max-height:220px; background:#020617; border-radius:10px; margin-top:12px; }
-  </style>
+  
 <link rel="icon" type="image/svg+xml" href="../../../RESOURCES%20COURSE/assets/icons/js.svg">
 </head>
-<body data-tech="js" data-course-id="js" class="exercise-ui" data-course-route="Proyectos/Data Analytics Studio/index.html" data-level="intermedio">
-  <main class="shell">
-    <section class="card">
-      <h1>12. 📈 Data Analytics Studio (JavaScript Master)</h1>
-      <p style="color:#94a3b8;">Importa o edita CSV con comillas, calcula agregaciones numéricas y grafica en Canvas 2D.</p>
+<body data-tech="js" data-course-id="js" class="exercise-ui academy-practice-ui" data-course-route="Proyectos/Data Analytics Studio/index.html" data-level="intermedio">
+  <main class="academy-practice">
+    <!-- Estructura común de proyecto; el motor compartido monta la navegación. -->
+    <header class="academy-practice-header">
+      <span class="academy-exercise-badge" data-level="intermedio">PROYECTO · INTERMEDIO</span>
+      <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación del proyecto"></nav>
+      <h1>12. Data Analytics Studio</h1>
+      <p class="academy-practice-description">Data Analytics Studio en JS Master con parser CSV, estadísticas en vivo, gráfico Canvas y Web Worker.</p>
+    </header>
+    <div class="academy-project-actions" role="group" aria-label="Recursos del proyecto">
+      <a class="academy-btn" href="documentacion/01-guia-construccion.md">Guía</a>
+      <a class="academy-btn" href="rubrica.json">Rúbrica</a>
+    </div>
+    <!-- Demostración aislada: conserva controles, datos y comportamiento original. -->
+    <div class="academy-project-workspace" data-project-demo="data-analytics-studio">
+
+    <section class="card academy-card-panel">
+      
+      <p class="demo-color-hex-94a3b8">Importa o edita CSV con comillas, calcula agregaciones numéricas y grafica en Canvas 2D.</p>
       <textarea id="csvInput" rows="5">categoria,ventas
 "HTML & CSS",120
 "JavaScript",260
 "Git y GitHub",150
 "Testing",95</textarea>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+      <div class="demo-display-flex-gap-10px-flex-wrap-wrap-margin-top-10px">
         <button type="button" class="btn" id="btnAnalyze">▶ Analizar CSV</button>
       </div>
       <div id="statsGrid" class="stats"></div>
       <canvas id="chartCanvas" width="760" height="220"></canvas>
     </section>
+  
+    </div>
   </main>
 
   <script src="logic.js"></script>
