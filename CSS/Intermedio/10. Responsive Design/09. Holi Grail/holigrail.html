@@ -6,101 +6,12 @@
     <title>04. Holy Grail: Grid y Flexbox | CSS</title>
     <link rel="icon" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
-    <style>
-/* Solo reglas de la demostración; el fondo y navegación pertenecen a academy.css. */
-.hg-demo .hg-tab-input {
-    position: absolute; /* Conserva el control accesible sin mostrar su caja. */
-    width: 1px; /* Reduce el espacio visual. */
-    height: 1px; /* Reduce la altura visual. */
-    opacity: 0; /* Oculta el dibujo nativo, no el foco. */
-}
-.hg-demo .hg-switcher, .hg-demo .hg-tabs {
-    display: flex; /* Distribuye las etiquetas. */
-    flex-wrap: wrap; /* Permite envolverlas en pantallas pequeñas. */
-    gap: .75rem; /* Separa los controles. */
-    margin-block-end: .75rem; /* Separa el selector del resultado. */
-}
-.hg-demo .hg-tab-label {
-    padding: .5rem; /* Amplía el área pulsable. */
-    border: 1px solid #64748b; /* Delimita la opción. */
-    border-radius: .5rem; /* Redondea la etiqueta. */
-    cursor: pointer; /* Indica interacción. */
-}
-#hgGrid:checked ~ .hg-switcher label[for="hgGrid"],
-#hgFlex:checked ~ .hg-switcher label[for="hgFlex"] {
-    background: #075985; /* Identifica la opción elegida. */
-    color: #fff; /* Conserva contraste. */
-}
-#hgGrid:focus-visible ~ .hg-switcher label[for="hgGrid"],
-#hgFlex:focus-visible ~ .hg-switcher label[for="hgFlex"] {
-    outline: 2px solid #7dd3fc; /* Hace visible el foco del control. */
-    outline-offset: 3px; /* Separa el contorno. */
-}
-.hg-demo .holy-grail {
-    display: grid; /* Activa el algoritmo bidimensional. */
-    grid-template-columns: minmax(0, 1fr); /* Una columna como base móvil. */
-    grid-template-areas: "header" "nav" "main" "aside" "footer"; /* Conserva el orden del DOM. */
-    gap: .75rem; /* Separa las regiones. */
-}
-.hg-demo .hg-box {
-    min-width: 0; /* Permite encoger las regiones. */
-    padding: .75rem; /* Espacio interior de cada región. */
-    border: 1px solid #64748b; /* Delimita las cajas. */
-    border-radius: .75rem; /* Redondea las esquinas. */
-    background: #0f172a; /* Fondo de la demostración. */
-    color: #f8fafc; /* Texto de alto contraste. */
-    overflow-wrap: break-word; /* Evita palabras que desborden. */
-}
-.hg-demo .hg-header { grid-area: header; /* Asigna la cabecera. */ }
-.hg-demo .hg-nav { grid-area: nav; /* Asigna la navegación. */ }
-.hg-demo .hg-main { grid-area: main; /* Asigna el contenido. */ }
-.hg-demo .hg-aside { grid-area: aside; /* Asigna la región complementaria. */ }
-.hg-demo .hg-footer { grid-area: footer; /* Asigna el pie. */ }
-.hg-demo .hg-nav ul {
-    list-style: none; /* Retira las viñetas del menú. */
-    padding: 0; /* Elimina la sangría. */
-    display: flex; /* Organiza enlaces. */
-    flex-wrap: wrap; /* Evita desbordar. */
-    gap: .5rem; /* Separa destinos. */
-}
-.hg-demo .hg-cards, .hg-demo .hg-compare {
-    display: grid; /* Distribuye ejemplos internos. */
-    grid-template-columns: minmax(0, 1fr); /* Mantiene una columna legible. */
-    gap: .5rem; /* Separa tarjetas. */
-}
-.hg-demo .hg-mini, .hg-demo .hg-compare-box {
-    padding: .75rem; /* Separa contenido y borde. */
-    border: 1px solid #475569; /* Distingue cada ejemplo. */
-    border-radius: .5rem; /* Suaviza el contorno. */
-}
-.hg-demo .hg-mini strong, .hg-demo .hg-compare-box strong {
-    display: block; /* Sitúa el título en su propia línea. */
-}
-#hgFlex:checked ~ .holy-grail {
-    display: flex; /* Sustituye Grid por Flexbox. */
-    flex-wrap: wrap; /* Permite formar varias líneas. */
-}
-#hgFlex:checked ~ .holy-grail > .hg-box {
-    flex: 1 1 100%; /* En móvil cada región ocupa una línea. */
-}
-@media (min-width: 1100px) {
-    .hg-demo .holy-grail {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); /* Tres columnas flexibles. */
-        grid-template-areas: "header header header" "nav main aside" "footer footer footer"; /* Áreas de escritorio. */
-    }
-    #hgFlex:checked ~ .holy-grail > :is(.hg-nav, .hg-aside) {
-        flex: 1 1 20%; /* Regiones laterales flexibles. */
-    }
-    #hgFlex:checked ~ .holy-grail > .hg-main {
-        flex: 2 1 40%; /* El contenido recibe una proporción mayor. */
-    }
-}
-</style>
+    
     <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
     <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
 </head>
 <body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Intermedio/10. Responsive Design/09. Holi Grail/holigrail.html">
-<main class="academy-practice">
+<main class="academy-practice" data-css-project="holy-grail">
     <header class="academy-practice-header">
         <span class="academy-exercise-badge" data-level="intermedio">PROYECTO 04 · INTERMEDIO · CSS</span>
         <nav class="academy-practice-menu" aria-label="Recursos del proyecto">

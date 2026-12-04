@@ -18206,3 +18206,1857 @@ main[data-css-project="sidebar-menu"] {
     }
 }
 }
+
+/* Tipografía de las demostraciones de portafolio; la academia conserva Outfit. */
+@font-face {
+    font-family: "Montserrat"; /* Fuente educativa compartida por ambos portafolios. */
+    src: url("../../CSS/Proyectos/WEB%20PAGE/fonts/Montserrat-Regular.ttf") format("truetype"); /* Reutiliza el archivo versionado idéntico. */
+    font-weight: 400; /* Peso de la variante. */
+    font-display: swap; /* Mantiene texto visible durante la carga. */
+}
+@font-face {
+    font-family: "Montserrat"; /* Fuente educativa compartida por ambos portafolios. */
+    src: url("../../CSS/Proyectos/WEB%20PAGE/fonts/Montserrat-ExtraBold.ttf") format("truetype"); /* Reutiliza el archivo versionado idéntico. */
+    font-weight: 700; /* Peso de la variante. */
+    font-display: swap; /* Mantiene texto visible durante la carga. */
+}
+@font-face {
+    font-family: "Montserrat"; /* Fuente educativa compartida por ambos portafolios. */
+    src: url("../../CSS/Proyectos/WEB%20PAGE/fonts/Montserrat-ExtraLight.ttf") format("truetype"); /* Reutiliza el archivo versionado idéntico. */
+    font-weight: 100; /* Peso de la variante. */
+    font-display: swap; /* Mantiene texto visible durante la carga. */
+}
+
+/* Demostración educativa Proyectos/ADMIN DASHBOARD; ámbito exclusivo de este proyecto. */
+main[data-css-project="admin-dashboard"] {
+/* Ámbito educativo: los selectores de la demostración no alcanzan la interfaz de academia. */
+.css-project-demo {
+    isolation: isolate; /* Separa las capas visuales de la muestra. */
+    min-width: 0; /* Permite adaptarse al ancho del curso. */
+/* Reinicio base y tipografía del dashboard */
+/*
+ * CURSO_WEB_DOC_CSS v1
+ * Archivo: HTML y CSS/PROYECTOS/ADMIN DASHBOARD/style.css
+ * Propósito: maquetación Grid de dashboard administrativo responsive.
+ */
+
+& * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+& {
+  background: #070a13;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  padding: 20px 14px 96px;
+}
+
+
+.dash-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 18px;
+}
+
+
+.dash-side, .dash-top, .kpi-card, .dash-panel {
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+}
+
+
+.dash-side { padding: 18px; align-self: start; }
+
+.dash-brand { font-size: 1.1rem; font-weight: 800; color: #38bdf8; margin-bottom: 14px; }
+
+.dash-side nav { display: flex; flex-direction: column; gap: 6px; }
+
+.dash-side a {
+  text-decoration: none;
+  color: #cbd5e1;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.dash-side a:hover, .dash-side a.is-active { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+
+.dash-side a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+
+
+.dash-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+
+.dash-top {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dash-top h2 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+
+.dash-top p { color: #94a3b8; font-size: 0.9rem; }
+
+.dash-pill { font-family: monospace; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+.kpi-card { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+.kpi-card span { color: #94a3b8; font-size: 0.84rem; }
+
+.kpi-card strong { font-size: 1.6rem; color: #f8fafc; }
+
+.kpi-card small { color: #38bdf8; font-size: 0.8rem; }
+
+
+.dash-panel { padding: 18px 20px; }
+
+.dash-panel h2 { font-size: 1.05rem; margin-bottom: 12px; }
+
+
+.table-scroll { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); text-align: left; }
+
+th { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; }
+
+
+.tag { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+
+.tag.ok { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+
+.tag.info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+
+
+@media (max-width: 780px) {
+  .dash-shell { grid-template-columns: 1fr; }
+  .dash-side nav { flex-direction: row; flex-wrap: wrap; }
+}
+
+
+/* Adaptación responsive para pantallas pequeñas */
+
+}
+}
+
+
+/* Demostración educativa Proyectos/DESIGN SYSTEM STUDIO; ámbito exclusivo de este proyecto. */
+main[data-css-project="design-system-studio"] {
+/* Ámbito educativo: los selectores de la demostración no alcanzan la interfaz de academia. */
+.css-project-demo {
+    isolation: isolate; /* Separa las capas visuales de la muestra. */
+    min-width: 0; /* Permite adaptarse al ancho del curso. */
+/* Tokens de diseño globales en :root */
+/*
+ * CURSO_WEB_DOC_CSS v1
+ * Archivo: HTML y CSS/PROYECTOS/DESIGN SYSTEM STUDIO/style.css
+ * Propósito: tokens centralizados y estilos de componentes accesibles.
+ */
+
+& {
+  --ds-bg: #070a13;
+  --ds-surface: rgba(15, 23, 42, 0.86);
+  --ds-border: rgba(148, 163, 184, 0.22);
+  --ds-text: #f8fafc;
+  --ds-muted: #94a3b8;
+  --ds-primary: #38bdf8;
+  --ds-accent: #f97316;
+  --ds-success: #34d399;
+  --ds-danger: #fb7185;
+  --ds-radius: 14px;
+}
+
+
+& * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+& {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  padding: 32px 16px 96px;
+}
+
+
+.ds-wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+
+.ds-badge {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ds-primary);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+
+.ds-hero h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 6px; }
+
+.ds-hero p { color: var(--ds-muted); }
+
+
+.ds-section {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  padding: 20px;
+}
+
+
+.ds-section h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--ds-primary); }
+
+
+.token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+
+.token-card {
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid var(--ds-border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.swatch { height: 28px; border-radius: 6px; display: block; }
+
+
+.ds-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+
+.ds-btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+
+.ds-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.ds-btn:hover:not(:disabled) { transform: translateY(-1px); }
+
+.ds-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.ds-btn--primary { background: var(--ds-primary); color: #070a13; }
+
+.ds-btn--secondary { background: rgba(148, 163, 184, 0.18); color: var(--ds-text); border-color: var(--ds-border); }
+
+.ds-btn--danger { background: var(--ds-danger); color: #070a13; }
+
+
+.ds-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; }
+
+.ds-field { display: flex; flex-direction: column; gap: 6px; }
+
+.ds-field label { font-size: 0.85rem; font-weight: 600; color: #cbd5e1; }
+
+.ds-field input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ds-border);
+  background: #0b1120;
+  color: var(--ds-text);
+  font-size: 0.92rem;
+}
+
+.ds-field input:user-invalid { border-color: var(--ds-danger); }
+
+.ds-field input:valid { border-color: var(--ds-success); }
+
+
+.ds-alerts { display: flex; flex-direction: column; gap: 10px; }
+
+.ds-alert { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; border-left: 4px solid; background: rgba(2, 6, 23, 0.6); }
+
+.ds-alert--info { border-color: var(--ds-primary); }
+
+.ds-alert--ok { border-color: var(--ds-success); }
+
+.ds-alert--err { border-color: var(--ds-danger); }
+
+
+.ds-table-wrap { overflow-x: auto; }
+
+.ds-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+.ds-table th, .ds-table td { padding: 10px 12px; border-bottom: 1px solid var(--ds-border); text-align: left; }
+
+.ds-table th { color: var(--ds-primary); }
+
+
+/* Estilos de tabla adaptable y estados */
+
+}
+}
+
+
+/* Demostración educativa Proyectos/MAGAZINE EDITORIAL; ámbito exclusivo de este proyecto. */
+main[data-css-project="magazine-editorial"] {
+/* Ámbito educativo: los selectores de la demostración no alcanzan la interfaz de academia. */
+.css-project-demo {
+    isolation: isolate; /* Separa las capas visuales de la muestra. */
+    min-width: 0; /* Permite adaptarse al ancho del curso. */
+/* Estilos base editoriales y tipografía serif */
+/*
+ * CURSO_WEB_DOC_CSS v1
+ * Archivo: HTML y CSS/PROYECTOS/MAGAZINE EDITORIAL/style.css
+ * Propósito: diseño editorial responsive con tipografía fluida y CSS Grid.
+ */
+
+& * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+& {
+  background: #070a13;
+  color: #f8fafc;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.65;
+  padding-bottom: 96px;
+}
+
+
+.mag-header {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.9);
+  padding: 28px 16px 20px;
+}
+
+
+.mag-inner, .mag-main { max-width: 1040px; margin: 0 auto; }
+
+
+.mag-kicker, .mag-tag {
+  font-family: system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fb923c;
+}
+
+
+.mag-header h2 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.1;
+  margin: 6px 0 14px;
+}
+
+
+.mag-header nav { display: flex; flex-wrap: wrap; gap: 14px; font-family: system-ui, sans-serif; }
+
+.mag-header a { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+
+.mag-header a:hover { text-decoration: underline; }
+
+
+.mag-main { padding: 28px 16px; display: flex; flex-direction: column; gap: 24px; }
+
+
+.mag-feature {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+  align-items: start;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+
+.mag-feature h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.25; margin: 8px 0 12px; }
+
+.lead { font-size: 1.08rem; color: #e2e8f0; margin-bottom: 10px; }
+
+.mag-feature p { color: #cbd5e1; }
+
+
+.mag-quote {
+  background: rgba(2, 6, 23, 0.65);
+  border-left: 4px solid #38bdf8;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.mag-quote blockquote { font-style: italic; font-size: 1.02rem; color: #f8fafc; margin-bottom: 8px; }
+
+.mag-quote cite { font-family: system-ui, sans-serif; font-size: 0.82rem; color: #94a3b8; }
+
+
+.mag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+
+.mag-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.mag-card h3 { font-size: 1.15rem; margin: 8px 0; }
+
+.mag-card p { font-family: system-ui, sans-serif; font-size: 0.9rem; color: #cbd5e1; }
+
+
+@media (max-width: 760px) {
+  .mag-feature { grid-template-columns: 1fr; }
+}
+
+
+/* Adaptación a columna única en móviles */
+
+}
+}
+
+
+/* Demostración educativa Proyectos/ONE VIEW PAGE; ámbito exclusivo de este proyecto. */
+main[data-css-project="one-view-page"] {
+/* CSS educativo: escena local, sin fondos globales ni JavaScript de desplazamiento. */
+.orbit-scroll {
+    height: 28rem; /* Acota la altura del visor de la demostración. */
+    max-height: 65vh; /* Respeta pantallas de poca altura. */
+    overflow-y: auto; /* Crea un contenedor de desplazamiento vertical. */
+    overflow-x: hidden; /* Recorta exclusivamente el efecto horizontal interno. */
+    border: 1px solid #64748b; /* Delimita el visor. */
+    border-radius: .75rem; /* Redondea la escena. */
+    background: #0f172a; /* Fondo local estático. */
+    color: #f8fafc; /* Texto legible. */
+}
+.orbit-scroll:focus-visible {
+    outline: 2px solid #7dd3fc; /* Muestra el foco al desplazar con teclado. */
+    outline-offset: 3px; /* Separa el contorno. */
+}
+.orbit-track {
+    min-height: 55rem; /* Proporciona recorrido suficiente para la animación. */
+}
+.orbit-stage {
+    position: sticky; /* Mantiene la escena dentro de su propio recorrido. */
+    top: 0; /* Fija el límite superior del contenedor. */
+    min-height: 20rem; /* Reserva espacio para la ilustración. */
+    display: grid; /* Centra la composición en una celda. */
+    place-items: center; /* Alinea ambos ejes. */
+    isolation: isolate; /* Limita el apilamiento a esta escena. */
+    padding: 1rem; /* Separa elementos del borde. */
+}
+.orbit-aura, .orbit-world, .orbit-text {
+    grid-area: 1 / 1; /* Superpone las capas de la composición. */
+}
+.orbit-aura {
+    width: min(85%, 20rem); /* Acota el halo. */
+    aspect-ratio: 1; /* Mantiene su forma circular. */
+    border-radius: 50%; /* Redondea la capa. */
+    background: radial-gradient(circle, #38bdf866, transparent 70%); /* Dibuja un resplandor. */
+}
+.orbit-world {
+    width: min(65%, 13rem); /* Acota la ilustración. */
+    height: auto; /* Mantiene proporciones. */
+}
+.orbit-text {
+    align-self: end; /* Coloca texto debajo del centro visual. */
+    display: flex; /* Distribuye las dos palabras. */
+    flex-wrap: wrap; /* Permite salto de línea al reducir ancho. */
+    justify-content: center; /* Centra la frase. */
+    gap: .5rem; /* Separa palabras. */
+    max-width: 100%; /* Limita el texto a la escena. */
+    font-size: clamp(1.25rem, 4vw, 2.75rem); /* Ajusta la jerarquía tipográfica. */
+    color: #bae6fd; /* Mantiene contraste. */
+    text-shadow: 0 1px 4px #020617; /* Refuerza lectura sobre la ilustración. */
+}
+.orbit-end {
+    margin-block-start: 22rem; /* Deja espacio para recorrer la escena. */
+    padding: 1rem; /* Separa el texto del borde. */
+}
+
+
+
+@supports (animation-timeline: scroll(nearest block)) {
+    @media (prefers-reduced-motion: no-preference) {
+        .orbit-world {
+            animation: css-demo-one-view-page-orbit-rotate 1s linear both; /* Define interpolación y extremos. */
+            animation-timeline: scroll(nearest block); /* Usa progreso del visor interno. */
+        }
+        .css-demo-one-view-page-orbit-left {
+            animation: css-demo-one-view-page-orbit-left 1s linear both; /* Desplaza la palabra izquierda. */
+            animation-timeline: scroll(nearest block); /* Vincula al mismo recorrido. */
+        }
+        .css-demo-one-view-page-orbit-right {
+            animation: css-demo-one-view-page-orbit-right 1s linear both; /* Desplaza la palabra derecha. */
+            animation-timeline: scroll(nearest block); /* Vincula al mismo recorrido. */
+        }
+    }
+}
+}
+
+
+/* Demostración educativa Proyectos/WEB PAGE ANIMATIONS; ámbito exclusivo de este proyecto. */
+main[data-css-project="web-page-animations"] {
+/* Ámbito educativo: los selectores de la demostración no alcanzan la interfaz de academia. */
+.css-project-demo {
+    isolation: isolate; /* Separa las capas visuales de la muestra. */
+    min-width: 0; /* Permite adaptarse al ancho del curso. */
+/* ============================================================================
+   WEB PAGE ANIMATIONS — ESTILO FUTURISTA NEÓN CON MÚLTIPLES ANIMACIONES CSS
+   ============================================================================ */
+
+& * {
+    box-sizing: border-box; /* Define cómo se calculan ancho y alto (border-box incluye padding y borde) */
+    margin: 0; /* Espaciado exterior del elemento */
+    padding: 0; /* Relleno interior del elemento */
+}
+
+
+& { /* Regla para :root */
+    --bg: #050816; /* Variable CSS personalizada */
+    --surface: rgba(15, 23, 42, 0.72); /* Variable CSS personalizada */
+    --border: rgba(255, 255, 255, 0.12); /* Variable CSS personalizada */
+    --cyan: #38bdf8; /* Variable CSS personalizada */
+    --violet: #a855f7; /* Variable CSS personalizada */
+    --emerald: #10b981; /* Variable CSS personalizada */
+    --text: #f8fafc; /* Variable CSS personalizada */
+    --muted: #94a3b8; /* Variable CSS personalizada */
+}
+
+
+& { /* Regla para html */
+    scroll-behavior: smooth; /* Habilita desplazamiento suave al navegar por anclas */
+}
+
+
+& { /* Regla para body */
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif; /* Familia tipográfica aplicada al texto */
+    background: var(--bg); /* Fondo (color, degradado o imagen) */
+    color: var(--text); /* Color del texto */
+    min-height: 100vh; /* Altura mínima garantizada */
+    overflow-x: hidden; /* Control de desbordamiento horizontal */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+}
+
+
+/* Barra superior ligada al scroll (Scroll-Driven Animation) */
+.scroll-progress { /* Regla para .scroll-progress */
+    position: absolute; /* Esquema de posicionamiento en el flujo */
+    top: 0; /* Desplazamiento desde el borde superior */
+    left: 0; /* Desplazamiento desde el borde izquierdo */
+    width: 100%; /* Ancho del elemento */
+    height: 4px; /* Alto del elemento */
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald)); /* Fondo (color, degradado o imagen) */
+    transform-origin: left; /* Punto pivote de la transformación */
+    transform: scaleX(0); /* Transformación geométrica acelerada por GPU */
+    z-index: 1000; /* Orden de apilamiento en el eje Z */
+    animation: css-demo-web-page-animations-growScrollBar linear both; /* Animación CSS declarada mediante @keyframes */
+    animation-timeline: scroll(root block); /* Vincula el progreso de la animación al scroll o vista */
+}
+
+
+/* Orbes ambientales flotando con @keyframes */
+.ambient-orb { /* Regla para .ambient-orb */
+    position: absolute; /* Esquema de posicionamiento en el flujo */
+    border-radius: 50%; /* Redondeo de esquinas */
+    filter: blur(110px); /* Filtro gráfico aplicado al elemento */
+    opacity: 0.28; /* Nivel de transparencia (0 a 1) */
+    pointer-events: none; /* Controla si el elemento intercepta eventos del puntero */
+    z-index: 0; /* Orden de apilamiento en el eje Z */
+    animation: css-demo-web-page-animations-floatOrb 11s ease-in-out infinite alternate; /* Animación CSS declarada mediante @keyframes */
+}
+
+
+.orb-1 { width: 380px; height: 380px; background: var(--cyan); top: -100px; left: -100px; }
+
+.orb-2 { width: 420px; height: 420px; background: var(--violet); bottom: -120px; right: -100px; animation-delay: -4s; }
+
+.orb-3 { width: 260px; height: 260px; background: var(--emerald); top: 45%; left: 55%; opacity: 0.16; animation-delay: -7s; }
+
+
+/* Cabecera con efecto vidrio */
+.header { /* Regla para .header */
+    position: sticky; /* Esquema de posicionamiento en el flujo */
+    top: 0; /* Desplazamiento desde el borde superior */
+    z-index: 40; /* Orden de apilamiento en el eje Z */
+    display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    justify-content: space-between; /* Alineación en el eje principal */
+    align-items: center; /* Alineación en el eje cruzado */
+    padding: 14px 28px; /* Relleno interior del elemento */
+    margin-top: 52px; /* Margen superior */
+    background: rgba(5, 8, 22, 0.78); /* Fondo (color, degradado o imagen) */
+    backdrop-filter: blur(14px); /* Efecto visual (desenfoque) sobre el fondo trasero */
+    border-top: 1px solid var(--border); /* Borde superior */
+    border-bottom: 1px solid var(--border); /* Borde inferior */
+}
+
+
+.header__logo-container { /* Regla para .header__logo-container */
+    display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 10px; /* Separación uniforme entre filas y columnas */
+}
+
+
+.header__logo { /* Regla para .header__logo */
+    width: 38px; /* Ancho del elemento */
+    height: 38px; /* Alto del elemento */
+    border-radius: 10px; /* Redondeo de esquinas */
+    object-fit: cover; /* Ajuste de imagen o video dentro de su caja */
+    transition: transform 0.4s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+
+.header__logo:hover { /* Regla para .header__logo:hover */
+    transform: rotate(360deg) scale(1.08); /* Transformación geométrica acelerada por GPU */
+}
+
+
+.header__brand { /* Regla para .header__brand */
+    font-weight: 800; /* Grosor tipográfico */
+    letter-spacing: 0.08em; /* Espaciado entre caracteres */
+    color: var(--cyan); /* Color del texto */
+}
+
+
+.header__checkbox { display: none; }
+
+.header__open-nav-button { /* Regla para .header__open-nav-button */
+    display: none; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    font-size: 1.5rem; /* Tamaño de fuente */
+    cursor: pointer; /* Forma del cursor al pasar por encima */
+    color: var(--text); /* Color del texto */
+}
+
+
+.header__nav-list { /* Regla para .header__nav-list */
+    list-style: none; /* Estilo de viñetas en listas */
+    display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    gap: 22px; /* Separación uniforme entre filas y columnas */
+}
+
+
+.header__nav-item a { /* Regla para .header__nav-item a */
+    color: var(--muted); /* Color del texto */
+    text-decoration: none; /* Decoración del texto (subrayado o ninguna) */
+    font-weight: 600; /* Grosor tipográfico */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+    padding: 6px 2px; /* Relleno interior del elemento */
+    transition: color 0.25s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+
+.header__nav-item a::after { /* Regla para .header__nav-item a::after */
+    content: ""; /* Contenido generado para pseudoelementos ::before/::after */
+    position: absolute; /* Esquema de posicionamiento en el flujo */
+    left: 0; /* Desplazamiento desde el borde izquierdo */
+    bottom: 0; /* Desplazamiento desde el borde inferior */
+    width: 100%; /* Ancho del elemento */
+    height: 2px; /* Alto del elemento */
+    background: linear-gradient(90deg, var(--cyan), var(--violet)); /* Fondo (color, degradado o imagen) */
+    transform: scaleX(0); /* Transformación geométrica acelerada por GPU */
+    transform-origin: right; /* Punto pivote de la transformación */
+    transition: transform 0.3s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+
+.header__nav-item a:hover { /* Regla para .header__nav-item a:hover */
+    color: var(--text); /* Color del texto */
+}
+
+
+.header__nav-item a:hover::after { /* Regla para .header__nav-item a:hover::after */
+    transform: scaleX(1); /* Transformación geométrica acelerada por GPU */
+    transform-origin: left; /* Punto pivote de la transformación */
+}
+
+
+/* Hero con entrada animada y anillo orbital */
+.hero { /* Regla para .hero */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+    z-index: 1; /* Orden de apilamiento en el eje Z */
+    max-width: 1120px; /* Ancho máximo permitido */
+    margin: 48px auto 32px; /* Espaciado exterior del elemento */
+    padding: 40px 28px; /* Relleno interior del elemento */
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.84), rgba(15, 23, 42, 0.56)), url("../../CSS/Proyectos/WEB%20PAGE%20ANIMATIONS/img/fondo.jpg") center/cover; /* Fondo (color, degradado o imagen) */
+    background-blend-mode: overlay; /* Modo de fusión entre capas de fondo */
+    border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
+    border-radius: 24px; /* Redondeo de esquinas */
+    backdrop-filter: blur(16px); /* Efecto visual (desenfoque) sobre el fondo trasero */
+    animation: css-demo-web-page-animations-heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; /* Animación CSS declarada mediante @keyframes */
+}
+
+
+.hero__grid { /* Regla para .hero__grid */
+    display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    grid-template-columns: 240px 1fr; /* Definición de columnas en CSS Grid */
+    gap: 36px; /* Separación uniforme entre filas y columnas */
+    align-items: center; /* Alineación en el eje cruzado */
+}
+
+
+.hero__avatar-wrap { /* Regla para .hero__avatar-wrap */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+    width: 220px; /* Ancho del elemento */
+    height: 220px; /* Alto del elemento */
+    margin: 0 auto; /* Espaciado exterior del elemento */
+    display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    place-items: center; /* Centrado rápido en filas y columnas */
+}
+
+
+.hero__orbit { /* Regla para .hero__orbit */
+    position: absolute; /* Esquema de posicionamiento en el flujo */
+    inset: 0; /* Atajo para los cuatro lados de posicionamiento */
+    border-radius: 50%; /* Redondeo de esquinas */
+    background: conic-gradient(from 0deg, var(--cyan), var(--violet), var(--emerald), var(--cyan)); /* Fondo (color, degradado o imagen) */
+    animation: css-demo-web-page-animations-spinOrbit 6s linear infinite; /* Animación CSS declarada mediante @keyframes */
+    padding: 4px; /* Relleno interior del elemento */
+}
+
+
+.hero__img { /* Regla para .hero__img */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+    width: 204px; /* Ancho del elemento */
+    height: 204px; /* Alto del elemento */
+    border-radius: 50%; /* Redondeo de esquinas */
+    object-fit: cover; /* Ajuste de imagen o video dentro de su caja */
+    border: 4px solid var(--bg); /* Borde completo (grosor, estilo y color) */
+    transition: transform 0.4s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+
+.hero__avatar-wrap:hover .hero__img { /* Regla para .hero__avatar-wrap:hover .hero__img */
+    transform: scale(1.04); /* Transformación geométrica acelerada por GPU */
+}
+
+
+.status-pill { /* Regla para .status-pill */
+    display: inline-flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    align-items: center; /* Alineación en el eje cruzado */
+    gap: 8px; /* Separación uniforme entre filas y columnas */
+    padding: 6px 14px; /* Relleno interior del elemento */
+    border-radius: 999px; /* Redondeo de esquinas */
+    background: rgba(16, 185, 129, 0.14); /* Fondo (color, degradado o imagen) */
+    border: 1px solid rgba(16, 185, 129, 0.35); /* Borde completo (grosor, estilo y color) */
+    color: #6ee7b7; /* Color del texto */
+    font-size: 0.82rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor tipográfico */
+    margin-bottom: 16px; /* Margen inferior */
+}
+
+
+.status-pill__dot { /* Regla para .status-pill__dot */
+    width: 9px; /* Ancho del elemento */
+    height: 9px; /* Alto del elemento */
+    border-radius: 50%; /* Redondeo de esquinas */
+    background: var(--emerald); /* Fondo (color, degradado o imagen) */
+    animation: css-demo-web-page-animations-pulseDot 1.6s ease-in-out infinite; /* Animación CSS declarada mediante @keyframes */
+}
+
+
+.hero__title { /* Regla para .hero__title */
+    font-size: clamp(2rem, 4vw, 3rem); /* Tamaño de fuente */
+    line-height: 1.15; /* Altura de línea para legibilidad */
+    margin-bottom: 14px; /* Margen inferior */
+}
+
+
+.kinetic-text { /* Regla para .kinetic-text */
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald), var(--cyan)); /* Fondo (color, degradado o imagen) */
+    background-size: 250% auto; /* Escalado del fondo */
+    -webkit-background-clip: text; /* Prefijo WebKit para recorte de fondo sobre texto */
+    background-clip: text; /* Recorte del fondo (ej. sobre texto) */
+    color: transparent; /* Color del texto */
+    animation: css-demo-web-page-animations-shimmerText 4s linear infinite; /* Animación CSS declarada mediante @keyframes */
+}
+
+
+.hero__desc { /* Regla para .hero__desc */
+    color: #cbd5e1; /* Color del texto */
+    line-height: 1.65; /* Altura de línea para legibilidad */
+    margin-bottom: 24px; /* Margen inferior */
+    max-width: 620px; /* Ancho máximo permitido */
+}
+
+
+.hero__actions { /* Regla para .hero__actions */
+    display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    gap: 14px; /* Separación uniforme entre filas y columnas */
+    flex-wrap: wrap; /* Permite salto de línea en contenedores flex */
+}
+
+
+.btn-neon { /* Regla para .btn-neon */
+    display: inline-flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    align-items: center; /* Alineación en el eje cruzado */
+    justify-content: center; /* Alineación en el eje principal */
+    padding: 12px 24px; /* Relleno interior del elemento */
+    border-radius: 999px; /* Redondeo de esquinas */
+    font-weight: 700; /* Grosor tipográfico */
+    font-size: 0.95rem; /* Tamaño de fuente */
+    text-decoration: none; /* Decoración del texto (subrayado o ninguna) */
+    cursor: pointer; /* Forma del cursor al pasar por encima */
+    border: 0; /* Borde completo (grosor, estilo y color) */
+    transition: transform 0.25s ease, box-shadow 0.25s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+
+.btn-neon--primary { /* Regla para .btn-neon--primary */
+    background: linear-gradient(90deg, var(--cyan), var(--violet)); /* Fondo (color, degradado o imagen) */
+    color: #fff; /* Color del texto */
+    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.28); /* Sombra proyectada alrededor de la caja */
+}
+
+
+.btn-neon--primary:hover { /* Regla para .btn-neon--primary:hover */
+    transform: translateY(-3px) scale(1.03); /* Transformación geométrica acelerada por GPU */
+    box-shadow: 0 16px 34px rgba(168, 85, 247, 0.42); /* Sombra proyectada alrededor de la caja */
+}
+
+
+.btn-neon--ghost { /* Regla para .btn-neon--ghost */
+    background: rgba(255, 255, 255, 0.06); /* Fondo (color, degradado o imagen) */
+    color: var(--text); /* Color del texto */
+    border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
+}
+
+
+.btn-neon--ghost:hover { /* Regla para .btn-neon--ghost:hover */
+    border-color: var(--cyan); /* Color del borde */
+    transform: translateY(-3px); /* Transformación geométrica acelerada por GPU */
+}
+
+
+/* Marquee infinito */
+.marquee { /* Regla para .marquee */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+    z-index: 1; /* Orden de apilamiento en el eje Z */
+    overflow: hidden; /* Comportamiento del contenido que sobresale */
+    padding: 14px 0; /* Relleno interior del elemento */
+    margin: 20px 0 40px; /* Espaciado exterior del elemento */
+    border-top: 1px solid var(--border); /* Borde superior */
+    border-bottom: 1px solid var(--border); /* Borde inferior */
+    background: rgba(15, 23, 42, 0.55); /* Fondo (color, degradado o imagen) */
+}
+
+
+.marquee__track { /* Regla para .marquee__track */
+    display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    gap: 44px; /* Separación uniforme entre filas y columnas */
+    width: max-content; /* Ancho del elemento */
+    animation: css-demo-web-page-animations-marqueeLoop 22s linear infinite; /* Animación CSS declarada mediante @keyframes */
+}
+
+
+.marquee:hover .marquee__track { /* Regla para .marquee:hover .marquee__track */
+    animation-play-state: paused; /* Controla si la animación corre o está en pausa */
+}
+
+
+.marquee__track span { /* Regla para .marquee__track span */
+    font-weight: 700; /* Grosor tipográfico */
+    letter-spacing: 0.05em; /* Espaciado entre caracteres */
+    color: var(--cyan); /* Color del texto */
+    white-space: nowrap; /* Controla saltos de línea y espacios en blanco */
+}
+
+
+/* Secciones comunes */
+.skills, .portfolio, .contact { /* Regla para .skills, .portfolio, .contact */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+    z-index: 1; /* Orden de apilamiento en el eje Z */
+    max-width: 1120px; /* Ancho máximo permitido */
+    margin: 0 auto 56px; /* Espaciado exterior del elemento */
+    padding: 0 20px; /* Relleno interior del elemento */
+}
+
+
+.section-head { /* Regla para .section-head */
+    margin-bottom: 24px; /* Margen inferior */
+}
+
+
+.section-tag { /* Regla para .section-tag */
+    display: inline-block; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    font-size: 0.75rem; /* Tamaño de fuente */
+    font-weight: 700; /* Grosor tipográfico */
+    letter-spacing: 0.12em; /* Espaciado entre caracteres */
+    color: var(--violet); /* Color del texto */
+    margin-bottom: 6px; /* Margen inferior */
+}
+
+
+.section-head h2 { /* Regla para .section-head h2 */
+    font-size: 1.8rem; /* Tamaño de fuente */
+}
+
+
+/* Barras de habilidades animadas */
+.skills__grid { /* Regla para .skills__grid */
+    display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Definición de columnas en CSS Grid */
+    gap: 16px; /* Separación uniforme entre filas y columnas */
+}
+
+
+.skill-card { /* Regla para .skill-card */
+    background: var(--surface); /* Fondo (color, degradado o imagen) */
+    border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
+    border-radius: 16px; /* Redondeo de esquinas */
+    padding: 18px; /* Relleno interior del elemento */
+    transition: transform 0.25s ease, border-color 0.25s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+
+.skill-card:hover { /* Regla para .skill-card:hover */
+    transform: translateY(-4px); /* Transformación geométrica acelerada por GPU */
+    border-color: var(--cyan); /* Color del borde */
+}
+
+
+.skill-card__top { /* Regla para .skill-card__top */
+    display: flex; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    justify-content: space-between; /* Alineación en el eje principal */
+    margin-bottom: 10px; /* Margen inferior */
+    font-weight: 600; /* Grosor tipográfico */
+}
+
+
+.skill-bar { /* Regla para .skill-bar */
+    height: 10px; /* Alto del elemento */
+    background: rgba(255, 255, 255, 0.08); /* Fondo (color, degradado o imagen) */
+    border-radius: 999px; /* Redondeo de esquinas */
+    overflow: hidden; /* Comportamiento del contenido que sobresale */
+}
+
+
+.skill-bar__fill { /* Regla para .skill-bar__fill */
+    height: 100%; /* Alto del elemento */
+    width: var(--w, 80%); /* Ancho del elemento */
+    border-radius: 999px; /* Redondeo de esquinas */
+    background: linear-gradient(90deg, var(--cyan), var(--violet)); /* Fondo (color, degradado o imagen) */
+    transform-origin: left; /* Punto pivote de la transformación */
+    animation: css-demo-web-page-animations-fillSkill 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; /* Animación CSS declarada mediante @keyframes */
+}
+
+
+/* Galería de 6 tarjetas con animaciones distintas */
+.portfolio__grid { /* Regla para .portfolio__grid */
+    display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Definición de columnas en CSS Grid */
+    gap: 20px; /* Separación uniforme entre filas y columnas */
+}
+
+
+.p-card { /* Regla para .p-card */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+    overflow: hidden; /* Comportamiento del contenido que sobresale */
+    background: var(--surface); /* Fondo (color, degradado o imagen) */
+    border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
+    border-radius: 18px; /* Redondeo de esquinas */
+    padding: 24px; /* Relleno interior del elemento */
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+
+.p-card__badge { /* Regla para .p-card__badge */
+    display: inline-block; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    font-size: 0.72rem; /* Tamaño de fuente */
+    font-weight: 700; /* Grosor tipográfico */
+    padding: 4px 10px; /* Relleno interior del elemento */
+    border-radius: 999px; /* Redondeo de esquinas */
+    background: rgba(56, 189, 248, 0.14); /* Fondo (color, degradado o imagen) */
+    color: var(--cyan); /* Color del texto */
+    margin-bottom: 12px; /* Margen inferior */
+}
+
+
+.p-card h3 { margin-bottom: 8px; font-size: 1.2rem; }
+
+.p-card p { color: var(--muted); line-height: 1.55; font-size: 0.94rem; }
+
+
+/* 1. Shine Sweep */
+.p-card--shine::after { /* Regla para .p-card--shine::after */
+    content: ""; /* Contenido generado para pseudoelementos ::before/::after */
+    position: absolute; /* Esquema de posicionamiento en el flujo */
+    inset: 0; /* Atajo para los cuatro lados de posicionamiento */
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%); /* Fondo (color, degradado o imagen) */
+    transform: translateX(-120%); /* Transformación geométrica acelerada por GPU */
+    transition: transform 0.7s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+.p-card--shine:hover::after { transform: translateX(120%); }
+
+.p-card--shine:hover { transform: translateY(-6px); border-color: var(--cyan); }
+
+
+/* 2. Levitation */
+.p-card--float { animation: css-demo-web-page-animations-cardFloat 4s ease-in-out infinite alternate; }
+
+
+/* 3. 3D Tilt */
+.p-card--tilt:hover { /* Regla para .p-card--tilt:hover */
+    transform: perspective(900px) rotateX(6deg) rotateY(-8deg) scale(1.02); /* Transformación geométrica acelerada por GPU */
+    border-color: var(--violet); /* Color del borde */
+    box-shadow: 0 18px 36px rgba(168, 85, 247, 0.25); /* Sombra proyectada alrededor de la caja */
+}
+
+
+/* 4. Neon Pulse */
+.p-card--pulse { animation: css-demo-web-page-animations-neonPulse 3s ease-in-out infinite; }
+
+
+/* 5. Border Morph */
+.p-card--morph { /* Regla para .p-card--morph */
+    animation: css-demo-web-page-animations-morphRadius 6s ease-in-out infinite alternate; /* Animación CSS declarada mediante @keyframes */
+}
+
+
+/* 6. Kinetic Glow */
+.p-card--kinetic { /* Regla para .p-card--kinetic */
+    background: linear-gradient(var(--bg), var(--bg)) padding-box,
+                linear-gradient(120deg, var(--cyan), var(--violet), var(--emerald), var(--cyan)) border-box;
+    border: 2px solid transparent; /* Borde completo (grosor, estilo y color) */
+    background-size: 100% 100%, 250% 250%; /* Escalado del fondo */
+    animation: css-demo-web-page-animations-borderFlow 4s linear infinite; /* Animación CSS declarada mediante @keyframes */
+}
+
+
+/* Formulario de contacto */
+.contact__box { /* Regla para .contact__box */
+    background: var(--surface); /* Fondo (color, degradado o imagen) */
+    border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
+    border-radius: 22px; /* Redondeo de esquinas */
+    padding: 32px; /* Relleno interior del elemento */
+}
+
+
+.contact__form { /* Regla para .contact__form */
+    display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    grid-template-columns: repeat(2, 1fr); /* Definición de columnas en CSS Grid */
+    gap: 16px; /* Separación uniforme entre filas y columnas */
+}
+
+
+.field--full { grid-column: 1 / -1; }
+
+
+.field label { /* Regla para .field label */
+    display: block; /* Tipo de caja o modelo de layout (flex, grid, block) */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    font-weight: 600; /* Grosor tipográfico */
+    color: var(--muted); /* Color del texto */
+    margin-bottom: 6px; /* Margen inferior */
+}
+
+
+.field input, .field textarea { /* Regla para .field input, .field textarea */
+    width: 100%; /* Ancho del elemento */
+    padding: 12px 14px; /* Relleno interior del elemento */
+    border-radius: 12px; /* Redondeo de esquinas */
+    border: 1px solid var(--border); /* Borde completo (grosor, estilo y color) */
+    background: rgba(5, 8, 22, 0.75); /* Fondo (color, degradado o imagen) */
+    color: var(--text); /* Color del texto */
+    font: inherit; /* Atajo tipográfico heredado */
+    transition: border-color 0.25s ease, box-shadow 0.25s ease; /* Interpolación suave al cambiar propiedades */
+}
+
+
+.field input:focus, .field textarea:focus { /* Regla para .field input:focus, .field textarea:focus */
+    outline: none; /* Contorno externo de foco */
+    border-color: var(--cyan); /* Color del borde */
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); /* Sombra proyectada alrededor de la caja */
+}
+
+
+.submit-msg { /* Regla para .submit-msg */
+    margin-top: 10px; /* Margen superior */
+    color: #6ee7b7; /* Color del texto */
+    font-weight: 600; /* Grosor tipográfico */
+}
+
+
+.footer { /* Regla para .footer */
+    position: relative; /* Esquema de posicionamiento en el flujo */
+    z-index: 1; /* Orden de apilamiento en el eje Z */
+    text-align: center; /* Alineación horizontal del texto */
+    padding: 24px 16px 36px; /* Relleno interior del elemento */
+    color: var(--muted); /* Color del texto */
+    border-top: 1px solid var(--border); /* Borde superior */
+}
+
+
+@media (max-width: 780px) {
+    .hero__grid { grid-template-columns: 1fr; text-align: center; }
+    .hero__actions { justify-content: center; }
+    .contact__form { grid-template-columns: 1fr; }
+    .header__open-nav-button { display: block; }
+    .header__nav { /* Regla para .header__nav */
+        display: none; /* Tipo de caja o modelo de layout (flex, grid, block) */
+        position: absolute; /* Esquema de posicionamiento en el flujo */
+        top: 100%; /* Desplazamiento desde el borde superior */
+        left: 0; /* Desplazamiento desde el borde izquierdo */
+        right: 0; /* Desplazamiento desde el borde derecho */
+        background: rgba(5, 8, 22, 0.96); /* Fondo (color, degradado o imagen) */
+        padding: 16px 28px; /* Relleno interior del elemento */
+        border-bottom: 1px solid var(--border); /* Borde inferior */
+    }
+    .header__checkbox:checked ~ .header__nav { display: block; }
+    .header__nav-list { flex-direction: column; gap: 12px; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important; /* Duración del ciclo de animación */
+        animation-iteration-count: 1 !important; /* Número de repeticiones de la animación */
+        transition-duration: 0.01ms !important; /* Duración de la transición */
+        scroll-behavior: auto !important; /* Habilita desplazamiento suave al navegar por anclas */
+    }
+}
+}
+}
+
+
+/* Demostración educativa Proyectos/WEB PAGE; ámbito exclusivo de este proyecto. */
+main[data-css-project="web-page"] {
+/* Ámbito educativo: los selectores de la demostración no alcanzan la interfaz de academia. */
+.css-project-demo {
+    isolation: isolate; /* Separa las capas visuales de la muestra. */
+    min-width: 0; /* Permite adaptarse al ancho del curso. */
+/* ============================================================================
+   WEB PAGE — PORTAFOLIO DARK-GLASS HTML5 & CSS3 (GRID + FLEXBOX)
+   Comentado línea por línea en español.
+   ============================================================================ */
+
+/* Normalización de modelo de caja, márgenes y rellenos */
+& * {
+    box-sizing: border-box; /* Incluye padding y border dentro del ancho declarado */
+    margin: 0; /* Elimina márgenes por defecto */
+    padding: 0; /* Elimina rellenos por defecto */
+}
+
+
+/* Paleta de variables globales HTML5 (naranja) + CSS3 (azul) */
+& {
+    --bg: #070a13; /* Fondo oscuro principal */
+    --surface: rgba(15, 23, 42, 0.88); /* Superficie cristal oscura */
+    --surface-2: rgba(2, 6, 23, 0.72); /* Superficie secundaria para inputs y barras */
+    --ink: #f8fafc; /* Texto principal blanco nítido */
+    --muted: #94a3b8; /* Texto secundario gris azulado */
+    --html: #f97316; /* Naranja HTML5 */
+    --css: #38bdf8; /* Azul CSS3 */
+    --border: rgba(56, 189, 248, 0.24); /* Borde suave CSS3 */
+    --shadow: 0 20px 48px rgba(0, 0, 0, 0.48); /* Sombra de elevación */
+}
+
+
+/* Desplazamiento suave al navegar por anclas internas */
+& {
+    scroll-behavior: smooth; /* Suaviza el scroll hacia secciones */
+}
+
+
+/* Fondo oscuro con destellos HTML5 y CSS3 */
+& {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif; /* Tipografía moderna */
+    background:
+        radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.14), transparent 38%),
+        var(--bg); /* Fondo unificado */
+    color: var(--ink); /* Texto claro */
+    line-height: 1.6; /* Altura de línea cómoda */
+    padding-bottom: 72px; /* Espacio inferior para la cápsula HUD */
+}
+
+
+/* Contenedor centrado reutilizable */
+.container {
+    max-width: 1120px; /* Ancho máximo en escritorio */
+    margin: 0 auto; /* Centrado horizontal */
+    padding: 0 20px; /* Margen lateral en móviles */
+}
+
+
+/* Barra de navegación fija superior */
+.site-header {
+    position: sticky; /* Permanece arriba al hacer scroll */
+    top: 0; /* Anclada al borde superior */
+    z-index: 40; /* Por encima del contenido */
+    background: rgba(7, 10, 19, 0.9); /* Cristal oscuro translúcido */
+    backdrop-filter: blur(14px); /* Efecto esmerilado */
+    border-bottom: 1px solid var(--border); /* Línea divisoria azul */
+}
+
+
+/* Distribución interna de la barra de navegación */
+.header-inner {
+    display: flex; /* Disposición horizontal */
+    justify-content: space-between; /* Marca a la izquierda, menú a la derecha */
+    align-items: center; /* Centrado vertical */
+    height: 68px; /* Altura fija */
+    position: relative; /* Referencia para menú móvil */
+}
+
+
+/* Marca y logotipo */
+.brand {
+    display: flex; /* Alinea imagen y texto */
+    align-items: center; /* Centrado vertical */
+    gap: 10px; /* Separación */
+    text-decoration: none; /* Sin subrayado */
+    color: var(--ink); /* Blanco */
+    font-weight: 800; /* Negrita */
+}
+
+
+/* Imagen del logotipo */
+.brand__logo {
+    width: 36px; /* Ancho fijo */
+    height: 36px; /* Alto fijo */
+    border-radius: 10px; /* Esquinas redondeadas */
+    object-fit: cover; /* Recorte proporcional */
+    border: 1px solid rgba(249, 115, 22, 0.5); /* Borde naranja HTML5 */
+}
+
+
+/* Checkbox oculto para menú móvil */
+.nav-toggle {
+    display: none; /* Oculto visualmente */
+}
+
+
+/* Botón hamburguesa móvil */
+.nav-btn {
+    display: none; /* Oculto en escritorio */
+    font-size: 1.5rem; /* Tamaño táctil */
+    cursor: pointer; /* Manita */
+    color: var(--css); /* Azul CSS3 */
+}
+
+
+/* Lista horizontal de enlaces */
+.nav-list {
+    list-style: none; /* Sin viñetas */
+    display: flex; /* En fila */
+    align-items: center; /* Centrado vertical */
+    gap: 24px; /* Separación uniforme */
+}
+
+
+/* Enlaces del menú */
+.nav-list a {
+    text-decoration: none; /* Sin subrayado */
+    color: var(--muted); /* Gris legible */
+    font-weight: 600; /* Seminegrita */
+    font-size: 0.92rem; /* Compacto */
+    transition: color 0.2s ease; /* Transición suave */
+}
+
+
+.nav-list a:hover {
+    color: var(--css); /* Resalte azul CSS3 */
+}
+
+
+/* Botón destacado de contacto en la cabecera */
+.nav-cta {
+    padding: 8px 16px; /* Relleno tipo píldora */
+    border-radius: 999px; /* Píldora */
+    background: linear-gradient(135deg, var(--html), var(--css)); /* Degradado HTML5 a CSS3 */
+    color: #070a13 !important; /* Máximo contraste */
+    font-weight: 700 !important; /* Negrita */
+}
+
+
+/* Sección principal de perfil */
+.hero-section {
+    padding: 36px 20px 28px; /* Espaciado cómodo */
+}
+
+
+/* Tarjeta principal de presentación */
+.hero-card {
+    display: grid; /* Dos columnas en escritorio */
+    grid-template-columns: 280px 1fr; /* Foto fija + texto fluido */
+    gap: 32px; /* Separación entre columnas */
+    align-items: center; /* Centrado vertical */
+    background: var(--surface); /* Fondo cristal oscuro */
+    border: 1px solid var(--border); /* Borde CSS3 */
+    border-radius: 24px; /* Esquinas amplias */
+    padding: 30px; /* Relleno interior */
+    box-shadow: var(--shadow); /* Sombra profunda */
+    backdrop-filter: blur(14px); /* Desenfoque */
+}
+
+
+/* Contenedor de fotografía */
+.hero-media {
+    border-radius: 18px; /* Esquinas redondeadas */
+    overflow: hidden; /* Recorte limpio */
+    border: 2px solid rgba(56, 189, 248, 0.35); /* Marco azul CSS3 */
+}
+
+
+/* Fotografía de perfil */
+.hero-photo {
+    width: 100%; /* Ancho completo */
+    aspect-ratio: 1 / 1; /* Cuadrado perfecto */
+    object-fit: cover; /* Recorte proporcional */
+    display: block; /* Sin espacio inferior */
+}
+
+
+/* Etiqueta superior de sección */
+.eyebrow {
+    display: inline-block; /* Ajustada al texto */
+    font-size: 0.72rem; /* Compacta */
+    font-weight: 700; /* Negrita */
+    letter-spacing: 0.1em; /* Espaciado editorial */
+    color: var(--html); /* Naranja HTML5 */
+    background: rgba(249, 115, 22, 0.14); /* Fondo naranja sutil */
+    border: 1px solid rgba(249, 115, 22, 0.36); /* Borde naranja */
+    padding: 4px 10px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    margin-bottom: 10px; /* Separación inferior */
+}
+
+
+/* Título principal del perfil */
+.hero-body h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem); /* Fluido */
+    font-weight: 800; /* Extra negrita */
+    margin-bottom: 10px; /* Separación */
+}
+
+
+/* Párrafo introductorio */
+.hero-lead {
+    color: var(--muted); /* Gris azulado */
+    margin-bottom: 20px; /* Separación inferior */
+    max-width: 60ch; /* Ancho óptimo de lectura */
+}
+
+
+/* Fila de métricas destacadas */
+.hero-stats {
+    display: flex; /* Disposición horizontal */
+    flex-wrap: wrap; /* Envuelve en móviles */
+    gap: 12px; /* Separación */
+}
+
+
+/* Píldora individual de estadística */
+.stat-pill {
+    background: var(--surface-2); /* Fondo oscuro profundo */
+    border: 1px solid rgba(56, 189, 248, 0.25); /* Borde azul */
+    border-radius: 14px; /* Esquinas redondeadas */
+    padding: 10px 16px; /* Relleno */
+    display: flex; /* Alinea cifra y etiqueta */
+    flex-direction: column; /* Apilado vertical */
+}
+
+
+.stat-pill strong {
+    color: var(--css); /* Azul CSS3 */
+    font-size: 1.15rem; /* Destacado */
+}
+
+
+.stat-pill span {
+    color: var(--muted); /* Gris claro */
+    font-size: 0.78rem; /* Compacto */
+}
+
+
+/* Espaciado vertical común de secciones */
+.skills-section,
+.portfolio-section,
+.contact-section {
+    padding: 36px 20px; /* Separación entre bloques */
+}
+
+
+/* Cabecera de sección */
+.section-header {
+    margin-bottom: 22px; /* Espacio antes del contenido */
+}
+
+
+.section-header h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem); /* Tamaño fluido */
+    font-weight: 800; /* Negrita */
+}
+
+
+/* Cuadrícula de habilidades */
+.skills-grid {
+    display: grid; /* Grilla responsiva */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Columnas automáticas */
+    gap: 16px; /* Separación */
+}
+
+
+/* Tarjeta individual de habilidad */
+.skill-item {
+    background: var(--surface); /* Fondo cristal */
+    border: 1px solid var(--border); /* Borde CSS3 */
+    border-radius: 16px; /* Esquinas redondeadas */
+    padding: 18px; /* Relleno interior */
+}
+
+
+/* Encabezado nombre + porcentaje */
+.skill-head {
+    display: flex; /* Extremos opuestos */
+    justify-content: space-between; /* Separa título y % */
+    font-weight: 700; /* Negrita */
+    font-size: 0.92rem; /* Compacto */
+    margin-bottom: 10px; /* Separación de la barra */
+}
+
+
+.skill-head span:last-child {
+    color: var(--css); /* Porcentaje azul CSS3 */
+}
+
+
+/* Carril de barra de progreso */
+.progress {
+    height: 10px; /* Grosor limpio */
+    border-radius: 999px; /* Píldora */
+    background: var(--surface-2); /* Carril oscuro */
+    overflow: hidden; /* Recorta relleno */
+}
+
+
+/* Relleno degradado HTML5 -> CSS3 */
+.progress-fill {
+    height: 100%; /* Alto completo */
+    border-radius: 999px; /* Píldora */
+    background: linear-gradient(90deg, var(--html), var(--css)); /* Naranja HTML5 a azul CSS3 */
+}
+
+
+/* Anchos específicos por habilidad */
+.w-90 { width: 90%; }
+
+.w-85 { width: 85%; }
+
+.w-80 { width: 80%; }
+
+.w-75 { width: 75%; }
+
+.w-88 { width: 88%; }
+
+
+/* Cuadrícula de tarjetas del portafolio */
+.portfolio-grid {
+    display: grid; /* CSS Grid adaptable */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas fluidas */
+    gap: 18px; /* Separación */
+}
+
+
+/* Tarjeta de proyecto */
+.work-card {
+    background: var(--surface); /* Fondo oscuro cristal */
+    border: 1px solid var(--border); /* Borde azul */
+    border-radius: 18px; /* Esquinas redondeadas */
+    padding: 22px; /* Relleno interno */
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; /* Microinteracción */
+}
+
+
+.work-card:hover {
+    transform: translateY(-4px); /* Elevación suave */
+    border-color: rgba(249, 115, 22, 0.55); /* Destello naranja HTML5 */
+    box-shadow: 0 18px 36px rgba(56, 189, 248, 0.14); /* Sombra luminosa */
+}
+
+
+/* Etiqueta de categoría en tarjeta */
+.work-tag {
+    display: inline-block; /* Píldora */
+    font-size: 0.72rem; /* Compacta */
+    font-weight: 700; /* Negrita */
+    color: var(--css); /* Azul CSS3 */
+    background: rgba(56, 189, 248, 0.14); /* Fondo azul sutil */
+    border: 1px solid rgba(56, 189, 248, 0.35); /* Borde azul */
+    padding: 3px 10px; /* Relleno */
+    border-radius: 999px; /* Píldora */
+    margin-bottom: 10px; /* Separación */
+}
+
+
+.work-card h3 {
+    font-size: 1.12rem; /* Título claro */
+    margin-bottom: 8px; /* Separación */
+}
+
+
+.work-card p {
+    color: var(--muted); /* Gris legible */
+    font-size: 0.9rem; /* Tamaño cómodo */
+}
+
+
+.work-card code {
+    color: #fb923c; /* Código resaltado en naranja HTML5 */
+}
+
+
+/* Tarjeta de formulario de contacto */
+.contact-card {
+    background: var(--surface); /* Fondo cristal */
+    border: 1px solid var(--border); /* Borde CSS3 */
+    border-radius: 22px; /* Esquinas amplias */
+    padding: 30px; /* Relleno interior */
+    box-shadow: var(--shadow); /* Elevación */
+}
+
+
+/* Cuadrícula de campos del formulario */
+.contact-form {
+    display: grid; /* Dos columnas */
+    grid-template-columns: 1fr 1fr; /* Mitad y mitad */
+    gap: 16px; /* Separación */
+}
+
+
+/* Grupo de campo */
+.form-group {
+    display: flex; /* Apila etiqueta e input */
+    flex-direction: column; /* Vertical */
+    gap: 6px; /* Separación */
+}
+
+
+/* Campo que ocupa las dos columnas */
+.form-group--full {
+    grid-column: 1 / -1; /* Ancho completo */
+}
+
+
+.form-group label {
+    font-size: 0.86rem; /* Compacta */
+    font-weight: 600; /* Seminegrita */
+    color: #cbd5e1; /* Gris claro */
+}
+
+
+.form-group input,
+.form-group textarea {
+    background: var(--surface-2); /* Fondo oscuro profundo */
+    border: 1px solid rgba(255, 255, 255, 0.16); /* Borde sutil */
+    border-radius: 12px; /* Esquinas redondeadas */
+    padding: 11px 14px; /* Relleno cómodo */
+    color: var(--ink); /* Texto blanco */
+    font-family: inherit; /* Hereda Montserrat */
+    font-size: 0.92rem; /* Legible */
+    outline: none; /* Reemplazado por foco personalizado */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Suavidad */
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--css); /* Borde azul CSS3 al enfocar */
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); /* Anillo de enfoque */
+}
+
+
+/* Botón de envío */
+.submit-btn {
+    background: linear-gradient(135deg, var(--html), var(--css)); /* Degradado HTML5 + CSS3 */
+    color: #070a13; /* Texto oscuro de máximo contraste */
+    border: none; /* Sin borde */
+    border-radius: 12px; /* Esquinas redondeadas */
+    padding: 12px 22px; /* Relleno cómodo */
+    font-weight: 800; /* Negrita fuerte */
+    font-size: 0.95rem; /* Legible */
+    cursor: pointer; /* Manita */
+    width: fit-content; /* Ajustado al texto */
+    transition: transform 0.2s ease, filter 0.2s ease; /* Suavidad */
+}
+
+
+.submit-btn:hover {
+    transform: translateY(-2px); /* Elevación sutil */
+    filter: brightness(1.08); /* Mayor luminosidad */
+}
+
+
+/* Mensaje de confirmación tras enviar */
+.form-status {
+    margin-top: 8px; /* Separación superior */
+    color: #4ade80; /* Verde confirmación */
+    font-weight: 600; /* Seminegrita */
+    font-size: 0.9rem; /* Legible */
+}
+
+
+/* Pie de página */
+.site-footer {
+    text-align: center; /* Centrado */
+    color: var(--muted); /* Gris suave */
+    font-size: 0.88rem; /* Compacto */
+    padding: 18px 20px 32px; /* Espaciado inferior */
+}
+
+
+/* Adaptación responsiva en pantallas pequeñas */
+@media (max-width: 760px) {
+    .hero-card {
+        grid-template-columns: 1fr; /* Una sola columna */
+        text-align: left; /* Mantiene lectura cómoda */
+    }
+    .hero-media {
+        max-width: 240px; /* Limita el tamaño de la foto */
+    }
+    .nav-btn {
+        display: block; /* Muestra menú hamburguesa */
+    }
+    .site-nav {
+        display: none; /* Oculto hasta marcar checkbox */
+        position: absolute; /* Desplegable sobre el contenido */
+        top: 68px; /* Debajo de la barra */
+        right: 20px; /* Alineado a la derecha */
+        background: rgba(15, 23, 42, 0.96); /* Fondo oscuro */
+        border: 1px solid var(--border); /* Borde azul */
+        border-radius: 16px; /* Esquinas redondeadas */
+        padding: 14px 18px; /* Relleno */
+    }
+    .nav-toggle:checked ~ .site-nav {
+        display: block; /* Muestra el menú al activar checkbox */
+    }
+    .nav-list {
+        flex-direction: column; /* Enlaces en columna */
+        align-items: flex-start; /* Alineados a la izquierda */
+        gap: 12px; /* Separación */
+    }
+    .contact-form {
+        grid-template-columns: 1fr; /* Formulario en una columna */
+    }
+}
+}
+}
+
+
+/* Demostración educativa Fundamentos/11. Ejercicios/Tarjeta de presentacion; ámbito exclusivo de este proyecto. */
+main[data-css-project="tarjeta-de-presentacion"] {
+/* CSS educativo: solo el componente de ejemplo; la interfaz usa academy.css. */
+.profile-card {
+    box-sizing: border-box; /* Incluye relleno y borde en el ancho declarado. */
+    width: 100%; /* Permite adaptarse al espacio disponible. */
+    max-width: 20rem; /* Limita el ancho para mantener una lectura cómoda. */
+    margin: 1rem auto; /* Separa cada tarjeta y la centra horizontalmente. */
+    padding: 1rem; /* Separa el contenido del borde por dentro. */
+    border: 1px solid #93c5fd; /* Delimita el componente azul. */
+    border-radius: .75rem; /* Redondea las cuatro esquinas. */
+    background: #172554; /* Fondo azul oscuro para contraste. */
+    color: #f8fafc; /* Texto claro heredado por los descendientes. */
+    box-shadow: 0 .5rem 1rem #0003; /* Sombra discreta que da profundidad. */
+    text-align: center; /* Centra los textos dentro de la tarjeta. */
+    overflow-wrap: break-word; /* Permite partir cadenas demasiado largas. */
+}
+.profile-card--coral {
+    background: #431407; /* Sustituye solamente el fondo de la variante. */
+    border-color: #fdba74; /* Armoniza el borde con el nuevo fondo. */
+}
+.profile-card--green {
+    background: #052e16; /* Variante verde oscura. */
+    border-color: #86efac; /* Borde verde claro. */
+}
+.profile-avatar {
+    width: 4rem; /* Ancho del avatar de iniciales. */
+    height: 4rem; /* Igual altura para formar un círculo. */
+    line-height: 4rem; /* Centra verticalmente la única línea de iniciales. */
+    margin: 0 auto .75rem; /* Centra la caja y separa el nombre. */
+    border-radius: 50%; /* Convierte el cuadrado en círculo. */
+    background: #f8fafc; /* Superficie clara del avatar. */
+    color: #172554; /* Iniciales oscuras legibles. */
+    font-weight: 700; /* Resalta las iniciales. */
+}
+.profile-name {
+    margin: 0; /* Elimina el margen predeterminado del encabezado. */
+    color: inherit; /* Conserva el color legible del componente. */
+    font-size: 1.4rem; /* Establece jerarquía visual sin fijar píxeles. */
+}
+.profile-role {
+    margin: .5rem 0; /* Separa el cargo del nombre y la biografía. */
+    font-weight: 600; /* Destaca la información secundaria. */
+}
+.profile-bio {
+    margin: .75rem 0 0; /* Separa la descripción sin margen inferior extra. */
+    font-size: 1rem; /* Usa un tamaño de lectura normal. */
+    line-height: 1.6; /* Da espacio entre líneas cuando crece el texto. */
+    text-align: start; /* Alinea el párrafo con su dirección de escritura. */
+}
+}
+
+
+/* Demostración Holy Grail; el estilo se limita al proyecto. */
+main[data-css-project="holy-grail"] {
+/* Solo reglas de la demostración; el fondo y navegación pertenecen a academy.css. */
+.hg-demo .hg-tab-input {
+    position: absolute; /* Conserva el control accesible sin mostrar su caja. */
+    width: 1px; /* Reduce el espacio visual. */
+    height: 1px; /* Reduce la altura visual. */
+    opacity: 0; /* Oculta el dibujo nativo, no el foco. */
+}
+.hg-demo .hg-switcher, .hg-demo .hg-tabs {
+    display: flex; /* Distribuye las etiquetas. */
+    flex-wrap: wrap; /* Permite envolverlas en pantallas pequeñas. */
+    gap: .75rem; /* Separa los controles. */
+    margin-block-end: .75rem; /* Separa el selector del resultado. */
+}
+.hg-demo .hg-tab-label {
+    padding: .5rem; /* Amplía el área pulsable. */
+    border: 1px solid #64748b; /* Delimita la opción. */
+    border-radius: .5rem; /* Redondea la etiqueta. */
+    cursor: pointer; /* Indica interacción. */
+}
+#hgGrid:checked ~ .hg-switcher label[for="hgGrid"],
+#hgFlex:checked ~ .hg-switcher label[for="hgFlex"] {
+    background: #075985; /* Identifica la opción elegida. */
+    color: #fff; /* Conserva contraste. */
+}
+#hgGrid:focus-visible ~ .hg-switcher label[for="hgGrid"],
+#hgFlex:focus-visible ~ .hg-switcher label[for="hgFlex"] {
+    outline: 2px solid #7dd3fc; /* Hace visible el foco del control. */
+    outline-offset: 3px; /* Separa el contorno. */
+}
+.hg-demo .holy-grail {
+    display: grid; /* Activa el algoritmo bidimensional. */
+    grid-template-columns: minmax(0, 1fr); /* Una columna como base móvil. */
+    grid-template-areas: "header" "nav" "main" "aside" "footer"; /* Conserva el orden del DOM. */
+    gap: .75rem; /* Separa las regiones. */
+}
+.hg-demo .hg-box {
+    min-width: 0; /* Permite encoger las regiones. */
+    padding: .75rem; /* Espacio interior de cada región. */
+    border: 1px solid #64748b; /* Delimita las cajas. */
+    border-radius: .75rem; /* Redondea las esquinas. */
+    background: #0f172a; /* Fondo de la demostración. */
+    color: #f8fafc; /* Texto de alto contraste. */
+    overflow-wrap: break-word; /* Evita palabras que desborden. */
+}
+.hg-demo .hg-header { grid-area: header; /* Asigna la cabecera. */ }
+.hg-demo .hg-nav { grid-area: nav; /* Asigna la navegación. */ }
+.hg-demo .hg-main { grid-area: main; /* Asigna el contenido. */ }
+.hg-demo .hg-aside { grid-area: aside; /* Asigna la región complementaria. */ }
+.hg-demo .hg-footer { grid-area: footer; /* Asigna el pie. */ }
+.hg-demo .hg-nav ul {
+    list-style: none; /* Retira las viñetas del menú. */
+    padding: 0; /* Elimina la sangría. */
+    display: flex; /* Organiza enlaces. */
+    flex-wrap: wrap; /* Evita desbordar. */
+    gap: .5rem; /* Separa destinos. */
+}
+.hg-demo .hg-cards, .hg-demo .hg-compare {
+    display: grid; /* Distribuye ejemplos internos. */
+    grid-template-columns: minmax(0, 1fr); /* Mantiene una columna legible. */
+    gap: .5rem; /* Separa tarjetas. */
+}
+.hg-demo .hg-mini, .hg-demo .hg-compare-box {
+    padding: .75rem; /* Separa contenido y borde. */
+    border: 1px solid #475569; /* Distingue cada ejemplo. */
+    border-radius: .5rem; /* Suaviza el contorno. */
+}
+.hg-demo .hg-mini strong, .hg-demo .hg-compare-box strong {
+    display: block; /* Sitúa el título en su propia línea. */
+}
+#hgFlex:checked ~ .holy-grail {
+    display: flex; /* Sustituye Grid por Flexbox. */
+    flex-wrap: wrap; /* Permite formar varias líneas. */
+}
+#hgFlex:checked ~ .holy-grail > .hg-box {
+    flex: 1 1 100%; /* En móvil cada región ocupa una línea. */
+}
+@media (min-width: 1100px) {
+    .hg-demo .holy-grail {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); /* Tres columnas flexibles. */
+        grid-template-areas: "header header header" "nav main aside" "footer footer footer"; /* Áreas de escritorio. */
+    }
+    #hgFlex:checked ~ .holy-grail > :is(.hg-nav, .hg-aside) {
+        flex: 1 1 20%; /* Regiones laterales flexibles. */
+    }
+    #hgFlex:checked ~ .holy-grail > .hg-main {
+        flex: 2 1 40%; /* El contenido recibe una proporción mayor. */
+    }
+}
+}
+
+@keyframes css-demo-one-view-page-orbit-rotate {
+    from { transform: rotate(0deg) scale(.85); /* Estado inicial de la esfera. */ }
+    to { transform: rotate(180deg) scale(1.15); /* Estado final. */ }
+}
+@keyframes css-demo-one-view-page-orbit-left {
+    from { transform: translateX(.5rem); /* Inicio cercano al centro. */ }
+    to { transform: translateX(-.5rem); /* Desplazamiento hacia la izquierda. */ }
+}
+@keyframes css-demo-one-view-page-orbit-right {
+    from { transform: translateX(-.5rem); /* Inicio cercano al centro. */ }
+    to { transform: translateX(.5rem); /* Desplazamiento hacia la derecha. */ }
+}
+@keyframes css-demo-web-page-animations-growScrollBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+@keyframes css-demo-web-page-animations-floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(45px, -35px) scale(1.14); }
+}
+@keyframes css-demo-web-page-animations-heroFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes css-demo-web-page-animations-spinOrbit {
+    to { transform: rotate(360deg); }
+}
+@keyframes css-demo-web-page-animations-pulseDot {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    50% { transform: scale(1.25); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+}
+@keyframes css-demo-web-page-animations-shimmerText {
+    to { background-position: 250% center; }
+}
+@keyframes css-demo-web-page-animations-marqueeLoop {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+@keyframes css-demo-web-page-animations-fillSkill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+@keyframes css-demo-web-page-animations-cardFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+}
+@keyframes css-demo-web-page-animations-neonPulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+    50% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.35); border-color: rgba(56, 189, 248, 0.6); }
+}
+@keyframes css-demo-web-page-animations-morphRadius {
+    0% { border-radius: 18px 34px 18px 34px; }
+    100% { border-radius: 34px 18px 34px 18px; }
+}
+@keyframes css-demo-web-page-animations-borderFlow {
+    to { background-position: 0 0, 250% center; }
+}
