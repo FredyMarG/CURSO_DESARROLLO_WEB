@@ -1,5 +1,12 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-DEUDA-37 — Presentaciones JS restantes
+
+- Base 5e64596: CI #874 inventario aprobado, 341 rutas, cero regresiones y 37 rutas con deuda. Se migran las 22 presentaciones JS restantes en cuatro lotes (76445e6, 0dc069a, 2321b00 y este commit), 452 atributos estáticos a componentes y utilidades globales. Los títulos de ejemplo adoptan el tema activo; las cuadrículas se adaptan a contenedores estrechos. Se preserva el código de los simuladores.
+- Se corrige la galería de File Reader, que permanecía oculta pese a añadir miniaturas; se conserva el estado inicial y se muestra al renderizar una imagen. Pendiente prueba de navegador. La geolocalización y otras acciones dinámicas mantienen sus cambios de display mediante JS.
+- Previsión: 15 rutas con deuda tras el lote (14 ejercicios JS y aplicación Node Tareas). Confirmar con CI. No integrar main hasta reconciliar las ramas y validar.
+
+
 ## H-20261204-DEUDA-81-LOTE-02 — Node: presentaciones de los 17 módulos
 
 - Se migran 187 atributos de estilos estáticos de las 17 presentaciones de Node (fundamentos 1–8, intermedio 9–14, avanzado 15–17). Los componentes de lectura, tipografía monoespaciada, espacios y escenarios se reutilizan desde academy.css, sin intervenir el comportamiento de los scripts ni los proyectos. Commits previos e75228e y c51bcaa.

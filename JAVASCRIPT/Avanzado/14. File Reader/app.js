@@ -971,6 +971,7 @@ gestor.iniciar();`
             }
             if (this.dom.galleryGridContainer) { // Evalúa condición lógica
                 this.dom.galleryGridContainer.innerHTML = ''; // Actualiza contenido en el DOM
+                this.dom.galleryGridContainer.style.display = 'none'; // Restablece el estado inicial al limpiar.
             }
             if (this.dom.inputMultipleFiles) this.dom.inputMultipleFiles.value = ''; // Evalúa condición lógica
             if (this.dom.inputMultipleGallery) this.dom.inputMultipleGallery.value = ''; // Evalúa condición lógica
@@ -1096,6 +1097,7 @@ gestor.iniciar();`
                 <figcaption title="${name} (${sizeStr})">${name} (${sizeStr})</figcaption>
             `;
             this.dom.galleryGridContainer.appendChild(fig);
+            this.dom.galleryGridContainer.style.display = 'grid'; // Muestra la galería al incorporar su primera miniatura.
         }
 
         /* --------------------------------------------------------------------------

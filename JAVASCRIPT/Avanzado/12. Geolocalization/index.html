@@ -163,14 +163,14 @@
                                 </div>
                             </div>
 
-                            <div class="interactive-test-bar" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <div class="interactive-test-bar academy-display-flex academy-flex-wrap academy-gap-8">
                                 <button class="btn-run-action" id="btnTestGeoLive">
                                     ▶ getCurrentPosition() (Lectura Única)
                                 </button>
-                                <button class="btn-run-action" id="btnTestWatchLive" style="background: linear-gradient(135deg, var(--emerald), #059669);">
+                                <button class="btn-run-action academy-action-success" id="btnTestWatchLive">
                                     📡 Iniciar watchPosition() en Vivo
                                 </button>
-                                <button class="btn-run-action" id="btnStopWatchLive" style="display: none; background: linear-gradient(135deg, var(--rose), #e11d48);">
+                                <button class="btn-run-action academy-initially-hidden academy-action-danger" id="btnStopWatchLive">
                                     🛑 clearWatch() (Detener)
                                 </button>
                                 <span class="run-status" id="testGeoLiveStatus">Pulsa para consultar</span>
@@ -210,7 +210,7 @@
                             <span class="comp-subtitle">Lectura decimal y margen de error</span>
                         </div>
                         <div class="comp-body">
-                            <ul style="padding-left: 1.2rem; margin-bottom: 1rem;">
+                            <ul class="academy-study-list">
                                 <li><strong><code>latitude</code>:</strong> Latitud decimal en grados (-90° a +90°).</li>
                                 <li><strong><code>longitude</code>:</strong> Longitud decimal en grados (-180° a +180°).</li>
                                 <li><strong><code>accuracy</code>:</strong> Margen de confianza medido en <strong>metros</strong> con 95% de certeza.</li>
@@ -248,7 +248,7 @@
                                 <strong>Marca de Tiempo Unix:</strong> <code>position.timestamp</code> entrega los milisegundos
                                 transcurridos desde el Unix Epoch (1 de enero de 1970). Permite verificar la antigüedad de la lectura:
                             </p>
-                            <pre class="code-block" style="margin-top: 0.5rem;"><code id="code-snippet-time"><span class="c-keyword">const</span> <span class="c-variable">fecha</span> = <span class="c-keyword">new</span> <span class="c-func">Date</span>(<span class="c-prop">position</span>.<span class="c-prop">timestamp</span>).<span class="c-func">toLocaleTimeString</span>();</code></pre>
+                            <pre class="code-block academy-mt-05rem"><code id="code-snippet-time"><span class="c-keyword">const</span> <span class="c-variable">fecha</span> = <span class="c-keyword">new</span> <span class="c-func">Date</span>(<span class="c-prop">position</span>.<span class="c-prop">timestamp</span>).<span class="c-func">toLocaleTimeString</span>();</code></pre>
                             <div class="visual-box">
                                 <span class="vis-icon">⏱️</span>
                                 <div class="vis-text">
@@ -596,7 +596,7 @@
                             <p>
                                 Vincula el botón a <code>getCurrentPosition</code> con opciones de alta precisión y maneja todos los códigos de error:
                             </p>
-                            <pre class="code-block" style="margin-top: 0.7rem;"><code id="code-sample-tracker"><span class="c-keyword">const</span> <span class="c-func">onSuccess</span> = ({ <span class="c-prop">coords</span>, <span class="c-prop">timestamp</span> }) =&gt; {
+                            <pre class="code-block academy-mt-07rem"><code id="code-sample-tracker"><span class="c-keyword">const</span> <span class="c-func">onSuccess</span> = ({ <span class="c-prop">coords</span>, <span class="c-prop">timestamp</span> }) =&gt; {
   <span class="c-keyword">const</span> { <span class="c-prop">latitude</span>, <span class="c-prop">longitude</span>, <span class="c-prop">accuracy</span> } = <span class="c-prop">coords</span>;
   <span class="c-variable">console</span>.<span class="c-func">log</span>(<span class="c-string">\`Lat: \${<span class="c-prop">latitude</span>.toFixed(6)} | Lng: \${<span class="c-prop">longitude</span>.toFixed(6)}\`</span>);
   <span class="c-variable">console</span>.<span class="c-func">log</span>(<span class="c-string">\`Precisión: ±\${Math.round(<span class="c-prop">accuracy</span>)} m\`</span>);
@@ -627,7 +627,7 @@
                                 Consulta tu posición real del sistema o simula una captura exitosa con enlace geográfico:
                             </p>
 
-                            <div class="geo-live-card" style="margin-top: 0.5rem;">
+                            <div class="geo-live-card academy-mt-05rem">
                                 <div class="geo-status-banner" id="trackerBanner">
                                     <span>📍 Rastreador:</span>
                                     <strong id="trackerBannerText">Listo para triangular</strong>
@@ -646,14 +646,14 @@
                                         <span class="geo-metric-val" id="trackerAcc">±-- m</span>
                                     </div>
                                 </div>
-                                <div style="margin-top: 0.5rem; text-align: center;">
-                                    <a id="trackerMapLink" href="#" target="_blank" style="display: none; color: var(--cyan); font-weight: 600; text-decoration: underline; font-size: 0.88rem;">
+                                <div class="academy-mt-05rem academy-text-center">
+                                    <a class="academy-initially-hidden academy-demo-map-link" id="trackerMapLink" href="#" target="_blank">
                                         🗺️ Abrir ubicación en OpenStreetMap
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="char-interactive-card" style="margin-top: 1rem;">
+                            <div class="char-interactive-card academy-mt-1rem">
                                 <button class="btn-run-action" id="btnRunTrackerDemo">
                                     ▶ Ejecutar Rastreador (GPS Real / Simulado)
                                 </button>
@@ -841,7 +841,7 @@
                 </div>
 
                 <!-- 3 Retos del Temario -->
-                <div class="exercises-wrapper" style="margin-bottom: 2.5rem">
+                <div class="exercises-wrapper academy-section-spacing">
                     <!-- Reto 1 -->
                     <div class="exercise-card">
                         <div class="ex-header">
@@ -991,33 +991,33 @@ navigator.geolocation.getCurrentPosition(
                     <h2 class="slide-title">10. Rastreo Continuo (watchPosition) y Cheatsheet</h2>
                     <p class="slide-description academy-card-description">Monitorea cambios de ubicación en tiempo real y detén el GPS correctamente para ahorrar batería.</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div class="academy-examples-grid">
                     
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📡</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Rastreo Continuo</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const id = navigator.geolocation.watchPosition(
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📡</div>
+                        <h3 class="academy-example-title">Rastreo Continuo</h3>
+                        <pre class="academy-example-code"><code>const id = navigator.geolocation.watchPosition(
   pos => console.log(pos.coords),
   err => console.error(err.code),
   { enableHighAccuracy: true }
 );</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Se dispara automáticamente cada vez que el usuario se desplaza.</p>
+                        <p class="academy-example-note">Se dispara automáticamente cada vez que el usuario se desplaza.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">🔋</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Detener con clearWatch()</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>navigator.geolocation.clearWatch(id);</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Libera el sensor GPS cuando el usuario cierra el mapa o finaliza la ruta.</p>
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">🔋</div>
+                        <h3 class="academy-example-title">Detener con clearWatch()</h3>
+                        <pre class="academy-example-code"><code>navigator.geolocation.clearWatch(id);</code></pre>
+                        <p class="academy-example-note">Libera el sensor GPS cuando el usuario cierra el mapa o finaliza la ruta.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📋</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>1: PERMISSION_DENIED
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Cheatsheet Rápido</h3>
+                        <pre class="academy-example-code"><code>1: PERMISSION_DENIED
 2: POSITION_UNAVAILABLE
 3: TIMEOUT</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Requiere HTTPS o localhost y permiso explícito del usuario.</p>
+                        <p class="academy-example-note">Requiere HTTPS o localhost y permiso explícito del usuario.</p>
                     </div>
                 </div>
             </div>

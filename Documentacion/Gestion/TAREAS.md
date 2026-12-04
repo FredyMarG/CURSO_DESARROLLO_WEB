@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-DEUDA-37 — Presentaciones JS restantes
+
+- [x] Migrar los estilos estáticos de las 22 presentaciones pendientes.
+- [ ] Confirmar inventario y navegador, incluida la galería de File Reader.
+- [ ] Migrar 14 ejercicios JS y aislar la aplicación backend Node Tareas.
+
+
 ## H-20261204-DEUDA-81-LOTE-02
 
 - [x] Centralizar estilos estáticos de las 17 presentaciones Node.

@@ -138,7 +138,7 @@ document.cookie = "tema=oscuro; max-age=86400; path=/; Secure; SameSite=Lax";
 document.cookie = "tema=claro; max-age=86400; path=/; Secure; SameSite=Lax";</code></pre>
                 </div>
 
-                <div class="glass-card" style="margin-top:16px;">
+                <div class="glass-card academy-mt-16">
                     <h3>⚙️ Atributos clave</h3>
                     <ul class="styled-list">
                         <li><code>max-age=SEGUNDOS</code>: duración relativa (tiene prioridad sobre <code>expires</code>).</li>
@@ -242,7 +242,7 @@ function eliminarCookie(nombre, path = "/") {
                     </table>
                 </div>
 
-                <div class="callout-box" style="margin-top:16px;">
+                <div class="callout-box academy-mt-16">
                     <strong>Nota de seguridad:</strong> Las cookies creadas desde el servidor con el flag <code>HttpOnly</code> son invisibles para <code>document.cookie</code>, protegiendo tokens de sesión contra ataques XSS.
                 </div>
             </div>
@@ -276,7 +276,7 @@ function eliminarCookie(nombre, path = "/") {
                 </div>
             </div>
         
-            <div class="glass-card" style="margin-top:14px;">
+            <div class="glass-card academy-mt-14">
                 <h3>⚡ API Moderna Asíncrona: <code>cookieStore</code></h3>
                 <pre class="code-box">if ('cookieStore' in window) {
   await cookieStore.set({ name: 'tema', value: 'oscuro', path: '/' });
@@ -294,7 +294,7 @@ function eliminarCookie(nombre, path = "/") {
                 </div>
 
                 <div class="glass-card">
-                    <div class="lab-presets" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                    <div class="lab-presets academy-display-flex academy-gap-8 academy-flex-wrap academy-mb-14">
                         <button type="button" class="nav-btn" id="presetTema">🎨 Preset: Tema Oscuro</button>
                         <button type="button" class="nav-btn" id="presetEspecial">🔐 Preset: Valor con ; y =</button>
                         <button type="button" class="nav-btn" id="presetBorrar">🗑️ Limpiar Cookies Demo</button>
@@ -302,23 +302,23 @@ function eliminarCookie(nombre, path = "/") {
 
                     <div class="comparison-grid academy-horizontal-grid">
                         <div>
-                            <div style="display:grid;gap:10px;">
-                                <label>Nombre: <input type="text" id="ckName" value="tema" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b17;color:#fff;"></label>
-                                <label>Valor: <input type="text" id="ckValue" value="oscuro" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b17;color:#fff;"></label>
-                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                                    <label>Max-Age (seg): <input type="number" id="ckMaxAge" value="3600" min="0" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b17;color:#fff;"></label>
+                            <div class="academy-display-grid academy-gap-10">
+                                <label>Nombre: <input class="academy-simulator-field" type="text" id="ckName" value="tema"></label>
+                                <label>Valor: <input class="academy-simulator-field" type="text" id="ckValue" value="oscuro"></label>
+                                <div class="academy-grid-pair academy-gap-8">
+                                    <label>Max-Age (seg): <input class="academy-simulator-field" type="number" id="ckMaxAge" value="3600" min="0"></label>
                                     <label>SameSite:
-                                        <select id="ckSameSite" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#070b17;color:#fff;">
+                                        <select class="academy-simulator-field" id="ckSameSite">
                                             <option value="Lax">Lax</option>
                                             <option value="Strict">Strict</option>
                                             <option value="None">None</option>
                                         </select>
                                     </label>
                                 </div>
-                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                <label class="academy-display-flex academy-align-cross-center academy-gap-8 academy-pointer">
                                     <input type="checkbox" id="ckEncode" checked> Usar <code>encodeURIComponent()</code>
                                 </label>
-                                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                                <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-4">
                                     <button type="button" class="nav-btn" id="btnSetCookie">💾 Crear / Actualizar</button>
                                     <button type="button" class="nav-btn" id="btnGetCookie">🔍 Leer por Nombre</button>
                                     <button type="button" class="nav-btn" id="btnDelCookie">🗑️ Eliminar</button>
@@ -327,8 +327,8 @@ function eliminarCookie(nombre, path = "/") {
                         </div>
 
                         <div>
-                            <h3 style="margin-bottom:8px;">📦 Inspector en Tiempo Real</h3>
-                            <pre id="ckConsole" class="code-block-mini" style="min-height:175px;max-height:240px;overflow:auto;white-space:pre-wrap;"></pre>
+                            <h3 class="academy-mb-8">📦 Inspector en Tiempo Real</h3>
+                            <pre id="ckConsole" class="code-block-mini academy-demo-console"></pre>
                         </div>
                     </div>
                 </div>
@@ -348,7 +348,7 @@ function eliminarCookie(nombre, path = "/") {
 
                     <div class="quiz-question" data-answer="b">
                         <p><strong>1. ¿Cómo se elimina una cookie desde JavaScript?</strong></p>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                        <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-8">
                             <button type="button" class="quiz-option" data-opt="a">delete document.cookie["tema"]</button>
                             <button type="button" class="quiz-option" data-opt="b">Sobrescribirla con max-age=0 y el mismo path</button>
                             <button type="button" class="quiz-option" data-opt="c">document.cookie.clear()</button>
@@ -358,7 +358,7 @@ function eliminarCookie(nombre, path = "/") {
 
                     <div class="quiz-question" data-answer="a">
                         <p><strong>2. ¿Para qué sirve <code>encodeURIComponent()</code> al guardar cookies?</strong></p>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                        <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-8">
                             <button type="button" class="quiz-option" data-opt="a">Escapar caracteres reservados como ';', '=' y espacios</button>
                             <button type="button" class="quiz-option" data-opt="b">Encriptar contraseñas con AES-256</button>
                             <button type="button" class="quiz-option" data-opt="c">Aumentar el límite de 4 KB a 5 MB</button>
@@ -368,7 +368,7 @@ function eliminarCookie(nombre, path = "/") {
 
                     <div class="quiz-question" data-answer="c">
                         <p><strong>3. ¿Qué atributo impide que JavaScript lea una cookie mediante <code>document.cookie</code>?</strong></p>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                        <div class="academy-display-flex academy-gap-8 academy-flex-wrap academy-mt-8">
                             <button type="button" class="quiz-option" data-opt="a">SameSite=Lax</button>
                             <button type="button" class="quiz-option" data-opt="b">max-age=3600</button>
                             <button type="button" class="quiz-option" data-opt="c">HttpOnly</button>
@@ -390,11 +390,11 @@ function eliminarCookie(nombre, path = "/") {
                 <div class="comparison-grid academy-horizontal-grid">
                     <div class="glass-card">
                         <h3>📘 Guía Markdown Completa</h3>
-                        <p>Repasa toda la teoría extendida en <a href="../../Documentacion/index.html?doc=COOKIES.md" style="color:#38bdf8;font-weight:700;">DOCUMENTACION/apuntes/COOKIES.md</a>.</p>
+                        <p>Repasa toda la teoría extendida en <a class="academy-text-accent academy-bold" href="../../Documentacion/index.html?doc=COOKIES.md">DOCUMENTACION/apuntes/COOKIES.md</a>.</p>
                     </div>
                     <div class="glass-card">
                         <h3>💻 Script Pedagógico (Consola / Node)</h3>
-                        <p>Explora los ejemplos paso a paso en <a href="main.js" style="color:#38bdf8;font-weight:700;">Cookies/main.js</a> o vuelve al <a href="../../index.html" style="color:#38bdf8;font-weight:700;">Portal del Curso</a>.</p>
+                        <p>Explora los ejemplos paso a paso en <a class="academy-text-accent academy-bold" href="main.js">Cookies/main.js</a> o vuelve al <a class="academy-text-accent academy-bold" href="../../index.html">Portal del Curso</a>.</p>
                     </div>
                 </div>
             </div>

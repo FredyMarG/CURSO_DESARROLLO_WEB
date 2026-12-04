@@ -132,7 +132,7 @@
 <span class="c-variable">reader</span>.<span class="c-func">readAsText</span>(<span class="c-prop">archivo</span>, <span class="c-string">"UTF-8"</span>);</code></pre>
 
                             <!-- Zona Interactiva de Prueba -->
-                            <div class="file-drop-zone" id="dropZoneText" style="padding: 1.2rem;">
+                            <div class="file-drop-zone academy-p-12rem" id="dropZoneText">
                                 <span class="drop-icon">📄</span>
                                 <div class="drop-text-primary">Selecciona o arrastra un archivo de texto</div>
                                 <div class="drop-text-secondary">Soporta .txt, .json, .csv o .md</div>
@@ -177,14 +177,14 @@
                                 <strong><code>reader.readAsDataURL(blob)</code></strong>
                                 lee los bytes crudos del archivo y genera una cadena con el siguiente formato:
                             </p>
-                            <div class="identity-expr" style="margin: 0.6rem 0;">
+                            <div class="identity-expr academy-my-06rem">
                                 <code>data:[&lt;mediatype&gt;][;base64],&lt;datos-codificados&gt;</code>
                             </div>
                             <p>
                                 <strong>Ventaja inmediata:</strong> Puede asignarse de forma directa al atributo <code>src</code> de un elemento <code>&lt;img&gt;</code>,
                                 <code>&lt;video&gt;</code> o como fondo CSS sin necesidad de subir la imagen a ningún servidor.
                             </p>
-                            <div class="visual-box" style="margin-top: 0.8rem;">
+                            <div class="visual-box academy-mt-08rem">
                                 <span class="vis-icon">💡</span>
                                 <div class="vis-text">
                                     <strong>¿Sabías que?</strong>
@@ -215,7 +215,7 @@
 <span class="c-variable">reader</span>.<span class="c-func">readAsDataURL</span>(<span class="c-prop">archivoImagen</span>);</code></pre>
 
                             <!-- Zona Interactiva de Imagen -->
-                            <div class="file-drop-zone" id="dropZoneImage" style="padding: 1.2rem;">
+                            <div class="file-drop-zone academy-p-12rem" id="dropZoneImage">
                                 <span class="drop-icon">🖼️</span>
                                 <div class="drop-text-primary">Selecciona o arrastra una imagen</div>
                                 <div class="drop-text-secondary">PNG, JPG, SVG, WebP o GIF</div>
@@ -230,10 +230,10 @@
                             </div>
 
                             <div class="file-image-preview-container" id="imagePreviewContainer">
-                                <span id="imagePreviewPlaceholder" style="color: var(--text-muted); font-size: 0.85rem;">
+                                <span class="academy-text-muted academy-text-085" id="imagePreviewPlaceholder">
                                     Aquí aparecerá la imagen previsualizada con su Data URL...
                                 </span>
-                                <img id="imagePreviewElement" class="file-image-preview" style="display: none;" alt="Vista previa" />
+                                <img id="imagePreviewElement" class="file-image-preview academy-initially-hidden" alt="Vista previa" />
                             </div>
                         </div>
                     </div>
@@ -264,10 +264,10 @@
                             <p>
                                 Al añadir el atributo <code>multiple</code> a un <code>&lt;input type="file"&gt;</code> o recibir varios archivos por Drag &amp; Drop, el navegador entrega un <code>FileList</code>.
                             </p>
-                            <ol style="padding-left: 1.2rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.8rem;">
+                            <ol class="academy-instruction-list">
                                 <li>Convertir la colección con <code>Array.from(e.target.files)</code>.</li>
                                 <li><strong>Detectar el tipo MIME:</strong>
-                                    <ul style="padding-left: 1rem; margin-top: 0.3rem;">
+                                    <ul class="academy-nested-list">
                                         <li><code>image/*</code> ➔ leer con <code>readAsDataURL()</code> (miniaturas).</li>
                                         <li><code>text/*</code>, <code>.json</code>, <code>.csv</code> ➔ leer con <code>readAsText()</code>.</li>
                                         <li>Binarios ➔ leer con <code>readAsArrayBuffer()</code>.</li>
@@ -312,13 +312,13 @@
                                 <button class="btn-run-action" id="btnSelectMultipleFiles">
                                     📁 Cargar Varios Archivos
                                 </button>
-                                <button class="btn-run-action" id="btnLoadDemoMultiFiles" style="background: rgba(255,255,255,0.08);">
+                                <button class="btn-run-action academy-action-neutral" id="btnLoadDemoMultiFiles">
                                     ⚡ Lote Demo Multiarchivo
                                 </button>
-                                <button class="btn-run-action" id="btnSelectMultipleImages" style="background: rgba(255,255,255,0.05);" title="Filtrar solo imágenes">
+                                <button class="btn-run-action academy-action-subtle" id="btnSelectMultipleImages" title="Filtrar solo imágenes">
                                     🖼️ Solo Fotos
                                 </button>
-                                <button class="btn-run-action" id="btnClearMultiFiles" style="background: rgba(244,63,94,0.12); border-color: rgba(244,63,94,0.25); color: var(--rose);">
+                                <button class="btn-run-action academy-action-outline-danger" id="btnClearMultiFiles">
                                     🗑️ Limpiar
                                 </button>
                                 <input type="file" id="inputMultipleFiles" class="file-hidden-input" multiple />
@@ -333,7 +333,7 @@
 
                             <!-- Lista Scrollable de Archivos Procesados -->
                             <div class="multifile-list-container" id="multiFilesListContainer">
-                                <div style="text-align: center; color: var(--text-dim); padding: 1.2rem; font-size: 0.85rem;">
+                                <div class="academy-empty-state">
                                     Pulsa <strong>"📁 Cargar Varios Archivos"</strong>, <strong>"⚡ Lote Demo Multiarchivo"</strong> o arrastra archivos arriba para procesarlos en paralelo...
                                 </div>
                             </div>
@@ -350,7 +350,7 @@
                             </div>
 
                             <!-- Galería tradicional de imágenes (respaldo compatible) -->
-                            <div class="file-gallery-grid" id="galleryGridContainer" style="display: none;"></div>
+                            <div class="file-gallery-grid academy-initially-hidden" id="galleryGridContainer"></div>
                         </div>
                     </div>
                 </div>
@@ -383,7 +383,7 @@
                             <div class="highlight-callout">
                                 ⚠️ <strong>Regla de Oro:</strong> Es indispensable llamar a <code>e.preventDefault()</code> en los eventos <code>dragover</code> y <code>drop</code>, de lo contrario el navegador intentará abrir el archivo en la pestaña actual.
                             </div>
-                            <p style="margin-top: 0.7rem;">
+                            <p class="academy-mt-07rem">
                                 <strong>Feedback visual:</strong> Escucha <code>dragenter</code> y <code>dragleave</code> para añadir o remover clases de resaltado visual en la zona de aterrizaje.
                             </p>
                         </div>
@@ -402,7 +402,7 @@
                                 <div class="drop-text-secondary">Detecta automáticamente imágenes o texto plano</div>
                             </div>
 
-                            <div class="char-interactive-card" style="margin-top: 0.8rem;">
+                            <div class="char-interactive-card academy-mt-08rem">
                                 <div class="mutation-result-box" id="dropZoneResultBox">
                                     Estado: Esperando que sueltes un archivo en la zona de arrastre superior...
                                 </div>
@@ -519,15 +519,15 @@
                                 <button class="btn-run-action" id="btnStartProgressSim">
                                     ▶ Iniciar Simulación de Lectura (8 MB)
                                 </button>
-                                <button class="btn-run-action" id="btnAbortProgressSim" style="background: rgba(244, 63, 94, 0.2); border-color: var(--rose);">
+                                <button class="btn-run-action academy-action-abort" id="btnAbortProgressSim">
                                     ⏹ Cancelar (abort)
                                 </button>
                             </div>
 
                             <div class="file-progress-wrapper">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
-                                    <span style="font-weight: 600; font-size: 0.88rem;" id="progressFileName">video_render_4k.mp4</span>
-                                    <span style="font-size: 0.82rem; color: var(--cyan);" id="progressPercentLabel">0%</span>
+                                <div class="academy-display-flex academy-space-between academy-align-cross-center">
+                                    <span class="academy-text-semibold academy-text-088" id="progressFileName">video_render_4k.mp4</span>
+                                    <span class="academy-text-082 academy-text-cyan" id="progressPercentLabel">0%</span>
                                 </div>
                                 <div class="file-progress-bar-bg">
                                     <div class="file-progress-bar-fill" id="fileProgressBarFill"></div>
@@ -538,7 +538,7 @@
                                 </div>
                             </div>
 
-                            <div class="char-interactive-card" style="margin-top: 0.8rem;">
+                            <div class="char-interactive-card academy-mt-08rem">
                                 <div class="mutation-result-box" id="progressEventLogBox">
                                     Estado: Listo para iniciar la lectura y registrar eventos en tiempo real...
                                 </div>
@@ -826,37 +826,37 @@
                     <h2 class="slide-title">10. Lectura Binaria, Alternativas Modernas y Cheatsheet</h2>
                     <p class="slide-description academy-card-description">Domina la lectura binaria, cancelación de lecturas pesadas y métodos modernos de File/Blob.</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div class="academy-examples-grid">
                     
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">🧱</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">readAsArrayBuffer() y abort()</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>reader.readAsArrayBuffer(file);
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">🧱</div>
+                        <h3 class="academy-example-title">readAsArrayBuffer() y abort()</h3>
+                        <pre class="academy-example-code"><code>reader.readAsArrayBuffer(file);
 // Cancelar lectura en curso:
 reader.abort();</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Ideal para procesar bytes crudos o enviar buffers binarios a Web Workers.</p>
+                        <p class="academy-example-note">Ideal para procesar bytes crudos o enviar buffers binarios a Web Workers.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">⚡</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Alternativas Modernas</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const txt = await file.text();
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">⚡</div>
+                        <h3 class="academy-example-title">Alternativas Modernas</h3>
+                        <pre class="academy-example-code"><code>const txt = await file.text();
 const url = URL.createObjectURL(file);</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">file.text() y createObjectURL() simplifican vistas previas sin Base64.</p>
+                        <p class="academy-example-note">file.text() y createObjectURL() simplifican vistas previas sin Base64.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📋</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>readAsText() -> texto plano/JSON
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Cheatsheet Rápido</h3>
+                        <pre class="academy-example-code"><code>readAsText() -> texto plano/JSON
 readAsDataURL() -> imágenes en Base64
 progress -> e.loaded / e.total</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Usa el evento progress con lengthComputable para barras de carga.</p>
+                        <p class="academy-example-note">Usa el evento progress con lengthComputable para barras de carga.</p>
                     </div>
                 </div>
             </div>
         
-            <div class="glass-card" style="margin-top:14px;">
+            <div class="glass-card academy-mt-14">
                 <h3>⚡ Alternativa moderna con Promesas y ObjectURL</h3>
                 <pre class="code-box">const texto = await file.text();
 const buffer = await file.arrayBuffer();

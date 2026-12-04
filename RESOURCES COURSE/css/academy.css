@@ -20414,3 +20414,103 @@ html:root:root body .academy-example-code-compact {
 html:root:root body .academy-grid-min-250 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); /* Adapta las pistas sin desbordamiento. */ }
 html:root:root body .academy-text-078 { font-size: .78rem; /* Conserva las notas compactas. */ }
 html:root:root body .academy-mt-075rem { margin-top: .75rem; /* Separa el control de su introducción. */ }
+
+
+/* Estados iniciales, formularios y acciones de los entornos prácticos compartidos. */
+html:root:root body .academy-action-success {
+    background:linear-gradient(135deg,var(--emerald),#059669); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-action-danger {
+    background:linear-gradient(135deg,var(--rose),#e11d48); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-initially-hidden {
+    display:none; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-demo-map-link {
+    color:var(--cyan); /* Propiedad compartida del componente. */
+    font-weight:600; /* Propiedad compartida del componente. */
+    text-decoration:underline; /* Propiedad compartida del componente. */
+    font-size:.88rem; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-p-12rem {
+    padding:1.2rem; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-my-06rem {
+    margin:.6rem 0; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-text-muted {
+    color:var(--text-muted); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-instruction-list {
+    padding-left:1.2rem; /* Propiedad compartida del componente. */
+    color:var(--text-muted); /* Propiedad compartida del componente. */
+    line-height:1.6; /* Propiedad compartida del componente. */
+    margin-bottom:.8rem; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-nested-list {
+    padding-left:1rem; /* Propiedad compartida del componente. */
+    margin-top:.3rem; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-action-neutral {
+    background:rgba(255,255,255,0.08); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-action-subtle {
+    background:rgba(255,255,255,0.05); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-action-outline-danger {
+    background:rgba(244,63,94,.12); /* Propiedad compartida del componente. */
+    border-color:rgba(244,63,94,.25); /* Propiedad compartida del componente. */
+    color:var(--rose); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-empty-state {
+    text-align:center; /* Propiedad compartida del componente. */
+    color:var(--text-dim); /* Propiedad compartida del componente. */
+    padding:1.2rem; /* Propiedad compartida del componente. */
+    font-size:.85rem; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-action-abort {
+    background:rgba(244,63,94,.2); /* Propiedad compartida del componente. */
+    border-color:var(--rose); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-space-between {
+    justify-content:space-between; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-text-semibold {
+    font-weight:600; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-text-088 {
+    font-size:.88rem; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-text-082 {
+    font-size:.82rem; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-display-grid {
+    display:grid; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-simulator-field {
+    width:100%; /* Propiedad compartida del componente. */
+    padding:8px; /* Propiedad compartida del componente. */
+    border-radius:8px; /* Propiedad compartida del componente. */
+    border:1px solid rgba(255,255,255,.2); /* Propiedad compartida del componente. */
+    background:#070b17; /* Propiedad compartida del componente. */
+    color:#fff; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-grid-pair {
+    display:grid; /* Propiedad compartida del componente. */
+    grid-template-columns:repeat(2,minmax(0,1fr)); /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-pointer {
+    cursor:pointer; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-mt-4 {
+    margin-top:4px; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-mb-8 {
+    margin-bottom:8px; /* Propiedad compartida del componente. */
+}
+html:root:root body .academy-demo-console {
+    min-height:175px; /* Propiedad compartida del componente. */
+    max-height:240px; /* Propiedad compartida del componente. */
+    overflow:auto; /* Propiedad compartida del componente. */
+    white-space:pre-wrap; /* Propiedad compartida del componente. */
+}
