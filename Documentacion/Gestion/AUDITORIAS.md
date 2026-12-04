@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CONSOLIDACION-PROYECTOS-JS — migración y pruebas
+
+Commit de migración 506f5947cb8540920a1d24cf7fa20652a55a7f5e: once proyectos JS adoptan main, cabecera, navegación y tarjetas compartidas. Se retiran 11 bloques style y 47 atributos style estáticos del espacio práctico. Los 44 selectores de demostración se aíslan por data-project-demo y 30 utilidades se comparten. Scripts e IDs originales conservados; guías/rúbricas comprobadas contra árbol Git, incluidas tres variantes de mayúsculas. Se añaden iconos y pruebas Chrome individuales en ocho resoluciones, recursos y una función principal por proyecto. Pendiente ejecución de CI y auditoría visual independiente; no declarar lote cerrado hasta evidencia. No se clasificaron todavía las 94 referencias pendientes del inventario.
+
 ## H-20261204-CONSOLIDACION-CONTRATO — Protección inicial y resultado del inventario
 
 Base de trabajo: 7b41e8957215c7ebd3b7c15c7e131cbe0a50e17d. El trabajo infrastructure-inventory de CI #854 (145304465176) finalizó con éxito: 1130 archivos (incluida la nueva infraestructura), 5514 referencias estáticas, 94 por clasificar, 2549 candidatos de revisión, 157 entradas del catálogo y 0 no versionadas. [Ejecución](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/47408244737).

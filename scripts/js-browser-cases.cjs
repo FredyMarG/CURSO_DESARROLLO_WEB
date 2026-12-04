@@ -60,7 +60,7 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
         const route = x => x?.startsWith('../') ? '/curso/' + x.slice(3) : '/curso/JAVASCRIPT/' + x;
         const next = section.items[index+1] || registry.stageRoute('js',stage);
         if (docks.length !== 1 || !links.includes(route(section.indexRoute)) || !links.includes(route(next.route))) throw new Error('HUD duplicado o destino incorrecto');
-        if (/^(Ejercicios|Proyectos)\//.test(item.route) && !page().querySelector('.academy-js-activity-header .academy-exercise-badge img')) throw new Error('Falta la cabecera de identidad compartida');
+        if (/^(Ejercicios|Proyectos)\//.test(item.route) && !page().querySelector('.academy-practice-header .academy-exercise-badge img')) throw new Error('Falta la cabecera de identidad compartida');
         if (index && !links.includes(route(section.items[index-1].route))) throw new Error('Falta el destino anterior');
         if (browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() !== '#facc15') throw new Error('Tema incorrecto');
         frame.style.width = '375px';
@@ -73,6 +73,73 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
       }
     }
   }
+
+  // Los once proyectos migrados se comprueban individualmente en los ocho tamaños acordados.
+  const migrated = ["Algorithm Visualizer","Appointment Scheduler","Calculator Pro","Data Analytics Studio","GitHub Profile Explorer","Inventory Manager","Notes Workspace","Object-Oriented RPG","Offline Productivity PWA","Spreadsheet Lite","Student Manager"];
+  const failuresByProject = [];
+  for (const name of migrated) {
+    try {
+      frame.style.width='1366px';
+      await go('JAVASCRIPT/Proyectos/'+name+'/index.html');
+      await waitFor(name+' navegación común',()=>!!page().querySelector('[data-academy-practice-nav][data-mounted="true"]') && !!page().querySelector('.academy-hud'));
+      const doc=page(); // Conserva el documento mientras se cambia su anchura.
+      const main=doc.querySelector('main.academy-practice');
+      const header=main?.querySelector(':scope > .academy-practice-header');
+      const work=main?.querySelector(':scope > .academy-project-workspace');
+      const actions=main?.querySelector(':scope > .academy-project-actions');
+      const ok=(condition,message)=>{if(!condition)throw new Error(message);};
+      ok(doc.querySelectorAll('main').length===1 && header?.querySelector('h1') && work && actions,'Estructura común incompleta');
+      ok(doc.querySelectorAll('link[rel="stylesheet"]').length===1 && doc.querySelector('link[rel="stylesheet"]').href.endsWith('/academy.css'),'Hoja independiente');
+      ok(header.querySelector('.academy-exercise-badge img') && header.querySelectorAll('nav a').length>=7,'Icono o destinos ausentes');
+      ok(doc.querySelectorAll('.academy-hud').length===1,'HUD duplicado o ausente');
+      for(const label of ['Guía','Rúbrica']){
+        const link=[...actions.querySelectorAll('a')].find(a=>a.textContent.trim()===label);
+        ok(link && (await browser().fetch(link.href)).ok,'Recurso inexistente: '+label);
+      }
+      for(const width of [320,375,390,768,1024,1366,1440,1920]){
+        frame.style.width=width+'px';
+        await waitFor(name+' viewport '+width,()=>browser().innerWidth===width);
+        const mr=main.getBoundingClientRect(), hr=header.getBoundingClientRect(), wr=work.getBoundingClientRect();
+        ok(doc.documentElement.scrollWidth<=width+1,'Desbordamiento a '+width);
+        ok(Math.abs(hr.width-mr.width)<=2 && Math.abs(wr.width-mr.width)<=2,'Cabecera o práctica de ancho parcial a '+width);
+        ok(mr.width<=1221 && mr.width>0,'Ancho fuera de contrato a '+width);
+        ok([...work.querySelectorAll('input,select,textarea')].filter(el=>el.getBoundingClientRect().width>0).every(el=>el.getBoundingClientRect().right<=width+1),'Control fuera de pantalla a '+width);
+      }
+      frame.style.width='1366px';
+      const by=id=>doc.getElementById(id);
+      const submit=id=>by(id).dispatchEvent(new (browser().Event)('submit',{bubbles:true,cancelable:true}));
+      if(name==='Calculator Pro'){
+        for(const selector of ['[data-act="clear"]','[data-num="2"]','[data-op="+"]','[data-num="3"]','[data-act="eq"]'])work.querySelector(selector).click();
+        ok(by('calcDisplay').textContent==='5','Calculadora no suma');
+      }else if(name==='Algorithm Visualizer'){
+        by('btnReset').click();ok(by('bars').children.length>0 && by('algoStatus').textContent.includes('restaurado'),'Reinicio del algoritmo');
+      }else if(name==='Appointment Scheduler'){
+        by('cTitle').value='Prueba CI';by('cDate').value='2099-01-01';by('cStart').value='09:00';by('cEnd').value='09:30';submit('citaForm');
+        ok(by('cList').textContent.includes('Prueba CI'),'Registro de cita');
+      }else if(name==='Data Analytics Studio'){
+        by('btnAnalyze').click();ok(by('statsGrid').children.length>0,'Análisis CSV');
+      }else if(name==='GitHub Profile Explorer'){
+        ok(by('ghProfile').textContent.trim().length>0,'Fixture de perfil ausente');
+      }else if(name==='Inventory Manager'){
+        by('pSku').value='CI-001';by('pName').value='Prueba CI';by('pPrice').value='10';by('pStock').value='2';submit('invForm');
+        ok(by('invList').textContent.includes('CI-001'),'Registro de inventario');
+      }else if(name==='Notes Workspace'){
+        by('btnNewNote').click();await waitFor('Nueva nota',()=>by('noteStatus').textContent.includes('creada'));ok(by('notesList').children.length>0,'Nota no creada');
+      }else if(name==='Object-Oriented RPG'){
+        by('btnReset').click();ok(by('heroStats').textContent.includes('HP:') && by('enemyStats').textContent.includes('HP:'),'Reinicio de combate');
+      }else if(name==='Offline Productivity PWA'){
+        by('btnPomoReset').click();ok(by('pomoDisplay').textContent==='25:00','Reinicio de temporizador');
+        by('pwaTaskInput').value='Prueba CI';submit('pwaTaskForm');ok(by('pwaTaskList').textContent.includes('Prueba CI'),'Registro de tarea');
+      }else if(name==='Spreadsheet Lite'){
+        ok(by('sheetBody').querySelectorAll('input').length>0,'Celdas no inicializadas');
+      }else if(name==='Student Manager'){
+        by('stName').value='Prueba CI';by('stSubject').value='HTML';by('stGrades').value='8,9';submit('studentForm');ok(by('stList').textContent.includes('Prueba CI'),'Registro de estudiante');
+      }
+      check('Proyecto '+name+': estructura, recursos, ocho resoluciones y función principal',true);
+    }catch(error){failuresByProject.push(name+': '+error.message);}
+  }
+  frame.style.width='1366px';
+  check('Once proyectos migrados: '+failuresByProject.join(' | '),failuresByProject.length===0);
   await go('JAVASCRIPT/Proyectos/index.html');
   const exhibition = page().querySelector('[data-exhibition-continuation]');
   check('JavaScript: exhibición conduce al primer proyecto', Boolean(exhibition && [...exhibition.querySelectorAll('a')].some(link => decodeURIComponent(new URL(link.href).pathname).endsWith('/JAVASCRIPT/' + seq.projects.items[0].route))));
