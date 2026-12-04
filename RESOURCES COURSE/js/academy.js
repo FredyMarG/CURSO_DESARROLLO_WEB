@@ -247,6 +247,40 @@ function setAcademyLaboratoryIcon(link, root, label = 'Laboratorios', iconFile =
     link.prepend(mark, ' '); // Sitúa la marca antes de la etiqueta.
 }
 
+// Traduce los pictogramas decorativos a una etiqueta estable y un icono de la plantilla.
+function setAcademyNavigationSymbol(link, root, technology) {
+    const label = link.textContent.trim().replace(/^(?:🏠|📚|📘|🧩|🧪|✅|🚀|⬅️?)\s*/u, '').replace(/\s*➡️?$/u, ''); // Retira únicamente los pictogramas del menú.
+    const icons = { 'Portal principal': 'ui-home.svg', 'Documentación': 'ui-book.svg', 'Apuntes': 'ui-book.svg', 'Ejercicios': 'ui-clipboard.svg', 'Proyectos': 'ui-folder.svg' }; // Reutiliza activos locales.
+    const paths = { 'Anterior': 'M13 5l-7 7 7 7v-5h7v-4h-7z', 'Siguiente': 'M11 5l7 7-7 7v-5H4v-4h7z', 'Evaluaciones': 'M5 3h14v18H5z M8 11l3 3 5-6-1.5-1.3-3.6 4.3-1.5-1.5z' }; // Siluetas compactas para los destinos restantes.
+    if (label === 'Portal del curso') { // Mantiene el logotipo de la tecnología, no una casa genérica.
+        if (!link.querySelector('img')) setAcademyCoursePortalIcon(link, root, technology); // Reutiliza el constructor aprobado.
+        return; // Evita duplicar la marca.
+    }
+    if (label === 'Laboratorios') { // Mantiene el matraz y el contraste temático.
+        if (!link.querySelector('.academy-lab-mark')) setAcademyLaboratoryIcon(link, root); // Conserva el contrato del centro.
+        return; // Evita duplicar el matraz.
+    }
+    if (!icons[label] && !paths[label]) return; // No altera títulos de actividades ni enlaces ajenos.
+    if (link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol')) return; // Respeta los iconos existentes.
+    link.textContent = label; // Conserva un nombre accesible sin emojis.
+    if (icons[label]) { // Los recursos compartidos heredan el color del enlace.
+        const mark = document.createElement('span'); // Crea una marca decorativa.
+        mark.className = 'academy-nav-symbol'; // Aplica tamaño y máscara de la hoja global.
+        mark.setAttribute('aria-hidden', 'true'); // Evita anunciar dos veces el destino.
+        mark.style.setProperty('--academy-nav-mask', 'url("' + new URL('RESOURCES%20COURSE/assets/icons/' + icons[label], root).href + '")'); // Resuelve rutas locales y publicadas.
+        link.prepend(mark, ' '); // Coloca la silueta antes de la etiqueta.
+    } else { // Los tres símbolos simples no requieren dependencias externas.
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); // Crea un SVG decorativo.
+        svg.setAttribute('viewBox', '0 0 24 24'); // Conserva la proporción.
+        svg.setAttribute('width', '18'); svg.setAttribute('height', '18'); // Mantiene el tamaño común.
+        svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); // Excluye el pictograma del foco.
+        svg.setAttribute('class', 'academy-card-icon'); // Reutiliza la alineación existente.
+        const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path'); // Crea la silueta.
+        shape.setAttribute('d', paths[label]); shape.setAttribute('fill', 'currentColor'); shape.setAttribute('fill-rule', 'evenodd'); // Hereda el contraste del texto.
+        svg.appendChild(shape); link.prepend(svg, ' '); // Conserva el nombre accesible del enlace.
+    }
+}
+
 // Constructor común de enlaces: conserva el texto, el destino y la clase de cada superficie.
 function createAcademyNavigationLink(href, label, className, title = '') {
     const link = document.createElement('a'); // Utiliza navegación nativa accesible.
@@ -312,6 +346,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
                 const link = createAcademyNavigationLink(href, label, 'academy-pill-btn'); // Comparte el constructor de enlaces.
                 if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, new URL(repoPrefix || './', location.href), document.body.dataset.tech || (decodeURIComponent(location.pathname).includes('/GIT y GITHUB/') ? 'git' : '')); // Usa la marca activa, incluso en simuladores Git antiguos.
                 if (label === '🧪 Laboratorios') setAcademyLaboratoryIcon(link, new URL(repoPrefix || './', location.href)); // Comparte el matraz temático.
+                setAcademyNavigationSymbol(link, new URL(repoPrefix || './', location.href), document.body.dataset.tech); // Homologa los pictogramas del menú.
                 menu.appendChild(link); // Mantiene el orden de navegación por teclado.
             }
             menu.dataset.mounted = 'true'; // Registra el montaje único.
@@ -1320,6 +1355,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, academyRoot, tech); // Comparte el icono del curso en ambas barras.
             link.title = title; // Explica el destino cuando corresponde.
             if (label === '🧪 Laboratorios') setAcademyLaboratoryIcon(link, academyRoot); // Reutiliza el icono en ambas barras del módulo.
+            setAcademyNavigationSymbol(link, academyRoot, tech); // Comparte los pictogramas de las dos barras.
             container.appendChild(link); // Respeta el orden de inserción.
         };
         if (previous) appendLink(new URL(previous.href, academyRoot).href, '⬅ Anterior', previous.title); // Extremo izquierdo, cuando existe.
@@ -1588,7 +1624,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             projectsLink.className = 'jr-nav-link';
             projectsLink.href = new URL('Proyectos/index.html', courseRoot).href;
             setAcademyLaboratoryIcon(projectsLink, academyRoot, 'Índice de proyectos', 'ui-folder.svg');
-            const nextBtn = [...bottomLinks.querySelectorAll('a')].find(a => a.textContent.trim() === 'Siguiente ➡');
+            const nextBtn = [...bottomLinks.querySelectorAll('a')].find(a => a.href === (following ? new URL(following.href, academyRoot).href : '')); // Identifica el destino, no el pictograma.
             if (nextBtn) bottomLinks.insertBefore(projectsLink, nextBtn);
             else bottomLinks.appendChild(projectsLink);
         }
@@ -1659,6 +1695,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
             link.textContent = label; // Evita interpretar HTML.
             if (label === '📚 Portal del curso') setAcademyCoursePortalIcon(link, new URL('../../', location.href), document.body.dataset.tech); // Usa la misma marca en el centro de laboratorios.
             if (label === '🧪 Laboratorios') setAcademyLaboratoryIcon(link, new URL('../../', location.href)); // Homologa el acceso en el centro.
+            setAcademyNavigationSymbol(link, new URL('../../', location.href), document.body.dataset.tech); // Completa los iconos del centro.
             nav.appendChild(link); // Conserva el orden declarado.
         }
         for (const group of source.querySelectorAll('[data-lab-level]')) { // Homologa los niveles.
