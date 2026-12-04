@@ -47,7 +47,10 @@ for (const file of paths) {
         for (const match of content.matchAll(/(?:\b(?:import|export)\s+(?:[^;\n]*?\s+from\s*)?|\b(?:require|import)\s*\(\s*)['"](\.{1,2}\/[^'"\n]+)['"]/g)) add(file,content.slice(0,match.index).split('\n').length,match[1]); // Candidatos a dependencias JS literales.
     }
 }
+// Contrasta el catálogo pedagógico con el árbol completo, sin confundir rutas de ejemplo con rutas publicadas.
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT,'RESOURCES COURSE/config/catalog.json'),'utf8')); // Recupera el catálogo versionado.
+const catalogEntries = catalog.map(item=>({id:item.id,path:item.path,type:item.type,tracked:tracked.has(item.path)})); // Conserva los identificadores y la existencia exacta.
 const output = process.argv[2] || path.join(ROOT,'infrastructure-report.json'); // Permite guardar el informe fuera del árbol educativo.
-const summary = {files:entries.length,totals,dependencies:dependencies.length,unresolved:dependencies.filter(x=>x.status==='review-unresolved').length,candidates:review.length}; // Separa conteos de la evaluación de calidad.
-fs.writeFileSync(output,JSON.stringify({summary,entries,dependencies,review},null,2)+'\n'); // Evidencia reproducible por archivo.
+const summary = {files:entries.length,totals,dependencies:dependencies.length,unresolved:dependencies.filter(x=>x.status==='review-unresolved').length,candidates:review.length,catalogEntries:catalogEntries.length,catalogUntracked:catalogEntries.filter(x=>!x.tracked).length}; // Separa conteos de la evaluación de calidad.
+fs.writeFileSync(output,JSON.stringify({summary,entries,dependencies,review,catalogEntries},null,2)+'\n'); // Evidencia reproducible por archivo.
 console.log(JSON.stringify(summary,null,2)); // Resumen visible en Actions.
