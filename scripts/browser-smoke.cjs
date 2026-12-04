@@ -688,6 +688,21 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
       check('Guía inicial común: '+item.href,
         !!guide && guide.tagName==='DETAILS' && !!guide.querySelector('summary') &&
         guide.querySelectorAll('p').length>=2);
+      const grid=page().querySelector('.jr-main-grid');
+      const quizCards=[...grid?.querySelectorAll(':scope > .jr-card') || []].filter(card=>card.querySelector('.quiz-container,.quiz-box'));
+      if (item.href.includes('Service Workers/')) check('Service Workers: autoevaluación registrada',quizCards.length>0);
+      if (quizCards.length) {
+        for (const width of [320,1366]) {
+          frame.style.width=width+'px';
+          await waitFor('Ancho de autoevaluación '+item.href,()=>browser().innerWidth===width);
+          const gridRect=grid.getBoundingClientRect();
+          check('Autoevaluación a ancho completo: '+item.href+' a '+width,
+            quizCards.every(card=>card.classList.contains('full-span') &&
+              Math.abs(card.getBoundingClientRect().width-gridRect.width)<=1 &&
+              Math.abs(card.getBoundingClientRect().left-gridRect.left)<=1));
+        }
+        frame.style.width='1366px';
+      }
     }
     // Contrato de portada basado en HTML y Git: diagnóstico, niveles y acceso a evaluación.
     for (const course of ['GIT y GITHUB','HTML','CSS','JAVASCRIPT','NODE']) {
