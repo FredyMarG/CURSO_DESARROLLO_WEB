@@ -175,7 +175,7 @@
                             <span class="comp-subtitle">Endpoint + Method + Headers + Body</span>
                         </div>
                         <div class="comp-body">
-                            <ul style="padding-left: 1.2rem; margin-bottom: 1rem;">
+                            <ul class="academy-study-list">
                                 <li><strong>1. Endpoint (Ruta):</strong> La URL única que identifica el recurso (ej. <code>/v1/usuarios/42</code>).</li>
                                 <li><strong>2. Método HTTP (Verbo):</strong> Define la acción a ejecutar (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>).</li>
                                 <li><strong>3. Headers (Cabeceras):</strong> Metadatos clave-valor (tipo de contenido, tokens de autenticación).</li>
@@ -560,12 +560,12 @@
                                 Esperamos la resolución de red con <code>await</code>, verificamos <code>response.ok</code> y
                                 transformamos el cuerpo a JSON de forma segura:
                             </p>
-                            <pre class="code-block" style="margin-top: 0.8rem;"><code id="code-sample-async-get"><span class="c-keyword">async function</span> <span class="c-func">conseguirDatos</span>() {
+                            <pre class="code-block academy-mt-08rem"><code id="code-sample-async-get"><span class="c-keyword">async function</span> <span class="c-func">conseguirDatos</span>() {
   <span class="c-keyword">const</span> <span class="c-variable">res</span> = <span class="c-keyword">await</span> <span class="c-func">fetch</span>(<span class="c-string">"https://api.ejemplo.com/perfil"</span>);
   <span class="c-keyword">if</span> (!<span class="c-variable">res</span>.<span class="c-prop">ok</span>) <span class="c-keyword">throw new</span> <span class="c-func">Error</span>(<span class="c-string">"Error HTTP: "</span> + <span class="c-variable">res</span>.<span class="c-prop">status</span>);
   <span class="c-keyword">return await</span> <span class="c-variable">res</span>.<span class="c-func">json</span>();
 }</code></pre>
-                            <div class="char-interactive-card" style="margin-top: 1rem;">
+                            <div class="char-interactive-card academy-mt-1rem">
                                 <button class="btn-run-action" id="btnTestAsyncGet">
                                     ▶ Ejecutar Petición GET Segura
                                 </button>
@@ -586,12 +586,12 @@
                                 Para crear un recurso, especificamos <code>method: 'POST'</code>, declaramos la cabecera
                                 <code>'Content-Type': 'application/json'</code> y serializamos el objeto con <code>JSON.stringify()</code>:
                             </p>
-                            <pre class="code-block" style="margin-top: 0.8rem;"><code id="code-sample-async-post"><span class="c-keyword">await</span> <span class="c-func">fetch</span>(<span class="c-string">"https://api.ficticia.com/productos"</span>, {
+                            <pre class="code-block academy-mt-08rem"><code id="code-sample-async-post"><span class="c-keyword">await</span> <span class="c-func">fetch</span>(<span class="c-string">"https://api.ficticia.com/productos"</span>, {
   <span class="c-prop">method</span>: <span class="c-string">"POST"</span>,
   <span class="c-prop">headers</span>: { <span class="c-string">"Content-Type"</span>: <span class="c-string">"application/json"</span> },
   <span class="c-prop">body</span>: <span class="c-variable">JSON</span>.<span class="c-func">stringify</span>({ <span class="c-prop">nombre</span>: <span class="c-string">"Teclado Mecánico"</span>, <span class="c-prop">precio</span>: <span class="c-number">85</span> })
 });</code></pre>
-                            <div class="char-interactive-card" style="margin-top: 1rem;">
+                            <div class="char-interactive-card academy-mt-1rem">
                                 <button class="btn-run-action" id="btnTestAsyncPost">
                                     ▶ Ejecutar Petición POST con Body JSON
                                 </button>
@@ -781,7 +781,7 @@
                 </div>
 
                 <!-- 3 Retos del Temario -->
-                <div class="exercises-wrapper" style="margin-bottom: 2.5rem">
+                <div class="exercises-wrapper academy-section-spacing">
                     <!-- Reto 1 -->
                     <div class="exercise-card">
                         <div class="ex-header">
@@ -939,34 +939,34 @@
                     <h2 class="slide-title">10. Control de Peticiones y Hoja de Trucos</h2>
                     <p class="slide-description academy-card-description">Cancela peticiones lentas con AbortController, ejecuta llamadas en paralelo con Promise.all() y repasa los conceptos clave.</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div class="academy-examples-grid">
                     
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">⏱️</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">AbortController (Timeout)</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const c = new AbortController();
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">⏱️</div>
+                        <h3 class="academy-example-title">AbortController (Timeout)</h3>
+                        <pre class="academy-example-code"><code>const c = new AbortController();
 setTimeout(() => c.abort(), 5000);
 fetch(url, { signal: c.signal });</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Evita que peticiones colgadas consuman recursos indefinidamente.</p>
+                        <p class="academy-example-note">Evita que peticiones colgadas consuman recursos indefinidamente.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">⚡</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Promise.all() en Paralelo</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const [u, p] = await Promise.all([
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">⚡</div>
+                        <h3 class="academy-example-title">Promise.all() en Paralelo</h3>
+                        <pre class="academy-example-code"><code>const [u, p] = await Promise.all([
   fetch('/users').then(r => r.json()),
   fetch('/posts').then(r => r.json())
 ]);</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Reduce el tiempo total ejecutando peticiones independientes a la vez.</p>
+                        <p class="academy-example-note">Reduce el tiempo total ejecutando peticiones independientes a la vez.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📋</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>response.ok // true si HTTP 200-299
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Cheatsheet Rápido</h3>
+                        <pre class="academy-example-code"><code>response.ok // true si HTTP 200-299
 response.json() // parseo asíncrono
 JSON.stringify(body) // para POST/PUT</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Valida siempre response.ok antes de procesar el cuerpo JSON.</p>
+                        <p class="academy-example-note">Valida siempre response.ok antes de procesar el cuerpo JSON.</p>
                     </div>
                 </div>
             </div>

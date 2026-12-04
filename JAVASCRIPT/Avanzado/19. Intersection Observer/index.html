@@ -210,7 +210,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     </p>
                 </div>
 
-                <div class="four-col-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="four-col-grid academy-grid-min-250">
                     <div class="feature-card">
                         <div class="feat-icon">🖼️</div>
                         <h4>1. root</h4>
@@ -233,7 +233,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     </div>
                 </div>
 
-                <div class="code-snippet code-block" style="margin-top: 1rem;">
+                <div class="code-snippet code-block academy-mt-1rem">
                     <code>const options = { root: null, rootMargin: "150px", threshold: 0.25 };</code>
                 </div>
             </div>
@@ -252,7 +252,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     </p>
                 </div>
 
-                <div class="four-col-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="four-col-grid academy-grid-min-250">
                     <div class="feature-card">
                         <div class="feat-icon">👁️</div>
                         <h4>observer.observe(target)</h4>
@@ -452,7 +452,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                                     <strong>🎯 Objetivo #1</strong>
                                     <span class="io-badge-state is-false" id="badgeIo1">isIntersecting: false</span>
                                 </div>
-                                <div style="font-size: 0.78rem; color: var(--text-dim);">
+                                <div class="academy-text-078 academy-text-dim">
                                     Visibilidad (<code>intersectionRatio</code>): <strong id="ratioText1">0%</strong>
                                 </div>
                                 <div class="io-ratio-bar">
@@ -466,7 +466,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                                     <strong>🖼️ Objetivo #2</strong>
                                     <span class="io-badge-state is-false" id="badgeIo2">isIntersecting: false</span>
                                 </div>
-                                <div style="font-size: 0.78rem; color: var(--text-dim);">
+                                <div class="academy-text-078 academy-text-dim">
                                     Visibilidad (<code>intersectionRatio</code>): <strong id="ratioText2">0%</strong>
                                 </div>
                                 <div class="io-ratio-bar">
@@ -480,7 +480,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                                     <strong>♾️ Objetivo #3</strong>
                                     <span class="io-badge-state is-false" id="badgeIo3">isIntersecting: false</span>
                                 </div>
-                                <div style="font-size: 0.78rem; color: var(--text-dim);">
+                                <div class="academy-text-078 academy-text-dim">
                                     Visibilidad (<code>intersectionRatio</code>): <strong id="ratioText3">0%</strong>
                                 </div>
                                 <div class="io-ratio-bar">
@@ -588,7 +588,7 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     </div>
                 </div>
 
-                <div class="note-box alert-note" style="margin-top: 1.5rem; text-align: center;">
+                <div class="note-box alert-note academy-mt-15rem academy-text-center">
                     <strong>🎓 ¡Excelente trabajo!</strong> Has completado el módulo de <strong>Intersection Observer API en JavaScript Master Level</strong>.
                 </div>
             </div>
@@ -604,31 +604,31 @@ observador.<span class="token-function">observe</span>(caja);</code></pre>
                     <h2 class="slide-title">11. Scroll Infinito, Control de Video y Cheatsheet</h2>
                     <p class="slide-description academy-card-description">Aplica centinelas para carga infinita y pausa automática de multimedia fuera de pantalla.</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div class="academy-examples-grid">
                     
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">♾️</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Scroll Infinito con Centinela</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const io = new IntersectionObserver(entries => {
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">♾️</div>
+                        <h3 class="academy-example-title">Scroll Infinito con Centinela</h3>
+                        <pre class="academy-example-code"><code>const io = new IntersectionObserver(entries => {
   if (entries[0].isIntersecting) cargarMas();
 }, { rootMargin: '200px' });</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Observa un div vacío al final de la lista para precargar antes de llegar al fondo.</p>
+                        <p class="academy-example-note">Observa un div vacío al final de la lista para precargar antes de llegar al fondo.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">🎬</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Auto-Pausa de Video</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>entries.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause());</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Ahorra ancho de banda y batería pausando videos cuando salen del viewport.</p>
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">🎬</div>
+                        <h3 class="academy-example-title">Auto-Pausa de Video</h3>
+                        <pre class="academy-example-code"><code>entries.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause());</code></pre>
+                        <p class="academy-example-note">Ahorra ancho de banda y batería pausando videos cuando salen del viewport.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📋</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>root: null (viewport) | Element
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Cheatsheet Rápido</h3>
+                        <pre class="academy-example-code"><code>root: null (viewport) | Element
 rootMargin: '150px' (anticipar)
 threshold: 0..1 | [0, 0.5, 1]</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Llama a observer.unobserve(el) en tareas de un solo disparo como Lazy Load.</p>
+                        <p class="academy-example-note">Llama a observer.unobserve(el) en tareas de un solo disparo como Lazy Load.</p>
                     </div>
                 </div>
             </div>

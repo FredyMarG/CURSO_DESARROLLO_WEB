@@ -85,7 +85,7 @@
                             &nbsp;&nbsp;console.log("Navegador sin soporte");<br>
                             }</code>
                         </div>
-                        <p style="margin-top: 0.75rem;">Requiere protocolo <strong>HTTPS</strong> en producción o <code>localhost</code> durante desarrollo.</p>
+                        <p class="academy-mt-075rem">Requiere protocolo <strong>HTTPS</strong> en producción o <code>localhost</code> durante desarrollo.</p>
                     </div>
                 </div>
             </div>
@@ -104,7 +104,7 @@
                     </p>
                 </div>
 
-                <div class="four-col-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                <div class="four-col-grid academy-grid-min-240">
                     <div class="feature-card">
                         <div class="feat-icon">⏳</div>
                         <h4>"default"</h4>
@@ -492,7 +492,7 @@
                     </div>
                 </div>
 
-                <div class="note-box alert-note" style="margin-top: 1.5rem; text-align: center;">
+                <div class="note-box alert-note academy-mt-15rem academy-text-center">
                     <strong>🎓 ¡Felicidades!</strong> Has completado el módulo de <strong>Notifications API en JavaScript Master Level</strong>.
                 </div>
             </div>
@@ -508,34 +508,34 @@
                     <h2 class="slide-title">11. Service Worker Notifications y Cheatsheet</h2>
                     <p class="slide-description academy-card-description">Emite notificaciones persistentes con botones de acción en PWAs y repasa la API.</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div class="academy-examples-grid">
                     
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📲</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">showNotification() en PWA</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>const reg = await navigator.serviceWorker.ready;
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📲</div>
+                        <h3 class="academy-example-title">showNotification() en PWA</h3>
+                        <pre class="academy-example-code"><code>const reg = await navigator.serviceWorker.ready;
 reg.showNotification('Pedido #402', {
   actions: [{ action: 'ver', title: 'Ver' }]
 });</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Permite mostrar botones interactivos y alertas incluso con la pestaña cerrada.</p>
+                        <p class="academy-example-note">Permite mostrar botones interactivos y alertas incluso con la pestaña cerrada.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">👀</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Sinergia con visibilitychange</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>if (document.hidden && Notification.permission === 'granted') {
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">👀</div>
+                        <h3 class="academy-example-title">Sinergia con visibilitychange</h3>
+                        <pre class="academy-example-code"><code>if (document.hidden && Notification.permission === 'granted') {
   new Notification('Nuevo mensaje');
 }</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Muestra alerta externa solo si el usuario no está mirando la pestaña.</p>
+                        <p class="academy-example-note">Muestra alerta externa solo si el usuario no está mirando la pestaña.</p>
                     </div>
 
-                    <div class="col-card glass-card" style="background: rgba(14,21,38,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                        <div style="font-size: 1.6rem;">📋</div>
-                        <h3 style="color: #38bdf8; font-size: 1.05rem;">Cheatsheet Rápido</h3>
-                        <pre style="background: rgba(5,8,17,0.85); padding: 0.7rem; border-radius: 8px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.78rem; color: #e2e8f0;"><code>Notification.permission ('default'|'granted'|'denied')
+                    <div class="col-card glass-card academy-example-card">
+                        <div class="academy-example-symbol">📋</div>
+                        <h3 class="academy-example-title">Cheatsheet Rápido</h3>
+                        <pre class="academy-example-code"><code>Notification.permission ('default'|'granted'|'denied')
 Notification.requestPermission() // tras clic
 tag -> reemplaza alertas repetidas</code></pre>
-                        <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5;">Nunca pidas permisos al cargar la página; espera un clic del usuario.</p>
+                        <p class="academy-example-note">Nunca pidas permisos al cargar la página; espera un clic del usuario.</p>
                     </div>
                 </div>
             </div>

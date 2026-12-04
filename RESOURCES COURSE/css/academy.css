@@ -20408,3 +20408,9 @@ html:root:root body .academy-example-code-compact {
     font-size:.76rem; /* Conserva la propiedad del componente compartido. */
     min-height:3.4rem; /* Conserva la propiedad del componente compartido. */
 }
+
+
+/* Variantes compartidas de rejilla y notas de las presentaciones. */
+html:root:root body .academy-grid-min-250 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); /* Adapta las pistas sin desbordamiento. */ }
+html:root:root body .academy-text-078 { font-size: .78rem; /* Conserva las notas compactas. */ }
+html:root:root body .academy-mt-075rem { margin-top: .75rem; /* Separa el control de su introducción. */ }
