@@ -15709,3 +15709,30 @@ html:root body :is(.academy-pill-btn,.academy-hud-btn,.jr-nav-link,.academy-prac
     display:inline-flex; align-items:center; gap:.4em; /* Alinea el texto y el icono. */
 }
 @media(forced-colors:active) { html:root body .academy-nav-symbol { background-color:LinkText; forced-color-adjust:none; } }
+
+/* Enlaces textuales y listas dentro de tarjetas/diapositivas: evitan :visited morado ilegible y viñetas recortadas. */
+:where(.glass-card, .hero-card) :is(ul, ol):where(:not(.styled-list, .course-module-grid, .course-activity-list)) {
+    margin: 0.65rem 0; /* Separa la lista de los párrafos superior e inferior dentro de la tarjeta. */
+    padding-left: 1.25rem; /* Mantiene las viñetas dentro del relleno interno de la tarjeta sin pegarse al borde. */
+    display: grid; /* Ordena los ítems en columna con separación consistente. */
+    gap: 0.35rem; /* Evita que varios enlaces consecutivos queden demasiado juntos. */
+}
+:where(.glass-card, .hero-card, .slide, .jr-card, .jr-doc-slide, .jr-md-panel, .course-surface, .academy-guide-box) a:where(:not(.btn, .academy-pill-btn, .academy-hud-btn, .jr-nav-link, .slide-btn, .lab-btn)) {
+    color: var(--tech-accent, var(--primary, #38bdf8)); /* Sustituye el azul nativo del navegador por el acento legible del curso. */
+    text-decoration: underline; /* Mantiene el subrayado para distinguir el enlace del texto descriptivo. */
+    text-underline-offset: 0.22em; /* Separa el subrayado de los trazos descendentes para mejorar la lectura. */
+    text-decoration-thickness: 1.5px; /* Asegura visibilidad del trazo sin recargar la tipografía. */
+    transition: color 0.18s ease, text-decoration-color 0.18s ease; /* Suaviza la transición visual al interactuar. */
+}
+:where(.glass-card, .hero-card, .slide, .jr-card, .jr-doc-slide, .jr-md-panel, .course-surface, .academy-guide-box) a:where(:not(.btn, .academy-pill-btn, .academy-hud-btn, .jr-nav-link, .slide-btn, .lab-btn)):visited {
+    color: color-mix(in srgb, var(--tech-accent, var(--primary, #38bdf8)) 78%, #e2e8f0); /* Distingue enlaces visitados conservando alto contraste sobre fondo oscuro. */
+}
+:where(.glass-card, .hero-card, .slide, .jr-card, .jr-doc-slide, .jr-md-panel, .course-surface, .academy-guide-box) a:where(:not(.btn, .academy-pill-btn, .academy-hud-btn, .jr-nav-link, .slide-btn, .lab-btn)):hover {
+    color: #f8fafc; /* Aumenta la luminancia al pasar el cursor para confirmar interactividad. */
+    text-decoration-thickness: 2px; /* Refuerza el subrayado en estado hover. */
+}
+:where(.glass-card, .hero-card, .slide, .jr-card, .jr-doc-slide, .jr-md-panel, .course-surface, .academy-guide-box) a:where(:not(.btn, .academy-pill-btn, .academy-hud-btn, .jr-nav-link, .slide-btn, .lab-btn)):focus-visible {
+    outline: 2px solid var(--tech-accent, var(--primary, #38bdf8)); /* Garantiza anillo de foco visible al navegar con teclado. */
+    outline-offset: 3px; /* Separa el anillo de foco del texto del enlace. */
+    border-radius: 4px; /* Suaviza las esquinas del contorno de foco. */
+}
