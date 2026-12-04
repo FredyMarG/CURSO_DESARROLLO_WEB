@@ -94,7 +94,7 @@
                 <h2 class="slide-title"><code>node:process</code>, <code>process.env</code> y <code>.env</code> Nativo</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     <strong><code>process</code></strong> es una instancia de <code>EventEmitter</code> que conecta tu código JavaScript con el sistema operativo. Con <code>process.env</code> lees puertos, modos y secretos (siempre llegan como <code>string</code>), y desde Node 20.6+ cargas <code>.env</code> sin instalar <code>dotenv</code>:
                 </p>
                 <pre class="code-block"><code>// Opción 1 (CLI): node --env-file=.env src/server.js
@@ -114,7 +114,7 @@ const MODO = process.env.NODE_ENV ?? 'development';</code></pre>
                 <h2 class="slide-title"><code>process.argv</code> y <code>parseArgs()</code> de <code>node:util</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     <code>process.argv</code> entrega los argumentos crudos de consola (los del usuario empiezan en el índice <code>2</code>). En lugar de analizar flags a mano con <code>if</code>, Node.js incluye <code>parseArgs()</code> en <code>node:util</code>:
                 </p>
                 <pre class="code-block"><code>import process from 'node:process';
@@ -139,7 +139,7 @@ const { values, positionals } = parseArgs({
                 <h2 class="slide-title">Streams Estándar: <code>stdin</code>, <code>stdout</code> y <code>stderr</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Todo proceso se comunica mediante tres streams estándar. De hecho, <code>console.log()</code> escribe en <code>process.stdout</code> y <code>console.error()</code> escribe en <code>process.stderr</code>:
                 </p>
                 <table class="compare-table">
@@ -160,7 +160,7 @@ const { values, positionals } = parseArgs({
                 <h2 class="slide-title">Por qué Usar <code>process.exitCode = 1</code> en vez de <code>process.exit(1)</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Llamar a <code>process.exit(1)</code> detiene Node.js de forma abrupta e inmediata: puede cortar mensajes en <code>stdout</code> o dejar archivos a medio escribir. Asignar <code>process.exitCode = 1</code> deja que el Event Loop termine lo pendiente antes de salir:
                 </p>
                 <pre class="code-block"><code>try {
@@ -179,7 +179,7 @@ const { values, positionals } = parseArgs({
                 <h2 class="slide-title">Señales <code>SIGINT</code>, <code>SIGTERM</code> y Cierre Limpio</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Al pulsar <code>Ctrl + C</code> llega <code>SIGINT</code>; cuando Docker o la nube detienen tu servidor llega <code>SIGTERM</code>. Escuchar ambas permite cerrar el servidor HTTP sin cortar peticiones activas:
                 </p>
                 <pre class="code-block"><code>function cerrarLimpiamente(senal) {
@@ -201,7 +201,7 @@ process.on('SIGTERM', () => cerrarLimpiamente('SIGTERM'));</code></pre>
                 <h2 class="slide-title">Eventos Globales: <code>uncaughtException</code> y <code>unhandledRejection</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Si un error escapa a todos los <code>try/catch</code>, estos eventos permiten registrarlo antes de morir. <strong>Regla crítica:</strong> tras un <code>uncaughtException</code> no sigas operando normalmente porque la memoria puede estar inconsistente; registra el fallo y cierra el proceso.
                 </p>
                 <pre class="code-block"><code>process.on('unhandledRejection', (razon) => {
@@ -222,7 +222,7 @@ process.on('uncaughtException', (err) => {
                 <h2 class="slide-title">Memoria, Uptime y Tiempos de Alta Precisión</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     <code>node:process</code> expone métricas clave para vigilar fugas de memoria o medir el rendimiento exacto de una función en nanosegundos:
                 </p>
                 <table class="compare-table">
@@ -244,7 +244,7 @@ process.on('uncaughtException', (err) => {
                 <h2 class="slide-title">Buenas Prácticas y Hoja de Trucos con <code>node:process</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Aplica estas reglas en tus aplicaciones CLI y servidores para evitar bloqueos y pérdida de datos:
                 </p>
                 <table class="compare-table">
@@ -266,7 +266,7 @@ process.on('uncaughtException', (err) => {
                 <h2 class="slide-title">Leer Datos desde <code>process.stdin</code> con <code>for await</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Como <code>process.stdin</code> es un <em>Readable Stream</em>, puedes iterarlo con <code>for await...of</code> tanto para preguntar datos en terminal como para recibir datos encadenados desde Bash (<code>cat datos.txt | node app.js</code>):
                 </p>
                 <pre class="code-block"><code>import process from 'node:process';
@@ -286,7 +286,7 @@ for await (const chunk of process.stdin) {
                 <h2 class="slide-title">3 Ejercicios Clave con <code>node:process</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Aplica el control del proceso en scripts CLI y servidores HTTP:
                 </p>
                 <table class="compare-table">
@@ -320,7 +320,7 @@ for await (const chunk of process.stdin) {
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="procSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="procSimStage"></div>
                     <pre class="sim-code" id="procSimCode"></pre>
                 </div>
             </div>

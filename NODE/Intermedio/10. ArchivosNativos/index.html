@@ -118,10 +118,10 @@
                 </h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     El módulo nativo <code>node:fs</code> permite crear, leer, modificar, renombrar y eliminar archivos y carpetas. En servidores y aplicaciones Node.js usa la variante basada en promesas (<code>node:fs/promises</code>) para no bloquear el Event Loop mientras el disco responde.
                 </p>
-                <table class="compare-table" style="margin-bottom: 12px">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr>
                             <th>Método</th>
@@ -158,7 +158,7 @@
                         </tr>
                     </tbody>
                 </table>
-                <pre class="code-block" style="margin-bottom: 12px"><code>// 1. Asíncrono recomendado (node:fs/promises) — no bloquea el hilo
+                <pre class="code-block academy-mb-12"><code>// 1. Asíncrono recomendado (node:fs/promises) — no bloquea el hilo
 import { writeFile, appendFile, readFile, rename, unlink } from 'node:fs/promises';
 await writeFile('nota.txt', 'Línea 1\n', 'utf8');
 await appendFile('nota.txt', 'Línea 2\n', 'utf8'); // Añade sin sobrescribir
@@ -190,10 +190,10 @@ fs.unlinkSync('sync.txt');</code></pre>
                 </h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Windows usa <code>\</code> y Linux/macOS usan <code>/</code>. Concatenar rutas a mano rompe tu app entre sistemas; <code>node:path</code> construye rutas portables automáticamente, y en ES Modules <code>import.meta.url</code> te da la ubicación exacta del archivo actual.
                 </p>
-                <table class="compare-table" style="margin-bottom: 12px">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr>
                             <th>Método / Variable</th>
@@ -250,7 +250,7 @@ console.log(path.join(carpetaActual, 'datos', 'cursos.json'));</code></pre>
                 </h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block" style="margin-bottom: 12px"><code>const os = require('node:os'); // También válido con import os from 'node:os'
+                <pre class="code-block academy-mb-12"><code>const os = require('node:os'); // También válido con import os from 'node:os'
 
 console.log('SO y versión:', os.type(), os.release(), os.version());
 console.log('Plataforma / Equipo:', os.platform(), os.hostname());
@@ -276,10 +276,10 @@ console.log('CPUs lógicas:', os.cpus().length);</code></pre>
                 </h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Para leer variables de entorno (<code>process.env</code>), medir tiempos con precisión (<code>console.time</code>), inspeccionar tablas (<code>console.table</code>) o hacer pausas con <code>async/await</code> (<code>timers/promises</code>), Node.js incluye estas tres APIs globales y nativas.
                 </p>
-                <table class="compare-table" style="margin-bottom: 12px">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr>
                             <th>Módulo</th>
@@ -342,10 +342,10 @@ setTimeout(sumar, 5000, 2, 5);</code></pre>
                 <h2 class="slide-title">Buenas Prácticas con Módulos Nativos</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Al trabajar directamente con archivos del sistema operativo y rutas de usuario, un pequeño descuido puede abrir brechas de seguridad (como leer archivos fuera de la carpeta permitida) o tumbar el servidor. Aplica siempre estas medidas:
                 </p>
-                <table class="compare-table" style="margin-bottom: 12px">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr>
                             <th>Buena práctica</th>
@@ -392,7 +392,7 @@ setTimeout(sumar, 5000, 2, 5);</code></pre>
                 <h2 class="slide-title">Lectura Segura de JSON y Manejo de <code>ENOENT</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Al leer un archivo de configuración o datos por primera vez, puede no existir todavía (<code>error.code === 'ENOENT'</code>) o estar corrupto (<code>SyntaxError</code>). Nunca devuelvas <code>[]</code> si el archivo está corrupto, o sobrescribirás datos valiosos:
                 </p>
                 <pre class="code-block"><code>import { readFile } from 'node:fs/promises';
@@ -415,7 +415,7 @@ export async function leerListaSegura(ruta) {
                 <h2 class="slide-title">Prevenir <em>Path Traversal</em> (<code>../../</code>) con <code>path.resolve</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Si un servidor lee archivos usando un nombre que viene del usuario sin validarlo, alguien podría enviar <code>../../etc/passwd</code> o <code>../../.env</code>. Resuelve la ruta base y verifica con <code>startsWith()</code>:
                 </p>
                 <pre class="code-block"><code>import path from 'node:path';
@@ -438,7 +438,7 @@ function rutaSegura(archivoUsuario) {
                 <h2 class="slide-title">Mapa Rápido de APIs Nativas de Node.js</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Antes de instalar un paquete de terceros, comprueba si Node.js ya resuelve tu necesidad de forma nativa y sin dependencias:
                 </p>
                 <table class="compare-table">
@@ -460,7 +460,7 @@ function rutaSegura(archivoUsuario) {
                 <h2 class="slide-title">Listar Carpetas (<code>readdir</code>) y Medir Archivos (<code>stat</code>)</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Con <code>readdir(ruta, { withFileTypes: true })</code> sabes al instante qué elementos son archivos o subcarpetas sin hacer llamadas extra, y con <code>stat()</code> consultas su tamaño en bytes y fecha de modificación:
                 </p>
                 <pre class="code-block"><code>import { readdir, stat } from 'node:fs/promises';
@@ -482,7 +482,7 @@ for (const e of entradas) {
                 <h2 class="slide-title">3 Ejercicios Clave con <code>fs</code>, <code>path</code> y <code>os</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Practica la manipulación segura de archivos y rutas multiplataforma:
                 </p>
                 <table class="compare-table">
@@ -528,14 +528,7 @@ for (const e of entradas) {
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="nativeSimStage" style="
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-                font-family: var(--font-mono);
-                font-size: 0.84rem;
-                justify-content: center;
-              "></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="nativeSimStage"></div>
                     <pre class="sim-code" id="nativeSimCode"></pre>
                 </div>
             </div>
@@ -617,7 +610,7 @@ for (const e of entradas) {
             </div>
             <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code='&lt;div id="out" style="font-family:monospace;padding:14px;line-height:1.7"&gt;&lt;/div&gt;
+                    <button class="preset-btn active academy-font-monospace academy-p-14 academy-leading-170" data-code='&lt;div id="out"&gt;&lt;/div&gt;
 &lt;script&gt;
   // Simulación del gestor de apuntes con EventEmitter y UUID
   class MiniBus {
@@ -639,7 +632,7 @@ for (const e of entradas) {
 &lt;/script&gt;'>
                         Almacenamiento JSON (node:fs)
                     </button>
-                    <button class="preset-btn" data-code='&lt;div id="out" style="font-family:monospace;padding:14px;line-height:1.7"&gt;&lt;/div&gt;
+                    <button class="preset-btn academy-font-monospace academy-p-14 academy-leading-170" data-code='&lt;div id="out"&gt;&lt;/div&gt;
 &lt;script&gt;
   // Simulación de path.join y sanitización básica de rutas
   function joinSafe(base, nombreArchivo) {
@@ -660,7 +653,7 @@ for (const e of entradas) {
 &lt;/script&gt;'>
                         Validación Segura de Rutas
                     </button>
-                    <button class="preset-btn" data-code='&lt;div id="out" style="font-family:monospace;padding:14px;line-height:1.7"&gt;Ejecutando temporizadores...&lt;/div&gt;
+                    <button class="preset-btn academy-font-monospace academy-p-14 academy-leading-170" data-code='&lt;div id="out"&gt;Ejecutando temporizadores...&lt;/div&gt;
 &lt;script&gt;
   // Práctica equivalente a timers.js: setTimeout con args y setInterval
   const out = document.getElementById(&#x27;out&#x27;);
@@ -679,7 +672,7 @@ for (const e of entradas) {
 &lt;/script&gt;'>
                         ⏱️ Práctica: timers.js
                     </button>
-                    <button class="preset-btn" data-code='&lt;div id="out" style="font-family:monospace;padding:14px;line-height:1.7"&gt;&lt;/div&gt;
+                    <button class="preset-btn academy-font-monospace academy-p-14 academy-leading-170" data-code='&lt;div id="out"&gt;&lt;/div&gt;
 &lt;script&gt;
   // Práctica equivalente a process.js y os.js
   const infoProceso = {

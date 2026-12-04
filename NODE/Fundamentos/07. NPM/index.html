@@ -93,7 +93,7 @@
                 <h2 class="slide-title">¿Qué es <code>npm</code> y Cómo se Estructura <code>package.json</code>?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     <strong>npm</strong> administra dependencias externas, versiones y scripts de automatización. Su corazón es <code>package.json</code>:
                 </p>
                 <pre class="code-block"><code>{
@@ -119,7 +119,7 @@
                 <h2 class="slide-title">SemVer: <code>MAJOR.MINOR.PATCH</code>, <code>^</code> y <code>~</code></h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Notación</th><th>Qué permite actualizar</th><th>Ejemplo desde <code>1.4.2</code></th></tr>
                     </thead>
@@ -142,7 +142,7 @@
                 <h2 class="slide-title">Cómo Instalar Dependencias (<code>npm install</code>, <code>-D</code>, <code>@versión</code> y <code>npm ci</code>)</h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block" style="margin-bottom:12px;"><code># 0) Iniciar proyecto (crea package.json si aún no existe)
+                <pre class="code-block academy-mb-12"><code># 0) Iniciar proyecto (crea package.json si aún no existe)
 npm init -y
 
 # 1) Instalar dependencia de producción (se guarda en "dependencies")
@@ -178,10 +178,10 @@ npm install                  # lee package.json / package-lock.json y crea node_
                 <h2 class="slide-title">¿Qué es <code>package-lock.json</code> y Qué Guarda?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     Mientras <code>package.json</code> usa rangos (<code>^4.21.0</code>), <strong><code>package-lock.json</code></strong> lo genera automáticamente <code>npm</code> para congelar la versión exacta de cada paquete <strong>y sus subdependencias</strong>:
                 </p>
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Campo interno</th><th>Para qué sirve</th></tr>
                     </thead>
@@ -205,7 +205,7 @@ npm install                  # lee package.json / package-lock.json y crea node_
                 <h2 class="slide-title"><code>npx</code>, Hooks <code>pre/post</code> y <code>npm audit</code></h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Comando</th><th>Para qué sirve</th></tr>
                     </thead>
@@ -252,7 +252,7 @@ npm install                  # lee package.json / package-lock.json y crea node_
                 <h2 class="slide-title">Inspeccionar, Actualizar y Limpiar Dependencias</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Con el tiempo los paquetes reciben parches de seguridad o nuevas versiones. Estos comandos te ayudan a revisar qué tienes instalado en primer nivel, actualizar respetando <code>^</code>/<code>~</code> y diagnosticar caché:
                 </p>
                 <pre class="code-block"><code>npm list --depth=0          # Lista solo tus dependencias directas
@@ -269,10 +269,10 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
                 <h2 class="slide-title"><code>"engines"</code>, <code>.npmrc</code> y Hoja de Trucos de <code>npm</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     En equipos de trabajo puedes exigir una versión mínima de Node.js con <code>"engines"</code> en <code>package.json</code> y fijar opciones en <code>.npmrc</code> (como <code>save-exact=true</code> para evitar sorpresas con rangos):
                 </p>
-                <pre class="code-block" style="margin-bottom:12px;"><code>// package.json
+                <pre class="code-block academy-mb-12"><code>// package.json
 "engines": { "node": ">=20.0.0" }</code></pre>
                 <div class="tip-box good">
                     <strong>✅ Regla rápida:</strong> usa <code>npm i</code> al desarrollar, <code>npm ci</code> en servidores/CI, <code>npx</code> para CLIs puntuales y nunca subas <code>node_modules/</code> a Git.
@@ -287,7 +287,7 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
                 <h2 class="slide-title"><code>npm workspaces</code>, <code>pnpm</code> y Corepack</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Cuando un proyecto crece (por ejemplo, un frontend React y un backend Node.js en el mismo repositorio), <strong>npm workspaces</strong> permite compartir dependencias desde un único <code>package.json</code> raíz. También existen gestores más rápidos como <code>pnpm</code> (enlaces duros en disco):
                 </p>
                 <pre class="code-block"><code>// package.json raíz de un monorepo
@@ -306,7 +306,7 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
                 <h2 class="slide-title">3 Ejercicios Clave con <code>npm</code> y SemVer</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Comprueba tu dominio de dependencias, rangos y scripts resolviendo estos tres retos en consola:
                 </p>
                 <table class="compare-table">
@@ -344,7 +344,7 @@ npm cache verify            # Verifica la integridad de la caché local de npm</
                 </div>
                 <div class="sim-stage-wrap">
                     <!-- Salida explicativa dinámica -->
-                    <div class="sim-stage" id="npmSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="npmSimStage"></div>
                     <!-- Bloque de código/comando dinámico -->
                     <pre class="sim-code" id="npmSimCode"></pre>
                 </div>

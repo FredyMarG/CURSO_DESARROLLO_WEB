@@ -94,7 +94,7 @@
                 <h2 class="slide-title">¿Qué es JSON y Cuáles son sus Características?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:12px;">
+                <p class="academy-leading-160 academy-mb-12">
                     <strong>JSON</strong> (<em>JavaScript Object Notation</em>, estándar <strong>RFC 8259</strong>) es un formato de texto plano para representar datos estructurados. Aunque deriva de JavaScript, es totalmente independiente del lenguaje.
                 </p>
                 <table class="compare-table">
@@ -119,7 +119,7 @@
                 <h2 class="slide-title">Los 6 Tipos Válidos vs. Errores Comunes</h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Tipo válido</th><th>Ejemplo</th><th>Regla obligatoria</th></tr>
                     </thead>
@@ -143,7 +143,7 @@
                 <h2 class="slide-title"><code>JSON.parse()</code>, <code>try/catch</code> y Función <code>reviver</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:10px;">
+                <p class="academy-leading-160 academy-mb-10">
                     <code>JSON.parse(texto, reviver?)</code> transforma texto JSON en valores JS. Como lanza <code>SyntaxError</code> ante texto corrupto, siempre debe ir dentro de <code>try/catch</code>:
                 </p>
                 <pre class="code-block"><code>const raw = '{"servicio":"api","creado":"2026-11-23T22:00:00.000Z"}';
@@ -169,7 +169,7 @@ try {
                 <h2 class="slide-title"><code>JSON.stringify()</code>, <code>replacer</code>, <code>space</code> y <code>.toJSON()</code></h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block" style="margin-bottom:12px;"><code>const usuario = { id: 1, nombre: 'Ana', passwordHash: 'secreto' };
+                <pre class="code-block academy-mb-12"><code>const usuario = { id: 1, nombre: 'Ana', passwordHash: 'secreto' };
 
 // 1) Lista blanca (arreglo) + indentación de 2 espacios
 JSON.stringify(usuario, ['id', 'nombre'], 2);
@@ -216,7 +216,7 @@ JSON.stringify(cuenta); // '{"titular":"Ana"}'</code></pre>
                 <h2 class="slide-title">Archivos con <code>fs/promises</code>, Imports ESM y <code>NDJSON</code></h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block" style="margin-bottom:10px;"><code>// 1) CommonJS: importar JSON directamente y convertir ida/vuelta (curso.json)
+                <pre class="code-block academy-mb-10"><code>// 1) CommonJS: importar JSON directamente y convertir ida/vuelta (curso.json)
 const curso = require('./curso.json'); // Node.js lo parsea automáticamente
 const textoJSON = JSON.stringify(curso); // Objeto JS -&gt; string JSON
 const objetoJS = JSON.parse(textoJSON);  // string JSON -&gt; Objeto JS (usar try/catch)
@@ -239,7 +239,7 @@ await writeFile('./config.json', JSON.stringify(cfg, null, 2) + '\n', 'utf8');</
                 <h2 class="slide-title"><code>structuredClone()</code> vs <code>JSON.parse(JSON.stringify())</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Durante años se usó <code>JSON.parse(JSON.stringify(obj))</code> como truco para clonar objetos, pero destruye <code>Date</code> (pasa a string), <code>Map</code>/<code>Set</code> (pasan a <code>{}</code>) y falla con referencias circulares. En Node.js moderno usa siempre <code>structuredClone()</code>:
                 </p>
                 <table class="compare-table">
@@ -260,7 +260,7 @@ await writeFile('./config.json', JSON.stringify(cfg, null, 2) + '\n', 'utf8');</
                 <h2 class="slide-title">Seguridad en APIs y Hoja de Trucos JSON</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     En servidores HTTP (<code>node:http</code>), un atacante puede enviar un JSON gigante o malformado para saturar memoria o bloquear el Event Loop. Protege siempre tu backend con estas reglas:
                 </p>
                 <table class="compare-table">
@@ -282,7 +282,7 @@ await writeFile('./config.json', JSON.stringify(cfg, null, 2) + '\n', 'utf8');</
                 <h2 class="slide-title">Importar <code>.json</code>: CommonJS vs ESM (<code>with { type: 'json' }</code>)</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     En CommonJS basta con <code>require('./datos.json')</code>. En ES Modules (<code>"type": "module"</code>), necesitas atributos de importación (Node 20.10+) o usar <code>createRequire</code> / <code>fs/promises</code> para máxima compatibilidad:
                 </p>
                 <pre class="code-block"><code>// Opción 1: Import Attributes (ESM moderno)
@@ -302,7 +302,7 @@ const datos = require('./datos.json');</code></pre>
                 <h2 class="slide-title">3 Ejercicios Clave con JSON y NDJSON</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Refuerza el manejo de serialización, limpieza de campos y logs estructurados:
                 </p>
                 <table class="compare-table">
@@ -340,7 +340,7 @@ const datos = require('./datos.json');</code></pre>
                 </div>
                 <div class="sim-stage-wrap">
                     <!-- Salida explicativa dinámica -->
-                    <div class="sim-stage" id="jsonSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="jsonSimStage"></div>
                     <!-- Snippet de código dinámico -->
                     <pre class="sim-code" id="jsonSimCode"></pre>
                 </div>

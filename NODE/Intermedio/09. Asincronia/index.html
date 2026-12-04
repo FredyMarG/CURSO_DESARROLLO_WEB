@@ -86,7 +86,7 @@
                 <h2 class="slide-title">V8, Event Loop y Prioridad de Colas</h2>
             </div>
             <div class="glass-card">
-                <ul class="styled-list" style="margin-bottom:12px;">
+                <ul class="styled-list academy-mb-12">
                     <li><strong>V8:</strong> compila y ejecuta JavaScript y gestiona la memoria, pero no incluye APIs del sistema como <code>node:fs</code>.</li>
                     <li><strong>Event Loop:</strong> ejecuta JavaScript en un hilo principal y delega E/S al sistema operativo o a <strong>libuv</strong>.</li>
                     <li><strong>Orden estricto:</strong> primero código síncrono, luego microtareas (<code>Promise.then</code>) y después temporizadores (<code>setTimeout</code>).</li>
@@ -96,7 +96,7 @@ setTimeout(() => console.log('D: temporizador'), 0);
 Promise.resolve().then(() => console.log('C: promesa'));
 console.log('B: fin síncrono');
 // Salida: A: inicio -> B: fin síncrono -> C: promesa -> D: temporizador</code></pre>
-                <div class="tip-box warn" style="margin-top:12px;">
+                <div class="tip-box warn academy-mt-12">
                     <strong>⚠️ Bloqueo del hilo:</strong> Un bucle pesado como <code>while (Date.now() - inicio &lt; 300) {}</code> congela todo el Event Loop e impide atender otras peticiones.
                 </div>
             </div>
@@ -109,7 +109,7 @@ console.log('B: fin síncrono');
                 <h2 class="slide-title">Callbacks Síncronos, Asíncronos y Error-First</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:12px;">
+                <p class="academy-leading-160 academy-mb-12">
                     Un <strong>callback</strong> es una función pasada a otra para ejecutarse después o al ocurrir un evento. No todo callback es asíncrono (por ejemplo, <code>array.map(cb)</code> es síncrono).
                 </p>
                 <pre class="code-block"><code>import fs from 'node:fs';
@@ -132,7 +132,7 @@ fs.readFile('curso.json', 'utf8', (error, contenido) => {
                 <h2 class="slide-title">Promesas: <code>all</code>, <code>allSettled</code> y <code>race</code></h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Combinador</th><th>Comportamiento</th><th>Cuándo usarlo</th></tr>
                     </thead>
@@ -157,7 +157,7 @@ fs.readFile('curso.json', 'utf8', (error, contenido) => {
                 <h2 class="slide-title"><code>async/await</code>, <code>try/catch</code> y Secuencial vs Concurrente</h2>
             </div>
             <div class="glass-card">
-                <pre class="code-block" style="margin-bottom:12px;"><code>const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));
+                <pre class="code-block academy-mb-12"><code>const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function comparar() {
   // ❌ Secuencial innecesario (~200 ms)
@@ -180,7 +180,7 @@ async function comparar() {
                 <h2 class="slide-title">Buenas Prácticas y Errores Frecuentes</h2>
             </div>
             <div class="glass-card">
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Buena práctica</th><th>Error que evita</th></tr>
                     </thead>
@@ -205,7 +205,7 @@ async function comparar() {
                 <h2 class="slide-title"><em>Microtasks</em> (<code>Promise</code>) vs <em>Macrotasks</em> (<code>setTimeout</code>)</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     El Event Loop no vacía todas las colas por igual: primero termina el código síncrono, luego vacía <strong>toda</strong> la cola de <em>microtasks</em> (promesas y <code>queueMicrotask</code>), y recién después pasa al siguiente temporizador o E/S:
                 </p>
                 <pre class="code-block"><code>console.log('1: Síncrono inicio');
@@ -223,7 +223,7 @@ console.log('2: Síncrono fin');
                 <h2 class="slide-title">3 Errores Clásicos con Promesas y <code>async/await</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Detectar estos antipatrones te ahorra fugas silenciosas y cuellos de botella en servidores Node.js:
                 </p>
                 <table class="compare-table">
@@ -244,7 +244,7 @@ console.log('2: Síncrono fin');
                 <h2 class="slide-title"><code>Promise.all</code> vs <code>allSettled</code> vs <code>race</code> vs <code>any</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Elegir el combinador adecuado define cómo reacciona tu servidor cuando una de varias tareas externas tarda o falla:
                 </p>
                 <table class="compare-table">
@@ -256,7 +256,7 @@ console.log('2: Síncrono fin');
                         <tr><td><code>Promise.any([...])</code></td><td>Con la primera que <strong>cumpla</strong> con éxito</td><td>Solo si <strong>todas</strong> fallan (<code>AggregateError</code>)</td></tr>
                     </tbody>
                 </table>
-                <div class="tip-box" style="margin-top:12px;">
+                <div class="tip-box academy-mt-12">
                     <strong>🌐 <code>fetch()</code> nativo + timeout en Node.js 20+:</strong> Node ya incluye <code>fetch()</code> en el backend. Para evitar peticiones colgadas usa <code>AbortSignal.timeout(3000)</code>:
                     <code>await fetch(url, { signal: AbortSignal.timeout(3000) })</code>.
                 </div>
@@ -270,7 +270,7 @@ console.log('2: Síncrono fin');
                 <h2 class="slide-title">Cancelar Tareas y <code>fetch()</code> con <code>AbortController</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     En producción nunca debes dejar una petición externa esperando indefinidamente. Con <code>AbortController</code> o <code>AbortSignal.timeout(ms)</code> cancelas la operación automáticamente si tarda demasiado:
                 </p>
                 <pre class="code-block"><code>try {
@@ -291,7 +291,7 @@ console.log('2: Síncrono fin');
                 <h2 class="slide-title">3 Ejercicios Clave de Asincronía</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Pon a prueba tu comprensión del Event Loop, promesas y concurrencia:
                 </p>
                 <table class="compare-table">
@@ -324,7 +324,7 @@ console.log('2: Síncrono fin');
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="asyncSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="asyncSimStage"></div>
                     <pre class="sim-code" id="asyncSimCode"></pre>
                 </div>
             </div>

@@ -87,7 +87,7 @@
                 <h2 class="slide-title"><code>EventEmitter</code>: <code>on</code>, <code>once</code>, <code>off</code> y <code>emit</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.6;margin-bottom:12px;">
+                <p class="academy-leading-160 academy-mb-12">
                     APIs centrales como <code>http.Server</code>, <code>process</code> y <code>fs.ReadStream</code> heredan de <code>EventEmitter</code>. Permite emitir avisos sin acoplar el emisor a quienes reaccionan.
                 </p>
                 <pre class="code-block"><code>import { EventEmitter } from 'node:events';
@@ -111,10 +111,10 @@ bus.off('pedido:creado', onPedido); // Desuscribir listener</code></pre>
                 <h2 class="slide-title">Extender <code>EventEmitter</code> y Manejar <code>'error'</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Cuando quieres que una clase propia (como un gestor de pedidos o tareas) notifique cambios al resto de tu app sin acoplarse a ella, hereda de <code>EventEmitter</code> con <code>extends</code>. Además, Node.js trata el nombre de evento <code>'error'</code> de forma especial.
                 </p>
-                <pre class="code-block" style="margin-bottom:12px;"><code>import { EventEmitter } from 'node:events';
+                <pre class="code-block academy-mb-12"><code>import { EventEmitter } from 'node:events';
 
 class GestorTareas extends EventEmitter {
   completar(nombre) {
@@ -139,10 +139,10 @@ gestor.on('tarea:completada', (t) => console.log('OK:', t.nombre));</code></pre>
                 <h2 class="slide-title">Streams: Procesar Archivos Grandes por <em>Chunks</em></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Leer un archivo de 2 GB con <code>fs.readFile()</code> intentaría cargarlo entero en RAM y bloquearía o saturaría el proceso. Los <strong>Streams</strong> procesan la información por trozos pequeños (<em>chunks</em>, controlados por <code>highWaterMark</code>) manteniendo un consumo de memoria constante.
                 </p>
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Tipo</th><th>Propósito</th><th>Ejemplo nativo</th></tr>
                     </thead>
@@ -165,10 +165,10 @@ lectura.on('end', () => console.log('Lectura completada'));</code></pre>
                 <h2 class="slide-title"><code>pipeline()</code> de <code>node:stream/promises</code> y Backpressure</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Si un origen lee muy rápido (ej. disco SSD o red) y el destino escribe lento, la memoria se llena: a eso se le llama <strong><em>backpressure</em></strong>. En lugar del antiguo <code>.pipe()</code>, usa siempre <code>pipeline()</code> de <code>node:stream/promises</code> para encadenar streams de forma segura.
                 </p>
-                <pre class="code-block" style="margin-bottom:12px;"><code>import fs from 'node:fs';
+                <pre class="code-block academy-mb-12"><code>import fs from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { createGzip } from 'node:zlib';
 
@@ -195,10 +195,10 @@ try {
                 <h2 class="slide-title">Buenas Prácticas con Eventos y Streams</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     La mayoría de caídas y fugas de memoria en producción ocurren por olvidar limpiar listeners o no cerrar streams tras un error. Aplica estas cuatro reglas en todos tus proyectos:
                 </p>
-                <table class="compare-table" style="margin-bottom:12px;">
+                <table class="compare-table academy-mb-12">
                     <thead>
                         <tr><th>Buena práctica</th><th>Problema que evita</th></tr>
                     </thead>
@@ -219,7 +219,7 @@ try {
                 <h2 class="slide-title"><code>for await...of</code> y <code>Transform</code> Streams</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Todo <code>Readable</code> en Node.js es un iterable asíncrono, por lo que puedes recorrer sus <em>chunks</em> con <code>for await...of</code> y <code>try/catch</code> sin callbacks. Si necesitas modificar los datos al vuelo (ej. pasar a mayúsculas o filtrar logs), crea un <code>Transform</code>:
                 </p>
                 <pre class="code-block"><code>import fs from 'node:fs';
@@ -246,7 +246,7 @@ const aMayusculas = new Transform({
                 <h2 class="slide-title">Ciclo de Vida de un Stream: <code>data</code>, <code>end</code>, <code>close</code> y <code>drain</code></h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Por debajo, todos los Streams heredan de <code>EventEmitter</code>. Conocer sus eventos clave te permite entender cuándo llegan datos, cuándo se vacía el búfer y cuándo se libera el descriptor de archivo:
                 </p>
                 <table class="compare-table">
@@ -271,7 +271,7 @@ const aMayusculas = new Transform({
                 <h2 class="slide-title">¿Cuándo Usar <code>readFile</code> vs <code>Streams</code> vs <code>EventEmitter</code>?</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     No todo archivo requiere un Stream, ni toda función necesita eventos. Usa esta guía rápida para elegir la herramienta correcta en tus proyectos:
                 </p>
                 <table class="compare-table">
@@ -294,7 +294,7 @@ const aMayusculas = new Transform({
                 <h2 class="slide-title">Procesar Archivos <code>.ndjson</code> Gigantes Línea a Línea</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Un archivo de logs de 5 GB no cabe en <code>readFile()</code>. Combinando <code>fs.createReadStream()</code> con <code>node:readline</code> lees millones de líneas NDJSON usando unos pocos kilobytes de RAM:
                 </p>
                 <pre class="code-block"><code>import fs from 'node:fs';
@@ -314,7 +314,7 @@ for await (const linea of rl) {
                 <h2 class="slide-title">3 Ejercicios Clave de Eventos y Streams</h2>
             </div>
             <div class="glass-card">
-                <p style="line-height:1.65;margin-bottom:12px;">
+                <p class="academy-leading-165 academy-mb-12">
                     Refuerza el patrón emisor-oyente y el procesamiento por fragmentos:
                 </p>
                 <table class="compare-table">
@@ -348,7 +348,7 @@ for await (const linea of rl) {
                     </div>
                 </div>
                 <div class="sim-stage-wrap">
-                    <div class="sim-stage" id="esSimStage" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.84rem;justify-content:center;"></div>
+                    <div class="sim-stage academy-sim-stack academy-gap-8 academy-font-mono academy-text-084 academy-align-main-center" id="esSimStage"></div>
                     <pre class="sim-code" id="esSimCode"></pre>
                 </div>
             </div>
