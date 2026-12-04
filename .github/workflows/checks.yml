@@ -115,6 +115,8 @@ jobs:
           node-version: '22'
       - name: Pruebas del contrato estructural
         run: node --test scripts/template-contract.test.cjs
+      - name: Compatibilidad y conservación de los 17 módulos históricos Node
+        run: node --test scripts/node-legacy.test.cjs
       - name: Impedir nuevas dependencias estructurales
         run: node scripts/check-template-contract.cjs "${{ runner.temp }}/template-contract.json"
       - name: Inventario y dependencias estáticas

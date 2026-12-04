@@ -5,13 +5,13 @@ Rama: consolidacion-plantilla-v1. Base: 4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f
 | Fase | Entrega verificable | Estado |
 | --- | --- | --- |
 | 1 | SHA, rama de trabajo, referencia HTML/Git, CI y alcance | Base y rama verificadas; capturas de referencia pendientes |
-| 2 | Inventario de 1124 archivos, mapa por archivo y clasificación | Árbol completo registrado; informe automático pendiente de ejecutar |
-| 3 | Contrato de vistas y matriz de componentes | Borrador operativo publicado; contrastar con todas las vistas |
-| 4 | Tokens, estilos y geometría comunes | Pendiente |
-| 5 | Componentes reutilizables | Pendiente |
+| 2 | Inventario de 1124 archivos, mapa por archivo y clasificación | Inventario #884: 1132 archivos, 5537 referencias; 94 por clasificar |
+| 3 | Contrato de vistas y matriz de componentes | 341 rutas registradas sin deuda ni regresiones estáticas (#884); contraste visual pendiente |
+| 4 | Tokens, estilos y geometría comunes | Contrato estático aprobado; evidencia visual pendiente |
+| 5 | Componentes reutilizables | Contrato estático aprobado; pruebas funcionales finales pendientes |
 | 6 | Adaptadores herramientas/frontend/backend | Pendiente |
 | 7 | Migrar todas las vistas por familia | Pendiente |
-| 8 | Eliminar dependencias redundantes demostradas | Pendiente |
+| 8 | Eliminar dependencias redundantes demostradas | 17 presentaciones históricas Node sustituidas por enlaces de compatibilidad; CI pendiente |
 | 9 | Auditoría integral y CI | Pendiente |
 | 10 | Protección automática de contrato y nuevos cursos | Pendiente |
 
