@@ -1,5 +1,14 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-CSS-DUPLICADOS-FAMILIAS
+
+- [x] Revisar 48 hojas locales y una global; migrar las cuatro cargas activas complementarias HTTP. Preauditoría #888: cero cargas locales activas.
+- [x] Clasificar los 24 grupos de archivos idénticos y 26 referencias pendientes; conservar 11 grupos educativos no Node.
+- [x] Retirar 13 copias Node tras comprobar igualdad SHA y ausencia de dependencias externas detectadas; conservar alias y archivos canónicos.
+- [x] Centralizar configuración lógica de las tres familias sin mover raíces ni claves.
+- [ ] Validar prueba de conservación de archivos retirados, recorrido de compatibilidad y simuladores HTTP en CI nueva; comprobar comportamiento real donde requiere conexión.
+- [ ] Fusionar en main después de cumplir las validaciones pendientes; no declarar cierre visual manual ni autorizar pull prematuramente.
+
 ## H-20261204-HISTORICOS-NODE — Limpieza verificable y familias
 
 - [x] Confirmar los cuatro trabajos de CI #884 y cero deuda estructural en 341 rutas.

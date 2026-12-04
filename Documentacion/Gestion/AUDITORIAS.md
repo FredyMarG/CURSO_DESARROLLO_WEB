@@ -1,5 +1,28 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CSS-DUPLICADOS-FAMILIAS — Cierre de inventario y retirada conservadora
+
+- Rol: IA auditora y ejecutora. CI #886 completa (4/4); CI #888 inventario aprobado. Se corrige el recuento: 49 hojas CSS totales, 48 locales originales y una global. En el informe #886, 24 hojas locales con referencias estáticas (20 como recursos pedagógicos, cuatro como carga independiente); 24 sin referencias estáticas detectadas. Se migran las cuatro páginas HTTP complementarias de AJAX/Axios al ámbito de su diapositiva de simulación en academy.css y se convierten 21 estilos estáticos en clases. Se conserva JS original y hojas fuente para estudio. Commit `fcfa12e`. Preauditoría #888: 49 hojas y cero hojas locales cargadas activamente, 341 rutas registradas, 0 regresiones y 0 deuda.
+- Los 26 avisos de referencias no resueltas corresponden a 25 importaciones ilustrativas del paquete Markdown Node y un caso negativo deliberado del validador; no se excluyen del informe original ni se cambian pruebas.
+- 24 grupos SHA: 13 copias históricas Node, tres grupos de fuentes (tres copias por grupo), siete grupos de imágenes (dos copias por grupo) y un grupo de datos AJAX/Axios (dos copias). Los 11 grupos educativos no Node se conservan por autonomía de ejemplos, proyectos o recursos. CI #888 confirmó que las 13 copias Node tienen igual SHA que su archivo canónico, sin referencias externas estáticas ni menciones de ruta explícita en fuentes activas. Se retiran solo esas 13 copias antiguas y se preservan los 17 alias HTML y rutas canónicas. El acceso directo a los antiguos archivos CLI ya no se conserva; usar las rutas canónicas de la tabla. Historial recuperable en Git.
+- Configuración única de familias en courseFamilies (Herramientas, Frontend, Backend), consumida por inventario, sin mover raíces físicas ni alterar progreso. Se incorporó recorrido Chrome de 17 alias y cuatro simuladores HTTP, parámetros, fragmentos, tema, controles y dos resoluciones. Pendiente su resultado efectivo y CI del lote de retirada. No fusionar main antes de aprobación.
+
+| Copia retirada | Archivo canónico conservado |
+| --- | --- |
+| `NODE/01. Introduccion/retos.js` | `NODE/Fundamentos/01. Introduccion/retos.js` |
+| `NODE/02. Fundamentos/index.js` | `NODE/Fundamentos/02. Fundamentos/index.js` |
+| `NODE/04. REPL/catalogo.js` | `NODE/Fundamentos/04. REPL/catalogo.js` |
+| `NODE/06. Modulos/app.js` | `NODE/Fundamentos/06. Modulos/app.js` |
+| `NODE/06. Modulos/saludo.js` | `NODE/Fundamentos/06. Modulos/saludo.js` |
+| `NODE/07. NPM/paquete/package.json` | `NODE/Fundamentos/07. NPM/paquete/package.json` |
+| `NODE/08. JSON/curso.json` | `NODE/Fundamentos/08. JSON/curso.json` |
+| `NODE/08. JSON/json-demo.js` | `NODE/Fundamentos/08. JSON/json-demo.js` |
+| `NODE/10. ArchivosNativos/fs.html` | `NODE/Intermedio/10. ArchivosNativos/fs.html` |
+| `NODE/10. ArchivosNativos/fs.js` | `NODE/Intermedio/10. ArchivosNativos/fs.js` |
+| `NODE/10. ArchivosNativos/os.js` | `NODE/Intermedio/10. ArchivosNativos/os.js` |
+| `NODE/10. ArchivosNativos/process.js` | `NODE/Intermedio/10. ArchivosNativos/process.js` |
+| `NODE/10. ArchivosNativos/timers.js` | `NODE/Intermedio/10. ArchivosNativos/timers.js` |
+
 ## H-20261204-HISTORICOS-NODE — Cierre estático y compatibilidad
 
 - Rol: IA auditora y ejecutora. CI #884 de `609a631`: cuatro trabajos aprobados; 341 rutas, cero regresiones y cero deuda estática; 1132 archivos, 5537 referencias (94 pendientes), 157 entradas de catálogo sin ausencias. Reconciliación validada.

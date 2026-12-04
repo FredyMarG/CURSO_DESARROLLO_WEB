@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Consolidación — clasificación CSS y duplicados, familias únicas
+
+CI #886 aprobada; inventario #888: 341 rutas sin deuda ni regresiones estáticas, 49 hojas CSS (48 locales de estudio y una global), ninguna hoja local cargada activamente. Los 24 grupos de blobs idénticos se clasificaron: se retiran 13 copias Node históricas idénticas y sin referencias externas detectadas, se conservan 11 grupos de recursos educativos. Los 26 avisos son ejemplos de documentación o un caso negativo de prueba. La configuración courseFamilies separa Herramientas, Frontend y Backend, conservando las raíces actuales y progreso. La nueva prueba de navegador para compatibilidad y los cuatro simuladores HTTP está pendiente de ejecución completa. No se ha integrado main.
+
 ## Consolidación — CI #884 aprobada y limpieza histórica Node
 
 Base validada `609a631`: CI #884 con 4/4 trabajos aprobados; 341 rutas sin regresión ni deuda estructural en el contrato automatizado. `main` (`ca51c4a`) es ancestro de consolidación; se conservan los tres commits CSS. El inventario de esa base registra 1132 archivos, 5537 referencias, 94 pendientes de clasificación y 157 entradas de catálogo existentes. En `790d014` se sustituyen 17 presentaciones históricas Node por rutas de compatibilidad, sin alterar las presentaciones canónicas ni eliminar recursos de práctica. CI #885 pendiente. Se amplía la evidencia diagnóstica del inventario por familias y clasificación, sin cambiar V1.0. No realizar pull definitivo ni declarar cierre de todas las vistas hasta completar clasificación y validación.
