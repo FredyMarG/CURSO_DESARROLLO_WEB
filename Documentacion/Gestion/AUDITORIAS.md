@@ -1,5 +1,11 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CI888-COMPATIBILIDAD — ámbito visual de simuladores HTTP
+
+- CI #888: 17/17 alias Node y 68 comprobaciones de destino, tema y dimensiones aprobadas; primera vista AJAX falló en visibilidad del simulador (69 aprobadas, una fallida; sin errores de consola ni recursos ausentes). Git, HTML, homologación y JS aprobaron sus recorridos previos.
+- Causa comprobada en academy.js: appendModuleCard mueve los nodos a una tarjeta nueva; el atributo de ámbito permanecía en la diapositiva original oculta. Se conserva el atributo en un contenedor de la tarjeta visible y se elimina del origen; los controles y listeners permanecen. Las rejillas HTTP se acotan al ancho disponible.
+- La prueba verifica el contenedor real, controles visibles, ámbito único, color, responsive y navegación del carrusel reconstruido. No se omite la prueba ni se declara cierre hasta nueva CI.
+
 ## H-20261204-CSS-DUPLICADOS-FAMILIAS — Cierre de inventario y retirada conservadora
 
 - Rol: IA auditora y ejecutora. CI #886 completa (4/4); CI #888 inventario aprobado. Se corrige el recuento: 49 hojas CSS totales, 48 locales originales y una global. En el informe #886, 24 hojas locales con referencias estáticas (20 como recursos pedagógicos, cuatro como carga independiente); 24 sin referencias estáticas detectadas. Se migran las cuatro páginas HTTP complementarias de AJAX/Axios al ámbito de su diapositiva de simulación en academy.css y se convierten 21 estilos estáticos en clases. Se conserva JS original y hojas fuente para estudio. Commit `fcfa12e`. Preauditoría #888: 49 hojas y cero hojas locales cargadas activamente, 341 rutas registradas, 0 regresiones y 0 deuda.

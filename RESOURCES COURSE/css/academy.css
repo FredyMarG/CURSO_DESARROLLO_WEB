@@ -26435,7 +26435,7 @@ code { /* Regla para code */
 /* Espacio de trabajo de 2 columnas */
 [data-js-http-demo="ajax-htdocs"] .workspace { /* Regla para .workspace */
     display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Definición de columnas en CSS Grid */
     gap: 1.5rem; /* Separación uniforme entre filas y columnas */
 }
 
@@ -26578,7 +26578,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="ajax-htdocs"] .steps { /* Regla para .steps */
     display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); /* Definición de columnas en CSS Grid */
     gap: 1rem; /* Separación uniforme entre filas y columnas */
 }
 
@@ -27927,7 +27927,7 @@ code { /* Regla para code */
 
 [data-js-http-demo="axios-fetch"] .workspace { /* Regla para .workspace */
     display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); /* Definición de columnas en CSS Grid */
     gap: 1.5rem; /* Separación uniforme entre filas y columnas */
 }
 
@@ -28115,7 +28115,7 @@ code { /* Regla para code */
 [data-js-http-demo="axios-fetch"] .steps,
 [data-js-http-demo="axios-fetch"] .comparison-grid { /* Regla para .steps, .comparison-grid */
     display: grid; /* Tipo de caja o modelo de layout (flex, grid, block) */
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Definición de columnas en CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); /* Definición de columnas en CSS Grid */
     gap: 1rem; /* Separación uniforme entre filas y columnas */
 }
 
@@ -28165,3 +28165,12 @@ code { /* Regla para code */
 .http-util-axios-fetch-2 { margin-top:16px; } /* Conserva la declaración estática del ejemplo. */
 .http-util-axios-fetch-3 { margin-top:14px; } /* Conserva la declaración estática del ejemplo. */
 .http-util-axios-fetch-4 { margin-top:10px; } /* Conserva la declaración estática del ejemplo. */
+
+/* La tarjeta compartida contiene el simulador; la rejilla no fuerza el ancho de escritorio. */
+.jr-card [data-js-http-demo] { min-width:0; max-width:100%; }
+.jr-card [data-js-http-demo] :is(.workspace,.panel,.info-card,.demo-panel,.controls-row,.control-group,.response-output,.db-container,.terminal-body,.response-prop) { min-width:0; max-width:100%; }
+.jr-card [data-js-http-demo] :is(.db-container,.terminal-body,.response-output,pre) { overflow-x:auto; }
+@media (max-width: 640px) {
+    .jr-card [data-js-http-demo] :is(.controls-row,.tabs-nav,.form-row) { flex-wrap:wrap; }
+    .jr-card [data-js-http-demo] :is(.form-select,.form-input,input,select) { max-width:100%; min-width:0; }
+}

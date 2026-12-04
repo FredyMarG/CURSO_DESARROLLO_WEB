@@ -1707,7 +1707,15 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
         const card = document.createElement('section'); // Envuelve la práctica o el cuestionario como una tarjeta.
         card.className = className; // Laboratorios y cuestionarios ocupan la fila completa de la plantilla.
         const content = slide.querySelector('.slide-content') || slide; // Admite la diapositiva con o sin contenedor interior.
-        while (content.firstChild) card.appendChild(content.firstChild); // Mueve los nodos y conserva los eventos ya enlazados.
+        // Conserva el ámbito visual del simulador al mover sus nodos al módulo reconstruido.
+        const demoScope = slide.dataset.jsHttpDemo;
+        const destination = demoScope ? document.createElement('div') : card;
+        if (demoScope) {
+            destination.dataset.jsHttpDemo = demoScope; // El selector global debe seguir a los controles reales.
+            delete slide.dataset.jsHttpDemo; // Evita dos ámbitos, uno vacío y oculto.
+            card.appendChild(destination);
+        }
+        while (content.firstChild) destination.appendChild(content.firstChild); // Mueve los nodos y conserva los eventos ya enlazados.
         card.querySelectorAll('.slide-kicker').forEach(kicker => {
             kicker.textContent = kicker.textContent.replace(/^DIAPOSITIVA\s+\d+\s*[·\-–]\s*/i, ''); // Retira la numeración del carrusel en la lectura continua.
         });

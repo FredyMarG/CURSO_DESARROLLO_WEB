@@ -23,18 +23,26 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
     const paths = ["JAVASCRIPT/Intermedio/16. Ajax/Ajax Editor/index.html","JAVASCRIPT/Intermedio/16. Ajax/Ajax Htdocs/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios Editor/index.html","JAVASCRIPT/Intermedio/18. Libreria Axios/Axios-Fetch-Htdocs/index.html"];
     for (const path of paths) {
         frame.style.width='1366px';
-        await go(path,doc=>!!doc.querySelector('[data-js-http-demo]') && !!doc.getElementById('btnNext') && !!browser().AcademySlides);
+        await go(path,doc=>!!doc.querySelector('.jr-main-grid [data-js-http-demo]') && !!doc.getElementById('jrNextBtn') && !!browser().AcademySlides);
         const doc=page();
         check('HTTP complementario: hoja única '+path,doc.querySelectorAll('link[rel="stylesheet"]').length===1 && doc.querySelector('link[rel="stylesheet"]').href.endsWith('/academy.css'));
-        browser().AcademySlides.goToSlide(11);
-        const slide=doc.querySelector('[data-js-http-demo]');
-        check('HTTP complementario: simulador visible y controles '+path,slide.classList.contains('active') && !!slide.querySelector('button,input,select'));
+        // academy.js reconstruye el módulo y traslada los controles; prueba la interfaz realmente visible.
+        const demo=doc.querySelector('.jr-main-grid [data-js-http-demo]');
+        const controls=[...demo.querySelectorAll('button,input,select')];
+        check('HTTP complementario: simulador visible y controles '+path,demo.getBoundingClientRect().height>0 && controls.some(el=>el.getBoundingClientRect().width>0 && el.getBoundingClientRect().height>0));
+        check('HTTP complementario: ámbito único '+path,doc.querySelectorAll('[data-js-http-demo]').length===1);
+        check('HTTP complementario: tema '+path,browser().getComputedStyle(doc.body).getPropertyValue('--tech-accent').trim()==='#facc15');
         for (const width of [375,1366]) {
             frame.style.width=width+'px';
             await waitFor(path+' viewport '+width,()=>browser().innerWidth===width);
             check('HTTP complementario: sin desbordamiento '+path+' a '+width,doc.documentElement.scrollWidth<=width+1);
         }
-        browser().AcademySlides.goToSlide(1);
-        check('HTTP complementario: navegación '+path,doc.querySelector('[data-slide="1"]').classList.contains('active'));
+        const panes=[...doc.querySelectorAll('.jr-doc-slide')];
+        const current=()=>panes.findIndex(pane=>pane.classList.contains('active'));
+        check('HTTP complementario: teoría inicial '+path,panes.length>1 && current()===0);
+        doc.getElementById('jrNextBtn').click();
+        check('HTTP complementario: navegación siguiente '+path,current()===1);
+        doc.getElementById('jrPrevBtn').click();
+        check('HTTP complementario: navegación anterior '+path,current()===0);
     }
 };
