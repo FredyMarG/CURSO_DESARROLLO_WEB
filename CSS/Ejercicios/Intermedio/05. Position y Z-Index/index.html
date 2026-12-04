@@ -18,7 +18,7 @@
         <div class="academy-horizontal-grid">
             <section class="academy-card-panel">
                 <h2 >1. Anclaje <code>relative</code> + <code>absolute</code></h2>
-                <select id="badgePos">
+                <label for="badgePos">Posición de la insignia</label><select id="badgePos">
                     <option value="top:12px;right:12px;">Esquina Superior Derecha</option>
                     <option value="top:12px;left:12px;">Esquina Superior Izquierda</option>
                     <option value="bottom:12px;right:12px;">Esquina Inferior Derecha</option>
@@ -39,6 +39,18 @@
                 </div>
             </section>
         </div>
+        <!-- Actividad autónoma y ayudas progresivas con los componentes globales de la academia. -->
+        <section class="academy-card-panel">
+            <h2>Reto de comprobación</h2>
+            <p>Coloca NUEVO en la esquina superior izquierda y después en la inferior derecha. Haz que la capa naranja quede por encima de la azul.</p>
+            <h2>Pistas progresivas</h2>
+            <div class="academy-hints-list">
+                <details><summary>Nivel 1 · Orientación conceptual</summary><p>Un elemento absoluto se sitúa respecto a su bloque contenedor; z-index compara capas dentro del mismo contexto de apilamiento.</p></details>
+                <details><summary>Nivel 2 · Herramienta</summary><p>Usa position: relative en el padre, position: absolute en la insignia y las propiedades top, bottom, left y right. Cambia z-index de las dos capas.</p></details>
+                <details><summary>Nivel 3 · Procedimiento</summary><p>Selecciona cada esquina. Establece azul = 2 y naranja = 3; comprueba el área de solapamiento. Intercambia los valores y vuelve a observar.</p></details>
+                <details><summary>Nivel 4 · Solución razonada</summary><p>El padre relativo sirve de ancla. Superior izquierda: top: 12px; left: 12px; inferior derecha: bottom: 12px; right: 12px. Naranja con z-index: 3 queda delante de azul con 2 en este mismo contexto; si se intercambian, gana azul. En contextos distintos no basta comparar números.</p></details>
+            </div>
+        </section>
     </main>
 
     <script>

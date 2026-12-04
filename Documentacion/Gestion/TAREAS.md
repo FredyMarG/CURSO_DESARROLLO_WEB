@@ -1,5 +1,29 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-CI882-RECONCILIACION
+
+- [x] Corregir referencia HTTP a la ruta CSS real (`41e7c38`).
+- [x] Reconciliar los tres commits CSS de main en la rama de consolidación, conservando pruebas y estilos globales.
+- [ ] Verificar CI de reconciliación, deuda y navegador; clasificar históricos y completar separación por familias antes de integrar main.
+
+## H-20261204-CSS-BOTONES — Navegación y controles de actividades CSS
+
+- [x] Revisar registro central: 10 ejercicios, 3 evaluaciones, 3 laboratorios y 14 proyectos; rutas anteriores, siguientes e índices declarados.
+- [x] Homologar botones del reto Flexbox/Grid, restauración del editor, selección accesible y reproducción/pausa de animaciones.
+- [x] Ampliar la suite de navegador para las 30 actividades, navegación, ayudas, acciones de 14 proyectos y simuladores del centro.
+- [x] Corregir montaje superior para Tarjeta de presentación y Holy Grail: reconocer proyectos mediante el registro, no por prefijo Proyectos/. Añadir comparación geométrica de ambas barras HTML/CSS a 375 y 1366 px.
+- [ ] Confirmar ejecución de CI del nuevo commit y revisar distribución visual; no declarar cierre visual sin evidencia.
+
+
+## H-20261204-CSS-7PRACTICAS — Auditoría focalizada de CSS
+
+- [x] Incorporar reto y cuatro ayudas progresivas específicas a los ejercicios 04–10, reutilizando academy-card-panel y academy-hints-list.
+- [x] Etiquetar los controles detectados sin nombre, sustituir feedback local del reto Flexbox/Grid por el componente compartido, y alinear orden superior de portada CSS con HTML.
+- [x] Sustituir prerrequisitos Mxx visibles en el índice de ejercicios por nombres de temas.
+- [ ] Ejecutar CI del nuevo commit y validar en navegador las diez prácticas, controles, ayudas, soluciones, iconos y navegación real.
+- [ ] Contrastar visualmente índices, módulos, laboratorios, evaluaciones y proyectos con HTML; clasificar archivos históricos mediante referencias reales antes de eliminar.
+
+
 ## H-20261204-DEUDA-10 — Últimas rutas activas
 
 - [x] Migrar los nueve ejercicios avanzados JS con ámbito educativo aislado.

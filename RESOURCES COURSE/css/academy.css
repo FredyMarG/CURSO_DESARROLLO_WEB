@@ -20111,7 +20111,7 @@ main[data-css-exercise] .academy-demo-9 { width:768px;max-width:100%; } /* Estad
 main[data-css-exercise] .academy-demo-10 { margin-bottom:10px; } /* Estado inicial del ejemplo. */
 main[data-css-exercise] .academy-demo-11 { display:flex;gap:12px;flex-wrap:wrap;align-items:center; } /* Estado inicial del ejemplo. */
 main[data-css-exercise] .academy-demo-12 { margin-top:6px; } /* Estado inicial del ejemplo. */
-main[data-css-exercise] .academy-demo-13 { animation:css-exercise-slideBounce 2.2s ease-in-out infinite; } /* Estado inicial del ejemplo. */
+main[data-css-exercise] .academy-demo-13 { animation:css-exercise-slideBounce 2.2s ease-in-out infinite; animation-play-state:paused; } /* Estado inicial del ejemplo. */
 main[data-css-exercise] .academy-demo-14 { width:620px;max-width:100%; } /* Estado inicial del ejemplo. */
 main[data-css-exercise] .academy-demo-15 { font-size:1.15rem;margin-bottom:4px; } /* Estado inicial del ejemplo. */
 main[data-css-exercise] .academy-demo-16 { color:var(--platform-muted, #94a3b8);font-size:.9rem; } /* Estado inicial del ejemplo. */

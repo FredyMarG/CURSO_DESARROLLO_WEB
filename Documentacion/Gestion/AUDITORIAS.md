@@ -1,5 +1,28 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-CI882-RECONCILIACION — Ruta HTTP y conservación de historiales
+
+- Rol: IA ejecutora y auditora. CI #882: fallo HTTP 404 en Windows y Ubuntu por ruta CSS inexistente; se comprobó el árbol y se corrigió exclusivamente la referencia en `41e7c38`. CI #883 pendiente al registrar.
+- Se reconcilian los tres commits de main (37694c6, 1a10416, ca51c4a) conservando ambos padres: siete ejercicios con cuatro pistas, accesibilidad, restauración, pausa y navegación; las clases globales sustituyen estilos estáticos locales. Se preserva la ampliación de las pruebas Chrome y el acceso HTTP Node. Sin borrados de contenido.
+- Pendiente: CI del commit integrado, evidencia de navegador, inventario de deuda y clasificación histórica. No fusionar en main hasta cumplir el plan vigente.
+
+## H-20261204-CSS-BOTONES — Revisión y corrección de controles
+
+- Rol: IA auditora y ejecutora. Base `37694c631f22bb56509fba4e2f07760689e684af`.
+- Se verificó en fuente que academy.js monta las barras superior e inferior desde activitySequences; los 10 ejercicios, tres evaluaciones, tres laboratorios y 14 proyectos tienen destinos registrados. La suite anterior probaba los 24 módulos, 14 proyectos, tres correctores y tres laboratorios, pero no todas las transiciones ni los controles de las siete prácticas restantes.
+- Hallazgos: reto Flexbox/Grid sin restauración independiente, selección no anunciada y botones/grupos con clases distintas; animación continua sin pausa. Corrección: reutilizar nav-btn y git-flex-row; restaurar el reto activo; aria-pressed; reproducción voluntaria y pausa, sin CSS de interfaz nuevo.
+- Se detectó adicionalmente que Tarjeta de presentación y Holy Grail, pese a estar registrados como proyectos, quedan fuera del montaje superior por el prefijo histórico de sus rutas. Se corrige la condición del controlador global para usar la sección registrada y se añade comparación geométrica de ambas barras a 375 y 1366 px.
+- Se añadieron pruebas de destinos e iconos superiores, HUD, anterior/siguiente/índice, cuatro ayudas, 42 acciones de exhibición, tres simuladores y controles corregidos. Pendiente de ejecución CI y comparación visual real; no se han eliminado archivos históricos ni alterado el estándar V1.0.
+
+
+## H-20261204-CSS-7PRACTICAS — Revisión estática y corrección focalizada
+
+- Rol: IA auditora y ejecutora. Base: `4c290e5c659ee9ce03fdccc65be0dfbd4e37cb6f`. CI y despliegue de la base: success según GitHub Actions.
+- Alcance: cinco índices principales y diez ejercicios CSS. Los índices usan academy.css; las primeras tres prácticas ya tienen cuatro ayudas, las siete restantes carecían de ese sistema. Se verificó en fuente la diferencia de orden de navegación entre HTML y CSS, códigos Mxx visibles y falta de etiqueta de badgePos, cssInput y widthRange. El reto Flexbox/Grid duplicaba estilos de feedback y entregaba directamente el código en su pista.
+- Corrección: incorporar reto verificable y cuatro ayudas plegables específicas en ejercicios 04–10; mantener CSS de demostración educativa; usar feedback global y etiquetas explícitas; alinear navegación superior de CSS con HTML; sustituir códigos visibles por nombres de temas. No se eliminan archivos históricos sin verificar referencias.
+- Validación: contraste estático de las fuentes y preservación de rutas; ejecución local y comparación visual real no disponibles en este entorno. CI del nuevo commit y comprobación visual, funcional y responsive pendientes. No se declara cerrado el curso ni se amplía V1.0.
+
+
 ## H-20261204-DEUDA-10 — Escenarios avanzados y backend real
 
 - CI #879: 341 rutas, cero regresiones, diez rutas con deuda. Se migran las nueve hojas activas de ejercicios JS avanzados a ámbitos exclusivos en academy.css; commits 51bcbb4 y b0ff183. Se conservan las fuentes originales como material de estudio, sin carga activa. Se reasignan keyframes y URLs de textura; se mantienen identificadores y controladores.

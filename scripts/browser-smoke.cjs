@@ -535,6 +535,92 @@ async function visitCourse(visitGit, visitHtml, compareCss, referenceBase, visit
           !!page().querySelector('.academy-hud') &&
           browser().getComputedStyle(page().body).getPropertyValue('--tech-accent').trim() === '#38bdf8');
       }
+      // Recorre todas las actividades CSS y verifica los dos menús contra el registro único.
+      const cssSequences = registry.activitySequences.css;
+      const hasNavIcon = link => !!link.querySelector('img,svg,.academy-lab-mark,.academy-nav-symbol');
+      const pathFor = route => decodeURIComponent(new URL('CSS/' + route, location.origin + '/curso/').pathname);
+      for (const [section, stage] of [['activities','laboratories'], ['laboratories','projects'], ['projects','nextCourse']]) {
+        const sequence = cssSequences[section].items;
+        for (const [index, item] of sequence.entries()) {
+          await go('CSS/' + item.route, doc => !!doc.querySelector('.academy-hud') &&
+            !!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]'));
+          const doc = page();
+          const hud = doc.querySelector('.academy-hud');
+          const menu = doc.querySelector('[data-academy-practice-nav]');
+          const upperLinks = [...menu.querySelectorAll('a')];
+          const lowerLinks = [...hud.querySelectorAll('a')];
+          const previous = sequence[index - 1];
+          const following = sequence[index + 1] || registry.stageRoute('css', stage);
+          const expectedPaths = ['index.html','CSS/index.html','CSS/Documentacion/index.html','CSS/Ejercicios/index.html','CSS/Evaluaciones/index.html','CSS/Laboratorios/index.html','CSS/Proyectos/index.html'].map(route => '/curso/' + route);
+          check('CSS: siete destinos e iconos ' + item.label,
+            expectedPaths.every(path => upperLinks.some(link => linkPath(link) === path && hasNavIcon(link))));
+          check('CSS: HUD único y título contextual ' + item.label,
+            doc.querySelectorAll('.academy-hud').length === 1 && !!hud.querySelector('.academy-hud-title')?.textContent.trim());
+          check('CSS: Anterior correcto ' + item.label,
+            previous ? lowerLinks.some(link => linkPath(link) === pathFor(previous.route) && link.textContent.includes('Anterior')) :
+              !lowerLinks.some(link => link.textContent.includes('Anterior')));
+          check('CSS: Siguiente correcto ' + item.label,
+            following ? lowerLinks.some(link => linkPath(link) === pathFor(following.route) && link.textContent.includes('Siguiente')) :
+              !lowerLinks.some(link => link.textContent.includes('Siguiente')));
+          check('CSS: índice contextual ' + item.label,
+            lowerLinks.some(link => linkPath(link) === pathFor(cssSequences[section].indexRoute) && hasNavIcon(link)));
+          if (item.route.startsWith('Ejercicios/')) {
+            const aids = [...doc.querySelectorAll('.academy-hints-list details')];
+            check('CSS: cuatro ayudas cerradas ' + item.label, aids.length === 4 && aids.every(detail => !detail.open && detail.querySelector('summary')));
+            aids[0].querySelector('summary').click(); // Comprueba el control nativo, no solo su existencia.
+            check('CSS: pista desplegable ' + item.label, aids[0].open);
+          }
+        }
+      }
+      // Compara la geometría de las dos barras de actividades reales con HTML.
+      for (const width of [375, 1366]) {
+        frame.style.width = width + 'px';
+        await go('HTML/Ejercicios/Fundamentos/01-primera-pagina-y-devtools/index.html', doc => !!doc.querySelector('.academy-hud') && !!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]'));
+        const upper = snapshot('.academy-practice-menu a');
+        const lower = snapshot('.academy-hud .academy-hud-btn');
+        await go('CSS/Ejercicios/Fundamentos/01-primera-hoja-de-estilos/index.html', doc => !!doc.querySelector('.academy-hud') && !!doc.querySelector('[data-academy-practice-nav][data-mounted="true"]'));
+        check('CSS / HTML: botones superiores a ' + width, JSON.stringify(snapshot('.academy-practice-menu a')) === JSON.stringify(upper));
+        check('CSS / HTML: botones inferiores a ' + width, JSON.stringify(snapshot('.academy-hud .academy-hud-btn')) === JSON.stringify(lower));
+      }
+      frame.style.width = '1366px';
+      // Los botones del exhibidor deben ofrecer las tres acciones reales con icono.
+      await go('CSS/Proyectos/index.html', doc => doc.querySelectorAll('.academy-project-actions').length === 14);
+      const actionGroups = [...page().querySelectorAll('.academy-project-actions')];
+      check('CSS: 14 proyectos con 42 acciones e iconos', actionGroups.length === 14 && actionGroups.every(group => {
+        const links = [...group.querySelectorAll('a')];
+        return links.length === 3 && links.every((link, i) => link.textContent.trim() === ['Abrir práctica','Rúbrica','Guía'][i] && hasNavIcon(link));
+      }));
+      // Los simuladores del centro tienen acciones ejecutables con salida accesible.
+      await go('CSS/Laboratorios/index.html');
+      for (const [buttonId, outputId] of [['cssLabSpecBtn','cssLabSpecOut'],['cssLabBoxBtn','cssLabBoxOut'],['cssLabFlexBtn','cssLabFlexOut']]) {
+        const button = page().getElementById(buttonId);
+        const output = page().getElementById(outputId);
+        const before = output.textContent;
+        button.click();
+        check('CSS: simulador funcional ' + buttonId, output.dataset.state === 'ok' && output.textContent !== before);
+      }
+      // Verifica restauración de los dos retos sin perder la selección accesible.
+      await go('CSS/Ejercicios/Intermedio/01. Reto Flexbox y Grid/index.html', doc => !!doc.getElementById('resetBtn'));
+      for (const index of [0, 1]) {
+        const doc = page();
+        const selector = doc.querySelector('[data-ch="' + index + '"]');
+        selector.click();
+        const editor = doc.getElementById('cssInput');
+        const starter = editor.value;
+        editor.value = 'display: block;';
+        doc.getElementById('runBtn').click();
+        check('CSS: reto rechaza intento incompleto ' + index, doc.getElementById('fb').dataset.state === 'error');
+        doc.getElementById('resetBtn').click();
+        check('CSS: restaura reto y selección ' + index, editor.value === starter && selector.getAttribute('aria-pressed') === 'true' && !doc.getElementById('fb').dataset.state);
+      }
+      await go('CSS/Ejercicios/Avanzado/07. Transiciones y Keyframes/index.html');
+      const ball = page().getElementById('ball');
+      const toggle = page().getElementById('animationToggle');
+      check('CSS: animación inicia en pausa', ball.style.animationPlayState === 'paused');
+      toggle.click();
+      check('CSS: reproducir animación', ball.style.animationPlayState === 'running' && toggle.textContent === 'Pausar animación');
+      toggle.click();
+      check('CSS: pausar animación', ball.style.animationPlayState === 'paused');
       // Ejecuta las soluciones y los intentos incorrectos con el corrector CSS real.
       const cssCases = [
         ['01-primera-hoja-de-estilos', 'h1 { color: #075985; } p { font-size: 16px; }'],
