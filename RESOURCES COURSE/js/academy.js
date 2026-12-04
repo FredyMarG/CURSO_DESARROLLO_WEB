@@ -1704,7 +1704,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
 
     function appendModuleCard(slide, className) {
         const card = document.createElement('section'); // Envuelve la práctica o el cuestionario como una tarjeta.
-        card.className = className; // El laboratorio ocupa toda la fila y el cuestionario usa el ancho estándar.
+        card.className = className; // Laboratorios y cuestionarios ocupan la fila completa de la plantilla.
         const content = slide.querySelector('.slide-content') || slide; // Admite la diapositiva con o sin contenedor interior.
         while (content.firstChild) card.appendChild(content.firstChild); // Mueve los nodos y conserva los eventos ya enlazados.
         card.querySelectorAll('.slide-kicker').forEach(kicker => {
@@ -1718,7 +1718,7 @@ function createAcademyDock(label, ariaLabel, isModule = false) {
     const practice = document.querySelector('[data-course-practice], [data-git-lesson]');
     if (practice) mainGrid.appendChild(practice); // Conserva la posición de la práctica entre laboratorio y evaluación.
 
-    quizSlides.forEach(slide => appendModuleCard(slide, tech === 'css' ? 'jr-card full-span' : 'jr-card')); // El cuestionario se monta al final, después de la práctica.
+    quizSlides.forEach(slide => appendModuleCard(slide, 'jr-card full-span')); // Todas las tecnologías ocupan la fila completa después de la práctica.
 
     shell.appendChild(mainGrid);
 
