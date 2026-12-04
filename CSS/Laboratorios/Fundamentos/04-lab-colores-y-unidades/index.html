@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Práctica pedagógica local sobre la plantilla común; sin CSS ni JS propios de interfaz. -->
+<html lang="es" data-academy-view="ejercicio-template">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 04 · Colores, contraste y unidades | CSS3</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../RESOURCES%20COURSE/assets/icons/css3.svg">
+    <link rel="stylesheet" href="../../../../RESOURCES%20COURSE/css/academy.css">
+    <script src="../../../../RESOURCES%20COURSE/config/courses.js" defer></script>
+    <script src="../../../../RESOURCES%20COURSE/js/academy.js" defer></script>
+</head>
+<body class="academy-practice-ui" data-tech="css" data-course-id="css" data-course-route="Laboratorios/Fundamentos/04-lab-colores-y-unidades/index.html">
+    <main class="academy-practice">
+        <header class="academy-practice-header">
+            <span class="academy-exercise-badge" data-level="fundamentos">LABORATORIO 04 · FUNDAMENTOS</span>
+            <nav class="academy-practice-menu" data-academy-practice-nav aria-label="Navegación de la actividad"></nav>
+            <div class="academy-practice-description" aria-label="Recursos relacionados"><a class="academy-pill-btn" href="../../../Ejercicios/Fundamentos/04-colores-y-unidades/index.html">Ejercicio 03A</a> <a class="academy-pill-btn" href="../../../Fundamentos/04-colores-y-unidades/index.html">Colores y unidades</a></div>
+            <h1>Lab 04 · Colores, contraste y unidades</h1><p class="academy-practice-description">Interpreta colores y unidades relativas, comprueba valores calculados y conserva legibilidad.</p>
+        </header>
+        <section class="academy-horizontal-grid" aria-label="Pasos y evidencias del laboratorio">
+<article class="academy-card-panel"><h2>Preparación e instrucciones</h2><p>Usa VS Code y un navegador. No requiere conexión ni JavaScript.</p><ol><li>Crea una carpeta colores-unidades con index.html y style.css.</li><li>Copia los códigos, guarda y abre el HTML.</li><li>Inspecciona .tarjeta y h1. Con raíz de 16px verifica fuente, relleno y título: 16, 16 y 24px.</li><li>En Styles aplica temporalmente html { font-size: 20px; }. Predice y mide otra vez: 20, 20 y 30px.</li><li>Elimina la modificación temporal y usa el selector de color de DevTools para revisar contraste del texto sobre el fondo.</li><li>Prueba 320px, 1024px y zoom al 200 %. Confirma que todo el texto sigue legible y que el aviso no depende solo del color.</li></ol><h3>index.html</h3><pre class="code-block"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Colores y unidades&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article class=&quot;tarjeta&quot;&gt;
+    &lt;h1&gt;Mi portafolio&lt;/h1&gt;
+    &lt;p&gt;Información importante: revisa el contraste.&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3>style.css</h3><pre class="code-block"><code>.tarjeta {
+    color: #075985; /* Texto azul oscuro sobre fondo claro. */
+    background-color: #e0f2fe; /* Fondo opaco para comprobar contraste. */
+    font-size: 1rem; /* Usa el tamaño de fuente raíz. */
+    padding: 1em; /* Relleno proporcional a la fuente de la tarjeta. */
+}
+.tarjeta h1 {
+    font-size: 1.5rem; /* Crea jerarquía respecto al texto normal. */
+}</code></pre></article><article class="academy-card-panel"><h2>Evidencia y transferencia</h2><p>Entrega ambos archivos, tabla de valores calculados antes y después, captura de contraste y explicación de rem frente a em. Si la raíz real difiere de 16px, calcula usando su valor efectivo; no lo fijes permanentemente.</p><h3>Reto autónomo</h3><p>Cambia el fondo por blanco y el texto por otro color oscuro. Verifica contraste de texto normal de al menos 4.5:1. Escribe por qué opacity no equivale al alfa de un color.</p><details><summary>Solución razonada del reto</summary><p>Por ejemplo #1e293b sobre #fff. opacity afecta al grupo visual completo, mientras el alfa modifica un color específico. La evidencia se revisa manualmente, no se sustituye por una puntuación automática.</p></details></article></section><section class="academy-card-panel"><h2>Pistas progresivas</h2><div class="academy-hints-list">
+<details><summary>Nivel 1 · Concepto</summary><p>rem depende de la fuente raíz; em en padding depende del tamaño de fuente del elemento.</p></details>
+<details><summary>Nivel 2 · Herramienta</summary><p>Inspecciona color, background-color, font-size y padding en Computed. Compara texto y fondo, no solo el color del texto.</p></details>
+<details><summary>Nivel 3 · Procedimiento</summary><p>Escribe primero las declaraciones de .tarjeta; después selecciona su h1 mediante un descendiente.</p></details>
+<details><summary>Nivel 4 · Solución razonada</summary><pre class="code-block"><code>.tarjeta {
+    color: #075985; /* Texto azul oscuro sobre fondo claro. */
+    background-color: #e0f2fe; /* Fondo opaco para comprobar contraste. */
+    font-size: 1rem; /* Usa el tamaño de fuente raíz. */
+    padding: 1em; /* Relleno proporcional a la fuente de la tarjeta. */
+}
+.tarjeta h1 {
+    font-size: 1.5rem; /* Crea jerarquía respecto al texto normal. */
+}</code></pre><p>Con raíz de 16px, la tarjeta tiene fuente y relleno de 16px; el título mide 24px. Con raíz de 20px pasan a 20, 20 y 30px. El corrector comprueba valores calculados; la justificación de unidades y contraste es evidencia manual.</p></details></div></section>
+    </main>
+</body>
+</html>

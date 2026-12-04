@@ -1,5 +1,9 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## CSS Fundamentos — cobertura práctica del módulo Colores y unidades
+
+Rol: IA pedagógica y técnica. Inventario: siete módulos y siete guías de Fundamentos, cuatro ejercicios y tres laboratorios independientes antes del lote. Se añade la práctica 03A antes del ejercicio histórico 04 (Modelo de caja), sin renombrar rutas ni claves, y laboratorio 04. El ejercicio usa el corrector CSS existente; el laboratorio conserva archivos reales, predicciones, medidas y contraste manual. Se enlaza registro, catálogo, navegación, índices, guía y copia offline. Sin modificación de CSS/JS de plantilla. Validación automática del lote pendiente; no se certifica dominio del estudiante ni cierre de consolidación hasta CI.
+
 ## H-20261204-CI896-AXIOS — dependencia externa no disponible
 
 CI #896: 104/104 comprobaciones de compatibilidad, cuatro simuladores visibles y navegables, cero recursos locales ausentes; cuatro errores de consola en Axios Editor al ejecutar peticiones automáticamente sin la biblioteca CDN. Inventario y Ubuntu/Windows aprobados. Se conserva el contenido de los cinco ejemplos, se activa su ejecución desde un botón explícito y se protege la entrada a ambos controles de red cuando falta Axios, con aviso accesible. No se simulan respuestas ni se relajan los controles de consola. La prueba offline verifica las tres acciones sin bloquear controles. Validación de red real pendiente donde corresponda; nueva CI en main requerida.

@@ -1,5 +1,12 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CSS Fundamentos — cobertura práctica Colores y unidades
+
+- [x] Identificar hueco de práctica independiente del módulo 04: guía y simulador existían, faltaban ejercicio y laboratorio.
+- [x] Incorporar ejercicio con corrector compartido, cuatro pistas y laboratorio offline con archivos reales; conectar catálogo, secuencia, índices y guía offline.
+- [ ] Confirmar CI y ejecución real del corrector; contrastar evidencia manual de contraste y zoom.
+- [ ] Continuar con Modelo de caja (laboratorio independiente), Tipografía y Fondos/bordes/sombras; conservar las actividades existentes y evitar duplicados.
+
 ## Orden de cierre pedagógico ratificado
 
 - [ ] Cerrar consolidación en main: CI completa, incluido manejo explícito de dependencia Axios offline, y despliegue aprobados.

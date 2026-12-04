@@ -2902,5 +2902,45 @@
     "duration": "35 min",
     "offline": true,
     "version": "1.0.0"
+  },
+  {
+    "id": "css-ex-m04",
+    "title": "03A. Colores y unidades",
+    "level": "CSS",
+    "type": "ejercicio",
+    "path": "CSS/Ejercicios/Fundamentos/04-colores-y-unidades/index.html",
+    "topics": [
+      "css",
+      "colores",
+      "unidades",
+      "contraste"
+    ],
+    "prerequisites": [
+      "css-doc-04"
+    ],
+    "difficulty": "Básico",
+    "duration": "25 min",
+    "offline": true,
+    "version": "1.0.0"
+  },
+  {
+    "id": "css-lab-m04",
+    "title": "Lab 04 · Colores, contraste y unidades",
+    "level": "CSS",
+    "type": "proyecto",
+    "path": "CSS/Laboratorios/Fundamentos/04-lab-colores-y-unidades/index.html",
+    "topics": [
+      "css",
+      "colores",
+      "unidades",
+      "contraste"
+    ],
+    "prerequisites": [
+      "css-ex-m04"
+    ],
+    "difficulty": "Básico",
+    "duration": "35 min",
+    "offline": true,
+    "version": "1.0.0"
   }
 ]
