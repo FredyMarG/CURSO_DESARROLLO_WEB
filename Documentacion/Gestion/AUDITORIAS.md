@@ -1,5 +1,12 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## H-20261204-HISTORICOS-NODE — Cierre estático y compatibilidad
+
+- Rol: IA auditora y ejecutora. CI #884 de `609a631`: cuatro trabajos aprobados; 341 rutas, cero regresiones y cero deuda estática; 1132 archivos, 5537 referencias (94 pendientes), 157 entradas de catálogo sin ausencias. Reconciliación validada.
+- Cotejo de las 17 presentaciones antiguas de NODE con sus rutas canónicas: bloques de texto y ejemplos de p/li/pre/h1–h6/textarea mayores de 30 caracteres conservados, y todos los scripts inline originales idénticos. Las presentaciones antiguas cargaban cuatro dependencias de plantilla eliminadas. Commit `790d014`: rutas antiguas convertidas en páginas de compatibilidad con destino visible y único controlador global; se preservan parámetros y fragmentos mediante URL. Se mantienen archivos de práctica y datos, originales disponibles en Git. CI #885 pendiente al registrar.
+- Se inventariaron 48 hojas CSS (una estructural global) y 24 grupos de blobs idénticos; no se autoriza retirar recursos solo por igualdad de hash. El informe añade clasificación por familias, usos y referencias estáticas, sin confundir ausencia de arista con ausencia de dependencia dinámica. La clasificación es diagnóstica y no equivale a autorización de borrado.
+- Pendiente: CI del nuevo lote, validar rutas de compatibilidad en navegador, clasificar referencias no resueltas y corroborar dependencia dinámica/valor pedagógico antes de eliminar archivos; no fusionar main.
+
 ## H-20261204-CI882-RECONCILIACION — Ruta HTTP y conservación de historiales
 
 - Rol: IA ejecutora y auditora. CI #882: fallo HTTP 404 en Windows y Ubuntu por ruta CSS inexistente; se comprobó el árbol y se corrigió exclusivamente la referencia en `41e7c38`. CI #883 pendiente al registrar.

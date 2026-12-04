@@ -119,4 +119,4 @@ function run() {
     process.exitCode=errors.length?1:0; // Impide incorporar regresiones.
 }
 if(require.main===module) run(); // Solo ejecuta el inventario cuando se invoca como herramienta.
-module.exports={signature,violations,excess}; // Permite probar las reglas de detección en aislamiento.
+module.exports={signature,violations,excess,routes}; // Permite probar las reglas de detección en aislamiento.

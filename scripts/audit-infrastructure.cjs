@@ -50,7 +50,45 @@ for (const file of paths) {
 // Contrasta el catálogo pedagógico con el árbol completo, sin confundir rutas de ejemplo con rutas publicadas.
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT,'RESOURCES COURSE/config/catalog.json'),'utf8')); // Recupera el catálogo versionado.
 const catalogEntries = catalog.map(item=>({id:item.id,path:item.path,type:item.type,tracked:tracked.has(item.path)})); // Conserva los identificadores y la existencia exacta.
+// Clasificación diagnóstica: las familias del registro no modifican las rutas ni claves de progreso.
+const { routes } = require('./check-template-contract.cjs'); // Reutiliza la cobertura real del contrato.
+const active = routes(fs.readFileSync(path.join(ROOT,'RESOURCES COURSE/config/courses.js'),'utf8')); // Vistas registradas.
+const catalogPaths = new Set(catalogEntries.map(item => item.path)); // Contenido declarado.
+const inbound = new Map(); // Registra referencias estáticas entrantes, sin afirmar cobertura dinámica.
+for (const dep of dependencies) if (dep.status === 'tracked') {
+    if (!inbound.has(dep.target)) inbound.set(dep.target, new Set());
+    inbound.get(dep.target).add(dep.source);
+}
+const familyByRoot = {'GIT y GITHUB':'Herramientas',HTML:'Frontend',CSS:'Frontend',JAVASCRIPT:'Frontend',NODE:'Backend','RESOURCES COURSE':'Infraestructura compartida'};
+const family = root => familyByRoot[root] || 'Gestión e infraestructura';
+const shaGroups = new Map(); // Iguales en Git, no necesariamente intercambiables en ejecución.
+const staged = execFileSync('git',['ls-files','--stage','-z'],{cwd:ROOT,maxBuffer:16*1024*1024}).toString('utf8').split('\0').filter(Boolean);
+for (const line of staged) {
+    const match = line.match(/^\d+ ([a-f0-9]+) 0\t([\s\S]+)$/); // Solo archivos normales del índice.
+    if (!match) continue;
+    if (!shaGroups.has(match[1])) shaGroups.set(match[1],[]);
+    shaGroups.get(match[1]).push(match[2]);
+}
+const duplicateGroups = [...shaGroups].filter(([,files])=>files.length>1).map(([sha,files])=>({sha,files,decision:'review-not-delete'}));
+const classifications = entries.map(entry => {
+    const {file,root,ext} = entry; // Conserva la ruta original.
+    const references = [...(inbound.get(file)||[])].sort(); // Incluye origen de cada arista detectada.
+    let role = 'review-unclassified'; // No autoriza borrado cuando faltan referencias.
+    if (active.has(file)) role = 'registered-view';
+    else if (catalogPaths.has(file)) role = 'catalog-content';
+    else if (/^NODE\/\d[^/]*\/index\.html$/.test(file) && fs.readFileSync(path.join(ROOT,file),'utf8').includes('data-legacy-destination')) role = 'compatibility-route';
+    else if (root === 'RESOURCES COURSE') role = 'shared-infrastructure';
+    else if (root === 'scripts' || root === 'Documentacion' || root === '.github') role = 'management-infrastructure';
+    else if (ext === '.css') role = references.length ? 'local-css-referenced' : 'local-css-review';
+    else if (references.length) role = 'referenced-resource';
+    return {file,family:family(root),role,references}; // Requiere revisar documentación y usos dinámicos antes de retirar.
+});
+const familyTotals = {};
+for (const item of classifications) {
+    familyTotals[item.family] ??= {};
+    familyTotals[item.family][item.role] = (familyTotals[item.family][item.role] || 0) + 1;
+}
 const output = process.argv[2] || path.join(ROOT,'infrastructure-report.json'); // Permite guardar el informe fuera del árbol educativo.
-const summary = {files:entries.length,totals,dependencies:dependencies.length,unresolved:dependencies.filter(x=>x.status==='review-unresolved').length,candidates:review.length,catalogEntries:catalogEntries.length,catalogUntracked:catalogEntries.filter(x=>!x.tracked).length}; // Separa conteos de la evaluación de calidad.
-fs.writeFileSync(output,JSON.stringify({summary,entries,dependencies,review,catalogEntries},null,2)+'\n'); // Evidencia reproducible por archivo.
+const summary = {files:entries.length,totals,dependencies:dependencies.length,unresolved:dependencies.filter(x=>x.status==='review-unresolved').length,candidates:review.length,catalogEntries:catalogEntries.length,catalogUntracked:catalogEntries.filter(x=>!x.tracked).length,familyTotals,duplicateGroups:duplicateGroups.length}; // Separa conteos de la evaluación de calidad.
+fs.writeFileSync(output,JSON.stringify({summary,entries,dependencies,review,catalogEntries,classifications,duplicateGroups},null,2)+'\n'); // Evidencia reproducible por archivo.
 console.log(JSON.stringify(summary,null,2)); // Resumen visible en Actions.

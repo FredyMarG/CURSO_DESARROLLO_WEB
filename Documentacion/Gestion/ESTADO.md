@@ -1,5 +1,9 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## Consolidación — CI #884 aprobada y limpieza histórica Node
+
+Base validada `609a631`: CI #884 con 4/4 trabajos aprobados; 341 rutas sin regresión ni deuda estructural en el contrato automatizado. `main` (`ca51c4a`) es ancestro de consolidación; se conservan los tres commits CSS. El inventario de esa base registra 1132 archivos, 5537 referencias, 94 pendientes de clasificación y 157 entradas de catálogo existentes. En `790d014` se sustituyen 17 presentaciones históricas Node por rutas de compatibilidad, sin alterar las presentaciones canónicas ni eliminar recursos de práctica. CI #885 pendiente. Se amplía la evidencia diagnóstica del inventario por familias y clasificación, sin cambiar V1.0. No realizar pull definitivo ni declarar cierre de todas las vistas hasta completar clasificación y validación.
+
 ## Consolidación — inventario ejecutado y contrato en CI
 
 CI #854: trabajo de inventario aprobado, 1130 archivos, 5514 referencias, 94 por clasificar, 157 entradas de catálogo, ninguna ausente. Se añade barrera inicial de regresiones en la rama de consolidación. La infraestructura continúa abierta; la comprobación visual y la clasificación de estilos quedan pendientes.

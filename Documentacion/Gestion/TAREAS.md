@@ -1,5 +1,14 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## H-20261204-HISTORICOS-NODE — Limpieza verificable y familias
+
+- [x] Confirmar los cuatro trabajos de CI #884 y cero deuda estructural en 341 rutas.
+- [x] Contrastar contenido y scripts de las 17 presentaciones históricas de Node; publicar compatibilidad en `790d014`.
+- [x] Registrar familias y clasificación automática por uso, dependencias y SHA sin retirar recursos educativos.
+- [ ] Confirmar CI nueva, verificar las 17 rutas en navegador y revisar informe actualizado de referencias pendientes.
+- [ ] Clasificar candidatos CSS y archivos idénticos restantes; retirar exclusivamente redundancias comprobadas sin pérdida de contenido ni autonomía.
+- [ ] Completar validación por familia e integrar en main solo tras cumplir el plan.
+
 ## H-20261204-CI882-RECONCILIACION
 
 - [x] Corregir referencia HTTP a la ruta CSS real (`41e7c38`).
